@@ -4,16 +4,11 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Sequence
+from typing import Any, Mapping, Sequence
 
 from chord.bootstrap.run_chord import run_chord_file
 from chord.cli_helpers import (
     CliOutputFormatter,
-    build_pipeline_artifacts,
-    build_scena_transition_graph_text,
-    format_chord_source,
-    inspect_scena_metadata,
-    lint_chord_source,
     set_global_no_color,
 )
 from chord.errors import ChordIngestionError, ChordRuntimeError
@@ -26,23 +21,33 @@ from chorais.cli.exec_scena import (
     render_payload,
     validate_chord_transport,
 )
+from chorais.cli.debug_cli import run_debug_cli
 from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.observability import (
+    DeterminismVisualiserV1,
+    DistributedVisualiserV1,
+    LineageDebuggerV1,
+    PLACEHOLDER_VERSION,
+    ProfilerV1,
+    ReplayInspectorV1,
+    TraceViewerV1,
+    canonical_json,
+    error_result,
+)
 from chorais.runtime.runtime_classes import to_canonical_dict
 from ensemble.workspace.loader import WorkspaceAssetLoader, WorkspaceAssetValidationError
 
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="chord",
-        description="Run Chord source through the canonical ingestion and runtime pipeline.",
+        prog="chorais",
+        description="Run Chorais local runtime tooling and observability commands.",
         epilog=(
             "Examples:\n"
-            "  chord run path/to/file.chord\n"
-            "  chord fmt path/to/file.chord\n"
-            "  chord lint path/to/file.chord\n"
-            "  chord explain path/to/file.chord\n"
-            "  chord inspect path/to/file.chord\n"
-            "  chord graph path/to/file.chord"
+            "  chorais run path/to/file.chord\n"
+            "  chorais debug path/to/file.chord --cmd \"step-to-error\" --format json\n"
+            "  chorais workspace-list --workspace-root .\n"
+            "  chorais exec-scena path/to/scena.json"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -60,66 +65,6 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     run_parser.add_argument("path", help="Path to the .chord source file")
     run_parser.add_argument(
-        "--encoding",
-        default="utf-8",
-        help="File encoding for reading source (default: utf-8)",
-    )
-
-    fmt_parser = subparsers.add_parser(
-        "fmt",
-        help="Pretty-print Chord source using deterministic canonical formatting.",
-        description="Pretty-print Chord source using deterministic canonical formatting.",
-    )
-    fmt_parser.add_argument("path", help="Path to the .chord source file")
-    fmt_parser.add_argument(
-        "--encoding",
-        default="utf-8",
-        help="File encoding for reading source (default: utf-8)",
-    )
-
-    lint_parser = subparsers.add_parser(
-        "lint",
-        help="Run deterministic frozen diagnostics and print structured lint JSON.",
-        description="Run deterministic frozen diagnostics and print structured lint JSON.",
-    )
-    lint_parser.add_argument("path", help="Path to the .chord source file")
-    lint_parser.add_argument(
-        "--encoding",
-        default="utf-8",
-        help="File encoding for reading source (default: utf-8)",
-    )
-
-    explain_parser = subparsers.add_parser(
-        "explain",
-        help="Explain the read-only lowering pipeline as structured JSON.",
-        description="Explain AST -> IR -> effective IR -> scena AST -> canonical scena.",
-    )
-    explain_parser.add_argument("path", help="Path to the .chord source file")
-    explain_parser.add_argument(
-        "--encoding",
-        default="utf-8",
-        help="File encoding for reading source (default: utf-8)",
-    )
-
-    inspect_parser = subparsers.add_parser(
-        "inspect",
-        help="Inspect governance/profile/posture/scena metadata as structured JSON.",
-        description="Inspect governance envelopes, profiles/postures, and scena metadata.",
-    )
-    inspect_parser.add_argument("path", help="Path to the .chord source file")
-    inspect_parser.add_argument(
-        "--encoding",
-        default="utf-8",
-        help="File encoding for reading source (default: utf-8)",
-    )
-
-    graph_parser = subparsers.add_parser(
-        "graph",
-        help="Print deterministic text-only scena transition dependency graph.",
-        description="Print deterministic text-only scena transition dependency graph.",
-    )
-    graph_parser.add_argument("path", help="Path to the .chord source file")
-    graph_parser.add_argument(
         "--encoding",
         default="utf-8",
         help="File encoding for reading source (default: utf-8)",
@@ -159,12 +104,180 @@ def _build_parser() -> argparse.ArgumentParser:
     validate_chord_parser.add_argument("--json", action="store_true", dest="as_json")
     validate_chord_parser.add_argument("--pretty", action="store_true")
 
+    debug_parser = subparsers.add_parser(
+        "debug",
+        help="Run deterministic Runtime Debugger v1 CLI session.",
+    )
+    debug_parser.add_argument("assembly_or_chorus", help="Path to .chord/.json artifacts or raw chord source")
+    debug_parser.add_argument(
+        "--format",
+        choices=("table", "json", "ndjson"),
+        default="table",
+        dest="debug_format",
+        help="Debugger output format (default: table)",
+    )
+    debug_parser.add_argument(
+        "--cmd",
+        default=None,
+        help="Run one debugger command and exit (non-interactive mode)",
+    )
+    debug_parser.add_argument(
+        "--replay-trace",
+        default=None,
+        help="Path to replay trace JSON used for replay alignment surfaces",
+    )
+
+    def add_observability_parser(
+        name: str,
+        help_text: str,
+        description: str,
+    ) -> argparse.ArgumentParser:
+        tool_parser = subparsers.add_parser(name, help=help_text, description=description)
+        tool_parser.add_argument(
+            "envelope",
+            nargs="?",
+            default="{}",
+            help="Envelope payload as JSON string (default: '{}').",
+        )
+        tool_parser.add_argument(
+            "--reference-envelope",
+            default=None,
+            help="Optional reference envelope JSON string for deterministic diffing.",
+        )
+        tool_parser.add_argument(
+            "--domain",
+            action="append",
+            default=None,
+            help="Filter by domain (repeatable).",
+        )
+        tool_parser.add_argument(
+            "--kind",
+            action="append",
+            default=None,
+            help="Filter by kind (repeatable).",
+        )
+        tool_parser.add_argument(
+            "--name",
+            action="append",
+            default=None,
+            help="Filter by name (repeatable).",
+        )
+        tool_parser.add_argument(
+            "--lane",
+            action="append",
+            default=None,
+            help="Filter by lane (repeatable).",
+        )
+        tool_parser.add_argument(
+            "--mismatch-domain",
+            action="append",
+            default=None,
+            dest="mismatch_domain",
+            help="Filter by mismatch domain (repeatable).",
+        )
+        tool_parser.add_argument(
+            "--error",
+            action="store_true",
+            help="Limit output to error/drift surfaces where available.",
+        )
+        tool_parser.add_argument(
+            "--format",
+            choices=("json", "table", "ndjson"),
+            default="json",
+            dest="output_format",
+            help="Output format (default: json)",
+        )
+        return tool_parser
+
+    add_observability_parser(
+        "trace",
+        "Run the Trace Viewer v1 placeholder.",
+        "Run the deterministic Trace Viewer v1 implementation skeleton.",
+    )
+    add_observability_parser(
+        "profile",
+        "Run the Profiler v1 placeholder.",
+        "Run the deterministic Profiler v1 implementation skeleton.",
+    )
+    add_observability_parser(
+        "distributed",
+        "Run the Distributed Execution Visualiser v1 placeholder.",
+        "Run the deterministic Distributed Execution Visualiser v1 implementation skeleton.",
+    )
+    add_observability_parser(
+        "replay",
+        "Run the Replay Inspector v1 placeholder.",
+        "Run the deterministic Replay Inspector v1 implementation skeleton.",
+    )
+    add_observability_parser(
+        "determinism",
+        "Run the Determinism Visualiser v1 placeholder.",
+        "Run the deterministic Determinism Visualiser v1 implementation skeleton.",
+    )
+    add_observability_parser(
+        "lineage",
+        "Run the Lineage Debugger v1 placeholder.",
+        "Run the deterministic Lineage Debugger v1 implementation skeleton.",
+    )
+
     return parser
 
 
 def _read_source(path: str, encoding: str) -> str:
     with open(path, "r", encoding=encoding) as handle:
         return handle.read()
+
+
+def _decode_observability_envelope(payload: str | None) -> Mapping[str, Any]:
+    if payload is None:
+        return {}
+    text = payload.strip()
+    if not text:
+        return {}
+    parsed = json.loads(text)
+    if not isinstance(parsed, dict):
+        raise ValueError("Observability envelope must be a JSON object.")
+    return parsed
+
+
+def _collect_observability_filters(args: argparse.Namespace) -> dict[str, Any]:
+    filters: dict[str, Any] = {}
+    for key in ("domain", "kind", "name", "lane", "mismatch_domain"):
+        value = getattr(args, key, None)
+        if value:
+            filters[key] = value
+    if bool(getattr(args, "error", False)):
+        filters["error"] = True
+    return filters
+
+
+def _run_observability_tool(tool: object, args: argparse.Namespace) -> int:
+    envelope = _decode_observability_envelope(getattr(args, "envelope", "{}"))
+    reference_envelope = _decode_observability_envelope(getattr(args, "reference_envelope", None))
+    filters = _collect_observability_filters(args)
+    print(
+        tool.render(
+            envelope=envelope,
+            fmt=str(args.output_format),
+            reference_envelope=reference_envelope,
+            filters=filters,
+        )
+    )
+    return 0
+
+
+def _render_observability_error(command: str, fmt: str, message: str, details: Mapping[str, Any] | None = None) -> str:
+    payload = error_result(f"{command}_v1", message=message, details=details or {})
+    if fmt == "table":
+        rows = payload.get("rows", [])
+        header = "field | value"
+        lines = [header]
+        for row in rows:
+            lines.append(f"{row.get('field', '')} | {row.get('value', '')}")
+        return "\n".join(lines)
+    if fmt == "ndjson":
+        return canonical_json(payload, pretty=False)
+    return canonical_json(payload, pretty=True)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -228,56 +341,58 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(render_payload(payload, pretty=bool(args.pretty), as_json=bool(args.as_json)))
             return 0
 
-        source = _read_source(args.path, args.encoding)
+        if args.command == "debug":
+            return run_debug_cli(
+                assembly_or_chorus=str(args.assembly_or_chorus),
+                fmt=str(args.debug_format),
+                command=args.cmd,
+                replay_trace=args.replay_trace,
+            )
 
-        if args.command == "fmt":
-            print(format_chord_source(source, filename=args.path), end="")
-            return 0
+        if args.command == "trace":
+            return _run_observability_tool(TraceViewerV1(), args)
 
-        if args.command == "lint":
-            payload = lint_chord_source(source, filename=args.path)
-            print(json.dumps(payload, sort_keys=True, indent=2))
-            return 0 if payload.get("status") == "ok" else 1
+        if args.command == "profile":
+            return _run_observability_tool(ProfilerV1(), args)
 
-        if args.command == "explain":
-            artifacts = build_pipeline_artifacts(source, filename=args.path)
-            payload = {
-                "ast": to_canonical_dict(artifacts.ast),
-                "ir": to_canonical_dict(artifacts.file_ir),
-                "effective_ir": to_canonical_dict(artifacts.effective_ir),
-                "scena": to_canonical_dict(artifacts.scena_ast),
-                "canonical_scena": to_canonical_dict(artifacts.canonical_scena),
-            }
-            print(json.dumps(payload, sort_keys=True, indent=2))
-            return 0
+        if args.command == "distributed":
+            return _run_observability_tool(DistributedVisualiserV1(), args)
 
-        if args.command == "inspect":
-            artifacts = build_pipeline_artifacts(source, filename=args.path)
-            payload = inspect_scena_metadata(artifacts.file_ir, artifacts.effective_ir)
-            print(json.dumps(payload, sort_keys=True, indent=2))
-            return 0
+        if args.command == "replay":
+            return _run_observability_tool(ReplayInspectorV1(), args)
 
-        if args.command == "graph":
-            artifacts = build_pipeline_artifacts(source, filename=args.path)
-            print(build_scena_transition_graph_text(artifacts.effective_ir), end="")
-            return 0
+        if args.command == "determinism":
+            return _run_observability_tool(DeterminismVisualiserV1(), args)
+
+        if args.command == "lineage":
+            return _run_observability_tool(LineageDebuggerV1(), args)
 
         parser.print_help()
         return 2
     except (ChordIngestionError, ChordRuntimeError) as exc:
-        err.error(f"[chord.error] {exc}")
+        err.error(f"[chorais.error] {exc}")
         return 1
     except ValueError as exc:
-        err.error(f"[chord.error] {exc}")
+        if args.command in {"trace", "profile", "distributed", "replay", "determinism", "lineage"}:
+            print(
+                _render_observability_error(
+                    command=str(args.command),
+                    fmt=str(getattr(args, "output_format", "json")),
+                    message=str(exc),
+                    details={"error_code": "chorais.observability.invalid_envelope"},
+                )
+            )
+            return 1
+        err.error(f"[chorais.error] {exc}")
         return 1
     except WorkspaceAssetValidationError as exc:
-        err.error(f"[chord.workspace_error] {exc}")
+        err.error(f"[chorais.workspace_error] {exc}")
         return 1
     except (ScenaIntegrationError, ChordValidationTransportError) as exc:
-        err.error(f"[chord.integration_error] {exc}")
+        err.error(f"[chorais.integration_error] {exc}")
         return 1
     except OSError as exc:
-        err.error(f"[chord.io_error] {exc}")
+        err.error(f"[chorais.io_error] {exc}")
         return 1
 
 

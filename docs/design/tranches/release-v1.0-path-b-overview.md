@@ -267,6 +267,226 @@ They are chosen because they establish the semantic foundations for all later wo
 
 ---
 
+## ⭐ **B3.3 — Debugger CLI Integration (Design)**
+**Lane:** B3 — Runtime Tooling
+**Intent:** Define deterministic CLI integration for Runtime Debugger v1 command surfaces, output schemas, and developer UX.
+**Scope:**
+- CLI entrypoint and debugger session lifecycle model
+- deterministic command dispatch mappings to debugger engines
+- deterministic output formatting and machine-parsable render schemas
+- replay/determinism/drift and distributed lineage CLI visibility
+- envelope and error/recovery inspection UX surfaces
+
+**Governance:**
+- Must comply with scena-evaluator, evaluator-runtime, replay/debug, determinism, distributed semantics, and error-handling contracts
+- Must pass SIDAS-B
+
+**Artifacts:**
+- docs/design/tranches/release-v1.0-path-b-b3.3-debugger-cli-integration-design.md
+- docs/adr/0080-debugger-cli-integration.md
+- docs/audit/release-v1.0-path-b-sidas.md
+
+---
+
+## ⭐ **B3.4 — Debugger CLI Integration (Implementation)**
+**Lane:** B3 — Runtime Tooling
+**Intent:** Implement deterministic Runtime Debugger CLI command, session, dispatcher, and output surfaces from B3.3 design.
+**Scope:**
+- CLI entrypoint wiring and session lifecycle loop
+- deterministic command dispatcher and introspection/help surfaces
+- stepping, breakpoint, snapshot, replay/determinism, distributed, and inspection command implementations
+- deterministic table/json/ndjson formatting pipeline
+- deterministic error/recovery diagnostics and envelope inspection surfaces
+
+**Governance:**
+- Must comply with scena-evaluator, evaluator-runtime, replay/debug, determinism, distributed semantics, and error-handling contracts
+- Must pass SIDAS-B
+
+**Artifacts:**
+- chorais/cli/debug_cli.py
+- chorais/cli/main.py
+- docs/design/tranches/release-v1.0-path-b-b3.4-debugger-cli-integration-implementation.md
+- docs/adr/0080-debugger-cli-integration.md
+- docs/audit/release-v1.0-path-b-sidas.md
+
+---
+
+## ⭐ **B3.4.1 — Debugger CLI Golden/Dark Tests + User Documentation (Implementation Fix-Forward)**
+**Lane:** B3 — Runtime Tooling
+**Intent:** Complete B3.4 validation readiness with deterministic golden/dark CLI evidence and end-user operator guidance.
+**Scope:**
+- golden CLI conformance tests across required command families
+- dark CLI deterministic failure/divergence tests across replay, mismatch, distributed, and envelope surfaces
+- user-facing Runtime Debugger CLI command and workflow guide
+- governance-ready audit evidence updates for B3.4.1
+
+**Governance:**
+- Must comply with scena-evaluator, evaluator-runtime, replay/debug, determinism, distributed semantics, and error-handling contracts
+- Must pass SIDAS-B
+
+**Artifacts:**
+- tests/unit/test_runtime_debugger_cli_b341_golden.py
+- tests/unit/test_runtime_debugger_cli_b341_dark.py
+- docs/user/runtime-debugger-cli-guide.md
+- docs/design/tranches/release-v1.0-path-b-b3.4-debugger-cli-integration-implementation.md
+- docs/adr/0080-debugger-cli-integration.md
+- docs/audit/release-v1.0-path-b-sidas.md
+
+---
+
+## ⭐ **B3.4.SPLIT — CLI Boundary Audit & Command Surface Split (Design)**
+**Lane:** B3 — Runtime Tooling
+**Intent:** Freeze canonical CLI domain boundaries and command hierarchy for Chord language, Chorais runtime, and distributed runtime surfaces.
+**Scope:**
+- full audit of existing CLI command ownership and domain placement
+- canonical command-surface split for `chord`, `chorais`, and `sutarti`
+- runtime tooling namespace model and entrypoint specification
+- compatibility/deprecation/migration policy for split adoption
+- deterministic UX and editor integration contract stabilization
+
+**Governance:**
+- Must enforce Chord language-only and Chorais runtime-only command boundaries
+- Must preserve replay/debug, determinism, distributed, and error-handling contract obligations
+- Must pass SIDAS-B
+
+**Artifacts:**
+- docs/design/tranches/release-v1.0-path-b-b3.4.split-cli-boundary-audit-command-surface-split-design.md
+- docs/adr/0081-cli-boundary-split.md
+- docs/audit/release-v1.0-path-b-sidas.md
+- docs/design/tranches/release-v1.0-path-b-overview.md
+
+---
+
+## ⭐ **B3.4.FIX — Debugger CLI Determinism & Boundary Compliance Fix-Forward (Implementation)**
+**Lane:** B3 — Runtime Tooling
+**Intent:** Resolve B3.4.V validation-gate determinism, boundary-enforcement, and design-alignment defects without changing runtime semantics.
+**Scope:**
+- deterministic session token generation using canonical stable digest
+- canonical distributed lane ordering enforcement
+- chord/chorais/sutarti boundary enforcement in entrypoint wiring and runtime identity
+- design-alignment decisions for utility commands and quiet behavior
+- deterministic test-surface expansion and documentation synchronization
+
+**Governance:**
+- Must not modify scena/IR/EffectiveIR semantics
+- Must not modify evaluator/provider/runtime-loop semantics
+- Must preserve replay/debug, determinism, distributed, and error-handling contracts
+- Must pass SIDAS-B
+
+**Artifacts:**
+- chorais/cli/debug_cli.py
+- chorais/cli/main.py
+- pyproject.toml
+- tests/unit/test_runtime_debugger_cli_b341_golden.py
+- tests/unit/test_runtime_debugger_cli_b341_dark.py
+- docs/user/runtime-debugger-cli-guide.md
+- docs/design/tranches/release-v1.0-path-b-b3.4-debugger-cli-integration-implementation.md
+- docs/adr/0080-debugger-cli-integration.md
+- docs/audit/release-v1.0-path-b-sidas.md
+
+---
+
+## ⭐ **B3.M1 — Observability Tools Unified Design (Design)**
+**Lane:** B3 — Runtime Tooling
+**Intent:** Define the shared envelope, UX, and CLI architecture for the observability tool family under Chorais runtime.
+**Scope:**
+- unified envelope model for trace, profiling, distributed, replay, determinism, and lineage views
+- shared CLI and output-format model across all observability tools
+- tool-specific design documents for Trace Viewer, Profiler, Distributed Execution Visualiser, Replay Inspector, Determinism Visualiser, and Lineage Debugger
+- governance and audit alignment for deterministic observability surfaces
+
+**Governance:**
+- Must remain contract-consumptive and non-mutating
+- Must preserve Chord/Chorais/Sutarti boundary rules
+- Must pass SIDAS-B
+
+**Artifacts:**
+- docs/design/tranches/release-v1.0-path-b-b3.m1-observability-tools-unified-design.md
+- docs/design/tranches/release-v1.0-path-b-b3.m1-trace-viewer-v1-design.md
+- docs/design/tranches/release-v1.0-path-b-b3.m1-profiler-v1-design.md
+- docs/design/tranches/release-v1.0-path-b-b3.m1-distributed-execution-visualiser-v1-design.md
+- docs/design/tranches/release-v1.0-path-b-b3.m1-replay-inspector-v1-design.md
+- docs/design/tranches/release-v1.0-path-b-b3.m1-determinism-visualiser-v1-design.md
+- docs/design/tranches/release-v1.0-path-b-b3.m1-lineage-debugger-v1-design.md
+- docs/adr/0082-trace-viewer-v1.md
+- docs/adr/0083-profiler-v1.md
+- docs/adr/0084-distributed-execution-visualiser-v1.md
+- docs/adr/0085-replay-inspector-v1.md
+- docs/adr/0086-determinism-visualiser-v1.md
+- docs/adr/0087-lineage-debugger-v1.md
+- docs/audit/release-v1.0-path-b-sidas.md
+- docs/design/tranches/release-v1.0-path-b-overview.md
+
+---
+
+## ⭐ **B3.M2 — Observability Tools Unified Implementation Skeleton (Implementation)**
+**Lane:** B3 — Runtime Tooling
+**Intent:** Provide importable skeleton classes and deterministic placeholder CLI surfaces for the observability tool family.
+**Scope:**
+- pure Python module scaffolding under `chorais/observability`
+- deterministic placeholder outputs for the six observability tool commands
+- CLI dispatcher wiring for the placeholder commands and `--format` support
+- governance alignment for scaffold-only implementation work
+
+**Governance:**
+- Must remain non-mutating and placeholder-only
+- Must preserve Chord/Chorais/Sutarti boundary rules
+- Must pass SIDAS-B
+
+**Artifacts:**
+- docs/design/tranches/release-v1.0-path-b-b3.m2-observability-tools-unified-implementation.md
+- chorais/observability/__init__.py
+- chorais/observability/trace_viewer_v1.py
+- chorais/observability/profiler_v1.py
+- chorais/observability/distributed_visualiser_v1.py
+- chorais/observability/replay_inspector_v1.py
+- chorais/observability/determinism_visualiser_v1.py
+- chorais/observability/lineage_debugger_v1.py
+- chorais/cli/main.py
+- docs/adr/0082-trace-viewer-v1.md
+- docs/adr/0083-profiler-v1.md
+- docs/adr/0084-distributed-execution-visualiser-v1.md
+- docs/adr/0085-replay-inspector-v1.md
+- docs/adr/0086-determinism-visualiser-v1.md
+- docs/adr/0087-lineage-debugger-v1.md
+- docs/audit/release-v1.0-path-b-sidas.md
+
+---
+
+## ⭐ **B3.M3 — Observability Tools Unified Implementation (Implementation)**
+**Lane:** B3 — Runtime Tooling
+**Intent:** Implement full deterministic observability logic for the six Path B tools using envelope-driven analysis models.
+**Scope:**
+- deterministic envelope ingestion and classification
+- deterministic filtering, grouping, diffing, and graph/timeline construction
+- deterministic table/json/ndjson rendering
+- CLI integration with envelope inputs, reference envelopes, and filter flags
+
+**Governance:**
+- Must not modify scena/IR/EffectiveIR/evaluator/provider/runtime-loop/debugger semantics
+- Must remain deterministic and contract-consumptive
+- Must pass SIDAS-B
+
+**Artifacts:**
+- docs/design/tranches/release-v1.0-path-b-b3.m3-observability-tools-unified-implementation.md
+- chorais/observability/_core.py
+- chorais/observability/trace_viewer_v1.py
+- chorais/observability/profiler_v1.py
+- chorais/observability/distributed_visualiser_v1.py
+- chorais/observability/replay_inspector_v1.py
+- chorais/observability/determinism_visualiser_v1.py
+- chorais/observability/lineage_debugger_v1.py
+- chorais/cli/main.py
+- docs/adr/0082-trace-viewer-v1.md
+- docs/adr/0083-profiler-v1.md
+- docs/adr/0084-distributed-execution-visualiser-v1.md
+- docs/adr/0085-replay-inspector-v1.md
+- docs/adr/0086-determinism-visualiser-v1.md
+- docs/adr/0087-lineage-debugger-v1.md
+- docs/audit/release-v1.0-path-b-sidas.md
+
+---
+
 ## ⭐ **B2.3 — EffectiveIR v2 (Design)**
 **Lane:** B2 — Compiler & Language
 **Intent:** Define EffectiveIR v2 semantics and invariants.

@@ -876,3 +876,498 @@ B3.2.1 audit runs must include:
 - B3.2.1 User Documentation Readiness Report
 - B3.2.1 consolidated PASS / CONDITIONAL PASS / FAIL verdict
 
+## **17. B3.3 Debugger CLI Integration (Design)**
+
+This section defines design-level audit surfaces for B3.3 and is mandatory for debugger CLI implementation follow-on readiness.
+
+### **17.1 Command Determinism Audit Surface**
+
+- CLI command grammar maps deterministically to debugger command surfaces
+- stepping command aliases preserve one-to-one deterministic dispatch behavior
+- breakpoint, snapshot, replay, distributed, and inspection command parsing is deterministic
+- command normalization is stable across equivalent input forms
+
+### **17.2 Output Determinism Audit Surface**
+
+- CLI outputs are canonical and key-order stable
+- row ordering is deterministic for stepping, breakpoints, snapshots, and distributed lanes
+- human and machine output modes are schema-stable
+- equivalent debugger inputs produce equivalent CLI outputs
+
+### **17.3 Replay and Determinism Alignment Audit Surface**
+
+- replay alignment command surfaces expose deterministic cursor and mismatch-domain outputs
+- replay mismatch-gated stepping behavior is explicit and deterministic
+- determinism digest surfaces (semantic, ordering, metadata, transition vector) are first-class CLI outputs
+- replay drift reporting remains deterministic and classification-stable
+
+### **17.4 Distributed Lineage Correctness Audit Surface**
+
+- distributed lane rendering covers partition/lease/commit/reconcile/replay-collector semantics
+- lane ordering is deterministic by canonical tie-break chain
+- distributed next/diff command semantics are deterministic
+- distributed divergence reporting is deterministic and replay-aligned
+
+### **17.5 Error and Recovery Correctness Audit Surface**
+
+- CLI supports deterministic error breakpoint control surfaces
+- error inspection output covers canonical error envelope fields
+- recovery stepping behavior remains deterministic and mismatch-safe
+- error-chain rendering is stable and contract-aligned
+
+### **17.6 Envelope Inspection Correctness Audit Surface**
+
+- scena-evaluator and evaluator-runtime inspections are schema-aware
+- missing required fields are surfaced deterministically
+- distributed and error envelope inspection surfaces are deterministic and canonical
+- inspection formatting remains stable across equivalent inputs
+
+### **17.7 B3.3 Required Validation Evidence (Design Gate)**
+
+- B3.3 design specification published with command, output, UX, and diagram surfaces
+- ADR-0080 published with deterministic CLI integration decision and boundaries
+- SIDAS-B Section 17 added with complete audit surfaces
+- implementation test plan defined (design only)
+
+### **17.8 B3.3 Required Audit Reporting Outputs**
+
+B3.3 audit runs must include:
+
+- B3.3 CLI Architecture and Session Lifecycle Report
+- B3.3 Command Determinism Report
+- B3.3 Output Determinism Report
+- B3.3 Replay and Determinism Alignment Report
+- B3.3 Distributed Lineage CLI Correctness Report
+- B3.3 Envelope Inspection and Error/Recovery CLI Report
+- B3.3 design readiness PASS / CONDITIONAL PASS / FAIL verdict
+
+## **18. B3.4 Debugger CLI Integration (Implementation)**
+
+This section defines implementation-level audit surfaces for B3.4 and is mandatory for B3.4 validation and B3.4.1 follow-on test/doc tranches.
+
+### **18.1 Command Determinism Audit Surface**
+
+- CLI command parsing is deterministic and canonicalized before dispatch
+- command routing maps deterministically to debugger session command surfaces
+- stepping, breakpoint, snapshot, replay, distributed, and inspection commands are complete and deterministic
+- command errors are surfaced deterministically and never silently swallowed
+
+### **18.2 Output Determinism Audit Surface**
+
+- table/json/ndjson renderers emit stable schemas for equivalent debugger state
+- key ordering, row ordering, and lane ordering are deterministic
+- breakpoint and snapshot listings are deterministically ordered
+- canonical diff surfaces remain deterministic across runs
+
+### **18.3 Replay and Determinism Audit Surface**
+
+- replay alignment command exposes deterministic aligned cursor and mismatch domains
+- mismatch-gated stepping behavior remains explicit and deterministic
+- determinism digest surfaces are exposed without non-canonical transformation
+- replay drift reporting is deterministic and classification-stable
+
+### **18.4 Distributed Lineage Audit Surface**
+
+- distributed lane listing preserves canonical partition/lease/commit/reconcile/replay-collector semantics
+- distributed next stepping resolves deterministic boundaries
+- distributed diff reporting is deterministic for equivalent runtime/replay inputs
+- distributed divergence diagnostics are deterministic and replay-aligned
+
+### **18.5 Error and Recovery Audit Surface**
+
+- error inspection command surfaces canonical error envelope requirements
+- error/recovery stepping outputs remain deterministic
+- error-chain diagnostics include deterministic propagation markers
+- recovery boundary signaling is deterministic and replay-safe
+
+### **18.6 Envelope Inspection Audit Surface**
+
+- inspect envelope/evaluator/runtime/distributed/error commands are schema-aware
+- missing-field reporting is deterministic
+- canonical metadata section projection is stable across equivalent inputs
+- inspection payload formatting is deterministic in all render modes
+
+### **18.7 B3.4 Required Validation Evidence**
+
+- debugger CLI implementation modules are present and wired into entrypoint
+- command surfaces implemented across all required categories
+- deterministic output pipeline implemented for table/json/ndjson
+- targeted implementation smoke commands produce stable structured outputs
+
+### **18.8 B3.4 Required Audit Reporting Outputs**
+
+B3.4 audit runs must include:
+
+- B3.4 CLI Command Determinism Report
+- B3.4 Output Determinism Report
+- B3.4 Replay and Determinism CLI Report
+- B3.4 Distributed Lineage CLI Report
+- B3.4 Envelope Inspection and Error/Recovery CLI Report
+- B3.4 implementation PASS / CONDITIONAL PASS / FAIL verdict
+
+## **17.1 B3.4.1 Debugger CLI Golden/Dark Tests + User Documentation**
+
+This section defines B3.4.1 implementation-fix-forward audit surfaces and is mandatory for B3.4 validation gate closure.
+
+### **17.1.1 Golden CLI Test Audit Surface**
+
+- golden tests cover deterministic session lifecycle startup and session control commands
+- golden tests cover stepping, breakpoints, snapshots, replay/determinism, distributed, and inspection command families
+- golden tests assert deterministic output structures, stable ordering, and stable metadata surfaces
+- golden tests assert deterministic replay alignment and deterministic digest summary surfaces
+
+### **17.1.2 Dark CLI Test Audit Surface**
+
+- dark tests cover replay drift, digest mismatch, distributed drift/divergence, and mismatch-domain stability
+- dark tests cover invalid envelope surfaces and deterministic inspection behavior
+- dark tests cover overlapping/conflicting breakpoint scenarios and deterministic hit ordering
+- dark tests verify deterministic mismatch-gated cursor behavior
+
+### **17.1.3 User Documentation Audit Surface**
+
+- CLI user guide covers startup/session lifecycle and all command families
+- guide documents drift and mismatch-domain interpretation workflows
+- guide documents distributed lineage interpretation and divergence workflows
+- guide documents error/recovery operator workflows and examples
+
+### **17.1.4 Mismatch Reporting Audit Surface**
+
+- mismatch-domain outputs are deterministic for equivalent replay drift inputs
+- drift surfaces include ordering/metadata/replay-cursor/distributed/error-chain categories
+- mismatch-gated stepping behavior remains explicit and deterministic
+
+### **17.1.5 Distributed Divergence Handling Audit Surface**
+
+- distributed divergence detection is deterministic across equivalent drift scenarios
+- partition/lease/commit/reconcile divergence reporting is deterministic
+- distributed replay-alignment failures preserve deterministic verdict behavior
+
+### **17.1.6 B3.4.1 Required Validation Evidence**
+
+- `pytest tests/unit/test_runtime_debugger_cli_b341_golden.py tests/unit/test_runtime_debugger_cli_b341_dark.py -q` -> passing
+- CLI guide published at `docs/user/runtime-debugger-cli-guide.md`
+
+### **17.1.7 B3.4.1 Required Audit Reporting Outputs**
+
+B3.4.1 audit runs must include:
+
+- B3.4.1 Golden CLI Test Report
+- B3.4.1 Dark CLI Test Report
+- B3.4.1 Mismatch Reporting Report
+- B3.4.1 Distributed Divergence Report
+- B3.4.1 CLI User Documentation Readiness Report
+- B3.4.1 consolidated PASS / CONDITIONAL PASS / FAIL verdict
+
+## **18.1 B3.4.SPLIT CLI Boundary Audit & Command Surface Split (Design)**
+
+This section defines design-level audit surfaces for B3.4.SPLIT and is mandatory for CLI boundary freeze readiness for the remainder of Lane B3.
+
+### **18.1.1 Domain Correctness Audit Surface**
+
+- command surfaces are explicitly classified into Chord-domain, Chorais-domain, distributed runtime domain, and tooling domain
+- no language command appears in runtime or distributed runtime root namespaces
+- no runtime/debug/replay/distributed command appears in language root namespace
+- ambiguous bridge commands are split into explicit domain-owned commands
+
+### **18.1.2 Command Determinism Audit Surface**
+
+- canonical command hierarchy and grammar are deterministic and versioned
+- command discovery/help surfaces are deterministic across equivalent invocations
+- migration alias behavior is deterministic and explicit
+- command routing semantics preserve deterministic runtime debugger behavior without semantic mutation
+
+### **18.1.3 Output Determinism Audit Surface**
+
+- output contract model for table/json/ndjson remains deterministic under split roots
+- key ordering and row ordering requirements are stable across all CLI roots
+- error and deprecation payload schemas are deterministic and machine-parsable
+- editor-facing JSON surfaces remain schema-stable across equivalent inputs
+
+### **18.1.4 Distributed and Runtime Separation Audit Surface**
+
+- distributed operational commands are isolated in dedicated `sutarti` namespace
+- runtime debugger and replay commands remain under `chorais` runtime namespace
+- distributed lineage and reconcile operations are not exposed under language root
+- distributed namespace remains contract-consumptive and runtime-only
+
+### **18.1.5 Tooling Separation Audit Surface**
+
+- canonical tooling command model is explicit (`chorais <tool>`)
+- optional first-class tool wrappers are alias-only and non-canonical
+- tooling commands do not cross language/runtime domain boundaries
+- tooling namespace growth does not require mixed-root command introduction
+
+### **18.1.6 Governance Compliance Audit Surface**
+
+- split plan enforces Chord language-only and Chorais runtime-only governance boundaries
+- split plan preserves replay/debug, determinism, distributed, and error-handling contract obligations
+- split plan introduces no runtime-loop or compiler semantic mutation
+- split plan preserves stable command APIs for IDE integration surfaces
+
+### **18.1.7 B3.4.SPLIT Required Validation Evidence (Design Gate)**
+
+- B3.4.SPLIT design document published with command-domain inventory and canonical hierarchy
+- ADR-0081 published with decision, alternatives, governance boundaries, and compatibility policy
+- Path B overview updated with B3.4.SPLIT tranche record
+- SIDAS-B Section 18.1 published with complete CLI boundary audit surfaces
+
+### **18.1.8 B3.4.SPLIT Required Audit Reporting Outputs**
+
+B3.4.SPLIT audit runs must include:
+
+- B3.4.SPLIT CLI Domain Correctness Report
+- B3.4.SPLIT Command Surface Determinism Report
+- B3.4.SPLIT Output Determinism and UX Consistency Report
+- B3.4.SPLIT Distributed Runtime Namespace Separation Report
+- B3.4.SPLIT Tooling Namespace Separation Report
+- B3.4.SPLIT governance readiness PASS / CONDITIONAL PASS / FAIL verdict
+
+## **18.2 B3.M1 Observability Tools Unified Design (Design)**
+
+This section defines design-level audit surfaces for B3.M1 and is mandatory for the observability tranche readiness of Lane B3.
+
+### **18.2.1 Unified Envelope Model Audit Surface**
+
+- trace, profiling, distributed, replay, determinism, and lineage envelopes share a canonical base shape
+- tool-specific envelopes extend the shared base without conflicting field semantics
+- envelope ordering, keys, and schema versioning remain deterministic
+
+### **18.2.2 Unified UX Model Audit Surface**
+
+- table/json/ndjson output modes are supported across all observability tools
+- filtering and navigation semantics are deterministic and documented
+- human-readable and machine-readable surfaces remain aligned
+
+### **18.2.3 Unified CLI Model Audit Surface**
+
+- canonical tool roots are `chorais trace`, `chorais profile`, `chorais distributed`, `chorais replay`, `chorais determinism`, and `chorais lineage`
+- each tool remains root-owned and boundary-compliant
+- no tool introduces cross-domain command leakage
+
+### **18.2.4 Trace Viewer Audit Surface**
+
+- trace timeline and event stream views are deterministic
+- envelope inspection reflects the trace source-of-truth
+- trace filters preserve canonical ordering and stable selection identity
+
+### **18.2.5 Profiler Audit Surface**
+
+- deterministic profiling spans are the canonical audit surface
+- hotspot and call-graph outputs are stable
+- sampling, when present, remains subordinate to deterministic profiling
+
+### **18.2.6 Distributed Execution Visualiser Audit Surface**
+
+- distributed lane ordering remains canonical
+- lane timeline and lane diff views are deterministic
+- Sutarti namespace boundaries remain respected
+
+### **18.2.7 Replay Inspector Audit Surface**
+
+- replay alignment and drift categorisation are deterministic
+- mismatch domains are canonical and stable
+- blocked boundary reporting remains reproducible
+
+### **18.2.8 Determinism Visualiser Audit Surface**
+
+- digest and stability reports are deterministic
+- drift and mismatch matrices preserve canonical ordering
+- replay and distributed projections remain aligned
+
+### **18.2.9 Lineage Debugger Audit Surface**
+
+- lineage graphs and diffs are deterministic
+- replay/distributed provenance remains explicit
+- node and edge ordering is canonical
+
+### **18.2.10 B3.M1 Required Validation Evidence**
+
+- B3.M1 unified design document published
+- six tool-specific design documents published
+- ADRs 0082 through 0087 published
+- SIDAS-B section 18.2 published
+- Path B overview updated with B3.M1 tranche record
+- session log entry recorded for B3.M1 design tranche
+
+### **18.2.11 B3.M1 Required Audit Reporting Outputs**
+
+B3.M1 audit runs must include:
+
+- B3.M1 Unified Envelope Model Report
+- B3.M1 Unified UX Model Report
+- B3.M1 Unified CLI Model Report
+- B3.M1 Trace Viewer Report
+- B3.M1 Profiler Report
+- B3.M1 Distributed Execution Visualiser Report
+- B3.M1 Replay Inspector Report
+- B3.M1 Determinism Visualiser Report
+- B3.M1 Lineage Debugger Report
+- B3.M1 observability tranche PASS / CONDITIONAL PASS / FAIL verdict
+
+### **18.2.12 B3.M2 Observability Tools Unified Implementation Skeleton**
+
+This section defines implementation-level audit surfaces for B3.M2 and is mandatory for scaffold readiness of Lane B3.
+
+### **18.2.13 Determinism Surfaces**
+
+- observability tool skeletons return fixed placeholder payloads
+- placeholder payloads use canonical key ordering and stable tool identifiers
+- no randomized identifiers, timestamps, or environment-derived values are introduced by the skeletons
+
+### **18.2.14 Placeholder Output Surfaces**
+
+- each tool emits the same payload shape with tool-specific fixed names and messages
+- table/json/ndjson rendering stays deterministic across equivalent invocations
+- placeholder output remains machine-parseable and human-readable
+
+### **18.2.15 CLI Integration Surfaces**
+
+- `chorais trace`, `chorais profile`, `chorais distributed`, `chorais replay`, `chorais determinism`, and `chorais lineage` dispatch to their corresponding skeleton classes
+- each command accepts `--format json|table|ndjson`
+- each command exits with code `0` on placeholder execution
+
+### **18.2.16 Boundary Compliance Surfaces**
+
+- no scena/evaluator/runtime semantics are modified
+- no distributed semantics are implemented
+- no evaluator/provider imports are introduced
+- no external I/O is performed by the skeleton modules
+
+### **18.2.17 B3.M2 Required Validation Evidence**
+
+- observability package skeleton files published
+- CLI dispatcher wiring published in `chorais/cli/main.py`
+- B3.M2 implementation note document published
+- ADRs 0082 through 0087 updated with skeleton summary material
+- Path B overview updated with B3.M2 tranche record
+- session log entry recorded for B3.M2 implementation tranche
+
+### **18.2.18 B3.M2 Required Audit Reporting Outputs**
+
+B3.M2 audit runs must include:
+
+- B3.M2 Skeleton Importability Report
+- B3.M2 CLI Dispatch Determinism Report
+- B3.M2 Placeholder Output Report
+- B3.M2 Boundary Compliance Report
+- B3.M2 observability skeleton PASS / CONDITIONAL PASS / FAIL verdict
+
+## **18.3 B3.M3 Observability Tools Unified Implementation**
+
+This section defines implementation-level audit surfaces for B3.M3 and is mandatory for full observability implementation readiness of Lane B3.
+
+### **18.3.1 Determinism Audit Surfaces**
+
+- all six tools implement deterministic ordering rules with explicit canonical tie-breaks
+- output rendering remains deterministic in table/json/ndjson modes
+- no randomness, time-derived ordering, or process-local hash behavior affects outputs
+
+### **18.3.2 Envelope Audit Surfaces**
+
+- each tool ingests envelope JSON objects only
+- envelope normalization and classification are deterministic and schema-aware
+- reference envelope ingestion for diff/comparison paths is deterministic
+
+### **18.3.3 CLI Audit Surfaces**
+
+- `chorais trace`, `chorais profile`, `chorais distributed`, `chorais replay`, `chorais determinism`, and `chorais lineage` dispatch to full implementations
+- CLI supports deterministic filters and `--format json|table|ndjson`
+- invalid envelope input surfaces deterministic machine-readable error envelopes
+
+### **18.3.4 Ordering Audit Surfaces**
+
+- Trace Viewer ordering: timestamp, domain rank, index
+- Profiler ordering: descending cost, name
+- Distributed ordering: canonical lane order, then timeline order
+- Replay ordering: canonical mismatch-domain order, then position
+- Determinism ordering: canonical determinism domain order
+- Lineage ordering: node-first graph order and stable edge ordering
+
+### **18.3.5 Boundary Compliance Audit Surfaces**
+
+- no scena/IR/EffectiveIR mutation
+- no evaluator/provider/runtime-loop mutation
+- no debugger semantic mutation
+- no distributed execution logic ownership crossover into observability tooling
+- no external I/O in analyzer logic beyond stdout/stderr via CLI renderer
+
+### **18.3.6 B3.M3 Required Validation Evidence**
+
+- full observability modules published for all six tools
+- CLI integration in `chorais/cli/main.py` published with deterministic filters and formats
+- B3.M3 implementation note published
+- ADRs 0082 through 0087 updated with full implementation sections
+- SIDAS-B section 18.3 published
+- Path B overview updated with B3.M3 tranche record
+- session log entry recorded for B3.M3 implementation tranche
+
+### **18.3.7 B3.M3 Required Audit Reporting Outputs**
+
+B3.M3 audit runs must include:
+
+- B3.M3 Envelope Ingestion Determinism Report
+- B3.M3 Ordering Determinism Report
+- B3.M3 Filtering/Grouping/Graph Determinism Report
+- B3.M3 CLI Integration and Error Envelope Report
+- B3.M3 Boundary Compliance Report
+- B3.M3 observability implementation PASS / CONDITIONAL PASS / FAIL verdict
+
+## **17.2 B3.4.FIX Debugger CLI Determinism & Boundary Compliance**
+
+This section defines fix-forward audit surfaces for B3.4.FIX and is mandatory for B3.4.V gate re-certification.
+
+### **17.2.1 Session Token Determinism Audit Surface**
+
+- debugger session token is derived from canonical deterministic metadata digest
+- token generation is stable across processes and interpreter invocations for equivalent session metadata
+- token generation does not use runtime-randomized hash salts
+
+### **17.2.2 Canonical Distributed Lane Ordering Audit Surface**
+
+- distributed lane outputs use canonical lane order:
+	- partition
+	- lease
+	- commit
+	- reconcile
+	- replay_collector
+	- distributed_error_reconcile
+- canonical lane ordering is preserved in distributed lanes/diff surfaces
+- within-lane event ordering remains deterministic by canonical tie-break rules
+
+### **17.2.3 CLI Boundary Enforcement Audit Surface**
+
+- `chord` root does not dispatch runtime debugger command surfaces
+- `chorais` root does not identify as `chord` and remains runtime-oriented
+- `sutarti` remains isolated distributed-runtime namespace placeholder
+- no cross-domain command leakage across chord/chorais/sutarti roots
+
+### **17.2.4 Design Alignment Audit Surface**
+
+- utility commands `commands`/`introspect`/`format` are design-canonicalized
+- universal `--quiet` requirement is explicitly removed for v1 interactive command surfaces
+- user documentation reflects final utility and output-mode decisions
+
+### **17.2.5 Expanded Determinism Test Surface Audit**
+
+- golden suite includes deterministic table rendering assertions
+- golden suite includes deterministic ndjson rendering assertions
+- golden suite includes deterministic unknown-command error-envelope assertions
+- golden suite includes cross-process stable session token assertions
+
+### **17.2.6 B3.4.FIX Required Validation Evidence**
+
+- `pytest tests/unit/test_runtime_debugger_cli_b341_golden.py tests/unit/test_runtime_debugger_cli_b341_dark.py -q` -> passing
+- B3.4.FIX implementation notes recorded in B3.4 tranche implementation document
+- ADR-0080 updated with fix-forward determinism/boundary/design-alignment decisions
+
+### **17.2.7 B3.4.FIX Required Audit Reporting Outputs**
+
+B3.4.FIX audit runs must include:
+
+- B3.4.FIX Session Token Determinism Report
+- B3.4.FIX Distributed Lane Ordering Report
+- B3.4.FIX CLI Boundary Enforcement Report
+- B3.4.FIX Design Alignment Report
+- B3.4.FIX Expanded Determinism Test Coverage Report
+- B3.4.FIX recertification PASS / CONDITIONAL PASS / FAIL verdict
+
