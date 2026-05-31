@@ -85,3 +85,29 @@ Replay Inspector v1 returns `replay_inspector_v1` placeholder output with the me
 - no replay engine mutation
 - no debugger session mutation
 - no external replay storage integration
+
+## Test Strategy Summary (B3.M4)
+
+- golden suite validates deterministic no-drift alignment, mismatch ordering behavior, reference drift paths, and render outputs
+- dark suite validates drift/mismatch behavior, malformed records, invalid JSON handling, and invalid CLI flags
+
+## Golden/Dark Coverage
+
+- golden: replay chain with no drift, deterministic row ordering, reference envelope mismatch comparison, deterministic rendering
+- dark: replay drift, mismatch domain behaviors, malformed index failures, CLI error envelopes
+
+## Envelope Schemas
+
+- expected replay arrays: `replay_chain` / `events` / `records`
+- replay fields include position/domain/expected/actual/mismatch_domain/status
+
+## CLI Usage Patterns
+
+- `chorais replay '<envelope-json>' --format json|table|ndjson`
+- optional filters: `--domain`, `--mismatch-domain`, `--name`, `--error`
+
+## Determinism Guarantees (Tested)
+
+- deterministic alignment/mismatch row ordering under stable input
+- deterministic mismatch-domain reporting paths
+- deterministic invalid JSON error envelope payload

@@ -33,6 +33,8 @@ from chorais.observability import (
     TraceViewerV1,
     canonical_json,
     error_result,
+    normalize_text,
+    render_result,
 )
 from chorais.runtime.runtime_classes import to_canonical_dict
 from ensemble.workspace.loader import WorkspaceAssetLoader, WorkspaceAssetValidationError
@@ -189,38 +191,137 @@ def _build_parser() -> argparse.ArgumentParser:
         )
         return tool_parser
 
-    add_observability_parser(
+    def add_trace_filter_arguments(tool_parser: argparse.ArgumentParser) -> None:
+        tool_parser.add_argument(
+            "--domain",
+            action="append",
+            default=None,
+            help="Filter by domain (repeatable).",
+        )
+        tool_parser.add_argument(
+            "--kind",
+            action="append",
+            default=None,
+            help="Filter by event kind (repeatable).",
+        )
+        tool_parser.add_argument(
+            "--stage-id",
+            action="append",
+            default=None,
+            dest="stage_id",
+            help="Filter by stage id (repeatable).",
+        )
+        tool_parser.add_argument(
+            "--source-identity",
+            action="append",
+            default=None,
+            dest="source_identity",
+            help="Filter by source identity (repeatable).",
+        )
+        tool_parser.add_argument(
+            "--severity",
+            action="append",
+            default=None,
+            help="Filter by severity (repeatable).",
+        )
+        tool_parser.add_argument(
+            "--lane",
+            action="append",
+            default=None,
+            help="Filter by lane marker (repeatable).",
+        )
+        tool_parser.add_argument(
+            "--metadata-path",
+            default=None,
+            dest="metadata_path",
+            help="Filter by metadata path (dot notation).",
+        )
+        tool_parser.add_argument(
+            "--metadata-value",
+            default=None,
+            dest="metadata_value",
+            help="Filter by metadata value for --metadata-path.",
+        )
+        tool_parser.add_argument(
+            "--error",
+            action="store_true",
+            help="Limit output to error events.",
+        )
+        tool_parser.add_argument(
+            "--format",
+            choices=("json", "table", "ndjson"),
+            default="json",
+            dest="output_format",
+            help="Output format (default: json)",
+        )
+
+    trace_parser = subparsers.add_parser(
         "trace",
-        "Run the Trace Viewer v1 placeholder.",
-        "Run the deterministic Trace Viewer v1 implementation skeleton.",
+        help="Run Trace Viewer v1 with deterministic timeline/stream/inspect/filter views.",
+        description="Run Trace Viewer v1 using deterministic subcommands defined by B3.M1.",
     )
+    trace_subparsers = trace_parser.add_subparsers(dest="trace_command", required=True)
+
+    def add_trace_subcommand(name: str, help_text: str) -> None:
+        subcommand = trace_subparsers.add_parser(name, help=help_text, description=help_text)
+        subcommand.add_argument("envelope", help="Trace envelope payload as JSON object string.")
+        subcommand.add_argument(
+            "--reference-envelope",
+            default=None,
+            help="Optional reference envelope JSON string for deterministic diffing.",
+        )
+        add_trace_filter_arguments(subcommand)
+
+    add_trace_subcommand("timeline", "Render deterministic trace timeline view.")
+    add_trace_subcommand("stream", "Render deterministic trace event stream view.")
+    add_trace_subcommand("inspect", "Render deterministic trace envelope inspection view.")
+    add_trace_subcommand("filter", "Render deterministic trace filtered view.")
+
     add_observability_parser(
         "profile",
-        "Run the Profiler v1 placeholder.",
-        "Run the deterministic Profiler v1 implementation skeleton.",
+        "Run the Profiler v1 deterministic analyzer.",
+        "Run the deterministic Profiler v1 implementation.",
     )
     add_observability_parser(
         "distributed",
-        "Run the Distributed Execution Visualiser v1 placeholder.",
-        "Run the deterministic Distributed Execution Visualiser v1 implementation skeleton.",
+        "Run the Distributed Execution Visualiser v1 deterministic analyzer.",
+        "Run the deterministic Distributed Execution Visualiser v1 implementation.",
     )
     add_observability_parser(
         "replay",
-        "Run the Replay Inspector v1 placeholder.",
-        "Run the deterministic Replay Inspector v1 implementation skeleton.",
+        "Run the Replay Inspector v1 deterministic analyzer.",
+        "Run the deterministic Replay Inspector v1 implementation.",
     )
     add_observability_parser(
         "determinism",
-        "Run the Determinism Visualiser v1 placeholder.",
-        "Run the deterministic Determinism Visualiser v1 implementation skeleton.",
+        "Run the Determinism Visualiser v1 deterministic analyzer.",
+        "Run the deterministic Determinism Visualiser v1 implementation.",
     )
     add_observability_parser(
         "lineage",
-        "Run the Lineage Debugger v1 placeholder.",
-        "Run the deterministic Lineage Debugger v1 implementation skeleton.",
+        "Run the Lineage Debugger v1 deterministic analyzer.",
+        "Run the deterministic Lineage Debugger v1 implementation.",
     )
 
     return parser
+
+
+def _rewrite_trace_direct_form(argv: Sequence[str] | None) -> Sequence[str] | None:
+    if argv is None:
+        return None
+    args = list(argv)
+    if len(args) < 2:
+        return args
+    if args[0] != "trace":
+        return args
+    trace_subcommands = {"timeline", "stream", "inspect", "filter"}
+    second = args[1]
+    if second in trace_subcommands:
+        return args
+    if second.startswith("-"):
+        return args
+    # Direct form: chorais trace <trace-envelope> -> chorais trace timeline <trace-envelope>
+    return ["trace", "timeline", *args[1:]]
 
 
 def _read_source(path: str, encoding: str) -> str:
@@ -242,7 +343,18 @@ def _decode_observability_envelope(payload: str | None) -> Mapping[str, Any]:
 
 def _collect_observability_filters(args: argparse.Namespace) -> dict[str, Any]:
     filters: dict[str, Any] = {}
-    for key in ("domain", "kind", "name", "lane", "mismatch_domain"):
+    for key in (
+        "domain",
+        "kind",
+        "name",
+        "lane",
+        "mismatch_domain",
+        "stage_id",
+        "source_identity",
+        "severity",
+        "metadata_path",
+        "metadata_value",
+    ):
         value = getattr(args, key, None)
         if value:
             filters[key] = value
@@ -255,15 +367,13 @@ def _run_observability_tool(tool: object, args: argparse.Namespace) -> int:
     envelope = _decode_observability_envelope(getattr(args, "envelope", "{}"))
     reference_envelope = _decode_observability_envelope(getattr(args, "reference_envelope", None))
     filters = _collect_observability_filters(args)
-    print(
-        tool.render(
-            envelope=envelope,
-            fmt=str(args.output_format),
-            reference_envelope=reference_envelope,
-            filters=filters,
-        )
+    result = tool.analyze(
+        envelope=envelope,
+        reference_envelope=reference_envelope,
+        filters=filters,
     )
-    return 0
+    print(render_result(result, fmt=str(args.output_format)))
+    return 1 if normalize_text(result.get("status")).lower() == "error" else 0
 
 
 def _render_observability_error(command: str, fmt: str, message: str, details: Mapping[str, Any] | None = None) -> str:
@@ -282,7 +392,9 @@ def _render_observability_error(command: str, fmt: str, message: str, details: M
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
-    args = parser.parse_args(argv)
+    raw_argv = list(argv) if argv is not None else sys.argv[1:]
+    rewritten_argv = _rewrite_trace_direct_form(raw_argv)
+    args = parser.parse_args(rewritten_argv)
     set_global_no_color(bool(getattr(args, "no_color", False)))
     err = CliOutputFormatter(no_color=bool(getattr(args, "no_color", False)), stream=sys.stderr)
 
@@ -350,7 +462,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
 
         if args.command == "trace":
-            return _run_observability_tool(TraceViewerV1(), args)
+            trace_filters = _collect_observability_filters(args)
+            trace_filters["view"] = str(args.trace_command)
+            envelope = _decode_observability_envelope(getattr(args, "envelope", "{}"))
+            reference_envelope = _decode_observability_envelope(getattr(args, "reference_envelope", None))
+            result = TraceViewerV1().analyze(
+                envelope,
+                reference_envelope=reference_envelope,
+                filters=trace_filters,
+            )
+            print(render_result(result, fmt=str(args.output_format)))
+            return 1 if normalize_text(result.get("status")).lower() == "error" else 0
 
         if args.command == "profile":
             return _run_observability_tool(ProfilerV1(), args)

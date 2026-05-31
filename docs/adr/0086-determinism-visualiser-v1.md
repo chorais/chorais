@@ -85,3 +85,29 @@ Determinism Visualiser v1 returns `determinism_visualiser_v1` placeholder output
 - no digest generation engine
 - no runtime determinism mutation
 - no external determinism storage integration
+
+## Test Strategy Summary (B3.M4)
+
+- golden suite validates deterministic domain ordering, stable/drift matrix reporting, reference envelope fill behavior, and render outputs
+- dark suite validates drift behavior, invalid domain handling, malformed record failures, invalid JSON handling, and invalid CLI flags
+
+## Golden/Dark Coverage
+
+- golden: no-mismatch domain set, canonical domain order, reference comparison stability, deterministic rendering
+- dark: invalid domain labels, explicit drift records, malformed index records, CLI error-envelope behavior
+
+## Envelope Schemas
+
+- expected determinism arrays: `domains` / `checks` / `comparisons` / `digests`
+- fields include domain/observed/reference/digest/status
+
+## CLI Usage Patterns
+
+- `chorais determinism '<envelope-json>' --format json|table|ndjson`
+- optional filters: `--domain`, `--name`, `--error`
+
+## Determinism Guarantees (Tested)
+
+- deterministic domain ordering and status derivation
+- deterministic stability matrix rendering
+- deterministic invalid JSON error envelope payload

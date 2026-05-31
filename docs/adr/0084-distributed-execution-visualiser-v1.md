@@ -85,3 +85,29 @@ Distributed Execution Visualiser v1 returns `distributed_visualiser_v1` placehol
 - no distributed execution engine behavior
 - no Sutarti runtime mutation
 - no network or file ingestion in analyzer logic
+
+## Test Strategy Summary (B3.M4)
+
+- golden suite validates deterministic lane classification, canonical lane ordering, timeline construction, lane diffing, and render outputs
+- dark suite validates invalid lane handling, mismatch paths, invalid JSON handling, and invalid CLI flags
+
+## Golden/Dark Coverage
+
+- golden: minimal lane envelope, multi-lane canonical ordering, reference-diff behavior, deterministic rendering
+- dark: invalid lane labels, envelope mismatches, deterministic diff drift, CLI failures
+
+## Envelope Schemas
+
+- expected distributed arrays: `lanes` / `events` / `records`
+- lane event fields include lane/event_id/timestamp/index/kind/message
+
+## CLI Usage Patterns
+
+- `chorais distributed '<envelope-json>' --format json|table|ndjson`
+- optional filters: `--lane`, `--kind`, `--name`
+
+## Determinism Guarantees (Tested)
+
+- fixed canonical lane rank ordering
+- deterministic timeline sequencing and lane diff row ordering
+- deterministic invalid JSON error envelope payload

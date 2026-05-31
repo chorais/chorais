@@ -7,6 +7,15 @@ from typing import Any, Iterable, Mapping, Sequence
 PLACEHOLDER_VERSION = "1.0"
 
 TRACE_DOMAIN_ORDER = ("scena", "evaluator", "runtime", "distributed", "error")
+TRACE_REQUIRED_EVENT_FIELDS = ("timestamp", "domain", "index", "kind", "message")
+TRACE_REQUIRED_ENVELOPE_FIELDS = (
+    "envelope_type",
+    "schema_version",
+    "cursor",
+    "determinism",
+    "replay",
+    "distributed",
+)
 PROFILE_DOMAIN_ORDER = ("scena", "evaluator", "runtime", "distributed", "error")
 DISTRIBUTED_LANE_ORDER = (
     "partition",
@@ -256,6 +265,21 @@ def count_by_key(records: Sequence[Mapping[str, Any]], key_name: str) -> list[di
     for record in records:
         counts[normalize_text(record.get(key_name)).lower() or "unknown"] += 1
     return [{key_name: key, "count": counts[key]} for key in sorted(counts.keys())]
+
+
+def missing_required_fields(record: Mapping[str, Any], field_names: Sequence[str]) -> list[str]:
+    missing: list[str] = []
+    for field_name in field_names:
+        if field_name not in record or record.get(field_name) is None:
+            missing.append(field_name)
+    return missing
+
+
+def validate_trace_envelope_required_fields(envelope: Mapping[str, Any]) -> list[str]:
+    missing = missing_required_fields(envelope, TRACE_REQUIRED_ENVELOPE_FIELDS)
+    if not missing and normalize_text(envelope.get("envelope_type")).strip().lower() != "trace":
+        return ["envelope_type"]
+    return missing
 
 
 class ObservabilityToolV1Base:

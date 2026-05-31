@@ -85,3 +85,30 @@ Lineage Debugger v1 returns `lineage_debugger_v1` placeholder output with the me
 - no lineage inference engine
 - no distributed runtime mutation
 - no external graph database or storage integration
+
+## Test Strategy Summary (B3.M4)
+
+- golden suite validates deterministic graph ordering, diff model behavior, filtering behavior, and render outputs
+- dark suite validates lineage inconsistency paths, missing field defaults, envelope mismatches, invalid JSON handling, and invalid CLI flags
+
+## Golden/Dark Coverage
+
+- golden: multi-node graph, edge ordering, deterministic diff rows, deterministic rendering
+- dark: inconsistent lineage edges, default normalization for sparse records, CLI invalid input/error envelope paths
+
+## Envelope Schemas
+
+- expected lineage containers: `nodes` and `edges` (or `lineage_graph.nodes` / `lineage_graph.edges`)
+- node fields: id/domain/name/kind
+- edge fields: id/source/target/kind
+
+## CLI Usage Patterns
+
+- `chorais lineage '<envelope-json>' --format json|table|ndjson`
+- optional filters: `--domain`, `--kind`, `--name`
+
+## Determinism Guarantees (Tested)
+
+- deterministic node-first record ordering
+- deterministic edge ordering and diff row ordering
+- deterministic invalid JSON error envelope payload

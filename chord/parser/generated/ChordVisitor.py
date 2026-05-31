@@ -1,4 +1,4 @@
-# Generated from /home/calum/dev/chorus/chord/grammar/Chord.g4 by ANTLR 4.9.2
+# Generated from /home/calum/dev/chorais/chord/grammar/Chord.g4 by ANTLR 4.9.2
 from antlr4 import *
 if __name__ is not None and "." in __name__:
     from .ChordParser import ChordParser

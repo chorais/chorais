@@ -34,6 +34,93 @@ def project_ir_v2_to_effective_ir_v2(ir_v2: ScenaIRv2) -> EffectiveScenaIRv2:
             )
         )
 
+    if not ir_v2.persona.persona_id.strip():
+        raise CompilerPipelineV2Error(
+            make_canonical_error_envelope(
+                code="E-EIR-PERSONA-MISSING-PERSONA-ID",
+                message="EffectiveIR projection requires non-empty persona_id",
+                semantic_boundary="ir_v2_to_effective_ir_v2",
+                determinism_profile_id=ir_v2.determinism.profile_id or "determinism.unknown",
+                metadata={"scena": f"{ir_v2.name}@{ir_v2.version}"},
+            )
+        )
+
+    has_invocations = any(stage.invocations for stage in ir_v2.stages)
+    if has_invocations and not ir_v2.capability.capability_id.strip():
+        raise CompilerPipelineV2Error(
+            make_canonical_error_envelope(
+                code="E-EIR-CAPABILITY-MISSING-CAPABILITY-ID",
+                message="EffectiveIR projection requires non-empty capability_id when invocations exist",
+                semantic_boundary="ir_v2_to_effective_ir_v2",
+                determinism_profile_id=ir_v2.determinism.profile_id or "determinism.unknown",
+                metadata={"scena": f"{ir_v2.name}@{ir_v2.version}"},
+            )
+        )
+
+    if has_invocations and not ir_v2.capability.provider_candidates:
+        raise CompilerPipelineV2Error(
+            make_canonical_error_envelope(
+                code="E-EIR-CAPABILITY-PROVIDERS-REQUIRED",
+                message="EffectiveIR projection requires provider_candidates when invocations exist",
+                semantic_boundary="ir_v2_to_effective_ir_v2",
+                determinism_profile_id=ir_v2.determinism.profile_id or "determinism.unknown",
+                metadata={"capability_id": ir_v2.capability.capability_id},
+            )
+        )
+
+    if not ir_v2.determinism.profile_id.strip():
+        raise CompilerPipelineV2Error(
+            make_canonical_error_envelope(
+                code="E-EIR-DETERMINISM-MISSING-PROFILE",
+                message="EffectiveIR projection requires non-empty determinism profile_id",
+                semantic_boundary="ir_v2_to_effective_ir_v2",
+                determinism_profile_id="determinism.unknown",
+                metadata={"scena": f"{ir_v2.name}@{ir_v2.version}"},
+            )
+        )
+
+    if not ir_v2.determinism.ordering_profile.strip():
+        raise CompilerPipelineV2Error(
+            make_canonical_error_envelope(
+                code="E-EIR-DETERMINISM-MISSING-ORDERING-PROFILE",
+                message="EffectiveIR projection requires non-empty ordering_profile",
+                semantic_boundary="ir_v2_to_effective_ir_v2",
+                determinism_profile_id=ir_v2.determinism.profile_id,
+                metadata={"scena": f"{ir_v2.name}@{ir_v2.version}"},
+            )
+        )
+
+    required_distributed = {
+        "partition_key": ir_v2.distributed.partition_key,
+        "lease_key": ir_v2.distributed.lease_key,
+        "commit_key": ir_v2.distributed.commit_key,
+        "reconcile_key": ir_v2.distributed.reconcile_key,
+        "replay_collector": ir_v2.distributed.replay_collector,
+    }
+    missing_distributed = [key for key, value in required_distributed.items() if not str(value).strip()]
+    if missing_distributed:
+        raise CompilerPipelineV2Error(
+            make_canonical_error_envelope(
+                code="E-EIR-DISTRIBUTED-MISSING-KEYS",
+                message="EffectiveIR projection requires complete distributed lineage keys",
+                semantic_boundary="ir_v2_to_effective_ir_v2",
+                determinism_profile_id=ir_v2.determinism.profile_id,
+                metadata={"missing": missing_distributed},
+            )
+        )
+
+    stage_ids = [stage.id for stage in ir_v2.stages]
+    if len(stage_ids) != len(set(stage_ids)):
+        raise CompilerPipelineV2Error(
+            make_canonical_error_envelope(
+                code="E-EIR-PROJECTION-DUPLICATE-STAGE-ID",
+                message="EffectiveIR projection requires unique stage ids",
+                semantic_boundary="ir_v2_to_effective_ir_v2",
+                determinism_profile_id=ir_v2.determinism.profile_id,
+                metadata={"stage_ids": stage_ids},
+            )
+        )
+
     known_stage_ids = {stage.id for stage in ir_v2.stages}
     if ir_v2.entry_stage_id and ir_v2.entry_stage_id not in known_stage_ids:
         raise CompilerPipelineV2Error(

@@ -1312,6 +1312,168 @@ B3.M3 audit runs must include:
 - B3.M3 Boundary Compliance Report
 - B3.M3 observability implementation PASS / CONDITIONAL PASS / FAIL verdict
 
+## **18.4 B3.M4 Observability Tools Unified Test Suites + User Documentation**
+
+This section defines test-and-documentation audit surfaces for B3.M4 and is mandatory for observability certification readiness.
+
+### **18.4.1 Golden Test Audit Surfaces**
+
+- deterministic success-path behavior is validated for all six tools
+- deterministic ordering/grouping/diffing/graph/timeline outputs are asserted
+- deterministic json/table/ndjson rendering is asserted for each tool
+
+### **18.4.2 Dark Test Audit Surfaces**
+
+- malformed envelope and sparse envelope behaviors are validated deterministically
+- drift/mismatch/inconsistency surfaces are validated deterministically
+- invalid JSON and invalid CLI flag handling are validated deterministically
+
+### **18.4.3 Documentation Audit Surfaces**
+
+- unified user guide covers envelope model, UX model, and CLI model
+- each tool section includes purpose, schema, usage, flags, filtering, and deterministic guarantees
+- guide includes drift/mismatch interpretation and error/recovery workflows
+
+### **18.4.4 Determinism Audit Surfaces**
+
+- golden/dark tests assert stable row ordering and stable metadata surfaces
+- deterministic error envelope schema, error code, and row ordering are asserted
+- repeated invocations under equivalent inputs are asserted to match exactly
+
+### **18.4.5 Envelope Audit Surfaces**
+
+- tests cover minimal envelopes, multi-event/multi-domain envelopes, multi-lane envelopes, replay chains, determinism domains, and lineage graphs
+- tests validate deterministic envelope classification and normalization paths
+
+### **18.4.6 CLI Audit Surfaces**
+
+- tests validate all six `chorais` observability command roots
+- tests validate json/table/ndjson output contracts
+- tests validate deterministic error behavior for invalid JSON and invalid flags
+
+### **18.4.7 B3.M4 Required Validation Evidence**
+
+- twelve observability test files published under `tests/unit/observability`
+- unified user guide published at `docs/user/observability-tools-guide.md`
+- ADRs 0082 through 0087 updated with test strategy and coverage sections
+- SIDAS-B section 18.4 published
+- Path B overview updated with B3.M4 tranche record
+- session log entry recorded for B3.M4 tranche
+
+### **18.4.8 B3.M4 Required Audit Reporting Outputs**
+
+B3.M4 audit runs must include:
+
+- B3.M4 Golden Determinism Report
+- B3.M4 Dark Behavior Determinism Report
+- B3.M4 Envelope Classification and Schema Report
+- B3.M4 CLI Error Envelope and Flag Handling Report
+- B3.M4 User Documentation Completeness Report
+- B3.M4 certification PASS / CONDITIONAL PASS / FAIL verdict
+
+## **18.5 B3.M5.FIX Trace Viewer Implementation Alignment**
+
+This section defines fix-forward audit surfaces for B3.M5.FIX and is mandatory for Trace Viewer re-certification under B3.M5 validation scope.
+
+### **18.5.1 Design Alignment Audit Surface**
+
+- Trace Viewer CLI structure matches B3.M1 subcommand model exactly
+- Trace views (timeline, stream, inspect, filter) are mapped to deterministic analyzer paths
+- no design contract relaxation is introduced in implementation or docs
+
+### **18.5.2 Required-Field Audit Surface**
+
+- trace event required fields are enforced: `timestamp`, `domain`, `index`, `kind`, `message`
+- missing required fields emit deterministic error envelopes
+- required-field validation is deterministic across equivalent payloads
+
+### **18.5.3 CLI Subcommand Audit Surface**
+
+- `chorais trace timeline` is wired and deterministic
+- `chorais trace stream` is wired and deterministic
+- `chorais trace inspect` is wired and deterministic
+- `chorais trace filter` is wired and deterministic
+- trace help and argparse surfaces reflect subcommand ownership and deterministic flag handling
+
+### **18.5.4 Ordering Audit Surface**
+
+- timeline ordering is canonical: timestamp asc, domain canonical rank, index asc
+- ordering behavior is stable across render formats and equivalent envelopes
+- ordering does not depend on process-local nondeterministic state
+
+### **18.5.5 Error-Envelope Audit Surface**
+
+- invalid trace envelope JSON remains deterministic with stable error code and row ordering
+- missing-field trace errors remain deterministic with stable details shape
+- CLI return code is non-zero for deterministic trace validation failures
+
+### **18.5.6 B3.M5.FIX Required Validation Evidence**
+
+- trace CLI subcommand model published in `chorais/cli/main.py`
+- trace required-field enforcement and ordering updates published in `chorais/observability/_core.py` and `chorais/observability/trace_viewer_v1.py`
+- trace golden/dark suites updated in `tests/unit/observability/test_trace_viewer_v1_golden.py` and `tests/unit/observability/test_trace_viewer_v1_dark.py`
+- user guide and ADR-0082 updated for trace alignment
+- Path B overview updated with B3.M5.FIX tranche record
+- session log entry recorded for B3.M5.FIX
+
+### **18.5.7 B3.M5.FIX Required Audit Reporting Outputs**
+
+B3.M5.FIX audit runs must include:
+
+- B3.M5.FIX Design Alignment Report
+- B3.M5.FIX Required-Field Enforcement Report
+- B3.M5.FIX Trace CLI Subcommand Determinism Report
+- B3.M5.FIX Trace Ordering Determinism Report
+- B3.M5.FIX Error-Envelope Determinism Report
+- B3.M5.FIX recertification PASS / CONDITIONAL PASS / FAIL verdict
+
+## **18.6 B3.M5.FIX2 Trace Viewer Envelope Contract Completion**
+
+This section defines fix-forward audit surfaces for B3.M5.FIX2 and is mandatory for completion of Trace Viewer B3.M1 contract alignment.
+
+### **18.6.1 Direct-Form Audit Surface**
+
+- direct-form Trace Viewer invocation is supported: `chorais trace <trace-envelope>`
+- direct-form invocation defaults to `timeline` view deterministically
+- direct-form and subcommand forms coexist without CLI boundary regressions
+
+### **18.6.2 Envelope-Level Required-Field Audit Surface**
+
+- required trace envelope fields are enforced: `envelope_type`, `schema_version`, `cursor`, `determinism`, `replay`, `distributed`
+- `envelope_type` is validated as `trace`
+- missing/invalid required envelope fields emit deterministic error envelopes
+
+### **18.6.3 Ordering Audit Surface**
+
+- timeline ordering remains canonical: timestamp asc, domain canonical rank, index asc
+- ordering behavior remains stable across equivalent payloads and render formats
+
+### **18.6.4 Error-Envelope Audit Surface**
+
+- invalid JSON envelope errors remain deterministic
+- missing required envelope field errors are deterministic with stable details shape
+- missing required event field errors remain deterministic with stable details shape
+- error envelope rows remain stable: tool, status, message, details
+
+### **18.6.5 B3.M5.FIX2 Required Validation Evidence**
+
+- direct-form trace CLI path published in `chorais/cli/main.py`
+- trace required envelope/event field validation published in `chorais/observability/_core.py` and `chorais/observability/trace_viewer_v1.py`
+- trace golden/dark tests updated for direct-form and envelope contract checks
+- user guide and ADR-0082 updated to reflect direct-form and envelope-level requirements
+- Path B overview updated with B3.M5.FIX2 tranche record
+- session log entry recorded for B3.M5.FIX2
+
+### **18.6.6 B3.M5.FIX2 Required Audit Reporting Outputs**
+
+B3.M5.FIX2 audit runs must include:
+
+- B3.M5.FIX2 Direct-Form CLI Determinism Report
+- B3.M5.FIX2 Envelope Required-Field Enforcement Report
+- B3.M5.FIX2 Trace Ordering Determinism Report
+- B3.M5.FIX2 Error-Envelope Determinism Report
+- B3.M5.FIX2 completion PASS / CONDITIONAL PASS / FAIL verdict
+
 ## **17.2 B3.4.FIX Debugger CLI Determinism & Boundary Compliance**
 
 This section defines fix-forward audit surfaces for B3.4.FIX and is mandatory for B3.4.V gate re-certification.

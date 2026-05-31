@@ -85,3 +85,29 @@ Profiler v1 returns `profiler_v1` placeholder output with the message `Profiler 
 - no sampling engine implementation
 - no runtime instrumentation mutation
 - no external profiling backend integration
+
+## Test Strategy Summary (B3.M4)
+
+- golden suite validates deterministic hotspot ordering, call graph construction, step aggregation, and json/table/ndjson rendering
+- dark suite validates malformed entries, invalid domains, invalid JSON handling, and invalid CLI flags
+
+## Golden/Dark Coverage
+
+- golden: minimal envelope, multi-entry hotspot aggregation, call graph edge determinism, deterministic rendering
+- dark: missing fields defaults, malformed numeric/index paths, invalid CLI inputs
+
+## Envelope Schemas
+
+- expected profiling arrays: `samples` / `spans` / `steps` / `records` / `calls`
+- profile fields include domain/name/cost/count/parent/kind
+
+## CLI Usage Patterns
+
+- `chorais profile '<envelope-json>' --format json|table|ndjson`
+- optional filters: `--domain`, `--kind`, `--name`
+
+## Determinism Guarantees (Tested)
+
+- deterministic descending-cost hotspot ordering
+- deterministic node/edge ordering for call graph output
+- deterministic error envelope behavior for invalid JSON CLI inputs

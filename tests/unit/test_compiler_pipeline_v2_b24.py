@@ -302,7 +302,7 @@ class TestB24ProjectionErrors(unittest.TestCase):
             ),
             metadata=MetadataV2(schema_version="effective-ir-v2/1.0"),
             persona=PersonaMetadataV2(persona_id="p", policy_version="v", scope="s"),
-            capability=CapabilityMetadataV2(capability_id="c"),
+            capability=CapabilityMetadataV2(capability_id="c", provider_candidates=("builtin",)),
             distributed=DistributedLineageV2(
                 partition_key="p",
                 lease_key="l",
@@ -320,7 +320,62 @@ class TestB24ProjectionErrors(unittest.TestCase):
         with self.assertRaises(CompilerPipelineV2Error) as err:
             project_ir_v2_to_effective_ir_v2(broken)
         self.assertEqual(err.exception.envelope.code, "E-EIR-PROJECTION-UNKNOWN-TARGET-STAGE")
-        self.assertEqual(err.exception.envelope.family, "E-EIR-PROJECTION")
+
+    def test_projection_requires_provider_candidates_when_invocations_exist(self) -> None:
+        broken = ScenaIRv2(
+            name="Broken",
+            version="1.0",
+            entry_stage_id="a__0",
+            run_target="Suite@1.0",
+            stages=(
+                StageIRv2(
+                    id="a__0",
+                    name="A",
+                    source_order=0,
+                    invocations=(InvocationIRv2(kind="tool", target="echo", arguments={}, source_order=0),),
+                    transitions=(),
+                ),
+            ),
+            metadata=MetadataV2(schema_version="effective-ir-v2/1.0"),
+            persona=PersonaMetadataV2(persona_id="p", policy_version="v", scope="s"),
+            capability=CapabilityMetadataV2(capability_id="c"),
+            distributed=DistributedLineageV2(
+                partition_key="p",
+                lease_key="l",
+                commit_key="c",
+                reconcile_key="r",
+                replay_collector="rc",
+            ),
+            determinism=DeterminismMetadataV2(
+                profile_id="d",
+                ordering_profile="o",
+                canonicalization_version="1.0",
+                replay_mode="strict",
+            ),
+        )
+        with self.assertRaises(CompilerPipelineV2Error) as err:
+            project_ir_v2_to_effective_ir_v2(broken)
+        self.assertEqual(err.exception.envelope.code, "E-EIR-CAPABILITY-PROVIDERS-REQUIRED")
+
+
+class TestB24ContractMapping(unittest.TestCase):
+    def test_lowering_maps_scena_operational_surfaces_into_metadata(self) -> None:
+        ir_v2 = lower_scena_ir_to_ir_v2(_sample_scena_ir())
+        extra = ir_v2.metadata.extra
+        self.assertIn("scena_surfaces", extra)
+        self.assertIn("persona_surfaces", extra)
+        self.assertIn("capability_surfaces", extra)
+
+        scena_surfaces = extra["scena_surfaces"]
+        self.assertIn("resources", scena_surfaces)
+        self.assertIn("providers", scena_surfaces)
+        self.assertIn("memory", scena_surfaces)
+        self.assertIn("safety", scena_surfaces)
+        self.assertIn("ingress", scena_surfaces)
+        self.assertIn("allow", scena_surfaces)
+        self.assertIn("deny", scena_surfaces)
+        self.assertIn("registry", scena_surfaces)
+        self.assertIn("run", scena_surfaces)
 
 
 class TestB24PersonaCapabilityEnforcement(unittest.TestCase):

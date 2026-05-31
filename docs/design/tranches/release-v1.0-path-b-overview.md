@@ -487,6 +487,102 @@ They are chosen because they establish the semantic foundations for all later wo
 
 ---
 
+## ⭐ **B3.M4 — Observability Tools Unified Golden/Dark Test Suites + User Documentation (Tests + Documentation)**
+**Lane:** B3 — Runtime Tooling
+**Intent:** Certify observability implementations using deterministic golden/dark coverage and publish end-user operator guidance.
+**Scope:**
+- golden and dark tests for all six observability tools
+- deterministic success/failure surface validation across render modes and CLI paths
+- unified user documentation for envelope models, CLI usage, filtering, and error workflows
+
+**Governance:**
+- No implementation logic changes
+- Must preserve deterministic CLI and envelope contracts
+- Must pass SIDAS-B
+
+**Artifacts:**
+- tests/unit/observability/test_trace_viewer_v1_golden.py
+- tests/unit/observability/test_trace_viewer_v1_dark.py
+- tests/unit/observability/test_profiler_v1_golden.py
+- tests/unit/observability/test_profiler_v1_dark.py
+- tests/unit/observability/test_distributed_visualiser_v1_golden.py
+- tests/unit/observability/test_distributed_visualiser_v1_dark.py
+- tests/unit/observability/test_replay_inspector_v1_golden.py
+- tests/unit/observability/test_replay_inspector_v1_dark.py
+- tests/unit/observability/test_determinism_visualiser_v1_golden.py
+- tests/unit/observability/test_determinism_visualiser_v1_dark.py
+- tests/unit/observability/test_lineage_debugger_v1_golden.py
+- tests/unit/observability/test_lineage_debugger_v1_dark.py
+- docs/user/observability-tools-guide.md
+- docs/adr/0082-trace-viewer-v1.md
+- docs/adr/0083-profiler-v1.md
+- docs/adr/0084-distributed-execution-visualiser-v1.md
+- docs/adr/0085-replay-inspector-v1.md
+- docs/adr/0086-determinism-visualiser-v1.md
+- docs/adr/0087-lineage-debugger-v1.md
+- docs/audit/release-v1.0-path-b-sidas.md
+
+---
+
+## ⭐ **B3.M5.FIX — Trace Viewer Implementation Alignment (Implementation Fix-Forward)**
+**Lane:** B3 — Runtime Tooling
+**Intent:** Resolve B3.M5 design-compliance drift by fully aligning Trace Viewer CLI, required-field handling, and ordering semantics to B3.M1.
+**Scope:**
+- implement `chorais trace` subcommands: `timeline`, `stream`, `inspect`, `filter`
+- enforce required trace event fields and deterministic missing-field errors
+- enforce canonical timeline ordering: timestamp, domain rank, index
+- update trace golden/dark tests, user guide, ADR-0082, and SIDAS-B addendum
+
+**Governance:**
+- Must not weaken or modify B3.M1 design requirements
+- Must remain deterministic and contract-consumptive
+- Must not mutate scena/evaluator/provider/runtime-loop semantics
+- Must pass SIDAS-B
+
+**Artifacts:**
+- chorais/cli/main.py
+- chorais/observability/_core.py
+- chorais/observability/trace_viewer_v1.py
+- tests/unit/observability/test_trace_viewer_v1_golden.py
+- tests/unit/observability/test_trace_viewer_v1_dark.py
+- docs/user/observability-tools-guide.md
+- docs/adr/0082-trace-viewer-v1.md
+- docs/audit/release-v1.0-path-b-sidas.md
+- docs/design/tranches/release-v1.0-path-b-overview.md
+- conversation_history/2026-05-31-b3-m5-fix-trace-viewer-implementation-alignment.md
+
+---
+
+## ⭐ **B3.M5.FIX2 — Trace Viewer Envelope Contract Completion (Implementation Fix-Forward)**
+**Lane:** B3 — Runtime Tooling
+**Intent:** Complete remaining B3.M1 Trace Viewer contract requirements by adding direct-form CLI support and envelope-level required-field enforcement.
+**Scope:**
+- support direct-form CLI invocation: `chorais trace <trace-envelope>`
+- preserve and validate trace subcommands: `timeline`, `stream`, `inspect`, `filter`
+- enforce required envelope-level fields and deterministic error envelopes
+- preserve canonical ordering: timestamp asc, domain rank, index asc
+- synchronize tests, user guide, ADR-0082, SIDAS-B, and overview artifacts
+
+**Governance:**
+- Must not weaken or reinterpret B3.M1 design requirements
+- Must remain deterministic and contract-consumptive
+- Must not mutate scena/evaluator/provider/runtime-loop semantics
+- Must pass SIDAS-B
+
+**Artifacts:**
+- chorais/cli/main.py
+- chorais/observability/_core.py
+- chorais/observability/trace_viewer_v1.py
+- tests/unit/observability/test_trace_viewer_v1_golden.py
+- tests/unit/observability/test_trace_viewer_v1_dark.py
+- docs/user/observability-tools-guide.md
+- docs/adr/0082-trace-viewer-v1.md
+- docs/audit/release-v1.0-path-b-sidas.md
+- docs/design/tranches/release-v1.0-path-b-overview.md
+- conversation_history/2026-05-31-b3-m5-fix2-trace-viewer-envelope-contract-completion.md
+
+---
+
 ## ⭐ **B2.3 — EffectiveIR v2 (Design)**
 **Lane:** B2 — Compiler & Language
 **Intent:** Define EffectiveIR v2 semantics and invariants.

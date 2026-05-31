@@ -15,6 +15,7 @@ mkdir -p "$GEN_DIR"
 find "$GEN_DIR" -mindepth 1 -maxdepth 1 -type f \( -name 'Chord*.py' -o -name 'Chord*.tokens' -o -name 'Chord*.interp' \) -delete
 
 python3 "$ROOT_DIR/scripts/generate_chord_g4_from_spec.py"
+python3 "$ROOT_DIR/scripts/generate_ast_model_from_spec.py"
 
 antlr4 -Dlanguage=Python3 -visitor -no-listener -o "$GEN_DIR" "$G4_FILE"
 
@@ -31,4 +32,5 @@ if [[ "$leftovers" -ne 0 ]]; then
 fi
 
 echo "Generated: $G4_FILE"
+echo "Generated AST model in: $GEN_DIR/ast_model_v2.{json,py}"
 echo "Generated parser bindings in: $GEN_DIR"

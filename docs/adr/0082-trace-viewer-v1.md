@@ -2,7 +2,7 @@
 
 Category: ADRs
 Related: docs/design/tranches/release-v1.0-path-b-b3.m1-observability-tools-unified-design.md | docs/design/tranches/release-v1.0-path-b-b3.m1-trace-viewer-v1-design.md | docs/audit/release-v1.0-path-b-sidas.md | docs/design/tranches/release-v1.0-path-b-overview.md
-Status: Accepted (Design + Implementation)
+Status: Accepted (Design + Fully Aligned Implementation, B3.M5.FIX2)
 Date: 2026-05-31
 
 ## Context
@@ -40,49 +40,96 @@ Adopt Trace Viewer v1 as a deterministic Chorais observability tool rooted at `c
 - shared envelope model with other observability tools
 - strong deterministic output expectations
 
-## Implementation Skeleton Summary
+## Implementation Alignment Summary (B3.M5.FIX2)
 
-Trace Viewer v1 now has a pure skeleton module at `chorais/observability/trace_viewer_v1.py` with a `TraceViewerV1` class and deterministic placeholder payload methods.
-
-## CLI Integration Summary
-
-The `chorais trace` command now instantiates `TraceViewerV1` and renders placeholder output using the shared `--format json|table|ndjson` contract.
-
-## Determinism Guarantees
-
-- placeholder payload fields are fixed
-- output ordering is canonical for JSON, NDJSON, and table rendering
-- no runtime or trace-capture nondeterminism is introduced
-
-## Placeholder Behaviour
-
-Trace Viewer v1 returns `trace_viewer_v1` placeholder output with the message `Trace Viewer v1 is not yet implemented.` and version `1.0`.
-
-## Implementation Summary (B3.M3)
-
-- implemented deterministic envelope ingestion from JSON object payloads
-- implemented timeline reconstruction with stable ordering
-- implemented deterministic domain grouping and schema-aware envelope inspection
-- implemented deterministic filtering by domain/kind/name and error-only gates
-
-## Determinism Rules
-
-- sort by timestamp, then domain rank, then index, then name
-- canonical table/json/ndjson rendering only
-- fixed domain ranks and no runtime-randomized identifiers
-
-## Envelope Flow
-
-- ingest envelope -> normalize events -> classify domains -> filter -> sort -> group -> inspect -> render
+Trace Viewer v1 now fully aligns with B3.M1 design requirements for direct CLI form, subcommand structure, required-field handling, and ordering semantics.
 
 ## CLI Integration
 
-- `chorais trace <envelope-json>` executes full trace analysis
-- supports `--reference-envelope`, filter flags, and `--format json|table|ndjson`
-- invalid envelope input returns deterministic error envelope
+Canonical Trace Viewer command model:
+
+- `chorais trace <trace-envelope-json>` (defaults to timeline view)
+- `chorais trace timeline <envelope-json>`
+- `chorais trace stream <envelope-json>`
+- `chorais trace inspect <envelope-json>`
+- `chorais trace filter <envelope-json>`
+
+Each subcommand supports deterministic table/json/ndjson rendering and deterministic filtering arguments.
+
+## Required-Field Enforcement
+
+Trace envelopes enforce required fields:
+
+- `envelope_type` (must be `trace`)
+- `schema_version`
+- `cursor`
+- `determinism`
+- `replay`
+- `distributed`
+
+Trace events enforce required fields:
+
+- `timestamp`
+- `domain`
+- `index`
+- `kind`
+- `message`
+
+Missing required envelope fields and event fields produce deterministic machine-readable error envelopes with stable details payloads.
+
+## Canonical Ordering Rules
+
+- timestamp ascending
+- domain by canonical rank
+- index ascending
+
+No non-deterministic tie-break sources are introduced.
+
+## Error-Envelope Semantics
+
+- invalid JSON and non-object envelopes produce deterministic `chorais.observability.invalid_envelope`
+- missing/invalid trace envelope required fields produce deterministic `chorais.observability.trace.missing_required_envelope_fields`
+- missing trace event required fields produce deterministic `chorais.observability.trace.missing_required_fields`
+- error envelope rows remain stable: `tool`, `status`, `message`, `details`
+
+## Envelope Flow
+
+- ingest envelope -> validate required envelope fields -> validate required event fields -> normalize events -> filter -> canonical order -> group -> inspect -> render
 
 ## Non-Goals
 
 - no trace generation logic
 - no runtime execution mutation
 - no network or file ingestion layer in trace analyzer
+
+## Test Strategy Summary (B3.M4)
+
+- golden suite validates deterministic timeline ordering, grouping, envelope inspection, and json/table/ndjson rendering
+- dark suite validates malformed input handling, envelope mismatches, invalid CLI flags, and invalid JSON error envelopes
+
+## Golden/Dark Coverage
+
+- golden: minimal envelope, multi-event/multi-domain envelope, deterministic render outputs, edge-case empty envelope
+- dark: missing fields, envelope type mismatch, CLI invalid JSON, CLI invalid flags
+
+## Envelope Schemas
+
+- expected trace input arrays: `events` / `trace_events` / `records`
+- required envelope fields: envelope_type/schema_version/cursor/determinism/replay/distributed
+- required event fields: timestamp/domain/index/kind/message
+- optional event metadata fields include stage_id/source_identity/severity/lane and metadata path payloads
+
+## CLI Usage Patterns
+
+- `chorais trace '<trace-envelope-json>' --format json|table|ndjson`
+- `chorais trace timeline '<envelope-json>' --format json|table|ndjson`
+- `chorais trace stream '<envelope-json>' --format json|table|ndjson`
+- `chorais trace inspect '<envelope-json>' --format json|table|ndjson`
+- `chorais trace filter '<envelope-json>' [filters] --format json|table|ndjson`
+- trace filter flags: `--domain`, `--kind`, `--stage-id`, `--source-identity`, `--severity`, `--lane`, `--metadata-path`, `--metadata-value`, `--error`
+
+## Determinism Guarantees (Tested)
+
+- deterministic ordering and grouping under equivalent inputs
+- deterministic render parity across repeated invocations
+- deterministic error envelope fields and row ordering for invalid JSON, missing required envelope fields, and missing required event fields

@@ -8,11 +8,16 @@ from ._core import (
     classify_trace_domain,
     coerce_mapping,
     coerce_sequence,
-    normalize_ordered_values,
+    error_result,
+    missing_required_fields,
     normalize_text,
     record_matches_filters,
-    sort_rank,
+    TRACE_REQUIRED_ENVELOPE_FIELDS,
+    TRACE_REQUIRED_EVENT_FIELDS,
     TRACE_DOMAIN_ORDER,
+    normalize_timestamp,
+    sort_rank,
+    validate_trace_envelope_required_fields,
 )
 
 
@@ -28,20 +33,66 @@ class TraceViewerV1(ObservabilityToolV1Base):
     ) -> dict[str, Any]:
         del reference_envelope
         filters = coerce_mapping(filters)
+        view = normalize_text(filters.get("view", "timeline")).strip().lower() or "timeline"
+        if view not in {"timeline", "stream", "inspect", "filter"}:
+            return error_result(
+                self.tool_name,
+                message=f"Unsupported trace view '{view}'.",
+                details={
+                    "error_code": "chorais.observability.invalid_trace_view",
+                    "view": view,
+                },
+            )
         envelope_data = coerce_mapping(envelope)
-        raw_events = coerce_sequence(envelope_data.get("events") or envelope_data.get("trace_events") or envelope_data.get("records"))
+        envelope_missing = validate_trace_envelope_required_fields(envelope_data)
+        if envelope_missing:
+            details: dict[str, Any] = {
+                "error_code": "chorais.observability.trace.missing_required_envelope_fields",
+                "missing_fields": sorted(envelope_missing),
+                "required_fields": list(TRACE_REQUIRED_ENVELOPE_FIELDS),
+            }
+            if "envelope_type" in envelope_missing and "envelope_type" in envelope_data:
+                details["invalid_envelope_type"] = normalize_text(envelope_data.get("envelope_type"))
+            return error_result(
+                self.tool_name,
+                message="Trace envelope is missing or has invalid required fields.",
+                details=details,
+            )
+        raw_events = coerce_sequence(
+            envelope_data.get("events")
+            or envelope_data.get("trace_events")
+            or envelope_data.get("records")
+        )
         normalized_events: list[dict[str, Any]] = []
         for index, raw_event in enumerate(raw_events):
             event = coerce_mapping(raw_event)
+            missing = missing_required_fields(event, TRACE_REQUIRED_EVENT_FIELDS)
+            if missing:
+                return error_result(
+                    self.tool_name,
+                    message="Trace event is missing required fields.",
+                    details={
+                        "error_code": "chorais.observability.trace.missing_required_fields",
+                        "event_index": index,
+                        "missing_fields": sorted(missing),
+                        "required_fields": list(TRACE_REQUIRED_EVENT_FIELDS),
+                    },
+                )
             domain = classify_trace_domain(event)
             normalized_event = {
-                "timestamp": event.get("timestamp", event.get("ts", event.get("time", index))),
+                "timestamp": event.get("timestamp"),
+                "timestamp_key": normalize_timestamp(event.get("timestamp"), index),
                 "domain": domain,
-                "index": int(event.get("index", event.get("event_index", index))),
-                "kind": normalize_text(event.get("kind", event.get("type", event.get("event_kind", "event")))),
-                "message": normalize_text(event.get("message", event.get("detail", event.get("summary", "")))),
+                "index": int(event.get("index")),
+                "kind": normalize_text(event.get("kind")),
+                "message": normalize_text(event.get("message")),
                 "error": bool(event.get("error") or event.get("exception") or event.get("failure")),
                 "name": normalize_text(event.get("name", event.get("stage", event.get("step", "")))),
+                "stage_id": normalize_text(event.get("stage_id", event.get("stage", ""))),
+                "source_identity": normalize_text(event.get("source_identity", event.get("source", ""))),
+                "severity": normalize_text(event.get("severity", "")).lower(),
+                "lane": normalize_text(event.get("lane_marker", event.get("lane", ""))).lower(),
+                "metadata": coerce_mapping(event.get("metadata")),
                 "raw": event,
             }
             normalized_events.append(normalized_event)
@@ -52,19 +103,28 @@ class TraceViewerV1(ObservabilityToolV1Base):
             if record_matches_filters(
                 event,
                 filters,
-                ("domain", "kind", "name"),
+                (
+                    "domain",
+                    "kind",
+                    "name",
+                    "stage_id",
+                    "source_identity",
+                    "severity",
+                    "lane",
+                ),
             )
+            and metadata_filter_matches(event, filters)
         ]
         ordered_events = sorted(
             filtered_events,
             key=lambda event: (
+                event["timestamp_key"],
                 sort_rank(event["domain"], TRACE_DOMAIN_ORDER),
-                *event_sort_key(event["timestamp"], event["index"]),
-                normalize_text(event["name"]).lower(),
+                event["index"],
             ),
         )
 
-        rows = [
+        timeline_rows = [
             {
                 "position": position,
                 "timestamp": event["timestamp"],
@@ -77,13 +137,86 @@ class TraceViewerV1(ObservabilityToolV1Base):
             }
             for position, event in enumerate(ordered_events)
         ]
+        stream_rows = [
+            {
+                "position": position,
+                "index": event["index"],
+                "kind": event["kind"],
+                "stage_id": event["stage_id"],
+                "source_identity": event["source_identity"],
+                "severity": event["severity"],
+                "lane": event["lane"],
+                "message": event["message"],
+            }
+            for position, event in enumerate(ordered_events)
+        ]
         groups = group_trace_events(ordered_events)
         inspection = inspect_trace_envelope(envelope_data, ordered_events, groups)
+        inspection_rows = [
+            {"field": "envelope_type", "value": inspection["envelope_type"]},
+            {"field": "schema_version", "value": inspection["schema_version"]},
+            {"field": "group_count", "value": inspection["group_count"]},
+            {"field": "has_error_events", "value": inspection["has_error_events"]},
+            {"field": "known_domains", "value": inspection["known_domains"]},
+            {"field": "envelope_keys", "value": inspection["envelope_keys"]},
+            {"field": "event_keys", "value": inspection["event_keys"]},
+            {"field": "raw_summary", "value": inspection["raw_summary"]},
+        ]
+
+        columns = ("position", "timestamp", "domain", "index", "kind", "name", "message", "error")
+        rows: list[dict[str, Any]] = timeline_rows
+        if view == "stream":
+            columns = (
+                "position",
+                "index",
+                "kind",
+                "stage_id",
+                "source_identity",
+                "severity",
+                "lane",
+                "message",
+            )
+            rows = stream_rows
+        elif view == "inspect":
+            columns = ("field", "value")
+            rows = inspection_rows
+        elif view == "filter":
+            columns = (
+                "position",
+                "timestamp",
+                "domain",
+                "index",
+                "kind",
+                "stage_id",
+                "source_identity",
+                "severity",
+                "lane",
+                "message",
+                "error",
+            )
+            rows = [
+                {
+                    "position": position,
+                    "timestamp": event["timestamp"],
+                    "domain": event["domain"],
+                    "index": event["index"],
+                    "kind": event["kind"],
+                    "stage_id": event["stage_id"],
+                    "source_identity": event["source_identity"],
+                    "severity": event["severity"],
+                    "lane": event["lane"],
+                    "message": event["message"],
+                    "error": event["error"],
+                }
+                for position, event in enumerate(ordered_events)
+            ]
+
         return {
             "tool": self.tool_name,
             "status": "ok",
             "version": self.version,
-            "columns": ("position", "timestamp", "domain", "index", "kind", "name", "message", "error"),
+            "view": view,
+            "columns": columns,
             "rows": rows,
             "summary": {
                 "event_count": len(ordered_events),
@@ -95,22 +228,24 @@ class TraceViewerV1(ObservabilityToolV1Base):
         }
 
 
-def event_sort_key(timestamp: Any, index: int) -> tuple[tuple[int, float | str, str], tuple[int, float | str, str]]:
-    return (normalize_timestamp(timestamp, index), normalize_timestamp(index, index))
-
-
-def normalize_timestamp(value: Any, fallback_index: int) -> tuple[int, float | str, str]:
-    if value is None:
-        return (2, float(fallback_index), normalize_text(fallback_index))
-    if isinstance(value, (int, float)):
-        return (0, float(value), normalize_text(value))
-    text = normalize_text(value).strip()
-    if not text:
-        return (2, float(fallback_index), normalize_text(fallback_index))
-    try:
-        return (0, float(text), text)
-    except ValueError:
-        return (1, text, text)
+def metadata_filter_matches(event: Mapping[str, Any], filters: Mapping[str, Any]) -> bool:
+    metadata_path = normalize_text(filters.get("metadata_path")).strip()
+    metadata_value = normalize_text(filters.get("metadata_value")).strip()
+    if not metadata_path and not metadata_value:
+        return True
+    metadata = coerce_mapping(event.get("metadata"))
+    if metadata_path:
+        current: Any = metadata
+        for part in metadata_path.split("."):
+            key = normalize_text(part).strip()
+            if not key or not isinstance(current, Mapping) or key not in current:
+                return False
+            current = current[key]
+    else:
+        current = metadata
+    if metadata_value:
+        return normalize_text(current).strip().lower() == metadata_value.lower()
+    return True
 
 
 def group_trace_events(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
