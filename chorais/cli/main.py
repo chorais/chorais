@@ -8,11 +8,13 @@ from typing import Sequence
 
 from chord.bootstrap.run_chord import run_chord_file
 from chord.cli_helpers import (
+    CliOutputFormatter,
     build_pipeline_artifacts,
     build_scena_transition_graph_text,
     format_chord_source,
     inspect_scena_metadata,
     lint_chord_source,
+    set_global_no_color,
 )
 from chord.errors import ChordIngestionError, ChordRuntimeError
 from chorais.cli.exec_scena import (
@@ -43,6 +45,11 @@ def _build_parser() -> argparse.ArgumentParser:
             "  chord graph path/to/file.chord"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument(
+        "--no-color",
+        action="store_true",
+        help="Disable ANSI color output globally for this command invocation.",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
@@ -163,6 +170,8 @@ def _read_source(path: str, encoding: str) -> str:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
+    set_global_no_color(bool(getattr(args, "no_color", False)))
+    err = CliOutputFormatter(no_color=bool(getattr(args, "no_color", False)), stream=sys.stderr)
 
     try:
         if args.command == "run":
@@ -256,19 +265,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.print_help()
         return 2
     except (ChordIngestionError, ChordRuntimeError) as exc:
-        print(f"[chord.error] {exc}", file=sys.stderr)
+        err.error(f"[chord.error] {exc}")
         return 1
     except ValueError as exc:
-        print(f"[chord.error] {exc}", file=sys.stderr)
+        err.error(f"[chord.error] {exc}")
         return 1
     except WorkspaceAssetValidationError as exc:
-        print(f"[chord.workspace_error] {exc}", file=sys.stderr)
+        err.error(f"[chord.workspace_error] {exc}")
         return 1
     except (ScenaIntegrationError, ChordValidationTransportError) as exc:
-        print(f"[chord.integration_error] {exc}", file=sys.stderr)
+        err.error(f"[chord.integration_error] {exc}")
         return 1
     except OSError as exc:
-        print(f"[chord.io_error] {exc}", file=sys.stderr)
+        err.error(f"[chord.io_error] {exc}")
         return 1
 
 
