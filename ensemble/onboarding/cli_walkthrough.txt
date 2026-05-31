@@ -1,0 +1,10 @@
+CLI Walkthrough (X.10.4)
+
+Recommended first-run flow:
+1. chord onboard --example example1_basic --show-commands
+2. chord fmt <file>
+3. chord lint <file>
+4. chord explain <file>
+5. chord graph <file>
+
+Use --example to choose a curated onboarding example.

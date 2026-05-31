@@ -1,0 +1,16 @@
+persona > cognition Worker@1.0 {
+  description: "worker"
+}
+
+assembly Main@1.0 {
+  description: "main assembly"
+}
+
+chorus > InvalidRoutingUnknownAlias@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+  routing {
+    default: "missing"
+  }
+}

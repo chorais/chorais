@@ -1,0 +1,22 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > MainSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > RegistryHost@1.0 {
+  registry {
+    overlay_path: "overlays/team-alpha"
+    plugin_root: "plugins/common"
+  }
+  run {
+    chorus: MainSuite@1.0
+  }
+}

@@ -1,0 +1,5 @@
+expansion > memory MemoryDefaults@1.0 {
+  memory {
+    scope: "session"
+  }
+}

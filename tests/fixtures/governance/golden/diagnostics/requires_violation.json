@@ -1,0 +1,27 @@
+[
+  {
+    "code": "governance.posture.requires_violation",
+    "details": {
+      "actual": "StringIR(value='low')",
+      "block": "governance",
+      "expected": "StringIR(value='medium')",
+      "key": "risk_class"
+    },
+    "entity": {
+      "kind": "persona",
+      "name_version": "PersonaFail@1.0"
+    },
+    "governance": {
+      "posture_ref": "standard@1.0",
+      "profiles": [
+        "base@1.0"
+      ]
+    },
+    "message": "Posture 'standard@1.0' requires governance.risk_class = StringIR(value='medium') on persona 'PersonaFail@1.0', but found StringIR(value='low').",
+    "stage": "posture_validation",
+    "source": {
+      "file": "<unknown>",
+      "span": "<unknown>"
+    }
+  }
+]

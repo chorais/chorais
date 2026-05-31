@@ -1,0 +1,81 @@
+{
+  "confidence": {
+    "confidence_model_version": "1.0.0",
+    "degradation_reasons": [
+      {
+        "impact": -0.09,
+        "reason": "replay_mismatch_identity_chain"
+      },
+      {
+        "impact": -0.09,
+        "reason": "replay_mismatch_audit"
+      }
+    ],
+    "factors": [
+      {
+        "contribution": 0.25,
+        "key": "provenance_completeness",
+        "weight": 0.25
+      },
+      {
+        "contribution": 0.205,
+        "key": "replay_equivalence",
+        "weight": 0.25
+      },
+      {
+        "contribution": 0.2,
+        "key": "determinism_guarantees",
+        "weight": 0.2
+      },
+      {
+        "contribution": 0.15,
+        "key": "identity_continuity",
+        "weight": 0.15
+      },
+      {
+        "contribution": 0.15,
+        "key": "governance_adherence",
+        "weight": 0.15
+      }
+    ],
+    "score": 0.775
+  },
+  "equivalent": false,
+  "mismatches": [
+    {
+      "description": "Ownership event mismatch at index 0",
+      "domain": "identity_chain",
+      "original_value": {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:00Z"
+        },
+        "from_identity": null,
+        "reason": "ownership_transfer",
+        "to_identity": {
+          "id": "user.mutated",
+          "type": "user"
+        }
+      },
+      "replay_value": {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:00Z"
+        },
+        "from_identity": null,
+        "reason": "ownership_transfer",
+        "to_identity": {
+          "id": "user.ops",
+          "type": "user"
+        }
+      }
+    },
+    {
+      "description": "Provenance hash mismatch between original and replay provenance",
+      "domain": "audit",
+      "original_value": "b2ac7e317117e5e1963102492052c1f41cbf55cce4840ebdc865ed0ec2cd1563",
+      "replay_value": "38105c0b50d764bc039f809c91d31767120783921ed97237e230f33605af27db"
+    }
+  ],
+  "original_provenance_hash": "b2ac7e317117e5e1963102492052c1f41cbf55cce4840ebdc865ed0ec2cd1563",
+  "provenance_hash_equal": false,
+  "replay_provenance_hash": "38105c0b50d764bc039f809c91d31767120783921ed97237e230f33605af27db"
+}

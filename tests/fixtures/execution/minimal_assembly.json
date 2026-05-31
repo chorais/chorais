@@ -1,0 +1,35 @@
+{
+  "name": "AssemblyA",
+  "version": "1.0",
+  "nodes": [
+    {
+      "id": "n1",
+      "using": "Analyst@1.0",
+      "provider": "openai",
+      "model": "gpt-4"
+    },
+    {
+      "id": "n2",
+      "using": "Reviewer@1.0",
+      "provider": "openai",
+      "model": "gpt-4o"
+    },
+    {
+      "id": "n3",
+      "using": "Synth@1.0",
+      "provider": "openai",
+      "model": "gpt-4"
+    }
+  ],
+  "linear_edges": [
+    {"source": "n1", "target": "n2"}
+  ],
+  "branching_edges": [
+    {"source": "n1", "target": "n2"},
+    {"source": "n1", "target": "n3"}
+  ],
+  "fanin_edges": [
+    {"source": "n1", "target": "n3"},
+    {"source": "n2", "target": "n3"}
+  ]
+}

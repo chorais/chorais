@@ -1,0 +1,11 @@
+persona > cognition Worker@1.0 {
+  description: "worker"
+}
+
+assembly LiteAssembly@1.0 {
+  profile: "minor"
+  description: "minimal assembly"
+  nodes {
+    node n1 using Worker@1.0 {}
+  }
+}

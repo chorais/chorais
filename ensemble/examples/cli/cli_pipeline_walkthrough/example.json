@@ -1,0 +1,18 @@
+{
+  "example_id": "x107.cli.cli_pipeline_walkthrough",
+  "domain": "cli",
+  "order": 70,
+  "title": "CLI Extensions Workflow",
+  "description": "Demonstrates deterministic fmt/lint/explain/inspect/graph workflows over a stable source artifact.",
+  "tags": [
+    "cli",
+    "fmt",
+    "lint",
+    "explain",
+    "inspect",
+    "graph",
+    "x10.4"
+  ],
+  "source": "ensemble/examples/cli/cli_pipeline_walkthrough/source.chord",
+  "docs_page": "fugue_docs/specs/chord/examples/chord-example-cli-workflow.md"
+}

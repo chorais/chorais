@@ -1,0 +1,85 @@
+{
+  "canonical_scena": {
+    "fingerprint": "35e1077568f6f3da2f42af6bd29c5966506f5353c5ebcaf875619218f41b7c93",
+    "hash": "e1b798633a2b5c4d0546943a28ae7c4b12c35f81bf9a4b88ac1d23a35add3a7a",
+    "name": "Simple",
+    "schema_version": "1.0.0",
+    "stage_ids": [
+      "stage_Start"
+    ],
+    "transition_count": 0
+  },
+  "effective_ir": {
+    "entry_stage": "start__0",
+    "fingerprint": "da18970df95e061962aeb56d8ce94c34b9acd6f04913c59ab1b2e61f50593fa1",
+    "name": "Simple",
+    "profiles": [
+      "chorais@1.0"
+    ],
+    "stage_ids": [
+      "start__0"
+    ],
+    "version": "1.0.0"
+  },
+  "executable_plan": {
+    "entry_stage_id": "stage_Start",
+    "fingerprint": "b2e2402b8ddf95ef0867685c53d07bade5cebed039d2f6aadb8ce77623bcd474",
+    "stage_ids": [
+      "stage_Start"
+    ],
+    "tool_policy_keys": [
+      "bootstrap"
+    ],
+    "transition_graph_keys": [
+      "stage_Start"
+    ]
+  },
+  "runtime_context": {
+    "fingerprint": "99541cf364865a33f85664971788faa593cd136a5da330c4138c4dfe2d31e61e",
+    "initial_stage_id": "stage_Start",
+    "scena_id": "Simple",
+    "stage_ids": [
+      "stage_Start"
+    ],
+    "tool_registry_keys": [
+      "bootstrap"
+    ]
+  },
+  "runtime_result": {
+    "final_stage_id": "stage_Start",
+    "fingerprint": "74bfd8ca2430c9650ed2dc633da1ac352d7f406c6a71e49d3fa07081a8dfa935",
+    "status": "terminated",
+    "termination_reason": "normal_no_transitions",
+    "trace_event_count": 9,
+    "trace_event_kinds": [
+      "runtime_loop_start",
+      "runtime_loop_observability_start",
+      "stage_execution_start",
+      "stage_observability_start",
+      "stage_execution_end",
+      "stage_observability_end",
+      "routing_observability",
+      "runtime_loop_observability_end",
+      "runtime_loop_terminated"
+    ]
+  },
+  "x8_conformance_report": {
+    "contract_status": null,
+    "fingerprint": "1184d17512163ea14ee2705e9674a4cb80e6791bdc0960d066ca07f6339a6970",
+    "section": "Canonical Conformance Report",
+    "status": "pass",
+    "summary_hash": null
+  },
+  "x9_conformance_report": {
+    "decision_count": null,
+    "fingerprint": "6677518a48ed8d8215e79f3fe731bc7e892b414c82afa1081241c5cbf4f27b1c",
+    "schema_version": "x9.enforcement.conformance.1",
+    "status": null
+  },
+  "x9_replay_log": {
+    "decision_codes": [],
+    "decision_count": 0,
+    "diagnostic_count": 0,
+    "fingerprint": "fbd796a311398e8200b147f763dec4723339c1df2a56cc0bd2b33966eed1504d"
+  }
+}

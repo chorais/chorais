@@ -1,0 +1,141 @@
+{
+  "admissibility_baseline": {
+    "allowed": true,
+    "event_types": [
+      "execution_started",
+      "operator_override_used",
+      "provider_selected",
+      "admissibility_pass",
+      "execution_finished",
+      "trace_emitted"
+    ],
+    "reason_codes": [],
+    "reason_stages": [],
+    "trace_codes": [],
+    "trace_decision": true
+  },
+  "admissibility_compatibility_violation": {
+    "allowed": false,
+    "event_types": [
+      "execution_started",
+      "operator_override_used",
+      "provider_selected",
+      "admissibility_fail",
+      "execution_aborted",
+      "trace_emitted"
+    ],
+    "reason_codes": [
+      "runtime_admissibility.governance_block_requirement_exceeds_provider_capabilities"
+    ],
+    "reason_stages": [
+      "runtime_admissibility"
+    ],
+    "trace_codes": [
+      "runtime_admissibility.governance_block_requirement_exceeds_provider_capabilities"
+    ],
+    "trace_decision": false
+  },
+  "admissibility_posture_violation": {
+    "allowed": false,
+    "event_types": [
+      "execution_started",
+      "operator_override_used",
+      "provider_selected",
+      "admissibility_fail",
+      "execution_aborted",
+      "trace_emitted"
+    ],
+    "reason_codes": [
+      "runtime_admissibility.posture_requirement_violation"
+    ],
+    "reason_stages": [
+      "runtime_admissibility"
+    ],
+    "trace_codes": [
+      "runtime_admissibility.posture_requirement_violation"
+    ],
+    "trace_decision": false
+  },
+  "ceiling_engine_violation": {
+    "codes": [
+      "runtime_ceilings.recursion_depth_exceeded"
+    ],
+    "stages": [
+      "runtime_ceilings"
+    ]
+  },
+  "governance_failure_class": {
+    "code": "runtime_ceilings.recursion_depth_exceeded",
+    "fatal": true,
+    "kind": "RuntimeFailure"
+  },
+  "operational_failure_class": {
+    "backoff_seconds": 4,
+    "code": "network.unavailable",
+    "kind": "OperationalError",
+    "retryable": true
+  },
+  "provider_engine_violation": {
+    "codes": [
+      "runtime_provider_capabilities.provider_not_allowed"
+    ],
+    "stages": [
+      "runtime_provider_capabilities"
+    ]
+  },
+  "restart_permission_drift_violation": {
+    "allowed": false,
+    "event_types": [
+      "execution_started",
+      "operator_override_used",
+      "provider_selected",
+      "provider_capability_violation",
+      "admissibility_fail",
+      "execution_aborted",
+      "trace_emitted",
+      "runtime_failure_surfaced",
+      "runtime_failure_surfaced",
+      "restart_triggered",
+      "permission_drift_detected"
+    ],
+    "reason_codes": [
+      "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+      "runtime_provider_capabilities.provider_not_allowed"
+    ],
+    "reason_stages": [
+      "runtime_failure",
+      "runtime_provider_capabilities"
+    ],
+    "trace_codes": [
+      "runtime_provider_capabilities.provider_not_allowed"
+    ],
+    "trace_decision": false
+  },
+  "scena_lowering_violation": {
+    "allowed": false,
+    "event_types": [
+      "execution_started",
+      "operator_override_used",
+      "ceiling_violation",
+      "provider_selected",
+      "admissibility_fail",
+      "execution_aborted",
+      "trace_emitted",
+      "runtime_failure_surfaced",
+      "scena_lowering_detected",
+      "runtime_failure_surfaced"
+    ],
+    "reason_codes": [
+      "runtime_ceilings.recursion_depth_exceeded",
+      "runtime_failure.scena_lowering_incompatible"
+    ],
+    "reason_stages": [
+      "runtime_ceilings",
+      "runtime_failure"
+    ],
+    "trace_codes": [
+      "runtime_ceilings.recursion_depth_exceeded"
+    ],
+    "trace_decision": false
+  }
+}

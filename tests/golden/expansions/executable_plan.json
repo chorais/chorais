@@ -1,0 +1,87 @@
+{
+  "entry_stage_id": "stage_Source",
+  "stage_policies": {
+    "stage_Sink": {
+      "circuit_breaker_enabled": false,
+      "max_retries": 0,
+      "max_tool_calls": null,
+      "metadata": {},
+      "stage_id": "stage_Sink",
+      "timeout_ms": null
+    },
+    "stage_Source": {
+      "circuit_breaker_enabled": false,
+      "max_retries": 0,
+      "max_tool_calls": null,
+      "metadata": {},
+      "stage_id": "stage_Source",
+      "timeout_ms": null
+    }
+  },
+  "stages_by_id": {
+    "stage_Sink": {
+      "payload": {
+        "invocations": [],
+        "kind": "custom",
+        "source_order": 1,
+        "stage_id": "sink__1",
+        "transitions": []
+      },
+      "stage_id": "stage_Sink",
+      "stage_kind": "custom"
+    },
+    "stage_Source": {
+      "payload": {
+        "invocations": [
+          {
+            "arguments": {
+              "mode": "expand"
+            },
+            "kind": "tool",
+            "source_order": 0,
+            "target": "transform"
+          }
+        ],
+        "kind": "custom",
+        "source_order": 0,
+        "stage_id": "source__0",
+        "transitions": [
+          {
+            "kind": "goto",
+            "predicate": null,
+            "source_order": 0,
+            "target_stage": "Sink"
+          }
+        ]
+      },
+      "stage_id": "stage_Source",
+      "stage_kind": "custom"
+    }
+  },
+  "tool_policies": {
+    "transform": {
+      "allowed": true,
+      "argument_constraints": {},
+      "metadata": {},
+      "rate_limit_per_stage": null,
+      "sensitivity_labels": {},
+      "tool_id": "transform"
+    }
+  },
+  "transition_graph": {
+    "stage_Sink": [],
+    "stage_Source": [
+      {
+        "from_stage_id": "stage_Source",
+        "predicate_ir": {
+          "expression": null,
+          "kind": "always",
+          "raw": null
+        },
+        "priority": 0,
+        "to_stage_id": "stage_Sink",
+        "transition_id": "stage_Source:stage_Sink:0"
+      }
+    ]
+  }
+}

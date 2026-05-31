@@ -1,0 +1,51 @@
+{
+  "errors": [],
+  "schema": {
+    "additionalProperties": true,
+    "defaults": {
+      "mode": "strict"
+    },
+    "properties": {
+      "a": {
+        "type": "object"
+      },
+      "engine_version": {
+        "type": "string"
+      },
+      "mode": {
+        "default": "strict",
+        "type": "string"
+      },
+      "z": {
+        "type": "number"
+      }
+    },
+    "type": "object"
+  },
+  "values": {
+    "_version": {
+      "compatibility": {
+        "breaking_changes": [
+          "Version '1.0.0' is deprecated (recommended >= 1.1.0)"
+        ],
+        "is_compatible": false,
+        "reason": "incompatible",
+        "warnings": []
+      },
+      "constraints": [],
+      "deprecated_below_version": "1.1.0",
+      "deprecations": [],
+      "engine_version": "1.0.0",
+      "max_supported_version": "1.99.99",
+      "min_supported_version": "1.0.0",
+      "scena_version": "1.0.0"
+    },
+    "a": {
+      "k1": 1,
+      "k2": 2
+    },
+    "engine_version": "1.0.0",
+    "mode": "strict",
+    "z": 9
+  }
+}

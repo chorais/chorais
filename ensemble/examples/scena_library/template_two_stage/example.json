@@ -1,0 +1,15 @@
+{
+  "example_id": "x107.scena_library.template_two_stage",
+  "domain": "scena_library",
+  "order": 50,
+  "title": "Scena Library Template: Two-Stage Handoff",
+  "description": "Represents the two_stage_handoff template expansion and deterministic lowering/canonicalisation path.",
+  "tags": [
+    "scena-library",
+    "templates",
+    "deterministic-expansion",
+    "x10.3"
+  ],
+  "source": "ensemble/examples/scena_library/template_two_stage/source.chord",
+  "docs_page": "fugue_docs/specs/chord/examples/chord-example-scena-template-two-stage.md"
+}

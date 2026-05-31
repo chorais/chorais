@@ -1,0 +1,32 @@
+[
+  {
+    "code": "governance.posture.conflicting_declaration",
+    "details": {
+      "posture_refs": [
+        "standard@1.0",
+        "strict@1.0"
+      ],
+      "profile_refs": [
+        "base@1.0",
+        "regulated@1.0"
+      ]
+    },
+    "entity": {
+      "kind": "persona",
+      "name_version": "PersonaFail@1.0"
+    },
+    "governance": {
+      "posture_ref": null,
+      "profiles": [
+        "base@1.0",
+        "regulated@1.0"
+      ]
+    },
+    "message": "Conflicting posture declarations for persona 'PersonaFail@1.0': 'standard@1.0' vs 'strict@1.0'.",
+    "stage": "merge",
+    "source": {
+      "file": "<unknown>",
+      "span": "<unknown>"
+    }
+  }
+]

@@ -1,0 +1,180 @@
+{
+  "entry_stage_id": "stage_Init",
+  "stage_policies": {
+    "stage_Done": {
+      "circuit_breaker_enabled": false,
+      "max_retries": 0,
+      "max_tool_calls": null,
+      "metadata": {},
+      "stage_id": "stage_Done",
+      "timeout_ms": null
+    },
+    "stage_Init": {
+      "circuit_breaker_enabled": false,
+      "max_retries": 0,
+      "max_tool_calls": null,
+      "metadata": {},
+      "stage_id": "stage_Init",
+      "timeout_ms": null
+    },
+    "stage_Process": {
+      "circuit_breaker_enabled": false,
+      "max_retries": 0,
+      "max_tool_calls": null,
+      "metadata": {},
+      "stage_id": "stage_Process",
+      "timeout_ms": null
+    },
+    "stage_Recover": {
+      "circuit_breaker_enabled": false,
+      "max_retries": 0,
+      "max_tool_calls": null,
+      "metadata": {},
+      "stage_id": "stage_Recover",
+      "timeout_ms": null
+    }
+  },
+  "stages_by_id": {
+    "stage_Done": {
+      "payload": {
+        "invocations": [],
+        "kind": "custom",
+        "source_order": 2,
+        "stage_id": "done__2",
+        "transitions": []
+      },
+      "stage_id": "stage_Done",
+      "stage_kind": "custom"
+    },
+    "stage_Init": {
+      "payload": {
+        "invocations": [
+          {
+            "arguments": {
+              "env": "prod"
+            },
+            "kind": "tool",
+            "source_order": 0,
+            "target": "setup"
+          }
+        ],
+        "kind": "custom",
+        "source_order": 0,
+        "stage_id": "init__0",
+        "transitions": [
+          {
+            "kind": "goto",
+            "predicate": null,
+            "source_order": 0,
+            "target_stage": "Process"
+          }
+        ]
+      },
+      "stage_id": "stage_Init",
+      "stage_kind": "custom"
+    },
+    "stage_Process": {
+      "payload": {
+        "invocations": [
+          {
+            "arguments": {
+              "workers": 4
+            },
+            "kind": "tool",
+            "source_order": 0,
+            "target": "execute"
+          }
+        ],
+        "kind": "custom",
+        "source_order": 1,
+        "stage_id": "process__1",
+        "transitions": [
+          {
+            "kind": "when",
+            "predicate": "is_done",
+            "source_order": 0,
+            "target_stage": "Done"
+          },
+          {
+            "kind": "on_error",
+            "predicate": null,
+            "source_order": 1,
+            "target_stage": "Recover"
+          }
+        ]
+      },
+      "stage_id": "stage_Process",
+      "stage_kind": "custom"
+    },
+    "stage_Recover": {
+      "payload": {
+        "invocations": [],
+        "kind": "custom",
+        "source_order": 3,
+        "stage_id": "recover__3",
+        "transitions": []
+      },
+      "stage_id": "stage_Recover",
+      "stage_kind": "custom"
+    }
+  },
+  "tool_policies": {
+    "execute": {
+      "allowed": true,
+      "argument_constraints": {},
+      "metadata": {},
+      "rate_limit_per_stage": null,
+      "sensitivity_labels": {},
+      "tool_id": "execute"
+    },
+    "setup": {
+      "allowed": true,
+      "argument_constraints": {},
+      "metadata": {},
+      "rate_limit_per_stage": null,
+      "sensitivity_labels": {},
+      "tool_id": "setup"
+    }
+  },
+  "transition_graph": {
+    "stage_Done": [],
+    "stage_Init": [
+      {
+        "from_stage_id": "stage_Init",
+        "predicate_ir": {
+          "expression": null,
+          "kind": "always",
+          "raw": null
+        },
+        "priority": 0,
+        "to_stage_id": "stage_Process",
+        "transition_id": "stage_Init:stage_Process:0"
+      }
+    ],
+    "stage_Process": [
+      {
+        "from_stage_id": "stage_Process",
+        "predicate_ir": {
+          "expression": "is_done",
+          "kind": "conditional",
+          "raw": "is_done"
+        },
+        "priority": 1,
+        "to_stage_id": "stage_Done",
+        "transition_id": "stage_Process:stage_Done:1"
+      },
+      {
+        "from_stage_id": "stage_Process",
+        "predicate_ir": {
+          "expression": null,
+          "kind": "always",
+          "raw": null
+        },
+        "priority": 2,
+        "to_stage_id": "stage_Recover",
+        "transition_id": "stage_Process:stage_Recover:2"
+      }
+    ],
+    "stage_Recover": []
+  }
+}

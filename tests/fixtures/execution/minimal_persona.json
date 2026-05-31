@@ -1,0 +1,10 @@
+{
+  "name": "Analyst",
+  "version": "1.0",
+  "provider": "openai",
+  "model": "gpt-4",
+  "input_prompt": "Analyze this request",
+  "unsafe_input_prompt": "This prompt contains blocked-token",
+  "default_output": "persona-default-output",
+  "unsafe_output": "Contains forbidden-output-token"
+}

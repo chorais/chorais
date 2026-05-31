@@ -1,0 +1,32 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > MainSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > ResourceHost@1.0 {
+  resources {
+    compute {
+      cores: 4
+      threads: 8
+    }
+    memory {
+      limit: "8GB"
+    }
+    gpu {
+      count: 1
+      memory: "16GB"
+      capability: "sm90"
+    }
+  }
+  run {
+    chorus: MainSuite@1.0
+  }
+}

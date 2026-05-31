@@ -1,0 +1,38 @@
+assembly Main@1.0 {
+  description: "main assembly"
+}
+
+chorus > LiteralSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+  providers {
+    enabled: true
+    retries: 3
+    threshold: 0.75
+    true_string: "true"
+    nullable: null
+    nested {
+      dry_run: false
+      mode: "strict"
+      max_tokens: 1024
+      ratio: 1.5
+      metadata: null
+    }
+    list_mix: [true, false, null, 1, 2.5, "yes", { flag: true, note: "ok", inner: { x: null } }]
+  }
+  memory {
+    enabled: true
+    scope: "session"
+    options {
+      ttl: 30
+      strict: false
+      fallback: null
+    }
+  }
+  execution {
+    timeout: "30s"
+    stream: false
+    retries: 2
+  }
+}

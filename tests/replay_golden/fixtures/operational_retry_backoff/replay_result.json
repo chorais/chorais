@@ -1,0 +1,212 @@
+{
+  "audit_record": {
+    "admissibility": {
+      "allowed": true,
+      "envelope_hash": "992ab5ae1e82b16fe6951c2887044d1230dbffbc47815e40bfa5bb4276b72dfa",
+      "evaluated_at": "<runtime_volatile_timestamp>",
+      "reasons": []
+    },
+    "ceiling_state": {
+      "active_tasks": 1,
+      "assembly_depth": 1,
+      "chorus_concurrency": 1,
+      "cluster_fanout": 1,
+      "persona_hops": 1,
+      "recursion_depth": 1,
+      "scena_parallelism": 1,
+      "spawned_clusters": 1,
+      "spawned_personas": 1
+    },
+    "effective_ir_hash": "de1cf89e5b77f7bcbbdb10374650571762e98205a94e00e55f986ba01dc03eec",
+    "events": [
+      {
+        "details": {
+          "execution_id": "replay:ScenaMain@1.0:de1cf89e",
+          "scena_id": "ScenaMain@1.0"
+        },
+        "event_type": "execution_started",
+        "timestamp": "<runtime_volatile_timestamp>"
+      },
+      {
+        "details": {
+          "operator_id": "user.alex"
+        },
+        "event_type": "operator_override_used",
+        "timestamp": "<runtime_volatile_timestamp>"
+      },
+      {
+        "details": {
+          "embedding_provider": "embed.alpha",
+          "external_api_class": "billing",
+          "memory_type": "kv",
+          "model_family": "gpt-4",
+          "model_version": "gpt-4.2",
+          "plugin_compatibility_class": "plugin.v1",
+          "provider": "provider.alpha",
+          "tool_capabilities": [
+            "file_access",
+            "network_access"
+          ],
+          "tool_classes": []
+        },
+        "event_type": "provider_selected",
+        "timestamp": "<runtime_volatile_timestamp>"
+      },
+      {
+        "details": {
+          "diagnostic_count": 0,
+          "envelope_hash": "992ab5ae1e82b16fe6951c2887044d1230dbffbc47815e40bfa5bb4276b72dfa"
+        },
+        "event_type": "admissibility_pass",
+        "timestamp": "<runtime_volatile_timestamp>"
+      },
+      {
+        "details": {
+          "execution_id": "replay:ScenaMain@1.0:de1cf89e"
+        },
+        "event_type": "execution_finished",
+        "timestamp": "<runtime_volatile_timestamp>"
+      },
+      {
+        "details": {
+          "diagnostic_count": 0,
+          "execution_id": "replay:ScenaMain@1.0:de1cf89e"
+        },
+        "event_type": "trace_emitted",
+        "timestamp": "<runtime_volatile_timestamp>"
+      },
+      {
+        "details": {
+          "backoff_seconds": 4,
+          "reason": "retry_backoff_window_active",
+          "retry_at": "1970-01-01T00:00:04+00:00"
+        },
+        "event_type": "runtime_stasis_event",
+        "timestamp": "<runtime_volatile_timestamp>"
+      }
+    ],
+    "execution_id": "replay:ScenaMain@1.0:de1cf89e",
+    "identity": {
+      "assembly_id": "AssemblyReplay@1.0",
+      "chorus_id": "ChorusReplay@1.0",
+      "cluster_id": "ClusterReplay@1.0",
+      "effective_execution_identity": "svc.runtime.ops",
+      "execution_id": "replay:ScenaMain@1.0:de1cf89e",
+      "initiator_identity": "user.alex",
+      "operator_id": "user.alex",
+      "owner_identity": "user.ops",
+      "persona_id": "PersonaReplay@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-01-01T00:00:00Z",
+      "workspace_id": "workspace.replay"
+    },
+    "provenance_hash": "<runtime_volatile_timestamp>",
+    "provider_selection": {
+      "embedding_provider": "embed.alpha",
+      "external_api_class": "billing",
+      "memory_type": "kv",
+      "model_family": "gpt-4",
+      "model_version": "gpt-4.2",
+      "plugin_compatibility_class": "plugin.v1",
+      "provider": "provider.alpha",
+      "tool_capabilities": [
+        "file_access",
+        "network_access"
+      ],
+      "tool_classes": []
+    },
+    "rge_hash": "732fade0906373c4afbae9b2dc7654777bc262a9f5bc6ed2aa8f2cf1bd3c6ee9"
+  },
+  "diagnostics": [
+    {
+      "code": "provider.simulated.transient_failure",
+      "details": {
+        "details": "timeout"
+      },
+      "entity_kind": "execution",
+      "entity_name_version": "<runtime>",
+      "message": "Simulated provider outcome: transient_failure",
+      "posture_ref": null,
+      "profiles": [],
+      "source_file": "<replay>",
+      "source_span": "<replay>",
+      "stage": "runtime_provider_capabilities"
+    }
+  ],
+  "final_outcome": "stasis",
+  "governance_decisions": {
+    "decisions": [
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:10Z"
+        },
+        "decision": "allow",
+        "diagnostics": [],
+        "reason": "stage_passed",
+        "stage": "admissibility_step_1"
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:11Z"
+        },
+        "decision": "allow",
+        "diagnostics": [],
+        "reason": "stage_passed",
+        "stage": "admissibility_step_2"
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:12Z"
+        },
+        "decision": "allow",
+        "diagnostics": [],
+        "reason": "stage_passed",
+        "stage": "ceiling_eval"
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:13Z"
+        },
+        "decision": "deny",
+        "diagnostics": [
+          {
+            "code": "provider.simulated.transient_failure",
+            "details": {
+              "details": "timeout"
+            },
+            "entity_kind": "execution",
+            "entity_name_version": "<runtime>",
+            "message": "Simulated provider outcome: transient_failure",
+            "posture_ref": null,
+            "profiles": [],
+            "source_file": "<replay>",
+            "source_span": "<replay>",
+            "stage": "runtime_provider_capabilities"
+          }
+        ],
+        "reason": "diagnostics_present",
+        "stage": "provider_capability"
+      }
+    ]
+  },
+  "schema_version": "1.0.0",
+  "trace_overlay": {
+    "admissibility_decision": true,
+    "diagnostics": [
+      {
+        "code": "provider.simulated.transient_failure",
+        "details": {
+          "details": "timeout"
+        },
+        "entity_kind": "execution",
+        "entity_name_version": "<runtime>",
+        "message": "Simulated provider outcome: transient_failure",
+        "posture_ref": null,
+        "profiles": [],
+        "source_file": "<replay>",
+        "source_span": "<replay>",
+        "stage": "runtime_provider_capabilities"
+      }
+    ]
+  }
+}

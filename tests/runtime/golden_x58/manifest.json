@@ -1,0 +1,21 @@
+{
+  "bundle_file": "bundle_v1.json",
+  "category_files": [
+    "categories/identity_fixtures.json",
+    "categories/restartability_fixtures.json",
+    "categories/stasis_fixtures.json",
+    "categories/operational_failure_fixtures.json",
+    "categories/governance_failure_fixtures.json",
+    "categories/provider_capability_fixtures.json",
+    "categories/recursion_concurrency_ceiling_fixtures.json",
+    "categories/runtime_admissibility_fixtures.json",
+    "categories/runtime_audit_fixtures.json"
+  ],
+  "engine_behavior_files": [
+    "engine/engine_execution_matrix_v1.json",
+    "engine/execution_driven_matrix_v2_x5882.json"
+  ],
+  "retroactive_file": "meta/retroactive_x57_updates.json",
+  "source_fixture_ticket": "X.5.8.6",
+  "ticket": "X.5.8.8"
+}

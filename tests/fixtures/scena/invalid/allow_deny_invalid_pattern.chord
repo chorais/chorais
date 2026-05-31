@@ -1,0 +1,21 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > MainSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > InvalidPatternHost@1.0 {
+  allow {
+    personas: ["[invalid"]
+  }
+  run {
+    chorus: MainSuite@1.0
+  }
+}

@@ -1,0 +1,5 @@
+expansion > general InvalidBlock@1.0 {
+  uses {
+    general MissingVersion
+  }
+}

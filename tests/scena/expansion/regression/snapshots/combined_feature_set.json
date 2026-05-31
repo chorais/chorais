@@ -1,0 +1,2182 @@
+{
+  "case": "combined_feature_set",
+  "errors": [
+    {
+      "ast_path": "overlays[0]",
+      "code": "SCENA_OVERLAY_CONFIG_UNKNOWN_FIELD",
+      "details": {
+        "category": "overlay",
+        "group": "overlay"
+      },
+      "field": "name",
+      "message": "Overlay config field 'name' is not declared in schema",
+      "origin": null,
+      "semantic_path": "overlays.ingest.0",
+      "severity": "error"
+    },
+    {
+      "ast_path": null,
+      "code": "SCENA_INHERITANCE_SCHEMA_MISMATCH",
+      "details": {
+        "category": "inheritance",
+        "group": "inheritance"
+      },
+      "field": "entry",
+      "message": "Scena default config field 'entry' is not declared in schema",
+      "origin": null,
+      "semantic_path": "stages.ingest.uses.macro_a[0].body.stages.a",
+      "severity": "error"
+    },
+    {
+      "ast_path": null,
+      "code": "SCENA_INHERITANCE_SCHEMA_MISMATCH",
+      "details": {
+        "category": "inheritance",
+        "group": "inheritance"
+      },
+      "field": "entry",
+      "message": "Scena default config field 'entry' is not declared in schema",
+      "origin": null,
+      "semantic_path": "stages.ingest.uses.macro_a[0].body.stages.a.uses.macro_b[0].body.stages.b",
+      "severity": "error"
+    },
+    {
+      "ast_path": null,
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata"
+      },
+      "field": null,
+      "message": "Scena metadata schema was not found",
+      "origin": null,
+      "semantic_path": "scena.metadata",
+      "severity": "error"
+    },
+    {
+      "ast_path": null,
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata"
+      },
+      "field": null,
+      "message": "Stage metadata schema was not found for 'ingest__macro_a__1__a'",
+      "origin": null,
+      "semantic_path": "stages.ingest__macro_a__1__a.metadata",
+      "severity": "error"
+    },
+    {
+      "ast_path": null,
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata"
+      },
+      "field": null,
+      "message": "Stage metadata schema was not found for 'ingest__macro_a__1__a__macro_b__1__b'",
+      "origin": null,
+      "semantic_path": "stages.ingest__macro_a__1__a__macro_b__1__b.metadata",
+      "severity": "error"
+    },
+    {
+      "ast_path": null,
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata"
+      },
+      "field": null,
+      "message": "Transition metadata schema was not found for 'ingest->derived'",
+      "origin": null,
+      "semantic_path": "transitions.ingest->derived.metadata",
+      "severity": "error"
+    },
+    {
+      "ast_path": null,
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata"
+      },
+      "field": null,
+      "message": "Transition metadata schema was not found for 'ingest->ingest__macro_a__1__a'",
+      "origin": null,
+      "semantic_path": "transitions.ingest->ingest__macro_a__1__a.metadata",
+      "severity": "error"
+    },
+    {
+      "ast_path": null,
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata"
+      },
+      "field": null,
+      "message": "Transition metadata schema was not found for 'ingest__macro_a__1__a->ingest__macro_a__1__a__macro_b__1__b'",
+      "origin": null,
+      "semantic_path": "transitions.ingest__macro_a__1__a->ingest__macro_a__1__a__macro_b__1__b.metadata",
+      "severity": "error"
+    }
+  ],
+  "expanded_scena": {
+    "errors": [
+      {
+        "ast_path": "overlays[0]",
+        "code": "SCENA_OVERLAY_CONFIG_UNKNOWN_FIELD",
+        "details": {
+          "category": "overlay",
+          "group": "overlay"
+        },
+        "field": "name",
+        "message": "Overlay config field 'name' is not declared in schema",
+        "origin": null,
+        "semantic_path": "overlays.ingest.0",
+        "severity": "error"
+      },
+      {
+        "ast_path": null,
+        "code": "SCENA_INHERITANCE_SCHEMA_MISMATCH",
+        "details": {
+          "category": "inheritance",
+          "group": "inheritance"
+        },
+        "field": "entry",
+        "message": "Scena default config field 'entry' is not declared in schema",
+        "origin": null,
+        "semantic_path": "stages.ingest.uses.macro_a[0].body.stages.a",
+        "severity": "error"
+      },
+      {
+        "ast_path": null,
+        "code": "SCENA_INHERITANCE_SCHEMA_MISMATCH",
+        "details": {
+          "category": "inheritance",
+          "group": "inheritance"
+        },
+        "field": "entry",
+        "message": "Scena default config field 'entry' is not declared in schema",
+        "origin": null,
+        "semantic_path": "stages.ingest.uses.macro_a[0].body.stages.a.uses.macro_b[0].body.stages.b",
+        "severity": "error"
+      },
+      {
+        "ast_path": null,
+        "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+        "details": {
+          "category": "metadata",
+          "group": "metadata"
+        },
+        "field": null,
+        "message": "Scena metadata schema was not found",
+        "origin": null,
+        "semantic_path": "scena.metadata",
+        "severity": "error"
+      },
+      {
+        "ast_path": null,
+        "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+        "details": {
+          "category": "metadata",
+          "group": "metadata"
+        },
+        "field": null,
+        "message": "Stage metadata schema was not found for 'ingest__macro_a__1__a'",
+        "origin": null,
+        "semantic_path": "stages.ingest__macro_a__1__a.metadata",
+        "severity": "error"
+      },
+      {
+        "ast_path": null,
+        "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+        "details": {
+          "category": "metadata",
+          "group": "metadata"
+        },
+        "field": null,
+        "message": "Stage metadata schema was not found for 'ingest__macro_a__1__a__macro_b__1__b'",
+        "origin": null,
+        "semantic_path": "stages.ingest__macro_a__1__a__macro_b__1__b.metadata",
+        "severity": "error"
+      },
+      {
+        "ast_path": null,
+        "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+        "details": {
+          "category": "metadata",
+          "group": "metadata"
+        },
+        "field": null,
+        "message": "Transition metadata schema was not found for 'ingest->derived'",
+        "origin": null,
+        "semantic_path": "transitions.ingest->derived.metadata",
+        "severity": "error"
+      },
+      {
+        "ast_path": null,
+        "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+        "details": {
+          "category": "metadata",
+          "group": "metadata"
+        },
+        "field": null,
+        "message": "Transition metadata schema was not found for 'ingest->ingest__macro_a__1__a'",
+        "origin": null,
+        "semantic_path": "transitions.ingest->ingest__macro_a__1__a.metadata",
+        "severity": "error"
+      },
+      {
+        "ast_path": null,
+        "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+        "details": {
+          "category": "metadata",
+          "group": "metadata"
+        },
+        "field": null,
+        "message": "Transition metadata schema was not found for 'ingest__macro_a__1__a->ingest__macro_a__1__a__macro_b__1__b'",
+        "origin": null,
+        "semantic_path": "transitions.ingest__macro_a__1__a->ingest__macro_a__1__a__macro_b__1__b.metadata",
+        "severity": "error"
+      }
+    ],
+    "metadata": {
+      "origin": {
+        "ast_path": "metadata",
+        "expansions": [],
+        "inherited_from": [],
+        "overlays": [],
+        "semantic_path": "metadata"
+      },
+      "values": {
+        "stage_defaults_config": {
+          "entry": "main.py"
+        },
+        "stage_defaults_metadata": {
+          "owner": "root-owner"
+        }
+      }
+    },
+    "name": "combined-feature-set",
+    "stages": [
+      {
+        "config": {
+          "entry": "main.py",
+          "id": "base",
+          "mode": "base"
+        },
+        "index": 0,
+        "metadata": {
+          "origin": {
+            "ast_path": "stages[1].metadata",
+            "expansions": [],
+            "inherited_from": [
+              "scena.defaults"
+            ],
+            "overlays": [],
+            "semantic_path": "stages.base.metadata"
+          },
+          "values": {
+            "owner": "platform"
+          }
+        },
+        "name": "base",
+        "origin": {
+          "ast_path": "stages[1]",
+          "expansions": [],
+          "inherited_from": [
+            "scena.defaults"
+          ],
+          "overlays": [],
+          "semantic_path": "stages.base"
+        },
+        "type": "provider"
+      },
+      {
+        "config": {
+          "entry": "main.py",
+          "extends": "base",
+          "id": "derived",
+          "mode": "derived"
+        },
+        "index": 1,
+        "metadata": {
+          "origin": {
+            "ast_path": "stages[2].metadata",
+            "expansions": [],
+            "inherited_from": [
+              "scena.defaults",
+              "stages.base"
+            ],
+            "overlays": [],
+            "semantic_path": "stages.derived.metadata"
+          },
+          "values": {
+            "owner": "platform"
+          }
+        },
+        "name": "derived",
+        "origin": {
+          "ast_path": "stages[2]",
+          "expansions": [],
+          "inherited_from": [
+            "scena.defaults",
+            "stages.base"
+          ],
+          "overlays": [],
+          "semantic_path": "stages.derived"
+        },
+        "type": "provider"
+      },
+      {
+        "config": {
+          "entry": "main.py",
+          "id": "ingest",
+          "mode": "overlayed",
+          "name": "ov_ingest"
+        },
+        "index": 2,
+        "metadata": {
+          "origin": {
+            "ast_path": "stages[0].metadata",
+            "expansions": [
+              "macro_a"
+            ],
+            "inherited_from": [
+              "scena.defaults"
+            ],
+            "overlays": [
+              "ov_ingest"
+            ],
+            "semantic_path": "stages.ingest.metadata"
+          },
+          "values": {
+            "owner": "ops",
+            "priority": 2
+          }
+        },
+        "name": "ingest",
+        "origin": {
+          "ast_path": "stages[0]",
+          "expansions": [
+            "macro_a"
+          ],
+          "inherited_from": [
+            "scena.defaults"
+          ],
+          "overlays": [
+            "ov_ingest"
+          ],
+          "semantic_path": "stages.ingest"
+        },
+        "type": "provider"
+      },
+      {
+        "config": {
+          "mode": "macro-a"
+        },
+        "index": 3,
+        "metadata": {
+          "origin": {
+            "ast_path": "stages[0].uses.macro_a[0].body.stages[0]",
+            "expansions": [
+              "macro_a",
+              "macro_b"
+            ],
+            "inherited_from": [
+              "ingest"
+            ],
+            "overlays": [],
+            "semantic_path": "stages.ingest.uses.macro_a[0].body.stages.a"
+          },
+          "values": {
+            "owner": "macro-a"
+          }
+        },
+        "name": "ingest__macro_a__1__a",
+        "origin": {
+          "ast_path": "stages[0].uses.macro_a[0].body.stages[0]",
+          "expansions": [
+            "macro_a",
+            "macro_b"
+          ],
+          "inherited_from": [
+            "ingest"
+          ],
+          "overlays": [],
+          "semantic_path": "stages.ingest.uses.macro_a[0].body.stages.a"
+        },
+        "type": "provider"
+      },
+      {
+        "config": {
+          "id": "b",
+          "mode": "macro-b"
+        },
+        "index": 4,
+        "metadata": {
+          "origin": {
+            "ast_path": "stages[0].uses.macro_a[0].body.stages[0].uses.macro_b[0].body.stages[0]",
+            "expansions": [
+              "macro_a",
+              "macro_b"
+            ],
+            "inherited_from": [
+              "ingest__macro_a__1__a"
+            ],
+            "overlays": [],
+            "semantic_path": "stages.ingest.uses.macro_a[0].body.stages.a.uses.macro_b[0].body.stages.b"
+          },
+          "values": {
+            "owner": "macro-b"
+          }
+        },
+        "name": "ingest__macro_a__1__a__macro_b__1__b",
+        "origin": {
+          "ast_path": "stages[0].uses.macro_a[0].body.stages[0].uses.macro_b[0].body.stages[0]",
+          "expansions": [
+            "macro_a",
+            "macro_b"
+          ],
+          "inherited_from": [
+            "ingest__macro_a__1__a"
+          ],
+          "overlays": [],
+          "semantic_path": "stages.ingest.uses.macro_a[0].body.stages.a.uses.macro_b[0].body.stages.b"
+        },
+        "type": "provider"
+      }
+    ],
+    "trace": {
+      "events": [
+        {
+          "ast_path": "stages[0]",
+          "details": {
+            "config_fields": [
+              "mode",
+              "name"
+            ],
+            "expansion_name": null,
+            "from_path": null,
+            "group": "overlay",
+            "metadata_fields": [
+              "priority"
+            ],
+            "origin": "ov_ingest",
+            "overlay_name": "ov_ingest",
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [
+                "macro_a"
+              ],
+              "inherited_from": [
+                "scena.defaults"
+              ],
+              "metadata_keys": [
+                "owner",
+                "priority"
+              ],
+              "name": "ingest",
+              "overlays": [
+                "ov_ingest"
+              ],
+              "stage_type": "provider"
+            },
+            "target_stage": "ingest",
+            "to_path": null
+          },
+          "group": "overlay",
+          "kind": "overlay_application",
+          "origin": "ov_ingest",
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [
+              "macro_a"
+            ],
+            "inherited_from": [
+              "scena.defaults"
+            ],
+            "metadata_keys": [
+              "owner",
+              "priority"
+            ],
+            "name": "ingest",
+            "overlays": [
+              "ov_ingest"
+            ],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.ingest"
+        },
+        {
+          "ast_path": "stages[0]",
+          "details": {
+            "expansion_name": "macro_a",
+            "from_path": null,
+            "group": "expansion",
+            "instantiated_stages": [
+              "ingest__macro_a__1__a"
+            ],
+            "instantiated_transitions": [
+              "ingest->ingest__macro_a__1__a"
+            ],
+            "nested": false,
+            "origin": "macro_a",
+            "overlay_name": null,
+            "parameters": {},
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [
+                "macro_a"
+              ],
+              "inherited_from": [
+                "scena.defaults"
+              ],
+              "metadata_keys": [
+                "owner",
+                "priority"
+              ],
+              "name": "ingest",
+              "overlays": [
+                "ov_ingest"
+              ],
+              "stage_type": "provider"
+            },
+            "target_stage": "ingest",
+            "to_path": null
+          },
+          "group": "expansion",
+          "kind": "expansion_application",
+          "origin": "macro_a",
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [
+              "macro_a"
+            ],
+            "inherited_from": [
+              "scena.defaults"
+            ],
+            "metadata_keys": [
+              "owner",
+              "priority"
+            ],
+            "name": "ingest",
+            "overlays": [
+              "ov_ingest"
+            ],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.ingest"
+        },
+        {
+          "ast_path": "stages[0].uses.macro_a[0].body.stages[0]",
+          "details": {
+            "expansion_name": "macro_b",
+            "from_path": null,
+            "group": "expansion",
+            "instantiated_stages": [
+              "ingest__macro_a__1__a__macro_b__1__b"
+            ],
+            "instantiated_transitions": [
+              "ingest__macro_a__1__a->ingest__macro_a__1__a__macro_b__1__b"
+            ],
+            "nested": true,
+            "origin": "macro_b",
+            "overlay_name": null,
+            "parameters": {},
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [
+                "macro_a",
+                "macro_b"
+              ],
+              "inherited_from": [
+                "ingest"
+              ],
+              "metadata_keys": [
+                "owner"
+              ],
+              "name": "ingest__macro_a__1__a",
+              "overlays": [],
+              "stage_type": "provider"
+            },
+            "target_stage": "ingest__macro_a__1__a",
+            "to_path": null
+          },
+          "group": "expansion",
+          "kind": "expansion_application",
+          "origin": "macro_b",
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [
+              "macro_a",
+              "macro_b"
+            ],
+            "inherited_from": [
+              "ingest"
+            ],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "ingest__macro_a__1__a",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.ingest__macro_a__1__a"
+        },
+        {
+          "ast_path": "stages[1]",
+          "details": {
+            "expansion_name": null,
+            "from_path": "scena.defaults",
+            "group": "inheritance",
+            "merged_fields": [
+              "config.entry"
+            ],
+            "origin": "inheritance",
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [],
+              "inherited_from": [
+                "scena.defaults"
+              ],
+              "metadata_keys": [
+                "owner"
+              ],
+              "name": "base",
+              "overlays": [],
+              "stage_type": "provider"
+            },
+            "target_stage": null,
+            "to_path": "stages.base"
+          },
+          "group": "inheritance",
+          "kind": "inheritance_application",
+          "origin": "inheritance",
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [
+              "scena.defaults"
+            ],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "base",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.base"
+        },
+        {
+          "ast_path": "stages[2]",
+          "details": {
+            "expansion_name": null,
+            "from_path": "scena.defaults",
+            "group": "inheritance",
+            "merged_fields": [
+              "config.entry"
+            ],
+            "origin": "inheritance",
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [],
+              "inherited_from": [
+                "scena.defaults",
+                "stages.base"
+              ],
+              "metadata_keys": [
+                "owner"
+              ],
+              "name": "derived",
+              "overlays": [],
+              "stage_type": "provider"
+            },
+            "target_stage": null,
+            "to_path": "stages.derived"
+          },
+          "group": "inheritance",
+          "kind": "inheritance_application",
+          "origin": "inheritance",
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [
+              "scena.defaults",
+              "stages.base"
+            ],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "derived",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.derived"
+        },
+        {
+          "ast_path": "stages[2]",
+          "details": {
+            "expansion_name": null,
+            "from_path": "stages.base",
+            "group": "inheritance",
+            "merged_fields": [
+              "config.entry",
+              "config.extends",
+              "config.id",
+              "config.mode",
+              "metadata.owner"
+            ],
+            "origin": "inheritance",
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [],
+              "inherited_from": [
+                "scena.defaults",
+                "stages.base"
+              ],
+              "metadata_keys": [
+                "owner"
+              ],
+              "name": "derived",
+              "overlays": [],
+              "stage_type": "provider"
+            },
+            "target_stage": null,
+            "to_path": "stages.derived"
+          },
+          "group": "inheritance",
+          "kind": "inheritance_application",
+          "origin": "inheritance",
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [
+              "scena.defaults",
+              "stages.base"
+            ],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "derived",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.derived"
+        },
+        {
+          "ast_path": "stages[0]",
+          "details": {
+            "expansion_name": null,
+            "from_path": "scena.defaults",
+            "group": "inheritance",
+            "merged_fields": [
+              "config.entry"
+            ],
+            "origin": "inheritance",
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [
+                "macro_a"
+              ],
+              "inherited_from": [
+                "scena.defaults"
+              ],
+              "metadata_keys": [
+                "owner",
+                "priority"
+              ],
+              "name": "ingest",
+              "overlays": [
+                "ov_ingest"
+              ],
+              "stage_type": "provider"
+            },
+            "target_stage": null,
+            "to_path": "stages.ingest"
+          },
+          "group": "inheritance",
+          "kind": "inheritance_application",
+          "origin": "inheritance",
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [
+              "macro_a"
+            ],
+            "inherited_from": [
+              "scena.defaults"
+            ],
+            "metadata_keys": [
+              "owner",
+              "priority"
+            ],
+            "name": "ingest",
+            "overlays": [
+              "ov_ingest"
+            ],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.ingest"
+        },
+        {
+          "ast_path": null,
+          "details": {
+            "expansion_name": null,
+            "final_keys": [
+              "stage_defaults_config",
+              "stage_defaults_metadata"
+            ],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "scena",
+              "metadata_keys": [
+                "stage_defaults_config",
+                "stage_defaults_metadata"
+              ],
+              "name": "combined-feature-set"
+            },
+            "sources": [
+              "scena.explicit"
+            ],
+            "target_stage": null,
+            "to_path": null
+          },
+          "group": "metadata",
+          "kind": "metadata_resolution",
+          "origin": null,
+          "semantic_context": {
+            "entity": "scena",
+            "metadata_keys": [
+              "stage_defaults_config",
+              "stage_defaults_metadata"
+            ],
+            "name": "combined-feature-set"
+          },
+          "target_path": "scena.metadata"
+        },
+        {
+          "ast_path": "stages[1]",
+          "details": {
+            "expansion_name": null,
+            "final_keys": [
+              "owner"
+            ],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [],
+              "inherited_from": [
+                "scena.defaults"
+              ],
+              "metadata_keys": [
+                "owner"
+              ],
+              "name": "base",
+              "overlays": [],
+              "stage_type": "provider"
+            },
+            "sources": [
+              "scena.defaults",
+              "stage.explicit"
+            ],
+            "target_stage": null,
+            "to_path": null
+          },
+          "group": "metadata",
+          "kind": "metadata_resolution",
+          "origin": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [
+              "scena.defaults"
+            ],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "base",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.base"
+        },
+        {
+          "ast_path": "stages[2]",
+          "details": {
+            "expansion_name": null,
+            "final_keys": [
+              "owner"
+            ],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [],
+              "inherited_from": [
+                "scena.defaults",
+                "stages.base"
+              ],
+              "metadata_keys": [
+                "owner"
+              ],
+              "name": "derived",
+              "overlays": [],
+              "stage_type": "provider"
+            },
+            "sources": [
+              "scena.defaults",
+              "stage.explicit"
+            ],
+            "target_stage": null,
+            "to_path": null
+          },
+          "group": "metadata",
+          "kind": "metadata_resolution",
+          "origin": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [
+              "scena.defaults",
+              "stages.base"
+            ],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "derived",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.derived"
+        },
+        {
+          "ast_path": "stages[0]",
+          "details": {
+            "expansion_name": null,
+            "final_keys": [
+              "owner",
+              "priority"
+            ],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [
+                "macro_a"
+              ],
+              "inherited_from": [
+                "scena.defaults"
+              ],
+              "metadata_keys": [
+                "owner",
+                "priority"
+              ],
+              "name": "ingest",
+              "overlays": [
+                "ov_ingest"
+              ],
+              "stage_type": "provider"
+            },
+            "sources": [
+              "scena.defaults",
+              "stage.explicit"
+            ],
+            "target_stage": null,
+            "to_path": null
+          },
+          "group": "metadata",
+          "kind": "metadata_resolution",
+          "origin": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [
+              "macro_a"
+            ],
+            "inherited_from": [
+              "scena.defaults"
+            ],
+            "metadata_keys": [
+              "owner",
+              "priority"
+            ],
+            "name": "ingest",
+            "overlays": [
+              "ov_ingest"
+            ],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.ingest"
+        },
+        {
+          "ast_path": "stages[0].uses.macro_a[0].body.stages[0]",
+          "details": {
+            "expansion_name": null,
+            "final_keys": [
+              "owner"
+            ],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [
+                "macro_a",
+                "macro_b"
+              ],
+              "inherited_from": [
+                "ingest"
+              ],
+              "metadata_keys": [
+                "owner"
+              ],
+              "name": "ingest__macro_a__1__a",
+              "overlays": [],
+              "stage_type": "provider"
+            },
+            "sources": [
+              "scena.defaults",
+              "stage.explicit"
+            ],
+            "target_stage": null,
+            "to_path": null
+          },
+          "group": "metadata",
+          "kind": "metadata_resolution",
+          "origin": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [
+              "macro_a",
+              "macro_b"
+            ],
+            "inherited_from": [
+              "ingest"
+            ],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "ingest__macro_a__1__a",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.ingest__macro_a__1__a"
+        },
+        {
+          "ast_path": "stages[0].uses.macro_a[0].body.stages[0].uses.macro_b[0].body.stages[0]",
+          "details": {
+            "expansion_name": null,
+            "final_keys": [
+              "owner"
+            ],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [
+                "macro_a",
+                "macro_b"
+              ],
+              "inherited_from": [
+                "ingest__macro_a__1__a"
+              ],
+              "metadata_keys": [
+                "owner"
+              ],
+              "name": "ingest__macro_a__1__a__macro_b__1__b",
+              "overlays": [],
+              "stage_type": "provider"
+            },
+            "sources": [
+              "scena.defaults",
+              "stage.explicit"
+            ],
+            "target_stage": null,
+            "to_path": null
+          },
+          "group": "metadata",
+          "kind": "metadata_resolution",
+          "origin": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [
+              "macro_a",
+              "macro_b"
+            ],
+            "inherited_from": [
+              "ingest__macro_a__1__a"
+            ],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "ingest__macro_a__1__a__macro_b__1__b",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.ingest__macro_a__1__a__macro_b__1__b"
+        },
+        {
+          "ast_path": "transitions[0]",
+          "details": {
+            "expansion_name": null,
+            "final_keys": [
+              "owner"
+            ],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "transition",
+              "expansions": [],
+              "from": "ingest",
+              "inherited_from": [],
+              "metadata_keys": [
+                "owner"
+              ],
+              "overlays": [],
+              "to": "derived"
+            },
+            "sources": [
+              "transition.explicit"
+            ],
+            "target_stage": null,
+            "to_path": null
+          },
+          "group": "metadata",
+          "kind": "metadata_resolution",
+          "origin": null,
+          "semantic_context": {
+            "entity": "transition",
+            "expansions": [],
+            "from": "ingest",
+            "inherited_from": [],
+            "metadata_keys": [
+              "owner"
+            ],
+            "overlays": [],
+            "to": "derived"
+          },
+          "target_path": "transitions.ingest->derived"
+        },
+        {
+          "ast_path": "stages[0].uses.macro_a[0].body.transitions[0]",
+          "details": {
+            "expansion_name": null,
+            "final_keys": [],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "transition",
+              "expansions": [
+                "macro_a"
+              ],
+              "from": "ingest",
+              "inherited_from": [
+                "ingest"
+              ],
+              "metadata_keys": [],
+              "overlays": [],
+              "to": "ingest__macro_a__1__a"
+            },
+            "sources": [],
+            "target_stage": null,
+            "to_path": null
+          },
+          "group": "metadata",
+          "kind": "metadata_resolution",
+          "origin": null,
+          "semantic_context": {
+            "entity": "transition",
+            "expansions": [
+              "macro_a"
+            ],
+            "from": "ingest",
+            "inherited_from": [
+              "ingest"
+            ],
+            "metadata_keys": [],
+            "overlays": [],
+            "to": "ingest__macro_a__1__a"
+          },
+          "target_path": "transitions.ingest->ingest__macro_a__1__a"
+        },
+        {
+          "ast_path": "stages[0].uses.macro_a[0].body.stages[0].uses.macro_b[0].body.transitions[0]",
+          "details": {
+            "expansion_name": null,
+            "final_keys": [],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "transition",
+              "expansions": [
+                "macro_a",
+                "macro_b"
+              ],
+              "from": "ingest__macro_a__1__a",
+              "inherited_from": [
+                "ingest__macro_a__1__a"
+              ],
+              "metadata_keys": [],
+              "overlays": [],
+              "to": "ingest__macro_a__1__a__macro_b__1__b"
+            },
+            "sources": [],
+            "target_stage": null,
+            "to_path": null
+          },
+          "group": "metadata",
+          "kind": "metadata_resolution",
+          "origin": null,
+          "semantic_context": {
+            "entity": "transition",
+            "expansions": [
+              "macro_a",
+              "macro_b"
+            ],
+            "from": "ingest__macro_a__1__a",
+            "inherited_from": [
+              "ingest__macro_a__1__a"
+            ],
+            "metadata_keys": [],
+            "overlays": [],
+            "to": "ingest__macro_a__1__a__macro_b__1__b"
+          },
+          "target_path": "transitions.ingest__macro_a__1__a->ingest__macro_a__1__a__macro_b__1__b"
+        }
+      ]
+    },
+    "transitions": [
+      {
+        "condition": "ok",
+        "from_": "ingest",
+        "index": 0,
+        "metadata": {
+          "origin": {
+            "ast_path": "metadata",
+            "expansions": [],
+            "inherited_from": [],
+            "overlays": [],
+            "semantic_path": "metadata"
+          },
+          "values": {
+            "owner": "ops"
+          }
+        },
+        "origin": {
+          "ast_path": "transitions[0]",
+          "expansions": [],
+          "inherited_from": [],
+          "overlays": [],
+          "semantic_path": "transitions.ingest->derived"
+        },
+        "to": "derived"
+      },
+      {
+        "condition": null,
+        "from_": "ingest",
+        "index": 1,
+        "metadata": {
+          "origin": {
+            "ast_path": "stages[0].uses.macro_a[0].body.transitions[0]",
+            "expansions": [
+              "macro_a"
+            ],
+            "inherited_from": [
+              "ingest"
+            ],
+            "overlays": [],
+            "semantic_path": "stages.ingest.uses.macro_a[0].body.transitions[0]"
+          },
+          "values": {}
+        },
+        "origin": {
+          "ast_path": "stages[0].uses.macro_a[0].body.transitions[0]",
+          "expansions": [
+            "macro_a"
+          ],
+          "inherited_from": [
+            "ingest"
+          ],
+          "overlays": [],
+          "semantic_path": "stages.ingest.uses.macro_a[0].body.transitions[0]"
+        },
+        "to": "ingest__macro_a__1__a"
+      },
+      {
+        "condition": null,
+        "from_": "ingest__macro_a__1__a",
+        "index": 2,
+        "metadata": {
+          "origin": {
+            "ast_path": "stages[0].uses.macro_a[0].body.stages[0].uses.macro_b[0].body.transitions[0]",
+            "expansions": [
+              "macro_a",
+              "macro_b"
+            ],
+            "inherited_from": [
+              "ingest__macro_a__1__a"
+            ],
+            "overlays": [],
+            "semantic_path": "stages.ingest.uses.macro_a[0].body.stages.a.uses.macro_b[0].body.transitions[0]"
+          },
+          "values": {}
+        },
+        "origin": {
+          "ast_path": "stages[0].uses.macro_a[0].body.stages[0].uses.macro_b[0].body.transitions[0]",
+          "expansions": [
+            "macro_a",
+            "macro_b"
+          ],
+          "inherited_from": [
+            "ingest__macro_a__1__a"
+          ],
+          "overlays": [],
+          "semantic_path": "stages.ingest.uses.macro_a[0].body.stages.a.uses.macro_b[0].body.transitions[0]"
+        },
+        "to": "ingest__macro_a__1__a__macro_b__1__b"
+      }
+    ],
+    "version": null
+  },
+  "trace": {
+    "events": [
+      {
+        "ast_path": "stages[0]",
+        "details": {
+          "config_fields": [
+            "mode",
+            "name"
+          ],
+          "expansion_name": null,
+          "from_path": null,
+          "group": "overlay",
+          "metadata_fields": [
+            "priority"
+          ],
+          "origin": "ov_ingest",
+          "overlay_name": "ov_ingest",
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [
+              "macro_a"
+            ],
+            "inherited_from": [
+              "scena.defaults"
+            ],
+            "metadata_keys": [
+              "owner",
+              "priority"
+            ],
+            "name": "ingest",
+            "overlays": [
+              "ov_ingest"
+            ],
+            "stage_type": "provider"
+          },
+          "target_stage": "ingest",
+          "to_path": null
+        },
+        "group": "overlay",
+        "kind": "overlay_application",
+        "origin": "ov_ingest",
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [
+            "macro_a"
+          ],
+          "inherited_from": [
+            "scena.defaults"
+          ],
+          "metadata_keys": [
+            "owner",
+            "priority"
+          ],
+          "name": "ingest",
+          "overlays": [
+            "ov_ingest"
+          ],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.ingest"
+      },
+      {
+        "ast_path": "stages[0]",
+        "details": {
+          "expansion_name": "macro_a",
+          "from_path": null,
+          "group": "expansion",
+          "instantiated_stages": [
+            "ingest__macro_a__1__a"
+          ],
+          "instantiated_transitions": [
+            "ingest->ingest__macro_a__1__a"
+          ],
+          "nested": false,
+          "origin": "macro_a",
+          "overlay_name": null,
+          "parameters": {},
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [
+              "macro_a"
+            ],
+            "inherited_from": [
+              "scena.defaults"
+            ],
+            "metadata_keys": [
+              "owner",
+              "priority"
+            ],
+            "name": "ingest",
+            "overlays": [
+              "ov_ingest"
+            ],
+            "stage_type": "provider"
+          },
+          "target_stage": "ingest",
+          "to_path": null
+        },
+        "group": "expansion",
+        "kind": "expansion_application",
+        "origin": "macro_a",
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [
+            "macro_a"
+          ],
+          "inherited_from": [
+            "scena.defaults"
+          ],
+          "metadata_keys": [
+            "owner",
+            "priority"
+          ],
+          "name": "ingest",
+          "overlays": [
+            "ov_ingest"
+          ],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.ingest"
+      },
+      {
+        "ast_path": "stages[0].uses.macro_a[0].body.stages[0]",
+        "details": {
+          "expansion_name": "macro_b",
+          "from_path": null,
+          "group": "expansion",
+          "instantiated_stages": [
+            "ingest__macro_a__1__a__macro_b__1__b"
+          ],
+          "instantiated_transitions": [
+            "ingest__macro_a__1__a->ingest__macro_a__1__a__macro_b__1__b"
+          ],
+          "nested": true,
+          "origin": "macro_b",
+          "overlay_name": null,
+          "parameters": {},
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [
+              "macro_a",
+              "macro_b"
+            ],
+            "inherited_from": [
+              "ingest"
+            ],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "ingest__macro_a__1__a",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "target_stage": "ingest__macro_a__1__a",
+          "to_path": null
+        },
+        "group": "expansion",
+        "kind": "expansion_application",
+        "origin": "macro_b",
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [
+            "macro_a",
+            "macro_b"
+          ],
+          "inherited_from": [
+            "ingest"
+          ],
+          "metadata_keys": [
+            "owner"
+          ],
+          "name": "ingest__macro_a__1__a",
+          "overlays": [],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.ingest__macro_a__1__a"
+      },
+      {
+        "ast_path": "stages[1]",
+        "details": {
+          "expansion_name": null,
+          "from_path": "scena.defaults",
+          "group": "inheritance",
+          "merged_fields": [
+            "config.entry"
+          ],
+          "origin": "inheritance",
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [
+              "scena.defaults"
+            ],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "base",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "target_stage": null,
+          "to_path": "stages.base"
+        },
+        "group": "inheritance",
+        "kind": "inheritance_application",
+        "origin": "inheritance",
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [
+            "scena.defaults"
+          ],
+          "metadata_keys": [
+            "owner"
+          ],
+          "name": "base",
+          "overlays": [],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.base"
+      },
+      {
+        "ast_path": "stages[2]",
+        "details": {
+          "expansion_name": null,
+          "from_path": "scena.defaults",
+          "group": "inheritance",
+          "merged_fields": [
+            "config.entry"
+          ],
+          "origin": "inheritance",
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [
+              "scena.defaults",
+              "stages.base"
+            ],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "derived",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "target_stage": null,
+          "to_path": "stages.derived"
+        },
+        "group": "inheritance",
+        "kind": "inheritance_application",
+        "origin": "inheritance",
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [
+            "scena.defaults",
+            "stages.base"
+          ],
+          "metadata_keys": [
+            "owner"
+          ],
+          "name": "derived",
+          "overlays": [],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.derived"
+      },
+      {
+        "ast_path": "stages[2]",
+        "details": {
+          "expansion_name": null,
+          "from_path": "stages.base",
+          "group": "inheritance",
+          "merged_fields": [
+            "config.entry",
+            "config.extends",
+            "config.id",
+            "config.mode",
+            "metadata.owner"
+          ],
+          "origin": "inheritance",
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [
+              "scena.defaults",
+              "stages.base"
+            ],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "derived",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "target_stage": null,
+          "to_path": "stages.derived"
+        },
+        "group": "inheritance",
+        "kind": "inheritance_application",
+        "origin": "inheritance",
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [
+            "scena.defaults",
+            "stages.base"
+          ],
+          "metadata_keys": [
+            "owner"
+          ],
+          "name": "derived",
+          "overlays": [],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.derived"
+      },
+      {
+        "ast_path": "stages[0]",
+        "details": {
+          "expansion_name": null,
+          "from_path": "scena.defaults",
+          "group": "inheritance",
+          "merged_fields": [
+            "config.entry"
+          ],
+          "origin": "inheritance",
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [
+              "macro_a"
+            ],
+            "inherited_from": [
+              "scena.defaults"
+            ],
+            "metadata_keys": [
+              "owner",
+              "priority"
+            ],
+            "name": "ingest",
+            "overlays": [
+              "ov_ingest"
+            ],
+            "stage_type": "provider"
+          },
+          "target_stage": null,
+          "to_path": "stages.ingest"
+        },
+        "group": "inheritance",
+        "kind": "inheritance_application",
+        "origin": "inheritance",
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [
+            "macro_a"
+          ],
+          "inherited_from": [
+            "scena.defaults"
+          ],
+          "metadata_keys": [
+            "owner",
+            "priority"
+          ],
+          "name": "ingest",
+          "overlays": [
+            "ov_ingest"
+          ],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.ingest"
+      },
+      {
+        "ast_path": null,
+        "details": {
+          "expansion_name": null,
+          "final_keys": [
+            "stage_defaults_config",
+            "stage_defaults_metadata"
+          ],
+          "from_path": null,
+          "group": "metadata",
+          "origin": null,
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "scena",
+            "metadata_keys": [
+              "stage_defaults_config",
+              "stage_defaults_metadata"
+            ],
+            "name": "combined-feature-set"
+          },
+          "sources": [
+            "scena.explicit"
+          ],
+          "target_stage": null,
+          "to_path": null
+        },
+        "group": "metadata",
+        "kind": "metadata_resolution",
+        "origin": null,
+        "semantic_context": {
+          "entity": "scena",
+          "metadata_keys": [
+            "stage_defaults_config",
+            "stage_defaults_metadata"
+          ],
+          "name": "combined-feature-set"
+        },
+        "target_path": "scena.metadata"
+      },
+      {
+        "ast_path": "stages[1]",
+        "details": {
+          "expansion_name": null,
+          "final_keys": [
+            "owner"
+          ],
+          "from_path": null,
+          "group": "metadata",
+          "origin": null,
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [
+              "scena.defaults"
+            ],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "base",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "sources": [
+            "scena.defaults",
+            "stage.explicit"
+          ],
+          "target_stage": null,
+          "to_path": null
+        },
+        "group": "metadata",
+        "kind": "metadata_resolution",
+        "origin": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [
+            "scena.defaults"
+          ],
+          "metadata_keys": [
+            "owner"
+          ],
+          "name": "base",
+          "overlays": [],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.base"
+      },
+      {
+        "ast_path": "stages[2]",
+        "details": {
+          "expansion_name": null,
+          "final_keys": [
+            "owner"
+          ],
+          "from_path": null,
+          "group": "metadata",
+          "origin": null,
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [
+              "scena.defaults",
+              "stages.base"
+            ],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "derived",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "sources": [
+            "scena.defaults",
+            "stage.explicit"
+          ],
+          "target_stage": null,
+          "to_path": null
+        },
+        "group": "metadata",
+        "kind": "metadata_resolution",
+        "origin": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [
+            "scena.defaults",
+            "stages.base"
+          ],
+          "metadata_keys": [
+            "owner"
+          ],
+          "name": "derived",
+          "overlays": [],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.derived"
+      },
+      {
+        "ast_path": "stages[0]",
+        "details": {
+          "expansion_name": null,
+          "final_keys": [
+            "owner",
+            "priority"
+          ],
+          "from_path": null,
+          "group": "metadata",
+          "origin": null,
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [
+              "macro_a"
+            ],
+            "inherited_from": [
+              "scena.defaults"
+            ],
+            "metadata_keys": [
+              "owner",
+              "priority"
+            ],
+            "name": "ingest",
+            "overlays": [
+              "ov_ingest"
+            ],
+            "stage_type": "provider"
+          },
+          "sources": [
+            "scena.defaults",
+            "stage.explicit"
+          ],
+          "target_stage": null,
+          "to_path": null
+        },
+        "group": "metadata",
+        "kind": "metadata_resolution",
+        "origin": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [
+            "macro_a"
+          ],
+          "inherited_from": [
+            "scena.defaults"
+          ],
+          "metadata_keys": [
+            "owner",
+            "priority"
+          ],
+          "name": "ingest",
+          "overlays": [
+            "ov_ingest"
+          ],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.ingest"
+      },
+      {
+        "ast_path": "stages[0].uses.macro_a[0].body.stages[0]",
+        "details": {
+          "expansion_name": null,
+          "final_keys": [
+            "owner"
+          ],
+          "from_path": null,
+          "group": "metadata",
+          "origin": null,
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [
+              "macro_a",
+              "macro_b"
+            ],
+            "inherited_from": [
+              "ingest"
+            ],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "ingest__macro_a__1__a",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "sources": [
+            "scena.defaults",
+            "stage.explicit"
+          ],
+          "target_stage": null,
+          "to_path": null
+        },
+        "group": "metadata",
+        "kind": "metadata_resolution",
+        "origin": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [
+            "macro_a",
+            "macro_b"
+          ],
+          "inherited_from": [
+            "ingest"
+          ],
+          "metadata_keys": [
+            "owner"
+          ],
+          "name": "ingest__macro_a__1__a",
+          "overlays": [],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.ingest__macro_a__1__a"
+      },
+      {
+        "ast_path": "stages[0].uses.macro_a[0].body.stages[0].uses.macro_b[0].body.stages[0]",
+        "details": {
+          "expansion_name": null,
+          "final_keys": [
+            "owner"
+          ],
+          "from_path": null,
+          "group": "metadata",
+          "origin": null,
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [
+              "macro_a",
+              "macro_b"
+            ],
+            "inherited_from": [
+              "ingest__macro_a__1__a"
+            ],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "ingest__macro_a__1__a__macro_b__1__b",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "sources": [
+            "scena.defaults",
+            "stage.explicit"
+          ],
+          "target_stage": null,
+          "to_path": null
+        },
+        "group": "metadata",
+        "kind": "metadata_resolution",
+        "origin": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [
+            "macro_a",
+            "macro_b"
+          ],
+          "inherited_from": [
+            "ingest__macro_a__1__a"
+          ],
+          "metadata_keys": [
+            "owner"
+          ],
+          "name": "ingest__macro_a__1__a__macro_b__1__b",
+          "overlays": [],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.ingest__macro_a__1__a__macro_b__1__b"
+      },
+      {
+        "ast_path": "transitions[0]",
+        "details": {
+          "expansion_name": null,
+          "final_keys": [
+            "owner"
+          ],
+          "from_path": null,
+          "group": "metadata",
+          "origin": null,
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "transition",
+            "expansions": [],
+            "from": "ingest",
+            "inherited_from": [],
+            "metadata_keys": [
+              "owner"
+            ],
+            "overlays": [],
+            "to": "derived"
+          },
+          "sources": [
+            "transition.explicit"
+          ],
+          "target_stage": null,
+          "to_path": null
+        },
+        "group": "metadata",
+        "kind": "metadata_resolution",
+        "origin": null,
+        "semantic_context": {
+          "entity": "transition",
+          "expansions": [],
+          "from": "ingest",
+          "inherited_from": [],
+          "metadata_keys": [
+            "owner"
+          ],
+          "overlays": [],
+          "to": "derived"
+        },
+        "target_path": "transitions.ingest->derived"
+      },
+      {
+        "ast_path": "stages[0].uses.macro_a[0].body.transitions[0]",
+        "details": {
+          "expansion_name": null,
+          "final_keys": [],
+          "from_path": null,
+          "group": "metadata",
+          "origin": null,
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "transition",
+            "expansions": [
+              "macro_a"
+            ],
+            "from": "ingest",
+            "inherited_from": [
+              "ingest"
+            ],
+            "metadata_keys": [],
+            "overlays": [],
+            "to": "ingest__macro_a__1__a"
+          },
+          "sources": [],
+          "target_stage": null,
+          "to_path": null
+        },
+        "group": "metadata",
+        "kind": "metadata_resolution",
+        "origin": null,
+        "semantic_context": {
+          "entity": "transition",
+          "expansions": [
+            "macro_a"
+          ],
+          "from": "ingest",
+          "inherited_from": [
+            "ingest"
+          ],
+          "metadata_keys": [],
+          "overlays": [],
+          "to": "ingest__macro_a__1__a"
+        },
+        "target_path": "transitions.ingest->ingest__macro_a__1__a"
+      },
+      {
+        "ast_path": "stages[0].uses.macro_a[0].body.stages[0].uses.macro_b[0].body.transitions[0]",
+        "details": {
+          "expansion_name": null,
+          "final_keys": [],
+          "from_path": null,
+          "group": "metadata",
+          "origin": null,
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "transition",
+            "expansions": [
+              "macro_a",
+              "macro_b"
+            ],
+            "from": "ingest__macro_a__1__a",
+            "inherited_from": [
+              "ingest__macro_a__1__a"
+            ],
+            "metadata_keys": [],
+            "overlays": [],
+            "to": "ingest__macro_a__1__a__macro_b__1__b"
+          },
+          "sources": [],
+          "target_stage": null,
+          "to_path": null
+        },
+        "group": "metadata",
+        "kind": "metadata_resolution",
+        "origin": null,
+        "semantic_context": {
+          "entity": "transition",
+          "expansions": [
+            "macro_a",
+            "macro_b"
+          ],
+          "from": "ingest__macro_a__1__a",
+          "inherited_from": [
+            "ingest__macro_a__1__a"
+          ],
+          "metadata_keys": [],
+          "overlays": [],
+          "to": "ingest__macro_a__1__a__macro_b__1__b"
+        },
+        "target_path": "transitions.ingest__macro_a__1__a->ingest__macro_a__1__a__macro_b__1__b"
+      }
+    ]
+  }
+}

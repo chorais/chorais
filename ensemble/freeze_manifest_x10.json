@@ -1,0 +1,528 @@
+{
+  "compatibility": {
+    "frozen_core_compatibility": "xm8",
+    "language_semantics": "unchanged",
+    "runtime_modes": "unchanged"
+  },
+  "files": [
+    {
+      "path": "ensemble/__init__.py",
+      "sha256": "231d682082f9fb6b46a2a9ddccdd3682792bf391686f71a9a40f8cf0cf6346a5",
+      "size_bytes": 336
+    },
+    {
+      "path": "ensemble/cli/__init__.py",
+      "sha256": "2c8d85f2dc2bae37c36273c253196b767d1db2069be3901a2a605dc60936346e",
+      "size_bytes": 107
+    },
+    {
+      "path": "ensemble/cli/cli_extensions.py",
+      "sha256": "7c20e73ad6bb94f68f4454028301a50a5c76a8c18d600209192b7c8cdada6840",
+      "size_bytes": 7226
+    },
+    {
+      "path": "ensemble/cli/onboard.py",
+      "sha256": "0fc1ee75c52aa8bc53096c9f2a8251d5628345e6fe4ee160f4aed84650fd8698",
+      "size_bytes": 5814
+    },
+    {
+      "path": "ensemble/cluster_legacy/__init__.py",
+      "sha256": "999b0d411f48a8ec60cbc5759f2ce69341bb1747e5ea0eeff9a63b8b758930f5",
+      "size_bytes": 247
+    },
+    {
+      "path": "ensemble/cluster_legacy/registry.py",
+      "sha256": "d148b0274849f633189b69b8d3286737814e8a94e943a164066d63253394d71d",
+      "size_bytes": 9620
+    },
+    {
+      "path": "ensemble/docs/__init__.py",
+      "sha256": "04659462ca90fab33b706922d9540366fcb3bb8ccf683398d13094aaa61a9d85",
+      "size_bytes": 116
+    },
+    {
+      "path": "ensemble/docs/bundles/x10/bundle.json",
+      "sha256": "0b9ab521769b245850edce25ab6520cf0da9af4d968ef4c9fd7e178bbd2af0aa",
+      "size_bytes": 4067
+    },
+    {
+      "path": "ensemble/docs/bundles/xm8/bundle.json",
+      "sha256": "b2a00346efb5b41141bbb9f9093bf16175f7cc6482c88049ec734c2764d955ef",
+      "size_bytes": 1231
+    },
+    {
+      "path": "ensemble/docs/site_builder.py",
+      "sha256": "09a454711106c73b06635a6f9247528014d3f09593711854d05cadc1276b06fd",
+      "size_bytes": 14939
+    },
+    {
+      "path": "ensemble/docs/templates/base.html",
+      "sha256": "3e41074b291aedfe4ac1af1234c162552c0b194572b3ba4131912d6da9e82e3b",
+      "size_bytes": 1580
+    },
+    {
+      "path": "ensemble/docs/templates/index.html",
+      "sha256": "b5eaa713007b67be7bef0f554d146939e9b63362441faacc4c1c45d1aff6823a",
+      "size_bytes": 165
+    },
+    {
+      "path": "ensemble/docs/templates/page.html",
+      "sha256": "2522197454004a79df41bb18e5450f9063622f2a6bdaa73d8093a9f2c13c934d",
+      "size_bytes": 63
+    },
+    {
+      "path": "ensemble/docs/templates/search.html",
+      "sha256": "9c766b330d92852b7459df489fb99d1e47c1e73bb6fe35acbe4ec42a792ec898",
+      "size_bytes": 141
+    },
+    {
+      "path": "ensemble/examples/__init__.py",
+      "sha256": "b1733b3676466a674e112c149795493bc8ceed6f6d498b5b52865c5dee4d370b",
+      "size_bytes": 138
+    },
+    {
+      "path": "ensemble/examples/cli/cli_pipeline_walkthrough/example.json",
+      "sha256": "153e6bf65a89abf43a4c2cc8843aa009bec311cbd18a47a1372980352cd7eaa0",
+      "size_bytes": 508
+    },
+    {
+      "path": "ensemble/examples/cli/cli_pipeline_walkthrough/source.chord",
+      "sha256": "6974328c977fbdf410f3530fd6acba23cf2f15b2145071a699cfb914377059ec",
+      "size_bytes": 341
+    },
+    {
+      "path": "ensemble/examples/gallery.py",
+      "sha256": "0196f6894469354d444e7ed55cf2d08f54c0a27523f05f97ea5ce8628d096105",
+      "size_bytes": 6945
+    },
+    {
+      "path": "ensemble/examples/index.json",
+      "sha256": "97635b96a6cc140932ed6200ca7238738543f02deae67691b9027b2e993fbcb8",
+      "size_bytes": 2540
+    },
+    {
+      "path": "ensemble/examples/language/basic_syntax/example.json",
+      "sha256": "92a2244e20bd84f2ae2ee5eb26cd0cc139e6cc7a78c0df2a9149a1e1e50a88df",
+      "size_bytes": 525
+    },
+    {
+      "path": "ensemble/examples/language/basic_syntax/source.chord",
+      "sha256": "7534e3d88204203c6abeaf880e624f3f5833ff2221ccf8fcec52e793f1e5594c",
+      "size_bytes": 336
+    },
+    {
+      "path": "ensemble/examples/language/governance_transitions/example.json",
+      "sha256": "4939f6cda07dcbc71df15500fbdc99e033a894b2275ce1c2ba0b35a2fd038bcc",
+      "size_bytes": 553
+    },
+    {
+      "path": "ensemble/examples/language/governance_transitions/source.chord",
+      "sha256": "ae54552b7c062e24e9b55b25087616fe068b8588ee0d2f955c987b5a4bad6a84",
+      "size_bytes": 451
+    },
+    {
+      "path": "ensemble/examples/lsp/lsp_editor_workflow/example.json",
+      "sha256": "6e58b4d99011c53bfc207ff6fad55c3ea6c8e5c8de63ba3a6b01e4b17c0469d4",
+      "size_bytes": 531
+    },
+    {
+      "path": "ensemble/examples/lsp/lsp_editor_workflow/source.chord",
+      "sha256": "1db9e67d524b0213016bac4e9b857744b8e7e68b6bed2f73564099dec38c11c9",
+      "size_bytes": 376
+    },
+    {
+      "path": "ensemble/examples/personas/persona_compatibility_workflow/example.json",
+      "sha256": "16a79623140f02299be2be08979a18148c8ebe982848ac558a1b5fef2105edd6",
+      "size_bytes": 554
+    },
+    {
+      "path": "ensemble/examples/personas/persona_compatibility_workflow/source.chord",
+      "sha256": "a251e5311bb4d5a951ba5da327f9e30875b1597f4110221dc18106c86c977ffa",
+      "size_bytes": 468
+    },
+    {
+      "path": "ensemble/examples/providers/provider_selection_workflow/example.json",
+      "sha256": "7de8b11339d86d71dcf41e06dfcc28a2053d602746f3b10c12540a792267d000",
+      "size_bytes": 556
+    },
+    {
+      "path": "ensemble/examples/providers/provider_selection_workflow/source.chord",
+      "sha256": "383a4cf85347af5ac59583ebd17955cb1b01d24cb5b8a573837a7cdc034b3a5f",
+      "size_bytes": 470
+    },
+    {
+      "path": "ensemble/examples/scena_library/macro_strict_guard/example.json",
+      "sha256": "5584cbb2b4644fdf11e6b5e93f27434c3d4c600771829a72bdd28693fe808a79",
+      "size_bytes": 521
+    },
+    {
+      "path": "ensemble/examples/scena_library/macro_strict_guard/source.chord",
+      "sha256": "fce4de74d8cd929f7ea7cda16f29e456163ee81c8ef0c0f9f601e749511dbba1",
+      "size_bytes": 336
+    },
+    {
+      "path": "ensemble/examples/scena_library/template_two_stage/example.json",
+      "sha256": "ae65d563169a7f7a9c78df2074220c27aff10482dd4cce7c169889db4feb3ee3",
+      "size_bytes": 551
+    },
+    {
+      "path": "ensemble/examples/scena_library/template_two_stage/source.chord",
+      "sha256": "86e453f1d2d04cfdaef805ea619a9b5cd7e67946ec3a525f26a526448b75d8a1",
+      "size_bytes": 354
+    },
+    {
+      "path": "ensemble/freeze_manifest_x10.json",
+      "sha256": "299cbf94e3d990fd835021b12f974e87f63564d1f3821a445fca61b1dc910bdc",
+      "size_bytes": 18614
+    },
+    {
+      "path": "ensemble/governor_legacy/__init__.py",
+      "sha256": "aa5a360409f808119bba6b52faede0a606cdd5cb3f94e9917e85784cbd5863d2",
+      "size_bytes": 1145
+    },
+    {
+      "path": "ensemble/governor_legacy/backend/__init__.py",
+      "sha256": "d760f4d7ea770a35526a9c4e8558ea239e831811738a838e3c1f30627cbcd6ab",
+      "size_bytes": 396
+    },
+    {
+      "path": "ensemble/governor_legacy/backend/interface.py",
+      "sha256": "a173cfac03f98f9608927948b3f3fe577b14b46262b0f8f4bc7131da7c623b6a",
+      "size_bytes": 3765
+    },
+    {
+      "path": "ensemble/governor_legacy/models.py",
+      "sha256": "6329e37438246d8a2e290057db9870ac928dc34141eba477638eb55c4028276d",
+      "size_bytes": 18253
+    },
+    {
+      "path": "ensemble/governor_legacy/registry.py",
+      "sha256": "aeced4194fe3cf535ffa5e9024944412b07bacc8698e9238bba59c8141330a67",
+      "size_bytes": 2724
+    },
+    {
+      "path": "ensemble/index.json",
+      "sha256": "52863f7b3382fe3e2f90bb302eb5977145850199f002d84ae52617430da0001b",
+      "size_bytes": 1750
+    },
+    {
+      "path": "ensemble/ingress_legacy/__init__.py",
+      "sha256": "712029593a1fa0a4b63c9a1120b98e8de09e08c5d022e42f126a55fa6fa8e7b4",
+      "size_bytes": 1224
+    },
+    {
+      "path": "ensemble/ingress_legacy/backend/__init__.py",
+      "sha256": "1efa9871468fec6d2f96f47bcb4cf7ae9b2d3c62b129e0b8452091736540abae",
+      "size_bytes": 388
+    },
+    {
+      "path": "ensemble/ingress_legacy/backend/interface.py",
+      "sha256": "a132af5220e3eccc5cb09a27b495c5b5b102eda774cb084518d21f69511d6d09",
+      "size_bytes": 3727
+    },
+    {
+      "path": "ensemble/ingress_legacy/models.py",
+      "sha256": "bb3299fc5308be0865f395b3b94fdf91c7698096a7dc5f97e2dee3cadafb1c24",
+      "size_bytes": 14571
+    },
+    {
+      "path": "ensemble/ingress_legacy/registry.py",
+      "sha256": "cf99e3a851506c1891c66c7444439de93934f9121d963cc6ace1f680bed81e54",
+      "size_bytes": 3061
+    },
+    {
+      "path": "ensemble/lsp/__init__.py",
+      "sha256": "525b2cfa85b24feba61adacfa272f7413ee1dc524699da90634b5696c06db104",
+      "size_bytes": 130
+    },
+    {
+      "path": "ensemble/lsp/completion_provider.py",
+      "sha256": "36f13f0a4aa251a43f4b16a41b2070694c2c927931cdabcba15c3a7da44004ee",
+      "size_bytes": 1705
+    },
+    {
+      "path": "ensemble/lsp/diagnostics_adapter.py",
+      "sha256": "f1af7f38583c6f77fabbcacb12b896bfd8d99349843bf6bde123cfd75182ed95",
+      "size_bytes": 1436
+    },
+    {
+      "path": "ensemble/lsp/document_store.py",
+      "sha256": "149c6c33f2f4fa80502cb85b645612c24897678288e591fd9407846679656238",
+      "size_bytes": 1110
+    },
+    {
+      "path": "ensemble/lsp/metadata_extractors.py",
+      "sha256": "3a3e02ef3a1481a7925d2195e2c65cb68c0a3dcf5b895d422cdf8030358473bb",
+      "size_bytes": 4453
+    },
+    {
+      "path": "ensemble/lsp/positions.py",
+      "sha256": "90a6418fe877ecc4e9b2a301ed32e4c7624a02a520d7070b02b5ac50ef138b66",
+      "size_bytes": 1468
+    },
+    {
+      "path": "ensemble/lsp/resolvers.py",
+      "sha256": "5dcb7b049479fde2d93d69b6118118ad005672ea0131a0b109be3be6da8e04e7",
+      "size_bytes": 2430
+    },
+    {
+      "path": "ensemble/lsp/server.py",
+      "sha256": "6ae5c250337226c918a376405cbd6dd1ac28f0d34e5140aba0f42f57cd871701",
+      "size_bytes": 8427
+    },
+    {
+      "path": "ensemble/lsp/syntax_tokeniser.py",
+      "sha256": "f99bfbaa040bdfc658edecca9120b4ab2655bbfeac969b75d779b94ecdf17608",
+      "size_bytes": 1169
+    },
+    {
+      "path": "ensemble/lsp/vscode/extension.json",
+      "sha256": "16704f72850959499070c6de72501bf9919e288f3b908c0da93741b5bb29a822",
+      "size_bytes": 433
+    },
+    {
+      "path": "ensemble/onboarding/__init__.py",
+      "sha256": "d02914b792e0ebccde82c3f0f330b75c6caac8b4ac8c1faca20d88bdbadf07d1",
+      "size_bytes": 62
+    },
+    {
+      "path": "ensemble/onboarding/cli_walkthrough.txt",
+      "sha256": "ee6addfcfd8fd3de0a26addd04fd5515e007e804ad2277c45848b5433ccb079f",
+      "size_bytes": 254
+    },
+    {
+      "path": "ensemble/onboarding/example_walkthroughs/example1_basic.txt",
+      "sha256": "916d5a6d410e7b739f05d22d72da979d2641eb5da83d7dc1039709c4647fb119",
+      "size_bytes": 262
+    },
+    {
+      "path": "ensemble/onboarding/example_walkthroughs/example2_provider_persona.txt",
+      "sha256": "026799cdc60b62be1917af6b39d64f2889a82817cdc66f855c5ca2f6f6baaa5a",
+      "size_bytes": 290
+    },
+    {
+      "path": "ensemble/onboarding/example_walkthroughs/example3_scena_library.txt",
+      "sha256": "38c6a411019f0636bfd6a1d2ed67a4012ff1dd827c488dded9ad6c70a9647778",
+      "size_bytes": 275
+    },
+    {
+      "path": "ensemble/onboarding/examples/example1_basic/expected_canonical.json",
+      "sha256": "ed62860bde0459d984561113e1f7aa18149ce3e287978d1421743f2a5affe0ea",
+      "size_bytes": 299
+    },
+    {
+      "path": "ensemble/onboarding/examples/example1_basic/input.chord",
+      "sha256": "493673d9b558f52b1b2da1ad00405f3a93f2a75548ae749b658eb107dda9f23e",
+      "size_bytes": 356
+    },
+    {
+      "path": "ensemble/onboarding/examples/example1_basic/walkthrough.md",
+      "sha256": "46fe3b189de0a3779da51bef5e44c31ef8c2c3a867f2cf46701c02388fc37562",
+      "size_bytes": 520
+    },
+    {
+      "path": "ensemble/onboarding/examples/example2_provider_persona/expected_canonical.json",
+      "sha256": "e87fb59477fdab6acc158004e906e44f18c83865af6151f3151759964f111857",
+      "size_bytes": 321
+    },
+    {
+      "path": "ensemble/onboarding/examples/example2_provider_persona/input.chord",
+      "sha256": "f35a8aa9a6649008e46cc4a5027f65afacd3573c57241b3598627d999f107d36",
+      "size_bytes": 600
+    },
+    {
+      "path": "ensemble/onboarding/examples/example2_provider_persona/walkthrough.md",
+      "sha256": "71a83d7591525f09ccae27aa711980ce3284ef241f70fd8c9cd3883a160ae30d",
+      "size_bytes": 637
+    },
+    {
+      "path": "ensemble/onboarding/examples/example3_scena_library/expected_canonical.json",
+      "sha256": "4bed409034083c2559ed5d290079118d549d315fdeafa4528ccd211c2ab0ba6a",
+      "size_bytes": 315
+    },
+    {
+      "path": "ensemble/onboarding/examples/example3_scena_library/input.chord",
+      "sha256": "3486e2084ad597c08222426a952e72b8e6132526e605f9df4ff21a093a72a68a",
+      "size_bytes": 370
+    },
+    {
+      "path": "ensemble/onboarding/examples/example3_scena_library/walkthrough.md",
+      "sha256": "4be31d5a6f63b0d2c55566d440901afa37f6cff10b3b1522b2282be65503c37c",
+      "size_bytes": 570
+    },
+    {
+      "path": "ensemble/onboarding/intro.txt",
+      "sha256": "e0ee9ca73bc17c1488555d6ed3114b2b9f17da32fc6b5f4a536716797f272da9",
+      "size_bytes": 462
+    },
+    {
+      "path": "ensemble/onboarding/lsp_walkthrough.txt",
+      "sha256": "093c937f7e62e21e0073a43894c646a027d34d3460b8909f6b467d12d0ff606e",
+      "size_bytes": 247
+    },
+    {
+      "path": "ensemble/onboarding/pipeline_overview.txt",
+      "sha256": "1cde672c54aa51dcd613337e1bd6e6d34dab49b852c0bdc38bb8ae17b3d24d48",
+      "size_bytes": 354
+    },
+    {
+      "path": "ensemble/onboarding/providers_personas.txt",
+      "sha256": "410db5ae5632aa82f244f394a2342cdfd33e3a87f6d2202024d63f5693477284",
+      "size_bytes": 365
+    },
+    {
+      "path": "ensemble/onboarding/scena_library.txt",
+      "sha256": "a44f8852a3e411612461c1d66b754b6bfb89951d12ba201a464e4ebb46eac92f",
+      "size_bytes": 325
+    },
+    {
+      "path": "ensemble/persona_legacy/__init__.py",
+      "sha256": "e45cf58eea820e684157a6d636fca61e18debb2001b354d3421937dd05eb47e1",
+      "size_bytes": 249
+    },
+    {
+      "path": "ensemble/persona_legacy/registry.py",
+      "sha256": "ce35d04c836e73c7bd25de4db30749c516c8809fd6be0c62034e51cef1fe6bfb",
+      "size_bytes": 9728
+    },
+    {
+      "path": "ensemble/personas/__init__.py",
+      "sha256": "9bd68728aaa1fc0ed7d0070b5dd1a7520187c8c17177e29d8db479b1be42e3b1",
+      "size_bytes": 695
+    },
+    {
+      "path": "ensemble/personas/adapter_interface.py",
+      "sha256": "9161583dca629ebff27dab89d663d50e769fc3ad76e63c75a5d29d368bbb972f",
+      "size_bytes": 640
+    },
+    {
+      "path": "ensemble/personas/adapters.py",
+      "sha256": "5a7185f4809b5d677874a168167d0ac9efaca916b4376d9776632314cd431def",
+      "size_bytes": 1510
+    },
+    {
+      "path": "ensemble/personas/bundles/analyst_core/persona.json",
+      "sha256": "579152393d8b93adc18a8e58766e34cd2fd6bbc4bedd002dfbab5c33eb068d44",
+      "size_bytes": 847
+    },
+    {
+      "path": "ensemble/personas/bundles/operator_guard/persona.json",
+      "sha256": "497030b4a122219212b13736bef9507319b0dfa9bc2721bb371ba69728472da6",
+      "size_bytes": 832
+    },
+    {
+      "path": "ensemble/personas/registry.py",
+      "sha256": "85336ce3f216edaf0c9cc4e5d0846479009808f8e7f6667685ec5fa815fd46c6",
+      "size_bytes": 6577
+    },
+    {
+      "path": "ensemble/personas/schema.py",
+      "sha256": "a02980f1d8d2ed8eae62006600098746cec2da34792f1f63b6c5ae67a7c80418",
+      "size_bytes": 7652
+    },
+    {
+      "path": "ensemble/pipes_legacy/__init__.py",
+      "sha256": "427e279677d0a398a10c2eea9f4ffbddbc53fb369ec7485e76dafae1f286ca6d",
+      "size_bytes": 711
+    },
+    {
+      "path": "ensemble/pipes_legacy/adapter.py",
+      "sha256": "01e92b456648a82a6bcd0491713bb6ef18c2a7a57323b376433baf1297437322",
+      "size_bytes": 2069
+    },
+    {
+      "path": "ensemble/pipes_legacy/registry.py",
+      "sha256": "1980f88456e68defba89a1fb8161f73455f46b0ead3fcc5283c779d71ef2eb6a",
+      "size_bytes": 7473
+    },
+    {
+      "path": "ensemble/providers/__init__.py",
+      "sha256": "b5558aba86c41d68a0a9ef8e3639a3b337d1ae4698a75913f9c9619352a256e0",
+      "size_bytes": 704
+    },
+    {
+      "path": "ensemble/providers/adapter_interface.py",
+      "sha256": "41e01026d63c3f1e102eb5dfbddc0705649ff23b8763fc8f8a6304cafce94ede",
+      "size_bytes": 815
+    },
+    {
+      "path": "ensemble/providers/adapters.py",
+      "sha256": "ccb01d47ebbf85984982ede0cb81b19d8f0d3d6fd28f8811d1608de09f036305",
+      "size_bytes": 2372
+    },
+    {
+      "path": "ensemble/providers/bundles/echo_basic/provider.json",
+      "sha256": "f979f0dbf2a15e3d34aeeebd209aa68dabd0c334608609168796b8d247e9cc3b",
+      "size_bytes": 752
+    },
+    {
+      "path": "ensemble/providers/bundles/upper_ops/provider.json",
+      "sha256": "e304a725e39a424eb220096ce35feca8d2053f94eb8c39e8ff05028018b6aecc",
+      "size_bytes": 755
+    },
+    {
+      "path": "ensemble/providers/registry.py",
+      "sha256": "4c3cfcffe24fc5d271c15502968fba53ee5c75231d227172e430f5666195a99f",
+      "size_bytes": 6920
+    },
+    {
+      "path": "ensemble/providers/schema.py",
+      "sha256": "8275beb8cecb2c89f238f80501d9d1f15b1d46330235773605342714dafd2afa",
+      "size_bytes": 7813
+    },
+    {
+      "path": "ensemble/providers_legacy/__init__.py",
+      "sha256": "c56041bb790552123eda58cd50f4864b6e4e186161ad2d2ae944dc8ab3db814c",
+      "size_bytes": 1097
+    },
+    {
+      "path": "ensemble/providers_legacy/adapter.py",
+      "sha256": "a9fa1b8ada6a43b85af5f56964fc7948d1a5c5cd7b8f616b3850b279466c354f",
+      "size_bytes": 1553
+    },
+    {
+      "path": "ensemble/providers_legacy/mock_provider.py",
+      "sha256": "eba98e81d7e4918c8112e3cd51809953c47cc38fddeb742600816e4b40c26336",
+      "size_bytes": 2942
+    },
+    {
+      "path": "ensemble/providers_legacy/models.py",
+      "sha256": "b98a6e377db51bcac1e646d026c3dc668af5de7caaa6b86e4e873c8b04cd7710",
+      "size_bytes": 16103
+    },
+    {
+      "path": "ensemble/providers_legacy/registry.py",
+      "sha256": "ef963ae64ed5e27c48f35d13f82616d8ab54ae2b18ea144bb3ad186ad6d374a1",
+      "size_bytes": 12171
+    },
+    {
+      "path": "ensemble/scena_library/__init__.py",
+      "sha256": "acc20aeb8186964cd43cd5172d10673badcc86745a0d4fd6b22816b17827945b",
+      "size_bytes": 597
+    },
+    {
+      "path": "ensemble/scena_library/bundles/core_patterns/library.json",
+      "sha256": "8573803bee65e2626afb77d0904024ea0bec34aacd77bcdf99fbbc65cc06b7eb",
+      "size_bytes": 7561
+    },
+    {
+      "path": "ensemble/scena_library/registry.py",
+      "sha256": "aa62b88a1e8eb25493f595b8e260defc0945fd4d89ea5cdeaf80860ceb2334d2",
+      "size_bytes": 7643
+    },
+    {
+      "path": "ensemble/scena_library/schema.py",
+      "sha256": "5ee544ae64499ecfe6955c6de05324dc753d16e91ed58ec1c53c13991578a45a",
+      "size_bytes": 11918
+    }
+  ],
+  "namespace": "ensemble",
+  "provenance": {
+    "generated_at_utc": "2026-05-29T00:00:00Z",
+    "lane": "X.10",
+    "source_commit": "workspace-uncommitted",
+    "tranche": "X.10.N"
+  },
+  "schema_version": "x10.ensemble.freeze_manifest.v1",
+  "version": "x10n"
+}

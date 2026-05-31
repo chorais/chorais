@@ -1,0 +1,3 @@
+expansion > cluster ClusterDefaults@1.0 {
+  description: "cluster defaults"
+}

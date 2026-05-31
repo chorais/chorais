@@ -1,0 +1,23 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > MainSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > InvalidIngressHost@1.0 {
+  ingress {
+    api {
+      entrypoint: "/api"
+    }
+  }
+  run {
+    chorus: MainSuite@1.0
+  }
+}

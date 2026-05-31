@@ -1,0 +1,84 @@
+{
+  "modules": [
+    {
+      "file_count": 7,
+      "module": "providers",
+      "path": "ensemble/providers"
+    },
+    {
+      "file_count": 7,
+      "module": "personas",
+      "path": "ensemble/personas"
+    },
+    {
+      "file_count": 4,
+      "module": "scena_library",
+      "path": "ensemble/scena_library"
+    },
+    {
+      "file_count": 3,
+      "module": "cli",
+      "path": "ensemble/cli"
+    },
+    {
+      "file_count": 10,
+      "module": "lsp",
+      "path": "ensemble/lsp"
+    },
+    {
+      "file_count": 8,
+      "module": "docs",
+      "path": "ensemble/docs"
+    },
+    {
+      "file_count": 19,
+      "module": "examples",
+      "path": "ensemble/examples"
+    },
+    {
+      "file_count": 19,
+      "module": "onboarding",
+      "path": "ensemble/onboarding"
+    },
+    {
+      "file_count": 2,
+      "module": "persona_legacy",
+      "path": "ensemble/persona_legacy"
+    },
+    {
+      "file_count": 5,
+      "module": "providers_legacy",
+      "path": "ensemble/providers_legacy"
+    },
+    {
+      "file_count": 3,
+      "module": "pipes_legacy",
+      "path": "ensemble/pipes_legacy"
+    },
+    {
+      "file_count": 5,
+      "module": "ingress_legacy",
+      "path": "ensemble/ingress_legacy"
+    },
+    {
+      "file_count": 5,
+      "module": "governor_legacy",
+      "path": "ensemble/governor_legacy"
+    },
+    {
+      "file_count": 2,
+      "module": "cluster_legacy",
+      "path": "ensemble/cluster_legacy"
+    }
+  ],
+  "namespace": "ensemble",
+  "provenance": {
+    "deterministic_ordering": true,
+    "generated_at_utc": "2026-05-29T00:00:00Z",
+    "lane": "X.10",
+    "tranche": "X.10.N"
+  },
+  "schema_version": "x10.ensemble.index.v1",
+  "title": "Chorais Ensemble Ecosystem Index",
+  "version": "x10n"
+}

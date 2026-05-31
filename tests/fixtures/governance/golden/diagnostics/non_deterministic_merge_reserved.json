@@ -1,0 +1,24 @@
+[
+  {
+    "code": "governance.merge.non_deterministic",
+    "details": {
+      "block": "governance",
+      "key": "example_key",
+      "conflict_info": "RESERVED: This diagnostic is declared but not currently triggered by X.5.7 implementation. It is reserved for future use when more flexible merge policies are introduced."
+    },
+    "entity": {
+      "kind": "persona",
+      "name_version": "PersonaReserved@1.0"
+    },
+    "governance": {
+      "posture_ref": null,
+      "profiles": []
+    },
+    "message": "Non-deterministic merge conflict detected (reserved for future use).",
+    "stage": "merge",
+    "source": {
+      "file": "<unknown>",
+      "span": "<unknown>"
+    }
+  }
+]

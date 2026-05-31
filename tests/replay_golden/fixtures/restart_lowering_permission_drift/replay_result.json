@@ -1,0 +1,415 @@
+{
+  "audit_record": {
+    "admissibility": {
+      "allowed": false,
+      "envelope_hash": "eafbb17838105a28c2069cbbbfb7745d56fc82eea652fa0884a229c9a57d889f",
+      "evaluated_at": "<runtime_volatile_timestamp>",
+      "reasons": [
+        {
+          "code": "runtime_ceilings.recursion_depth_exceeded",
+          "details": {
+            "actual": 1,
+            "expected": 0,
+            "field": "max_recursion_depth"
+          },
+          "entity_kind": "execution",
+          "entity_name_version": "<runtime>",
+          "message": "Recursion depth 1 exceeds ceiling 0",
+          "posture_ref": null,
+          "profiles": [],
+          "source_file": "<runtime>",
+          "source_span": "<runtime>",
+          "stage": "runtime_ceilings"
+        },
+        {
+          "code": "runtime_failure.scena_lowering_incompatible",
+          "details": {
+            "fatal": true
+          },
+          "entity_kind": "scena",
+          "entity_name_version": "<runtime>",
+          "message": "Scena lowering caused non-admissible runtime governance envelope",
+          "posture_ref": null,
+          "profiles": [],
+          "source_file": "<runtime>",
+          "source_span": "<runtime>",
+          "stage": "runtime_failure"
+        }
+      ]
+    },
+    "ceiling_state": {
+      "active_tasks": 1,
+      "assembly_depth": 1,
+      "chorus_concurrency": 1,
+      "cluster_fanout": 1,
+      "persona_hops": 1,
+      "recursion_depth": 1,
+      "scena_parallelism": 1,
+      "spawned_clusters": 1,
+      "spawned_personas": 1
+    },
+    "effective_ir_hash": "de1cf89e5b77f7bcbbdb10374650571762e98205a94e00e55f986ba01dc03eec",
+    "events": [
+      {
+        "details": {
+          "execution_id": "replay:ScenaMain@1.0:de1cf89e",
+          "scena_id": "ScenaMain@1.0"
+        },
+        "event_type": "execution_started",
+        "timestamp": "<runtime_volatile_timestamp>"
+      },
+      {
+        "details": {
+          "operator_id": "user.alex"
+        },
+        "event_type": "operator_override_used",
+        "timestamp": "<runtime_volatile_timestamp>"
+      },
+      {
+        "details": {
+          "code": "runtime_ceilings.recursion_depth_exceeded",
+          "details": {
+            "actual": 1,
+            "expected": 0,
+            "field": "max_recursion_depth"
+          }
+        },
+        "event_type": "ceiling_violation",
+        "timestamp": "<runtime_volatile_timestamp>"
+      },
+      {
+        "details": {
+          "embedding_provider": "embed.alpha",
+          "external_api_class": "billing",
+          "memory_type": "kv",
+          "model_family": "gpt-4",
+          "model_version": "gpt-4.2",
+          "plugin_compatibility_class": "plugin.v1",
+          "provider": "provider.alpha",
+          "tool_capabilities": [
+            "file_access",
+            "network_access"
+          ],
+          "tool_classes": []
+        },
+        "event_type": "provider_selected",
+        "timestamp": "<runtime_volatile_timestamp>"
+      },
+      {
+        "details": {
+          "diagnostic_count": 1,
+          "envelope_hash": "eafbb17838105a28c2069cbbbfb7745d56fc82eea652fa0884a229c9a57d889f"
+        },
+        "event_type": "admissibility_fail",
+        "timestamp": "<runtime_volatile_timestamp>"
+      },
+      {
+        "details": {
+          "execution_id": "replay:ScenaMain@1.0:de1cf89e"
+        },
+        "event_type": "execution_aborted",
+        "timestamp": "<runtime_volatile_timestamp>"
+      },
+      {
+        "details": {
+          "diagnostic_count": 1,
+          "execution_id": "replay:ScenaMain@1.0:de1cf89e"
+        },
+        "event_type": "trace_emitted",
+        "timestamp": "<runtime_volatile_timestamp>"
+      },
+      {
+        "details": {
+          "code": "runtime_ceilings.recursion_depth_exceeded",
+          "fatal": true
+        },
+        "event_type": "runtime_failure_surfaced",
+        "timestamp": "<runtime_volatile_timestamp>"
+      },
+      {
+        "details": {
+          "lowered": true
+        },
+        "event_type": "scena_lowering_detected",
+        "timestamp": "<runtime_volatile_timestamp>"
+      },
+      {
+        "details": {
+          "code": "runtime_failure.scena_lowering_incompatible",
+          "fatal": true
+        },
+        "event_type": "runtime_failure_surfaced",
+        "timestamp": "<runtime_volatile_timestamp>"
+      }
+    ],
+    "execution_id": "replay:ScenaMain@1.0:de1cf89e",
+    "identity": {
+      "assembly_id": "AssemblyReplay@1.0",
+      "chorus_id": "ChorusReplay@1.0",
+      "cluster_id": "ClusterReplay@1.0",
+      "effective_execution_identity": "svc.runtime.ops",
+      "execution_id": "replay:ScenaMain@1.0:de1cf89e",
+      "initiator_identity": "user.alex",
+      "operator_id": "user.alex",
+      "owner_identity": "user.ops",
+      "persona_id": "PersonaReplay@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-01-01T00:00:00Z",
+      "workspace_id": "workspace.replay"
+    },
+    "provenance_hash": "<runtime_volatile_timestamp>",
+    "provider_selection": {
+      "embedding_provider": "embed.alpha",
+      "external_api_class": "billing",
+      "memory_type": "kv",
+      "model_family": "gpt-4",
+      "model_version": "gpt-4.2",
+      "plugin_compatibility_class": "plugin.v1",
+      "provider": "provider.alpha",
+      "tool_capabilities": [
+        "file_access",
+        "network_access"
+      ],
+      "tool_classes": []
+    },
+    "rge_hash": "01926c82869808d1ecceb7ff237bdfd6b5a6d4ad41f056905c83dc808d7e39d2"
+  },
+  "diagnostics": [
+    {
+      "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+      "details": {
+        "fatal": true
+      },
+      "entity_kind": "scena",
+      "entity_name_version": "<runtime>",
+      "message": "Owner or execution identity is inactive in runtime context",
+      "posture_ref": null,
+      "profiles": [],
+      "source_file": "<runtime>",
+      "source_span": "<runtime>",
+      "stage": "runtime_failure"
+    },
+    {
+      "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+      "details": {
+        "fatal": true
+      },
+      "entity_kind": "scena",
+      "entity_name_version": "<runtime>",
+      "message": "Restart denied: owner or effective execution identity is no longer valid",
+      "posture_ref": null,
+      "profiles": [],
+      "source_file": "<runtime>",
+      "source_span": "<runtime>",
+      "stage": "runtime_failure"
+    },
+    {
+      "code": "runtime_ceilings.recursion_depth_exceeded",
+      "details": {
+        "actual": 1,
+        "expected": 0,
+        "field": "max_recursion_depth"
+      },
+      "entity_kind": "execution",
+      "entity_name_version": "<runtime>",
+      "message": "Recursion depth 1 exceeds ceiling 0",
+      "posture_ref": null,
+      "profiles": [],
+      "source_file": "<runtime>",
+      "source_span": "<runtime>",
+      "stage": "runtime_ceilings"
+    },
+    {
+      "code": "runtime_failure.scena_lowering_incompatible",
+      "details": {
+        "fatal": true
+      },
+      "entity_kind": "scena",
+      "entity_name_version": "<runtime>",
+      "message": "Scena lowering caused non-admissible runtime governance envelope",
+      "posture_ref": null,
+      "profiles": [],
+      "source_file": "<runtime>",
+      "source_span": "<runtime>",
+      "stage": "runtime_failure"
+    }
+  ],
+  "final_outcome": "failed",
+  "governance_decisions": {
+    "decisions": [
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:10Z"
+        },
+        "decision": "allow",
+        "diagnostics": [],
+        "reason": "stage_passed",
+        "stage": "admissibility_step_1"
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:11Z"
+        },
+        "decision": "allow",
+        "diagnostics": [],
+        "reason": "stage_passed",
+        "stage": "admissibility_step_2"
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:12Z"
+        },
+        "decision": "deny",
+        "diagnostics": [
+          {
+            "code": "runtime_ceilings.recursion_depth_exceeded",
+            "details": {
+              "actual": 1,
+              "expected": 0,
+              "field": "max_recursion_depth"
+            },
+            "entity_kind": "execution",
+            "entity_name_version": "<runtime>",
+            "message": "Recursion depth 1 exceeds ceiling 0",
+            "posture_ref": null,
+            "profiles": [],
+            "source_file": "<runtime>",
+            "source_span": "<runtime>",
+            "stage": "runtime_ceilings"
+          }
+        ],
+        "reason": "diagnostics_present",
+        "stage": "ceiling_eval"
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:13Z"
+        },
+        "decision": "allow",
+        "diagnostics": [],
+        "reason": "stage_passed",
+        "stage": "provider_capability"
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:01:38Z"
+        },
+        "decision": "lower",
+        "diagnostics": [],
+        "reason": "scena_lowering_detected",
+        "stage": "lowering_decision"
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:01:39Z"
+        },
+        "decision": "deny",
+        "diagnostics": [
+          {
+            "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+            "details": {
+              "fatal": true
+            },
+            "entity_kind": "scena",
+            "entity_name_version": "<runtime>",
+            "message": "Owner or execution identity is inactive in runtime context",
+            "posture_ref": null,
+            "profiles": [],
+            "source_file": "<runtime>",
+            "source_span": "<runtime>",
+            "stage": "runtime_failure"
+          },
+          {
+            "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+            "details": {
+              "fatal": true
+            },
+            "entity_kind": "scena",
+            "entity_name_version": "<runtime>",
+            "message": "Restart denied: owner or effective execution identity is no longer valid",
+            "posture_ref": null,
+            "profiles": [],
+            "source_file": "<runtime>",
+            "source_span": "<runtime>",
+            "stage": "runtime_failure"
+          }
+        ],
+        "reason": "authorization_level_changed",
+        "stage": "restart_decision"
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:01:40Z"
+        },
+        "decision": "stasis",
+        "diagnostics": [],
+        "reason": "permission_drift_detected",
+        "stage": "drift_decision"
+      }
+    ]
+  },
+  "schema_version": "1.0.0",
+  "trace_overlay": {
+    "admissibility_decision": false,
+    "diagnostics": [
+      {
+        "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+        "details": {
+          "fatal": true
+        },
+        "entity_kind": "scena",
+        "entity_name_version": "<runtime>",
+        "message": "Owner or execution identity is inactive in runtime context",
+        "posture_ref": null,
+        "profiles": [],
+        "source_file": "<runtime>",
+        "source_span": "<runtime>",
+        "stage": "runtime_failure"
+      },
+      {
+        "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+        "details": {
+          "fatal": true
+        },
+        "entity_kind": "scena",
+        "entity_name_version": "<runtime>",
+        "message": "Restart denied: owner or effective execution identity is no longer valid",
+        "posture_ref": null,
+        "profiles": [],
+        "source_file": "<runtime>",
+        "source_span": "<runtime>",
+        "stage": "runtime_failure"
+      },
+      {
+        "code": "runtime_ceilings.recursion_depth_exceeded",
+        "details": {
+          "actual": 1,
+          "expected": 0,
+          "field": "max_recursion_depth"
+        },
+        "entity_kind": "execution",
+        "entity_name_version": "<runtime>",
+        "message": "Recursion depth 1 exceeds ceiling 0",
+        "posture_ref": null,
+        "profiles": [],
+        "source_file": "<runtime>",
+        "source_span": "<runtime>",
+        "stage": "runtime_ceilings"
+      },
+      {
+        "code": "runtime_failure.scena_lowering_incompatible",
+        "details": {
+          "fatal": true
+        },
+        "entity_kind": "scena",
+        "entity_name_version": "<runtime>",
+        "message": "Scena lowering caused non-admissible runtime governance envelope",
+        "posture_ref": null,
+        "profiles": [],
+        "source_file": "<runtime>",
+        "source_span": "<runtime>",
+        "stage": "runtime_failure"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+expansion > general GeneralDefaults@1.0 {
+  description: "general defaults"
+  provider: "openai"
+  uses {
+    general BaseDefaults@1.0 as base
+  }
+}

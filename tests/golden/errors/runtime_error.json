@@ -1,0 +1,8 @@
+{
+  "code": "chord.runtime_error",
+  "filename": "runtime_fail.chord",
+  "format": "[chord.runtime_error] runtime exploded in \"runtime_fail.chord\"",
+  "message": "runtime exploded",
+  "type": "ChordRuntimeError",
+  "underlying_type": "RuntimeError"
+}

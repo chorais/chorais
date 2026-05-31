@@ -1,0 +1,31 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > GovernanceMetadataError@1.0.0 {
+  metadata: {
+    governance_metadata: {
+      governanceId: "legacy"
+      governance_schema_version: "chorais-governance:1.0.0"
+      namespace: "chord.bootstrap"
+      policySet: "legacy"
+    }
+  }
+
+  stage Start {
+    tool bootstrap(mode: "safe")
+  }
+
+  run {
+    chorus: Suite@1.0
+  }
+}

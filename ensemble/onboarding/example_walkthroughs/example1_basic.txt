@@ -1,0 +1,10 @@
+Example 1: Language Basics
+Source: ensemble/onboarding/examples/example1_basic/input.chord
+
+Run:
+- chord fmt <source>
+- chord lint <source>
+- chord explain <source>
+- chord graph <source>
+
+Look for deterministic two-stage transitions and canonical scena output.

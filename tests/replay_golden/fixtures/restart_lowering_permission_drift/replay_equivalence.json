@@ -1,0 +1,44 @@
+{
+  "confidence": {
+    "confidence_model_version": "1.0.0",
+    "degradation_reasons": [
+      {
+        "impact": -0.15,
+        "reason": "replay_admissibility_failure"
+      }
+    ],
+    "factors": [
+      {
+        "contribution": 0.25,
+        "key": "provenance_completeness",
+        "weight": 0.25
+      },
+      {
+        "contribution": 0.25,
+        "key": "replay_equivalence",
+        "weight": 0.25
+      },
+      {
+        "contribution": 0.2,
+        "key": "determinism_guarantees",
+        "weight": 0.2
+      },
+      {
+        "contribution": 0.15,
+        "key": "identity_continuity",
+        "weight": 0.15
+      },
+      {
+        "contribution": 0.0,
+        "key": "governance_adherence",
+        "weight": 0.15
+      }
+    ],
+    "score": 0.7
+  },
+  "equivalent": true,
+  "mismatches": [],
+  "original_provenance_hash": "69f5349d237b688eaee0fdb5e9603df53d6d12e77e909a2ca924bd0b0b56a2d7",
+  "provenance_hash_equal": true,
+  "replay_provenance_hash": "69f5349d237b688eaee0fdb5e9603df53d6d12e77e909a2ca924bd0b0b56a2d7"
+}

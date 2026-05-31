@@ -1,0 +1,46 @@
+{
+  "entry_stage_id": "stage_Guarded",
+  "stage_policies": {
+    "stage_Guarded": {
+      "circuit_breaker_enabled": false,
+      "max_retries": 0,
+      "max_tool_calls": null,
+      "metadata": {},
+      "stage_id": "stage_Guarded",
+      "timeout_ms": null
+    }
+  },
+  "stages_by_id": {
+    "stage_Guarded": {
+      "payload": {
+        "invocations": [
+          {
+            "arguments": {},
+            "kind": "tool",
+            "source_order": 0,
+            "target": "check"
+          }
+        ],
+        "kind": "custom",
+        "source_order": 0,
+        "stage_id": "guarded__0",
+        "transitions": []
+      },
+      "stage_id": "stage_Guarded",
+      "stage_kind": "custom"
+    }
+  },
+  "tool_policies": {
+    "check": {
+      "allowed": true,
+      "argument_constraints": {},
+      "metadata": {},
+      "rate_limit_per_stage": null,
+      "sensitivity_labels": {},
+      "tool_id": "check"
+    }
+  },
+  "transition_graph": {
+    "stage_Guarded": []
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "errors": [
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "scena.metadata"
+      },
+      "message": "Scena metadata schema was not found",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "stages.Start.metadata"
+      },
+      "message": "Stage metadata schema was not found for 'Start'",
+      "severity": "error"
+    }
+  ],
+  "hash": "e1b798633a2b5c4d0546943a28ae7c4b12c35f81bf9a4b88ac1d23a35add3a7a",
+  "metadata": {
+    "errors": [],
+    "schema": null,
+    "values": {}
+  },
+  "name": "Simple",
+  "scena_id": "",
+  "schema_version": "1.0.0",
+  "stages": [
+    {
+      "config": {
+        "invocations": [
+          {
+            "arguments": {
+              "mode": "safe"
+            },
+            "kind": "tool",
+            "source_order": 0,
+            "target": "bootstrap"
+          }
+        ],
+        "kind": "custom",
+        "source_order": 0,
+        "stage_id": "start__0",
+        "transitions": []
+      },
+      "id": "stage_Start",
+      "index": 0,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "Start",
+      "origin": {
+        "path": "stages.Start",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    }
+  ],
+  "trace": [
+    {
+      "details": {
+        "ast_path": "stages[0]",
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [],
+          "name": "Start",
+          "overlays": [],
+          "stage_type": "custom"
+        },
+        "sources": [],
+        "target_path": "stages.Start",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_Start",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": null,
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "scena",
+          "metadata_keys": [],
+          "name": "Simple"
+        },
+        "sources": [],
+        "target_path": "scena.metadata",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_unknown",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    }
+  ],
+  "transitions": [],
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  }
+}

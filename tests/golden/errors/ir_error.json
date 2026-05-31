@@ -1,0 +1,7 @@
+{
+  "code": "chord.ir_error",
+  "filename": "tests/golden/errors/ir_error.chord",
+  "format": "[chord.ir_error] source contains no scena declaration in \"tests/golden/errors/ir_error.chord\"",
+  "message": "source contains no scena declaration",
+  "type": "ChordIRError"
+}

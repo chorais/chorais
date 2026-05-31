@@ -1,0 +1,139 @@
+{
+  "entry_stage_id": "stage_A",
+  "stage_policies": {
+    "stage_A": {
+      "circuit_breaker_enabled": false,
+      "max_retries": 0,
+      "max_tool_calls": null,
+      "metadata": {},
+      "stage_id": "stage_A",
+      "timeout_ms": null
+    },
+    "stage_B": {
+      "circuit_breaker_enabled": false,
+      "max_retries": 0,
+      "max_tool_calls": null,
+      "metadata": {},
+      "stage_id": "stage_B",
+      "timeout_ms": null
+    },
+    "stage_C": {
+      "circuit_breaker_enabled": false,
+      "max_retries": 0,
+      "max_tool_calls": null,
+      "metadata": {},
+      "stage_id": "stage_C",
+      "timeout_ms": null
+    }
+  },
+  "stages_by_id": {
+    "stage_A": {
+      "payload": {
+        "invocations": [
+          {
+            "arguments": {},
+            "kind": "tool",
+            "source_order": 0,
+            "target": "a"
+          }
+        ],
+        "kind": "custom",
+        "source_order": 0,
+        "stage_id": "a__0",
+        "transitions": [
+          {
+            "kind": "goto",
+            "predicate": null,
+            "source_order": 0,
+            "target_stage": "B"
+          }
+        ]
+      },
+      "stage_id": "stage_A",
+      "stage_kind": "custom"
+    },
+    "stage_B": {
+      "payload": {
+        "invocations": [
+          {
+            "arguments": {},
+            "kind": "tool",
+            "source_order": 0,
+            "target": "b"
+          }
+        ],
+        "kind": "custom",
+        "source_order": 1,
+        "stage_id": "b__1",
+        "transitions": [
+          {
+            "kind": "when",
+            "predicate": "should_finish",
+            "source_order": 0,
+            "target_stage": "C"
+          }
+        ]
+      },
+      "stage_id": "stage_B",
+      "stage_kind": "custom"
+    },
+    "stage_C": {
+      "payload": {
+        "invocations": [],
+        "kind": "custom",
+        "source_order": 2,
+        "stage_id": "c__2",
+        "transitions": []
+      },
+      "stage_id": "stage_C",
+      "stage_kind": "custom"
+    }
+  },
+  "tool_policies": {
+    "a": {
+      "allowed": true,
+      "argument_constraints": {},
+      "metadata": {},
+      "rate_limit_per_stage": null,
+      "sensitivity_labels": {},
+      "tool_id": "a"
+    },
+    "b": {
+      "allowed": true,
+      "argument_constraints": {},
+      "metadata": {},
+      "rate_limit_per_stage": null,
+      "sensitivity_labels": {},
+      "tool_id": "b"
+    }
+  },
+  "transition_graph": {
+    "stage_A": [
+      {
+        "from_stage_id": "stage_A",
+        "predicate_ir": {
+          "expression": null,
+          "kind": "always",
+          "raw": null
+        },
+        "priority": 0,
+        "to_stage_id": "stage_B",
+        "transition_id": "stage_A:stage_B:0"
+      }
+    ],
+    "stage_B": [
+      {
+        "from_stage_id": "stage_B",
+        "predicate_ir": {
+          "expression": "should_finish",
+          "kind": "conditional",
+          "raw": "should_finish"
+        },
+        "priority": 1,
+        "to_stage_id": "stage_C",
+        "transition_id": "stage_B:stage_C:1"
+      }
+    ],
+    "stage_C": []
+  }
+}

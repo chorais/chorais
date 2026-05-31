@@ -1,0 +1,17 @@
+{
+  "provider": {
+    "provider": "azure",
+    "model": "gpt-4o",
+    "temperature": 0.3,
+    "max_tokens": 64
+  },
+  "safety": {
+    "forbidden_input_terms": ["blocked-token"],
+    "forbidden_output_terms": ["forbidden-output-token"]
+  },
+  "memory": {
+    "writeback_enabled": true,
+    "mode": "ephemeral",
+    "max_entries": 5
+  }
+}

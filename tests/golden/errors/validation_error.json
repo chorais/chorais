@@ -1,0 +1,7 @@
+{
+  "code": "chord.scena_validation_error",
+  "filename": "tests/golden/errors/validation_error.chord",
+  "format": "[chord.scena_validation_error] [SCENA_STAGE_RESERVED_NAME] Stage name 'transition' is reserved in \"tests/golden/errors/validation_error.chord\"",
+  "message": "[SCENA_STAGE_RESERVED_NAME] Stage name 'transition' is reserved",
+  "type": "ChordScenaValidationError"
+}

@@ -1,0 +1,22 @@
+persona > cognition Worker@1.0 {
+  description: "worker"
+}
+
+assembly Main@1.0 {
+  description: "main assembly"
+}
+
+assembly Backup@1.0 {
+  description: "backup assembly"
+}
+
+chorus > InvalidRoutingCycle@1.0 {
+  assemblies {
+    alpha Main@1.0
+    beta Backup@1.0
+  }
+  routing {
+    alpha: "beta"
+    beta: "alpha"
+  }
+}

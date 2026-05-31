@@ -1,0 +1,4 @@
+cluster > cognition LiteCluster@1.0 {
+  profile: "minor"
+  description: "minimal cluster"
+}

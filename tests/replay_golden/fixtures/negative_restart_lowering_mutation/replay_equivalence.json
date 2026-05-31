@@ -1,0 +1,75 @@
+{
+  "confidence": {
+    "confidence_model_version": "1.0.0",
+    "degradation_reasons": [
+      {
+        "impact": -0.07,
+        "reason": "replay_mismatch_operational_sequence"
+      },
+      {
+        "impact": -0.07,
+        "reason": "replay_mismatch_operational_sequence"
+      },
+      {
+        "impact": -0.09,
+        "reason": "replay_mismatch_audit"
+      },
+      {
+        "impact": -0.04,
+        "reason": "operational_sequence_mismatch"
+      }
+    ],
+    "factors": [
+      {
+        "contribution": 0.25,
+        "key": "provenance_completeness",
+        "weight": 0.25
+      },
+      {
+        "contribution": 0.1925,
+        "key": "replay_equivalence",
+        "weight": 0.25
+      },
+      {
+        "contribution": 0.16,
+        "key": "determinism_guarantees",
+        "weight": 0.2
+      },
+      {
+        "contribution": 0.15,
+        "key": "identity_continuity",
+        "weight": 0.15
+      },
+      {
+        "contribution": 0.15,
+        "key": "governance_adherence",
+        "weight": 0.15
+      }
+    ],
+    "score": 0.6325
+  },
+  "equivalent": false,
+  "mismatches": [
+    {
+      "description": "Restart event count mismatch",
+      "domain": "operational_sequence",
+      "original_value": 0,
+      "replay_value": 1
+    },
+    {
+      "description": "Lowering event count mismatch",
+      "domain": "operational_sequence",
+      "original_value": 0,
+      "replay_value": 1
+    },
+    {
+      "description": "Provenance hash mismatch between original and replay provenance",
+      "domain": "audit",
+      "original_value": "14c6a62b5fc51cc8a46573a572ee8390889f3fb14d04103bbb21c496fee40ae5",
+      "replay_value": "ade61983e4ac42c821bcb49b9116f1e706e8e6d05394fe31cdc32a9d060839c1"
+    }
+  ],
+  "original_provenance_hash": "14c6a62b5fc51cc8a46573a572ee8390889f3fb14d04103bbb21c496fee40ae5",
+  "provenance_hash_equal": false,
+  "replay_provenance_hash": "ade61983e4ac42c821bcb49b9116f1e706e8e6d05394fe31cdc32a9d060839c1"
+}

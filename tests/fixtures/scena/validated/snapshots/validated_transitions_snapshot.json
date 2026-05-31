@@ -1,0 +1,119 @@
+[
+  {
+    "condition": null,
+    "error": null,
+    "from_": "alpha",
+    "index": 0,
+    "is_valid": true,
+    "metadata": {
+      "errors": [
+        {
+          "ast_path": [
+            "scena",
+            "transitions",
+            "alpha:beta",
+            "metadata",
+            "a"
+          ],
+          "code": "SCENA_METADATA_TYPE_MISMATCH",
+          "message": "Field 'a': expected number, got dict",
+          "origin": null,
+          "semantic_path": null,
+          "severity": "error",
+          "suggested_fix": "Change 'a' to a number value"
+        }
+      ],
+      "schema": {
+        "additionalProperties": true,
+        "properties": {
+          "a": {
+            "type": "number"
+          },
+          "k": {
+            "type": "string"
+          },
+          "z": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "values": {
+        "a": {
+          "k1": 1,
+          "k2": 2
+        },
+        "engine_version": "1.0.0",
+        "k": "v",
+        "mode": "strict",
+        "policy": "default_policy",
+        "z": 9
+      }
+    },
+    "to": "beta"
+  },
+  {
+    "condition": "stages.alpha.ready == true",
+    "error": null,
+    "from_": "beta",
+    "index": 1,
+    "is_valid": true,
+    "metadata": {
+      "errors": [
+        {
+          "ast_path": [
+            "scena",
+            "transitions",
+            "beta:alpha",
+            "metadata",
+            "a"
+          ],
+          "code": "SCENA_METADATA_INHERITANCE_TYPE_MISMATCH",
+          "message": "Inherited metadata key 'a' has incompatible types",
+          "origin": null,
+          "semantic_path": null,
+          "severity": "error",
+          "suggested_fix": "Provide a value with the expected type."
+        },
+        {
+          "ast_path": [
+            "scena",
+            "transitions",
+            "beta:alpha",
+            "metadata",
+            "z"
+          ],
+          "code": "SCENA_METADATA_INHERITANCE_CONFLICT",
+          "message": "Inherited metadata key 'z' overrides parent value",
+          "origin": null,
+          "semantic_path": null,
+          "severity": "warning",
+          "suggested_fix": "Resolve the conflicting values and keep one canonical definition."
+        }
+      ],
+      "schema": {
+        "additionalProperties": true,
+        "properties": {
+          "a": {
+            "type": "number"
+          },
+          "k": {
+            "type": "string"
+          },
+          "z": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "values": {
+        "a": 1,
+        "engine_version": "1.0.0",
+        "mode": "strict",
+        "policy": "default_policy",
+        "z": 2
+      }
+    },
+    "to": "alpha"
+  }
+]

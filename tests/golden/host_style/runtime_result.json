@@ -1,0 +1,20 @@
+{
+  "accumulated_outputs": {},
+  "canonical_errors": [],
+  "debug_snapshots": [],
+  "final_stage_id": null,
+  "memory_deltas": {},
+  "observability_report": {
+    "diagnostics": {},
+    "logical_time_end": 0,
+    "policy_violations": 0,
+    "routing_decisions": 0,
+    "termination_reason": "host_style_no_stages",
+    "total_memory_operations": 0,
+    "total_stages_executed": 0,
+    "total_tool_invocations": 0
+  },
+  "status": "terminated",
+  "termination_reason": "host_style_no_stages",
+  "trace": []
+}

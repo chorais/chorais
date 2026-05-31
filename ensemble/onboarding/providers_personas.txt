@@ -1,0 +1,13 @@
+Providers + Personas (X.10.1 + X.10.2)
+
+Providers:
+- deterministic registry discovery
+- capability resolution
+- stable lexical tie-break selection
+
+Personas:
+- deterministic bundle discovery
+- provider/governance compatibility checks
+- stable lexical tie-break selection
+
+Onboarding examples use provider and persona workflows without modifying the frozen runtime.

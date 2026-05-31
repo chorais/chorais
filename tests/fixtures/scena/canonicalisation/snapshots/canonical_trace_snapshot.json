@@ -1,0 +1,76 @@
+[
+  {
+    "details": {
+      "action": "pruned",
+      "old_value": "nan",
+      "path": "metadata.drop",
+      "reason": "nan_or_infinity"
+    },
+    "event": "metadata_normalised",
+    "stage_id": "scena",
+    "timestamp": "1970-01-01T00:00:00.000Z"
+  },
+  {
+    "details": {
+      "action": "coerced",
+      "new_value": 1,
+      "old_value": 1.0,
+      "path": "transition.load.extract.metadata.weight",
+      "reason": "integral_float_to_int"
+    },
+    "event": "metadata_normalised",
+    "stage_id": "scena",
+    "timestamp": "1970-01-01T00:00:00.000Z"
+  },
+  {
+    "details": {
+      "action": "coerced",
+      "new_value": 2,
+      "old_value": 2.0,
+      "path": "transition.extract.load.metadata.cost",
+      "reason": "integral_float_to_int"
+    },
+    "event": "metadata_normalised",
+    "stage_id": "scena",
+    "timestamp": "1970-01-01T00:00:00.000Z"
+  },
+  {
+    "details": {
+      "ast_path": null,
+      "group": "",
+      "origin": null,
+      "semantic_context": null,
+      "target_path": "stages.extract",
+      "timestamp": "2024-01-01T00:00:02.000Z"
+    },
+    "event": "stage_completed",
+    "stage_id": "stage_extract",
+    "timestamp": "2024-01-01T00:00:02.000Z"
+  },
+  {
+    "details": {
+      "ast_path": null,
+      "group": "",
+      "origin": null,
+      "semantic_context": null,
+      "target_path": "stages.extract",
+      "target_stage": "extract",
+      "timestamp": "2024-01-01T00:00:01.000Z"
+    },
+    "event": "stage_started",
+    "stage_id": "stage_extract",
+    "timestamp": "2024-01-01T00:00:01.000Z"
+  },
+  {
+    "details": {
+      "action": "coerced",
+      "new_value": 2,
+      "old_value": 2.0,
+      "path": "stage.load.metadata.priority",
+      "reason": "integral_float_to_int"
+    },
+    "event": "metadata_normalised",
+    "stage_id": "stage_load",
+    "timestamp": "1970-01-01T00:00:00.000Z"
+  }
+]

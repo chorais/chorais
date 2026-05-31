@@ -1,0 +1,124 @@
+[
+  {
+    "ast_path": [
+      "scena",
+      "stages",
+      "bad name"
+    ],
+    "code": "SCENA_STAGE_INVALID_NAME",
+    "message": "Invalid stage name 'bad name'",
+    "origin": {
+      "path": "scena.stages.bad name",
+      "source_name": "stages",
+      "source_type": "validated"
+    },
+    "semantic_path": "scena.stages.bad name",
+    "severity": "error",
+    "suggested_fix": "Use a non-empty identifier (letters, digits, underscore; no leading digit)"
+  },
+  {
+    "ast_path": [
+      "scena",
+      "stages",
+      "bad name",
+      "config",
+      "depends_on"
+    ],
+    "code": "SCENA_STAGE_REFERENCE_UNKNOWN",
+    "message": "Stage 'bad name' references unknown stage 'missing_stage'",
+    "origin": {
+      "path": "scena.stages.bad name.config.depends_on",
+      "source_name": "stages",
+      "source_type": "validated"
+    },
+    "semantic_path": "scena.stages.bad name.config.depends_on",
+    "severity": "error",
+    "suggested_fix": "Use a known value or register the referenced item."
+  },
+  {
+    "ast_path": [
+      "scena",
+      "transitions",
+      "ok:missing_stage",
+      "condition"
+    ],
+    "code": "SCENA_TRANSITION_CONDITION_SYNTAX_ERROR",
+    "message": "Condition contains unsupported characters",
+    "origin": {
+      "path": "scena.transitions.ok:missing_stage.condition",
+      "source_name": "transitions",
+      "source_type": "validated"
+    },
+    "semantic_path": "scena.transitions.ok:missing_stage.condition",
+    "severity": "error",
+    "suggested_fix": "Review this field and update it to satisfy validation rules."
+  },
+  {
+    "ast_path": [
+      "scena",
+      "transitions",
+      "ok:missing_stage",
+      "to"
+    ],
+    "code": "SCENA_TRANSITION_UNKNOWN_TO_STAGE",
+    "message": "Unknown transition target stage 'missing_stage'",
+    "origin": {
+      "path": "scena.transitions.ok:missing_stage.to",
+      "source_name": "transitions",
+      "source_type": "validated"
+    },
+    "semantic_path": "scena.transitions.ok:missing_stage.to",
+    "severity": "error",
+    "suggested_fix": "Use a known value or register the referenced item."
+  },
+  {
+    "ast_path": [
+      "scena",
+      "version",
+      "compatibility"
+    ],
+    "code": "SCENA_VERSION_INCOMPATIBLE",
+    "message": "Major version mismatch: scena '1.0.0' vs engine '2.0.0'",
+    "origin": {
+      "path": "scena.version.compatibility",
+      "source_name": "version",
+      "source_type": "validated"
+    },
+    "semantic_path": "scena.version.compatibility",
+    "severity": "error",
+    "suggested_fix": "Align the scena version and compatibility metadata with engine support."
+  },
+  {
+    "ast_path": [
+      "scena",
+      "metadata"
+    ],
+    "code": "SCENA_DETERMINISM_METADATA_ORDERING_CONFLICT",
+    "message": "Root metadata required deterministic key re-ordering",
+    "origin": {
+      "path": "scena.metadata",
+      "source_name": "determinism",
+      "source_type": "validated"
+    },
+    "semantic_path": "scena.metadata",
+    "severity": "warning",
+    "suggested_fix": "Normalize metadata key ordering before serialization."
+  },
+  {
+    "ast_path": [
+      "scena",
+      "version",
+      "compatibility"
+    ],
+    "code": "SCENA_VERSION_DEPRECATED",
+    "message": "Version '1.0.0' is deprecated (recommended >= 1.1.0)",
+    "origin": {
+      "path": "scena.version.compatibility",
+      "source_name": "version",
+      "source_type": "validated"
+    },
+    "semantic_path": "scena.version.compatibility",
+    "severity": "warning",
+    "suggested_fix": "Upgrade to a supported, non-deprecated version or feature."
+  }
+]

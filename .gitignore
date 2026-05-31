@@ -73,3 +73,5 @@ archive/snapshots/*.log
 # -----------------------------
 ehthumbs.db
 Desktop.ini
+
+conversation_history/**

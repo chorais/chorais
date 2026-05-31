@@ -1,0 +1,11 @@
+persona > cognition LitePersona@1.0 {
+  profile: "major"
+  description: "minimal persona"
+  memory {
+    scope: "session"
+  }
+  provider: "openai"
+  safety {
+    deny: ["violence"]
+  }
+}

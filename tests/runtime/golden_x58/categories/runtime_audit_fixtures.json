@@ -1,0 +1,365 @@
+[
+  {
+    "ceiling_state": {
+      "active_tasks": 2,
+      "assembly_depth": 1,
+      "chorus_concurrency": 1,
+      "cluster_fanout": 1,
+      "persona_hops": 1,
+      "recursion_depth": 1,
+      "scena_parallelism": 1,
+      "spawned_clusters": 1,
+      "spawned_personas": 1
+    },
+    "effective_ir_hash": "effir:base:v1",
+    "events": [
+      {
+        "details": {
+          "execution_id": "exec:scena-main:0001"
+        },
+        "event_type": "execution_started",
+        "timestamp": "2026-04-11T09:00:00+00:00"
+      }
+    ],
+    "execution_id": "exec:scena-main:0001",
+    "id": "audit_scena_start",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "provider_selection": {
+      "memory_type": "kv",
+      "model_family": "gpt-5",
+      "model_version": "gpt-5.3",
+      "provider": "provider.alpha",
+      "tool_classes": [
+        "filesystem"
+      ]
+    },
+    "rge_hash": "rge:base:v1",
+    "trace_overlay": {
+      "governance_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": [],
+        "effective_ir_hash": "effir:base:v1",
+        "rge_hash": "rge:base:v1"
+      }
+    }
+  },
+  {
+    "ceiling_state": {
+      "active_tasks": 2,
+      "assembly_depth": 1,
+      "chorus_concurrency": 1,
+      "cluster_fanout": 1,
+      "persona_hops": 1,
+      "recursion_depth": 1,
+      "scena_parallelism": 1,
+      "spawned_clusters": 1,
+      "spawned_personas": 1
+    },
+    "effective_ir_hash": "effir:base:v1",
+    "events": [
+      {
+        "details": {
+          "reason": "retry_backoff_window_active"
+        },
+        "event_type": "runtime_stasis_event",
+        "timestamp": "2026-04-11T09:01:00+00:00"
+      }
+    ],
+    "execution_id": "exec:scena-main:0001",
+    "id": "audit_scena_stasis",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "provider_selection": {
+      "memory_type": "kv",
+      "model_family": "gpt-5",
+      "model_version": "gpt-5.3",
+      "provider": "provider.alpha",
+      "tool_classes": [
+        "filesystem"
+      ]
+    },
+    "rge_hash": "rge:base:v1",
+    "trace_overlay": {
+      "governance_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": [],
+        "effective_ir_hash": "effir:base:v1",
+        "rge_hash": "rge:base:v1"
+      }
+    }
+  },
+  {
+    "ceiling_state": {
+      "active_tasks": 2,
+      "assembly_depth": 1,
+      "chorus_concurrency": 1,
+      "cluster_fanout": 1,
+      "persona_hops": 1,
+      "recursion_depth": 1,
+      "scena_parallelism": 1,
+      "spawned_clusters": 1,
+      "spawned_personas": 1
+    },
+    "effective_ir_hash": "effir:base:v1",
+    "events": [
+      {
+        "details": {
+          "execution_id": "exec:scena-main:0001"
+        },
+        "event_type": "restart_triggered",
+        "timestamp": "2026-04-11T09:02:00+00:00"
+      }
+    ],
+    "execution_id": "exec:scena-main:0001",
+    "id": "audit_scena_restart",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "provider_selection": {
+      "memory_type": "kv",
+      "model_family": "gpt-5",
+      "model_version": "gpt-5.3",
+      "provider": "provider.alpha",
+      "tool_classes": [
+        "filesystem"
+      ]
+    },
+    "rge_hash": "rge:base:v1",
+    "trace_overlay": {
+      "governance_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": [],
+        "effective_ir_hash": "effir:base:v1",
+        "rge_hash": "rge:base:v1"
+      }
+    }
+  },
+  {
+    "ceiling_state": {
+      "active_tasks": 2,
+      "assembly_depth": 1,
+      "chorus_concurrency": 1,
+      "cluster_fanout": 1,
+      "persona_hops": 1,
+      "recursion_depth": 1,
+      "scena_parallelism": 1,
+      "spawned_clusters": 1,
+      "spawned_personas": 1
+    },
+    "effective_ir_hash": "effir:base:v1",
+    "events": [
+      {
+        "details": {
+          "fatal": false
+        },
+        "event_type": "scena_lowering_detected",
+        "timestamp": "2026-04-11T09:03:00+00:00"
+      }
+    ],
+    "execution_id": "exec:scena-main:0001",
+    "id": "audit_scena_lowering",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "provider_selection": {
+      "memory_type": "kv",
+      "model_family": "gpt-5",
+      "model_version": "gpt-5.3",
+      "provider": "provider.alpha",
+      "tool_classes": [
+        "filesystem"
+      ]
+    },
+    "rge_hash": "rge:base:v1",
+    "trace_overlay": {
+      "governance_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": [],
+        "effective_ir_hash": "effir:base:v1",
+        "rge_hash": "rge:base:v1"
+      }
+    }
+  },
+  {
+    "ceiling_state": {
+      "active_tasks": 2,
+      "assembly_depth": 1,
+      "chorus_concurrency": 1,
+      "cluster_fanout": 1,
+      "persona_hops": 1,
+      "recursion_depth": 1,
+      "scena_parallelism": 1,
+      "spawned_clusters": 1,
+      "spawned_personas": 1
+    },
+    "effective_ir_hash": "effir:base:v1",
+    "events": [
+      {
+        "details": {
+          "reason": "governance_failure"
+        },
+        "event_type": "execution_aborted",
+        "timestamp": "2026-04-11T09:04:00+00:00"
+      }
+    ],
+    "execution_id": "exec:scena-main:0001",
+    "id": "audit_scena_failure",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "provider_selection": {
+      "memory_type": "kv",
+      "model_family": "gpt-5",
+      "model_version": "gpt-5.3",
+      "provider": "provider.alpha",
+      "tool_classes": [
+        "filesystem"
+      ]
+    },
+    "rge_hash": "rge:base:v1",
+    "trace_overlay": {
+      "governance_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_ceilings.recursion_depth_exceeded",
+            "details": {
+              "actual": 99
+            },
+            "entity": {
+              "kind": "execution",
+              "name_version": "<runtime>"
+            },
+            "governance": {
+              "posture_ref": null,
+              "profiles": []
+            },
+            "message": "runtime_ceilings.recursion_depth_exceeded",
+            "source": {
+              "file": "<runtime>",
+              "span": "<runtime>"
+            },
+            "stage": "runtime_ceilings"
+          }
+        ],
+        "effective_ir_hash": "effir:base:v1",
+        "rge_hash": "rge:base:v1"
+      }
+    }
+  },
+  {
+    "ceiling_state": {
+      "active_tasks": 2,
+      "assembly_depth": 1,
+      "chorus_concurrency": 1,
+      "cluster_fanout": 1,
+      "persona_hops": 1,
+      "recursion_depth": 1,
+      "scena_parallelism": 1,
+      "spawned_clusters": 1,
+      "spawned_personas": 1
+    },
+    "effective_ir_hash": "effir:base:v1",
+    "events": [
+      {
+        "details": {
+          "status": "success"
+        },
+        "event_type": "execution_finished",
+        "timestamp": "2026-04-11T09:05:00+00:00"
+      }
+    ],
+    "execution_id": "exec:scena-main:0001",
+    "id": "audit_scena_success",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "provider_selection": {
+      "memory_type": "kv",
+      "model_family": "gpt-5",
+      "model_version": "gpt-5.3",
+      "provider": "provider.alpha",
+      "tool_classes": [
+        "filesystem"
+      ]
+    },
+    "rge_hash": "rge:base:v1",
+    "trace_overlay": {
+      "governance_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": [],
+        "effective_ir_hash": "effir:base:v1",
+        "rge_hash": "rge:base:v1"
+      }
+    }
+  }
+]

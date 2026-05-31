@@ -1,0 +1,6 @@
+{
+  "persona_safe_output": "persona-default-output",
+  "cluster_selected_output": "analyst-response",
+  "assembly_linear_output": "reviewer-response",
+  "assembly_branching_output": "analyst-response"
+}

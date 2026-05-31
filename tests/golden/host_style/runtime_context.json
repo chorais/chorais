@@ -1,0 +1,14 @@
+{
+  "execution_state": {},
+  "governance": {},
+  "initial_stage_id": null,
+  "memory_registry": {},
+  "provider_registry": {},
+  "scena_id": "HostStyle",
+  "scena_metadata": {},
+  "scena_name": "HostStyle",
+  "scena_version": "1.0.0",
+  "stage_graph": {},
+  "tool_registry": {},
+  "transition_graph": {}
+}

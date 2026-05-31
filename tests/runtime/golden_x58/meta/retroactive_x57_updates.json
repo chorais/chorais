@@ -1,0 +1,131 @@
+{
+  "retroactive_cases": [
+    {
+      "diagnostic": {
+        "code": "governance.profile.unknown_reference",
+        "details": {
+          "actual": null
+        },
+        "entity": {
+          "kind": "execution",
+          "name_version": "<runtime>"
+        },
+        "governance": {
+          "posture_ref": null,
+          "profiles": []
+        },
+        "message": "governance.profile.unknown_reference",
+        "source": {
+          "file": "<runtime>",
+          "span": "<runtime>"
+        },
+        "stage": "load"
+      },
+      "id": "x57_unknown_profile_stage_source"
+    },
+    {
+      "diagnostic": {
+        "code": "governance.posture.unknown_reference",
+        "details": {
+          "actual": null
+        },
+        "entity": {
+          "kind": "execution",
+          "name_version": "<runtime>"
+        },
+        "governance": {
+          "posture_ref": null,
+          "profiles": []
+        },
+        "message": "governance.posture.unknown_reference",
+        "source": {
+          "file": "<runtime>",
+          "span": "<runtime>"
+        },
+        "stage": "load"
+      },
+      "id": "x57_unknown_posture_stage_source"
+    },
+    {
+      "diagnostic": {
+        "code": "governance.posture.requires_violation",
+        "details": {
+          "actual": null
+        },
+        "entity": {
+          "kind": "execution",
+          "name_version": "<runtime>"
+        },
+        "governance": {
+          "posture_ref": null,
+          "profiles": []
+        },
+        "message": "governance.posture.requires_violation",
+        "source": {
+          "file": "<runtime>",
+          "span": "<runtime>"
+        },
+        "stage": "posture_validation"
+      },
+      "id": "x57_requires_violation_stage_source"
+    },
+    {
+      "diagnostic": {
+        "code": "governance.posture.forbids_violation",
+        "details": {
+          "actual": null
+        },
+        "entity": {
+          "kind": "execution",
+          "name_version": "<runtime>"
+        },
+        "governance": {
+          "posture_ref": null,
+          "profiles": []
+        },
+        "message": "governance.posture.forbids_violation",
+        "source": {
+          "file": "<runtime>",
+          "span": "<runtime>"
+        },
+        "stage": "posture_validation"
+      },
+      "id": "x57_forbids_violation_stage_source"
+    },
+    {
+      "diagnostic": {
+        "code": "governance.merge.non_deterministic",
+        "details": {
+          "actual": null
+        },
+        "entity": {
+          "kind": "execution",
+          "name_version": "<runtime>"
+        },
+        "governance": {
+          "posture_ref": null,
+          "profiles": []
+        },
+        "message": "governance.merge.non_deterministic",
+        "source": {
+          "file": "<runtime>",
+          "span": "<runtime>"
+        },
+        "stage": "merge"
+      },
+      "id": "x57_non_deterministic_merge_reserved"
+    }
+  ],
+  "x57_requirements_alignment": {
+    "diagnostics_include_stage": true,
+    "effective_ir_governance_envelope_version": "X.5.7.3",
+    "failure_semantics_contract": "X.5.7.7a",
+    "gate1_scope_reflected": [
+      "persona",
+      "cluster"
+    ],
+    "golden_diagnostics_expanded": true,
+    "posture_validation_contract": "X.5.7.3",
+    "source_provenance_populated": true
+  }
+}

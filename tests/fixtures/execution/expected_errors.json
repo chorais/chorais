@@ -1,0 +1,9 @@
+{
+  "persona_unsafe_input": "Persona safety check failed during pre_execution",
+  "persona_unsafe_output": "Persona safety check failed during post_execution",
+  "persona_provider_failure": "Persona provider error",
+  "cluster_arbitration_failure": "No successful persona outputs available for arbitration",
+  "assembly_invalid_graph": "Cycle detected",
+  "assembly_node_failure": "execution failed",
+  "engine_wrapped_error": "ExecutionEngine persona error"
+}

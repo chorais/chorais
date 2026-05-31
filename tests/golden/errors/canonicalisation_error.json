@@ -1,0 +1,7 @@
+{
+  "code": "chord.canonicalisation_error",
+  "filename": "y.chord",
+  "format": "[chord.canonicalisation_error] canonical boom in \"y.chord\"",
+  "message": "canonical boom",
+  "type": "ChordCanonicalisationError"
+}

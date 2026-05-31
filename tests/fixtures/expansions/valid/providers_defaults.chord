@@ -1,0 +1,3 @@
+expansion > providers ProvidersDefaults@1.0 {
+  provider: "openai"
+}

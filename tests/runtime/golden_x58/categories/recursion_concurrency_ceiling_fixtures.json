@@ -1,0 +1,2333 @@
+[
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": true
+    },
+    "id": "recursion_valid",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 2,
+      "assembly_depth": 1,
+      "cluster_fanout": 1,
+      "concurrent_assemblies": 1,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 1,
+      "permissions_epoch": 1,
+      "persona_hop_count": 1,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 1,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 1,
+      "spawned_persona_count": 1,
+      "workspace_governance_epoch": 1
+    }
+  },
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": false,
+      "code": "runtime_ceilings.recursion_depth_exceeded"
+    },
+    "id": "recursion_violation",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 2,
+      "assembly_depth": 1,
+      "cluster_fanout": 1,
+      "concurrent_assemblies": 1,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 1,
+      "permissions_epoch": 1,
+      "persona_hop_count": 1,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 11,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 1,
+      "spawned_persona_count": 1,
+      "workspace_governance_epoch": 1
+    }
+  },
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": true
+    },
+    "id": "persona_hops_valid",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 2,
+      "assembly_depth": 1,
+      "cluster_fanout": 1,
+      "concurrent_assemblies": 1,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 1,
+      "permissions_epoch": 1,
+      "persona_hop_count": 1,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 1,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 1,
+      "spawned_persona_count": 1,
+      "workspace_governance_epoch": 1
+    }
+  },
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": false,
+      "code": "runtime_ceilings.persona_hops_exceeded"
+    },
+    "id": "persona_hops_violation",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 2,
+      "assembly_depth": 1,
+      "cluster_fanout": 1,
+      "concurrent_assemblies": 1,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 1,
+      "permissions_epoch": 1,
+      "persona_hop_count": 7,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 1,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 1,
+      "spawned_persona_count": 1,
+      "workspace_governance_epoch": 1
+    }
+  },
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": true
+    },
+    "id": "cluster_fanout_valid",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 2,
+      "assembly_depth": 1,
+      "cluster_fanout": 1,
+      "concurrent_assemblies": 1,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 1,
+      "permissions_epoch": 1,
+      "persona_hop_count": 1,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 1,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 1,
+      "spawned_persona_count": 1,
+      "workspace_governance_epoch": 1
+    }
+  },
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": false,
+      "code": "runtime_ceilings.cluster_fanout_exceeded"
+    },
+    "id": "cluster_fanout_violation",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 2,
+      "assembly_depth": 1,
+      "cluster_fanout": 20,
+      "concurrent_assemblies": 1,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 1,
+      "permissions_epoch": 1,
+      "persona_hop_count": 1,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 1,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 1,
+      "spawned_persona_count": 1,
+      "workspace_governance_epoch": 1
+    }
+  },
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": true
+    },
+    "id": "assembly_depth_valid",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 2,
+      "assembly_depth": 1,
+      "cluster_fanout": 1,
+      "concurrent_assemblies": 1,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 1,
+      "permissions_epoch": 1,
+      "persona_hop_count": 1,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 1,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 1,
+      "spawned_persona_count": 1,
+      "workspace_governance_epoch": 1
+    }
+  },
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": false,
+      "code": "runtime_ceilings.assembly_depth_exceeded"
+    },
+    "id": "assembly_depth_violation",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 2,
+      "assembly_depth": 8,
+      "cluster_fanout": 1,
+      "concurrent_assemblies": 1,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 1,
+      "permissions_epoch": 1,
+      "persona_hop_count": 1,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 1,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 1,
+      "spawned_persona_count": 1,
+      "workspace_governance_epoch": 1
+    }
+  },
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": true
+    },
+    "id": "chorus_concurrency_valid",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 2,
+      "assembly_depth": 1,
+      "cluster_fanout": 1,
+      "concurrent_assemblies": 1,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 1,
+      "permissions_epoch": 1,
+      "persona_hop_count": 1,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 1,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 1,
+      "spawned_persona_count": 1,
+      "workspace_governance_epoch": 1
+    }
+  },
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": false,
+      "code": "runtime_ceilings.chorus_concurrency_exceeded"
+    },
+    "id": "chorus_concurrency_violation",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 2,
+      "assembly_depth": 1,
+      "cluster_fanout": 1,
+      "concurrent_assemblies": 9,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 1,
+      "permissions_epoch": 1,
+      "persona_hop_count": 1,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 1,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 1,
+      "spawned_persona_count": 1,
+      "workspace_governance_epoch": 1
+    }
+  },
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": true
+    },
+    "id": "scena_parallelism_valid",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 2,
+      "assembly_depth": 1,
+      "cluster_fanout": 1,
+      "concurrent_assemblies": 1,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 1,
+      "permissions_epoch": 1,
+      "persona_hop_count": 1,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 1,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 1,
+      "spawned_persona_count": 1,
+      "workspace_governance_epoch": 1
+    }
+  },
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": false,
+      "code": "runtime_ceilings.scena_parallelism_exceeded"
+    },
+    "id": "scena_parallelism_violation",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 2,
+      "assembly_depth": 1,
+      "cluster_fanout": 1,
+      "concurrent_assemblies": 1,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 8,
+      "permissions_epoch": 1,
+      "persona_hop_count": 1,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 1,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 1,
+      "spawned_persona_count": 1,
+      "workspace_governance_epoch": 1
+    }
+  },
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": true
+    },
+    "id": "active_tasks_valid",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 2,
+      "assembly_depth": 1,
+      "cluster_fanout": 1,
+      "concurrent_assemblies": 1,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 1,
+      "permissions_epoch": 1,
+      "persona_hop_count": 1,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 1,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 1,
+      "spawned_persona_count": 1,
+      "workspace_governance_epoch": 1
+    }
+  },
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": false,
+      "code": "runtime_ceilings.active_task_count_exceeded"
+    },
+    "id": "active_tasks_violation",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 128,
+      "assembly_depth": 1,
+      "cluster_fanout": 1,
+      "concurrent_assemblies": 1,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 1,
+      "permissions_epoch": 1,
+      "persona_hop_count": 1,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 1,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 1,
+      "spawned_persona_count": 1,
+      "workspace_governance_epoch": 1
+    }
+  },
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": true
+    },
+    "id": "spawned_personas_valid",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 2,
+      "assembly_depth": 1,
+      "cluster_fanout": 1,
+      "concurrent_assemblies": 1,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 1,
+      "permissions_epoch": 1,
+      "persona_hop_count": 1,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 1,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 1,
+      "spawned_persona_count": 1,
+      "workspace_governance_epoch": 1
+    }
+  },
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": false,
+      "code": "runtime_ceilings.spawned_personas_exceeded"
+    },
+    "id": "spawned_personas_violation",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 2,
+      "assembly_depth": 1,
+      "cluster_fanout": 1,
+      "concurrent_assemblies": 1,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 1,
+      "permissions_epoch": 1,
+      "persona_hop_count": 1,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 1,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 1,
+      "spawned_persona_count": 40,
+      "workspace_governance_epoch": 1
+    }
+  },
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": true
+    },
+    "id": "spawned_clusters_valid",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 2,
+      "assembly_depth": 1,
+      "cluster_fanout": 1,
+      "concurrent_assemblies": 1,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 1,
+      "permissions_epoch": 1,
+      "persona_hop_count": 1,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 1,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 1,
+      "spawned_persona_count": 1,
+      "workspace_governance_epoch": 1
+    }
+  },
+  {
+    "effective_ir": {
+      "governance": {
+        "compatibility": {
+          "provider_tier": "enterprise",
+          "required_tool_capabilities": [
+            "file_access",
+            "network_access"
+          ]
+        },
+        "governance": {
+          "auditability": "full",
+          "risk_class": "high"
+        },
+        "identity": {
+          "owner": "platform"
+        },
+        "posture_ref": "strict@1.0",
+        "profiles": [
+          "base@1.0",
+          "regulated@1.0"
+        ]
+      },
+      "hash": "effir:base:v1"
+    },
+    "expected": {
+      "allowed": false,
+      "code": "runtime_ceilings.spawned_clusters_exceeded"
+    },
+    "id": "spawned_clusters_violation",
+    "identity": {
+      "assembly_id": "AssemblyMain@1.0",
+      "chorus_id": "ChorusMain@1.0",
+      "cluster_id": "ClusterMain@1.0",
+      "effective_execution_identity": "svc.runtime.main",
+      "execution_id": "exec:scena-main:0001",
+      "initiator_identity": "user.alex",
+      "operator_id": null,
+      "owner_identity": "user.alex",
+      "persona_id": "PersonaMain@1.0",
+      "scena_id": "ScenaMain@1.0",
+      "timestamp_started": "2026-04-11T09:00:00+00:00",
+      "workspace_id": "workspace.core"
+    },
+    "rge": {
+      "ceilings": {
+        "max_active_tasks": 64,
+        "max_assembly_depth": 6,
+        "max_chorus_concurrency": 6,
+        "max_cluster_fanout": 12,
+        "max_persona_hops": 6,
+        "max_recursion_depth": 10,
+        "max_scena_parallelism": 4,
+        "max_spawned_clusters": 12,
+        "max_spawned_personas": 24
+      },
+      "hash": "rge:base:v1",
+      "provider_capabilities": {
+        "allowed_embedding_providers": [
+          "embed.alpha"
+        ],
+        "allowed_external_api_classes": [
+          "billing",
+          "search"
+        ],
+        "allowed_memory_types": [
+          "kv",
+          "vector"
+        ],
+        "allowed_model_families": [
+          "gpt-4",
+          "gpt-5"
+        ],
+        "allowed_model_versions": [
+          "gpt-5.3",
+          "gpt-4.2"
+        ],
+        "allowed_plugin_compatibility_classes": [
+          "plugin.v1"
+        ],
+        "allowed_providers": [
+          "provider.alpha",
+          "provider.beta"
+        ],
+        "allowed_tool_capabilities": [
+          "file_access",
+          "network_access",
+          "read_memory"
+        ],
+        "allowed_tool_classes": [
+          "filesystem",
+          "network",
+          "memory"
+        ]
+      },
+      "runtime_version": "X.5.8.5"
+    },
+    "runtime_context": {
+      "active_task_count": 2,
+      "assembly_depth": 1,
+      "cluster_fanout": 1,
+      "concurrent_assemblies": 1,
+      "effective_execution_identity_active": true,
+      "max_retries": 3,
+      "owner_identity_active": true,
+      "parallel_choruses": 1,
+      "permissions_epoch": 1,
+      "persona_hop_count": 1,
+      "provider_capability_epoch": 1,
+      "recursion_depth": 1,
+      "retry_count": 0,
+      "scena_override_epoch": 1,
+      "selected_embedding_provider": "embed.alpha",
+      "selected_external_api_class": "search",
+      "selected_memory_type": "kv",
+      "selected_model_family": "gpt-5",
+      "selected_model_version": "gpt-5.3",
+      "selected_plugin_compatibility_class": "plugin.v1",
+      "selected_provider": "provider.alpha",
+      "selected_tool_capabilities": [
+        "file_access"
+      ],
+      "selected_tool_classes": [
+        "filesystem"
+      ],
+      "spawned_cluster_count": 30,
+      "spawned_persona_count": 1,
+      "workspace_governance_epoch": 1
+    }
+  }
+]

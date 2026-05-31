@@ -1,0 +1,139 @@
+{
+  "confidence": {
+    "confidence_model_version": "1.0.0",
+    "degradation_reasons": [
+      {
+        "impact": -0.1,
+        "reason": "replay_mismatch_governance_decision"
+      },
+      {
+        "impact": -0.09,
+        "reason": "replay_mismatch_audit"
+      }
+    ],
+    "factors": [
+      {
+        "contribution": 0.25,
+        "key": "provenance_completeness",
+        "weight": 0.25
+      },
+      {
+        "contribution": 0.2025,
+        "key": "replay_equivalence",
+        "weight": 0.25
+      },
+      {
+        "contribution": 0.2,
+        "key": "determinism_guarantees",
+        "weight": 0.2
+      },
+      {
+        "contribution": 0.15,
+        "key": "identity_continuity",
+        "weight": 0.15
+      },
+      {
+        "contribution": 0.15,
+        "key": "governance_adherence",
+        "weight": 0.15
+      }
+    ],
+    "score": 0.7625
+  },
+  "equivalent": false,
+  "mismatches": [
+    {
+      "description": "Governance decision chain mismatch between original and replay provenance",
+      "domain": "governance_decision",
+      "original_value": {
+        "decisions": [
+          {
+            "at": {
+              "iso8601_utc": "2026-01-01T00:00:10Z"
+            },
+            "decision": "deny",
+            "diagnostics": [],
+            "reason": "mutated",
+            "stage": "admissibility_step_1"
+          },
+          {
+            "at": {
+              "iso8601_utc": "2026-01-01T00:00:11Z"
+            },
+            "decision": "allow",
+            "diagnostics": [],
+            "reason": "stage_passed",
+            "stage": "admissibility_step_2"
+          },
+          {
+            "at": {
+              "iso8601_utc": "2026-01-01T00:00:12Z"
+            },
+            "decision": "allow",
+            "diagnostics": [],
+            "reason": "stage_passed",
+            "stage": "ceiling_eval"
+          },
+          {
+            "at": {
+              "iso8601_utc": "2026-01-01T00:00:13Z"
+            },
+            "decision": "allow",
+            "diagnostics": [],
+            "reason": "stage_passed",
+            "stage": "provider_capability"
+          }
+        ]
+      },
+      "replay_value": {
+        "decisions": [
+          {
+            "at": {
+              "iso8601_utc": "2026-01-01T00:00:10Z"
+            },
+            "decision": "allow",
+            "diagnostics": [],
+            "reason": "stage_passed",
+            "stage": "admissibility_step_1"
+          },
+          {
+            "at": {
+              "iso8601_utc": "2026-01-01T00:00:11Z"
+            },
+            "decision": "allow",
+            "diagnostics": [],
+            "reason": "stage_passed",
+            "stage": "admissibility_step_2"
+          },
+          {
+            "at": {
+              "iso8601_utc": "2026-01-01T00:00:12Z"
+            },
+            "decision": "allow",
+            "diagnostics": [],
+            "reason": "stage_passed",
+            "stage": "ceiling_eval"
+          },
+          {
+            "at": {
+              "iso8601_utc": "2026-01-01T00:00:13Z"
+            },
+            "decision": "allow",
+            "diagnostics": [],
+            "reason": "stage_passed",
+            "stage": "provider_capability"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Provenance hash mismatch between original and replay provenance",
+      "domain": "audit",
+      "original_value": "f03e9f75937b12dedd56ce024e093bd2733162d930e72c2c13cd3d2d399376cd",
+      "replay_value": "ade61983e4ac42c821bcb49b9116f1e706e8e6d05394fe31cdc32a9d060839c1"
+    }
+  ],
+  "original_provenance_hash": "f03e9f75937b12dedd56ce024e093bd2733162d930e72c2c13cd3d2d399376cd",
+  "provenance_hash_equal": false,
+  "replay_provenance_hash": "ade61983e4ac42c821bcb49b9116f1e706e8e6d05394fe31cdc32a9d060839c1"
+}

@@ -1,0 +1,15 @@
+{
+  "example_id": "x107.language.governance_transitions",
+  "domain": "language",
+  "order": 20,
+  "title": "Language Governance & Transitions",
+  "description": "Shows governance policy annotations and deterministic transition lowering with goto/when edges.",
+  "tags": [
+    "language",
+    "governance-blocks",
+    "transitions",
+    "deterministic-canonicalisation"
+  ],
+  "source": "ensemble/examples/language/governance_transitions/source.chord",
+  "docs_page": "fugue_docs/specs/chord/examples/chord-example-language-governance-transitions.md"
+}

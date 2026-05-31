@@ -1,0 +1,13 @@
+Pipeline Overview
+
+The frozen core is immutable for onboarding users.
+You do not need new syntax or runtime modes to get value.
+
+Read-only inspection commands:
+- chord fmt <file>
+- chord lint <file>
+- chord explain <file>
+- chord graph <file>
+
+These commands expose deterministic formatting, diagnostics,
+lowering artifacts, and stage transition graphs.

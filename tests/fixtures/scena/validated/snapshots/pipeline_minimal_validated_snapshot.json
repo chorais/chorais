@@ -1,0 +1,32 @@
+{
+  "errors": [
+    {
+      "ast_path": [
+        "scena",
+        "version",
+        "raw"
+      ],
+      "code": "SCENA_VERSION_INVALID_FORMAT",
+      "message": "Invalid semantic version format '1.0'",
+      "origin": {
+        "path": "scena.version.raw",
+        "source_name": "version",
+        "source_type": "validated"
+      },
+      "semantic_path": "scena.version.raw",
+      "severity": "error",
+      "suggested_fix": "Correct the value to match the required format."
+    }
+  ],
+  "expansions": [],
+  "metadata": {
+    "errors": [],
+    "schema": null,
+    "values": {}
+  },
+  "name": "MinimalHost",
+  "overlays": [],
+  "stages": [],
+  "transitions": [],
+  "version": "1.0"
+}

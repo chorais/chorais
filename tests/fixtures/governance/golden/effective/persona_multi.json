@@ -1,0 +1,87 @@
+{
+  "behavioral": {
+    "base_reasoning": {
+      "type": "string",
+      "value": "disciplined"
+    },
+    "org_reasoning": {
+      "type": "string",
+      "value": "disciplined"
+    }
+  },
+  "compatibility": {
+    "provider_tier": {
+      "type": "string",
+      "value": "standard"
+    }
+  },
+  "ethics": {
+    "base_safety": {
+      "type": "string",
+      "value": "strict"
+    },
+    "org_safety": {
+      "type": "string",
+      "value": "strict"
+    }
+  },
+  "forensics": {
+    "base_trace": {
+      "type": "string",
+      "value": "full"
+    },
+    "org_trace": {
+      "type": "string",
+      "value": "full"
+    }
+  },
+  "governance": {
+    "auditability": {
+      "type": "string",
+      "value": "entity-override"
+    },
+    "retention": {
+      "type": "string",
+      "value": "90d"
+    },
+    "risk_class": {
+      "type": "string",
+      "value": "medium"
+    },
+    "safety_mode": {
+      "type": "string",
+      "value": "raise-aligned"
+    }
+  },
+  "identity": {
+    "owner": {
+      "type": "string",
+      "value": "org"
+    }
+  },
+  "lifecycle": {
+    "base_review_days": {
+      "type": "number",
+      "value": 30
+    },
+    "org_review_days": {
+      "type": "number",
+      "value": 30
+    }
+  },
+  "metadata": {
+    "base_tag": {
+      "type": "string",
+      "value": "canon"
+    },
+    "org_tag": {
+      "type": "string",
+      "value": "canon"
+    }
+  },
+  "posture_ref": "standard@1.0",
+  "profiles": [
+    "base@1.0",
+    "org-overrides@1.0"
+  ]
+}

@@ -1,0 +1,5 @@
+expansion > assembly AssemblyDefaults@1.0 {
+  metadata {
+    owner: "platform"
+  }
+}

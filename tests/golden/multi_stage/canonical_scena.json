@@ -1,0 +1,538 @@
+{
+  "errors": [
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "scena.metadata"
+      },
+      "message": "Scena metadata schema was not found",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "stages.Done.metadata"
+      },
+      "message": "Stage metadata schema was not found for 'Done'",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "stages.Init.metadata"
+      },
+      "message": "Stage metadata schema was not found for 'Init'",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "stages.Process.metadata"
+      },
+      "message": "Stage metadata schema was not found for 'Process'",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "stages.Recover.metadata"
+      },
+      "message": "Stage metadata schema was not found for 'Recover'",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "transitions.Init->Process.metadata"
+      },
+      "message": "Transition metadata schema was not found for 'Init->Process'",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "transitions.Process->Done.metadata"
+      },
+      "message": "Transition metadata schema was not found for 'Process->Done'",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "transitions.Process->Recover.metadata"
+      },
+      "message": "Transition metadata schema was not found for 'Process->Recover'",
+      "severity": "error"
+    }
+  ],
+  "hash": "2d72af4ea5cdc63542f45e0442468c048c400d81b2fa32ee30eed4dc727339af",
+  "metadata": {
+    "errors": [],
+    "schema": null,
+    "values": {}
+  },
+  "name": "Multi",
+  "scena_id": "",
+  "schema_version": "1.0.0",
+  "stages": [
+    {
+      "config": {
+        "invocations": [],
+        "kind": "custom",
+        "source_order": 2,
+        "stage_id": "done__2",
+        "transitions": []
+      },
+      "id": "stage_Done",
+      "index": 0,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "Done",
+      "origin": {
+        "path": "stages.Done",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    },
+    {
+      "config": {
+        "invocations": [
+          {
+            "arguments": {
+              "env": "prod"
+            },
+            "kind": "tool",
+            "source_order": 0,
+            "target": "setup"
+          }
+        ],
+        "kind": "custom",
+        "source_order": 0,
+        "stage_id": "init__0",
+        "transitions": [
+          {
+            "kind": "goto",
+            "predicate": null,
+            "source_order": 0,
+            "target_stage": "Process"
+          }
+        ]
+      },
+      "id": "stage_Init",
+      "index": 1,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "Init",
+      "origin": {
+        "path": "stages.Init",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    },
+    {
+      "config": {
+        "invocations": [
+          {
+            "arguments": {
+              "workers": 4
+            },
+            "kind": "tool",
+            "source_order": 0,
+            "target": "execute"
+          }
+        ],
+        "kind": "custom",
+        "source_order": 1,
+        "stage_id": "process__1",
+        "transitions": [
+          {
+            "kind": "when",
+            "predicate": "is_done",
+            "source_order": 0,
+            "target_stage": "Done"
+          },
+          {
+            "kind": "on_error",
+            "predicate": null,
+            "source_order": 1,
+            "target_stage": "Recover"
+          }
+        ]
+      },
+      "id": "stage_Process",
+      "index": 2,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "Process",
+      "origin": {
+        "path": "stages.Process",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    },
+    {
+      "config": {
+        "invocations": [],
+        "kind": "custom",
+        "source_order": 3,
+        "stage_id": "recover__3",
+        "transitions": []
+      },
+      "id": "stage_Recover",
+      "index": 3,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "Recover",
+      "origin": {
+        "path": "stages.Recover",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    }
+  ],
+  "trace": [
+    {
+      "details": {
+        "ast_path": "stages[0]",
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [],
+          "name": "Done",
+          "overlays": [],
+          "stage_type": "custom"
+        },
+        "sources": [],
+        "target_path": "stages.Done",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_Done",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": "stages[1]",
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [],
+          "name": "Init",
+          "overlays": [],
+          "stage_type": "custom"
+        },
+        "sources": [],
+        "target_path": "stages.Init",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_Init",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": "stages[2]",
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [],
+          "name": "Process",
+          "overlays": [],
+          "stage_type": "custom"
+        },
+        "sources": [],
+        "target_path": "stages.Process",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_Process",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": "stages[3]",
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [],
+          "name": "Recover",
+          "overlays": [],
+          "stage_type": "custom"
+        },
+        "sources": [],
+        "target_path": "stages.Recover",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_Recover",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": null,
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "scena",
+          "metadata_keys": [],
+          "name": "Multi"
+        },
+        "sources": [],
+        "target_path": "scena.metadata",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_unknown",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": "transitions[0]",
+        "expansion_name": null,
+        "final_keys": [
+          "kind",
+          "source_order"
+        ],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "transition",
+          "expansions": [],
+          "from": "Init",
+          "inherited_from": [],
+          "metadata_keys": [
+            "kind",
+            "source_order"
+          ],
+          "overlays": [],
+          "to": "Process"
+        },
+        "sources": [
+          "transition.explicit"
+        ],
+        "target_path": "transitions.Init->Process",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_unknown",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": "transitions[1]",
+        "expansion_name": null,
+        "final_keys": [
+          "kind",
+          "source_order"
+        ],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "transition",
+          "expansions": [],
+          "from": "Process",
+          "inherited_from": [],
+          "metadata_keys": [
+            "kind",
+            "source_order"
+          ],
+          "overlays": [],
+          "to": "Done"
+        },
+        "sources": [
+          "transition.explicit"
+        ],
+        "target_path": "transitions.Process->Done",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_unknown",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": "transitions[2]",
+        "expansion_name": null,
+        "final_keys": [
+          "kind",
+          "source_order"
+        ],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "transition",
+          "expansions": [],
+          "from": "Process",
+          "inherited_from": [],
+          "metadata_keys": [
+            "kind",
+            "source_order"
+          ],
+          "overlays": [],
+          "to": "Recover"
+        },
+        "sources": [
+          "transition.explicit"
+        ],
+        "target_path": "transitions.Process->Recover",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_unknown",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    }
+  ],
+  "transitions": [
+    {
+      "condition": null,
+      "from": "Init",
+      "index": 0,
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {
+          "kind": "goto",
+          "source_order": 0
+        }
+      },
+      "origin": {
+        "path": "transitions.Init->Process",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "to": "Process",
+      "type": "default"
+    },
+    {
+      "condition": "is_done",
+      "from": "Process",
+      "index": 1,
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {
+          "kind": "when",
+          "source_order": 0
+        }
+      },
+      "origin": {
+        "path": "transitions.Process->Done",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "to": "Done",
+      "type": "default"
+    },
+    {
+      "condition": null,
+      "from": "Process",
+      "index": 2,
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {
+          "kind": "on_error",
+          "source_order": 1
+        }
+      },
+      "origin": {
+        "path": "transitions.Process->Recover",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "to": "Recover",
+      "type": "default"
+    }
+  ],
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  }
+}

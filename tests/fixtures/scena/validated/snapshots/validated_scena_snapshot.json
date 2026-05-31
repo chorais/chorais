@@ -1,0 +1,532 @@
+{
+  "errors": [
+    {
+      "ast_path": [
+        "scena",
+        "expansions",
+        "base_chain",
+        "source"
+      ],
+      "code": "SCENA_EXPANSION_INVALID_REFERENCE",
+      "message": "Expansion 'base_chain' references invalid source 'alpha'",
+      "origin": {
+        "path": "scena.expansions.base_chain.source",
+        "source_name": "expansions",
+        "source_type": "validated"
+      },
+      "semantic_path": "scena.expansions.base_chain.source",
+      "severity": "error",
+      "suggested_fix": "Correct the value to match the required format."
+    },
+    {
+      "ast_path": [
+        "scena",
+        "transitions",
+        "alpha:beta",
+        "metadata",
+        "a"
+      ],
+      "code": "SCENA_METADATA_TYPE_MISMATCH",
+      "message": "Field 'a': expected number, got dict",
+      "origin": {
+        "path": "scena.transitions.alpha:beta.metadata.a",
+        "source_name": "transitions",
+        "source_type": "validated"
+      },
+      "semantic_path": "scena.transitions.alpha:beta.metadata.a",
+      "severity": "error",
+      "suggested_fix": "Change 'a' to a number value"
+    },
+    {
+      "ast_path": [
+        "scena",
+        "transitions",
+        "beta:alpha",
+        "metadata",
+        "a"
+      ],
+      "code": "SCENA_METADATA_INHERITANCE_TYPE_MISMATCH",
+      "message": "Inherited metadata key 'a' has incompatible types",
+      "origin": {
+        "path": "scena.transitions.beta:alpha.metadata.a",
+        "source_name": "transitions",
+        "source_type": "validated"
+      },
+      "semantic_path": "scena.transitions.beta:alpha.metadata.a",
+      "severity": "error",
+      "suggested_fix": "Provide a value with the expected type."
+    },
+    {
+      "ast_path": [
+        "scena",
+        "metadata"
+      ],
+      "code": "SCENA_DETERMINISM_METADATA_ORDERING_CONFLICT",
+      "message": "Root metadata required deterministic key re-ordering",
+      "origin": {
+        "path": "scena.metadata",
+        "source_name": "determinism",
+        "source_type": "validated"
+      },
+      "semantic_path": "scena.metadata",
+      "severity": "warning",
+      "suggested_fix": "Normalize metadata key ordering before serialization."
+    },
+    {
+      "ast_path": [
+        "scena",
+        "stages",
+        "beta",
+        "metadata",
+        "a"
+      ],
+      "code": "SCENA_METADATA_INHERITANCE_CONFLICT",
+      "message": "Inherited metadata key 'a' overrides parent value",
+      "origin": {
+        "path": "scena.stages.beta.metadata.a",
+        "source_name": "stages",
+        "source_type": "validated"
+      },
+      "semantic_path": "scena.stages.beta.metadata.a",
+      "severity": "warning",
+      "suggested_fix": "Resolve the conflicting values and keep one canonical definition."
+    },
+    {
+      "ast_path": [
+        "scena",
+        "stages",
+        "beta",
+        "metadata",
+        "z"
+      ],
+      "code": "SCENA_METADATA_INHERITANCE_CONFLICT",
+      "message": "Inherited metadata key 'z' overrides parent value",
+      "origin": {
+        "path": "scena.stages.beta.metadata.z",
+        "source_name": "stages",
+        "source_type": "validated"
+      },
+      "semantic_path": "scena.stages.beta.metadata.z",
+      "severity": "warning",
+      "suggested_fix": "Resolve the conflicting values and keep one canonical definition."
+    },
+    {
+      "ast_path": [
+        "scena",
+        "transitions",
+        "beta:alpha",
+        "metadata",
+        "z"
+      ],
+      "code": "SCENA_METADATA_INHERITANCE_CONFLICT",
+      "message": "Inherited metadata key 'z' overrides parent value",
+      "origin": {
+        "path": "scena.transitions.beta:alpha.metadata.z",
+        "source_name": "transitions",
+        "source_type": "validated"
+      },
+      "semantic_path": "scena.transitions.beta:alpha.metadata.z",
+      "severity": "warning",
+      "suggested_fix": "Resolve the conflicting values and keep one canonical definition."
+    },
+    {
+      "ast_path": [
+        "scena",
+        "version",
+        "compatibility"
+      ],
+      "code": "SCENA_VERSION_DEPRECATED",
+      "message": "Version '1.0.0' is deprecated (recommended >= 1.1.0)",
+      "origin": {
+        "path": "scena.version.compatibility",
+        "source_name": "version",
+        "source_type": "validated"
+      },
+      "semantic_path": "scena.version.compatibility",
+      "severity": "warning",
+      "suggested_fix": "Upgrade to a supported, non-deprecated version or feature."
+    }
+  ],
+  "expansions": [
+    {
+      "body": {
+        "source": "alpha",
+        "stages": [
+          {
+            "name": "omega",
+            "type": "persona"
+          }
+        ]
+      },
+      "error": {
+        "ast_path": [
+          "scena",
+          "expansions",
+          "base_chain",
+          "source"
+        ],
+        "code": "SCENA_EXPANSION_INVALID_REFERENCE",
+        "message": "Expansion 'base_chain' references invalid source 'alpha'",
+        "origin": null,
+        "semantic_path": null,
+        "severity": "error",
+        "suggested_fix": "Correct the value to match the required format."
+      },
+      "is_valid": false,
+      "metadata": {
+        "errors": [],
+        "schema": {
+          "additionalProperties": true,
+          "properties": {
+            "priority": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "values": {
+          "a": {
+            "k1": 1,
+            "k2": 2
+          },
+          "engine_version": "1.0.0",
+          "mode": "strict",
+          "policy": "default_policy",
+          "priority": 1,
+          "z": 9
+        }
+      },
+      "name": "base_chain"
+    }
+  ],
+  "metadata": {
+    "errors": [],
+    "schema": {
+      "additionalProperties": true,
+      "defaults": {
+        "mode": "strict"
+      },
+      "properties": {
+        "a": {
+          "type": "object"
+        },
+        "engine_version": {
+          "type": "string"
+        },
+        "mode": {
+          "default": "strict",
+          "type": "string"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "values": {
+      "_version": {
+        "compatibility": {
+          "breaking_changes": [
+            "Version '1.0.0' is deprecated (recommended >= 1.1.0)"
+          ],
+          "is_compatible": false,
+          "reason": "incompatible",
+          "warnings": []
+        },
+        "constraints": [],
+        "deprecated_below_version": "1.1.0",
+        "deprecations": [],
+        "engine_version": "1.0.0",
+        "max_supported_version": "1.99.99",
+        "min_supported_version": "1.0.0",
+        "scena_version": "1.0.0"
+      },
+      "a": {
+        "k1": 1,
+        "k2": 2
+      },
+      "engine_version": "1.0.0",
+      "mode": "strict",
+      "z": 9
+    }
+  },
+  "name": "regression_demo",
+  "overlays": [
+    {
+      "error": null,
+      "is_valid": true,
+      "metadata": {
+        "errors": [],
+        "schema": {
+          "additionalProperties": true,
+          "properties": {
+            "owner": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "values": {
+          "a": {
+            "k1": 1,
+            "k2": 2
+          },
+          "engine_version": "1.0.0",
+          "mode": "strict",
+          "owner": "ops",
+          "policy": "default_policy",
+          "z": 9
+        }
+      },
+      "patch": {
+        "temperature": 0.9
+      },
+      "target": "alpha"
+    }
+  ],
+  "stages": [
+    {
+      "config": {
+        "kind": "persona"
+      },
+      "index": 0,
+      "metadata": {
+        "errors": [],
+        "schema": {
+          "additionalProperties": true,
+          "defaults": {
+            "mode": "safe",
+            "policy": "default_policy"
+          },
+          "properties": {
+            "a": {
+              "type": "object"
+            },
+            "mode": {
+              "default": "safe",
+              "type": "string"
+            },
+            "policy": {
+              "default": "default_policy",
+              "type": "string"
+            },
+            "z": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "values": {
+          "a": {
+            "k1": 1,
+            "k2": 2
+          },
+          "engine_version": "1.0.0",
+          "mode": "strict",
+          "policy": "default_policy",
+          "z": 9
+        }
+      },
+      "name": "alpha",
+      "schema": null,
+      "type": "persona"
+    },
+    {
+      "config": {
+        "kind": "persona"
+      },
+      "index": 1,
+      "metadata": {
+        "errors": [
+          {
+            "ast_path": [
+              "scena",
+              "stages",
+              "beta",
+              "metadata",
+              "a"
+            ],
+            "code": "SCENA_METADATA_INHERITANCE_CONFLICT",
+            "message": "Inherited metadata key 'a' overrides parent value",
+            "origin": null,
+            "semantic_path": null,
+            "severity": "warning",
+            "suggested_fix": "Resolve the conflicting values and keep one canonical definition."
+          },
+          {
+            "ast_path": [
+              "scena",
+              "stages",
+              "beta",
+              "metadata",
+              "z"
+            ],
+            "code": "SCENA_METADATA_INHERITANCE_CONFLICT",
+            "message": "Inherited metadata key 'z' overrides parent value",
+            "origin": null,
+            "semantic_path": null,
+            "severity": "warning",
+            "suggested_fix": "Resolve the conflicting values and keep one canonical definition."
+          }
+        ],
+        "schema": {
+          "additionalProperties": true,
+          "defaults": {
+            "mode": "safe",
+            "policy": "default_policy"
+          },
+          "properties": {
+            "a": {
+              "type": "object"
+            },
+            "mode": {
+              "default": "safe",
+              "type": "string"
+            },
+            "policy": {
+              "default": "default_policy",
+              "type": "string"
+            },
+            "z": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "values": {
+          "a": {
+            "x": 1,
+            "y": 2
+          },
+          "engine_version": "1.0.0",
+          "mode": "strict",
+          "policy": "default_policy",
+          "z": 1
+        }
+      },
+      "name": "beta",
+      "schema": null,
+      "type": "persona"
+    }
+  ],
+  "transitions": [
+    {
+      "condition": null,
+      "error": null,
+      "from_": "alpha",
+      "index": 0,
+      "is_valid": true,
+      "metadata": {
+        "errors": [
+          {
+            "ast_path": [
+              "scena",
+              "transitions",
+              "alpha:beta",
+              "metadata",
+              "a"
+            ],
+            "code": "SCENA_METADATA_TYPE_MISMATCH",
+            "message": "Field 'a': expected number, got dict",
+            "origin": null,
+            "semantic_path": null,
+            "severity": "error",
+            "suggested_fix": "Change 'a' to a number value"
+          }
+        ],
+        "schema": {
+          "additionalProperties": true,
+          "properties": {
+            "a": {
+              "type": "number"
+            },
+            "k": {
+              "type": "string"
+            },
+            "z": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "values": {
+          "a": {
+            "k1": 1,
+            "k2": 2
+          },
+          "engine_version": "1.0.0",
+          "k": "v",
+          "mode": "strict",
+          "policy": "default_policy",
+          "z": 9
+        }
+      },
+      "to": "beta"
+    },
+    {
+      "condition": "stages.alpha.ready == true",
+      "error": null,
+      "from_": "beta",
+      "index": 1,
+      "is_valid": true,
+      "metadata": {
+        "errors": [
+          {
+            "ast_path": [
+              "scena",
+              "transitions",
+              "beta:alpha",
+              "metadata",
+              "a"
+            ],
+            "code": "SCENA_METADATA_INHERITANCE_TYPE_MISMATCH",
+            "message": "Inherited metadata key 'a' has incompatible types",
+            "origin": null,
+            "semantic_path": null,
+            "severity": "error",
+            "suggested_fix": "Provide a value with the expected type."
+          },
+          {
+            "ast_path": [
+              "scena",
+              "transitions",
+              "beta:alpha",
+              "metadata",
+              "z"
+            ],
+            "code": "SCENA_METADATA_INHERITANCE_CONFLICT",
+            "message": "Inherited metadata key 'z' overrides parent value",
+            "origin": null,
+            "semantic_path": null,
+            "severity": "warning",
+            "suggested_fix": "Resolve the conflicting values and keep one canonical definition."
+          }
+        ],
+        "schema": {
+          "additionalProperties": true,
+          "properties": {
+            "a": {
+              "type": "number"
+            },
+            "k": {
+              "type": "string"
+            },
+            "z": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "values": {
+          "a": 1,
+          "engine_version": "1.0.0",
+          "mode": "strict",
+          "policy": "default_policy",
+          "z": 2
+        }
+      },
+      "to": "alpha"
+    }
+  ],
+  "version": "1.0.0"
+}

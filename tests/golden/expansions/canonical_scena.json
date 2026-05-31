@@ -1,0 +1,262 @@
+{
+  "errors": [
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "scena.metadata"
+      },
+      "message": "Scena metadata schema was not found",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "stages.Sink.metadata"
+      },
+      "message": "Stage metadata schema was not found for 'Sink'",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "stages.Source.metadata"
+      },
+      "message": "Stage metadata schema was not found for 'Source'",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "transitions.Source->Sink.metadata"
+      },
+      "message": "Transition metadata schema was not found for 'Source->Sink'",
+      "severity": "error"
+    }
+  ],
+  "hash": "76e36fa06c01315cb895ccb0e1f09bdb8536bf3519554db6211ac3a1f45439f3",
+  "metadata": {
+    "errors": [],
+    "schema": null,
+    "values": {}
+  },
+  "name": "Expansions",
+  "scena_id": "",
+  "schema_version": "1.0.0",
+  "stages": [
+    {
+      "config": {
+        "invocations": [],
+        "kind": "custom",
+        "source_order": 1,
+        "stage_id": "sink__1",
+        "transitions": []
+      },
+      "id": "stage_Sink",
+      "index": 0,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "Sink",
+      "origin": {
+        "path": "stages.Sink",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    },
+    {
+      "config": {
+        "invocations": [
+          {
+            "arguments": {
+              "mode": "expand"
+            },
+            "kind": "tool",
+            "source_order": 0,
+            "target": "transform"
+          }
+        ],
+        "kind": "custom",
+        "source_order": 0,
+        "stage_id": "source__0",
+        "transitions": [
+          {
+            "kind": "goto",
+            "predicate": null,
+            "source_order": 0,
+            "target_stage": "Sink"
+          }
+        ]
+      },
+      "id": "stage_Source",
+      "index": 1,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "Source",
+      "origin": {
+        "path": "stages.Source",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    }
+  ],
+  "trace": [
+    {
+      "details": {
+        "ast_path": "stages[0]",
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [],
+          "name": "Sink",
+          "overlays": [],
+          "stage_type": "custom"
+        },
+        "sources": [],
+        "target_path": "stages.Sink",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_Sink",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": "stages[1]",
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [],
+          "name": "Source",
+          "overlays": [],
+          "stage_type": "custom"
+        },
+        "sources": [],
+        "target_path": "stages.Source",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_Source",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": null,
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "scena",
+          "metadata_keys": [],
+          "name": "Expansions"
+        },
+        "sources": [],
+        "target_path": "scena.metadata",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_unknown",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": "transitions[0]",
+        "expansion_name": null,
+        "final_keys": [
+          "kind",
+          "source_order"
+        ],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "transition",
+          "expansions": [],
+          "from": "Source",
+          "inherited_from": [],
+          "metadata_keys": [
+            "kind",
+            "source_order"
+          ],
+          "overlays": [],
+          "to": "Sink"
+        },
+        "sources": [
+          "transition.explicit"
+        ],
+        "target_path": "transitions.Source->Sink",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_unknown",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    }
+  ],
+  "transitions": [
+    {
+      "condition": null,
+      "from": "Source",
+      "index": 0,
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {
+          "kind": "goto",
+          "source_order": 0
+        }
+      },
+      "origin": {
+        "path": "transitions.Source->Sink",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "to": "Sink",
+      "type": "default"
+    }
+  ],
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  }
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "code": "governance.merge.unsupported_block_name",
+    "details": {
+      "block": "invalid_block"
+    },
+    "entity": {
+      "kind": "persona",
+      "name_version": "PersonaFail@1.0"
+    },
+    "governance": {
+      "posture_ref": null,
+      "profiles": [
+        "base@1.0"
+      ]
+    },
+    "message": "Unsupported governance block 'invalid_block' in persona 'PersonaFail@1.0'.",
+    "stage": "merge",
+    "source": {
+      "file": "<unknown>",
+      "span": "<unknown>"
+    }
+  }
+]

@@ -1,0 +1,30 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > GovernanceTransitions@1.0.0 {
+  stage Guarded @policy(strict) {
+    tool check(mode: "strict")
+    goto Review
+  }
+
+  stage Review {
+    tool audit(mode: "deterministic")
+    when should_finish -> Done
+  }
+
+  stage Done {}
+
+  run {
+    chorus: Suite@1.0
+  }
+}

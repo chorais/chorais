@@ -1,0 +1,9 @@
+[1] Starting merge for persona PersonaMulti@1.0
+[3] Normalized inline governance blocks
+[4] Applying profile base@1.0
+[4] Applying profile org-overrides@1.0
+[5] Applied inline governance overrides
+[6] Applying posture defaults from standard@1.0
+[7] Validating posture requires
+[8] Validating posture forbids
+[9] Final envelope constructed

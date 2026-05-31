@@ -1,0 +1,70 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > MainSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FullHost@1.0 {
+  resources {
+    compute {
+      cores: 4
+      threads: 8
+    }
+    memory {
+      limit: "8GB"
+    }
+    custom.accel {
+      quota: 2
+    }
+  }
+  providers {
+    llm: {
+      vendor: "openai"
+      model: "gpt-4"
+    }
+  }
+  memory {
+    backend: {
+      kind: "redis"
+      ttl: "30m"
+    }
+  }
+  safety {
+    policy: {
+      mode: "strict"
+      pii: true
+    }
+  }
+  ingress {
+    api {
+      entrypoint: "/api"
+      exposure: "public"
+      port: 443
+    }
+  }
+  allow {
+    personas: ["core.Researcher@1.0", "core.Analyst@1.0"]
+  }
+  deny {
+    personas: "secret.*"
+  }
+  registry {
+    overlay_path: "overlays/team-alpha"
+  }
+  run {
+    chorus: MainSuite@1.0
+  }
+  uses {
+    persona Researcher@1.0 as researcher
+  }
+  metadata {
+    owner: "platform"
+  }
+}

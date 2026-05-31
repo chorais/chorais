@@ -1,0 +1,5 @@
+expansion > composition CompositionDefaults@1.0 {
+  memory {
+    scope: "team"
+  }
+}

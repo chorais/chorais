@@ -1,0 +1,24 @@
+[
+  {
+    "code": "governance.profile.unknown_reference",
+    "details": {
+      "profile_ref": "missing@1.0"
+    },
+    "entity": {
+      "kind": "persona",
+      "name_version": "PersonaFail@1.0"
+    },
+    "governance": {
+      "posture_ref": null,
+      "profiles": [
+        "missing@1.0"
+      ]
+    },
+    "message": "Unknown profile 'missing@1.0' referenced by persona 'PersonaFail@1.0'.",
+    "stage": "load",
+    "source": {
+      "file": "<unknown>",
+      "span": "<unknown>"
+    }
+  }
+]

@@ -1,0 +1,5 @@
+posture standard@1.0 validation start
+applied default governance.retention = StringIR(value='90d')
+requires passed governance.risk_class: StringIR(value='medium')
+forbids passed governance.allow_unsafe
+posture standard@1.0 validation complete

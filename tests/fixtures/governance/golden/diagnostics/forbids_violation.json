@@ -1,0 +1,27 @@
+[
+  {
+    "code": "governance.posture.forbids_violation",
+    "details": {
+      "actual": "StringIR(value='true')",
+      "block": "governance",
+      "forbidden": "StringIR(value='true')",
+      "key": "allow_unsafe"
+    },
+    "entity": {
+      "kind": "persona",
+      "name_version": "PersonaFail@1.0"
+    },
+    "governance": {
+      "posture_ref": "standard@1.0",
+      "profiles": [
+        "base@1.0"
+      ]
+    },
+    "message": "Posture 'standard@1.0' forbids governance.allow_unsafe = StringIR(value='true') on persona 'PersonaFail@1.0'.",
+    "stage": "posture_validation",
+    "source": {
+      "file": "<unknown>",
+      "span": "<unknown>"
+    }
+  }
+]

@@ -1,0 +1,272 @@
+{
+  "errors": [
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "scena.metadata"
+      },
+      "message": "Scena metadata schema was not found",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "stages.End.metadata"
+      },
+      "message": "Stage metadata schema was not found for 'End'",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "stages.Work.metadata"
+      },
+      "message": "Stage metadata schema was not found for 'Work'",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "transitions.Work->End.metadata"
+      },
+      "message": "Transition metadata schema was not found for 'Work->End'",
+      "severity": "error"
+    }
+  ],
+  "hash": "88fea77b0453951670ca51ba418c6ab1005e6ccecfd5e3058a508a9365496fb5",
+  "metadata": {
+    "errors": [],
+    "schema": null,
+    "values": {}
+  },
+  "name": "Invocations",
+  "scena_id": "",
+  "schema_version": "1.0.0",
+  "stages": [
+    {
+      "config": {
+        "invocations": [],
+        "kind": "custom",
+        "source_order": 1,
+        "stage_id": "end__1",
+        "transitions": []
+      },
+      "id": "stage_End",
+      "index": 0,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "End",
+      "origin": {
+        "path": "stages.End",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    },
+    {
+      "config": {
+        "invocations": [
+          {
+            "arguments": {
+              "timeout": 30,
+              "url": "https://example.com"
+            },
+            "kind": "tool",
+            "source_order": 0,
+            "target": "call_api"
+          },
+          {
+            "arguments": {
+              "scope": "log",
+              "value": "done"
+            },
+            "kind": "memory",
+            "source_order": 1,
+            "target": "write"
+          }
+        ],
+        "kind": "custom",
+        "source_order": 0,
+        "stage_id": "work__0",
+        "transitions": [
+          {
+            "kind": "goto",
+            "predicate": null,
+            "source_order": 0,
+            "target_stage": "End"
+          }
+        ]
+      },
+      "id": "stage_Work",
+      "index": 1,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "Work",
+      "origin": {
+        "path": "stages.Work",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    }
+  ],
+  "trace": [
+    {
+      "details": {
+        "ast_path": "stages[0]",
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [],
+          "name": "End",
+          "overlays": [],
+          "stage_type": "custom"
+        },
+        "sources": [],
+        "target_path": "stages.End",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_End",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": "stages[1]",
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [],
+          "name": "Work",
+          "overlays": [],
+          "stage_type": "custom"
+        },
+        "sources": [],
+        "target_path": "stages.Work",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_Work",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": null,
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "scena",
+          "metadata_keys": [],
+          "name": "Invocations"
+        },
+        "sources": [],
+        "target_path": "scena.metadata",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_unknown",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": "transitions[0]",
+        "expansion_name": null,
+        "final_keys": [
+          "kind",
+          "source_order"
+        ],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "transition",
+          "expansions": [],
+          "from": "Work",
+          "inherited_from": [],
+          "metadata_keys": [
+            "kind",
+            "source_order"
+          ],
+          "overlays": [],
+          "to": "End"
+        },
+        "sources": [
+          "transition.explicit"
+        ],
+        "target_path": "transitions.Work->End",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_unknown",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    }
+  ],
+  "transitions": [
+    {
+      "condition": null,
+      "from": "Work",
+      "index": 0,
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {
+          "kind": "goto",
+          "source_order": 0
+        }
+      },
+      "origin": {
+        "path": "transitions.Work->End",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "to": "End",
+      "type": "default"
+    }
+  ],
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  }
+}

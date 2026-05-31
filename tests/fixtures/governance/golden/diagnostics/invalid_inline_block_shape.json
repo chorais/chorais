@@ -1,0 +1,26 @@
+[
+  {
+    "code": "governance.merge.invalid_block_shape",
+    "details": {
+      "actual_type": "StringIR",
+      "block": "governance",
+      "expected_type": "dict"
+    },
+    "entity": {
+      "kind": "persona",
+      "name_version": "PersonaFail@1.0"
+    },
+    "governance": {
+      "posture_ref": null,
+      "profiles": [
+        "base@1.0"
+      ]
+    },
+    "message": "Governance block 'governance' in persona 'PersonaFail@1.0' must be a dict.",
+    "stage": "merge",
+    "source": {
+      "file": "<unknown>",
+      "span": "<unknown>"
+    }
+  }
+]

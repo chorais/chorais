@@ -1,0 +1,294 @@
+{
+  "case": "metadata_violation",
+  "errors": [
+    {
+      "ast_path": null,
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata"
+      },
+      "field": null,
+      "message": "Scena metadata schema was not found",
+      "origin": null,
+      "semantic_path": "scena.metadata",
+      "severity": "error"
+    },
+    {
+      "ast_path": null,
+      "code": "SCENA_METADATA_REQUIRED_FIELD_MISSING",
+      "details": {
+        "category": "metadata",
+        "group": "metadata"
+      },
+      "message": "Required metadata field 'owner' is missing",
+      "metadata_type": "metadata",
+      "origin": null,
+      "semantic_path": "stages.typed.metadata",
+      "severity": "error"
+    },
+    {
+      "ast_path": null,
+      "code": "SCENA_METADATA_TYPE_MISMATCH",
+      "details": {
+        "category": "metadata",
+        "group": "metadata"
+      },
+      "message": "Metadata field 'owner' expects 'string' but got 'int'",
+      "metadata_type": "metadata",
+      "origin": null,
+      "semantic_path": "stages.typed.metadata",
+      "severity": "error"
+    },
+    {
+      "ast_path": null,
+      "code": "SCENA_METADATA_UNKNOWN_FIELD",
+      "details": {
+        "category": "metadata",
+        "group": "metadata"
+      },
+      "message": "Unknown metadata field 'extra'",
+      "metadata_type": "metadata",
+      "origin": null,
+      "semantic_path": "stages.typed.metadata",
+      "severity": "error"
+    }
+  ],
+  "expanded_scena": {
+    "errors": [
+      {
+        "ast_path": null,
+        "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+        "details": {
+          "category": "metadata",
+          "group": "metadata"
+        },
+        "field": null,
+        "message": "Scena metadata schema was not found",
+        "origin": null,
+        "semantic_path": "scena.metadata",
+        "severity": "error"
+      },
+      {
+        "ast_path": null,
+        "code": "SCENA_METADATA_REQUIRED_FIELD_MISSING",
+        "details": {
+          "category": "metadata",
+          "group": "metadata"
+        },
+        "message": "Required metadata field 'owner' is missing",
+        "metadata_type": "metadata",
+        "origin": null,
+        "semantic_path": "stages.typed.metadata",
+        "severity": "error"
+      },
+      {
+        "ast_path": null,
+        "code": "SCENA_METADATA_TYPE_MISMATCH",
+        "details": {
+          "category": "metadata",
+          "group": "metadata"
+        },
+        "message": "Metadata field 'owner' expects 'string' but got 'int'",
+        "metadata_type": "metadata",
+        "origin": null,
+        "semantic_path": "stages.typed.metadata",
+        "severity": "error"
+      },
+      {
+        "ast_path": null,
+        "code": "SCENA_METADATA_UNKNOWN_FIELD",
+        "details": {
+          "category": "metadata",
+          "group": "metadata"
+        },
+        "message": "Unknown metadata field 'extra'",
+        "metadata_type": "metadata",
+        "origin": null,
+        "semantic_path": "stages.typed.metadata",
+        "severity": "error"
+      }
+    ],
+    "metadata": {
+      "origin": {
+        "ast_path": "metadata",
+        "expansions": [],
+        "inherited_from": [],
+        "overlays": [],
+        "semantic_path": "metadata"
+      },
+      "values": {}
+    },
+    "name": "metadata-violation",
+    "stages": [
+      {
+        "config": {
+          "id": "typed",
+          "mode": "v"
+        },
+        "index": 0,
+        "metadata": {
+          "origin": {
+            "ast_path": "stages[0].metadata",
+            "expansions": [],
+            "inherited_from": [],
+            "overlays": [],
+            "semantic_path": "stages.typed.metadata"
+          },
+          "values": {}
+        },
+        "name": "typed",
+        "origin": {
+          "ast_path": "stages[0]",
+          "expansions": [],
+          "inherited_from": [],
+          "overlays": [],
+          "semantic_path": "stages.typed"
+        },
+        "type": "provider"
+      }
+    ],
+    "trace": {
+      "events": [
+        {
+          "ast_path": null,
+          "details": {
+            "expansion_name": null,
+            "final_keys": [],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "scena",
+              "metadata_keys": [],
+              "name": "metadata-violation"
+            },
+            "sources": [],
+            "target_stage": null,
+            "to_path": null
+          },
+          "group": "metadata",
+          "kind": "metadata_resolution",
+          "origin": null,
+          "semantic_context": {
+            "entity": "scena",
+            "metadata_keys": [],
+            "name": "metadata-violation"
+          },
+          "target_path": "scena.metadata"
+        },
+        {
+          "ast_path": "stages[0]",
+          "details": {
+            "expansion_name": null,
+            "final_keys": [],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [],
+              "inherited_from": [],
+              "metadata_keys": [],
+              "name": "typed",
+              "overlays": [],
+              "stage_type": "provider"
+            },
+            "sources": [
+              "stage.explicit"
+            ],
+            "target_stage": null,
+            "to_path": null
+          },
+          "group": "metadata",
+          "kind": "metadata_resolution",
+          "origin": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [],
+            "metadata_keys": [],
+            "name": "typed",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.typed"
+        }
+      ]
+    },
+    "transitions": [],
+    "version": null
+  },
+  "trace": {
+    "events": [
+      {
+        "ast_path": null,
+        "details": {
+          "expansion_name": null,
+          "final_keys": [],
+          "from_path": null,
+          "group": "metadata",
+          "origin": null,
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "scena",
+            "metadata_keys": [],
+            "name": "metadata-violation"
+          },
+          "sources": [],
+          "target_stage": null,
+          "to_path": null
+        },
+        "group": "metadata",
+        "kind": "metadata_resolution",
+        "origin": null,
+        "semantic_context": {
+          "entity": "scena",
+          "metadata_keys": [],
+          "name": "metadata-violation"
+        },
+        "target_path": "scena.metadata"
+      },
+      {
+        "ast_path": "stages[0]",
+        "details": {
+          "expansion_name": null,
+          "final_keys": [],
+          "from_path": null,
+          "group": "metadata",
+          "origin": null,
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [],
+            "metadata_keys": [],
+            "name": "typed",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "sources": [
+            "stage.explicit"
+          ],
+          "target_stage": null,
+          "to_path": null
+        },
+        "group": "metadata",
+        "kind": "metadata_resolution",
+        "origin": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [],
+          "name": "typed",
+          "overlays": [],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.typed"
+      }
+    ]
+  }
+}

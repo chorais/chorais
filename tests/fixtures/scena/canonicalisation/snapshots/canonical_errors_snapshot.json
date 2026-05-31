@@ -1,0 +1,19 @@
+[
+  {
+    "code": "SCENA_EXPANSION_FAILURE",
+    "details": {
+      "path": "stages.extract"
+    },
+    "message": "boom",
+    "severity": "error"
+  },
+  {
+    "code": "SCENA_METADATA_SHAPE",
+    "details": {
+      "a": 2,
+      "z": 1
+    },
+    "message": "metadata warning",
+    "severity": "warning"
+  }
+]

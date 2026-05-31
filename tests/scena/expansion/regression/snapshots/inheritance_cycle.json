@@ -1,0 +1,430 @@
+{
+  "case": "inheritance_cycle",
+  "errors": [
+    {
+      "ast_path": null,
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata"
+      },
+      "field": null,
+      "message": "Scena metadata schema was not found",
+      "origin": null,
+      "semantic_path": "scena.metadata",
+      "severity": "error"
+    },
+    {
+      "ast_path": null,
+      "code": "SCENA_METADATA_CYCLE_TAINTED",
+      "details": {
+        "category": "metadata",
+        "group": "metadata"
+      },
+      "message": "Metadata resolved for cycle-tainted stage 's1'",
+      "metadata_type": "stage",
+      "origin": null,
+      "semantic_path": "stages.s1",
+      "severity": "error"
+    },
+    {
+      "ast_path": null,
+      "code": "SCENA_METADATA_CYCLE_TAINTED",
+      "details": {
+        "category": "metadata",
+        "group": "metadata"
+      },
+      "message": "Metadata resolved for cycle-tainted stage 's2'",
+      "metadata_type": "stage",
+      "origin": null,
+      "semantic_path": "stages.s2",
+      "severity": "error"
+    },
+    {
+      "ast_path": null,
+      "code": "SCENA_INHERITANCE_CYCLE",
+      "cycle_paths": [
+        "s1 -> s2 -> s1"
+      ],
+      "details": {
+        "category": "cycle",
+        "group": "cycle"
+      },
+      "message": "Inheritance cycles detected",
+      "origin": null,
+      "semantic_path": "::inheritance_graph",
+      "severity": "error"
+    }
+  ],
+  "expanded_scena": {
+    "errors": [
+      {
+        "ast_path": null,
+        "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+        "details": {
+          "category": "metadata",
+          "group": "metadata"
+        },
+        "field": null,
+        "message": "Scena metadata schema was not found",
+        "origin": null,
+        "semantic_path": "scena.metadata",
+        "severity": "error"
+      },
+      {
+        "ast_path": null,
+        "code": "SCENA_METADATA_CYCLE_TAINTED",
+        "details": {
+          "category": "metadata",
+          "group": "metadata"
+        },
+        "message": "Metadata resolved for cycle-tainted stage 's1'",
+        "metadata_type": "stage",
+        "origin": null,
+        "semantic_path": "stages.s1",
+        "severity": "error"
+      },
+      {
+        "ast_path": null,
+        "code": "SCENA_METADATA_CYCLE_TAINTED",
+        "details": {
+          "category": "metadata",
+          "group": "metadata"
+        },
+        "message": "Metadata resolved for cycle-tainted stage 's2'",
+        "metadata_type": "stage",
+        "origin": null,
+        "semantic_path": "stages.s2",
+        "severity": "error"
+      },
+      {
+        "ast_path": null,
+        "code": "SCENA_INHERITANCE_CYCLE",
+        "cycle_paths": [
+          "s1 -> s2 -> s1"
+        ],
+        "details": {
+          "category": "cycle",
+          "group": "cycle"
+        },
+        "message": "Inheritance cycles detected",
+        "origin": null,
+        "semantic_path": "::inheritance_graph",
+        "severity": "error"
+      }
+    ],
+    "metadata": {
+      "origin": {
+        "ast_path": "metadata",
+        "expansions": [],
+        "inherited_from": [],
+        "overlays": [],
+        "semantic_path": "metadata"
+      },
+      "values": {}
+    },
+    "name": "inheritance-cycle",
+    "stages": [
+      {
+        "config": {
+          "extends": "s2",
+          "id": "s1",
+          "mode": "one"
+        },
+        "index": 0,
+        "metadata": {
+          "origin": {
+            "ast_path": "stages[0].metadata",
+            "expansions": [],
+            "inherited_from": [],
+            "overlays": [],
+            "semantic_path": "stages.s1.metadata"
+          },
+          "values": {
+            "owner": "a"
+          }
+        },
+        "name": "s1",
+        "origin": {
+          "ast_path": "stages[0]",
+          "expansions": [],
+          "inherited_from": [],
+          "overlays": [],
+          "semantic_path": "stages.s1"
+        },
+        "type": "provider"
+      },
+      {
+        "config": {
+          "extends": "s1",
+          "id": "s2",
+          "mode": "two"
+        },
+        "index": 1,
+        "metadata": {
+          "origin": {
+            "ast_path": "stages[1].metadata",
+            "expansions": [],
+            "inherited_from": [],
+            "overlays": [],
+            "semantic_path": "stages.s2.metadata"
+          },
+          "values": {
+            "owner": "b"
+          }
+        },
+        "name": "s2",
+        "origin": {
+          "ast_path": "stages[1]",
+          "expansions": [],
+          "inherited_from": [],
+          "overlays": [],
+          "semantic_path": "stages.s2"
+        },
+        "type": "provider"
+      }
+    ],
+    "trace": {
+      "events": [
+        {
+          "ast_path": null,
+          "details": {
+            "expansion_name": null,
+            "final_keys": [],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "scena",
+              "metadata_keys": [],
+              "name": "inheritance-cycle"
+            },
+            "sources": [],
+            "target_stage": null,
+            "to_path": null
+          },
+          "group": "metadata",
+          "kind": "metadata_resolution",
+          "origin": null,
+          "semantic_context": {
+            "entity": "scena",
+            "metadata_keys": [],
+            "name": "inheritance-cycle"
+          },
+          "target_path": "scena.metadata"
+        },
+        {
+          "ast_path": "stages[0]",
+          "details": {
+            "expansion_name": null,
+            "final_keys": [
+              "owner"
+            ],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [],
+              "inherited_from": [],
+              "metadata_keys": [
+                "owner"
+              ],
+              "name": "s1",
+              "overlays": [],
+              "stage_type": "provider"
+            },
+            "sources": [
+              "stage.explicit"
+            ],
+            "target_stage": null,
+            "to_path": null
+          },
+          "group": "metadata",
+          "kind": "metadata_resolution",
+          "origin": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "s1",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.s1"
+        },
+        {
+          "ast_path": "stages[1]",
+          "details": {
+            "expansion_name": null,
+            "final_keys": [
+              "owner"
+            ],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [],
+              "inherited_from": [],
+              "metadata_keys": [
+                "owner"
+              ],
+              "name": "s2",
+              "overlays": [],
+              "stage_type": "provider"
+            },
+            "sources": [
+              "stage.explicit"
+            ],
+            "target_stage": null,
+            "to_path": null
+          },
+          "group": "metadata",
+          "kind": "metadata_resolution",
+          "origin": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "s2",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.s2"
+        }
+      ]
+    },
+    "transitions": [],
+    "version": null
+  },
+  "trace": {
+    "events": [
+      {
+        "ast_path": null,
+        "details": {
+          "expansion_name": null,
+          "final_keys": [],
+          "from_path": null,
+          "group": "metadata",
+          "origin": null,
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "scena",
+            "metadata_keys": [],
+            "name": "inheritance-cycle"
+          },
+          "sources": [],
+          "target_stage": null,
+          "to_path": null
+        },
+        "group": "metadata",
+        "kind": "metadata_resolution",
+        "origin": null,
+        "semantic_context": {
+          "entity": "scena",
+          "metadata_keys": [],
+          "name": "inheritance-cycle"
+        },
+        "target_path": "scena.metadata"
+      },
+      {
+        "ast_path": "stages[0]",
+        "details": {
+          "expansion_name": null,
+          "final_keys": [
+            "owner"
+          ],
+          "from_path": null,
+          "group": "metadata",
+          "origin": null,
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "s1",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "sources": [
+            "stage.explicit"
+          ],
+          "target_stage": null,
+          "to_path": null
+        },
+        "group": "metadata",
+        "kind": "metadata_resolution",
+        "origin": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [
+            "owner"
+          ],
+          "name": "s1",
+          "overlays": [],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.s1"
+      },
+      {
+        "ast_path": "stages[1]",
+        "details": {
+          "expansion_name": null,
+          "final_keys": [
+            "owner"
+          ],
+          "from_path": null,
+          "group": "metadata",
+          "origin": null,
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "s2",
+            "overlays": [],
+            "stage_type": "provider"
+          },
+          "sources": [
+            "stage.explicit"
+          ],
+          "target_stage": null,
+          "to_path": null
+        },
+        "group": "metadata",
+        "kind": "metadata_resolution",
+        "origin": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [
+            "owner"
+          ],
+          "name": "s2",
+          "overlays": [],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.s2"
+      }
+    ]
+  }
+}

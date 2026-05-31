@@ -1,0 +1,32 @@
+{
+  "confidence_model_version": "1.0.0",
+  "degradation_reasons": [],
+  "factors": [
+    {
+      "contribution": 0.25,
+      "key": "provenance_completeness",
+      "weight": 0.25
+    },
+    {
+      "contribution": 0.25,
+      "key": "replay_equivalence",
+      "weight": 0.25
+    },
+    {
+      "contribution": 0.2,
+      "key": "determinism_guarantees",
+      "weight": 0.2
+    },
+    {
+      "contribution": 0.15,
+      "key": "identity_continuity",
+      "weight": 0.15
+    },
+    {
+      "contribution": 0.15,
+      "key": "governance_adherence",
+      "weight": 0.15
+    }
+  ],
+  "score": 1.0
+}

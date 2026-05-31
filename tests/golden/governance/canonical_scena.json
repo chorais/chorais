@@ -1,0 +1,136 @@
+{
+  "errors": [
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "scena.metadata"
+      },
+      "message": "Scena metadata schema was not found",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "stages.Guarded.metadata"
+      },
+      "message": "Stage metadata schema was not found for 'Guarded'",
+      "severity": "error"
+    }
+  ],
+  "hash": "61126dd51758e762464aa8e3e10e88412f9ee10a7968a1c09ea6836cceeb3b0a",
+  "metadata": {
+    "errors": [],
+    "schema": null,
+    "values": {}
+  },
+  "name": "Governance",
+  "scena_id": "",
+  "schema_version": "1.0.0",
+  "stages": [
+    {
+      "config": {
+        "invocations": [
+          {
+            "arguments": {},
+            "kind": "tool",
+            "source_order": 0,
+            "target": "check"
+          }
+        ],
+        "kind": "custom",
+        "source_order": 0,
+        "stage_id": "guarded__0",
+        "transitions": []
+      },
+      "id": "stage_Guarded",
+      "index": 0,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {
+          "governance": {
+            "policy": "policy",
+            "profile": "strict"
+          }
+        }
+      },
+      "name": "Guarded",
+      "origin": {
+        "path": "stages.Guarded",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    }
+  ],
+  "trace": [
+    {
+      "details": {
+        "ast_path": "stages[0]",
+        "expansion_name": null,
+        "final_keys": [
+          "governance"
+        ],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [
+            "governance"
+          ],
+          "name": "Guarded",
+          "overlays": [],
+          "stage_type": "custom"
+        },
+        "sources": [
+          "stage.explicit"
+        ],
+        "target_path": "stages.Guarded",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_Guarded",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": null,
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "scena",
+          "metadata_keys": [],
+          "name": "Governance"
+        },
+        "sources": [],
+        "target_path": "scena.metadata",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_unknown",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    }
+  ],
+  "transitions": [],
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  }
+}

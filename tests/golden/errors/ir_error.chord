@@ -1,0 +1,5 @@
+assembly Main@1.0 {}
+
+chorus > Suite@1.0 {
+  assemblies { main Main@1.0 }
+}

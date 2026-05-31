@@ -1,0 +1,97 @@
+{
+  "entry_stage_id": "stage_Work",
+  "stage_policies": {
+    "stage_End": {
+      "circuit_breaker_enabled": false,
+      "max_retries": 0,
+      "max_tool_calls": null,
+      "metadata": {},
+      "stage_id": "stage_End",
+      "timeout_ms": null
+    },
+    "stage_Work": {
+      "circuit_breaker_enabled": false,
+      "max_retries": 0,
+      "max_tool_calls": null,
+      "metadata": {},
+      "stage_id": "stage_Work",
+      "timeout_ms": null
+    }
+  },
+  "stages_by_id": {
+    "stage_End": {
+      "payload": {
+        "invocations": [],
+        "kind": "custom",
+        "source_order": 1,
+        "stage_id": "end__1",
+        "transitions": []
+      },
+      "stage_id": "stage_End",
+      "stage_kind": "custom"
+    },
+    "stage_Work": {
+      "payload": {
+        "invocations": [
+          {
+            "arguments": {
+              "timeout": 30,
+              "url": "https://example.com"
+            },
+            "kind": "tool",
+            "source_order": 0,
+            "target": "call_api"
+          },
+          {
+            "arguments": {
+              "scope": "log",
+              "value": "done"
+            },
+            "kind": "memory",
+            "source_order": 1,
+            "target": "write"
+          }
+        ],
+        "kind": "custom",
+        "source_order": 0,
+        "stage_id": "work__0",
+        "transitions": [
+          {
+            "kind": "goto",
+            "predicate": null,
+            "source_order": 0,
+            "target_stage": "End"
+          }
+        ]
+      },
+      "stage_id": "stage_Work",
+      "stage_kind": "custom"
+    }
+  },
+  "tool_policies": {
+    "call_api": {
+      "allowed": true,
+      "argument_constraints": {},
+      "metadata": {},
+      "rate_limit_per_stage": null,
+      "sensitivity_labels": {},
+      "tool_id": "call_api"
+    }
+  },
+  "transition_graph": {
+    "stage_End": [],
+    "stage_Work": [
+      {
+        "from_stage_id": "stage_Work",
+        "predicate_ir": {
+          "expression": null,
+          "kind": "always",
+          "raw": null
+        },
+        "priority": 0,
+        "to_stage_id": "stage_End",
+        "transition_id": "stage_Work:stage_End:0"
+      }
+    ]
+  }
+}

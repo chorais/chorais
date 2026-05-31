@@ -1,0 +1,10 @@
+Example 2: Provider + Persona Workflow
+Source: ensemble/onboarding/examples/example2_provider_persona/input.chord
+
+Run:
+- chord fmt <source>
+- chord lint <source>
+- chord explain <source>
+- chord graph <source>
+
+Look for provider/persona workflow stages and deterministic transition graph.

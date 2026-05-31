@@ -1,0 +1,7 @@
+{
+  "code": "chord.expansion_error",
+  "filename": "x.chord",
+  "format": "[chord.expansion_error] expansion boom in \"x.chord\"",
+  "message": "expansion boom",
+  "type": "ChordExpansionError"
+}

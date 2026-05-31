@@ -1,0 +1,104 @@
+// Breakthrough fixture: single Ollama provider Q&A with memory write
+// Goal: first grammar-valid parser-passing source file for v0.0.1 end-to-end test
+// Runtime status: NOT YET EXECUTABLE
+//   - requires: concrete Ollama provider backend, ChorusExecutor implementation,
+//     named memory-write semantics wired into the public execution path
+//   - see: conversation_history/2026-04-10-runtime-system-audit.md
+
+// ── Persona ──────────────────────────────────────────────────────────────────
+// Encodes the style/tone intent from the original sketch via the canonical
+// persona cognition fields: description + temperament map.
+
+persona > cognition Explainer@1.0 {
+  description: "Clear, concise scientific explainer with a friendly tone"
+  reasoning_modality: "deductive"
+  temperament {
+    tone: "friendly"
+    clarity: "high"
+    conciseness: "high"
+  }
+}
+
+// ── Assembly ──────────────────────────────────────────────────────────────────
+// The assembly node is the grammar-correct home for provider+model selection
+// and for declaring the named output (sky_answer).
+// The 'call "ask_ollama"' intent maps to a graph node; provider/model selection
+// maps to node-level providers{} and models{} maps.
+
+assembly SkyAnswer@1.0 {
+  description: "Ask one Ollama-backed persona why the sky is blue"
+
+  uses {
+    persona Explainer@1.0 as explainer
+  }
+
+  graph {
+    node ask_ollama using explainer {
+      args {
+        prompt: "Why is the sky blue?"
+      }
+      providers {
+        primary: "ollama"
+      }
+      models {
+        primary: "llama3"
+      }
+    }
+  }
+
+  output: {
+    sky_answer: "{{ask_ollama.output.response}}"
+  }
+}
+
+// ── Chorus ────────────────────────────────────────────────────────────────────
+// Wires the assembly into a named chorus entry point.
+// The providers block here declares the ollama backend at chorus scope —
+// the runtime will need to resolve this against a registered Ollama backend.
+
+chorus > SkyExplanation@1.0 {
+  assemblies {
+    main SkyAnswer@1.0
+  }
+  providers {
+    ollama {
+      backend: "ollama"
+      model: "llama3"
+    }
+  }
+}
+
+// ── Scena ─────────────────────────────────────────────────────────────────────
+// Runtime envelope: declares the provider registration, memory slot, stage
+// graph, and chorus entry point.
+//
+// The 'output -> result.sky_answer' intent maps to:
+//   1. The assembly output: {} declaration above (canonical named output shape)
+//   2. The scena memory { sky_answer: {} } block below (slot declaration)
+//
+// The runtime is expected to honour the assembly output map and write
+// sky_answer to the declared memory slot automatically. There is no
+// explicit write statement in the stage because the grammar's memory-stage
+// → custom-stage transition is not yet permitted, and the assembly output
+// contract is the authoritative declaration anyway.
+// This is part of the runtime gap tracked in the audit.
+
+scena > SkyRun@1.0.0 {
+  providers {
+    ollama: {
+      backend: "ollama"
+      model: "llama3"
+    }
+  }
+
+  memory {
+    sky_answer: {
+      scope: "session"
+      writable: true
+    }
+  }
+
+  run {
+    chorus: SkyExplanation@1.0
+  }
+}

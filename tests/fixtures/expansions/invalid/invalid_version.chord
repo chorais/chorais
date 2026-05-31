@@ -1,0 +1,3 @@
+expansion > general InvalidVersion@latest {
+  description: "bad"
+}

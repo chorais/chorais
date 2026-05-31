@@ -1,0 +1,223 @@
+{
+  "canon_confidence": {
+    "confidence_model_version": "1.0.0",
+    "degradation_reasons": [],
+    "factors": [
+      {
+        "contribution": 0.25,
+        "key": "provenance_completeness",
+        "weight": 0.25
+      },
+      {
+        "contribution": 0.25,
+        "key": "replay_equivalence",
+        "weight": 0.25
+      },
+      {
+        "contribution": 0.2,
+        "key": "determinism_guarantees",
+        "weight": 0.2
+      },
+      {
+        "contribution": 0.15,
+        "key": "identity_continuity",
+        "weight": 0.15
+      },
+      {
+        "contribution": 0.15,
+        "key": "governance_adherence",
+        "weight": 0.15
+      }
+    ],
+    "score": 1.0
+  },
+  "final_outcome": "failed",
+  "governance_chain": {
+    "decisions": [
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:10Z"
+        },
+        "decision": "allow",
+        "diagnostics": [],
+        "reason": "stage_passed",
+        "stage": "admissibility_step_1"
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:11Z"
+        },
+        "decision": "allow",
+        "diagnostics": [],
+        "reason": "stage_passed",
+        "stage": "admissibility_step_2"
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:12Z"
+        },
+        "decision": "allow",
+        "diagnostics": [],
+        "reason": "stage_passed",
+        "stage": "ceiling_eval"
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:13Z"
+        },
+        "decision": "deny",
+        "diagnostics": [
+          {
+            "code": "provider.simulated.rate_limit",
+            "details": {
+              "details": "429"
+            },
+            "entity_kind": "execution",
+            "entity_name_version": "<runtime>",
+            "message": "Simulated provider outcome: rate_limit",
+            "posture_ref": null,
+            "profiles": [],
+            "source_file": "<replay>",
+            "source_span": "<replay>",
+            "stage": "runtime_provider_capabilities"
+          },
+          {
+            "code": "provider.simulated.permanent_failure",
+            "details": {
+              "details": "fatal"
+            },
+            "entity_kind": "execution",
+            "entity_name_version": "<runtime>",
+            "message": "Simulated provider outcome: permanent_failure",
+            "posture_ref": null,
+            "profiles": [],
+            "source_file": "<replay>",
+            "source_span": "<replay>",
+            "stage": "runtime_provider_capabilities"
+          }
+        ],
+        "reason": "diagnostics_present",
+        "stage": "provider_capability"
+      }
+    ]
+  },
+  "identity_chain": {
+    "execution_identity_events": [
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:01Z"
+        },
+        "identity": {
+          "id": "svc.runtime.ops",
+          "type": "service"
+        },
+        "reason": "ownership_transfer",
+        "scope": "scena"
+      }
+    ],
+    "initiator_identity": {
+      "id": "user.alex",
+      "type": "user"
+    },
+    "ownership_events": [
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:00Z"
+        },
+        "from_identity": null,
+        "reason": "ownership_transfer",
+        "to_identity": {
+          "id": "user.ops",
+          "type": "user"
+        }
+      }
+    ]
+  },
+  "lowering_chain": {
+    "events": []
+  },
+  "operational_chain": {
+    "events": [
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:00Z"
+        },
+        "details": "attempt=1;outcome=rate_limit",
+        "kind": "provider_outage"
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:01Z"
+        },
+        "details": "attempt=1;delay_ms=200;pattern=fixed",
+        "kind": "retry"
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:02Z"
+        },
+        "details": "attempt=1;delay_ms=200;pattern=fixed",
+        "kind": "backoff"
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:05Z"
+        },
+        "details": "reason=retry_backoff_window_active;index=0",
+        "kind": "stasis_enter"
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:06Z"
+        },
+        "details": "reason=retry_backoff_window_active;index=0",
+        "kind": "stasis_exit"
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:00:05Z"
+        },
+        "details": "attempt=2;reason=permanent_failure",
+        "kind": "operational_failure_escalated"
+      }
+    ]
+  },
+  "provider_chain": {
+    "events": [
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:01:41Z"
+        },
+        "memory_used": [
+          "kv"
+        ],
+        "model_family": "gpt-5",
+        "model_name": "gpt-5.3",
+        "provider_id": "provider.alpha",
+        "reason": "replay_simulated_outcome:rate_limit",
+        "tools_used": [
+          "filesystem"
+        ]
+      },
+      {
+        "at": {
+          "iso8601_utc": "2026-01-01T00:01:42Z"
+        },
+        "memory_used": [
+          "kv"
+        ],
+        "model_family": "gpt-5",
+        "model_name": "gpt-5.3",
+        "provider_id": "provider.alpha",
+        "reason": "replay_simulated_outcome:permanent_failure",
+        "tools_used": [
+          "filesystem"
+        ]
+      }
+    ]
+  },
+  "restart_chain": {
+    "events": []
+  },
+  "schema_version": "1.0.0"
+}

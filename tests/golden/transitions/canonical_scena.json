@@ -1,0 +1,401 @@
+{
+  "errors": [
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "scena.metadata"
+      },
+      "message": "Scena metadata schema was not found",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "stages.A.metadata"
+      },
+      "message": "Stage metadata schema was not found for 'A'",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "stages.B.metadata"
+      },
+      "message": "Stage metadata schema was not found for 'B'",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "stages.C.metadata"
+      },
+      "message": "Stage metadata schema was not found for 'C'",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "transitions.A->B.metadata"
+      },
+      "message": "Transition metadata schema was not found for 'A->B'",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata",
+        "semantic_path": "transitions.B->C.metadata"
+      },
+      "message": "Transition metadata schema was not found for 'B->C'",
+      "severity": "error"
+    }
+  ],
+  "hash": "fb22e1e57d9f0d09242e7d6295bcab281c963b115785155d72bbcd3743997d7d",
+  "metadata": {
+    "errors": [],
+    "schema": null,
+    "values": {}
+  },
+  "name": "Transitions",
+  "scena_id": "",
+  "schema_version": "1.0.0",
+  "stages": [
+    {
+      "config": {
+        "invocations": [
+          {
+            "arguments": {},
+            "kind": "tool",
+            "source_order": 0,
+            "target": "a"
+          }
+        ],
+        "kind": "custom",
+        "source_order": 0,
+        "stage_id": "a__0",
+        "transitions": [
+          {
+            "kind": "goto",
+            "predicate": null,
+            "source_order": 0,
+            "target_stage": "B"
+          }
+        ]
+      },
+      "id": "stage_A",
+      "index": 0,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "A",
+      "origin": {
+        "path": "stages.A",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    },
+    {
+      "config": {
+        "invocations": [
+          {
+            "arguments": {},
+            "kind": "tool",
+            "source_order": 0,
+            "target": "b"
+          }
+        ],
+        "kind": "custom",
+        "source_order": 1,
+        "stage_id": "b__1",
+        "transitions": [
+          {
+            "kind": "when",
+            "predicate": "should_finish",
+            "source_order": 0,
+            "target_stage": "C"
+          }
+        ]
+      },
+      "id": "stage_B",
+      "index": 1,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "B",
+      "origin": {
+        "path": "stages.B",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    },
+    {
+      "config": {
+        "invocations": [],
+        "kind": "custom",
+        "source_order": 2,
+        "stage_id": "c__2",
+        "transitions": []
+      },
+      "id": "stage_C",
+      "index": 2,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "C",
+      "origin": {
+        "path": "stages.C",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    }
+  ],
+  "trace": [
+    {
+      "details": {
+        "ast_path": "stages[0]",
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [],
+          "name": "A",
+          "overlays": [],
+          "stage_type": "custom"
+        },
+        "sources": [],
+        "target_path": "stages.A",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_A",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": "stages[1]",
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [],
+          "name": "B",
+          "overlays": [],
+          "stage_type": "custom"
+        },
+        "sources": [],
+        "target_path": "stages.B",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_B",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": "stages[2]",
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [],
+          "name": "C",
+          "overlays": [],
+          "stage_type": "custom"
+        },
+        "sources": [],
+        "target_path": "stages.C",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_C",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": null,
+        "expansion_name": null,
+        "final_keys": [],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "scena",
+          "metadata_keys": [],
+          "name": "Transitions"
+        },
+        "sources": [],
+        "target_path": "scena.metadata",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_unknown",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": "transitions[0]",
+        "expansion_name": null,
+        "final_keys": [
+          "kind",
+          "source_order"
+        ],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "transition",
+          "expansions": [],
+          "from": "A",
+          "inherited_from": [],
+          "metadata_keys": [
+            "kind",
+            "source_order"
+          ],
+          "overlays": [],
+          "to": "B"
+        },
+        "sources": [
+          "transition.explicit"
+        ],
+        "target_path": "transitions.A->B",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_unknown",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": "transitions[1]",
+        "expansion_name": null,
+        "final_keys": [
+          "kind",
+          "source_order"
+        ],
+        "from_path": null,
+        "group": "metadata",
+        "origin": null,
+        "overlay_name": null,
+        "semantic_context": {
+          "entity": "transition",
+          "expansions": [],
+          "from": "B",
+          "inherited_from": [],
+          "metadata_keys": [
+            "kind",
+            "source_order"
+          ],
+          "overlays": [],
+          "to": "C"
+        },
+        "sources": [
+          "transition.explicit"
+        ],
+        "target_path": "transitions.B->C",
+        "target_stage": null,
+        "to_path": null
+      },
+      "event": "metadata_resolution",
+      "stage_id": "stage_unknown",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    }
+  ],
+  "transitions": [
+    {
+      "condition": null,
+      "from": "A",
+      "index": 0,
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {
+          "kind": "goto",
+          "source_order": 0
+        }
+      },
+      "origin": {
+        "path": "transitions.A->B",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "to": "B",
+      "type": "default"
+    },
+    {
+      "condition": "should_finish",
+      "from": "B",
+      "index": 1,
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {
+          "kind": "when",
+          "source_order": 0
+        }
+      },
+      "origin": {
+        "path": "transitions.B->C",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "to": "C",
+      "type": "default"
+    }
+  ],
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  }
+}

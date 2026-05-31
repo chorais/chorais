@@ -1,0 +1,160 @@
+assembly FullSpectrumTest@1.0 {
+
+    metadata {
+        description: "Stress test assembly for parser + AST + IR"
+        tags: ["test", "parser", "full-spectrum"]
+        owner: "core-team"
+        config {
+            retry: 3
+            timeout: 120
+        }
+    }
+
+    uses {
+        persona Researcher@1.0 as researcher
+        persona Writer@1.0 as writer
+        persona Critic@1.0 as critic
+
+        cluster DebateCluster@1.0 as debate
+        cluster ArbiterCluster@1.0 as arbiter
+    }
+
+    memory {
+        assembly {
+            topic: "Artificial General Intelligence"
+            context: <<EOF
+This is a long-form context block.
+It should test heredoc parsing.
+It includes {{interpolation}} and ${{reference.to.value}}.
+EOF
+        }
+    }
+
+    hooks {
+        on_start {
+            emit event.startup { message: "Assembly started" }
+        }
+
+        on_finish {
+            emit event.complete { summary: "{{memory.assembly.topic}} complete" }
+        }
+    }
+
+    signals {
+        abort: "Abort execution"
+        escalate: "Escalate to arbiter"
+    }
+
+    graph {
+
+        node gather using researcher {
+            args {
+                query: "Provide a deep overview of {{memory.assembly.topic}}"
+                depth: 3
+                include_sources: true
+            }
+            emits {
+                event.research_done { status: "ok" }
+            }
+        }
+
+        node expand using writer {
+            args {
+                prompt: <<EOF
+Expand the following research into a structured essay:
+
+{{gather.output.summary}}
+
+Include:
+- introduction
+- body sections
+- conclusion
+EOF
+            }
+        }
+
+        node critique using critic {
+            args {
+                text: "{{expand.output.text}}"
+                strictness: 0.8
+            }
+            on_error {
+                route escalate -> arbiter
+            }
+        }
+
+        node debate_round using debate {
+            args {
+                proposition: "{{expand.output.thesis}}"
+                evidence: gather.output.sources
+                mode: "structured"
+            }
+            emits {
+                event.debate_done { round: 1 }
+            }
+        }
+
+        node arbiter_review using arbiter {
+            args {
+                debate_summary: "{{debate_round.output.summary}}"
+                critique: "{{critique.output.notes}}"
+            }
+        }
+
+        node final using writer {
+            args {
+                prompt: <<EOF
+Synthesize the following into a final polished article:
+
+Debate Summary:
+{{debate_round.output.summary}}
+
+Critique Notes:
+{{critique.output.notes}}
+
+Arbiter Review:
+{{arbiter_review.output.verdict}}
+EOF
+            }
+        }
+
+        # Routing
+        edges {
+            gather -> expand
+            expand -> critique
+            critique -> debate_round
+            debate_round -> arbiter_review
+            arbiter_review -> final
+        }
+
+        # Error routing
+        on_error {
+            any -> arbiter_review
+        }
+
+        # Broadcast listeners
+        on event.research_done {
+            route -> expand
+        }
+
+        on event.debate_done {
+            route -> arbiter_review
+        }
+    }
+
+    overrides {
+        persona writer {
+            temperament {
+                creativity: 0.9
+                verbosity: 0.7
+            }
+        }
+
+        cluster debate {
+            settings {
+                max_rounds: 3
+                allow_rebuttals: true
+            }
+        }
+    }
+}

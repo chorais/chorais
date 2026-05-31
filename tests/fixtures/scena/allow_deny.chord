@@ -1,0 +1,24 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > MainSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > PolicyHost@1.0 {
+  allow {
+    personas: ["core.Researcher@1.0", "core.Analyst@1.0"]
+  }
+  deny {
+    personas: "secret.*"
+  }
+  run {
+    chorus: MainSuite@1.0
+  }
+}

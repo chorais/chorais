@@ -1,0 +1,5 @@
+expansion > safety SafetyDefaults@1.0 {
+  safety {
+    deny: ["violence"]
+  }
+}

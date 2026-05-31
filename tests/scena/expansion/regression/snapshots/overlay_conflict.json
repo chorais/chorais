@@ -1,0 +1,681 @@
+{
+  "case": "overlay_conflict",
+  "errors": [
+    {
+      "ast_path": "overlays[0]",
+      "code": "SCENA_OVERLAY_CONFIG_UNKNOWN_FIELD",
+      "details": {
+        "category": "overlay",
+        "group": "overlay"
+      },
+      "field": "name",
+      "message": "Overlay config field 'name' is not allowed",
+      "origin": null,
+      "semantic_path": "overlays.target.0",
+      "severity": "error"
+    },
+    {
+      "ast_path": "overlays[1]",
+      "code": "SCENA_OVERLAY_CONFIG_UNKNOWN_FIELD",
+      "details": {
+        "category": "overlay",
+        "group": "overlay"
+      },
+      "field": "name",
+      "message": "Overlay config field 'name' is not allowed",
+      "origin": null,
+      "semantic_path": "overlays.target.1",
+      "severity": "error"
+    },
+    {
+      "ast_path": "overlays[1]",
+      "code": "SCENA_OVERLAY_CONFLICT",
+      "details": {
+        "category": "overlay",
+        "group": "overlay"
+      },
+      "field": "timeout",
+      "message": "Overlay conflict on config field 'timeout'",
+      "origin": null,
+      "semantic_path": "overlays.target.1",
+      "severity": "error",
+      "sources": [
+        "ov1",
+        "ov2"
+      ]
+    },
+    {
+      "ast_path": "overlays[2]",
+      "code": "SCENA_OVERLAY_CONFIG_IMMUTABLE_FIELD",
+      "details": {
+        "category": "overlay",
+        "group": "overlay"
+      },
+      "field": "id",
+      "message": "Overlay cannot patch immutable config field 'id'",
+      "origin": null,
+      "semantic_path": "overlays.target.2",
+      "severity": "error"
+    },
+    {
+      "ast_path": "overlays[2]",
+      "code": "SCENA_OVERLAY_CONFIG_UNKNOWN_FIELD",
+      "details": {
+        "category": "overlay",
+        "group": "overlay"
+      },
+      "field": "name",
+      "message": "Overlay config field 'name' is not allowed",
+      "origin": null,
+      "semantic_path": "overlays.target.2",
+      "severity": "error"
+    },
+    {
+      "ast_path": null,
+      "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+      "details": {
+        "category": "metadata",
+        "group": "metadata"
+      },
+      "field": null,
+      "message": "Scena metadata schema was not found",
+      "origin": null,
+      "semantic_path": "scena.metadata",
+      "severity": "error"
+    }
+  ],
+  "expanded_scena": {
+    "errors": [
+      {
+        "ast_path": "overlays[0]",
+        "code": "SCENA_OVERLAY_CONFIG_UNKNOWN_FIELD",
+        "details": {
+          "category": "overlay",
+          "group": "overlay"
+        },
+        "field": "name",
+        "message": "Overlay config field 'name' is not allowed",
+        "origin": null,
+        "semantic_path": "overlays.target.0",
+        "severity": "error"
+      },
+      {
+        "ast_path": "overlays[1]",
+        "code": "SCENA_OVERLAY_CONFIG_UNKNOWN_FIELD",
+        "details": {
+          "category": "overlay",
+          "group": "overlay"
+        },
+        "field": "name",
+        "message": "Overlay config field 'name' is not allowed",
+        "origin": null,
+        "semantic_path": "overlays.target.1",
+        "severity": "error"
+      },
+      {
+        "ast_path": "overlays[1]",
+        "code": "SCENA_OVERLAY_CONFLICT",
+        "details": {
+          "category": "overlay",
+          "group": "overlay"
+        },
+        "field": "timeout",
+        "message": "Overlay conflict on config field 'timeout'",
+        "origin": null,
+        "semantic_path": "overlays.target.1",
+        "severity": "error",
+        "sources": [
+          "ov1",
+          "ov2"
+        ]
+      },
+      {
+        "ast_path": "overlays[2]",
+        "code": "SCENA_OVERLAY_CONFIG_IMMUTABLE_FIELD",
+        "details": {
+          "category": "overlay",
+          "group": "overlay"
+        },
+        "field": "id",
+        "message": "Overlay cannot patch immutable config field 'id'",
+        "origin": null,
+        "semantic_path": "overlays.target.2",
+        "severity": "error"
+      },
+      {
+        "ast_path": "overlays[2]",
+        "code": "SCENA_OVERLAY_CONFIG_UNKNOWN_FIELD",
+        "details": {
+          "category": "overlay",
+          "group": "overlay"
+        },
+        "field": "name",
+        "message": "Overlay config field 'name' is not allowed",
+        "origin": null,
+        "semantic_path": "overlays.target.2",
+        "severity": "error"
+      },
+      {
+        "ast_path": null,
+        "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+        "details": {
+          "category": "metadata",
+          "group": "metadata"
+        },
+        "field": null,
+        "message": "Scena metadata schema was not found",
+        "origin": null,
+        "semantic_path": "scena.metadata",
+        "severity": "error"
+      }
+    ],
+    "metadata": {
+      "origin": {
+        "ast_path": "metadata",
+        "expansions": [],
+        "inherited_from": [],
+        "overlays": [],
+        "semantic_path": "metadata"
+      },
+      "values": {}
+    },
+    "name": "overlay-conflict",
+    "stages": [
+      {
+        "config": {
+          "id": "fixed",
+          "mode": "base",
+          "timeout": 33
+        },
+        "index": 0,
+        "metadata": {
+          "origin": {
+            "ast_path": "stages[0].metadata",
+            "expansions": [],
+            "inherited_from": [],
+            "overlays": [],
+            "semantic_path": "stages.target.metadata"
+          },
+          "values": {
+            "owner": "team"
+          }
+        },
+        "name": "target",
+        "origin": {
+          "ast_path": "stages[0]",
+          "expansions": [],
+          "inherited_from": [],
+          "overlays": [
+            "ov1",
+            "ov2",
+            "ov_mutate"
+          ],
+          "semantic_path": "stages.target"
+        },
+        "type": "provider"
+      }
+    ],
+    "trace": {
+      "events": [
+        {
+          "ast_path": "stages[0]",
+          "details": {
+            "config_fields": [
+              "timeout"
+            ],
+            "expansion_name": null,
+            "from_path": null,
+            "group": "overlay",
+            "metadata_fields": [],
+            "origin": "ov1",
+            "overlay_name": "ov1",
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [],
+              "inherited_from": [],
+              "metadata_keys": [
+                "owner"
+              ],
+              "name": "target",
+              "overlays": [
+                "ov1",
+                "ov2",
+                "ov_mutate"
+              ],
+              "stage_type": "provider"
+            },
+            "target_stage": "target",
+            "to_path": null
+          },
+          "group": "overlay",
+          "kind": "overlay_application",
+          "origin": "ov1",
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "target",
+            "overlays": [
+              "ov1",
+              "ov2",
+              "ov_mutate"
+            ],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.target"
+        },
+        {
+          "ast_path": "stages[0]",
+          "details": {
+            "config_fields": [],
+            "expansion_name": null,
+            "from_path": null,
+            "group": "overlay",
+            "metadata_fields": [],
+            "origin": "ov2",
+            "overlay_name": "ov2",
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [],
+              "inherited_from": [],
+              "metadata_keys": [
+                "owner"
+              ],
+              "name": "target",
+              "overlays": [
+                "ov1",
+                "ov2",
+                "ov_mutate"
+              ],
+              "stage_type": "provider"
+            },
+            "target_stage": "target",
+            "to_path": null
+          },
+          "group": "overlay",
+          "kind": "overlay_application",
+          "origin": "ov2",
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "target",
+            "overlays": [
+              "ov1",
+              "ov2",
+              "ov_mutate"
+            ],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.target"
+        },
+        {
+          "ast_path": "stages[0]",
+          "details": {
+            "config_fields": [],
+            "expansion_name": null,
+            "from_path": null,
+            "group": "overlay",
+            "metadata_fields": [],
+            "origin": "ov_mutate",
+            "overlay_name": "ov_mutate",
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [],
+              "inherited_from": [],
+              "metadata_keys": [
+                "owner"
+              ],
+              "name": "target",
+              "overlays": [
+                "ov1",
+                "ov2",
+                "ov_mutate"
+              ],
+              "stage_type": "provider"
+            },
+            "target_stage": "target",
+            "to_path": null
+          },
+          "group": "overlay",
+          "kind": "overlay_application",
+          "origin": "ov_mutate",
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "target",
+            "overlays": [
+              "ov1",
+              "ov2",
+              "ov_mutate"
+            ],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.target"
+        },
+        {
+          "ast_path": null,
+          "details": {
+            "expansion_name": null,
+            "final_keys": [],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "scena",
+              "metadata_keys": [],
+              "name": "overlay-conflict"
+            },
+            "sources": [],
+            "target_stage": null,
+            "to_path": null
+          },
+          "group": "metadata",
+          "kind": "metadata_resolution",
+          "origin": null,
+          "semantic_context": {
+            "entity": "scena",
+            "metadata_keys": [],
+            "name": "overlay-conflict"
+          },
+          "target_path": "scena.metadata"
+        },
+        {
+          "ast_path": "stages[0]",
+          "details": {
+            "expansion_name": null,
+            "final_keys": [
+              "owner"
+            ],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [],
+              "inherited_from": [],
+              "metadata_keys": [
+                "owner"
+              ],
+              "name": "target",
+              "overlays": [
+                "ov1",
+                "ov2",
+                "ov_mutate"
+              ],
+              "stage_type": "provider"
+            },
+            "sources": [
+              "stage.explicit"
+            ],
+            "target_stage": null,
+            "to_path": null
+          },
+          "group": "metadata",
+          "kind": "metadata_resolution",
+          "origin": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "target",
+            "overlays": [
+              "ov1",
+              "ov2",
+              "ov_mutate"
+            ],
+            "stage_type": "provider"
+          },
+          "target_path": "stages.target"
+        }
+      ]
+    },
+    "transitions": [],
+    "version": null
+  },
+  "trace": {
+    "events": [
+      {
+        "ast_path": "stages[0]",
+        "details": {
+          "config_fields": [
+            "timeout"
+          ],
+          "expansion_name": null,
+          "from_path": null,
+          "group": "overlay",
+          "metadata_fields": [],
+          "origin": "ov1",
+          "overlay_name": "ov1",
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "target",
+            "overlays": [
+              "ov1",
+              "ov2",
+              "ov_mutate"
+            ],
+            "stage_type": "provider"
+          },
+          "target_stage": "target",
+          "to_path": null
+        },
+        "group": "overlay",
+        "kind": "overlay_application",
+        "origin": "ov1",
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [
+            "owner"
+          ],
+          "name": "target",
+          "overlays": [
+            "ov1",
+            "ov2",
+            "ov_mutate"
+          ],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.target"
+      },
+      {
+        "ast_path": "stages[0]",
+        "details": {
+          "config_fields": [],
+          "expansion_name": null,
+          "from_path": null,
+          "group": "overlay",
+          "metadata_fields": [],
+          "origin": "ov2",
+          "overlay_name": "ov2",
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "target",
+            "overlays": [
+              "ov1",
+              "ov2",
+              "ov_mutate"
+            ],
+            "stage_type": "provider"
+          },
+          "target_stage": "target",
+          "to_path": null
+        },
+        "group": "overlay",
+        "kind": "overlay_application",
+        "origin": "ov2",
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [
+            "owner"
+          ],
+          "name": "target",
+          "overlays": [
+            "ov1",
+            "ov2",
+            "ov_mutate"
+          ],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.target"
+      },
+      {
+        "ast_path": "stages[0]",
+        "details": {
+          "config_fields": [],
+          "expansion_name": null,
+          "from_path": null,
+          "group": "overlay",
+          "metadata_fields": [],
+          "origin": "ov_mutate",
+          "overlay_name": "ov_mutate",
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "target",
+            "overlays": [
+              "ov1",
+              "ov2",
+              "ov_mutate"
+            ],
+            "stage_type": "provider"
+          },
+          "target_stage": "target",
+          "to_path": null
+        },
+        "group": "overlay",
+        "kind": "overlay_application",
+        "origin": "ov_mutate",
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [
+            "owner"
+          ],
+          "name": "target",
+          "overlays": [
+            "ov1",
+            "ov2",
+            "ov_mutate"
+          ],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.target"
+      },
+      {
+        "ast_path": null,
+        "details": {
+          "expansion_name": null,
+          "final_keys": [],
+          "from_path": null,
+          "group": "metadata",
+          "origin": null,
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "scena",
+            "metadata_keys": [],
+            "name": "overlay-conflict"
+          },
+          "sources": [],
+          "target_stage": null,
+          "to_path": null
+        },
+        "group": "metadata",
+        "kind": "metadata_resolution",
+        "origin": null,
+        "semantic_context": {
+          "entity": "scena",
+          "metadata_keys": [],
+          "name": "overlay-conflict"
+        },
+        "target_path": "scena.metadata"
+      },
+      {
+        "ast_path": "stages[0]",
+        "details": {
+          "expansion_name": null,
+          "final_keys": [
+            "owner"
+          ],
+          "from_path": null,
+          "group": "metadata",
+          "origin": null,
+          "overlay_name": null,
+          "semantic_context": {
+            "entity": "stage",
+            "expansions": [],
+            "inherited_from": [],
+            "metadata_keys": [
+              "owner"
+            ],
+            "name": "target",
+            "overlays": [
+              "ov1",
+              "ov2",
+              "ov_mutate"
+            ],
+            "stage_type": "provider"
+          },
+          "sources": [
+            "stage.explicit"
+          ],
+          "target_stage": null,
+          "to_path": null
+        },
+        "group": "metadata",
+        "kind": "metadata_resolution",
+        "origin": null,
+        "semantic_context": {
+          "entity": "stage",
+          "expansions": [],
+          "inherited_from": [],
+          "metadata_keys": [
+            "owner"
+          ],
+          "name": "target",
+          "overlays": [
+            "ov1",
+            "ov2",
+            "ov_mutate"
+          ],
+          "stage_type": "provider"
+        },
+        "target_path": "stages.target"
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "confidence_model_version": "1.0.0",
+  "degradation_reasons": [
+    {
+      "impact": -0.1,
+      "reason": "replay_mismatch_governance_decision"
+    },
+    {
+      "impact": -0.07,
+      "reason": "replay_mismatch_operational_sequence"
+    },
+    {
+      "impact": -0.07,
+      "reason": "replay_mismatch_operational_sequence"
+    },
+    {
+      "impact": -0.07,
+      "reason": "replay_mismatch_operational_sequence"
+    },
+    {
+      "impact": -0.08,
+      "reason": "replay_mismatch_provider_selection"
+    },
+    {
+      "impact": -0.09,
+      "reason": "replay_mismatch_audit"
+    },
+    {
+      "impact": -0.04,
+      "reason": "operational_sequence_mismatch"
+    }
+  ],
+  "factors": [
+    {
+      "contribution": 0.25,
+      "key": "provenance_completeness",
+      "weight": 0.25
+    },
+    {
+      "contribution": 0.13,
+      "key": "replay_equivalence",
+      "weight": 0.25
+    },
+    {
+      "contribution": 0.16,
+      "key": "determinism_guarantees",
+      "weight": 0.2
+    },
+    {
+      "contribution": 0.15,
+      "key": "identity_continuity",
+      "weight": 0.15
+    },
+    {
+      "contribution": 0.15,
+      "key": "governance_adherence",
+      "weight": 0.15
+    }
+  ],
+  "score": 0.32
+}

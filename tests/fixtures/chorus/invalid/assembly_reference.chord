@@ -1,0 +1,13 @@
+persona > cognition Worker@1.0 {
+  description: "worker"
+}
+
+assembly Main@1.0 {
+  description: "main assembly"
+}
+
+chorus > InvalidAssemblyReference@1.0 {
+  assemblies {
+    ghost MissingAssembly@1.0
+  }
+}

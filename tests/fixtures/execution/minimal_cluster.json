@@ -1,0 +1,20 @@
+{
+  "name": "DebateCluster",
+  "version": "1.0",
+  "personas": [
+    {
+      "name": "Analyst",
+      "version": "1.0",
+      "provider": "openai",
+      "model": "gpt-4",
+      "response": "analyst-response"
+    },
+    {
+      "name": "Reviewer",
+      "version": "1.0",
+      "provider": "openai",
+      "model": "gpt-4o",
+      "response": "reviewer-response"
+    }
+  ]
+}

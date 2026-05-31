@@ -1,0 +1,206 @@
+{
+  "errors": [
+    {
+      "code": "SCENA_EXPANSION_FAILURE",
+      "details": {
+        "path": "stages.extract"
+      },
+      "message": "boom",
+      "severity": "error"
+    },
+    {
+      "code": "SCENA_METADATA_SHAPE",
+      "details": {
+        "a": 2,
+        "z": 1
+      },
+      "message": "metadata warning",
+      "severity": "warning"
+    }
+  ],
+  "hash": "6db4893eaed6e2f7974fc7a7995e681cb0998b8919d07f3835da07ced9b77ef2",
+  "metadata": {
+    "errors": [],
+    "schema": null,
+    "values": {
+      "a": {
+        "x": 1,
+        "y": 2
+      },
+      "z": 1
+    }
+  },
+  "name": "x537_fixture",
+  "scena_id": "",
+  "schema_version": "1.0.0",
+  "stages": [
+    {
+      "config": {
+        "entry": "extract.py",
+        "timeout": 30
+      },
+      "id": "stage_extract",
+      "index": 0,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {
+          "enabled": true,
+          "owner": "ops"
+        }
+      },
+      "name": "extract",
+      "origin": {
+        "path": "stages.extract",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "python"
+    },
+    {
+      "config": {
+        "dsn": "warehouse",
+        "retries": 2
+      },
+      "id": "stage_load",
+      "index": 1,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {
+          "priority": 2,
+          "team": "analytics"
+        }
+      },
+      "name": "load",
+      "origin": {
+        "path": "stages.load",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "sql"
+    }
+  ],
+  "trace": [
+    {
+      "details": {
+        "action": "pruned",
+        "old_value": "nan",
+        "path": "metadata.drop",
+        "reason": "nan_or_infinity"
+      },
+      "event": "metadata_normalised",
+      "stage_id": "scena",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "action": "coerced",
+        "new_value": 1,
+        "old_value": 1,
+        "path": "transition.load.extract.metadata.weight",
+        "reason": "integral_float_to_int"
+      },
+      "event": "metadata_normalised",
+      "stage_id": "scena",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "action": "coerced",
+        "new_value": 2,
+        "old_value": 2,
+        "path": "transition.extract.load.metadata.cost",
+        "reason": "integral_float_to_int"
+      },
+      "event": "metadata_normalised",
+      "stage_id": "scena",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    },
+    {
+      "details": {
+        "ast_path": null,
+        "group": "",
+        "origin": null,
+        "semantic_context": null,
+        "target_path": "stages.extract",
+        "timestamp": "2024-01-01T00:00:02.000Z"
+      },
+      "event": "stage_completed",
+      "stage_id": "stage_extract",
+      "timestamp": "2024-01-01T00:00:02.000Z"
+    },
+    {
+      "details": {
+        "ast_path": null,
+        "group": "",
+        "origin": null,
+        "semantic_context": null,
+        "target_path": "stages.extract",
+        "target_stage": "extract",
+        "timestamp": "2024-01-01T00:00:01.000Z"
+      },
+      "event": "stage_started",
+      "stage_id": "stage_extract",
+      "timestamp": "2024-01-01T00:00:01.000Z"
+    },
+    {
+      "details": {
+        "action": "coerced",
+        "new_value": 2,
+        "old_value": 2,
+        "path": "stage.load.metadata.priority",
+        "reason": "integral_float_to_int"
+      },
+      "event": "metadata_normalised",
+      "stage_id": "stage_load",
+      "timestamp": "1970-01-01T00:00:00.000Z"
+    }
+  ],
+  "transitions": [
+    {
+      "condition": null,
+      "from": "extract",
+      "index": 0,
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {
+          "cost": 2,
+          "kind": "main"
+        }
+      },
+      "origin": {
+        "path": "transitions.extract->load",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "to": "load",
+      "type": "default"
+    },
+    {
+      "condition": "retry",
+      "from": "load",
+      "index": 1,
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {
+          "weight": 1
+        }
+      },
+      "origin": {
+        "path": "transitions.load->extract",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "to": "extract",
+      "type": "default"
+    }
+  ],
+  "version": null
+}

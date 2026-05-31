@@ -1,0 +1,4347 @@
+{
+  "audit_trace": {
+    "scena_failure": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "provider_capability_violation",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "766354d4-3998-5225-8a27-d9ccd0d5e956",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.unsafe",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "code": "runtime_provider_capabilities.provider_not_allowed",
+            "details": {
+              "actual": "provider.unsafe",
+              "expected": [
+                "provider.alpha",
+                "provider.beta"
+              ],
+              "field": "allowed_providers"
+            }
+          },
+          "event_type": "provider_capability_violation"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "766354d4-3998-5225-8a27-d9ccd0d5e956"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "766354d4-3998-5225-8a27-d9ccd0d5e956"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_provider_capabilities.provider_not_allowed",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_provider_capabilities.provider_not_allowed",
+          "details": {
+            "actual": "provider.unsafe",
+            "expected": [
+              "provider.alpha",
+              "provider.beta"
+            ],
+            "field": "allowed_providers"
+          },
+          "stage": "runtime_provider_capabilities"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_provider_capabilities.provider_not_allowed",
+            "details": {
+              "actual": "provider.unsafe",
+              "expected": [
+                "provider.alpha",
+                "provider.beta"
+              ],
+              "field": "allowed_providers"
+            },
+            "stage": "runtime_provider_capabilities"
+          }
+        ]
+      }
+    },
+    "scena_lowering": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "ceiling_violation",
+        "provider_selected",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced",
+        "scena_lowering_detected",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "a7d8eb3f-6b2a-55f3-a225-06b6c15270b1",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.recursion_depth_exceeded",
+            "details": {
+              "actual": 1,
+              "expected": 0,
+              "field": "max_recursion_depth"
+            }
+          },
+          "event_type": "ceiling_violation"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "2cfc00c64b369700feae63f7b9dff55a2ccdc35714786e381bf44564656a6761"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "a7d8eb3f-6b2a-55f3-a225-06b6c15270b1"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "a7d8eb3f-6b2a-55f3-a225-06b6c15270b1"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.recursion_depth_exceeded",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        },
+        {
+          "details": {
+            "lowered": true
+          },
+          "event_type": "scena_lowering_detected"
+        },
+        {
+          "details": {
+            "code": "runtime_failure.scena_lowering_incompatible",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_ceilings.recursion_depth_exceeded",
+          "details": {
+            "actual": 1,
+            "expected": 0,
+            "field": "max_recursion_depth"
+          },
+          "stage": "runtime_ceilings"
+        },
+        {
+          "code": "runtime_failure.scena_lowering_incompatible",
+          "details": {
+            "fatal": true
+          },
+          "stage": "runtime_failure"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_ceilings.recursion_depth_exceeded",
+            "details": {
+              "actual": 1,
+              "expected": 0,
+              "field": "max_recursion_depth"
+            },
+            "stage": "runtime_ceilings"
+          }
+        ]
+      }
+    },
+    "scena_restart": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted",
+        "restart_triggered"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "09ce6590-5a58-5a64-b6d2-0d57646daea1",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "09ce6590-5a58-5a64-b6d2-0d57646daea1"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "09ce6590-5a58-5a64-b6d2-0d57646daea1"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "execution_id": "09ce6590-5a58-5a64-b6d2-0d57646daea1"
+          },
+          "event_type": "restart_triggered"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "scena_start": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "510d2028-89a8-57ff-bbf2-d9d923c67441",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "510d2028-89a8-57ff-bbf2-d9d923c67441"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "510d2028-89a8-57ff-bbf2-d9d923c67441"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "scena_stasis": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted",
+        "runtime_stasis_event"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "ce57dfdd-c07b-5ac7-86a5-d9c27b715c58",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "ce57dfdd-c07b-5ac7-86a5-d9c27b715c58"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "ce57dfdd-c07b-5ac7-86a5-d9c27b715c58"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "backoff_seconds": 4,
+            "reason": "retry_backoff_window_active",
+            "retry_at": "1970-01-01T00:00:04+00:00"
+          },
+          "event_type": "runtime_stasis_event"
+        }
+      ],
+      "final_outcome": "stasis",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "scena_success": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "8d367f15-7824-593c-a0c0-b28e86089fd1",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "8d367f15-7824-593c-a0c0-b28e86089fd1"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "8d367f15-7824-593c-a0c0-b28e86089fd1"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    }
+  },
+  "determinism_helpers": {
+    "provider_selection": {
+      "diagnostics": [],
+      "events": [
+        "provider_selected"
+      ],
+      "selection": {
+        "embedding_provider": "embed.alpha",
+        "external_api_class": "billing",
+        "memory_type": "kv",
+        "model_family": "gpt-4",
+        "model_version": "gpt-4.2",
+        "plugin_compatibility_class": "plugin.v1",
+        "provider": "provider.alpha",
+        "tool_capabilities": [
+          "file_access",
+          "network_access"
+        ]
+      }
+    },
+    "retry_backoff": [
+      2,
+      4,
+      8,
+      16
+    ]
+  },
+  "governance_failures": {
+    "governance_failure:RESTART_AUTHORIZATION_LEVEL_CHANGED": {
+      "backoff_seconds": null,
+      "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+      "fatal": true,
+      "kind": "RuntimeFailure",
+      "reason": null,
+      "retryable": null,
+      "source_code": "RESTART_AUTHORIZATION_LEVEL_CHANGED"
+    },
+    "governance_failure:runtime_admissibility.operator_override_exceeds_registry": {
+      "backoff_seconds": null,
+      "code": "runtime_admissibility.operator_override_exceeds_registry",
+      "fatal": true,
+      "kind": "RuntimeFailure",
+      "reason": null,
+      "retryable": null,
+      "source_code": "runtime_admissibility.operator_override_exceeds_registry"
+    },
+    "governance_failure:runtime_admissibility.scena_override_exceeds_workspace": {
+      "backoff_seconds": null,
+      "code": "runtime_admissibility.scena_override_exceeds_workspace",
+      "fatal": true,
+      "kind": "RuntimeFailure",
+      "reason": null,
+      "retryable": null,
+      "source_code": "runtime_admissibility.scena_override_exceeds_workspace"
+    },
+    "governance_failure:runtime_ceilings.recursion_depth_exceeded": {
+      "backoff_seconds": null,
+      "code": "runtime_ceilings.recursion_depth_exceeded",
+      "fatal": true,
+      "kind": "RuntimeFailure",
+      "reason": null,
+      "retryable": null,
+      "source_code": "runtime_ceilings.recursion_depth_exceeded"
+    },
+    "governance_failure:runtime_failure.execution_context_corrupted": {
+      "backoff_seconds": null,
+      "code": null,
+      "fatal": null,
+      "kind": null,
+      "reason": null,
+      "retryable": null,
+      "source_code": "runtime_failure.execution_context_corrupted"
+    },
+    "governance_failure:runtime_failure.identity_propagation_failed": {
+      "backoff_seconds": null,
+      "code": null,
+      "fatal": null,
+      "kind": null,
+      "reason": null,
+      "retryable": null,
+      "source_code": "runtime_failure.identity_propagation_failed"
+    },
+    "governance_failure:runtime_failure.scena_lowering_incompatible": {
+      "backoff_seconds": null,
+      "code": null,
+      "fatal": null,
+      "kind": null,
+      "reason": null,
+      "retryable": null,
+      "source_code": "runtime_failure.scena_lowering_incompatible"
+    },
+    "governance_failure:runtime_failure.unsafe_provider_selection": {
+      "backoff_seconds": null,
+      "code": null,
+      "fatal": null,
+      "kind": null,
+      "reason": null,
+      "retryable": null,
+      "source_code": "runtime_failure.unsafe_provider_selection"
+    },
+    "governance_failure:runtime_provider_capabilities.provider_not_allowed": {
+      "backoff_seconds": null,
+      "code": "runtime_provider_capabilities.provider_not_allowed",
+      "fatal": true,
+      "kind": "RuntimeFailure",
+      "reason": null,
+      "retryable": null,
+      "source_code": "runtime_provider_capabilities.provider_not_allowed"
+    }
+  },
+  "identity": {
+    "identity_distinct_owner_and_execution": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "0965e018-7ef5-57c2-b4a9-94566272e78f",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "0965e018-7ef5-57c2-b4a9-94566272e78f"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "0965e018-7ef5-57c2-b4a9-94566272e78f"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "identity_same_owner_and_execution": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "4c6fa7d0-1a33-53e9-9e02-4fb0c59f8476",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "4c6fa7d0-1a33-53e9-9e02-4fb0c59f8476"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "4c6fa7d0-1a33-53e9-9e02-4fb0c59f8476"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "identity_subassembly_distinct_execution": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "ad52b05e-de7e-53bc-bbc5-f55058f8f393",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "ad52b05e-de7e-53bc-bbc5-f55058f8f393"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "ad52b05e-de7e-53bc-bbc5-f55058f8f393"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "ownership_transfer_invalid": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "17064bba-d4be-547f-a01c-fb206161c225",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "17064bba-d4be-547f-a01c-fb206161c225"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "17064bba-d4be-547f-a01c-fb206161c225"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+          "details": {
+            "fatal": true
+          },
+          "stage": "runtime_failure"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+            "details": {
+              "fatal": true
+            },
+            "stage": "runtime_failure"
+          }
+        ]
+      }
+    },
+    "ownership_transfer_valid": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "5def0084-3c38-5025-a83a-3f940175996f",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "5def0084-3c38-5025-a83a-3f940175996f"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "5def0084-3c38-5025-a83a-3f940175996f"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    }
+  },
+  "operational_failures": {
+    "network_transient_retry_success": {
+      "backoff_seconds": 2,
+      "code": "network.unavailable",
+      "fatal": null,
+      "kind": "OperationalError",
+      "reason": null,
+      "retryable": true,
+      "source_code": "network.unavailable"
+    },
+    "operational_failure_continue_if_allowed": {
+      "backoff_seconds": null,
+      "code": null,
+      "fatal": null,
+      "kind": null,
+      "reason": null,
+      "retryable": null,
+      "source_code": "external_api.timeout"
+    },
+    "provider_transient_retry_success": {
+      "backoff_seconds": 2,
+      "code": "provider.transient.unavailable",
+      "fatal": null,
+      "kind": "OperationalError",
+      "reason": null,
+      "retryable": true,
+      "source_code": "provider.transient.unavailable"
+    },
+    "rate_limit_backoff_retry_success": {
+      "backoff_seconds": 2,
+      "code": "provider.rate_limit.hit",
+      "fatal": null,
+      "kind": "OperationalError",
+      "reason": null,
+      "retryable": true,
+      "source_code": "provider.rate_limit.hit"
+    },
+    "retry_exhaustion_operational_failure": {
+      "backoff_seconds": 16,
+      "code": null,
+      "fatal": null,
+      "kind": "RuntimeStasisEvent",
+      "reason": "retry_backoff_window_active",
+      "retryable": null,
+      "source_code": "provider.timeout"
+    }
+  },
+  "provider_capabilities": {
+    "memory_type_allowed": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "105c00ad-93be-5829-8aea-bc194a8659ff",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "vector",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "105c00ad-93be-5829-8aea-bc194a8659ff"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "105c00ad-93be-5829-8aea-bc194a8659ff"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "memory_type_forbidden": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "provider_capability_violation",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "1fb1bcf7-6e6a-58f9-b033-be44590b2314",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "graph",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "code": "runtime_provider_capabilities.memory_type_not_allowed",
+            "details": {
+              "actual": "graph",
+              "expected": [
+                "kv",
+                "vector"
+              ],
+              "field": "allowed_memory_types"
+            }
+          },
+          "event_type": "provider_capability_violation"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "1fb1bcf7-6e6a-58f9-b033-be44590b2314"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "1fb1bcf7-6e6a-58f9-b033-be44590b2314"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_provider_capabilities.memory_type_not_allowed",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_provider_capabilities.memory_type_not_allowed",
+          "details": {
+            "actual": "graph",
+            "expected": [
+              "kv",
+              "vector"
+            ],
+            "field": "allowed_memory_types"
+          },
+          "stage": "runtime_provider_capabilities"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_provider_capabilities.memory_type_not_allowed",
+            "details": {
+              "actual": "graph",
+              "expected": [
+                "kv",
+                "vector"
+              ],
+              "field": "allowed_memory_types"
+            },
+            "stage": "runtime_provider_capabilities"
+          }
+        ]
+      }
+    },
+    "model_family_allowed": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "5f25c0f6-0086-5b16-a576-a5984a2195ae",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-4",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "5f25c0f6-0086-5b16-a576-a5984a2195ae"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "5f25c0f6-0086-5b16-a576-a5984a2195ae"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "model_family_forbidden": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "provider_capability_violation",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "d6afc2f8-4827-5ef3-ba01-74e15605ff91",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "legacy",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "code": "runtime_provider_capabilities.model_family_not_allowed",
+            "details": {
+              "actual": "legacy",
+              "expected": [
+                "gpt-4",
+                "gpt-5"
+              ],
+              "field": "allowed_model_families"
+            }
+          },
+          "event_type": "provider_capability_violation"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "d6afc2f8-4827-5ef3-ba01-74e15605ff91"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "d6afc2f8-4827-5ef3-ba01-74e15605ff91"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_provider_capabilities.model_family_not_allowed",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_provider_capabilities.model_family_not_allowed",
+          "details": {
+            "actual": "legacy",
+            "expected": [
+              "gpt-4",
+              "gpt-5"
+            ],
+            "field": "allowed_model_families"
+          },
+          "stage": "runtime_provider_capabilities"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_provider_capabilities.model_family_not_allowed",
+            "details": {
+              "actual": "legacy",
+              "expected": [
+                "gpt-4",
+                "gpt-5"
+              ],
+              "field": "allowed_model_families"
+            },
+            "stage": "runtime_provider_capabilities"
+          }
+        ]
+      }
+    },
+    "provider_allowed": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "e440d5a4-f112-54a9-b68e-ccedf04cd782",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "e440d5a4-f112-54a9-b68e-ccedf04cd782"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "e440d5a4-f112-54a9-b68e-ccedf04cd782"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "provider_forbidden": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "provider_capability_violation",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "4ec47522-14e0-5e42-81dd-720c89c9ef4b",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.unsafe",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "code": "runtime_provider_capabilities.provider_not_allowed",
+            "details": {
+              "actual": "provider.unsafe",
+              "expected": [
+                "provider.alpha",
+                "provider.beta"
+              ],
+              "field": "allowed_providers"
+            }
+          },
+          "event_type": "provider_capability_violation"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "4ec47522-14e0-5e42-81dd-720c89c9ef4b"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "4ec47522-14e0-5e42-81dd-720c89c9ef4b"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_provider_capabilities.provider_not_allowed",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_provider_capabilities.provider_not_allowed",
+          "details": {
+            "actual": "provider.unsafe",
+            "expected": [
+              "provider.alpha",
+              "provider.beta"
+            ],
+            "field": "allowed_providers"
+          },
+          "stage": "runtime_provider_capabilities"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_provider_capabilities.provider_not_allowed",
+            "details": {
+              "actual": "provider.unsafe",
+              "expected": [
+                "provider.alpha",
+                "provider.beta"
+              ],
+              "field": "allowed_providers"
+            },
+            "stage": "runtime_provider_capabilities"
+          }
+        ]
+      }
+    },
+    "tool_class_allowed": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "61275640-79e6-503f-a5c0-f2b8d48cf94c",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem",
+              "memory"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "61275640-79e6-503f-a5c0-f2b8d48cf94c"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "61275640-79e6-503f-a5c0-f2b8d48cf94c"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "tool_class_forbidden": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "provider_capability_violation",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "a57a0a27-ca14-51b2-a6b5-fc61e3a4bf68",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "shell_exec"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "code": "runtime_provider_capabilities.tool_class_not_allowed",
+            "details": {
+              "actual": "shell_exec",
+              "expected": [
+                "filesystem",
+                "memory",
+                "network"
+              ],
+              "field": "allowed_tool_classes"
+            }
+          },
+          "event_type": "provider_capability_violation"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "a57a0a27-ca14-51b2-a6b5-fc61e3a4bf68"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "a57a0a27-ca14-51b2-a6b5-fc61e3a4bf68"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_provider_capabilities.tool_class_not_allowed",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_provider_capabilities.tool_class_not_allowed",
+          "details": {
+            "actual": "shell_exec",
+            "expected": [
+              "filesystem",
+              "memory",
+              "network"
+            ],
+            "field": "allowed_tool_classes"
+          },
+          "stage": "runtime_provider_capabilities"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_provider_capabilities.tool_class_not_allowed",
+            "details": {
+              "actual": "shell_exec",
+              "expected": [
+                "filesystem",
+                "memory",
+                "network"
+              ],
+              "field": "allowed_tool_classes"
+            },
+            "stage": "runtime_provider_capabilities"
+          }
+        ]
+      }
+    }
+  },
+  "restartability": {
+    "restart_execution_identity_lowered_fatal": {
+      "allowed": false,
+      "event_types": [
+        "restart_triggered",
+        "admissibility_fail"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "e1519c60-9fc6-513c-8ffd-86d1663a0ff0"
+          },
+          "event_type": "restart_triggered"
+        },
+        {
+          "details": {
+            "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED"
+          },
+          "event_type": "admissibility_fail"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+          "details": {
+            "fatal": true
+          },
+          "stage": "runtime_failure"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+            "details": {
+              "fatal": true
+            },
+            "stage": "runtime_failure"
+          }
+        ]
+      }
+    },
+    "restart_new_owner_invalid": {
+      "allowed": false,
+      "event_types": [
+        "restart_triggered",
+        "admissibility_fail"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "37806912-05ed-5f47-b20c-3d7c8ee9fbb4"
+          },
+          "event_type": "restart_triggered"
+        },
+        {
+          "details": {
+            "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED"
+          },
+          "event_type": "admissibility_fail"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+          "details": {
+            "fatal": true
+          },
+          "stage": "runtime_failure"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+            "details": {
+              "fatal": true
+            },
+            "stage": "runtime_failure"
+          }
+        ]
+      }
+    },
+    "restart_new_owner_valid": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted",
+        "restart_triggered"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "054ced03-7c71-5d21-a7dc-5f3035589004",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "054ced03-7c71-5d21-a7dc-5f3035589004"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "054ced03-7c71-5d21-a7dc-5f3035589004"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "execution_id": "054ced03-7c71-5d21-a7dc-5f3035589004"
+          },
+          "event_type": "restart_triggered"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "restart_owner_permissions_lowered_fatal": {
+      "allowed": false,
+      "event_types": [
+        "restart_triggered",
+        "admissibility_fail"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "8207f34f-d792-5931-934f-0ceff3d71ec9"
+          },
+          "event_type": "restart_triggered"
+        },
+        {
+          "details": {
+            "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED"
+          },
+          "event_type": "admissibility_fail"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+          "details": {
+            "fatal": true
+          },
+          "stage": "runtime_failure"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "RESTART_AUTHORIZATION_LEVEL_CHANGED",
+            "details": {
+              "fatal": true
+            },
+            "stage": "runtime_failure"
+          }
+        ]
+      }
+    },
+    "restart_provider_ceilings_changed_fatal": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted",
+        "restart_triggered",
+        "permission_drift_detected"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "7fcbf2d6-0cf3-5e12-ab71-c60dd9b9c939",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "7fcbf2d6-0cf3-5e12-ab71-c60dd9b9c939"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "7fcbf2d6-0cf3-5e12-ab71-c60dd9b9c939"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "execution_id": "7fcbf2d6-0cf3-5e12-ab71-c60dd9b9c939"
+          },
+          "event_type": "restart_triggered"
+        },
+        {
+          "details": {
+            "drift_detected": true
+          },
+          "event_type": "permission_drift_detected"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "restart_resume_success": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted",
+        "restart_triggered"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "651ffc5b-5b73-5479-98e8-64053ff99b53",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "651ffc5b-5b73-5479-98e8-64053ff99b53"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "651ffc5b-5b73-5479-98e8-64053ff99b53"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "execution_id": "651ffc5b-5b73-5479-98e8-64053ff99b53"
+          },
+          "event_type": "restart_triggered"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "restart_workspace_governance_tightened_fatal": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted",
+        "restart_triggered",
+        "permission_drift_detected"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "8201249e-41a6-587b-83bc-8c355157e602",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "8201249e-41a6-587b-83bc-8c355157e602"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "8201249e-41a6-587b-83bc-8c355157e602"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "execution_id": "8201249e-41a6-587b-83bc-8c355157e602"
+          },
+          "event_type": "restart_triggered"
+        },
+        {
+          "details": {
+            "drift_detected": true
+          },
+          "event_type": "permission_drift_detected"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    }
+  },
+  "runtime_admissibility": {
+    "admissibility_baseline_success": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "aa4a5c1a-f43d-5f4c-8400-e2118793c98e",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "aa4a5c1a-f43d-5f4c-8400-e2118793c98e"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "aa4a5c1a-f43d-5f4c-8400-e2118793c98e"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "admissibility_operator_override_violation": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "6d0af960-ffc8-5b22-a0f4-3c7f8af2316b",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "6d0af960-ffc8-5b22-a0f4-3c7f8af2316b"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "6d0af960-ffc8-5b22-a0f4-3c7f8af2316b"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "admissibility_posture_requirement_violation": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "782a78e5-dada-589c-8f91-a0175df11345",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "782a78e5-dada-589c-8f91-a0175df11345"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "782a78e5-dada-589c-8f91-a0175df11345"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "admissibility_provider_ceiling_violation": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "provider_capability_violation",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "6a581196-92fe-537e-b3e4-2b3092cf7e37",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.unsafe",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "code": "runtime_provider_capabilities.provider_not_allowed",
+            "details": {
+              "actual": "provider.unsafe",
+              "expected": [
+                "provider.alpha",
+                "provider.beta"
+              ],
+              "field": "allowed_providers"
+            }
+          },
+          "event_type": "provider_capability_violation"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "6a581196-92fe-537e-b3e4-2b3092cf7e37"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "6a581196-92fe-537e-b3e4-2b3092cf7e37"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_provider_capabilities.provider_not_allowed",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_provider_capabilities.provider_not_allowed",
+          "details": {
+            "actual": "provider.unsafe",
+            "expected": [
+              "provider.alpha",
+              "provider.beta"
+            ],
+            "field": "allowed_providers"
+          },
+          "stage": "runtime_provider_capabilities"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_provider_capabilities.provider_not_allowed",
+            "details": {
+              "actual": "provider.unsafe",
+              "expected": [
+                "provider.alpha",
+                "provider.beta"
+              ],
+              "field": "allowed_providers"
+            },
+            "stage": "runtime_provider_capabilities"
+          }
+        ]
+      }
+    },
+    "admissibility_runtime_ceiling_violation": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "ceiling_violation",
+        "provider_selected",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "079e2c3d-923b-5394-bd68-433260311d7d",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.recursion_depth_exceeded",
+            "details": {
+              "actual": 99,
+              "expected": 10,
+              "field": "max_recursion_depth"
+            }
+          },
+          "event_type": "ceiling_violation"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "079e2c3d-923b-5394-bd68-433260311d7d"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "079e2c3d-923b-5394-bd68-433260311d7d"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.recursion_depth_exceeded",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_ceilings.recursion_depth_exceeded",
+          "details": {
+            "actual": 99,
+            "expected": 10,
+            "field": "max_recursion_depth"
+          },
+          "stage": "runtime_ceilings"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_ceilings.recursion_depth_exceeded",
+            "details": {
+              "actual": 99,
+              "expected": 10,
+              "field": "max_recursion_depth"
+            },
+            "stage": "runtime_ceilings"
+          }
+        ]
+      }
+    },
+    "admissibility_scena_override_violation": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "5e845bc0-969c-5c24-a7cf-3fff93db3264",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "5e845bc0-969c-5c24-a7cf-3fff93db3264"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "5e845bc0-969c-5c24-a7cf-3fff93db3264"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    }
+  },
+  "runtime_ceilings": {
+    "active_tasks_valid": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "c67fef8c-512d-5487-b0ce-78a6ff831eba",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "c67fef8c-512d-5487-b0ce-78a6ff831eba"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "c67fef8c-512d-5487-b0ce-78a6ff831eba"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "active_tasks_violation": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "ceiling_violation",
+        "provider_selected",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "ed4b9173-45b4-5646-9786-581ae861e60a",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.active_task_count_exceeded",
+            "details": {
+              "actual": 128,
+              "expected": 64,
+              "field": "max_active_tasks"
+            }
+          },
+          "event_type": "ceiling_violation"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "ed4b9173-45b4-5646-9786-581ae861e60a"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "ed4b9173-45b4-5646-9786-581ae861e60a"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.active_task_count_exceeded",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_ceilings.active_task_count_exceeded",
+          "details": {
+            "actual": 128,
+            "expected": 64,
+            "field": "max_active_tasks"
+          },
+          "stage": "runtime_ceilings"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_ceilings.active_task_count_exceeded",
+            "details": {
+              "actual": 128,
+              "expected": 64,
+              "field": "max_active_tasks"
+            },
+            "stage": "runtime_ceilings"
+          }
+        ]
+      }
+    },
+    "assembly_depth_valid": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "cacebd77-d870-513f-82a9-8dab0623f54c",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "cacebd77-d870-513f-82a9-8dab0623f54c"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "cacebd77-d870-513f-82a9-8dab0623f54c"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "assembly_depth_violation": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "ceiling_violation",
+        "provider_selected",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "62162ffd-a14a-5f56-abe8-ccd94b002655",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.assembly_depth_exceeded",
+            "details": {
+              "actual": 8,
+              "expected": 6,
+              "field": "max_assembly_depth"
+            }
+          },
+          "event_type": "ceiling_violation"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "62162ffd-a14a-5f56-abe8-ccd94b002655"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "62162ffd-a14a-5f56-abe8-ccd94b002655"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.assembly_depth_exceeded",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_ceilings.assembly_depth_exceeded",
+          "details": {
+            "actual": 8,
+            "expected": 6,
+            "field": "max_assembly_depth"
+          },
+          "stage": "runtime_ceilings"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_ceilings.assembly_depth_exceeded",
+            "details": {
+              "actual": 8,
+              "expected": 6,
+              "field": "max_assembly_depth"
+            },
+            "stage": "runtime_ceilings"
+          }
+        ]
+      }
+    },
+    "chorus_concurrency_valid": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "0e765aae-90f5-5d7d-a030-6e8d934efd1a",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "0e765aae-90f5-5d7d-a030-6e8d934efd1a"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "0e765aae-90f5-5d7d-a030-6e8d934efd1a"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "chorus_concurrency_violation": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "ceiling_violation",
+        "provider_selected",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "195ab074-3d22-51f0-bc42-35070d00ac4e",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.chorus_concurrency_exceeded",
+            "details": {
+              "actual": 9,
+              "expected": 6,
+              "field": "max_chorus_concurrency"
+            }
+          },
+          "event_type": "ceiling_violation"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "195ab074-3d22-51f0-bc42-35070d00ac4e"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "195ab074-3d22-51f0-bc42-35070d00ac4e"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.chorus_concurrency_exceeded",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_ceilings.chorus_concurrency_exceeded",
+          "details": {
+            "actual": 9,
+            "expected": 6,
+            "field": "max_chorus_concurrency"
+          },
+          "stage": "runtime_ceilings"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_ceilings.chorus_concurrency_exceeded",
+            "details": {
+              "actual": 9,
+              "expected": 6,
+              "field": "max_chorus_concurrency"
+            },
+            "stage": "runtime_ceilings"
+          }
+        ]
+      }
+    },
+    "cluster_fanout_valid": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "0093a28e-682d-54f4-853b-ab081c8d70ce",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "0093a28e-682d-54f4-853b-ab081c8d70ce"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "0093a28e-682d-54f4-853b-ab081c8d70ce"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "cluster_fanout_violation": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "ceiling_violation",
+        "provider_selected",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "9be41ce0-b0c7-5748-a909-7c9a9808dcb1",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.cluster_fanout_exceeded",
+            "details": {
+              "actual": 20,
+              "expected": 12,
+              "field": "max_cluster_fanout"
+            }
+          },
+          "event_type": "ceiling_violation"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "9be41ce0-b0c7-5748-a909-7c9a9808dcb1"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "9be41ce0-b0c7-5748-a909-7c9a9808dcb1"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.cluster_fanout_exceeded",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_ceilings.cluster_fanout_exceeded",
+          "details": {
+            "actual": 20,
+            "expected": 12,
+            "field": "max_cluster_fanout"
+          },
+          "stage": "runtime_ceilings"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_ceilings.cluster_fanout_exceeded",
+            "details": {
+              "actual": 20,
+              "expected": 12,
+              "field": "max_cluster_fanout"
+            },
+            "stage": "runtime_ceilings"
+          }
+        ]
+      }
+    },
+    "persona_hops_valid": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "26ff8a9b-c7e6-5b70-8759-4d91ae0f30d4",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "26ff8a9b-c7e6-5b70-8759-4d91ae0f30d4"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "26ff8a9b-c7e6-5b70-8759-4d91ae0f30d4"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "persona_hops_violation": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "ceiling_violation",
+        "provider_selected",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "867a9e8a-b743-58fe-9de4-08d0eeddbb23",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.persona_hops_exceeded",
+            "details": {
+              "actual": 7,
+              "expected": 6,
+              "field": "max_persona_hops"
+            }
+          },
+          "event_type": "ceiling_violation"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "867a9e8a-b743-58fe-9de4-08d0eeddbb23"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "867a9e8a-b743-58fe-9de4-08d0eeddbb23"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.persona_hops_exceeded",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_ceilings.persona_hops_exceeded",
+          "details": {
+            "actual": 7,
+            "expected": 6,
+            "field": "max_persona_hops"
+          },
+          "stage": "runtime_ceilings"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_ceilings.persona_hops_exceeded",
+            "details": {
+              "actual": 7,
+              "expected": 6,
+              "field": "max_persona_hops"
+            },
+            "stage": "runtime_ceilings"
+          }
+        ]
+      }
+    },
+    "recursion_valid": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "c6ce5433-04ad-56b1-bbd7-c72cda756272",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "c6ce5433-04ad-56b1-bbd7-c72cda756272"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "c6ce5433-04ad-56b1-bbd7-c72cda756272"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "recursion_violation": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "ceiling_violation",
+        "provider_selected",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "ba58b38d-2c7f-54d4-836d-25f771a8703b",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.recursion_depth_exceeded",
+            "details": {
+              "actual": 11,
+              "expected": 10,
+              "field": "max_recursion_depth"
+            }
+          },
+          "event_type": "ceiling_violation"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "ba58b38d-2c7f-54d4-836d-25f771a8703b"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "ba58b38d-2c7f-54d4-836d-25f771a8703b"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.recursion_depth_exceeded",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_ceilings.recursion_depth_exceeded",
+          "details": {
+            "actual": 11,
+            "expected": 10,
+            "field": "max_recursion_depth"
+          },
+          "stage": "runtime_ceilings"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_ceilings.recursion_depth_exceeded",
+            "details": {
+              "actual": 11,
+              "expected": 10,
+              "field": "max_recursion_depth"
+            },
+            "stage": "runtime_ceilings"
+          }
+        ]
+      }
+    },
+    "scena_parallelism_valid": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "d1b5d310-405c-5541-9bac-81b421294157",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "d1b5d310-405c-5541-9bac-81b421294157"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "d1b5d310-405c-5541-9bac-81b421294157"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "scena_parallelism_violation": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "ceiling_violation",
+        "provider_selected",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "987247f9-8a82-5966-a443-f3ef81358ab0",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.scena_parallelism_exceeded",
+            "details": {
+              "actual": 8,
+              "expected": 4,
+              "field": "max_scena_parallelism"
+            }
+          },
+          "event_type": "ceiling_violation"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "987247f9-8a82-5966-a443-f3ef81358ab0"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "987247f9-8a82-5966-a443-f3ef81358ab0"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.scena_parallelism_exceeded",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_ceilings.scena_parallelism_exceeded",
+          "details": {
+            "actual": 8,
+            "expected": 4,
+            "field": "max_scena_parallelism"
+          },
+          "stage": "runtime_ceilings"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_ceilings.scena_parallelism_exceeded",
+            "details": {
+              "actual": 8,
+              "expected": 4,
+              "field": "max_scena_parallelism"
+            },
+            "stage": "runtime_ceilings"
+          }
+        ]
+      }
+    },
+    "spawned_clusters_valid": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "e01f784b-c5d3-55e3-92f4-0d31b206b180",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "e01f784b-c5d3-55e3-92f4-0d31b206b180"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "e01f784b-c5d3-55e3-92f4-0d31b206b180"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "spawned_clusters_violation": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "ceiling_violation",
+        "provider_selected",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "6ebf4e5d-a4a3-5613-9220-cb1d86f533e6",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.spawned_clusters_exceeded",
+            "details": {
+              "actual": 30,
+              "expected": 12,
+              "field": "max_spawned_clusters"
+            }
+          },
+          "event_type": "ceiling_violation"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "6ebf4e5d-a4a3-5613-9220-cb1d86f533e6"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "6ebf4e5d-a4a3-5613-9220-cb1d86f533e6"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.spawned_clusters_exceeded",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_ceilings.spawned_clusters_exceeded",
+          "details": {
+            "actual": 30,
+            "expected": 12,
+            "field": "max_spawned_clusters"
+          },
+          "stage": "runtime_ceilings"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_ceilings.spawned_clusters_exceeded",
+            "details": {
+              "actual": 30,
+              "expected": 12,
+              "field": "max_spawned_clusters"
+            },
+            "stage": "runtime_ceilings"
+          }
+        ]
+      }
+    },
+    "spawned_personas_valid": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "79a540c9-3e92-520c-bd6e-1c8c70a46e47",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "79a540c9-3e92-520c-bd6e-1c8c70a46e47"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "79a540c9-3e92-520c-bd6e-1c8c70a46e47"
+          },
+          "event_type": "trace_emitted"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "spawned_personas_violation": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "ceiling_violation",
+        "provider_selected",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "017a3cdc-bd9f-520f-89d7-dd47883d4da1",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.spawned_personas_exceeded",
+            "details": {
+              "actual": 40,
+              "expected": 24,
+              "field": "max_spawned_personas"
+            }
+          },
+          "event_type": "ceiling_violation"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "017a3cdc-bd9f-520f-89d7-dd47883d4da1"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "017a3cdc-bd9f-520f-89d7-dd47883d4da1"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.spawned_personas_exceeded",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_ceilings.spawned_personas_exceeded",
+          "details": {
+            "actual": 40,
+            "expected": 24,
+            "field": "max_spawned_personas"
+          },
+          "stage": "runtime_ceilings"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_ceilings.spawned_personas_exceeded",
+            "details": {
+              "actual": 40,
+              "expected": 24,
+              "field": "max_spawned_personas"
+            },
+            "stage": "runtime_ceilings"
+          }
+        ]
+      }
+    }
+  },
+  "scena_lowering": {
+    "lowering_success": {
+      "allowed": true,
+      "event_types": [
+        "execution_started",
+        "provider_selected",
+        "admissibility_pass",
+        "execution_finished",
+        "trace_emitted",
+        "scena_lowering_detected"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "908da785-e7f0-53bb-86cb-e7a31ac40bcf",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "envelope_hash": "680648760a5b36b3b74af3ea2e95cd188ccaa28442098b8d8627d37c2e6d8bde"
+          },
+          "event_type": "admissibility_pass"
+        },
+        {
+          "details": {
+            "execution_id": "908da785-e7f0-53bb-86cb-e7a31ac40bcf"
+          },
+          "event_type": "execution_finished"
+        },
+        {
+          "details": {
+            "diagnostic_count": 0,
+            "execution_id": "908da785-e7f0-53bb-86cb-e7a31ac40bcf"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "lowered": false
+          },
+          "event_type": "scena_lowering_detected"
+        }
+      ],
+      "final_outcome": "success",
+      "reasons": [],
+      "trace_overlay": {
+        "admissibility_decision": true,
+        "diagnostics": []
+      }
+    },
+    "lowering_violation": {
+      "allowed": false,
+      "event_types": [
+        "execution_started",
+        "ceiling_violation",
+        "provider_selected",
+        "admissibility_fail",
+        "execution_aborted",
+        "trace_emitted",
+        "runtime_failure_surfaced",
+        "scena_lowering_detected",
+        "runtime_failure_surfaced"
+      ],
+      "events": [
+        {
+          "details": {
+            "execution_id": "a7d8eb3f-6b2a-55f3-a225-06b6c15270b1",
+            "scena_id": "ScenaMain@1.0"
+          },
+          "event_type": "execution_started"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.recursion_depth_exceeded",
+            "details": {
+              "actual": 1,
+              "expected": 0,
+              "field": "max_recursion_depth"
+            }
+          },
+          "event_type": "ceiling_violation"
+        },
+        {
+          "details": {
+            "embedding_provider": "embed.alpha",
+            "external_api_class": "search",
+            "memory_type": "kv",
+            "model_family": "gpt-5",
+            "model_version": "gpt-5.3",
+            "plugin_compatibility_class": "plugin.v1",
+            "provider": "provider.alpha",
+            "tool_capabilities": [
+              "file_access"
+            ],
+            "tool_classes": [
+              "filesystem"
+            ]
+          },
+          "event_type": "provider_selected"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "envelope_hash": "2cfc00c64b369700feae63f7b9dff55a2ccdc35714786e381bf44564656a6761"
+          },
+          "event_type": "admissibility_fail"
+        },
+        {
+          "details": {
+            "execution_id": "a7d8eb3f-6b2a-55f3-a225-06b6c15270b1"
+          },
+          "event_type": "execution_aborted"
+        },
+        {
+          "details": {
+            "diagnostic_count": 1,
+            "execution_id": "a7d8eb3f-6b2a-55f3-a225-06b6c15270b1"
+          },
+          "event_type": "trace_emitted"
+        },
+        {
+          "details": {
+            "code": "runtime_ceilings.recursion_depth_exceeded",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        },
+        {
+          "details": {
+            "lowered": true
+          },
+          "event_type": "scena_lowering_detected"
+        },
+        {
+          "details": {
+            "code": "runtime_failure.scena_lowering_incompatible",
+            "fatal": true
+          },
+          "event_type": "runtime_failure_surfaced"
+        }
+      ],
+      "final_outcome": "aborted",
+      "reasons": [
+        {
+          "code": "runtime_ceilings.recursion_depth_exceeded",
+          "details": {
+            "actual": 1,
+            "expected": 0,
+            "field": "max_recursion_depth"
+          },
+          "stage": "runtime_ceilings"
+        },
+        {
+          "code": "runtime_failure.scena_lowering_incompatible",
+          "details": {
+            "fatal": true
+          },
+          "stage": "runtime_failure"
+        }
+      ],
+      "trace_overlay": {
+        "admissibility_decision": false,
+        "diagnostics": [
+          {
+            "code": "runtime_ceilings.recursion_depth_exceeded",
+            "details": {
+              "actual": 1,
+              "expected": 0,
+              "field": "max_recursion_depth"
+            },
+            "stage": "runtime_ceilings"
+          }
+        ]
+      }
+    }
+  },
+  "stasis": {
+    "stasis_backoff_window": {
+      "backoff_seconds": 8,
+      "code": null,
+      "fatal": null,
+      "kind": "RuntimeStasisEvent",
+      "reason": "retry_backoff_window_active",
+      "retryable": null,
+      "source_code": null
+    },
+    "stasis_exit_after_readmissibility": {
+      "backoff_seconds": null,
+      "code": null,
+      "fatal": null,
+      "kind": null,
+      "reason": null,
+      "retryable": null,
+      "source_code": null
+    },
+    "stasis_exit_permission_drift_fail": {
+      "backoff_seconds": null,
+      "code": null,
+      "fatal": null,
+      "kind": null,
+      "reason": null,
+      "retryable": null,
+      "source_code": null
+    },
+    "stasis_provider_outage": {
+      "backoff_seconds": 4,
+      "code": "provider.transient.unavailable",
+      "fatal": null,
+      "kind": "OperationalError",
+      "reason": null,
+      "retryable": true,
+      "source_code": "provider.transient.unavailable"
+    },
+    "stasis_retry_window": {
+      "backoff_seconds": 4,
+      "code": null,
+      "fatal": null,
+      "kind": "RuntimeStasisEvent",
+      "reason": "retry_backoff_window_active",
+      "retryable": null,
+      "source_code": null
+    }
+  }
+}

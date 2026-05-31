@@ -1,0 +1,176 @@
+{
+  "execution_state": {},
+  "governance": {},
+  "initial_stage_id": "stage_Init",
+  "memory_registry": {},
+  "provider_registry": {},
+  "scena_id": "Multi",
+  "scena_metadata": {},
+  "scena_name": "Multi",
+  "scena_version": "1.0.0",
+  "stage_graph": {
+    "stage_Done": {
+      "config": {
+        "invocations": [],
+        "kind": "custom",
+        "source_order": 2,
+        "stage_id": "done__2",
+        "transitions": []
+      },
+      "id": "stage_Done",
+      "index": 0,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "Done",
+      "origin": {
+        "path": "stages.Done",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    },
+    "stage_Init": {
+      "config": {
+        "invocations": [
+          {
+            "arguments": {
+              "env": "prod"
+            },
+            "kind": "tool",
+            "source_order": 0,
+            "target": "setup"
+          }
+        ],
+        "kind": "custom",
+        "source_order": 0,
+        "stage_id": "init__0",
+        "transitions": [
+          {
+            "kind": "goto",
+            "predicate": null,
+            "source_order": 0,
+            "target_stage": "Process"
+          }
+        ]
+      },
+      "id": "stage_Init",
+      "index": 1,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "Init",
+      "origin": {
+        "path": "stages.Init",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    },
+    "stage_Process": {
+      "config": {
+        "invocations": [
+          {
+            "arguments": {
+              "workers": 4
+            },
+            "kind": "tool",
+            "source_order": 0,
+            "target": "execute"
+          }
+        ],
+        "kind": "custom",
+        "source_order": 1,
+        "stage_id": "process__1",
+        "transitions": [
+          {
+            "kind": "when",
+            "predicate": "is_done",
+            "source_order": 0,
+            "target_stage": "Done"
+          },
+          {
+            "kind": "on_error",
+            "predicate": null,
+            "source_order": 1,
+            "target_stage": "Recover"
+          }
+        ]
+      },
+      "id": "stage_Process",
+      "index": 2,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "Process",
+      "origin": {
+        "path": "stages.Process",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    },
+    "stage_Recover": {
+      "config": {
+        "invocations": [],
+        "kind": "custom",
+        "source_order": 3,
+        "stage_id": "recover__3",
+        "transitions": []
+      },
+      "id": "stage_Recover",
+      "index": 3,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "Recover",
+      "origin": {
+        "path": "stages.Recover",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    }
+  },
+  "tool_registry": {
+    "execute": {
+      "args_schema": {
+        "workers": 4
+      },
+      "stage_id": "stage_Process"
+    },
+    "setup": {
+      "args_schema": {
+        "env": "prod"
+      },
+      "stage_id": "stage_Init"
+    }
+  },
+  "transition_graph": {
+    "stage_Done": [],
+    "stage_Init": [
+      "stage_Process"
+    ],
+    "stage_Process": [
+      "stage_Done",
+      "stage_Recover"
+    ],
+    "stage_Recover": []
+  }
+}

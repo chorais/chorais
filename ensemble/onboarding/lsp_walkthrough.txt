@@ -1,0 +1,10 @@
+LSP Walkthrough (X.10.5)
+
+The additive LSP server provides deterministic editor features:
+- hover
+- go-to definition
+- completions
+- document symbols
+- workspace symbols
+
+Use onboarding examples as stable source files to validate editor behavior.
