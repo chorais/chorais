@@ -1,0 +1,8 @@
+scena > multi_source_retrieval@1.0.0 {
+  entry_stage: "Start"
+  stage Start {
+    invocation StepTwo -> intrinsic.local
+    transition goto Complete
+  }
+  stage Complete {}
+}

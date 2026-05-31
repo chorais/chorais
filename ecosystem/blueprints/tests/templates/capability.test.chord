@@ -1,0 +1,7 @@
+test CapabilityTest@1.0.0 {
+  target: "./chord/capability.chord"
+  mode: "golden"
+  assert {
+    expect_exit_code: 0
+  }
+}

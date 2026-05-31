@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BlueprintPublishingMetadata",
+  "type": "object",
+  "required": [
+    "blueprint_id",
+    "version",
+    "compatibility_range",
+    "release_note",
+    "changelog",
+    "determinism",
+    "governance",
+    "lifecycle"
+  ],
+  "properties": {
+    "blueprint_id": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "compatibility_range": {"type": "string", "minLength": 1},
+    "release_note": {"type": "string", "minLength": 1},
+    "changelog": {"type": "string", "minLength": 1},
+    "determinism": {
+      "type": "object",
+      "required": ["deterministic_ordering", "stable_identifiers"],
+      "properties": {
+        "deterministic_ordering": {"type": "boolean"},
+        "stable_identifiers": {"type": "boolean"},
+        "stable_cross_links": {"type": "boolean"}
+      }
+    },
+    "governance": {
+      "type": "object",
+      "required": ["review_state", "approval_gate"],
+      "properties": {
+        "review_state": {"type": "string"},
+        "approval_gate": {"type": "string"},
+        "audit_prompt": {"type": "string"}
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "required": ["state", "support_tier"],
+      "properties": {
+        "state": {"type": "string"},
+        "support_tier": {"type": "string"}
+      }
+    }
+  },
+  "additionalProperties": false
+}

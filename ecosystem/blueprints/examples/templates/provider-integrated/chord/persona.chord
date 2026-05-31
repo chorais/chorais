@@ -1,0 +1,1 @@
+persona > cognition ProviderPersona@1.0.0 { capabilities: ["provider_call"] profile: "default" }

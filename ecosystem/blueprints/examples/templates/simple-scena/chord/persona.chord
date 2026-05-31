@@ -1,0 +1,1 @@
+persona > cognition SimplePersona@1.0.0 { capabilities: ["ping"] profile: "default" }

@@ -1,0 +1,2 @@
+persona > cognition PlannerPersona@1.0.0 { capabilities: ["plan"] profile: "planner" }
+persona > cognition ExecutorPersona@1.0.0 { capabilities: ["execute"] profile: "executor" }

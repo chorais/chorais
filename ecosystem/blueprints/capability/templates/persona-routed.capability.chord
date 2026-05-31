@@ -1,0 +1,6 @@
+capability PersonaRoutedCapability@1.0.0 {
+  lane: "intrinsic.local"
+  operation: "route_operation"
+  persona: "RouterPersona@1.0.0"
+  policy: "allow"
+}

@@ -1,0 +1,4 @@
+persona > cognition RouterPersona@1.0.0 {
+  capabilities: ["route", "dispatch"]
+  profile: "router"
+}

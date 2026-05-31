@@ -1,0 +1,6 @@
+capability MultiStepCapability@1.0.0 {
+  lane: "intrinsic.local"
+  operation: "step_one"
+  next_operation: "step_two"
+  policy: "allow"
+}

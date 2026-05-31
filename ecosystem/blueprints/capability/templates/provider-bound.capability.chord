@@ -1,0 +1,6 @@
+capability ProviderBoundCapability@1.0.0 {
+  lane: "provider.remote"
+  operation: "provider_operation"
+  provider: "LocalProvider@1.0.0"
+  policy: "allow"
+}

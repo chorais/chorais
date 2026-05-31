@@ -1,0 +1,11 @@
+scena > ProviderIntegratedFlow@1.0.0 {
+  metadata {
+    providers: ["LocalProvider@1.0.0"]
+  }
+  entry_stage: "Dispatch"
+  stage Dispatch {
+    invocation ProviderCall -> provider.local
+    transition goto Complete
+  }
+  stage Complete {}
+}

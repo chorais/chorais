@@ -1,0 +1,4 @@
+persona > cognition BasicPersona@1.0.0 {
+  capabilities: ["default_capability"]
+  profile: "default"
+}

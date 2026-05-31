@@ -1,0 +1,6 @@
+provider ConfiguredProvider@1.0.0 {
+  lane: "provider.remote"
+  endpoint: "https://provider.local/api"
+  timeout_ms: 3000
+  retries: 2
+}

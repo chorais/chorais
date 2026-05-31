@@ -1,0 +1,8 @@
+scena > multi_role@1.0.0 {
+  entry_stage: "Start"
+  stage Start {
+    invocation StepThree -> intrinsic.local
+    transition goto Complete
+  }
+  stage Complete {}
+}

@@ -1,0 +1,19 @@
+scena > CapabilityRichFlow@1.0.0 {
+  metadata {
+    capabilities: ["search", "validate", "summarize"]
+  }
+  entry_stage: "Search"
+  stage Search {
+    invocation SearchDocs -> intrinsic.local
+    transition goto Validate
+  }
+  stage Validate {
+    invocation ValidateContracts -> intrinsic.local
+    transition goto Summarize
+  }
+  stage Summarize {
+    invocation SummarizeOutput -> intrinsic.local
+    transition goto Complete
+  }
+  stage Complete {}
+}

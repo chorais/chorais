@@ -1,0 +1,2 @@
+persona > cognition TestPlanner@1.0.0 { capabilities: ["plan"] profile: "planner" }
+persona > cognition TestExecutor@1.0.0 { capabilities: ["execute"] profile: "executor" }

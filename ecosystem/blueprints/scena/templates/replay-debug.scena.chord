@@ -1,0 +1,12 @@
+scena > ReplayDebugFlow@1.0.0 {
+  metadata {
+    replay: true
+    debug_hooks: ["trace", "snapshot"]
+  }
+  entry_stage: "Run"
+  stage Run {
+    invocation Execute -> intrinsic.local
+    transition goto Complete
+  }
+  stage Complete {}
+}

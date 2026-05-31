@@ -1,0 +1,4 @@
+provider SimpleProvider@1.0.0 {
+  lane: "provider.local"
+  endpoint: "http://localhost:8080"
+}

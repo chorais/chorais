@@ -1,0 +1,7 @@
+scena > MultiPersonaProject@1.0.0 {
+  metadata { personas: ["PlannerPersona@1.0.0", "ExecutorPersona@1.0.0"] }
+  entry_stage: "Plan"
+  stage Plan { invocation BuildPlan -> intrinsic.local transition goto Execute }
+  stage Execute { invocation ExecutePlan -> intrinsic.local transition goto Complete }
+  stage Complete {}
+}

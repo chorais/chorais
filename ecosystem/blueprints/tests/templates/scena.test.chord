@@ -1,0 +1,7 @@
+test ScenaFlowTest@1.0.0 {
+  target: "./chord/main.chord"
+  mode: "golden"
+  assert {
+    expect_exit_code: 0
+  }
+}

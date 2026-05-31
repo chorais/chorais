@@ -1,0 +1,5 @@
+capability SimpleCapability@1.0.0 {
+  lane: "intrinsic.local"
+  operation: "simple_operation"
+  policy: "allow"
+}

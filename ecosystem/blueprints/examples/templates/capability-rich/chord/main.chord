@@ -1,0 +1,6 @@
+scena > CapabilityRichExample@1.0.0 {
+  entry_stage: "Search"
+  stage Search { invocation Search -> intrinsic.local transition goto Validate }
+  stage Validate { invocation Validate -> intrinsic.local transition goto Complete }
+  stage Complete {}
+}

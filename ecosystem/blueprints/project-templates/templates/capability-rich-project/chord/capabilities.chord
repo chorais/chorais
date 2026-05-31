@@ -1,0 +1,2 @@
+capability SearchCapability@1.0.0 { lane: "intrinsic.local" operation: "search" policy: "allow" }
+capability ValidateCapability@1.0.0 { lane: "intrinsic.local" operation: "validate" policy: "allow" }

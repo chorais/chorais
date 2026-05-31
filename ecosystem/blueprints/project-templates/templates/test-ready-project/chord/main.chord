@@ -1,0 +1,7 @@
+scena > TestReadyProject@1.0.0 {
+  metadata { replay: true }
+  entry_stage: "Plan"
+  stage Plan { invocation BuildPlan -> intrinsic.local transition goto Execute }
+  stage Execute { invocation ProviderCall -> provider.remote transition goto Complete }
+  stage Complete {}
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProviderCapabilityMappingMetadata",
+  "type": "object",
+  "required": [
+    "provider_id",
+    "capability_id",
+    "compatibility_rules",
+    "version_constraints",
+    "determinism_rules"
+  ],
+  "properties": {
+    "provider_id": {"type": "string", "pattern": "^provider\\.[a-z0-9_.-]+$"},
+    "capability_id": {"type": "string", "pattern": "^capability\\.[a-z0-9_.-]+$"},
+    "compatibility_rules": {"type": "string"},
+    "version_constraints": {"type": "string"},
+    "determinism_rules": {"type": "string"}
+  }
+}

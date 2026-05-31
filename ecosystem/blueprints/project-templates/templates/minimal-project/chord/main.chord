@@ -1,0 +1,8 @@
+scena > MinimalProject@1.0.0 {
+  entry_stage: "Start"
+  stage Start {
+    invocation Ping -> intrinsic.local
+    transition goto Complete
+  }
+  stage Complete {}
+}

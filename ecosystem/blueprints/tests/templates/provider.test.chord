@@ -1,0 +1,7 @@
+test ProviderTest@1.0.0 {
+  target: "./chord/provider.chord"
+  mode: "golden"
+  assert {
+    expect_exit_code: 0
+  }
+}

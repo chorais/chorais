@@ -1,0 +1,8 @@
+scena > planner_executor@1.0.0 {
+  entry_stage: "Start"
+  stage Start {
+    invocation StepOne -> intrinsic.local
+    transition goto Complete
+  }
+  stage Complete {}
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CapabilityMetadata",
+  "type": "object",
+  "required": [
+    "capability_id",
+    "version",
+    "lane",
+    "persona_binding_rules",
+    "provider_binding_rules",
+    "determinism_rules",
+    "governance_rules"
+  ],
+  "properties": {
+    "capability_id": {"type": "string", "pattern": "^capability\\.[a-z0-9_.-]+$"},
+    "version": {"type": "string"},
+    "lane": {"type": "string"},
+    "persona_binding_rules": {"type": "string"},
+    "provider_binding_rules": {"type": "string"},
+    "determinism_rules": {"type": "string"},
+    "governance_rules": {"type": "string"}
+  }
+}

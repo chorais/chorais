@@ -1,0 +1,8 @@
+provider CapabilityMappedProvider@1.0.0 {
+  lane: "provider.remote"
+  endpoint: "https://provider.local/api"
+  capability_map: {
+    search: "provider_search",
+    summarize: "provider_summarize"
+  }
+}

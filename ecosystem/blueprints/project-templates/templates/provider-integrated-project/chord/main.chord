@@ -1,0 +1,5 @@
+scena > ProviderIntegratedProject@1.0.0 {
+  entry_stage: "Dispatch"
+  stage Dispatch { invocation ProviderCall -> provider.remote transition goto Complete }
+  stage Complete {}
+}

@@ -1,0 +1,10 @@
+scena > BranchingFlow@1.0.0 {
+  entry_stage: "Route"
+  stage Route {
+    invocation Decide -> intrinsic.local
+    transition goto Success
+    transition on_error Failure
+  }
+  stage Success {}
+  stage Failure {}
+}
