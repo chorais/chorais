@@ -94,6 +94,23 @@ from .invocation_executor_v2 import (
 from .state_transition_v2 import StateTransitionEngineV2, StateTransitionSnapshotV2
 from .sealing_v2 import SealedRuntimeArtifactsV2, SealingEngineV2
 from .distributed_hooks_v2 import DistributedHooksResultV2, DistributedRuntimeHooksV2
+from .runtime_debugger_v1 import (
+    Breakpoint,
+    BreakpointEngine,
+    BreakpointHit,
+    DebuggerPaneBundle,
+    DistributedDebuggingEngine,
+    DistributedLaneEvent,
+    EnvelopeDiffEntry,
+    EnvelopeInspectionEngine,
+    EnvelopeInspectionReport,
+    ReplayAlignmentEngine,
+    ReplayAlignmentReport,
+    RuntimeDebuggerSessionV1,
+    SnapshotRecord,
+    StateCaptureEngine,
+    SteppingEngine,
+)
 
 API_SURFACE_VERSION = "1.0.0-beta"
 
@@ -200,4 +217,19 @@ __all__ = [
     "sort_runtime_trace_events",
     "to_canonical_dict",
     "to_canonical_json",
+    "Breakpoint",
+    "BreakpointEngine",
+    "BreakpointHit",
+    "DebuggerPaneBundle",
+    "DistributedDebuggingEngine",
+    "DistributedLaneEvent",
+    "EnvelopeDiffEntry",
+    "EnvelopeInspectionEngine",
+    "EnvelopeInspectionReport",
+    "ReplayAlignmentEngine",
+    "ReplayAlignmentReport",
+    "RuntimeDebuggerSessionV1",
+    "SnapshotRecord",
+    "StateCaptureEngine",
+    "SteppingEngine",
 ]

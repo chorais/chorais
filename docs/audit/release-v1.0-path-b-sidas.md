@@ -759,3 +759,120 @@ B3.1 audit runs must include:
 - B3.1 Error and Recovery Debugging Report
 - B3.1 consolidated PASS / CONDITIONAL PASS / FAIL verdict
 
+## **16. B3.2 Runtime Debugger v1 Implementation Audit Expansion**
+
+This section defines implementation-level audit surfaces for B3.2 and is mandatory for B3.2 validation and follow-on implementation tranches.
+
+### **16.1 Stepping Engine Audit Surface**
+
+- step-in/step-out/step-over behavior is deterministic across equivalent traces
+- step-to-next-evaluator-call, runtime-transition, distributed-event, and error boundaries are correctly resolved
+- replay cursor constraints are preserved during stepping
+- mismatch boundary controls prevent unacknowledged cross-mismatch stepping
+
+### **16.2 Breakpoint Engine Audit Surface**
+
+- scena/IR/EffectiveIR/evaluator/runtime/distributed breakpoint families are executable and deterministic
+- conditional and metadata breakpoints evaluate canonical fields only
+- error breakpoints match canonical family/code surfaces
+- breakpoint hit ordering follows canonical priority and lexical tie-break
+
+### **16.3 State Capture Engine Audit Surface**
+
+- evaluator/runtime/distributed/replay snapshot domains are emitted at deterministic checkpoints
+- snapshot payload canonicalization is stable
+- snapshot digest surfaces are stable for equivalent checkpoints
+- snapshot records are schema-stable and reproducible
+
+### **16.4 Replay Alignment Engine Audit Surface**
+
+- replay -> debugger cursor alignment is deterministic
+- mismatch domains are detected and surfaced deterministically
+- digest comparison surfaces include semantic/order/metadata/transition-vector markers
+- canonical envelope diff output is deterministic
+
+### **16.5 Distributed Debugging Engine Audit Surface**
+
+- lineage lane model includes partition/lease/commit/reconcile/replay-collector semantics
+- lane ordering is deterministic and tie-break stable
+- distributed stepping boundaries are deterministic
+- distributed replay alignment preserves deterministic equivalence expectations
+
+### **16.6 Envelope Inspection and Error/Recovery Debugging Audit Surface**
+
+- scena-evaluator and evaluator-runtime envelope inspection is schema-aware and deterministic
+- canonical error envelope inspection validates deterministic propagation tags
+- error/recovery stepping semantics are deterministic
+- distributed error inspection remains deterministic and replay-aligned
+
+### **16.7 B3.2 Required Validation Evidence**
+
+- `pytest tests/unit/test_runtime_debugger_v1_b32.py -q` -> 20 passed
+
+### **16.8 B3.2 Required Audit Reporting Outputs**
+
+B3.2 audit runs must include:
+
+- B3.2 Stepping Engine Report
+- B3.2 Breakpoint Engine Report
+- B3.2 State Capture Engine Report
+- B3.2 Replay Alignment Engine Report
+- B3.2 Distributed Debugging Engine Report
+- B3.2 Envelope Inspection and Error/Recovery Debugging Report
+- B3.2 consolidated PASS / CONDITIONAL PASS / FAIL verdict
+
+## **16.1 B3.2.1 Golden/Dark Tests + User Documentation**
+
+This section defines B3.2.1 implementation-fix-forward audit surfaces and is mandatory for B3.2 validation gate closure.
+
+### **16.1.1 Golden Test Audit Surface**
+
+- golden stepping tests cover scena/IR/EffectiveIR/evaluator/runtime boundaries
+- golden breakpoint tests cover location, distributed, metadata, and error breakpoints
+- golden state capture tests verify canonical snapshot and digest equivalence
+- golden replay alignment tests verify cursor and digest equivalence surfaces
+- golden distributed tests verify lineage ordering and replay alignment
+
+### **16.1.2 Dark Test Audit Surface**
+
+- dark tests cover ordering drift, metadata drift, digest mismatch, and replay mismatch domains
+- dark tests cover invalid envelope handling for scena-evaluator/evaluator-runtime/error envelopes
+- dark tests cover breakpoint conflict determinism
+- dark tests cover distributed divergence and reconcile/partition drift handling
+- dark tests verify deterministic mismatch reporting and cursor behavior
+
+### **16.1.3 User Documentation Audit Surface**
+
+- user guide documents debugger startup and command flow
+- stepping semantics are explained in user-facing terms
+- breakpoint usage and conflict interpretation are documented
+- replay alignment and drift interpretation workflows are documented
+- distributed lineage and error/recovery inspection workflows are documented
+
+### **16.1.4 Mismatch Reporting Audit Surface**
+
+- mismatch-domain reporting is deterministic for equivalent drift inputs
+- mismatch reports include replay and metadata drift classification surfaces
+- mismatch-gated stepping behavior is explicit and deterministic
+
+### **16.1.5 Distributed Divergence Handling Audit Surface**
+
+- distributed divergence is detected deterministically
+- partition/lease/commit/reconcile divergence handling is explicit and repeatable
+- distributed replay-alignment failures preserve deterministic verdict behavior
+
+### **16.1.6 B3.2.1 Required Validation Evidence**
+
+- `pytest tests/unit/test_runtime_debugger_v1_b321_golden.py tests/unit/test_runtime_debugger_v1_b321_dark.py tests/unit/test_runtime_debugger_v1_b32.py -q` -> passing
+
+### **16.1.7 B3.2.1 Required Audit Reporting Outputs**
+
+B3.2.1 audit runs must include:
+
+- B3.2.1 Golden Test Report
+- B3.2.1 Dark Test Report
+- B3.2.1 Mismatch Reporting Report
+- B3.2.1 Distributed Divergence Report
+- B3.2.1 User Documentation Readiness Report
+- B3.2.1 consolidated PASS / CONDITIONAL PASS / FAIL verdict
+

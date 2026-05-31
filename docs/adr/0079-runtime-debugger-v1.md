@@ -2,7 +2,7 @@
 
 Category: ADRs
 Related: docs/design/tranches/release-v1.0-path-b-b3.1-runtime-debugger-v1-design.md | docs/design/tranches/release-v1.0-path-b-b1.1-runtime-loop-v2-design.md | docs/design/tranches/release-v1.0-path-b-b1.3-error-propagation-recovery-v2-design.md | docs/design/tranches/release-v1.0-path-b-b2.2-ir-v2-design.md | docs/design/tranches/release-v1.0-path-b-b2.3-effective-ir-v2-design.md | docs/design/tranches/release-v1.0-path-b-b2.4-compiler-pipeline-v2-implementation.md | docs/design/diagrams/release-v1.0-path-b-b3.1-runtime-debugger-v1.mmd | docs/audit/release-v1.0-path-b-sidas.md
-Status: Proposed (Path B B3.1 Design)
+Status: Accepted (B3.1 Design, B3.2 Implementation)
 Date: 2026-05-31
 
 ## Context
@@ -116,3 +116,74 @@ ADR-0079 expands SIDAS-B with B3.1 audit surfaces for:
 B3.1 is design-only.
 
 Implementation is deferred to follow-on B3 implementation tranches and must preserve this ADR unless superseded by approved ADR.
+
+## B3.2 Implementation Record
+
+Status update: Implemented for Path B B3.2 Runtime Debugger v1.
+
+Implemented modules:
+
+- `chorais/runtime/runtime_debugger_v1.py`
+
+Implemented capabilities:
+
+- deterministic debugger session coordinator and command dispatcher
+- deterministic stepping engine and replay-cursor-aware stepping constraints
+- deterministic breakpoint engine with canonical priority and lexical tie-break
+- deterministic state capture engine with canonical snapshot digests
+- replay alignment engine with mismatch-domain detection and canonical envelope diffing
+- distributed debugging engine with lineage lane projection and ordering
+- schema-aware envelope inspection for scena-evaluator/evaluator-runtime/error envelopes
+- debugger pane and command data models
+
+## B3.2 Determinism Notes
+
+B3.2 determinism implementation includes:
+
+- stable step resolution for equivalent timeline inputs
+- canonical breakpoint resolution ordering
+- canonical snapshot payload normalization and digest stability
+- stable envelope diff path ordering
+- stable distributed lane ordering by logical-time/event-id/event-index tie-break chain
+
+## B3.2 Distributed Semantics Notes
+
+B3.2 distributed semantics implementation includes:
+
+- deterministic lineage lane modeling for partition/lease/commit/reconcile/replay-collector markers
+- deterministic step-to-distributed-event semantics
+- distributed replay alignment checks preserving local/distributed equivalence expectations
+
+## B3.2 Replay Alignment Notes
+
+B3.2 replay alignment implementation includes:
+
+- replay-to-debugger cursor alignment
+- mismatch-domain surfacing for ordering/metadata/replay cursor drift classes
+- digest surface extraction (semantic/order/metadata/transition vector)
+- canonical envelope diffing for drift diagnostics
+
+## B3.2 Validation Evidence
+
+- `pytest tests/unit/test_runtime_debugger_v1_b32.py -q` -> 20 passed
+
+## B3.2.1 Golden, Dark, and User Documentation Record
+
+Status update: Implemented for Path B B3.2.1 Runtime Debugger v1 Golden/Dark Tests plus End-User Documentation.
+
+Rationale:
+
+- golden tests provide deterministic conformance evidence for nominal debugger workflows
+- dark tests provide deterministic failure and divergence evidence for adverse conditions
+- user documentation provides stable operator guidance for command semantics, replay alignment, distributed lineage, and error-chain inspection
+
+Determinism, distributed, and replay notes:
+
+- golden and dark suites assert stable cursor movement, stable mismatch classification, and stable diff ordering
+- distributed divergence tests assert deterministic detection for partition/reconcile/commit drift surfaces
+- replay mismatch tests assert deterministic mismatch-domain reporting and mismatch-gated stepping behavior
+
+Documentation rationale:
+
+- user guide formalizes practical debugging workflows and interpretation of drift/error surfaces
+- examples cover both nominal and adverse debugging scenarios to reduce operator ambiguity

@@ -224,6 +224,49 @@ They are chosen because they establish the semantic foundations for all later wo
 
 ---
 
+## ⭐ **B3.2 — Runtime Debugger v1 (Implementation)**  
+**Lane:** B3 — Runtime Tooling  
+**Intent:** Implement deterministic Runtime Debugger v1 engines, envelope inspection, and debugger pane models.  
+**Scope:**  
+- deterministic session coordinator and command dispatcher  
+- deterministic stepping and breakpoint engines  
+- deterministic state capture and replay alignment engines  
+- distributed lineage and distributed stepping engines  
+- schema-aware envelope inspection surfaces  
+
+**Governance:**  
+- Must comply with replay/debug, determinism, distributed, and error-handling contracts  
+- Must pass SIDAS‑B  
+
+**Artifacts:**
+- docs/design/tranches/release-v1.0-path-b-b3.2-runtime-debugger-v1-implementation.md
+- docs/adr/0079-runtime-debugger-v1.md
+- tests/unit/test_runtime_debugger_v1_b32.py
+
+---
+
+## ⭐ **B3.2.1 — Runtime Debugger v1 Golden/Dark Tests + End-User Documentation (Implementation Fix-Forward)**  
+**Lane:** B3 — Runtime Tooling  
+**Intent:** Complete B3.2 validation-readiness with golden/dark debugger tests and end-user guidance.  
+**Scope:**  
+- golden debugger conformance tests  
+- dark deterministic failure and divergence tests  
+- end-user debugger guide and examples  
+- mismatch and distributed divergence audit readiness surfaces  
+
+**Governance:**  
+- Must comply with replay/debug, determinism, distributed, scena-evaluator, evaluator-runtime, and error-handling contracts  
+- Must pass SIDAS‑B  
+
+**Artifacts:**
+- tests/unit/test_runtime_debugger_v1_b321_golden.py
+- tests/unit/test_runtime_debugger_v1_b321_dark.py
+- docs/user/runtime-debugger-v1-guide.md
+- docs/design/tranches/release-v1.0-path-b-b3.2-runtime-debugger-v1-implementation.md
+- docs/adr/0079-runtime-debugger-v1.md
+
+---
+
 ## ⭐ **B2.3 — EffectiveIR v2 (Design)**
 **Lane:** B2 — Compiler & Language
 **Intent:** Define EffectiveIR v2 semantics and invariants.
