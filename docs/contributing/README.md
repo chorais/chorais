@@ -12,6 +12,9 @@ Use contributing docs when you need process guidance for extending docs, diagnos
 - [CLI diagnostics notes](cli-diagnostics.md)
 - [Fugue knowledge reintegration notes](fugue-knowledge-reintegration.md)
 - [Docs index refinement notes](docs-index-refinement.md)
+- [IDE VS Code notes](ide-vscode.md)
+- [IDE Zed notes](ide-zed.md)
+- [Blueprint notes](blueprints.md)
 - [Testing canon notes](testing--canon.md)
 - [Replay testing notes](testing--replay.md)
 

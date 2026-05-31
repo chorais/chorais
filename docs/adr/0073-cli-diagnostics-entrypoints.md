@@ -1,4 +1,4 @@
-# ADR-000X: CLI Diagnostics Entrypoints Through Unified Adapter Pipeline
+# ADR-0073: CLI Diagnostics Entrypoints Through Unified Adapter Pipeline
 
 Category: [ADRs](README.md)
 Related: [Specifications](../spec/README.md) | [Governance](../governance/README.md)

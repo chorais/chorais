@@ -1,0 +1,83 @@
+flowchart LR
+    subgraph Sources[Contract Sources]
+        S1[Scena Inputs]
+        S2[Evaluator Inputs]
+        S3[Runtime Inputs]
+        S4[Provider Contracts]
+        S5[Capability Contracts]
+    end
+
+    subgraph Core[Core Runtime Contract Flows]
+        C1[Scena to Evaluator Contract]
+        C2[Evaluator to Runtime Contract]
+        C3[Runtime to Provider Contract]
+        C4[Runtime to Capability Contract]
+        C5[Persona Enforcement Contract]
+    end
+
+    subgraph Meta[Metadata and Determinism Flows]
+        M1[Metadata Schema Validation]
+        M2[Determinism Invariants]
+        M3[Stable Ordering Rules]
+        M4[Stable Invocation Rules]
+    end
+
+    subgraph Resilience[Error Handling and Replay Debug]
+        R1[Error Propagation Rules]
+        R2[Fallback and Retry Semantics]
+        R3[Compensating Actions]
+        R4[Replay Contract]
+        R5[Snapshot Contract]
+        R6[Trace Contract]
+    end
+
+    subgraph Gov[Governance Boundaries]
+        G1[Review Rules]
+        G2[Approval Rules]
+        G3[Release Gate Rules]
+        G4[Docs-only Boundary]
+        G5[No Runtime or Evaluator Changes]
+    end
+
+    subgraph Audit[Audit Integration]
+        A1[Prompt D Structural Checks]
+        A2[Prompt D Metadata Checks]
+        A3[Prompt D Governance Checks]
+        A4[Prompt D Determinism Checks]
+        A5[Prompt D Cross-link Checks]
+        A6[Golden Dark Fastlane Test Mirror]
+        A7[Pass or Fail Contract Gate]
+    end
+
+    S1 --> C1 --> C2 --> C3
+    S2 --> C2
+    S3 --> C3
+    S4 --> C3
+    S5 --> C4
+    C2 --> C4
+    C2 --> C5
+
+    C1 --> M1
+    C2 --> M1
+    C3 --> M1
+    C4 --> M1
+    C5 --> M2 --> M3 --> M4
+
+    C3 --> R1 --> R2 --> R3
+    C2 --> R4 --> R5 --> R6
+
+    M1 --> G1 --> G2 --> G3 --> G4 --> G5
+    R3 --> G3
+    R6 --> G3
+
+    C1 --> A1
+    C2 --> A1
+    C3 --> A1
+    C4 --> A1
+    C5 --> A1
+    M1 --> A2
+    G3 --> A3
+    M2 --> A4
+    M4 --> A4
+    C5 --> A5
+    A1 --> A2 --> A3 --> A4 --> A5 --> A6 --> A7

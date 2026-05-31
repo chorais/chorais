@@ -1,0 +1,109 @@
+flowchart TD
+
+    %% High-level lanes
+    subgraph SCENA["Scena Semantics (Lane B2)"]
+        S1[Scena v2 Syntax]
+        S2[Scena v2 Semantics]
+        S3[Scena Metadata]
+        S4[Scena Determinism]
+    end
+
+    subgraph IR["IR v2 (Lane B2)"]
+        IR1[IR Schema v2]
+        IR2[IR Invariants]
+        IR3[IR Determinism]
+        IR4[IR Metadata]
+    end
+
+    subgraph EIR["EffectiveIR v2 (Lane B2)"]
+        E1[Canonicalisation Rules]
+        E2[Persona-Safe IR]
+        E3[Capability/Provider-Safe IR]
+        E4[Deterministic Ordering]
+    end
+
+    subgraph EVAL["Evaluator Semantics (Lane B1)"]
+        EV1[Evaluator Routing]
+        EV2[Evaluator → Runtime Contract]
+        EV3[Evaluator Determinism]
+        EV4[Evaluator Persona Enforcement]
+    end
+
+    subgraph RT["Runtime Semantics (Lane B1)"]
+        RT1[Runtime Loop v2]
+        RT2[Persona Enforcement v2]
+        RT3[Capability Routing v2]
+        RT4[Provider Invocation v2]
+        RT5[Determinism Enforcement]
+        RT6[Error Propagation v2]
+        RT7[Replay/Debug v2]
+        RT8[Distributed Runtime v1]
+    end
+
+    subgraph TOOLING["Runtime Tooling (Lane B3)"]
+        T1[Debugger v1]
+        T2[Trace Viewer v1]
+        T3[Profiler v1]
+        T4[Introspection Tools v1]
+        T5[Distributed Execution Visualiser v1]
+    end
+
+    %% Flow connections
+    S1 --> S2 --> S3 --> S4 --> IR1
+    IR1 --> IR2 --> IR3 --> IR4 --> E1
+    E1 --> E2 --> E3 --> E4 --> EV1
+    EV1 --> EV2 --> EV3 --> EV4 --> RT1
+
+    RT1 --> RT2 --> RT3 --> RT4 --> RT5 --> RT6 --> RT7 --> RT8
+
+    %% Tooling taps into all runtime layers
+    RT1 -.-> T1
+    RT3 -.-> T2
+    RT4 -.-> T3
+    RT5 -.-> T4
+    RT8 -.-> T5
+
+    %% Contract surfaces (from Path A)
+    subgraph CONTRACTS["Runtime Contract Suite (Path A)"]
+        C1[Scena → Evaluator Contract]
+        C2[Evaluator → Runtime Contract]
+        C3[Runtime → Provider Contract]
+        C4[Runtime → Capability Contract]
+        C5[Persona Enforcement Contract]
+        C6[Determinism Contract]
+        C7[Error Handling Contract]
+        C8[Replay/Debug Contract]
+    end
+
+    %% Contract enforcement
+    C1 -.-> S2
+    C2 -.-> EV2
+    C3 -.-> RT4
+    C4 -.-> RT3
+    C5 -.-> RT2
+    C6 -.-> RT5
+    C7 -.-> RT6
+    C8 -.-> RT7
+
+    %% SIDAS-B audit integration
+    subgraph AUDIT["SIDAS‑B (Semantic Integrity & Determinism Audit Suite)"]
+        A1[Scena Audit]
+        A2[IR Audit]
+        A3[EffectiveIR Audit]
+        A4[Evaluator Audit]
+        A5[Runtime Loop Audit]
+        A6[Persona Enforcement Audit]
+        A7[Routing Audit]
+        A8[Error Propagation Audit]
+        A9[Replay/Debug Audit]
+    end
+
+    A1 -.-> S2
+    A2 -.-> IR2
+    A3 -.-> E2
+    A4 -.-> EV1
+    A5 -.-> RT1
+    A6 -.-> RT2
+    A7 -.-> RT3
+    A8 -.-> RT6
+    A9 -.-> RT7

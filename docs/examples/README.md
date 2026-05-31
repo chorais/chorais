@@ -14,6 +14,13 @@ Use examples when you need a concrete entrypoint into the language, pipeline, CL
 - [MCP scena example](mcp_scena.md)
 - [Replay inspection example](replay_inspection.md)
 - [Chord example CLI workflow](chord-example-cli-workflow.md)
+- [Blueprint ecosystem tranche](../design/tranches/ecosystem.blueprints.md)
+- [Blueprint ecosystem ADR](../adr/0064-blueprints.md)
+- [Blueprint ecosystem diagram](../design/diagrams/blueprints/overview.mmd)
+- [Blueprint index](../../ecosystem/blueprints/README.md)
+- [Blueprint taxonomy](../../ecosystem/blueprints/taxonomy.md)
+- [Blueprint usage guide](../../ecosystem/blueprints/usage.md)
+- [Blueprint examples](../../ecosystem/blueprints/examples/README.md)
 
 ## Related Categories
 

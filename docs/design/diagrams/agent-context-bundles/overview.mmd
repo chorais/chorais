@@ -1,0 +1,84 @@
+flowchart LR
+    subgraph Sources[Canonical Sources]
+        D1[docs/spec]
+        D2[docs/governance]
+        D3[docs/design]
+        D4[ecosystem/blueprints]
+        D5[ecosystem/blueprints/audit]
+    end
+
+    subgraph Bundles[Agent Context Bundles]
+        B1[scena]
+        B2[ir]
+        B3[effective-ir]
+        B4[persona]
+        B5[capability]
+        B6[provider]
+        B7[runtime-contract]
+        B8[governance]
+        B9[blueprints]
+        B10[audit]
+    end
+
+    subgraph Boundary[Agent Context Boundary]
+        G1[Deterministic]
+        G2[Minimal]
+        G3[No Secrets]
+        G4[No Runtime or Compiler Code]
+    end
+
+    subgraph Ingestion[Agent Ingestion Flow]
+        I1[Index and Taxonomy]
+        I2[Bundle Selection]
+        I3[Persona-safe Context Pack]
+        I4[LLM and IDE Copilot Ingestion]
+    end
+
+    subgraph Governance[Governance and Audit]
+        V1[Golden Tests]
+        V2[Dark Tests]
+        V3[Fastlane Tests]
+        V4[Prompt D Bundle Checks]
+        V5[Pass or Fail Gate]
+    end
+
+    D1 --> B1
+    D1 --> B2
+    D1 --> B3
+    D1 --> B4
+    D1 --> B5
+    D1 --> B6
+    D2 --> B7
+    D2 --> B8
+    D4 --> B9
+    D5 --> B10
+    D3 --> B8
+
+    B1 --> G1
+    B2 --> G1
+    B3 --> G1
+    B4 --> G2
+    B5 --> G2
+    B6 --> G2
+    B7 --> G3
+    B8 --> G3
+    B9 --> G4
+    B10 --> G4
+
+    G1 --> I1 --> I2 --> I3 --> I4
+    G2 --> I1
+    G3 --> I2
+    G4 --> I3
+
+    B1 --> V1
+    B2 --> V1
+    B3 --> V1
+    B4 --> V1
+    B5 --> V1
+    B6 --> V1
+    B7 --> V1
+    B8 --> V1
+    B9 --> V1
+    B10 --> V1
+
+    V1 --> V2 --> V3 --> V4 --> V5

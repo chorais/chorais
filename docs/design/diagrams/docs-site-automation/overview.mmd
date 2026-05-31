@@ -1,0 +1,97 @@
+flowchart LR
+    subgraph Inputs[Ecosystem Inputs]
+        I1[Blueprints]
+        I2[Scena Pattern Library]
+        I3[Provider Capability Catalogue]
+        I4[Agent Context Bundles]
+        I5[Blueprint Publishing Metadata]
+    end
+
+    subgraph Nav[Navigation Flow]
+        N1[Category Discovery]
+        N2[Deterministic Ordering]
+        N3[Navigation Tree Emission]
+    end
+
+    subgraph Index[Indexing Flow]
+        X1[Index Target Discovery]
+        X2[Index Metadata Validation]
+        X3[Index Manifest Emission]
+    end
+
+    subgraph Links[Cross-linking Flow]
+        L1[Link Candidate Discovery]
+        L2[Link Validation]
+        L3[Cross-link Map Emission]
+    end
+
+    subgraph Ver[Versioning Flow]
+        V1[Version Contract Rules]
+        V2[Version Negotiation Rules]
+        V3[Compatibility Validation]
+    end
+
+    subgraph Pub[Publishing Flow]
+        P1[Publish Readiness Assembly]
+        P2[Governance Gate Evaluation]
+        P3[Docs-Site Publish Bundle]
+    end
+
+    subgraph Gov[Governance Boundaries]
+        G1[Review Rules]
+        G2[Approval Rules]
+        G3[Release Gate Rules]
+        G4[Docs-only Boundary]
+        G5[No Runtime or Compiler Changes]
+    end
+
+    subgraph Audit[Audit Integration]
+        A1[Prompt D Structural Checks]
+        A2[Prompt D Metadata Checks]
+        A3[Prompt D Governance Checks]
+        A4[Prompt D Versioning Checks]
+        A5[Prompt D Cross-link Checks]
+        A6[Prompt D Index Checks]
+        A7[Golden Dark Fastlane Test Mirror]
+        A8[Pass or Fail Automation Gate]
+    end
+
+    subgraph Site[Docs-Site Integration]
+        S1[Navigation Surface]
+        S2[Index Surface]
+        S3[Cross-link Surface]
+        S4[Versioned Publish Surface]
+    end
+
+    I1 --> N1
+    I2 --> N1
+    I3 --> X1
+    I4 --> X1
+    I5 --> V1
+
+    N1 --> N2 --> N3
+    X1 --> X2 --> X3
+    L1 --> L2 --> L3
+    V1 --> V2 --> V3
+    P1 --> P2 --> P3
+
+    N3 --> L1
+    X3 --> L1
+    V3 --> P1
+    L3 --> P1
+
+    P2 --> G1 --> G2 --> G3 --> G4 --> G5
+
+    N3 --> A1
+    X3 --> A6
+    L3 --> A5
+    V3 --> A4
+    G3 --> A3
+    X2 --> A2
+    A1 --> A2 --> A3 --> A4 --> A5 --> A6 --> A7 --> A8
+
+    P3 --> S1
+    P3 --> S2
+    P3 --> S3
+    P3 --> S4
+    A8 --> S4

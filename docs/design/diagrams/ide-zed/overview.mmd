@@ -1,0 +1,51 @@
+flowchart TD
+    A[Zed Extension<br/>editors/zed/chord] --> A1[Activation Surface]
+    A1 --> B[Syntax Assets]
+    A1 --> C[Snippets]
+    A1 --> D[Hover Docs]
+    A1 --> E[Command Palette Actions]
+    A1 --> F[Diagnostics Adapter]
+    A1 --> G[LSP Config Stub]
+
+    A1 --> A2[on language open]
+    A1 --> A3[on command invocation]
+
+    B --> B1[Chord/scena grammar]
+    B --> B2[IR grammar]
+    B --> B3[EffectiveIR grammar]
+
+    C --> C1[scena snippets]
+    C --> C2[persona/capability/provider snippets]
+    C --> C3[test and basic patterns]
+
+    D --> D1[docs/spec sources]
+    D --> D2[docs/governance sources]
+    D --> D3[docs/examples sources]
+    D --> D4[docs-site links only]
+
+    E --> E1[chord run]
+    E --> E2[chord test]
+    E --> E3[chord explain]
+    E --> E4[chord inspect scena/ir/effective-ir]
+
+    E1 --> H[Existing Chord CLI]
+    E2 --> H
+    E3 --> H
+    E4 --> H
+
+    H --> I[stdout/stderr and diagnostic payloads]
+    I --> F
+    F --> J[Zed inline diagnostics + output surface]
+
+    G --> G1[Zed-native LSP configuration]
+    G --> G2[No server implementation in this tranche]
+
+    K[Contributors] --> A
+    L[Developers] --> A
+    M[Agentic workflows] --> D
+    M --> E
+
+    N[Constraints] --> A
+    N --> N1[No changes in chord/ or chorais/]
+    N --> N2[No full LSP]
+    N --> N3[Offline deterministic behavior]

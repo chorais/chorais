@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DocsSiteIndex",
+  "type": "object",
+  "required": ["category", "path", "title", "version", "governance"],
+  "properties": {
+    "category": {"type": "string", "minLength": 1},
+    "path": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "minLength": 1},
+    "governance": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,77 @@
+flowchart LR
+    subgraph Inputs[Agent Bundle Publishing Inputs]
+        I1[Agent Context Bundles]
+        I2[Scena Pattern Library]
+        I3[Provider Capability Catalogue]
+        I4[Blueprints]
+        I5[Blueprint Publishing Metadata]
+    end
+
+    subgraph Versioning[Versioning Flow]
+        V1[Semantic Version Rules]
+        V2[Compatibility and Breaking-change Checks]
+        V3[Version Negotiation Rules]
+    end
+
+    subgraph Publishing[Publishing Flow]
+        P1[Publishing Metadata Validation]
+        P2[Release Notes and Changelog Assembly]
+        P3[Publishing Gate Decision]
+    end
+
+    subgraph Lifecycle[Lifecycle Flow]
+        L1[Bundle Lifecycle States]
+        L2[Deprecation Workflow]
+        L3[Removal Workflow]
+        L4[Long-term Support Rules]
+    end
+
+    subgraph Governance[Governance Boundaries]
+        G1[Review Rules]
+        G2[Approval Rules]
+        G3[Release Gate Rules]
+        G4[Docs-only Boundary]
+        G5[No Runtime or Compiler Changes]
+    end
+
+    subgraph Audit[Audit Integration]
+        A1[Prompt D Structural Checks]
+        A2[Prompt D Metadata Checks]
+        A3[Prompt D Governance Checks]
+        A4[Prompt D Versioning Checks]
+        A5[Prompt D Lifecycle Checks]
+        A6[Prompt D Cross-link Checks]
+        A7[Golden Dark Fastlane Test Mirror]
+        A8[Pass or Fail Bundle Gate]
+    end
+
+    subgraph Site[Docs-Site Integration]
+        D1[Docs-Site Automation]
+        D2[Publishing Index Surface]
+        D3[Versioned Publishing Surface]
+    end
+
+    I1 --> V1
+    I2 --> V1
+    I3 --> V2
+    I4 --> V2
+    I5 --> P1
+
+    V1 --> V2 --> V3 --> P1 --> P2 --> P3
+    P1 --> L1 --> L2 --> L3 --> L4
+
+    P3 --> G1 --> G2 --> G3 --> G4 --> G5
+
+    V2 --> A4
+    P1 --> A2
+    P3 --> A3
+    L1 --> A5
+    L4 --> A5
+    I1 --> A1
+    I2 --> A1
+    I3 --> A1
+    I4 --> A1
+    A1 --> A2 --> A3 --> A4 --> A5 --> A6 --> A7 --> A8
+
+    P3 --> D1 --> D2 --> D3
+    A8 --> D3

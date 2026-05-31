@@ -14,6 +14,16 @@ Use ADRs when you need to understand why a design or governance decision exists,
 - [ADR-0059 Scena Retention Policy Specification](0059-scena-retention-policy-specification.md)
 - [ADR-0060 Fugue Knowledge Reintegration](0060-fugue-knowledge-reintegration.md)
 - [ADR-0061 Docs Index Refinement](0061-docs-index-refinement.md)
+- [ADR-0062 IDE VS Code Extension](0062-ide-vscode.md)
+- [ADR-0063 IDE Zed Extension](0063-ide-zed.md)
+- [ADR-0064 Blueprint Ecosystem](0064-blueprints.md)
+- [ADR-0065 Blueprint Multi-Pass Audit Gate](0065-blueprints-audit.md)
+- [ADR-0066 Agent Context Bundles](0066-agent-context-bundles.md)
+- [ADR-0067 Scena Pattern Library](0067-scena-pattern-library.md)
+- [ADR-0068 Provider Capability Catalogue](0068-provider-capability-catalogue.md)
+- [ADR-0069 Blueprints Publishing Workflow](0069-blueprints-publishing.md)
+- [ADR-0070 Docs-Site Automation System](0070-docs-site-automation.md)
+- [ADR-0071 Runtime Contract Suite](0071-runtime-contract-suite.md)
 
 ## Related Categories
 

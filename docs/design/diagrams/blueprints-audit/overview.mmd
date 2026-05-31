@@ -1,0 +1,74 @@
+flowchart LR
+    subgraph Inputs[Blueprint Artefacts]
+        S[Scena Patterns]
+        P[Persona Patterns]
+        C[Capability Patterns]
+        R[Provider Patterns]
+        T[Test Patterns]
+        J[Project Templates]
+        E[Example Projects]
+    end
+
+    subgraph Pass1[Pass 1: Structural Audit]
+        P1A[Directory and File Presence]
+        P1B[Naming and Metadata]
+        P1C[Reference and Cross-link Validation]
+        P1D[Determinism Marker Checks]
+    end
+
+    subgraph Pass2[Pass 2: Compiler Pipeline Audit]
+        X1[chord explain]
+        X2[chord inspect scena]
+        X3[chord inspect ir]
+        X4[chord inspect effective-ir]
+        X5[Pipeline and Warning Capture]
+    end
+
+    subgraph Pass3[Pass 3: Behavioural Audit]
+        B1[chord test]
+        B2[Persona Routing Checks]
+        B3[Capability and Provider Binding Checks]
+        B4[Provider Lane and Replay/Debug Checks]
+        B5[Behavioural Determinism Checks]
+    end
+
+    subgraph Governance[Governance and Reporting]
+        G1[Governance Rule Checks]
+        G2[Audit Report Template]
+        G3[Pass/Fail Verdict]
+        G4[Remediation Actions]
+        G5[Audit Report Output JSON]
+    end
+
+    subgraph Integration[External Integration Links]
+        I1[Docs Site]
+        I2[VS Code Extension]
+        I3[Zed Extension]
+        I4[Blueprint Index]
+        I5[Chord CLI Surface]
+    end
+
+    S --> P1A
+    P --> P1A
+    C --> P1A
+    R --> P1A
+    T --> P1A
+    J --> P1A
+    E --> P1A
+
+    P1A --> P1B --> P1C --> P1D
+    P1D --> X1 --> X2 --> X3 --> X4 --> X5
+    X5 --> B1 --> B2 --> B3 --> B4 --> B5
+
+    P1C --> G1
+    X5 --> G1
+    B5 --> G1
+    G1 --> G2 --> G3 --> G4
+    G3 --> G5
+
+    G2 --> I1
+    G2 --> I2
+    G2 --> I3
+    G2 --> I4
+    G2 --> I5
+    G5 --> I4

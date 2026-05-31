@@ -12,6 +12,9 @@ Use tranche docs when you need implementation intent, scope boundaries, acceptan
 - [CLI diagnostics tranche](developer-experience.cli-diagnostics.md)
 - [Fugue knowledge reintegration tranche](developer-experience.fugue-knowledge-reintegration.md)
 - [Docs index refinement tranche](developer-experience.docs-index-refinement.md)
+- [IDE VS Code tranche](developer-experience.ide-vscode.md)
+- [IDE Zed tranche](developer-experience.ide-zed.md)
+- [Ecosystem Blueprints tranche](ecosystem.blueprints.md)
 - [Migration manifest](fugue-knowledge-reintegration-migration-manifest.md)
 
 ## Related Categories

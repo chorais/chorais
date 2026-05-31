@@ -1,0 +1,51 @@
+flowchart TD
+    A[VS Code Extension<br/>editors/vscode/chord] --> A1[Activation Events]
+    A1 --> B[Language Assets]
+    A1 --> C[Snippets]
+    A1 --> D[Hover Docs]
+    A1 --> E[Commands]
+    A1 --> F[Diagnostics Adapter]
+    A1 --> G[LSP Placeholder]
+
+    A1 --> A2[onLanguage: chord/ir/effective-ir]
+    A1 --> A3[onCommand: run/test/explain/inspect]
+
+    B --> B1[Chord / scena TextMate grammar]
+    B --> B2[IR grammar]
+    B --> B3[EffectiveIR grammar]
+
+    C --> C1[scena snippets]
+    C --> C2[persona/capability/provider snippets]
+    C --> C3[test and example snippets]
+
+    D --> D1[docs/spec]
+    D --> D2[docs/governance]
+    D --> D3[docs/examples]
+    D --> D4[docs-site links only]
+
+    E --> E1[Chord: Run]
+    E --> E2[Chord: Test]
+    E --> E3[Chord: Explain]
+    E --> E4[Chord: Inspect Scena/IR/EffectiveIR]
+
+    E1 --> H[Existing Chord CLI]
+    E2 --> H
+    E3 --> H
+    E4 --> H
+
+    H --> I[run/test/explain/inspect output]
+    I --> F
+    F --> J[VS Code Problems / Output Channel]
+
+    G --> G1[client bootstrap]
+    G --> G2[future server placeholder]
+
+    K[Contributors] --> A
+    L[Developers] --> A
+    M[Agents / Future tooling] --> D
+    M --> G
+
+    N[Constraints] --> A
+    N --> N1[No code changes in chord/ or chorais/]
+    N --> N2[No full LSP]
+    N --> N3[Offline only]

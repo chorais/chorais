@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DocsSiteVersion",
+  "type": "object",
+  "required": ["version", "compatibility_range", "release_line", "state"],
+  "properties": {
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "compatibility_range": {"type": "string", "minLength": 1},
+    "release_line": {"type": "string", "minLength": 1},
+    "state": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,49 @@
+flowchart TD
+    A[Ecosystem Blueprints Framework] --> B[Blueprint Taxonomy]
+    A --> C[Manifest Contract]
+    A --> D[Template Bundles]
+    A --> E[Render Rules]
+    A --> F[Governance Lifecycle]
+    A --> G[Consumers]
+
+    B --> B1[chord-language-blueprints]
+    B --> B2[scena-flow-blueprints]
+    B --> B3[provider-binding-blueprints]
+    B --> B4[diagnostics-test-blueprints]
+    B --> B5[docs-governance-blueprints]
+
+    C --> C1[id/name/version/category]
+    C --> C2[compatibility envelope]
+    C --> C3[inputs/outputs/constraints]
+    C --> C4[provenance links]
+
+    D --> D1[template files]
+    D --> D2[parameter descriptors]
+    D --> D3[variant metadata]
+
+    E --> E1[deterministic placeholder expansion]
+    E --> E2[merge and override rules]
+    E --> E3[no network or dynamic fetch]
+
+    F --> F1[draft]
+    F --> F2[candidate]
+    F --> F3[stable]
+    F --> F4[deprecated]
+    F --> F5[retired]
+
+    G --> G1[Developers]
+    G --> G2[Contributors]
+    G --> G3[Agentic workflows]
+
+    H[Durable Docs Sources] --> C
+    H --> F
+    H --> G
+
+    H --> H1[docs/spec]
+    H --> H2[docs/governance]
+    H --> H3[docs/examples]
+
+    I[Constraints] --> A
+    I --> I1[No changes in chord or chorais]
+    I --> I2[No runtime/compiler semantic changes]
+    I --> I3[Offline deterministic behavior]

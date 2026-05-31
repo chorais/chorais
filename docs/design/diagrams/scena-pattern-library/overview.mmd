@@ -1,0 +1,86 @@
+flowchart LR
+    subgraph Categories[Pattern Categories]
+        C1[conversational]
+        C2[retrieval]
+        C3[planning]
+        C4[multi-persona]
+        C5[tool-use]
+        C6[multi-agent]
+        C7[provider-integrated]
+        C8[replay-debug]
+        C9[error-handling]
+        C10[branching]
+    end
+
+    subgraph Composition[Composition Flow]
+        P1[Category Pattern Selection]
+        P2[Template Composition]
+        P3[Persona and Capability Binding]
+        P4[Provider Binding]
+        P5[Scena Assembly Output]
+    end
+
+    subgraph Boundaries[Persona Capability Provider Boundaries]
+        B1[Persona-safe]
+        B2[Capability-safe]
+        B3[Provider-safe]
+        B4[Blueprint-compatible]
+    end
+
+    subgraph Governance[Governance Boundaries]
+        G1[Determinism Rules]
+        G2[Metadata and Reference Rules]
+        G3[Tranche Boundary Rules]
+        G4[No Runtime or Compiler Changes]
+    end
+
+    subgraph Audit[Audit Integration]
+        A1[Prompt D Structural Checks]
+        A2[Prompt D Determinism Checks]
+        A3[Prompt D Governance Checks]
+        A4[Prompt D Cross-link Checks]
+        A5[Prompt D Placeholder Checks]
+        A6[Golden Dark Fastlane Test Mirror]
+        A7[Pass or Fail Gate]
+    end
+
+    subgraph Ingestion[Agent Ingestion Flow]
+        I1[Pattern Index and Taxonomy]
+        I2[Pattern Selection]
+        I3[Bounded Context Pack]
+        I4[Agent and Copilot Ingestion]
+    end
+
+    C1 --> P1
+    C2 --> P1
+    C3 --> P1
+    C4 --> P1
+    C5 --> P1
+    C6 --> P1
+    C7 --> P1
+    C8 --> P1
+    C9 --> P1
+    C10 --> P1
+
+    P1 --> P2 --> P3 --> P4 --> P5
+
+    P3 --> B1
+    P3 --> B2
+    P4 --> B3
+    P5 --> B4
+
+    B1 --> G1
+    B2 --> G2
+    B3 --> G2
+    B4 --> G3
+    G3 --> G4
+
+    G1 --> A1
+    G2 --> A1
+    G1 --> A2
+    G3 --> A3
+    G4 --> A3
+    A1 --> A2 --> A3 --> A4 --> A5 --> A6 --> A7
+
+    P5 --> I1 --> I2 --> I3 --> I4
+    A7 --> I4

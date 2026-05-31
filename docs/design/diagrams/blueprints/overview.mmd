@@ -1,0 +1,41 @@
+flowchart TD
+    A[ecosystem/blueprints] --> B[scena]
+    A --> C[persona]
+    A --> D[capability]
+    A --> E[provider]
+    A --> F[tests]
+    A --> G[project-templates]
+    A --> H[examples]
+
+    B --> B1[linear scena]
+    B --> B2[branching scena]
+    B --> B3[multi-persona scena]
+    B --> B4[capability-rich scena]
+    B --> B5[provider-integrated scena]
+    B --> B6[replay/debug hooks]
+
+    G --> G1[minimal project]
+    G --> G2[multi-persona project]
+    G --> G3[capability-rich project]
+    G --> G4[provider-integrated project]
+    G --> G5[test-ready project]
+
+    H --> H1[simple scena example]
+    H --> H2[multi-persona example]
+    H --> H3[capability-rich example]
+    H --> H4[provider-integrated example]
+
+    I[Blueprint Docs] --> I1[index]
+    I --> I2[taxonomy]
+    I --> I3[usage guide]
+    I --> I4[maintenance guide]
+
+    J[Integration Flow] --> K[CLI run/test/explain/inspect]
+    J --> L[VS Code extension]
+    J --> M[Zed extension]
+    J --> N[docs-site links]
+
+    O[Constraints] --> A
+    O --> O1[No changes in chord/ or chorais/]
+    O --> O2[No runtime/compiler semantic changes]
+    O --> O3[Deterministic offline behavior]

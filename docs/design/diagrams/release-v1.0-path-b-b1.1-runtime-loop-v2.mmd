@@ -1,0 +1,85 @@
+%% B1.1 Runtime Loop v2 Diagram Set
+
+%% 1) Runtime Loop v2 Flow Diagram
+flowchart TD
+    A[Evaluator Runtime Envelope Intake] --> B[Canonicalization]
+    B --> C[Persona Gate]
+    C --> D[Capability Routing]
+    D --> E[Provider Binding]
+    E --> F[Invocation Queue Planning]
+    F --> G[Deterministic Execution]
+    G --> H[State Transition Accumulation]
+    H --> I[Seal Result Envelope]
+    I --> J[Emit Replay and Debug Envelopes]
+
+    C -->|deny| X1[FAILED Persona Error]
+    D -->|no route| X2[FAILED Routing Error]
+    G -->|provider failure| X3[FAILED Invocation Error]
+
+---
+
+%% 2) Persona Enforcement Diagram
+flowchart TD
+    P0[Persona Context] --> P1[Intake Validation]
+    P1 --> P2[Policy Resolution]
+    P2 --> P3[Capability Authorization]
+    P3 --> P4[Provider Authorization]
+    P4 --> P5[Invocation Guard]
+
+    P1 -->|missing metadata| PE1[DENY_HARD]
+    P2 -->|unknown policy| PE2[DENY_HARD]
+    P3 -->|capability denied| PE3[DENY_HARD]
+    P4 -->|provider denied| PE4[DENY_HARD]
+    P5 -->|attestation invalid| PE5[DENY_HARD]
+
+    P5 -->|all checks pass| PA[ALLOW]
+
+---
+
+%% 3) Capability and Provider Routing Diagram
+flowchart TD
+    R1[EffectiveIR Intent] --> R2[Capability Candidate Set]
+    R2 --> R3[Persona and Policy Filter]
+    R3 --> R4[Provider Candidate Binding]
+    R4 --> R5[Deterministic Ranking]
+    R5 --> R6[Route Plan Freeze]
+    R6 --> R7[Invocation Queue]
+
+    R3 -->|empty set| RN1[NO_ROUTE]
+    R5 -->|primary selected| RO1[PRIMARY_ROUTE]
+    R5 -->|degraded allowed| RO2[DEGRADED_ROUTE]
+
+---
+
+%% 4) Error Propagation Diagram
+flowchart TD
+    E1[Origin Phase Error] --> E2[Class Mapping]
+    E2 --> E3[Canonical Error Envelope]
+    E3 --> E4[Propagation Policy]
+    E4 --> E5[Terminal Decision]
+
+    E2 --> C1[E-PERSONA-*]
+    E2 --> C2[E-ROUTE-*]
+    E2 --> C3[E-PROVIDER-*]
+    E2 --> C4[E-DETERMINISM-*]
+    E2 --> C5[E-RUNTIME-*]
+    E2 --> C6[E-REPLAY-*]
+
+    E5 -->|fatal| F1[FAILED No Seal]
+    E5 -->|recoverable and contract-allowed| F2[Deterministic Fallback]
+
+---
+
+%% 5) Replay and Debug Diagram
+flowchart TD
+    D1[Run Start] --> D2[Phase Event Capture]
+    D2 --> D3[Route Decision Capture]
+    D3 --> D4[Transition Digest Chain]
+    D4 --> D5[Final State Hash]
+    D5 --> D6[Replay Envelope]
+    D5 --> D7[Debug Trace Envelope]
+
+    D6 --> D8[Strict Replay]
+    D6 --> D9[Validating Replay]
+    D8 --> D10[Equivalence Verdict]
+    D9 --> D10

@@ -1,0 +1,48 @@
+%% B1.3 Error Propagation and Recovery v2 Diagram Set
+
+%% 1) Error Propagation Flow
+flowchart TD
+    A1[Origin Failure Event] --> A2[Canonical Error Family Classification]
+    A2 --> A3[Apply Required Deterministic Tags]
+    A3 --> A4[Build Canonical Error Envelope]
+    A4 --> A5[Append to Deterministic Propagation Chain]
+    A5 --> A6[Recoverability Gate]
+    A6 -->|FAIL_STOP| A7[Terminal Error Envelope]
+    A6 -->|RECOVERABLE| A8[Recovery Path Selection]
+
+---
+
+%% 2) Recovery Flow
+flowchart TD
+    B1[Recoverability Class] --> B2{Contract + Safety Checks}
+    B2 -->|Denied| B3[Escalate to FAIL_STOP]
+    B2 -->|Allowed| B4{Recovery Mode}
+    B4 -->|Deterministic Fallback| B5[Select Canonical Fallback Route]
+    B4 -->|Deterministic Retry| B6[Apply Deterministic Retry Schedule]
+    B4 -->|Compensating Action| B7[Execute Deterministic Compensation Chain]
+    B5 --> B8[Recovered Continuation Envelope]
+    B6 --> B8
+    B7 --> B8
+
+---
+
+%% 3) Distributed Error Flow
+flowchart TD
+    C1[Partition Local Error] --> C2[Partition Canonical Envelope]
+    C2 --> C3[Distributed Failure Envelope]
+    C3 --> C4[Deterministic Reconcile Ordering]
+    C4 --> C5[Canonical Distributed Error Chain]
+    C5 --> C6[Partition-Safe Propagation]
+    C6 --> C7[Distributed Terminal or Recovered Envelope]
+
+---
+
+%% 4) Replay Error Flow
+flowchart TD
+    D1[Replay Input + Error References] --> D2[Replay Persona Re-Enforcement]
+    D2 --> D3[Replay Routing Re-Enforcement]
+    D3 --> D4{Replay Mode}
+    D4 -->|STRICT_REPLAY| D5[Exact Error Equivalence Check]
+    D4 -->|VALIDATING_REPLAY| D6[Semantic Equivalence + Debug Tolerance Check]
+    D5 --> D7[Replay Error Verdict]
+    D6 --> D7
