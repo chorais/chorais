@@ -1,0 +1,116 @@
+{
+  "version": "x10",
+  "label": "X.10 Ecosystem",
+  "docs": [
+    {
+      "slug": "chord-example-gallery",
+      "title": "Example Gallery (X.10.7)",
+      "source_path": "fugue_docs/specs/chord/chord-example-gallery.md"
+    },
+    {
+      "slug": "chord-example-language-basic-syntax",
+      "title": "Example: Language Basic Syntax",
+      "source_path": "fugue_docs/specs/chord/examples/chord-example-language-basic-syntax.md"
+    },
+    {
+      "slug": "chord-example-language-governance-transitions",
+      "title": "Example: Language Governance Transitions",
+      "source_path": "fugue_docs/specs/chord/examples/chord-example-language-governance-transitions.md"
+    },
+    {
+      "slug": "chord-example-provider-selection",
+      "title": "Example: Provider Selection Workflow",
+      "source_path": "fugue_docs/specs/chord/examples/chord-example-provider-selection.md"
+    },
+    {
+      "slug": "chord-example-persona-compatibility",
+      "title": "Example: Persona Compatibility Workflow",
+      "source_path": "fugue_docs/specs/chord/examples/chord-example-persona-compatibility.md"
+    },
+    {
+      "slug": "chord-example-scena-template-two-stage",
+      "title": "Example: Scena Template Two-Stage",
+      "source_path": "fugue_docs/specs/chord/examples/chord-example-scena-template-two-stage.md"
+    },
+    {
+      "slug": "chord-example-scena-macro-strict-guard",
+      "title": "Example: Scena Macro Strict Guard",
+      "source_path": "fugue_docs/specs/chord/examples/chord-example-scena-macro-strict-guard.md"
+    },
+    {
+      "slug": "chord-example-cli-workflow",
+      "title": "Example: CLI Workflow",
+      "source_path": "fugue_docs/specs/chord/examples/chord-example-cli-workflow.md"
+    },
+    {
+      "slug": "chord-example-lsp-workflow",
+      "title": "Example: LSP Workflow",
+      "source_path": "fugue_docs/specs/chord/examples/chord-example-lsp-workflow.md"
+    },
+    {
+      "slug": "chord-onboarding",
+      "title": "Onboarding (X.10.8)",
+      "source_path": "fugue_docs/specs/chord/chord-onboarding.md"
+    },
+    {
+      "slug": "chord-onboarding-cli",
+      "title": "Onboarding CLI Guide",
+      "source_path": "fugue_docs/specs/chord/chord-onboarding-cli.md"
+    },
+    {
+      "slug": "chord-onboarding-examples",
+      "title": "Onboarding Examples",
+      "source_path": "fugue_docs/specs/chord/chord-onboarding-examples.md"
+    },
+    {
+      "slug": "chord-onboarding-lsp",
+      "title": "Onboarding LSP Setup",
+      "source_path": "fugue_docs/specs/chord/chord-onboarding-lsp.md"
+    },
+    {
+      "slug": "chord-onboarding-ecosystem-overview",
+      "title": "Onboarding Ecosystem Overview",
+      "source_path": "fugue_docs/specs/chord/chord-onboarding-ecosystem-overview.md"
+    },
+    {
+      "slug": "chord-ensemble-overview",
+      "title": "Ensemble Overview (X.10.N)",
+      "source_path": "fugue_docs/specs/chord/chord-ensemble-overview.md"
+    },
+    {
+      "slug": "chord-ensemble-structure",
+      "title": "Ensemble Structure",
+      "source_path": "fugue_docs/specs/chord/chord-ensemble-structure.md"
+    },
+    {
+      "slug": "chord-ensemble-governance",
+      "title": "Ensemble Governance",
+      "source_path": "fugue_docs/specs/chord/chord-ensemble-governance.md"
+    },
+    {
+      "slug": "chord-provider-registry",
+      "title": "Provider Registry (X.10.1)",
+      "source_path": "fugue_docs/specs/chord/chord-provider-registry.md"
+    },
+    {
+      "slug": "chord-persona-bundles",
+      "title": "Persona Bundles (X.10.2)",
+      "source_path": "fugue_docs/specs/chord/chord-persona-bundles.md"
+    },
+    {
+      "slug": "chord-scena-library",
+      "title": "Scena Library (X.10.3)",
+      "source_path": "fugue_docs/specs/chord/chord-scena-library.md"
+    },
+    {
+      "slug": "chord-cli-extensions",
+      "title": "CLI Extensions (X.10.4)",
+      "source_path": "fugue_docs/specs/chord/chord-cli-extensions.md"
+    },
+    {
+      "slug": "chord-lsp-server",
+      "title": "LSP Server (X.10.5)",
+      "source_path": "fugue_docs/specs/chord/chord-lsp-server.md"
+    }
+  ]
+}

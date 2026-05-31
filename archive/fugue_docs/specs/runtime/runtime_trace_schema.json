@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chorais.dev/schemas/runtime_trace_event.schema.json",
+  "title": "RuntimeTraceEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_kind",
+    "source",
+    "logical_time",
+    "metadata"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_kind": {
+      "type": "string",
+      "enum": [
+        "runtime_start",
+        "runtime_end",
+        "runtime_loop_start",
+        "runtime_loop_terminated",
+        "runtime_loop_observability_start",
+        "runtime_loop_observability_end",
+        "stage_start",
+        "stage_end",
+        "stage_execution_start",
+        "stage_execution_end",
+        "stage_observability_start",
+        "stage_observability_end",
+        "tool_invocation",
+        "tool_result",
+        "tool_invocation_start",
+        "tool_invocation_governance_preflight",
+        "tool_invocation_provider_binding",
+        "tool_invocation_provider_call",
+        "tool_invocation_governance_postflight",
+        "tool_invocation_end",
+        "tool_invocation_error",
+        "memory_read",
+        "memory_write",
+        "memory_search",
+        "memory_delete",
+        "memory_operation_start",
+        "memory_governance_preflight",
+        "memory_adapter_call",
+        "memory_governance_postflight",
+        "memory_operation_end",
+        "transition_decision",
+        "routing_start",
+        "predicate_evaluated",
+        "decision_evaluated",
+        "routing_selected",
+        "routing_terminated",
+        "routing_observability",
+        "policy_violation",
+        "error_raised",
+        "error_handled"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "memory_adapter",
+        "planner",
+        "policy_violation_handler",
+        "provider_adapter",
+        "router",
+        "runtime",
+        "runtime_loop",
+        "stage_executor",
+        "tool_invoker"
+      ]
+    },
+    "logical_time": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "metadata": {
+      "type": "object"
+    }
+  }
+}

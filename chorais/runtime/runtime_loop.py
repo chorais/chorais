@@ -1,0 +1,754 @@
+from __future__ import annotations
+
+"""X.8.18 Runtime Loop Specification (Deterministic Execution Contract).
+
+This module contains the runtime loop implementation and its governance-facing
+deterministic execution contract documentation.
+
+X.8.18 scope in this file is specification-only:
+- documents canonical sequencing and metadata propagation contracts
+- adds structural specification placeholders for X.9.x enforcement consumers
+- keeps existing inline safety checks behind explicit hook controls
+
+X.8.18 non-goals in this file:
+- no new enforcement semantics
+- no evaluator logic
+- no provider/pipe implementation logic
+- no persona/cluster transition execution changes
+- no replay/audit semantics changes
+- no async semantics
+"""
+
+from dataclasses import dataclass, field
+from typing import Any, Literal, Mapping, Protocol
+
+from .runtime_classes import (
+    CanonicalError,
+    ExecutablePlan,
+    NextStep,
+    PersonaRuntimeContext,
+    RuntimeStep,
+    RuntimeState,
+    RuntimeTraceEvent,
+    sort_runtime_trace_events,
+    to_canonical_dict,
+)
+from .runtime_loop_observability import (
+    DefaultRuntimeLoopObserver,
+    RuntimeLoopObserverProtocol,
+    RuntimeObservabilityReport,
+)
+from .runtime_loop_debug import RuntimeLoopDebugCollector, RuntimeLoopDebugSnapshot
+from .stage_executor import StageExecutor
+from .transition_router import TransitionRouter
+
+
+# ---------------------------------------------------------------------------
+# X.8.18 Governance-Only Runtime Loop Contract Surfaces
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True, slots=True)
+class StepExecutionSpec:
+    """X.8.18 structural step contract for deterministic runtime sequencing.
+
+    Governance-only semantics (X.9.x consumption target):
+    - steps execute in canonical input order
+    - no implicit reordering
+    - no implicit parallelism
+    - no implicit provider/pipe substitution
+    - no implicit persona/cluster transitions
+    """
+
+    canonicalStepIds: tuple[str, ...] = ()
+    sequencingMode: Literal["ordered"] = "ordered"
+    allowsImplicitReordering: bool = False
+    allowsImplicitParallelism: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class RuntimeErrorPropagationSpec:
+    """X.8.18 structural error propagation contract.
+
+    Governance-only semantics (X.9.x consumption target):
+    - deterministic propagation to caller
+    - no retry semantics
+    - no fallback semantics
+    - no masking/transformation semantics
+    """
+
+    deterministicPropagation: bool = True
+    allowsRetry: bool = False
+    allowsFallback: bool = False
+    allowsMasking: bool = False
+    allowsTransformation: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class RuntimeExecutionContract:
+    """X.8.18 canonical runtime loop contract (governance-only).
+
+    This structure formalizes runtime loop expectations without adding behavior.
+    X.9.x enforcement layers consume this as specification metadata.
+    """
+
+    executionSpec: StepExecutionSpec = field(default_factory=StepExecutionSpec)
+    errorSpec: RuntimeErrorPropagationSpec = field(default_factory=RuntimeErrorPropagationSpec)
+    entrypointRequiresCanonicalRuntimeSteps: bool = True
+    personaClusterTransitionsDeclarativeOnly: bool = True
+    providerPipeRefsOpaqueExecutionEdges: bool = True
+    enforcementDeferredToX9: bool = True
+
+
+class RuntimeExecutionContractProtocol(Protocol):
+    """X.8.18 protocol placeholder for future X.9.x contract consumers."""
+
+    executionSpec: StepExecutionSpec
+    errorSpec: RuntimeErrorPropagationSpec
+    entrypointRequiresCanonicalRuntimeSteps: bool
+
+
+@dataclass(frozen=True, slots=True)
+class RuntimeResult:
+    status: Literal["success", "error", "terminated"]
+    final_stage_id: str | None
+    termination_reason: str | None
+    accumulated_outputs: dict[str, Any]
+    memory_deltas: dict[str, list[dict[str, Any]]]
+    trace: list[RuntimeTraceEvent]
+    canonical_errors: list[CanonicalError]
+    observability_report: RuntimeObservabilityReport
+    debug_snapshots: list[RuntimeLoopDebugSnapshot] = field(default_factory=list)
+
+
+@dataclass(frozen=True, slots=True)
+class RuntimeLoopConfig:
+    debug_mode: bool = False
+    # X.8.18R: explicit hook mode for policy/stage-limit checks.
+    # Default preserves current inline behavior.
+    enforcement_mode: Literal["inline", "deferred"] = "inline"
+    enforce_policy_termination: bool = True
+    enforce_max_stage_limit: bool = True
+
+
+class RuntimeLoopProtocol(Protocol):
+    """Runtime loop interface with X.8.18 canonical runtime step entrypoint.
+
+    X.8.18 contract notes:
+        - G-C1 runtime_steps contract remediation: ``runtime_steps`` must contain
+            canonical RuntimeStep entries for executable plans.
+    - runtime loop sequencing remains deterministic and explicit.
+    - governance enforcement is deferred to X.9.x.
+    """
+
+    def run(
+        self,
+        *,
+        context: PersonaRuntimeContext,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        runtime_steps: tuple[RuntimeStep, ...] = (),
+    ) -> RuntimeResult:
+        ...
+
+
+@dataclass(slots=True)
+class DefaultRuntimeLoop:
+    """Deterministic runtime loop implementation with X.8.18 contract docs.
+
+    X.8.18 specification notes (documentation-only):
+    - deterministic stage progression via explicit transition routing
+    - metadata propagation is explicit through context/plan/state/trace payloads
+    - persona/cluster references in canonical runtime steps are declarative only
+    - provider/pipe refs are treated as opaque execution edges here
+        - G-C1 runtime_steps contract remediation: runtime_steps is the canonical
+            trace of the plan; sequencing source-of-truth remains plan+router in X.8
+    - existing inline safety checks are retained and exposed through explicit hooks
+    - X.9.x layers can switch hook mode without changing loop sequencing semantics
+    """
+
+    stage_executor: StageExecutor
+    transition_router: TransitionRouter
+    observer: RuntimeLoopObserverProtocol = field(default_factory=DefaultRuntimeLoopObserver)
+    config: RuntimeLoopConfig = field(default_factory=RuntimeLoopConfig)
+
+    def run(
+        self,
+        *,
+        context: PersonaRuntimeContext,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        runtime_steps: tuple[RuntimeStep, ...] = (),
+    ) -> RuntimeResult:
+        """Execute runtime loop with deterministic sequencing.
+
+        X.8.18 specification-only contract:
+                - G-C1 runtime_steps contract remediation: canonical runtime steps are
+                    required for executable plans and consumed as-is for observability
+        - plan entrypoint + router decisions are sequencing source-of-truth
+        - no implicit reordering/parallelism/substitution of runtime steps
+        - no implicit persona or cluster transition execution semantics
+        - no provider/pipe governance decisions at this layer
+        - errors propagate deterministically from loop outcomes
+        - G-C1 runtime_steps contract remediation: canonical runtime steps are
+          required for executable plans and consumed as-is for observability
+        """
+
+        trace: list[RuntimeTraceEvent] = []
+        canonical_errors: list[CanonicalError] = []
+        debug_collector = RuntimeLoopDebugCollector(enabled=self._debug_enabled(context))
+        self._install_debug_hooks(debug_collector)
+
+        entry_stage_id = str(plan.entry_stage_id or "")
+        if not entry_stage_id or entry_stage_id not in plan.stages_by_id:
+            error = self._canonical_error(
+                code="runtime.plan.invalid_entrypoint",
+                message=f"Plan entrypoint {entry_stage_id!r} does not exist",
+                metadata={"entry_stage_id": entry_stage_id},
+            )
+            canonical_errors.append(error)
+            self._emit_event(
+                state,
+                trace,
+                event_kind="runtime_loop_start",
+                stage_id="runtime_loop",
+                metadata={"entry_stage_id": entry_stage_id},
+            )
+            self.observer.on_loop_start(context, plan, state)
+            self._emit_event(
+                state,
+                trace,
+                event_kind="runtime_loop_observability_start",
+                stage_id="runtime_loop",
+                metadata={"entry_stage_id": entry_stage_id},
+            )
+            self.observer.on_loop_termination("runtime.plan.invalid_entrypoint", state)
+            self._emit_event(
+                state,
+                trace,
+                event_kind="runtime_loop_observability_end",
+                stage_id="runtime_loop",
+                metadata={"termination_reason": "runtime.plan.invalid_entrypoint"},
+            )
+            self._emit_event(
+                state,
+                trace,
+                event_kind="runtime_loop_terminated",
+                stage_id="runtime_loop",
+                metadata={"termination_reason": "runtime.plan.invalid_entrypoint", "status": "error"},
+            )
+            return self._result(
+                status="error",
+                final_stage_id=None,
+                termination_reason="runtime.plan.invalid_entrypoint",
+                state=state,
+                trace=trace,
+                canonical_errors=canonical_errors,
+                debug_snapshots=debug_collector.snapshots(),
+            )
+
+        state.current_stage_id = entry_stage_id
+        state.stage_counter = 0
+        state.logical_time = 0
+        state.terminated = False
+        runtime_steps = self._require_canonical_runtime_steps(plan=plan, runtime_steps=runtime_steps)
+
+        self._emit_event(
+            state,
+            trace,
+            event_kind="runtime_loop_start",
+            stage_id="runtime_loop",
+            metadata={
+                "entry_stage_id": entry_stage_id,
+                # G-C1 runtime_steps contract remediation:
+                # runtime_steps is canonical trace metadata; plan+router remains
+                # sequencing source-of-truth in X.8.
+                "canonical_runtime_step_ids": [step.step_id for step in runtime_steps],
+            },
+        )
+        self.observer.on_loop_start(context, plan, state)
+        self._emit_event(
+            state,
+            trace,
+            event_kind="runtime_loop_observability_start",
+            stage_id="runtime_loop",
+            metadata={"entry_stage_id": entry_stage_id},
+        )
+
+        while True:
+            current_stage_id = state.current_stage_id
+            if current_stage_id not in plan.stages_by_id:
+                error = self._canonical_error(
+                    code="runtime.plan.invalid_transition",
+                    message=f"Current stage {current_stage_id!r} does not exist in plan",
+                    metadata={"stage_id": current_stage_id},
+                )
+                canonical_errors.append(error)
+                self.observer.on_loop_termination("runtime.plan.invalid_transition", state)
+                self._emit_event(
+                    state,
+                    trace,
+                    event_kind="runtime_loop_observability_end",
+                    stage_id=current_stage_id,
+                    metadata={"termination_reason": "runtime.plan.invalid_transition"},
+                )
+                self._emit_event(
+                    state,
+                    trace,
+                    event_kind="runtime_loop_terminated",
+                    stage_id=current_stage_id,
+                    metadata={"termination_reason": "runtime.plan.invalid_transition", "status": "error"},
+                )
+                return self._result(
+                    status="error",
+                    final_stage_id=current_stage_id,
+                    termination_reason="runtime.plan.invalid_transition",
+                    state=state,
+                    trace=trace,
+                    canonical_errors=canonical_errors,
+                    debug_snapshots=debug_collector.snapshots(),
+                )
+
+            debug_collector.start_stage(current_stage_id, state.logical_time, state)
+
+            self._emit_event(
+                state,
+                trace,
+                event_kind="stage_execution_start",
+                stage_id=current_stage_id,
+                metadata={"stage_id": current_stage_id},
+            )
+            self.observer.on_stage_start(current_stage_id, state)
+            self._emit_event(
+                state,
+                trace,
+                event_kind="stage_observability_start",
+                stage_id=current_stage_id,
+                metadata={"stage_id": current_stage_id},
+            )
+
+            stage_result = self.stage_executor.execute(
+                context=context,
+                plan=plan,
+                state=state,
+                stage_id=current_stage_id,
+            )
+            trace.extend(stage_result.events)
+            canonical_errors.extend(dict(error) for error in stage_result.errors)
+
+            self._emit_event(
+                state,
+                trace,
+                event_kind="stage_execution_end",
+                stage_id=current_stage_id,
+                metadata={"stage_id": current_stage_id, "status": stage_result.status},
+            )
+            self.observer.on_stage_end(current_stage_id, stage_result, state)
+            self._emit_event(
+                state,
+                trace,
+                event_kind="stage_observability_end",
+                stage_id=current_stage_id,
+                metadata={
+                    "stage_id": current_stage_id,
+                    "status": stage_result.status,
+                    "tool_invocations": self._count_stage_tool_invocations(stage_result.events),
+                    "memory_operations": self._count_stage_memory_operations(stage_result.events),
+                    "policy_violations": self._count_stage_policy_violations(stage_result.events),
+                },
+            )
+
+            current_stage = plan.stages_by_id.get(current_stage_id)
+            is_ingress_stage = (
+                current_stage is not None
+                and str(current_stage.stage_type).strip().lower() == "ingress"
+            )
+            if (
+                self._policy_termination_checks_enabled()
+                and not is_ingress_stage
+                and self._contains_critical_policy_error(stage_result.errors)
+            ):
+                # P0‑Prime ingress+gating remediation: ingress cannot be terminal
+                # for policy denials that belong to governor/safety/evaluator.
+                debug_collector.finish_stage(current_stage_id)
+                self.observer.on_loop_termination("policy_violation", state)
+                self._emit_event(
+                    state,
+                    trace,
+                    event_kind="runtime_loop_observability_end",
+                    stage_id=current_stage_id,
+                    metadata={"termination_reason": "policy_violation"},
+                )
+                self._emit_event(
+                    state,
+                    trace,
+                    event_kind="runtime_loop_terminated",
+                    stage_id=current_stage_id,
+                    metadata={"termination_reason": "policy_violation", "status": "error"},
+                )
+                return self._result(
+                    status="error",
+                    final_stage_id=current_stage_id,
+                    termination_reason="policy_violation",
+                    state=state,
+                    trace=trace,
+                    canonical_errors=canonical_errors,
+                    debug_snapshots=debug_collector.snapshots(),
+                )
+
+            next_step = self.transition_router.route(
+                context=context,
+                plan=plan,
+                state=state,
+                stage_result=stage_result,
+            )
+            router_trace = self._router_trace_events(next_step)
+            if router_trace:
+                trace.extend(router_trace)
+                state.logical_time = max(state.logical_time, max(event["logical_time"] for event in router_trace))
+            self.observer.on_routing_decision(current_stage_id, next_step, state)
+            self._emit_event(
+                state,
+                trace,
+                event_kind="routing_observability",
+                stage_id=current_stage_id,
+                metadata={
+                    "next_stage_id": str(next_step.next_stage_id or ""),
+                    "termination_reason": str(next_step.termination_reason or ""),
+                    "next_step_kind": next_step.kind,
+                },
+            )
+
+            debug_collector.set_routing_decision(
+                current_stage_id,
+                {
+                    "next_stage_id": str(next_step.next_stage_id or ""),
+                    "termination_reason": str(next_step.termination_reason or ""),
+                    "next_step_kind": str(next_step.kind),
+                },
+            )
+
+            if next_step.kind != "next_stage":
+                debug_collector.finish_stage(current_stage_id)
+                termination_error = self._termination_error(next_step)
+                if termination_error is not None:
+                    canonical_errors.append(termination_error)
+                status = "error" if next_step.kind == "terminate_error" else "terminated"
+                reason = str(next_step.termination_reason or "terminated")
+                self.observer.on_loop_termination(reason, state)
+                self._emit_event(
+                    state,
+                    trace,
+                    event_kind="runtime_loop_observability_end",
+                    stage_id=current_stage_id,
+                    metadata={"termination_reason": reason},
+                )
+                self._emit_event(
+                    state,
+                    trace,
+                    event_kind="runtime_loop_terminated",
+                    stage_id=current_stage_id,
+                    metadata={"termination_reason": reason, "status": status},
+                )
+                return self._result(
+                    status=status,
+                    final_stage_id=current_stage_id,
+                    termination_reason=reason,
+                    state=state,
+                    trace=trace,
+                    canonical_errors=canonical_errors,
+                    debug_snapshots=debug_collector.snapshots(),
+                )
+
+            next_stage_id = str(next_step.next_stage_id or "")
+            if next_stage_id not in plan.stages_by_id:
+                debug_collector.finish_stage(current_stage_id)
+                error = self._canonical_error(
+                    code="runtime.plan.invalid_transition",
+                    message=f"Router selected unknown stage {next_stage_id!r}",
+                    metadata={"stage_id": current_stage_id, "next_stage_id": next_stage_id},
+                )
+                canonical_errors.append(error)
+                self.observer.on_loop_termination("runtime.plan.invalid_transition", state)
+                self._emit_event(
+                    state,
+                    trace,
+                    event_kind="runtime_loop_observability_end",
+                    stage_id=current_stage_id,
+                    metadata={"termination_reason": "runtime.plan.invalid_transition"},
+                )
+                self._emit_event(
+                    state,
+                    trace,
+                    event_kind="runtime_loop_terminated",
+                    stage_id=current_stage_id,
+                    metadata={"termination_reason": "runtime.plan.invalid_transition", "status": "error"},
+                )
+                return self._result(
+                    status="error",
+                    final_stage_id=current_stage_id,
+                    termination_reason="runtime.plan.invalid_transition",
+                    state=state,
+                    trace=trace,
+                    canonical_errors=canonical_errors,
+                    debug_snapshots=debug_collector.snapshots(),
+                )
+
+            debug_collector.finish_stage(current_stage_id)
+            state.current_stage_id = next_stage_id
+
+            governance_metadata = self._effective_governance_metadata(context)
+            max_stages = int(governance_metadata.get("max_stages_executed", 100))
+            if self._max_stage_limit_checks_enabled() and state.stage_counter > max_stages:
+                error = self._canonical_error(
+                    code="runtime.policy.max_stage_limit_exceeded",
+                    message=f"Runtime loop exceeded max_stages_executed={max_stages}",
+                    metadata={
+                        "max_stages_executed": max_stages,
+                        "stage_counter": state.stage_counter,
+                        "next_stage_id": next_stage_id,
+                    },
+                )
+                canonical_errors.append(error)
+                self.observer.on_loop_termination("max_stage_limit_exceeded", state)
+                self._emit_event(
+                    state,
+                    trace,
+                    event_kind="runtime_loop_observability_end",
+                    stage_id=next_stage_id,
+                    metadata={"termination_reason": "max_stage_limit_exceeded"},
+                )
+                self._emit_event(
+                    state,
+                    trace,
+                    event_kind="runtime_loop_terminated",
+                    stage_id=next_stage_id,
+                    metadata={"termination_reason": "max_stage_limit_exceeded", "status": "error"},
+                )
+                return self._result(
+                    status="error",
+                    final_stage_id=next_stage_id,
+                    termination_reason="max_stage_limit_exceeded",
+                    state=state,
+                    trace=trace,
+                    canonical_errors=canonical_errors,
+                    debug_snapshots=debug_collector.snapshots(),
+                )
+
+    def _require_canonical_runtime_steps(
+        self,
+        *,
+        plan: ExecutablePlan,
+        runtime_steps: tuple[RuntimeStep, ...],
+    ) -> tuple[RuntimeStep, ...]:
+        """Validate runtime_steps contract at runtime loop entry.
+
+        G-C1 runtime_steps contract remediation:
+        - executable plans must provide non-empty canonical runtime_steps
+        - each RuntimeStep must contain non-empty step_id and stage_id
+        - each RuntimeStep.stage_id must map to an existing plan stage
+        """
+
+        canonical_steps = tuple(runtime_steps)
+        if plan.stages_by_id and len(canonical_steps) == 0:
+            raise ValueError(
+                "Missing or invalid runtime_steps at runtime loop entry: "
+                "executable plans require canonical runtime_steps"
+            )
+
+        known_stage_ids = set(plan.stages_by_id.keys())
+        for index, step in enumerate(canonical_steps):
+            if not isinstance(step, RuntimeStep):
+                raise TypeError(f"runtime_steps[{index}] must be RuntimeStep")
+            if not step.step_id.strip():
+                raise ValueError(f"runtime_steps[{index}].step_id must be non-empty")
+            if not step.stage_id.strip():
+                raise ValueError(f"runtime_steps[{index}].stage_id must be non-empty")
+            if step.stage_id not in known_stage_ids:
+                raise ValueError(
+                    f"runtime_steps[{index}].stage_id '{step.stage_id}' is not present in executable plan"
+                )
+        return canonical_steps
+
+    def _debug_enabled(self, context: PersonaRuntimeContext) -> bool:
+        if bool(self.config.debug_mode):
+            return True
+        debug_cfg = self._effective_governance_metadata(context).get("debug")
+        if isinstance(debug_cfg, Mapping):
+            return bool(debug_cfg.get("runtime_loop_debug", False))
+        return False
+
+    def _effective_governance_metadata(self, context: PersonaRuntimeContext) -> Mapping[str, Any]:
+        # G3-R1 runtime context compatibility: runtime loop checks accept
+        # ungoverned contexts and consult default posture when explicit
+        # governance metadata is absent.
+        explicit = dict(context.governanceMetadata)
+        if explicit:
+            return explicit
+        return dict(context.default_governanceMetadata)
+
+    def _policy_termination_checks_enabled(self) -> bool:
+        return bool(self.config.enforce_policy_termination) and self.config.enforcement_mode == "inline"
+
+    def _max_stage_limit_checks_enabled(self) -> bool:
+        return bool(self.config.enforce_max_stage_limit) and self.config.enforcement_mode == "inline"
+
+    def _install_debug_hooks(self, collector: RuntimeLoopDebugCollector) -> None:
+        callback = collector.on_predicate_evaluated if collector.enabled else None
+        governance_callback = collector.on_governance_decision if collector.enabled else None
+
+        predicate_evaluator = getattr(self.transition_router, "predicate_evaluator", None)
+        if predicate_evaluator is not None and hasattr(predicate_evaluator, "set_debug_callback"):
+            try:
+                predicate_evaluator.set_debug_callback(callback)
+            except Exception:
+                pass
+
+        stage_predicate_evaluator = getattr(self.stage_executor, "predicate_evaluator", None)
+        if stage_predicate_evaluator is not None and hasattr(stage_predicate_evaluator, "set_debug_callback"):
+            try:
+                stage_predicate_evaluator.set_debug_callback(callback)
+            except Exception:
+                pass
+
+        tool_invoker = getattr(self.stage_executor, "tool_invoker", None)
+        tool_governance = getattr(tool_invoker, "governance_enforcer", None)
+        if tool_governance is not None and hasattr(tool_governance, "set_debug_callback"):
+            try:
+                tool_governance.set_debug_callback(governance_callback)
+            except Exception:
+                pass
+
+        memory_governance = getattr(self.stage_executor, "memory_governance", None)
+        if memory_governance is not None and hasattr(memory_governance, "set_debug_callback"):
+            try:
+                memory_governance.set_debug_callback(governance_callback)
+            except Exception:
+                pass
+
+        memory_adapter = getattr(self.stage_executor, "memory_adapter", None)
+        adapter_governance = getattr(memory_adapter, "governance_enforcer", None)
+        if adapter_governance is not None and hasattr(adapter_governance, "set_debug_callback"):
+            try:
+                adapter_governance.set_debug_callback(governance_callback)
+            except Exception:
+                pass
+
+    def _emit_event(
+        self,
+        state: RuntimeState,
+        trace: list[RuntimeTraceEvent],
+        *,
+        event_kind: str,
+        stage_id: str,
+        metadata: Mapping[str, Any],
+    ) -> None:
+        state.logical_time += 1
+        trace.append(
+            {
+                "event_id": f"{stage_id}:{state.logical_time:08d}:{event_kind}",
+                "event_kind": event_kind,
+                "source": "runtime_loop",
+                "logical_time": state.logical_time,
+                "metadata": self._canonical_payload({"stage_id": stage_id, **dict(metadata)}),
+            }
+        )
+
+    def _router_trace_events(self, next_step: NextStep) -> list[RuntimeTraceEvent]:
+        trace_events = next_step.routing_metadata.get("trace_events")
+        if isinstance(trace_events, list):
+            return [dict(event) for event in trace_events]
+        return []
+
+    def _termination_error(self, next_step: NextStep) -> CanonicalError | None:
+        payload = next_step.termination_payload
+        if not isinstance(payload, Mapping):
+            return None
+        error = payload.get("error")
+        if not isinstance(error, Mapping):
+            return None
+        return {
+            "severity": str(error.get("severity") or "error"),
+            "code": str(error.get("code") or "runtime.router.termination_error"),
+            "message": str(error.get("message") or "Router terminated with an error"),
+            "origin": str(error.get("origin") or "router"),
+            "metadata": self._canonical_payload(error.get("metadata") if isinstance(error.get("metadata"), Mapping) else {}),
+        }
+
+    def _contains_critical_policy_error(self, errors: list[CanonicalError]) -> bool:
+        for error in errors:
+            code = str(error.get("code", ""))
+            severity = str(error.get("severity", ""))
+            if code.startswith("runtime.policy.") and severity == "critical":
+                return True
+        return False
+
+    def _result(
+        self,
+        *,
+        status: Literal["success", "error", "terminated"],
+        final_stage_id: str | None,
+        termination_reason: str | None,
+        state: RuntimeState,
+        trace: list[RuntimeTraceEvent],
+        canonical_errors: list[CanonicalError],
+        debug_snapshots: list[RuntimeLoopDebugSnapshot],
+    ) -> RuntimeResult:
+        return RuntimeResult(
+            status=status,
+            final_stage_id=final_stage_id,
+            termination_reason=termination_reason,
+            accumulated_outputs=self._canonical_payload(state.accumulated_outputs),
+            memory_deltas=self._canonical_memory_deltas(state.memory_deltas),
+            trace=sort_runtime_trace_events(trace),
+            canonical_errors=[dict(error) for error in canonical_errors],
+            observability_report=self.observer.build_report(state),
+            debug_snapshots=list(debug_snapshots),
+        )
+
+    def _count_stage_tool_invocations(self, events: list[RuntimeTraceEvent]) -> int:
+        return sum(1 for event in events if event.get("event_kind") == "tool_invocation")
+
+    def _count_stage_memory_operations(self, events: list[RuntimeTraceEvent]) -> int:
+        modern = sum(1 for event in events if event.get("event_kind") == "memory_operation_end")
+        if modern > 0:
+            return modern
+        legacy_kinds = {"memory_read", "memory_write", "memory_search", "memory_delete"}
+        return sum(1 for event in events if event.get("event_kind") in legacy_kinds)
+
+    def _count_stage_policy_violations(self, events: list[RuntimeTraceEvent]) -> int:
+        return sum(1 for event in events if event.get("event_kind") == "policy_violation")
+
+    def _canonical_memory_deltas(self, payload: Mapping[str, Any]) -> dict[str, list[dict[str, Any]]]:
+        canonical = self._canonical_payload(payload)
+        return {
+            str(stage_id): [dict(item) for item in deltas]
+            for stage_id, deltas in canonical.items()
+            if isinstance(deltas, list)
+        }
+
+    def _canonical_error(self, *, code: str, message: str, metadata: Mapping[str, Any]) -> CanonicalError:
+        return {
+            "severity": "error",
+            "code": code,
+            "message": message,
+            "origin": "runtime",
+            "metadata": self._canonical_payload(metadata),
+        }
+
+    def _canonical_payload(self, payload: Any) -> dict[str, Any]:
+        if isinstance(payload, Mapping):
+            return to_canonical_dict({"value": payload})["value"]
+        return {"value": payload}
+
+
+__all__ = [
+    "DefaultRuntimeLoop",
+    "RuntimeErrorPropagationSpec",
+    "RuntimeExecutionContract",
+    "RuntimeExecutionContractProtocol",
+    "RuntimeLoopConfig",
+    "RuntimeLoopProtocol",
+    "RuntimeResult",
+    "StepExecutionSpec",
+]

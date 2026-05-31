@@ -1,0 +1,1018 @@
+{
+  "artefacts": {
+    "clusters/personareplay@1.0": {
+      "identity": {
+        "adapter_identity": {
+          "type": "builtins.dict"
+        },
+        "capability_contract": null,
+        "category": "clusters",
+        "federation_metadata": {
+          "conflict_policy": "local-default",
+          "extension_points": [],
+          "federation_boundary": "local",
+          "precedence_policy": "local-default",
+          "source_id": "runtime_hub:clusters:personareplay@1.0",
+          "source_lineage": [
+            "runtime_hub:clusters:personareplay@1.0"
+          ],
+          "source_type": "workspace",
+          "source_uri": "runtime_registry_hub://clusters/personareplay@1.0",
+          "trust_level": "local"
+        },
+        "governance_metadata": {
+          "behavioral": {
+            "behavioral_constraints": [],
+            "behavioral_invariants": [],
+            "behavioral_override_semantics": []
+          },
+          "capability": {
+            "capability_ceilings": [],
+            "capability_compatibility": [],
+            "capability_constraints": [],
+            "capability_envelope": []
+          },
+          "compatibility": {
+            "compatibility_evaluator_inputs": {},
+            "compatibility_level": "default",
+            "compatibility_override": null
+          },
+          "envelope": {
+            "governance_ceilings": [],
+            "governance_constraints": [],
+            "governance_override_semantics": []
+          },
+          "ethics": {
+            "ethical_constraints": [],
+            "ethical_override_semantics": [],
+            "ethical_provenance": {}
+          },
+          "extensions": {
+            "governance_schema_version": "chorais-governance:1.0.0",
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "precedence_layer": null,
+            "source_type": "workspace"
+          },
+          "forensics": {
+            "audit_chain": [],
+            "forensic_markers": [],
+            "forensic_provenance": {}
+          },
+          "identity": {
+            "capability_identity": null,
+            "governance_identity": "personareplay@1.0",
+            "memory_identity": null,
+            "persona_identity": null,
+            "provider_identity": null
+          },
+          "impact_class": "medium",
+          "lifecycle": {
+            "deprecation_metadata": {},
+            "removal_metadata": {}
+          },
+          "precedence_aware": true,
+          "provenance_aware": true,
+          "risk_class": "medium",
+          "schema_version": "1.0.0",
+          "security_aware": true,
+          "trust_boundary": "internal",
+          "version_aware": true
+        },
+        "metadata": {
+          "precedence_contract": {
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "override_flags": {
+              "hub_construction": true
+            },
+            "precedence_policy": "authoritative",
+            "source_type": "workspace"
+          },
+          "protection_contract": {
+            "class": "protected_core"
+          },
+          "provenance_contract": {
+            "source_id": "x13.core.hash-spec",
+            "source_type": "runtime",
+            "source_uri": "runtime://x13/core/hash-spec"
+          }
+        },
+        "name": "personareplay",
+        "namespace": "workspace",
+        "protection_contract": "protected_core",
+        "schema_version": "1.0",
+        "security_metadata": {
+          "trust_level": "authorized"
+        },
+        "version": "1.0"
+      },
+      "sha256": "4c6fc0a9681fb1ed8b3bf9aea18cae1186f774c1db25a9628aa7071045a7b6f8"
+    },
+    "memory/faiss_vector@1.0": {
+      "identity": {
+        "adapter_identity": {
+          "type": "chorais.memory.backends.faiss_vector_memory.FaissVectorMemoryBackend"
+        },
+        "capability_contract": {
+          "metadata": {
+            "backend_kind": "vector"
+          },
+          "supports_embedding": false,
+          "supports_persistence": false,
+          "supports_retrieval": true
+        },
+        "category": "memory",
+        "federation_metadata": {
+          "conflict_policy": "local-default",
+          "extension_points": [],
+          "federation_boundary": "local",
+          "precedence_policy": "local-default",
+          "source_id": "runtime_hub:memory:faiss_vector@1.0",
+          "source_lineage": [
+            "runtime_hub:memory:faiss_vector@1.0"
+          ],
+          "source_type": "workspace",
+          "source_uri": "runtime_registry_hub://memory/faiss_vector@1.0",
+          "trust_level": "local"
+        },
+        "governance_metadata": {
+          "behavioral": {
+            "behavioral_constraints": [],
+            "behavioral_invariants": [],
+            "behavioral_override_semantics": []
+          },
+          "capability": {
+            "capability_ceilings": [],
+            "capability_compatibility": [],
+            "capability_constraints": [],
+            "capability_envelope": []
+          },
+          "compatibility": {
+            "compatibility_evaluator_inputs": {},
+            "compatibility_level": "default",
+            "compatibility_override": null
+          },
+          "envelope": {
+            "governance_ceilings": [],
+            "governance_constraints": [],
+            "governance_override_semantics": []
+          },
+          "ethics": {
+            "ethical_constraints": [],
+            "ethical_override_semantics": [],
+            "ethical_provenance": {}
+          },
+          "extensions": {
+            "governance_schema_version": "chorais-governance:1.0.0",
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "precedence_layer": null,
+            "source_type": "workspace"
+          },
+          "forensics": {
+            "audit_chain": [],
+            "forensic_markers": [],
+            "forensic_provenance": {}
+          },
+          "identity": {
+            "capability_identity": null,
+            "governance_identity": "faiss_vector@1.0",
+            "memory_identity": null,
+            "persona_identity": null,
+            "provider_identity": null
+          },
+          "impact_class": "medium",
+          "lifecycle": {
+            "deprecation_metadata": {},
+            "removal_metadata": {}
+          },
+          "precedence_aware": true,
+          "provenance_aware": true,
+          "risk_class": "medium",
+          "schema_version": "1.0.0",
+          "security_aware": true,
+          "trust_boundary": "internal",
+          "version_aware": true
+        },
+        "metadata": {
+          "precedence_contract": {
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "override_flags": {
+              "hub_construction": true
+            },
+            "precedence_policy": "authoritative",
+            "source_type": "workspace"
+          },
+          "protection_contract": {
+            "class": "protected_core"
+          },
+          "provenance_contract": {
+            "source_id": "x13.core.hash-spec",
+            "source_type": "runtime",
+            "source_uri": "runtime://x13/core/hash-spec"
+          }
+        },
+        "name": "faiss_vector",
+        "namespace": "workspace",
+        "protection_contract": "protected_core",
+        "schema_version": "1.0",
+        "security_metadata": {
+          "trust_level": "authorized"
+        },
+        "version": "1.0"
+      },
+      "sha256": "75a570a2405a3151b219ced2ade28496ee2d9a6a3c704707d261e6cfe0aac30c"
+    },
+    "memory/in_memory@1.0": {
+      "identity": {
+        "adapter_identity": {
+          "type": "chorais.memory.backends.in_memory.InMemoryMemoryBackend"
+        },
+        "capability_contract": {
+          "metadata": {
+            "backend_kind": "ephemeral"
+          },
+          "supports_embedding": false,
+          "supports_persistence": false,
+          "supports_retrieval": true
+        },
+        "category": "memory",
+        "federation_metadata": {
+          "conflict_policy": "local-default",
+          "extension_points": [],
+          "federation_boundary": "local",
+          "precedence_policy": "local-default",
+          "source_id": "runtime_hub:memory:in_memory@1.0",
+          "source_lineage": [
+            "runtime_hub:memory:in_memory@1.0"
+          ],
+          "source_type": "workspace",
+          "source_uri": "runtime_registry_hub://memory/in_memory@1.0",
+          "trust_level": "local"
+        },
+        "governance_metadata": {
+          "behavioral": {
+            "behavioral_constraints": [],
+            "behavioral_invariants": [],
+            "behavioral_override_semantics": []
+          },
+          "capability": {
+            "capability_ceilings": [],
+            "capability_compatibility": [],
+            "capability_constraints": [],
+            "capability_envelope": []
+          },
+          "compatibility": {
+            "compatibility_evaluator_inputs": {},
+            "compatibility_level": "default",
+            "compatibility_override": null
+          },
+          "envelope": {
+            "governance_ceilings": [],
+            "governance_constraints": [],
+            "governance_override_semantics": []
+          },
+          "ethics": {
+            "ethical_constraints": [],
+            "ethical_override_semantics": [],
+            "ethical_provenance": {}
+          },
+          "extensions": {
+            "governance_schema_version": "chorais-governance:1.0.0",
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "precedence_layer": null,
+            "source_type": "workspace"
+          },
+          "forensics": {
+            "audit_chain": [],
+            "forensic_markers": [],
+            "forensic_provenance": {}
+          },
+          "identity": {
+            "capability_identity": null,
+            "governance_identity": "in_memory@1.0",
+            "memory_identity": null,
+            "persona_identity": null,
+            "provider_identity": null
+          },
+          "impact_class": "medium",
+          "lifecycle": {
+            "deprecation_metadata": {},
+            "removal_metadata": {}
+          },
+          "precedence_aware": true,
+          "provenance_aware": true,
+          "risk_class": "medium",
+          "schema_version": "1.0.0",
+          "security_aware": true,
+          "trust_boundary": "internal",
+          "version_aware": true
+        },
+        "metadata": {
+          "precedence_contract": {
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "override_flags": {
+              "hub_construction": true
+            },
+            "precedence_policy": "authoritative",
+            "source_type": "workspace"
+          },
+          "protection_contract": {
+            "class": "protected_core"
+          },
+          "provenance_contract": {
+            "source_id": "x13.core.hash-spec",
+            "source_type": "runtime",
+            "source_uri": "runtime://x13/core/hash-spec"
+          }
+        },
+        "name": "in_memory",
+        "namespace": "workspace",
+        "protection_contract": "protected_core",
+        "schema_version": "1.0",
+        "security_metadata": {
+          "trust_level": "authorized"
+        },
+        "version": "1.0"
+      },
+      "sha256": "facedec90056dee4e98f8a623eb53b0102661a50c50695801863c3872df6a9bf"
+    },
+    "memory/sqlite@1.0": {
+      "identity": {
+        "adapter_identity": {
+          "type": "chorais.memory.backends.sqlite_memory.SQLiteMemoryBackend"
+        },
+        "capability_contract": {
+          "metadata": {
+            "backend_kind": "durable"
+          },
+          "supports_embedding": false,
+          "supports_persistence": false,
+          "supports_retrieval": true
+        },
+        "category": "memory",
+        "federation_metadata": {
+          "conflict_policy": "local-default",
+          "extension_points": [],
+          "federation_boundary": "local",
+          "precedence_policy": "local-default",
+          "source_id": "runtime_hub:memory:sqlite@1.0",
+          "source_lineage": [
+            "runtime_hub:memory:sqlite@1.0"
+          ],
+          "source_type": "workspace",
+          "source_uri": "runtime_registry_hub://memory/sqlite@1.0",
+          "trust_level": "local"
+        },
+        "governance_metadata": {
+          "behavioral": {
+            "behavioral_constraints": [],
+            "behavioral_invariants": [],
+            "behavioral_override_semantics": []
+          },
+          "capability": {
+            "capability_ceilings": [],
+            "capability_compatibility": [],
+            "capability_constraints": [],
+            "capability_envelope": []
+          },
+          "compatibility": {
+            "compatibility_evaluator_inputs": {},
+            "compatibility_level": "default",
+            "compatibility_override": null
+          },
+          "envelope": {
+            "governance_ceilings": [],
+            "governance_constraints": [],
+            "governance_override_semantics": []
+          },
+          "ethics": {
+            "ethical_constraints": [],
+            "ethical_override_semantics": [],
+            "ethical_provenance": {}
+          },
+          "extensions": {
+            "governance_schema_version": "chorais-governance:1.0.0",
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "precedence_layer": null,
+            "source_type": "workspace"
+          },
+          "forensics": {
+            "audit_chain": [],
+            "forensic_markers": [],
+            "forensic_provenance": {}
+          },
+          "identity": {
+            "capability_identity": null,
+            "governance_identity": "sqlite@1.0",
+            "memory_identity": null,
+            "persona_identity": null,
+            "provider_identity": null
+          },
+          "impact_class": "medium",
+          "lifecycle": {
+            "deprecation_metadata": {},
+            "removal_metadata": {}
+          },
+          "precedence_aware": true,
+          "provenance_aware": true,
+          "risk_class": "medium",
+          "schema_version": "1.0.0",
+          "security_aware": true,
+          "trust_boundary": "internal",
+          "version_aware": true
+        },
+        "metadata": {
+          "precedence_contract": {
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "override_flags": {
+              "hub_construction": true
+            },
+            "precedence_policy": "authoritative",
+            "source_type": "workspace"
+          },
+          "protection_contract": {
+            "class": "protected_core"
+          },
+          "provenance_contract": {
+            "source_id": "x13.core.hash-spec",
+            "source_type": "runtime",
+            "source_uri": "runtime://x13/core/hash-spec"
+          }
+        },
+        "name": "sqlite",
+        "namespace": "workspace",
+        "protection_contract": "protected_core",
+        "schema_version": "1.0",
+        "security_metadata": {
+          "trust_level": "authorized"
+        },
+        "version": "1.0"
+      },
+      "sha256": "d80ce48ca4ceeb817ef970bde6333bcf68d374cfae0622e2186f959c004a855a"
+    },
+    "personas/analyst@1.0": {
+      "identity": {
+        "adapter_identity": {
+          "type": "builtins.dict"
+        },
+        "capability_contract": null,
+        "category": "personas",
+        "federation_metadata": {
+          "conflict_policy": "local-default",
+          "extension_points": [],
+          "federation_boundary": "local",
+          "precedence_policy": "local-default",
+          "source_id": "runtime_hub:personas:analyst@1.0",
+          "source_lineage": [
+            "runtime_hub:personas:analyst@1.0"
+          ],
+          "source_type": "workspace",
+          "source_uri": "runtime_registry_hub://personas/analyst@1.0",
+          "trust_level": "local"
+        },
+        "governance_metadata": {
+          "behavioral": {
+            "behavioral_constraints": [],
+            "behavioral_invariants": [],
+            "behavioral_override_semantics": []
+          },
+          "capability": {
+            "capability_ceilings": [],
+            "capability_compatibility": [],
+            "capability_constraints": [],
+            "capability_envelope": []
+          },
+          "compatibility": {
+            "compatibility_evaluator_inputs": {},
+            "compatibility_level": "default",
+            "compatibility_override": null
+          },
+          "envelope": {
+            "governance_ceilings": [],
+            "governance_constraints": [],
+            "governance_override_semantics": []
+          },
+          "ethics": {
+            "ethical_constraints": [],
+            "ethical_override_semantics": [],
+            "ethical_provenance": {}
+          },
+          "extensions": {
+            "governance_schema_version": "chorais-governance:1.0.0",
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "precedence_layer": null,
+            "source_type": "workspace"
+          },
+          "forensics": {
+            "audit_chain": [],
+            "forensic_markers": [],
+            "forensic_provenance": {}
+          },
+          "identity": {
+            "capability_identity": null,
+            "governance_identity": "analyst@1.0",
+            "memory_identity": null,
+            "persona_identity": null,
+            "provider_identity": null
+          },
+          "impact_class": "medium",
+          "lifecycle": {
+            "deprecation_metadata": {},
+            "removal_metadata": {}
+          },
+          "precedence_aware": true,
+          "provenance_aware": true,
+          "risk_class": "medium",
+          "schema_version": "1.0.0",
+          "security_aware": true,
+          "trust_boundary": "internal",
+          "version_aware": true
+        },
+        "metadata": {
+          "precedence_contract": {
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "override_flags": {
+              "hub_construction": true
+            },
+            "precedence_policy": "authoritative",
+            "source_type": "workspace"
+          },
+          "protection_contract": {
+            "class": "protected_core"
+          },
+          "provenance_contract": {
+            "source_id": "x13.core.hash-spec",
+            "source_type": "runtime",
+            "source_uri": "runtime://x13/core/hash-spec"
+          }
+        },
+        "name": "analyst",
+        "namespace": "workspace",
+        "protection_contract": "protected_core",
+        "schema_version": "1.0",
+        "security_metadata": {
+          "trust_level": "authorized"
+        },
+        "version": "1.0"
+      },
+      "sha256": "d7e19820078e6c8e087668625bf958475c054125310f43d85620d7e34dd8cdbf"
+    },
+    "personas/governor@1.0": {
+      "identity": {
+        "adapter_identity": {
+          "type": "builtins.dict"
+        },
+        "capability_contract": null,
+        "category": "personas",
+        "federation_metadata": {
+          "conflict_policy": "local-default",
+          "extension_points": [],
+          "federation_boundary": "local",
+          "precedence_policy": "local-default",
+          "source_id": "runtime_hub:personas:governor@1.0",
+          "source_lineage": [
+            "runtime_hub:personas:governor@1.0"
+          ],
+          "source_type": "workspace",
+          "source_uri": "runtime_registry_hub://personas/governor@1.0",
+          "trust_level": "local"
+        },
+        "governance_metadata": {
+          "behavioral": {
+            "behavioral_constraints": [],
+            "behavioral_invariants": [],
+            "behavioral_override_semantics": []
+          },
+          "capability": {
+            "capability_ceilings": [],
+            "capability_compatibility": [],
+            "capability_constraints": [],
+            "capability_envelope": []
+          },
+          "compatibility": {
+            "compatibility_evaluator_inputs": {},
+            "compatibility_level": "default",
+            "compatibility_override": null
+          },
+          "envelope": {
+            "governance_ceilings": [],
+            "governance_constraints": [],
+            "governance_override_semantics": []
+          },
+          "ethics": {
+            "ethical_constraints": [],
+            "ethical_override_semantics": [],
+            "ethical_provenance": {}
+          },
+          "extensions": {
+            "governance_schema_version": "chorais-governance:1.0.0",
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "precedence_layer": null,
+            "source_type": "workspace"
+          },
+          "forensics": {
+            "audit_chain": [],
+            "forensic_markers": [],
+            "forensic_provenance": {}
+          },
+          "identity": {
+            "capability_identity": null,
+            "governance_identity": "governor@1.0",
+            "memory_identity": null,
+            "persona_identity": null,
+            "provider_identity": null
+          },
+          "impact_class": "medium",
+          "lifecycle": {
+            "deprecation_metadata": {},
+            "removal_metadata": {}
+          },
+          "precedence_aware": true,
+          "provenance_aware": true,
+          "risk_class": "medium",
+          "schema_version": "1.0.0",
+          "security_aware": true,
+          "trust_boundary": "internal",
+          "version_aware": true
+        },
+        "metadata": {
+          "precedence_contract": {
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "override_flags": {
+              "hub_construction": true
+            },
+            "precedence_policy": "authoritative",
+            "source_type": "workspace"
+          },
+          "protection_contract": {
+            "class": "protected_core"
+          },
+          "provenance_contract": {
+            "source_id": "x13.core.hash-spec",
+            "source_type": "runtime",
+            "source_uri": "runtime://x13/core/hash-spec"
+          }
+        },
+        "name": "governor",
+        "namespace": "workspace",
+        "protection_contract": "protected_core",
+        "schema_version": "1.0",
+        "security_metadata": {
+          "trust_level": "authorized"
+        },
+        "version": "1.0"
+      },
+      "sha256": "c0f2ddb70eaf6975906487f59dafcb0cac2adbb2dce2474b42227edfaf6ff465"
+    },
+    "pipes/extract@1.0": {
+      "identity": {
+        "adapter_identity": {
+          "type": "__main__._SpecPipe"
+        },
+        "capability_contract": null,
+        "category": "pipes",
+        "federation_metadata": {
+          "conflict_policy": "local-default",
+          "extension_points": [],
+          "federation_boundary": "local",
+          "precedence_policy": "local-default",
+          "source_id": "runtime_hub:pipes:extract@1.0",
+          "source_lineage": [
+            "runtime_hub:pipes:extract@1.0"
+          ],
+          "source_type": "workspace",
+          "source_uri": "runtime_registry_hub://pipes/extract@1.0",
+          "trust_level": "local"
+        },
+        "governance_metadata": {
+          "behavioral": {
+            "behavioral_constraints": [],
+            "behavioral_invariants": [],
+            "behavioral_override_semantics": []
+          },
+          "capability": {
+            "capability_ceilings": [],
+            "capability_compatibility": [],
+            "capability_constraints": [],
+            "capability_envelope": []
+          },
+          "compatibility": {
+            "compatibility_evaluator_inputs": {},
+            "compatibility_level": "default",
+            "compatibility_override": null
+          },
+          "envelope": {
+            "governance_ceilings": [],
+            "governance_constraints": [],
+            "governance_override_semantics": []
+          },
+          "ethics": {
+            "ethical_constraints": [],
+            "ethical_override_semantics": [],
+            "ethical_provenance": {}
+          },
+          "extensions": {
+            "governance_schema_version": "chorais-governance:1.0.0",
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "precedence_layer": null,
+            "source_type": "workspace"
+          },
+          "forensics": {
+            "audit_chain": [],
+            "forensic_markers": [],
+            "forensic_provenance": {}
+          },
+          "identity": {
+            "capability_identity": null,
+            "governance_identity": "extract@1.0",
+            "memory_identity": null,
+            "persona_identity": null,
+            "provider_identity": null
+          },
+          "impact_class": "medium",
+          "lifecycle": {
+            "deprecation_metadata": {},
+            "removal_metadata": {}
+          },
+          "precedence_aware": true,
+          "provenance_aware": true,
+          "risk_class": "medium",
+          "schema_version": "1.0.0",
+          "security_aware": true,
+          "trust_boundary": "internal",
+          "version_aware": true
+        },
+        "metadata": {
+          "precedence_contract": {
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "override_flags": {
+              "hub_construction": true
+            },
+            "precedence_policy": "authoritative",
+            "source_type": "workspace"
+          },
+          "protection_contract": {
+            "class": "protected_core"
+          },
+          "provenance_contract": {
+            "source_id": "x13.core.hash-spec",
+            "source_type": "runtime",
+            "source_uri": "runtime://x13/core/hash-spec"
+          }
+        },
+        "name": "extract",
+        "namespace": "workspace",
+        "protection_contract": "protected_core",
+        "schema_version": "1.0",
+        "security_metadata": {
+          "trust_level": "authorized"
+        },
+        "version": "1.0"
+      },
+      "sha256": "e17fe801e43c19dff734b1e0a7febda0b387d3a4bfa653f97a075afae9a23997"
+    },
+    "pipes/sanitize@1.0": {
+      "identity": {
+        "adapter_identity": {
+          "type": "__main__._SpecPipe"
+        },
+        "capability_contract": null,
+        "category": "pipes",
+        "federation_metadata": {
+          "conflict_policy": "local-default",
+          "extension_points": [],
+          "federation_boundary": "local",
+          "precedence_policy": "local-default",
+          "source_id": "runtime_hub:pipes:sanitize@1.0",
+          "source_lineage": [
+            "runtime_hub:pipes:sanitize@1.0"
+          ],
+          "source_type": "workspace",
+          "source_uri": "runtime_registry_hub://pipes/sanitize@1.0",
+          "trust_level": "local"
+        },
+        "governance_metadata": {
+          "behavioral": {
+            "behavioral_constraints": [],
+            "behavioral_invariants": [],
+            "behavioral_override_semantics": []
+          },
+          "capability": {
+            "capability_ceilings": [],
+            "capability_compatibility": [],
+            "capability_constraints": [],
+            "capability_envelope": []
+          },
+          "compatibility": {
+            "compatibility_evaluator_inputs": {},
+            "compatibility_level": "default",
+            "compatibility_override": null
+          },
+          "envelope": {
+            "governance_ceilings": [],
+            "governance_constraints": [],
+            "governance_override_semantics": []
+          },
+          "ethics": {
+            "ethical_constraints": [],
+            "ethical_override_semantics": [],
+            "ethical_provenance": {}
+          },
+          "extensions": {
+            "governance_schema_version": "chorais-governance:1.0.0",
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "precedence_layer": null,
+            "source_type": "workspace"
+          },
+          "forensics": {
+            "audit_chain": [],
+            "forensic_markers": [],
+            "forensic_provenance": {}
+          },
+          "identity": {
+            "capability_identity": null,
+            "governance_identity": "sanitize@1.0",
+            "memory_identity": null,
+            "persona_identity": null,
+            "provider_identity": null
+          },
+          "impact_class": "medium",
+          "lifecycle": {
+            "deprecation_metadata": {},
+            "removal_metadata": {}
+          },
+          "precedence_aware": true,
+          "provenance_aware": true,
+          "risk_class": "medium",
+          "schema_version": "1.0.0",
+          "security_aware": true,
+          "trust_boundary": "internal",
+          "version_aware": true
+        },
+        "metadata": {
+          "precedence_contract": {
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "override_flags": {
+              "hub_construction": true
+            },
+            "precedence_policy": "authoritative",
+            "source_type": "workspace"
+          },
+          "protection_contract": {
+            "class": "protected_core"
+          },
+          "provenance_contract": {
+            "source_id": "x13.core.hash-spec",
+            "source_type": "runtime",
+            "source_uri": "runtime://x13/core/hash-spec"
+          }
+        },
+        "name": "sanitize",
+        "namespace": "workspace",
+        "protection_contract": "protected_core",
+        "schema_version": "1.0",
+        "security_metadata": {
+          "trust_level": "authorized"
+        },
+        "version": "1.0"
+      },
+      "sha256": "09f3d91b0195c52806fe4ace40e03504400c8f52d441674b169080b6455f17a1"
+    },
+    "providers/openai@1.0": {
+      "identity": {
+        "adapter_identity": {
+          "type": "__main__._SpecProviderBackend"
+        },
+        "capability_contract": {
+          "metadata": {
+            "backend_kind": "llm",
+            "vendor": "openai"
+          },
+          "supported_models": [],
+          "supports_batch": false,
+          "supports_streaming": false,
+          "supports_tools": false,
+          "supports_vision": false
+        },
+        "category": "providers",
+        "federation_metadata": {
+          "conflict_policy": "local-default",
+          "extension_points": [],
+          "federation_boundary": "local",
+          "precedence_policy": "local-default",
+          "source_id": "runtime_hub:providers:openai@1.0",
+          "source_lineage": [
+            "runtime_hub:providers:openai@1.0"
+          ],
+          "source_type": "workspace",
+          "source_uri": "runtime_registry_hub://providers/openai@1.0",
+          "trust_level": "local"
+        },
+        "governance_metadata": {
+          "behavioral": {
+            "behavioral_constraints": [],
+            "behavioral_invariants": [],
+            "behavioral_override_semantics": []
+          },
+          "capability": {
+            "capability_ceilings": [],
+            "capability_compatibility": [],
+            "capability_constraints": [],
+            "capability_envelope": []
+          },
+          "compatibility": {
+            "compatibility_evaluator_inputs": {},
+            "compatibility_level": "default",
+            "compatibility_override": null
+          },
+          "envelope": {
+            "governance_ceilings": [],
+            "governance_constraints": [],
+            "governance_override_semantics": []
+          },
+          "ethics": {
+            "ethical_constraints": [],
+            "ethical_override_semantics": [],
+            "ethical_provenance": {}
+          },
+          "extensions": {
+            "governance_schema_version": "chorais-governance:1.0.0",
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "precedence_layer": null,
+            "source_type": "workspace"
+          },
+          "forensics": {
+            "audit_chain": [],
+            "forensic_markers": [],
+            "forensic_provenance": {}
+          },
+          "identity": {
+            "capability_identity": null,
+            "governance_identity": "openai@1.0",
+            "memory_identity": null,
+            "persona_identity": null,
+            "provider_identity": null
+          },
+          "impact_class": "medium",
+          "lifecycle": {
+            "deprecation_metadata": {},
+            "removal_metadata": {}
+          },
+          "precedence_aware": true,
+          "provenance_aware": true,
+          "risk_class": "medium",
+          "schema_version": "1.0.0",
+          "security_aware": true,
+          "trust_boundary": "internal",
+          "version_aware": true
+        },
+        "metadata": {
+          "precedence_contract": {
+            "layer": "runtime_registry_hub",
+            "overlay_depth": 0,
+            "override_flags": {
+              "hub_construction": true
+            },
+            "precedence_policy": "authoritative",
+            "source_type": "workspace"
+          },
+          "protection_contract": {
+            "class": "protected_core"
+          },
+          "provenance_contract": {
+            "source_id": "x13.core.hash-spec",
+            "source_type": "runtime",
+            "source_uri": "runtime://x13/core/hash-spec"
+          }
+        },
+        "name": "openai",
+        "namespace": "workspace",
+        "protection_contract": "protected_core",
+        "schema_version": "1.0",
+        "security_metadata": {
+          "trust_level": "authorized"
+        },
+        "version": "1.0"
+      },
+      "sha256": "36cde92d620ef987cc25e7baf8935bc5f82bda99a680d29f577201d5cf930cc3"
+    }
+  },
+  "generated_at": "1970-01-01T00:00:00Z",
+  "version": "1.0"
+}

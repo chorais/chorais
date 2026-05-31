@@ -1,0 +1,5 @@
+# Chorus runtime dependencies
+# Keep in sync with pyproject.toml [project.dependencies]
+antlr4-python3-runtime==4.9.2
+cryptography==46.0.7
+zstandard==0.25.0

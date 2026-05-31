@@ -1,0 +1,106 @@
+{
+  "algorithm": "sha256",
+  "artifact_count": 24,
+  "artifacts": [
+    {
+      "path": "chorais/discovery_security_gate.py",
+      "sha256": "b95df9f91220251933c9610f2c83bd800622b424a1029721b996e1b1a94a4f3b"
+    },
+    {
+      "path": "chorais/execution/__init__.py",
+      "sha256": "7c0a6a86b02cf8c3b696f67f84c9be56607208da286578776344f603637bfe55"
+    },
+    {
+      "path": "chorais/execution/federation_metadata_bridge.py",
+      "sha256": "03daf5779bf258df4a31b07ab452a5a227c2a4e173e6426aa3a59c7fd5dfaaac"
+    },
+    {
+      "path": "chorais/execution/registry_entry_boundary_adapter.py",
+      "sha256": "5d95d6c3ed142fa348707041302e9f96eefde46df444e4504bbab1d7afa35906"
+    },
+    {
+      "path": "chorais/execution/registry_federation_readiness_contract.py",
+      "sha256": "1f8e2737fcbe9ff8d82018bf6bc18a06adfb7ee9c646c388c2dabec2057ff75d"
+    },
+    {
+      "path": "chorais/execution/registry_security_gate_contract.py",
+      "sha256": "ea2372c4d37527712a82cd10847d872fe68b4de948b55fcf8aaedcd14f80f852"
+    },
+    {
+      "path": "chorais/execution/runtime_evaluator_invocation.py",
+      "sha256": "255b337bb4c64e144334739180e28a5631cdc146bd46cfdb0f5e3a5d56341b33"
+    },
+    {
+      "path": "chorais/execution/runtime_replay.py",
+      "sha256": "0cddb4c277330f6bbdfc59d093b7426abf8f982cc83232d12dfa309a80b02263"
+    },
+    {
+      "path": "chorais/execution/runtime_security_enforcement.py",
+      "sha256": "535dc83e92c366148d7438831a78f400042b6ca32cf72d877c885b5a2cc305a8"
+    },
+    {
+      "path": "chorais/execution/security_determinism.py",
+      "sha256": "cbe8dc2ce11507281dd472a809d66d3143bebf9c7bd8fff27d7d3a62d32eba37"
+    },
+    {
+      "path": "chorais/execution/security_diagnostics.py",
+      "sha256": "a44b3afb8c9e9a672630ea02391baaf9daae4663cb8279f36a86cdbaa0fc6b44"
+    },
+    {
+      "path": "chorais/execution/security_provenance.py",
+      "sha256": "4d43a2ed50ac5348949f7b6f8370f81f62d0c21cc77cf0a0913df25453983ab9"
+    },
+    {
+      "path": "chorais/execution/security_replay_enforcement.py",
+      "sha256": "f63174b170afba96bf337ca68bafa9cd6c7465ce6ddf8d3e38b7d71aca80087e"
+    },
+    {
+      "path": "chorais/registry_entry_boundary_adapter.py",
+      "sha256": "dbc286af7de5f44ba8841c9462cd56887bf890a681c96a6466e7ab29ac5526b9"
+    },
+    {
+      "path": "chorais/scena/execution_envelope.py",
+      "sha256": "ee458d28142dde6d2b8211f6aaa20c5aff82597520b4887c1e31e77eae1e97bb"
+    },
+    {
+      "path": "docs/specs/security/X.8.4.1.loader-discovery-security-gate.md",
+      "sha256": "de3b26057c45894284f72677a64a60cf950157e2022805adba509a2486c912e1"
+    },
+    {
+      "path": "docs/specs/security/X.8.4.2.binding-trust-enforcement.md",
+      "sha256": "dc6aed48d60ce4ffd73e59b6f098b6255b35f4fed33b38435d8a73dcfbbdfcf8"
+    },
+    {
+      "path": "docs/specs/security/X.8.4.3.security-posture-model.md",
+      "sha256": "b6be20db1e1ac3b75a86827461c77bac34415fee7bb2dc05cb5d46388e9ae9ad"
+    },
+    {
+      "path": "docs/specs/security/X.8.4.4.runtime-security-enforcement.md",
+      "sha256": "de9b1242a6884ba10a1eff2a7d1d7e7ec478c30b597fcd879228ea661cae5620"
+    },
+    {
+      "path": "docs/specs/security/X.8.4.5.federated-security.md",
+      "sha256": "34723ca8123150d227cc47f30dc85503a0f3da151ce2b963cf3bd91a6b1703be"
+    },
+    {
+      "path": "docs/specs/security/X.8.4.6.security-provenance-model.md",
+      "sha256": "f17a2ff3d506d581ea4d5b8c7b2e8e65ebe201fc931c8880f483c915f4d4c685"
+    },
+    {
+      "path": "docs/specs/security/X.8.4.7.security-diagnostics-model.md",
+      "sha256": "9f1c59987266b3bb494f9f8da6b694c9bb8a88d3aeebea5836c50ac3518159f3"
+    },
+    {
+      "path": "docs/specs/security/X.8.4.8.security-determinism-model.md",
+      "sha256": "168c7190eda16412c4aa2bc84cc18bf84eba74f1bea01292830c94536c3e3335"
+    },
+    {
+      "path": "docs/specs/security/X.8.4.9.security-replay-enforcement.md",
+      "sha256": "43b4f3bec28d7c76e7e6cf05412eb64949c3bad98fc3cde9e204bfe37b5592a6"
+    }
+  ],
+  "canonicalization": "json.dumps(sort_keys=True,separators=(\",\",\":\"))",
+  "ticket": "X.8.4.10",
+  "tranche": "X.8.4",
+  "x84_conformance_hash": "2d91f8dfcbb4498b7120126cc471d050d2a7393f4d8906efff5a0db1a47380c8"
+}

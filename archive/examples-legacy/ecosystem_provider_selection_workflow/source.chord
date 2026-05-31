@@ -1,0 +1,27 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > ProviderSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > ProviderSelection@1.0.0 {
+  stage ResolveProvider {
+    tool provider_select(model: "upper-v1", persona: "analyst-core")
+    goto InvokeProvider
+  }
+
+  stage InvokeProvider {
+    tool provider_invoke(adapter: "upper-ops")
+  }
+
+  run {
+    chorus: ProviderSuite@1.0
+  }
+}

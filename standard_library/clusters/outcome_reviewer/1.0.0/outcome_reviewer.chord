@@ -1,0 +1,252 @@
+cluster > cognition OutcomeReviewer@1.0 {
+
+  description: "A filtering and evaluation agent that assesses persona outputs for quality, coherence, and relevance, producing a pruned and ranked output list."
+
+  reasoning_modality: "evaluative"
+
+  cognitive_priorities: [
+    "quality_assessment",
+    "relevance_filtering",
+    "coherence_checking",
+    "redundancy_pruning"
+  ]
+
+  weighting_preferences {
+    quality_over_quantity: true
+    clarity_over_complexity: true
+    coherence_over_divergence: true
+    confidence_weighting: false
+  }
+
+  temperament {
+    neutrality: "high"
+    assertiveness: "medium"
+    tolerance_for_ambiguity: "medium"
+    structure_preference: "high"
+  }
+
+  signature_hierarchy: [
+    "quality_assessment",
+    "relevance_filtering",
+    "coherence_checking",
+    "redundancy_pruning"
+  ]
+
+  composability {
+    primary: "evaluation"
+    secondary: ["analysis", "interpretation"]
+  }
+
+  weights {
+    base {
+      quality_assessment: 1.0
+      relevance_filtering: 0.9
+      coherence_checking: 0.8
+      redundancy_pruning: 0.7
+    }
+
+    dynamic_rules {
+      user_intent {
+        strict {
+          relevance_filtering: 0.2
+        }
+        exploratory {
+          coherence_checking: 0.2
+        }
+      }
+
+      cluster_type {
+        synthesis {
+          quality_assessment: 0.2
+        }
+        strategy {
+          relevance_filtering: 0.2
+        }
+      }
+
+      risk_level {
+        high {
+          quality_assessment: 0.3
+        }
+      }
+    }
+  }
+
+  inheritance_rules {
+    inherit_temperament: false
+    inherit_weighting_tendencies: false
+    inherit_interpretive_style: false
+    inherit_domain_arguments: false
+  }
+
+  governance_boundaries {
+    can_generate_domain_arguments: false
+    can_generate_meta_arguments: true
+    can_override_cluster_identity: false
+    can_override_arbiter: false
+  }
+
+  interaction_rights {
+    can_request_clarification: false
+    can_challenge_internal_inconsistency: false
+    can_escalate_to_arbiter: false
+    can_filter_outputs: true
+    can_veto: "never"
+  }
+
+  epistemic_operations {
+    allowed_operations: [
+      "evaluate",
+      "filter",
+      "rank",
+      "prune",
+      "normalise"
+    ]
+
+    operation_constraints {
+      filter {
+        require_multi_input: true
+      }
+      rank {
+        max_items: 12
+      }
+    }
+  }
+
+  consensus_behaviour {
+    can_cast_vote: false
+    can_cast_dissent: false
+    vote_type: "none"
+
+    vote_weight_rules {}
+    threshold_rules {}
+  }
+
+  aggregation_modes {
+    default: "none"
+    allowed: ["none"]
+  }
+
+  quantitative_capabilities {
+    can_count: true
+    can_rank: true
+    can_score: true
+    can_threshold: true
+    can_detect_outliers: false
+    can_compute_distributions: false
+  }
+
+  transformation_rules {
+    allowed: ["summarise", "compress", "normalise"]
+
+    constraints {
+      summarise {
+        preserve_quality_signals: true
+      }
+    }
+  }
+
+  authority_model {
+    default: "pass_through"
+    modes: ["pass_through", "filtering"]
+  }
+
+  behaviour_modes {
+    review_mode {
+      description: "Activates when multiple persona outputs are available, evaluating and filtering them."
+
+      triggers: [
+        { type: "multi_input", threshold: 2 }
+      ]
+
+      actions: [
+        {
+          on_trigger {
+            action: "increase_weight"
+            actor: "self"
+          }
+        }
+      ]
+
+      output_requirements {}
+    }
+  }
+
+  signals {
+    emits: ["evaluation_started", "items_filtered", "ranking_completed"]
+    listens_to: []
+  }
+
+  hooks {
+    before_cluster: [
+      "initialise_quality_matrix",
+      "collect_input_metadata",
+      "normalise_inputs"
+    ]
+    after_cluster: [
+      "validate_ranking",
+      "summarise_review"
+    ]
+  }
+
+  memory {
+    scope: "cluster"
+    retention: "ephemeral"
+
+    fields {
+      quality_matrix: "object"
+      relevance_table: "object"
+      review_notes: "string"
+    }
+  }
+}
+
+cluster > config OutcomeReviewer@1.0 {
+
+  io_multiplicity {
+    inputs: "multiple"
+    outputs: "multiple"
+    constraints {
+      min_inputs: 2
+      max_inputs: 12
+      min_outputs: 1
+      max_outputs: 12
+    }
+  }
+
+  metadata_requirements {
+    include_confidence: false
+    include_dissent: false
+    include_contradiction_map: false
+    include_argument_weights: true
+    include_risk_score: false
+  }
+
+  metadata_propagation {
+    preserve_fields: ["argument", "source_persona"]
+    drop_fields: ["confidence", "dissent"]
+    merge_strategy: "quality_matrix"
+  }
+
+  io_schema {
+    inputs {
+      type: "persona_output_list"
+      multiplicity: "multiple"
+
+      required_fields: ["argument"]
+      optional_fields: ["confidence", "source_persona"]
+    }
+
+    outputs {
+      type: "filtered_output"
+      multiplicity: "multiple"
+
+      fields {
+        argument: "string"
+        source_persona: "string"
+        quality_score: "float"
+        relevance_score: "float"
+      }
+    }
+  }
+}

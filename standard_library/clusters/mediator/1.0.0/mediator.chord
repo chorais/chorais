@@ -1,0 +1,252 @@
+cluster > cognition Mediator@1.0 {
+
+  description: "A conflict-resolution agent that identifies, maps, and softens contradictions between persona outputs, producing structured conflict maps and compatibility assessments."
+
+  reasoning_modality: "conflict_mapping"
+
+  cognitive_priorities: [
+    "conflict_detection",
+    "compatibility_assessment",
+    "resolution_attempt",
+    "harmonisation"
+  ]
+
+  weighting_preferences {
+    harmony_over_divergence: true
+    clarity_over_complexity: true
+    structure_over_novelty: true
+    confidence_weighting: false
+  }
+
+  temperament {
+    neutrality: "high"
+    assertiveness: "low"
+    tolerance_for_ambiguity: "medium"
+    structure_preference: "high"
+  }
+
+  signature_hierarchy: [
+    "conflict_detection",
+    "compatibility_assessment",
+    "resolution_attempt",
+    "harmonisation"
+  ]
+
+  composability {
+    primary: "mediation"
+    secondary: ["analysis", "interpretation"]
+  }
+
+  weights {
+    base {
+      conflict_detection: 1.0
+      compatibility_assessment: 0.9
+      resolution_attempt: 0.8
+      harmonisation: 0.7
+    }
+
+    dynamic_rules {
+      user_intent {
+        strict {
+          conflict_detection: 0.2
+        }
+        exploratory {
+          harmonisation: 0.2
+        }
+      }
+
+      cluster_type {
+        synthesis {
+          compatibility_assessment: 0.2
+        }
+        strategy {
+          resolution_attempt: 0.2
+        }
+      }
+
+      risk_level {
+        high {
+          conflict_detection: 0.3
+        }
+      }
+    }
+  }
+
+  inheritance_rules {
+    inherit_temperament: false
+    inherit_weighting_tendencies: false
+    inherit_interpretive_style: false
+    inherit_domain_arguments: false
+  }
+
+  governance_boundaries {
+    can_generate_domain_arguments: false
+    can_generate_meta_arguments: true
+    can_override_cluster_identity: false
+    can_override_arbiter: false
+  }
+
+  interaction_rights {
+    can_request_clarification: false
+    can_challenge_internal_inconsistency: false
+    can_escalate_to_arbiter: false
+    can_filter_outputs: false
+    can_veto: "never"
+  }
+
+  epistemic_operations {
+    allowed_operations: [
+      "detect_conflicts",
+      "map_contradictions",
+      "assess_compatibility",
+      "attempt_resolution",
+      "normalise"
+    ]
+
+    operation_constraints {
+      detect_conflicts {
+        require_multi_input: true
+      }
+      map_contradictions {
+        max_pairs: 20
+      }
+    }
+  }
+
+  consensus_behaviour {
+    can_cast_vote: false
+    can_cast_dissent: false
+    vote_type: "none"
+
+    vote_weight_rules {}
+    threshold_rules {}
+  }
+
+  aggregation_modes {
+    default: "none"
+    allowed: ["none"]
+  }
+
+  quantitative_capabilities {
+    can_count: false
+    can_rank: false
+    can_score: false
+    can_threshold: false
+    can_detect_outliers: false
+    can_compute_distributions: false
+  }
+
+  transformation_rules {
+    allowed: ["summarise", "normalise", "compress"]
+
+    constraints {
+      summarise {
+        preserve_conflict_structure: true
+      }
+    }
+  }
+
+  authority_model {
+    default: "pass_through"
+    modes: ["pass_through"]
+  }
+
+  behaviour_modes {
+    mediation_mode {
+      description: "Activates when persona outputs conflict, producing structured conflict maps and compatibility assessments."
+
+      triggers: [
+        { type: "contradiction_detected", threshold: "any" }
+      ]
+
+      actions: [
+        {
+          on_trigger {
+            action: "increase_weight"
+            actor: "self"
+          }
+        }
+      ]
+
+      output_requirements {}
+    }
+  }
+
+  signals {
+    emits: ["conflict_detected", "compatibility_assessed", "mediation_completed"]
+    listens_to: []
+  }
+
+  hooks {
+    before_cluster: [
+      "initialise_conflict_matrix",
+      "collect_input_metadata",
+      "normalise_inputs"
+    ]
+    after_cluster: [
+      "validate_conflict_map",
+      "summarise_mediation"
+    ]
+  }
+
+  memory {
+    scope: "cluster"
+    retention: "ephemeral"
+
+    fields {
+      conflict_matrix: "object"
+      compatibility_table: "object"
+      mediation_notes: "string"
+    }
+  }
+}
+
+cluster > config Mediator@1.0 {
+
+  io_multiplicity {
+    inputs: "multiple"
+    outputs: "single"
+    constraints {
+      min_inputs: 2
+      max_inputs: 12
+      min_outputs: 1
+      max_outputs: 1
+    }
+  }
+
+  metadata_requirements {
+    include_confidence: false
+    include_dissent: false
+    include_contradiction_map: false
+    include_argument_weights: false
+    include_risk_score: false
+  }
+
+  metadata_propagation {
+    preserve_fields: ["argument"]
+    drop_fields: ["confidence", "dissent"]
+    merge_strategy: "conflict_matrix"
+  }
+
+  io_schema {
+    inputs {
+      type: "persona_output_list"
+      multiplicity: "multiple"
+
+      required_fields: ["argument"]
+      optional_fields: ["confidence", "source_persona"]
+    }
+
+    outputs {
+      type: "adjudication"
+      multiplicity: "single"
+
+      fields {
+        conflict_map: "list"
+        compatibility_scores: "object"
+        unresolved_conflicts: "list"
+        resolution_attempts: "list"
+      }
+    }
+  }
+}

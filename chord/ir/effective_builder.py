@@ -1,0 +1,3055 @@
+"""Effective IR builder: validated IR -> executable semantic IR (Task 4)."""
+
+from __future__ import annotations
+
+import ast
+import copy
+from dataclasses import dataclass
+import re
+from typing import Any, Protocol
+
+from chorais.governance_metadata_family import find_legacy_governance_fields
+from chord.ir.pipe_registry import PipeRegistry
+
+from chord.ir.normalizer import GraphNormalizer
+from chorais.registry_entry_boundary_adapter import (
+    attach_boundary_metadata,
+    BoundaryContext,
+    construct_registry_entry,
+    record_boundary_diagnostics,
+    validate_registry_entry,
+)
+from chorais.execution.evaluators.contract import EvaluatorContext, EvaluatorMetadata
+from chorais.execution.precedence_engine import (
+    EvaluatorSignal,
+    PrecedenceArbitrationEngine,
+    PrecedenceResultState,
+)
+from chorais.execution.governance_metadata_bridge import (
+    GovernanceBridgeContext,
+    GovernanceMetadataError,
+    attach_governance_metadata,
+    project_governance_metadata,
+    record_governance_diagnostics,
+    validate_governance_metadata_authoritative,
+)
+from chorais.registry_entry_boundary_adapter import RegistryEntry
+from chorais.execution.shim_lifecycle_bridge import (
+    ShimLifecycleContext,
+    RegistryShimForbiddenError,
+    ShimLifecycleViolation,
+    attach_shim_coupling_metadata,
+    attach_shim_metadata,
+    default_shim_metadata,
+    evaluate_shim_lifecycle_authoritative,
+    record_shim_diagnostics,
+    validate_shim_metadata,
+)
+from chorais.execution.federation_metadata_bridge import (
+    FederationContext,
+    attach_federation_metadata,
+    project_federation_metadata,
+    record_federation_diagnostics,
+    validate_federation_metadata,
+)
+from chorais.runtime.governance_provider_pipe_contract import RUNTIME_GOVERNANCE_SCHEMA_VERSION
+from chord.ir.types import (
+    AllowEffectiveIR,
+    ArtifactPatternIR,
+    AssemblyIR,
+    BooleanIR,
+    ChordFileIR,
+    ChorusEffectiveIR,
+    ChorusIR,
+    ClusterEffectiveIR,
+    ClusterIR,
+    EffectiveAssemblyIR,
+    ExpansionIR,
+    GraphDirectiveIR,
+    GraphIR,
+    GovernanceEnvelopeIR,
+    HeredocIR,
+    InterpolatedStringIR,
+    InterpolationIR,
+    ListIR,
+    IngressEntryEffectiveIR,
+    IngressEffectiveIR,
+    MemoryConfigEffectiveIR,
+    MetadataIR,
+    NameVersionRef,
+    MapIR,
+    NodeIR,
+    NullIR,
+    NumberIR,
+    OverrideIR,
+    PipeCallIR,
+    PostureDefinitionIR,
+    PersonaEffectiveIR,
+    PersonaIR,
+    ProfileDefinitionIR,
+    ProviderConfigEffectiveIR,
+    ReferenceIR,
+    ResourceCategoryEffectiveIR,
+    ResourcesEffectiveIR,
+    RegistryOverlayEffectiveIR,
+    RunChorusEffectiveIR,
+    ScenaArtifactGraphEffectiveIR,
+    ScenaEffectiveIR,
+    ScenaIR,
+    ScalarIR,
+    StageGovernanceIR,
+    StageIR,
+    TransitionIR,
+    InvocationIR,
+    SafetyEffectiveIR,
+    StringIR,
+    ValueIR,
+    DenyEffectiveIR,
+)
+
+
+class EffectiveIRError(Exception):
+    pass
+
+
+class EffectiveIRBuilderError(EffectiveIRError):
+    pass
+
+
+class ReferenceResolutionError(EffectiveIRBuilderError):
+    pass
+
+
+class OverrideResolutionError(EffectiveIRBuilderError):
+    pass
+
+
+class AliasResolutionError(EffectiveIRBuilderError):
+    pass
+
+
+class MetadataPropagationError(EffectiveIRBuilderError):
+    pass
+
+
+class GovernanceDiagnosticCode:
+    UNKNOWN_PROFILE_REFERENCE = "governance.profile.unknown_reference"
+    AMBIGUOUS_PROFILE_REFERENCE = "governance.profile.ambiguous_reference"
+    UNKNOWN_POSTURE_REFERENCE = "governance.posture.unknown_reference"
+    CONFLICTING_POSTURE_DECLARATION = "governance.posture.conflicting_declaration"
+    REQUIRES_VIOLATION = "governance.posture.requires_violation"
+    FORBIDS_VIOLATION = "governance.posture.forbids_violation"
+    INVALID_POSTURE_BLOCK_NAME = "governance.posture.invalid_block_name"
+    INVALID_POSTURE_BLOCK_SHAPE = "governance.posture.invalid_block_shape"
+    INVALID_POSTURE_KEY_TYPE = "governance.posture.invalid_key_type"
+    INVALID_POSTURE_VALUE_TYPE = "governance.posture.invalid_value_type"
+    INVALID_GOVERNANCE_BLOCK_SHAPE = "governance.merge.invalid_block_shape"
+    UNSUPPORTED_GOVERNANCE_BLOCK_NAME = "governance.merge.unsupported_block_name"
+    # RESERVED for future use in X.5.8+: non-deterministic merge detection when multiple profiles
+    # define overlapping keys with different values and no deterministic merge order can resolve.
+    NON_DETERMINISTIC_MERGE = "governance.merge.non_deterministic"
+
+
+@dataclass(frozen=True, slots=True)
+class GovernanceDiagnostic:
+    code: str
+    message: str
+    stage: str  # "load", "merge", "posture_validation", "effective_ir"
+    entity_kind: str
+    entity_name_version: str
+    source_file: str | None
+    source_span: str | None
+    profiles: tuple[str, ...]
+    posture_ref: str | None
+    details: dict[str, object]
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "code": self.code,
+            "message": self.message,
+            "stage": self.stage,
+            "entity": {
+                "kind": self.entity_kind,
+                "name_version": self.entity_name_version,
+            },
+            "source": {
+                "file": self.source_file,
+                "span": self.source_span,
+            },
+            "governance": {
+                "profiles": list(self.profiles),
+                "posture_ref": self.posture_ref,
+            },
+            "details": copy.deepcopy(self.details),
+        }
+
+
+class GovernanceValidationError(EffectiveIRBuilderError):
+    """Structured posture/profile validation error for governance envelope resolution."""
+
+    def __init__(self, message: str, diagnostics: list[GovernanceDiagnostic]) -> None:
+        super().__init__(message)
+        self.diagnostics = tuple(diagnostics)
+
+    def diagnostics_as_dicts(self) -> tuple[dict[str, object], ...]:
+        return tuple(d.to_dict() for d in self.diagnostics)
+
+
+class UnknownOverrideTargetError(OverrideResolutionError):
+    pass
+
+
+class AmbiguousOverrideTargetError(OverrideResolutionError):
+    pass
+
+
+class InvalidOverrideFieldTypeError(OverrideResolutionError):
+    pass
+
+
+class UnknownAliasReferenceError(AliasResolutionError):
+    pass
+
+
+class UnknownNameVersionRefError(ReferenceResolutionError):
+    pass
+
+
+class UnknownReferenceResolutionError(ReferenceResolutionError):
+    pass
+
+
+class InvalidReferencePathError(ReferenceResolutionError):
+    pass
+
+
+class ReferenceToNonValueError(ReferenceResolutionError):
+    pass
+
+
+class ScenaArtifactDeniedError(EffectiveIRBuilderError):
+    pass
+
+
+class ScenaArtifactMissingError(EffectiveIRBuilderError):
+    pass
+
+
+class ScenaArtifactFilterConflictError(EffectiveIRBuilderError):
+    pass
+
+
+@dataclass(slots=True)
+class ResolutionContext:
+    assembly_inputs: dict[str, ValueIR]
+    node_ids: set[str]
+    uses: dict[str, NameVersionRef]
+    alias_fields: dict[str, dict[str, ValueIR]]
+
+
+class ScenaRegistry(Protocol):
+    """Registry contract used for scena->chorus resolution in effective builder."""
+
+    choruses: dict[str, object]
+
+    def get_chorus(self, key: str) -> object | None:
+        ...
+
+    def merged_registry_entries(self) -> dict[str, ScalarIR]:
+        ...
+
+
+_SCENA_RESOURCE_CATEGORY_ORDER: tuple[str, ...] = (
+    "compute",
+    "memory",
+    "gpu",
+    "npu",
+    "network",
+    "tokens",
+    "concurrency",
+    "time",
+)
+_SCENA_RESOURCE_CATEGORY_ORDER_SET: frozenset[str] = frozenset(_SCENA_RESOURCE_CATEGORY_ORDER)
+_SCENA_FILTER_KIND_ALIASES: dict[str, tuple[str, ...]] = {
+    "personas": ("personas", "persona"),
+    "clusters": ("clusters", "cluster"),
+    "assemblies": ("assemblies", "assembly"),
+    "choruses": ("choruses", "chorus"),
+}
+
+
+class EffectiveIRBuilder:
+    """Top-level transformer from validated IR to Effective IR objects.
+
+    Notes for Task 4.1:
+    - Assumes input IR is already validated (Task 3).
+    - Produces new Effective IR objects.
+    - Does not mutate the source IR.
+    """
+
+    def __init__(self, file_ir: ChordFileIR):
+        self.file_ir = file_ir
+        self._pipe_registry = PipeRegistry()
+        self.boundary_diagnostics: list[dict[str, Any]] = []
+        self.compatibility_diagnostics: list[dict[str, Any]] = []
+        self.precedence_diagnostics: list[dict[str, Any]] = []
+        self.precedence_metadata: dict[str, dict[str, Any]] = {}
+        self.governance_diagnostics: list[dict[str, Any]] = []
+        self.governance_metadata: dict[str, dict[str, Any]] = {}
+        self.shim_diagnostics: list[dict[str, Any]] = []
+        self.federation_metadata: dict[str, dict[str, Any]] = {}
+        self.federation_diagnostics: list[dict[str, Any]] = []
+
+    _GOVERNANCE_BLOCKS: tuple[str, ...] = (
+        "identity",
+        "governance",
+        "behavioral",
+        "lifecycle",
+        "forensics",
+        "ethics",
+        "compatibility",
+        "metadata",
+    )
+    _DEFAULT_PROFILE_REF = "chorais@1.0"
+
+    @staticmethod
+    def _trace(lines: list[str] | None, message: str) -> None:
+        if lines is not None:
+            lines.append(message)
+
+    @staticmethod
+    def _entity_kind_from_ref(entity_ref: str) -> str:
+        name = entity_ref.split("@", 1)[0].lower()
+        if name in {"persona", "cluster", "assembly", "chorus", "scena"}:
+            return name
+        # Call sites pass Name@Version only; kind is provided separately when available.
+        return "unknown"
+
+    def _governance_diagnostic(
+        self,
+        *,
+        code: str,
+        message: str,
+        stage: str,
+        entity_kind: str,
+        entity_ref: str,
+        profiles: list[str],
+        posture_ref: str | None,
+        details: dict[str, object] | None = None,
+        source_file: str | None = None,
+        source_span: str | None = None,
+    ) -> GovernanceDiagnostic:
+        return GovernanceDiagnostic(
+            code=code,
+            message=message,
+            stage=stage,
+            entity_kind=entity_kind,
+            entity_name_version=entity_ref,
+            source_file=source_file or "<unknown>",
+            source_span=source_span or "<unknown>",
+            profiles=tuple(profiles),
+            posture_ref=posture_ref,
+            details=copy.deepcopy(details or {}),
+        )
+
+    def _raise_governance_error(
+        self,
+        *,
+        message: str,
+        diagnostics: list[GovernanceDiagnostic],
+    ) -> None:
+        raise GovernanceValidationError(message, diagnostics)
+
+    def _empty_governance_blocks(self) -> dict[str, dict[str, ValueIR]]:
+        return {name: {} for name in self._GOVERNANCE_BLOCKS}
+
+    def _clone_governance_blocks(
+        self,
+        blocks: dict[str, dict[str, ValueIR]],
+    ) -> dict[str, dict[str, ValueIR]]:
+        return {
+            name: copy.deepcopy(blocks.get(name, {}))
+            for name in self._GOVERNANCE_BLOCKS
+        }
+
+    def _map_entries_or_empty(self, value: ValueIR | None) -> dict[str, ValueIR]:
+        if isinstance(value, MapIR):
+            return copy.deepcopy(value.entries)
+        return {}
+
+    def _merge_flat_map_values(
+        self,
+        base: dict[str, ValueIR],
+        override: dict[str, ValueIR],
+    ) -> dict[str, ValueIR]:
+        merged = copy.deepcopy(base)
+        for key, value in override.items():
+            merged[key] = copy.deepcopy(value)
+        return merged
+
+    def _extract_profile_blocks(
+        self,
+        profile_ir: ProfileDefinitionIR,
+    ) -> dict[str, dict[str, ValueIR]]:
+        blocks = self._empty_governance_blocks()
+        blocks["identity"] = copy.deepcopy(profile_ir.identity)
+        blocks["governance"] = copy.deepcopy(profile_ir.governance)
+        blocks["compatibility"] = copy.deepcopy(profile_ir.compatibility)
+        blocks["behavioral"] = self._map_entries_or_empty(profile_ir.metadata.get("behavioral"))
+        blocks["lifecycle"] = self._map_entries_or_empty(profile_ir.metadata.get("lifecycle"))
+        blocks["forensics"] = self._map_entries_or_empty(profile_ir.metadata.get("forensics"))
+        blocks["ethics"] = self._map_entries_or_empty(profile_ir.metadata.get("ethics"))
+        blocks["metadata"] = self._map_entries_or_empty(profile_ir.metadata.get("metadata"))
+        return blocks
+
+    def _merge_profile_blocks(
+        self,
+        profile_irs: list[ProfileDefinitionIR],
+    ) -> dict[str, dict[str, ValueIR]]:
+        merged = self._empty_governance_blocks()
+        for profile_ir in profile_irs:
+            profile_blocks = self._extract_profile_blocks(profile_ir)
+            for block_name in self._GOVERNANCE_BLOCKS:
+                merged[block_name] = self._merge_flat_map_values(
+                    merged[block_name],
+                    profile_blocks[block_name],
+                )
+        return merged
+
+    def _resolve_profiles(
+        self,
+        *,
+        entity_kind: str,
+        entity_ref: str,
+        profile_refs: list[str],
+    ) -> list[ProfileDefinitionIR]:
+        profiles: list[ProfileDefinitionIR] = []
+        diagnostics: list[GovernanceDiagnostic] = []
+        for profile_ref in profile_refs:
+            profile_ir = self.file_ir.profiles.get(profile_ref)
+            if profile_ir is None:
+                diagnostics.append(
+                    self._governance_diagnostic(
+                        code=GovernanceDiagnosticCode.UNKNOWN_PROFILE_REFERENCE,
+                        message=(
+                            f"Unknown profile '{profile_ref}' referenced by "
+                            f"{entity_kind} '{entity_ref}'."
+                        ),
+                        stage="load",
+                        entity_kind=entity_kind,
+                        entity_ref=entity_ref,
+                        profiles=profile_refs,
+                        posture_ref=None,
+                        details={"profile_ref": profile_ref},
+                    )
+                )
+                continue
+            profiles.append(profile_ir)
+        if diagnostics:
+            self._raise_governance_error(
+                message=f"Profile resolution failed for {entity_kind} '{entity_ref}'.",
+                diagnostics=diagnostics,
+            )
+        return profiles
+
+    def _resolve_profile_posture_ref(
+        self,
+        *,
+        entity_kind: str,
+        entity_ref: str,
+        profile_refs: list[str],
+        profiles: list[ProfileDefinitionIR],
+    ) -> str | None:
+        posture_refs = [
+            profile.posture
+            for profile in profiles
+            if isinstance(profile.posture, str) and profile.posture
+        ]
+        if not posture_refs:
+            return None
+        unique = sorted(set(posture_refs))
+        if len(unique) == 1:
+            return unique[0]
+        diagnostics = [
+            self._governance_diagnostic(
+                code=GovernanceDiagnosticCode.CONFLICTING_POSTURE_DECLARATION,
+                message=(
+                    f"Conflicting posture declarations for {entity_kind} '{entity_ref}': "
+                    f"'{unique[0]}' vs '{unique[1]}'."
+                ),
+                stage="merge",
+                entity_kind=entity_kind,
+                entity_ref=entity_ref,
+                profiles=profile_refs,
+                posture_ref=None,
+                details={
+                    "profile_refs": [f"{p.name}@{p.version}" for p in profiles],
+                    "posture_refs": unique,
+                },
+            )
+        ]
+        self._raise_governance_error(
+            message=f"Posture resolution failed for {entity_kind} '{entity_ref}'.",
+            diagnostics=diagnostics,
+        )
+
+    def _resolve_posture_definition(
+        self,
+        *,
+        entity_kind: str,
+        entity_ref: str,
+        profiles: list[str],
+        posture_ref: str | None,
+    ) -> PostureDefinitionIR | None:
+        if posture_ref is None:
+            return None
+        posture_ir = self.file_ir.postures.get(posture_ref)
+        if posture_ir is None:
+            self._raise_governance_error(
+                message=f"Posture resolution failed for {entity_kind} '{entity_ref}'.",
+                diagnostics=[
+                    self._governance_diagnostic(
+                        code=GovernanceDiagnosticCode.UNKNOWN_POSTURE_REFERENCE,
+                        message=(
+                            f"Unknown posture '{posture_ref}' referenced by "
+                            f"{entity_kind} '{entity_ref}'."
+                        ),
+                        stage="load",
+                        entity_kind=entity_kind,
+                        entity_ref=entity_ref,
+                        profiles=profiles,
+                        posture_ref=posture_ref,
+                        details={"posture_ref": posture_ref},
+                    )
+                ],
+            )
+        return posture_ir
+
+    def _validate_governance_block_entries(
+        self,
+        *,
+        entity_kind: str,
+        entity_ref: str,
+        profiles: list[str],
+        posture_ref: str | None,
+        field_name: str,
+        block_name: str,
+        entries: dict[object, object],
+    ) -> list[GovernanceDiagnostic]:
+        diagnostics: list[GovernanceDiagnostic] = []
+        for key, value in entries.items():
+            if not isinstance(key, str):
+                diagnostics.append(
+                    self._governance_diagnostic(
+                        code=GovernanceDiagnosticCode.INVALID_POSTURE_KEY_TYPE,
+                        message=(
+                            f"Posture '{posture_ref}' contains non-string key in {field_name}.{block_name} "
+                            f"for {entity_kind} '{entity_ref}'."
+                        ),
+                        stage="posture_validation",
+                        entity_kind=entity_kind,
+                        entity_ref=entity_ref,
+                        profiles=profiles,
+                        posture_ref=posture_ref,
+                        details={
+                            "field": field_name,
+                            "block": block_name,
+                            "key": repr(key),
+                            "expected_type": "string",
+                            "actual_type": type(key).__name__,
+                        },
+                    )
+                )
+            if not isinstance(value, ValueIR):
+                diagnostics.append(
+                    self._governance_diagnostic(
+                        code=GovernanceDiagnosticCode.INVALID_POSTURE_VALUE_TYPE,
+                        message=(
+                            f"Posture '{posture_ref}' contains invalid value type in "
+                            f"{field_name}.{block_name}.{key!s} for {entity_kind} '{entity_ref}'."
+                        ),
+                        stage="posture_validation",
+                        entity_kind=entity_kind,
+                        entity_ref=entity_ref,
+                        profiles=profiles,
+                        posture_ref=posture_ref,
+                        details={
+                            "field": field_name,
+                            "block": block_name,
+                            "key": str(key),
+                            "expected_type": "ValueIR",
+                            "actual_type": type(value).__name__,
+                        },
+                    )
+                )
+        return diagnostics
+
+    def _normalize_inline_governance_blocks(
+        self,
+        *,
+        entity_kind: str,
+        entity_ref: str,
+        profile_refs: list[str],
+        inline_blocks: dict[str, dict[str, ValueIR]],
+    ) -> dict[str, dict[str, ValueIR]]:
+        normalized = self._empty_governance_blocks()
+        diagnostics: list[GovernanceDiagnostic] = []
+
+        for block_name, block_value in inline_blocks.items():
+            if block_name not in normalized:
+                diagnostics.append(
+                    self._governance_diagnostic(
+                        code=GovernanceDiagnosticCode.UNSUPPORTED_GOVERNANCE_BLOCK_NAME,
+                        message=(
+                            f"Unsupported governance block '{block_name}' in {entity_kind} '{entity_ref}'."
+                        ),
+                        stage="merge",
+                        entity_kind=entity_kind,
+                        entity_ref=entity_ref,
+                        profiles=profile_refs,
+                        posture_ref=None,
+                        details={"block": block_name},
+                    )
+                )
+                continue
+
+            if not isinstance(block_value, dict):
+                diagnostics.append(
+                    self._governance_diagnostic(
+                        code=GovernanceDiagnosticCode.INVALID_GOVERNANCE_BLOCK_SHAPE,
+                        message=(
+                            f"Governance block '{block_name}' for {entity_kind} '{entity_ref}' "
+                            f"must be a map."
+                        ),
+                        stage="merge",
+                        entity_kind=entity_kind,
+                        entity_ref=entity_ref,
+                        profiles=profile_refs,
+                        posture_ref=None,
+                        details={
+                            "block": block_name,
+                            "expected_type": "map",
+                            "actual_type": type(block_value).__name__,
+                        },
+                    )
+                )
+                continue
+
+            normalized[block_name] = copy.deepcopy(block_value)
+
+        if diagnostics:
+            self._raise_governance_error(
+                message=f"Governance merge preparation failed for {entity_kind} '{entity_ref}'.",
+                diagnostics=diagnostics,
+            )
+
+        return normalized
+
+    def _normalize_posture_constraint_blocks(
+        self,
+        *,
+        entity_kind: str,
+        entity_ref: str,
+        profiles: list[str],
+        posture_ref: str,
+        field_name: str,
+        field_value: dict[str, ValueIR],
+    ) -> dict[str, dict[str, ValueIR]]:
+        normalized = self._empty_governance_blocks()
+        diagnostics: list[GovernanceDiagnostic] = []
+
+        for block_name, block_value in field_value.items():
+            if block_name not in normalized:
+                diagnostics.append(
+                    self._governance_diagnostic(
+                        code=GovernanceDiagnosticCode.INVALID_POSTURE_BLOCK_NAME,
+                        message=(
+                            f"Posture '{posture_ref}' contains unsupported block '{block_name}' "
+                            f"in {field_name} for {entity_kind} '{entity_ref}'."
+                        ),
+                        stage="posture_validation",
+                        entity_kind=entity_kind,
+                        entity_ref=entity_ref,
+                        profiles=profiles,
+                        posture_ref=posture_ref,
+                        details={"field": field_name, "block": block_name},
+                    )
+                )
+                continue
+            if not isinstance(block_value, MapIR):
+                diagnostics.append(
+                    self._governance_diagnostic(
+                        code=GovernanceDiagnosticCode.INVALID_POSTURE_BLOCK_SHAPE,
+                        message=(
+                            f"Posture '{posture_ref}' block '{block_name}' in {field_name} must be a map "
+                            f"for {entity_kind} '{entity_ref}'."
+                        ),
+                        stage="posture_validation",
+                        entity_kind=entity_kind,
+                        entity_ref=entity_ref,
+                        profiles=profiles,
+                        posture_ref=posture_ref,
+                        details={
+                            "field": field_name,
+                            "block": block_name,
+                            "expected_type": "map",
+                            "actual_type": type(block_value).__name__,
+                        },
+                    )
+                )
+                continue
+            normalized[block_name] = copy.deepcopy(block_value.entries)
+            diagnostics.extend(
+                self._validate_governance_block_entries(
+                    entity_kind=entity_kind,
+                    entity_ref=entity_ref,
+                    profiles=profiles,
+                    posture_ref=posture_ref,
+                    field_name=field_name,
+                    block_name=block_name,
+                    entries=normalized[block_name],
+                )
+            )
+
+        if diagnostics:
+            self._raise_governance_error(
+                message=(
+                    f"Invalid posture {field_name} block(s) for {entity_kind} '{entity_ref}'."
+                ),
+                diagnostics=diagnostics,
+            )
+        return normalized
+
+    def _apply_posture_defaults(
+        self,
+        merged_blocks: dict[str, dict[str, ValueIR]],
+        defaults: dict[str, dict[str, ValueIR]],
+        *,
+        posture_trace: list[str] | None = None,
+    ) -> dict[str, dict[str, ValueIR]]:
+        result = self._clone_governance_blocks(merged_blocks)
+        for block_name in self._GOVERNANCE_BLOCKS:
+            block = result[block_name]
+            for key, value in defaults[block_name].items():
+                if key not in block:
+                    block[key] = copy.deepcopy(value)
+                    self._trace(
+                        posture_trace,
+                        f"applied default {block_name}.{key} = {value!r}",
+                    )
+        return result
+
+    def _validate_posture_requires(
+        self,
+        *,
+        entity_kind: str,
+        entity_ref: str,
+        profiles: list[str],
+        posture_ref: str,
+        merged_blocks: dict[str, dict[str, ValueIR]],
+        requires: dict[str, dict[str, ValueIR]],
+        posture_trace: list[str] | None = None,
+    ) -> None:
+        diagnostics: list[GovernanceDiagnostic] = []
+        for block_name in self._GOVERNANCE_BLOCKS:
+            merged_block = merged_blocks.get(block_name, {})
+            for key, required_value in requires[block_name].items():
+                actual_value = merged_block.get(key)
+                if actual_value is None or actual_value != required_value:
+                    diagnostics.append(
+                        self._governance_diagnostic(
+                            code=GovernanceDiagnosticCode.REQUIRES_VIOLATION,
+                            message=(
+                                f"Posture '{posture_ref}' requires {block_name}.{key} = {required_value!r} "
+                                f"on {entity_kind} '{entity_ref}', but found {actual_value!r}."
+                            ),
+                            stage="posture_validation",
+                            entity_kind=entity_kind,
+                            entity_ref=entity_ref,
+                            profiles=profiles,
+                            posture_ref=posture_ref,
+                            details={
+                                "block": block_name,
+                                "key": key,
+                                "expected": repr(required_value),
+                                "actual": repr(actual_value),
+                            },
+                        )
+                    )
+                    self._trace(
+                        posture_trace,
+                        f"requires failed {block_name}.{key}: expected {required_value!r}, actual {actual_value!r}",
+                    )
+                else:
+                    self._trace(
+                        posture_trace,
+                        f"requires passed {block_name}.{key}: {actual_value!r}",
+                    )
+        if diagnostics:
+            self._raise_governance_error(
+                message=(
+                    f"Posture requires validation failed for {entity_kind} '{entity_ref}'."
+                ),
+                diagnostics=diagnostics,
+            )
+
+    def _validate_posture_forbids(
+        self,
+        *,
+        entity_kind: str,
+        entity_ref: str,
+        profiles: list[str],
+        posture_ref: str,
+        merged_blocks: dict[str, dict[str, ValueIR]],
+        forbids: dict[str, dict[str, ValueIR]],
+        posture_trace: list[str] | None = None,
+    ) -> None:
+        diagnostics: list[GovernanceDiagnostic] = []
+        for block_name in self._GOVERNANCE_BLOCKS:
+            merged_block = merged_blocks.get(block_name, {})
+            for key, forbidden_value in forbids[block_name].items():
+                actual_value = merged_block.get(key)
+                if actual_value is not None and actual_value == forbidden_value:
+                    diagnostics.append(
+                        self._governance_diagnostic(
+                            code=GovernanceDiagnosticCode.FORBIDS_VIOLATION,
+                            message=(
+                                f"Posture '{posture_ref}' forbids {block_name}.{key} = {forbidden_value!r} "
+                                f"on {entity_kind} '{entity_ref}'."
+                            ),
+                            stage="posture_validation",
+                            entity_kind=entity_kind,
+                            entity_ref=entity_ref,
+                            profiles=profiles,
+                            posture_ref=posture_ref,
+                            details={
+                                "block": block_name,
+                                "key": key,
+                                "forbidden": repr(forbidden_value),
+                                "actual": repr(actual_value),
+                            },
+                        )
+                    )
+                    self._trace(
+                        posture_trace,
+                        f"forbids failed {block_name}.{key}: forbidden {forbidden_value!r}, actual {actual_value!r}",
+                    )
+                else:
+                    self._trace(
+                        posture_trace,
+                        f"forbids passed {block_name}.{key}",
+                    )
+        if diagnostics:
+            self._raise_governance_error(
+                message=(
+                    f"Posture forbids validation failed for {entity_kind} '{entity_ref}'."
+                ),
+                diagnostics=diagnostics,
+            )
+
+    def _validate_posture_compatibility(
+        self,
+        *,
+        entity_kind: str,
+        entity_ref: str,
+        profiles: list[str],
+        posture_ref: str,
+        merged_compatibility: dict[str, ValueIR],
+        required_compatibility: dict[str, ValueIR],
+    ) -> None:
+        diagnostics: list[GovernanceDiagnostic] = []
+        for key, expected in required_compatibility.items():
+            actual = merged_compatibility.get(key)
+            if actual is None or actual != expected:
+                diagnostics.append(
+                    self._governance_diagnostic(
+                        code="governance.posture.compatibility_violation",
+                        message=(
+                            f"Posture '{posture_ref}' requires compatibility.{key} = {expected!r} "
+                            f"on {entity_kind} '{entity_ref}', but found {actual!r}."
+                        ),
+                        stage="posture_validation",
+                        entity_kind=entity_kind,
+                        entity_ref=entity_ref,
+                        profiles=profiles,
+                        posture_ref=posture_ref,
+                        details={
+                            "block": "compatibility",
+                            "key": key,
+                            "expected": repr(expected),
+                            "actual": repr(actual),
+                        },
+                    )
+                )
+        if diagnostics:
+            self._raise_governance_error(
+                message=(
+                    f"Posture compatibility validation failed for {entity_kind} '{entity_ref}'."
+                ),
+                diagnostics=diagnostics,
+            )
+
+    def _resolve_governance_envelope(
+        self,
+        *,
+        entity_kind: str,
+        entity_ref: str,
+        profile_refs: list[str],
+        inline_blocks: dict[str, dict[str, ValueIR]],
+        merge_trace: list[str] | None = None,
+        posture_trace: list[str] | None = None,
+    ) -> GovernanceEnvelopeIR:
+        self._trace(merge_trace, f"[1] Starting merge for {entity_kind} {entity_ref}")
+        effective_profile_refs = list(profile_refs)
+        if not effective_profile_refs:
+            effective_profile_refs = [self._DEFAULT_PROFILE_REF]
+            self._trace(merge_trace, f"[2] Injected default profile {self._DEFAULT_PROFILE_REF}")
+
+        normalized_inline_blocks = self._normalize_inline_governance_blocks(
+            entity_kind=entity_kind,
+            entity_ref=entity_ref,
+            profile_refs=effective_profile_refs,
+            inline_blocks=inline_blocks,
+        )
+        self._trace(merge_trace, "[3] Normalized inline governance blocks")
+
+        resolved_profiles = self._resolve_profiles(
+            entity_kind=entity_kind,
+            entity_ref=entity_ref,
+            profile_refs=effective_profile_refs,
+        )
+        for profile_ref in effective_profile_refs:
+            self._trace(merge_trace, f"[4] Applying profile {profile_ref}")
+        merged = self._merge_profile_blocks(resolved_profiles)
+
+        for block_name in self._GOVERNANCE_BLOCKS:
+            merged[block_name] = self._merge_flat_map_values(
+                merged[block_name],
+                normalized_inline_blocks.get(block_name, {}),
+            )
+        self._trace(merge_trace, "[5] Applied inline governance overrides")
+
+        posture_ref = self._resolve_profile_posture_ref(
+            entity_kind=entity_kind,
+            entity_ref=entity_ref,
+            profile_refs=effective_profile_refs,
+            profiles=resolved_profiles,
+        )
+        posture_ir = self._resolve_posture_definition(
+            entity_kind=entity_kind,
+            entity_ref=entity_ref,
+            profiles=effective_profile_refs,
+            posture_ref=posture_ref,
+        )
+
+        if posture_ir is not None and posture_ref is not None:
+            self._trace(merge_trace, f"[6] Applying posture defaults from {posture_ref}")
+            self._trace(posture_trace, f"posture {posture_ref} validation start")
+            defaults = self._normalize_posture_constraint_blocks(
+                entity_kind=entity_kind,
+                entity_ref=entity_ref,
+                profiles=effective_profile_refs,
+                posture_ref=posture_ref,
+                field_name="defaults",
+                field_value=posture_ir.defaults,
+            )
+            requires = self._normalize_posture_constraint_blocks(
+                entity_kind=entity_kind,
+                entity_ref=entity_ref,
+                profiles=effective_profile_refs,
+                posture_ref=posture_ref,
+                field_name="requires",
+                field_value=posture_ir.requires,
+            )
+            forbids = self._normalize_posture_constraint_blocks(
+                entity_kind=entity_kind,
+                entity_ref=entity_ref,
+                profiles=effective_profile_refs,
+                posture_ref=posture_ref,
+                field_name="forbids",
+                field_value=posture_ir.forbids,
+            )
+
+            merged = self._apply_posture_defaults(
+                merged,
+                defaults,
+                posture_trace=posture_trace,
+            )
+            self._trace(merge_trace, "[7] Validating posture requires")
+            self._validate_posture_requires(
+                entity_kind=entity_kind,
+                entity_ref=entity_ref,
+                profiles=effective_profile_refs,
+                posture_ref=posture_ref,
+                merged_blocks=merged,
+                requires=requires,
+                posture_trace=posture_trace,
+            )
+            self._trace(merge_trace, "[8] Validating posture forbids")
+            self._validate_posture_forbids(
+                entity_kind=entity_kind,
+                entity_ref=entity_ref,
+                profiles=effective_profile_refs,
+                posture_ref=posture_ref,
+                merged_blocks=merged,
+                forbids=forbids,
+                posture_trace=posture_trace,
+            )
+            self._validate_posture_compatibility(
+                entity_kind=entity_kind,
+                entity_ref=entity_ref,
+                profiles=effective_profile_refs,
+                posture_ref=posture_ref,
+                merged_compatibility=merged["compatibility"],
+                required_compatibility=posture_ir.compatibility,
+            )
+            self._trace(posture_trace, f"posture {posture_ref} validation complete")
+        else:
+            self._trace(merge_trace, "[6] No posture resolved; skipping posture validation")
+
+        self._trace(merge_trace, "[9] Final envelope constructed")
+        return GovernanceEnvelopeIR(
+            posture_ref=posture_ref,
+            profiles=list(effective_profile_refs),
+            identity=copy.deepcopy(merged["identity"]),
+            governance=copy.deepcopy(merged["governance"]),
+            behavioral=copy.deepcopy(merged["behavioral"]),
+            lifecycle=copy.deepcopy(merged["lifecycle"]),
+            forensics=copy.deepcopy(merged["forensics"]),
+            ethics=copy.deepcopy(merged["ethics"]),
+            compatibility=copy.deepcopy(merged["compatibility"]),
+            metadata=copy.deepcopy(merged["metadata"]),
+        )
+
+    def _governance_inputs_for_entity(
+        self,
+        entity_ir: PersonaIR | ClusterIR | AssemblyIR | ChorusIR | ScenaIR,
+    ) -> tuple[str, str, list[str], dict[str, dict[str, ValueIR]]]:
+        if isinstance(entity_ir, PersonaIR):
+            kind = "persona"
+        elif isinstance(entity_ir, ClusterIR):
+            kind = "cluster"
+        elif isinstance(entity_ir, AssemblyIR):
+            kind = "assembly"
+        elif isinstance(entity_ir, ChorusIR):
+            kind = "chorus"
+        elif isinstance(entity_ir, ScenaIR):
+            kind = "scena"
+        else:
+            raise EffectiveIRBuilderError(
+                f"Unsupported governance trace entity type: {type(entity_ir).__name__}"
+            )
+
+        inline_blocks = self._empty_governance_blocks()
+        inline_blocks["identity"] = copy.deepcopy(entity_ir.identity)
+        inline_blocks["governance"] = copy.deepcopy(entity_ir.governance)
+        inline_blocks["compatibility"] = copy.deepcopy(entity_ir.compatibility)
+        metadata_values = (
+            copy.deepcopy(entity_ir.metadata.values)
+            if hasattr(entity_ir, "metadata") and isinstance(getattr(entity_ir, "metadata"), MetadataIR)
+            else copy.deepcopy(getattr(entity_ir, "metadata", {}))
+            if isinstance(getattr(entity_ir, "metadata", {}), dict)
+            else {}
+        )
+        if isinstance(metadata_values, dict):
+            # G3-C1 compatibility surface normalisation: effective IR inputs
+            # must not include legacy governance field families.
+            legacy_fields = find_legacy_governance_fields(metadata_values)
+            if legacy_fields:
+                raise EffectiveIRBuilderError(
+                    f"Legacy governance fields are not allowed in {kind} metadata: {', '.join(legacy_fields)}"
+                )
+        inline_blocks["behavioral"] = self._extract_behavioral_metadata(metadata_values)
+        inline_blocks["lifecycle"] = self._extract_lifecycle_metadata(metadata_values)
+        inline_blocks["forensics"] = self._extract_forensics_metadata(metadata_values)
+        inline_blocks["ethics"] = self._extract_ethical_metadata(metadata_values)
+        inline_blocks["metadata"] = self._extract_metadata_from_fields(metadata_values)
+        entity_ref = f"{entity_ir.name}@{entity_ir.version}"
+        return kind, entity_ref, self._explicit_profile_refs(entity_ir), inline_blocks
+
+    def _is_governed_entity(
+        self,
+        *,
+        profile_refs: list[str],
+        inline_blocks: dict[str, dict[str, ValueIR]],
+    ) -> bool:
+        # G3-R1 runtime context compatibility: entities are treated as governed
+        # only when explicit governance schema/profile signals are present.
+        if profile_refs:
+            return True
+        for block_name in ("governance", "metadata"):
+            block = inline_blocks.get(block_name, {})
+            schema_value = block.get("governance_schema_version")
+            if isinstance(schema_value, StringIR) and str(schema_value.value or "").strip():
+                return True
+            if isinstance(schema_value, str) and schema_value.strip():
+                return True
+        return False
+
+    def _explicit_profile_refs(
+        self,
+        entity_ir: PersonaIR | ClusterIR | AssemblyIR | ChorusIR | ScenaIR,
+    ) -> list[str]:
+        """Normalize explicit profile refs and apply canonical default fallback.
+
+        This accepts already-declared `profile_refs` and explicitly declared
+        singular `profile` values. When none are provided, `chorais@1.0`
+        is injected as the canonical default governance profile.
+        """
+
+        refs: list[str] = []
+        for raw_ref in list(getattr(entity_ir, "profile_refs", ())):
+            if isinstance(raw_ref, str):
+                candidate = raw_ref.strip()
+                if candidate and candidate not in refs:
+                    refs.append(candidate)
+
+        singular_ref = getattr(entity_ir, "profile", None)
+        if isinstance(singular_ref, str):
+            candidate = singular_ref.strip()
+            if candidate and candidate not in refs:
+                refs.append(candidate)
+
+        if not refs:
+            refs.append(self._DEFAULT_PROFILE_REF)
+
+        return refs
+
+    def trace_governance_merge(
+        self,
+        entity_ir: PersonaIR | ClusterIR | AssemblyIR | ChorusIR | ScenaIR,
+    ) -> list[str]:
+        kind, entity_ref, profile_refs, inline_blocks = self._governance_inputs_for_entity(entity_ir)
+        merge_trace: list[str] = []
+        posture_trace: list[str] = []
+        try:
+            self._resolve_governance_envelope(
+                entity_kind=kind,
+                entity_ref=entity_ref,
+                profile_refs=profile_refs,
+                inline_blocks=inline_blocks,
+                merge_trace=merge_trace,
+                posture_trace=posture_trace,
+            )
+        except GovernanceValidationError as exc:
+            for diagnostic in exc.diagnostics_as_dicts():
+                merge_trace.append(f"error {diagnostic['code']}: {diagnostic['message']}")
+        return merge_trace
+
+    def trace_posture_validation(
+        self,
+        entity_ir: PersonaIR | ClusterIR | AssemblyIR | ChorusIR | ScenaIR,
+    ) -> list[str]:
+        kind, entity_ref, profile_refs, inline_blocks = self._governance_inputs_for_entity(entity_ir)
+        merge_trace: list[str] = []
+        posture_trace: list[str] = []
+        try:
+            self._resolve_governance_envelope(
+                entity_kind=kind,
+                entity_ref=entity_ref,
+                profile_refs=profile_refs,
+                inline_blocks=inline_blocks,
+                merge_trace=merge_trace,
+                posture_trace=posture_trace,
+            )
+        except GovernanceValidationError as exc:
+            for diagnostic in exc.diagnostics_as_dicts():
+                posture_trace.append(f"error {diagnostic['code']}: {diagnostic['message']}")
+        return posture_trace
+    def get_expansions(self) -> dict[str, ExpansionIR]:
+        """Return a deep-copied expansion map for deterministic downstream merge stages."""
+        return copy.deepcopy(self.file_ir.expansions)
+
+    def _is_known_persona_ref(self, ref: NameVersionRef) -> bool:
+        return any(
+            p.name == ref.name and p.version == ref.version
+            for p in self.file_ir.personas.values()
+        )
+
+    def _is_known_cluster_ref(self, ref: NameVersionRef) -> bool:
+        return any(
+            c.name == ref.name and c.version == ref.version
+            for c in self.file_ir.clusters.values()
+        )
+
+    def _is_known_name_version_ref(self, ref: NameVersionRef) -> bool:
+        return self._is_known_persona_ref(ref) or self._is_known_cluster_ref(ref)
+
+    def _merge_value(self, base: ValueIR, override: ValueIR) -> ValueIR:
+        """Recursively merge ValueIR values; override wins for non-map values."""
+        if isinstance(base, MapIR) and isinstance(override, MapIR):
+            merged_entries = copy.deepcopy(base.entries)
+            for key, value in override.entries.items():
+                if key in merged_entries:
+                    merged_entries[key] = self._merge_value(merged_entries[key], value)
+                else:
+                    merged_entries[key] = copy.deepcopy(value)
+            return MapIR(entries=merged_entries)
+
+        return copy.deepcopy(override)
+
+    def merge_cognition_and_config(
+        self,
+        cognition: dict[str, ValueIR] | None,
+        config: dict[str, ValueIR] | None,
+    ) -> dict[str, ValueIR]:
+        """Merge cognition/config into a unified field map.
+
+        Rules:
+        - Missing cognition/config is allowed.
+        - Config overrides cognition on collisions.
+        - MapIR payloads are merged recursively to preserve nested fields.
+        """
+        merged: dict[str, ValueIR] = copy.deepcopy(cognition or {})
+        for key, config_value in (config or {}).items():
+            if key in merged:
+                merged[key] = self._merge_value(merged[key], config_value)
+            else:
+                merged[key] = copy.deepcopy(config_value)
+        return merged
+
+    def resolve_uses(self, assembly_ir: AssemblyIR) -> dict[str, NameVersionRef]:
+        """Resolve assembly uses aliases to concrete NameVersionRef targets."""
+        resolved: dict[str, NameVersionRef] = {}
+        for use in assembly_ir.uses:
+            ref = NameVersionRef(name=use.name, version=use.version)
+            if use.kind == "persona":
+                if not self._is_known_persona_ref(ref):
+                    raise UnknownNameVersionRefError(
+                        f"Unknown persona reference '{ref.name}@{ref.version}' for alias '{use.alias}'"
+                    )
+            elif use.kind == "cluster":
+                if not self._is_known_cluster_ref(ref):
+                    raise UnknownNameVersionRefError(
+                        f"Unknown cluster reference '{ref.name}@{ref.version}' for alias '{use.alias}'"
+                    )
+            else:
+                raise UnknownNameVersionRefError(
+                    f"Unsupported use kind '{use.kind}' for alias '{use.alias}'"
+                )
+
+            if use.alias in resolved:
+                raise AliasResolutionError(
+                    f"Duplicate alias encountered during use resolution: '{use.alias}'"
+                )
+            resolved[use.alias] = ref
+
+        return resolved
+
+    def resolve_node_using(
+        self,
+        node_ir: NodeIR,
+        uses: dict[str, NameVersionRef],
+    ) -> NameVersionRef:
+        """Resolve NodeIR.using to canonical NameVersionRef.
+
+        Rules:
+        - alias/raw string -> resolve via uses
+        - NameVersionRef -> validate existence
+        - unknown target -> raise
+        """
+        if isinstance(node_ir.using, str):
+            if node_ir.using not in uses:
+                raise UnknownAliasReferenceError(
+                    f"Unknown alias '{node_ir.using}' in node '{node_ir.id}' using reference"
+                )
+            return copy.deepcopy(uses[node_ir.using])
+
+        if isinstance(node_ir.using, NameVersionRef):
+            if not self._is_known_name_version_ref(node_ir.using):
+                raise UnknownNameVersionRefError(
+                    f"Unknown NameVersionRef '{node_ir.using.name}@{node_ir.using.version}' in node '{node_ir.id}'"
+                )
+            return copy.deepcopy(node_ir.using)
+
+        raise UnknownAliasReferenceError(
+            f"Unsupported node using type in node '{node_ir.id}': {type(node_ir.using).__name__}"
+        )
+
+    def _resolve_assembly_nodes(
+        self,
+        assembly_ir: AssemblyIR,
+        resolved_uses: dict[str, NameVersionRef],
+    ) -> dict[str, NodeIR]:
+        resolved_nodes: dict[str, NodeIR] = {}
+        for node_id, node in assembly_ir.nodes.items():
+            resolved_node = copy.deepcopy(node)
+            resolved_node.using = self.resolve_node_using(node, resolved_uses)
+            resolved_nodes[node_id] = resolved_node
+        return resolved_nodes
+
+    def _extract_block_defaults(
+        self,
+        fields: dict[str, ValueIR] | None,
+        block_name: str,
+    ) -> dict[str, ValueIR]:
+        if not isinstance(fields, dict):
+            return {}
+        candidate = fields.get(block_name)
+        if isinstance(candidate, MapIR):
+            return copy.deepcopy(candidate.entries)
+        return {}
+
+    def _merge_block_maps(
+        self,
+        base: dict[str, ValueIR],
+        override: dict[str, ValueIR],
+    ) -> dict[str, ValueIR]:
+        merged = copy.deepcopy(base)
+        for key, value in override.items():
+            if key in merged:
+                merged[key] = self._merge_value(merged[key], value)
+            else:
+                merged[key] = copy.deepcopy(value)
+        return merged
+
+    def _extract_metadata_from_fields(
+        self,
+        fields: dict[str, ValueIR] | None,
+    ) -> dict[str, ValueIR]:
+        if not isinstance(fields, dict):
+            return {}
+        metadata = fields.get("metadata")
+        if isinstance(metadata, MapIR):
+            return copy.deepcopy(metadata.entries)
+        return {}
+
+    def _extract_string_list(self, value: ValueIR | None) -> list[str]:
+        if not isinstance(value, ListIR):
+            return []
+        result: list[str] = []
+        for item in value.items:
+            if isinstance(item, StringIR):
+                result.append(item.value)
+        return result
+
+    def _apply_metadata_propagation_rules(
+        self,
+        metadata: dict[str, ValueIR],
+        fields: dict[str, ValueIR] | None,
+    ) -> dict[str, ValueIR]:
+        if not isinstance(fields, dict):
+            return copy.deepcopy(metadata)
+
+        rule = fields.get("metadata_propagation")
+        if not isinstance(rule, MapIR):
+            return copy.deepcopy(metadata)
+
+        enabled = rule.entries.get("enabled")
+        if isinstance(enabled, BooleanIR) and enabled.value is False:
+            return {}
+
+        included = self._extract_string_list(
+            rule.entries.get("include") or rule.entries.get("fields")
+        )
+        excluded = set(self._extract_string_list(rule.entries.get("exclude")))
+
+        overlap = set(included) & excluded
+        if overlap:
+            keys = ", ".join(sorted(overlap))
+            raise MetadataPropagationError(
+                "metadata_propagation include/exclude conflict for keys: "
+                f"{keys}"
+            )
+
+        result = copy.deepcopy(metadata)
+        if included:
+            result = {k: v for k, v in result.items() if k in set(included)}
+        if excluded:
+            result = {k: v for k, v in result.items() if k not in excluded}
+        return result
+
+    def _extract_node_metadata(self, node_ir: NodeIR) -> dict[str, ValueIR]:
+        metadata = node_ir.generic_blocks.get("metadata")
+        if isinstance(metadata, dict):
+            return copy.deepcopy(metadata)
+        return {}
+
+    def _propagate_metadata_for_node(
+        self,
+        node_ir: NodeIR,
+        assembly_metadata: dict[str, ValueIR],
+        persona_fields: dict[str, ValueIR] | None,
+        cluster_fields: dict[str, ValueIR] | None,
+    ) -> dict[str, ValueIR]:
+        persona_meta = self._apply_metadata_propagation_rules(
+            self._extract_metadata_from_fields(persona_fields),
+            persona_fields,
+        )
+        cluster_meta = self._apply_metadata_propagation_rules(
+            self._extract_metadata_from_fields(cluster_fields),
+            cluster_fields,
+        )
+        node_meta = self._extract_node_metadata(node_ir)
+
+        merged = self._merge_block_maps(persona_meta, cluster_meta)
+        merged = self._merge_block_maps(merged, assembly_metadata)
+        merged = self._merge_block_maps(merged, node_meta)
+        return merged
+
+    def propagate_metadata(
+        self,
+        assembly_ir: AssemblyIR,
+        persona_fields: dict[str, ValueIR] | None,
+        cluster_fields: dict[str, ValueIR] | None,
+    ) -> dict[str, dict[str, ValueIR]]:
+        """Propagate metadata to nodes and aggregate node metadata to graph scope."""
+        node_metadata: dict[str, dict[str, ValueIR]] = {}
+        graph_metadata: dict[str, ValueIR] = {}
+
+        for node_key, node in assembly_ir.nodes.items():
+            propagated = self._propagate_metadata_for_node(
+                node,
+                assembly_ir.metadata,
+                persona_fields,
+                cluster_fields,
+            )
+            node_metadata[node_key] = propagated
+            graph_metadata = self._merge_block_maps(graph_metadata, propagated)
+
+        return {
+            "nodes": node_metadata,
+            "graph": graph_metadata,
+        }
+
+    def merge_node_fields(
+        self,
+        node_ir: NodeIR,
+        persona_fields: dict[str, ValueIR] | None,
+        cluster_fields: dict[str, ValueIR] | None,
+    ) -> NodeIR:
+        """Merge node-level fields with inherited defaults.
+
+        Precedence:
+        - persona defaults
+        - cluster defaults
+        - node-level values (highest)
+        """
+        merged = copy.deepcopy(node_ir)
+        block_names = ["args", "routing", "providers", "models", "execution", "memory"]
+
+        for block_name in block_names:
+            persona_defaults = self._extract_block_defaults(persona_fields, block_name)
+            cluster_defaults = self._extract_block_defaults(cluster_fields, block_name)
+            inherited = self._merge_block_maps(persona_defaults, cluster_defaults)
+            node_values = getattr(merged, block_name)
+            setattr(merged, block_name, self._merge_block_maps(inherited, node_values))
+
+        # Generic blocks are preserved as authored.
+        merged.generic_blocks = copy.deepcopy(node_ir.generic_blocks)
+        return merged
+
+    def _resolve_path_in_value(self, current: ValueIR, remainder: list[str]) -> ValueIR:
+        value = current
+        for segment in remainder:
+            if isinstance(value, MapIR):
+                if segment not in value.entries:
+                    raise UnknownReferenceResolutionError(
+                        f"Unknown reference segment '{segment}'"
+                    )
+                value = value.entries[segment]
+            else:
+                raise ReferenceToNonValueError(
+                    f"Cannot traverse segment '{segment}' from non-map value"
+                )
+        return value
+
+    def _resolve_reference(self, reference_ir: ReferenceIR, context: ResolutionContext) -> ReferenceIR:
+        path = reference_ir.path
+        if not isinstance(path, list) or not path or any(not isinstance(p, str) for p in path):
+            raise InvalidReferencePathError("ReferenceIR.path must be a non-empty list[str]")
+
+        head = path[0]
+
+        if head == "inputs":
+            if len(path) < 2:
+                raise ReferenceToNonValueError("Reference 'inputs' must include an input key")
+            input_key = path[1]
+            if input_key not in context.assembly_inputs:
+                raise UnknownReferenceResolutionError(
+                    f"Unknown assembly input reference: inputs.{input_key}"
+                )
+            self._resolve_path_in_value(context.assembly_inputs[input_key], path[2:])
+            return ReferenceIR(path=copy.deepcopy(path))
+
+        if head in context.node_ids:
+            if len(path) < 2:
+                raise ReferenceToNonValueError(
+                    f"Node reference '{head}' must include an output field"
+                )
+            # Node output shape validation is deferred to Task 5.
+            return ReferenceIR(path=copy.deepcopy(path))
+
+        if head in context.uses:
+            if len(path) < 2:
+                raise ReferenceToNonValueError(
+                    f"Alias reference '{head}' must include a field path"
+                )
+            alias_fields = context.alias_fields.get(head)
+            if alias_fields is None:
+                raise UnknownReferenceResolutionError(
+                    f"No resolved field map found for alias '{head}'"
+                )
+            first_field = path[1]
+            if first_field not in alias_fields:
+                raise UnknownReferenceResolutionError(
+                    f"Unknown field '{first_field}' on alias '{head}'"
+                )
+            self._resolve_path_in_value(alias_fields[first_field], path[2:])
+            target = context.uses[head]
+            canonical_head = f"{target.name}@{target.version}"
+            return ReferenceIR(path=[canonical_head, *path[1:]])
+
+        raise UnknownReferenceResolutionError(f"Unknown reference root: {head}")
+
+    def resolve_value(self, value_ir: ValueIR, context: ResolutionContext) -> ValueIR:
+        if isinstance(value_ir, ReferenceIR):
+            return self._resolve_reference(value_ir, context)
+
+        if isinstance(value_ir, ListIR):
+            return ListIR(items=[self.resolve_value(item, context) for item in value_ir.items])
+
+        if isinstance(value_ir, MapIR):
+            return MapIR(
+                entries={
+                    key: self.resolve_value(value, context)
+                    for key, value in value_ir.entries.items()
+                }
+            )
+
+        if isinstance(value_ir, InterpolatedStringIR):
+            resolved_parts: list[str | InterpolationIR] = []
+            for part in value_ir.parts:
+                if isinstance(part, str):
+                    resolved_parts.append(part)
+                else:
+                    resolved_parts.append(self._resolve_interpolation_part(part, context))
+
+            if all(isinstance(part, str) for part in resolved_parts):
+                return StringIR(value="".join(part for part in resolved_parts if isinstance(part, str)))
+
+            return InterpolatedStringIR(parts=resolved_parts)
+
+        if isinstance(value_ir, HeredocIR):
+            if value_ir.raw or value_ir.interpolations is None:
+                return copy.deepcopy(value_ir)
+            resolved_interpolations = [
+                self._resolve_reference(ref, context) for ref in value_ir.interpolations
+            ]
+            return HeredocIR(
+                tag=value_ir.tag,
+                raw=value_ir.raw,
+                terminator=value_ir.terminator,
+                content=value_ir.content,
+                interpolations=resolved_interpolations,
+            )
+
+        return copy.deepcopy(value_ir)
+
+    def _resolve_interpolation_part(
+        self,
+        interpolation: InterpolationIR,
+        context: ResolutionContext,
+    ) -> str | InterpolationIR:
+        base_expr, pipe_calls, fallback_format = self._extract_interpolation_expression(
+            interpolation
+        )
+        base_value, resolved_ref = self._resolve_interpolation_base(base_expr, context)
+
+        if not pipe_calls:
+            if resolved_ref is None:
+                if base_value is None:
+                    raise ReferenceResolutionError(
+                        f"Unable to resolve interpolation base expression: {base_expr}"
+                    )
+                return self._primitive_to_text(base_value)
+            return InterpolationIR(
+                reference=resolved_ref,
+                format=fallback_format,
+                pipes=copy.deepcopy(interpolation.pipes),
+            )
+
+        if base_value is None:
+            if resolved_ref is None:
+                raise ReferenceResolutionError(
+                    f"Unable to resolve interpolation base expression: {base_expr}"
+                )
+            return InterpolationIR(
+                reference=resolved_ref,
+                format=fallback_format,
+                pipes=copy.deepcopy(interpolation.pipes),
+            )
+
+        piped = self._apply_pipe_chain(base_value, pipe_calls)
+        return self._primitive_to_text(piped)
+
+    def _extract_interpolation_expression(
+        self,
+        interpolation: InterpolationIR,
+    ) -> tuple[str, list[tuple[str, tuple[object, ...]]], str | None]:
+        reference_expr = ".".join(interpolation.reference.path).strip()
+
+        if interpolation.pipes:
+            pipes = [self._pipe_call_from_ir(pipe) for pipe in interpolation.pipes]
+            return reference_expr, pipes, None
+
+        if "|" in reference_expr:
+            segments = self._split_top_level(reference_expr, "|")
+            base_expr = segments[0].strip()
+            pipes = [self._parse_pipe_call(segment.strip()) for segment in segments[1:]]
+            return base_expr, pipes, self._serialize_pipe_chain(pipes)
+
+        if interpolation.format is None:
+            return reference_expr, [], None
+
+        pipe_specs = self._split_top_level(interpolation.format, "|")
+        pipes = [self._parse_pipe_call(spec.strip()) for spec in pipe_specs if spec.strip()]
+        return reference_expr, pipes, interpolation.format
+
+    def _pipe_call_from_ir(self, pipe_call: PipeCallIR) -> tuple[str, tuple[object, ...]]:
+        args = tuple(self._parse_argument(arg) for arg in pipe_call.args)
+        return pipe_call.name, args
+
+    def _resolve_interpolation_base(
+        self,
+        base_expr: str,
+        context: ResolutionContext,
+    ) -> tuple[object | None, ReferenceIR | None]:
+        literal_value = self._parse_scalar_literal(base_expr)
+        if literal_value is not None:
+            return literal_value, None
+
+        reference = self._parse_reference_expression(base_expr)
+        resolved_ref = self._resolve_reference(reference, context)
+        static_value = self._try_resolve_static_reference_value(resolved_ref, context)
+        return static_value, resolved_ref
+
+    def _parse_reference_expression(self, expression: str) -> ReferenceIR:
+        parts = [segment.strip() for segment in expression.split(".") if segment.strip()]
+        if not parts:
+            raise InvalidReferencePathError("Reference path cannot be empty")
+        return ReferenceIR(path=parts)
+
+    def _parse_pipe_call(self, pipe_spec: str) -> tuple[str, tuple[object, ...]]:
+        match = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)\s*(?:\((.*)\))?$", pipe_spec)
+        if match is None:
+            raise ReferenceResolutionError(f"Invalid pipe expression: {pipe_spec}")
+
+        pipe_name = match.group(1)
+        raw_args = match.group(2)
+        if raw_args is None or not raw_args.strip():
+            return pipe_name, ()
+
+        args = tuple(self._parse_argument(arg.strip()) for arg in self._split_top_level(raw_args, ","))
+        return pipe_name, args
+
+    def _split_top_level(self, text: str, delimiter: str) -> list[str]:
+        chunks: list[str] = []
+        current: list[str] = []
+        depth = 0
+        quote: str | None = None
+        escape_next = False
+
+        for char in text:
+            if escape_next:
+                current.append(char)
+                escape_next = False
+                continue
+
+            if quote is not None:
+                if char == "\\":
+                    current.append(char)
+                    escape_next = True
+                    continue
+                if char == quote:
+                    quote = None
+                current.append(char)
+                continue
+
+            if char in ('"', "'"):
+                quote = char
+                current.append(char)
+                continue
+
+            if char == "(":
+                depth += 1
+                current.append(char)
+                continue
+
+            if char == ")":
+                depth = max(0, depth - 1)
+                current.append(char)
+                continue
+
+            if char == delimiter and depth == 0:
+                chunks.append("".join(current))
+                current = []
+                continue
+
+            current.append(char)
+
+        chunks.append("".join(current))
+        return chunks
+
+    def _parse_argument(self, text: str) -> object:
+        parsed_literal = self._parse_scalar_literal(text)
+        if parsed_literal is not None:
+            return parsed_literal
+
+        lowered = text.lower()
+        if lowered == "true":
+            return True
+        if lowered == "false":
+            return False
+        if lowered == "null":
+            return None
+
+        try:
+            if "." in text:
+                return float(text)
+            return int(text)
+        except ValueError:
+            return text
+
+    def _parse_scalar_literal(self, text: str) -> object | None:
+        stripped = text.strip()
+        if len(stripped) >= 2 and stripped[0] == stripped[-1] and stripped[0] in ('"', "'"):
+            try:
+                value = ast.literal_eval(stripped)
+            except (ValueError, SyntaxError) as exc:
+                raise ReferenceResolutionError(
+                    f"Invalid string literal in interpolation: {text}"
+                ) from exc
+            if not isinstance(value, str):
+                raise ReferenceResolutionError(
+                    f"Unsupported non-string literal in interpolation: {text}"
+                )
+            return value
+        return None
+
+    def _apply_pipe_chain(
+        self,
+        value: object,
+        pipes: list[tuple[str, tuple[object, ...]]],
+    ) -> object:
+        current = value
+        for pipe_name, pipe_args in pipes:
+            current = self._pipe_registry.execute(pipe_name, current, *pipe_args)
+        return current
+
+    def _serialize_pipe_chain(self, pipes: list[tuple[str, tuple[object, ...]]]) -> str | None:
+        if not pipes:
+            return None
+        serialized: list[str] = []
+        for pipe_name, args in pipes:
+            if not args:
+                serialized.append(pipe_name)
+                continue
+            serialized_args = ",".join(repr(arg) for arg in args)
+            serialized.append(f"{pipe_name}({serialized_args})")
+        return "|".join(serialized)
+
+    def _try_resolve_static_reference_value(
+        self,
+        reference: ReferenceIR,
+        context: ResolutionContext,
+    ) -> object | None:
+        path = reference.path
+        if len(path) < 2 or path[0] != "inputs":
+            return None
+
+        root_value = context.assembly_inputs.get(path[1])
+        if root_value is None:
+            return None
+
+        current: ValueIR = root_value
+        for segment in path[2:]:
+            if isinstance(current, MapIR):
+                next_value = current.entries.get(segment)
+                if next_value is None:
+                    return None
+                current = next_value
+                continue
+
+            if isinstance(current, ListIR):
+                try:
+                    idx = int(segment)
+                except ValueError:
+                    return None
+                if idx < 0 or idx >= len(current.items):
+                    return None
+                current = current.items[idx]
+                continue
+
+            return None
+
+        return self._value_ir_to_primitive(current)
+
+    def _value_ir_to_primitive(self, value_ir: ValueIR) -> object:
+        if isinstance(value_ir, StringIR):
+            return value_ir.value
+        if isinstance(value_ir, NumberIR):
+            return value_ir.value
+        if isinstance(value_ir, BooleanIR):
+            return value_ir.value
+        if isinstance(value_ir, NullIR):
+            return None
+        if isinstance(value_ir, ListIR):
+            return [self._value_ir_to_primitive(item) for item in value_ir.items]
+        if isinstance(value_ir, MapIR):
+            return {
+                key: self._value_ir_to_primitive(item)
+                for key, item in value_ir.entries.items()
+            }
+
+        raise ReferenceResolutionError(
+            f"Cannot convert ValueIR type '{type(value_ir).__name__}' to primitive"
+        )
+
+    def _primitive_to_text(self, value: object) -> str:
+        if isinstance(value, str):
+            return value
+        return str(value)
+
+    def _resolve_value_map(
+        self,
+        mapping: dict[str, ValueIR],
+        context: ResolutionContext,
+    ) -> dict[str, ValueIR]:
+        return {k: self.resolve_value(v, context) for k, v in mapping.items()}
+
+    def _resolve_graph_references(
+        self,
+        graph: GraphIR,
+        context: ResolutionContext,
+    ) -> GraphIR:
+        resolved_graph = copy.deepcopy(graph)
+
+        for idx, directive in enumerate(resolved_graph.directives):
+            if not isinstance(directive, GraphDirectiveIR):
+                continue
+
+            if directive.reference is not None:
+                resolved_ref = self._resolve_reference(directive.reference, context)
+                resolved_graph.directives[idx] = GraphDirectiveIR(
+                    name=directive.name,
+                    reference=resolved_ref,
+                    params=self._resolve_value_map(directive.params, context),
+                )
+            else:
+                resolved_graph.directives[idx] = GraphDirectiveIR(
+                    name=directive.name,
+                    reference=None,
+                    params=self._resolve_value_map(directive.params, context),
+                )
+
+        return resolved_graph
+
+    def _build_resolution_context(
+        self,
+        assembly_ir: AssemblyIR,
+        resolved_uses: dict[str, NameVersionRef],
+        resolved_nodes: dict[str, NodeIR],
+    ) -> ResolutionContext:
+        alias_fields: dict[str, dict[str, ValueIR]] = {}
+        for alias, target_ref in resolved_uses.items():
+            persona = next(
+                (
+                    p
+                    for p in self.file_ir.personas.values()
+                    if p.name == target_ref.name and p.version == target_ref.version
+                ),
+                None,
+            )
+            if persona is not None:
+                alias_fields[alias] = self.build_effective_persona(persona).fields
+                continue
+
+            cluster = next(
+                (
+                    c
+                    for c in self.file_ir.clusters.values()
+                    if c.name == target_ref.name and c.version == target_ref.version
+                ),
+                None,
+            )
+            if cluster is not None:
+                alias_fields[alias] = self.build_effective_cluster(cluster).fields
+
+        node_ids = {
+            node.id
+            for node in resolved_nodes.values()
+            if isinstance(node, NodeIR) and isinstance(node.id, str)
+        }
+        return ResolutionContext(
+            assembly_inputs=copy.deepcopy(assembly_ir.inputs),
+            node_ids=node_ids,
+            uses=copy.deepcopy(resolved_uses),
+            alias_fields=copy.deepcopy(alias_fields),
+        )
+
+    def apply_overrides(
+        self,
+        base_fields: dict[str, ValueIR],
+        overrides: list[OverrideIR],
+    ) -> dict[str, ValueIR]:
+        """Apply overrides in declaration order; later fields replace earlier fields."""
+        merged = copy.deepcopy(base_fields)
+        for override in overrides:
+            for key, value in override.fields.items():
+                if not isinstance(value, ValueIR):
+                    raise InvalidOverrideFieldTypeError(
+                        f"Override field '{key}' must be ValueIR (got {type(value).__name__})"
+                    )
+                merged[key] = copy.deepcopy(value)
+        return merged
+
+    def _match_kind_name_version(
+        self,
+        *,
+        kind: str,
+        name: str,
+        version: str | None,
+    ) -> bool:
+        if kind == "persona":
+            targets = self.file_ir.personas.values()
+        elif kind == "cluster":
+            targets = self.file_ir.clusters.values()
+        else:
+            return False
+
+        for target in targets:
+            if target.name != name:
+                continue
+            if version is not None and target.version != version:
+                continue
+            return True
+        return False
+
+    def _resolve_overrides_for_target(
+        self,
+        *,
+        target_kind: str,
+        target_name: str,
+        target_version: str,
+        overrides: list[OverrideIR],
+    ) -> list[OverrideIR]:
+        matched: list[OverrideIR] = []
+
+        for override in overrides:
+            if override.target_kind in {"persona", "cluster"}:
+                if override.target_kind != target_kind:
+                    continue
+                if override.target_name != target_name:
+                    continue
+                if (
+                    override.target_version is not None
+                    and override.target_version != target_version
+                ):
+                    continue
+                matched.append(override)
+                continue
+
+            if override.target_kind is None:
+                persona_match = self._match_kind_name_version(
+                    kind="persona",
+                    name=override.target_name,
+                    version=override.target_version,
+                )
+                cluster_match = self._match_kind_name_version(
+                    kind="cluster",
+                    name=override.target_name,
+                    version=override.target_version,
+                )
+
+                if not persona_match and not cluster_match:
+                    name_ver = (
+                        f"{override.target_name}@{override.target_version}"
+                        if override.target_version is not None
+                        else override.target_name
+                    )
+                    raise UnknownOverrideTargetError(
+                        f"Override target '{name_ver}' does not match any persona or cluster"
+                    )
+
+                if persona_match and cluster_match:
+                    name_ver = (
+                        f"{override.target_name}@{override.target_version}"
+                        if override.target_version is not None
+                        else override.target_name
+                    )
+                    raise AmbiguousOverrideTargetError(
+                        f"Override target '{name_ver}' is ambiguous between persona and cluster"
+                    )
+
+                if target_kind == "persona" and persona_match:
+                    if override.target_name == target_name and (
+                        override.target_version is None
+                        or override.target_version == target_version
+                    ):
+                        matched.append(override)
+                elif target_kind == "cluster" and cluster_match:
+                    if override.target_name == target_name and (
+                        override.target_version is None
+                        or override.target_version == target_version
+                    ):
+                        matched.append(override)
+
+        return matched
+
+    def resolve_persona_overrides(
+        self,
+        persona_ir: PersonaIR,
+        overrides: list[OverrideIR],
+    ) -> list[OverrideIR]:
+        return self._resolve_overrides_for_target(
+            target_kind="persona",
+            target_name=persona_ir.name,
+            target_version=persona_ir.version,
+            overrides=overrides,
+        )
+
+    def resolve_cluster_overrides(
+        self,
+        cluster_ir: ClusterIR,
+        overrides: list[OverrideIR],
+    ) -> list[OverrideIR]:
+        return self._resolve_overrides_for_target(
+            target_kind="cluster",
+            target_name=cluster_ir.name,
+            target_version=cluster_ir.version,
+            overrides=overrides,
+        )
+
+    def build_effective_persona(self, persona_ir: PersonaIR) -> PersonaEffectiveIR:
+        base_fields = self.merge_cognition_and_config(
+            persona_ir.cognition,
+            persona_ir.config,
+        )
+        assembly_overrides = [
+            override
+            for assembly in self.file_ir.assemblies.values()
+            for override in assembly.overrides
+        ]
+        relevant_overrides = self.resolve_persona_overrides(persona_ir, assembly_overrides)
+        fields = self.apply_overrides(base_fields, relevant_overrides)
+        inline_blocks = self._empty_governance_blocks()
+        inline_blocks["identity"] = copy.deepcopy(persona_ir.identity)
+        inline_blocks["governance"] = copy.deepcopy(persona_ir.governance)
+        inline_blocks["compatibility"] = copy.deepcopy(persona_ir.compatibility)
+        inline_blocks["behavioral"] = self._extract_behavioral_metadata(fields)
+        inline_blocks["lifecycle"] = self._extract_lifecycle_metadata(fields)
+        inline_blocks["forensics"] = self._extract_forensics_metadata(fields)
+        inline_blocks["ethics"] = self._extract_ethical_metadata(fields)
+        inline_blocks["metadata"] = self._extract_metadata_from_fields(fields)
+        profile_refs = self._explicit_profile_refs(persona_ir)
+        governed = self._is_governed_entity(profile_refs=profile_refs, inline_blocks=inline_blocks)
+        self._capture_boundary_diagnostics(
+            boundary="effective_ir_persona",
+            category="persona",
+            entry_id=f"{persona_ir.name}@{persona_ir.version}",
+            version=persona_ir.version,
+            payload={"name": persona_ir.name, "version": persona_ir.version},
+            governed=governed,
+        )
+        governance_envelope = self._resolve_governance_envelope(
+            entity_kind="persona",
+            entity_ref=f"{persona_ir.name}@{persona_ir.version}",
+            profile_refs=profile_refs,
+            inline_blocks=inline_blocks,
+        )
+        if governed:
+            self._bridge_governance_metadata(
+                category="persona",
+                entry_name=f"{persona_ir.name}@{persona_ir.version}",
+                source_type="effective_ir",
+                layer="workspace_overlay",
+                governance_envelope=governance_envelope,
+            )
+        return PersonaEffectiveIR(
+            name=persona_ir.name,
+            version=persona_ir.version,
+            fields=fields,
+            profile=persona_ir.profile,
+            identity_metadata=copy.deepcopy(governance_envelope.identity),
+            governance_metadata=copy.deepcopy(governance_envelope.governance),
+            behavioral_metadata=copy.deepcopy(governance_envelope.behavioral),
+            lifecycle_metadata=copy.deepcopy(governance_envelope.lifecycle),
+            forensics_metadata=copy.deepcopy(governance_envelope.forensics),
+            ethical_metadata=copy.deepcopy(governance_envelope.ethics),
+            compatibility_metadata=copy.deepcopy(governance_envelope.compatibility),
+            governance_envelope=governance_envelope,
+        )
+
+    def build_effective_cluster(self, cluster_ir: ClusterIR) -> ClusterEffectiveIR:
+        base_fields = self.merge_cognition_and_config(
+            cluster_ir.cognition,
+            cluster_ir.config,
+        )
+        assembly_overrides = [
+            override
+            for assembly in self.file_ir.assemblies.values()
+            for override in assembly.overrides
+        ]
+        relevant_overrides = self.resolve_cluster_overrides(cluster_ir, assembly_overrides)
+        fields = self.apply_overrides(base_fields, relevant_overrides)
+        inline_blocks = self._empty_governance_blocks()
+        inline_blocks["identity"] = copy.deepcopy(cluster_ir.identity)
+        inline_blocks["governance"] = copy.deepcopy(cluster_ir.governance)
+        inline_blocks["compatibility"] = copy.deepcopy(cluster_ir.compatibility)
+        inline_blocks["behavioral"] = self._extract_behavioral_metadata(fields)
+        inline_blocks["lifecycle"] = self._extract_lifecycle_metadata(fields)
+        inline_blocks["forensics"] = self._extract_forensics_metadata(fields)
+        inline_blocks["ethics"] = self._extract_ethical_metadata(fields)
+        inline_blocks["metadata"] = self._extract_metadata_from_fields(fields)
+        profile_refs = self._explicit_profile_refs(cluster_ir)
+        governed = self._is_governed_entity(profile_refs=profile_refs, inline_blocks=inline_blocks)
+        self._capture_boundary_diagnostics(
+            boundary="effective_ir_cluster",
+            category="cluster",
+            entry_id=f"{cluster_ir.name}@{cluster_ir.version}",
+            version=cluster_ir.version,
+            payload={"name": cluster_ir.name, "version": cluster_ir.version},
+            governed=governed,
+        )
+        governance_envelope = self._resolve_governance_envelope(
+            entity_kind="cluster",
+            entity_ref=f"{cluster_ir.name}@{cluster_ir.version}",
+            profile_refs=profile_refs,
+            inline_blocks=inline_blocks,
+        )
+        if governed:
+            self._bridge_governance_metadata(
+                category="cluster",
+                entry_name=f"{cluster_ir.name}@{cluster_ir.version}",
+                source_type="effective_ir",
+                layer="workspace_overlay",
+                governance_envelope=governance_envelope,
+            )
+        return ClusterEffectiveIR(
+            name=cluster_ir.name,
+            version=cluster_ir.version,
+            fields=fields,
+            profile=cluster_ir.profile,
+            identity_metadata=copy.deepcopy(governance_envelope.identity),
+            governance_metadata=copy.deepcopy(governance_envelope.governance),
+            behavioral_metadata=copy.deepcopy(governance_envelope.behavioral),
+            lifecycle_metadata=copy.deepcopy(governance_envelope.lifecycle),
+            forensics_metadata=copy.deepcopy(governance_envelope.forensics),
+            ethical_metadata=copy.deepcopy(governance_envelope.ethics),
+            compatibility_metadata=copy.deepcopy(governance_envelope.compatibility),
+            governance_envelope=governance_envelope,
+        )
+
+    def build_effective_assembly(self, assembly_ir: AssemblyIR) -> EffectiveAssemblyIR:
+        uses = self.resolve_uses(assembly_ir)
+        resolved_nodes = self._resolve_assembly_nodes(assembly_ir, uses)
+        graph_metadata: dict[str, ValueIR] = {}
+
+        for node_key, node in list(resolved_nodes.items()):
+            persona_fields: dict[str, ValueIR] | None = None
+            cluster_fields: dict[str, ValueIR] | None = None
+
+            if isinstance(node.using, NameVersionRef):
+                persona = next(
+                    (
+                        p
+                        for p in self.file_ir.personas.values()
+                        if p.name == node.using.name and p.version == node.using.version
+                    ),
+                    None,
+                )
+                if persona is not None:
+                    persona_fields = self.build_effective_persona(persona).fields
+
+                cluster = next(
+                    (
+                        c
+                        for c in self.file_ir.clusters.values()
+                        if c.name == node.using.name and c.version == node.using.version
+                    ),
+                    None,
+                )
+                if cluster is not None:
+                    cluster_fields = self.build_effective_cluster(cluster).fields
+
+            merged_node = self.merge_node_fields(node, persona_fields, cluster_fields)
+            propagated = self._propagate_metadata_for_node(
+                merged_node,
+                assembly_ir.metadata,
+                persona_fields,
+                cluster_fields,
+            )
+            if propagated:
+                merged_node.generic_blocks["metadata"] = propagated
+                graph_metadata = self._merge_block_maps(graph_metadata, propagated)
+            resolved_nodes[node_key] = merged_node
+
+        context = self._build_resolution_context(assembly_ir, uses, resolved_nodes)
+
+        for node in resolved_nodes.values():
+            node.args = self._resolve_value_map(node.args, context)
+            node.routing = self._resolve_value_map(node.routing, context)
+            node.providers = self._resolve_value_map(node.providers, context)
+            node.models = self._resolve_value_map(node.models, context)
+            node.execution = self._resolve_value_map(node.execution, context)
+            node.memory = self._resolve_value_map(node.memory, context)
+            node.generic_blocks = {
+                k: self._resolve_value_map(v, context)
+                for k, v in node.generic_blocks.items()
+            }
+
+        resolved_inputs = self._resolve_value_map(assembly_ir.inputs, context)
+        resolved_outputs = self._resolve_value_map(assembly_ir.outputs, context)
+        resolved_memory = self._resolve_value_map(assembly_ir.memory, context)
+        metadata_with_graph = copy.deepcopy(assembly_ir.metadata)
+        if graph_metadata:
+            metadata_with_graph["graph_metadata"] = MapIR(entries=graph_metadata)
+        resolved_metadata = self._resolve_value_map(metadata_with_graph, context)
+        resolved_graph = self._resolve_graph_references(assembly_ir.graph, context)
+        inline_blocks = self._empty_governance_blocks()
+        inline_blocks["identity"] = copy.deepcopy(assembly_ir.identity)
+        inline_blocks["governance"] = copy.deepcopy(assembly_ir.governance)
+        inline_blocks["compatibility"] = copy.deepcopy(assembly_ir.compatibility)
+        inline_blocks["behavioral"] = self._extract_behavioral_metadata(assembly_ir.metadata)
+        inline_blocks["lifecycle"] = self._extract_lifecycle_metadata(assembly_ir.metadata)
+        inline_blocks["forensics"] = self._extract_forensics_metadata(assembly_ir.metadata)
+        inline_blocks["ethics"] = self._extract_ethical_metadata(assembly_ir.metadata)
+        inline_blocks["metadata"] = copy.deepcopy(assembly_ir.metadata)
+        profile_refs = self._explicit_profile_refs(assembly_ir)
+        governed = self._is_governed_entity(profile_refs=profile_refs, inline_blocks=inline_blocks)
+        governance_envelope = self._resolve_governance_envelope(
+            entity_kind="assembly",
+            entity_ref=f"{assembly_ir.name}@{assembly_ir.version}",
+            profile_refs=profile_refs,
+            inline_blocks=inline_blocks,
+        )
+
+        effective = EffectiveAssemblyIR(
+            name=assembly_ir.name,
+            version=assembly_ir.version,
+            description=assembly_ir.description,
+            metadata=resolved_metadata,
+            inputs=resolved_inputs,
+            outputs=resolved_outputs,
+            uses=uses,
+            nodes=resolved_nodes,
+            graph=resolved_graph,
+            memory=resolved_memory,
+            hooks=copy.deepcopy(assembly_ir.hooks),
+            signals=copy.deepcopy(assembly_ir.signals),
+            profile=assembly_ir.profile,
+            overrides_applied=True,
+            governance_envelope=governance_envelope,
+        )
+
+        # Normalize graph into execution-ready form. Connectivity strictness is
+        # intentionally disabled at builder integration stage to preserve
+        # compatibility with sparse assembly fixtures.
+        effective.graph = GraphNormalizer(effective).normalize(strict_connectivity=False)
+        return effective
+
+    def build_chorus_effective_ir(self, chorus_ir: ChorusIR) -> ChorusEffectiveIR:
+        """
+        Convert a validated ChorusIR into ChorusEffectiveIR.
+
+        Resolves each assembly reference to a concrete EffectiveAssemblyIR by
+        looking it up in file_ir.assemblies and calling build_effective_assembly.
+        Config blocks (routing, providers, memory, safety, execution) are carried
+        through as-is; their ValueIR values were already resolved during IR build.
+        """
+        effective_assemblies: dict[str, EffectiveAssemblyIR] = {}
+
+        for alias, ref in chorus_ir.assemblies.items():
+            assembly_key = f"{ref.name}@{ref.version}"
+            assembly_ir = self.file_ir.assemblies.get(assembly_key)
+            if assembly_ir is None:
+                raise EffectiveIRBuilderError(
+                    f"Chorus '{chorus_ir.name}@{chorus_ir.version}' references assembly "
+                    f"'{ref.name}@{ref.version}' (alias '{alias}') which is not present "
+                    f"in the file's assembly declarations."
+                )
+            effective_assemblies[alias] = self.build_effective_assembly(assembly_ir)
+
+        metadata_values = copy.deepcopy(chorus_ir.metadata.values) if chorus_ir.metadata is not None else {}
+        inline_blocks = self._empty_governance_blocks()
+        inline_blocks["identity"] = copy.deepcopy(chorus_ir.identity)
+        inline_blocks["governance"] = copy.deepcopy(chorus_ir.governance)
+        inline_blocks["compatibility"] = copy.deepcopy(chorus_ir.compatibility)
+        inline_blocks["behavioral"] = self._extract_behavioral_metadata(metadata_values)
+        inline_blocks["lifecycle"] = self._extract_lifecycle_metadata(metadata_values)
+        inline_blocks["forensics"] = self._extract_forensics_metadata(metadata_values)
+        inline_blocks["ethics"] = self._extract_ethical_metadata(metadata_values)
+        inline_blocks["metadata"] = self._extract_metadata_from_fields(metadata_values)
+        profile_refs = self._explicit_profile_refs(chorus_ir)
+        governed = self._is_governed_entity(profile_refs=profile_refs, inline_blocks=inline_blocks)
+        governance_envelope = self._resolve_governance_envelope(
+            entity_kind="chorus",
+            entity_ref=f"{chorus_ir.name}@{chorus_ir.version}",
+            profile_refs=profile_refs,
+            inline_blocks=inline_blocks,
+        )
+        if governed:
+            self._bridge_governance_metadata(
+                category="governor",
+                entry_name=f"{chorus_ir.name}@{chorus_ir.version}",
+                source_type="effective_ir",
+                layer="workspace_overlay",
+                governance_envelope=governance_envelope,
+            )
+
+        return ChorusEffectiveIR(
+            name=chorus_ir.name,
+            version=chorus_ir.version,
+            assemblies=effective_assemblies,
+            routing=copy.deepcopy(chorus_ir.routing.values) if chorus_ir.routing is not None else {},
+            providers=copy.deepcopy(chorus_ir.providers.values) if chorus_ir.providers is not None else {},
+            memory=copy.deepcopy(chorus_ir.memory.values) if chorus_ir.memory is not None else {},
+            safety=copy.deepcopy(chorus_ir.safety.values) if chorus_ir.safety is not None else {},
+            execution=copy.deepcopy(chorus_ir.execution.values) if chorus_ir.execution is not None else {},
+            uses=copy.deepcopy(chorus_ir.uses),
+            metadata=metadata_values,
+            identity_metadata=copy.deepcopy(governance_envelope.identity),
+            governance_metadata=copy.deepcopy(governance_envelope.governance),
+            behavioral_metadata=copy.deepcopy(governance_envelope.behavioral),
+            lifecycle_metadata=copy.deepcopy(governance_envelope.lifecycle),
+            forensics_metadata=copy.deepcopy(governance_envelope.forensics),
+            ethical_metadata=copy.deepcopy(governance_envelope.ethics),
+            compatibility_metadata=copy.deepcopy(governance_envelope.compatibility),
+            governance_envelope=governance_envelope,
+        )
+
+    def _extract_identity_metadata(self, values: dict[str, ValueIR]) -> dict[str, ValueIR]:
+        identity_raw = values.get("identity")
+        if isinstance(identity_raw, MapIR):
+            return copy.deepcopy(identity_raw.entries)
+        return {}
+
+    def _extract_governance_metadata(self, values: dict[str, ValueIR]) -> dict[str, ValueIR]:
+        governance_raw = values.get("governance")
+        if isinstance(governance_raw, MapIR):
+            return copy.deepcopy(governance_raw.entries)
+        return {}
+
+    def _extract_behavioral_metadata(self, values: dict[str, ValueIR]) -> dict[str, ValueIR]:
+        behavioral_raw = values.get("behavioral")
+        if isinstance(behavioral_raw, MapIR):
+            return copy.deepcopy(behavioral_raw.entries)
+        return {}
+
+    def _extract_lifecycle_metadata(self, values: dict[str, ValueIR]) -> dict[str, ValueIR]:
+        lifecycle_raw = values.get("lifecycle")
+        if isinstance(lifecycle_raw, MapIR):
+            return copy.deepcopy(lifecycle_raw.entries)
+        return {}
+
+    def _extract_forensics_metadata(self, values: dict[str, ValueIR]) -> dict[str, ValueIR]:
+        forensics_raw = values.get("forensics")
+        if isinstance(forensics_raw, MapIR):
+            return copy.deepcopy(forensics_raw.entries)
+        return {}
+
+    def _extract_ethical_metadata(self, values: dict[str, ValueIR]) -> dict[str, ValueIR]:
+        ethical_raw = values.get("ethics")
+        if isinstance(ethical_raw, MapIR):
+            return copy.deepcopy(ethical_raw.entries)
+        return {}
+
+    def _extract_compatibility_metadata(self, values: dict[str, ValueIR]) -> dict[str, ValueIR]:
+        compat_raw = values.get("compatibility")
+        if isinstance(compat_raw, MapIR):
+            return copy.deepcopy(compat_raw.entries)
+        return {}
+
+    def _to_scalar(self, value: ValueIR) -> ScalarIR:
+        if isinstance(value, (StringIR, NumberIR, BooleanIR, NullIR)):
+            return copy.deepcopy(value)
+        raise EffectiveIRBuilderError(
+            f"Expected scalar ValueIR, got {type(value).__name__}"
+        )
+
+    def _copy_artifact_patterns(
+        self,
+        patterns: dict[str, ArtifactPatternIR | list[ArtifactPatternIR]],
+    ) -> dict[str, ArtifactPatternIR | list[ArtifactPatternIR]]:
+        copied: dict[str, ArtifactPatternIR | list[ArtifactPatternIR]] = {}
+        for kind in sorted(patterns):
+            value = patterns[kind]
+            if isinstance(value, ArtifactPatternIR):
+                copied[kind] = copy.deepcopy(value)
+                continue
+            copied[kind] = [copy.deepcopy(item) for item in value]
+        return copied
+
+    def _ordered_resource_category_keys(self, categories: dict[str, object]) -> list[str]:
+        ordered = [name for name in _SCENA_RESOURCE_CATEGORY_ORDER if name in categories]
+        custom = sorted(name for name in categories if name not in _SCENA_RESOURCE_CATEGORY_ORDER_SET)
+        return [*ordered, *custom]
+
+    def _resolve_scena_chorus(self, scena_ir: ScenaIR, registry: ScenaRegistry) -> None:
+        run_name = scena_ir.run.name
+        run_version = scena_ir.run.version
+        if not run_name or not run_version:
+            return
+
+        key = f"{run_name}@{run_version}"
+        get_chorus = getattr(registry, "get_chorus", None)
+        if callable(get_chorus):
+            if get_chorus(key) is not None:
+                return
+
+        choruses = getattr(registry, "choruses", None)
+        if isinstance(choruses, dict) and key in choruses:
+            return
+
+        raise EffectiveIRBuilderError(
+            f"Scena '{scena_ir.name}@{scena_ir.version}' references chorus "
+            f"'{run_name}@{run_version}' that is not present in registry."
+        )
+
+    def _normalize_artifact_pattern(self, value: str) -> str:
+        return value.strip()
+
+    def _artifact_pattern_matches(self, wildcard: str, candidate: str) -> bool:
+        wildcard_norm = self._normalize_artifact_pattern(wildcard)
+        candidate_norm = self._normalize_artifact_pattern(candidate)
+
+        if "@" in wildcard_norm:
+            w_name, w_version = wildcard_norm.rsplit("@", 1)
+            if "@" not in candidate_norm:
+                return False
+            c_name, c_version = candidate_norm.rsplit("@", 1)
+            name_regex = "^" + re.escape(w_name).replace(r"\*", ".*") + "$"
+            if not re.match(name_regex, c_name):
+                return False
+
+            if w_version.startswith("^"):
+                base = w_version[1:]
+                c_parts = c_version.split(".")
+                b_parts = base.split(".")
+                return bool(c_parts and b_parts and c_parts[0] == b_parts[0])
+
+            if w_version.startswith("~"):
+                base = w_version[1:]
+                c_parts = c_version.split(".")
+                b_parts = base.split(".")
+                if len(c_parts) < 2 or len(b_parts) < 2:
+                    return False
+                return c_parts[0] == b_parts[0] and c_parts[1] == b_parts[1]
+
+            version_regex = "^" + re.escape(w_version).replace(r"\*", ".*") + "$"
+            return bool(re.match(version_regex, c_version))
+
+        regex = "^" + re.escape(wildcard_norm).replace(r"\*", ".*") + "$"
+        return bool(re.match(regex, candidate_norm))
+
+    def _flatten_patterns(
+        self,
+        patterns: dict[str, ArtifactPatternIR | list[ArtifactPatternIR]],
+    ) -> dict[str, list[str]]:
+        flattened: dict[str, list[str]] = {}
+        for kind, value in patterns.items():
+            normalized_kind = kind.strip().lower()
+            if isinstance(value, ArtifactPatternIR):
+                flattened.setdefault(normalized_kind, []).append(value.pattern)
+                continue
+            flattened.setdefault(normalized_kind, []).extend(item.pattern for item in value)
+        return flattened
+
+    def _kind_patterns(
+        self,
+        flat_patterns: dict[str, list[str]],
+        canonical_kind: str,
+    ) -> list[str]:
+        patterns: list[str] = []
+        for alias in _SCENA_FILTER_KIND_ALIASES[canonical_kind]:
+            patterns.extend(flat_patterns.get(alias, []))
+        return patterns
+
+    def _filter_candidates(
+        self,
+        *,
+        kind: str,
+        candidates: list[str],
+        allow_flat: dict[str, list[str]],
+        deny_flat: dict[str, list[str]],
+    ) -> tuple[list[str], set[str]]:
+        allow_patterns = self._kind_patterns(allow_flat, kind)
+        deny_patterns = self._kind_patterns(deny_flat, kind)
+
+        allowed: list[str] = []
+        denied: set[str] = set()
+
+        for candidate in sorted(candidates):
+            explicit_allow_match = any(
+                self._artifact_pattern_matches(pattern, candidate)
+                for pattern in allow_patterns
+            )
+            allow_match = (not allow_patterns) or explicit_allow_match
+            deny_match = any(
+                self._artifact_pattern_matches(pattern, candidate)
+                for pattern in deny_patterns
+            )
+
+            if explicit_allow_match and deny_match:
+                raise ScenaArtifactFilterConflictError(
+                    f"Scena artifact filter conflict for {kind[:-1]} '{candidate}': "
+                    "candidate matches both allow and deny patterns"
+                )
+
+            if deny_match or not allow_match:
+                denied.add(candidate)
+                continue
+
+            allowed.append(candidate)
+
+        return allowed, denied
+
+    def _required_dependencies_allowed(
+        self,
+        scena_ir: ScenaIR,
+        *,
+        denied_personas: set[str],
+        denied_clusters: set[str],
+        allowed_personas: set[str],
+        allowed_clusters: set[str],
+    ) -> None:
+        for dep in scena_ir.uses:
+            required = f"{dep.name}@{dep.version}"
+            if dep.dependency_type == "persona":
+                if required not in self.file_ir.personas:
+                    # Scena dependencies may be supplied by registry overlays outside file scope.
+                    continue
+                if required in denied_personas or required not in allowed_personas:
+                    raise ScenaArtifactDeniedError(
+                        f"Scena requires denied persona '{required}'"
+                    )
+            elif dep.dependency_type == "cluster":
+                if required not in self.file_ir.clusters:
+                    # Scena dependencies may be supplied by registry overlays outside file scope.
+                    continue
+                if required in denied_clusters or required not in allowed_clusters:
+                    raise ScenaArtifactDeniedError(
+                        f"Scena requires denied cluster '{required}'"
+                    )
+
+    def _required_run_artifacts_allowed(
+        self,
+        scena_ir: ScenaIR,
+        *,
+        denied_choruses: set[str],
+        denied_assemblies: set[str],
+        allowed_choruses: set[str],
+        allowed_assemblies: set[str],
+    ) -> None:
+        run_key = f"{scena_ir.run.name}@{scena_ir.run.version}"
+        if run_key not in self.file_ir.choruses:
+            raise ScenaArtifactMissingError(
+                f"Scena run target chorus '{run_key}' is missing from artifact graph"
+            )
+        if run_key in denied_choruses or run_key not in allowed_choruses:
+            raise ScenaArtifactDeniedError(
+                f"Scena run target chorus '{run_key}' is denied by artifact filters"
+            )
+
+        run_chorus = self.file_ir.choruses[run_key]
+        for ref in run_chorus.assemblies.values():
+            assembly_key = f"{ref.name}@{ref.version}"
+            if assembly_key not in self.file_ir.assemblies:
+                raise ScenaArtifactMissingError(
+                    f"Scena run target chorus '{run_key}' requires missing assembly '{assembly_key}'"
+                )
+            if assembly_key in denied_assemblies or assembly_key not in allowed_assemblies:
+                raise ScenaArtifactDeniedError(
+                    f"Scena run target chorus '{run_key}' requires denied assembly '{assembly_key}'"
+                )
+
+    def _apply_scena_artifact_filters(self, scena_ir: ScenaIR) -> ScenaArtifactGraphEffectiveIR:
+        allow_flat = self._flatten_patterns(scena_ir.allow.patterns)
+        deny_flat = self._flatten_patterns(scena_ir.deny.patterns)
+
+        personas, denied_personas = self._filter_candidates(
+            kind="personas",
+            candidates=list(self.file_ir.personas.keys()),
+            allow_flat=allow_flat,
+            deny_flat=deny_flat,
+        )
+        clusters, denied_clusters = self._filter_candidates(
+            kind="clusters",
+            candidates=list(self.file_ir.clusters.keys()),
+            allow_flat=allow_flat,
+            deny_flat=deny_flat,
+        )
+        assemblies, denied_assemblies = self._filter_candidates(
+            kind="assemblies",
+            candidates=list(self.file_ir.assemblies.keys()),
+            allow_flat=allow_flat,
+            deny_flat=deny_flat,
+        )
+        choruses, denied_choruses = self._filter_candidates(
+            kind="choruses",
+            candidates=list(self.file_ir.choruses.keys()),
+            allow_flat=allow_flat,
+            deny_flat=deny_flat,
+        )
+
+        self._required_dependencies_allowed(
+            scena_ir,
+            denied_personas=denied_personas,
+            denied_clusters=denied_clusters,
+            allowed_personas=set(personas),
+            allowed_clusters=set(clusters),
+        )
+        self._required_run_artifacts_allowed(
+            scena_ir,
+            denied_choruses=denied_choruses,
+            denied_assemblies=denied_assemblies,
+            allowed_choruses=set(choruses),
+            allowed_assemblies=set(assemblies),
+        )
+
+        return ScenaArtifactGraphEffectiveIR(
+            personas=personas,
+            clusters=clusters,
+            assemblies=assemblies,
+            choruses=choruses,
+        )
+
+    def _merged_registry_entries(
+        self,
+        scena_ir: ScenaIR,
+        registry: ScenaRegistry,
+    ) -> dict[str, ScalarIR]:
+        base_entries: dict[str, ScalarIR] = {}
+        procedural_layers: dict[str, str] = {}
+        candidate_entries: dict[str, list[dict[str, Any]]] = {}
+        merged_entries_method = getattr(registry, "merged_registry_entries", None)
+        if callable(merged_entries_method):
+            candidate = merged_entries_method()
+            if isinstance(candidate, dict):
+                for key, value in candidate.items():
+                    if not isinstance(key, str):
+                        continue
+                    if isinstance(value, RegistryEntry):
+                        value = value.adapter_config.get("adapter")
+                    if not isinstance(value, (StringIR, NumberIR, BooleanIR, NullIR)):
+                        raise EffectiveIRBuilderError(
+                            f"Registry overlay entry '{key}' is not scalar: {type(value).__name__}"
+                        )
+                    base_entries[key] = copy.deepcopy(value)
+                    procedural_layers[key] = "workspace"
+                    candidate_entries.setdefault(key, []).append(
+                        {
+                            "entry_name": key,
+                            "layer": "workspace",
+                            "source_type": "workspace",
+                            "provenance_source": "workspace",
+                            "security_trust_level": "authorized",
+                            "compatibility_status": "compatible",
+                        }
+                    )
+
+        for key in sorted(scena_ir.registry.entries):
+            base_entries[key] = self._to_scalar(scena_ir.registry.entries[key])
+            procedural_layers[key] = "scena"
+            self.precedence_metadata[f"governor:{key}"] = {
+                "layer": "scena",
+                "source_type": "scena",
+                "overlay_depth": 1,
+                "override_flags": {"scena_overlay": True},
+                "precedence_policy": "authoritative",
+            }
+            candidate_entries.setdefault(key, []).append(
+                {
+                    "entry_name": key,
+                    "layer": "scena",
+                    "source_type": "scena",
+                    "provenance_source": "scena",
+                    "security_trust_level": "authorized",
+                    "compatibility_status": "compatible",
+                }
+            )
+            self._capture_boundary_diagnostics(
+                boundary="effective_ir_scena_registry_merge",
+                category="governor",
+                entry_id=key,
+                version="1.0.0",
+                payload={"name": key, "version": "1.0.0"},
+                governed=False,
+            )
+
+        # Authoritative precedence check: block on conflict
+        engine = PrecedenceArbitrationEngine()
+        for key, candidates in candidate_entries.items():
+            signals: list[EvaluatorSignal] = []
+            for entry in candidates:
+                signals.append(
+                    EvaluatorSignal(
+                        evaluator_name="precedence",
+                        diagnostics=(),
+                        provider_id=entry.get("entry_name"),
+                        persona_id="governor",
+                        node_id="effective_ir_scena_registry_merge",
+                        transformed_subject=entry,
+                    )
+                )
+            metadata = EvaluatorMetadata(
+                provenance_metadata={"source_type": "scena"},
+                metadata_extensions={
+                    "precedence_contract": self.precedence_metadata.get(
+                        f"governor:{key}",
+                        {
+                            "layer": "scena",
+                            "source_type": "scena",
+                            "overlay_depth": 1,
+                            "override_flags": {"scena_overlay": True},
+                            "precedence_policy": "authoritative",
+                        },
+                    )
+                },
+            )
+            context = EvaluatorContext(
+                workspace_id=f"effective_ir:{key}",
+                posture="authoritative",
+                security_level="enforced",
+            )
+            result = engine.arbitrate(signals=signals, metadata=metadata, context=context)
+            if result.terminal_state != PrecedenceResultState.DOMINANT:
+                raise RuntimeError(
+                    "Precedence conflict for governor:"
+                    f"{key} in effective_ir_scena_registry_merge: {result.terminal_state}. "
+                    f"Diagnostics: {result.diagnostic_details}"
+                )
+        return {
+            key: base_entries[key]
+            for key in sorted(base_entries)
+        }
+
+    def _capture_boundary_diagnostics(
+        self,
+        *,
+        boundary: str,
+        category: str,
+        entry_id: str,
+        version: str,
+        payload: dict[str, Any],
+        governed: bool = True,
+    ) -> None:
+        governance_metadata = None
+        if governed:
+            governance_metadata = self.governance_metadata.get(
+                f"{category}:{entry_id}",
+                project_governance_metadata(
+                    {"governance": {}, "compatibility": {}},
+                    GovernanceBridgeContext(
+                        category=category,
+                        entry_name=entry_id,
+                        source_type="scena",
+                        layer="scena_overlay",
+                    ),
+                ).canonical_payload(),
+            )
+        context = BoundaryContext(
+            boundary=boundary,
+            category=category,
+            namespace="scena",
+            entry_id=entry_id,
+            version=version,
+            source="effective_builder",
+            metadata={
+                "precedence_contract": self.precedence_metadata.get(
+                    f"{category}:{entry_id}",
+                    {
+                        "layer": "scena",
+                        "source_type": "scena",
+                        "overlay_depth": 0,
+                        "override_flags": {},
+                        "precedence_policy": "authoritative",
+                    },
+                ),
+                **({"governance_contract": governance_metadata} if governance_metadata is not None else {}),
+            },
+        )
+        entry = attach_boundary_metadata(construct_registry_entry(payload, context), context)
+        attach_shim_metadata(
+            entry,
+            default_shim_metadata(
+                shim_source="effective_builder",
+                lifecycle_stage="active",
+                shim_reason="effective_ir_boundary_contract",
+                shim_path="ir.effective_builder.EffectiveIRBuilder._capture_boundary_diagnostics",
+                deprecation_level="info",
+                override_flags={"effective_ir": True},
+            ),
+        )
+        attach_shim_coupling_metadata(entry)
+        federation_context = FederationContext(
+            category=category,
+            entry_name=entry_id,
+            source_id=f"effective_ir:{category}:{entry_id}",
+            source_type="shim" if ("shim" in entry_id.lower() or "legacy" in entry_id.lower()) else "scena",
+            source_uri=f"effective_ir://{boundary}/{entry_id}",
+            boundary=boundary,
+            governance_schema_version=(
+                RUNTIME_GOVERNANCE_SCHEMA_VERSION if governed else None
+            ),
+        )
+        federation_metadata = project_federation_metadata(federation_context)
+        self.federation_metadata[f"{category}:{entry_id}"] = federation_metadata
+        attach_federation_metadata(entry, federation_metadata)
+        if governed:
+            # X.8.8.3: Authoritative governance validation (blocks on missing metadata)
+            try:
+                gov_diags = validate_governance_metadata_authoritative(entry, diagnostic_mode=False)
+            except GovernanceMetadataError as exc:
+                gov_diags = [
+                    {
+                        "code": exc.code,
+                        "severity": "error",
+                        "category": category,
+                        "entry_name": entry_id,
+                        "message": str(exc),
+                        "details": exc.details,
+                    }
+                ]
+            record_governance_diagnostics(self, gov_diags)
+        diagnostics = validate_registry_entry(entry)
+        record_boundary_diagnostics(self, diagnostics)
+        shim_context = ShimLifecycleContext(
+            category=category,
+            entry_name=entry_id,
+            boundary=boundary,
+            source_type="shim" if ("shim" in entry_id.lower() or "legacy" in entry_id.lower()) else "scena",
+            lifecycle_stage="active",
+        )
+        try:
+            shim_diags = evaluate_shim_lifecycle_authoritative(entry, shim_context)
+        except (RegistryShimForbiddenError, ShimLifecycleViolation) as exc:
+            shim_diags = [getattr(exc, "diagnostic", {"code": "X8710", "severity": "error", "message": str(exc)})]
+        shim_diags.extend(validate_shim_metadata(entry, shim_context))
+        if (
+            ("shim" in entry_id.lower() or "legacy" in entry_id.lower())
+            and not any(str(diag.get("code")) == "X8709" for diag in shim_diags if isinstance(diag, dict))
+        ):
+            shim_diags.append(
+                {
+                    "code": "X8709",
+                    "severity": "warning",
+                    "category": category,
+                    "entry_name": entry_id,
+                    "message": "Shim-originated entry is missing canonical shim metadata",
+                    "details": {},
+                }
+            )
+        record_shim_diagnostics(self, shim_diags)
+        federation_diags = validate_federation_metadata(entry, federation_context)
+        record_federation_diagnostics(self, federation_diags)
+
+    def _bridge_governance_metadata(
+        self,
+        *,
+        category: str,
+        entry_name: str,
+        source_type: str,
+        layer: str,
+        governance_envelope: GovernanceEnvelopeIR,
+    ) -> None:
+        governance_map: dict[str, Any] = {
+            "identity": copy.deepcopy(governance_envelope.identity),
+            "governance": copy.deepcopy(governance_envelope.governance),
+            "behavioral": copy.deepcopy(governance_envelope.behavioral),
+            "lifecycle": copy.deepcopy(governance_envelope.lifecycle),
+            "forensics": copy.deepcopy(governance_envelope.forensics),
+            "ethics": copy.deepcopy(governance_envelope.ethics),
+            "compatibility": copy.deepcopy(governance_envelope.compatibility),
+            "metadata": copy.deepcopy(governance_envelope.metadata),
+        }
+        metadata = project_governance_metadata(
+            governance_map,
+            GovernanceBridgeContext(
+                category=category,
+                entry_name=entry_name,
+                source_type=source_type,
+                layer=layer,
+                precedence_layer=self.precedence_metadata.get(f"{category}:{entry_name}", {}).get("layer"),
+            ),
+        )
+        self.governance_metadata[f"{category}:{entry_name}"] = metadata.canonical_payload()
+        # G3-C2 compatibility surface cleanup: retain canonical governance metadata
+        # only; remove legacy envelope compatibility projections.
+        target: dict[str, Any] = {"category": category, "entry_name": entry_name}
+        attach_governance_metadata(target, metadata)
+        gov_diags = validate_governance_metadata_authoritative(target, diagnostic_mode=False)
+        record_governance_diagnostics(self, gov_diags)
+
+    def build_scena_effective_ir(
+        self,
+        scena_ir: ScenaIR,
+        registry: ScenaRegistry,
+    ) -> ScenaEffectiveIR:
+        self._resolve_scena_chorus(scena_ir, registry)
+        run_key = f"{scena_ir.run.name}@{scena_ir.run.version}"
+        run_chorus_ir = self.file_ir.choruses.get(run_key)
+        if run_chorus_ir is not None:
+            self.build_chorus_effective_ir(run_chorus_ir)
+        artifact_graph = self._apply_scena_artifact_filters(scena_ir)
+
+        resources: dict[str, ResourceCategoryEffectiveIR] = {}
+        for name in self._ordered_resource_category_keys(scena_ir.resources.categories):
+            category = scena_ir.resources.categories[name]
+            resources[name] = ResourceCategoryEffectiveIR(
+                name=category.name,
+                entries={
+                    key: self._to_scalar(category.entries[key])
+                    for key in sorted(category.entries)
+                },
+            )
+
+        ingress_entries: dict[str, IngressEntryEffectiveIR] = {}
+        for name in sorted(scena_ir.ingress.entries):
+            entry = scena_ir.ingress.entries[name]
+            ingress_entries[name] = IngressEntryEffectiveIR(
+                name=entry.name,
+                fields={
+                    key: self._to_scalar(entry.fields[key])
+                    for key in sorted(entry.fields)
+                },
+            )
+
+        metadata_values = (
+            copy.deepcopy(scena_ir.metadata.values)
+            if isinstance(scena_ir.metadata, MetadataIR)
+            else {}
+        )
+        inline_blocks = self._empty_governance_blocks()
+        inline_blocks["identity"] = copy.deepcopy(scena_ir.identity)
+        inline_blocks["governance"] = copy.deepcopy(scena_ir.governance)
+        inline_blocks["compatibility"] = copy.deepcopy(scena_ir.compatibility)
+        inline_blocks["behavioral"] = self._extract_behavioral_metadata(metadata_values)
+        inline_blocks["lifecycle"] = self._extract_lifecycle_metadata(metadata_values)
+        inline_blocks["forensics"] = self._extract_forensics_metadata(metadata_values)
+        inline_blocks["ethics"] = self._extract_ethical_metadata(metadata_values)
+        inline_blocks["metadata"] = self._extract_metadata_from_fields(metadata_values)
+        profile_refs = self._explicit_profile_refs(scena_ir)
+        governed = self._is_governed_entity(profile_refs=profile_refs, inline_blocks=inline_blocks)
+        governance_envelope = self._resolve_governance_envelope(
+            entity_kind="scena",
+            entity_ref=f"{scena_ir.name}@{scena_ir.version}",
+            profile_refs=profile_refs,
+            inline_blocks=inline_blocks,
+        )
+        if governed:
+            self._bridge_governance_metadata(
+                category="governor",
+                entry_name=f"{scena_ir.name}@{scena_ir.version}",
+                source_type="scena",
+                layer="scena_overlay",
+                governance_envelope=governance_envelope,
+            )
+        stages = self._copy_scena_stages(scena_ir.stages)
+
+        return ScenaEffectiveIR(
+            name=scena_ir.name,
+            version=scena_ir.version,
+            resources=ResourcesEffectiveIR(categories=resources),
+            providers=ProviderConfigEffectiveIR(values=copy.deepcopy(scena_ir.providers.values)),
+            memory=MemoryConfigEffectiveIR(values=copy.deepcopy(scena_ir.memory.values)),
+            safety=SafetyEffectiveIR(values=copy.deepcopy(scena_ir.safety.values)),
+            ingress=IngressEffectiveIR(entries=ingress_entries),
+            allow=AllowEffectiveIR(patterns=self._copy_artifact_patterns(scena_ir.allow.patterns)),
+            deny=DenyEffectiveIR(patterns=self._copy_artifact_patterns(scena_ir.deny.patterns)),
+            registry=RegistryOverlayEffectiveIR(entries=self._merged_registry_entries(scena_ir, registry)),
+            run=RunChorusEffectiveIR(
+                name=scena_ir.run.name,
+                version=scena_ir.run.version,
+            ),
+            stages=stages,
+            entry_stage=scena_ir.entry_stage,
+            uses=copy.deepcopy(scena_ir.uses),
+            artifact_graph=artifact_graph,
+            metadata=metadata_values,
+            governance_envelope=governance_envelope,
+        )
+
+    def _copy_scena_stages(self, stages: dict[str, StageIR]) -> dict[str, StageIR]:
+        ordered_stage_items = sorted(
+            stages.items(),
+            key=lambda item: (item[1].source_order, item[1].name),
+        )
+
+        copied: dict[str, StageIR] = {}
+        for stage_id, stage in ordered_stage_items:
+            invocations = sorted(
+                [
+                    InvocationIR(
+                        kind=inv.kind,
+                        target=inv.target,
+                        arguments={
+                            key: copy.deepcopy(inv.arguments[key])
+                            for key in sorted(inv.arguments)
+                        },
+                        source_order=inv.source_order,
+                    )
+                    for inv in stage.invocations
+                ],
+                key=lambda item: (item.source_order, item.kind, item.target),
+            )
+
+            transitions = sorted(
+                [
+                    TransitionIR(
+                        kind=transition.kind,
+                        target_stage=transition.target_stage,
+                        predicate=transition.predicate,
+                        source_order=transition.source_order,
+                    )
+                    for transition in stage.transitions
+                ],
+                key=lambda item: (item.source_order, item.target_stage),
+            )
+
+            governance = None
+            if stage.governance is not None:
+                governance = StageGovernanceIR(
+                    metadata={
+                        key: copy.deepcopy(stage.governance.metadata[key])
+                        for key in sorted(stage.governance.metadata)
+                    }
+                )
+
+            copied[stage_id] = StageIR(
+                id=stage.id,
+                name=stage.name,
+                invocations=invocations,
+                transitions=transitions,
+                governance=governance,
+                source_order=stage.source_order,
+            )
+
+        return copied
+
+
+__all__ = [
+    "AmbiguousOverrideTargetError",
+    "AliasResolutionError",
+    "ChorusEffectiveIR",
+    "EffectiveIRBuilder",
+    "EffectiveIRBuilderError",
+    "EffectiveIRError",
+    "GovernanceValidationError",
+    "InvalidOverrideFieldTypeError",
+    "InvalidReferencePathError",
+    "MetadataPropagationError",
+    "OverrideResolutionError",
+    "ReferenceResolutionError",
+    "ReferenceToNonValueError",
+    "ResolutionContext",
+    "ScenaArtifactDeniedError",
+    "ScenaArtifactFilterConflictError",
+    "ScenaArtifactMissingError",
+    "ScenaEffectiveIR",
+    "UnknownAliasReferenceError",
+    "UnknownReferenceResolutionError",
+    "UnknownNameVersionRefError",
+    "UnknownOverrideTargetError",
+]

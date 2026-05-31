@@ -1,0 +1,69 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ProviderWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "provider-backed persona"
+}
+
+cluster > cognition ProviderCluster@1.0.0 {
+  profile: "chorais@1.0"
+  description: "provider-backed cluster"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "provider-backed assembly"
+}
+
+chorus > ProviderSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ProviderBackedScena@1.0.0 {
+  providers {
+    default_provider: {
+      provider_id: "provider.default"
+      capability_primary: "llm.generate"
+    }
+    mismatch_provider: {
+      provider_id: "provider.embedding-only"
+      capability_primary: "embed"
+    }
+  }
+
+  stage Generate {
+    tool llm_generate(prompt: "provider-backed hello", provider_id: "provider.default")
+    goto Fetch
+  }
+
+  stage Fetch {
+    tool http_fetch(url: "https://example.com", method: "GET", provider_id: "provider.default")
+    goto Embed
+  }
+
+  stage Embed {
+    tool embed(texts: ["alpha", "beta", "gamma"], provider_id: "provider.default")
+    goto CapabilityMismatch
+  }
+
+  stage CapabilityMismatch {
+    tool llm_generate(prompt: "should fail", provider_id: "provider.embedding-only")
+    on_error Complete
+  }
+
+  stage Complete {}
+
+  run {
+    chorus: ProviderSuite@1.0.0
+  }
+
+  metadata {
+    example: "x14.2B"
+    capability_model: "llm.generate+http.fetch+embed"
+  }
+}

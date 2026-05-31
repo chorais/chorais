@@ -1,0 +1,50 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition ReplayWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "replay inspection persona"
+}
+
+cluster > cognition ReplayCluster@1.0.0 {
+  profile: "chorais@1.0"
+  description: "replay inspection cluster"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "replay inspection assembly"
+}
+
+chorus > ReplaySuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > ReplayInspectionScena@1.0.0 {
+  providers {
+    default_provider: {
+      provider_id: "provider.default"
+      capability_primary: "llm.generate"
+    }
+  }
+
+  stage GenerateReplay {
+    tool llm_generate(prompt: "inspect replay", provider_id: "provider.default")
+    goto Finalize
+  }
+
+  stage Finalize {}
+
+  run {
+    chorus: ReplaySuite@1.0.0
+  }
+
+  metadata {
+    example: "x14.2D"
+    strict_replay_required: true
+  }
+}

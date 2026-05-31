@@ -1,0 +1,646 @@
+ChordFile        ::= _ { TopLevelDecl _ } ;
+
+TopLevelDecl     ::= PersonaCognitionDecl
+                   | PersonaConfigDecl
+                   | ClusterCognitionDecl
+                   | ClusterConfigDecl
+                   | ChorusDecl
+                   | ScenaDecl
+                   | ExpansionDecl
+                   | AssemblyDecl
+                   | ProfileDecl
+                   | PostureDecl ;
+
+/* ---------- Lexical layer ---------- */
+
+Identifier       ::= Letter { Letter | Digit | "_" | "-" } ;
+Letter           ::= "a".."z" | "A".."Z" ;
+Digit            ::= "0".."9" ;
+
+Name             ::= Identifier ;
+Version          ::= Digit { Digit | "." Digit } ;
+NameWithVersion  ::= Name "@" Version ;
+
+ReservedKeyword  ::= "persona" | "cluster" | "assembly" | "chorus" | "scena"
+                   | "stage" | "tool" | "goto" | "when" | "on_error"
+                   | "cognition" | "config"
+                   | "node" | "using" | "args"
+                   | "assemblies"
+                   | "routing" | "providers" | "models"
+                   | "execution" | "memory" | "phases"
+                   | "resources" | "ingress"
+                   | "allow" | "deny"
+                   | "registry" | "run"
+                   | "output" | "return"
+                   | "true" | "false" | "null"
+                   | "metadata"
+                   | "profile" | "posture"
+                   | "use" | "uses"
+                   | "identity" | "governance" | "behavioral"
+                   | "lifecycle" | "forensics" | "ethics" | "compatibility"
+                   | "requires" | "forbids" | "defaults" ;
+
+ReferencePart    ::= Identifier
+                   | ReservedKeyword ;
+Reference        ::= ReferencePart { "." ReferencePart } ;
+
+StringLiteral    ::= '"' StringChar* '"' ;
+StringChar       ::= /* any char except " or newline, with escapes */ ;
+
+NumberLiteral    ::= [ Sign ] ( IntegerLiteral | FloatLiteral ) ;
+Sign             ::= "+" | "-" ;
+IntegerLiteral   ::= Digit { Digit } ;
+FloatLiteral     ::= Digit { Digit } "." Digit { Digit } [ Exponent ] ;
+Exponent         ::= ("e" | "E") [ "+" | "-" ] Digit { Digit } ;
+
+BooleanLiteral   ::= "true" | "false" ;
+NullLiteral      ::= "null" ;
+
+Comment          ::= "//" { ANY_CHAR - Newline } Newline
+                   | "#" { ANY_CHAR - Newline } Newline
+                   | "/*" { ANY_CHAR } "*/" ;
+
+Whitespace       ::= " " | "\t" | "\r" | "\n" ;
+_                 ::= { Whitespace | Comment } ;
+
+/* ---------- Values ---------- */
+
+Value            ::= PrimitiveValue
+                   | List
+                   | Map
+                   | ReferenceValue
+                   | StringValue ;
+
+PrimitiveValue   ::= StringLiteral
+                   | NumberLiteral
+                   | BooleanLiteral
+                   | NullLiteral ;
+
+ReferenceValue   ::= Reference ;
+
+StringValue      ::= StringLiteral
+                   | InterpolatedString
+                   | Heredoc ;
+
+InterpolatedString
+                 ::= '"' { StringChar | Interpolation } '"' ;
+
+Interpolation    ::= "${" _ Reference _ [ ":" FormatSpec ] "}"
+                   | "{{" _ Reference _ "}}" ;
+FormatSpec       ::= /* any non-} chars */ ;
+
+List             ::= "[" _ [ Value { _ "," _ Value } ] _ "]" ;
+
+Map              ::= "{" _ [ MapEntry { _ [ "," _ ] MapEntry } ] _ "}" ;
+MapEntry         ::= Identifier _ [ ":" _ ] Value
+                   | Identifier { _ "." _ Identifier } _ [ ":" _ ] Value
+                   | Identifier _ Reference _ [ ":" _ ] Value
+                   | Identifier _ "->" _ Identifier
+                   | Identifier _ Identifier _ "->" _ Identifier ;
+
+/* ---------- HEREDOCs ---------- */
+
+Heredoc          ::= HeredocHeader Newline HeredocBody HeredocTerminator ;
+
+HeredocHeader    ::= "<<" TerminatorId ;
+RawPrefix        ::= "RAW:" ;
+Tag              ::= Identifier ;
+TerminatorId     ::= UpperLetter { UpperLetter | Digit | "_" } ;
+UpperLetter      ::= "A".."Z" ;
+
+HeredocBody      ::= { HeredocLine } ;
+HeredocLine      ::= /* any line not equal to TerminatorId alone */ ;
+
+HeredocTerminator
+                 ::= TerminatorId Newline ;
+
+/* ---------- Persona cognition ---------- */
+
+PersonaCognitionDecl
+                 ::= "persona" _ ">" _ "cognition" _ NameWithVersion _ PersonaCognitionBody ;
+
+PersonaCognitionBody
+                 ::= "{" _ PersonaCognitionFieldList _ "}" ;
+
+PersonaCognitionFieldList
+                 ::= { PersonaCognitionField _ } ;
+
+PersonaCognitionField
+                 ::= DescriptionField
+                   | ProfileField
+                   | ReasoningModalityField
+                   | CognitivePrioritiesField
+                   | WeightingPreferencesField
+                   | TemperamentField
+                   | SignatureHierarchyField
+                   | ComposabilityField
+                   | WeightsField
+                   | InheritanceRulesField
+                   | GovernanceBoundariesField
+                   | InteractionRightsField
+                   | EpistemicOperationsField
+                   | ConsensusBehaviourField
+                   | AggregationModesField
+                   | QuantitativeCapabilitiesField
+                   | TransformationRulesField
+                   | AuthorityModelField
+                   | BehaviourModesField
+                   | SignalsField
+                   | HooksField
+                   | MemoryField
+                   | MetadataRequirementsField
+                   | MetadataPropagationField
+                   | IoSchemaField
+                   | IoMultiplicityField ;
+
+DescriptionField ::= "description" _ ":" _ StringValue ;
+
+ProfileField     ::= "profile" _ ":" _ StringLiteral ;
+
+UseProfileField  ::= "use" _ "profile" _ StringLiteral ;
+
+IdentityField    ::= "identity" _ [ ":" _ ] Map ;
+GovernanceField  ::= "governance" _ [ ":" _ ] Map ;
+BehavioralField  ::= "behavioral" _ [ ":" _ ] Map ;
+LifecycleField   ::= "lifecycle" _ [ ":" _ ] Map ;
+ForensicsField   ::= "forensics" _ [ ":" _ ] Map ;
+EthicsField      ::= "ethics" _ [ ":" _ ] Map ;
+CompatibilityField
+                 ::= "compatibility" _ [ ":" _ ] Map ;
+
+ReasoningModalityField
+                 ::= "reasoning_modality" _ ":" _ StringLiteral ;
+
+CognitivePrioritiesField
+                 ::= "cognitive_priorities" _ ":" _ List ;
+
+WeightingPreferencesField
+                 ::= "weighting_preferences" _ [ ":" _ ] Map ;
+
+TemperamentField ::= "temperament" _ [ ":" _ ] Map ;
+
+SignatureHierarchyField
+                 ::= "signature_hierarchy" _ ":" _ List ;
+
+ComposabilityField
+                 ::= "composability" _ [ ":" _ ] Map ;
+
+WeightsField     ::= "weights" _ [ ":" _ ] Map ;
+
+InheritanceRulesField
+                 ::= "inheritance_rules" _ [ ":" _ ] Map ;
+
+GovernanceBoundariesField
+                 ::= "governance_boundaries" _ [ ":" _ ] Map ;
+
+InteractionRightsField
+                 ::= "interaction_rights" _ [ ":" _ ] Map ;
+
+EpistemicOperationsField
+                 ::= "epistemic_operations" _ [ ":" _ ] Map ;
+
+ConsensusBehaviourField
+                 ::= "consensus_behaviour" _ [ ":" _ ] Map ;
+
+AggregationModesField
+                 ::= "aggregation_modes" _ [ ":" _ ] Map ;
+
+QuantitativeCapabilitiesField
+                 ::= "quantitative_capabilities" _ [ ":" _ ] Map ;
+
+TransformationRulesField
+                 ::= "transformation_rules" _ [ ":" _ ] Map ;
+
+AuthorityModelField
+                 ::= "authority_model" _ [ ":" _ ] Map ;
+
+BehaviourModesField
+                 ::= "behaviour_modes" _ [ ":" _ ] Map ;
+
+SignalsField     ::= "signals" _ [ ":" _ ] Map ;
+
+HooksField       ::= "hooks" _ [ ":" _ ] Map ;
+
+MemoryField      ::= "memory" _ [ ":" _ ] Map ;
+
+MetadataRequirementsField
+                 ::= "metadata_requirements" _ [ ":" _ ] Map ;
+
+MetadataPropagationField
+                 ::= "metadata_propagation" _ [ ":" _ ] Map ;
+
+IoSchemaField    ::= "io_schema" _ [ ":" _ ] Map ;
+
+IoMultiplicityField
+                 ::= "io_multiplicity" _ [ ":" _ ] Map ;
+/* ---------- Metadata Field ---------- */
+
+MetadataField   ::= "metadata" _ [ ":" _ ] Map ;
+/* ---------- Persona config ---------- */
+
+PersonaConfigDecl
+                 ::= "persona" _ ">" _ "config" _ NameWithVersion _ PersonaConfigBody ;
+
+PersonaConfigBody
+                 ::= "{" _ PersonaConfigFieldList _ "}" ;
+
+PersonaConfigFieldList
+                 ::= { PersonaConfigField _ } ;
+
+PersonaConfigField
+                 ::= ProfileField
+                   | UseProfileField
+                   | IdentityField
+                   | GovernanceField
+                   | CompatibilityField
+                   | IoMultiplicityField
+                   | MetadataRequirementsField
+                   | MetadataPropagationField
+                   | IoSchemaField
+                   | HooksField
+                   | SignalsField
+                   | MemoryField ;
+
+/* ---------- Cluster cognition/config ---------- */
+
+ClusterCognitionDecl
+                 ::= "cluster" _ ">" _ "cognition" _ NameWithVersion _ ClusterCognitionBody ;
+
+ClusterConfigDecl
+                 ::= "cluster" _ ">" _ "config" _ NameWithVersion _ ClusterConfigBody ;
+
+ClusterCognitionBody
+                 ::= "{" _ ClusterFieldList _ "}" ;
+
+ClusterConfigBody
+                 ::= "{" _ ClusterFieldList _ "}" ;
+
+ClusterFieldList ::= { ClusterField _ } ;
+
+ClusterField     ::= DescriptionField
+                   | ProfileField
+                   | UseProfileField
+                   | IdentityField
+                   | GovernanceField
+                   | CompatibilityField
+                   | ReasoningModalityField
+                   | CognitivePrioritiesField
+                   | WeightingPreferencesField
+                   | TemperamentField
+                   | SignatureHierarchyField
+                   | ComposabilityField
+                   | InheritanceRulesField
+                   | GovernanceBoundariesField
+                   | InteractionRightsField
+                   | HooksField
+                   | SignalsField
+                   | MemoryField
+                   | IoSchemaField
+                   | IoMultiplicityField
+                   | MetadataRequirementsField
+                   | MetadataPropagationField
+                   | WeightsField
+                   | TransformationRulesField
+                   | AuthorityModelField
+                   | BehaviourModesField
+                   | EpistemicOperationsField
+                   | ConsensusBehaviourField
+                   | AggregationModesField
+                   | QuantitativeCapabilitiesField ;
+
+/* ---------- Assemblies ---------- */
+
+/* ---------- Choruses ---------- */
+
+ChorusDecl       ::= "chorus" _ ">" _ NameWithVersion _ ChorusBody ;
+
+ChorusBody       ::= "{" _ { ChorusSection _ } "}" ;
+
+ChorusSection    ::= ChorusAssembliesBlock
+                   | ChorusRoutingBlock
+                   | ChorusProvidersBlock
+                   | ChorusMemoryBlock
+                   | ChorusSafetyBlock
+                   | ChorusExecutionBlock
+                   | ChorusUsesField
+                   | ChorusMetadataBlock
+                   | ChorusGovernanceBlock
+                   | ChorusCompatibilityBlock
+                   | ChorusUseProfileField ;
+
+ChorusAssembliesBlock
+                 ::= "assemblies" _ [ ":" _ ] ChorusAssembliesList ;
+
+ChorusAssembliesList
+                 ::= "{" _ { ChorusAssemblyEntry _ } "}" ;
+
+ChorusAssemblyEntry
+                 ::= Identifier _ NameWithVersion ;
+
+ChorusRoutingBlock
+                 ::= "routing" _ [ ":" _ ] Map ;
+
+ChorusProvidersBlock
+                 ::= "providers" _ [ ":" _ ] Map ;
+
+ChorusMemoryBlock
+                 ::= "memory" _ [ ":" _ ] Map ;
+
+ChorusSafetyBlock
+                 ::= "safety" _ [ ":" _ ] Map ;
+
+ChorusExecutionBlock
+                 ::= "execution" _ [ ":" _ ] Map ;
+
+ChorusUsesField  ::= "uses" _ [ ":" _ ] UsesBlock ;
+
+ChorusUseProfileField
+                 ::= UseProfileField ;
+
+ChorusMetadataBlock
+                 ::= "metadata" _ [ ":" _ ] Map ;
+
+ChorusGovernanceBlock
+                 ::= "governance" _ [ ":" _ ] Map ;
+
+ChorusCompatibilityBlock
+                 ::= "compatibility" _ [ ":" _ ] Map ;
+
+/* ---------- Scena ---------- */
+
+ScenaDecl        ::= "scena" _ ">" _ NameWithVersion _ ScenaBody ;
+
+ScenaBody        ::= "{" _ { ScenaSection _ } "}" ;
+
+ScenaSection     ::= ScenaResourcesBlock
+                   | ScenaProvidersBlock
+                   | ScenaMemoryBlock
+                   | ScenaSafetyBlock
+                   | ScenaIngressBlock
+                   | ScenaAllowBlock
+                   | ScenaDenyBlock
+                   | ScenaRegistryBlock
+                   | ScenaRunBlock
+                   | ScenaStageDecl
+                   | ScenaUsesField
+                   | ScenaMetadataBlock
+                   | ScenaGovernanceBlock
+                   | ScenaCompatibilityBlock ;
+
+ScenaStageDecl   ::= "stage" _ Identifier _ [ ScenaStageGovernance _ ] ScenaStageBody ;
+
+ScenaStageGovernance
+                 ::= "@" Identifier "(" Identifier ")" ;
+
+ScenaStageBody   ::= "{" _ { ScenaStageItem _ } "}" ;
+
+ScenaStageItem   ::= ScenaInvocationStmt
+                   | ScenaTransitionStmt ;
+
+ScenaInvocationStmt
+                 ::= ("tool" | "memory") _ Identifier _ [ ScenaInvocationArgs ] ;
+
+ScenaInvocationArgs
+                 ::= "(" _ [ ScenaInvocationArg { _ "," _ ScenaInvocationArg } ] _ ")" ;
+
+ScenaInvocationArg
+                 ::= ReferencePart _ ":" _ Value
+                   | Value ;
+
+ScenaTransitionStmt
+                 ::= "goto" _ Identifier
+                   | "when" _ Value _ "->" _ Identifier
+                   | "on_error" _ Identifier ;
+
+ScenaResourcesBlock
+                 ::= "resources" _ "{" _ { ScenaResourceCategory _ } "}" ;
+
+ScenaResourceCategory
+                 ::= ScenaResourceCategoryName _ "{" _ { ScenaResourceEntry _ } "}" ;
+
+ScenaResourceCategoryName
+                 ::= ReferencePart { _ "." _ ReferencePart } ;
+
+ScenaResourceEntry
+                 ::= ReferencePart _ ":" _ PrimitiveValue ;
+
+ScenaProvidersBlock
+                 ::= "providers" _ "{" _ { ScenaProviderEntry _ } "}" ;
+
+ScenaProviderEntry
+                 ::= ReferencePart _ ":" _ Map ;
+
+ScenaMemoryBlock ::= "memory" _ "{" _ { ScenaMemoryEntry _ } "}" ;
+
+ScenaMemoryEntry ::= ReferencePart _ ":" _ Map ;
+
+ScenaSafetyBlock ::= "safety" _ "{" _ { ScenaSafetyEntry _ } "}" ;
+
+ScenaSafetyEntry ::= ReferencePart _ ":" _ Map ;
+
+ScenaIngressBlock
+                 ::= "ingress" _ "{" _ { ScenaIngressEntry _ } "}" ;
+
+ScenaIngressEntry
+                 ::= ReferencePart _ "{" _ { ScenaIngressField _ } "}" ;
+
+ScenaIngressField
+                 ::= ReferencePart _ ":" _ PrimitiveValue ;
+
+ScenaAllowBlock  ::= "allow" _ "{" _ { ScenaArtifactPattern _ } "}" ;
+
+ScenaDenyBlock   ::= "deny" _ "{" _ { ScenaArtifactPattern _ } "}" ;
+
+ScenaArtifactPattern
+                 ::= ReferencePart _ ":" _ ScenaPatternValue ;
+
+ScenaPatternValue
+                 ::= StringLiteral
+                   | List ;
+
+ScenaRegistryBlock
+                 ::= "registry" _ "{" _ { ScenaRegistryEntry _ } "}" ;
+
+ScenaRegistryEntry
+                 ::= ReferencePart _ ":" _ PrimitiveValue ;
+
+ScenaRunBlock    ::= "run" _ "{" _ "chorus" _ ":" _ NameWithVersion _ "}" ;
+
+ScenaUsesField   ::= "uses" _ [ ":" _ ] UsesBlock ;
+
+ScenaMetadataBlock
+                 ::= "metadata" _ [ ":" _ ] Map ;
+
+ScenaGovernanceBlock
+                 ::= "governance" _ [ ":" _ ] Map ;
+
+ScenaCompatibilityBlock
+                 ::= "compatibility" _ [ ":" _ ] Map ;
+
+/* ---------- Expansions ---------- */
+
+ExpansionDecl    ::= "expansion" _ ">" _ ExpansionCategory _ NameWithVersion _ ExpansionBody ;
+
+ExpansionCategory ::= "providers"
+                    | "memory"
+                    | "safety"
+                    | "cognition"
+                    | "persona"
+                    | "cluster"
+                    | "assembly"
+                    | "composition"
+                    | "general" ;
+
+ExpansionBody    ::= "{" _ ExpansionFieldList _ "}" ;
+
+ExpansionFieldList
+                 ::= { ExpansionField _ } ;
+
+ExpansionField   ::= ExpansionUsesField
+                   | ExpansionMapField ;
+
+ExpansionMapField
+                 ::= MapEntry ;
+
+ExpansionUsesField
+                 ::= "uses" _ [ ":" _ ] ExpansionUsesBlock ;
+
+ExpansionUsesBlock
+                 ::= "{" _ { ExpansionUseEntry _ } "}" ;
+
+ExpansionUseEntry
+                 ::= ExpansionCategory _ NameWithVersion _ [ "as" _ Identifier ] ;
+
+/* ---------- Assemblies ---------- */
+
+AssemblyDecl     ::= "assembly" _ NameWithVersion _ AssemblyBody ;
+
+AssemblyBody     ::= "{" _ AssemblyFieldList _ "}" ;
+
+AssemblyFieldList
+                 ::= { AssemblyField _ } ;
+
+AssemblyField    ::= DescriptionField
+                   | ProfileField
+                   | UseProfileField
+                   | IdentityField
+                   | GovernanceField
+                   | CompatibilityField
+                   | AssemblyInputsField
+                   | AssemblyOutputsField
+                   | AssemblyUsesField
+                   | AssemblyGraphField
+                   | AssemblyNodesField
+                   | AssemblyOverridesField
+                   | HooksField
+                   | SignalsField
+                   | MemoryField
+                   | MetadataField ;
+
+/* ---------- Profiles ---------- */
+
+ProfileDecl      ::= "profile" _ NameWithVersion _ ProfileBody ;
+
+ProfileBody      ::= "{" _ ProfileFieldList _ "}" ;
+
+ProfileFieldList ::= { ProfileFieldDecl _ } ;
+
+ProfileFieldDecl ::= ProfilePostureField
+                   | IdentityField
+                   | GovernanceField
+                   | BehavioralField
+                   | LifecycleField
+                   | ForensicsField
+                   | EthicsField
+                   | CompatibilityField
+                   | MetadataField ;
+
+ProfilePostureField
+                 ::= "posture" _ ":" _ StringLiteral ;
+
+/* ---------- Postures ---------- */
+
+PostureDecl      ::= "posture" _ NameWithVersion _ PostureBody ;
+
+PostureBody      ::= "{" _ PostureFieldList _ "}" ;
+
+PostureFieldList ::= { PostureFieldDecl _ } ;
+
+PostureFieldDecl ::= PostureRequiresField
+                   | PostureForbidsField
+                   | PostureDefaultsField
+                   | PostureCompatibilityField
+                   | MetadataField ;
+
+PostureRequiresField
+                 ::= "requires" _ [ ":" _ ] Map ;
+
+PostureForbidsField
+                 ::= "forbids" _ [ ":" _ ] Map ;
+
+PostureDefaultsField
+                 ::= "defaults" _ [ ":" _ ] Map ;
+
+PostureCompatibilityField
+                 ::= "compatibility" _ [ ":" _ ] Map ;
+
+AssemblyInputsField
+                 ::= "inputs" _ Map ;
+
+AssemblyOutputsField
+                 ::= ("output" | "outputs") _ Map ;
+
+AssemblyUsesField
+                 ::= "uses" _ [ ":" _ ] UsesBlock ;
+
+UsesBlock        ::= "{" _ { UsesEntry _ } "}" ;
+
+UsesEntry        ::= ("persona" | "cluster") _ NameWithVersion _ "as" _ Identifier ;
+
+AssemblyGraphField
+                 ::= "graph" _ GraphBlock ;
+
+GraphBlock       ::= "{" _ { (NodeDecl | GraphEdge | GraphDirective) _ } "}" ;
+GraphEdge        ::= ReferencePart _ "->" _ ReferencePart ;
+GraphDirective   ::= ReferencePart _ [ Reference _ ] Map ;
+
+AssemblyNodesField
+                 ::= "nodes" _ NodesBlock ;
+
+NodesBlock       ::= "{" _ { NodeDecl _ } "}" ;
+
+NodeDecl         ::= "node" _ Identifier _ "using" _ ( NameWithVersion | Identifier ) _ NodeBody ;
+
+NodeBody         ::= "{" _ NodeFieldList _ "}" ;
+
+NodeFieldList    ::= { NodeField _ } ;
+
+NodeField        ::= NodeArgsField
+                   | NodeRoutingField
+                   | NodeProvidersField
+                   | NodeModelsField
+                   | NodeExecutionField
+                   | NodeMemoryField
+                   | GenericBlockField
+                   | HooksField
+                   | SignalsField ;
+
+GenericBlockField
+                 ::= ReferencePart _ Map ;
+
+NodeArgsField    ::= "args" _ Map ;
+NodeRoutingField ::= "routing" _ Map ;
+NodeProvidersField
+                 ::= "providers" _ Map ;
+NodeModelsField  ::= "models" _ Map ;
+NodeExecutionField
+                 ::= "execution" _ Map ;
+NodeMemoryField  ::= "memory" _ Map ;
+
+AssemblyOverridesField
+                 ::= "overrides" _ OverridesBlock ;
+
+OverridesBlock   ::= "{" _ { OverrideEntry _ } "}" ;
+
+OverrideEntry    ::= NameWithVersion _ Map
+                 | ( "persona" | "cluster" ) _ Identifier _ Map ;

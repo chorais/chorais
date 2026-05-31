@@ -1,0 +1,18 @@
+{
+  "example_id": "x107.lsp.lsp_editor_workflow",
+  "domain": "lsp",
+  "order": 80,
+  "title": "LSP Editor Workflow",
+  "description": "Demonstrates deterministic hover, definition, completion, and symbol flows over a stable Chord source.",
+  "tags": [
+    "lsp",
+    "hover",
+    "definition",
+    "completions",
+    "document-symbols",
+    "workspace-symbols",
+    "x10.5"
+  ],
+  "source": "ecosystem/examples/lsp/lsp_editor_workflow/source.chord",
+  "docs_page": "fugue_docs/specs/chord/examples/chord-example-lsp-workflow.md"
+}

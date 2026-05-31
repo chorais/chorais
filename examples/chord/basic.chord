@@ -1,0 +1,49 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition BasicWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "basic intrinsic persona"
+}
+
+cluster > cognition BasicCluster@1.0.0 {
+  profile: "chorais@1.0"
+  description: "basic intrinsic cluster"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "basic intrinsic assembly"
+}
+
+chorus > BasicSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > BasicIntrinsicScena@1.0.0 {
+  stage ReadFile {
+    tool file_read(path: "tests/fixtures/scena/minimal.chord", provider_id: "intrinsic.local")
+    goto ValidateAndSplit
+  }
+
+  stage ValidateAndSplit {
+    tool json_validate(json_text: "{\"alpha\":1}", provider_id: "intrinsic.local")
+    tool text_split(text: "alpha beta gamma", provider_id: "intrinsic.local")
+    on_error Complete
+  }
+
+  stage Complete {}
+
+  run {
+    chorus: BasicSuite@1.0.0
+  }
+
+  metadata {
+    example: "x14.2A"
+    capability_model: "file_read+json_validate+text_split"
+  }
+}

@@ -1,0 +1,759 @@
+# Generated from Chord.g4 by ANTLR 4.9.2
+from antlr4 import *
+if __name__ is not None and "." in __name__:
+    from .ChordParser import ChordParser
+else:
+    from ChordParser import ChordParser
+
+# This class defines a complete listener for a parse tree produced by ChordParser.
+class ChordListener(ParseTreeListener):
+
+    # Enter a parse tree produced by ChordParser#chordFile.
+    def enterChordFile(self, ctx:ChordParser.ChordFileContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#chordFile.
+    def exitChordFile(self, ctx:ChordParser.ChordFileContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#topLevelDecl.
+    def enterTopLevelDecl(self, ctx:ChordParser.TopLevelDeclContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#topLevelDecl.
+    def exitTopLevelDecl(self, ctx:ChordParser.TopLevelDeclContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#personaCognitionDecl.
+    def enterPersonaCognitionDecl(self, ctx:ChordParser.PersonaCognitionDeclContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#personaCognitionDecl.
+    def exitPersonaCognitionDecl(self, ctx:ChordParser.PersonaCognitionDeclContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#personaCognitionBody.
+    def enterPersonaCognitionBody(self, ctx:ChordParser.PersonaCognitionBodyContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#personaCognitionBody.
+    def exitPersonaCognitionBody(self, ctx:ChordParser.PersonaCognitionBodyContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#personaCognitionFieldList.
+    def enterPersonaCognitionFieldList(self, ctx:ChordParser.PersonaCognitionFieldListContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#personaCognitionFieldList.
+    def exitPersonaCognitionFieldList(self, ctx:ChordParser.PersonaCognitionFieldListContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#personaCognitionField.
+    def enterPersonaCognitionField(self, ctx:ChordParser.PersonaCognitionFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#personaCognitionField.
+    def exitPersonaCognitionField(self, ctx:ChordParser.PersonaCognitionFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#descriptionField.
+    def enterDescriptionField(self, ctx:ChordParser.DescriptionFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#descriptionField.
+    def exitDescriptionField(self, ctx:ChordParser.DescriptionFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#reasoningModalityField.
+    def enterReasoningModalityField(self, ctx:ChordParser.ReasoningModalityFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#reasoningModalityField.
+    def exitReasoningModalityField(self, ctx:ChordParser.ReasoningModalityFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#cognitivePrioritiesField.
+    def enterCognitivePrioritiesField(self, ctx:ChordParser.CognitivePrioritiesFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#cognitivePrioritiesField.
+    def exitCognitivePrioritiesField(self, ctx:ChordParser.CognitivePrioritiesFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#weightingPreferencesField.
+    def enterWeightingPreferencesField(self, ctx:ChordParser.WeightingPreferencesFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#weightingPreferencesField.
+    def exitWeightingPreferencesField(self, ctx:ChordParser.WeightingPreferencesFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#temperamentField.
+    def enterTemperamentField(self, ctx:ChordParser.TemperamentFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#temperamentField.
+    def exitTemperamentField(self, ctx:ChordParser.TemperamentFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#signatureHierarchyField.
+    def enterSignatureHierarchyField(self, ctx:ChordParser.SignatureHierarchyFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#signatureHierarchyField.
+    def exitSignatureHierarchyField(self, ctx:ChordParser.SignatureHierarchyFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#composabilityField.
+    def enterComposabilityField(self, ctx:ChordParser.ComposabilityFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#composabilityField.
+    def exitComposabilityField(self, ctx:ChordParser.ComposabilityFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#weightsField.
+    def enterWeightsField(self, ctx:ChordParser.WeightsFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#weightsField.
+    def exitWeightsField(self, ctx:ChordParser.WeightsFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#inheritanceRulesField.
+    def enterInheritanceRulesField(self, ctx:ChordParser.InheritanceRulesFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#inheritanceRulesField.
+    def exitInheritanceRulesField(self, ctx:ChordParser.InheritanceRulesFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#governanceBoundariesField.
+    def enterGovernanceBoundariesField(self, ctx:ChordParser.GovernanceBoundariesFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#governanceBoundariesField.
+    def exitGovernanceBoundariesField(self, ctx:ChordParser.GovernanceBoundariesFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#interactionRightsField.
+    def enterInteractionRightsField(self, ctx:ChordParser.InteractionRightsFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#interactionRightsField.
+    def exitInteractionRightsField(self, ctx:ChordParser.InteractionRightsFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#epistemicOperationsField.
+    def enterEpistemicOperationsField(self, ctx:ChordParser.EpistemicOperationsFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#epistemicOperationsField.
+    def exitEpistemicOperationsField(self, ctx:ChordParser.EpistemicOperationsFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#consensusBehaviourField.
+    def enterConsensusBehaviourField(self, ctx:ChordParser.ConsensusBehaviourFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#consensusBehaviourField.
+    def exitConsensusBehaviourField(self, ctx:ChordParser.ConsensusBehaviourFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#aggregationModesField.
+    def enterAggregationModesField(self, ctx:ChordParser.AggregationModesFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#aggregationModesField.
+    def exitAggregationModesField(self, ctx:ChordParser.AggregationModesFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#quantitativeCapabilitiesField.
+    def enterQuantitativeCapabilitiesField(self, ctx:ChordParser.QuantitativeCapabilitiesFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#quantitativeCapabilitiesField.
+    def exitQuantitativeCapabilitiesField(self, ctx:ChordParser.QuantitativeCapabilitiesFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#transformationRulesField.
+    def enterTransformationRulesField(self, ctx:ChordParser.TransformationRulesFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#transformationRulesField.
+    def exitTransformationRulesField(self, ctx:ChordParser.TransformationRulesFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#authorityModelField.
+    def enterAuthorityModelField(self, ctx:ChordParser.AuthorityModelFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#authorityModelField.
+    def exitAuthorityModelField(self, ctx:ChordParser.AuthorityModelFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#behaviourModesField.
+    def enterBehaviourModesField(self, ctx:ChordParser.BehaviourModesFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#behaviourModesField.
+    def exitBehaviourModesField(self, ctx:ChordParser.BehaviourModesFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#signalsField.
+    def enterSignalsField(self, ctx:ChordParser.SignalsFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#signalsField.
+    def exitSignalsField(self, ctx:ChordParser.SignalsFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#hooksField.
+    def enterHooksField(self, ctx:ChordParser.HooksFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#hooksField.
+    def exitHooksField(self, ctx:ChordParser.HooksFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#memoryField.
+    def enterMemoryField(self, ctx:ChordParser.MemoryFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#memoryField.
+    def exitMemoryField(self, ctx:ChordParser.MemoryFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#metadataRequirementsField.
+    def enterMetadataRequirementsField(self, ctx:ChordParser.MetadataRequirementsFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#metadataRequirementsField.
+    def exitMetadataRequirementsField(self, ctx:ChordParser.MetadataRequirementsFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#metadataPropagationField.
+    def enterMetadataPropagationField(self, ctx:ChordParser.MetadataPropagationFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#metadataPropagationField.
+    def exitMetadataPropagationField(self, ctx:ChordParser.MetadataPropagationFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#ioSchemaField.
+    def enterIoSchemaField(self, ctx:ChordParser.IoSchemaFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#ioSchemaField.
+    def exitIoSchemaField(self, ctx:ChordParser.IoSchemaFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#ioMultiplicityField.
+    def enterIoMultiplicityField(self, ctx:ChordParser.IoMultiplicityFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#ioMultiplicityField.
+    def exitIoMultiplicityField(self, ctx:ChordParser.IoMultiplicityFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#personaConfigDecl.
+    def enterPersonaConfigDecl(self, ctx:ChordParser.PersonaConfigDeclContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#personaConfigDecl.
+    def exitPersonaConfigDecl(self, ctx:ChordParser.PersonaConfigDeclContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#personaConfigBody.
+    def enterPersonaConfigBody(self, ctx:ChordParser.PersonaConfigBodyContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#personaConfigBody.
+    def exitPersonaConfigBody(self, ctx:ChordParser.PersonaConfigBodyContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#personaConfigFieldList.
+    def enterPersonaConfigFieldList(self, ctx:ChordParser.PersonaConfigFieldListContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#personaConfigFieldList.
+    def exitPersonaConfigFieldList(self, ctx:ChordParser.PersonaConfigFieldListContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#personaConfigField.
+    def enterPersonaConfigField(self, ctx:ChordParser.PersonaConfigFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#personaConfigField.
+    def exitPersonaConfigField(self, ctx:ChordParser.PersonaConfigFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#clusterCognitionDecl.
+    def enterClusterCognitionDecl(self, ctx:ChordParser.ClusterCognitionDeclContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#clusterCognitionDecl.
+    def exitClusterCognitionDecl(self, ctx:ChordParser.ClusterCognitionDeclContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#clusterConfigDecl.
+    def enterClusterConfigDecl(self, ctx:ChordParser.ClusterConfigDeclContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#clusterConfigDecl.
+    def exitClusterConfigDecl(self, ctx:ChordParser.ClusterConfigDeclContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#clusterCognitionBody.
+    def enterClusterCognitionBody(self, ctx:ChordParser.ClusterCognitionBodyContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#clusterCognitionBody.
+    def exitClusterCognitionBody(self, ctx:ChordParser.ClusterCognitionBodyContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#clusterConfigBody.
+    def enterClusterConfigBody(self, ctx:ChordParser.ClusterConfigBodyContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#clusterConfigBody.
+    def exitClusterConfigBody(self, ctx:ChordParser.ClusterConfigBodyContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#clusterFieldList.
+    def enterClusterFieldList(self, ctx:ChordParser.ClusterFieldListContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#clusterFieldList.
+    def exitClusterFieldList(self, ctx:ChordParser.ClusterFieldListContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#clusterField.
+    def enterClusterField(self, ctx:ChordParser.ClusterFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#clusterField.
+    def exitClusterField(self, ctx:ChordParser.ClusterFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#assemblyDecl.
+    def enterAssemblyDecl(self, ctx:ChordParser.AssemblyDeclContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#assemblyDecl.
+    def exitAssemblyDecl(self, ctx:ChordParser.AssemblyDeclContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#assemblyBody.
+    def enterAssemblyBody(self, ctx:ChordParser.AssemblyBodyContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#assemblyBody.
+    def exitAssemblyBody(self, ctx:ChordParser.AssemblyBodyContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#assemblyFieldList.
+    def enterAssemblyFieldList(self, ctx:ChordParser.AssemblyFieldListContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#assemblyFieldList.
+    def exitAssemblyFieldList(self, ctx:ChordParser.AssemblyFieldListContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#assemblyField.
+    def enterAssemblyField(self, ctx:ChordParser.AssemblyFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#assemblyField.
+    def exitAssemblyField(self, ctx:ChordParser.AssemblyFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#assemblyInputsField.
+    def enterAssemblyInputsField(self, ctx:ChordParser.AssemblyInputsFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#assemblyInputsField.
+    def exitAssemblyInputsField(self, ctx:ChordParser.AssemblyInputsFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#assemblyOutputsField.
+    def enterAssemblyOutputsField(self, ctx:ChordParser.AssemblyOutputsFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#assemblyOutputsField.
+    def exitAssemblyOutputsField(self, ctx:ChordParser.AssemblyOutputsFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#assemblyUsesField.
+    def enterAssemblyUsesField(self, ctx:ChordParser.AssemblyUsesFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#assemblyUsesField.
+    def exitAssemblyUsesField(self, ctx:ChordParser.AssemblyUsesFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#usesBlock.
+    def enterUsesBlock(self, ctx:ChordParser.UsesBlockContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#usesBlock.
+    def exitUsesBlock(self, ctx:ChordParser.UsesBlockContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#assemblyGraphField.
+    def enterAssemblyGraphField(self, ctx:ChordParser.AssemblyGraphFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#assemblyGraphField.
+    def exitAssemblyGraphField(self, ctx:ChordParser.AssemblyGraphFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#graphBlock.
+    def enterGraphBlock(self, ctx:ChordParser.GraphBlockContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#graphBlock.
+    def exitGraphBlock(self, ctx:ChordParser.GraphBlockContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#graphEdge.
+    def enterGraphEdge(self, ctx:ChordParser.GraphEdgeContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#graphEdge.
+    def exitGraphEdge(self, ctx:ChordParser.GraphEdgeContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#assemblyNodesField.
+    def enterAssemblyNodesField(self, ctx:ChordParser.AssemblyNodesFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#assemblyNodesField.
+    def exitAssemblyNodesField(self, ctx:ChordParser.AssemblyNodesFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#nodesBlock.
+    def enterNodesBlock(self, ctx:ChordParser.NodesBlockContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#nodesBlock.
+    def exitNodesBlock(self, ctx:ChordParser.NodesBlockContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#nodeDecl.
+    def enterNodeDecl(self, ctx:ChordParser.NodeDeclContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#nodeDecl.
+    def exitNodeDecl(self, ctx:ChordParser.NodeDeclContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#nodeBody.
+    def enterNodeBody(self, ctx:ChordParser.NodeBodyContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#nodeBody.
+    def exitNodeBody(self, ctx:ChordParser.NodeBodyContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#nodeFieldList.
+    def enterNodeFieldList(self, ctx:ChordParser.NodeFieldListContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#nodeFieldList.
+    def exitNodeFieldList(self, ctx:ChordParser.NodeFieldListContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#nodeField.
+    def enterNodeField(self, ctx:ChordParser.NodeFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#nodeField.
+    def exitNodeField(self, ctx:ChordParser.NodeFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#nodeArgsField.
+    def enterNodeArgsField(self, ctx:ChordParser.NodeArgsFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#nodeArgsField.
+    def exitNodeArgsField(self, ctx:ChordParser.NodeArgsFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#nodeRoutingField.
+    def enterNodeRoutingField(self, ctx:ChordParser.NodeRoutingFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#nodeRoutingField.
+    def exitNodeRoutingField(self, ctx:ChordParser.NodeRoutingFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#nodeProvidersField.
+    def enterNodeProvidersField(self, ctx:ChordParser.NodeProvidersFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#nodeProvidersField.
+    def exitNodeProvidersField(self, ctx:ChordParser.NodeProvidersFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#nodeModelsField.
+    def enterNodeModelsField(self, ctx:ChordParser.NodeModelsFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#nodeModelsField.
+    def exitNodeModelsField(self, ctx:ChordParser.NodeModelsFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#nodeExecutionField.
+    def enterNodeExecutionField(self, ctx:ChordParser.NodeExecutionFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#nodeExecutionField.
+    def exitNodeExecutionField(self, ctx:ChordParser.NodeExecutionFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#nodeMemoryField.
+    def enterNodeMemoryField(self, ctx:ChordParser.NodeMemoryFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#nodeMemoryField.
+    def exitNodeMemoryField(self, ctx:ChordParser.NodeMemoryFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#assemblyOverridesField.
+    def enterAssemblyOverridesField(self, ctx:ChordParser.AssemblyOverridesFieldContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#assemblyOverridesField.
+    def exitAssemblyOverridesField(self, ctx:ChordParser.AssemblyOverridesFieldContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#overridesBlock.
+    def enterOverridesBlock(self, ctx:ChordParser.OverridesBlockContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#overridesBlock.
+    def exitOverridesBlock(self, ctx:ChordParser.OverridesBlockContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#overrideEntry.
+    def enterOverrideEntry(self, ctx:ChordParser.OverrideEntryContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#overrideEntry.
+    def exitOverrideEntry(self, ctx:ChordParser.OverrideEntryContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#value.
+    def enterValue(self, ctx:ChordParser.ValueContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#value.
+    def exitValue(self, ctx:ChordParser.ValueContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#primitiveValue.
+    def enterPrimitiveValue(self, ctx:ChordParser.PrimitiveValueContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#primitiveValue.
+    def exitPrimitiveValue(self, ctx:ChordParser.PrimitiveValueContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#referenceValue.
+    def enterReferenceValue(self, ctx:ChordParser.ReferenceValueContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#referenceValue.
+    def exitReferenceValue(self, ctx:ChordParser.ReferenceValueContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#stringValue.
+    def enterStringValue(self, ctx:ChordParser.StringValueContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#stringValue.
+    def exitStringValue(self, ctx:ChordParser.StringValueContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#interpolatedString.
+    def enterInterpolatedString(self, ctx:ChordParser.InterpolatedStringContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#interpolatedString.
+    def exitInterpolatedString(self, ctx:ChordParser.InterpolatedStringContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#interpolationContent.
+    def enterInterpolationContent(self, ctx:ChordParser.InterpolationContentContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#interpolationContent.
+    def exitInterpolationContent(self, ctx:ChordParser.InterpolationContentContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#interpolation.
+    def enterInterpolation(self, ctx:ChordParser.InterpolationContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#interpolation.
+    def exitInterpolation(self, ctx:ChordParser.InterpolationContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#formatSpec.
+    def enterFormatSpec(self, ctx:ChordParser.FormatSpecContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#formatSpec.
+    def exitFormatSpec(self, ctx:ChordParser.FormatSpecContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#valueList.
+    def enterValueList(self, ctx:ChordParser.ValueListContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#valueList.
+    def exitValueList(self, ctx:ChordParser.ValueListContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#mapValue.
+    def enterMapValue(self, ctx:ChordParser.MapValueContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#mapValue.
+    def exitMapValue(self, ctx:ChordParser.MapValueContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#mapEntry.
+    def enterMapEntry(self, ctx:ChordParser.MapEntryContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#mapEntry.
+    def exitMapEntry(self, ctx:ChordParser.MapEntryContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#heredoc.
+    def enterHeredoc(self, ctx:ChordParser.HeredocContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#heredoc.
+    def exitHeredoc(self, ctx:ChordParser.HeredocContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#nameWithVersion.
+    def enterNameWithVersion(self, ctx:ChordParser.NameWithVersionContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#nameWithVersion.
+    def exitNameWithVersion(self, ctx:ChordParser.NameWithVersionContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#name.
+    def enterName(self, ctx:ChordParser.NameContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#name.
+    def exitName(self, ctx:ChordParser.NameContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#reference.
+    def enterReference(self, ctx:ChordParser.ReferenceContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#reference.
+    def exitReference(self, ctx:ChordParser.ReferenceContext):
+        pass
+
+
+    # Enter a parse tree produced by ChordParser#version.
+    def enterVersion(self, ctx:ChordParser.VersionContext):
+        pass
+
+    # Exit a parse tree produced by ChordParser#version.
+    def exitVersion(self, ctx:ChordParser.VersionContext):
+        pass
+
+
+
+del ChordParser

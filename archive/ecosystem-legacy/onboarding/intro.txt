@@ -1,0 +1,14 @@
+Chorais Onboarding (X.10.8)
+
+Chord is the declarative source language used to define deterministic scenas.
+Chorais is the runtime and orchestration platform that executes those scenas.
+
+Frozen pipeline (X.M.1-X.M.8):
+1. parse Chord source into AST
+2. lower AST into File IR
+3. derive Effective IR
+4. validate + expand scena AST
+5. canonicalise scena output
+6. execute deterministic runtime loop
+
+The X.10 ecosystem adds additive tooling around this frozen core.

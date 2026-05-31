@@ -1,0 +1,30 @@
+{
+  "schema_version": "x10.persona.v1",
+  "persona_id": "analyst-core",
+  "description": "Analytical persona focused on evidence-driven decomposition.",
+  "version": "1.0.0",
+  "metadata": {
+    "author": "chorais-x10",
+    "tags": ["analysis", "structured", "audit"]
+  },
+  "capabilities": {
+    "decision_styles": ["deliberative", "comparative"],
+    "tool_affinities": ["registry", "validation"],
+    "interaction_modes": ["concise", "evidence-first"],
+    "metadata": {
+      "profile": "analyst"
+    }
+  },
+  "governance_compatibility": {
+    "supported_envelopes": ["baseline", "strict"]
+  },
+  "provider_compatibility": {
+    "supported_providers": ["echo-basic", "upper-ops"]
+  },
+  "adapter": {
+    "entrypoint": "chorais.x10.personas.adapters:AnalystPersonaAdapter",
+    "metadata": {
+      "adapter_id": "analyst-core-adapter"
+    }
+  }
+}

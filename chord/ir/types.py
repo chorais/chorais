@@ -1,0 +1,854 @@
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Literal
+
+
+def _value_ir_to_pretty(value: ValueIR) -> str:
+    if isinstance(value, StringIR):
+        return f'"{value.value}"'
+    if isinstance(value, NumberIR):
+        return str(value.value)
+    if isinstance(value, BooleanIR):
+        return "true" if value.value else "false"
+    if isinstance(value, NullIR):
+        return "null"
+    if isinstance(value, ReferenceIR):
+        return ".".join(value.path)
+    if isinstance(value, ListIR):
+        items = ", ".join(_value_ir_to_pretty(item) for item in value.items)
+        return f"[{items}]"
+    if isinstance(value, MapIR):
+        parts = ", ".join(
+            f"{key}: {_value_ir_to_pretty(value.entries[key])}"
+            for key in sorted(value.entries)
+        )
+        return "{" + parts + "}"
+    if isinstance(value, InterpolatedStringIR):
+        rendered: list[str] = []
+        for part in value.parts:
+            if isinstance(part, str):
+                rendered.append(part)
+            else:
+                rendered.append("${" + ".".join(part.reference.path) + "}")
+        return '"' + "".join(rendered) + '"'
+    if isinstance(value, HeredocIR):
+        return f"<<{value.terminator} ... {value.terminator}"
+    return repr(value)
+
+
+def _pretty_block(name: str, values: dict[str, ValueIR]) -> list[str]:
+    lines = [f"{name}:"]
+    if not values:
+        lines.append("  {}")
+        return lines
+    for key in sorted(values):
+        lines.append(f"  {key}: {_value_ir_to_pretty(values[key])}")
+    return lines
+
+
+class ValueIR:
+    pass
+
+
+class ScalarIR(ValueIR):
+    pass
+
+
+@dataclass(slots=True)
+class StringIR(ScalarIR):
+    value: str
+
+
+@dataclass(slots=True)
+class NumberIR(ScalarIR):
+    value: float | int
+
+
+@dataclass(slots=True)
+class BooleanIR(ScalarIR):
+    value: bool
+
+
+@dataclass(slots=True)
+class NullIR(ScalarIR):
+    pass
+
+
+@dataclass(slots=True)
+class ListIR(ValueIR):
+    items: list[ValueIR]
+
+
+@dataclass(slots=True)
+class MapIR(ValueIR):
+    entries: dict[str, ValueIR]
+
+
+@dataclass(slots=True)
+class ReferenceIR(ValueIR):
+    path: list[str]
+
+
+@dataclass(slots=True)
+class PipeCallIR:
+    """Represents one interpolation pipe invocation (name + raw argument expressions)."""
+
+    name: str
+    args: list[str] = field(default_factory=list)
+
+
+@dataclass(slots=True)
+class InterpolationIR:
+    """
+    Represents a single interpolation within an InterpolatedStringIR.
+    Extracted from ${reference:format} or {{reference}} syntax.
+    """
+
+    reference: ReferenceIR
+    format: str | None = None
+    pipes: list[PipeCallIR] = field(default_factory=list)
+
+
+@dataclass(slots=True)
+class InterpolatedStringIR(ValueIR):
+    parts: list[str | InterpolationIR]
+
+
+@dataclass(slots=True)
+class HeredocIR(ValueIR):
+    tag: str | None
+    raw: bool
+    terminator: str
+    content: str
+    interpolations: list[ReferenceIR] | None
+
+
+@dataclass(slots=True)
+class NameVersionRef:
+    """
+    A reference to a persona, cluster, or assembly by name and version.
+    Matches the EBNF rule: NameWithVersion ::= Name "@" Version
+    """
+
+    name: str
+    version: str
+
+    @staticmethod
+    def from_string(s: str) -> NameVersionRef:
+        name, version = s.split("@", 1)
+        return NameVersionRef(name=name, version=version)
+
+
+@dataclass(slots=True)
+class UseIR:
+    kind: Literal["persona", "cluster", "assembly"]
+    name: str
+    version: str
+    alias: str
+
+
+@dataclass(slots=True)
+class EdgeIR:
+    source: str
+    target: str
+
+
+@dataclass(slots=True)
+class GraphDirectiveIR:
+    name: str
+    reference: ReferenceIR | None
+    params: dict[str, ValueIR]
+
+
+@dataclass(slots=True)
+class EventRouteIR:
+    event: str
+    target: str
+    source: str = "any"
+
+
+@dataclass(slots=True)
+class ErrorRouteIR:
+    source: str
+    target: str
+
+
+@dataclass(slots=True)
+class HookIR:
+    name: str
+    body: dict[str, ValueIR]
+
+
+@dataclass(slots=True)
+class SignalIR:
+    name: str
+    description: str
+
+
+@dataclass(slots=True)
+class NodeIR:
+    id: str
+    using: str | NameVersionRef
+    args: dict[str, ValueIR]
+    routing: dict[str, ValueIR]
+    providers: dict[str, ValueIR]
+    models: dict[str, ValueIR]
+    execution: dict[str, ValueIR]
+    memory: dict[str, ValueIR]
+    generic_blocks: dict[str, dict[str, ValueIR]]
+    hooks: dict[str, HookIR]
+    signals: dict[str, SignalIR]
+
+
+@dataclass(slots=True)
+class GraphIR:
+    nodes: dict[str, NodeIR]
+    edges: list[EdgeIR]
+    directives: list[GraphDirectiveIR]
+    event_routes: list[EventRouteIR]
+    error_routes: list[ErrorRouteIR]
+
+
+@dataclass(slots=True)
+class OverrideIR:
+    target_kind: Literal["persona", "cluster"] | None
+    target_name: str
+    target_version: str | None
+    fields: dict[str, ValueIR]
+
+
+@dataclass(slots=True)
+class ExpansionDependencyIR:
+    category: str
+    name: str
+    version: str
+    alias: str | None = None
+
+
+@dataclass(slots=True)
+class ExpansionIR:
+    name: str
+    version: str
+    category: str
+    fields: dict[str, ValueIR]
+    uses: list[ExpansionDependencyIR]
+    profile: str | None = None
+
+
+@dataclass(slots=True)
+class ProfileDefinitionIR:
+    name: str
+    version: str
+    posture: str | None = None
+    identity: dict[str, ValueIR] = field(default_factory=dict)
+    governance: dict[str, ValueIR] = field(default_factory=dict)
+    compatibility: dict[str, ValueIR] = field(default_factory=dict)
+    metadata: dict[str, ValueIR] = field(default_factory=dict)
+
+    def pretty(self) -> str:
+        lines = [f"Profile: {self.name}@{self.version}"]
+        lines.append(f"Posture: {self.posture if self.posture is not None else '<none>'}")
+        lines.append("")
+        lines.extend(_pretty_block("identity", self.identity))
+        lines.append("")
+        lines.extend(_pretty_block("governance", self.governance))
+        lines.append("")
+        lines.extend(_pretty_block("compatibility", self.compatibility))
+        lines.append("")
+        lines.extend(_pretty_block("metadata", self.metadata))
+        return "\n".join(lines)
+
+
+@dataclass(slots=True)
+class PostureDefinitionIR:
+    name: str
+    version: str
+    requires: dict[str, ValueIR] = field(default_factory=dict)
+    forbids: dict[str, ValueIR] = field(default_factory=dict)
+    defaults: dict[str, ValueIR] = field(default_factory=dict)
+    compatibility: dict[str, ValueIR] = field(default_factory=dict)
+    metadata: dict[str, ValueIR] = field(default_factory=dict)
+
+    def pretty(self) -> str:
+        lines = [f"Posture: {self.name}@{self.version}", ""]
+        lines.extend(_pretty_block("requires", self.requires))
+        lines.append("")
+        lines.extend(_pretty_block("forbids", self.forbids))
+        lines.append("")
+        lines.extend(_pretty_block("defaults", self.defaults))
+        lines.append("")
+        lines.extend(_pretty_block("compatibility", self.compatibility))
+        lines.append("")
+        lines.extend(_pretty_block("metadata", self.metadata))
+        return "\n".join(lines)
+
+
+@dataclass(slots=True)
+class GovernanceEnvelopeIR:
+    posture_ref: str | None = None
+    profiles: list[str] = field(default_factory=list)
+    identity: dict[str, ValueIR] = field(default_factory=dict)
+    governance: dict[str, ValueIR] = field(default_factory=dict)
+    behavioral: dict[str, ValueIR] = field(default_factory=dict)
+    lifecycle: dict[str, ValueIR] = field(default_factory=dict)
+    forensics: dict[str, ValueIR] = field(default_factory=dict)
+    ethics: dict[str, ValueIR] = field(default_factory=dict)
+    compatibility: dict[str, ValueIR] = field(default_factory=dict)
+    metadata: dict[str, ValueIR] = field(default_factory=dict)
+
+    def pretty(self, *, entity_label: str | None = None) -> str:
+        lines: list[str] = []
+        if entity_label:
+            lines.append(entity_label)
+        profiles = ", ".join(self.profiles)
+        lines.append(f"Profiles: [{profiles}]")
+        lines.append(f"Posture: {self.posture_ref if self.posture_ref is not None else '<none>'}")
+        lines.append("")
+        lines.extend(_pretty_block("identity", self.identity))
+        lines.append("")
+        lines.extend(_pretty_block("governance", self.governance))
+        lines.append("")
+        lines.extend(_pretty_block("behavioral", self.behavioral))
+        lines.append("")
+        lines.extend(_pretty_block("lifecycle", self.lifecycle))
+        lines.append("")
+        lines.extend(_pretty_block("forensics", self.forensics))
+        lines.append("")
+        lines.extend(_pretty_block("ethics", self.ethics))
+        lines.append("")
+        lines.extend(_pretty_block("compatibility", self.compatibility))
+        lines.append("")
+        lines.extend(_pretty_block("metadata", self.metadata))
+        return "\n".join(lines)
+
+
+@dataclass(slots=True)
+class AssemblyIR:
+    name: str
+    version: str
+    description: str | None
+    inputs: dict[str, ValueIR]
+    outputs: dict[str, ValueIR]
+    uses: list[UseIR]
+    graph: GraphIR
+    nodes: dict[str, NodeIR]
+    overrides: list[OverrideIR]
+    hooks: dict[str, HookIR]
+    signals: dict[str, SignalIR]
+    memory: dict[str, ValueIR]
+    metadata: dict[str, ValueIR]
+    profile: str | None = None
+    profile_refs: list[str] = field(default_factory=list)
+    identity: dict[str, ValueIR] = field(default_factory=dict)
+    governance: dict[str, ValueIR] = field(default_factory=dict)
+    compatibility: dict[str, ValueIR] = field(default_factory=dict)
+
+
+@dataclass(slots=True)
+class PersonaIR:
+    name: str
+    version: str
+    cognition: dict[str, ValueIR]
+    config: dict[str, ValueIR]
+    profile: str | None = None
+    profile_refs: list[str] = field(default_factory=list)
+    identity: dict[str, ValueIR] = field(default_factory=dict)
+    governance: dict[str, ValueIR] = field(default_factory=dict)
+    compatibility: dict[str, ValueIR] = field(default_factory=dict)
+
+
+@dataclass(slots=True)
+class ClusterIR:
+    name: str
+    version: str
+    cognition: dict[str, ValueIR]
+    config: dict[str, ValueIR]
+    profile: str | None = None
+    profile_refs: list[str] = field(default_factory=list)
+    identity: dict[str, ValueIR] = field(default_factory=dict)
+    governance: dict[str, ValueIR] = field(default_factory=dict)
+    compatibility: dict[str, ValueIR] = field(default_factory=dict)
+
+
+@dataclass(slots=True)
+class PersonaEffectiveIR:
+    name: str
+    version: str
+    fields: dict[str, ValueIR]
+    profile: str | None = None
+    identity_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    governance_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    behavioral_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    lifecycle_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    forensics_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    ethical_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    compatibility_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    governance_envelope: GovernanceEnvelopeIR = field(default_factory=GovernanceEnvelopeIR)
+
+    def pretty_governance(self) -> str:
+        return self.governance_envelope.pretty(entity_label=f"Persona: {self.name}@{self.version}")
+
+
+@dataclass(slots=True)
+class ClusterEffectiveIR:
+    name: str
+    version: str
+    fields: dict[str, ValueIR]
+    profile: str | None = None
+    identity_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    governance_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    behavioral_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    lifecycle_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    forensics_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    ethical_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    compatibility_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    governance_envelope: GovernanceEnvelopeIR = field(default_factory=GovernanceEnvelopeIR)
+
+    def pretty_governance(self) -> str:
+        return self.governance_envelope.pretty(entity_label=f"Cluster: {self.name}@{self.version}")
+
+
+@dataclass(slots=True)
+class EffectiveAssemblyIR:
+    name: str
+    version: str
+    description: str | None
+    metadata: dict[str, ValueIR]
+    inputs: dict[str, ValueIR]
+    outputs: dict[str, ValueIR]
+    uses: dict[str, NameVersionRef]
+    nodes: dict[str, NodeIR]
+    graph: GraphIR | NormalizedGraph
+    memory: dict[str, ValueIR]
+    hooks: dict[str, HookIR]
+    signals: dict[str, SignalIR]
+    profile: str | None = None
+    overrides_applied: bool = True
+    governance_envelope: GovernanceEnvelopeIR = field(default_factory=GovernanceEnvelopeIR)
+
+    def pretty_governance(self) -> str:
+        return self.governance_envelope.pretty(entity_label=f"Assembly: {self.name}@{self.version}")
+
+
+@dataclass(slots=True)
+class NormalizedGraph:
+    nodes: list[str]
+    edges: list[EdgeIR]
+    event_routes: list[EventRouteIR]
+    error_routes: list[ErrorRouteIR]
+    adjacency: dict[str, list[str]]
+    reverse_adjacency: dict[str, list[str]]
+
+
+@dataclass(slots=True)
+class AssemblyRefIR:
+    """A named assembly reference within a chorus declaration."""
+
+    alias: str
+    name: str
+    version: str
+
+
+@dataclass(slots=True)
+class RoutingIR:
+    values: dict[str, ValueIR]
+
+
+@dataclass(slots=True)
+class ProviderConfigIR:
+    values: dict[str, ValueIR]
+
+
+@dataclass(slots=True)
+class MemoryConfigIR:
+    values: dict[str, ValueIR]
+
+
+@dataclass(slots=True)
+class SafetyConfigIR:
+    values: dict[str, ValueIR]
+
+
+@dataclass(slots=True)
+class ExecutionFlagsIR:
+    values: dict[str, ValueIR]
+
+
+@dataclass(slots=True)
+class MetadataIR:
+    values: dict[str, ValueIR]
+
+
+@dataclass(slots=True)
+class ResourceCategoryIR:
+    name: str
+    entries: dict[str, ScalarIR]
+
+
+@dataclass(slots=True)
+class ResourcesIR:
+    categories: dict[str, ResourceCategoryIR]
+
+
+@dataclass(slots=True)
+class IngressEntryIR:
+    name: str
+    fields: dict[str, ScalarIR]
+
+
+@dataclass(slots=True)
+class IngressIR:
+    entries: dict[str, IngressEntryIR]
+
+
+@dataclass(slots=True)
+class ArtifactPatternIR:
+    kind: str
+    pattern: str
+
+
+@dataclass(slots=True)
+class AllowIR:
+    patterns: dict[str, ArtifactPatternIR | list[ArtifactPatternIR]]
+
+
+@dataclass(slots=True)
+class DenyIR:
+    patterns: dict[str, ArtifactPatternIR | list[ArtifactPatternIR]]
+
+
+@dataclass(slots=True)
+class RegistryOverlayIR:
+    entries: dict[str, ScalarIR]
+
+
+@dataclass(slots=True)
+class RunChorusIR:
+    name: str
+    version: str
+
+
+@dataclass(slots=True)
+class InvocationIR:
+    kind: Literal["tool", "memory"]
+    target: str
+    arguments: dict[str, ValueIR] = field(default_factory=dict)
+    source_order: int = 0
+
+
+@dataclass(slots=True)
+class TransitionIR:
+    kind: Literal["goto", "when", "on_error"]
+    target_stage: str
+    predicate: str | None = None
+    source_order: int = 0
+
+
+@dataclass(slots=True)
+class StageGovernanceIR:
+    metadata: dict[str, ValueIR] = field(default_factory=dict)
+
+
+@dataclass(slots=True)
+class StageIR:
+    id: str
+    name: str
+    invocations: list[InvocationIR] = field(default_factory=list)
+    transitions: list[TransitionIR] = field(default_factory=list)
+    governance: StageGovernanceIR | None = None
+    source_order: int = 0
+
+
+@dataclass(slots=True, init=False)
+class DependencyIR:
+    """A typed dependency reference within a chorus/scena uses block.
+
+    Backward compatibility:
+    - Accepts either ``dependency_type=...`` (current) or ``kind=...`` (legacy).
+    - ``alias`` is optional for call sites that do not require aliasing.
+    """
+
+    dependency_type: str
+    name: str
+    version: str
+    alias: str
+
+    def __init__(
+        self,
+        dependency_type: str | None = None,
+        name: str = "",
+        version: str = "",
+        alias: str = "",
+        *,
+        kind: str | None = None,
+    ) -> None:
+        resolved_type = dependency_type if dependency_type is not None else kind
+        if resolved_type is None:
+            raise TypeError("DependencyIR requires 'dependency_type' (or legacy alias 'kind')")
+        self.dependency_type = resolved_type
+        self.name = name
+        self.version = version
+        self.alias = alias
+
+    @property
+    def kind(self) -> str:
+        """Legacy alias for dependency_type."""
+        return self.dependency_type
+
+
+@dataclass(slots=True)
+class ChorusIR:
+    """IR for a top-level chorus declaration."""
+
+    name: str
+    version: str
+    assemblies: dict[str, AssemblyRefIR] = field(default_factory=dict)
+    routing: RoutingIR | None = None
+    providers: ProviderConfigIR | None = None
+    memory: MemoryConfigIR | None = None
+    safety: SafetyConfigIR | None = None
+    execution: ExecutionFlagsIR | None = None
+    uses: list[DependencyIR] = field(default_factory=list)
+    metadata: MetadataIR | None = None
+    profile_refs: list[str] = field(default_factory=list)
+    identity: dict[str, ValueIR] = field(default_factory=dict)
+    governance: dict[str, ValueIR] = field(default_factory=dict)
+    compatibility: dict[str, ValueIR] = field(default_factory=dict)
+
+
+@dataclass(slots=True)
+class ChorusEffectiveIR:
+    """Fully resolved IR for a chorus declaration, suitable for execution planning."""
+
+    name: str
+    version: str
+    assemblies: dict[str, EffectiveAssemblyIR]
+    routing: dict[str, ValueIR] = field(default_factory=dict)
+    providers: dict[str, ValueIR] = field(default_factory=dict)
+    memory: dict[str, ValueIR] = field(default_factory=dict)
+    safety: dict[str, ValueIR] = field(default_factory=dict)
+    execution: dict[str, ValueIR] = field(default_factory=dict)
+    uses: list[DependencyIR] = field(default_factory=list)
+    metadata: dict[str, ValueIR] = field(default_factory=dict)
+    identity_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    governance_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    behavioral_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    lifecycle_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    forensics_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    ethical_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    compatibility_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    governance_envelope: GovernanceEnvelopeIR = field(default_factory=GovernanceEnvelopeIR)
+
+    def pretty_governance(self) -> str:
+        return self.governance_envelope.pretty(entity_label=f"Chorus: {self.name}@{self.version}")
+
+
+@dataclass(slots=True)
+class ResourceCategoryEffectiveIR:
+    name: str
+    entries: dict[str, ScalarIR]
+
+
+@dataclass(slots=True)
+class ResourcesEffectiveIR:
+    categories: dict[str, ResourceCategoryEffectiveIR]
+
+
+@dataclass(slots=True)
+class ProviderConfigEffectiveIR:
+    values: dict[str, ValueIR]
+
+
+@dataclass(slots=True)
+class MemoryConfigEffectiveIR:
+    values: dict[str, ValueIR]
+
+
+@dataclass(slots=True)
+class SafetyEffectiveIR:
+    values: dict[str, ValueIR]
+
+
+@dataclass(slots=True)
+class IngressEntryEffectiveIR:
+    name: str
+    fields: dict[str, ScalarIR]
+
+
+@dataclass(slots=True)
+class IngressEffectiveIR:
+    entries: dict[str, IngressEntryEffectiveIR]
+
+
+@dataclass(slots=True)
+class AllowEffectiveIR:
+    patterns: dict[str, ArtifactPatternIR | list[ArtifactPatternIR]]
+
+
+@dataclass(slots=True)
+class DenyEffectiveIR:
+    patterns: dict[str, ArtifactPatternIR | list[ArtifactPatternIR]]
+
+
+@dataclass(slots=True)
+class RegistryOverlayEffectiveIR:
+    entries: dict[str, ScalarIR]
+
+
+@dataclass(slots=True)
+class RunChorusEffectiveIR:
+    name: str
+    version: str
+
+
+@dataclass(slots=True)
+class ScenaArtifactGraphEffectiveIR:
+    personas: list[str] = field(default_factory=list)
+    clusters: list[str] = field(default_factory=list)
+    assemblies: list[str] = field(default_factory=list)
+    choruses: list[str] = field(default_factory=list)
+
+
+@dataclass(slots=True)
+class ScenaEffectiveIR:
+    name: str
+    version: str
+    resources: ResourcesEffectiveIR = field(default_factory=lambda: ResourcesEffectiveIR(categories={}))
+    providers: ProviderConfigEffectiveIR = field(default_factory=lambda: ProviderConfigEffectiveIR(values={}))
+    memory: MemoryConfigEffectiveIR = field(default_factory=lambda: MemoryConfigEffectiveIR(values={}))
+    safety: SafetyEffectiveIR = field(default_factory=lambda: SafetyEffectiveIR(values={}))
+    ingress: IngressEffectiveIR = field(default_factory=lambda: IngressEffectiveIR(entries={}))
+    allow: AllowEffectiveIR = field(default_factory=lambda: AllowEffectiveIR(patterns={}))
+    deny: DenyEffectiveIR = field(default_factory=lambda: DenyEffectiveIR(patterns={}))
+    registry: RegistryOverlayEffectiveIR = field(default_factory=lambda: RegistryOverlayEffectiveIR(entries={}))
+    run: RunChorusEffectiveIR = field(default_factory=lambda: RunChorusEffectiveIR(name="", version=""))
+    stages: dict[str, StageIR] = field(default_factory=dict)
+    entry_stage: str | None = None
+    uses: list[DependencyIR] = field(default_factory=list)
+    artifact_graph: ScenaArtifactGraphEffectiveIR = field(default_factory=ScenaArtifactGraphEffectiveIR)
+    metadata: dict[str, ValueIR] = field(default_factory=dict)
+    governance_envelope: GovernanceEnvelopeIR = field(default_factory=GovernanceEnvelopeIR)
+
+    def pretty_governance(self) -> str:
+        return self.governance_envelope.pretty(entity_label=f"Scena: {self.name}@{self.version}")
+
+
+@dataclass(slots=True)
+class ScenaIR:
+    """IR for a top-level scena declaration."""
+
+    name: str
+    version: str
+    resources: ResourcesIR = field(default_factory=lambda: ResourcesIR(categories={}))
+    providers: ProviderConfigIR = field(default_factory=lambda: ProviderConfigIR(values={}))
+    memory: MemoryConfigIR = field(default_factory=lambda: MemoryConfigIR(values={}))
+    safety: SafetyConfigIR = field(default_factory=lambda: SafetyConfigIR(values={}))
+    ingress: IngressIR = field(default_factory=lambda: IngressIR(entries={}))
+    allow: AllowIR = field(default_factory=lambda: AllowIR(patterns={}))
+    deny: DenyIR = field(default_factory=lambda: DenyIR(patterns={}))
+    registry: RegistryOverlayIR = field(default_factory=lambda: RegistryOverlayIR(entries={}))
+    run: RunChorusIR = field(default_factory=lambda: RunChorusIR(name="", version=""))
+    stages: dict[str, StageIR] = field(default_factory=dict)
+    entry_stage: str | None = None
+    uses: list[DependencyIR] = field(default_factory=list)
+    metadata: MetadataIR = field(default_factory=lambda: MetadataIR(values={}))
+    profile_refs: list[str] = field(default_factory=list)
+    identity: dict[str, ValueIR] = field(default_factory=dict)
+    governance: dict[str, ValueIR] = field(default_factory=dict)
+    compatibility: dict[str, ValueIR] = field(default_factory=dict)
+
+
+@dataclass(slots=True)
+class ChordFileIR:
+    """
+    Root container for all top-level declarations in a Chord file.
+    Addresses audit gap #1: missing root container for multiple declarations.
+    """
+
+    personas: dict[str, PersonaIR]
+    clusters: dict[str, ClusterIR]
+    assemblies: dict[str, AssemblyIR]
+    profiles: dict[str, ProfileDefinitionIR] = field(default_factory=dict)
+    postures: dict[str, PostureDefinitionIR] = field(default_factory=dict)
+    expansions: dict[str, ExpansionIR] = field(default_factory=dict)
+    choruses: dict[str, ChorusIR] = field(default_factory=dict)
+    scenas: dict[str, ScenaIR] = field(default_factory=dict)
+
+
+__all__ = [
+    "AssemblyIR",
+    "AssemblyRefIR",
+    "ArtifactPatternIR",
+    "BooleanIR",
+    "ChordFileIR",
+    "ChorusEffectiveIR",
+    "ChorusIR",
+    "ClusterEffectiveIR",
+    "ClusterIR",
+    "DependencyIR",
+    "EdgeIR",
+    "ExecutionFlagsIR",
+    "ExpansionDependencyIR",
+    "ExpansionIR",
+    "EffectiveAssemblyIR",
+    "ErrorRouteIR",
+    "EventRouteIR",
+    "GraphDirectiveIR",
+    "GraphIR",
+    "GovernanceEnvelopeIR",
+    "HeredocIR",
+    "HookIR",
+    "InterpolatedStringIR",
+    "InterpolationIR",
+    "IngressEntryIR",
+    "ListIR",
+    "MapIR",
+    "MemoryConfigIR",
+    "MetadataIR",
+    "NameVersionRef",
+    "NodeIR",
+    "NormalizedGraph",
+    "NullIR",
+    "NumberIR",
+    "OverrideIR",
+    "PipeCallIR",
+    "PostureDefinitionIR",
+    "PersonaEffectiveIR",
+    "PersonaIR",
+    "ProfileDefinitionIR",
+    "ProviderConfigIR",
+    "ReferenceIR",
+    "ResourceCategoryEffectiveIR",
+    "ResourceCategoryIR",
+    "ResourcesEffectiveIR",
+    "RegistryOverlayIR",
+    "RegistryOverlayEffectiveIR",
+    "ResourcesIR",
+    "RunChorusEffectiveIR",
+    "RunChorusIR",
+    "RoutingIR",
+    "InvocationIR",
+    "ScenaArtifactGraphEffectiveIR",
+    "ScenaEffectiveIR",
+    "SafetyConfigIR",
+    "SafetyEffectiveIR",
+    "ScenaIR",
+    "ScalarIR",
+    "SignalIR",
+    "StageGovernanceIR",
+    "StageIR",
+    "StringIR",
+    "TransitionIR",
+    "UseIR",
+    "ProviderConfigEffectiveIR",
+    "MemoryConfigEffectiveIR",
+    "IngressEntryEffectiveIR",
+    "IngressEffectiveIR",
+    "AllowEffectiveIR",
+    "DenyEffectiveIR",
+    "AllowIR",
+    "DenyIR",
+    "IngressIR",
+    "ValueIR",
+]

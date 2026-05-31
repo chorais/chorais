@@ -1,0 +1,137 @@
+{
+  "schema_version": "x10.scena.library.v1",
+  "library_id": "core-patterns",
+  "version": "1.0.0",
+  "metadata": {
+    "author": "chorais-x10",
+    "tags": ["scena", "templates", "deterministic"]
+  },
+  "templates": [
+    {
+      "template_id": "policy_guarded_stage",
+      "description": "Single guarded stage with policy annotation and deterministic run block.",
+      "expansion_metadata": {
+        "kind": "data-only",
+        "mode": "placeholder-substitution"
+      },
+      "scena_compatibility": {
+        "pipeline": "xm3-frozen",
+        "ast_shape": "frozen"
+      },
+      "deterministic_lowering_guarantees": [
+        "stable-placeholder-order",
+        "fixed-stage-order",
+        "no-runtime-branching"
+      ],
+      "parameter_schema": [
+        {"name": "assembly_name", "type": "string", "required": false, "default": "Main"},
+        {"name": "assembly_version", "type": "string", "required": false, "default": "1.0"},
+        {"name": "chorus_name", "type": "string", "required": false, "default": "Suite"},
+        {"name": "chorus_version", "type": "string", "required": false, "default": "1.0"},
+        {"name": "policy_name", "type": "string", "required": false, "default": "strict"},
+        {"name": "posture", "type": "string", "required": false, "default": "chorais@1.0.0"},
+        {"name": "profile_name", "type": "string", "required": false, "default": "chorais@1.0"},
+        {"name": "scena_name", "type": "string", "required": true},
+        {"name": "scena_version", "type": "string", "required": false, "default": "1.0.0"},
+        {"name": "stage_name", "type": "string", "required": false, "default": "Guarded"},
+        {"name": "tool_name", "type": "string", "required": false, "default": "check"},
+        {"name": "tool_mode", "type": "string", "required": false, "default": "strict"}
+      ],
+      "scena_source": "profile ${profile_name} {\n  posture: \"${posture}\"\n  compatibility: { postures [\"${posture}\"] }\n}\n\nassembly ${assembly_name}@${assembly_version} {}\n\nchorus > ${chorus_name}@${chorus_version} {\n  assemblies {\n    main ${assembly_name}@${assembly_version}\n  }\n}\n\nscena > ${scena_name}@${scena_version} {\n  stage ${stage_name} @policy(${policy_name}) {\n    tool ${tool_name}(mode: \"${tool_mode}\")\n  }\n\n  run {\n    chorus: ${chorus_name}@${chorus_version}\n  }\n}\n"
+    },
+    {
+      "template_id": "single_stage_bootstrap",
+      "description": "Single stage bootstrap pattern for deterministic startup scenes.",
+      "expansion_metadata": {
+        "kind": "data-only",
+        "mode": "placeholder-substitution"
+      },
+      "scena_compatibility": {
+        "pipeline": "xm3-frozen",
+        "ast_shape": "frozen"
+      },
+      "deterministic_lowering_guarantees": [
+        "stable-placeholder-order",
+        "single-stage-topology",
+        "no-implicit-transitions"
+      ],
+      "parameter_schema": [
+        {"name": "assembly_name", "type": "string", "required": false, "default": "Main"},
+        {"name": "assembly_version", "type": "string", "required": false, "default": "1.0"},
+        {"name": "chorus_name", "type": "string", "required": false, "default": "Suite"},
+        {"name": "chorus_version", "type": "string", "required": false, "default": "1.0"},
+        {"name": "posture", "type": "string", "required": false, "default": "chorais@1.0.0"},
+        {"name": "profile_name", "type": "string", "required": false, "default": "chorais@1.0"},
+        {"name": "scena_name", "type": "string", "required": true},
+        {"name": "scena_version", "type": "string", "required": false, "default": "1.0.0"},
+        {"name": "stage_name", "type": "string", "required": false, "default": "Start"},
+        {"name": "tool_mode", "type": "string", "required": false, "default": "safe"},
+        {"name": "tool_name", "type": "string", "required": false, "default": "bootstrap"}
+      ],
+      "scena_source": "profile ${profile_name} {\n  posture: \"${posture}\"\n  compatibility: { postures [\"${posture}\"] }\n}\n\nassembly ${assembly_name}@${assembly_version} {}\n\nchorus > ${chorus_name}@${chorus_version} {\n  assemblies {\n    main ${assembly_name}@${assembly_version}\n  }\n}\n\nscena > ${scena_name}@${scena_version} {\n  stage ${stage_name} {\n    tool ${tool_name}(mode: \"${tool_mode}\")\n  }\n\n  run {\n    chorus: ${chorus_name}@${chorus_version}\n  }\n}\n"
+    },
+    {
+      "template_id": "two_stage_handoff",
+      "description": "Two-stage source-to-sink handoff pattern.",
+      "expansion_metadata": {
+        "kind": "data-only",
+        "mode": "placeholder-substitution"
+      },
+      "scena_compatibility": {
+        "pipeline": "xm3-frozen",
+        "ast_shape": "frozen"
+      },
+      "deterministic_lowering_guarantees": [
+        "stable-placeholder-order",
+        "fixed-transition-graph",
+        "deterministic-stage-naming"
+      ],
+      "parameter_schema": [
+        {"name": "assembly_name", "type": "string", "required": false, "default": "Main"},
+        {"name": "assembly_version", "type": "string", "required": false, "default": "1.0"},
+        {"name": "chorus_name", "type": "string", "required": false, "default": "Suite"},
+        {"name": "chorus_version", "type": "string", "required": false, "default": "1.0"},
+        {"name": "posture", "type": "string", "required": false, "default": "chorais@1.0.0"},
+        {"name": "profile_name", "type": "string", "required": false, "default": "chorais@1.0"},
+        {"name": "scena_name", "type": "string", "required": true},
+        {"name": "scena_version", "type": "string", "required": false, "default": "1.0.0"},
+        {"name": "sink_stage", "type": "string", "required": false, "default": "Sink"},
+        {"name": "source_mode", "type": "string", "required": false, "default": "expand"},
+        {"name": "source_stage", "type": "string", "required": false, "default": "Source"},
+        {"name": "source_tool", "type": "string", "required": false, "default": "transform"}
+      ],
+      "scena_source": "profile ${profile_name} {\n  posture: \"${posture}\"\n  compatibility: { postures [\"${posture}\"] }\n}\n\nassembly ${assembly_name}@${assembly_version} {}\n\nchorus > ${chorus_name}@${chorus_version} {\n  assemblies {\n    main ${assembly_name}@${assembly_version}\n  }\n}\n\nscena > ${scena_name}@${scena_version} {\n  stage ${source_stage} {\n    tool ${source_tool}(mode: \"${source_mode}\")\n    goto ${sink_stage}\n  }\n\n  stage ${sink_stage} {}\n\n  run {\n    chorus: ${chorus_name}@${chorus_version}\n  }\n}\n"
+    }
+  ],
+  "macros": [
+    {
+      "macro_id": "quickstart_bootstrap",
+      "description": "Macro for quick deterministic single-stage bootstrap scena.",
+      "template_id": "single_stage_bootstrap",
+      "parameter_schema": [
+        {"name": "scena_name", "type": "string", "required": true},
+        {"name": "tool_mode", "type": "string", "required": false}
+      ],
+      "expansion_mapping": {
+        "stage_name": "Start",
+        "tool_name": "bootstrap",
+        "tool_mode": "safe"
+      }
+    },
+    {
+      "macro_id": "strict_guard_check",
+      "description": "Macro for strict policy-guarded check stage.",
+      "template_id": "policy_guarded_stage",
+      "parameter_schema": [
+        {"name": "policy_name", "type": "string", "required": false},
+        {"name": "scena_name", "type": "string", "required": true}
+      ],
+      "expansion_mapping": {
+        "policy_name": "strict",
+        "stage_name": "Guarded",
+        "tool_name": "check",
+        "tool_mode": "strict"
+      }
+    }
+  ]
+}

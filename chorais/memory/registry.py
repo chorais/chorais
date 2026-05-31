@@ -1,0 +1,313 @@
+"""
+Memory registry for the Chorus runtime.
+
+Owns memory backend adapter registration, lookup, and capability metadata.
+No knowledge of providers, safety, or any other runtime category.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any, ClassVar, Mapping
+
+from chorais.memory.adapter import MemoryAdapter, MemoryBackendNotFoundError
+from chorais.registry.base_registry import BaseCategoryRegistry
+from chorais.registry_entry_boundary_adapter import (
+    BoundaryContext,
+    RegistryEntry,
+    attach_boundary_metadata,
+    construct_registry_entry,
+)
+
+
+@dataclass(slots=True)
+class MemoryCapabilities:
+    """Capability registry entry for one memory backend adapter."""
+
+    supports_embedding: bool = False
+    supports_persistence: bool = False
+    supports_retrieval: bool = True
+    metadata: dict = field(default_factory=dict)
+
+
+class MemoryCapabilityError(TypeError):
+    """Raised when memory capabilities are structurally invalid."""
+
+
+class MemoryMetadataError(ValueError):
+    """Raised when memory metadata extensions are structurally invalid."""
+
+
+class MemoryRegistry(BaseCategoryRegistry[MemoryAdapter, MemoryCapabilities]):
+    """Runtime registry for memory backend adapters and their capabilities."""
+
+    category_name: ClassVar[str] = "memory"
+    _entry_category: ClassVar[str] = "memory"
+    _required_metadata_domains: ClassVar[tuple[str, ...]] = (
+        "security_contract",
+        "provenance_contract",
+    )
+
+    def __init__(self) -> None:
+        super().__init__()
+
+    def register(
+        self,
+        name: str,
+        adapter: MemoryAdapter,
+        *,
+        capabilities: MemoryCapabilities | None = None,
+        boundary: str = "runtime_registry_registration",
+        source: str = "runtime_registry",
+        namespace: str = "workspace",
+        metadata_extensions: dict[str, Any] | None = None,
+    ) -> None:
+        super().register(
+            name,
+            adapter,
+            capabilities=self._with_backend_kind(capabilities, None),
+            metadata_extensions=metadata_extensions,
+            boundary=boundary,
+            source=source,
+            namespace=namespace,
+        )
+
+    def register_ephemeral_backend(
+        self,
+        name: str,
+        adapter: MemoryAdapter,
+        *,
+        capabilities: MemoryCapabilities | None = None,
+        metadata_extensions: dict[str, Any] | None = None,
+        boundary: str = "runtime_registry_registration",
+        source: str = "runtime_registry",
+        namespace: str = "workspace",
+    ) -> None:
+        self.register(
+            name,
+            adapter,
+            capabilities=self._with_backend_kind(capabilities, "ephemeral"),
+            metadata_extensions=metadata_extensions,
+            boundary=boundary,
+            source=source,
+            namespace=namespace,
+        )
+
+    def register_durable_backend(
+        self,
+        name: str,
+        adapter: MemoryAdapter,
+        *,
+        capabilities: MemoryCapabilities | None = None,
+        metadata_extensions: dict[str, Any] | None = None,
+        boundary: str = "runtime_registry_registration",
+        source: str = "runtime_registry",
+        namespace: str = "workspace",
+    ) -> None:
+        self.register(
+            name,
+            adapter,
+            capabilities=self._with_backend_kind(capabilities, "durable"),
+            metadata_extensions=metadata_extensions,
+            boundary=boundary,
+            source=source,
+            namespace=namespace,
+        )
+
+    def register_vector_backend(
+        self,
+        name: str,
+        adapter: MemoryAdapter,
+        *,
+        capabilities: MemoryCapabilities | None = None,
+        metadata_extensions: dict[str, Any] | None = None,
+        boundary: str = "runtime_registry_registration",
+        source: str = "runtime_registry",
+        namespace: str = "workspace",
+    ) -> None:
+        self.register(
+            name,
+            adapter,
+            capabilities=self._with_backend_kind(capabilities, "vector"),
+            metadata_extensions=metadata_extensions,
+            boundary=boundary,
+            source=source,
+            namespace=namespace,
+        )
+
+    def register_capabilities(self, name: str, capabilities: MemoryCapabilities) -> None:
+        """Associate capability metadata with a named backend."""
+        self._set_capabilities(name, capabilities)
+
+    def get(self, name: str) -> MemoryAdapter:
+        try:
+            return super().get(name)
+        except KeyError as exc:
+            raise MemoryBackendNotFoundError(name) from exc
+
+    def get_entry(self, name: str) -> RegistryEntry:
+        try:
+            return super().get_entry(name)
+        except KeyError as exc:
+            raise MemoryBackendNotFoundError(name) from exc
+
+    def get_capabilities(self, name: str) -> MemoryCapabilities:
+        """
+        Return capability metadata for a named backend.
+
+        Returns default MemoryCapabilities if none have been registered.
+        """
+        cached = self._capabilities.get(name)
+        if cached is not None:
+            return cached
+
+        entry = self._entries.get(name)
+        if entry is not None:
+            contract = entry.metadata_extensions.get("capabilities_contract")
+            if isinstance(contract, MemoryCapabilities):
+                self._set_capabilities(name, contract)
+                return contract
+        return MemoryCapabilities()
+
+    def capabilities(self, name: str) -> MemoryCapabilities:
+        """Protocol alias for capability lookup."""
+        return self.get_capabilities(name)
+
+    def list(self) -> list[str]:
+        """Protocol alias for listing registry keys."""
+        return self.list_backends()
+
+    def list_backends(self) -> list[str]:
+        """Return a stable-sorted list of all registered backend names."""
+        return sorted(self._adapters)
+
+    def backend_kind(self, name: str) -> str | None:
+        caps = self.get_capabilities(name)
+        metadata = caps.metadata if isinstance(caps.metadata, dict) else {}
+        kind = metadata.get("backend_kind")
+        return str(kind) if isinstance(kind, str) and kind.strip() else None
+
+    def list_backend_names(self, backend_kind: str | None = None) -> list[str]:
+        names = self.list_backends()
+        if backend_kind is None:
+            return names
+        wanted = str(backend_kind).strip().lower()
+        return [name for name in names if (self.backend_kind(name) or "").lower() == wanted]
+
+    def select_backend(self, name: str, backend_kind: str | None = None) -> MemoryAdapter:
+        adapter = self.get(name)
+        if backend_kind is None:
+            return adapter
+        actual_kind = (self.backend_kind(name) or "").lower()
+        expected_kind = str(backend_kind).strip().lower()
+        if actual_kind != expected_kind:
+            raise MemoryCapabilityError(
+                f"Memory backend '{name}' kind mismatch: expected '{expected_kind}', got '{actual_kind or 'unknown'}'"
+            )
+        return adapter
+
+    @staticmethod
+    def _with_backend_kind(capabilities: MemoryCapabilities | None, backend_kind: str | None) -> MemoryCapabilities | None:
+        if capabilities is None and backend_kind is None:
+            return None
+        if capabilities is None:
+            capabilities = MemoryCapabilities()
+        metadata = dict(capabilities.metadata)
+        if backend_kind is not None:
+            metadata["backend_kind"] = str(backend_kind)
+        return MemoryCapabilities(
+            supports_embedding=bool(capabilities.supports_embedding),
+            supports_persistence=bool(capabilities.supports_persistence),
+            supports_retrieval=bool(capabilities.supports_retrieval),
+            metadata=metadata,
+        )
+
+    def _build_entry(
+        self,
+        *,
+        name: str,
+        adapter: MemoryAdapter,
+        capabilities: MemoryCapabilities | None,
+        boundary: str,
+        source: str,
+        namespace: str,
+        metadata_extensions: dict[str, Any],
+    ) -> RegistryEntry:
+        del capabilities
+        entry = construct_registry_entry(
+            {"name": name, "version": "1.0.0", "adapter": adapter},
+            BoundaryContext(
+                boundary=boundary,
+                category=self._entry_category,
+                namespace=namespace,
+                entry_id=name,
+                source=source,
+                metadata=metadata_extensions,
+            ),
+        )
+        entry = attach_boundary_metadata(
+            entry,
+            BoundaryContext(
+                boundary=boundary,
+                category=self._entry_category,
+                namespace=namespace,
+                entry_id=name,
+                source=source,
+                metadata=metadata_extensions,
+            ),
+        )
+        return entry
+
+    def _validate_capabilities(self, capabilities: MemoryCapabilities | None) -> None:
+        if capabilities is None:
+            return
+        if not isinstance(capabilities, MemoryCapabilities):
+            raise MemoryCapabilityError("Memory capabilities must be MemoryCapabilities")
+
+    def _diagnostic_code(self, short_code: str) -> str:
+        """Return category-scoped diagnostic code for memory (X7Axx)."""
+        return "X7A" + short_code
+
+    def _validate_metadata_extensions(self, metadata_extensions: dict[str, Any]) -> None:
+        if not isinstance(metadata_extensions, dict):
+            raise MemoryMetadataError("Memory metadata_extensions must be a dict")
+
+        for domain in self._required_metadata_domains:
+            if domain not in metadata_extensions:
+                self.attach_diagnostic(
+                    {
+                        "code": self._diagnostic_code("01"),
+                        "severity": "warning",
+                        "boundary": "runtime_registry_registration",
+                        "category": self.category_name,
+                        "entry_id": "*",
+                        "message": f"Missing recommended metadata domain: {domain}",
+                        "details": {"domain": domain},
+                    }
+                )
+
+        for key, value in metadata_extensions.items():
+            if not isinstance(key, str):
+                raise MemoryMetadataError("Memory metadata keys must be strings")
+            if key == "capabilities_contract":
+                self._validate_capabilities(value)
+                continue
+            if not isinstance(value, Mapping) and not hasattr(value, "canonical_payload"):
+                raise MemoryMetadataError(
+                    f"Memory metadata domain '{key}' must be a mapping or typed contract"
+                )
+
+        security = metadata_extensions.get("security_contract")
+        if isinstance(security, Mapping):
+            if "trust_level" not in security:
+                raise MemoryMetadataError("security_contract requires trust_level")
+        elif security is not None and not hasattr(security, "trust_level"):
+            raise MemoryMetadataError("security_contract must expose trust_level")
+
+
+__all__ = [
+    "MemoryCapabilityError",
+    "MemoryCapabilities",
+    "MemoryMetadataError",
+    "MemoryRegistry",
+]

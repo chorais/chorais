@@ -1,0 +1,1423 @@
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from string import Formatter
+from typing import Any, Mapping, Protocol
+
+from .executable_plan import ExecutableTransition, PredicateIR, StagePolicy, ToolPolicy
+from .memory_adapter import MemoryAdapterProtocol
+from .memory_governance import DefaultMemoryGovernanceEnforcer, MemoryGovernanceEnforcerProtocol
+from .predicate_evaluator import PredicateEvaluatorProtocol
+from .tool_invoker import ToolInvokerProtocol
+from .runtime_classes import (
+    CanonicalError,
+    ExecutablePlan,
+    ExecutableStage,
+    PersonaRuntimeContext,
+    RuntimeState,
+    RuntimeTraceEvent,
+    RuntimeTraceEventSource,
+    StageResult,
+    ToolInvocationRequest,
+    ToolInvocationResult,
+    sort_runtime_trace_events,
+    to_canonical_dict,
+)
+
+
+class StageExecutor(Protocol):
+    def execute(
+        self,
+        context: PersonaRuntimeContext,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        stage_id: str,
+    ) -> StageResult:
+        ...
+
+
+@dataclass(slots=True)
+class DefaultStageExecutor:
+    tool_invoker: ToolInvokerProtocol
+    memory_adapter: MemoryAdapterProtocol
+    predicate_evaluator: PredicateEvaluatorProtocol
+    memory_governance: MemoryGovernanceEnforcerProtocol = field(default_factory=DefaultMemoryGovernanceEnforcer)
+
+    def execute(
+        self,
+        context: PersonaRuntimeContext,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        stage_id: str,
+    ) -> StageResult:
+        stage = plan.stages_by_id.get(stage_id)
+        if stage is None:
+            return self._result_from_error(
+                state=state,
+                stage_id=stage_id,
+                error=self._canonical_error(
+                    code="runtime.stage.unknown_stage",
+                    message=f"Stage {stage_id!r} does not exist in the executable plan",
+                    origin="stage_executor",
+                    metadata={"stage_id": stage_id},
+                ),
+            )
+
+        state.current_stage_id = stage_id
+        state.stage_counter += 1
+        state.memory_deltas.setdefault(stage_id, [])
+
+        stage_limit_error = self._validate_max_stage_count(context, state, stage_id)
+        if stage_limit_error is not None:
+            return self._result_from_error(state, stage_id, stage_limit_error)
+
+        circuit_breaker_error = self._validate_circuit_breaker(plan, state, stage_id)
+        if circuit_breaker_error is not None:
+            return self._result_from_error(state, stage_id, circuit_breaker_error)
+
+        state.stage_locals = {"__tool_call_count__": 0}
+
+        events: list[RuntimeTraceEvent] = []
+        self._emit_event(
+            state,
+            events,
+            event_kind="stage_start",
+            source="stage_executor",
+            stage_id=stage_id,
+            metadata={"stage_type": stage.stage_type},
+        )
+
+        max_retries = self._max_retries_for_stage(plan, stage_id)
+        retry_attempt = 0
+        body_events: list[RuntimeTraceEvent] = []
+        while True:
+            state.stage_locals = {"__tool_call_count__": 0}
+            try:
+                result = self._execute_stage(context, plan, state, stage)
+            except Exception as exc:
+                error = self._canonical_error(
+                    code="runtime.stage.unexpected_exception",
+                    message=str(exc) or exc.__class__.__name__,
+                    origin="stage_executor",
+                    metadata={
+                        "exception_type": exc.__class__.__name__,
+                        "stage_id": stage_id,
+                        "retry_attempt": retry_attempt,
+                    },
+                )
+                retry_events: list[RuntimeTraceEvent] = []
+                self._emit_error(retry_events, state, stage_id, error)
+                result = StageResult(status="error", errors=[error], events=retry_events)
+
+            body_events.extend(result.events)
+            if self._should_retry(result, retry_attempt, max_retries):
+                retry_attempt += 1
+                self._emit_event(
+                    state,
+                    body_events,
+                    event_kind="error_handled",
+                    source="stage_executor",
+                    stage_id=stage_id,
+                    metadata={
+                        "retry_attempt": retry_attempt,
+                        "max_retries": max_retries,
+                    },
+                )
+                continue
+            break
+
+        self._record_circuit_breaker_outcome(plan, state, stage_id, result)
+
+        if result.outputs:
+            state.accumulated_outputs[stage_id] = self._canonical_payload(result.outputs)
+        if result.errors:
+            state.accumulated_outputs["__last_error__"] = result.errors[-1]
+
+        self._emit_event(
+            state,
+            events,
+            event_kind="stage_end",
+            source="stage_executor",
+            stage_id=stage_id,
+            metadata={"status": result.status},
+        )
+
+        result.events = sort_runtime_trace_events([*body_events, *events])
+        state.stage_locals = {}
+        return result
+
+    def _execute_stage(
+        self,
+        context: PersonaRuntimeContext,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        stage: ExecutableStage,
+    ) -> StageResult:
+        stage_type = stage.stage_type
+        if stage_type == "prompt":
+            return self._execute_prompt_stage(context, plan, state, stage)
+        if stage_type == "tool":
+            return self._execute_tool_stage(context, plan, state, stage)
+        if stage_type == "decision":
+            return self._execute_decision_stage(context, plan, state, stage)
+        if stage_type == "composite":
+            return self._execute_composite_stage(context, plan, state, stage)
+        if stage_type == "terminal":
+            return self._execute_terminal_stage(context, plan, state, stage)
+        if stage_type == "error":
+            return self._execute_error_stage(context, plan, state, stage)
+
+        error = self._canonical_error(
+            code="runtime.stage.unsupported_stage_type",
+            message=f"Unsupported stage type {stage_type!r}",
+            origin="stage_executor",
+            metadata={"stage_id": stage.stage_id, "stage_type": stage_type},
+        )
+        return StageResult(status="error", errors=[error])
+
+    def _execute_prompt_stage(
+        self,
+        context: PersonaRuntimeContext,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        stage: ExecutableStage,
+    ) -> StageResult:
+        config = dict(stage.config)
+        provider_id = str(config.get("model_provider_id") or config.get("provider_id") or "")
+        model_id = str(config.get("model_id") or "")
+        if not provider_id:
+            return self._policy_error_result(
+                state,
+                stage.stage_id,
+                origin="provider_adapter",
+                code="runtime.policy.provider_missing",
+                message="PromptStage requires model_provider_id",
+            )
+
+        binding_events: list[RuntimeTraceEvent] = []
+        bindings = self._resolve_bindings(
+            bindings=config.get("input_bindings", {}),
+            context=context,
+            state=state,
+            stage_id=stage.stage_id,
+            events=binding_events,
+        )
+        binding_error = self._extract_binding_error(bindings)
+        if binding_error is not None:
+            return StageResult(status="error", errors=[binding_error], events=binding_events)
+        state.stage_locals["inputs"] = bindings
+        template = str(config.get("prompt_template") or "")
+        rendered_prompt = self._render_prompt(template, bindings)
+        state.stage_locals["rendered_prompt"] = rendered_prompt
+
+        self._increment_stage_tool_counter(state)
+
+        request = ToolInvocationRequest(
+            tool_id=model_id or provider_id,
+            provider_id=provider_id,
+            arguments={
+                "prompt": rendered_prompt,
+                "structured_output_schema": dict(config.get("structured_output_schema", {})),
+            },
+            stage_id=stage.stage_id,
+            invocation_index=int(state.stage_locals.get("__tool_call_count__", 1)) - 1,
+            call_kind="model",
+            persona_id=context.persona_id,
+            policies=self._request_policies(plan, stage.stage_id, model_id or provider_id),
+            redaction_metadata=self._redaction_metadata(config),
+        )
+        tool_result, events, error = self._invoke_tool(request, context, state, stage.stage_id)
+        events = [*binding_events, *events]
+        if error is not None:
+            return StageResult(status="error", tool_results=[tool_result] if tool_result else [], errors=[error], events=events)
+
+        outputs = dict(tool_result.payload) if tool_result is not None else {}
+        if not outputs:
+            outputs = {"rendered_prompt": rendered_prompt}
+        else:
+            outputs.setdefault("rendered_prompt", rendered_prompt)
+        return StageResult(status="success", outputs=outputs, tool_results=[tool_result], events=events)
+
+    def _execute_tool_stage(
+        self,
+        context: PersonaRuntimeContext,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        stage: ExecutableStage,
+    ) -> StageResult:
+        config = dict(stage.config)
+        tool_ids = tuple(str(tool_id) for tool_id in config.get("tool_ids", ()))
+        if not tool_ids:
+            return self._result_from_error(
+                state,
+                stage.stage_id,
+                self._canonical_error(
+                    code="runtime.stage.tool_ids_missing",
+                    message="ToolStage requires at least one tool_id",
+                    origin="stage_executor",
+                    metadata={"stage_id": stage.stage_id},
+                ),
+            )
+
+        sequential_only = bool(config.get("sequential_only", True))
+        if not sequential_only:
+            return self._result_from_error(
+                state,
+                stage.stage_id,
+                self._canonical_error(
+                    code="runtime.stage.parallel_tools_unsupported",
+                    message="ToolStage only supports sequential execution",
+                    origin="stage_executor",
+                    metadata={"stage_id": stage.stage_id},
+                ),
+            )
+
+        outputs: dict[str, Any] = {}
+        tool_results: list[ToolInvocationResult] = []
+        errors: list[CanonicalError] = []
+        events: list[RuntimeTraceEvent] = []
+        handling = config.get("error_handling", {}) if isinstance(config.get("error_handling"), Mapping) else {}
+        on_error = str(handling.get("on_error") or "fail")
+
+        for tool_id in tool_ids:
+            self._increment_stage_tool_counter(state)
+
+            provider_id = str(
+                config.get("provider_id")
+                or context.provider_bindings.get(tool_id)
+                or context.provider_bindings.get("default")
+                or "tool-provider"
+            )
+            raw_bindings = config.get("input_bindings", {})
+            tool_bindings = raw_bindings.get(tool_id, raw_bindings) if isinstance(raw_bindings, Mapping) else {}
+            arguments = self._resolve_bindings(
+                bindings=tool_bindings if isinstance(tool_bindings, Mapping) else {},
+                context=context,
+                state=state,
+                stage_id=stage.stage_id,
+                events=events,
+            )
+            binding_error = self._extract_binding_error(arguments)
+            if binding_error is not None:
+                errors.append(binding_error)
+                return self._finish_tool_stage_error(stage.stage_id, errors, tool_results, outputs, events, on_error, handling)
+            state.stage_locals[f"tool:{tool_id}"] = arguments
+            request = ToolInvocationRequest(
+                tool_id=tool_id,
+                provider_id=provider_id,
+                arguments=arguments,
+                stage_id=stage.stage_id,
+                invocation_index=int(state.stage_locals.get("__tool_call_count__", 1)) - 1,
+                call_kind="tool",
+                persona_id=context.persona_id,
+                policies=self._request_policies(plan, stage.stage_id, tool_id),
+                redaction_metadata=self._redaction_metadata(config),
+            )
+            tool_result, invoke_events, error = self._invoke_tool(request, context, state, stage.stage_id)
+            events.extend(invoke_events)
+            if tool_result is not None:
+                tool_results.append(tool_result)
+                outputs[tool_id] = dict(tool_result.payload)
+            if error is not None:
+                errors.append(error)
+                return self._finish_tool_stage_error(stage.stage_id, errors, tool_results, outputs, events, on_error, handling)
+
+        return StageResult(status="success", outputs=outputs, tool_results=tool_results, events=events)
+
+    def _finish_tool_stage_error(
+        self,
+        stage_id: str,
+        errors: list[CanonicalError],
+        tool_results: list[ToolInvocationResult],
+        outputs: dict[str, Any],
+        events: list[RuntimeTraceEvent],
+        on_error: str,
+        handling: Mapping[str, Any],
+    ) -> StageResult:
+        if on_error == "continue":
+            return StageResult(
+                status="handled_error",
+                outputs=outputs,
+                tool_results=tool_results,
+                errors=errors,
+                events=events,
+            )
+        if on_error == "route_to_error_stage":
+            next_stage_id = str(handling.get("error_stage_id") or "")
+            if next_stage_id:
+                outputs["error_stage_id"] = next_stage_id
+            return StageResult(
+                status="handled_error",
+                outputs=outputs,
+                tool_results=tool_results,
+                errors=errors,
+                events=events,
+            )
+        return StageResult(status="error", outputs=outputs, tool_results=tool_results, errors=errors, events=events)
+
+    def _execute_decision_stage(
+        self,
+        context: PersonaRuntimeContext,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        stage: ExecutableStage,
+    ) -> StageResult:
+        config = dict(stage.config)
+        predicate_ref = str(config.get("predicate_ref") or "")
+        output_key = str(config.get("output_key") or "decision")
+        predicate_ir = self._resolve_predicate_ir(plan, stage.stage_id, predicate_ref)
+        if predicate_ir is None:
+            return self._result_from_error(
+                state,
+                stage.stage_id,
+                self._canonical_error(
+                    code="runtime.stage.predicate_missing",
+                    message=f"Predicate ref {predicate_ref!r} could not be resolved",
+                    origin="stage_executor",
+                    metadata={"stage_id": stage.stage_id, "predicate_ref": predicate_ref},
+                ),
+            )
+
+        result = self.predicate_evaluator.evaluate(
+            predicate_ir,
+            context=context,
+            state=state,
+            stage_id=stage.stage_id,
+        )
+        state.stage_locals["decision"] = result
+        events: list[RuntimeTraceEvent] = []
+        self._emit_event(
+            state,
+            events,
+            event_kind="transition_decision",
+            source="stage_executor",
+            stage_id=stage.stage_id,
+            metadata={"predicate_ref": predicate_ref, "output_key": output_key},
+        )
+        return StageResult(status="success", outputs={output_key: self._canonical_payload(result)}, events=events)
+
+    def _execute_composite_stage(
+        self,
+        context: PersonaRuntimeContext,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        stage: ExecutableStage,
+    ) -> StageResult:
+        config = dict(stage.config)
+        governance_metadata = self._effective_governance_metadata(context)
+        max_depth = int(governance_metadata.get("max_composite_recursion_depth", 32))
+        state.recursion_depth += 1
+        if state.recursion_depth > max_depth:
+            state.recursion_depth -= 1
+            return self._result_from_error(
+                state,
+                stage.stage_id,
+                self._canonical_error(
+                    code="runtime.stage.recursion_limit_exceeded",
+                    message="CompositeStage recursion depth exceeded governance limit",
+                    origin="stage_executor",
+                    severity="critical",
+                    metadata={"limit": max_depth, "stage_id": stage.stage_id},
+                ),
+            )
+
+        sub_stage_ids = tuple(str(item) for item in config.get("sub_stage_ids", ()))
+        propagate_errors = bool(config.get("propagate_errors", True))
+        outputs: dict[str, Any] = {}
+        tool_results: list[ToolInvocationResult] = []
+        errors: list[CanonicalError] = []
+        events: list[RuntimeTraceEvent] = []
+        try:
+            for sub_stage_id in sub_stage_ids:
+                sub_result = self.execute(context, plan, state, sub_stage_id)
+                outputs[sub_stage_id] = self._canonical_payload(sub_result.outputs)
+                tool_results.extend(sub_result.tool_results)
+                errors.extend(sub_result.errors)
+                events.extend(sub_result.events)
+                if sub_result.status == "error":
+                    if propagate_errors:
+                        return StageResult(
+                            status="error",
+                            outputs=outputs,
+                            tool_results=tool_results,
+                            errors=errors,
+                            events=events,
+                        )
+                    handled_events: list[RuntimeTraceEvent] = []
+                    self._emit_event(
+                        state,
+                        handled_events,
+                        event_kind="error_handled",
+                        source="stage_executor",
+                        stage_id=stage.stage_id,
+                        metadata={"sub_stage_id": sub_stage_id},
+                    )
+                    return StageResult(
+                        status="handled_error",
+                        outputs=outputs,
+                        tool_results=tool_results,
+                        errors=errors,
+                        events=[*events, *handled_events],
+                    )
+            return StageResult(status="success", outputs=outputs, tool_results=tool_results, errors=errors, events=events)
+        finally:
+            state.recursion_depth -= 1
+
+    def _execute_terminal_stage(
+        self,
+        context: PersonaRuntimeContext,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        stage: ExecutableStage,
+    ) -> StageResult:
+        config = dict(stage.config)
+        binding_events: list[RuntimeTraceEvent] = []
+        outputs = self._resolve_bindings(
+            bindings=config.get("output_bindings", {}),
+            context=context,
+            state=state,
+            stage_id=stage.stage_id,
+            events=binding_events,
+        )
+        binding_error = self._extract_binding_error(outputs)
+        if binding_error is not None:
+            return StageResult(status="error", errors=[binding_error], events=binding_events)
+        state.terminated = True
+        return StageResult(status="success", outputs=outputs, events=binding_events)
+
+    def _execute_error_stage(
+        self,
+        context: PersonaRuntimeContext,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        stage: ExecutableStage,
+    ) -> StageResult:
+        config = dict(stage.config)
+        input_error_key = str(config.get("input_error_key") or "__last_error__")
+        incoming = state.accumulated_outputs.get(input_error_key) or state.accumulated_outputs.get("__last_error__")
+        if not isinstance(incoming, Mapping):
+            incoming = self._canonical_error(
+                code="runtime.stage.missing_error_context",
+                message="ErrorStage requires an incoming canonical error",
+                origin="stage_executor",
+                metadata={"stage_id": stage.stage_id, "input_error_key": input_error_key},
+            )
+        incoming_error = dict(incoming)
+        state.stage_locals["incoming_error"] = incoming_error
+        strategy = str(config.get("recovery_strategy") or "terminate")
+        outputs: dict[str, Any] = {"error": incoming_error, "recovery_strategy": strategy}
+        binding_events: list[RuntimeTraceEvent] = []
+        if strategy == "fallback":
+            fallback = self._resolve_bindings(
+                bindings=config.get("fallback_output_bindings", {}),
+                context=context,
+                state=state,
+                stage_id=stage.stage_id,
+                events=binding_events,
+            )
+            binding_error = self._extract_binding_error(fallback)
+            if binding_error is not None:
+                return StageResult(status="error", outputs=outputs, errors=[binding_error], events=binding_events)
+            outputs["fallback"] = fallback
+        elif strategy == "terminate":
+            state.terminated = True
+
+        governance_error = bool(str(incoming_error.get("code", "")).startswith("runtime.policy.")) or incoming_error.get("severity") == "critical"
+        events: list[RuntimeTraceEvent] = []
+        if not governance_error:
+            self._emit_event(
+                state,
+                events,
+                event_kind="error_handled",
+                source="stage_executor",
+                stage_id=stage.stage_id,
+                metadata={"input_error_key": input_error_key, "strategy": strategy},
+            )
+            return StageResult(status="handled_error", outputs=outputs, errors=[incoming_error], events=[*binding_events, *events])
+        return StageResult(status="error", outputs=outputs, errors=[incoming_error], events=[*binding_events, *events])
+
+    def _resolve_bindings(
+        self,
+        *,
+        bindings: Any,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        events: list[RuntimeTraceEvent],
+    ) -> dict[str, Any]:
+        if not isinstance(bindings, Mapping):
+            return {}
+        resolved: dict[str, Any] = {}
+        for key in sorted(str(item) for item in bindings.keys()):
+            resolved[key] = self._resolve_binding(
+                bindings[key],
+                context=context,
+                state=state,
+                stage_id=stage_id,
+                events=events,
+            )
+        return resolved
+
+    def _resolve_binding(
+        self,
+        binding: Any,
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        events: list[RuntimeTraceEvent],
+    ) -> Any:
+        if not isinstance(binding, Mapping) or "source" not in binding:
+            return binding
+
+        source = str(binding.get("source") or "literal")
+        if source == "literal":
+            return binding.get("value")
+        if source == "initial_payload":
+            return self._lookup_path(context.initial_payload, str(binding.get("path") or ""))
+        if source == "accumulated_outputs":
+            return self._lookup_path(state.accumulated_outputs, str(binding.get("path") or ""))
+        if source == "stage_locals":
+            return self._lookup_path(state.stage_locals, str(binding.get("path") or ""))
+        if source == "context":
+            return self._lookup_path(context.to_canonical_dict(), str(binding.get("path") or ""))
+        if source == "current_error":
+            return state.accumulated_outputs.get("__last_error__")
+        if source == "memory_read":
+            return self._memory_read(binding, context=context, state=state, stage_id=stage_id, events=events)
+        if source == "memory_search":
+            return self._memory_search(binding, context=context, state=state, stage_id=stage_id, events=events)
+        if source == "memory_write":
+            return self._memory_write(binding, context=context, state=state, stage_id=stage_id, events=events)
+        if source == "memory_delete":
+            return self._memory_delete(binding, context=context, state=state, stage_id=stage_id, events=events)
+        return binding
+
+    def _memory_read(
+        self,
+        binding: Mapping[str, Any],
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        events: list[RuntimeTraceEvent],
+    ) -> dict[str, Any]:
+        scope = str(binding.get("scope") or "")
+        query = dict(binding.get("query", {})) if isinstance(binding.get("query"), Mapping) else {}
+        return self._memory_operation(
+            operation="read",
+            scope=scope,
+            payload=query,
+            binding=binding,
+            context=context,
+            state=state,
+            stage_id=stage_id,
+            events=events,
+        )
+
+    def _memory_search(
+        self,
+        binding: Mapping[str, Any],
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        events: list[RuntimeTraceEvent],
+    ) -> dict[str, Any]:
+        scope = str(binding.get("scope") or "")
+        query = dict(binding.get("query", {})) if isinstance(binding.get("query"), Mapping) else {}
+        return self._memory_operation(
+            operation="search",
+            scope=scope,
+            payload=query,
+            binding=binding,
+            context=context,
+            state=state,
+            stage_id=stage_id,
+            events=events,
+        )
+
+    def _memory_write(
+        self,
+        binding: Mapping[str, Any],
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        events: list[RuntimeTraceEvent],
+    ) -> dict[str, Any]:
+        scope = str(binding.get("scope") or "")
+        key = str(binding.get("key") or "")
+        value = dict(binding.get("value", {})) if isinstance(binding.get("value"), Mapping) else {"value": binding.get("value")}
+        payload = {"key": key, "value": value}
+        return self._memory_operation(
+            operation="write",
+            scope=scope,
+            payload=payload,
+            binding=binding,
+            context=context,
+            state=state,
+            stage_id=stage_id,
+            events=events,
+        )
+
+    def _memory_delete(
+        self,
+        binding: Mapping[str, Any],
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        events: list[RuntimeTraceEvent],
+    ) -> dict[str, Any]:
+        scope = str(binding.get("scope") or "")
+        key = str(binding.get("key") or "")
+        return self._memory_operation(
+            operation="delete",
+            scope=scope,
+            payload={"key": key},
+            binding=binding,
+            context=context,
+            state=state,
+            stage_id=stage_id,
+            events=events,
+        )
+
+    def _memory_operation(
+        self,
+        *,
+        operation: str,
+        scope: str,
+        payload: dict[str, Any],
+        binding: Mapping[str, Any],
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        events: list[RuntimeTraceEvent],
+    ) -> dict[str, Any]:
+        self._emit_event(
+            state,
+            events,
+            "memory_operation_start",
+            "stage_executor",
+            stage_id,
+            {"operation": operation, "scope": scope},
+        )
+
+        decision = self._governance_preflight(
+            operation=operation,
+            scope=scope,
+            payload=payload,
+            context=context,
+            state=state,
+            stage_id=stage_id,
+            events=events,
+        )
+        if not bool(getattr(decision, "allowed", False)):
+            canonical_errors = tuple(getattr(decision, "canonical_errors", ()) or ())
+            error = dict(canonical_errors[0]) if canonical_errors else self._canonical_error(
+                code="runtime.policy.memory_operation_disallowed",
+                message="Memory operation blocked by governance",
+                origin="memory_governance",
+                metadata={"operation": operation, "scope": scope, "stage_id": stage_id},
+            )
+            self._emit_error(events, state, stage_id, error)
+            self._emit_event(
+                state,
+                events,
+                "memory_operation_end",
+                "stage_executor",
+                stage_id,
+                {"operation": operation, "scope": scope, "status": "error", "phase": "preflight"},
+            )
+            return {"__binding_error__": error}
+
+        normalized_payload = getattr(decision, "normalized_payload", None)
+        request_payload = dict(normalized_payload) if isinstance(normalized_payload, Mapping) else dict(payload)
+
+        self._emit_event(
+            state,
+            events,
+            "memory_adapter_call",
+            "stage_executor",
+            stage_id,
+            {"operation": operation, "scope": scope},
+        )
+        adapter_result, error = self._invoke_memory_adapter(
+            operation=operation,
+            scope=scope,
+            payload=request_payload,
+            context=context,
+            state=state,
+            stage_id=stage_id,
+        )
+        if error is not None:
+            self._emit_error(events, state, stage_id, error)
+            self._emit_event(
+                state,
+                events,
+                "memory_operation_end",
+                "stage_executor",
+                stage_id,
+                {"operation": operation, "scope": scope, "status": "error", "phase": "adapter"},
+            )
+            return {"__binding_error__": error}
+
+        postflight_payload = self._memory_postflight_payload(operation, scope, request_payload, adapter_result)
+        sanitized = self._governance_postflight(
+            operation=operation,
+            scope=scope,
+            payload=postflight_payload,
+            context=context,
+            stage_id=stage_id,
+            state=state,
+            events=events,
+        )
+        postflight_errors = tuple(getattr(sanitized, "canonical_errors", ()) or ())
+        if postflight_errors:
+            postflight_error = dict(postflight_errors[0])
+            self._emit_error(events, state, stage_id, postflight_error)
+            self._emit_event(
+                state,
+                events,
+                "memory_operation_end",
+                "stage_executor",
+                stage_id,
+                {"operation": operation, "scope": scope, "status": "error", "phase": "postflight"},
+            )
+            return {"__binding_error__": postflight_error}
+
+        sanitized_output = getattr(sanitized, "output", None)
+        binding_payload = self._memory_binding_payload(
+            operation=operation,
+            scope=scope,
+            request_payload=request_payload,
+            output=sanitized_output if sanitized_output is not None else postflight_payload,
+        )
+        self._increment_memory_counter(state, scope)
+        self._append_memory_delta(
+            state,
+            stage_id,
+            operation=operation,
+            payload={"scope": scope, "request": request_payload, "result": binding_payload},
+        )
+        self._emit_event(
+            state,
+            events,
+            "memory_operation_end",
+            "stage_executor",
+            stage_id,
+            {"operation": operation, "scope": scope, "status": "success"},
+        )
+        return binding_payload
+
+    def _governance_preflight(
+        self,
+        *,
+        operation: str,
+        scope: str,
+        payload: dict[str, Any],
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        events: list[RuntimeTraceEvent],
+    ) -> Any:
+        try:
+            decision = self.memory_governance.validate_request(
+                operation,  # type: ignore[arg-type]
+                scope,
+                payload,
+                context=context,
+                state=state,
+                stage_id=stage_id,
+            )
+        except TypeError:
+            decision = self.memory_governance.validate_request(  # type: ignore[misc]
+                operation,
+                scope,
+                payload,
+                context=context,
+                stage_id=stage_id,
+            )
+        self._emit_event(
+            state,
+            events,
+            "memory_governance_preflight",
+            "stage_executor",
+            stage_id,
+            {
+                "operation": operation,
+                "scope": scope,
+                "allowed": bool(getattr(decision, "allowed", False)),
+            },
+        )
+        return decision
+
+    def _invoke_memory_adapter(
+        self,
+        *,
+        operation: str,
+        scope: str,
+        payload: dict[str, Any],
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+    ) -> tuple[Any | None, CanonicalError | None]:
+        try:
+            if operation == "read":
+                try:
+                    result = self.memory_adapter.read(scope, payload, context=context, state=state, stage_id=stage_id)
+                except TypeError:
+                    try:
+                        result = self.memory_adapter.read(scope, payload, context=context)
+                    except TypeError:
+                        result = self.memory_adapter.read(scope, payload, context)
+            elif operation == "search":
+                try:
+                    result = self.memory_adapter.search(scope, payload, context=context, state=state, stage_id=stage_id)
+                except TypeError:
+                    try:
+                        result = self.memory_adapter.search(scope, payload, context=context)
+                    except TypeError:
+                        result = self.memory_adapter.search(scope, payload, context)
+            elif operation == "write":
+                key = str(payload.get("key") or "")
+                value = dict(payload.get("value", {})) if isinstance(payload.get("value"), Mapping) else {"value": payload.get("value")}
+                try:
+                    result = self.memory_adapter.write(scope, payload, context=context, state=state, stage_id=stage_id)
+                except TypeError:
+                    try:
+                        result = self.memory_adapter.write(scope, payload, context=context)
+                    except TypeError:
+                        result = self.memory_adapter.write(scope, key, value, context)
+            elif operation == "delete":
+                key = str(payload.get("key") or "")
+                if not hasattr(self.memory_adapter, "delete"):
+                    return None, self._canonical_error(
+                        code="runtime.memory.delete_failed",
+                        message="Memory adapter does not support delete",
+                        origin="memory_adapter",
+                        metadata={"scope": scope, "operation": operation, "stage_id": stage_id},
+                    )
+                delete_method = getattr(self.memory_adapter, "delete")
+                try:
+                    result = delete_method(scope, key, context=context, state=state, stage_id=stage_id)
+                except TypeError:
+                    try:
+                        result = delete_method(scope, key, context=context)
+                    except TypeError:
+                        result = delete_method(scope, key, context)
+            else:
+                return None, self._canonical_error(
+                    code="runtime.memory.invalid_operation",
+                    message=f"Unsupported memory operation {operation!r}",
+                    origin="stage_executor",
+                    metadata={"scope": scope, "operation": operation, "stage_id": stage_id},
+                )
+        except Exception as exc:
+            return None, self._canonical_error(
+                code=f"runtime.memory.{operation}_failed",
+                message=str(exc) or exc.__class__.__name__,
+                origin="memory_adapter",
+                metadata={"scope": scope, "operation": operation, "stage_id": stage_id},
+            )
+
+        if hasattr(result, "success") and hasattr(result, "canonical_errors"):
+            if not bool(getattr(result, "success", False)):
+                canonical_errors = tuple(getattr(result, "canonical_errors", ()) or ())
+                error = dict(canonical_errors[0]) if canonical_errors else self._canonical_error(
+                    code=f"runtime.memory.{operation}_failed",
+                    message=f"Memory {operation} failed",
+                    origin="memory_adapter",
+                    metadata={"scope": scope, "operation": operation, "stage_id": stage_id},
+                )
+                return None, error
+        return result, None
+
+    def _memory_postflight_payload(self, operation: str, scope: str, payload: dict[str, Any], adapter_result: Any) -> Any:
+        if not hasattr(adapter_result, "success"):
+            if operation == "read":
+                return {"scope": adapter_result.scope, "records": [dict(record) for record in adapter_result.records]}
+            if operation == "search":
+                return {"scope": adapter_result.scope, "matches": [dict(match) for match in adapter_result.matches]}
+            if operation == "write":
+                return {
+                    "scope": adapter_result.scope,
+                    "key": adapter_result.key,
+                    "acknowledged": adapter_result.acknowledged,
+                    "metadata": dict(adapter_result.metadata),
+                }
+            if operation == "delete":
+                return {"scope": scope, "key": str(payload.get("key") or ""), "acknowledged": True, "metadata": {}}
+            return {}
+
+        if operation == "read":
+            return getattr(adapter_result, "value", None)
+        if operation == "search":
+            return list(getattr(adapter_result, "results", ()) or ())
+        if operation == "write":
+            return {
+                "scope": scope,
+                "key": str(payload.get("key") or ""),
+                "acknowledged": True,
+                "metadata": {},
+            }
+        if operation == "delete":
+            return {
+                "scope": scope,
+                "key": str(payload.get("key") or ""),
+                "acknowledged": True,
+                "metadata": {},
+            }
+        return None
+
+    def _governance_postflight(
+        self,
+        *,
+        operation: str,
+        scope: str,
+        payload: Any,
+        context: PersonaRuntimeContext,
+        stage_id: str,
+        state: RuntimeState,
+        events: list[RuntimeTraceEvent],
+    ) -> Any:
+        try:
+            sanitized = self.memory_governance.sanitize_response(
+                operation,
+                scope,
+                payload,
+                context=context,
+                stage_id=stage_id,
+            )
+        except TypeError:
+            sanitized = self.memory_governance.sanitize_response(  # type: ignore[misc]
+                operation,
+                scope,
+                payload,
+                context=context,
+            )
+        self._emit_event(
+            state,
+            events,
+            "memory_governance_postflight",
+            "stage_executor",
+            stage_id,
+            {"operation": operation, "scope": scope},
+        )
+        return sanitized
+
+    def _memory_binding_payload(
+        self,
+        *,
+        operation: str,
+        scope: str,
+        request_payload: dict[str, Any],
+        output: Any,
+    ) -> dict[str, Any]:
+        if operation == "read":
+            if isinstance(output, Mapping) and "scope" in output and "records" in output:
+                return {"scope": str(output.get("scope") or scope), "records": [dict(item) for item in output.get("records", ())]}
+            if isinstance(output, list):
+                return {"scope": scope, "records": [dict(item) if isinstance(item, Mapping) else {"value": item} for item in output]}
+            if isinstance(output, Mapping):
+                return {"scope": scope, "records": [dict(output)]}
+            return {"scope": scope, "records": [{"value": output}]}
+
+        if operation == "search":
+            if isinstance(output, Mapping) and "scope" in output and "matches" in output:
+                return {"scope": str(output.get("scope") or scope), "matches": [dict(item) for item in output.get("matches", ())]}
+            if isinstance(output, list):
+                return {"scope": scope, "matches": [dict(item) if isinstance(item, Mapping) else {"value": item} for item in output]}
+            return {"scope": scope, "matches": []}
+
+        if operation in {"write", "delete"}:
+            key = str(request_payload.get("key") or "")
+            if isinstance(output, Mapping):
+                return {
+                    "scope": str(output.get("scope") or scope),
+                    "key": str(output.get("key") or key),
+                    "acknowledged": bool(output.get("acknowledged", True)),
+                    "metadata": dict(output.get("metadata", {})) if isinstance(output.get("metadata"), Mapping) else {},
+                }
+            return {"scope": scope, "key": key, "acknowledged": True, "metadata": {}}
+
+        return {"scope": scope, "value": output}
+
+    def _increment_memory_counter(self, state: RuntimeState, scope: str) -> None:
+        counters = state.stage_locals.get("__memory_ops__")
+        if not isinstance(counters, dict):
+            counters = {}
+            state.stage_locals["__memory_ops__"] = counters
+        counters[scope] = int(counters.get(scope, 0)) + 1
+
+
+    def _invoke_tool(
+        self,
+        request: ToolInvocationRequest,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+    ) -> tuple[ToolInvocationResult | None, list[RuntimeTraceEvent], CanonicalError | None]:
+        events: list[RuntimeTraceEvent] = []
+        state.tool_invocation_counter += 1
+        self._emit_event(
+            state,
+            events,
+            event_kind="tool_invocation",
+            source="tool_invoker",
+            stage_id=stage_id,
+            metadata={"tool_id": request.tool_id, "provider_id": request.provider_id},
+        )
+        try:
+            result = self.tool_invoker.invoke(request, context=context, state=state)
+        except TypeError:
+            # Backward compatibility for tests and legacy invokers that still accept only request.
+            result = self.tool_invoker.invoke(request)
+        self._emit_event(
+            state,
+            events,
+            event_kind="tool_result",
+            source="tool_invoker",
+            stage_id=stage_id,
+            metadata={"tool_id": request.tool_id, "status": result.status},
+        )
+        if result.status == "error":
+            raw_error = dict(result.error or {})
+            raw_origin = str(raw_error.get("origin") or "tool_invoker")
+            raw_severity = str(raw_error.get("severity") or "error")
+            raw_code = str(raw_error.get("code") or "runtime.tool.error")
+            raw_message = str(raw_error.get("message") or "Tool invocation failed")
+            raw_metadata = raw_error.get("metadata") if isinstance(raw_error.get("metadata"), Mapping) else {}
+            error = self._canonical_error(
+                code=raw_code,
+                message=raw_message,
+                origin=raw_origin,
+                severity=raw_severity,
+                metadata={
+                    "tool_id": request.tool_id,
+                    "provider_id": request.provider_id,
+                    "error": raw_error,
+                    "upstream_metadata": dict(raw_metadata) if isinstance(raw_metadata, Mapping) else {},
+                },
+            )
+            self._emit_error(events, state, stage_id, error)
+            return result, events, error
+        return result, events, None
+
+    def _increment_stage_tool_counter(self, state: RuntimeState) -> None:
+        stage_calls = int(state.stage_locals.get("__tool_call_count__", 0))
+        state.stage_locals["__tool_call_count__"] = stage_calls + 1
+
+    def _resolve_predicate_ir(
+        self,
+        plan: ExecutablePlan,
+        stage_id: str,
+        predicate_ref: str,
+    ) -> PredicateIR | None:
+        if predicate_ref:
+            for transitions in plan.transition_graph.values():
+                for transition in transitions:
+                    transition_id = getattr(transition, "transition_id", "")
+                    if transition_id == predicate_ref and hasattr(transition, "predicate_ir"):
+                        return getattr(transition, "predicate_ir")
+            return None
+
+        for transition in plan.transition_graph.get(stage_id, ()):  # pragma: no branch
+            if hasattr(transition, "predicate_ir"):
+                return getattr(transition, "predicate_ir")
+        return None
+
+    def _render_prompt(self, template: str, bindings: Mapping[str, Any]) -> str:
+        field_names = [field_name for _, field_name, _, _ in Formatter().parse(template) if field_name]
+        values = {name: bindings.get(name, "") for name in field_names}
+        return template.format_map(values)
+
+    def _request_policies(
+        self,
+        plan: ExecutablePlan,
+        stage_id: str,
+        tool_id: str,
+    ) -> dict[str, Any]:
+        policies: dict[str, Any] = {}
+        stage_policy = plan.stage_policies.get(stage_id)
+        if isinstance(stage_policy, StagePolicy):
+            policies["stage"] = to_canonical_dict({"value": stage_policy})["value"]
+        elif isinstance(stage_policy, Mapping):
+            policies["stage"] = dict(stage_policy)
+        tool_policy = plan.tool_policies.get(tool_id)
+        if isinstance(tool_policy, ToolPolicy):
+            policies["tool"] = to_canonical_dict({"value": tool_policy})["value"]
+        elif isinstance(tool_policy, Mapping):
+            policies["tool"] = dict(tool_policy)
+        return policies
+
+    def _redaction_metadata(self, config: Mapping[str, Any]) -> Mapping[str, str] | None:
+        raw = config.get("redaction_metadata")
+        if not isinstance(raw, Mapping):
+            return None
+        return {str(key): str(value) for key, value in raw.items()}
+
+    def _validate_max_stage_count(
+        self,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+    ) -> CanonicalError | None:
+        governance_metadata = self._effective_governance_metadata(context)
+        max_stages = int(governance_metadata.get("max_stages_executed", 100))
+        if state.stage_counter <= max_stages:
+            return None
+        return self._canonical_error(
+            code="runtime.policy.max_stage_limit_exceeded",
+            message=f"Stage {stage_id!r} exceeded max_stages_executed={max_stages}",
+            origin="stage_executor",
+            metadata={"stage_id": stage_id, "max_stages_executed": max_stages},
+        )
+
+    def _effective_governance_metadata(self, context: PersonaRuntimeContext) -> Mapping[str, Any]:
+        # G3-R1 runtime context compatibility: stage execution accepts
+        # ungoverned contexts and consults default posture only when explicit
+        # governance metadata is absent.
+        explicit = dict(context.governanceMetadata)
+        if explicit:
+            return explicit
+        defaults = dict(context.default_governanceMetadata)
+        return defaults
+
+    def _validate_circuit_breaker(
+        self,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        stage_id: str,
+    ) -> CanonicalError | None:
+        policy = plan.stage_policies.get(stage_id)
+        enabled = False
+        if isinstance(policy, StagePolicy):
+            enabled = policy.circuit_breaker_enabled
+        elif isinstance(policy, Mapping):
+            enabled = bool(policy.get("circuit_breaker_enabled", False))
+        if not enabled:
+            return None
+
+        policy_state = state.accumulated_outputs.get("_policy_state")
+        if not isinstance(policy_state, dict):
+            return None
+        stage_state = policy_state.get(stage_id)
+        if not isinstance(stage_state, dict) or not stage_state.get("circuit_open"):
+            return None
+        return self._canonical_error(
+            code="runtime.policy.circuit_breaker_open",
+            message=f"Stage {stage_id!r} is blocked by an open circuit breaker",
+            origin="stage_executor",
+            metadata={"stage_id": stage_id},
+        )
+
+    def _record_circuit_breaker_outcome(
+        self,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        stage_id: str,
+        result: StageResult,
+    ) -> None:
+        policy = plan.stage_policies.get(stage_id)
+        enabled = False
+        if isinstance(policy, StagePolicy):
+            enabled = policy.circuit_breaker_enabled
+        elif isinstance(policy, Mapping):
+            enabled = bool(policy.get("circuit_breaker_enabled", False))
+        if not enabled or result.status != "error":
+            return
+
+        policy_state = state.accumulated_outputs.get("_policy_state")
+        if not isinstance(policy_state, dict):
+            policy_state = {}
+            state.accumulated_outputs["_policy_state"] = policy_state
+        stage_state = policy_state.get(stage_id)
+        if not isinstance(stage_state, dict):
+            stage_state = {}
+            policy_state[stage_id] = stage_state
+        stage_state["circuit_open"] = True
+
+    def _max_retries_for_stage(
+        self,
+        plan: ExecutablePlan,
+        stage_id: str,
+    ) -> int:
+        policy = plan.stage_policies.get(stage_id)
+        if isinstance(policy, StagePolicy):
+            return policy.max_retries
+        if isinstance(policy, Mapping):
+            return int(policy.get("max_retries", 0))
+        return 0
+
+    def _should_retry(
+        self,
+        result: StageResult,
+        retry_attempt: int,
+        max_retries: int,
+    ) -> bool:
+        if result.status != "error":
+            return False
+        if retry_attempt >= max_retries:
+            return False
+        return not self._contains_policy_error(result.errors)
+
+    def _contains_policy_error(self, errors: list[CanonicalError]) -> bool:
+        return any(str(error.get("code", "")).startswith("runtime.policy.") for error in errors)
+
+    def _result_from_error(
+        self,
+        state: RuntimeState,
+        stage_id: str,
+        error: CanonicalError,
+    ) -> StageResult:
+        events: list[RuntimeTraceEvent] = []
+        self._emit_error(events, state, stage_id, error)
+        return StageResult(status="error", errors=[error], events=events)
+
+    def _policy_error_result(
+        self,
+        state: RuntimeState,
+        stage_id: str,
+        *,
+        origin: str,
+        code: str,
+        message: str,
+    ) -> StageResult:
+        error = self._canonical_error(
+            code=code,
+            message=message,
+            origin=origin,
+            metadata={"stage_id": stage_id},
+        )
+        return self._result_from_error(state, stage_id, error)
+
+    def _emit_error(
+        self,
+        events: list[RuntimeTraceEvent],
+        state: RuntimeState,
+        stage_id: str,
+        error: CanonicalError,
+    ) -> None:
+        source = self._source_for_origin(str(error["origin"]))
+        # P0‑Prime ingress+gating remediation: ingress must not become terminal
+        # due to early policy signals before governor/safety stages.
+        is_ingress_stage = stage_id.strip().lower() == "ingress"
+        if str(error["code"]).startswith("runtime.policy.") and not is_ingress_stage:
+            self._emit_event(
+                state,
+                events,
+                event_kind="policy_violation",
+                source=source,
+                stage_id=stage_id,
+                metadata={"code": error["code"], "severity": error["severity"]},
+            )
+        self._emit_event(
+            state,
+            events,
+            event_kind="error_raised",
+            source=source,
+            stage_id=stage_id,
+            metadata={"code": error["code"], "origin": error["origin"]},
+        )
+
+    def _emit_event(
+        self,
+        state: RuntimeState,
+        events: list[RuntimeTraceEvent],
+        event_kind: str,
+        source: RuntimeTraceEventSource,
+        stage_id: str,
+        metadata: Mapping[str, Any],
+    ) -> None:
+        state.logical_time += 1
+        event: RuntimeTraceEvent = {
+            "event_id": f"{stage_id}:{state.logical_time:08d}:{event_kind}",
+            "event_kind": event_kind,
+            "source": source,
+            "logical_time": state.logical_time,
+            "metadata": self._canonical_payload({"stage_id": stage_id, **dict(metadata)}),
+        }
+        events.append(event)
+
+    def _append_memory_delta(
+        self,
+        state: RuntimeState,
+        stage_id: str,
+        *,
+        operation: str,
+        payload: Mapping[str, Any],
+    ) -> None:
+        state.memory_deltas.setdefault(stage_id, [])
+        state.memory_deltas[stage_id].append(
+            self._canonical_payload({"kind": operation, **dict(payload)})
+        )
+
+    def _lookup_path(self, value: Any, path: str) -> Any:
+        if not path:
+            return value
+        current = value
+        for segment in path.split("."):
+            if isinstance(current, Mapping):
+                current = current.get(segment)
+            else:
+                return None
+        return current
+
+    def _extract_binding_error(self, value: Any) -> CanonicalError | None:
+        if isinstance(value, Mapping):
+            marker = value.get("__binding_error__")
+            if isinstance(marker, Mapping):
+                return dict(marker)
+            for nested_value in value.values():
+                nested_error = self._extract_binding_error(nested_value)
+                if nested_error is not None:
+                    return nested_error
+        if isinstance(value, list):
+            for nested_value in value:
+                nested_error = self._extract_binding_error(nested_value)
+                if nested_error is not None:
+                    return nested_error
+        return None
+
+    def _canonical_error(
+        self,
+        *,
+        code: str,
+        message: str,
+        origin: str,
+        metadata: Mapping[str, Any],
+        severity: str = "error",
+    ) -> CanonicalError:
+        return {
+            "severity": severity,
+            "code": code,
+            "message": message,
+            "origin": origin,
+            "metadata": self._canonical_payload(metadata),
+        }
+
+    def _canonical_payload(self, payload: Any) -> dict[str, Any]:
+        if isinstance(payload, Mapping):
+            return to_canonical_dict({"value": payload})["value"]
+        return {"value": payload}
+
+    def _source_for_origin(self, origin: str) -> RuntimeTraceEventSource:
+        mapping: dict[str, RuntimeTraceEventSource] = {
+            "memory_adapter": "memory_adapter",
+            "provider_adapter": "provider_adapter",
+            "router": "router",
+            "runtime": "runtime",
+            "stage_executor": "stage_executor",
+            "tool_invoker": "tool_invoker",
+        }
+        return mapping.get(origin, "stage_executor")
+
+
+__all__ = [
+    "DefaultStageExecutor",
+    "PredicateEvaluatorProtocol",
+    "StageExecutor",
+    "ToolInvokerProtocol",
+]

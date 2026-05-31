@@ -1,0 +1,1670 @@
+from __future__ import annotations
+
+import ast as _pyast
+import re
+from dataclasses import dataclass, field
+from typing import Any, Dict, List, Optional, Union
+
+from antlr4 import CommonTokenStream, InputStream
+from antlr4.Token import Token
+from antlr4.error.ErrorListener import ErrorListener
+from antlr4.error.ErrorStrategy import DefaultErrorStrategy
+from antlr4.error.Errors import InputMismatchException, NoViableAltException, RecognitionException
+
+from chord.errors import ChordParseError
+
+from .generated.ChordLexer import ChordLexer
+from .generated.ChordParser import ChordParser
+from .generated.ChordVisitor import ChordVisitor
+
+
+@dataclass(slots=True)
+class ParserDiagnostic:
+    kind: str
+    line: int | None
+    column: int | None
+    offending_token: str
+    expected_tokens: list[str]
+    snippet: str
+
+
+def _normalize_source_text(source: str) -> str:
+    return source.replace("\r\n", "\n").replace("\r", "\n")
+
+
+def _token_name(recognizer: Any, token_type: int) -> str:
+    if token_type == Token.EOF:
+        return "EOF"
+
+    literal_names = getattr(recognizer, "literalNames", [])
+    symbolic_names = getattr(recognizer, "symbolicNames", [])
+
+    literal = literal_names[token_type] if 0 <= token_type < len(literal_names) else None
+    if literal and literal != "<INVALID>":
+        return str(literal)
+
+    symbolic = symbolic_names[token_type] if 0 <= token_type < len(symbolic_names) else None
+    if symbolic and symbolic != "<INVALID>":
+        return str(symbolic)
+
+    return str(token_type)
+
+
+def _expected_tokens(recognizer: Any) -> list[str]:
+    try:
+        interval_set = recognizer.getExpectedTokens()
+    except Exception:
+        return []
+
+    token_types: list[int] = []
+    intervals = getattr(interval_set, "intervals", None)
+    if intervals is not None:
+        for interval in intervals:
+            start = getattr(interval, "start", None)
+            stop = getattr(interval, "stop", None)
+            if start is None or stop is None:
+                continue
+            token_types.extend(range(int(start), int(stop) + 1))
+    elif hasattr(interval_set, "toList"):
+        token_types.extend(int(value) for value in interval_set.toList())
+
+    names = {_token_name(recognizer, token_type) for token_type in token_types}
+    names.discard("<INVALID>")
+    return sorted(names)
+
+
+def _canonical_token_text(offending_symbol: Any, recognizer: Any) -> str:
+    if offending_symbol is None:
+        return "<unknown>"
+
+    text = getattr(offending_symbol, "text", None)
+    if text is None:
+        token_type = getattr(offending_symbol, "type", None)
+        if isinstance(token_type, int):
+            return _token_name(recognizer, token_type)
+        return "<unknown>"
+
+    if text == "<EOF>":
+        return "EOF"
+    return str(text).replace("\r", "\\r").replace("\n", "\\n")
+
+
+def _error_kind(message: str, exception: RecognitionException | None) -> str:
+    if isinstance(exception, NoViableAltException):
+        return "no_viable_alternative"
+    if isinstance(exception, InputMismatchException):
+        return "mismatched_input"
+
+    lowered = message.lower()
+    if "missing" in lowered:
+        return "missing_token"
+    if "extraneous input" in lowered:
+        return "unexpected_token"
+    if "mismatched input" in lowered:
+        return "mismatched_input"
+    return "syntax_error"
+
+
+def _diagnostic_message(kind: str, offending_token: str, expected_tokens: list[str]) -> str:
+    kind_prefix = {
+        "missing_token": "missing token",
+        "unexpected_token": "unexpected token",
+        "mismatched_input": "mismatched input",
+        "no_viable_alternative": "no viable alternative",
+    }.get(kind, "syntax error")
+
+    parts = [kind_prefix]
+    if offending_token:
+        parts.append(f"near '{offending_token}'")
+    if expected_tokens:
+        parts.append("expected " + ", ".join(expected_tokens[:8]))
+    return " ".join(parts)
+
+
+def _extract_snippet(source: str, line: int | None, column: int | None, *, window: int = 100) -> str:
+    if line is None or line < 1:
+        return ""
+
+    lines = source.split("\n")
+    if line > len(lines):
+        return ""
+
+    raw = lines[line - 1].replace("\t", "    ").rstrip()
+    if not raw:
+        return ""
+
+    caret_column = max(column or 0, 0)
+    start = max(caret_column - (window // 2), 0)
+    end = min(start + window, len(raw))
+    snippet = raw[start:end]
+    caret_index = min(max(caret_column - start, 0), len(snippet))
+    pointer = " " * caret_index + "^"
+    return snippet + "\n" + pointer
+
+
+class StructuredChordErrorListener(ErrorListener):
+    def __init__(self, source: str):
+        super().__init__()
+        self._source = _normalize_source_text(source)
+        self.diagnostics: list[ParserDiagnostic] = []
+
+    def syntaxError(
+        self,
+        recognizer: Any,
+        offendingSymbol: Any,
+        line: int,
+        column: int,
+        msg: str,
+        e: RecognitionException | None,
+    ) -> None:
+        kind = _error_kind(msg or "", e)
+        expected = _expected_tokens(recognizer)
+        token_text = _canonical_token_text(offendingSymbol, recognizer)
+        snippet = _extract_snippet(self._source, line, column)
+        self.diagnostics.append(
+            ParserDiagnostic(
+                kind=kind,
+                line=int(line) if line is not None else None,
+                column=int(column) if column is not None else None,
+                offending_token=token_text,
+                expected_tokens=expected,
+                snippet=snippet,
+            )
+        )
+
+    def has_errors(self) -> bool:
+        return bool(self.diagnostics)
+
+    def to_chord_parse_error(self, *, filename: str | None = None) -> ChordParseError:
+        if not self.diagnostics:
+            return ChordParseError("syntax error", filename=filename)
+
+        first = min(
+            self.diagnostics,
+            key=lambda item: (
+                item.line if item.line is not None else 10**9,
+                item.column if item.column is not None else 10**9,
+                item.kind,
+            ),
+        )
+        return ChordParseError(
+            _diagnostic_message(first.kind, first.offending_token, first.expected_tokens),
+            filename=filename,
+            line=first.line,
+            column=first.column,
+            error_kind=first.kind,
+            offending_token=first.offending_token,
+            expected_tokens=first.expected_tokens,
+            snippet=first.snippet,
+        )
+
+
+class DeterministicRecoveryStrategy(DefaultErrorStrategy):
+    """Deterministic parser recovery to avoid silent broad token skipping."""
+
+    _MAP_FALLBACK = {ChordParser.COMMA, ChordParser.RBRACE, ChordParser.RBRACKET, Token.EOF}
+    _VALUE_FALLBACK = {ChordParser.COMMA, ChordParser.RBRACE, ChordParser.RBRACKET, Token.EOF}
+    _BLOCK_FALLBACK = {ChordParser.RBRACE, Token.EOF}
+    _GOVERNANCE_FALLBACK = {ChordParser.RBRACE, ChordParser.COMMA, Token.EOF}
+
+    def recover(self, recognizer: Any, e: RecognitionException) -> None:
+        self.beginErrorCondition(recognizer)
+        fallback = self._fallback_tokens(recognizer)
+        stream = recognizer.getInputStream()
+
+        la = stream.LA(1)
+        while la not in fallback and la != Token.EOF:
+            recognizer.consume()
+            la = stream.LA(1)
+
+    def sync(self, recognizer: Any) -> None:
+        # Keep deterministic behavior: no speculative sync that consumes
+        # context-dependent token sets beyond explicit recover() fallbacks.
+        return None
+
+    def _fallback_tokens(self, recognizer: Any) -> set[int]:
+        stack = [rule.lower() for rule in recognizer.getRuleInvocationStack()]
+        if any("governance" in rule for rule in stack):
+            return set(self._GOVERNANCE_FALLBACK)
+        if any("mapentry" in rule or "mapvalue" in rule for rule in stack):
+            return set(self._MAP_FALLBACK)
+        if any(rule == "value" or "value" in rule for rule in stack):
+            return set(self._VALUE_FALLBACK)
+        if any("block" in rule for rule in stack):
+            return set(self._BLOCK_FALLBACK)
+        return set(self._BLOCK_FALLBACK)
+
+
+def _unquote_string(text: str) -> str:
+    if text.startswith('"') and text.endswith('"'):
+        try:
+            return _pyast.literal_eval(text)
+        except Exception:
+            return text[1:-1]
+    return text
+
+
+def _parse_number(text: str) -> Union[int, float]:
+    try:
+        if '.' in text or 'e' in text.lower():
+            return float(text)
+        return int(text)
+    except Exception:
+        return text
+
+
+def _reference_node_from_string(ref: str) -> Dict[str, Any]:
+    parts = [p.strip() for p in ref.split('.') if p.strip()]
+    return {'type': 'reference', 'path': parts}
+
+
+def _extract_interpolation_reference_nodes(content: str) -> List[Dict[str, Any]]:
+    refs: List[Dict[str, Any]] = []
+    pattern = r'\$\{([^}]*?)\}|\{\{([^}]*?)\}\}'
+    for match in re.finditer(pattern, content):
+        interp_content = match.group(1) if match.group(1) is not None else match.group(2)
+        interp_content = interp_content.strip()
+        if ':' in interp_content:
+            ref_str = interp_content.split(':', 1)[0].strip()
+        else:
+            ref_str = interp_content
+        if ref_str:
+            refs.append(_reference_node_from_string(ref_str))
+    return refs
+
+
+def _parse_heredoc_token(text: str) -> Dict[str, Any]:
+    # Current grammar token shape:
+    # <<TERMINATOR\n
+    #   ...content...
+    # TERMINATOR
+    m = re.match(
+        r'^<<(?P<start>[A-Z_][A-Z0-9_]*)\r?\n(?P<body>.*)\r?\n[ \t]*(?P<end>[A-Z_][A-Z0-9_]*)$',
+        text,
+        re.DOTALL,
+    )
+
+    if not m:
+        return {
+            'type': 'heredoc',
+            'tag': None,
+            'raw': False,
+            'terminator': 'EOF',
+            'content': text,
+            'interpolations': _extract_interpolation_reference_nodes(text),
+        }
+
+    start_term = m.group('start')
+    content = m.group('body')
+
+    return {
+        'type': 'heredoc',
+        'tag': None,
+        'raw': False,
+        'terminator': start_term,
+        'content': content,
+        'interpolations': _extract_interpolation_reference_nodes(content),
+    }
+
+
+def _ast_to_data(value: Any) -> Any:
+    if isinstance(value, ASTNode):
+        return value.to_dict()
+    if isinstance(value, list):
+        return [_ast_to_data(item) for item in value]
+    if isinstance(value, dict):
+        return {key: _ast_to_data(item) for key, item in value.items()}
+    return value
+
+
+@dataclass(slots=True)
+class ASTNode:
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            field_name: _ast_to_data(getattr(self, field_name))
+            for field_name in self.__dataclass_fields__
+        }
+
+
+@dataclass(slots=True)
+class NameVersionAST(ASTNode):
+    name: str
+    version: str
+
+
+@dataclass(slots=True)
+class AssemblyRef(ASTNode):
+    alias: str
+    name: str
+    version: str
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            'as': self.alias,
+            'name': {'name': self.name, 'version': self.version},
+        }
+
+
+@dataclass(slots=True)
+class RoutingAST(ASTNode):
+    values: Dict[str, Any]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return _ast_to_data(self.values)
+
+
+@dataclass(slots=True)
+class ProviderConfigAST(ASTNode):
+    values: Dict[str, Any]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return _ast_to_data(self.values)
+
+
+@dataclass(slots=True)
+class MemoryConfigAST(ASTNode):
+    values: Dict[str, Any]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return _ast_to_data(self.values)
+
+
+@dataclass(slots=True)
+class SafetyConfigAST(ASTNode):
+    values: Dict[str, Any]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return _ast_to_data(self.values)
+
+
+@dataclass(slots=True)
+class ExecutionFlagsAST(ASTNode):
+    values: Dict[str, Any]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return _ast_to_data(self.values)
+
+
+@dataclass(slots=True)
+class DependencyAST(ASTNode):
+    dependency_type: str
+    name: str
+    version: str
+    alias: str
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            'type': self.dependency_type,
+            'name': {'name': self.name, 'version': self.version},
+            'as': self.alias,
+        }
+
+
+@dataclass(slots=True)
+class MetadataAST(ASTNode):
+    values: Dict[str, Any]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return _ast_to_data(self.values)
+
+
+@dataclass(slots=True)
+class UseProfileFieldNode(ASTNode):
+    profile: str
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {'use_profile': self.profile}
+
+
+@dataclass(slots=True)
+class IdentityBlockNode(ASTNode):
+    values: Dict[str, Any]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return _ast_to_data(self.values)
+
+
+@dataclass(slots=True)
+class GovernanceBlockNode(ASTNode):
+    values: Dict[str, Any]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return _ast_to_data(self.values)
+
+
+@dataclass(slots=True)
+class CompatibilityBlockNode(ASTNode):
+    values: Dict[str, Any]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return _ast_to_data(self.values)
+
+
+@dataclass(slots=True)
+class ProfileDeclNode(ASTNode):
+    name: str
+    version: str
+    body: List[Dict[str, Any]] = field(default_factory=list)
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            'type': 'profile_decl',
+            'name': {'name': self.name, 'version': self.version},
+            'body': _ast_to_data(self.body),
+        }
+
+
+@dataclass(slots=True)
+class PostureDeclNode(ASTNode):
+    name: str
+    version: str
+    body: List[Dict[str, Any]] = field(default_factory=list)
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            'type': 'posture_decl',
+            'name': {'name': self.name, 'version': self.version},
+            'body': _ast_to_data(self.body),
+        }
+
+
+@dataclass(slots=True)
+class ScalarAST(ASTNode):
+    value: Any
+
+    def to_dict(self) -> Any:
+        return _ast_to_data(self.value)
+
+
+@dataclass(slots=True)
+class ResourceCategoryAST(ASTNode):
+    name: str
+    entries: Dict[str, ScalarAST]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {key: value.to_dict() for key, value in self.entries.items()}
+
+
+@dataclass(slots=True)
+class ResourcesAST(ASTNode):
+    categories: Dict[str, ResourceCategoryAST]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {key: value.to_dict() for key, value in self.categories.items()}
+
+
+@dataclass(slots=True)
+class IngressEntryAST(ASTNode):
+    name: str
+    fields: Dict[str, ScalarAST]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {key: value.to_dict() for key, value in self.fields.items()}
+
+
+@dataclass(slots=True)
+class IngressAST(ASTNode):
+    entries: Dict[str, IngressEntryAST]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {key: value.to_dict() for key, value in self.entries.items()}
+
+
+@dataclass(slots=True)
+class ArtifactPatternAST(ASTNode):
+    kind: str
+    pattern: str
+
+    def to_dict(self) -> str:
+        return self.pattern
+
+
+@dataclass(slots=True)
+class AllowAST(ASTNode):
+    patterns: Dict[str, Union[ArtifactPatternAST, List[ArtifactPatternAST]]]
+
+    def to_dict(self) -> Dict[str, Any]:
+        result: Dict[str, Any] = {}
+        for kind, patterns in self.patterns.items():
+            if isinstance(patterns, list):
+                result[kind] = [pattern.to_dict() for pattern in patterns]
+            else:
+                result[kind] = patterns.to_dict()
+        return result
+
+
+@dataclass(slots=True)
+class DenyAST(ASTNode):
+    patterns: Dict[str, Union[ArtifactPatternAST, List[ArtifactPatternAST]]]
+
+    def to_dict(self) -> Dict[str, Any]:
+        result: Dict[str, Any] = {}
+        for kind, patterns in self.patterns.items():
+            if isinstance(patterns, list):
+                result[kind] = [pattern.to_dict() for pattern in patterns]
+            else:
+                result[kind] = patterns.to_dict()
+        return result
+
+
+@dataclass(slots=True)
+class RegistryOverlayAST(ASTNode):
+    entries: Dict[str, ScalarAST]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {key: value.to_dict() for key, value in self.entries.items()}
+
+
+@dataclass(slots=True)
+class RunChorusAST(ASTNode):
+    name: str
+    version: str
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {'chorus': f'{self.name}@{self.version}'}
+
+
+@dataclass(slots=True)
+class StageGovernanceAST(ASTNode):
+    policy: str
+    profile: str
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            'policy': self.policy,
+            'profile': self.profile,
+        }
+
+
+@dataclass(slots=True)
+class InvocationAST(ASTNode):
+    kind: str
+    target: str
+    arguments: Dict[str, Any] = field(default_factory=dict)
+    source_order: int = 0
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            'kind': self.kind,
+            'target': self.target,
+            'arguments': _ast_to_data(self.arguments),
+            'source_order': self.source_order,
+        }
+
+
+@dataclass(slots=True)
+class TransitionAST(ASTNode):
+    kind: str
+    target_stage: str
+    predicate: Any | None = None
+    source_order: int = 0
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            'kind': self.kind,
+            'target_stage': self.target_stage,
+            'predicate': _ast_to_data(self.predicate),
+            'source_order': self.source_order,
+        }
+
+
+@dataclass(slots=True)
+class StageAST(ASTNode):
+    name: str
+    governance: StageGovernanceAST | None = None
+    body: List[Union[InvocationAST, TransitionAST]] = field(default_factory=list)
+    source_order: int = 0
+
+    def to_dict(self) -> Dict[str, Any]:
+        invocations: List[Dict[str, Any]] = []
+        transitions: List[Dict[str, Any]] = []
+        for item in self.body:
+            if isinstance(item, InvocationAST):
+                invocations.append(item.to_dict())
+            elif isinstance(item, TransitionAST):
+                transitions.append(item.to_dict())
+
+        return {
+            'name': self.name,
+            'source_order': self.source_order,
+            'invocations': invocations,
+            'transitions': transitions,
+            'governance': self.governance.to_dict() if self.governance is not None else None,
+        }
+
+
+@dataclass(slots=True)
+class ChorusDecl(ASTNode):
+    name: str
+    version: str
+    assemblies: List[AssemblyRef] = field(default_factory=list)
+    routing: Optional[RoutingAST] = None
+    providers: Optional[ProviderConfigAST] = None
+    memory: Optional[MemoryConfigAST] = None
+    safety: Optional[SafetyConfigAST] = None
+    execution: Optional[ExecutionFlagsAST] = None
+    uses: List[DependencyAST] = field(default_factory=list)
+    metadata: Optional[MetadataAST] = None
+    governance: Optional[GovernanceBlockNode] = None
+    compatibility: Optional[CompatibilityBlockNode] = None
+    use_profile: Optional[UseProfileFieldNode] = None
+
+    def to_dict(self) -> Dict[str, Any]:
+        body: List[Dict[str, Any]] = []
+        if self.assemblies:
+            body.append({'assemblies': _ast_to_data(self.assemblies)})
+        if self.routing is not None:
+            body.append({'routing': self.routing.to_dict()})
+        if self.providers is not None:
+            body.append({'providers': self.providers.to_dict()})
+        if self.memory is not None:
+            body.append({'memory': self.memory.to_dict()})
+        if self.safety is not None:
+            body.append({'safety': self.safety.to_dict()})
+        if self.execution is not None:
+            body.append({'execution': self.execution.to_dict()})
+        if self.uses:
+            body.append({'uses': _ast_to_data(self.uses)})
+        if self.metadata is not None:
+            body.append({'metadata': self.metadata.to_dict()})
+        if self.governance is not None:
+            body.append({'governance': self.governance.to_dict()})
+        if self.compatibility is not None:
+            body.append({'compatibility': self.compatibility.to_dict()})
+        if self.use_profile is not None:
+            body.append(self.use_profile.to_dict())
+        return {
+            'type': 'chorus',
+            'name': {'name': self.name, 'version': self.version},
+            'body': body,
+        }
+
+
+@dataclass(slots=True)
+class ScenaDecl(ASTNode):
+    name: str
+    version: str
+    resources: Optional[ResourcesAST] = None
+    providers: Optional[ProviderConfigAST] = None
+    memory: Optional[MemoryConfigAST] = None
+    safety: Optional[SafetyConfigAST] = None
+    ingress: Optional[IngressAST] = None
+    allow: Optional[AllowAST] = None
+    deny: Optional[DenyAST] = None
+    registry: Optional[RegistryOverlayAST] = None
+    run: Optional[RunChorusAST] = None
+    stages: List[StageAST] = field(default_factory=list)
+    uses: List[DependencyAST] = field(default_factory=list)
+    metadata: Optional[MetadataAST] = None
+    governance: Optional[GovernanceBlockNode] = None
+    compatibility: Optional[CompatibilityBlockNode] = None
+
+    def to_dict(self) -> Dict[str, Any]:
+        body: List[Dict[str, Any]] = []
+        if self.resources is not None:
+            body.append({'resources': self.resources.to_dict()})
+        if self.providers is not None:
+            body.append({'providers': self.providers.to_dict()})
+        if self.memory is not None:
+            body.append({'memory': self.memory.to_dict()})
+        if self.safety is not None:
+            body.append({'safety': self.safety.to_dict()})
+        if self.ingress is not None:
+            body.append({'ingress': self.ingress.to_dict()})
+        if self.allow is not None:
+            body.append({'allow': self.allow.to_dict()})
+        if self.deny is not None:
+            body.append({'deny': self.deny.to_dict()})
+        if self.registry is not None:
+            body.append({'registry': self.registry.to_dict()})
+        if self.run is not None:
+            body.append({'run': self.run.to_dict()})
+        if self.stages:
+            body.append({'stages': [stage.to_dict() for stage in self.stages]})
+        if self.uses:
+            body.append({'uses': _ast_to_data(self.uses)})
+        if self.metadata is not None:
+            body.append({'metadata': self.metadata.to_dict()})
+        if self.governance is not None:
+            body.append({'governance': self.governance.to_dict()})
+        if self.compatibility is not None:
+            body.append({'compatibility': self.compatibility.to_dict()})
+        return {
+            'type': 'scena',
+            'name': {'name': self.name, 'version': self.version},
+            'body': body,
+        }
+
+
+class ASTBuilder(ChordVisitor):
+    """Visitor that builds a JSON-friendly AST from the Chord parse tree."""
+
+    def visitChordFile(self, ctx: ChordParser.ChordFileContext) -> Dict[str, Any]:
+        return {
+            'type': 'chord_file',
+            'declarations': [self.visit(x) for x in ctx.topLevelDecl() if x is not None],
+        }
+
+    def visitTopLevelDecl(self, ctx: ChordParser.TopLevelDeclContext) -> Any:
+        for child in ctx.getChildren():
+            # topLevelDecl has exactly one nonterminal child
+            value = self.visit(child)
+            if value is not None:
+                return value
+        return None
+
+    def _body_node(self, kind: str, nameWithVersionCtx, bodyCtx) -> Dict[str, Any]:
+        return {
+            'type': kind,
+            'name': self.visit(nameWithVersionCtx),
+            'body': self.visit(bodyCtx),
+        }
+
+    def visitPersonaCognitionDecl(self, ctx: ChordParser.PersonaCognitionDeclContext):
+        return self._body_node('persona_cognition', ctx.nameWithVersion(), ctx.personaCognitionBody())
+
+    def visitPersonaConfigDecl(self, ctx: ChordParser.PersonaConfigDeclContext):
+        return self._body_node('persona_config', ctx.nameWithVersion(), ctx.personaConfigBody())
+
+    def visitClusterCognitionDecl(self, ctx: ChordParser.ClusterCognitionDeclContext):
+        return self._body_node('cluster_cognition', ctx.nameWithVersion(), ctx.clusterCognitionBody())
+
+    def visitClusterConfigDecl(self, ctx: ChordParser.ClusterConfigDeclContext):
+        return self._body_node('cluster_config', ctx.nameWithVersion(), ctx.clusterConfigBody())
+
+    def visitChorusDecl(self, ctx: ChordParser.ChorusDeclContext):
+        name_ref = self.visit(ctx.nameWithVersion())
+        chorus_body = self.visit(ctx.chorusBody())
+        chorus_decl = ChorusDecl(
+            name=name_ref['name'],
+            version=name_ref['version'],
+            assemblies=chorus_body.get('assemblies', []),
+            routing=chorus_body.get('routing'),
+            providers=chorus_body.get('providers'),
+            memory=chorus_body.get('memory'),
+            safety=chorus_body.get('safety'),
+            execution=chorus_body.get('execution'),
+            uses=chorus_body.get('uses', []),
+            metadata=chorus_body.get('metadata'),
+            governance=chorus_body.get('governance'),
+            compatibility=chorus_body.get('compatibility'),
+            use_profile=chorus_body.get('use_profile'),
+        )
+        return chorus_decl.to_dict()
+
+    def visitScenaDecl(self, ctx: ChordParser.ScenaDeclContext):
+        name_ref = self.visit(ctx.nameWithVersion())
+        scena_body = self.visit(ctx.scenaBody())
+        scena_decl = ScenaDecl(
+            name=name_ref['name'],
+            version=name_ref['version'],
+            resources=scena_body.get('resources'),
+            providers=scena_body.get('providers'),
+            memory=scena_body.get('memory'),
+            safety=scena_body.get('safety'),
+            ingress=scena_body.get('ingress'),
+            allow=scena_body.get('allow'),
+            deny=scena_body.get('deny'),
+            registry=scena_body.get('registry'),
+            run=scena_body.get('run'),
+            stages=scena_body.get('stages', []),
+            uses=scena_body.get('uses', []),
+            metadata=scena_body.get('metadata'),
+            governance=scena_body.get('governance'),
+            compatibility=scena_body.get('compatibility'),
+        )
+        return scena_decl.to_dict()
+
+    def visitExpansionDecl(self, ctx: ChordParser.ExpansionDeclContext):
+        return {
+            'type': 'expansion',
+            'category': self.visit(ctx.expansionCategory()),
+            'name': self.visit(ctx.nameWithVersion()),
+            'body': self.visit(ctx.expansionBody()),
+        }
+
+    def visitProfileDecl(self, ctx: ChordParser.ProfileDeclContext):
+        name_ref = self.visit(ctx.nameWithVersion())
+        node = ProfileDeclNode(
+            name=name_ref['name'],
+            version=name_ref['version'],
+            body=self.visit(ctx.profileBody()),
+        )
+        return node.to_dict()
+
+    def visitPostureDecl(self, ctx: ChordParser.PostureDeclContext):
+        name_ref = self.visit(ctx.nameWithVersion())
+        node = PostureDeclNode(
+            name=name_ref['name'],
+            version=name_ref['version'],
+            body=self.visit(ctx.postureBody()),
+        )
+        return node.to_dict()
+
+    def visitProfileBody(self, ctx: ChordParser.ProfileBodyContext):
+        return self.visit(ctx.profileFieldList())
+
+    def visitProfileFieldList(self, ctx: ChordParser.ProfileFieldListContext):
+        return [v for v in (self.visit(x) for x in ctx.profileFieldDecl()) if v is not None]
+
+    def visitProfileFieldDecl(self, ctx: ChordParser.ProfileFieldDeclContext):
+        for child in ctx.getChildren():
+            value = self.visit(child)
+            if value is not None:
+                return value
+        return None
+
+    def visitProfilePostureField(self, ctx: ChordParser.ProfilePostureFieldContext):
+        return {'posture': _unquote_string(ctx.STRING_LITERAL().getText())}
+
+    def visitPostureBody(self, ctx: ChordParser.PostureBodyContext):
+        return self.visit(ctx.postureFieldList())
+
+    def visitPostureFieldList(self, ctx: ChordParser.PostureFieldListContext):
+        return [v for v in (self.visit(x) for x in ctx.postureFieldDecl()) if v is not None]
+
+    def visitPostureFieldDecl(self, ctx: ChordParser.PostureFieldDeclContext):
+        for child in ctx.getChildren():
+            value = self.visit(child)
+            if value is not None:
+                return value
+        return None
+
+    def visitPostureRequiresField(self, ctx: ChordParser.PostureRequiresFieldContext):
+        return {'requires': self.visit(ctx.mapValue())}
+
+    def visitPostureForbidsField(self, ctx: ChordParser.PostureForbidsFieldContext):
+        return {'forbids': self.visit(ctx.mapValue())}
+
+    def visitPostureDefaultsField(self, ctx: ChordParser.PostureDefaultsFieldContext):
+        return {'defaults': self.visit(ctx.mapValue())}
+
+    def visitPostureCompatibilityField(self, ctx: ChordParser.PostureCompatibilityFieldContext):
+        return {'compatibility': CompatibilityBlockNode(self.visit(ctx.mapValue())).to_dict()}
+
+    def visitAssemblyDecl(self, ctx: ChordParser.AssemblyDeclContext):
+        return self._body_node('assembly', ctx.nameWithVersion(), ctx.assemblyBody())
+
+    def visitPersonaCognitionBody(self, ctx: ChordParser.PersonaCognitionBodyContext):
+        return self.visit(ctx.personaCognitionFieldList())
+
+    def visitPersonaConfigBody(self, ctx: ChordParser.PersonaConfigBodyContext):
+        return self.visit(ctx.personaConfigFieldList())
+
+    def visitClusterCognitionBody(self, ctx: ChordParser.ClusterCognitionBodyContext):
+        return self.visit(ctx.clusterFieldList())
+
+    def visitClusterConfigBody(self, ctx: ChordParser.ClusterConfigBodyContext):
+        return self.visit(ctx.clusterFieldList())
+
+    def visitChorusBody(self, ctx: ChordParser.ChorusBodyContext):
+        chorus_body: Dict[str, Any] = {}
+        for section in ctx.chorusSection():
+            section_value = self.visit(section)
+            if section_value is None:
+                continue
+            key, value = section_value
+            chorus_body[key] = value
+        return chorus_body
+
+    def visitAssemblyBody(self, ctx: ChordParser.AssemblyBodyContext):
+        return self.visit(ctx.assemblyFieldList())
+
+    def visitExpansionBody(self, ctx: ChordParser.ExpansionBodyContext):
+        return self.visit(ctx.expansionFieldList())
+
+    def visitPersonaCognitionFieldList(self, ctx: ChordParser.PersonaCognitionFieldListContext):
+        return [self.visit(x) for x in ctx.personaCognitionField()]
+
+    def visitPersonaConfigFieldList(self, ctx: ChordParser.PersonaConfigFieldListContext):
+        return [self.visit(x) for x in ctx.personaConfigField()]
+
+    def visitClusterFieldList(self, ctx: ChordParser.ClusterFieldListContext):
+        return [self.visit(x) for x in ctx.clusterField()]
+
+    def visitAssemblyFieldList(self, ctx: ChordParser.AssemblyFieldListContext):
+        return [v for v in (self.visit(x) for x in ctx.assemblyField()) if v is not None]
+
+    def visitExpansionFieldList(self, ctx: ChordParser.ExpansionFieldListContext):
+        return [v for v in (self.visit(x) for x in ctx.expansionField()) if v is not None]
+
+    def visitExpansionField(self, ctx: ChordParser.ExpansionFieldContext):
+        if ctx.expansionUsesField() is not None:
+            return self.visit(ctx.expansionUsesField())
+        if ctx.expansionMapField() is not None:
+            return self.visit(ctx.expansionMapField())
+        return None
+
+    def visitExpansionMapField(self, ctx: ChordParser.ExpansionMapFieldContext):
+        return self.visit(ctx.mapEntry())
+
+    def visitExpansionUsesField(self, ctx: ChordParser.ExpansionUsesFieldContext):
+        return {'uses': self.visit(ctx.expansionUsesBlock())}
+
+    def visitExpansionUsesBlock(self, ctx: ChordParser.ExpansionUsesBlockContext):
+        return [self.visit(x) for x in ctx.expansionUseEntry()]
+
+    def visitExpansionUseEntry(self, ctx: ChordParser.ExpansionUseEntryContext):
+        alias = ctx.IDENTIFIER().getText() if ctx.IDENTIFIER() is not None else None
+        name_ref = self.visit(ctx.nameWithVersion())
+        return {
+            'category': self.visit(ctx.expansionCategory()),
+            'name': name_ref.get('name'),
+            'version': name_ref.get('version'),
+            'as': alias,
+        }
+
+    def visitExpansionCategory(self, ctx: ChordParser.ExpansionCategoryContext):
+        return ctx.getText()
+
+    def _dependency_ast_from_uses_entry(self, ctx: ChordParser.UsesEntryContext) -> DependencyAST:
+        name_ref = self.visit(ctx.nameWithVersion())
+        return DependencyAST(
+            dependency_type=ctx.getChild(0).getText(),
+            name=name_ref['name'],
+            version=name_ref['version'],
+            alias=ctx.IDENTIFIER().getText(),
+        )
+
+    def visitChorusSection(self, ctx: ChordParser.ChorusSectionContext):
+        for child in ctx.getChildren():
+            value = self.visit(child)
+            if value is not None:
+                return value
+        return None
+
+    def visitScenaBody(self, ctx: ChordParser.ScenaBodyContext):
+        scena_body: Dict[str, Any] = {}
+        stages: List[StageAST] = []
+        stage_order = 0
+        for section in ctx.scenaSection():
+            value = self.visit(section)
+            if value is None:
+                continue
+            key, section_value = value
+            if key == 'stage':
+                if isinstance(section_value, StageAST):
+                    section_value.source_order = stage_order
+                    stages.append(section_value)
+                    stage_order += 1
+                continue
+            scena_body[key] = section_value
+        if stages:
+            scena_body['stages'] = stages
+        return scena_body
+
+    def visitScenaSection(self, ctx: ChordParser.ScenaSectionContext):
+        for child in ctx.getChildren():
+            value = self.visit(child)
+            if value is not None:
+                return value
+        return None
+
+    def visitScenaResourcesBlock(self, ctx: ChordParser.ScenaResourcesBlockContext):
+        # Parse resource categories (compute, memory, gpu, etc.)
+        categories: Dict[str, ResourceCategoryAST] = {}
+        for category_ctx in ctx.scenaResourceCategory():
+            category_name = self.visit(category_ctx.scenaResourceCategoryName())
+            category_entries: Dict[str, ScalarAST] = {}
+            for entry_ctx in category_ctx.scenaResourceEntry():
+                field_name = self.visit(entry_ctx.mapKey())
+                field_value = self.visit(entry_ctx.primitiveValue())
+                category_entries[field_name] = ScalarAST(field_value)
+            categories[category_name] = ResourceCategoryAST(
+                name=category_name,
+                entries=category_entries,
+            )
+        return ('resources', ResourcesAST(categories=categories))
+
+    def visitScenaProvidersBlock(self, ctx: ChordParser.ScenaProvidersBlockContext):
+        # Parse provider entries
+        providers_dict = {}
+        for entry_ctx in ctx.scenaProviderEntry():
+            provider_name = self.visit(entry_ctx.mapKey())
+            provider_value = self.visit(entry_ctx.mapValue())
+            providers_dict[provider_name] = provider_value
+        return ('providers', ProviderConfigAST(providers_dict))
+
+    def visitScenaMemoryBlock(self, ctx: ChordParser.ScenaMemoryBlockContext):
+        # Parse memory entries
+        memory_dict = {}
+        for entry_ctx in ctx.scenaMemoryEntry():
+            entry_name = self.visit(entry_ctx.mapKey())
+            entry_value = self.visit(entry_ctx.mapValue())
+            memory_dict[entry_name] = entry_value
+        return ('memory', MemoryConfigAST(memory_dict))
+
+    def visitScenaSafetyBlock(self, ctx: ChordParser.ScenaSafetyBlockContext):
+        # Parse safety entries
+        safety_dict = {}
+        for entry_ctx in ctx.scenaSafetyEntry():
+            entry_name = self.visit(entry_ctx.mapKey())
+            entry_value = self.visit(entry_ctx.mapValue())
+            safety_dict[entry_name] = entry_value
+        return ('safety', SafetyConfigAST(safety_dict))
+
+    def visitScenaIngressBlock(self, ctx: ChordParser.ScenaIngressBlockContext):
+        # Parse ingress entries (each is a block with fields)
+        entries: Dict[str, IngressEntryAST] = {}
+        for entry_ctx in ctx.scenaIngressEntry():
+            entry_name = self.visit(entry_ctx.mapKey())
+            entry_fields: Dict[str, ScalarAST] = {}
+            for field_ctx in entry_ctx.scenaIngressField():
+                field_name = self.visit(field_ctx.mapKey())
+                field_value = self.visit(field_ctx.primitiveValue())
+                entry_fields[field_name] = ScalarAST(field_value)
+            entries[entry_name] = IngressEntryAST(name=entry_name, fields=entry_fields)
+        return ('ingress', IngressAST(entries=entries))
+
+    def visitScenaAllowBlock(self, ctx: ChordParser.ScenaAllowBlockContext):
+        # Parse artifact patterns
+        allow_patterns: Dict[str, Union[ArtifactPatternAST, List[ArtifactPatternAST]]] = {}
+        for pattern_ctx in ctx.scenaArtifactPattern():
+            pattern_name = self.visit(pattern_ctx.mapKey())
+            pattern_value = self.visit(pattern_ctx.scenaPatternValue())
+            if isinstance(pattern_value, list):
+                patterns: Union[ArtifactPatternAST, List[ArtifactPatternAST]] = [
+                    ArtifactPatternAST(kind=pattern_name, pattern=str(value))
+                    for value in pattern_value
+                ]
+            else:
+                patterns = ArtifactPatternAST(kind=pattern_name, pattern=str(pattern_value))
+            allow_patterns[pattern_name] = patterns
+        return ('allow', AllowAST(patterns=allow_patterns))
+
+    def visitScenaDenyBlock(self, ctx: ChordParser.ScenaDenyBlockContext):
+        # Parse artifact patterns
+        deny_patterns: Dict[str, Union[ArtifactPatternAST, List[ArtifactPatternAST]]] = {}
+        for pattern_ctx in ctx.scenaArtifactPattern():
+            pattern_name = self.visit(pattern_ctx.mapKey())
+            pattern_value = self.visit(pattern_ctx.scenaPatternValue())
+            if isinstance(pattern_value, list):
+                patterns: Union[ArtifactPatternAST, List[ArtifactPatternAST]] = [
+                    ArtifactPatternAST(kind=pattern_name, pattern=str(value))
+                    for value in pattern_value
+                ]
+            else:
+                patterns = ArtifactPatternAST(kind=pattern_name, pattern=str(pattern_value))
+            deny_patterns[pattern_name] = patterns
+        return ('deny', DenyAST(patterns=deny_patterns))
+
+    def visitScenaRegistryBlock(self, ctx: ChordParser.ScenaRegistryBlockContext):
+        # Parse registry entries
+        registry_entries: Dict[str, ScalarAST] = {}
+        for entry_ctx in ctx.scenaRegistryEntry():
+            entry_name = self.visit(entry_ctx.mapKey())
+            entry_value = self.visit(entry_ctx.primitiveValue())
+            registry_entries[entry_name] = ScalarAST(entry_value)
+        return ('registry', RegistryOverlayAST(entries=registry_entries))
+
+    def visitScenaRunBlock(self, ctx: ChordParser.ScenaRunBlockContext):
+        # Parse run block with chorus reference
+        chorus_ref = self.visit(ctx.nameWithVersion())
+        return (
+            'run',
+            RunChorusAST(
+                name=chorus_ref['name'],
+                version=chorus_ref['version'],
+            ),
+        )
+
+    def visitScenaResourceCategoryName(self, ctx: ChordParser.ScenaResourceCategoryNameContext):
+        return '.'.join(self.visit(part) for part in ctx.mapKey())
+
+    def visitScenaPatternValue(self, ctx: ChordParser.ScenaPatternValueContext):
+        if ctx.STRING_LITERAL():
+            return _unquote_string(ctx.STRING_LITERAL().getText())
+        if ctx.valueList():
+            return self.visit(ctx.valueList())
+        return ctx.getText()
+
+    def visitScenaUsesField(self, ctx: ChordParser.ScenaUsesFieldContext):
+        uses_block = ctx.usesBlock()
+        return (
+            'uses',
+            [
+                self._dependency_ast_from_uses_entry(entry)
+                for entry in uses_block.usesEntry()
+            ],
+        )
+
+    def visitScenaMetadataBlock(self, ctx: ChordParser.ScenaMetadataBlockContext):
+        return ('metadata', MetadataAST(self.visit(ctx.mapValue())))
+
+    def visitScenaGovernanceBlock(self, ctx: ChordParser.ScenaGovernanceBlockContext):
+        return ('governance', GovernanceBlockNode(self.visit(ctx.mapValue())))
+
+    def visitScenaCompatibilityBlock(self, ctx: ChordParser.ScenaCompatibilityBlockContext):
+        return ('compatibility', CompatibilityBlockNode(self.visit(ctx.mapValue())))
+
+    def visitScenaStageDecl(self, ctx: ChordParser.ScenaStageDeclContext):
+        stage_name = ctx.IDENTIFIER().getText()
+        governance = self.visit(ctx.scenaStageGovernance()) if ctx.scenaStageGovernance() is not None else None
+        body = self.visit(ctx.scenaStageBody())
+        return (
+            'stage',
+            StageAST(
+                name=stage_name,
+                governance=governance,
+                body=body,
+            ),
+        )
+
+    def visitScenaStageGovernance(self, ctx: ChordParser.ScenaStageGovernanceContext):
+        return StageGovernanceAST(
+            policy=ctx.IDENTIFIER(0).getText(),
+            profile=ctx.IDENTIFIER(1).getText(),
+        )
+
+    def visitScenaStageBody(self, ctx: ChordParser.ScenaStageBodyContext):
+        items: List[Union[InvocationAST, TransitionAST]] = []
+        for item_ctx in ctx.scenaStageItem():
+            item = self.visit(item_ctx)
+            if item is not None:
+                items.append(item)
+
+        invocation_order = 0
+        transition_order = 0
+        for item in items:
+            if isinstance(item, InvocationAST):
+                item.source_order = invocation_order
+                invocation_order += 1
+            elif isinstance(item, TransitionAST):
+                item.source_order = transition_order
+                transition_order += 1
+        return items
+
+    def visitScenaStageItem(self, ctx: ChordParser.ScenaStageItemContext):
+        if ctx.scenaInvocationStmt() is not None:
+            return self.visit(ctx.scenaInvocationStmt())
+        if ctx.scenaTransitionStmt() is not None:
+            return self.visit(ctx.scenaTransitionStmt())
+        return None
+
+    def visitScenaInvocationStmt(self, ctx: ChordParser.ScenaInvocationStmtContext):
+        kind = 'tool' if ctx.TOOL() is not None else 'memory'
+        target = ctx.IDENTIFIER().getText()
+        raw_args = self.visit(ctx.scenaInvocationArgs()) if ctx.scenaInvocationArgs() is not None else []
+
+        arguments: Dict[str, Any] = {}
+        positional_index = 0
+        for item in raw_args:
+            if isinstance(item, tuple):
+                key, value = item
+                arguments[str(key)] = value
+                continue
+            arguments[f'arg{positional_index}'] = item
+            positional_index += 1
+
+        return InvocationAST(
+            kind=kind,
+            target=target,
+            arguments=arguments,
+        )
+
+    def visitScenaInvocationArgs(self, ctx: ChordParser.ScenaInvocationArgsContext):
+        return [self.visit(arg_ctx) for arg_ctx in ctx.scenaInvocationArg()]
+
+    def visitScenaInvocationArg(self, ctx: ChordParser.ScenaInvocationArgContext):
+        if ctx.mapKey() is not None:
+            return (self.visit(ctx.mapKey()), self.visit(ctx.value()))
+        return self.visit(ctx.value())
+
+    def visitScenaTransitionStmt(self, ctx: ChordParser.ScenaTransitionStmtContext):
+        target_stage = ctx.IDENTIFIER().getText()
+        if ctx.GOTO() is not None:
+            return TransitionAST(
+                kind='goto',
+                target_stage=target_stage,
+            )
+        if ctx.WHEN() is not None:
+            predicate = self.visit(ctx.value())
+            if (
+                isinstance(predicate, dict)
+                and predicate.get('type') == 'reference'
+                and isinstance(predicate.get('path'), list)
+                and len(predicate['path']) == 1
+            ):
+                predicate = predicate['path'][0]
+            return TransitionAST(
+                kind='when',
+                predicate=predicate,
+                target_stage=target_stage,
+            )
+        return TransitionAST(
+            kind='on_error',
+            target_stage=target_stage,
+        )
+
+    def visitResourcesBlock(self, ctx: ChordParser.ScenaResourcesBlockContext):
+        return ('resources', ResourcesAST(self.visit(ctx.mapValue())))
+
+    def visitIngressBlock(self, ctx: ChordParser.ScenaIngressBlockContext):
+        return ('ingress', IngressAST(self.visit(ctx.mapValue())))
+
+    def visitAllowBlock(self, ctx: ChordParser.ScenaAllowBlockContext):
+        return ('allow', AllowAST(self.visit(ctx.mapValue())))
+
+    def visitDenyBlock(self, ctx: ChordParser.ScenaDenyBlockContext):
+        return ('deny', DenyAST(self.visit(ctx.mapValue())))
+
+    def visitRegistryBlock(self, ctx: ChordParser.ScenaRegistryBlockContext):
+        return ('registry', RegistryOverlayAST(self.visit(ctx.mapValue())))
+
+    def visitRunBlock(self, ctx: ChordParser.ScenaRunBlockContext):
+        return ('run', RunChorusAST(self.visit(ctx.mapValue())))
+
+    def visitAssembliesBlock(self, ctx: ChordParser.ChorusAssembliesBlockContext):
+        return ('assemblies', self.visit(ctx.chorusAssembliesList()))
+
+    def visitChorusAssembliesBlock(self, ctx: ChordParser.ChorusAssembliesBlockContext):
+        return self.visitAssembliesBlock(ctx)
+
+    def visitChorusAssembliesList(self, ctx: ChordParser.ChorusAssembliesListContext):
+        return [self.visit(x) for x in ctx.chorusAssemblyEntry()]
+
+    def visitChorusAssemblyEntry(self, ctx: ChordParser.ChorusAssemblyEntryContext):
+        name_ref = self.visit(ctx.nameWithVersion())
+        return AssemblyRef(
+            alias=ctx.IDENTIFIER().getText(),
+            name=name_ref['name'],
+            version=name_ref['version'],
+        )
+
+    def visitRoutingBlock(self, ctx: ChordParser.ChorusRoutingBlockContext):
+        return ('routing', RoutingAST(self.visit(ctx.mapValue())))
+
+    def visitChorusRoutingBlock(self, ctx: ChordParser.ChorusRoutingBlockContext):
+        return self.visitRoutingBlock(ctx)
+
+    def visitProvidersBlock(self, ctx: ChordParser.ChorusProvidersBlockContext):
+        return ('providers', ProviderConfigAST(self.visit(ctx.mapValue())))
+
+    def visitChorusProvidersBlock(self, ctx: ChordParser.ChorusProvidersBlockContext):
+        return self.visitProvidersBlock(ctx)
+
+    def visitMemoryBlock(self, ctx: ChordParser.ChorusMemoryBlockContext):
+        return ('memory', MemoryConfigAST(self.visit(ctx.mapValue())))
+
+    def visitChorusMemoryBlock(self, ctx: ChordParser.ChorusMemoryBlockContext):
+        return self.visitMemoryBlock(ctx)
+
+    def visitSafetyBlock(self, ctx: ChordParser.ChorusSafetyBlockContext):
+        return ('safety', SafetyConfigAST(self.visit(ctx.mapValue())))
+
+    def visitChorusSafetyBlock(self, ctx: ChordParser.ChorusSafetyBlockContext):
+        return self.visitSafetyBlock(ctx)
+
+    def visitExecutionBlock(self, ctx: ChordParser.ChorusExecutionBlockContext):
+        return ('execution', ExecutionFlagsAST(self.visit(ctx.mapValue())))
+
+    def visitChorusExecutionBlock(self, ctx: ChordParser.ChorusExecutionBlockContext):
+        return self.visitExecutionBlock(ctx)
+
+    def visitChorusUsesField(self, ctx: ChordParser.ChorusUsesFieldContext):
+        return ('uses', [self._dependency_ast_from_uses_entry(entry) for entry in ctx.usesBlock().usesEntry()])
+
+    def visitMetadataBlock(self, ctx: ChordParser.ChorusMetadataBlockContext):
+        return ('metadata', MetadataAST(self.visit(ctx.mapValue())))
+
+    def visitChorusMetadataBlock(self, ctx: ChordParser.ChorusMetadataBlockContext):
+        return self.visitMetadataBlock(ctx)
+
+    def visitChorusGovernanceBlock(self, ctx: ChordParser.ChorusGovernanceBlockContext):
+        return ('governance', GovernanceBlockNode(self.visit(ctx.mapValue())))
+
+    def visitChorusCompatibilityBlock(self, ctx: ChordParser.ChorusCompatibilityBlockContext):
+        return ('compatibility', CompatibilityBlockNode(self.visit(ctx.mapValue())))
+
+    def visitChorusUseProfileField(self, ctx: ChordParser.ChorusUseProfileFieldContext):
+        profile_field = self.visit(ctx.useProfileField())
+        return ('use_profile', UseProfileFieldNode(profile_field['use_profile']))
+
+    def visitNodeFieldList(self, ctx: ChordParser.NodeFieldListContext):
+        return [self.visit(x) for x in ctx.nodeField()]
+
+    def visitNodesBlock(self, ctx: ChordParser.NodesBlockContext):
+        return [self.visit(x) for x in ctx.nodeDecl()]
+
+    def visitUsesBlock(self, ctx: ChordParser.UsesBlockContext):
+        return [self.visit(x) for x in ctx.usesEntry()]
+
+    def visitUsesEntry(self, ctx: ChordParser.UsesEntryContext):
+        return {
+            'type': ctx.getChild(0).getText(),  # persona or cluster
+            'name': self.visit(ctx.nameWithVersion()),
+            'as': ctx.IDENTIFIER().getText()
+        }
+
+    def visitGraphBlock(self, ctx: ChordParser.GraphBlockContext):
+        return [self.visit(x) for x in ctx.graphEdge()]
+
+    def visitAssemblyInputsField(self, ctx: ChordParser.AssemblyInputsFieldContext):
+        return {'inputs': self.visit(ctx.mapValue())}
+
+    def visitAssemblyOutputsField(self, ctx: ChordParser.AssemblyOutputsFieldContext):
+        return {'outputs': self.visit(ctx.mapValue())}
+
+    def visitAssemblyUsesField(self, ctx: ChordParser.AssemblyUsesFieldContext):
+        return {'uses': self.visit(ctx.usesBlock())}
+
+    def visitAssemblyGraphField(self, ctx: ChordParser.AssemblyGraphFieldContext):
+        return {'graph': self.visit(ctx.graphBlock())}
+
+    def visitAssemblyNodesField(self, ctx: ChordParser.AssemblyNodesFieldContext):
+        return {'nodes': self.visit(ctx.nodesBlock())}
+
+    def visitAssemblyOverridesField(self, ctx: ChordParser.AssemblyOverridesFieldContext):
+        return {'overrides': self.visit(ctx.overridesBlock())}
+
+    def visitOverridesBlock(self, ctx: ChordParser.OverridesBlockContext):
+        return [self.visit(x) for x in ctx.overrideEntry()]
+
+    def visitOverrideEntry(self, ctx: ChordParser.OverrideEntryContext):
+        # Form 1: NameWithVersion : Map
+        if ctx.nameWithVersion() is not None:
+            nv = self.visit(ctx.nameWithVersion())
+            return {
+                'target_kind': None,
+                'target_name': nv.get('name'),
+                'target_version': nv.get('version'),
+                'fields': self.visit(ctx.mapValue()),
+            }
+
+        # Form 2: (persona|cluster) Identifier Map
+        target_kind = 'persona' if ctx.PERSONA() else 'cluster'
+        return {
+            'target_kind': target_kind,
+            'target_name': ctx.IDENTIFIER().getText(),
+            'target_version': None,
+            'fields': self.visit(ctx.mapValue()),
+        }
+
+    def visitMetadataField(self, ctx: ChordParser.MetadataFieldContext):
+        return {'metadata': self.visit(ctx.mapValue())}
+
+    def visitNodeDecl(self, ctx: ChordParser.NodeDeclContext):
+        uses = self.visit(ctx.nameWithVersion()) if ctx.nameWithVersion() else ctx.IDENTIFIER(1).getText()
+        return {
+            'type': 'node',
+            'id': ctx.IDENTIFIER(0).getText(),
+            'uses': uses,
+            'body': self.visit(ctx.nodeBody()),
+        }
+
+    def visitNodeBody(self, ctx: ChordParser.NodeBodyContext):
+        return self.visit(ctx.nodeFieldList())
+
+    def visitNodeArgsField(self, ctx: ChordParser.NodeArgsFieldContext):
+        return {'args': self.visit(ctx.mapValue())}
+
+    def visitNodeRoutingField(self, ctx: ChordParser.NodeRoutingFieldContext):
+        return {'routing': self.visit(ctx.mapValue())}
+
+    def visitNodeProvidersField(self, ctx: ChordParser.NodeProvidersFieldContext):
+        return {'providers': self.visit(ctx.mapValue())}
+
+    def visitNodeModelsField(self, ctx: ChordParser.NodeModelsFieldContext):
+        return {'models': self.visit(ctx.mapValue())}
+
+    def visitNodeExecutionField(self, ctx: ChordParser.NodeExecutionFieldContext):
+        return {'execution': self.visit(ctx.mapValue())}
+
+    def visitNodeMemoryField(self, ctx: ChordParser.NodeMemoryFieldContext):
+        return {'memory': self.visit(ctx.mapValue())}
+
+    def visitGenericBlockField(self, ctx: ChordParser.GenericBlockFieldContext):
+        return {ctx.mapKey().getText(): self.visit(ctx.mapValue())}
+
+    def _named_map_field(self, ctx, name, ctx_key: str):
+        child = getattr(ctx, ctx_key)()
+        if child is None:
+            return {name: None}
+        return {name: self.visit(child)}
+
+    def visitDescriptionField(self, ctx: ChordParser.DescriptionFieldContext):
+        return {'description': self.visit(ctx.stringValue())}
+
+    def visitProfileField(self, ctx: ChordParser.ProfileFieldContext):
+        return {'profile': _unquote_string(ctx.STRING_LITERAL().getText())}
+
+    def visitUseProfileField(self, ctx: ChordParser.UseProfileFieldContext):
+        return UseProfileFieldNode(profile=_unquote_string(ctx.STRING_LITERAL().getText())).to_dict()
+
+    def visitIdentityField(self, ctx: ChordParser.IdentityFieldContext):
+        return {'identity': IdentityBlockNode(self.visit(ctx.mapValue())).to_dict()}
+
+    def visitGovernanceField(self, ctx: ChordParser.GovernanceFieldContext):
+        return {'governance': GovernanceBlockNode(self.visit(ctx.mapValue())).to_dict()}
+
+    def visitCompatibilityField(self, ctx: ChordParser.CompatibilityFieldContext):
+        return {'compatibility': CompatibilityBlockNode(self.visit(ctx.mapValue())).to_dict()}
+
+    def visitReasoningModalityField(self, ctx: ChordParser.ReasoningModalityFieldContext):
+        return {'reasoning_modality': _unquote_string(ctx.STRING_LITERAL().getText())}
+
+    def visitCognitivePrioritiesField(self, ctx: ChordParser.CognitivePrioritiesFieldContext):
+        return {'cognitive_priorities': self.visit(ctx.valueList())}
+
+    def visitWeightingPreferencesField(self, ctx: ChordParser.WeightingPreferencesFieldContext):
+        return self._named_map_field(ctx, 'weighting_preferences', 'mapValue')
+
+    def visitTemperamentField(self, ctx: ChordParser.TemperamentFieldContext):
+        return self._named_map_field(ctx, 'temperament', 'mapValue')
+
+    def visitSignatureHierarchyField(self, ctx: ChordParser.SignatureHierarchyFieldContext):
+        return {'signature_hierarchy': self.visit(ctx.valueList())}
+
+    def visitComposabilityField(self, ctx: ChordParser.ComposabilityFieldContext):
+        return self._named_map_field(ctx, 'composability', 'mapValue')
+
+    def visitWeightsField(self, ctx: ChordParser.WeightsFieldContext):
+        return self._named_map_field(ctx, 'weights', 'mapValue')
+
+    def visitInheritanceRulesField(self, ctx: ChordParser.InheritanceRulesFieldContext):
+        return self._named_map_field(ctx, 'inheritance_rules', 'mapValue')
+
+    def visitGovernanceBoundariesField(self, ctx: ChordParser.GovernanceBoundariesFieldContext):
+        return self._named_map_field(ctx, 'governance_boundaries', 'mapValue')
+
+    def visitInteractionRightsField(self, ctx: ChordParser.InteractionRightsFieldContext):
+        return self._named_map_field(ctx, 'interaction_rights', 'mapValue')
+
+    def visitEpistemicOperationsField(self, ctx: ChordParser.EpistemicOperationsFieldContext):
+        return self._named_map_field(ctx, 'epistemic_operations', 'mapValue')
+
+    def visitConsensusBehaviourField(self, ctx: ChordParser.ConsensusBehaviourFieldContext):
+        return self._named_map_field(ctx, 'consensus_behaviour', 'mapValue')
+
+    def visitAggregationModesField(self, ctx: ChordParser.AggregationModesFieldContext):
+        return self._named_map_field(ctx, 'aggregation_modes', 'mapValue')
+
+    def visitQuantitativeCapabilitiesField(self, ctx: ChordParser.QuantitativeCapabilitiesFieldContext):
+        return self._named_map_field(ctx, 'quantitative_capabilities', 'mapValue')
+
+    def visitTransformationRulesField(self, ctx: ChordParser.TransformationRulesFieldContext):
+        return self._named_map_field(ctx, 'transformation_rules', 'mapValue')
+
+    def visitAuthorityModelField(self, ctx: ChordParser.AuthorityModelFieldContext):
+        return self._named_map_field(ctx, 'authority_model', 'mapValue')
+
+    def visitBehaviourModesField(self, ctx: ChordParser.BehaviourModesFieldContext):
+        return self._named_map_field(ctx, 'behaviour_modes', 'mapValue')
+
+    def visitSignalsField(self, ctx: ChordParser.SignalsFieldContext):
+        return self._named_map_field(ctx, 'signals', 'mapValue')
+
+    def visitHooksField(self, ctx: ChordParser.HooksFieldContext):
+        return self._named_map_field(ctx, 'hooks', 'mapValue')
+
+    def visitMemoryField(self, ctx: ChordParser.MemoryFieldContext):
+        return self._named_map_field(ctx, 'memory', 'mapValue')
+
+    def visitMetadataRequirementsField(self, ctx: ChordParser.MetadataRequirementsFieldContext):
+        return self._named_map_field(ctx, 'metadata_requirements', 'mapValue')
+
+    def visitMetadataPropagationField(self, ctx: ChordParser.MetadataPropagationFieldContext):
+        return self._named_map_field(ctx, 'metadata_propagation', 'mapValue')
+
+    def visitIoSchemaField(self, ctx: ChordParser.IoSchemaFieldContext):
+        return self._named_map_field(ctx, 'io_schema', 'mapValue')
+
+    def visitIoMultiplicityField(self, ctx: ChordParser.IoMultiplicityFieldContext):
+        return self._named_map_field(ctx, 'io_multiplicity', 'mapValue')
+
+    def visitAssemblyInputsField(self, ctx: ChordParser.AssemblyInputsFieldContext):
+        return {'inputs': self.visit(ctx.mapValue())}
+
+    def visitAssemblyOutputsField(self, ctx: ChordParser.AssemblyOutputsFieldContext):
+        return {'outputs': self.visit(ctx.mapValue())}
+
+    def visitUsesBlock(self, ctx: ChordParser.UsesBlockContext):
+        return [self.visit(x) for x in ctx.usesEntry()]
+
+    def visitGraphBlock(self, ctx: ChordParser.GraphBlockContext):
+        items = []
+        for edge in ctx.graphEdge():
+            items.append(self.visit(edge))
+        for node in ctx.nodeDecl():
+            items.append(self.visit(node))
+        if hasattr(ctx, 'graphDirective'):
+            for directive in ctx.graphDirective():
+                items.append(self.visit(directive))
+        return items
+
+    def visitGraphEdge(self, ctx: ChordParser.GraphEdgeContext):
+        if len(ctx.mapKey()) >= 2:
+            return {'from': ctx.mapKey(0).getText(), 'to': ctx.mapKey(1).getText()}
+        return {'from': ctx.getText(), 'to': None}
+
+    def visitGraphDirective(self, ctx: ChordParser.GraphDirectiveContext):
+        name = ctx.mapKey().getText()
+        if ctx.reference():
+            name = f"{name} {self.visit(ctx.reference())}"
+        return {name: self.visit(ctx.mapValue())}
+
+    def visitNameWithVersion(self, ctx: ChordParser.NameWithVersionContext):
+        return {'name': self.visit(ctx.name()), 'version': self.visit(ctx.version())}
+
+    def visitName(self, ctx: ChordParser.NameContext) -> str:
+        return ctx.IDENTIFIER().getText()
+
+    def visitReference(self, ctx: ChordParser.ReferenceContext) -> str:
+        if hasattr(ctx, 'mapKey') and ctx.mapKey():
+            return '.'.join(self.visit(x) for x in ctx.mapKey())
+        return '.'.join(x.getText() for x in ctx.IDENTIFIER())
+
+    def visitVersion(self, ctx: ChordParser.VersionContext) -> str:
+        return ctx.getText()
+
+    def visitValue(self, ctx: ChordParser.ValueContext) -> Any:
+        if ctx.primitiveValue():
+            return self.visit(ctx.primitiveValue())
+        if ctx.valueList():
+            return self.visit(ctx.valueList())
+        if ctx.mapValue():
+            return self.visit(ctx.mapValue())
+        if ctx.referenceValue():
+            return self.visit(ctx.referenceValue())
+        if ctx.stringValue():
+            return self.visit(ctx.stringValue())
+        return None
+
+    def visitPrimitiveValue(self, ctx: ChordParser.PrimitiveValueContext) -> Any:
+        if ctx.STRING_LITERAL():
+            return _unquote_string(ctx.STRING_LITERAL().getText())
+        if ctx.NUMBER_LITERAL():
+            return _parse_number(ctx.NUMBER_LITERAL().getText())
+        if ctx.BOOLEAN_LITERAL():
+            return ctx.BOOLEAN_LITERAL().getText() == 'true'
+        if ctx.NULL_LITERAL():
+            return None
+        return ctx.getText()
+
+    def visitReferenceValue(self, ctx: ChordParser.ReferenceValueContext) -> Any:
+        return self.visit(ctx.reference())
+
+    def visitStringValue(self, ctx: ChordParser.StringValueContext) -> Any:
+        if ctx.STRING_LITERAL():
+            return _unquote_string(ctx.STRING_LITERAL().getText())
+        if ctx.heredoc():
+            return self.visit(ctx.heredoc())
+        return ''
+
+    def visitHeredoc(self, ctx: ChordParser.HeredocContext) -> Dict[str, Any]:
+        text = ctx.getText()
+        return _parse_heredoc_token(text)
+
+    def visitValueList(self, ctx: ChordParser.ValueListContext) -> List[Any]:
+        return [self.visit(v) for v in ctx.value()]
+
+    def visitMapValue(self, ctx: ChordParser.MapValueContext) -> Dict[str, Any]:
+        return {entry['key']: entry['value'] for entry in (self.visit(e) for e in ctx.mapEntry())}
+
+    def visitMapKey(self, ctx: ChordParser.MapKeyContext) -> str:
+        return ctx.getText()
+
+    def visitMapEntry(self, ctx: ChordParser.MapEntryContext) -> Dict[str, Any]:
+        children = list(ctx.getChildren())
+
+        # mapKey (COLON)? value
+        if ctx.value() and len(children) <= 3:
+            key = self.visit(ctx.mapKey(0))
+            value = self.visit(ctx.value())
+            return {'key': key, 'value': value}
+
+        # mapKey reference (COLON)? value
+        if ctx.value() and len(children) >= 4 and ctx.reference():
+            key = f"{self.visit(ctx.mapKey(0))} {self.visit(ctx.reference())}"
+            value = self.visit(ctx.value())
+            return {'key': key, 'value': value}
+
+        # mapKey ARROW mapKey
+        if len(ctx.mapKey()) == 2 and any(c.getText() == '->' for c in children):
+            return {'key': self.visit(ctx.mapKey(0)), 'value': f"-> {self.visit(ctx.mapKey(1))}"}
+
+        # mapKey mapKey ARROW mapKey
+        if len(ctx.mapKey()) >= 3:
+            left = self.visit(ctx.mapKey(1))
+            right = self.visit(ctx.mapKey(2))
+            key = self.visit(ctx.mapKey(0))
+            return {'key': key, 'value': f"{left} -> {right}"}
+
+        # Fallback for recovery paths
+        return {'key': ctx.getText(), 'value': None}
+
+
+def parse_chord_text(text: str, *, filename: str | None = None) -> Dict[str, Any]:
+    normalized_text = _normalize_source_text(text)
+    listener = StructuredChordErrorListener(normalized_text)
+
+    input_stream = InputStream(normalized_text)
+    lexer = ChordLexer(input_stream)
+    lexer.removeErrorListeners()
+    lexer.addErrorListener(listener)
+
+    stream = CommonTokenStream(lexer)
+    parser = ChordParser(stream)
+    parser.removeErrorListeners()
+    parser.addErrorListener(listener)
+    parser._errHandler = DeterministicRecoveryStrategy()
+
+    tree = parser.chordFile()
+    if listener.has_errors():
+        raise listener.to_chord_parse_error(filename=filename)
+
+    try:
+        return ASTBuilder().visit(tree)
+    except ChordParseError:
+        raise
+    except Exception as exc:
+        raise ChordParseError(
+            "failed to build AST",
+            filename=filename,
+            underlying=exc,
+        ) from exc
+
+
+def parse_chord_file(path: str) -> Dict[str, Any]:
+    with open(path, 'r', encoding='utf-8') as f:
+        return parse_chord_text(f.read(), filename=path)

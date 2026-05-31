@@ -1,0 +1,91 @@
+{
+  "schema_version": "x10.examples.gallery.v1",
+  "gallery_id": "chorais-example-gallery",
+  "version": "x10",
+  "title": "Chorais Example Gallery",
+  "description": "Versioned deterministic examples spanning language, providers, personas, scena library, CLI, and LSP workflows.",
+  "domains": [
+    {
+      "domain": "language",
+      "title": "Chord Language",
+      "order": 10,
+      "examples": [
+        {
+          "example_id": "x107.language.basic_syntax",
+          "order": 10,
+          "path": "ecosystem/examples/language/basic_syntax/example.json"
+        },
+        {
+          "example_id": "x107.language.governance_transitions",
+          "order": 20,
+          "path": "ecosystem/examples/language/governance_transitions/example.json"
+        }
+      ]
+    },
+    {
+      "domain": "providers",
+      "title": "Provider Registry",
+      "order": 20,
+      "examples": [
+        {
+          "example_id": "x107.providers.provider_selection_workflow",
+          "order": 30,
+          "path": "ecosystem/examples/providers/provider_selection_workflow/example.json"
+        }
+      ]
+    },
+    {
+      "domain": "personas",
+      "title": "Persona Bundles",
+      "order": 30,
+      "examples": [
+        {
+          "example_id": "x107.personas.persona_compatibility_workflow",
+          "order": 40,
+          "path": "ecosystem/examples/personas/persona_compatibility_workflow/example.json"
+        }
+      ]
+    },
+    {
+      "domain": "scena_library",
+      "title": "Scena Library",
+      "order": 40,
+      "examples": [
+        {
+          "example_id": "x107.scena_library.template_two_stage",
+          "order": 50,
+          "path": "ecosystem/examples/scena_library/template_two_stage/example.json"
+        },
+        {
+          "example_id": "x107.scena_library.macro_strict_guard",
+          "order": 60,
+          "path": "ecosystem/examples/scena_library/macro_strict_guard/example.json"
+        }
+      ]
+    },
+    {
+      "domain": "cli",
+      "title": "CLI Extensions",
+      "order": 50,
+      "examples": [
+        {
+          "example_id": "x107.cli.cli_pipeline_walkthrough",
+          "order": 70,
+          "path": "ecosystem/examples/cli/cli_pipeline_walkthrough/example.json"
+        }
+      ]
+    },
+    {
+      "domain": "lsp",
+      "title": "LSP Integration",
+      "order": 60,
+      "examples": [
+        {
+          "example_id": "x107.lsp.lsp_editor_workflow",
+          "order": 80,
+          "path": "ecosystem/examples/lsp/lsp_editor_workflow/example.json"
+        }
+      ]
+    }
+  ]
+}

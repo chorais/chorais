@@ -1,0 +1,15 @@
+{
+  "example_id": "x107.scena_library.macro_strict_guard",
+  "domain": "scena_library",
+  "order": 60,
+  "title": "Scena Library Macro: Strict Guard Check",
+  "description": "Represents strict_guard_check macro expansion with deterministic policy-guarded stage output.",
+  "tags": [
+    "scena-library",
+    "macros",
+    "policy",
+    "x10.3"
+  ],
+  "source": "ecosystem/examples/scena_library/macro_strict_guard/source.chord",
+  "docs_page": "fugue_docs/specs/chord/examples/chord-example-scena-macro-strict-guard.md"
+}

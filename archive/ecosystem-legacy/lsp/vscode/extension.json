@@ -1,0 +1,21 @@
+{
+  "name": "chorais-lsp",
+  "displayName": "Chorais LSP",
+  "description": "Additive LSP integration scaffold for Chord/Chorais",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": [
+    "onLanguage:chord",
+    "onCommand:chorais.lsp.restart"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "chorais.lsp.restart",
+        "title": "Chorais: Restart LSP"
+      }
+    ]
+  }
+}

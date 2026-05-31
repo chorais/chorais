@@ -1,0 +1,61 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+persona > cognition MCPWorker@1.0.0 {
+  profile: "chorais@1.0"
+  description: "mcp persona"
+}
+
+cluster > cognition MCPCluster@1.0.0 {
+  profile: "chorais@1.0"
+  description: "mcp cluster"
+}
+
+assembly Main@1.0.0 {
+  profile: "chorais@1.0"
+  description: "mcp assembly"
+}
+
+chorus > MCPSuite@1.0.0 {
+  assemblies {
+    main Main@1.0.0
+  }
+}
+
+scena > MCPScena@1.0.0 {
+  providers {
+    mcp_default: {
+      provider_id: "mcp.default"
+      transport: "mcp"
+      capability_primary: "llm.generate"
+    }
+    mcp_mismatch: {
+      provider_id: "mcp.mismatch"
+      transport: "mcp"
+      capability_primary: "embed"
+    }
+  }
+
+  stage MCPHappyPath {
+    tool llm_generate(prompt: "mcp hello", provider_id: "mcp.default")
+    goto MCPDarkPath
+  }
+
+  stage MCPDarkPath {
+    tool llm_generate(prompt: "mcp mismatch", provider_id: "mcp.mismatch")
+    on_error Complete
+  }
+
+  stage Complete {}
+
+  run {
+    chorus: MCPSuite@1.0.0
+  }
+
+  metadata {
+    example: "x14.2C"
+    capability_model: "mcp.llm.generate + dark-path mapping"
+  }
+}

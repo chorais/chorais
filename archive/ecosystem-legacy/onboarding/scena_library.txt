@@ -1,0 +1,9 @@
+Scena Library (X.10.3)
+
+Templates and macros generate frozen-compatible scena source.
+The generated source follows the same deterministic lowering and canonicalisation path.
+
+Onboarding includes a curated scena library example to demonstrate:
+- template-like topology
+- deterministic stage graph
+- canonical output stability

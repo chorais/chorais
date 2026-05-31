@@ -1,0 +1,5 @@
+Starting inferred slow chunk runner
+Root: /home/calum/dev/chorais
+Logs: /home/calum/dev/chorais/test_logs/inferred_slow_chunks_20260530_140742
+Per-chunk timeout: 60s
+

@@ -1,0 +1,104 @@
+{
+  "cli": {
+    "commands": {
+      "exec-scena": {
+        "options": [
+          "--json",
+          "--pretty"
+        ],
+        "positionals": [
+          "scena"
+        ]
+      },
+      "explain": {
+        "options": [
+          "--encoding"
+        ],
+        "positionals": [
+          "path"
+        ]
+      },
+      "fmt": {
+        "options": [
+          "--encoding"
+        ],
+        "positionals": [
+          "path"
+        ]
+      },
+      "graph": {
+        "options": [
+          "--encoding"
+        ],
+        "positionals": [
+          "path"
+        ]
+      },
+      "inspect": {
+        "options": [
+          "--encoding"
+        ],
+        "positionals": [
+          "path"
+        ]
+      },
+      "lint": {
+        "options": [
+          "--encoding"
+        ],
+        "positionals": [
+          "path"
+        ]
+      },
+      "run": {
+        "options": [
+          "--encoding"
+        ],
+        "positionals": [
+          "path"
+        ]
+      },
+      "validate-chord": {
+        "options": [
+          "--json",
+          "--pretty"
+        ],
+        "positionals": [
+          "source"
+        ]
+      },
+      "workspace-list": {
+        "options": [
+          "--workspace-root"
+        ],
+        "positionals": []
+      },
+      "workspace-overlays": {
+        "options": [
+          "--workspace-root"
+        ],
+        "positionals": []
+      },
+      "workspace-validate": {
+        "options": [
+          "--workspace-root"
+        ],
+        "positionals": []
+      }
+    }
+  },
+  "lsp": {
+    "methods": [
+      "chord/validateAssembly",
+      "chord/validateChorus",
+      "chord/validateCluster",
+      "chord/validateFile",
+      "chord/validatePersona",
+      "chord/validateScena",
+      "scena/diagnostics",
+      "scena/execute",
+      "scena/provenance",
+      "scena/snapshot"
+    ]
+  }
+}

@@ -1,0 +1,439 @@
+"""Canonical Internal Representation (CIR) — Semantic Normal Form (X.5.0.4)."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import dataclass, field
+from types import MappingProxyType
+from typing import Any, Literal, Mapping
+
+from chorais.scena.errors import ScenaCanonicalisationError
+from chorais.scena.expanded import ExpandedScena
+
+
+def _freeze_mapping(value: Mapping[str, Any] | dict[str, Any]) -> Mapping[str, Any]:
+    """Convert dict to immutable MappingProxyType."""
+    return MappingProxyType(dict(value))
+
+
+def _normalize_value(value: Any) -> Any:
+    """Recursively normalize value for stable representation."""
+    if isinstance(value, dict):
+        return {k: _normalize_value(value[k]) for k in sorted(value.keys())}
+    if isinstance(value, (list, tuple)):
+        return tuple(_normalize_value(item) for item in value)
+    return value
+
+
+@dataclass(frozen=True)
+class CanonicalVersion:
+    """Represents canonical version metadata."""
+    
+    major: int
+    minor: int
+    patch: int
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.major, int) or self.major < 0:
+            raise ValueError("CanonicalVersion.major must be non-negative int")
+        if not isinstance(self.minor, int) or self.minor < 0:
+            raise ValueError("CanonicalVersion.minor must be non-negative int")
+        if not isinstance(self.patch, int) or self.patch < 0:
+            raise ValueError("CanonicalVersion.patch must be non-negative int")
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert to dictionary for serialization."""
+        return {
+            "major": self.major,
+            "minor": self.minor,
+            "patch": self.patch,
+        }
+
+    def to_string(self) -> str:
+        """Convert to semantic version string."""
+        return f"{self.major}.{self.minor}.{self.patch}"
+
+
+@dataclass(frozen=True)
+class CanonicalOrigin:
+    """Represents where a canonical element came from (provenance tracking)."""
+    
+    source_type: Literal["ast", "overlay", "expansion", "inheritance"]
+    source_name: str | None = None
+    path: str | None = None
+
+    def __post_init__(self) -> None:
+        if not self.source_type:
+            raise ValueError("CanonicalOrigin.source_type must be non-empty")
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert to dictionary for serialization."""
+        return {
+            "source_type": self.source_type,
+            "source_name": self.source_name,
+            "path": self.path,
+        }
+
+
+@dataclass(frozen=True)
+class CanonicalMetadata:
+    """Represents metadata after canonicalisation (normalized, sorted, stable)."""
+    
+    values: Mapping[str, Any] = field(default_factory=dict)
+    schema: Mapping[str, Any] | None = None
+    errors: tuple[ScenaCanonicalisationError, ...] = ()
+
+    def __post_init__(self) -> None:
+        if isinstance(self.values, dict):
+            # Normalize and freeze values dict
+            normalized = {k: _normalize_value(self.values[k]) for k in sorted(self.values.keys())}
+            object.__setattr__(self, "values", _freeze_mapping(normalized))
+        if isinstance(self.schema, dict):
+            # Normalize and freeze schema dict
+            normalized_schema = {k: _normalize_value(self.schema[k]) for k in sorted(self.schema.keys())}
+            object.__setattr__(self, "schema", _freeze_mapping(normalized_schema))
+        if isinstance(self.errors, list):
+            object.__setattr__(self, "errors", tuple(self.errors))
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert to dictionary for serialization."""
+        return {
+            "values": dict(self.values),
+            "schema": dict(self.schema) if self.schema else None,
+            "errors": [err.to_dict() for err in self.errors] if self.errors else [],
+        }
+
+    @property
+    def has_errors(self) -> bool:
+        """Check if metadata has canonicalisation errors."""
+        return len(self.errors) > 0
+
+
+@dataclass(frozen=True)
+class CanonicalIO:
+    """Canonical typed I/O connector for a stage (X.5.3.0.A).
+
+    Represents one input or output port of a ``CanonicalStage``.
+    Each port has a stable name, a schema type, and optional metadata.
+    """
+
+    name: str
+    type: str
+    metadata: CanonicalMetadata | None = None
+
+    def __post_init__(self) -> None:
+        if not self.name:
+            raise ValueError("CanonicalIO.name must be non-empty")
+        if not self.type:
+            raise ValueError("CanonicalIO.type must be non-empty")
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert to dictionary for serialisation."""
+        return {
+            "name": self.name,
+            "type": self.type,
+            "metadata": self.metadata.to_dict() if self.metadata else None,
+        }
+
+
+@dataclass(frozen=True)
+class CanonicalTraceEvent:
+    """A single canonical trace event (X.5.3.0.A).
+
+    Canonical trace events are a governed reduction of the expansion trace,
+    conforming to the Trace Minimum Contract (docs/specs/trace-minimum-contract.md).
+    Populated by X.5.3.3 (TraceNormalisationPass).
+    """
+
+    stage_id: str
+    event: str
+    timestamp: str  # canonical ISO-8601 string
+    details: Mapping[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        if not self.stage_id:
+            raise ValueError("CanonicalTraceEvent.stage_id must be non-empty")
+        if not self.event:
+            raise ValueError("CanonicalTraceEvent.event must be non-empty")
+        if not self.timestamp:
+            raise ValueError("CanonicalTraceEvent.timestamp must be non-empty")
+        if isinstance(self.details, dict):
+            normalized = {k: _normalize_value(self.details[k]) for k in sorted(self.details.keys())}
+            object.__setattr__(self, "details", _freeze_mapping(normalized))
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert to dictionary for serialisation."""
+        return {
+            "stage_id": self.stage_id,
+            "event": self.event,
+            "timestamp": self.timestamp,
+            "details": dict(self.details),
+        }
+
+
+@dataclass(frozen=True)
+class CanonicalError:
+    """A canonical error record within a ``CanonicalScena`` (X.5.3.0.A).
+
+    Distinct from ``ScenaCanonicalisationError`` (which is the pipeline-level
+    error type propagated through the semantic pipeline).  ``CanonicalError``
+    is the *schema-level* error representation embedded in the canonical scena
+    output for downstream consumers.  Populated by X.5.3.4 (ErrorNormalisationPass).
+    """
+
+    severity: str  # "error" | "warning" | "info" | "fatal"
+    code: str
+    message: str
+    details: Mapping[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        if self.severity not in ("error", "warning", "info", "fatal"):
+            raise ValueError("CanonicalError.severity must be 'error', 'warning', 'info', or 'fatal'")
+        if not self.code:
+            raise ValueError("CanonicalError.code must be non-empty")
+        if not self.message:
+            raise ValueError("CanonicalError.message must be non-empty")
+        if isinstance(self.details, dict):
+            normalized = {k: _normalize_value(self.details[k]) for k in sorted(self.details.keys())}
+            object.__setattr__(self, "details", _freeze_mapping(normalized))
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert to dictionary for serialisation."""
+        return {
+            "severity": self.severity,
+            "code": self.code,
+            "message": self.message,
+            "details": dict(self.details),
+        }
+
+
+@dataclass(frozen=True)
+class CanonicalStage:
+    """Represents a stage after canonicalisation."""
+    
+    id: str  # canonical, unique, stable identifier
+    name: str
+    type: str
+    config: Mapping[str, Any] = field(default_factory=dict)
+    metadata: CanonicalMetadata | None = None
+    index: int = 0  # canonical stage index
+    origin: CanonicalOrigin = field(default_factory=lambda: CanonicalOrigin("ast"))
+    inputs: tuple[CanonicalIO, ...] = ()   # canonical typed input ports (X.5.3.0.A)
+    outputs: tuple[CanonicalIO, ...] = ()  # canonical typed output ports (X.5.3.0.A)
+
+    def __post_init__(self) -> None:
+        if not self.id:
+            raise ValueError("CanonicalStage.id must be non-empty")
+        if not self.name:
+            raise ValueError("CanonicalStage.name must be non-empty")
+        if not self.type:
+            raise ValueError("CanonicalStage.type must be non-empty")
+        if self.index < 0:
+            raise ValueError("CanonicalStage.index must be non-negative")
+        if isinstance(self.config, dict):
+            # Normalize and freeze config
+            normalized = {k: _normalize_value(self.config[k]) for k in sorted(self.config.keys())}
+            object.__setattr__(self, "config", _freeze_mapping(normalized))
+        if isinstance(self.inputs, list):
+            object.__setattr__(self, "inputs", tuple(self.inputs))
+        if isinstance(self.outputs, list):
+            object.__setattr__(self, "outputs", tuple(self.outputs))
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert to dictionary for serialization."""
+        return {
+            "id": self.id,
+            "name": self.name,
+            "type": self.type,
+            "config": dict(self.config),
+            "metadata": self.metadata.to_dict() if self.metadata else None,
+            "index": self.index,
+            "origin": self.origin.to_dict(),
+            "inputs": [io.to_dict() for io in self.inputs],
+            "outputs": [io.to_dict() for io in self.outputs],
+        }
+
+
+@dataclass(frozen=True)
+class CanonicalTransition:
+    """Represents a transition after canonicalisation."""
+    
+    from_: str
+    to: str
+    type: str = "default"  # canonical transition type (X.5.3.0.A): "default"|"conditional"|"error"|"always"
+    condition: str | None = None  # guard expression (implementation detail; carried from ExpandedTransition)
+    metadata: CanonicalMetadata | None = None
+    index: int = 0  # canonical transition index
+    origin: CanonicalOrigin = field(default_factory=lambda: CanonicalOrigin("ast"))
+
+    def __post_init__(self) -> None:
+        if not self.from_:
+            raise ValueError("CanonicalTransition.from_ must be non-empty")
+        if not self.to:
+            raise ValueError("CanonicalTransition.to must be non-empty")
+        if self.index < 0:
+            raise ValueError("CanonicalTransition.index must be non-negative")
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert to dictionary for serialization."""
+        return {
+            "from": self.from_,
+            "to": self.to,
+            "type": self.type,
+            "condition": self.condition,
+            "metadata": self.metadata.to_dict() if self.metadata else None,
+            "index": self.index,
+            "origin": self.origin.to_dict(),
+        }
+
+
+@dataclass(frozen=True)
+class CanonicalScena:
+    """Canonical Internal Representation (CIR) — the semantic normal form of a scena."""
+    
+    name: str
+    schema_version: str = "1.0.0"  # canonical schema version (X.5.3.0.A, governance-controlled)
+    scena_id: str = ""           # stable scena identifier (populated by X.5.3.1)
+    version: CanonicalVersion | None = None
+    stages: tuple[CanonicalStage, ...] = ()
+    transitions: tuple[CanonicalTransition, ...] = ()
+    metadata: CanonicalMetadata | None = None
+    trace: tuple[CanonicalTraceEvent, ...] = ()  # canonical trace (populated by X.5.3.3)
+    hash: str = ""              # structure hash (populated by X.5.3.6)
+    errors: tuple[CanonicalError, ...] = ()
+
+    def __post_init__(self) -> None:
+        if not self.name:
+            raise ValueError("CanonicalScena.name must be non-empty")
+        if isinstance(self.stages, list):
+            object.__setattr__(self, "stages", tuple(self.stages))
+        if isinstance(self.transitions, list):
+            object.__setattr__(self, "transitions", tuple(self.transitions))
+        if isinstance(self.trace, list):
+            object.__setattr__(self, "trace", tuple(self.trace))
+        if isinstance(self.errors, list):
+            object.__setattr__(self, "errors", tuple(self.errors))
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert to dictionary for serialization."""
+        return {
+            "schema_version": self.schema_version,
+            "scena_id": self.scena_id,
+            "name": self.name,
+            "version": self.version.to_dict() if self.version else None,
+            "stages": [stage.to_dict() for stage in self.stages],
+            "transitions": [trans.to_dict() for trans in self.transitions],
+            "metadata": self.metadata.to_dict() if self.metadata else None,
+            "trace": [event.to_dict() for event in self.trace],
+            "hash": self.hash,
+            "errors": [err.to_dict() for err in self.errors],
+        }
+
+    def ordering_hash(self) -> str:
+        """Compute stable hash of ordering (for replay determinism)."""
+        ordering_data = {
+            "stages": [stage.id for stage in self.stages],
+            "transitions": [{"from": t.from_, "to": t.to} for t in self.transitions],
+        }
+        payload = json.dumps(ordering_data, sort_keys=True, separators=(",", ":"))
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+    def structure_hash(self) -> str:
+        """Compute stable hash of structure (for governance and diffing)."""
+        structure_data = self.to_dict()
+        # Remove the hash field itself to avoid circular dependency
+        structure_data.pop("hash", None)
+        payload = json.dumps(structure_data, sort_keys=True, separators=(",", ":"))
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+    @property
+    def has_errors(self) -> bool:
+        """Check if scena has canonicalisation errors."""
+        return len(self.errors) > 0
+
+    @classmethod
+    def from_expanded(cls, expanded: ExpandedScena) -> "CanonicalScena":
+        """Create CanonicalScena from ExpandedScena (placeholder mapping, no canonicalisation logic)."""
+        # Create canonical stages with indices
+        stages = tuple(
+            CanonicalStage(
+                id=f"stage_{stage.name}",
+                name=stage.name,
+                type=stage.type,
+                config=stage.config,
+                metadata=CanonicalMetadata(
+                    values=stage.metadata.values if stage.metadata else {},
+                    schema=stage.metadata.schema if stage.metadata else None,
+                    errors=stage.metadata.errors if stage.metadata else (),
+                ) if stage.metadata else None,
+                index=idx,
+                origin=CanonicalOrigin(
+                    source_type=stage.origin.source_type,
+                    source_name=stage.origin.source_name,
+                    path=stage.origin.path,
+                ),
+            )
+            for idx, stage in enumerate(expanded.stages)
+        )
+        
+        # Create canonical transitions with indices
+        transitions = tuple(
+            CanonicalTransition(
+                from_=trans.from_,
+                to=trans.to,
+                condition=trans.condition,
+                metadata=CanonicalMetadata(
+                    values=trans.metadata.values if trans.metadata else {},
+                    schema=trans.metadata.schema if trans.metadata else None,
+                    errors=trans.metadata.errors if trans.metadata else (),
+                ) if trans.metadata else None,
+                index=idx,
+                origin=CanonicalOrigin(
+                    source_type=trans.origin.source_type,
+                    source_name=trans.origin.source_name,
+                    path=trans.origin.path,
+                ),
+            )
+            for idx, trans in enumerate(expanded.transitions)
+        )
+        
+        # Parse version if present
+        version = None
+        if expanded.version:
+            major = expanded.version.major
+            minor = expanded.version.minor
+            patch = expanded.version.patch
+            version = CanonicalVersion(major=major, minor=minor, patch=patch)
+        
+        # Extract metadata
+        metadata = None
+        if expanded.metadata:
+            metadata = CanonicalMetadata(
+                values=expanded.metadata.values,
+                schema=expanded.metadata.schema,
+                errors=expanded.metadata.errors,
+            )
+        
+        return cls(
+            name=expanded.name,
+            version=version,
+            stages=stages,
+            transitions=transitions,
+            metadata=metadata,
+            hash="",  # Computed by X.5.3.6 HashingPass
+            errors=(),
+        )
+
+
+__all__ = [
+    "CanonicalScena",
+    "CanonicalStage",
+    "CanonicalTransition",
+    "CanonicalMetadata",
+    "CanonicalOrigin",
+    "CanonicalVersion",
+    "CanonicalIO",
+    "CanonicalTraceEvent",
+    "CanonicalError",
+]

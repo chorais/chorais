@@ -1,0 +1,6 @@
+{
+  "example_id": "example1_basic",
+  "source": "ecosystem/onboarding/examples/example1_basic/input.chord",
+  "canonical_scena_digest": "4e35f413c12e8658cda54e9c413c091046b9b4df919e0278d615c64cdcffbb79",
+  "runtime_result_digest": "b98dd5dbc9ed55c2a975debd827a5205453554a42bed54e3b5c411f9a67d3dbe"
+}

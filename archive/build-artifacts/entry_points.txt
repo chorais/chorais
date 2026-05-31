@@ -1,0 +1,3 @@
+[console_scripts]
+chord = chorais.cli.main:main
+ensemble = ensemble.cli.main:main

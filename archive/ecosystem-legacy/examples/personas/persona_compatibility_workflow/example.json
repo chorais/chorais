@@ -1,0 +1,15 @@
+{
+  "example_id": "x107.personas.persona_compatibility_workflow",
+  "domain": "personas",
+  "order": 40,
+  "title": "Persona Bundles: Compatibility-Driven Resolution",
+  "description": "Shows persona bundle usage, provider compatibility checks, and persona-driven deterministic stage flow.",
+  "tags": [
+    "personas",
+    "bundle-usage",
+    "compatibility",
+    "x10.2"
+  ],
+  "source": "ecosystem/examples/personas/persona_compatibility_workflow/source.chord",
+  "docs_page": "fugue_docs/specs/chord/examples/chord-example-persona-compatibility.md"
+}

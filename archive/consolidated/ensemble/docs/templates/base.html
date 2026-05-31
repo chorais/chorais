@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}}</title>
+    <style>
+      body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; color: #1a1a1a; background: #f8f9fb; }
+      header { background: #112240; color: #fff; padding: 1rem 1.25rem; }
+      main { display: grid; grid-template-columns: 280px 1fr; gap: 1rem; padding: 1rem; }
+      nav { background: #fff; border: 1px solid #d8dce3; border-radius: 8px; padding: 0.75rem; }
+      section.content { background: #fff; border: 1px solid #d8dce3; border-radius: 8px; padding: 1rem 1.25rem; overflow-wrap: anywhere; }
+      h1, h2, h3 { color: #0f172a; }
+      pre { background: #0b1320; color: #d4e4ff; padding: 0.75rem; border-radius: 6px; overflow-x: auto; }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      a { color: #0b5cab; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      ul { padding-left: 1.25rem; }
+      footer { color: #5b6575; font-size: 0.875rem; padding: 0.75rem 1.25rem 1.5rem 1.25rem; }
+      @media (max-width: 900px) {
+        main { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Chorais Documentation Site</strong>
+    </header>
+    <main>
+      <nav>
+        {{nav}}
+      </nav>
+      <section class="content">
+        {{content}}
+      </section>
+    </main>
+    <footer>
+      Deterministic docs build.
+    </footer>
+  </body>
+</html>

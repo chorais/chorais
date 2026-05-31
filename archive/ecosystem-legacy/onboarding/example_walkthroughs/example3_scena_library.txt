@@ -1,0 +1,10 @@
+Example 3: Scena Library Workflow
+Source: ecosystem/onboarding/examples/example3_scena_library/input.chord
+
+Run:
+- chord fmt <source>
+- chord lint <source>
+- chord explain <source>
+- chord graph <source>
+
+Look for deterministic handoff topology and canonical scena stability.
