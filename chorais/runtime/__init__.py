@@ -80,6 +80,20 @@ from .mcp import (
     parse_mcp_tool_response,
 )
 from .scena_executor import ScenaExecutionContractError, ScenaExecutionResult, ScenaExecutor
+from .runtime_loop_v2 import RuntimeLoopV2, RuntimeLoopV2Error, RuntimeLoopV2Request, RuntimeLoopV2Result
+from .persona_gate_v2 import PersonaGateDecisionV2, PersonaGateErrorV2, PersonaGateV2
+from .routing_v2 import RouteEntryV2, RoutePlanV2, RoutingErrorV2, RoutingV2
+from .invocation_planner_v2 import InvocationPlanEntryV2, InvocationPlanV2, InvocationPlannerV2, InvocationPlanningErrorV2
+from .invocation_executor_v2 import (
+    InvocationExecutionErrorV2,
+    InvocationExecutionRecordV2,
+    InvocationExecutionReportV2,
+    InvocationExecutorV2,
+    ProviderInvokerV2,
+)
+from .state_transition_v2 import StateTransitionEngineV2, StateTransitionSnapshotV2
+from .sealing_v2 import SealedRuntimeArtifactsV2, SealingEngineV2
+from .distributed_hooks_v2 import DistributedHooksResultV2, DistributedRuntimeHooksV2
 
 API_SURFACE_VERSION = "1.0.0-beta"
 
@@ -130,6 +144,10 @@ __all__ = [
     "RuntimeErrorPropagationSpec",
     "RuntimeExecutionContract",
     "RuntimeExecutionContractProtocol",
+    "RuntimeLoopV2",
+    "RuntimeLoopV2Error",
+    "RuntimeLoopV2Request",
+    "RuntimeLoopV2Result",
     "RuntimeLoopConfig",
     "RuntimeLoopProtocol",
     "RuntimeResult",
@@ -140,6 +158,28 @@ __all__ = [
     "ScenaExecutionContractError",
     "ScenaExecutionResult",
     "ScenaExecutor",
+    "PersonaGateDecisionV2",
+    "PersonaGateErrorV2",
+    "PersonaGateV2",
+    "RouteEntryV2",
+    "RoutePlanV2",
+    "RoutingErrorV2",
+    "RoutingV2",
+    "InvocationPlanEntryV2",
+    "InvocationPlanV2",
+    "InvocationPlannerV2",
+    "InvocationPlanningErrorV2",
+    "InvocationExecutionErrorV2",
+    "InvocationExecutionRecordV2",
+    "InvocationExecutionReportV2",
+    "InvocationExecutorV2",
+    "ProviderInvokerV2",
+    "StateTransitionEngineV2",
+    "StateTransitionSnapshotV2",
+    "SealedRuntimeArtifactsV2",
+    "SealingEngineV2",
+    "DistributedHooksResultV2",
+    "DistributedRuntimeHooksV2",
     "StageExecutor",
     "StageResult",
     "StepExecutionSpec",
