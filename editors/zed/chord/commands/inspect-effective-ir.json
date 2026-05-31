@@ -1,0 +1,16 @@
+{
+  "id": "chord.inspect.effective_ir",
+  "title": "Chord: Inspect EffectiveIR",
+  "shell": {
+    "program": "${config:chord.cli_path}",
+    "args": [
+      "inspect",
+      "effective-ir",
+      "${file}"
+    ],
+    "cwd": "${workspaceRoot}",
+    "capture_stdout": true,
+    "capture_stderr": true,
+    "output": "command_panel"
+  }
+}

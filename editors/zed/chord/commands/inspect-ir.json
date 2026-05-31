@@ -1,0 +1,16 @@
+{
+  "id": "chord.inspect.ir",
+  "title": "Chord: Inspect IR",
+  "shell": {
+    "program": "${config:chord.cli_path}",
+    "args": [
+      "inspect",
+      "ir",
+      "${file}"
+    ],
+    "cwd": "${workspaceRoot}",
+    "capture_stdout": true,
+    "capture_stderr": true,
+    "output": "command_panel"
+  }
+}

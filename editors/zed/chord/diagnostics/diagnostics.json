@@ -1,0 +1,84 @@
+{
+  "source": "chord-cli",
+  "triggers": {
+    "on_save": true,
+    "on_command": [
+      "chord.explain",
+      "chord.inspect.ir",
+      "chord.inspect.effective_ir"
+    ]
+  },
+  "pipeline": [
+    {
+      "id": "explain-json",
+      "shell": {
+        "program": "${config:chord.cli_path}",
+        "args": [
+          "explain",
+          "${file}",
+          "--json"
+        ],
+        "cwd": "${workspaceRoot}",
+        "capture_stdout": true,
+        "capture_stderr": true
+      },
+      "parser": {
+        "type": "json",
+        "diagnostic_paths": [
+          "$.diagnostics[*]",
+          "$.errors[*]",
+          "$.warnings[*]"
+        ],
+        "fields": {
+          "message": "message",
+          "severity": "severity",
+          "line": "line",
+          "column": "column",
+          "endLine": "endLine",
+          "endColumn": "endColumn",
+          "code": "code"
+        }
+      }
+    },
+    {
+      "id": "inspect-ir-json",
+      "shell": {
+        "program": "${config:chord.cli_path}",
+        "args": [
+          "inspect",
+          "ir",
+          "${file}",
+          "--json"
+        ],
+        "cwd": "${workspaceRoot}",
+        "capture_stdout": true,
+        "capture_stderr": true
+      },
+      "parser": {
+        "type": "json",
+        "diagnostic_paths": [
+          "$.diagnostics[*]"
+        ],
+        "fields": {
+          "message": "message",
+          "severity": "severity",
+          "line": "line",
+          "column": "column",
+          "endLine": "endLine",
+          "endColumn": "endColumn",
+          "code": "code"
+        }
+      }
+    }
+  ],
+  "fallback_parser": {
+    "type": "regex",
+    "pattern": ":(?<line>\\d+):(?<column>\\d+):\\s*(?<severity>error|warning|info|information)\\s*:?\\s*(?<message>.+)$",
+    "severity_map": {
+      "info": "information",
+      "information": "information",
+      "warning": "warning",
+      "error": "error"
+    }
+  }
+}

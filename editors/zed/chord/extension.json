@@ -1,0 +1,86 @@
+{
+  "name": "chord",
+  "display_name": "Chord Language Tools",
+  "version": "0.1.0",
+  "description": "Official Zed extension scaffold for Chord: syntax, snippets, hovers, CLI commands, diagnostics, and LSP placeholder.",
+  "author": "Chorais",
+  "schema_version": 1,
+  "languages": [
+    {
+      "id": "chord",
+      "name": "Chord",
+      "path_suffixes": [
+        "chord",
+        "scena"
+      ],
+      "grammar": "syntaxes/chord.sublime-syntax"
+    },
+    {
+      "id": "chord-ir",
+      "name": "Chord IR",
+      "path_suffixes": [
+        "ir.json"
+      ],
+      "grammar": "syntaxes/ir.sublime-syntax"
+    },
+    {
+      "id": "chord-effective-ir",
+      "name": "Chord EffectiveIR",
+      "path_suffixes": [
+        "effective-ir.json"
+      ],
+      "grammar": "syntaxes/effective-ir.sublime-syntax"
+    }
+  ],
+  "activation": {
+    "on_languages": [
+      "chord",
+      "chord-ir",
+      "chord-effective-ir"
+    ],
+    "on_commands": [
+      "chord.run",
+      "chord.test",
+      "chord.explain",
+      "chord.inspect.scena",
+      "chord.inspect.ir",
+      "chord.inspect.effective_ir"
+    ]
+  },
+  "snippets": [
+    "snippets/scena.json",
+    "snippets/persona.json",
+    "snippets/capability.json",
+    "snippets/provider.json",
+    "snippets/test.json"
+  ],
+  "commands": [
+    "commands/run.json",
+    "commands/test.json",
+    "commands/explain.json",
+    "commands/inspect-scena.json",
+    "commands/inspect-ir.json",
+    "commands/inspect-effective-ir.json"
+  ],
+  "diagnostics": [
+    "diagnostics/diagnostics.json"
+  ],
+  "hover": [
+    "hover/hover.json"
+  ],
+  "lsp": [
+    "lsp/config.json"
+  ],
+  "settings": {
+    "chord.cli_path": {
+      "type": "string",
+      "default": "chord",
+      "description": "CLI binary used for command and diagnostic shell-outs."
+    },
+    "chord.docs_site_base": {
+      "type": "string",
+      "default": "https://docs.chorais.dev",
+      "description": "Base URL used by static hover documentation links."
+    }
+  }
+}

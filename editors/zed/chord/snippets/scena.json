@@ -1,0 +1,48 @@
+{
+  "snippets": [
+    {
+      "name": "Scena Template",
+      "prefix": "scena-template",
+      "scope": "chord",
+      "body": [
+        "scena > ${1:Name}@${2:1.0.0} {",
+        "  metadata {",
+        "    owner: \"${3:team}\"",
+        "  }",
+        "",
+        "  entry_stage: \"${4:Start}\"",
+        "",
+        "  stage ${4:Start} {",
+        "    invocation ${5:DoWork} -> ${6:tool_call}",
+        "    transition goto ${7:Complete}",
+        "  }",
+        "",
+        "  stage ${7:Complete} {",
+        "  }",
+        "}"
+      ],
+      "description": "Scena declaration template with deterministic stage flow"
+    },
+    {
+      "name": "Scena Basic Pattern",
+      "prefix": "scena-basic",
+      "scope": "chord",
+      "body": [
+        "scena > ${1:BasicFlow}@${2:1.0.0} {",
+        "  entry_stage: \"Read\"",
+        "  stage Read {",
+        "    invocation file_read -> intrinsic.local",
+        "    transition goto Validate",
+        "  }",
+        "  stage Validate {",
+        "    invocation json_validate -> intrinsic.local",
+        "    transition on_error Complete",
+        "  }",
+        "  stage Complete {",
+        "  }",
+        "}"
+      ],
+      "description": "Basic scena pattern with read/validate/complete stages"
+    }
+  ]
+}

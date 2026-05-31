@@ -1,0 +1,15 @@
+{
+  "Chord Test Template": {
+    "prefix": "chord-test-template",
+    "body": [
+      "test ${1:FlowName}@${2:1.0.0} {",
+      "  target: \"${3:examples/chord/basic.chord}\"",
+      "  mode: \"golden\"",
+      "  assert {",
+      "    expect_exit_code: 0",
+      "  }",
+      "}"
+    ],
+    "description": "Test block template for deterministic Chord workflows"
+  }
+}

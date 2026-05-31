@@ -1,0 +1,15 @@
+{
+  "id": "chord.run",
+  "title": "Chord: Run",
+  "shell": {
+    "program": "${config:chord.cli_path}",
+    "args": [
+      "run",
+      "${file}"
+    ],
+    "cwd": "${workspaceRoot}",
+    "capture_stdout": true,
+    "capture_stderr": true,
+    "output": "command_panel"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "snippets": [
+    {
+      "name": "Persona Template",
+      "prefix": "persona-template",
+      "scope": "chord",
+      "body": [
+        "persona > ${1:cognition} ${2:PersonaName}@${3:1.0.0} {",
+        "  capabilities: [\"${4:capability_name}\"],",
+        "  profile: \"${5:default}\"",
+        "}"
+      ],
+      "description": "Persona declaration template"
+    }
+  ]
+}

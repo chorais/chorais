@@ -1,0 +1,17 @@
+{
+  "enabled": false,
+  "placeholder": true,
+  "language": "chord",
+  "server": {
+    "command": "chord-lsp-placeholder",
+    "args": [],
+    "transport": "stdio"
+  },
+  "capabilities": {
+    "hover": false,
+    "completion": false,
+    "diagnostics": false,
+    "code_actions": false
+  },
+  "notes": "This is a non-functional LSP stub for future tranches. No server implementation is shipped in developer-experience.ide-zed."
+}

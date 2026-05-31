@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Chord IR",
+  "scopeName": "source.chord.ir",
+  "patterns": [
+    {
+      "include": "source.json"
+    },
+    {
+      "include": "#irKeys"
+    }
+  ],
+  "repository": {
+    "irKeys": {
+      "patterns": [
+        {
+          "name": "support.type.key.ir",
+          "match": "\"(entry_stage|stages|invocations|transitions|on_error|metadata|run|persona|capability|provider|source_order)\"\\s*:"
+        }
+      ]
+    }
+  }
+}

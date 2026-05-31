@@ -1,0 +1,17 @@
+{
+  "snippets": [
+    {
+      "name": "Provider Template",
+      "prefix": "provider-template",
+      "scope": "chord",
+      "body": [
+        "provider ${1:ProviderName}@${2:1.0.0} {",
+        "  lane: \"${3:provider.remote}\"",
+        "  endpoint: \"${4:https://provider.local/api}\"",
+        "  timeout_ms: ${5:3000}",
+        "}"
+      ],
+      "description": "Provider declaration template"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "docs_site_base": "${config:chord.docs_site_base}",
+  "entries": [
+    {
+      "token": "scena",
+      "summary": "Scena declares deterministic execution flow with stages, invocations, and transitions.",
+      "link": "/spec/chord/chord-scena-semantic-contract-frozen-xm3"
+    },
+    {
+      "token": "persona",
+      "summary": "Persona captures identity and capability bindings for execution.",
+      "link": "/spec/chord/chord-persona-registry"
+    },
+    {
+      "token": "capability",
+      "summary": "Capability defines permitted operations and policy constraints.",
+      "link": "/spec/chord/chord-provider-capabilities"
+    },
+    {
+      "token": "provider",
+      "summary": "Provider binds execution lanes and transport surfaces.",
+      "link": "/spec/chord/chord-provider-registry"
+    },
+    {
+      "token": "entry_stage",
+      "summary": "entry_stage identifies deterministic execution start in scena/IR flows.",
+      "link": "/spec/runtime/scena-creation-ingestion-materialization-spec"
+    },
+    {
+      "token": "invocations",
+      "summary": "invocations list deterministic operation calls emitted by staged flows.",
+      "link": "/spec/chord/chord-ir-semantic-contract-frozen-xm3"
+    },
+    {
+      "token": "transitions",
+      "summary": "transitions define control movement between stages and error routes.",
+      "link": "/spec/chord/chord-ir-semantic-contract-frozen-xm3"
+    },
+    {
+      "token": "effective-ir",
+      "summary": "EffectiveIR is the normalized representation used for deterministic runtime planning.",
+      "link": "/spec/chord/chord-effective-ir"
+    }
+  ]
+}

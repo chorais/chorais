@@ -1,0 +1,77 @@
+%YAML 1.2
+---
+name: Chord
+file_extensions:
+  - chord
+  - scena
+scope: source.chord
+contexts:
+  main:
+    - include: comments
+    - include: strings
+    - include: numbers
+    - include: declarations
+    - include: metadata
+    - include: keywords
+    - include: operators
+
+  comments:
+    - match: '#.*$'
+      scope: comment.line.number-sign.chord
+
+  strings:
+    - match: '"'
+      push: double_quoted
+    - match: "'"
+      push: single_quoted
+
+  double_quoted:
+    - meta_scope: string.quoted.double.chord
+    - match: '\\\\.'
+      scope: constant.character.escape.chord
+    - match: '\$\{'
+      scope: punctuation.definition.interpolation.begin.chord
+      push: interpolation
+    - match: '"'
+      pop: true
+
+  single_quoted:
+    - meta_scope: string.quoted.single.chord
+    - match: '\\\\.'
+      scope: constant.character.escape.chord
+    - match: "'"
+      pop: true
+
+  interpolation:
+    - meta_scope: meta.interpolation.chord
+    - match: '\}'
+      scope: punctuation.definition.interpolation.end.chord
+      pop: true
+    - include: keywords
+    - include: numbers
+
+  declarations:
+    - match: '\b(persona|cluster|assembly|chorus|scena|capability|provider|profile|posture|test)\b'
+      scope: keyword.declaration.chord
+    - match: '\b(persona|cluster|assembly|chorus|scena|capability|provider|profile|posture|test)\b\s*(?:>\s*\w+\s+)?([A-Za-z_][\w]*)'
+      captures:
+        1: keyword.declaration.chord
+        2: entity.name.type.chord
+
+  metadata:
+    - match: '\b(metadata|governance|annotations?)\b'
+      scope: keyword.other.metadata.chord
+
+  keywords:
+    - match: '\b(import|from|as|run|invocation|transition|on_error|goto|entry_stage|stages)\b'
+      scope: keyword.control.chord
+    - match: '\b(true|false|null)\b'
+      scope: constant.language.chord
+
+  numbers:
+    - match: '\b-?\d+(?:\.\d+)?\b'
+      scope: constant.numeric.chord
+
+  operators:
+    - match: '=>|->|::|:|=|\.'
+      scope: keyword.operator.chord

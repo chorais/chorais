@@ -1,0 +1,40 @@
+%YAML 1.2
+---
+name: Chord IR
+file_extensions:
+  - ir.json
+scope: source.chord.ir
+contexts:
+  main:
+    - include: comments
+    - include: strings
+    - include: numbers
+    - include: ir_keys
+    - include: punctuation
+
+  comments:
+    - match: '//.*$'
+      scope: comment.line.double-slash.ir
+
+  strings:
+    - match: '"'
+      push: double_quoted
+
+  double_quoted:
+    - meta_scope: string.quoted.double.ir
+    - match: '\\\\.'
+      scope: constant.character.escape.ir
+    - match: '"'
+      pop: true
+
+  ir_keys:
+    - match: '"(entry_stage|stages|invocations|transitions|on_error|metadata|run|persona|capability|provider|source_order)"\s*:'
+      scope: support.type.key.ir
+
+  numbers:
+    - match: '\b-?\d+(?:\.\d+)?\b'
+      scope: constant.numeric.ir
+
+  punctuation:
+    - match: '[{}\[\],:]'
+      scope: punctuation.definition.json

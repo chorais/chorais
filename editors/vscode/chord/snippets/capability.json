@@ -1,0 +1,13 @@
+{
+  "Capability Template": {
+    "prefix": "capability-template",
+    "body": [
+      "capability ${1:CapabilityName}@${2:1.0.0} {",
+      "  lane: \"${3:intrinsic.local}\"",
+      "  operation: \"${4:tool_operation}\"",
+      "  policy: \"${5:allow}\"",
+      "}"
+    ],
+    "description": "Capability declaration template"
+  }
+}

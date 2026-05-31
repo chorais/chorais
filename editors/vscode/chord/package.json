@@ -1,0 +1,156 @@
+{
+  "name": "chorais-chord",
+  "displayName": "Chord Language Tools",
+  "description": "Official VS Code tooling for the Chord language: syntax highlighting, snippets, hovers, CLI commands, and diagnostics.",
+  "version": "0.1.0",
+  "publisher": "chorais",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Snippets"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/*.chord",
+    "workspaceContains:**/*.scena"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "chord",
+        "aliases": [
+          "Chord",
+          "chord"
+        ],
+        "extensions": [
+          ".chord",
+          ".scena"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "chord-ir",
+        "aliases": [
+          "Chord IR"
+        ],
+        "extensions": [
+          ".ir.json"
+        ]
+      },
+      {
+        "id": "chord-effective-ir",
+        "aliases": [
+          "Chord EffectiveIR"
+        ],
+        "extensions": [
+          ".effective-ir.json"
+        ]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "chord",
+        "scopeName": "source.chord",
+        "path": "./syntaxes/chord.tmLanguage.json"
+      },
+      {
+        "language": "chord-ir",
+        "scopeName": "source.chord.ir",
+        "path": "./syntaxes/ir.tmLanguage.json"
+      },
+      {
+        "language": "chord-effective-ir",
+        "scopeName": "source.chord.effective-ir",
+        "path": "./syntaxes/effective-ir.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "chord",
+        "path": "./snippets/scena.json"
+      },
+      {
+        "language": "chord",
+        "path": "./snippets/persona.json"
+      },
+      {
+        "language": "chord",
+        "path": "./snippets/capability.json"
+      },
+      {
+        "language": "chord",
+        "path": "./snippets/provider.json"
+      },
+      {
+        "language": "chord",
+        "path": "./snippets/test.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "chord.run",
+        "title": "Chord: Run",
+        "category": "Chord"
+      },
+      {
+        "command": "chord.test",
+        "title": "Chord: Test",
+        "category": "Chord"
+      },
+      {
+        "command": "chord.explain",
+        "title": "Chord: Explain",
+        "category": "Chord"
+      },
+      {
+        "command": "chord.inspectScena",
+        "title": "Chord: Inspect Scena",
+        "category": "Chord"
+      },
+      {
+        "command": "chord.inspectIr",
+        "title": "Chord: Inspect IR",
+        "category": "Chord"
+      },
+      {
+        "command": "chord.inspectEffectiveIr",
+        "title": "Chord: Inspect EffectiveIR",
+        "category": "Chord"
+      }
+    ],
+    "configuration": {
+      "title": "Chord",
+      "properties": {
+        "chord.cliPath": {
+          "type": "string",
+          "default": "chord",
+          "description": "CLI executable used by Chord VS Code commands and diagnostics."
+        },
+        "chord.docsSiteBase": {
+          "type": "string",
+          "default": "https://docs.chorais.dev",
+          "description": "Base URL used in hover documentation links."
+        },
+        "chord.enableDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable diagnostics by running CLI explain/inspect and parsing diagnostic output."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.6.3"
+  }
+}

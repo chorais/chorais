@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Chord EffectiveIR",
+  "scopeName": "source.chord.effective-ir",
+  "patterns": [
+    {
+      "include": "source.json"
+    },
+    {
+      "include": "#effectiveIrKeys"
+    }
+  ],
+  "repository": {
+    "effectiveIrKeys": {
+      "patterns": [
+        {
+          "name": "support.type.key.effective-ir",
+          "match": "\"(run|metadata|invocation_id|invocation_timestamp|replay|replay_sealing_contract|effective_ir_version|admissibility)\"\\s*:"
+        }
+      ]
+    }
+  }
+}
