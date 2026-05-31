@@ -1,4 +1,7 @@
 # ADR-0058: Scena Lifecycle Contract
+
+Category: [ADRs](README.md)
+Related: [Specifications](../spec/README.md) | [Governance](../governance/README.md)
 Status: Accepted
 References: X.8 scena creation and ingestion spec, retention policy ADR-0059
 

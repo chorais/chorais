@@ -1,4 +1,7 @@
 # ADR-0059: Scena Retention Policy Specification
+
+Category: [ADRs](README.md)
+Related: [Specifications](../spec/README.md) | [Governance](../governance/README.md)
 Status: Accepted
 References: ADR-0058, X.8 scena lifecycle, replay sealing
 

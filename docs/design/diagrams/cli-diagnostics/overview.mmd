@@ -1,0 +1,32 @@
+flowchart TD
+    A[chord CLI] --> B{Command Router}
+
+    B -->|run/test| C[Unified Execution Pipeline]
+    C --> C1[load]
+    C1 --> C2[scena_adapter]
+    C2 --> C3[ir_adapter]
+    C3 --> C4[effective_ir_adapter]
+    C4 --> C5[runtime_adapter]
+
+    B -->|explain| D[Diagnostics Pipeline]
+    B -->|inspect scena| D
+    B -->|inspect ir| D
+    B -->|inspect effective-ir| D
+
+    D --> D1[load_chord_file]
+    D1 --> D2[build_scena]
+    D2 --> D3[build_ir]
+    D3 --> D4[build_effective_ir]
+
+    D --> E{Diagnostics Reporter}
+    E -->|color on| F[Colorized Structured Output]
+    E -->|--no-color| G[Plain Structured Output]
+
+    classDef core fill:#eaf3ff,stroke:#2f5da8,stroke-width:1px;
+    classDef diag fill:#eef9ef,stroke:#2f7a35,stroke-width:1px;
+    classDef out fill:#fff7e8,stroke:#8a5a12,stroke-width:1px;
+
+    class A,B core;
+    class C,C1,C2,C3,C4,C5 core;
+    class D,D1,D2,D3,D4,E diag;
+    class F,G out;

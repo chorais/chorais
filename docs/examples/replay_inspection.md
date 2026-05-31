@@ -1,5 +1,8 @@
 # Replay Inspection Example (X.14.2D)
 
+Category: [Examples](README.md)
+Related: [Start Here](../start-here.md) | [For Developers](../for-developers.md)
+
 Validated by:
 - `tests/examples/test_replay_inspection_x142.py`
 - helper pipeline: `tests/examples/_x142_harness.py`

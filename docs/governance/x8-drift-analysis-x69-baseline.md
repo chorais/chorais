@@ -1,3 +1,10 @@
+# Durable Extraction
+
+Category: [Governance](README.md)
+Related: [ADRs](../adr/README.md) | [Specifications](../spec/README.md)
+
+Extracted from archive/fugue_docs/governance/x8-drift-analysis-x69-baseline.md.
+
 # X.8 Drift Analysis (X.6.9 Baseline Scaffold)
 
 Version: X.6.9
@@ -31,3 +38,7 @@ Status: Pending X.8 Execution
 ## Notes
 This baseline scaffold is created by X.6.9.
 It must be completed and updated at the end of X.8.
+
+
+---
+Archival remainder: archive/fugue_docs/governance/x8-drift-analysis-x69-baseline.md

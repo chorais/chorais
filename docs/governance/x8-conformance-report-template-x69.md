@@ -1,3 +1,10 @@
+# Durable Extraction
+
+Category: [Governance](README.md)
+Related: [ADRs](../adr/README.md) | [Specifications](../spec/README.md)
+
+Extracted from archive/fugue_docs/governance/x8-conformance-report-template-x69.md.
+
 # X.8 Conformance Report Template (X.6.9)
 
 Version: X.6.9
@@ -39,3 +46,7 @@ Status: Template
 - reviewer:
 - governance_approval:
 - notes:
+
+
+---
+Archival remainder: archive/fugue_docs/governance/x8-conformance-report-template-x69.md

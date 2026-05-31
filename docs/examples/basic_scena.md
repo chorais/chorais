@@ -1,5 +1,8 @@
 # Basic Scena Example (X.14.2A)
 
+Category: [Examples](README.md)
+Related: [Start Here](../start-here.md) | [For Developers](../for-developers.md)
+
 Source file:
 - `examples/chord/basic.chord`
 
@@ -40,3 +43,22 @@ Validated by:
 - deterministic `invocation_id`
 - deterministic `invocation_timestamp`
 - replay payload duplicated into `replay_sealing_contract`
+
+## Unified pipeline CLI usage
+
+Both commands route through the same staged pipeline (`load -> scena_adapter -> ir_adapter -> effective_ir_adapter -> runtime_adapter`):
+
+- `chord run examples/chord/basic.chord`
+- `chord test examples/chord/basic.chord`
+
+Plain-text output (no ANSI colors):
+
+- `chord run examples/chord/basic.chord --no-color`
+- `chord test examples/chord/basic.chord --no-color`
+
+Diagnostics commands:
+
+- `chord explain examples/chord/basic.chord`
+- `chord inspect scena examples/chord/basic.chord`
+- `chord inspect ir examples/chord/basic.chord`
+- `chord inspect effective-ir examples/chord/basic.chord`

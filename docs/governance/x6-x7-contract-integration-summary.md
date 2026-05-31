@@ -1,5 +1,8 @@
 # X.6-X.7 Contract Integration Summary
 
+Category: [Governance](README.md)
+Related: [ADRs](../adr/README.md) | [Specifications](../spec/README.md)
+
 Version: X.8.8
 Date: 2026-05-19
 Status: Authoritative Conformance

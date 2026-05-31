@@ -1,4 +1,7 @@
-# **Tranche X.8.7 — Shim Lifecycle Escalation**
+# Archival Remainder
+
+Durable extraction restored to docs/governance/08-closure-report.md.
+
 ## Phase 8 — Closure Report
 **Persona: Curator**
 **Date: 2026-05-05**

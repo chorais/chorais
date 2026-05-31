@@ -1,4 +1,7 @@
-# **Tranche X.8.7 — Shim Lifecycle Escalation**
+# Archival Remainder
+
+Durable extraction restored to docs/design/tranches/decors--tranche-X.8.7--day-0-decor.md.
+
 ## Day-0 DECOR
 **Persona: Architect**
 **Date: 2026-05-05**

@@ -1,8 +1,7 @@
-# X.6 Insight Analysis: Registry Architecture & Contracts
+# Archival Remainder
 
-**Date**: 2026-04-13  
-**Tranche**: X.6 (Registry Architecture & Contracts)  
-**Framework**: DECOR (Design, Extensions, Considerations, Opportunities, Risks)  
+Durable extraction restored to docs/design/tranches/decors--tranche-X.6--2026-04-13-branch-0-x6-insight-analysis.md.
+
 **Status**: ✅ Complete — Gates X.6 Tranche Preamble generation
 
 ---

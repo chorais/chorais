@@ -1,3 +1,7 @@
+# Archival Remainder
+
+Durable extraction restored to docs/design/tranches/decors--tranche-X.6--2026-04-13-branch-0-x6-preamble-session-log.md.
+
 # X.6 Tranche Preamble Session Log
 
 **Date**: 2026-04-13  

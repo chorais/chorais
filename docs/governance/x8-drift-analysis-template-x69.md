@@ -1,3 +1,10 @@
+# Durable Extraction
+
+Category: [Governance](README.md)
+Related: [ADRs](../adr/README.md) | [Specifications](../spec/README.md)
+
+Extracted from archive/fugue_docs/governance/x8-drift-analysis-template-x69.md.
+
 # X.8 Drift Analysis Template (X.6.9)
 
 Version: X.6.9
@@ -32,3 +39,7 @@ Status: Template
 - owners:
 - deadlines:
 - validation_strategy:
+
+
+---
+Archival remainder: archive/fugue_docs/governance/x8-drift-analysis-template-x69.md

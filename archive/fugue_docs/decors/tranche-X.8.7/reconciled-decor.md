@@ -1,22 +1,8 @@
-# **Tranche X.8.7 — Shim Lifecycle Escalation**
-## Phase 7 — Reconciled DECOR
-**Persona: Verifier**
-**Date: 2026-05-05**
-**Lifecycle: Phase 7 — Reconciliation**
+# Archival Remainder
 
----
+Durable extraction restored to docs/design/tranches/decors--tranche-X.8.7--reconciled-decor.md.
 
-```yaml
-metadata:
-  tranche: "X.8.7"
-  title: "Shim Lifecycle Escalation"
-  phase: "reconciliation"
-  persona: "Verifier"
-  date: "2026-05-05"
-  status: "Reconciled"
-  governance-mode: "Strict"
-  drift-policy: "No-Drift"
-  source-decor: "fugue_docs/decors/tranche-X.8.7/day-0-decor.md"
+source-decor: "fugue_docs/decors/tranche-X.8.7/day-0-decor.md"
   drift-report: "fugue_docs/session_logs/tranche-X.8.7/06-drift-audit.md"
 
   identity:

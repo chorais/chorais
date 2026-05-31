@@ -1,5 +1,8 @@
 # MCP Scena Example (X.14.2C)
 
+Category: [Examples](README.md)
+Related: [Start Here](../start-here.md) | [For Developers](../for-developers.md)
+
 Source file:
 - `examples/chord/mcp.chord`
 

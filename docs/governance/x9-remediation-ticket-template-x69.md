@@ -1,3 +1,10 @@
+# Durable Extraction
+
+Category: [Governance](README.md)
+Related: [ADRs](../adr/README.md) | [Specifications](../spec/README.md)
+
+Extracted from archive/fugue_docs/governance/x9-remediation-ticket-template-x69.md.
+
 # X.9 Remediation Ticket Template (X.6.9)
 
 Version: X.6.9
@@ -28,3 +35,7 @@ Status: Template
 - conformance report updated:
 - golden tests passing:
 - governance sign-off complete:
+
+
+---
+Archival remainder: archive/fugue_docs/governance/x9-remediation-ticket-template-x69.md

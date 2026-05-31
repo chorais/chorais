@@ -1,5 +1,8 @@
 # X.13 Capability Lane Numbering Policy
 
+Category: [Governance](README.md)
+Related: [ADRs](../adr/README.md) | [Specifications](../spec/README.md)
+
 Status: Authoritative Governance Note
 Scope: Roadmap, tranche maps, governance references, and planning artifacts
 

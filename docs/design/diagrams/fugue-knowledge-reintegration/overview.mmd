@@ -1,0 +1,39 @@
+flowchart LR
+    A[archive/fugue_docs] --> B[Reclassification Matrix]
+    B --> C{Action Type}
+
+    C -->|RESTORE TO MAINLINE| D[Move Durable Doc]
+    C -->|RESTORE WITH REWRITE| E[Normalize and Rewrite]
+    C -->|SPLIT| F[Extract Durable Section]
+    C -->|KEEP IN ARCHIVE| G[Retain in Archive]
+
+    D --> H[docs/adr]
+    D --> I[docs/spec]
+    D --> J[docs/governance]
+    D --> K[docs/design/architecture]
+    D --> L[docs/examples]
+
+    E --> M[docs/contributing]
+    E --> N[docs/design/tranches]
+    E --> O[docs/design/diagrams]
+
+    F --> P[Durable branch to docs/*]
+    F --> Q[Ephemeral branch stays archive]
+
+    H --> R[Mainline Knowledge Graph]
+    I --> R
+    J --> R
+    K --> R
+    L --> R
+    M --> R
+    N --> R
+    O --> R
+    P --> R
+
+    G --> S[Archival Provenance]
+    Q --> S
+
+    R --> T[Contributors]
+    R --> U[Code Agents and LLMs]
+    R --> V[Future Tranche Governance]
+    S --> V

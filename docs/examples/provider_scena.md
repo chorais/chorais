@@ -1,5 +1,8 @@
 # Provider-Backed Scena Example (X.14.2B)
 
+Category: [Examples](README.md)
+Related: [Start Here](../start-here.md) | [For Developers](../for-developers.md)
+
 Source file:
 - `examples/chord/provider.chord`
 

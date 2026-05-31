@@ -1,4 +1,7 @@
-# **Tranche X.9 — Enforcement Layer**
+# Archival Remainder
+
+Durable extraction restored to docs/design/tranches/decors--tranche-X.9--day-0-decor.md.
+
 ## Day-0 DECOR
 **Persona:** Architect
 **Date:** 2026-05-29

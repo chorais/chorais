@@ -76,6 +76,51 @@ These include:
 
 All examples are validated by the X.14.2 example test suite.
 
+### **Chord CLI Unified Execution Path**
+
+Both CLI execution commands use the same staged pipeline:
+
+1. `load`
+2. `scena_adapter`
+3. `ir_adapter`
+4. `effective_ir_adapter`
+5. `runtime_adapter`
+
+Commands:
+
+- `chord run <path>`
+- `chord test <path>`
+
+Color control is supported for both commands:
+
+- `chord run <path> --no-color`
+- `chord test <path> --no-color`
+
+Output behavior:
+
+- `run` mode prints minimal canonical runtime JSON output.
+- `test` mode prints staged diagnostics plus replay and golden-file checks.
+
+### **Chord CLI Diagnostics Commands**
+
+The CLI provides read-only diagnostics commands through the unified adapter pipeline:
+
+- `chord explain <path>`
+- `chord inspect scena <path>`
+- `chord inspect ir <path>`
+- `chord inspect effective-ir <path>`
+
+Diagnostics output:
+
+- prints deterministic structured JSON payloads
+- uses consistent diagnostics headings
+- supports global plain output mode with `--no-color`
+
+Examples:
+
+- `chord --no-color explain examples/chord/basic.chord`
+- `chord --no-color inspect scena examples/chord/basic.chord`
+
 ---
 
 ### **Status**
@@ -88,4 +133,13 @@ The runtime API surface is frozen and protected by CI.
 ### **License**
 
 MIT License (or your chosen license).
+
+### **Reintegrated Knowledge**
+
+- **ADRs** — `docs/adr/`
+- **Specs** — `docs/spec/`
+- **Governance** — `docs/governance/`
+- **Architecture & Diagrams** — `docs/design/architecture/`, `docs/design/diagrams/`
+- **Tranches** — `docs/design/tranches/`
+- **Contributing Notes** — `docs/contributing/`
 

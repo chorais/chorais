@@ -1,5 +1,8 @@
 # Bootstrap Governance Notes
 
+Category: [Governance](README.md)
+Related: [ADRs](../adr/README.md) | [Specifications](../spec/README.md)
+
 ## X.13 Canonical Tranche Map (Dependency-Aligned)
 
 - X.13.3: Pipes Pack v1

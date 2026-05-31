@@ -1,0 +1,40 @@
+flowchart TD
+    A[docs/index.md] --> B[Start Here]
+    A --> C[For Developers]
+    A --> D[For Contributors]
+    A --> E[For Agents]
+    A --> F[Reference Categories]
+
+    F --> G[ADRs]
+    F --> H[Specs]
+    F --> I[Governance]
+    F --> J[Architecture]
+    F --> K[Diagrams]
+    F --> L[Tranches]
+    F --> M[Examples]
+    F --> N[Contributing]
+
+    B --> H
+    B --> M
+    B --> K
+
+    C --> M
+    C --> H
+    C --> N
+
+    D --> G
+    D --> I
+    D --> J
+    D --> L
+
+    E --> G
+    E --> H
+    E --> I
+    E --> J
+    E --> K
+
+    G --> H
+    H --> I
+    J --> K
+    L --> G
+    L --> H

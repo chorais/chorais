@@ -1,40 +1,7 @@
-# **Tranche X.8.7 — Shim Lifecycle Escalation**
-## Phase 9 — Archival Manifest
-**Persona: Archivist**
-**Date: 2026-05-05**
-**Lifecycle: Phase 9 — Archival**
+# Archival Remainder
 
----
+Durable extraction restored to docs/governance/09-archival.md.
 
-```yaml
-metadata:
-  tranche: "X.8.7"
-  title: "Shim Lifecycle Escalation"
-  phase: "archival"
-  persona: "Archivist"
-  date: "2026-05-05"
-  status: "Archived"
-  governance-mode: "Strict"
-  drift-policy: "No-Drift"
-  envelope-id: "envelope-d0f5d10f-ea4f-4e2c-8e48-13c29763b2ad"
-  run-id: "d0f5d10f-ea4f-4e2c-8e48-13c29763b2ad"
-
-  identity:
-    initiator: "Curator"
-    owner: "Archivist"
-    lineage:
-      - "2026-05-05: Archival manifest produced by Archivist"
-      - "2026-05-05: All phases complete — tranche sealed"
-```
-
----
-
-## 1. Archival Inventory
-
-### 1.1 Governance Artefacts
-
-| Artefact | Path | Status |
-|----------|------|--------|
 | Preamble | `fugue_docs/session_logs/tranche-X.8.7/preamble.md` | ✅ Archived |
 | Intake log | `fugue_docs/session_logs/tranche-X.8.7/00-intake.md` | ✅ Archived |
 | Drift audit | `fugue_docs/session_logs/tranche-X.8.7/06-drift-audit.md` | ✅ Archived |

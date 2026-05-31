@@ -1,4 +1,7 @@
-# 🟦 **Initiator Persona**  
+# Archival Remainder
+
+Durable extraction restored to docs/design/tranches/decors--tranche-X.8.6--preamble-interpretation.md.
+
 ## **Preamble Interpretation — Tranche X.8.6**  
 **File:** `decors/tranche-X.8.6/preamble-interpretation.md`  
 **Persona:** Initiator  

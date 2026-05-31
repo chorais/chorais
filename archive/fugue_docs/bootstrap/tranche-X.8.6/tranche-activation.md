@@ -1,6 +1,7 @@
-Tranche X.8.6 is hereby activated.
+# Archival Remainder
 
-All Bootstrap prerequisites have been satisfied:
+Durable extraction restored to docs/contributing/bootstrap--tranche-X.8.6--tranche-activation.md.
+
 - Preamble approved
 - Preamble Interpretation complete
 - Day‑0 DECOR formalised
