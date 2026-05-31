@@ -445,3 +445,317 @@ Fix-forward validation evidence:
 - `pytest tests/unit/test_runtime_errors_v2_b13.py -q` (includes canonical distributed prefix regression)
 - latest fix-forward gate run: `pytest tests/unit/test_runtime_loop_v2_b12.py tests/unit/test_runtime_errors_v2_b13.py -q` -> 30 passed
 
+## **11. B2.1 Scena Semantics v2 Audit Expansion**
+
+This section defines design-level audit surfaces for B2.1 and is mandatory for follow-on B2 implementation tranches.
+
+### **11.1 Scena Syntax v2 Audit Surface**
+
+- scena declaration and statement forms remain compliant with frozen Chord grammar surfaces
+- strict identifier-role constraints are enforced for declaration and target positions
+- dotted references remain reference expressions and are not accepted as declaration identifiers
+- unsupported or ambiguous syntax forms fail with canonical deterministic syntax errors
+
+### **11.2 Scena AST v2 Audit Surface**
+
+- AST node families are schema-stable and semantically typed
+- stage/invocation/transition ordering metadata is present and deterministic
+- persona/capability/distributed annotations are explicit where required
+- metadata schema-version markers are explicit and non-null
+
+### **11.3 Scena to IR Lowering v2 Audit Surface**
+
+- AST to IR mapping preserves stage graph and invocation semantics
+- IR to EffectiveIR projection preserves deterministic ordering and semantic intent
+- transition target normalization is deterministic and collision-safe
+- metadata/persona/capability/distributed markers propagate without semantic loss
+
+### **11.4 Scena Determinism v2 Audit Surface**
+
+- equivalent scena inputs produce equivalent canonical semantic artifacts
+- deterministic tie-break behavior is stable for stage/invocation/transition ordering
+- semantic digest stability is maintained across repeated equivalent runs
+- no non-deterministic semantic branch sources are introduced
+
+### **11.5 Scena Error Semantics v2 Audit Surface**
+
+- canonical scena error families are used consistently at syntax, AST, lowering, and contract boundaries
+- error envelope deterministic fields are complete and stable
+- error propagation preserves semantic boundary anchors and remediation references
+- deterministic error ordering is preserved under equivalent failure conditions
+
+### **11.6 B2.1 Contract Integration Audit Surface**
+
+- scena-evaluator contract metadata invariants are satisfied
+- evaluator-runtime intake assumptions are satisfied by lowering outputs
+- determinism/error/replay contract marker requirements are preserved
+- no semantic bypass of persona or capability enforcement boundaries exists
+
+### **11.7 B2.1 Required Audit Reporting Outputs**
+
+B2.1 audit runs must include:
+
+- Scena Syntax v2 Report
+- Scena AST v2 Structural and Semantic Report
+- Scena to IR Lowering v2 Report
+- Scena Determinism v2 Report
+- Scena Error Semantics v2 Report
+- Scena Contract Integration Report
+- B2.1 consolidated PASS / CONDITIONAL PASS / FAIL verdict
+
+## **12. B2.2 IR v2 Audit Expansion**
+
+This section defines design-level audit surfaces for B2.2 and is mandatory for follow-on B2 implementation tranches.
+
+### **12.1 IR v2 Syntax and Structure Audit Surface**
+
+- IR v2 node families are schema-stable and structurally well-formed
+- canonical required fields are explicit and non-null where required
+- canonical identity fields are deterministic and collision-safe
+- unsupported or ambiguous IR structures fail with canonical deterministic errors
+
+### **12.2 IR v2 Metadata Audit Surface**
+
+- metadata schema/version markers are explicit and stable
+- metadata key ordering is canonicalized deterministically
+- persona/capability metadata propagation is complete and non-lossy
+- distributed lineage and replay markers are explicit and stable
+
+### **12.3 IR v2 Lowering and Projection Audit Surface**
+
+- AST to IR lowering preserves semantic intent and deterministic ordering
+- IR to EffectiveIR projection preserves deterministic ordering vectors
+- projection preserves metadata/persona/capability/distributed semantics
+- projection reference normalization and graph constraints are deterministic
+
+### **12.4 IR v2 Determinism Audit Surface**
+
+- stage/invocation/transition ordering and tie-break behavior are deterministic
+- canonical identity construction is deterministic
+- digest material surfaces are stable across equivalent runs
+- replay-equivalence semantic verdicts are deterministic for equivalent artifacts
+
+### **12.5 IR v2 Error Semantics Audit Surface**
+
+- canonical IR error families and deterministic codes are used consistently
+- lowering-time and projection-time failures are boundary-classified deterministically
+- required deterministic error metadata fields are complete and stable
+- equivalent failures preserve deterministic error ordering
+
+### **12.6 IR v2 Distributed Semantics Audit Surface**
+
+- distributed lineage markers are deterministic and schema-stable
+- partition/reconcile metadata is deterministic and idempotent
+- distributed replay markers are preserved through projection boundaries
+- distributed metadata does not alter local semantic equivalence
+
+### **12.7 B2.2 Required Audit Reporting Outputs**
+
+B2.2 audit runs must include:
+
+- IR v2 Node Family Structural Report
+- IR v2 Metadata Report
+- IR v2 Lowering and Projection Report
+- IR v2 Determinism Report
+- IR v2 Error Semantics Report
+- IR v2 Distributed Semantics Report
+- B2.2 consolidated PASS / CONDITIONAL PASS / FAIL verdict
+
+## **13. B2.3 EffectiveIR v2 Audit Expansion**
+
+This section defines design-level audit surfaces for B2.3 and is mandatory for follow-on B2 implementation tranches.
+
+### **13.1 EffectiveIR v2 Syntax and Structure Audit Surface**
+
+- EffectiveIR v2 node families are schema-stable and structurally well-formed
+- canonical required fields are explicit and non-null where required
+- canonical identity and stage/transition linkage fields are deterministic and collision-safe
+- unsupported or ambiguous EffectiveIR structures fail with canonical deterministic errors
+
+### **13.2 EffectiveIR v2 Metadata Audit Surface**
+
+- metadata schema/version and governance lineage markers are explicit and stable
+- metadata key ordering is canonicalized deterministically
+- persona/capability/distributed/replay markers are complete and non-lossy
+- projection diagnostics metadata remains canonicalized and deterministic
+
+### **13.3 EffectiveIR v2 Projection Audit Surface**
+
+- IR to EffectiveIR projection preserves semantic intent and deterministic ordering
+- profile/posture/governance resolution order is deterministic and stable
+- projection preserves persona/capability/distributed/replay semantics
+- projection graph and target normalization constraints are deterministic and fail-closed
+
+### **13.4 EffectiveIR v2 Determinism Audit Surface**
+
+- stage/invocation/transition ordering and tie-break behavior are deterministic
+- canonical identity normalization is deterministic
+- digest material surfaces are stable across equivalent projections
+- replay-equivalence semantic verdicts are deterministic for equivalent EffectiveIR artifacts
+
+### **13.5 EffectiveIR v2 Error Semantics Audit Surface**
+
+- canonical EffectiveIR error families and deterministic codes are used consistently
+- projection-time and metadata-propagation failures are boundary-classified deterministically
+- required deterministic error metadata fields are complete and stable
+- equivalent failures preserve deterministic error ordering
+
+### **13.6 EffectiveIR v2 Distributed Semantics Audit Surface**
+
+- distributed lineage markers are deterministic and schema-stable
+- partition/reconcile metadata is deterministic and idempotent
+- distributed replay markers are preserved through projection boundaries
+- distributed metadata does not alter local semantic equivalence
+
+### **13.7 B2.3 Required Audit Reporting Outputs**
+
+B2.3 audit runs must include:
+
+- EffectiveIR v2 Node Family Structural Report
+- EffectiveIR v2 Metadata Report
+- EffectiveIR v2 Projection Report
+- EffectiveIR v2 Determinism Report
+- EffectiveIR v2 Error Semantics Report
+- EffectiveIR v2 Distributed Semantics Report
+- B2.3 consolidated PASS / CONDITIONAL PASS / FAIL verdict
+
+## **14. B2.4 Compiler Pipeline v2 Implementation Audit Expansion**
+
+This section defines implementation-level audit surfaces for B2.4 and is mandatory for B2.4 validation and follow-on implementation tranches.
+
+### **14.1 Lowering Engine Audit Surface**
+
+- scena -> IR v2 lowering preserves semantic intent and deterministic ordering
+- canonical stage identity and transition target normalization are deterministic
+- metadata/persona/capability/distributed fields propagate without semantic loss
+- lowering-time failures emit canonical deterministic error envelopes
+
+### **14.2 Projection Engine Audit Surface**
+
+- IR v2 -> EffectiveIR v2 projection preserves deterministic ordering vectors
+- metadata schema/version propagation is complete and deterministic
+- persona/capability/distributed/determinism/replay markers are preserved
+- projection-time failures emit canonical deterministic error envelopes
+
+### **14.3 Determinism Engine Audit Surface**
+
+- canonical serialization and key ordering are deterministic
+- stage/invocation/transition vectors are stable across repeated runs
+- digest surfaces are stable for equivalent inputs
+- replay-equivalence metadata is stable and deterministic
+
+### **14.4 Error Propagation Engine Audit Surface**
+
+- canonical error family and deterministic code usage is consistent
+- deterministic tags (semantic boundary, determinism profile, metadata) are complete
+- lowering-time and projection-time errors are boundary-classified
+- equivalent failures preserve deterministic error ordering
+
+### **14.5 Distributed Semantics Engine Audit Surface**
+
+- lineage propagation (partition/lease/commit/reconcile/replay collector) is deterministic
+- distributed metadata ordering is deterministic and idempotent
+- distributed replay metadata survives handoff boundaries
+- distributed semantics do not alter local deterministic semantic equivalence
+
+### **14.6 Replay and Digest Surface Audit**
+
+- semantic/order/metadata digest surfaces are present and stable
+- transition vector digest is present and stable
+- evaluator-runtime envelope includes replay mode and digest references
+- replay/debug contract metadata requirements are satisfied
+
+### **14.7 Contract Compliance Audit Surface**
+
+- scena-evaluator envelope includes required metadata invariants
+- evaluator-runtime envelope includes persona/capability/determinism/distributed/replay markers
+- determinism contract markers are complete
+- error-handling and replay/debug contract markers are complete
+
+### **14.8 B2.4 Required Validation Evidence**
+
+- `pytest tests/unit/test_compiler_pipeline_v2_b24.py -q` -> 10 passed
+
+### **14.9 B2.4 Required Audit Reporting Outputs**
+
+B2.4 audit runs must include:
+
+- B2.4 Lowering Engine Report
+- B2.4 Projection Engine Report
+- B2.4 Determinism Engine Report
+- B2.4 Error Propagation Engine Report
+- B2.4 Distributed Semantics Engine Report
+- B2.4 Replay and Digest Report
+- B2.4 Contract Compliance Report
+- B2.4 consolidated PASS / CONDITIONAL PASS / FAIL verdict
+
+### **14.10 B2.4.1 Fix-Forward Closure**
+
+The following B2.4 surfaces previously assessed as conditional are now satisfied by B2.4.1:
+
+- Error Propagation Engine Surface: satisfied via canonical error-family expansion and deterministic code-to-family enforcement across lowering/projection/semantic boundaries.
+- Contract Compliance Surface: satisfied via semantic contract assertions (not only field presence), including replay and digest semantic invariants.
+- Persona/Capability Semantic Surface: satisfied via explicit enforcement checks and deterministic rejection envelopes for missing/invalid markers.
+
+Updated validation evidence:
+
+- `pytest tests/unit/test_compiler_pipeline_v2_b24.py -q` -> 20 passed
+
+## **15. B3.1 Runtime Debugger v1 Design Audit Expansion**
+
+This section defines design-level audit surfaces for B3.1 and is mandatory for follow-on B3 implementation tranches.
+
+### **15.1 Stepping Semantics Audit Surface**
+
+- step-in, step-out, and step-over semantics align to canonical runtime/evaluator boundary events
+- step-to-next-evaluator-call and step-to-next-runtime-transition semantics are deterministic
+- step-to-next-distributed-event uses deterministic distributed ordering keys
+- step-to-error halts on canonical deterministic error envelope boundaries
+
+### **15.2 Breakpoint Semantics Audit Surface**
+
+- scena, IR, EffectiveIR, evaluator, runtime, and distributed breakpoint families are explicit and non-overlapping
+- conditional and metadata breakpoints evaluate deterministic canonical fields only
+- breakpoint conflict resolution priority is deterministic and stable
+- error breakpoints support canonical family/code matching with deterministic tags
+
+### **15.3 State Capture Semantics Audit Surface**
+
+- evaluator/runtime/distributed/replay snapshot domains are explicitly defined
+- snapshot checkpoints are deterministic and boundary-anchored
+- snapshot payload canonicalization and key ordering are deterministic
+- snapshot digest surfaces are stable for equivalent semantic checkpoints
+
+### **15.4 Replay Alignment Semantics Audit Surface**
+
+- replay -> debugger cursor alignment uses canonical event index and digest anchors
+- debugger -> replay stepping preserves replay cursor and semantic boundaries
+- replay equivalence visualization surfaces semantic/order/metadata digest parity
+- drift and mismatch domain classification is deterministic and schema-stable
+
+### **15.5 Distributed Debugging Semantics Audit Surface**
+
+- lineage visualization includes partition/lease/commit/reconcile/replay-collector markers
+- distributed stepping semantics preserve deterministic distributed ordering
+- distributed replay alignment preserves local semantic equivalence expectations
+- distributed determinism visualization exposes reconcile ordering and idempotence markers
+
+### **15.6 Error and Recovery Debugging Audit Surface**
+
+- error breakpoint semantics align to canonical error family and code model
+- recovery stepping semantics for retry/fallback/compensating actions are deterministic
+- deterministic error envelope inspection includes required propagation tags
+- distributed error inspection preserves deterministic reconcile and replay alignment semantics
+
+### **15.7 B3.1 Required Audit Reporting Outputs**
+
+B3.1 audit runs must include:
+
+- B3.1 Stepping Semantics Report
+- B3.1 Breakpoint Semantics Report
+- B3.1 State Capture Semantics Report
+- B3.1 Replay Alignment Semantics Report
+- B3.1 Distributed Debugging Semantics Report
+- B3.1 Error and Recovery Debugging Report
+- B3.1 consolidated PASS / CONDITIONAL PASS / FAIL verdict
+

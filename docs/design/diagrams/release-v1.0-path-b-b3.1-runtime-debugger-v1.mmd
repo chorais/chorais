@@ -1,0 +1,94 @@
+%% B3.1 Runtime Debugger v1 Diagram Set
+
+%% 1) Debugger Architecture
+flowchart TD
+    A[Debugger Core] --> B[Runtime Integration Layer]
+    A --> C[Replay Integration Layer]
+    A --> D[Distributed Integration Layer]
+    A --> E[Breakpoint Engine]
+    A --> F[State Capture Layer]
+    A --> G[Envelope Inspection Layer]
+    B --> H[Runtime Phase and Transition Timeline]
+    C --> I[Replay Cursor and Equivalence Report]
+    D --> J[Partition Lease Commit Reconcile Lanes]
+    E --> K[Deterministic Breakpoint Resolver]
+    F --> L[Canonical Snapshot and Digest]
+    G --> M[Scena Evaluator and Evaluator Runtime Envelope View]
+
+---
+
+%% 2) Stepping Model
+flowchart TD
+    S0[Current Debug Cursor] --> S1{Step Command}
+    S1 -->|step in| S2[Next Nested Boundary]
+    S1 -->|step out| S3[Parent Boundary Completion]
+    S1 -->|step over| S4[Next Sibling Boundary]
+    S1 -->|step to evaluator call| S5[Next Evaluator Boundary]
+    S1 -->|step to runtime transition| S6[Next Runtime Transition]
+    S1 -->|step to distributed event| S7[Next Distributed Event]
+    S1 -->|step to error| S8[Next Canonical Error Envelope]
+    S2 --> S9[Deterministic Cursor Advance]
+    S3 --> S9
+    S4 --> S9
+    S5 --> S9
+    S6 --> S9
+    S7 --> S9
+    S8 --> S9
+
+---
+
+%% 3) Breakpoint Model
+flowchart TD
+    B0[Incoming Event] --> B1[Match Location Breakpoints]
+    B0 --> B2[Match Metadata Breakpoints]
+    B0 --> B3[Match Conditional Breakpoints]
+    B0 --> B4[Match Error Breakpoints]
+    B1 --> B5[Priority Merge]
+    B2 --> B5
+    B3 --> B5
+    B4 --> B5
+    B5 --> B6{Any Match}
+    B6 -->|yes| B7[Pause and Emit Breakpoint Hit]
+    B6 -->|no| B8[Continue Deterministic Execution]
+
+---
+
+%% 4) State Capture Model
+flowchart TD
+    C0[Checkpoint Trigger] --> C1{Checkpoint Type}
+    C1 -->|phase boundary| C2[Capture Runtime Snapshot]
+    C1 -->|evaluator call| C3[Capture Evaluator Snapshot]
+    C1 -->|distributed event| C4[Capture Distributed Snapshot]
+    C1 -->|replay alignment| C5[Capture Replay Snapshot]
+    C2 --> C6[Canonicalize Snapshot]
+    C3 --> C6
+    C4 --> C6
+    C5 --> C6
+    C6 --> C7[Compute Snapshot Digest]
+    C7 --> C8[Store and Render Snapshot]
+
+---
+
+%% 5) Replay Alignment Model
+flowchart TD
+    R0[Replay Result and Equivalence Report] --> R1[Build Replay Event Cursor]
+    R1 --> R2[Map to Runtime Debug Timeline]
+    R2 --> R3[Compare Digest Surfaces]
+    R3 --> R4{Equivalent}
+    R4 -->|yes| R5[Aligned Cursor]
+    R4 -->|no| R6[Drift Marker and Mismatch Domain]
+    R6 --> R7[Canonical Envelope Diff]
+
+---
+
+%% 6) Distributed Debugging Model
+flowchart TD
+    D0[Distributed Event Stream] --> D1[Partition Lane Projection]
+    D1 --> D2[Lease Commit Reconcile Marker Projection]
+    D2 --> D3[Deterministic Ordering Key Application]
+    D3 --> D4[Distributed Timeline Cursor]
+    D4 --> D5[Step to Next Distributed Event]
+    D4 --> D6[Distributed Replay Alignment]
+    D6 --> D7{Local and Distributed Equivalent}
+    D7 -->|yes| D8[Stable Distributed Determinism View]
+    D7 -->|no| D9[Distributed Drift Diagnostics]

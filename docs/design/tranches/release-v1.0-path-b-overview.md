@@ -147,6 +147,11 @@ They are chosen because they establish the semantic foundations for all later wo
 - Must comply with scena‑evaluator contract  
 - Must pass SIDAS‑B  
 
+**Artifacts:**
+- docs/design/tranches/release-v1.0-path-b-b2.1-scena-semantics-v2-design.md
+- docs/design/diagrams/release-v1.0-path-b-b2.1-scena-semantics-v2.mmd
+- docs/adr/0076-scena-semantics-v2.md
+
 ---
 
 ## ⭐ **B1.2 — Evaluator → Runtime Contract Enforcement Engine**  
@@ -177,6 +182,11 @@ They are chosen because they establish the semantic foundations for all later wo
 - Must comply with scena → IR contract  
 - Must pass SIDAS‑B  
 
+**Artifacts:**
+- docs/design/tranches/release-v1.0-path-b-b2.2-ir-v2-design.md
+- docs/design/diagrams/release-v1.0-path-b-b2.2-ir-v2.mmd
+- docs/adr/0077-ir-v2.md
+
 ---
 
 ## ⭐ **B1.3 — Error Propagation & Recovery Semantics**  
@@ -206,6 +216,53 @@ They are chosen because they establish the semantic foundations for all later wo
 **Governance:**  
 - Must comply with replay/debug contract  
 - Must pass SIDAS‑B  
+
+**Artifacts:**
+- docs/design/tranches/release-v1.0-path-b-b3.1-runtime-debugger-v1-design.md
+- docs/design/diagrams/release-v1.0-path-b-b3.1-runtime-debugger-v1.mmd
+- docs/adr/0079-runtime-debugger-v1.md
+
+---
+
+## ⭐ **B2.3 — EffectiveIR v2 (Design)**
+**Lane:** B2 — Compiler & Language
+**Intent:** Define EffectiveIR v2 semantics and invariants.
+**Scope:**
+- EffectiveIR node families
+- EffectiveIR metadata
+- EffectiveIR determinism
+- EffectiveIR distributed semantics
+- IR → EffectiveIR projection contract
+
+**Governance:**
+- Must comply with IR → EffectiveIR contract
+- Must pass SIDAS‑B
+
+**Artifacts:**
+- docs/design/tranches/release-v1.0-path-b-b2.3-effective-ir-v2-design.md
+- docs/design/diagrams/release-v1.0-path-b-b2.3-effective-ir-v2.mmd
+- docs/adr/0078-effective-ir-v2.md
+
+---
+
+## ⭐ **B2.4 — Compiler Pipeline v2 (Implementation)**
+**Lane:** B2 — Compiler & Language
+**Intent:** Implement deterministic compiler pipeline v2 from Scena -> IR -> EffectiveIR -> semantic scena and handoff envelopes.
+**Scope:**
+- deterministic lowering engine
+- deterministic projection engine
+- deterministic semantic projection engine
+- deterministic metadata/distributed/error propagation
+- evaluator-runtime handoff envelope construction
+
+**Governance:**
+- Must comply with B2.1/B2.2/B2.3 semantic contracts
+- Must pass SIDAS‑B
+
+**Artifacts:**
+- docs/design/tranches/release-v1.0-path-b-b2.4-compiler-pipeline-v2-implementation.md
+- docs/adr/0078-effective-ir-v2.md
+- tests/unit/test_compiler_pipeline_v2_b24.py
 
 ---
 

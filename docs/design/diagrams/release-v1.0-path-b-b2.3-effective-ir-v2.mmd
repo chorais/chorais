@@ -1,0 +1,69 @@
+%% B2.3 EffectiveIR v2 Design Diagrams
+
+flowchart TD
+    A[EffectiveScenaIRv2] --> B[EffectiveStageIRv2]
+    B --> C[EffectiveInvocationIRv2]
+    B --> D[EffectiveTransitionIRv2]
+    A --> E[EffectiveMetadataIRv2]
+    E --> F[EffectivePersonaIRv2]
+    E --> G[EffectiveCapabilityIRv2]
+    E --> H[EffectiveDistributedIRv2]
+    E --> I[EffectiveDeterminismIRv2]
+    E --> J[EffectiveErrorIRv2]
+
+---
+
+flowchart LR
+    A1[IR v2 Metadata Inputs] --> B1[EffectiveMetadataIRv2]
+    B1 --> C1[Schema and Version]
+    B1 --> D1[Governance Envelope]
+    B1 --> E1[Persona Envelope]
+    B1 --> F1[Capability Envelope]
+    B1 --> G1[Distributed Lineage]
+    B1 --> H1[Replay Markers]
+    B1 --> I1[Deterministic Key Ordering]
+
+---
+
+flowchart TD
+    A2[IR v2 Canonical Artifact] --> B2[Projection Rules]
+    B2 --> C2[Resolve Profile and Posture]
+    B2 --> D2[Merge Governance Deterministically]
+    B2 --> E2[Project Stages and Invocations]
+    B2 --> F2[Propagate Persona and Capability]
+    B2 --> G2[Propagate Distributed and Replay]
+    C2 --> H2[EffectiveIR v2 Output]
+    D2 --> H2
+    E2 --> H2
+    F2 --> H2
+    G2 --> H2
+
+---
+
+flowchart TD
+    A3[Projection Boundary Failure] --> B3[E-EIR-PROJECTION]
+    C3[Metadata Propagation Failure] --> D3[E-EIR-METADATA]
+    E3[Governance Merge Failure] --> F3[E-EIR-GOV]
+    G3[Determinism Violation] --> H3[E-EIR-DETERMINISM]
+    I3[Distributed Marker Failure] --> J3[E-EIR-DIST]
+
+    B3 --> K3[Canonical EffectiveErrorIRv2 Envelope]
+    D3 --> K3
+    F3 --> K3
+    H3 --> K3
+    J3 --> K3
+
+    K3 --> L3[Deterministic Propagation Tags]
+
+---
+
+flowchart LR
+    P[Canonical IR Input] --> Q[Deterministic Projection]
+    Q --> R[Canonical Effective Ordering]
+    R --> S[Canonical Effective Metadata]
+    S --> T[Digest Surfaces]
+    T --> U[Replay Equivalence Check]
+    U --> V{Strict Replay}
+    U --> W{Validating Replay}
+    V --> X[Stable Semantic Verdict]
+    W --> X

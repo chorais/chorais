@@ -1,0 +1,67 @@
+%% B2.2 IR v2 Design Diagrams
+
+flowchart TD
+    A[ScenaIRv2] --> B[StageIRv2]
+    B --> C[InvocationIRv2]
+    B --> D[TransitionIRv2]
+    A --> E[MetadataIRv2]
+    E --> F[PersonaIRv2]
+    E --> G[CapabilityIRv2]
+    E --> H[DistributedIRv2]
+    E --> I[DeterminismIRv2]
+    E --> J[ErrorIRv2]
+
+---
+
+flowchart LR
+    A1[Scena Semantic Inputs] --> B1[MetadataIRv2]
+    B1 --> C1[Schema Version]
+    B1 --> D1[Determinism Profile]
+    B1 --> E1[Persona Envelope]
+    B1 --> F1[Capability Envelope]
+    B1 --> G1[Distributed Lineage]
+    B1 --> H1[Replay Markers]
+    B1 --> I1[Canonical Key Ordering]
+
+---
+
+flowchart TD
+    A2[IR v2 Canonical Artifact] --> B2[Projection Rules]
+    B2 --> C2[Preserve Ordering Vectors]
+    B2 --> D2[Preserve Metadata Schema]
+    B2 --> E2[Preserve Persona and Capability]
+    B2 --> F2[Preserve Distributed Markers]
+    B2 --> G2[Preserve Determinism Profile]
+    C2 --> H2[EffectiveIR v2 Compatible Output]
+    D2 --> H2
+    E2 --> H2
+    F2 --> H2
+    G2 --> H2
+
+---
+
+flowchart TD
+    A3[AST to IR Failure] --> B3[E-IR-SCHEMA or E-IR-IDENTITY]
+    C3[Ordering Failure] --> D3[E-IR-ORDER]
+    E3[Metadata Failure] --> F3[E-IR-METADATA]
+    G3[Projection Failure] --> H3[E-IR-PROJECTION]
+    I3[Distributed Failure] --> J3[E-IR-DIST]
+
+    B3 --> K3[Canonical Error Envelope]
+    D3 --> K3
+    F3 --> K3
+    H3 --> K3
+    J3 --> K3
+    K3 --> L3[Deterministic Propagation Tags]
+
+---
+
+flowchart LR
+    P[Canonical IR Input] --> Q[Deterministic Ordering]
+    Q --> R[Canonical Metadata Ordering]
+    R --> S[Digest Material]
+    S --> T[IR Equivalence Check]
+    T --> U{Strict Replay}
+    T --> V{Validating Replay}
+    U --> W[Stable Semantic Verdict]
+    V --> W

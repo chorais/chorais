@@ -1,0 +1,63 @@
+%% B2.1 Scena Semantics v2 diagrams
+
+flowchart TD
+    A[Scena Source] --> B[Parser AST]
+    B --> C[ScenaAST v2]
+    C --> C1[Expression Nodes]
+    C --> C2[Statement Nodes]
+    C --> C3[Block Nodes]
+    C --> C4[Persona Annotated Nodes]
+    C --> C5[Capability Annotated Nodes]
+    C --> C6[Deterministic Ordering Nodes]
+    C --> C7[Distributed Marker Nodes]
+
+---
+
+flowchart TD
+    A1[ScenaAST v2] --> B1[AST to IR]
+    B1 --> C1[ScenaIR]
+    C1 --> D1[IR to EffectiveIR]
+    D1 --> E1[ScenaEffectiveIR]
+    E1 --> F1[ScenaAST.from_effective_ir]
+    F1 --> G1[ValidatedScena]
+    G1 --> H1[ExpandedScena]
+    H1 --> I1[CanonicalScena]
+    I1 --> J1[Evaluator Runtime Intake Envelope]
+
+    B1 --> K1[Ordering Canonicalization]
+    D1 --> K1
+    F1 --> K1
+    K1 --> L1[Deterministic Trace and Digest Markers]
+
+---
+
+flowchart TD
+    A2[Syntax or AST Error] --> B2[E-SCENA-SYNTAX or E-SCENA-AST]
+    C2[Lowering Error] --> D2[E-SCENA-LOWERING]
+    E2[Contract Boundary Error] --> F2[E-SCENA-EVAL-CONTRACT]
+    G2[Persona or Capability Error] --> H2[E-SCENA-PERSONA or E-SCENA-CAPABILITY]
+    I2[Determinism Drift] --> J2[E-SCENA-DETERMINISM]
+    K2[Distributed Marker Error] --> L2[E-SCENA-DIST]
+
+    B2 --> M2[Canonical Error Envelope]
+    D2 --> M2
+    F2 --> M2
+    H2 --> M2
+    J2 --> M2
+    L2 --> M2
+
+    M2 --> N2[Deterministic Propagation]
+    N2 --> O2[Replay Safe Semantic Verdict]
+
+---
+
+flowchart LR
+    P[Canonical Input Semantics] --> Q[Stable Ordering Rules]
+    Q --> R[Canonical Metadata Ordering]
+    R --> S[Deterministic Lowering Output]
+    S --> T[Stable Semantic Digest]
+    T --> U[Replay Comparison]
+    U --> V{Strict Replay}
+    U --> W{Validating Replay}
+    V --> X[Equivalent Semantic Verdict]
+    W --> X
