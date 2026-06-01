@@ -1,0 +1,33 @@
+{
+  "panel_set": "engine",
+  "privacy": {
+    "mode": "public",
+    "exported": true
+  },
+  "panels": [
+    {
+      "metric": "engine_events",
+      "kind": "counter",
+      "query": "sum(sutarti_engine_events_total{subsystem=\"engine\"}) by (operation)",
+      "labels": {
+        "subsystem": "engine"
+      }
+    },
+    {
+      "metric": "registry_events",
+      "kind": "counter",
+      "query": "sum(sutarti_engine_events_total{subsystem=\"registry\"}) by (operation)",
+      "labels": {
+        "subsystem": "registry"
+      }
+    },
+    {
+      "metric": "route_latency",
+      "kind": "histogram",
+      "query": "histogram_quantile(0.95, sum(rate(sutarti_engine_route_duration_seconds_bucket[5m])) by (le, route_name))",
+      "labels": {
+        "subsystem": "engine"
+      }
+    }
+  ]
+}

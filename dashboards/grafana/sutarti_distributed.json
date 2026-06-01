@@ -1,0 +1,59 @@
+{
+  "dashboard_name": "sutarti_distributed",
+  "schema_version": "1.0",
+  "datasources": {
+    "logs": "otlp_logs",
+    "metrics": "prometheus",
+    "traces": "otlp_traces"
+  },
+  "privacy": {
+    "mode": "public",
+    "exported": true
+  },
+  "panels": [
+    {
+      "panel_id": 1401,
+      "title": "Distributed Service Logs",
+      "type": "logs",
+      "query_templates": [
+        "logs{subsystem=\"distributed-service\"}",
+        "logs{subsystem=\"distributed-service\"} | json | trace_id != \"\""
+      ],
+      "layout": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "privacy": {"mode": "public", "exported": true}
+    },
+    {
+      "panel_id": 1402,
+      "title": "Distributed Metrics",
+      "type": "timeseries",
+      "query_templates": [
+        "sum(sutarti_distributed_service_events_total) by (operation)",
+        "sum(sutarti_distributed_service_requests_total) by (operation)"
+      ],
+      "layout": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "privacy": {"mode": "public", "exported": true}
+    },
+    {
+      "panel_id": 1403,
+      "title": "Distributed Trace Timeline",
+      "type": "trace",
+      "query_templates": [
+        "traces{subsystem=\"distributed-service\"}",
+        "traces{operation=~\"remote_execution|remote_registry_sync|remote_substrate_access\"}"
+      ],
+      "layout": {"x": 0, "y": 8, "w": 12, "h": 8},
+      "privacy": {"mode": "public", "exported": true}
+    },
+    {
+      "panel_id": 1404,
+      "title": "Distributed Correlation",
+      "type": "table",
+      "query_templates": [
+        "correlation{subsystem=\"distributed-service\"} | fields execution_id,trace_id,span_id,envelope_id",
+        "correlation{operation=\"route_cross_instance\"} | fields remote_instance_id,trace_id"
+      ],
+      "layout": {"x": 12, "y": 8, "w": 12, "h": 8},
+      "privacy": {"mode": "public", "exported": true}
+    }
+  ]
+}

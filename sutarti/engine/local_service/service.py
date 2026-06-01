@@ -9,6 +9,7 @@ from ..communication.serializer import CanonicalSerializer
 from ..communication.signer import CanonicalSigner
 from ..communication.verifier import CanonicalVerifier
 from ..runtime import SutartiEngine
+from ..telemetry import PrometheusExporter
 from .errors import (
     LocalServiceError,
     LocalServiceLifecycleError,
@@ -45,6 +46,16 @@ class LocalEngineService:
             )
         self.engine.bootstrap()
         self.phase = "running"
+        self.engine.telemetry.emit_log(
+            level="INFO",
+            subsystem="local-service",
+            operation="start",
+            message="local service started",
+            logical_time=self.engine.state.lifecycle_clock,
+            metadata={"visibility": {"mode": "public", "exported": True}},
+            safety_metadata={"privacy_mode": "public"},
+        )
+        self.engine.telemetry.increment_counter("sutarti_local_service_events_total", labels={"operation": "start"})
         return self.status()
 
     def stop(self) -> dict[str, Any]:
@@ -57,6 +68,16 @@ class LocalEngineService:
         if self.phase == "running":
             self.engine.stop()
         self.phase = "stopped"
+        self.engine.telemetry.emit_log(
+            level="INFO",
+            subsystem="local-service",
+            operation="stop",
+            message="local service stopped",
+            logical_time=self.engine.state.lifecycle_clock,
+            metadata={"visibility": {"mode": "public", "exported": True}},
+            safety_metadata={"privacy_mode": "public"},
+        )
+        self.engine.telemetry.increment_counter("sutarti_local_service_events_total", labels={"operation": "stop"})
         return self.status()
 
     def reload(self) -> dict[str, Any]:
@@ -73,6 +94,10 @@ class LocalEngineService:
             "lifecycle_clock": self.engine.state.lifecycle_clock,
             "lifecycle_history": list(self.engine.state.lifecycle_history),
         }
+
+    def metrics_exposition(self, mode: str = "prometheus") -> str:
+        exporter = PrometheusExporter(enable_distributed_exposure=False)
+        return exporter.render_text(self.engine.telemetry.metrics.snapshot(), mode=mode)
 
     def execute_step(self, request: CommunicationEnvelope | dict[str, Any]) -> CommunicationEnvelope:
         return self._handle_request("execute_step", request, self._route_execute_step)
@@ -131,6 +156,14 @@ class LocalEngineService:
             "request": envelope.to_dict(),
             **metadata,
         }
+        span = self.engine.telemetry.start_span(
+            name=f"local_service.{operation}",
+            subsystem="local-service",
+            operation=operation,
+            logical_time=int(metadata["logical_time"]),
+            envelope_id=envelope.envelope_id,
+            attributes={"source_instance": metadata["source_instance"]},
+        )
         self._run_safety("pre", context)
         self._run_verification("pre", context)
         try:
@@ -156,6 +189,26 @@ class LocalEngineService:
             logical_time=metadata["logical_time"],
         )
         context["response"] = response.to_dict()
+        if isinstance(span, dict) and "span_id" in span:
+            self.engine.telemetry.end_span(
+                span_id=str(span["span_id"]),
+                logical_time=int(metadata["logical_time"]),
+                attributes={"status": "ok"},
+            )
+        self.engine.telemetry.emit_log(
+            level="INFO",
+            subsystem="local-service",
+            operation=operation,
+            message="local service request handled",
+            logical_time=int(metadata["logical_time"]),
+            metadata={"request_id": envelope.envelope_id, "visibility": {"mode": "public", "exported": True}},
+            safety_metadata={"privacy_mode": "public"},
+            envelope_id=envelope.envelope_id,
+        )
+        self.engine.telemetry.increment_counter(
+            "sutarti_local_service_requests_total",
+            labels={"operation": operation.replace("-", "_")},
+        )
         self._run_verification("post", context)
         self._run_safety("post", context)
         return response

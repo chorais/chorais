@@ -1,0 +1,22 @@
+{
+  "template_name": "sutarti_engine_correlation",
+  "privacy": {
+    "mode": "public",
+    "exported": true
+  },
+  "nodes": [
+    {"node_id": "execution", "kind": "execution", "key": "execution_id"},
+    {"node_id": "trace", "kind": "trace", "key": "trace_id"},
+    {"node_id": "span", "kind": "span", "key": "span_id"},
+    {"node_id": "envelope", "kind": "message", "key": "envelope_id"}
+  ],
+  "edges": [
+    {"source": "execution", "target": "trace", "relation": "emits"},
+    {"source": "trace", "target": "span", "relation": "contains"},
+    {"source": "span", "target": "envelope", "relation": "references"}
+  ],
+  "projection": {
+    "strict_join": true,
+    "required_keys": ["execution_id", "trace_id", "span_id", "envelope_id"]
+  }
+}

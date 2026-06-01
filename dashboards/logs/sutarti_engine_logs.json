@@ -1,0 +1,22 @@
+{
+  "template_name": "sutarti_engine_logs",
+  "privacy": {
+    "mode": "public",
+    "exported": true
+  },
+  "filters": {
+    "subsystem": ["engine", "registry", "sync"],
+    "level": ["INFO", "WARN", "ERROR"]
+  },
+  "fields": [
+    "event_id",
+    "timestamp",
+    "subsystem",
+    "operation",
+    "execution_id",
+    "route_name",
+    "trace_id",
+    "span_id",
+    "envelope_id"
+  ]
+}

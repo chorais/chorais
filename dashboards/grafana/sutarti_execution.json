@@ -1,0 +1,59 @@
+{
+  "dashboard_name": "sutarti_execution",
+  "schema_version": "1.0",
+  "datasources": {
+    "logs": "otlp_logs",
+    "metrics": "prometheus",
+    "traces": "otlp_traces"
+  },
+  "privacy": {
+    "mode": "public",
+    "exported": true
+  },
+  "panels": [
+    {
+      "panel_id": 1101,
+      "title": "Execution Logs",
+      "type": "logs",
+      "query_templates": [
+        "logs{subsystem=\"execution\"}",
+        "logs{subsystem=\"execution\"} | json | trace_id != \"\""
+      ],
+      "layout": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "privacy": {"mode": "public", "exported": true}
+    },
+    {
+      "panel_id": 1102,
+      "title": "Execution Step Metrics",
+      "type": "timeseries",
+      "query_templates": [
+        "sum(sutarti_engine_events_total{subsystem=\"execution\"}) by (operation)",
+        "sum(sutarti_local_service_requests_total{operation=\"execute_step\"})"
+      ],
+      "layout": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "privacy": {"mode": "public", "exported": true}
+    },
+    {
+      "panel_id": 1103,
+      "title": "Execution Trace Spans",
+      "type": "trace",
+      "query_templates": [
+        "traces{subsystem=\"execution\"}",
+        "traces{operation=\"execute_step\"}"
+      ],
+      "layout": {"x": 0, "y": 8, "w": 12, "h": 8},
+      "privacy": {"mode": "public", "exported": true}
+    },
+    {
+      "panel_id": 1104,
+      "title": "Execution Correlation",
+      "type": "table",
+      "query_templates": [
+        "correlation{subsystem=\"execution\"} | fields execution_id,trace_id,span_id,envelope_id",
+        "correlation{operation=\"execute_step\"} | fields execution_id,route_name"
+      ],
+      "layout": {"x": 12, "y": 8, "w": 12, "h": 8},
+      "privacy": {"mode": "public", "exported": true}
+    }
+  ]
+}

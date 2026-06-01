@@ -1,0 +1,22 @@
+{
+  "template_name": "sutarti_distributed_correlation",
+  "privacy": {
+    "mode": "public",
+    "exported": true
+  },
+  "nodes": [
+    {"node_id": "remote", "kind": "instance", "key": "remote_instance_id"},
+    {"node_id": "execution", "kind": "execution", "key": "execution_id"},
+    {"node_id": "trace", "kind": "trace", "key": "trace_id"},
+    {"node_id": "span", "kind": "span", "key": "span_id"}
+  ],
+  "edges": [
+    {"source": "remote", "target": "execution", "relation": "routes"},
+    {"source": "execution", "target": "trace", "relation": "emits"},
+    {"source": "trace", "target": "span", "relation": "contains"}
+  ],
+  "projection": {
+    "strict_join": true,
+    "required_keys": ["remote_instance_id", "execution_id", "trace_id", "span_id"]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "template_name": "sutarti_distributed_logs",
+  "privacy": {
+    "mode": "public",
+    "exported": true
+  },
+  "filters": {
+    "subsystem": ["distributed-service", "execution", "substrate"],
+    "level": ["INFO", "WARN", "ERROR"]
+  },
+  "fields": [
+    "event_id",
+    "timestamp",
+    "subsystem",
+    "operation",
+    "remote_instance_id",
+    "execution_id",
+    "trace_id",
+    "span_id",
+    "envelope_id"
+  ]
+}

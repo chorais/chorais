@@ -1,0 +1,29 @@
+{
+  "template_name": "sutarti_execution_trace",
+  "privacy": {
+    "mode": "public",
+    "exported": true
+  },
+  "span_groups": [
+    {
+      "group_name": "execution_step",
+      "span_match": {
+        "subsystem": "execution",
+        "operation": "execute_step"
+      },
+      "required_fields": ["trace_id", "span_id", "execution_id"]
+    },
+    {
+      "group_name": "execution_route",
+      "span_match": {
+        "subsystem": "execution",
+        "span_name": "engine.route"
+      },
+      "required_fields": ["trace_id", "span_id", "route_name"]
+    }
+  ],
+  "correlation": {
+    "keys": ["execution_id", "trace_id", "span_id", "envelope_id"],
+    "join_mode": "strict"
+  }
+}

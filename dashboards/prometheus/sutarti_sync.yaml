@@ -1,0 +1,33 @@
+{
+  "panel_set": "sync",
+  "privacy": {
+    "mode": "public",
+    "exported": true
+  },
+  "panels": [
+    {
+      "metric": "sync_events",
+      "kind": "counter",
+      "query": "sum(sutarti_engine_events_total{subsystem=\"sync\"}) by (operation)",
+      "labels": {
+        "subsystem": "sync"
+      }
+    },
+    {
+      "metric": "remote_sync_requests",
+      "kind": "counter",
+      "query": "sum(sutarti_distributed_service_requests_total{operation=\"remote_registry_sync\"})",
+      "labels": {
+        "subsystem": "distributed-service"
+      }
+    },
+    {
+      "metric": "sync_latency",
+      "kind": "histogram",
+      "query": "histogram_quantile(0.95, sum(rate(sutarti_sync_cycle_duration_seconds_bucket[5m])) by (le))",
+      "labels": {
+        "subsystem": "sync"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "panel_set": "substrate",
+  "privacy": {
+    "mode": "public",
+    "exported": true
+  },
+  "panels": [
+    {
+      "metric": "substrate_events",
+      "kind": "counter",
+      "query": "sum(sutarti_engine_events_total{subsystem=\"substrate\"}) by (operation)",
+      "labels": {
+        "subsystem": "substrate"
+      }
+    },
+    {
+      "metric": "substrate_access",
+      "kind": "counter",
+      "query": "sum(sutarti_local_service_requests_total{operation=~\"invoke_tool|read_memory|write_memory\"}) by (operation)",
+      "labels": {
+        "subsystem": "substrate"
+      }
+    },
+    {
+      "metric": "substrate_latency",
+      "kind": "histogram",
+      "query": "histogram_quantile(0.95, sum(rate(sutarti_substrate_access_duration_seconds_bucket[5m])) by (le, operation))",
+      "labels": {
+        "subsystem": "substrate"
+      }
+    }
+  ]
+}

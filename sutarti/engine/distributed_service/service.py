@@ -10,6 +10,7 @@ from ..communication.signer import CanonicalSigner
 from ..communication.transport import RemoteTransport
 from ..communication.verifier import CanonicalVerifier
 from ..runtime import SutartiEngine
+from ..telemetry import PrometheusExporter
 from .errors import (
     DistributedServiceError,
     DistributedServiceLifecycleError,
@@ -49,6 +50,16 @@ class DistributedEngineService:
             )
         self.engine.bootstrap()
         self.phase = "running"
+        self.engine.telemetry.emit_log(
+            level="INFO",
+            subsystem="distributed-service",
+            operation="start",
+            message="distributed service started",
+            logical_time=self.engine.state.lifecycle_clock,
+            metadata={"service_id": self.service_id, "visibility": {"mode": "public", "exported": True}},
+            safety_metadata={"privacy_mode": "public"},
+        )
+        self.engine.telemetry.increment_counter("sutarti_distributed_service_events_total", labels={"operation": "start"})
         return self.status()
 
     def stop(self) -> dict[str, Any]:
@@ -61,6 +72,16 @@ class DistributedEngineService:
         if self.phase == "running":
             self.engine.stop()
         self.phase = "stopped"
+        self.engine.telemetry.emit_log(
+            level="INFO",
+            subsystem="distributed-service",
+            operation="stop",
+            message="distributed service stopped",
+            logical_time=self.engine.state.lifecycle_clock,
+            metadata={"service_id": self.service_id, "visibility": {"mode": "public", "exported": True}},
+            safety_metadata={"privacy_mode": "public"},
+        )
+        self.engine.telemetry.increment_counter("sutarti_distributed_service_events_total", labels={"operation": "stop"})
         return self.status()
 
     def reload(self) -> dict[str, Any]:
@@ -78,6 +99,15 @@ class DistributedEngineService:
             "bindings": list(sorted(self.bindings)),
             "transport_kind": self.transport.transport_kind,
         }
+
+    def metrics_exposition(self, mode: str = "prometheus", *, allow_distributed: bool = False) -> str:
+        if not allow_distributed:
+            raise DistributedServiceSafetyError(
+                code="E-SUT-DS-SAFETY-PRIVACY",
+                message="distributed metrics exposition is disabled",
+            )
+        exporter = PrometheusExporter(enable_distributed_exposure=allow_distributed)
+        return exporter.render_text(self.engine.telemetry.metrics.snapshot(), mode=mode)
 
     def receive_remote_envelope(self, request: CommunicationEnvelope | dict[str, Any]) -> CommunicationEnvelope:
         return self._handle_remote_request("receive_remote_envelope", request, self._route_receive_remote_envelope)
@@ -153,6 +183,14 @@ class DistributedEngineService:
             "request": envelope.to_dict(),
             **metadata,
         }
+        span = self.engine.telemetry.start_span(
+            name=f"distributed_service.{operation}",
+            subsystem="distributed-service",
+            operation=operation,
+            logical_time=int(metadata["logical_time"]),
+            envelope_id=envelope.envelope_id,
+            attributes={"remote_instance_id": metadata["remote_instance_id"]},
+        )
         self._run_safety("pre", context)
         self._run_verification("pre", context)
         try:
@@ -178,6 +216,30 @@ class DistributedEngineService:
             remote_instance=metadata["remote_instance_id"],
         )
         context["response"] = response.to_dict()
+        if isinstance(span, dict) and "span_id" in span:
+            self.engine.telemetry.end_span(
+                span_id=str(span["span_id"]),
+                logical_time=int(metadata["logical_time"]),
+                attributes={"status": "ok"},
+            )
+        self.engine.telemetry.emit_log(
+            level="INFO",
+            subsystem="distributed-service",
+            operation=operation,
+            message="distributed request handled",
+            logical_time=int(metadata["logical_time"]),
+            metadata={
+                "request_id": envelope.envelope_id,
+                "remote_instance_id": metadata["remote_instance_id"],
+                "visibility": {"mode": "public", "exported": True},
+            },
+            safety_metadata={"privacy_mode": "public"},
+            envelope_id=envelope.envelope_id,
+        )
+        self.engine.telemetry.increment_counter(
+            "sutarti_distributed_service_requests_total",
+            labels={"operation": operation.replace("-", "_")},
+        )
         self._run_verification("post", context)
         self._run_safety("post", context)
         return response
@@ -347,15 +409,43 @@ class DistributedEngineService:
         metadata: dict[str, Any],
         envelope: CommunicationEnvelope,
     ) -> Any:
+        from ..sync.sync_messages import SyncMessage
+
         messages = payload.get("messages", [])
         if not isinstance(messages, list):
             raise DistributedServiceRoutingError(
                 code="E-SUT-DS-ROUTE-CROSS-INSTANCE",
                 message="remote_registry_sync requires messages list",
             )
+        normalized_messages: list[SyncMessage] = []
+        for message in messages:
+            if not isinstance(message, dict):
+                raise DistributedServiceRoutingError(
+                    code="E-SUT-DS-ROUTE-CROSS-INSTANCE",
+                    message="remote_registry_sync messages must be mappings",
+                )
+            sync_message = SyncMessage(
+                mode=str(message.get("mode", "push")),
+                message_type=str(message.get("message_type", "registry_delta")),
+                source=str(message.get("source", metadata["remote_instance_id"])),
+                target=message.get("target"),
+                family=str(message.get("family", "workspace")),
+                entries=list(message.get("entries", [])),
+                registry_id=str(message.get("registry_id", "")),
+                payload=dict(message.get("payload", {})) if isinstance(message.get("payload", {}), dict) else {},
+                provenance=dict(message.get("provenance", {})) if isinstance(message.get("provenance", {}), dict) else {},
+                timing_metadata={
+                    "logical_time": int(message.get("logical_time", metadata["logical_time"])),
+                    "cadence": int(message.get("cadence", 0)),
+                },
+                hops=int(message.get("hops", 0)),
+                max_hops=int(message.get("max_hops", 0)),
+                metadata=dict(message.get("metadata", {})) if isinstance(message.get("metadata", {}), dict) else {},
+            )
+            normalized_messages.append(sync_message.canonicalize().sign())
         return self.engine.route_cross_instance(
             "remote_registry_sync",
-            messages,
+            normalized_messages,
             remote_instance_id=metadata["remote_instance_id"],
             remote_version=metadata["remote_version"],
             logical_time=int(metadata["logical_time"]),

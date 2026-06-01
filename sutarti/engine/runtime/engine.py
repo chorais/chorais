@@ -13,6 +13,7 @@ from .errors import (
     EngineVerificationError,
 )
 from .state import EngineState
+from ..telemetry import OTELExporter, PrometheusExporter, TelemetryRuntime
 
 
 @dataclass(slots=True)
@@ -21,6 +22,7 @@ class SutartiEngine:
 
     config: EngineConfig = field(default_factory=EngineConfig)
     state: EngineState = field(default_factory=EngineState)
+    telemetry: TelemetryRuntime = field(default_factory=TelemetryRuntime)
 
     def bootstrap(self) -> EngineState:
         self.init_engine()
@@ -46,6 +48,15 @@ class SutartiEngine:
         self.state.verification_hooks = self._build_verification_hooks()
         self.state.route_table = self._build_route_table()
         self.state.metadata.setdefault("lifecycle", "init")
+        self.telemetry.configure(self.config.metadata)
+        self._emit_telemetry(
+            level="INFO",
+            subsystem="engine",
+            operation="init_engine",
+            message="engine initialized",
+            logical_time=self.state.lifecycle_clock,
+            metadata={"phase": self.state.phase, "visibility": {"mode": "public", "exported": True}},
+        )
         return self.state
 
     def load_registry(self) -> EngineState:
@@ -53,6 +64,14 @@ class SutartiEngine:
         self._invoke_subsystem("registry", "load", {"phase": self.state.phase}, lambda: self._load_registry_hub())
         self.state.metadata["registry_loaded"] = True
         self._mark_loaded_phase()
+        self._emit_telemetry(
+            level="INFO",
+            subsystem="registry",
+            operation="load_registry",
+            message="registry loaded",
+            logical_time=self.state.lifecycle_clock,
+            metadata={"phase": self.state.phase, "visibility": {"mode": "public", "exported": True}},
+        )
         return self.state
 
     def load_substrate(self) -> EngineState:
@@ -65,6 +84,14 @@ class SutartiEngine:
         self._invoke_subsystem("substrate", "load", {"phase": self.state.phase}, lambda: self._load_substrate_runtime())
         self.state.metadata["substrate_loaded"] = True
         self._mark_loaded_phase()
+        self._emit_telemetry(
+            level="INFO",
+            subsystem="substrate",
+            operation="load_substrate",
+            message="substrate loaded",
+            logical_time=self.state.lifecycle_clock,
+            metadata={"phase": self.state.phase, "visibility": {"mode": "public", "exported": True}},
+        )
         return self.state
 
     def load_execution(self) -> EngineState:
@@ -75,8 +102,27 @@ class SutartiEngine:
                 message="substrate and sync must be loaded before execution",
             )
         self._invoke_subsystem("execution", "load", {"phase": self.state.phase}, lambda: self._load_execution_runtime())
+        self.state.persona_registry = self._load_persona_registry()
+        self.state.persona_memory = self._load_persona_memory()
+        self.state.scena_registry = self._load_scena_registry()
+        self.state.scena_graph_builder = self._load_scena_graph_builder()
+        self.state.scena_transition_engine = self._load_scena_transition_engine()
+        self.state.scena_adapter = self._load_scena_adapter()
+        self.state.persona_adapter = self._load_persona_adapter()
         self.state.metadata["execution_loaded"] = True
+        self.state.metadata["persona_loaded"] = True
+        self.state.metadata["persona_memory_loaded"] = True
+        self.state.metadata["scena_loaded"] = True
+        self.state.metadata["scena_graph_loaded"] = True
         self._mark_loaded_phase()
+        self._emit_telemetry(
+            level="INFO",
+            subsystem="execution",
+            operation="load_execution",
+            message="execution loaded",
+            logical_time=self.state.lifecycle_clock,
+            metadata={"phase": self.state.phase, "visibility": {"mode": "public", "exported": True}},
+        )
         return self.state
 
     def load_sync(self) -> EngineState:
@@ -89,6 +135,14 @@ class SutartiEngine:
         self._invoke_subsystem("sync", "load", {"phase": self.state.phase}, lambda: self._load_sync_runtime())
         self.state.metadata["sync_loaded"] = True
         self._mark_loaded_phase()
+        self._emit_telemetry(
+            level="INFO",
+            subsystem="sync",
+            operation="load_sync",
+            message="sync loaded",
+            logical_time=self.state.lifecycle_clock,
+            metadata={"phase": self.state.phase, "visibility": {"mode": "public", "exported": True}},
+        )
         return self.state
 
     def load_communication(self) -> EngineState:
@@ -96,6 +150,14 @@ class SutartiEngine:
         self._invoke_subsystem("communication", "load", {"phase": self.state.phase}, lambda: self._load_communication_runtime())
         self.state.metadata["communication_loaded"] = True
         self._mark_loaded_phase()
+        self._emit_telemetry(
+            level="INFO",
+            subsystem="communication",
+            operation="load_communication",
+            message="communication loaded",
+            logical_time=self.state.lifecycle_clock,
+            metadata={"phase": self.state.phase, "visibility": {"mode": "public", "exported": True}},
+        )
         return self.state
 
     def verify_engine(self) -> EngineState:
@@ -132,6 +194,14 @@ class SutartiEngine:
         )
         self.state.mark_verified()
         self.state.metadata["lifecycle"] = "verify"
+        self._emit_telemetry(
+            level="INFO",
+            subsystem="engine",
+            operation="verify_engine",
+            message="engine verification completed",
+            logical_time=self.state.lifecycle_clock,
+            metadata={"phase": self.state.phase, "visibility": {"mode": "public", "exported": True}},
+        )
         return self.state
 
     def ready(self) -> EngineState:
@@ -140,6 +210,14 @@ class SutartiEngine:
             self.verify_engine()
         self.state.mark_ready()
         self.state.metadata["lifecycle"] = "ready"
+        self._emit_telemetry(
+            level="INFO",
+            subsystem="engine",
+            operation="ready",
+            message="engine ready",
+            logical_time=self.state.lifecycle_clock,
+            metadata={"phase": self.state.phase, "visibility": {"mode": "public", "exported": True}},
+        )
         return self.state
 
     def route(
@@ -161,6 +239,13 @@ class SutartiEngine:
             )
 
         source = source_instance or self.state.registry_hub.local_instance_id
+        span = self.telemetry.start_span(
+            name=f"engine.route.{route_name}",
+            subsystem="engine",
+            operation="route",
+            logical_time=int(logical_time),
+            attributes={"route_name": route_name, "target_instance": target_instance or ""},
+        )
         context = {
             "route_name": route_name,
             "source_instance": source,
@@ -185,6 +270,20 @@ class SutartiEngine:
         context["result"] = result
         self._run_global_verification("post", route_table[route_name], context)
         self._run_global_safety("post", route_table[route_name], context)
+        if isinstance(span, dict) and "span_id" in span:
+            self.telemetry.end_span(
+                span_id=str(span["span_id"]),
+                logical_time=int(logical_time),
+                attributes={"status": "ok"},
+            )
+        self._emit_telemetry(
+            level="INFO",
+            subsystem="engine",
+            operation="route",
+            message="engine route executed",
+            logical_time=int(logical_time),
+            metadata={"route_name": route_name, "source_instance": source, "visibility": {"mode": "public", "exported": True}},
+        )
         return result
 
     def route_cross_instance(
@@ -200,6 +299,19 @@ class SutartiEngine:
         self._ensure_phase({"ready", "started"}, operation="route_cross_instance")
         self._verify_remote_identity(remote_instance_id)
         self._verify_remote_version(remote_version)
+        self._emit_telemetry(
+            level="INFO",
+            subsystem="engine",
+            operation="route_cross_instance",
+            message="cross-instance route invoked",
+            logical_time=int(logical_time),
+            metadata={
+                "route_name": route_name,
+                "remote_instance_id": remote_instance_id,
+                "remote_version": remote_version,
+                "visibility": {"mode": "public", "exported": True},
+            },
+        )
 
         if route_name == "remote_registry_sync":
             return self.route("sync_to_registry", payload, logical_time=logical_time, source_instance=remote_instance_id)
@@ -259,6 +371,14 @@ class SutartiEngine:
                 details={"phase": self.state.phase},
             )
         self.state.mark_started()
+        self._emit_telemetry(
+            level="INFO",
+            subsystem="engine",
+            operation="start",
+            message="engine started",
+            logical_time=self.state.lifecycle_clock,
+            metadata={"phase": self.state.phase, "visibility": {"mode": "public", "exported": True}},
+        )
         return self.state
 
     def stop(self) -> EngineState:
@@ -269,11 +389,39 @@ class SutartiEngine:
                 details={"phase": self.state.phase},
             )
         self.state.mark_stopped()
+        self._emit_telemetry(
+            level="INFO",
+            subsystem="engine",
+            operation="stop",
+            message="engine stopped",
+            logical_time=self.state.lifecycle_clock,
+            metadata={"phase": self.state.phase, "visibility": {"mode": "public", "exported": True}},
+        )
         return self.state
 
     def reset(self) -> EngineState:
         self.state = EngineState()
+        self._emit_telemetry(
+            level="INFO",
+            subsystem="engine",
+            operation="reset",
+            message="engine reset",
+            logical_time=0,
+            metadata={"phase": self.state.phase, "visibility": {"mode": "public", "exported": True}},
+        )
         return self.state
+
+    def export_telemetry_otlp(self, transport: Any | None = None) -> dict[str, Any]:
+        exporter = OTELExporter(transport=transport)
+        return exporter.export(
+            logs=list(self.telemetry.logger.events),
+            metrics=self.telemetry.metrics.snapshot(),
+            spans=list(self.telemetry.tracer.completed_spans),
+        )
+
+    def export_telemetry_metrics(self, mode: str = "prometheus", *, allow_distributed: bool = False) -> str:
+        exporter = PrometheusExporter(enable_distributed_exposure=allow_distributed)
+        return exporter.render_text(self.telemetry.metrics.snapshot(), mode=mode)
 
     def _ensure_phase(self, allowed: set[str], *, operation: str) -> None:
         if self.state.phase not in allowed:
@@ -386,6 +534,14 @@ class SutartiEngine:
             try:
                 hook({"phase": phase, **context})
             except Exception as exc:
+                self._emit_telemetry(
+                    level="ERROR",
+                    subsystem="engine",
+                    operation="global_safety",
+                    message="global safety rejected operation",
+                    logical_time=int(context.get("logical_time", 0)),
+                    metadata={"phase": phase, "subsystem": subsystem, "error": str(exc), "visibility": {"mode": "public", "exported": True}},
+                )
                 raise EngineSafetyError(
                     code="E-SUT-ENG-SAFETY",
                     message="global safety enforcement rejected operation",
@@ -406,6 +562,14 @@ class SutartiEngine:
             try:
                 hook({"phase": phase, **context})
             except Exception as exc:
+                self._emit_telemetry(
+                    level="ERROR",
+                    subsystem="engine",
+                    operation="global_verification",
+                    message="global verification rejected operation",
+                    logical_time=int(context.get("logical_time", 0)),
+                    metadata={"phase": phase, "subsystem": subsystem, "error": str(exc), "visibility": {"mode": "public", "exported": True}},
+                )
                 raise EngineVerificationError(
                     code="E-SUT-ENG-VERIFY",
                     message="global verification rejected operation",
@@ -527,31 +691,15 @@ class SutartiEngine:
         return self.state.sync_runtime.dispatch([message])
 
     def _route_execution_to_substrate(self, payload: Any, *, source: str, logical_time: int) -> Any:
-        steps = list(payload.get("steps", [])) if isinstance(payload, dict) else []
-        return self.state.execution_runtime.execute(
-            steps,
-            logical_time=logical_time,
-            requester_instance=source,
-        )
+        return self._execute_persona_aware(payload, logical_time=logical_time, requester_instance=source)
 
     def _route_execution_to_registry(self, payload: Any, *, source: str, logical_time: int) -> Any:
-        steps = list(payload.get("steps", [])) if isinstance(payload, dict) else []
-        return self.state.execution_runtime.execute(
-            steps,
-            registry_hub=self.state.registry_hub,
-            logical_time=logical_time,
-            requester_instance=source,
-        )
+        return self._execute_persona_aware(payload, registry_hub=self.state.registry_hub, logical_time=logical_time, requester_instance=source)
 
     def _route_execution_to_communication(self, payload: Any, *, source: str, logical_time: int) -> Any:
         from ..communication.envelope import CommunicationEnvelope
 
-        steps = list(payload.get("steps", [])) if isinstance(payload, dict) else []
-        execution_result = self.state.execution_runtime.execute(
-            steps,
-            logical_time=logical_time,
-            requester_instance=source,
-        )
+        execution_result = self._execute_persona_aware(payload, logical_time=logical_time, requester_instance=source)
         envelope = CommunicationEnvelope.build(
             payload=execution_result["envelope"],
             metadata={
@@ -721,6 +869,202 @@ class SutartiEngine:
             verifier=communication.get("verifier") or CanonicalVerifier(),
         )
 
+    def _load_persona_registry(self) -> Any:
+        from ...persona import PersonaRegistry
+
+        registry = PersonaRegistry(telemetry=self.telemetry)
+        registry.load_from_memory(self._default_persona_definition())
+        return registry
+
+    def _load_persona_adapter(self) -> Any:
+        from ...persona import PersonaExecutionAdapter
+
+        return PersonaExecutionAdapter(registry=self.state.persona_registry, memory=self.state.persona_memory, scena=self.state.scena_adapter)
+
+    def _load_persona_memory(self) -> Any:
+        from ...persona import PersonaMemoryAdapter
+
+        return PersonaMemoryAdapter(telemetry=self.telemetry)
+
+    def _load_scena_registry(self) -> Any:
+        from ...scena import ScenaRegistry
+
+        registry = ScenaRegistry(telemetry=self.telemetry)
+        registry.load_from_memory(self._default_scena_definition())
+        return registry
+
+    def _load_scena_adapter(self) -> Any:
+        from ...scena import ScenaExecutionAdapter
+
+        return ScenaExecutionAdapter(
+            registry=self.state.scena_registry,
+            graph_builder=self.state.scena_graph_builder,
+            transition_engine=self.state.scena_transition_engine,
+            telemetry=self.telemetry,
+        )
+
+    def _load_scena_graph_builder(self) -> Any:
+        from ...scena import ScenaGraphBuilder
+
+        return ScenaGraphBuilder(telemetry=self.telemetry)
+
+    def _load_scena_transition_engine(self) -> Any:
+        from ...scena import ScenaTransitionEngine
+
+        return ScenaTransitionEngine()
+
+    def _default_persona_definition(self) -> dict[str, Any]:
+        return {
+            "persona_id": "sutarti.bootstrap",
+            "persona_version": "1.0.0",
+            "persona_name": "Sutarti Bootstrap Persona",
+            "persona_description": "Deterministic bootstrap persona for single-persona execution.",
+            "capabilities": ["execute"],
+            "constraints": ["deterministic_only", "single_persona"],
+            "safety_rules": [
+                "require_capability_execute",
+                "require_deterministic_execution",
+                "require_public_metadata",
+                "require_version_match",
+            ],
+            "verification_rules": [
+                "verify_contract_hash",
+                "verify_execution_request",
+            ],
+            "metadata": {
+                "lane": "sutarti",
+                "semantic_name": "persona.implementation.bootstrap",
+                "visibility": {"mode": "public", "exported": True},
+            },
+        }
+
+    def _default_scena_definition(self) -> dict[str, Any]:
+        return {
+            "scena_id": "sutarti.bootstrap.scena",
+            "scena_version": "1.0.0",
+            "scena_type": "flow",
+            "scena_visibility": "public",
+            "scena_metadata": {
+                "scena_description": "Deterministic bootstrap scena for single-surface execution.",
+                "scena_tags": ["bootstrap", "sutarti"],
+                "scena_capabilities": ["execute"],
+                "scena_constraints": ["deterministic_only", "single_path"],
+                "scena_telemetry_metadata": {
+                    "lane": "sutarti",
+                    "semantic_name": "scena.implementation.bootstrap",
+                    "visibility": {"mode": "public", "exported": True},
+                },
+            },
+            "scena_nodes": [
+                {"node_id": "start.bootstrap", "node_type": "start", "node_metadata": {}},
+                {
+                    "node_id": "map.bootstrap",
+                    "node_type": "mapping",
+                    "node_metadata": {"mapping": {"bootstrap": "ready", "lane": "sutarti"}},
+                },
+                {"node_id": "end.bootstrap", "node_type": "end", "node_metadata": {}},
+            ],
+            "scena_transitions": {
+                "start.bootstrap": {"next": "map.bootstrap"},
+                "map.bootstrap": {"next": "end.bootstrap"},
+            },
+        }
+
+    def _execute_persona_aware(
+        self,
+        payload: Any,
+        *,
+        registry_hub: Any | None = None,
+        logical_time: int,
+        requester_instance: str,
+    ) -> Any:
+        body = payload if isinstance(payload, dict) else {}
+        steps = list(body.get("steps", []))
+        persona_id = body.get("persona_id")
+        scena_id = body.get("scena_id")
+        if not persona_id and scena_id:
+            if self.state.scena_adapter is None or self.state.scena_registry is None:
+                raise EngineBootstrapError(
+                    code="E-SUT-ENG-WIRING-EXECUTION",
+                    message="scena bootstrap runtime is not loaded",
+                )
+            execution = self.state.scena_adapter.execute(
+                self.state.execution_runtime,
+                scena_id=str(scena_id),
+                scena_version=str(body.get("scena_version", "")) or None,
+                logical_time=int(logical_time),
+                requester_instance=requester_instance,
+                registry_hub=registry_hub,
+                metadata=dict(body.get("scena_metadata", {})) if isinstance(body.get("scena_metadata", {}), dict) else {},
+                decision_inputs=dict(body.get("scena_decision_inputs", {})) if isinstance(body.get("scena_decision_inputs", {}), dict) else {},
+                persona_id=str(body.get("persona_id", "")) or None,
+                persona_adapter=self.state.persona_adapter,
+            )
+            self._emit_telemetry(
+                level="INFO",
+                subsystem="execution",
+                operation="scena_execute",
+                message="scena execution executed",
+                logical_time=int(logical_time),
+                metadata={
+                    "scena_id": str(scena_id),
+                    "requester_instance": requester_instance,
+                    "visibility": {"mode": "public", "exported": True},
+                },
+                execution_id=str(execution.get("execution_id", "")) or None,
+                envelope_id=str(execution.get("envelope", {}).get("envelope_id", "")) if isinstance(execution.get("envelope"), dict) else None,
+                lineage=dict(execution.get("lineage", {})) if isinstance(execution.get("lineage", {}), dict) else None,
+            )
+            return execution
+        if not persona_id:
+            return self.state.execution_runtime.execute(
+                steps,
+                registry_hub=registry_hub,
+                logical_time=logical_time,
+                requester_instance=requester_instance,
+            )
+        if self.state.persona_adapter is None or self.state.persona_registry is None:
+            raise EngineBootstrapError(
+                code="E-SUT-ENG-WIRING-EXECUTION",
+                message="persona bootstrap runtime is not loaded",
+            )
+        execution = self.state.persona_adapter.execute(
+            self.state.execution_runtime,
+            persona_id=str(persona_id),
+            persona_version=str(body.get("persona_version", "")) or None,
+            steps=steps,
+            registry_hub=registry_hub,
+            logical_time=int(logical_time),
+            requester_instance=requester_instance,
+            metadata=dict(body.get("persona_metadata", {})) if isinstance(body.get("persona_metadata", {}), dict) else {},
+            memory_operations=list(body.get("persona_memory_operations", [])) if isinstance(body.get("persona_memory_operations", []), list) else [],
+            scena_request={
+                "scena_id": str(scena_id),
+                "scena_version": str(body.get("scena_version", "")) or None,
+                "metadata": dict(body.get("scena_metadata", {})) if isinstance(body.get("scena_metadata", {}), dict) else {},
+                "decision_inputs": dict(body.get("scena_decision_inputs", {})) if isinstance(body.get("scena_decision_inputs", {}), dict) else {},
+                "logical_time": int(logical_time),
+            }
+            if scena_id
+            else None,
+        )
+        self._emit_telemetry(
+            level="INFO",
+            subsystem="execution",
+            operation="persona_execute",
+            message="persona execution executed",
+            logical_time=int(logical_time),
+            metadata={
+                "persona_id": str(persona_id),
+                "requester_instance": requester_instance,
+                "visibility": {"mode": "public", "exported": True},
+            },
+            execution_id=str(execution.get("execution_id", "")) or None,
+            envelope_id=str(execution.get("envelope", {}).get("envelope_id", "")) if isinstance(execution.get("envelope"), dict) else None,
+            lineage=dict(execution.get("lineage", {})) if isinstance(execution.get("lineage", {}), dict) else None,
+        )
+        return execution
+
     def _load_safety_runtime(self) -> Any:
         return {
             "registry": self._registry_safety_hook,
@@ -810,6 +1154,36 @@ class SutartiEngine:
 
     def _global_post_verify(self, payload: Any) -> None:
         return None
+
+    def _emit_telemetry(
+        self,
+        *,
+        level: str,
+        subsystem: str,
+        operation: str,
+        message: str,
+        logical_time: int,
+        metadata: dict[str, Any] | None = None,
+        execution_id: str | None = None,
+        envelope_id: str | None = None,
+        lineage: dict[str, Any] | None = None,
+    ) -> None:
+        self.telemetry.emit_log(
+            level=level,
+            subsystem=subsystem,
+            operation=operation,
+            message=message,
+            logical_time=int(logical_time),
+            metadata=metadata or {"visibility": {"mode": "public", "exported": True}},
+            safety_metadata={"privacy_mode": "public"},
+            execution_id=execution_id,
+            envelope_id=envelope_id,
+            lineage=lineage,
+        )
+        self.telemetry.increment_counter(
+            "sutarti_engine_events_total",
+            labels={"subsystem": subsystem.replace("-", "_"), "operation": operation.replace("-", "_")},
+        )
 
 
 __all__ = ["SutartiEngine"]

@@ -1,0 +1,59 @@
+{
+  "dashboard_name": "sutarti_substrate",
+  "schema_version": "1.0",
+  "datasources": {
+    "logs": "otlp_logs",
+    "metrics": "prometheus",
+    "traces": "otlp_traces"
+  },
+  "privacy": {
+    "mode": "public",
+    "exported": true
+  },
+  "panels": [
+    {
+      "panel_id": 1301,
+      "title": "Substrate Logs",
+      "type": "logs",
+      "query_templates": [
+        "logs{subsystem=\"substrate\"}",
+        "logs{subsystem=\"substrate\"} | json | execution_id != \"\""
+      ],
+      "layout": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "privacy": {"mode": "public", "exported": true}
+    },
+    {
+      "panel_id": 1302,
+      "title": "Substrate Access Metrics",
+      "type": "timeseries",
+      "query_templates": [
+        "sum(sutarti_engine_events_total{subsystem=\"substrate\"}) by (operation)",
+        "sum(sutarti_local_service_requests_total{operation=~\"invoke_tool|read_memory|write_memory\"}) by (operation)"
+      ],
+      "layout": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "privacy": {"mode": "public", "exported": true}
+    },
+    {
+      "panel_id": 1303,
+      "title": "Substrate Trace Timeline",
+      "type": "trace",
+      "query_templates": [
+        "traces{subsystem=\"substrate\"}",
+        "traces{operation=\"remote_substrate_access\"}"
+      ],
+      "layout": {"x": 0, "y": 8, "w": 12, "h": 8},
+      "privacy": {"mode": "public", "exported": true}
+    },
+    {
+      "panel_id": 1304,
+      "title": "Substrate Correlation",
+      "type": "table",
+      "query_templates": [
+        "correlation{subsystem=\"substrate\"} | fields envelope_id,trace_id,span_id",
+        "correlation{operation=\"invoke_tool\"} | fields execution_id,envelope_id"
+      ],
+      "layout": {"x": 12, "y": 8, "w": 12, "h": 8},
+      "privacy": {"mode": "public", "exported": true}
+    }
+  ]
+}

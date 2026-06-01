@@ -1,0 +1,29 @@
+{
+  "template_name": "sutarti_sync_trace",
+  "privacy": {
+    "mode": "public",
+    "exported": true
+  },
+  "span_groups": [
+    {
+      "group_name": "sync_cycle",
+      "span_match": {
+        "subsystem": "sync",
+        "operation": "run_sync_cycle"
+      },
+      "required_fields": ["trace_id", "span_id", "sync_message_id"]
+    },
+    {
+      "group_name": "remote_sync",
+      "span_match": {
+        "subsystem": "distributed-service",
+        "operation": "remote_registry_sync"
+      },
+      "required_fields": ["trace_id", "span_id", "remote_instance_id"]
+    }
+  ],
+  "correlation": {
+    "keys": ["sync_message_id", "trace_id", "span_id", "envelope_id"],
+    "join_mode": "strict"
+  }
+}

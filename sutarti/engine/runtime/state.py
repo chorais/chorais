@@ -20,6 +20,13 @@ class EngineState:
     sync_runtime: Any | None = None
     substrate_runtime: Any | None = None
     execution_runtime: Any | None = None
+    persona_registry: Any | None = None
+    persona_adapter: Any | None = None
+    persona_memory: Any | None = None
+    scena_registry: Any | None = None
+    scena_adapter: Any | None = None
+    scena_graph_builder: Any | None = None
+    scena_transition_engine: Any | None = None
     safety_runtime: Any | None = None
     verification_hooks: dict[str, list[Any]] = field(default_factory=dict)
     route_table: dict[str, str] = field(default_factory=dict)
