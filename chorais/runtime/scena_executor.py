@@ -1322,6 +1322,8 @@ class ScenaExecutor:
         return value
 
     def _execute_builtin_pipe(self, pipe_name: str, value: Any, args: dict[str, Any]) -> Any:
+        # Scena built-ins are runtime intrinsics for node execution only.
+        # They do not participate in Chord interpolation filters or governed Chorais pipe registries.
         if pipe_name == "string.strip":
             if not isinstance(value, str):
                 raise PipeTypeError("string.strip requires string input")
@@ -1382,6 +1384,7 @@ class ScenaExecutor:
 
     @staticmethod
     def _is_builtin_pipe(pipe_name: str) -> bool:
+        # Keep intrinsic namespaced tokens to avoid collisions with interpolation filter names.
         return pipe_name in {
             "string.strip",
             "string.upper",

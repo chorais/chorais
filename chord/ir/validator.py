@@ -37,7 +37,7 @@ from chord.ir.types import (
     NullIR,
     NumberIR,
     OverrideIR,
-    PipeCallIR,
+    FilterCallIR,
     PersonaIR,
     ProviderConfigIR,
     ReferenceIR,
@@ -483,12 +483,12 @@ class IRValidator:
                     for interp_path, interpolation in self._collect_interpolations(
                         f"{map_path}[{field_name}]", field_value
                     ):
-                        if interpolation.pipes:
+                        if interpolation.filters:
                             issues.append(
                                 IRValidationIssue(
                                     code="minor.assembly.complex_interpolation_disallowed",
-                                    message="Minor assembly disallows interpolation pipes",
-                                    path=f"{interp_path}.pipes",
+                                    message="Minor assembly disallows interpolation filters",
+                                    path=f"{interp_path}.filters",
                                 )
                             )
                         if interpolation.format is not None:
@@ -761,66 +761,66 @@ class IRValidator:
                 if (
                     isinstance(part.format, str)
                     and part.format.strip()
-                    and isinstance(part.pipes, list)
-                    and len(part.pipes) > 0
+                    and isinstance(part.filters, list)
+                    and len(part.filters) > 0
                 ):
                     issues.append(
                         IRValidationIssue(
                             code="value.interpolation_format_pipe_conflict",
                             message=(
-                                "Interpolation cannot define both format and pipes; "
+                                "Interpolation cannot define both format and filters; "
                                 "choose one style per interpolation"
                             ),
                             path=part_path,
                         )
                     )
 
-                if not isinstance(part.pipes, list):
+                if not isinstance(part.filters, list):
                     issues.append(
                         IRValidationIssue(
                             code="value.invalid_interpolation_structure",
-                            message="InterpolationIR.pipes must be list[PipeCallIR]",
-                            path=f"{part_path}.pipes",
+                            message="InterpolationIR.filters must be list[FilterCallIR]",
+                            path=f"{part_path}.filters",
                         )
                     )
                 else:
-                    for pipe_idx, pipe in enumerate(part.pipes):
-                        pipe_path = f"{part_path}.pipes[{pipe_idx}]"
-                        if not isinstance(pipe, PipeCallIR):
+                    for filter_idx, filter_call in enumerate(part.filters):
+                        filter_path = f"{part_path}.filters[{filter_idx}]"
+                        if not isinstance(filter_call, FilterCallIR):
                             issues.append(
                                 IRValidationIssue(
                                     code="value.invalid_interpolation_structure",
-                                    message="InterpolationIR.pipes entries must be PipeCallIR",
-                                    path=pipe_path,
+                                    message="InterpolationIR.filters entries must be FilterCallIR",
+                                    path=filter_path,
                                 )
                             )
                             continue
 
-                        if not isinstance(pipe.name, str) or not pipe.name.strip():
+                        if not isinstance(filter_call.name, str) or not filter_call.name.strip():
                             issues.append(
                                 IRValidationIssue(
                                     code="value.invalid_interpolation_structure",
-                                    message="PipeCallIR.name must be non-empty string",
-                                    path=f"{pipe_path}.name",
+                                    message="FilterCallIR.name must be non-empty string",
+                                    path=f"{filter_path}.name",
                                 )
                             )
 
-                        if not isinstance(pipe.args, list):
+                        if not isinstance(filter_call.args, list):
                             issues.append(
                                 IRValidationIssue(
                                     code="value.invalid_interpolation_structure",
-                                    message="PipeCallIR.args must be list[str]",
-                                    path=f"{pipe_path}.args",
+                                    message="FilterCallIR.args must be list[ValueIR]",
+                                    path=f"{filter_path}.args",
                                 )
                             )
                         else:
-                            for arg_idx, arg in enumerate(pipe.args):
-                                if not isinstance(arg, str):
+                            for arg_idx, arg in enumerate(filter_call.args):
+                                if not isinstance(arg, ValueIR):
                                     issues.append(
                                         IRValidationIssue(
                                             code="value.invalid_interpolation_structure",
-                                            message="PipeCallIR.args entries must be strings",
-                                            path=f"{pipe_path}.args[{arg_idx}]",
+                                            message="FilterCallIR.args entries must be ValueIR",
+                                            path=f"{filter_path}.args[{arg_idx}]",
                                         )
                                     )
 

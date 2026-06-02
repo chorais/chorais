@@ -35,6 +35,13 @@ _EPHEMERAL_IDENTITY_KEYS: frozenset[str] = frozenset(
         "runtime_metadata",
         "identity_contract",
         "replay_sealing_contract",
+        "persistence_contract",
+        "projection_contract",
+        "projection_metadata",
+        "distributed_projection",
+        "boundary_context",
+        "diagnostics",
+        "protection_contract",
     }
 )
 
@@ -145,6 +152,13 @@ def validate_declared_identity_hash(
     declared_hash = str(declared.get("hash") or "").strip()
     if not declared_hash:
         return True, None, None
+
+    declared_payload = declared.get("payload")
+    if isinstance(declared_payload, Mapping):
+        payload_map = _canonicalize(dict(declared_payload))
+        expected = compute_identity_hash(payload_map)
+        return declared_hash == expected, declared_hash, expected
+
     expected = build_identity_contract(
         category=category,
         name=name,
@@ -166,18 +180,24 @@ def _declared_protection_class(metadata_extensions: Mapping[str, Any]) -> str | 
 
 def _adapter_fingerprint(adapter: Any) -> dict[str, str]:
     adapter_type = type(adapter)
-    return {
+    fingerprint: dict[str, str] = {
         "type": f"{adapter_type.__module__}.{adapter_type.__qualname__}",
-        "repr": repr(adapter),
     }
+    stable_ref = getattr(adapter, "canonical_id", None) or getattr(adapter, "adapter_id", None)
+    if isinstance(stable_ref, str) and stable_ref.strip():
+        fingerprint["id"] = stable_ref.strip()
+    return fingerprint
 
 
 def _metadata_identity_snapshot(metadata_extensions: Mapping[str, Any]) -> dict[str, Any]:
     snapshot: dict[str, Any] = {}
-    for key, value in sorted(metadata_extensions.items()):
+    for key, value in sorted(metadata_extensions.items(), key=lambda item: str(item[0])):
         if key in {"runtime_context", "identity_contract"}:
             continue
-        snapshot[key] = _canonicalize(value)
+        key_s = str(key)
+        if key_s in _EPHEMERAL_IDENTITY_KEYS:
+            continue
+        snapshot[key_s] = _canonicalize(value)
     return snapshot
 
 

@@ -33,7 +33,7 @@ from chord.ir.types import (
     OverrideIR,
     PersonaEffectiveIR,
     PersonaIR,
-    PipeCallIR,
+    FilterCallIR,
     ReferenceIR,
     SignalIR,
     StringIR,
@@ -502,21 +502,22 @@ class _Emitter:
                     f"Unsupported interpolation part type: {type(part).__name__}"
                 )
             path = ".".join(part.reference.path)
-            if part.pipes:
-                rendered.append("${" + path + ":" + self._render_pipe_chain(part.pipes) + "}")
+            if part.filters:
+                rendered.append("${" + path + ":" + self._render_filter_chain(part.filters) + "}")
             elif part.format:
                 rendered.append("${" + path + ":" + part.format + "}")
             else:
                 rendered.append("{{" + path + "}}")
         return "".join(rendered)
 
-    def _render_pipe_chain(self, pipes: list[PipeCallIR]) -> str:
+    def _render_filter_chain(self, filters: list[FilterCallIR]) -> str:
         rendered: list[str] = []
-        for pipe in pipes:
-            if pipe.args:
-                rendered.append(f"{pipe.name}({', '.join(pipe.args)})")
+        for filter_call in filters:
+            if filter_call.args:
+                rendered_args = [self._render_inline_value(arg) for arg in filter_call.args]
+                rendered.append(f"{filter_call.name}({', '.join(rendered_args)})")
             else:
-                rendered.append(pipe.name)
+                rendered.append(filter_call.name)
         return "|".join(rendered)
 
     def _emit_named_map_block(self, name: str, mapping: dict[str, ValueIR], indent: str) -> list[str]:

@@ -13,7 +13,7 @@ from chord.ir.types import (
     ListIR,
     MapIR,
     PersonaIR,
-    PipeCallIR,
+    FilterCallIR,
     StringIR,
     ValueIR,
 )
@@ -408,12 +408,12 @@ def _validate_minor_assembly(
                     f"{map_path}[{field_name}]",
                     field_value,
                 ):
-                    if interpolation.pipes and any(isinstance(p, PipeCallIR) for p in interpolation.pipes):
+                    if interpolation.filters and any(isinstance(f, FilterCallIR) for f in interpolation.filters):
                         issues.append(
                             MinorValidationIssue(
-                                code="minor.disallowed.custom_pipe",
-                                message="Minor assembly disallows interpolation pipes",
-                                path=f"{interp_path}.pipes",
+                                code="minor.disallowed.custom_filter",
+                                message="Minor assembly disallows interpolation filters",
+                                path=f"{interp_path}.filters",
                             )
                         )
                     if interpolation.format is not None:

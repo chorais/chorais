@@ -9,7 +9,7 @@ import re
 from typing import Any, Protocol
 
 from chorais.governance_metadata_family import find_legacy_governance_fields
-from chord.ir.pipe_registry import PipeRegistry
+from chord.ir.filter_registry import FilterRegistry
 
 from chord.ir.normalizer import GraphNormalizer
 from chorais.registry_entry_boundary_adapter import (
@@ -82,7 +82,7 @@ from chord.ir.types import (
     NullIR,
     NumberIR,
     OverrideIR,
-    PipeCallIR,
+    FilterCallIR,
     PostureDefinitionIR,
     PersonaEffectiveIR,
     PersonaIR,
@@ -289,7 +289,7 @@ class EffectiveIRBuilder:
 
     def __init__(self, file_ir: ChordFileIR):
         self.file_ir = file_ir
-        self._pipe_registry = PipeRegistry()
+        self._filter_registry = FilterRegistry()
         self.boundary_diagnostics: list[dict[str, Any]] = []
         self.compatibility_diagnostics: list[dict[str, Any]] = []
         self.precedence_diagnostics: list[dict[str, Any]] = []
@@ -1551,12 +1551,12 @@ class EffectiveIRBuilder:
         interpolation: InterpolationIR,
         context: ResolutionContext,
     ) -> str | InterpolationIR:
-        base_expr, pipe_calls, fallback_format = self._extract_interpolation_expression(
+        base_expr, filter_calls, fallback_format = self._extract_interpolation_expression(
             interpolation
         )
         base_value, resolved_ref = self._resolve_interpolation_base(base_expr, context)
 
-        if not pipe_calls:
+        if not filter_calls:
             if resolved_ref is None:
                 if base_value is None:
                     raise ReferenceResolutionError(
@@ -1566,7 +1566,7 @@ class EffectiveIRBuilder:
             return InterpolationIR(
                 reference=resolved_ref,
                 format=fallback_format,
-                pipes=copy.deepcopy(interpolation.pipes),
+                filters=copy.deepcopy(interpolation.filters),
             )
 
         if base_value is None:
@@ -1577,11 +1577,11 @@ class EffectiveIRBuilder:
             return InterpolationIR(
                 reference=resolved_ref,
                 format=fallback_format,
-                pipes=copy.deepcopy(interpolation.pipes),
+                filters=copy.deepcopy(interpolation.filters),
             )
 
-        piped = self._apply_pipe_chain(base_value, pipe_calls)
-        return self._primitive_to_text(piped)
+        filtered = self._apply_filter_chain(base_value, filter_calls)
+        return self._primitive_to_text(filtered)
 
     def _extract_interpolation_expression(
         self,
@@ -1589,26 +1589,26 @@ class EffectiveIRBuilder:
     ) -> tuple[str, list[tuple[str, tuple[object, ...]]], str | None]:
         reference_expr = ".".join(interpolation.reference.path).strip()
 
-        if interpolation.pipes:
-            pipes = [self._pipe_call_from_ir(pipe) for pipe in interpolation.pipes]
-            return reference_expr, pipes, None
+        if interpolation.filters:
+            filters = [self._filter_call_from_ir(filter_call) for filter_call in interpolation.filters]
+            return reference_expr, filters, None
 
         if "|" in reference_expr:
             segments = self._split_top_level(reference_expr, "|")
             base_expr = segments[0].strip()
-            pipes = [self._parse_pipe_call(segment.strip()) for segment in segments[1:]]
-            return base_expr, pipes, self._serialize_pipe_chain(pipes)
+            filters = [self._parse_filter_call(segment.strip()) for segment in segments[1:]]
+            return base_expr, filters, self._serialize_filter_chain(filters)
 
         if interpolation.format is None:
             return reference_expr, [], None
 
-        pipe_specs = self._split_top_level(interpolation.format, "|")
-        pipes = [self._parse_pipe_call(spec.strip()) for spec in pipe_specs if spec.strip()]
-        return reference_expr, pipes, interpolation.format
+        filter_specs = self._split_top_level(interpolation.format, "|")
+        filters = [self._parse_filter_call(spec.strip()) for spec in filter_specs if spec.strip()]
+        return reference_expr, filters, interpolation.format
 
-    def _pipe_call_from_ir(self, pipe_call: PipeCallIR) -> tuple[str, tuple[object, ...]]:
-        args = tuple(self._parse_argument(arg) for arg in pipe_call.args)
-        return pipe_call.name, args
+    def _filter_call_from_ir(self, filter_call: FilterCallIR) -> tuple[str, tuple[object, ...]]:
+        args = tuple(self._value_ir_to_primitive(arg) for arg in filter_call.args)
+        return filter_call.name, args
 
     def _resolve_interpolation_base(
         self,
@@ -1630,18 +1630,18 @@ class EffectiveIRBuilder:
             raise InvalidReferencePathError("Reference path cannot be empty")
         return ReferenceIR(path=parts)
 
-    def _parse_pipe_call(self, pipe_spec: str) -> tuple[str, tuple[object, ...]]:
-        match = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)\s*(?:\((.*)\))?$", pipe_spec)
+    def _parse_filter_call(self, filter_spec: str) -> tuple[str, tuple[object, ...]]:
+        match = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)\s*(?:\((.*)\))?$", filter_spec)
         if match is None:
-            raise ReferenceResolutionError(f"Invalid pipe expression: {pipe_spec}")
+            raise ReferenceResolutionError(f"Invalid filter expression: {filter_spec}")
 
-        pipe_name = match.group(1)
+        filter_name = match.group(1)
         raw_args = match.group(2)
         if raw_args is None or not raw_args.strip():
-            return pipe_name, ()
+            return filter_name, ()
 
         args = tuple(self._parse_argument(arg.strip()) for arg in self._split_top_level(raw_args, ","))
-        return pipe_name, args
+        return filter_name, args
 
     def _split_top_level(self, text: str, delimiter: str) -> list[str]:
         chunks: list[str] = []
@@ -1727,27 +1727,57 @@ class EffectiveIRBuilder:
             return value
         return None
 
-    def _apply_pipe_chain(
+    def _apply_filter_chain(
         self,
         value: object,
-        pipes: list[tuple[str, tuple[object, ...]]],
+        filters: list[tuple[str, tuple[object, ...]]],
     ) -> object:
         current = value
-        for pipe_name, pipe_args in pipes:
-            current = self._pipe_registry.execute(pipe_name, current, *pipe_args)
+        for filter_name, filter_args in filters:
+            current = self._filter_registry.execute(filter_name, current, *filter_args)
         return current
 
-    def _serialize_pipe_chain(self, pipes: list[tuple[str, tuple[object, ...]]]) -> str | None:
-        if not pipes:
+    def _serialize_filter_chain(self, filters: list[tuple[str, tuple[object, ...]]]) -> str | None:
+        if not filters:
             return None
         serialized: list[str] = []
-        for pipe_name, args in pipes:
+        for filter_name, args in filters:
             if not args:
-                serialized.append(pipe_name)
+                serialized.append(filter_name)
                 continue
             serialized_args = ",".join(repr(arg) for arg in args)
-            serialized.append(f"{pipe_name}({serialized_args})")
+            serialized.append(f"{filter_name}({serialized_args})")
         return "|".join(serialized)
+
+    def _value_ir_to_primitive(self, value: ValueIR) -> object:
+        if isinstance(value, StringIR):
+            return value.value
+        if isinstance(value, NumberIR):
+            return value.value
+        if isinstance(value, BooleanIR):
+            return value.value
+        if isinstance(value, NullIR):
+            return None
+        if isinstance(value, ReferenceIR):
+            return ".".join(value.path)
+        if isinstance(value, ListIR):
+            return [self._value_ir_to_primitive(item) for item in value.items]
+        if isinstance(value, MapIR):
+            return {key: self._value_ir_to_primitive(item) for key, item in value.entries.items()}
+        raise ReferenceResolutionError(f"Unsupported filter argument type: {type(value).__name__}")
+
+    # Backward-compatible aliases for legacy callers.
+    def _apply_pipe_chain(self, value: object, pipes: list[tuple[str, tuple[object, ...]]]) -> object:
+        return self._apply_filter_chain(value, pipes)
+
+    def _serialize_pipe_chain(self, pipes: list[tuple[str, tuple[object, ...]]]) -> str | None:
+        return self._serialize_filter_chain(pipes)
+
+    def _parse_pipe_call(self, pipe_spec: str) -> tuple[str, tuple[object, ...]]:
+        return self._parse_filter_call(pipe_spec)
+
+    def _pipe_call_from_ir(self, pipe_call: FilterCallIR) -> tuple[str, tuple[object, ...]]:
+        return self._filter_call_from_ir(pipe_call)
 
     def _try_resolve_static_reference_value(
         self,

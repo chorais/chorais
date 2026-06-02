@@ -10,6 +10,7 @@ Contract location: conversation_history/2026-03-27-ir-builder-normalisation-cont
 from __future__ import annotations
 
 import re
+import ast
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -38,7 +39,7 @@ from chord.ir.types import (
     InterpolationIR,
     IngressIR,
     IngressEntryIR,
-    PipeCallIR,
+    FilterCallIR,
     ListIR,
     MapIR,
     MemoryConfigIR,
@@ -2025,11 +2026,11 @@ class IRBuilder:
             interp_content = match.group(1) if match.group(1) is not None else match.group(2)
             interp_content = interp_content.strip()
             
-            ref_str, format_spec, pipes = self._parse_interpolation_content(interp_content)
+            ref_str, format_spec, filters = self._parse_interpolation_content(interp_content)
             
             # Create ReferenceIR from reference string
             ref_ir = self._parse_reference(ref_str)
-            interp_ir = InterpolationIR(reference=ref_ir, format=format_spec, pipes=pipes)
+            interp_ir = InterpolationIR(reference=ref_ir, format=format_spec, filters=filters)
             parts.append(interp_ir)
             
             last_end = match.end()
@@ -2054,19 +2055,19 @@ class IRBuilder:
     def _parse_interpolation_content(
         self,
         content: str,
-    ) -> tuple[str, str | None, list[PipeCallIR]]:
+    ) -> tuple[str, str | None, list[FilterCallIR]]:
         segments = self._split_top_level(content, "|")
         base_segment = segments[0].strip() if segments else ""
 
         # Pipe syntax takes precedence when '|' is present.
         if len(segments) > 1:
-            pipes: list[PipeCallIR] = []
+            filters: list[FilterCallIR] = []
             for segment in segments[1:]:
-                pipe_expr = segment.strip()
-                if not pipe_expr:
+                filter_expr = segment.strip()
+                if not filter_expr:
                     continue
-                pipes.append(self._parse_pipe_call_ir(pipe_expr))
-            return base_segment, None, pipes
+                filters.append(self._parse_filter_call_ir(filter_expr))
+            return base_segment, None, filters
 
         if ":" in base_segment:
             ref_str, format_spec = base_segment.split(":", 1)
@@ -2074,18 +2075,48 @@ class IRBuilder:
 
         return base_segment, None, []
 
-    def _parse_pipe_call_ir(self, pipe_expr: str) -> PipeCallIR:
-        match = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)\s*(?:\((.*)\))?$", pipe_expr)
+    def _parse_filter_call_ir(self, filter_expr: str) -> FilterCallIR:
+        match = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)\s*(?:\((.*)\))?$", filter_expr)
         if match is None:
-            return PipeCallIR(name=pipe_expr, args=[])
+            return FilterCallIR(name=filter_expr, args=[])
 
         name = match.group(1)
         raw_args = match.group(2)
         if raw_args is None or not raw_args.strip():
-            return PipeCallIR(name=name, args=[])
+            return FilterCallIR(name=name, args=[])
 
-        args = [arg.strip() for arg in self._split_top_level(raw_args, ",") if arg.strip()]
-        return PipeCallIR(name=name, args=args)
+        args = [self._parse_filter_argument_ir(arg.strip()) for arg in self._split_top_level(raw_args, ",") if arg.strip()]
+        return FilterCallIR(name=name, args=args)
+
+    # Backward-compatible alias.
+    def _parse_pipe_call_ir(self, pipe_expr: str) -> FilterCallIR:
+        return self._parse_filter_call_ir(pipe_expr)
+
+    def _parse_filter_argument_ir(self, arg: str) -> ValueIR:
+        if len(arg) >= 2 and arg[0] == arg[-1] and arg[0] in ('"', "'"):
+            try:
+                value = ast.literal_eval(arg)
+            except (ValueError, SyntaxError):
+                return StringIR(value=arg[1:-1])
+            if isinstance(value, str):
+                return StringIR(value=value)
+            return StringIR(value=arg[1:-1])
+
+        lowered = arg.lower()
+        if lowered == "true":
+            return BooleanIR(value=True)
+        if lowered == "false":
+            return BooleanIR(value=False)
+        if lowered == "null":
+            return NullIR()
+
+        try:
+            if "." in arg:
+                return NumberIR(value=float(arg))
+            return NumberIR(value=int(arg))
+        except ValueError:
+            # Keep backward-compatible behavior for bare words.
+            return StringIR(value=arg)
 
     def _split_top_level(self, text: str, delimiter: str) -> list[str]:
         chunks: list[str] = []

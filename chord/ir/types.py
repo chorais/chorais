@@ -91,14 +91,18 @@ class ReferenceIR(ValueIR):
 
 
 @dataclass(slots=True)
-class PipeCallIR:
-    """Represents one interpolation pipe invocation (name + raw argument expressions)."""
+class FilterCallIR:
+    """Represents one interpolation filter invocation (name + argument expressions)."""
 
     name: str
-    args: list[str] = field(default_factory=list)
+    args: list[ValueIR] = field(default_factory=list)
 
 
-@dataclass(slots=True)
+# Backward-compatible alias for legacy IR callers.
+PipeCallIR = FilterCallIR
+
+
+@dataclass(slots=True, init=False)
 class InterpolationIR:
     """
     Represents a single interpolation within an InterpolatedStringIR.
@@ -107,7 +111,28 @@ class InterpolationIR:
 
     reference: ReferenceIR
     format: str | None = None
-    pipes: list[PipeCallIR] = field(default_factory=list)
+    filters: list[FilterCallIR] = field(default_factory=list)
+
+    def __init__(
+        self,
+        *,
+        reference: ReferenceIR,
+        format: str | None = None,
+        filters: list[FilterCallIR] | None = None,
+        pipes: list[FilterCallIR] | None = None,
+    ) -> None:
+        selected = filters if filters is not None else pipes
+        self.reference = reference
+        self.format = format
+        self.filters = list(selected or [])
+
+    @property
+    def pipes(self) -> list[FilterCallIR]:
+        return self.filters
+
+    @pipes.setter
+    def pipes(self, value: list[FilterCallIR]) -> None:
+        self.filters = list(value)
 
 
 @dataclass(slots=True)
@@ -812,6 +837,7 @@ __all__ = [
     "NullIR",
     "NumberIR",
     "OverrideIR",
+    "FilterCallIR",
     "PipeCallIR",
     "PostureDefinitionIR",
     "PersonaEffectiveIR",

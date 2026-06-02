@@ -67,6 +67,7 @@ htmlcov/
 # -----------------------------
 archive/snapshots/*.txt
 archive/snapshots/*.log
+code-archive/**
 
 # -----------------------------
 # OS-specific junk
