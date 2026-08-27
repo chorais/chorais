@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 import copy
+import re
 from typing import Any, ClassVar, Generic, Mapping, TypeVar
 
 from chorais.core_identity import (
@@ -22,6 +23,75 @@ from chorais.registry_entry_boundary_adapter import (
 
 AdapterT = TypeVar("AdapterT")
 CapabilityT = TypeVar("CapabilityT")
+
+
+def _normalize_semver(version: str) -> str:
+    """Normalize semantic version to 3-part format (1.0 → 1.0.0).
+    
+    Args:
+        version: Version string to normalize (e.g., "1.0" or "1.0.0")
+        
+    Returns:
+        Normalized 3-part version string (e.g., "1.0.0")
+    """
+    if not version or not isinstance(version, str):
+        return version
+    
+    version = version.strip()
+    # Match version pattern with optional prerelease and build metadata
+    match = re.match(r"^(\d+)\.(\d+)(?:\.(\d+))?(.*)$", version)
+    if not match:
+        return version
+    
+    major, minor, patch, rest = match.groups()
+    patch = patch or "0"
+    return f"{major}.{minor}.{patch}{rest or ''}"
+
+
+def _get_version_variants(name_with_version: str) -> list[str]:
+    """Generate possible version variants for lookup.
+    
+    For "researcher@1.0", returns ["researcher@1.0", "researcher@1.0.0"]
+    For "researcher@1.0.0", returns ["researcher@1.0.0", "researcher@1.0"]
+    
+    Args:
+        name_with_version: Name with version (e.g., "researcher@1.0.0")
+        
+    Returns:
+        List of possible variants to try in order
+    """
+    variants = [name_with_version]
+    
+    if "@" not in name_with_version:
+        return variants
+    
+    try:
+        name, version = split_name_and_version(name_with_version)
+        
+        # Extract the base version (without prerelease/build metadata)
+        base_version = version.split("-")[0].split("+")[0]
+        version_parts = base_version.split(".")
+        
+        if len(version_parts) == 2:
+            # 2-part version: add 3-part variant
+            three_part = f"{version_parts[0]}.{version_parts[1]}.0"
+            # Preserve prerelease and build metadata
+            suffix = version[len(base_version):]
+            variant = f"{name}@{three_part}{suffix}"
+            if variant not in variants:
+                variants.append(variant)
+        elif len(version_parts) == 3:
+            # 3-part version: add 2-part variant
+            two_part = f"{version_parts[0]}.{version_parts[1]}"
+            # Preserve prerelease and build metadata
+            suffix = version[len(base_version):]
+            variant = f"{name}@{two_part}{suffix}"
+            if variant not in variants:
+                variants.append(variant)
+    except (ValueError, AttributeError, IndexError):
+        pass
+    
+    return variants
 
 
 class BaseCategoryRegistry(Generic[AdapterT, CapabilityT], ABC):
@@ -104,25 +174,123 @@ class BaseCategoryRegistry(Generic[AdapterT, CapabilityT], ABC):
         # Keep `_metadata_extensions` as a read-through backing store for the
         # canonical per-entry metadata dictionary.
         self._metadata_extensions[name] = entry.metadata_extensions
+        
+        # Register alternate semver format for cross-version compatibility
+        # E.g., if registering "researcher@1.0", also register "researcher@1.0.0"
+        for variant in _get_version_variants(name):
+            if variant != name and variant not in self._entries:
+                self._entries[variant] = entry
+                self._adapters[variant] = adapter
+                if capabilities is not None:
+                    self._capabilities[variant] = capabilities
+                self._metadata_extensions[variant] = entry.metadata_extensions
 
         # Emit authoritative validation diagnostics for the registered entry.
         for diag in validate_registry_entry(entry):
             self.attach_diagnostic(diag)
 
     def get(self, name: str) -> AdapterT:
-        return self._adapters[name]
+        """Get adapter with semver-compatible version lookup.
+        
+        Supports looking up entries across version formats:
+        - researcher@1.0 matches registered researcher@1.0.0
+        - researcher@1.0.0 matches registered researcher@1.0
+        
+        Args:
+            name: Entry name with version (e.g., "researcher@1.0.0")
+            
+        Returns:
+            Adapter
+            
+        Raises:
+            KeyError: If no matching entry found
+        """
+        # Try exact match first
+        if name in self._adapters:
+            return self._adapters[name]
+        
+        # Try semver variants
+        for variant in _get_version_variants(name):
+            if variant in self._adapters:
+                return self._adapters[variant]
+        
+        # Not found, raise KeyError with original name
+        raise KeyError(name)
 
     def get_entry(self, name: str) -> RegistryEntry:
-        return self._entries[name]
+        """Get registry entry with semver-compatible version lookup.
+        
+        Supports looking up entries across version formats:
+        - researcher@1.0 matches registered researcher@1.0.0
+        - researcher@1.0.0 matches registered researcher@1.0
+        
+        Args:
+            name: Entry name with version (e.g., "researcher@1.0.0")
+            
+        Returns:
+            RegistryEntry
+            
+        Raises:
+            KeyError: If no matching entry found
+        """
+        # Try exact match first
+        if name in self._entries:
+            return self._entries[name]
+        
+        # Try semver variants
+        for variant in _get_version_variants(name):
+            if variant in self._entries:
+                return self._entries[variant]
+        
+        # Not found, raise KeyError with original name
+        raise KeyError(name)
 
     def iter_entries(self) -> list[RegistryEntry]:
         return list(self._entries.values())
 
     def get_metadata_extensions(self, name: str) -> dict[str, Any]:
-        return self._metadata_extensions[name]
+        """Get metadata extensions with semver-compatible version lookup.
+        
+        Args:
+            name: Entry name with version (e.g., "researcher@1.0.0")
+            
+        Returns:
+            Metadata extensions dict
+            
+        Raises:
+            KeyError: If no matching entry found
+        """
+        # Try exact match first
+        if name in self._metadata_extensions:
+            return self._metadata_extensions[name]
+        
+        # Try semver variants
+        for variant in _get_version_variants(name):
+            if variant in self._metadata_extensions:
+                return self._metadata_extensions[variant]
+        
+        # Not found, raise KeyError
+        raise KeyError(name)
 
     def get_capabilities(self, name: str) -> CapabilityT | None:
-        return self._capabilities.get(name)
+        """Get capabilities with semver-compatible version lookup.
+        
+        Args:
+            name: Entry name with version (e.g., "researcher@1.0.0")
+            
+        Returns:
+            Capabilities or None
+        """
+        # Try exact match first
+        if name in self._capabilities:
+            return self._capabilities[name]
+        
+        # Try semver variants
+        for variant in _get_version_variants(name):
+            if variant in self._capabilities:
+                return self._capabilities[variant]
+        
+        return None
 
     def _set_capabilities(self, name: str, capabilities: CapabilityT) -> None:
         self._validate_capabilities(capabilities)

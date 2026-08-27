@@ -11,14 +11,106 @@ from typing import Any, Literal, Mapping
 from chorais.scena.errors import ScenaCanonicalisationError
 from chorais.scena.expanded import ExpandedScena
 
+# Import Chord IR types for ValueIR handling
+try:
+    from chord.ir.types import (
+        InterpolatedStringIR,
+        InterpolationIR,
+        StringIR,
+        NumberIR,
+        BooleanIR,
+        NullIR,
+        ListIR,
+        MapIR,
+        ReferenceIR,
+        HeredocIR,
+        ValueIR,
+    )
+    CHORD_IR_AVAILABLE = True
+except ImportError:
+    CHORD_IR_AVAILABLE = False
+
 
 def _freeze_mapping(value: Mapping[str, Any] | dict[str, Any]) -> Mapping[str, Any]:
     """Convert dict to immutable MappingProxyType."""
     return MappingProxyType(dict(value))
 
 
+def _convert_value_ir(value: Any) -> Any:
+    """Convert Chord IR ValueIR types to JSON-serializable dicts/primitives."""
+    if not CHORD_IR_AVAILABLE:
+        return value
+    
+    if isinstance(value, StringIR):
+        return value.value
+    if isinstance(value, NumberIR):
+        return value.value
+    if isinstance(value, BooleanIR):
+        return value.value
+    if isinstance(value, NullIR):
+        return None
+    if isinstance(value, ReferenceIR):
+        return {
+            "__ir_type": "ReferenceIR",
+            "path": value.path,
+        }
+    if isinstance(value, ListIR):
+        return {
+            "__ir_type": "ListIR",
+            "items": [_convert_value_ir(item) for item in value.items],
+        }
+    if isinstance(value, MapIR):
+        return {
+            "__ir_type": "MapIR",
+            "entries": {k: _convert_value_ir(value.entries[k]) for k in sorted(value.entries.keys())},
+        }
+    if isinstance(value, InterpolationIR):
+        return {
+            "__ir_type": "InterpolationIR",
+            "reference_path": value.reference.path,
+            "format": value.format,
+            "filters": [
+                {"name": f.name, "args": [_convert_value_ir(arg) for arg in f.args]}
+                for f in value.filters
+            ] if value.filters else [],
+        }
+    if isinstance(value, InterpolatedStringIR):
+        converted_parts = []
+        for part in value.parts:
+            if isinstance(part, str):
+                converted_parts.append({"__ir_part_type": "string", "value": part})
+            elif isinstance(part, InterpolationIR):
+                converted_parts.append({
+                    "__ir_part_type": "interpolation",
+                    "reference_path": part.reference.path,
+                    "format": part.format,
+                    "filters": [
+                        {"name": f.name, "args": [_convert_value_ir(arg) for arg in f.args]}
+                        for f in part.filters
+                    ] if part.filters else [],
+                })
+        return {
+            "__ir_type": "InterpolatedStringIR",
+            "parts": converted_parts,
+        }
+    if isinstance(value, HeredocIR):
+        return {
+            "__ir_type": "HeredocIR",
+            "tag": value.tag,
+            "raw": value.raw,
+            "terminator": value.terminator,
+            "content": value.content,
+        }
+    
+    return value
+
+
 def _normalize_value(value: Any) -> Any:
     """Recursively normalize value for stable representation."""
+    # Handle Chord IR types
+    if CHORD_IR_AVAILABLE and isinstance(value, ValueIR):
+        return _convert_value_ir(value)
+    
     if isinstance(value, dict):
         return {k: _normalize_value(value[k]) for k in sorted(value.keys())}
     if isinstance(value, (list, tuple)):

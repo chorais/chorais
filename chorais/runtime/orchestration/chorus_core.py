@@ -101,7 +101,7 @@ class ChorusCanonical:
         if not self.chorus_id:
             raise ValueError("chorus_id must be non-empty")
         if self.metadata is None:
-            from ..orchestration_legacy_surface import OrchestrationMetadata
+            from ..orchestration_surface_compatibility import OrchestrationMetadata
 
             object.__setattr__(self, "metadata", OrchestrationMetadata())
 
@@ -289,7 +289,7 @@ def build_chorus_canonical(
     registries: Mapping[str, Mapping[str, Any]] | None = None,
     filename: str | None = None,
 ) -> ChorusCanonical:
-    from .. import orchestration_legacy_surface as models
+    from .. import orchestration_surface_compatibility as models
     from .cluster import ClusterCanonical
     from .persona import PersonaCanonical
 

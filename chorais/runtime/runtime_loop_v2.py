@@ -331,6 +331,63 @@ class RuntimeLoopV2:
             debug_envelope=sealed_failure.debug_envelope,
         )
 
+    # Phase 7: Operator Configuration Integration
+    def apply_operator_config(self, operator_config: Any) -> RuntimeLoopV2:
+        """
+        Apply operator configuration to runtime loop.
+        
+        Integration points:
+        - Determinism threshold applied to determinism gates
+        - Governance posture affects persona decision enforcement
+        - Registry consistency level affects routing resolution
+        - Provenance strictness affects state transition validation
+        
+        Returns self for method chaining.
+        """
+        if operator_config is None:
+            return self
+        
+        # Store operator config for use during execution
+        self._operator_config = operator_config
+        
+        # Extract determinism config
+        determinism_cfg = getattr(operator_config, "determinism", None)
+        if determinism_cfg:
+            self._determinism_confidence_threshold = getattr(determinism_cfg, "confidence_threshold", 0.95)
+            self._determinism_drift_sensitivity = getattr(determinism_cfg, "drift_sensitivity", "strict")
+            self._enable_drift_detection = getattr(determinism_cfg, "enable_drift_detection", True)
+        
+        # Extract governance config
+        governance_cfg = getattr(operator_config, "governance", None)
+        if governance_cfg:
+            self._governance_posture = getattr(governance_cfg, "governance_posture", "strict")
+            self._require_governance_consistency = getattr(governance_cfg, "require_governance_consistency", True)
+        
+        # Extract registry config
+        registry_cfg = getattr(operator_config, "registry", None)
+        if registry_cfg:
+            self._registry_conflict_strategy = getattr(registry_cfg, "conflict_strategy", "consensus-required")
+            self._registry_consistency_level = getattr(registry_cfg, "consistency_level", "strong")
+        
+        # Extract provenance config
+        provenance_cfg = getattr(operator_config, "provenance", None)
+        if provenance_cfg:
+            self._provenance_strictness = getattr(provenance_cfg, "provenance_strictness", "strict")
+            self._require_lineage_consistency = getattr(provenance_cfg, "require_lineage_consistency", True)
+        
+        # Extract envelope config
+        envelope_cfg = getattr(operator_config, "envelope", None)
+        if envelope_cfg:
+            self._envelope_sealing_strictness = getattr(envelope_cfg, "envelope_sealing_strictness", "strict")
+            self._require_governance_metadata = getattr(envelope_cfg, "require_governance_metadata", True)
+            self._require_provenance_metadata = getattr(envelope_cfg, "require_provenance_metadata", True)
+        
+        return self
+    
+    def get_operator_config(self) -> Any | None:
+        """Get currently applied operator configuration."""
+        return getattr(self, "_operator_config", None)
+
     def _normalize_request(self, request: RuntimeLoopV2Request) -> Mapping[str, Any]:
         execution_intent = request.execution_intent
         effective_ir = request.effective_ir

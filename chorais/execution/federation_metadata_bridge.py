@@ -403,3 +403,166 @@ def validate_federation_metadata(
                     )
 
     return _sort_diagnostics(diagnostics)
+
+
+# ========================================================================
+# CEIT-2.7.0 Phase 4: Distributed Federation Context
+# ========================================================================
+
+from dataclasses import replace as dataclass_replace
+
+
+@dataclass(frozen=True)
+class DistributedFederationContext:
+    """Federation context for distributed execution across partitions."""
+    
+    base_context: FederationContext
+    """Base federation context."""
+    
+    partition_id: str
+    """Partition where context is active."""
+    
+    trust_rank: int
+    """Trust rank of this partition (0-7)."""
+    
+    federation_posture: str
+    """Federation posture (open, restricted, hardened, isolated, audit, production)."""
+    
+    is_remote: bool = False
+    """Whether this is a remote partition execution."""
+    
+    cross_partition_allowed: bool = False
+    """Whether cross-partition execution is allowed."""
+
+
+def distributed_federation_context(
+    base_context: FederationContext,
+    *,
+    partition_id: str,
+    trust_rank: int,
+    federation_posture: str = "restricted",
+    is_remote: bool = False,
+    minimum_trust_for_remote: int = 4,
+) -> tuple[DistributedFederationContext, list[str]]:
+    """
+    Create federation context for distributed execution with trust enforcement.
+    
+    Enforces cross-partition trust invariants and posture-based federation rules.
+    
+    Args:
+        base_context: Base FederationContext
+        partition_id: Target partition ID
+        trust_rank: Trust rank of target partition (0-7)
+        federation_posture: Federation posture of partition
+        is_remote: Whether target is remote
+        minimum_trust_for_remote: Minimum trust rank required for remote execution
+    
+    Returns:
+        Tuple of (DistributedFederationContext, list of validation warnings)
+    """
+    warnings = []
+    
+    # Validate cross-partition trust requirements
+    cross_partition_allowed = True
+    if is_remote and trust_rank < minimum_trust_for_remote:
+        warnings.append(
+            f"Remote execution requires trust_rank >= {minimum_trust_for_remote}, got {trust_rank}"
+        )
+        cross_partition_allowed = False
+    
+    # Enforce posture-based federation rules
+    hardened_postures = {"hardened", "isolated", "audit"}
+    if federation_posture in hardened_postures and is_remote:
+        warnings.append(
+            f"Posture '{federation_posture}' does not allow remote execution"
+        )
+        cross_partition_allowed = False
+    
+    # Validate posture/trust rank consistency
+    posture_trust_requirements = {
+        "open": 0,
+        "restricted": 2,
+        "hardened": 5,
+        "isolated": 6,
+        "audit": 4,
+        "production": 5,
+    }
+    required_trust = posture_trust_requirements.get(federation_posture, 4)
+    if trust_rank < required_trust:
+        warnings.append(
+            f"Posture '{federation_posture}' requires trust_rank >= {required_trust}, got {trust_rank}"
+        )
+    
+    # Validate governance schema compatibility
+    if base_context.governance_schema_version:
+        try:
+            source_version = _parse_runtime_governance_schema_version(base_context.governance_schema_version)
+            # Version compatibility check (simplified: must be same major version)
+            if source_version[1] != 1:  # major version
+                warnings.append(
+                    f"Governance schema version compatibility issue: {base_context.governance_schema_version}"
+                )
+        except Exception:
+            warnings.append("Could not parse governance schema version")
+    
+    return DistributedFederationContext(
+        base_context=base_context,
+        partition_id=partition_id,
+        trust_rank=trust_rank,
+        federation_posture=federation_posture,
+        is_remote=is_remote,
+        cross_partition_allowed=cross_partition_allowed,
+    ), warnings
+
+
+def validate_distributed_federation_trust(
+    contexts_by_partition: dict[str, DistributedFederationContext],
+    *,
+    minimum_consensus_trust: int = 4,
+) -> tuple[bool, list[str]]:
+    """
+    Validate federation trust across distributed partitions.
+    
+    Enforces minimum trust thresholds and cross-partition consistency.
+    
+    Args:
+        contexts_by_partition: Dict mapping partition_id -> DistributedFederationContext
+        minimum_consensus_trust: Minimum trust rank for consensus
+    
+    Returns:
+        Tuple of (is_valid, list of violation descriptions)
+    """
+    violations = []
+    
+    if not contexts_by_partition:
+        return True, []
+    
+    # Check minimum trust threshold
+    trust_ranks = [ctx.trust_rank for ctx in contexts_by_partition.values()]
+    avg_trust = sum(trust_ranks) / len(trust_ranks) if trust_ranks else 0
+    
+    if avg_trust < minimum_consensus_trust:
+        violations.append(
+            f"Average trust rank {avg_trust:.1f} below minimum {minimum_consensus_trust}"
+        )
+    
+    # Check posture consistency across partitions
+    postures = set(ctx.federation_posture for ctx in contexts_by_partition.values())
+    hardened_count = sum(1 for p in postures if p in {"hardened", "isolated", "audit"})
+    permissive_count = sum(1 for p in postures if p in {"open"})
+    
+    if hardened_count > 0 and permissive_count > 0:
+        violations.append(
+            "Mixed hardened and permissive postures detected across partitions"
+        )
+    
+    # Check cross-partition allowance consistency
+    remote_allowed = any(ctx.is_remote and ctx.cross_partition_allowed for ctx in contexts_by_partition.values())
+    remote_denied = any(ctx.is_remote and not ctx.cross_partition_allowed for ctx in contexts_by_partition.values())
+    
+    if remote_allowed and remote_denied:
+        violations.append(
+            "Inconsistent cross-partition execution policies across partitions"
+        )
+    
+    return len(violations) == 0, violations

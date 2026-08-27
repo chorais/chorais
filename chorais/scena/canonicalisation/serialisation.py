@@ -19,6 +19,23 @@ from chorais.scena.canonical import (
     CanonicalVersion,
 )
 
+# Import Chord IR types for InterpolatedStringIR handling
+try:
+    from chord.ir.types import (
+        InterpolatedStringIR,
+        InterpolationIR,
+        StringIR,
+        NumberIR,
+        BooleanIR,
+        NullIR,
+        ListIR,
+        MapIR,
+        ReferenceIR,
+    )
+    CHORD_IR_AVAILABLE = True
+except ImportError:
+    CHORD_IR_AVAILABLE = False
+
 
 def _format_float(value: float) -> str:
     """Format float deterministically without scientific notation."""
@@ -49,10 +66,61 @@ def _render_json(value: Any, level: int = 0, indent: int = 2) -> str:
     if isinstance(value, str):
         return json.dumps(value, ensure_ascii=False)
 
+    # Handle Chord IR types (InterpolatedStringIR support)
+    if CHORD_IR_AVAILABLE and isinstance(value, InterpolatedStringIR):
+        # Render interpolated string with deterministic formatting
+        rendered: list[str] = []
+        for part in value.parts:
+            if isinstance(part, str):
+                rendered.append(part)
+            elif isinstance(part, InterpolationIR):
+                path = ".".join(part.reference.path)
+                if part.filters:
+                    filter_parts = []
+                    for f in part.filters:
+                        if f.args:
+                            arg_strs = [_render_json(arg, level, indent) for arg in f.args]
+                            filter_parts.append(f"{f.name}({', '.join(arg_strs)})")
+                        else:
+                            filter_parts.append(f.name)
+                    rendered.append("${" + path + "|" + "|".join(filter_parts) + "}")
+                elif part.format:
+                    rendered.append("${" + path + ":" + part.format + "}")
+                else:
+                    rendered.append("${" + path + "}")
+        return json.dumps("".join(rendered), ensure_ascii=False)
+
+    # Handle converted ValueIR dicts (from _convert_value_ir)
+    if isinstance(value, dict):
+        ir_type = value.get("__ir_type")
+        if ir_type == "InterpolatedStringIR":
+            rendered: list[str] = []
+            for part in value.get("parts", []):
+                if part.get("__ir_part_type") == "string":
+                    rendered.append(part.get("value", ""))
+                elif part.get("__ir_part_type") == "interpolation":
+                    path = ".".join(part.get("reference_path", []))
+                    filters = part.get("filters", [])
+                    if filters:
+                        filter_parts = []
+                        for f in filters:
+                            if f.get("args"):
+                                arg_strs = [_render_json(arg, level, indent) for arg in f.get("args", [])]
+                                filter_parts.append(f"{f.get('name')}({', '.join(arg_strs)})")
+                            else:
+                                filter_parts.append(f.get("name"))
+                        rendered.append("${" + path + "|" + "|".join(filter_parts) + "}")
+                    elif part.get("format"):
+                        rendered.append("${" + path + ":" + part.get("format") + "}")
+                    else:
+                        rendered.append("${" + path + "}")
+            return json.dumps("".join(rendered), ensure_ascii=False)
+
     if isinstance(value, Mapping):
-        if not value:
+        # Skip __ir_* internal keys when rendering
+        keys = sorted(str(k) for k in value.keys() if not str(k).startswith("__ir"))
+        if not keys:
             return "{}"
-        keys = sorted(str(k) for k in value.keys())
         lines = []
         for key in keys:
             rendered_key = json.dumps(key, ensure_ascii=False)

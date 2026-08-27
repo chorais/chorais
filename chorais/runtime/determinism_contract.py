@@ -521,10 +521,250 @@ class DefaultDeterminismContractValidator:
         )
 
 
+@dataclass(frozen=True, slots=True)
+class DistributedDeterminismViolation:
+    """Represents a determinism violation across distributed partitions."""
+    code: str
+    message: str
+    partition_ids: list[str]
+    severity: str  # "critical" | "error" | "warning"
+    metadata: dict[str, Any]
+
+
+@dataclass(frozen=True, slots=True)
+class DistributedDeterminismContractReport:
+    """Report for distributed determinism validation across partitions."""
+    valid: bool
+    partition_count: int
+    violations: list[DistributedDeterminismViolation]
+    trace_equivalence_score: float  # 0.0 to 1.0
+    drift_detected: bool
+
+
+def validate_distributed(
+    *,
+    partition_traces: dict[str, list[RuntimeTraceEvent]],
+    partition_results: dict[str, RuntimeResult],
+    partition_contexts: dict[str, PersonaRuntimeContext],
+    canonical_result: RuntimeResult,
+    validator: DefaultDeterminismContractValidator | None = None,
+) -> DistributedDeterminismContractReport:
+    """
+    Validate determinism invariants across distributed partitions.
+
+    Ensures multi-partition execution maintains determinism properties:
+    - All partitions produce trace-equivalent results
+    - Cross-partition ordering is deterministic
+    - Envelope hashes are consistent
+    - Provenance chains are equivalent
+
+    Args:
+        partition_traces: Dict mapping partition_id to trace events
+        partition_results: Dict mapping partition_id to execution results
+        partition_contexts: Dict mapping partition_id to runtime contexts
+        canonical_result: Expected/canonical result
+        validator: DeterminismContractValidator (optional, uses default if None)
+
+    Returns:
+        DistributedDeterminismContractReport with cross-partition validation results
+    """
+    if validator is None:
+        validator = DefaultDeterminismContractValidator()
+
+    violations: list[DistributedDeterminismViolation] = []
+    partition_ids = sorted(partition_traces.keys(), key=str)
+
+    if not partition_ids:
+        return DistributedDeterminismContractReport(
+            valid=True,
+            partition_count=0,
+            violations=[],
+            trace_equivalence_score=0.0,
+            drift_detected=False,
+        )
+
+    # Validate each partition individually
+    partition_reports: dict[str, DeterminismContractReport] = {}
+    for partition_id in partition_ids:
+        trace = partition_traces.get(partition_id, [])
+        result = partition_results.get(partition_id)
+        context = partition_contexts.get(partition_id)
+
+        if not result or not context:
+            violations.append(
+                DistributedDeterminismViolation(
+                    code="distributed.determinism.missing_partition_data",
+                    message=f"missing result or context for partition {partition_id}",
+                    partition_ids=[partition_id],
+                    severity="critical",
+                    metadata={"partition_id": partition_id},
+                )
+            )
+            continue
+
+        # Run single-node validation for this partition
+        single_report = validator.validate(
+            trace=trace,
+            result=result,
+            context=context,
+            plan=ExecutablePlan(stages_by_id={}, transition_graph={}),
+            initial_state=RuntimeState(
+                logical_time=0,
+                stage_counter=0,
+                tool_invocation_counter=0,
+                recursion_depth=0,
+            ),
+        )
+        partition_reports[partition_id] = single_report
+
+        # Propagate partition violations with context
+        for violation in single_report.violations:
+            violations.append(
+                DistributedDeterminismViolation(
+                    code=f"distributed.{violation.code}",
+                    message=violation.message,
+                    partition_ids=[partition_id],
+                    severity="error",
+                    metadata={"original_violation": violation.metadata, "partition_id": partition_id},
+                )
+            )
+
+    # Check trace equivalence across partitions
+    trace_equivalence_score = _compute_trace_equivalence(partition_traces)
+    if trace_equivalence_score < 1.0:
+        violations.append(
+            DistributedDeterminismViolation(
+                code="distributed.determinism.trace_divergence",
+                message=f"traces diverged across partitions (equivalence: {trace_equivalence_score:.2f})",
+                partition_ids=partition_ids,
+                severity="critical" if trace_equivalence_score < 0.5 else "error",
+                metadata={"trace_equivalence_score": trace_equivalence_score},
+            )
+        )
+
+    # Check for cross-partition ordering consistency
+    ordering_violations = _validate_cross_partition_ordering(partition_traces)
+    violations.extend(ordering_violations)
+
+    # Check envelope hash consistency
+    hash_violations = _validate_envelope_hash_consistency(partition_results, partition_ids)
+    violations.extend(hash_violations)
+
+    return DistributedDeterminismContractReport(
+        valid=len(violations) == 0,
+        partition_count=len(partition_ids),
+        violations=violations,
+        trace_equivalence_score=trace_equivalence_score,
+        drift_detected=any(
+            v for v in violations
+            if "drift" in v.code or "divergence" in v.code
+        ),
+    )
+
+
+def _compute_trace_equivalence(partition_traces: dict[str, list[RuntimeTraceEvent]]) -> float:
+    """Compute trace equivalence score across partitions."""
+    if len(partition_traces) <= 1:
+        return 1.0
+
+    partition_ids = sorted(partition_traces.keys(), key=str)
+    canonical_trace = partition_traces[partition_ids[0]]
+    canonical_json = to_canonical_json({"trace": canonical_trace})
+
+    matching = 0
+    for partition_id in partition_ids[1:]:
+        trace = partition_traces[partition_id]
+        trace_json = to_canonical_json({"trace": trace})
+        if trace_json == canonical_json:
+            matching += 1
+
+    return (len(partition_ids) - 1 - matching) / max(len(partition_ids) - 1, 1)
+
+
+def _validate_cross_partition_ordering(
+    partition_traces: dict[str, list[RuntimeTraceEvent]],
+) -> list[DistributedDeterminismViolation]:
+    """Validate deterministic ordering across partitions."""
+    violations: list[DistributedDeterminismViolation] = []
+
+    # Check that all partitions have stage_execution_start events in same order
+    stage_orders: dict[str, list[str]] = {}
+    for partition_id, trace in partition_traces.items():
+        stage_start_events = [e for e in trace if e.get("event_kind") == "stage_execution_start"]
+        stage_ids = [str((e.get("metadata") or {}).get("stage_id", "")) for e in stage_start_events]
+        stage_orders[partition_id] = stage_ids
+
+    # Verify all partitions have identical stage ordering
+    if stage_orders:
+        canonical_order = stage_orders[sorted(stage_orders.keys())[0]]
+        for partition_id, order in stage_orders.items():
+            if order != canonical_order:
+                violations.append(
+                    DistributedDeterminismViolation(
+                        code="distributed.determinism.ordering_divergence",
+                        message=f"stage execution order diverged in partition {partition_id}",
+                        partition_ids=[partition_id],
+                        severity="critical",
+                        metadata={
+                            "partition_id": partition_id,
+                            "expected_order": canonical_order,
+                            "actual_order": order,
+                        },
+                    )
+                )
+
+    return violations
+
+
+def _validate_envelope_hash_consistency(
+    partition_results: dict[str, RuntimeResult],
+    partition_ids: list[str],
+) -> list[DistributedDeterminismViolation]:
+    """Validate envelope hash consistency across partitions."""
+    violations: list[DistributedDeterminismViolation] = []
+
+    if not partition_ids or len(partition_ids) <= 1:
+        return violations
+
+    # Extract envelope hashes
+    hashes: dict[str, str] = {}
+    for partition_id in partition_ids:
+        result = partition_results.get(partition_id)
+        if not result or not hasattr(result, "envelope_hash"):
+            continue
+        hashes[partition_id] = str(result.envelope_hash or "")
+
+    if not hashes:
+        return violations
+
+    # Check consistency
+    canonical_hash = hashes[partition_ids[0]]
+    for partition_id, envelope_hash in hashes.items():
+        if envelope_hash != canonical_hash:
+            violations.append(
+                DistributedDeterminismViolation(
+                    code="distributed.determinism.envelope_hash_mismatch",
+                    message=f"envelope hash mismatch in partition {partition_id}",
+                    partition_ids=[partition_id],
+                    severity="critical",
+                    metadata={
+                        "partition_id": partition_id,
+                        "expected_hash": canonical_hash[:8],
+                        "actual_hash": envelope_hash[:8],
+                    },
+                )
+            )
+
+    return violations
+
+
 __all__ = [
     "DeterminismSchemaMissingError",
     "DefaultDeterminismContractValidator",
     "DeterminismContractReport",
     "DeterminismContractValidatorProtocol",
     "DeterminismViolation",
+    "DistributedDeterminismViolation",
+    "DistributedDeterminismContractReport",
+    "validate_distributed",
 ]

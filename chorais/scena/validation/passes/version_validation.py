@@ -26,8 +26,9 @@ from chorais.scena.versioning import (
 
 _IDENTIFIER = re.compile(r"^[0-9A-Za-z-]+$")
 _CONSTRAINT = re.compile(r"^(>=|<=|>|<|==|\^|~)?\s*(.+)$")
+# Support both 2-part (1.0) and 3-part (1.0.0) semantic versions
 _STRICT_SEMVER = re.compile(
-    r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
+    r"^(0|[1-9]\d*)\.(0|[1-9]\d*)(?:\.(0|[1-9]\d*))?"
     r"(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?"
     r"(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$"
 )

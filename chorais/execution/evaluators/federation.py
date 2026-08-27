@@ -613,8 +613,186 @@ class FederationEvaluator(BaseEvaluator):
         )
 
 
+# ========================================================================
+# CEIT-2.7.0 Phase 4: Distributed Federation Validation
+# ========================================================================
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class DistributedFederationValidationResult:
+    """Result of distributed federation validation."""
+    
+    valid: bool
+    """Whether all cross-partition trust invariants satisfied."""
+    
+    partition_count: int
+    """Number of partitions validated."""
+    
+    violations: tuple[str, ...]
+    """Trust or policy violations detected."""
+    
+    trust_ranks: dict[str, int]
+    """Trust rank per partition."""
+    
+    postures: dict[str, str]
+    """Federation posture per partition."""
+
+
+def validate_distributed_federation(
+    partitions_by_id: dict[str, Mapping[str, Any]],
+    *,
+    minimum_trust: int = 4,
+    require_consensus_posture: bool = True,
+) -> DistributedFederationValidationResult:
+    """
+    Validate distributed federation across partitions.
+    
+    Enforces cross-partition trust invariants, minimum trust thresholds,
+    and source lineage consistency.
+    
+    Args:
+        partitions_by_id: Dict mapping partition_id -> partition metadata
+        minimum_trust: Minimum trust rank required
+        require_consensus_posture: Whether all partitions must have same posture
+    
+    Returns:
+        DistributedFederationValidationResult
+    """
+    violations = []
+    trust_ranks: dict[str, int] = {}
+    postures: dict[str, str] = {}
+    
+    # Extract trust ranks and postures
+    for partition_id, partition_data in partitions_by_id.items():
+        trust_level = partition_data.get("trust_level", "unknown")
+        trust_rank = _TRUST_RANK.get(trust_level, 0)
+        posture = partition_data.get("federation_posture", "restricted").lower()
+        
+        trust_ranks[partition_id] = trust_rank
+        postures[partition_id] = posture
+        
+        # Check minimum trust
+        if trust_rank < minimum_trust:
+            violations.append(
+                f"Partition {partition_id}: trust rank {trust_rank} below minimum {minimum_trust}"
+            )
+    
+    # Enforce consensus posture if required
+    if require_consensus_posture and len(set(postures.values())) > 1:
+        violations.append(
+            f"Mixed postures across partitions: {set(postures.values())}"
+        )
+    
+    # Validate source lineage consistency
+    for partition_id, partition_data in partitions_by_id.items():
+        lineage = partition_data.get("source_lineage", [])
+        if isinstance(lineage, (list, tuple)):
+            # Check for lineage anomalies
+            if len(lineage) != len(set(lineage)):
+                violations.append(
+                    f"Partition {partition_id}: duplicate entries in lineage"
+                )
+    
+    # Enforce hardened posture restrictions
+    hardened_postures = {"hardened", "isolated", "audit"}
+    for partition_id, posture in postures.items():
+        if posture in hardened_postures:
+            partition_data = partitions_by_id.get(partition_id, {})
+            if partition_data.get("is_remote", False):
+                violations.append(
+                    f"Partition {partition_id}: posture '{posture}' disallows remote execution"
+                )
+    
+    return DistributedFederationValidationResult(
+        valid=len(violations) == 0,
+        partition_count=len(partitions_by_id),
+        violations=tuple(violations),
+        trust_ranks=trust_ranks,
+        postures=postures,
+    )
+
+
+def enforce_distributed_federation_consistency(
+    execution_contexts: dict[str, Mapping[str, Any]],
+) -> tuple[bool, list[str]]:
+    """
+    Enforce cross-partition federation consistency.
+    
+    Validates:
+    - No conflicting governance metadata
+    - No conflicting capability metadata
+    - Consistent precedence overlays
+    - Matching version vectors
+    - Source provenance equivalence
+    
+    Args:
+        execution_contexts: Dict mapping context_id -> execution context
+    
+    Returns:
+        Tuple of (is_consistent, list of inconsistencies)
+    """
+    inconsistencies = []
+    
+    if not execution_contexts:
+        return True, []
+    
+    # Check governance metadata consistency
+    governance_sets = {}
+    for ctx_id, context in execution_contexts.items():
+        gov = context.get("governance", {})
+        gov_key = tuple(sorted((k, v) for k, v in (gov or {}).items()))
+        governance_sets.setdefault(gov_key, []).append(ctx_id)
+    
+    if len(governance_sets) > 1:
+        inconsistencies.append(
+            f"Conflicting governance metadata across {len(governance_sets)} groups"
+        )
+    
+    # Check capability metadata consistency
+    capability_sets = {}
+    for ctx_id, context in execution_contexts.items():
+        caps = context.get("capabilities", [])
+        caps_key = tuple(sorted(caps or []))
+        capability_sets.setdefault(caps_key, []).append(ctx_id)
+    
+    if len(capability_sets) > 1:
+        inconsistencies.append(
+            f"Conflicting capability metadata across {len(capability_sets)} groups"
+        )
+    
+    # Check version vector consistency
+    version_vectors = {}
+    for ctx_id, context in execution_contexts.items():
+        vv = tuple(context.get("version_vector", []))
+        version_vectors.setdefault(vv, []).append(ctx_id)
+    
+    if len(version_vectors) > 1:
+        inconsistencies.append(
+            f"Version vector mismatch across {len(version_vectors)} groups"
+        )
+    
+    # Check precedence overlay consistency
+    precedence_sets = {}
+    for ctx_id, context in execution_contexts.items():
+        prec = context.get("precedence_overlay", {})
+        prec_key = tuple(sorted((k, v) for k, v in (prec or {}).items()))
+        precedence_sets.setdefault(prec_key, []).append(ctx_id)
+    
+    if len(precedence_sets) > 1:
+        inconsistencies.append(
+            f"Conflicting precedence overlays across {len(precedence_sets)} groups"
+        )
+    
+    return len(inconsistencies) == 0, inconsistencies
+
+
 __all__ = [
     "FederationEvaluator",
     "FederationPolicy",
     "FederationLocation",
+    "DistributedFederationValidationResult",
+    "validate_distributed_federation",
+    "enforce_distributed_federation_consistency",
 ]

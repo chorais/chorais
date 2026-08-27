@@ -3,7 +3,7 @@ import importlib
 
 def __getattr__(name: str):
     # Lazy compatibility fallback for legacy orchestration runtime symbols.
-    _legacy_surface_runtime = importlib.import_module(f"{__name__}.orchestration_legacy_surface")
+    _legacy_surface_runtime = importlib.import_module(f"{__name__}.orchestration_surface_compatibility")
 
     if hasattr(_legacy_surface_runtime, name):
         value = getattr(_legacy_surface_runtime, name)
@@ -48,6 +48,152 @@ from .stage_executor import DefaultStageExecutor, StageExecutor
 from .transition_router import DefaultTransitionRouter, TransitionRouter
 from .predicate_evaluator import DefaultPredicateEvaluator, PredicateEvaluationResult
 from .tool_invoker import DefaultToolInvoker, ToolInvokerProtocol, WorkspaceToolingProtocol
+
+# Stability Envelope & SLO Enforcement
+from .stability_envelope import (
+    EnvelopeValue,
+    EnvelopeBreachSeverity,
+    PerformanceProfile,
+    PerformanceProfileType,
+    SubsystemEnvelope,
+    StabilityEnvelope,
+    SubsystemName,
+    MetricCategory,
+    EnvelopeContext,
+    create_default_stability_envelope,
+)
+from .stability_envelope_engine import (
+    StabilityEnvelopeEnforcementEngine,
+    EnvelopeBreach,
+    EnvelopeEvaluationResult,
+    ActionHandler,
+)
+from .stability_envelope_registry import (
+    StabilityEnvelopeRegistryEntry,
+    StabilityEnvelopeRegistryStore,
+)
+from .stability_envelope_drift_detection import (
+    DriftDetectionResult,
+    DriftType,
+    DriftSeverity,
+    DriftDetectionCoordinator,
+    SchemaVersionDriftDetector,
+    RoutingPlanDriftDetector,
+    CertificationDriftDetector,
+    ProvenanceDriftDetector,
+    FastlaneDriftDetector,
+    DistributedConsistencyDriftDetector,
+)
+
+# Drift Detection Framework (Enhanced V1)
+from .drift_detection_framework import (
+    DriftObservation,
+    DriftContext,
+    DriftDetectionResult as DriftDetectionResultV1,
+    DriftType as DriftTypeV1,
+    DriftSeverity as DriftSeverityV1,
+    DriftCategory,
+    SchemaVersionDriftDetector as SchemaVersionDriftDetectorV1,
+    RoutingPlanDriftDetector as RoutingPlanDriftDetectorV1,
+    CertificationDriftDetector as CertificationDriftDetectorV1,
+    ProvenanceDriftDetector as ProvenanceDriftDetectorV1,
+    FastlaneDriftDetector as FastlaneDriftDetectorV1,
+    DistributedConsistencyDriftDetector as DistributedConsistencyDriftDetectorV1,
+    StabilityEnvelopeDriftDetector,
+    DriftDetectionCoordinator as DriftDetectionCoordinatorV1,
+    DistributedDriftConsensus,
+    DriftGovernanceEscalation,
+    DriftDetectionRegistryEntry,
+    DriftDetectionManifestFields,
+)
+
+from .stability_envelope_slo_enforcement import (
+    SLODefinition,
+    SLOViolation,
+    SLOViolationSeverity,
+    SLOThresholdType,
+    SLOEnforcer,
+    create_default_slos,
+)
+
+# SLO Definition & Enforcement Framework (V1)
+from .slo_enforcement import (
+    SLODefinition,
+    SLOThresholdType,
+    SLOTier,
+    SLOSeverity,
+    SLOScope,
+    SLOCategory,
+    SLOMeasurementWindow,
+    SLOViolation,
+    SLOComplianceReport,
+    SLOEnforcer,
+    create_default_slos,
+)
+
+# SLO Integration
+from .slo_integration import (
+    SLOEnvelopeIntegration,
+    SLODriftIntegration,
+    SLOConsistencyIntegration,
+    SLOEcosystemIntegrator,
+    SLOGovernanceBridge,
+    SLORegistryIntegration,
+    SLOManifestIntegration,
+    SLORCFreezeIntegration,
+)
+
+# Release Manifest Framework
+from .release_manifest import (
+    ReleaseManifest,
+    ReleaseMetadata,
+    ReleaseComponentEntry,
+    ReleaseCertificationManifest,
+    ReleaseProvenanceManifest,
+    ReleaseCompatibilityMatrix,
+    ReleaseStabilityEnvelopeProfile,
+    ReleaseDriftDetectionProfile,
+    ReleaseConsistencyProfile,
+    ReleaseGovernanceMetadata,
+    ReleaseDistributionRules,
+    ReleaseManifestAssembler,
+    ReleaseType,
+    CertificationLevel,
+    ReleaseStatus,
+    create_default_manifest,
+)
+
+# Release Manifest Integration
+from .release_manifest_integration import (
+    ManifestEnvelopeIntegration,
+    ManifestDriftIntegration,
+    ManifestConsistencyIntegration,
+    ManifestSLOIntegration,
+    ManifestPackagingIntegration,
+    ManifestGovernanceIntegration,
+    ManifestRCFreezeIntegration,
+    ReleaseManifestEcosystemIntegrator,
+)
+
+# Distributed Consistency Framework
+from .distributed_consistency import (
+    ConsistencyCheckResult,
+    ConsistencyViolation,
+    PartitionConsistencySnapshot,
+    ClusterConsistencySnapshot,
+    ConsistencySeverity,
+    ConsistencyType,
+    ConsistencyLevel,
+    RoutingConsistencyChecker,
+    SchemaConsistencyChecker,
+    CertificationConsistencyChecker,
+    ProvenanceConsistencyChecker,
+    FastlaneConsistencyChecker,
+    RegistryConsistencyChecker,
+    EnvelopeConsistencyChecker,
+    DistributedConsistencyCoordinator,
+)
+
 from .tool_governance import (
     DefaultToolGovernanceEnforcer,
     GovernanceDecision,

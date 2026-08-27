@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field, fields, is_dataclass, replace
+from dataclasses import dataclass, field, fields, is_dataclass, replace, asdict
 from datetime import datetime, timezone
 from enum import Enum
 import hashlib
@@ -675,3 +675,250 @@ def _resolve_governance_diagnostic_cls():
     from chord.ir.effective_builder import GovernanceDiagnostic
 
     return GovernanceDiagnostic
+
+
+# ========================================================================
+# CEIT-2.7.0 Phase 3: Distributed Replay & Equivalence
+# ========================================================================
+# Extended functions for multi-partition replay validation, provenance merging,
+# and distributed confidence scoring across execution partitions.
+
+
+def compare_distributed_provenance_bundles(
+    bundles: dict[str, ProvenanceBundle],
+    *,
+    canonical_bundle: ProvenanceBundle | None = None,
+    prior_report: ReplayEquivalenceReport | None = None,
+) -> ReplayEquivalenceReport:
+    """
+    Compare provenance bundles across multiple partitions for equivalence.
+
+    Validates that distributed execution preserved replay invariants by
+    comparing provenance chains across all partitions. Uses canonical ordering
+    (partition_id descending as tiebreaker) to ensure deterministic comparison.
+
+    Args:
+        bundles: Dict mapping partition_id -> ProvenanceBundle from each partition
+        canonical_bundle: Expected/original bundle for comparison (optional)
+        prior_report: Earlier equivalence report to extend (optional)
+
+    Returns:
+        ReplayEquivalenceReport with distributed mismatches and confidence
+    """
+    if not bundles:
+        report = ReplayEquivalenceReport(
+            equivalent=False,
+            mismatches=[
+                ReplayMismatch(
+                    domain=ReplayMismatchDomain.AUDIT,
+                    description="No provenance bundles provided for comparison",
+                    original_value="expected bundles",
+                    replay_value="empty dict",
+                )
+            ],
+        )
+        return report
+
+    # Canonically order partition IDs (descending, numeric priority)
+    canonical_partition_id = sorted(bundles.keys(), key=lambda k: int(k) if k.isdigit() else 0, reverse=True)[0]
+    canonical_partition_bundle = bundles[canonical_partition_id]
+
+    mismatches: list[ReplayMismatch] = []
+    if prior_report is not None:
+        mismatches.extend(prior_report.mismatches)
+
+    # Compare each partition against canonical
+    for partition_id, bundle in bundles.items():
+        if partition_id == canonical_partition_id:
+            continue
+
+        # Compare governance chains
+        if canonical_hash(bundle.governance_chain) != canonical_hash(canonical_partition_bundle.governance_chain):
+            mismatches.append(
+                ReplayMismatch(
+                    domain=ReplayMismatchDomain.GOVERNANCE_DECISION,
+                    description=f"Governance chain mismatch in partition {partition_id}",
+                    original_value=asdict(canonical_partition_bundle.governance_chain),
+                    replay_value=asdict(bundle.governance_chain),
+                )
+            )
+
+        # Compare operational chains
+        if canonical_hash(bundle.operational_chain) != canonical_hash(canonical_partition_bundle.operational_chain):
+            mismatches.append(
+                ReplayMismatch(
+                    domain=ReplayMismatchDomain.OPERATIONAL_SEQUENCE,
+                    description=f"Operational chain mismatch in partition {partition_id}",
+                    original_value=asdict(canonical_partition_bundle.operational_chain),
+                    replay_value=asdict(bundle.operational_chain),
+                )
+            )
+
+        # Compare provider selection chains
+        if canonical_hash(bundle.provider_chain) != canonical_hash(canonical_partition_bundle.provider_chain):
+            mismatches.append(
+                ReplayMismatch(
+                    domain=ReplayMismatchDomain.PROVIDER_SELECTION,
+                    description=f"Provider selection chain mismatch in partition {partition_id}",
+                    original_value=asdict(canonical_partition_bundle.provider_chain),
+                    replay_value=asdict(bundle.provider_chain),
+                )
+            )
+
+        # Compare final outcomes
+        if bundle.final_outcome != canonical_partition_bundle.final_outcome:
+            mismatches.append(
+                ReplayMismatch(
+                    domain=ReplayMismatchDomain.OUTCOME,
+                    description=f"Final outcome mismatch in partition {partition_id}",
+                    original_value=canonical_partition_bundle.final_outcome.value,
+                    replay_value=bundle.final_outcome.value,
+                )
+            )
+
+    # Compare against original/expected bundle if provided
+    if canonical_bundle is not None:
+        if canonical_hash(canonical_partition_bundle.identity_chain) != canonical_hash(canonical_bundle.identity_chain):
+            mismatches.append(
+                ReplayMismatch(
+                    domain=ReplayMismatchDomain.IDENTITY_CHAIN,
+                    description="Identity chain mismatch between canonical partition and original",
+                    original_value=asdict(canonical_bundle.identity_chain),
+                    replay_value=asdict(canonical_partition_bundle.identity_chain),
+                )
+            )
+
+    # Compute provenance hashes
+    from chorais.runtime.provenance_chain import distributed_provenance_hash, merge_distributed_provenance_bundles
+
+    merged_bundle = merge_distributed_provenance_bundles(bundles, merge_strategy="canonical")
+    distributed_hash = distributed_provenance_hash(bundles)
+    canonical_reference_hash = hash_provenance_bundle(canonical_bundle) if canonical_bundle else None
+
+    equivalent = len(mismatches) == 0
+    return ReplayEquivalenceReport(
+        equivalent=equivalent,
+        mismatches=mismatches,
+        confidence=prior_report.confidence if prior_report else CanonConfidenceScore(score=1.0 if equivalent else 0.0),
+        original_provenance_hash=canonical_reference_hash,
+        replay_provenance_hash=distributed_hash,
+        provenance_hash_equal=(canonical_reference_hash == distributed_hash) if canonical_reference_hash else None,
+    )
+
+
+def distributed_replay_confidence_score(
+    bundles: dict[str, ProvenanceBundle],
+    *,
+    determinism_scores: dict[str, Any] | None = None,
+    equivalence_report: ReplayEquivalenceReport | None = None,
+) -> CanonConfidenceScore:
+    """
+    Compute replay confidence score across distributed partitions.
+
+    Integrates distributed provenance equivalence, determinism scores, and
+    partition count to produce a final confidence metric for distributed replay.
+
+    Confidence is reduced by:
+    - Provenance mismatches across partitions
+    - Low determinism scores
+    - Missing or divergent partition data
+    - Outcome variance across partitions
+
+    Args:
+        bundles: Provenance bundles from each partition
+        determinism_scores: Dict mapping partition_id -> determinism score (optional)
+        equivalence_report: Pre-computed equivalence report (optional)
+
+    Returns:
+        CanonConfidenceScore with factors and degradation reasons
+    """
+    if not bundles:
+        return CanonConfidenceScore(
+            score=0.0,
+            factors=[],
+            degradation_reasons=[
+                CanonConfidenceDegradation(reason="no_partitions", impact=1.0),
+            ],
+        )
+
+    factors: list[CanonConfidenceFactor] = []
+    degradation_reasons: list[CanonConfidenceDegradation] = []
+
+    # Factor 1: Partition equivalence
+    partition_count = len(bundles)
+    partition_equivalence_weight = 0.4
+    partition_equivalence_factor = 1.0
+
+    # Check outcome consistency
+    outcomes = [bundle.final_outcome for bundle in bundles.values()]
+    unique_outcomes = len(set(outcomes))
+    if unique_outcomes > 1:
+        partition_equivalence_factor *= (partition_count - unique_outcomes) / partition_count
+        degradation_reasons.append(
+            CanonConfidenceDegradation(
+                reason=f"outcome_variance: {unique_outcomes} unique outcomes across {partition_count} partitions",
+                impact=1.0 - partition_equivalence_factor,
+            )
+        )
+
+    factors.append(
+        CanonConfidenceFactor(
+            key="partition_equivalence",
+            weight=partition_equivalence_weight,
+            contribution=partition_equivalence_factor * partition_equivalence_weight,
+        )
+    )
+
+    # Factor 2: Provenance hash consistency
+    provenance_hash_weight = 0.3
+    provenance_hash_factor = 1.0
+    if equivalence_report is not None and not equivalence_report.equivalent:
+        mismatch_count = len(equivalence_report.mismatches)
+        provenance_hash_factor = max(0.0, 1.0 - (mismatch_count / (partition_count + 1)))
+        degradation_reasons.append(
+            CanonConfidenceDegradation(
+                reason=f"provenance_mismatches: {mismatch_count} mismatches detected",
+                impact=1.0 - provenance_hash_factor,
+            )
+        )
+
+    factors.append(
+        CanonConfidenceFactor(
+            key="provenance_hash_consistency",
+            weight=provenance_hash_weight,
+            contribution=provenance_hash_factor * provenance_hash_weight,
+        )
+    )
+
+    # Factor 3: Determinism confidence (from Phase 2)
+    determinism_weight = 0.3
+    determinism_factor = 1.0
+    if determinism_scores:
+        determinism_values = [float(score.get("confidence", 0.0)) for score in determinism_scores.values()]
+        determinism_factor = sum(determinism_values) / len(determinism_values) if determinism_values else 0.0
+
+        if determinism_factor < 0.95:
+            degradation_reasons.append(
+                CanonConfidenceDegradation(
+                    reason=f"low_determinism_confidence: average {determinism_factor:.2f}",
+                    impact=1.0 - determinism_factor,
+                )
+            )
+
+    factors.append(
+        CanonConfidenceFactor(
+            key="determinism_confidence",
+            weight=determinism_weight,
+            contribution=determinism_factor * determinism_weight,
+        )
+    )
+
+    # Compute final score
+    final_score = sum(factor.contribution for factor in factors)
+    final_score = max(0.0, min(1.0, final_score))
+
+    return CanonConfidenceScore(
+        score=final_score,
+        factors=factors,
+        degradation_reasons=degradation_reasons,
+    )

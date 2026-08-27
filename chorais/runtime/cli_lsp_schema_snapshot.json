@@ -50,6 +50,12 @@
           "scena"
         ]
       },
+      "governance": {
+        "options": [],
+        "positionals": [
+          "governance_command"
+        ]
+      },
       "lineage": {
         "options": [
           "--domain",
@@ -80,6 +86,12 @@
           "envelope"
         ]
       },
+      "registry": {
+        "options": [],
+        "positionals": [
+          "registry_command"
+        ]
+      },
       "replay": {
         "options": [
           "--domain",
@@ -103,10 +115,25 @@
           "path"
         ]
       },
+      "sutarti": {
+        "options": [],
+        "positionals": [
+          "sutarti_command"
+        ]
+      },
       "trace": {
         "options": [],
         "positionals": [
           "trace_command"
+        ]
+      },
+      "validate": {
+        "options": [
+          "--encoding",
+          "--verbose"
+        ],
+        "positionals": [
+          "path"
         ]
       },
       "validate-chord": {
@@ -117,6 +144,15 @@
         "positionals": [
           "source"
         ]
+      },
+      "web": {
+        "options": [
+          "--config",
+          "--host",
+          "--port",
+          "--reload"
+        ],
+        "positionals": []
       },
       "workspace-list": {
         "options": [

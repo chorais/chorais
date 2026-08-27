@@ -601,3 +601,287 @@ def _stage_event_hint(stage: str) -> str:
         "lowering_decision": "scena_lowering_detected",
     }
     return mapping.get(stage, "execution_started")
+
+
+def merge_distributed_provenance_bundles(
+    bundles: dict[str, ProvenanceBundle],
+    *,
+    merge_strategy: str = "canonical",
+) -> ProvenanceBundle:
+    """
+    Merge provenance bundles from multiple partitions deterministically.
+
+    Used in distributed execution to consolidate provenance chains across
+    multiple execution nodes while maintaining determinism guarantees.
+
+    Args:
+        bundles: Dict mapping partition_id -> ProvenanceBundle
+        merge_strategy: "canonical" (highest id wins) or "consensus" (all decisions)
+
+    Returns:
+        Merged ProvenanceBundle with consolidated chains
+    """
+    if not bundles:
+        return ProvenanceBundle(
+            identity_chain=IdentityChain(initiator_identity=IdentityRef(id="merged", type="system")),
+            governance_chain=GovernanceDecisionChain(),
+            operational_chain=OperationalEventChain(),
+            restart_chain=RestartEventChain(),
+            lowering_chain=LoweringEventChain(),
+            provider_chain=ProviderSelectionChain(),
+            final_outcome=ScenaOutcome.SUCCESS,
+        )
+
+    # Canonical merge: select by highest partition_id
+    if merge_strategy == "canonical":
+        sorted_keys = sorted(bundles.keys(), key=lambda k: int(k) if k.isdigit() else 0, reverse=True)
+        canonical_bundle = bundles[sorted_keys[0]]
+
+        # Merge all governance decisions from all partitions
+        all_governance_decisions: list[GovernanceDecision] = []
+        for bundle in bundles.values():
+            all_governance_decisions.extend(bundle.governance_chain.decisions)
+
+        # Sort deterministically
+        sorted_decisions = sorted(
+            all_governance_decisions,
+            key=lambda d: (d.at.iso8601_utc, d.stage, d.decision),
+        )
+
+        # Merge operational events
+        all_operational_events: list[OperationalEvent] = []
+        for bundle in bundles.values():
+            all_operational_events.extend(bundle.operational_chain.events)
+        sorted_operational = sorted(
+            all_operational_events,
+            key=lambda e: e.at.iso8601_utc,
+        )
+
+        return ProvenanceBundle(
+            identity_chain=canonical_bundle.identity_chain,
+            governance_chain=GovernanceDecisionChain(decisions=sorted_decisions),
+            operational_chain=OperationalEventChain(events=sorted_operational),
+            restart_chain=canonical_bundle.restart_chain,
+            lowering_chain=canonical_bundle.lowering_chain,
+            provider_chain=canonical_bundle.provider_chain,
+            final_outcome=canonical_bundle.final_outcome,
+        )
+
+    # Consensus merge: all decisions from all partitions
+    if merge_strategy == "consensus":
+        all_governance: list[GovernanceDecision] = []
+        all_operational: list[OperationalEvent] = []
+
+        for bundle in bundles.values():
+            all_governance.extend(bundle.governance_chain.decisions)
+            all_operational.extend(bundle.operational_chain.events)
+
+        sorted_governance = sorted(
+            all_governance,
+            key=lambda d: (d.at.iso8601_utc, d.stage),
+        )
+        sorted_operational = sorted(
+            all_operational,
+            key=lambda e: e.at.iso8601_utc,
+        )
+
+        first_bundle = next(iter(bundles.values()))
+        return ProvenanceBundle(
+            identity_chain=first_bundle.identity_chain,
+            governance_chain=GovernanceDecisionChain(decisions=sorted_governance),
+            operational_chain=OperationalEventChain(events=sorted_operational),
+            restart_chain=first_bundle.restart_chain,
+            lowering_chain=first_bundle.lowering_chain,
+            provider_chain=first_bundle.provider_chain,
+            final_outcome=first_bundle.final_outcome,
+        )
+
+    return next(iter(bundles.values()))
+
+
+def distributed_provenance_hash(
+    bundles: dict[str, ProvenanceBundle],
+) -> str:
+    """
+    Compute deterministic hash across distributed provenance bundles.
+
+    Ensures that the same set of provenance bundles always hashes to the same
+    value regardless of arrival order, critical for distributed determinism.
+
+    Args:
+        bundles: Dict mapping partition_id -> ProvenanceBundle
+
+    Returns:
+        Canonical digest string
+    """
+    if not bundles:
+        return canonical_hash({})
+
+    canonical_order = sorted(bundles.items(), key=lambda item: item[0] if isinstance(item[0], str) and item[0].isdigit() else "0")
+    combined_hashes = [
+        {
+            "partition_id": partition_id,
+            "bundle_hash": hash_provenance_bundle(bundle),
+        }
+        for partition_id, bundle in canonical_order
+    ]
+    return canonical_hash(combined_hashes)
+
+
+# Phase 6: Distributed Governance & Provenance Extensions
+
+def merge_distributed_governance_chains(
+    governance_chains: dict[str, GovernanceDecisionChain],
+) -> GovernanceDecisionChain:
+    """
+    Merge governance decision chains from multiple partitions deterministically.
+
+    Ensures consistent ordering regardless of merge order via canonical sorting.
+    Detects and tracks governance chain consistency violations.
+
+    Args:
+        governance_chains: Dict mapping partition_id -> GovernanceDecisionChain
+
+    Returns:
+        Merged GovernanceDecisionChain with consistent ordering
+    """
+    if not governance_chains:
+        return GovernanceDecisionChain(decisions=[])
+
+    all_decisions: list[tuple[str, GovernanceDecision]] = []
+    for partition_id, chain in governance_chains.items():
+        for decision in chain.decisions:
+            all_decisions.append((partition_id, decision))
+
+    # Sort deterministically: timestamp, stage, decision type, partition
+    sorted_decisions = sorted(
+        all_decisions,
+        key=lambda item: (
+            item[1].at.iso8601_utc,
+            item[1].stage,
+            item[1].decision,
+            item[0],
+        ),
+    )
+
+    merged_decisions = [decision for _, decision in sorted_decisions]
+    return GovernanceDecisionChain(decisions=merged_decisions)
+
+
+def merge_distributed_provenance_chains(
+    provenance_bundles: dict[str, ProvenanceBundle],
+) -> ProvenanceBundle:
+    """
+    Merge provenance bundles from multiple partitions while preserving determinism.
+
+    Validates that identity and governance are consistent across partitions.
+    Returns unified bundle with merged chains.
+
+    Args:
+        provenance_bundles: Dict mapping partition_id -> ProvenanceBundle
+
+    Returns:
+        Merged ProvenanceBundle
+    """
+    if not provenance_bundles:
+        return ProvenanceBundle(
+            identity_chain=IdentityChain(initiator_identity=IdentityRef(id="unknown", type="system")),
+            governance_chain=GovernanceDecisionChain(),
+            operational_chain=OperationalEventChain(),
+            restart_chain=RestartEventChain(),
+            lowering_chain=LoweringEventChain(),
+            provider_chain=ProviderSelectionChain(),
+            final_outcome=ScenaOutcome.SUCCESS,
+        )
+
+    bundles_list = list(provenance_bundles.values())
+    first_bundle = bundles_list[0]
+
+    # Merge governance chains
+    governance_chains = {
+        pid: bundle.governance_chain
+        for pid, bundle in provenance_bundles.items()
+    }
+    merged_governance = merge_distributed_governance_chains(governance_chains)
+
+    # Collect all operational events (preserve order)
+    all_ops = []
+    for bundle in bundles_list:
+        all_ops.extend(bundle.operational_chain.events)
+    sorted_ops = sorted(all_ops, key=lambda e: e.at.iso8601_utc)
+
+    # Collect all restart events
+    all_restarts = []
+    for bundle in bundles_list:
+        all_restarts.extend(bundle.restart_chain.events)
+    sorted_restarts = sorted(all_restarts, key=lambda e: e.at.iso8601_utc)
+
+    # Collect all lowering events
+    all_lowering = []
+    for bundle in bundles_list:
+        all_lowering.extend(bundle.lowering_chain.events)
+    sorted_lowering = sorted(all_lowering, key=lambda e: e.at.iso8601_utc)
+
+    # Collect all provider events
+    all_providers = []
+    for bundle in bundles_list:
+        all_providers.extend(bundle.provider_chain.events)
+    sorted_providers = sorted(all_providers, key=lambda e: e.at.iso8601_utc)
+
+    return ProvenanceBundle(
+        identity_chain=first_bundle.identity_chain,
+        governance_chain=merged_governance,
+        operational_chain=OperationalEventChain(events=sorted_ops),
+        restart_chain=RestartEventChain(events=sorted_restarts),
+        lowering_chain=LoweringEventChain(events=sorted_lowering),
+        provider_chain=ProviderSelectionChain(events=sorted_providers),
+        final_outcome=first_bundle.final_outcome,
+    )
+
+
+def distributed_governance_audit_trail(
+    governance_chains: dict[str, GovernanceDecisionChain],
+) -> dict[str, Any]:
+    """
+    Generate deterministic audit trail from distributed governance chains.
+
+    Tracks governance decisions, ordering, consistency, and tamper-proofing.
+
+    Args:
+        governance_chains: Dict mapping partition_id -> GovernanceDecisionChain
+
+    Returns:
+        Audit trail metadata
+    """
+    merged = merge_distributed_governance_chains(governance_chains)
+
+    audit_trail = {
+        "partition_count": len(governance_chains),
+        "total_decisions": len(merged.decisions),
+        "decision_summary": [],
+        "decision_ordering_hash": canonical_hash(
+            [(d.stage, d.decision, d.at.iso8601_utc) for d in merged.decisions]
+        ),
+        "governance_chain_hash": hash_provenance_bundle(
+            ProvenanceBundle(
+                identity_chain=IdentityChain(initiator_identity=IdentityRef(id="audit", type="system")),
+                governance_chain=merged,
+                operational_chain=OperationalEventChain(),
+                restart_chain=RestartEventChain(),
+                lowering_chain=LoweringEventChain(),
+                provider_chain=ProviderSelectionChain(),
+                final_outcome=ScenaOutcome.SUCCESS,
+            )
+        ),
+        "decisions": [
+            {
+                "stage": d.stage,
+                "decision": d.decision,
+                "reason": d.reason,
+                "timestamp": d.at.iso8601_utc,
+            }
+            for d in merged.decisions
+        ],
+    }
+
+    return audit_trail

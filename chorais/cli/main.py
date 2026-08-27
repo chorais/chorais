@@ -303,6 +303,79 @@ def _build_parser() -> argparse.ArgumentParser:
         "Run the deterministic Lineage Debugger v1 implementation.",
     )
 
+    # New CEIT-2.8.0 CLI commands
+    validate_parser = subparsers.add_parser(
+        "validate",
+        help="Validate a chord file for runtime compatibility.",
+    )
+    validate_parser.add_argument("path", help="Path to the .chord source file")
+    validate_parser.add_argument("--encoding", default="utf-8", help="File encoding (default: utf-8)")
+    validate_parser.add_argument("--verbose", action="store_true", help="Verbose output")
+
+    registry_parser = subparsers.add_parser(
+        "registry",
+        help="Registry operations (inspect, check consistency, etc.)",
+    )
+    registry_subparsers = registry_parser.add_subparsers(dest="registry_command", required=True)
+
+    registry_inspect = registry_subparsers.add_parser(
+        "inspect",
+        help="Inspect local registry state.",
+    )
+
+    registry_distributed = registry_subparsers.add_parser(
+        "distributed-inspect",
+        help="Inspect distributed registry topology.",
+    )
+
+    registry_deps = registry_subparsers.add_parser(
+        "dependencies",
+        help="Show registry dependencies for a chord file.",
+    )
+    registry_deps.add_argument("path", help="Path to the .chord source file")
+
+    registry_consistency = registry_subparsers.add_parser(
+        "check-consistency",
+        help="Check registry consistency.",
+    )
+
+    governance_parser = subparsers.add_parser(
+        "governance",
+        help="Governance and security operations.",
+    )
+    governance_subparsers = governance_parser.add_subparsers(dest="governance_command", required=True)
+
+    governance_analyze = governance_subparsers.add_parser(
+        "analyze",
+        help="Analyze governance and security posture.",
+    )
+    governance_analyze.add_argument("path", help="Path to the .chord source file")
+    governance_analyze.add_argument("--verbose", action="store_true", help="Verbose output")
+
+    sutarti_parser = subparsers.add_parser(
+        "sutarti",
+        help="Sutarti embedded runtime operations.",
+    )
+    sutarti_subparsers = sutarti_parser.add_subparsers(dest="sutarti_command", required=True)
+
+    sutarti_start = sutarti_subparsers.add_parser(
+        "start",
+        help="Start Sutarti with embedded Chorais runtime.",
+    )
+    sutarti_start.add_argument("--host", default="localhost", help="Host to bind to (default: localhost)")
+    sutarti_start.add_argument("--port", type=int, default=9999, help="Port to bind to (default: 9999)")
+    sutarti_start.add_argument("--workers", type=int, default=4, help="Number of workers (default: 4)")
+
+    # Web server command (CEIT-2.8.4)
+    web_parser = subparsers.add_parser(
+        "web",
+        help="Start embedded web server for Chorais.",
+    )
+    web_parser.add_argument("--config", type=Path, help="Path to chorais.yaml config file")
+    web_parser.add_argument("--host", default=None, help="Host to bind to (default: 0.0.0.0)")
+    web_parser.add_argument("--port", type=int, default=None, help="Port to listen on (default: 8080)")
+    web_parser.add_argument("--reload", action="store_true", help="Enable auto-reload for development")
+
     return parser
 
 
@@ -488,6 +561,116 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         if args.command == "lineage":
             return _run_observability_tool(LineageDebuggerV1(), args)
+
+        # New CEIT-2.8.0 commands
+        if args.command == "validate":
+            from chorais.cli.chord_runner import ChordRunner
+            runner = ChordRunner(verbose=bool(getattr(args, "verbose", False)))
+            is_valid, error_msg = runner.validate(str(args.path))
+            if is_valid:
+                print(json.dumps({"status": "valid", "path": str(args.path)}, indent=2))
+                return 0
+            else:
+                err.error(f"[chorais.validation_error] {error_msg}")
+                return 1
+
+        if args.command == "registry":
+            from chorais.cli.registry_inspector import RegistryInspector
+            inspector = RegistryInspector()
+            
+            if args.registry_command == "inspect":
+                result = inspector.inspect_local_registry()
+                print(json.dumps(result, indent=2, sort_keys=True))
+                return 0
+            
+            if args.registry_command == "distributed-inspect":
+                result = inspector.inspect_distributed_registry()
+                print(json.dumps(result, indent=2, sort_keys=True))
+                return 0
+            
+            if args.registry_command == "dependencies":
+                from chorais.cli.dependency_graph import DependencyGraphBuilder, DependencyAnalyzer
+                from chorais.cli.chord_runner import ChordRunner
+                runner = ChordRunner()
+                debug_info = runner.debug_plan(str(args.path))
+                builder = DependencyGraphBuilder(debug_info["scena_ir"], debug_info["persona_ir"])
+                graph = builder.build()
+                analyzer = DependencyAnalyzer(graph)
+                stats = analyzer.get_statistics()
+                result = {
+                    "graph": graph.to_dict(),
+                    "statistics": stats,
+                }
+                print(json.dumps(result, indent=2, sort_keys=True))
+                return 0
+            
+            if args.registry_command == "check-consistency":
+                result = inspector.check_consistency()
+                print(json.dumps(result, indent=2, sort_keys=True))
+                return 0
+
+        if args.command == "governance":
+            from chorais.cli.security_analyzer import SecurityAnalyzer
+            from chorais.cli.chord_runner import ChordRunner
+            
+            if args.governance_command == "analyze":
+                runner = ChordRunner(profile=bool(getattr(args, "verbose", False)))
+                result = runner.run(str(args.path))
+                
+                analyzer = SecurityAnalyzer()
+                audit_report = analyzer.generate_audit_report()
+                
+                output = {
+                    "status": result.status,
+                    "security_audit": audit_report,
+                    "execution_log": result.log.to_dict(),
+                }
+                print(json.dumps(output, indent=2, sort_keys=True))
+                return 0 if result.status == "success" else 1
+
+        if args.command == "sutarti":
+            from chorais.cli.sutarti_launcher import SutartiLauncher, SutartiConfig, ChoraisEmbedConfig
+            
+            if args.sutarti_command == "start":
+                sutarti_config = SutartiConfig(
+                    host=str(getattr(args, "host", "localhost")),
+                    port=int(getattr(args, "port", 9999)),
+                    workers=int(getattr(args, "workers", 4)),
+                )
+                chorais_config = ChoraisEmbedConfig()
+                launcher = SutartiLauncher(sutarti_config, chorais_config)
+                
+                if launcher.start():
+                    status = launcher.get_status()
+                    routes = launcher.get_routes()
+                    output = {
+                        "status": "started",
+                        "instance": status,
+                        "routes": routes,
+                    }
+                    print(json.dumps(output, indent=2, sort_keys=True))
+                    return 0
+                else:
+                    err.error("[chorais.sutarti_error] Failed to start Sutarti")
+                    return 1
+
+        if args.command == "web":
+            from chorais.web import run_embedded
+            
+            try:
+                run_embedded(
+                    config_path=args.config,
+                    host=args.host,
+                    port=args.port,
+                    reload=args.reload,
+                )
+                return 0
+            except KeyboardInterrupt:
+                print("\nShutdown requested.")
+                return 0
+            except Exception as e:
+                err.error(f"[chorais.web_error] {e}")
+                return 1
 
         parser.print_help()
         return 2
