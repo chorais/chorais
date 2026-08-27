@@ -3,12 +3,12 @@
 Category: [Specifications](../README.md)
 Related: [Scena Overview](../../scena/overview.md) | [Scena IR](../../scena/ir.md) | [Effective IR](../../scena/effective_ir.md)
 
-Status: Additive ecosystem documentation (post-X.M.8)
+Status: v1.0 active ecosystem overview
 
 ## Purpose
-X.10.N consolidates all ecosystem surfaces into a top-level `ensemble/` namespace while preserving frozen core behavior.
+X.10.N consolidates ecosystem surfaces into the `ensemble/` namespace while preserving frozen core behavior.
 
-## Consolidated Modules
+## Active Consolidated Modules
 - `ensemble/providers`
 - `ensemble/personas`
 - `ensemble/scena_library`
@@ -17,12 +17,16 @@ X.10.N consolidates all ecosystem surfaces into a top-level `ensemble/` namespac
 - `ensemble/docs`
 - `ensemble/examples`
 - `ensemble/onboarding`
-- legacy ecosystem modules under `ensemble/*_legacy`
+- `ensemble/workspace`
 
 ## Governance and Compatibility
-- frozen language/runtime contracts unchanged
-- deterministic ordering and build contracts preserved
-- additive compatibility shims retained for legacy import paths
+- frozen language/runtime contracts remain unchanged
+- deterministic ordering and build contracts are preserved
+- compatibility lifecycle work remains governed by staged policy gates
+
+## Archive Note
+Deprecated ensemble legacy modules are retained in:
+- `code-archive/v1.0-precleanup/ensemble/*_legacy`
 
 ## Related
 - [Ensemble Structure](./chord-ensemble-structure.md)

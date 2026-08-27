@@ -11,6 +11,7 @@ class EngineConfig:
     enable_registry_hub: bool = True
     enable_execution: bool = True
     enable_substrate: bool = True
+    delegation_mode: str = "permissive"
     metadata: dict[str, object] = field(default_factory=dict)
 
 

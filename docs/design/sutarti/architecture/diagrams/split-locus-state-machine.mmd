@@ -1,0 +1,22 @@
+stateDiagram-v2
+    [*] --> Inspect
+    Inspect: Inspect registry projection<br/>provider=A, memory=B
+    Inspect --> Plan
+
+    Plan: Build split-locus plan<br/>Locus A = provider<br/>Locus B = memory
+    Plan --> RequestMemory
+
+    RequestMemory: Send envelope to System B
+    RequestMemory --> MemoryExec
+
+    MemoryExec: Chorais executes memory read/write
+    MemoryExec --> ReturnMemory
+
+    ReturnMemory: Return memory output + replay seal
+    ReturnMemory --> ProviderExec
+
+    ProviderExec: Chorais executes provider with memory output
+    ProviderExec --> Merge
+
+    Merge: Merge lineage + provenance<br/>A + B
+    Merge --> [*]

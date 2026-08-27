@@ -8,7 +8,6 @@ from .errors import (
     PersonaSafetyError,
     PersonaVerificationError,
 )
-from .execution_adapter import PersonaExecutionAdapter
 from .memory_adapter import PersonaMemoryAdapter
 from .memory_errors import (
     PersonaMemoryOperationError,
@@ -23,6 +22,14 @@ from .memory_verification import PersonaMemoryVerifier
 from .registry import PersonaRegistry
 from .safety import PersonaSafetyEnforcer, PersonaSafetyPolicy
 from .verification import PersonaVerifier
+
+
+def __getattr__(name: str):
+    if name == "PersonaExecutionAdapter":
+        from .execution_adapter import PersonaExecutionAdapter
+
+        return PersonaExecutionAdapter
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 __all__ = [
     "PersonaContract",

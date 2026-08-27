@@ -15,6 +15,7 @@ class ScenaTransitionEngine:
     branching: ScenaBranchingResolver = field(default_factory=ScenaBranchingResolver)
     safety: ScenaSafetyEnforcer = field(default_factory=ScenaSafetyEnforcer)
     verifier: ScenaVerifier = field(default_factory=ScenaVerifier)
+    telemetry: Any | None = None
 
     def resolve_next(
         self,
@@ -58,7 +59,41 @@ class ScenaTransitionEngine:
                 message="transition target is invalid",
                 details={"node_id": current_node_id, "target": target},
             )
+        self._emit_branching_event(
+            graph,
+            source_node_id=current_node_id,
+            transition_key=transition_key,
+            target_node_id=target,
+        )
         return (transition_key, target)
+
+    def _emit_branching_event(
+        self,
+        graph: ScenaExecutionGraph,
+        *,
+        source_node_id: str,
+        transition_key: str,
+        target_node_id: str,
+    ) -> None:
+        if self.telemetry is None:
+            return
+        transition_id = f"{source_node_id}:{transition_key}:{target_node_id}"
+        self.telemetry.emit_log(
+            level="INFO",
+            message="scena branching resolved",
+            subsystem="execution",
+            operation="scena_branch",
+            logical_time=0,
+            metadata={
+                "scena_id": graph.contract.scena_id,
+                "transition_id": transition_id,
+                "source_node_id": source_node_id,
+                "transition_key": transition_key,
+                "target_node_id": target_node_id,
+                "visibility": {"mode": "public", "exported": True},
+            },
+            safety_metadata={"privacy_mode": "public"},
+        )
 
 
 __all__ = ["ScenaTransitionEngine"]

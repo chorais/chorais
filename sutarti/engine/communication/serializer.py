@@ -118,16 +118,17 @@ class CanonicalSerializer:
         return canonical
 
     def _normalize(self, value: Any) -> Any:
+        if is_dataclass(value):
+            return self._normalize(asdict(value))
         if isinstance(value, dict):
             return {str(k): self._normalize(value[k]) for k in sorted(value.keys(), key=lambda item: str(item))}
         if isinstance(value, list):
             return [self._normalize(item) for item in value]
-        if isinstance(value, tuple) or isinstance(value, set):
-            raise CommunicationContractError(
-                code="E-SUT-SAFE-COMM-SERIALIZATION",
-                message="non-canonical collection type",
-                details={"type": type(value).__name__},
-            )
+        if isinstance(value, tuple):
+            return [self._normalize(item) for item in value]
+        if isinstance(value, set):
+            normalized_items = [self._normalize(item) for item in value]
+            return sorted(normalized_items, key=lambda item: json.dumps(item, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
         if isinstance(value, str):
             return _normalize_string(value)
         if isinstance(value, (int, float)) and not isinstance(value, bool):

@@ -62,6 +62,7 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapter, MemoryCapabilities]):
         namespace: str = "workspace",
         metadata_extensions: dict[str, Any] | None = None,
     ) -> None:
+        self._validate_capabilities(capabilities)
         super().register(
             name,
             adapter,
@@ -212,6 +213,8 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapter, MemoryCapabilities]):
             return None
         if capabilities is None:
             capabilities = MemoryCapabilities()
+        if backend_kind is None:
+            return capabilities
         metadata = dict(capabilities.metadata)
         if backend_kind is not None:
             metadata["backend_kind"] = str(backend_kind)

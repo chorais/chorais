@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import warnings
 from typing import Any
 
 from ..engine.communication.signer import CanonicalSigner
 from ..engine.execution.executor import ExecutorRuntime
 from ..persona.errors import PersonaExecutionError
+from ..persona_scena.runtime import PersonaScenaIntegrationRuntime
+from ..scena_ir.runtime import ScenaIRIntegrationRuntime
 from .contracts import ScenaContract
 from .errors import ScenaExecutionError, propagate_execution_error
 from .flow_control import ScenaFlowController
@@ -17,6 +20,50 @@ from .verification import ScenaVerifier
 
 
 @dataclass(slots=True)
+class _ScenaPersonaInvocationProxy:
+    adapter: Any
+    scena_contract: ScenaContract
+    scena_metadata: dict[str, Any]
+    transition_metadata: dict[str, Any]
+    runtime: PersonaScenaIntegrationRuntime
+    telemetry: Any | None = None
+
+    def execute(self, executor: ExecutorRuntime, **kwargs: Any) -> dict[str, Any]:
+        persona_contract = self.adapter.registry.lookup(str(kwargs.get("persona_id", "")))
+        self.runtime.validate_scena_to_persona(
+            scena_contract=self.scena_contract,
+            persona_contract=persona_contract,
+            persona_request=dict(kwargs),
+            scena_metadata=dict(self.scena_metadata),
+            transition_metadata=dict(self.transition_metadata),
+        )
+        result = self.adapter.execute(executor, **kwargs)
+        integration_envelope = self.runtime.build_envelope(
+            persona_id=persona_contract.persona_id,
+            scena_id=self.scena_contract.scena_id,
+            persona_metadata={
+                "persona_id": persona_contract.persona_id,
+                "persona_version": persona_contract.persona_version,
+                "persona_hash": persona_contract.contract_hash,
+                "visibility": {"mode": "public", "exported": True},
+            },
+            scena_metadata=dict(self.scena_metadata),
+            scena_transition_metadata=dict(self.transition_metadata),
+            persona_memory_metadata={
+                "state": list(result.get("persona_memory_state", [])) if isinstance(result.get("persona_memory_state", []), list) else [],
+                "operations": list(result.get("persona_memory_operations", [])) if isinstance(result.get("persona_memory_operations", []), list) else [],
+            },
+        )
+        result["persona_scena"] = {
+            "direction": "scena_to_persona",
+            "integration_envelope": integration_envelope,
+            "persona_id": persona_contract.persona_id,
+            "scena_id": self.scena_contract.scena_id,
+        }
+        return result
+
+
+@dataclass(slots=True)
 class ScenaExecutionAdapter:
     registry: ScenaRegistry
     graph_builder: ScenaGraphBuilder = field(default_factory=ScenaGraphBuilder)
@@ -25,6 +72,12 @@ class ScenaExecutionAdapter:
     verifier: ScenaVerifier = field(default_factory=ScenaVerifier)
     signer: CanonicalSigner = field(default_factory=CanonicalSigner)
     telemetry: Any | None = None
+    ir_registry: Any | None = None
+    ir_execution_mapper: Any | None = None
+    persona_scena_runtime: PersonaScenaIntegrationRuntime = field(default_factory=PersonaScenaIntegrationRuntime)
+    scena_ir_runtime: ScenaIRIntegrationRuntime = field(default_factory=ScenaIRIntegrationRuntime)
+    cluster_registry: Any | None = None
+    cluster_adapter: Any | None = None
 
     def execute(
         self,
@@ -40,11 +93,31 @@ class ScenaExecutionAdapter:
         scena_version: str | None = None,
         metadata: dict[str, Any] | None = None,
         decision_inputs: dict[str, Any] | None = None,
+        ir_request: dict[str, Any] | None = None,
         persona_id: str | None = None,
         persona_adapter: Any | None = None,
         persona_context: dict[str, Any] | None = None,
         memory_context: dict[str, Any] | None = None,
+        ir_context: dict[str, Any] | None = None,
+        cluster_request: dict[str, Any] | None = None,
+        cluster_context: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
+        delegation_mode = str(getattr(executor, "delegation_mode", "permissive") or "permissive").lower()
+        if delegation_mode not in {"strict", "permissive"}:
+            delegation_mode = "permissive"
+        if getattr(executor, "chorais_execution_engine", None) is None:
+            if delegation_mode == "strict":
+                raise ScenaExecutionError(
+                    code="E-SUT-DELEGATION-SCENA",
+                    message="strict delegation requires chorais execution engine",
+                    details={"scena_id": scena_id, "mode": delegation_mode},
+                )
+            warnings.warn(
+                "chorais execution engine unavailable in scena adapter; falling back to local scena execution",
+                RuntimeWarning,
+                stacklevel=2,
+            )
+
         try:
             request = {
                 "scena_id": scena_id,
@@ -53,6 +126,8 @@ class ScenaExecutionAdapter:
                 "persona_id": persona_id or "",
                 "decision_inputs": decision_inputs or {},
             }
+            self.persona_scena_runtime.set_telemetry(self.telemetry)
+            self.scena_ir_runtime.set_telemetry(self.telemetry)
             self.verifier.verify_execution_request(request)
             contract = self.registry.lookup(scena_id)
             self.verifier.verify_contract(contract)
@@ -63,6 +138,117 @@ class ScenaExecutionAdapter:
                     "scena_version": scena_version or contract.scena_version,
                 },
             )
+            resolved_cluster_context = dict(cluster_context) if isinstance(cluster_context, dict) else None
+            if resolved_cluster_context is None and cluster_request is not None:
+                if not isinstance(cluster_request, dict):
+                    raise ScenaExecutionError(
+                        code="E-SUT-SCENA-EXEC-CLUSTER",
+                        message="cluster request must be a mapping",
+                        details={"scena_id": contract.scena_id},
+                    )
+                if self.cluster_registry is None or self.cluster_adapter is None:
+                    raise ScenaExecutionError(
+                        code="E-SUT-SCENA-EXEC-CLUSTER",
+                        message="cluster runtime is not loaded",
+                        details={"scena_id": contract.scena_id},
+                    )
+                cluster_id = str(cluster_request.get("cluster_id", "")).strip()
+                if cluster_id:
+                    try:
+                        self.cluster_registry.lookup(cluster_id)
+                        resolved_cluster_context = self.cluster_adapter.route_request(
+                            cluster_id=cluster_id,
+                            request={
+                                "cluster_id": cluster_id,
+                                "route_kind": "scena",
+                                "scena_id": contract.scena_id,
+                                "ir_id": str(ir_request.get("ir_id", "")) if isinstance(ir_request, dict) else "",
+                                "persona_id": str(persona_id or ""),
+                                "scheduling_strategy": str(cluster_request.get("scheduling_strategy", "")).strip(),
+                                "failover_strategy": str(cluster_request.get("failover_strategy", "")).strip(),
+                                "retry_strategy": str(cluster_request.get("retry_strategy", "")).strip(),
+                                "load_balancing_strategy": str(cluster_request.get("load_balancing_strategy", "")).strip(),
+                                "max_attempts": int(cluster_request.get("max_attempts", 2) or 2),
+                                "metadata": dict(cluster_request.get("metadata", {})) if isinstance(cluster_request.get("metadata", {}), dict) else {},
+                            },
+                            logical_time=int(logical_time),
+                            source="scena",
+                        )
+                    except Exception as exc:
+                        raise ScenaExecutionError(
+                            code="E-SUT-SCENA-EXEC-CLUSTER",
+                            message="cluster routing failed",
+                            details={"scena_id": contract.scena_id, "cluster_id": cluster_id, "error": str(exc)},
+                        ) from exc
+            ir_context: dict[str, Any] | None = None
+            if ir_request is not None:
+                if not isinstance(ir_request, dict):
+                    raise ScenaExecutionError(
+                        code="E-SUT-SCENA-EXEC-IR",
+                        message="ir request must be a mapping",
+                        details={"scena_id": contract.scena_id},
+                    )
+                if self.ir_registry is None or self.ir_execution_mapper is None:
+                    raise ScenaExecutionError(
+                        code="E-SUT-SCENA-EXEC-IR",
+                        message="ir runtime is not loaded",
+                        details={"scena_id": contract.scena_id},
+                    )
+                ir_contract = self.ir_registry.lookup(str(ir_request.get("ir_id", "")))
+                self.scena_ir_runtime.validate_scena_to_ir(
+                    scena_contract=contract,
+                    ir_contract=ir_contract,
+                    ir_request=ir_request,
+                    scena_metadata=dict(request.get("metadata", {})) if isinstance(request.get("metadata", {}), dict) else {},
+                    transition_metadata={
+                        "direction": "scena_to_ir",
+                        "logical_time": int(logical_time),
+                        "scena_id": contract.scena_id,
+                    },
+                )
+                mapped_ir = self.ir_execution_mapper.map_request(
+                    ir_contract,
+                    cluster_request={
+                        "cluster_id": str(resolved_cluster_context.get("cluster_id", "")),
+                        "metadata": {"visibility": {"mode": "public", "exported": True}},
+                        "logical_time": int(logical_time),
+                        "delegation_mode": delegation_mode,
+                        "scheduling_strategy": str(cluster_request.get("scheduling_strategy", "")).strip() if isinstance(cluster_request, dict) else "",
+                        "failover_strategy": str(cluster_request.get("failover_strategy", "")).strip() if isinstance(cluster_request, dict) else "",
+                        "retry_strategy": str(cluster_request.get("retry_strategy", "")).strip() if isinstance(cluster_request, dict) else "",
+                        "load_balancing_strategy": str(cluster_request.get("load_balancing_strategy", "")).strip() if isinstance(cluster_request, dict) else "",
+                        "max_attempts": int(cluster_request.get("max_attempts", 2) or 2) if isinstance(cluster_request, dict) else 2,
+                    }
+                    if isinstance(resolved_cluster_context, dict)
+                    else None,
+                )
+                scena_ir_envelope = self.scena_ir_runtime.build_envelope(
+                    scena_id=contract.scena_id,
+                    ir_id=ir_contract.ir_id,
+                    scena_metadata={
+                        "scena_id": contract.scena_id,
+                        "scena_hash": contract.scena_hash,
+                        "visibility": {"mode": contract.scena_visibility, "exported": contract.scena_visibility != "private"},
+                    },
+                    ir_metadata={
+                        "ir_id": ir_contract.ir_id,
+                        "ir_hash": ir_contract.ir_hash,
+                        "visibility": {"mode": ir_contract.ir_visibility, "exported": ir_contract.ir_visibility != "private"},
+                    },
+                    scena_transition_metadata={"direction": "scena_to_ir", "logical_time": int(logical_time)},
+                    ir_transform_metadata=dict(mapped_ir.get("ir_transform", {})) if isinstance(mapped_ir.get("ir_transform", {}), dict) else {},
+                )
+                ir_context = {
+                    "ir_id": ir_contract.ir_id,
+                    "ir_version": ir_contract.ir_version,
+                    "ir_type": ir_contract.ir_type,
+                    "ir_hash": ir_contract.ir_hash,
+                    "ir_request": mapped_ir,
+                    "ir_transform": dict(mapped_ir.get("ir_transform", {})) if isinstance(mapped_ir.get("ir_transform", {}), dict) else {},
+                    "scena_ir": dict(scena_ir_envelope),
+                }
+                if resolved_cluster_context is not None:
+                    ir_context["cluster"] = dict(resolved_cluster_context)
             graph = self._build_graph(contract)
             flow = self._execute_graph(
                 graph,
@@ -73,9 +259,11 @@ class ScenaExecutionAdapter:
                 requester_instance=requester_instance,
                 registry_hub=registry_hub,
                 decision_inputs=decision_inputs or {},
+                ir_context=ir_context,
                 persona_adapter=persona_adapter,
                 persona_context=persona_context or {},
                 memory_context=memory_context or {},
+                cluster_context=resolved_cluster_context,
             )
             node_results = flow["node_results"]
             transition_results = flow["transition_results"]
@@ -115,8 +303,10 @@ class ScenaExecutionAdapter:
                 transition_results,
                 node_envelopes,
                 terminal_transition_id,
+                ir_context=ir_context,
                 persona_context=persona_context or {},
                 memory_context=memory_context or {},
+                cluster_context=resolved_cluster_context,
             )
             result["envelope"] = adapted
             result["scena_id"] = contract.scena_id
@@ -126,6 +316,14 @@ class ScenaExecutionAdapter:
             result["scena_transitions_executed"] = transition_results
             result["scena_node_envelopes"] = node_envelopes
             result["scena_terminal_transition_id"] = terminal_transition_id
+            if ir_context is not None:
+                result["ir_id"] = ir_context["ir_id"]
+                result["ir_hash"] = ir_context["ir_hash"]
+                result["ir_execution_request"] = ir_context["ir_request"]
+                result["ir_transform"] = dict(ir_context.get("ir_transform", {}))
+                result["scena_ir"] = dict(ir_context.get("scena_ir", {}))
+            if resolved_cluster_context is not None:
+                result["cluster"] = dict(resolved_cluster_context)
             self._emit_execution_events(
                 contract,
                 graph_hash=graph.schema.graph_hash,
@@ -156,19 +354,35 @@ class ScenaExecutionAdapter:
         requester_instance: str | None,
         registry_hub: Any | None,
         decision_inputs: dict[str, Any],
+        ir_context: dict[str, Any] | None,
         persona_adapter: Any | None,
         persona_context: dict[str, Any],
         memory_context: dict[str, Any],
+        cluster_context: dict[str, Any] | None,
     ) -> dict[str, Any]:
         self.transition_engine.branching = self.transition_engine.branching
+        self.transition_engine.telemetry = self.telemetry
         controller = ScenaFlowController(transition_engine=self.transition_engine)
         controller.telemetry = self.telemetry
+        persona_adapter_runtime = persona_adapter
+        if persona_adapter is not None:
+            persona_adapter_runtime = _ScenaPersonaInvocationProxy(
+                adapter=persona_adapter,
+                scena_contract=contract,
+                scena_metadata=dict(request.get("metadata", {})) if isinstance(request.get("metadata", {}), dict) else {},
+                transition_metadata={
+                    "direction": "scena_to_persona",
+                    "logical_time": logical_time,
+                },
+                runtime=self.persona_scena_runtime,
+                telemetry=self.telemetry,
+            )
         context = {
             "executor": executor,
             "logical_time": logical_time,
             "requester_instance": requester_instance,
             "registry_hub": registry_hub,
-            "persona_adapter": persona_adapter,
+            "persona_adapter": persona_adapter_runtime,
             "persona_context": persona_context,
             "memory_context": memory_context,
             "request": {
@@ -188,6 +402,8 @@ class ScenaExecutionAdapter:
                 transition_id=transition_results[index - 1]["scena_transition_id"] if index > 0 and index - 1 < len(transition_results) else "start",
                 persona_context=persona_context,
                 memory_context=memory_context,
+                ir_context=ir_context,
+                cluster_context=cluster_context,
             )
             for index, node_result in enumerate(node_results)
         ]
@@ -207,6 +423,8 @@ class ScenaExecutionAdapter:
         transition_id: str,
         persona_context: dict[str, Any],
         memory_context: dict[str, Any],
+        ir_context: dict[str, Any] | None,
+        cluster_context: dict[str, Any] | None,
     ) -> dict[str, Any]:
         envelope = {
             "scena_id": contract.scena_id,
@@ -221,6 +439,22 @@ class ScenaExecutionAdapter:
             "persona_metadata": dict(persona_context),
             "memory_metadata": dict(memory_context),
         }
+        if ir_context is not None:
+            envelope["ir_metadata"] = {
+                "ir_id": ir_context["ir_id"],
+                "ir_version": ir_context["ir_version"],
+                "ir_type": ir_context["ir_type"],
+                "ir_hash": ir_context["ir_hash"],
+                "ir_transform": dict(ir_context.get("ir_transform", {})),
+                "scena_ir": dict(ir_context.get("scena_ir", {})),
+            }
+        if cluster_context is not None:
+            envelope["cluster_metadata"] = {
+                "cluster_id": str(cluster_context.get("cluster_id", "")),
+                "cluster_hash": str(cluster_context.get("cluster_hash", "")),
+                "cluster_node_id": str(cluster_context.get("node_id", "")),
+                "cluster_routing_strategy": str(cluster_context.get("routing_strategy", "")),
+            }
         envelope_hash = self.signer.canonical_hash(envelope, apply_redaction=False)
         return {**envelope, "envelope_hash": envelope_hash}
 
@@ -235,8 +469,10 @@ class ScenaExecutionAdapter:
         node_envelopes: list[dict[str, Any]],
         terminal_transition_id: str,
         *,
+        ir_context: dict[str, Any] | None,
         persona_context: dict[str, Any],
         memory_context: dict[str, Any],
+        cluster_context: dict[str, Any] | None,
     ) -> dict[str, Any]:
         adapted = dict(envelope)
         input_metadata = dict(adapted.get("input_metadata", {}))
@@ -268,10 +504,20 @@ class ScenaExecutionAdapter:
             "transitions": transition_results,
             "envelope_hash": scena_envelope_hash,
         }
+        if cluster_context is not None:
+            input_metadata["cluster"] = dict(cluster_context)
         safety_metadata["scena_id"] = contract.scena_id
         safety_metadata["scena_version"] = contract.scena_version
         safety_metadata["scena_hash"] = contract.scena_hash
         safety_metadata["scena_transition_id"] = terminal_transition_id
+        if ir_context is not None:
+            input_metadata["ir"] = ir_context
+            safety_metadata["ir_transform"] = dict(ir_context.get("ir_transform", {}))
+            safety_metadata["scena_ir_envelope_hash"] = str(dict(ir_context.get("scena_ir", {})).get("envelope_hash", ""))
+        if cluster_context is not None:
+            safety_metadata["cluster_id"] = str(cluster_context.get("cluster_id", ""))
+            safety_metadata["cluster_hash"] = str(cluster_context.get("cluster_hash", ""))
+            safety_metadata["cluster_node_id"] = str(cluster_context.get("node_id", ""))
         metadata_block["scena"] = {
             "scena_id": contract.scena_id,
             "scena_version": contract.scena_version,
@@ -285,15 +531,24 @@ class ScenaExecutionAdapter:
             "node_envelopes": node_envelopes,
             "envelope_hash": scena_envelope_hash,
         }
+        if cluster_context is not None:
+            metadata_block["cluster"] = dict(cluster_context)
+        if ir_context is not None:
+            metadata_block["ir"] = ir_context
+            metadata_block["scena_ir"] = dict(ir_context.get("scena_ir", {}))
         metadata_block.setdefault("visibility", {"mode": "private", "exported": False})
         adapted["input_metadata"] = executor.envelope_builder._canonicalize_mapping(input_metadata)
         adapted["safety_metadata"] = executor.envelope_builder._canonicalize_mapping(safety_metadata)
         adapted["metadata"] = executor.envelope_builder._canonicalize_mapping(metadata_block)
         projection = executor.envelope_builder.canonical_projection(adapted)
         claim_hash = executor.signer.canonical_hash(projection, apply_redaction=False)
-        adapted["envelope_id"] = claim_hash[:24]
-        adapted["claim_hash"] = claim_hash
-        adapted["signature"] = claim_hash
+        chorais_hash = ""
+        if isinstance(adapted.get("metadata", {}), dict):
+            chorais_hash = str(adapted["metadata"].get("chorais_identity_hash", "")).strip()
+        canonical_hash = chorais_hash or claim_hash
+        adapted["envelope_id"] = canonical_hash[:24]
+        adapted["claim_hash"] = canonical_hash
+        adapted["signature"] = canonical_hash
         executor.envelope_builder.verify(adapted, local_instance_id=executor.local_instance_id)
         return executor.envelope_builder._canonicalize_mapping(adapted)
 

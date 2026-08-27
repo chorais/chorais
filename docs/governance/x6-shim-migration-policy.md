@@ -1,8 +1,5 @@
 # X.6.9 Shim Migration Policy
 
-Category: [Governance](README.md)
-Related: [ADRs](../adr/README.md) | [Specifications](../spec/README.md)
-
 Version: X.6.9
 Date: 2026-04-13
 Status: Canonical Policy

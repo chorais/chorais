@@ -29,6 +29,13 @@ The contract defines:
 
 This tranche defines contract semantics only.
 
+Governance Elevation Addendum (X lane):
+- local execution authority is delegated to Chorais runtime execution surfaces
+- local governance authority is delegated to Chorais runtime hub and evaluator surfaces
+- local identity and replay sealing authority is delegated to Chorais identity/replay metadata
+- local registry lookup authority is delegated to Chorais RuntimeRegistryHub
+- Sutarti remains authoritative only for distributed projection, cross-instance composition, and deterministic conflict wrapping
+
 This tranche does not implement or modify:
 - Chorais runtime execution semantics
 - persona routing semantics
@@ -53,6 +60,11 @@ The Sutarti layer adds:
 - privacy-aware metadata projection
 - composition and reconciliation rules
 - deterministic hashing and version sealing
+
+Governance elevation constraints:
+- Sutarti must not implement an alternate local execution semantic for persona/scena/ir when Chorais delegation is available
+- Sutarti must not supersede Chorais local precedence decisions for local registry entries
+- Sutarti may add distributed lineage/privacy/conflict metadata, but must preserve Chorais-local claim identity and replay fields
 
 ### 2.2 Core Objects
 

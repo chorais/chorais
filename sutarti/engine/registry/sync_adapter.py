@@ -4,7 +4,8 @@ from dataclasses import dataclass
 from typing import Any
 
 from ..communication.serializer import CanonicalSerializer
-from ..communication.verifier import CanonicalVerifier
+from ..communication.signer import CanonicalSigner
+from ..communication.errors import CommunicationContractError
 from .contracts import canonical_family_name, canonicalize_entry, choose_precedence
 from .errors import RegistryContractError
 
@@ -68,9 +69,10 @@ class RegistrySyncAdapter:
 
     def _validate_message_integrity(self, payload: dict[str, Any]) -> None:
         serializer = CanonicalSerializer()
-        verifier = CanonicalVerifier()
+        signer = CanonicalSigner()
         expected_hash = payload.get("claim_hash")
         expected_signature = payload.get("signature")
+        signer_id = str(payload.get("signer_id", "")).strip()
         message = {
             "mode": payload.get("mode"),
             "message_type": payload.get("message_type"),
@@ -79,15 +81,49 @@ class RegistrySyncAdapter:
             "entry": payload.get("entry"),
             "registry_id": payload.get("registry_id"),
             "metadata": payload.get("metadata"),
+            "source": payload.get("source"),
+            "target": payload.get("target"),
+            "payload": payload.get("payload"),
         }
         # Canonical serialization is invoked to guarantee deterministic projection.
         serializer.serialize(message)
-        if expected_hash is not None or expected_signature is not None:
-            if not verifier.verify(message, expected_hash=expected_hash, expected_signature=expected_signature):
-                raise RegistryContractError(
-                    code="E-SUT-REG-SYNC-CONFLICT",
-                    message="sync message hash or signature mismatch",
-                )
+        if expected_hash is None or expected_signature is None or not signer_id:
+            raise RegistryContractError(
+                code="E-SUT-REG-SYNC-CONFLICT",
+                message="sync message requires claim_hash, signature, and signer_id",
+            )
+
+        canonical_hash = signer.canonical_hash(message, apply_redaction=False)
+        if str(expected_hash) != canonical_hash:
+            raise RegistryContractError(
+                code="E-SUT-REG-SYNC-CONFLICT",
+                message="sync message hash or signature mismatch",
+            )
+
+        try:
+            _, _, detached = signer.key_manager.decode_signature(str(expected_signature))
+        except CommunicationContractError as exc:
+            raise RegistryContractError(
+                code="E-SUT-REG-SYNC-CONFLICT",
+                message="sync message hash or signature mismatch",
+            ) from exc
+
+        signature_payload = {
+            "scope": "registry_sync",
+            "claim_hash": canonical_hash,
+            "signer_id": signer_id,
+            "mode": str(message.get("mode", "")),
+            "message_type": str(message.get("message_type", "")),
+            "source": str(message.get("source", "")),
+            "target": str(message.get("target", "")),
+            "family": str(message.get("family", "")),
+            "registry_id": str(message.get("registry_id", "")),
+        }
+        if not signer.key_manager.verify_payload(signature_payload, detached, apply_redaction=False):
+            raise RegistryContractError(
+                code="E-SUT-REG-SYNC-CONFLICT",
+                message="sync message hash or signature mismatch",
+            )
 
     def _apply_snapshot(
         self,

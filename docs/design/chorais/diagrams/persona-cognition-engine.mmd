@@ -1,0 +1,92 @@
+flowchart TD
+
+    subgraph PersonaDefinition["Persona Definition (.chord)"]
+        PD1[reasoning_modality]
+        PD2[cognitive_priorities]
+        PD3[weighting_preferences]
+        PD4[temperament]
+        PD5[signature_hierarchy]
+        PD6[composability]
+        PD7[epistemic_operations]
+        PD8[consensus_behaviour]
+        PD9[transformation_rules]
+        PD10[behaviour_modes]
+        PD11[signals]
+        PD12[hooks]
+        PD13[memory]
+    end
+
+    subgraph PersonaConfig["Persona Config (.chord)"]
+        PC1[io_schema]
+        PC2[metadata_requirements]
+        PC3[io_multiplicity]
+    end
+
+    subgraph ClusterDefinition["Cluster Definition"]
+        CD1[cluster_type]
+        CD2[persona_members]
+        CD3[cluster_governance]
+    end
+
+    PersonaDefinition --> PersonaModel
+    PersonaConfig --> PersonaModel
+    ClusterDefinition --> ClusterModel
+
+    subgraph PersonaModel["Persona Model (runtime)"]
+        PM1[Persona Traits]
+        PM2[Persona Weights]
+        PM3[Persona Hooks]
+        PM4[Persona Memory Spec]
+        PM5[Persona Epistemic Ops]
+        PM6[Persona Behaviour Modes]
+    end
+
+    subgraph ClusterModel["Cluster Model (runtime)"]
+        CM1[Cluster Composition]
+        CM2[Cluster Governance]
+        CM3[Consensus Rules]
+    end
+
+    PersonaModel --> CognitionEngine
+    ClusterModel --> CognitionEngine
+
+    subgraph CognitionEngine["Persona Cognition Engine (PCE)"]
+        CE1[Prompt Builder]
+        CE2[Hook Executor]
+        CE3[Signal Bus]
+        CE4[Epistemic Operator Engine]
+        CE5[Persona Memory Engine]
+        CE6[Scoring & Re-ranking Engine]
+        CE7[Consensus Engine]
+        CE8[Transformation Engine]
+    end
+
+    CE1 --> LLMProvider
+    CE4 --> LLMProvider
+    CE6 --> LLMProvider
+
+    subgraph LLMProvider["LLM Provider"]
+        LLM1[Provider API]
+        LLM2[Model Invocation]
+        LLM3[Token Stream]
+    end
+
+    LLMProvider --> CE6
+    CE6 --> CE7
+    CE7 --> PersonaOutput
+
+    subgraph PersonaOutput["Persona Output"]
+        PO1[argument]
+        PO2[confidence]
+        PO3[dissent]
+        PO4[metadata]
+    end
+
+    PersonaOutput --> SutartiExecution
+
+    subgraph SutartiExecution["Sutarti Execution Engine"]
+        SE1[Envelope Builder]
+        SE2[Signature Binding]
+        SE3[Projection Integration]
+        SE4[Distributed Routing]
+    end

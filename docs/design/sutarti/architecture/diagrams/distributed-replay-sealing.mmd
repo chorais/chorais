@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant A as Chorais (System A)
+    participant SutA as Sutarti (System A)
+    participant B as Chorais (System B)
+    participant SutB as Sutarti (System B)
+    participant Agg as Distributed Replay Aggregator
+
+    A->>SutA: local replay seal (hash_A)
+    B->>SutB: local replay seal (hash_B)
+
+    SutA->>Agg: submit seal_A + lineage_A
+    SutB->>Agg: submit seal_B + lineage_B
+
+    Agg->>Agg: verify per-hop seals
+    Agg->>Agg: build aggregate distributed seal
+
+    Agg-->>SutA: distributed seal
+    Agg-->>SutB: distributed seal

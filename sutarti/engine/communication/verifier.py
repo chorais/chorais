@@ -23,8 +23,20 @@ class CanonicalVerifier:
         canonical_hash = self.signer.canonical_hash(payload, apply_redaction=False)
         if expected_hash is not None and expected_hash != canonical_hash:
             return False
-        if expected_signature is not None and expected_signature != canonical_hash:
-            return False
+        if expected_signature is not None:
+            if ":" in str(expected_signature):
+                try:
+                    _, _, detached = self.signer.key_manager.decode_signature(str(expected_signature))
+                except CommunicationContractError:
+                    return False
+                if not self.signer.key_manager.verify_payload(
+                    payload,
+                    detached,
+                    apply_redaction=False,
+                ):
+                    return False
+            elif expected_signature != canonical_hash:
+                return False
         return True
 
     def register_hook(self, phase: str, hook: VerificationHook) -> None:

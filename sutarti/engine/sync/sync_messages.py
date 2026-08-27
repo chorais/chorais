@@ -6,6 +6,7 @@ from typing import Any
 
 from ..communication.serializer import CanonicalSerializer
 from ..communication.signer import CanonicalSigner
+from ..communication.errors import CommunicationContractError
 from .errors import SyncContractError
 
 SYNC_MODES: frozenset[str] = frozenset({"push", "pull", "gossip", "event-driven"})
@@ -58,6 +59,7 @@ class SyncMessage:
     metadata: dict[str, Any] = field(default_factory=dict)
     claim_hash: str = ""
     signature: str = ""
+    signer_id: str = ""
 
     def canonicalize(self) -> "SyncMessage":
         self.validate()
@@ -112,12 +114,16 @@ class SyncMessage:
             )
 
     def sign(self, signer_id: str = "sutarti.engine.sync") -> "SyncMessage":
-        _ = signer_id
         signer = CanonicalSigner()
         projection = self.canonical_projection()
         digest = signer.canonical_hash(projection, apply_redaction=False)
         self.claim_hash = digest
-        self.signature = digest
+        self.signer_id = signer_id
+        detached = signer.key_manager.sign_payload(
+            self._signature_payload(claim_hash=digest, signer_id=signer_id),
+            apply_redaction=False,
+        )
+        self.signature = signer.key_manager.encode_signature(detached)
         return self
 
     def verify_integrity(self) -> None:
@@ -135,7 +141,24 @@ class SyncMessage:
                 code="E-SUT-SAFE-MISSING-SIGNATURE",
                 message="sync message signature missing",
             )
-        if self.signature != expected:
+        if not self.signer_id:
+            raise SyncContractError(
+                code="E-SUT-SAFE-MISSING-SIGNATURE",
+                message="sync message signer_id missing",
+            )
+        try:
+            _, _, detached = signer.key_manager.decode_signature(self.signature)
+        except CommunicationContractError as exc:
+            raise SyncContractError(
+                code="E-SUT-SAFE-SIGNATURE-MISMATCH",
+                message="sync message signature mismatch",
+            ) from exc
+        valid = signer.key_manager.verify_payload(
+            self._signature_payload(claim_hash=expected, signer_id=self.signer_id),
+            detached,
+            apply_redaction=False,
+        )
+        if not valid:
             raise SyncContractError(
                 code="E-SUT-SAFE-SIGNATURE-MISMATCH",
                 message="sync message signature mismatch",
@@ -175,6 +198,7 @@ class SyncMessage:
             },
             "claim_hash": self.claim_hash,
             "signature": self.signature,
+            "signer_id": self.signer_id,
             "source": self.source,
             "target": self.target,
         }
@@ -189,11 +213,44 @@ class SyncMessage:
             "entry": canonical_payload.get("entry"),
             "registry_id": canonical_payload.get("registry_id"),
             "metadata": canonical_payload.get("metadata"),
+            "source": canonical_payload.get("source"),
+            "target": canonical_payload.get("target"),
+            "payload": canonical_payload.get("payload"),
         }
-        digest = CanonicalSigner().canonical_hash(registry_projection, apply_redaction=False)
+        signer = CanonicalSigner()
+        digest = signer.canonical_hash(registry_projection, apply_redaction=False)
+        signer_id = self.signer_id or "sutarti.engine.sync"
+        detached = signer.key_manager.sign_payload(
+            {
+                "scope": "registry_sync",
+                "claim_hash": digest,
+                "signer_id": signer_id,
+                "mode": str(registry_projection.get("mode", "")),
+                "message_type": str(registry_projection.get("message_type", "")),
+                "source": str(registry_projection.get("source", "")),
+                "target": str(registry_projection.get("target", "")),
+                "family": str(registry_projection.get("family", "")),
+                "registry_id": str(registry_projection.get("registry_id", "")),
+            },
+            apply_redaction=False,
+        )
         canonical_payload["claim_hash"] = digest
-        canonical_payload["signature"] = digest
+        canonical_payload["signature"] = signer.key_manager.encode_signature(detached)
+        canonical_payload["signer_id"] = signer_id
         return canonical_payload
+
+    def _signature_payload(self, *, claim_hash: str, signer_id: str) -> dict[str, Any]:
+        return {
+            "scope": "sync_message",
+            "claim_hash": claim_hash,
+            "signer_id": signer_id,
+            "mode": self.mode,
+            "message_type": self.message_type,
+            "source": self.source,
+            "target": self.target,
+            "family": self.family,
+            "registry_id": self.registry_id,
+        }
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

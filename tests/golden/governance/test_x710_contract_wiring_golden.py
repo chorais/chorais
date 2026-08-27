@@ -91,6 +91,7 @@ EXPECTED_SNAPSHOT = """{
       "clusters",
       "memory",
       "personas",
+      "pipe_chains",
       "pipes",
       "providers",
       "safety",

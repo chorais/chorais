@@ -20,6 +20,8 @@ class EngineState:
     sync_runtime: Any | None = None
     substrate_runtime: Any | None = None
     execution_runtime: Any | None = None
+    chorais_runtime_hub: Any | None = None
+    chorais_execution_engine: Any | None = None
     persona_registry: Any | None = None
     persona_adapter: Any | None = None
     persona_memory: Any | None = None
@@ -27,6 +29,16 @@ class EngineState:
     scena_adapter: Any | None = None
     scena_graph_builder: Any | None = None
     scena_transition_engine: Any | None = None
+    persona_scena_runtime: Any | None = None
+    scena_ir_runtime: Any | None = None
+    cluster_registry: Any | None = None
+    cluster_execution_runtime: Any | None = None
+    cluster_adapter: Any | None = None
+    ir_registry: Any | None = None
+    ir_transform_runtime: Any | None = None
+    ir_execution_mapper: Any | None = None
+    ir_persona_mapper: Any | None = None
+    ir_scena_mapper: Any | None = None
     safety_runtime: Any | None = None
     verification_hooks: dict[str, list[Any]] = field(default_factory=dict)
     route_table: dict[str, str] = field(default_factory=dict)

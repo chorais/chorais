@@ -76,7 +76,7 @@ def propagate_execution_error(
     elif upstream_name == "EngineBootstrapError" or upstream_name == "EngineRoutingError":
         code = "E-SUT-SCENA-EXEC-ENGINE"
         message = "scena execution failed due to engine runtime error"
-    elif upstream_name in {"IRExecutionError", "IRVerificationError"}:
+    elif upstream_name in {"IRExecutionError", "IRVerificationError", "IRMappingError", "IRRegistryError", "IRSafetyError", "IRContractError"}:
         code = "E-SUT-SCENA-EXEC-IR"
         message = "scena execution failed due to IR execution error"
     else:

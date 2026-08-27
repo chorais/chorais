@@ -6,6 +6,11 @@ tranche: X.13.3
 ## 1. Purpose
 Pipes Pack v1 defines the canonical Beta pipe set, its identity and metadata contracts, and governance-grade execution constraints. This tranche is design-only and does not introduce runtime implementation changes.
 
+### 1.1 Chord Filter Boundary
+- Chord interpolation filters are compile-time helpers and are out of scope for this runtime pack.
+- Chord filter semantics are documented in `docs/design/chord/interpolation.md` and `docs/design/chord/filters.md`.
+- This pack governs runtime Chorais pipe entries and chain behavior only.
+
 ## 2. Scope and Non-Goals
 Scope:
 - Define canonical pipe catalogue for v1.

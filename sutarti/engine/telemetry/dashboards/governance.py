@@ -39,7 +39,7 @@ class DashboardGovernance:
     )
 
     def canonicalize_grafana_dashboard(self, dashboard: dict[str, Any]) -> dict[str, Any]:
-        self.privacy_governance.sanitize_dashboard(dashboard)
+        self._sanitize_dashboard(dashboard)
         self._verify_dashboard_base(dashboard)
         panels = dashboard.get("panels")
         if not isinstance(panels, list) or not panels:
@@ -75,7 +75,7 @@ class DashboardGovernance:
         return self.serializer.canonical_projection(canonical)
 
     def canonicalize_prometheus_template(self, template: dict[str, Any]) -> dict[str, Any]:
-        self.privacy_governance.sanitize_dashboard(template)
+        self._sanitize_dashboard(template)
         if not isinstance(template, dict):
             raise DashboardGovernanceError(
                 code="E-SUT-TEL-DB-GOV-METADATA",
@@ -221,7 +221,7 @@ class DashboardGovernance:
         )
 
     def _canonicalize_generic_template(self, template: dict[str, Any], *, required: tuple[str, ...]) -> dict[str, Any]:
-        self.privacy_governance.sanitize_dashboard(template)
+        self._sanitize_dashboard(template)
         if not isinstance(template, dict):
             raise DashboardGovernanceError(
                 code="E-SUT-TEL-DB-GOV-METADATA",
@@ -238,6 +238,19 @@ class DashboardGovernance:
         self._reject_nondeterminism(canonical)
         self._reject_private_leakage(canonical)
         return canonical
+
+    def _sanitize_dashboard(self, payload: Any) -> None:
+        try:
+            self.privacy_governance.sanitize_dashboard(payload)
+        except TelemetryError as exc:
+            raise DashboardGovernanceError(
+                code="E-SUT-TEL-DB-GOV-PRIVACY",
+                message=exc.envelope.message,
+                details={
+                    "cause_code": exc.envelope.code,
+                    **dict(exc.envelope.details),
+                },
+            ) from exc
 
     def _canonicalize_privacy(self, privacy: Any) -> dict[str, Any]:
         data = dict(privacy) if isinstance(privacy, dict) else {}

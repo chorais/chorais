@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import warnings
 from typing import Any
 
 from .config import EngineConfig
 from .errors import (
+    DelegationError,
     EngineBootstrapError,
     EngineCrossInstanceError,
     EngineLifecycleError,
@@ -107,6 +109,16 @@ class SutartiEngine:
         self.state.scena_registry = self._load_scena_registry()
         self.state.scena_graph_builder = self._load_scena_graph_builder()
         self.state.scena_transition_engine = self._load_scena_transition_engine()
+        self.state.persona_scena_runtime = self._load_persona_scena_runtime()
+        self.state.scena_ir_runtime = self._load_scena_ir_runtime()
+        self.state.cluster_registry = self._load_cluster_registry()
+        self.state.cluster_execution_runtime = self._load_cluster_execution_runtime()
+        self.state.cluster_adapter = self._load_cluster_adapter()
+        self.state.ir_transform_runtime = self._load_ir_transform_runtime()
+        self.state.ir_registry = self._load_ir_registry()
+        self.state.ir_scena_mapper = self._load_ir_scena_mapper()
+        self.state.ir_persona_mapper = self._load_ir_persona_mapper()
+        self.state.ir_execution_mapper = self._load_ir_execution_mapper()
         self.state.scena_adapter = self._load_scena_adapter()
         self.state.persona_adapter = self._load_persona_adapter()
         self.state.metadata["execution_loaded"] = True
@@ -114,6 +126,8 @@ class SutartiEngine:
         self.state.metadata["persona_memory_loaded"] = True
         self.state.metadata["scena_loaded"] = True
         self.state.metadata["scena_graph_loaded"] = True
+        self.state.metadata["cluster_loaded"] = True
+        self.state.metadata["ir_loaded"] = True
         self._mark_loaded_phase()
         self._emit_telemetry(
             level="INFO",
@@ -256,6 +270,13 @@ class SutartiEngine:
         self._run_global_verification("pre", route_table[route_name], context)
 
         result = {
+            "cluster_execution": lambda: self._route_cluster_execution(payload, source=source, logical_time=logical_time),
+            "ir_to_execution": lambda: self._route_ir_to_execution(payload, source=source, logical_time=logical_time),
+            "ir_transform_execution": lambda: self._route_ir_transform_execution(payload, source=source, logical_time=logical_time),
+            "scena_to_ir_execution": lambda: self._route_scena_to_ir_execution(payload, source=source, logical_time=logical_time),
+            "ir_to_scena_execution": lambda: self._route_ir_to_scena_execution(payload, source=source, logical_time=logical_time),
+            "persona_to_scena_execution": lambda: self._route_persona_to_scena_execution(payload, source=source, logical_time=logical_time),
+            "scena_to_persona_execution": lambda: self._route_scena_to_persona_execution(payload, source=source, logical_time=logical_time),
             "registry_to_sync": lambda: self._route_registry_to_sync(payload, source=source, target=target_instance, logical_time=logical_time),
             "sync_to_registry": lambda: self._route_sync_to_registry(payload),
             "sync_to_communication": lambda: self._route_sync_to_communication(payload, logical_time=logical_time),
@@ -483,7 +504,14 @@ class SutartiEngine:
 
     def _build_route_table(self) -> dict[str, str]:
         return {
+            "cluster_execution": "execution",
             "communication_to_sync": "sync",
+            "ir_transform_execution": "execution",
+            "ir_to_execution": "execution",
+            "scena_to_ir_execution": "execution",
+            "ir_to_scena_execution": "execution",
+            "persona_to_scena_execution": "execution",
+            "scena_to_persona_execution": "execution",
             "execution_to_communication": "execution",
             "execution_to_registry": "execution",
             "execution_to_substrate": "execution",
@@ -693,6 +721,64 @@ class SutartiEngine:
     def _route_execution_to_substrate(self, payload: Any, *, source: str, logical_time: int) -> Any:
         return self._execute_persona_aware(payload, logical_time=logical_time, requester_instance=source)
 
+    def _route_cluster_execution(self, payload: Any, *, source: str, logical_time: int) -> Any:
+        return self._execute_persona_aware(payload, logical_time=logical_time, requester_instance=source)
+
+    def _route_ir_to_execution(self, payload: Any, *, source: str, logical_time: int) -> Any:
+        return self._execute_persona_aware(payload, logical_time=logical_time, requester_instance=source)
+
+    def _route_scena_to_ir_execution(self, payload: Any, *, source: str, logical_time: int) -> Any:
+        return self._execute_persona_aware(payload, logical_time=logical_time, requester_instance=source)
+
+    def _route_ir_to_scena_execution(self, payload: Any, *, source: str, logical_time: int) -> Any:
+        return self._execute_persona_aware(payload, logical_time=logical_time, requester_instance=source)
+
+    def _route_persona_to_scena_execution(self, payload: Any, *, source: str, logical_time: int) -> Any:
+        return self._execute_persona_aware(payload, logical_time=logical_time, requester_instance=source)
+
+    def _route_scena_to_persona_execution(self, payload: Any, *, source: str, logical_time: int) -> Any:
+        body = dict(payload) if isinstance(payload, dict) else {}
+        if not str(body.get("persona_id", "")).strip() and not str(body.get("scena_persona_id", "")).strip():
+            scena_id = str(body.get("scena_id", "")).strip()
+            if scena_id and self.state.scena_registry is not None:
+                contract = self.state.scena_registry.lookup(scena_id)
+                persona_ids = sorted(
+                    str(node.canonical_projection().get("node_metadata", {}).get("persona_id", "")).strip()
+                    for node in contract.scena_nodes
+                    if node.node_type == "persona_invoke"
+                    and str(node.canonical_projection().get("node_metadata", {}).get("persona_id", "")).strip()
+                )
+                if persona_ids:
+                    body["scena_persona_id"] = persona_ids[0]
+        body.pop("persona_id", None)
+        return self._execute_persona_aware(body, logical_time=logical_time, requester_instance=source)
+
+    def _route_ir_transform_execution(self, payload: Any, *, source: str, logical_time: int) -> Any:
+        if not isinstance(payload, dict):
+            raise EngineRoutingError(
+                code="E-SUT-ENG-ROUTE-MALFORMED",
+                message="ir_transform_execution payload must be a mapping",
+            )
+        ir_id = str(payload.get("ir_id", "")).strip()
+        if not ir_id:
+            raise EngineRoutingError(
+                code="E-SUT-ENG-ROUTE-MALFORMED",
+                message="ir_transform_execution requires ir_id",
+            )
+        if self.state.ir_registry is None or self.state.ir_transform_runtime is None:
+            raise EngineBootstrapError(
+                code="E-SUT-ENG-WIRING-EXECUTION",
+                message="ir transform runtime is not loaded",
+            )
+        contract = self.state.ir_registry.lookup(ir_id)
+        transformed, report = self.state.ir_transform_runtime.apply_to_contract(contract)
+        return {
+            "ir_id": transformed.ir_id,
+            "ir_hash": transformed.ir_hash,
+            "ir_contract": transformed.canonical_projection(),
+            "ir_transform": report.to_dict(),
+        }
+
     def _route_execution_to_registry(self, payload: Any, *, source: str, logical_time: int) -> Any:
         return self._execute_persona_aware(payload, registry_hub=self.state.registry_hub, logical_time=logical_time, requester_instance=source)
 
@@ -739,12 +825,22 @@ class SutartiEngine:
                 code="E-SUT-ENG-ROUTE-MALFORMED",
                 message="entry_id is required for substrate_to_registry route",
             )
-        return self.state.registry_hub.lookup(
+        resolution = self.state.registry_hub.lookup(
             family,
             entry_id,
             requester_instance=self.state.registry_hub.local_instance_id,
             allow_private=True,
         )
+        resolved = resolution.get("resolved", {}) if isinstance(resolution, dict) else {}
+        if not isinstance(resolved, dict):
+            return resolution
+        return {
+            "registry_id": str(resolved.get("registry_id", entry_id)),
+            "registry_version": str(resolved.get("registry_version", resolved.get("version", ""))),
+            "instance_id": str(resolved.get("instance_id", self.state.registry_hub.local_instance_id)),
+            "metadata": dict(resolved.get("metadata", {})) if isinstance(resolved.get("metadata", {}), dict) else {},
+            "resolution": resolution,
+        }
 
     def _route_substrate_to_communication(self, payload: Any, *, logical_time: int) -> Any:
         from ..communication.envelope import CommunicationEnvelope
@@ -792,9 +888,14 @@ class SutartiEngine:
         return self.state.communication_runtime["transport"].send(signed)
 
     def _load_registry_hub(self) -> Any:
+        self.state.chorais_runtime_hub = self._load_chorais_runtime_hub()
         from ..registry.hub import RegistryHubRuntime
 
-        return RegistryHubRuntime()
+        return RegistryHubRuntime(
+            chorais_runtime_hub=self.state.chorais_runtime_hub,
+            delegation_mode=self._delegation_mode(),
+            telemetry=self.telemetry,
+        )
 
     def _load_communication_runtime(self) -> Any:
         from ..communication.envelope import CommunicationEnvelope
@@ -856,9 +957,11 @@ class SutartiEngine:
     def _load_execution_runtime(self) -> Any:
         from ..communication.signer import CanonicalSigner
         from ..communication.verifier import CanonicalVerifier
+        from ..execution.envelope_builder import ExecutionEnvelopeBuilder
         from ..execution.executor import ExecutorRuntime
 
         communication = self.state.communication_runtime or {}
+        self.state.chorais_execution_engine = self._load_chorais_execution_engine()
         return ExecutorRuntime(
             local_instance_id=self.state.registry_hub.local_instance_id,
             registry_hub=self.state.registry_hub,
@@ -867,6 +970,43 @@ class SutartiEngine:
             communication_runtime=communication,
             signer=communication.get("signer") or CanonicalSigner(),
             verifier=communication.get("verifier") or CanonicalVerifier(),
+            envelope_builder=ExecutionEnvelopeBuilder(
+                delegation_mode=self._delegation_mode(),
+                telemetry=self.telemetry,
+            ),
+            chorais_runtime_hub=self.state.chorais_runtime_hub,
+            chorais_execution_engine=self.state.chorais_execution_engine,
+            delegation_mode=self._delegation_mode(),
+        )
+
+    def _load_chorais_runtime_hub(self) -> Any:
+        from chorais.cluster.registry import ClusterRegistry
+        from chorais.execution.hub import RuntimeRegistryHub
+        from chorais.governor.registry import GovernorRegistry
+        from chorais.ingress.registry import IngressRegistry
+        from chorais.memory.registry import MemoryRegistry
+        from chorais.persona.registry import PersonaRegistry
+        from chorais.providers.registry import ProviderRegistry
+        from chorais.safety.registry import SafetyRegistry
+
+        return RuntimeRegistryHub(
+            providers=ProviderRegistry(),
+            memory=MemoryRegistry(),
+            safety=SafetyRegistry(),
+            ingress=IngressRegistry(),
+            governors=GovernorRegistry(),
+            personas=PersonaRegistry(),
+            clusters=ClusterRegistry(),
+        )
+
+    def _load_chorais_execution_engine(self) -> Any:
+        if self.state.chorais_runtime_hub is None:
+            return None
+        from chorais.runtime.execution_engine import ExecutionEngine
+
+        return ExecutionEngine(
+            provider_registry=self.state.chorais_runtime_hub,
+            registry_hub=self.state.chorais_runtime_hub,
         )
 
     def _load_persona_registry(self) -> Any:
@@ -879,7 +1019,16 @@ class SutartiEngine:
     def _load_persona_adapter(self) -> Any:
         from ...persona import PersonaExecutionAdapter
 
-        return PersonaExecutionAdapter(registry=self.state.persona_registry, memory=self.state.persona_memory, scena=self.state.scena_adapter)
+        return PersonaExecutionAdapter(
+            registry=self.state.persona_registry,
+            memory=self.state.persona_memory,
+            scena=self.state.scena_adapter,
+            ir_registry=self.state.ir_registry,
+            ir_execution_mapper=self.state.ir_execution_mapper,
+            persona_scena_runtime=self.state.persona_scena_runtime,
+            cluster_registry=self.state.cluster_registry,
+            cluster_adapter=self.state.cluster_adapter,
+        )
 
     def _load_persona_memory(self) -> Any:
         from ...persona import PersonaMemoryAdapter
@@ -901,7 +1050,23 @@ class SutartiEngine:
             graph_builder=self.state.scena_graph_builder,
             transition_engine=self.state.scena_transition_engine,
             telemetry=self.telemetry,
+            ir_registry=self.state.ir_registry,
+            ir_execution_mapper=self.state.ir_execution_mapper,
+            persona_scena_runtime=self.state.persona_scena_runtime,
+            scena_ir_runtime=self.state.scena_ir_runtime,
+            cluster_registry=self.state.cluster_registry,
+            cluster_adapter=self.state.cluster_adapter,
         )
+
+    def _load_scena_ir_runtime(self) -> Any:
+        from ...scena_ir import ScenaIRIntegrationRuntime
+
+        return ScenaIRIntegrationRuntime(telemetry=self.telemetry)
+
+    def _load_persona_scena_runtime(self) -> Any:
+        from ...persona_scena import PersonaScenaIntegrationRuntime
+
+        return PersonaScenaIntegrationRuntime(telemetry=self.telemetry)
 
     def _load_scena_graph_builder(self) -> Any:
         from ...scena import ScenaGraphBuilder
@@ -912,6 +1077,68 @@ class SutartiEngine:
         from ...scena import ScenaTransitionEngine
 
         return ScenaTransitionEngine()
+
+    def _load_cluster_registry(self) -> Any:
+        from ...cluster import ClusterRegistry
+
+        registry = ClusterRegistry(telemetry=self.telemetry)
+        registry.load_from_memory(self._default_cluster_definition())
+        return registry
+
+    def _load_cluster_adapter(self) -> Any:
+        from ...cluster import ClusterAdapter
+
+        return ClusterAdapter(
+            registry=self.state.cluster_registry,
+            telemetry=self.telemetry,
+            execution_runtime=self.state.cluster_execution_runtime,
+        )
+
+    def _load_cluster_execution_runtime(self) -> Any:
+        from ...cluster import ClusterExecutionRuntime
+
+        return ClusterExecutionRuntime(
+            registry=self.state.cluster_registry,
+            telemetry=self.telemetry,
+        )
+
+    def _load_ir_registry(self) -> Any:
+        from ...ir import IRRegistry
+
+        registry = IRRegistry(telemetry=self.telemetry, transformer=self.state.ir_transform_runtime)
+        registry.load_from_memory(self._default_ir_definition())
+        return registry
+
+    def _load_ir_transform_runtime(self) -> Any:
+        from ...ir import IRTransformRuntime
+
+        return IRTransformRuntime(telemetry=self.telemetry)
+
+    def _load_ir_scena_mapper(self) -> Any:
+        from ...ir import IRScenaMapper
+
+        return IRScenaMapper(
+            telemetry=self.telemetry,
+            transformer=self.state.ir_transform_runtime,
+            scena_registry=self.state.scena_registry,
+            scena_ir_runtime=self.state.scena_ir_runtime,
+        )
+
+    def _load_ir_persona_mapper(self) -> Any:
+        from ...ir import IRPersonaMapper
+
+        return IRPersonaMapper(telemetry=self.telemetry, transformer=self.state.ir_transform_runtime)
+
+    def _load_ir_execution_mapper(self) -> Any:
+        from ...ir import IRExecutionMapper
+
+        return IRExecutionMapper(
+            telemetry=self.telemetry,
+            transformer=self.state.ir_transform_runtime,
+            scena_mapper=self.state.ir_scena_mapper,
+            persona_mapper=self.state.ir_persona_mapper,
+            cluster_adapter=self.state.cluster_adapter,
+        )
 
     def _default_persona_definition(self) -> dict[str, Any]:
         return {
@@ -970,6 +1197,82 @@ class SutartiEngine:
             },
         }
 
+    def _default_ir_definition(self) -> dict[str, Any]:
+        return {
+            "ir_id": "sutarti.bootstrap.ir",
+            "ir_version": "1.0.0",
+            "ir_type": "mapping",
+            "ir_visibility": "public",
+            "ir_metadata": {
+                "ir_description": "Deterministic bootstrap IR for single-surface execution.",
+                "ir_tags": ["bootstrap", "sutarti"],
+                "ir_capabilities": ["execute"],
+                "ir_constraints": ["deterministic_only", "single_path"],
+                "ir_telemetry_metadata": {
+                    "lane": "sutarti",
+                    "semantic_name": "ir.implementation.bootstrap",
+                    "visibility": {"mode": "public", "exported": True},
+                },
+            },
+            "ir_nodes": [
+                {"node_id": "start.ir", "node_type": "start", "node_metadata": {}},
+                {"node_id": "map.ir", "node_type": "mapping", "node_metadata": {"mapping": {"ir": "ready", "lane": "sutarti"}}},
+                {"node_id": "end.ir", "node_type": "end", "node_metadata": {}},
+            ],
+            "ir_edges": [
+                {"source": "start.ir", "transition": "next", "target": "map.ir"},
+                {"source": "map.ir", "transition": "next", "target": "end.ir"},
+            ],
+            "ir_payload": {"visibility": {"mode": "public", "exported": True}},
+        }
+
+    def _default_cluster_definition(self) -> dict[str, Any]:
+        return {
+            "cluster_id": "sutarti.bootstrap.cluster",
+            "cluster_version": "1.0.0",
+            "routing_strategy": "stable_hash",
+            "allow_cycles": False,
+            "cluster_metadata": {
+                "cluster_description": "Deterministic bootstrap cluster for sutarti runtime execution.",
+                "cluster_tags": ["bootstrap", "sutarti", "cluster"],
+                "cluster_capabilities": ["route", "execute"],
+                "cluster_constraints": ["deterministic_only"],
+                "cluster_telemetry_metadata": {
+                    "lane": "sutarti",
+                    "semantic_name": "cluster.implementation.bootstrap",
+                    "visibility": {"mode": "public", "exported": True},
+                },
+            },
+            "nodes": [
+                {
+                    "node_id": "cluster.primary",
+                    "node_role": "primary",
+                    "node_capabilities": ["execute", "execute_persona", "execute_scena", "execute_ir"],
+                    "node_constraints": ["deterministic_only"],
+                    "node_metadata": {"weight": 100, "zone": "core"},
+                },
+                {
+                    "node_id": "cluster.worker.1",
+                    "node_role": "worker",
+                    "node_capabilities": ["execute", "execute_ir", "execute_scena"],
+                    "node_constraints": ["deterministic_only"],
+                    "node_metadata": {"weight": 50, "zone": "edge"},
+                },
+                {
+                    "node_id": "cluster.gateway",
+                    "node_role": "gateway",
+                    "node_capabilities": ["execute", "execute_persona"],
+                    "node_constraints": ["deterministic_only"],
+                    "node_metadata": {"weight": 75, "zone": "ingress"},
+                },
+            ],
+            "edges": [
+                {"source": "cluster.primary", "target": "cluster.worker.1"},
+                {"source": "cluster.primary", "target": "cluster.gateway"},
+                {"source": "cluster.gateway", "target": "cluster.worker.1"},
+            ],
+        }
+
     def _execute_persona_aware(
         self,
         payload: Any,
@@ -979,6 +1282,69 @@ class SutartiEngine:
         requester_instance: str,
     ) -> Any:
         body = payload if isinstance(payload, dict) else {}
+        raw_cluster_context = body.get("cluster")
+        cluster_context: dict[str, Any] | None = dict(raw_cluster_context) if isinstance(raw_cluster_context, dict) and raw_cluster_context else None
+        cluster_request = dict(body.get("cluster_request", {})) if isinstance(body.get("cluster_request", {}), dict) else {}
+        cluster_id = str(cluster_request.get("cluster_id", body.get("cluster_id", ""))).strip()
+        if cluster_context is None and cluster_id:
+            if self.state.cluster_registry is None or self.state.cluster_adapter is None:
+                raise EngineBootstrapError(
+                    code="E-SUT-ENG-WIRING-EXECUTION",
+                    message="cluster bootstrap runtime is not loaded",
+                )
+            self.state.cluster_registry.lookup(cluster_id)
+            route_kind = str(cluster_request.get("route_kind", "mixed") or "mixed")
+            cluster_context = self.state.cluster_adapter.route_request(
+                cluster_id=cluster_id,
+                request={
+                    "cluster_id": cluster_id,
+                    "route_kind": route_kind,
+                    "persona_id": str(body.get("persona_id", "")).strip(),
+                    "scena_id": str(body.get("scena_id", "")).strip(),
+                    "ir_id": str(body.get("ir_id", "")).strip(),
+                    "execution_id": str(body.get("execution_id", "")).strip(),
+                    "scheduling_strategy": str(cluster_request.get("scheduling_strategy", "")).strip(),
+                    "failover_strategy": str(cluster_request.get("failover_strategy", "")).strip(),
+                    "retry_strategy": str(cluster_request.get("retry_strategy", "")).strip(),
+                    "load_balancing_strategy": str(cluster_request.get("load_balancing_strategy", "")).strip(),
+                    "max_attempts": int(cluster_request.get("max_attempts", 2) or 2),
+                    "metadata": dict(cluster_request.get("metadata", {})) if isinstance(cluster_request.get("metadata", {}), dict) else {},
+                },
+                logical_time=int(logical_time),
+                source="engine",
+            )
+        ir_id = str(body.get("ir_id", "")).strip()
+        ir_contract = None
+        mapped: dict[str, Any] | None = None
+        if ir_id:
+            if self.state.ir_registry is None or self.state.ir_execution_mapper is None:
+                raise EngineBootstrapError(
+                    code="E-SUT-ENG-WIRING-EXECUTION",
+                    message="ir bootstrap runtime is not loaded",
+                )
+            ir_contract = self.state.ir_registry.lookup(ir_id)
+            mapped = self.state.ir_execution_mapper.map_request(
+                ir_contract,
+                cluster_request={
+                    "cluster_id": str(cluster_context.get("cluster_id", "")),
+                    "metadata": {"visibility": {"mode": "public", "exported": True}},
+                    "logical_time": int(logical_time),
+                    "delegation_mode": self._delegation_mode(),
+                }
+                if isinstance(cluster_context, dict)
+                else None,
+            )
+            body = {**mapped, **body}
+        delegated = self._delegate_local_execution_to_chorais(
+            body,
+            logical_time=int(logical_time),
+            requester_instance=requester_instance,
+            cluster_context=cluster_context,
+            ir_contract=ir_contract,
+            ir_execution_request=mapped,
+        )
+        if delegated is not None:
+            return delegated
         steps = list(body.get("steps", []))
         persona_id = body.get("persona_id")
         scena_id = body.get("scena_id")
@@ -996,9 +1362,15 @@ class SutartiEngine:
                 requester_instance=requester_instance,
                 registry_hub=registry_hub,
                 metadata=dict(body.get("scena_metadata", {})) if isinstance(body.get("scena_metadata", {}), dict) else {},
-                decision_inputs=dict(body.get("scena_decision_inputs", {})) if isinstance(body.get("scena_decision_inputs", {}), dict) else {},
-                persona_id=str(body.get("persona_id", "")) or None,
+                decision_inputs=(
+                    dict(body.get("decision_inputs", {}))
+                    if isinstance(body.get("decision_inputs", {}), dict)
+                    else dict(body.get("scena_decision_inputs", {})) if isinstance(body.get("scena_decision_inputs", {}), dict) else {}
+                ),
+                persona_id=(str(body.get("persona_id", "")) or str(body.get("scena_persona_id", "")) or None),
                 persona_adapter=self.state.persona_adapter,
+                ir_request={"ir_id": ir_contract.ir_id} if ir_contract is not None else None,
+                cluster_context=cluster_context,
             )
             self._emit_telemetry(
                 level="INFO",
@@ -1015,14 +1387,64 @@ class SutartiEngine:
                 envelope_id=str(execution.get("envelope", {}).get("envelope_id", "")) if isinstance(execution.get("envelope"), dict) else None,
                 lineage=dict(execution.get("lineage", {})) if isinstance(execution.get("lineage", {}), dict) else None,
             )
+            if ir_contract is not None:
+                execution["ir_id"] = ir_contract.ir_id
+                execution["ir_hash"] = ir_contract.ir_hash
+                execution["ir_execution_request"] = mapped
+            if cluster_context is not None:
+                execution["cluster"] = dict(cluster_context)
             return execution
         if not persona_id:
-            return self.state.execution_runtime.execute(
+            execution = self.state.execution_runtime.execute(
                 steps,
                 registry_hub=registry_hub,
                 logical_time=logical_time,
                 requester_instance=requester_instance,
             )
+            envelope = execution.get("envelope")
+            if isinstance(envelope, dict) and (cluster_context is not None or ir_contract is not None):
+                adapted = dict(envelope)
+                input_metadata = dict(adapted.get("input_metadata", {}))
+                safety_metadata = dict(adapted.get("safety_metadata", {}))
+                metadata_block = dict(adapted.get("metadata", {}))
+                if ir_contract is not None:
+                    ir_block = {
+                        "ir_id": ir_contract.ir_id,
+                        "ir_hash": ir_contract.ir_hash,
+                        "ir_version": ir_contract.ir_version,
+                        "ir_type": ir_contract.ir_type,
+                    }
+                    input_metadata["ir"] = ir_block
+                    metadata_block["ir"] = ir_block
+                    safety_metadata["ir_id"] = ir_contract.ir_id
+                    safety_metadata["ir_hash"] = ir_contract.ir_hash
+                if cluster_context is not None:
+                    input_metadata["cluster"] = dict(cluster_context)
+                    metadata_block["cluster"] = dict(cluster_context)
+                    safety_metadata["cluster_id"] = str(cluster_context.get("cluster_id", ""))
+                    safety_metadata["cluster_hash"] = str(cluster_context.get("cluster_hash", ""))
+                    safety_metadata["cluster_node_id"] = str(cluster_context.get("node_id", ""))
+                adapted["input_metadata"] = self.state.execution_runtime.envelope_builder._canonicalize_mapping(input_metadata)
+                adapted["safety_metadata"] = self.state.execution_runtime.envelope_builder._canonicalize_mapping(safety_metadata)
+                adapted["metadata"] = self.state.execution_runtime.envelope_builder._canonicalize_mapping(metadata_block)
+                projection = self.state.execution_runtime.envelope_builder.canonical_projection(adapted)
+                claim_hash = self.state.execution_runtime.signer.canonical_hash(projection, apply_redaction=False)
+                chorais_hash = ""
+                if isinstance(adapted.get("metadata", {}), dict):
+                    chorais_hash = str(adapted["metadata"].get("chorais_identity_hash", "")).strip()
+                canonical_hash = chorais_hash or claim_hash
+                adapted["envelope_id"] = canonical_hash[:24]
+                adapted["claim_hash"] = canonical_hash
+                adapted["signature"] = canonical_hash
+                self.state.execution_runtime.envelope_builder.verify(adapted, local_instance_id=self.state.execution_runtime.local_instance_id)
+                execution["envelope"] = self.state.execution_runtime.envelope_builder._canonicalize_mapping(adapted)
+            if ir_contract is not None:
+                execution["ir_id"] = ir_contract.ir_id
+                execution["ir_hash"] = ir_contract.ir_hash
+                execution["ir_execution_request"] = mapped
+            if cluster_context is not None:
+                execution["cluster"] = dict(cluster_context)
+            return execution
         if self.state.persona_adapter is None or self.state.persona_registry is None:
             raise EngineBootstrapError(
                 code="E-SUT-ENG-WIRING-EXECUTION",
@@ -1047,6 +1469,8 @@ class SutartiEngine:
             }
             if scena_id
             else None,
+            ir_request={"ir_id": ir_contract.ir_id} if ir_contract is not None else None,
+            cluster_context=cluster_context,
         )
         self._emit_telemetry(
             level="INFO",
@@ -1063,7 +1487,248 @@ class SutartiEngine:
             envelope_id=str(execution.get("envelope", {}).get("envelope_id", "")) if isinstance(execution.get("envelope"), dict) else None,
             lineage=dict(execution.get("lineage", {})) if isinstance(execution.get("lineage", {}), dict) else None,
         )
+        if ir_contract is not None:
+            execution["ir_id"] = ir_contract.ir_id
+            execution["ir_hash"] = ir_contract.ir_hash
+            execution["ir_execution_request"] = mapped
+        if cluster_context is not None:
+            execution["cluster"] = dict(cluster_context)
         return execution
+
+    def _delegate_local_execution_to_chorais(
+        self,
+        body: dict[str, Any],
+        *,
+        logical_time: int,
+        requester_instance: str,
+        cluster_context: dict[str, Any] | None,
+        ir_contract: Any | None,
+        ir_execution_request: dict[str, Any] | None,
+    ) -> dict[str, Any] | None:
+        from ..communication.envelope import CommunicationEnvelope
+
+        engine = self.state.chorais_execution_engine
+        persona_id = str(body.get("persona_id", "")).strip()
+        scena_id = str(body.get("scena_id", "")).strip()
+        ir_id = str(body.get("ir_id", "")).strip()
+        if not persona_id and not scena_id and not ir_id:
+            return None
+
+        target = "persona" if persona_id else "scena" if scena_id else "ir"
+        self.telemetry.emit_delegation_attempt(
+            operation="delegation.attempt",
+            logical_time=int(logical_time),
+            component=target,
+            mode=self._delegation_mode(),
+            metadata={
+                "requester_instance": requester_instance,
+                "target": target,
+            },
+            lineage={"requester_instance": requester_instance, "target": target},
+        )
+
+        if engine is None:
+            return self._handle_delegation_failure(
+                code="E-SUT-DELEGATION-EXECUTION",
+                message="chorais execution engine unavailable",
+                details={
+                    "target": target,
+                    "requester_instance": requester_instance,
+                    "logical_time": int(logical_time),
+                },
+            )
+
+        try:
+            if persona_id:
+                from chord.ir.types import PersonaIR
+
+                persona_ir = PersonaIR(
+                    name=persona_id,
+                    version=str(body.get("persona_version", "1.0.0") or "1.0.0"),
+                    cognition={},
+                    config={
+                        "source": "sutarti",
+                        "delegation": "chorais",
+                        "requester_instance": requester_instance,
+                    },
+                )
+                chorais_result = engine.execute_persona(persona_ir, {"steps": list(body.get("steps", []))})
+            elif scena_id:
+                chorais_result = engine.execute_scena(
+                    run_id=scena_id,
+                    initial_context=dict(body.get("decision_inputs", {})) if isinstance(body.get("decision_inputs", {}), dict) else {},
+                )
+            else:
+                return self._handle_delegation_failure(
+                    code="E-SUT-DELEGATION-IR",
+                    message="ir delegation surface unavailable",
+                    details={
+                        "target": "ir",
+                        "ir_id": ir_id,
+                        "requester_instance": requester_instance,
+                        "logical_time": int(logical_time),
+                    },
+                )
+        except Exception as exc:
+            return self._handle_delegation_failure(
+                code="E-SUT-DELEGATION-EXECUTION",
+                message="chorais delegation failed",
+                details={
+                    "target": target,
+                    "requester_instance": requester_instance,
+                    "error": str(exc),
+                    "logical_time": int(logical_time),
+                },
+            )
+
+        chorais_result_dict = self._stable_mapping(chorais_result)
+        has_execution_shape = bool(
+            str(chorais_result_dict.get("execution_id", chorais_result_dict.get("run_id", ""))).strip()
+        )
+        if not has_execution_shape:
+            return self._handle_delegation_failure(
+                code="E-SUT-DELEGATION-EXECUTION",
+                message="chorais delegation returned incompatible execution shape",
+                details={
+                    "target": target,
+                    "requester_instance": requester_instance,
+                    "logical_time": int(logical_time),
+                },
+            )
+        chorais_identity, chorais_replay, chorais_provenance = self._extract_chorais_delegation_metadata(chorais_result_dict)
+        envelope = CommunicationEnvelope.build(
+            payload={"chorais_result": chorais_result_dict},
+            metadata={
+                "delegation": {
+                    "local_execution": "chorais",
+                    "governance": "chorais",
+                    "identity_replay": "chorais",
+                    "registry": "chorais",
+                },
+                "chorais_identity": chorais_identity,
+                "chorais_replay": chorais_replay,
+                "chorais_provenance": chorais_provenance,
+                "visibility": {"mode": "public", "exported": True},
+                "transport": {"channel": "execution", "kind": "delegated"},
+            },
+            provenance={
+                "source_instance": requester_instance,
+                "source_component": "sutarti.engine.runtime",
+                "delegated_component": "chorais.runtime.execution_engine",
+            },
+            timing_metadata={"logical_time": int(logical_time)},
+            safety_metadata={"enforcement_profile": "delegated", "privacy_mode": "public"},
+            strict_delegation=self._delegation_is_strict(),
+            delegation_component="identity_replay",
+        )
+
+        self.telemetry.emit_delegation_success(
+            operation="delegation.success",
+            logical_time=int(logical_time),
+            component=target,
+            mode=self._delegation_mode(),
+            execution_id=str(chorais_result_dict.get("run_id", chorais_result_dict.get("execution_id", ""))) or None,
+            envelope_id=str(getattr(envelope, "envelope_id", "")) or None,
+            metadata={"target": target},
+            lineage={"requester_instance": requester_instance, "target": target},
+        )
+
+        envelope_payload = envelope.to_dict() if hasattr(envelope, "to_dict") else envelope
+        envelope_id = ""
+        if isinstance(envelope_payload, dict):
+            envelope_id = str(envelope_payload.get("envelope_id", ""))
+        if not envelope_id:
+            envelope_id = str(getattr(envelope, "envelope_id", ""))
+
+        delegated = {
+            "execution_id": str(chorais_result_dict.get("run_id", chorais_result_dict.get("execution_id", ""))) or envelope_id,
+            "delegation": {
+                "local_execution": "chorais",
+                "mode": "authoritative",
+            },
+            "chorais_result": chorais_result_dict,
+            "lineage": {
+                "source": requester_instance,
+                "delegate": "chorais",
+                "logical_time": int(logical_time),
+            },
+            "envelope": envelope_payload,
+        }
+        if persona_id:
+            delegated["persona_id"] = persona_id
+        if scena_id:
+            delegated["scena_id"] = scena_id
+        if ir_id:
+            delegated["ir_id"] = ir_id
+        if ir_contract is not None:
+            delegated["ir_id"] = ir_contract.ir_id
+            delegated["ir_hash"] = ir_contract.ir_hash
+        if ir_execution_request is not None:
+            delegated["ir_execution_request"] = ir_execution_request
+        if cluster_context is not None:
+            delegated["cluster"] = dict(cluster_context)
+        return delegated
+
+    def _delegation_mode(self) -> str:
+        configured = getattr(self.config, "delegation_mode", "permissive")
+        metadata_mode = None
+        if isinstance(getattr(self.config, "metadata", None), dict):
+            metadata_mode = self.config.metadata.get("delegation_mode")
+        mode = str(metadata_mode or configured or "permissive").lower()
+        if mode not in {"strict", "permissive"}:
+            return "permissive"
+        return mode
+
+    def _delegation_is_strict(self) -> bool:
+        return self._delegation_mode() == "strict"
+
+    def _handle_delegation_failure(
+        self,
+        *,
+        code: str,
+        message: str,
+        details: dict[str, Any],
+    ) -> None:
+        target = str(details.get("target", "execution"))
+        self.telemetry.emit_delegation_failure(
+            operation="delegation.failure",
+            logical_time=int(details.get("logical_time", 0) or 0),
+            component=target,
+            mode=self._delegation_mode(),
+            error=message,
+            metadata=dict(details),
+            lineage={"target": target},
+        )
+        if self._delegation_is_strict():
+            raise DelegationError(code=code, message=message, details=details)
+        warnings.warn(f"{message}; falling back to Sutarti local execution", RuntimeWarning, stacklevel=2)
+        return None
+
+    def _stable_mapping(self, value: Any) -> dict[str, Any]:
+        if isinstance(value, dict):
+            return dict(value)
+        if hasattr(value, "to_dict") and callable(value.to_dict):
+            mapped = value.to_dict()
+            if isinstance(mapped, dict):
+                return dict(mapped)
+        if hasattr(value, "__dict__") and isinstance(value.__dict__, dict):
+            return dict(value.__dict__)
+        return {"value": value}
+
+    def _extract_chorais_delegation_metadata(self, result: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+        metadata = result.get("metadata", {}) if isinstance(result.get("metadata", {}), dict) else {}
+        identity = metadata.get("identity_contract", {}) if isinstance(metadata.get("identity_contract", {}), dict) else {}
+        replay = metadata.get("replay", {}) if isinstance(metadata.get("replay", {}), dict) else {}
+        provenance = metadata.get("provenance", {}) if isinstance(metadata.get("provenance", {}), dict) else {}
+
+        if not identity and isinstance(result.get("identity_contract", {}), dict):
+            identity = dict(result.get("identity_contract", {}))
+        if not replay and isinstance(result.get("replay", {}), dict):
+            replay = dict(result.get("replay", {}))
+        if not provenance and isinstance(result.get("provenance", {}), dict):
+            provenance = dict(result.get("provenance", {}))
+
+        return identity, replay, provenance
 
     def _load_safety_runtime(self) -> Any:
         return {

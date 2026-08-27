@@ -54,10 +54,15 @@ class EngineCrossInstanceError(EngineContractError):
     """Raised when cross-instance engine routing fails."""
 
 
+class DelegationError(EngineContractError):
+    """Raised when Chorais-first delegation fails under strict enforcement."""
+
+
 __all__ = [
     "EngineBootstrapError",
     "EngineContractError",
     "EngineCrossInstanceError",
+    "DelegationError",
     "EngineLifecycleError",
     "EngineRoutingError",
     "EngineRuntimeError",

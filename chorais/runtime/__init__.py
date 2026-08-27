@@ -1,3 +1,17 @@
+import importlib
+
+
+def __getattr__(name: str):
+    # Lazy compatibility fallback for legacy orchestration runtime symbols.
+    _legacy_surface_runtime = importlib.import_module(f"{__name__}.orchestration_legacy_surface")
+
+    if hasattr(_legacy_surface_runtime, name):
+        value = getattr(_legacy_surface_runtime, name)
+        globals()[name] = value
+        return value
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
 from .execution_engine import (
     ExecutionEngine,
     ExecutionEngineContextError,
@@ -161,10 +175,6 @@ __all__ = [
     "RuntimeErrorPropagationSpec",
     "RuntimeExecutionContract",
     "RuntimeExecutionContractProtocol",
-    "RuntimeLoopV2",
-    "RuntimeLoopV2Error",
-    "RuntimeLoopV2Request",
-    "RuntimeLoopV2Result",
     "RuntimeLoopConfig",
     "RuntimeLoopProtocol",
     "RuntimeResult",
@@ -175,28 +185,6 @@ __all__ = [
     "ScenaExecutionContractError",
     "ScenaExecutionResult",
     "ScenaExecutor",
-    "PersonaGateDecisionV2",
-    "PersonaGateErrorV2",
-    "PersonaGateV2",
-    "RouteEntryV2",
-    "RoutePlanV2",
-    "RoutingErrorV2",
-    "RoutingV2",
-    "InvocationPlanEntryV2",
-    "InvocationPlanV2",
-    "InvocationPlannerV2",
-    "InvocationPlanningErrorV2",
-    "InvocationExecutionErrorV2",
-    "InvocationExecutionRecordV2",
-    "InvocationExecutionReportV2",
-    "InvocationExecutorV2",
-    "ProviderInvokerV2",
-    "StateTransitionEngineV2",
-    "StateTransitionSnapshotV2",
-    "SealedRuntimeArtifactsV2",
-    "SealingEngineV2",
-    "DistributedHooksResultV2",
-    "DistributedRuntimeHooksV2",
     "StageExecutor",
     "StageResult",
     "StepExecutionSpec",
@@ -217,19 +205,4 @@ __all__ = [
     "sort_runtime_trace_events",
     "to_canonical_dict",
     "to_canonical_json",
-    "Breakpoint",
-    "BreakpointEngine",
-    "BreakpointHit",
-    "DebuggerPaneBundle",
-    "DistributedDebuggingEngine",
-    "DistributedLaneEvent",
-    "EnvelopeDiffEntry",
-    "EnvelopeInspectionEngine",
-    "EnvelopeInspectionReport",
-    "ReplayAlignmentEngine",
-    "ReplayAlignmentReport",
-    "RuntimeDebuggerSessionV1",
-    "SnapshotRecord",
-    "StateCaptureEngine",
-    "SteppingEngine",
 ]

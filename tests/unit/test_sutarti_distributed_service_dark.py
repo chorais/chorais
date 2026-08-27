@@ -21,7 +21,7 @@ def _request(
         payload=payload,
         metadata={
             "visibility": {"mode": "public", "exported": True},
-            "transport": {"channel": "distributed-service", "kind": "remote"},
+            "transport": {"channel": "distributed-service", "kind": "remote", "encrypted": True},
         },
         provenance={
             "source_instance": source_instance,
@@ -69,7 +69,7 @@ def test_dark_missing_signature_rejected() -> None:
         payload={"messages": []},
         metadata={
             "visibility": {"mode": "public", "exported": True},
-            "transport": {"channel": "distributed-service", "kind": "remote"},
+            "transport": {"channel": "distributed-service", "kind": "remote", "encrypted": True},
         },
         provenance={"source_instance": "remote-a", "source_component": "distributed-service-client"},
         timing_metadata={"logical_time": 5},
@@ -137,3 +137,37 @@ def test_dark_cross_instance_identity_mismatch_rejected() -> None:
         )
 
     assert exc.value.envelope.code == "E-SUT-DS-SAFETY-CROSS-INSTANCE"
+
+
+def test_dark_transport_attestation_tamper_rejected() -> None:
+    service = DistributedEngineService()
+    service.start()
+    request = _request(service, {"messages": []}, logical_time=11)
+    request.metadata["transport"]["attestation"] = {
+        **request.metadata["transport"].get("attestation", {}),
+        "signature": "tampered",
+    }
+    request = service.signer.sign_envelope(
+        request,
+        require_signature=True,
+        signer_id="sutarti.engine.distributed_service.client",
+    )
+
+    request.metadata["transport"]["attestation"]["signature"] = "tampered"
+
+    with pytest.raises(DistributedServiceVerificationError) as exc:
+        service.remote_registry_sync(request)
+
+    assert exc.value.envelope.code == "E-SUT-DS-REQUEST-MALFORMED"
+
+
+def test_dark_replay_freshness_rejected() -> None:
+    service = DistributedEngineService()
+    service.start()
+    request = _request(service, {"messages": []}, logical_time=12)
+
+    service.remote_registry_sync(request)
+    with pytest.raises(DistributedServiceVerificationError) as exc:
+        service.remote_registry_sync(request)
+
+    assert exc.value.envelope.code == "E-SUT-DS-REQUEST-MALFORMED"

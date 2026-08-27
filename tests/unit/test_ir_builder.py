@@ -20,13 +20,13 @@ from chord.ir.types import (
     IngressIR,
     InterpolatedStringIR,
     InterpolationIR,
+    FilterCallIR,
     ListIR,
     MapIR,
     MemoryConfigIR,
     MetadataIR,
     NullIR,
     NumberIR,
-    PipeCallIR,
     ProviderConfigIR,
     ReferenceIR,
     ResourceCategoryIR,
@@ -97,7 +97,7 @@ class TestConvertValue(unittest.TestCase):
         self.assertIsInstance(result.parts[1], InterpolationIR)
         self.assertEqual(result.parts[1].reference.path, ["name"])
         self.assertIsNone(result.parts[1].format)
-        self.assertEqual(result.parts[1].pipes, [])
+        self.assertEqual(result.parts[1].filters, [])
         
         # Third part: literal
         self.assertIsInstance(result.parts[2], str)
@@ -113,7 +113,7 @@ class TestConvertValue(unittest.TestCase):
         self.assertIsNotNone(interp)
         self.assertEqual(interp.reference.path, ["data"])
         self.assertEqual(interp.format, "json")
-        self.assertEqual(interp.pipes, [])
+        self.assertEqual(interp.filters, [])
 
     def test_convert_interpolated_string_curly_braces(self):
         """Test interpolation with {{ref}} syntax → InterpolatedStringIR."""
@@ -125,19 +125,22 @@ class TestConvertValue(unittest.TestCase):
         self.assertIsNotNone(interp)
         self.assertEqual(interp.reference.path, ["x"])
         self.assertIsNone(interp.format)
-        self.assertEqual(interp.pipes, [])
+        self.assertEqual(interp.filters, [])
 
-    def test_interpolation_ir_supports_first_class_pipe_calls(self):
+    def test_interpolation_ir_supports_first_class_filter_calls(self):
         interp = InterpolationIR(
             reference=ReferenceIR(path=["node", "output"]),
-            pipes=[PipeCallIR(name="lower", args=[]), PipeCallIR(name="replace", args=["a", "b"])],
+            filters=[
+                FilterCallIR(name="lower", args=[]),
+                FilterCallIR(name="replace", args=[StringIR("a"), StringIR("b")]),
+            ],
         )
 
-        self.assertEqual(len(interp.pipes), 2)
-        self.assertEqual(interp.pipes[0].name, "lower")
-        self.assertEqual(interp.pipes[1].args, ["a", "b"])
+        self.assertEqual(len(interp.filters), 2)
+        self.assertEqual(interp.filters[0].name, "lower")
+        self.assertEqual([arg.value for arg in interp.filters[1].args], ["a", "b"])
 
-    def test_convert_interpolated_string_with_pipe_builds_pipe_calls(self):
+    def test_convert_interpolated_string_with_filter_builds_filter_calls(self):
         result = self.builder.convert_value("Data: ${node.output | lower}")
         self.assertIsInstance(result, InterpolatedStringIR)
 
@@ -145,11 +148,11 @@ class TestConvertValue(unittest.TestCase):
         self.assertIsNotNone(interp)
         self.assertEqual(interp.reference.path, ["node", "output"])
         self.assertIsNone(interp.format)
-        self.assertEqual(len(interp.pipes), 1)
-        self.assertEqual(interp.pipes[0].name, "lower")
-        self.assertEqual(interp.pipes[0].args, [])
+        self.assertEqual(len(interp.filters), 1)
+        self.assertEqual(interp.filters[0].name, "lower")
+        self.assertEqual(interp.filters[0].args, [])
 
-    def test_convert_interpolated_string_with_chained_pipes_and_args(self):
+    def test_convert_interpolated_string_with_chained_filters_and_args(self):
         result = self.builder.convert_value(
             'Data: ${node.output | replace("a","b") | upper}'
         )
@@ -159,11 +162,11 @@ class TestConvertValue(unittest.TestCase):
         self.assertIsNotNone(interp)
         self.assertEqual(interp.reference.path, ["node", "output"])
         self.assertIsNone(interp.format)
-        self.assertEqual(len(interp.pipes), 2)
-        self.assertEqual(interp.pipes[0].name, "replace")
-        self.assertEqual(interp.pipes[0].args, ['"a"', '"b"'])
-        self.assertEqual(interp.pipes[1].name, "upper")
-        self.assertEqual(interp.pipes[1].args, [])
+        self.assertEqual(len(interp.filters), 2)
+        self.assertEqual(interp.filters[0].name, "replace")
+        self.assertEqual([arg.value for arg in interp.filters[0].args], ["a", "b"])
+        self.assertEqual(interp.filters[1].name, "upper")
+        self.assertEqual(interp.filters[1].args, [])
 
     def test_convert_interpolated_string_pipe_parsing_does_not_break_legacy_format(self):
         result = self.builder.convert_value("Data: ${node.output:json}")
@@ -173,7 +176,7 @@ class TestConvertValue(unittest.TestCase):
         self.assertIsNotNone(interp)
         self.assertEqual(interp.reference.path, ["node", "output"])
         self.assertEqual(interp.format, "json")
-        self.assertEqual(interp.pipes, [])
+        self.assertEqual(interp.filters, [])
 
     def test_convert_list(self):
         """Test list → ListIR."""

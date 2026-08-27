@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from .crypto import CommunicationKeyManager
 from .envelope import CommunicationEnvelope
 from .errors import CommunicationContractError, CommunicationSafetyError, CommunicationVerificationError
 from .serializer import CanonicalSerializer
@@ -13,6 +14,7 @@ __all__ = [
     "CanonicalSerializer",
     "CanonicalSigner",
     "CanonicalVerifier",
+    "CommunicationKeyManager",
     "CommunicationContractError",
     "CommunicationEnvelope",
     "CommunicationSafetyError",

@@ -1,0 +1,20 @@
+flowchart TD
+    A[External Request<br/>Sutarti Endpoint] --> B[Route Dispatcher<br/>Sutarti Engine]
+    B --> C[Cluster Adapter<br/>Select Local/Remote Node]
+    C --> D[Envelope Builder<br/>Distributed Metadata + Chorais Identity]
+    D --> E{Local Node?}
+
+    E -->|Yes| F[Delegate to Chorais<br/>RuntimeRegistryHub + ExecutionEngine]
+    F --> G[Chorais Governance + Execution<br/>persona/scena/IR/pipes/chains]
+    G --> H[Replay Sealing + Provenance<br/>Chorais]
+    H --> I[Return to Sutarti Envelope Builder]
+
+    E -->|No| J[Remote Node Bridge<br/>Sutarti Sync/Transport]
+    J --> K[Remote Sutarti Engine]
+    K --> L[Remote Chorais Delegation]
+    L --> M[Remote Chorais Execution + Sealing]
+    M --> I
+
+    I --> N[Distributed Lineage Merge<br/>Sutarti]
+    N --> O[Telemetry Emit<br/>Sutarti]
+    O --> P[Final Response]

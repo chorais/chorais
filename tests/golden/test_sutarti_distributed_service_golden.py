@@ -16,7 +16,7 @@ def _request(
         payload=payload,
         metadata={
             "visibility": {"mode": "public", "exported": True},
-            "transport": {"channel": "distributed-service", "kind": "remote"},
+            "transport": {"channel": "distributed-service", "kind": "remote", "encrypted": True},
         },
         provenance={
             "source_instance": source_instance,
@@ -155,7 +155,7 @@ def test_golden_deterministic_cross_instance_envelope_routing() -> None:
         payload={"kind": "remote"},
         metadata={
             "visibility": {"mode": "public", "exported": True},
-            "transport": {"channel": "sync", "kind": "remote"},
+            "transport": {"channel": "sync", "kind": "remote", "encrypted": True},
         },
         provenance={"source_instance": "remote-a", "source_component": "sync"},
         timing_metadata={"logical_time": 6},

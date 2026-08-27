@@ -8,7 +8,6 @@ from .errors import (
     ScenaSafetyError,
     ScenaVerificationError,
 )
-from .execution_adapter import ScenaExecutionAdapter
 from .flow_control import ScenaFlowController
 from .graph_builder import ScenaExecutionGraph, ScenaGraphBuilder
 from .graph_schema import ScenaGraphSchema
@@ -28,6 +27,14 @@ from .registry import ScenaRegistry
 from .safety import ScenaSafetyEnforcer, ScenaSafetyPolicy
 from .transition_engine import ScenaTransitionEngine
 from .verification import ScenaVerifier
+
+
+def __getattr__(name: str):
+    if name == "ScenaExecutionAdapter":
+        from .execution_adapter import ScenaExecutionAdapter
+
+        return ScenaExecutionAdapter
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 __all__ = [
     "DecisionNode",

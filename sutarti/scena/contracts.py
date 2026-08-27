@@ -155,6 +155,66 @@ class ScenaContract:
                 code="E-SUT-SCENA-CONTRACT",
                 message="scena node ids must be unique",
             )
+
+        adjacency: dict[str, list[str]] = {node.node_id: [] for node in nodes}
+        for source_node_id in transitions.keys():
+            source = str(source_node_id)
+            if source not in node_ids:
+                raise ScenaContractError(
+                    code="E-SUT-SCENA-CONTRACT",
+                    message="scena transitions reference unknown source node",
+                    details={"node_id": source},
+                )
+            for target in transitions[source_node_id].values():
+                target_node_id = str(target)
+                if target_node_id not in node_ids:
+                    raise ScenaContractError(
+                        code="E-SUT-SCENA-CONTRACT",
+                        message="scena transition targets unknown node",
+                        details={"node_id": source, "target": target_node_id},
+                    )
+                adjacency[source].append(target_node_id)
+
+        start_node_id = start_nodes[0].node_id
+        reachable: set[str] = set()
+        queue: list[str] = [start_node_id]
+        while queue:
+            current = queue.pop(0)
+            if current in reachable:
+                continue
+            reachable.add(current)
+            for target in sorted(adjacency.get(current, [])):
+                queue.append(target)
+        unreachable_nodes = sorted(node_id for node_id in node_ids if node_id not in reachable)
+        if unreachable_nodes:
+            raise ScenaContractError(
+                code="E-SUT-SCENA-GRAPH",
+                message="scena graph has unreachable nodes",
+                details={"nodes": unreachable_nodes},
+            )
+
+        visited: set[str] = set()
+        active: set[str] = set()
+
+        def _has_cycle(node_id: str) -> bool:
+            if node_id in active:
+                return True
+            if node_id in visited:
+                return False
+            visited.add(node_id)
+            active.add(node_id)
+            for target in sorted(adjacency.get(node_id, [])):
+                if _has_cycle(target):
+                    return True
+            active.remove(node_id)
+            return False
+
+        if any(_has_cycle(node.node_id) for node in nodes if node.node_id not in visited):
+            raise ScenaContractError(
+                code="E-SUT-SCENA-GRAPH",
+                message="scena graph contains cycle",
+            )
+
         for node in nodes:
             if node.node_type == "end":
                 if node.node_id in transitions:
@@ -171,13 +231,6 @@ class ScenaContract:
                     message="node transitions are missing",
                     details={"node_id": node.node_id},
                 )
-            for target in node_transitions.values():
-                if str(target) not in node_ids:
-                    raise ScenaContractError(
-                        code="E-SUT-SCENA-CONTRACT",
-                        message="scena transition targets unknown node",
-                        details={"node_id": node.node_id, "target": str(target)},
-                    )
 
     def node_index(self) -> dict[str, ScenaNode]:
         return {node.node_id: node for node in self.scena_nodes}

@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from ..communication.signer import CanonicalSigner
+from ..communication.errors import CommunicationContractError
 from .errors import RegistryContractError
 
 FAMILY_ORDER: tuple[str, ...] = (
@@ -220,6 +221,7 @@ def signature_required(entry: dict[str, Any], *, local_instance_id: str) -> bool
 
 
 def validate_hash_and_signature(entry: dict[str, Any], *, local_instance_id: str) -> None:
+    signer = CanonicalSigner()
     expected_hash = canonical_hash_for_entry(entry)
     provided_hash = entry.get("claim_hash")
     if provided_hash is not None and provided_hash != expected_hash:
@@ -232,14 +234,44 @@ def validate_hash_and_signature(entry: dict[str, Any], *, local_instance_id: str
     entry["claim_hash"] = expected_hash
 
     provided_signature = entry.get("signature")
-    if signature_required(entry, local_instance_id=local_instance_id) and not provided_signature:
+    requires_signature = signature_required(entry, local_instance_id=local_instance_id)
+    signer_id = str(entry.get("signer_id", "")).strip()
+    if requires_signature and (not provided_signature or not signer_id):
         raise RegistryContractError(
             code="E-SUT-REG-MISSING-SIGNATURE",
-            message="signature is required for this scope",
+            message="signature and signer_id are required for this scope",
             details={"entry_id": entry.get("registry_id", "unknown")},
         )
 
-    if provided_signature is not None and provided_signature != expected_hash:
+    if provided_signature is None:
+        return
+
+    if not signer_id:
+        raise RegistryContractError(
+            code="E-SUT-REG-SIGNATURE-MISMATCH",
+            message="signature does not match canonical hash",
+            details={"entry_id": entry.get("registry_id", "unknown")},
+        )
+
+    try:
+        _, _, detached = signer.key_manager.decode_signature(str(provided_signature))
+    except CommunicationContractError as exc:
+        raise RegistryContractError(
+            code="E-SUT-REG-SIGNATURE-MISMATCH",
+            message="signature does not match canonical hash",
+            details={"entry_id": entry.get("registry_id", "unknown")},
+        ) from exc
+
+    signature_payload = {
+        "scope": "registry_entry",
+        "claim_hash": expected_hash,
+        "signer_id": signer_id,
+        "registry_type": str(entry.get("registry_type", "")),
+        "registry_id": str(entry.get("registry_id", "")),
+        "registry_version": str(entry.get("registry_version", "")),
+        "instance_id": str(entry.get("instance_id", "")),
+    }
+    if not signer.key_manager.verify_payload(signature_payload, detached, apply_redaction=False):
         raise RegistryContractError(
             code="E-SUT-REG-SIGNATURE-MISMATCH",
             message="signature does not match canonical hash",

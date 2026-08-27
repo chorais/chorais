@@ -9,6 +9,10 @@ from .serializer import CanonicalSerializer
 
 
 def _canonical_envelope_id(payload: dict[str, Any]) -> str:
+    metadata = payload.get("metadata", {}) if isinstance(payload.get("metadata", {}), dict) else {}
+    chorais_identity_hash = metadata.get("chorais_identity_hash")
+    if isinstance(chorais_identity_hash, str) and chorais_identity_hash:
+        return f"env-{chorais_identity_hash[:24]}"
     serializer = CanonicalSerializer()
     projection = serializer.canonical_projection(payload)
     raw_hash = serializer.serialize(projection, apply_redaction=False).hex()
@@ -36,8 +40,21 @@ class CommunicationEnvelope:
         timing_metadata: dict[str, Any] | None = None,
         safety_metadata: dict[str, Any] | None = None,
         envelope_version: str = "1.0",
+        strict_delegation: bool = False,
+        delegation_component: str | None = None,
     ) -> "CommunicationEnvelope":
         metadata_block = dict(metadata or {})
+        chorais_identity = metadata_block.get("chorais_identity", {}) if isinstance(metadata_block.get("chorais_identity", {}), dict) else {}
+        if "hash" in chorais_identity and "chorais_identity_hash" not in metadata_block:
+            metadata_block["chorais_identity_hash"] = str(chorais_identity.get("hash", ""))
+        if strict_delegation:
+            delegation = metadata_block.get("delegation", {}) if isinstance(metadata_block.get("delegation", {}), dict) else {}
+            identity_replay_required = delegation_component == "identity_replay" or str(delegation.get("identity_replay", "")).lower() == "chorais"
+            if identity_replay_required and not str(metadata_block.get("chorais_identity_hash", "")).strip():
+                raise CommunicationContractError(
+                    code="E-SUT-DELEGATION-IDENTITY",
+                    message="identity delegation strict mode requires chorais_identity_hash",
+                )
         provenance_block = cls._canonical_provenance(provenance)
         timing_block = cls._canonical_timing_metadata(timing_metadata)
         safety_block = cls._canonical_safety_metadata(safety_metadata)

@@ -329,8 +329,9 @@ class PipeRegistry(BaseCategoryRegistry[PipeAdapter, PipeCapabilityContract]):
                 raise PipeMetadataError("pipe_contract must be a mapping")
             if str(pipe_contract.get("category") or "").strip().lower() != "pipe":
                 raise PipeMetadataError("pipe_contract.category must be 'pipe'")
-            if str(pipe_contract.get("version") or "").strip() != "1.0":
-                raise PipeMetadataError("pipe_contract.version must be '1.0'")
+            contract_version = str(pipe_contract.get("version") or "").strip()
+            if not contract_version:
+                raise PipeMetadataError("pipe_contract.version must be set")
 
         compatibility = metadata_extensions.get("compatibility_contract")
         if compatibility is not None and not isinstance(compatibility, Mapping):

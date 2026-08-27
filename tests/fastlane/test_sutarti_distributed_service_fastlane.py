@@ -9,7 +9,7 @@ def _request(service: DistributedEngineService, payload: dict[str, object], logi
         payload=payload,
         metadata={
             "visibility": {"mode": "public", "exported": True},
-            "transport": {"channel": "distributed-service", "kind": "remote"},
+            "transport": {"channel": "distributed-service", "kind": "remote", "encrypted": True},
         },
         provenance={
             "source_instance": "remote-a",

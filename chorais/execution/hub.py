@@ -850,6 +850,13 @@ class RuntimeRegistryHub:
                 # loader/discovery registry-resolution denies to explicit
                 # category hooks to avoid premature gating drift.
                 return result, trace
+            if (
+                invocation_context == EvaluatorInvocationContext.SCENA_PERSISTENCE_RETRIEVAL
+                and category == "scenas"
+            ):
+                # Retrieval path remains permissive in this tranche; diagnostics
+                # are recorded but enforcement is deferred to explicit guards.
+                return result, trace
             raise RuntimeRegistryHub.EvaluatorPipelineBlockedError(
                 invocation_context=invocation_context,
                 category=category,

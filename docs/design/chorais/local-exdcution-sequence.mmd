@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    participant Client as Local Caller
+    participant Hub as Chorais RuntimeRegistryHub
+    participant Exec as Chorais ExecutionEngine
+    participant Persona as PersonaExecutor
+    participant Scena as ScenaExecutor
+    participant IR as IRExecutionMapper
+    participant Pipes as Pipe/Chain Engine
+    participant Seal as ReplaySealingEngine
+
+    Client->>Hub: request(persona/scena/IR)
+    Hub->>Hub: governance + security + compatibility evaluators
+    Hub->>Exec: dispatch to execution engine
+
+    alt persona execution
+        Exec->>Persona: execute_persona()
+        Persona->>IR: build IR + resolve filters
+        IR->>Pipes: execute pipe/chain steps
+        Pipes->>Persona: return transformed payload
+    end
+
+    alt scena execution
+        Exec->>Scena: execute_scena()
+        Scena->>IR: resolve node IR + interpolation filters
+        IR->>Pipes: execute pipe/chain steps
+        Pipes->>Scena: return node output
+    end
+
+    Exec->>Seal: apply replay sealing
+    Seal-->>Hub: sealed result
+    Hub-->>Client: final response

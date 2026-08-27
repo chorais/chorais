@@ -55,6 +55,24 @@ def test_dark_tampered_snapshot_rejected_with_deterministic_envelope() -> None:
     assert exc.value.envelope.code == "E-SUT-SAFE-SIGNATURE-MISMATCH"
 
 
+def test_dark_missing_signer_id_rejected_with_deterministic_envelope() -> None:
+    engine = SyncEngineRuntime(local_instance_id="local-a")
+    message = engine.protocol.build_registry_delta(
+        mode="push",
+        source="instance-a",
+        family="workspace",
+        entries=[_workspace_entry("1.0.0")],
+        target="instance-z",
+        logical_time=2,
+    )
+    message.signer_id = ""
+
+    with pytest.raises(SyncContractError) as exc:
+        engine.dispatch([message])
+
+    assert exc.value.envelope.code == "E-SUT-SAFE-MISSING-SIGNATURE"
+
+
 def test_dark_tampered_revocation_rejected_with_deterministic_envelope() -> None:
     engine = SyncEngineRuntime(local_instance_id="local-a")
     engine.push_explicit("instance-a", "workspace", [_workspace_entry("1.0.0")], target="instance-z", logical_time=3)

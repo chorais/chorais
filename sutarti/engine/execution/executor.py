@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import warnings
 from typing import Callable
 from typing import Any
 
@@ -37,6 +38,9 @@ class ExecutorRuntime:
     communication_runtime: dict[str, Any] | None = None
     signer: CanonicalSigner = field(default_factory=CanonicalSigner)
     verifier: CanonicalVerifier = field(default_factory=CanonicalVerifier)
+    chorais_runtime_hub: Any | None = None
+    chorais_execution_engine: Any | None = None
+    delegation_mode: str = "permissive"
     safety_hooks: dict[str, list[ExecutionHook]] = field(default_factory=lambda: {"pre": [], "post": []})
     verification_hooks: dict[str, list[ExecutionHook]] = field(default_factory=lambda: {"pre": [], "post": []})
 
@@ -293,6 +297,7 @@ class ExecutorRuntime:
 
             tool_id = step.get("tool_id")
             if isinstance(tool_id, str) and tool_id and tool_runtime is not None:
+                self._attempt_chorais_dependency(category="providers", entry_id=tool_id)
                 tool_resolutions.append(
                     self._stable_dependency_projection(
                         tool_runtime.resolve(
@@ -306,6 +311,7 @@ class ExecutorRuntime:
 
             memory_id = step.get("memory_id")
             if isinstance(memory_id, str) and memory_id and memory_runtime is not None:
+                self._attempt_chorais_dependency(category="memory", entry_id=memory_id)
                 memory_resolutions.append(
                     self._stable_dependency_projection(
                         memory_runtime.resolve(
@@ -347,6 +353,28 @@ class ExecutorRuntime:
                 continue
             projection[key] = item
         return projection
+
+    def _attempt_chorais_dependency(self, *, category: str, entry_id: str) -> None:
+        if self.chorais_runtime_hub is None:
+            self._handle_delegation_failure(
+                code="E-SUT-EXEC-DELEGATION",
+                message="chorais runtime hub unavailable for dependency delegation",
+                details={"category": category, "entry_id": entry_id},
+            )
+            return
+        try:
+            self.chorais_runtime_hub.get_entry(category, entry_id)
+        except Exception as exc:
+            self._handle_delegation_failure(
+                code="E-SUT-EXEC-DELEGATION",
+                message="chorais dependency delegation failed",
+                details={"category": category, "entry_id": entry_id, "error": str(exc)},
+            )
+
+    def _handle_delegation_failure(self, *, code: str, message: str, details: dict[str, Any]) -> None:
+        if str(self.delegation_mode).lower() == "strict":
+            raise ExecutionVerificationError(code=code, message=message, details=details)
+        warnings.warn(f"{message}; proceeding with local substrate fallback", RuntimeWarning, stacklevel=3)
 
     def _run_safety(self, phase: str, context: dict[str, Any]) -> None:
         for hook in self.safety_hooks.get(phase, []):

@@ -34,6 +34,7 @@ class DistributedEngineService:
     bindings: tuple[str, ...] = ("sutarti://127.0.0.1:7000",)
     safety_hooks: dict[str, list[DistributedHook]] = field(default_factory=lambda: {"pre": [], "post": []})
     verification_hooks: dict[str, list[DistributedHook]] = field(default_factory=lambda: {"pre": [], "post": []})
+    seen_remote_freshness: set[Any] = field(default_factory=set)
 
     def __post_init__(self) -> None:
         self.safety_hooks["pre"].append(self._default_safety_hook)
@@ -250,6 +251,7 @@ class DistributedEngineService:
                 request,
                 require_signature=True,
                 expected_signer_id="sutarti.engine.distributed_service.client",
+                seen_freshness=self.seen_remote_freshness,
             )
         except Exception as exc:
             raise DistributedServiceVerificationError(
@@ -329,6 +331,23 @@ class DistributedEngineService:
             raise DistributedServiceSafetyError(
                 code="E-SUT-DS-SAFETY-IDENTITY",
                 message="distributed service accepts remote transport only",
+            )
+        tls_version = str(transport.get("tls_version", "")).strip()
+        mtls = bool(transport.get("mtls", False))
+        peer_identity = str(transport.get("peer_identity", "")).strip()
+        attestation = transport.get("attestation", {})
+        if not tls_version or not mtls or not peer_identity or not isinstance(attestation, dict):
+            raise DistributedServiceSafetyError(
+                code="E-SUT-DS-SAFETY-PRIVACY",
+                message="distributed service requires tls/mtls transport attestation",
+            )
+
+        signature_block = envelope.signature_block if isinstance(envelope.signature_block, dict) else {}
+        correlation_signature = str(signature_block.get("correlation_signature", "")).strip()
+        if not correlation_signature:
+            raise DistributedServiceSafetyError(
+                code="E-SUT-DS-SAFETY-PRIVACY",
+                message="distributed service requires correlation signature",
             )
 
     def _build_response_envelope(

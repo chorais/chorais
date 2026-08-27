@@ -1,6 +1,46 @@
 {
   "cli": {
     "commands": {
+      "debug": {
+        "options": [
+          "--cmd",
+          "--format",
+          "--replay-trace"
+        ],
+        "positionals": [
+          "assembly_or_chorus"
+        ]
+      },
+      "determinism": {
+        "options": [
+          "--domain",
+          "--error",
+          "--format",
+          "--kind",
+          "--lane",
+          "--mismatch-domain",
+          "--name",
+          "--reference-envelope"
+        ],
+        "positionals": [
+          "envelope"
+        ]
+      },
+      "distributed": {
+        "options": [
+          "--domain",
+          "--error",
+          "--format",
+          "--kind",
+          "--lane",
+          "--mismatch-domain",
+          "--name",
+          "--reference-envelope"
+        ],
+        "positionals": [
+          "envelope"
+        ]
+      },
       "exec-scena": {
         "options": [
           "--json",
@@ -10,44 +50,49 @@
           "scena"
         ]
       },
-      "explain": {
+      "lineage": {
         "options": [
-          "--encoding"
+          "--domain",
+          "--error",
+          "--format",
+          "--kind",
+          "--lane",
+          "--mismatch-domain",
+          "--name",
+          "--reference-envelope"
         ],
         "positionals": [
-          "path"
+          "envelope"
         ]
       },
-      "fmt": {
+      "profile": {
         "options": [
-          "--encoding"
+          "--domain",
+          "--error",
+          "--format",
+          "--kind",
+          "--lane",
+          "--mismatch-domain",
+          "--name",
+          "--reference-envelope"
         ],
         "positionals": [
-          "path"
+          "envelope"
         ]
       },
-      "graph": {
+      "replay": {
         "options": [
-          "--encoding"
+          "--domain",
+          "--error",
+          "--format",
+          "--kind",
+          "--lane",
+          "--mismatch-domain",
+          "--name",
+          "--reference-envelope"
         ],
         "positionals": [
-          "path"
-        ]
-      },
-      "inspect": {
-        "options": [
-          "--encoding"
-        ],
-        "positionals": [
-          "path"
-        ]
-      },
-      "lint": {
-        "options": [
-          "--encoding"
-        ],
-        "positionals": [
-          "path"
+          "envelope"
         ]
       },
       "run": {
@@ -56,6 +101,12 @@
         ],
         "positionals": [
           "path"
+        ]
+      },
+      "trace": {
+        "options": [],
+        "positionals": [
+          "trace_command"
         ]
       },
       "validate-chord": {

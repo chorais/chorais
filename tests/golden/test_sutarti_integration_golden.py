@@ -133,7 +133,7 @@ def test_golden_deterministic_cross_instance_routing() -> None:
 
     envelope = CommunicationEnvelope.build(
         payload={"kind": "remote"},
-        metadata={"visibility": {"mode": "public", "exported": True}, "transport": {"channel": "sync", "kind": "remote"}},
+        metadata={"visibility": {"mode": "public", "exported": True}, "transport": {"channel": "sync", "kind": "remote", "encrypted": True}},
         provenance={"source_instance": "remote-a", "source_component": "sync"},
         timing_metadata={"logical_time": 6},
         safety_metadata={"enforcement_profile": "integration", "privacy_mode": "public"},

@@ -3,8 +3,10 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from functools import wraps
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from threading import RLock
 from typing import Any, cast
 
 from chord.errors import ChordIRError
@@ -44,6 +46,100 @@ from .orchestration.chorus_core import (
     build_chorus_runtime,
     lower_chorus_to_scena_graph,
 )
+
+
+_ORCHESTRATION_MEMO_LOCK = RLock()
+_ORCHESTRATION_MEMO_MAX = 2048
+_ORCHESTRATION_MEMO: dict[tuple[str, str, str, str], Any] = {}
+
+
+def _orchestration_registry_signature(registries: Mapping[str, Mapping[str, Any]] | None) -> str:
+    if not registries:
+        return "-"
+    try:
+        return _stable_hash({"registries": _to_jsonable(registries)})
+    except Exception:
+        # Fallback keeps correctness even when registry values are not JSON-convertible.
+        return f"id:{id(registries)}"
+
+
+def _orchestration_cache_key(
+    name: str,
+    canonical: ChorusCanonical,
+    registries: Mapping[str, Mapping[str, Any]] | None,
+    filename: str | None,
+) -> tuple[str, str, str, str]:
+    canonical_key = str(getattr(canonical, "canonical_hash", "")) or str(canonical.chorus_id)
+    registry_key = _orchestration_registry_signature(registries)
+    return (name, canonical_key, registry_key, str(filename or ""))
+
+
+def _orchestration_cache_get(key: tuple[str, str, str, str]) -> Any | None:
+    with _ORCHESTRATION_MEMO_LOCK:
+        return _ORCHESTRATION_MEMO.get(key)
+
+
+def _orchestration_cache_set(key: tuple[str, str, str, str], value: Any) -> Any:
+    with _ORCHESTRATION_MEMO_LOCK:
+        if len(_ORCHESTRATION_MEMO) >= _ORCHESTRATION_MEMO_MAX:
+            _ORCHESTRATION_MEMO.pop(next(iter(_ORCHESTRATION_MEMO)))
+        _ORCHESTRATION_MEMO[key] = value
+    return value
+
+
+def _orchestration_signature(value: Any) -> str:
+    if value is None:
+        return "-"
+    try:
+        return _stable_hash(_to_jsonable(value))
+    except Exception:
+        return f"id:{id(value)}"
+
+
+def _orchestration_extras_signature(args: tuple[Any, ...], kwargs: Mapping[str, Any]) -> str:
+    if not args and not kwargs:
+        return "-"
+    try:
+        payload = {
+            "args": _to_jsonable(args),
+            "kwargs": _to_jsonable(kwargs),
+        }
+        return _stable_hash(payload)
+    except Exception:
+        return _stable_hash(
+            {
+                "args": tuple(_orchestration_signature(arg) for arg in args),
+                "kwargs": {
+                    str(key): _orchestration_signature(value)
+                    for key, value in sorted(kwargs.items(), key=lambda item: str(item[0]))
+                },
+            }
+        )
+
+
+def _memoize_orchestration_call(name: str):
+    def decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            if not args or not isinstance(args[0], ChorusCanonical):
+                return func(*args, **kwargs)
+
+            canonical = cast(ChorusCanonical, args[0])
+            registries = cast(Mapping[str, Mapping[str, Any]] | None, kwargs.get("registries"))
+            filename = cast(str | None, kwargs.get("filename"))
+            extras = _orchestration_extras_signature(args[1:], kwargs)
+            cache_name = name if extras == "-" else f"{name}:{extras}"
+            key = _orchestration_cache_key(cache_name, canonical, registries, filename)
+            cached = _orchestration_cache_get(key)
+            if cached is not None:
+                return cached
+
+            value = func(*args, **kwargs)
+            return _orchestration_cache_set(key, value)
+
+        return wrapper
+
+    return decorator
 
 
 def _value_ir_to_python(value: ValueIR) -> Any:
@@ -3858,6 +3954,16 @@ def validate_chorus_expansion_semantics(
     filename: str | None = None,
 ) -> ChorusExpansionValidationResult:
     """Validate deterministic C.8 chorus expansion semantics."""
+    cache_key = _orchestration_cache_key(
+        "validate_chorus_expansion_semantics",
+        canonical,
+        registries,
+        filename,
+    )
+    cached = _orchestration_cache_get(cache_key)
+    if cached is not None:
+        return cast(ChorusExpansionValidationResult, cached)
+
     _ = filename
     expansion_profile = _extract_chorus_expansion_inputs(canonical, registries=registries)
 
@@ -3889,11 +3995,14 @@ def validate_chorus_expansion_semantics(
             transform_specs=ir_transform,
         )
     except ValueError as exc:
-        return ChorusExpansionValidationResult(
+        return _orchestration_cache_set(
+            cache_key,
+            ChorusExpansionValidationResult(
             canonical=canonical,
             expansion_profile={**expansion_profile, "ir_projection": _to_jsonable(base_projection)},
             errors=(f"expansion application failed: {exc}",),
             is_valid=False,
+            ),
         )
 
     errors = _chorus_expansion_profile_errors(
@@ -3902,7 +4011,9 @@ def validate_chorus_expansion_semantics(
         ir_projection=ir_projection,
         registries=registries,
     )
-    return ChorusExpansionValidationResult(
+    return _orchestration_cache_set(
+        cache_key,
+        ChorusExpansionValidationResult(
         canonical=canonical,
         expansion_profile={
             **expansion_profile,
@@ -3910,6 +4021,7 @@ def validate_chorus_expansion_semantics(
         },
         errors=errors,
         is_valid=len(errors) == 0,
+        ),
     )
 
 
@@ -3920,6 +4032,16 @@ def build_chorus_expansion_canonical(
     filename: str | None = None,
 ) -> ChorusExpansionCanonical:
     """Build deterministic C.8 chorus expansion canonical profile from chorus metadata."""
+    cache_key = _orchestration_cache_key(
+        "build_chorus_expansion_canonical",
+        canonical,
+        registries,
+        filename,
+    )
+    cached = _orchestration_cache_get(cache_key)
+    if cached is not None:
+        return cast(ChorusExpansionCanonical, cached)
+
     validation = validate_chorus_expansion_semantics(
         canonical,
         registries=registries,
@@ -3946,7 +4068,9 @@ def build_chorus_expansion_canonical(
         "instance_overrides": _to_jsonable(profile.get("instance_overrides", {})),
     }
 
-    return ChorusExpansionCanonical(
+    return _orchestration_cache_set(
+        cache_key,
+        ChorusExpansionCanonical(
         chorus_id=canonical.chorus_id,
         expansion_profile={
             "uses": profile.get("uses", ()),
@@ -3964,6 +4088,7 @@ def build_chorus_expansion_canonical(
         ir_resolution_projection=_as_mapping(profile.get("ir_projection")),
         runtime_projection=runtime_projection,
         source_metadata=profile.get("source_metadata", {}),
+        ),
     )
 
 
@@ -3974,6 +4099,16 @@ def build_chorus_expansion_semantics(
     filename: str | None = None,
 ) -> ChorusExpansionSemantics:
     """Build full deterministic C.8 chorus expansion semantics bundle."""
+    cache_key = _orchestration_cache_key(
+        "build_chorus_expansion_semantics",
+        canonical,
+        registries,
+        filename,
+    )
+    cached = _orchestration_cache_get(cache_key)
+    if cached is not None:
+        return cast(ChorusExpansionSemantics, cached)
+
     expansion_canonical = build_chorus_expansion_canonical(
         canonical,
         registries=registries,
@@ -4023,12 +4158,15 @@ def build_chorus_expansion_semantics(
     )
     dc_ticket_draft = draft_chorus_expansion_dc_ticket(canonical, concerns)
 
-    return ChorusExpansionSemantics(
+    return _orchestration_cache_set(
+        cache_key,
+        ChorusExpansionSemantics(
         expansion_canonical=expansion_canonical,
         enforcement=enforcement,
         scena_expansions=scena_expansions,
         concerns=concerns,
         dc_ticket_draft=dc_ticket_draft,
+        ),
     )
 
 
@@ -5403,6 +5541,16 @@ def validate_chorus_scena_lowering_semantics(
     filename: str | None = None,
 ) -> ChorusScenaLoweringValidationResult:
     """Validate deterministic C.10 chorus scena-lowering semantics."""
+    cache_key = _orchestration_cache_key(
+        "validate_chorus_scena_lowering_semantics",
+        canonical,
+        registries,
+        filename,
+    )
+    cached = _orchestration_cache_get(cache_key)
+    if cached is not None:
+        return cast(ChorusScenaLoweringValidationResult, cached)
+
     metadata_validation = validate_chorus_metadata_semantics(canonical, registries=registries, filename=filename)
     governance_validation = validate_chorus_governance_semantics(canonical, registries=registries, filename=filename)
     context_validation = validate_chorus_context_semantics(canonical, registries=registries, filename=filename)
@@ -5429,11 +5577,14 @@ def validate_chorus_scena_lowering_semantics(
         errors.extend(annotation_validation.errors)
         errors.extend(scheduling_validation.errors)
         errors.append(f"chorus scena lowering failed: {exc}")
-        return ChorusScenaLoweringValidationResult(
+        return _orchestration_cache_set(
+            cache_key,
+            ChorusScenaLoweringValidationResult(
             canonical=canonical,
             lowering_profile=lowering_profile,
             errors=tuple(sorted(set(errors))),
             is_valid=False,
+            ),
         )
 
     stages, stage_id_map = _build_chorus_scena_stages(
@@ -5491,11 +5642,14 @@ def validate_chorus_scena_lowering_semantics(
     errors.extend(_chorus_scena_lowering_errors(canonical, lowering_profile))
 
     errors_t = tuple(sorted(set(errors)))
-    return ChorusScenaLoweringValidationResult(
+    return _orchestration_cache_set(
+        cache_key,
+        ChorusScenaLoweringValidationResult(
         canonical=canonical,
         lowering_profile=lowering_profile,
         errors=errors_t,
         is_valid=len(errors_t) == 0,
+        ),
     )
 
 
@@ -5506,6 +5660,16 @@ def build_chorus_scena_lowering_canonical(
     filename: str | None = None,
 ) -> ChorusScenaLoweringCanonical:
     """Build deterministic C.10 chorus scena-lowering canonical structure."""
+    cache_key = _orchestration_cache_key(
+        "build_chorus_scena_lowering_canonical",
+        canonical,
+        registries,
+        filename,
+    )
+    cached = _orchestration_cache_get(cache_key)
+    if cached is not None:
+        return cast(ChorusScenaLoweringCanonical, cached)
+
     validation = validate_chorus_scena_lowering_semantics(
         canonical,
         registries=registries,
@@ -5519,7 +5683,9 @@ def build_chorus_scena_lowering_canonical(
         )
 
     profile = validation.lowering_profile
-    return ChorusScenaLoweringCanonical(
+    return _orchestration_cache_set(
+        cache_key,
+        ChorusScenaLoweringCanonical(
         chorus_id=canonical.chorus_id,
         scena_graph_id=_derive_chorus_scena_id_from_canonical(canonical.canonical_hash),
         stages=tuple(profile.get("stages", ())),
@@ -5535,6 +5701,7 @@ def build_chorus_scena_lowering_canonical(
         annotation_surface=profile.get("annotation_surface", {}),
         metadata_surface=profile.get("metadata_surface", {}),
         ingress_egress=profile.get("ingress_egress", {}),
+        ),
     )
 
 
@@ -5545,6 +5712,16 @@ def build_chorus_scena_lowering_semantics(
     filename: str | None = None,
 ) -> ChorusScenaLoweringSemantics:
     """Build full deterministic C.10 chorus scena-lowering semantics bundle."""
+    cache_key = _orchestration_cache_key(
+        "build_chorus_scena_lowering_semantics",
+        canonical,
+        registries,
+        filename,
+    )
+    cached = _orchestration_cache_get(cache_key)
+    if cached is not None:
+        return cast(ChorusScenaLoweringSemantics, cached)
+
     scena_lowering_canonical = build_chorus_scena_lowering_canonical(
         canonical,
         registries=registries,
@@ -5615,13 +5792,16 @@ def build_chorus_scena_lowering_semantics(
     )
     dc_ticket_draft = draft_chorus_scena_dc_ticket(canonical, concerns)
 
-    return ChorusScenaLoweringSemantics(
+    return _orchestration_cache_set(
+        cache_key,
+        ChorusScenaLoweringSemantics(
         scena_lowering_canonical=scena_lowering_canonical,
         annotation_semantics=annotation_semantics,
         enforcement=enforcement,
         scena_graph=scena_graph,
         concerns=concerns,
         dc_ticket_draft=dc_ticket_draft,
+        ),
     )
 
 
@@ -6052,6 +6232,7 @@ def draft_chorus_execution_trace_dc_ticket(
     return "\n".join(lines)
 
 
+@_memoize_orchestration_call("validate_chorus_execution_trace_semantics")
 def validate_chorus_execution_trace_semantics(
     canonical: ChorusCanonical,
     *,
@@ -6116,6 +6297,7 @@ def validate_chorus_execution_trace_semantics(
     )
 
 
+@_memoize_orchestration_call("build_chorus_execution_trace_canonical")
 def build_chorus_execution_trace_canonical(
     canonical: ChorusCanonical,
     *,
@@ -6156,6 +6338,7 @@ def build_chorus_execution_trace_canonical(
     )
 
 
+@_memoize_orchestration_call("build_chorus_execution_trace_semantics")
 def build_chorus_execution_trace_semantics(
     canonical: ChorusCanonical,
     *,
@@ -6526,6 +6709,7 @@ def draft_chorus_canonical_hash_dc_ticket(
     return "\n".join(lines)
 
 
+@_memoize_orchestration_call("validate_chorus_canonical_hash_semantics")
 def validate_chorus_canonical_hash_semantics(
     canonical: ChorusCanonical,
     *,
@@ -6567,6 +6751,7 @@ def validate_chorus_canonical_hash_semantics(
     )
 
 
+@_memoize_orchestration_call("build_chorus_canonical_hash_canonical")
 def build_chorus_canonical_hash_canonical(
     canonical: ChorusCanonical,
     *,
@@ -6596,6 +6781,7 @@ def build_chorus_canonical_hash_canonical(
     )
 
 
+@_memoize_orchestration_call("build_chorus_canonical_hash_semantics")
 def build_chorus_canonical_hash_semantics(
     canonical: ChorusCanonical,
     *,
@@ -6866,6 +7052,7 @@ def draft_chorus_deterministic_replay_dc_ticket(
     return "\n".join(lines)
 
 
+@_memoize_orchestration_call("validate_chorus_deterministic_replay_semantics")
 def validate_chorus_deterministic_replay_semantics(
     canonical: ChorusCanonical,
     *,
@@ -6969,6 +7156,7 @@ def validate_chorus_deterministic_replay_semantics(
     )
 
 
+@_memoize_orchestration_call("build_chorus_deterministic_replay_canonical")
 def build_chorus_deterministic_replay_canonical(
     canonical: ChorusCanonical,
     *,
@@ -7007,6 +7195,7 @@ def build_chorus_deterministic_replay_canonical(
     )
 
 
+@_memoize_orchestration_call("build_chorus_deterministic_replay_semantics")
 def build_chorus_deterministic_replay_semantics(
     canonical: ChorusCanonical,
     *,
@@ -7357,6 +7546,7 @@ def draft_chorus_governance_enforcement_dc_ticket(
     return "\n".join(lines)
 
 
+@_memoize_orchestration_call("validate_chorus_governance_enforcement_semantics")
 def validate_chorus_governance_enforcement_semantics(
     canonical: ChorusCanonical,
     *,
@@ -7413,6 +7603,7 @@ def validate_chorus_governance_enforcement_semantics(
     )
 
 
+@_memoize_orchestration_call("build_chorus_governance_enforcement_canonical")
 def build_chorus_governance_enforcement_canonical(
     canonical: ChorusCanonical,
     *,
@@ -7443,6 +7634,7 @@ def build_chorus_governance_enforcement_canonical(
     )
 
 
+@_memoize_orchestration_call("build_chorus_governance_enforcement_semantics")
 def build_chorus_governance_enforcement_semantics(
     canonical: ChorusCanonical,
     *,
@@ -7904,6 +8096,7 @@ def draft_chorus_safety_posture_dc_ticket(
     return "\n".join(lines)
 
 
+@_memoize_orchestration_call("validate_chorus_safety_posture_semantics")
 def validate_chorus_safety_posture_semantics(
     canonical: ChorusCanonical,
     *,
@@ -7962,6 +8155,7 @@ def validate_chorus_safety_posture_semantics(
     )
 
 
+@_memoize_orchestration_call("build_chorus_safety_posture_canonical")
 def build_chorus_safety_posture_canonical(
     canonical: ChorusCanonical,
     *,
@@ -7996,6 +8190,7 @@ def build_chorus_safety_posture_canonical(
     )
 
 
+@_memoize_orchestration_call("build_chorus_safety_posture_semantics")
 def build_chorus_safety_posture_semantics(
     canonical: ChorusCanonical,
     *,
@@ -8370,6 +8565,7 @@ def draft_chorus_memory_isolation_propagation_dc_ticket(
     return "\n".join(lines)
 
 
+@_memoize_orchestration_call("validate_chorus_memory_isolation_propagation_semantics")
 def validate_chorus_memory_isolation_propagation_semantics(
     canonical: ChorusCanonical,
     *,
@@ -8436,6 +8632,7 @@ def validate_chorus_memory_isolation_propagation_semantics(
     )
 
 
+@_memoize_orchestration_call("build_chorus_memory_isolation_propagation_canonical")
 def build_chorus_memory_isolation_propagation_canonical(
     canonical: ChorusCanonical,
     *,
@@ -8467,6 +8664,7 @@ def build_chorus_memory_isolation_propagation_canonical(
     )
 
 
+@_memoize_orchestration_call("build_chorus_memory_isolation_propagation_semantics")
 def build_chorus_memory_isolation_propagation_semantics(
     canonical: ChorusCanonical,
     *,
@@ -9017,6 +9215,7 @@ def build_chorus_provider_invocation_canonical(
     )
 
 
+@_memoize_orchestration_call("build_chorus_provider_invocation_semantics")
 def build_chorus_provider_invocation_semantics(
     canonical: ChorusCanonical,
     *,
@@ -11442,6 +11641,7 @@ def draft_chorus_retry_dc_ticket(
     return "\n".join(lines)
 
 
+@_memoize_orchestration_call("validate_chorus_retry_semantics")
 def validate_chorus_retry_semantics(
     canonical: ChorusCanonical,
     *,
@@ -11484,6 +11684,7 @@ def validate_chorus_retry_semantics(
     )
 
 
+@_memoize_orchestration_call("build_chorus_retry_canonical")
 def build_chorus_retry_canonical(
     canonical: ChorusCanonical,
     *,
@@ -11511,6 +11712,7 @@ def build_chorus_retry_canonical(
     )
 
 
+@_memoize_orchestration_call("build_chorus_retry_semantics")
 def build_chorus_retry_semantics(
     canonical: ChorusCanonical,
     *,
@@ -11527,7 +11729,14 @@ def build_chorus_retry_semantics(
         "max_attempts": retry_canonical.retry_config.get("max_attempts", 1),
         "deterministic_backoff": True,
         "trace_records_attempts": len(retry_canonical.trace_retry) > 0,
-        "replay_reproduces_attempts": tuple(_to_jsonable(item) for item in retry_canonical.trace_retry)
+        "replay_reproduces_attempts": tuple(
+            {
+                "attempt_index": _as_mapping(item).get("attempt_index"),
+                "delay_before_attempt_ms": _as_mapping(item).get("delay_before_attempt_ms"),
+                "retry_decision": _as_mapping(item).get("retry_decision"),
+            }
+            for item in retry_canonical.trace_retry
+        )
         == tuple(
             {
                 "attempt_index": _as_mapping(item).get("attempt_index"),
@@ -12125,6 +12334,7 @@ def draft_chorus_replay_governance_dc_ticket(
     return "\n".join(lines)
 
 
+@_memoize_orchestration_call("validate_chorus_replay_governance_semantics")
 def validate_chorus_replay_governance_semantics(
     canonical: ChorusCanonical,
     *,
@@ -12172,6 +12382,7 @@ def validate_chorus_replay_governance_semantics(
     )
 
 
+@_memoize_orchestration_call("build_chorus_replay_governance_canonical")
 def build_chorus_replay_governance_canonical(
     canonical: ChorusCanonical,
     *,
@@ -12201,6 +12412,7 @@ def build_chorus_replay_governance_canonical(
     )
 
 
+@_memoize_orchestration_call("build_chorus_replay_governance_semantics")
 def build_chorus_replay_governance_semantics(
     canonical: ChorusCanonical,
     *,
@@ -12894,6 +13106,7 @@ def draft_chorus_termination_dc_ticket(
     return "\n".join(lines)
 
 
+@_memoize_orchestration_call("validate_chorus_termination_semantics")
 def validate_chorus_termination_semantics(
     canonical: ChorusCanonical,
     *,
@@ -12943,6 +13156,7 @@ def validate_chorus_termination_semantics(
     )
 
 
+@_memoize_orchestration_call("build_chorus_termination_canonical")
 def build_chorus_termination_canonical(
     canonical: ChorusCanonical,
     *,
@@ -12973,6 +13187,7 @@ def build_chorus_termination_canonical(
     )
 
 
+@_memoize_orchestration_call("build_chorus_termination_semantics")
 def build_chorus_termination_semantics(
     canonical: ChorusCanonical,
     *,
@@ -13653,6 +13868,7 @@ def draft_chorus_error_propagation_dc_ticket(
     return "\n".join(lines)
 
 
+@_memoize_orchestration_call("validate_chorus_error_propagation_semantics")
 def validate_chorus_error_propagation_semantics(
     canonical: ChorusCanonical,
     *,
@@ -13703,6 +13919,7 @@ def validate_chorus_error_propagation_semantics(
     )
 
 
+@_memoize_orchestration_call("build_chorus_error_propagation_canonical")
 def build_chorus_error_propagation_canonical(
     canonical: ChorusCanonical,
     *,
@@ -13733,6 +13950,7 @@ def build_chorus_error_propagation_canonical(
     )
 
 
+@_memoize_orchestration_call("build_chorus_error_propagation_semantics")
 def build_chorus_error_propagation_semantics(
     canonical: ChorusCanonical,
     *,

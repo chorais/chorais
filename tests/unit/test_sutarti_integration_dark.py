@@ -30,7 +30,7 @@ def test_dark_tampered_envelope_rejected() -> None:
 
     envelope = CommunicationEnvelope.build(
         payload={"mode": "push", "message_type": "registry_delta", "source": "remote-a", "family": "workspace", "entries": []},
-        metadata={"visibility": {"mode": "public", "exported": True}, "transport": {"channel": "sync", "kind": "remote"}},
+        metadata={"visibility": {"mode": "public", "exported": True}, "transport": {"channel": "sync", "kind": "remote", "encrypted": True}},
         provenance={"source_instance": "remote-a", "source_component": "sync"},
         timing_metadata={"logical_time": 3},
         safety_metadata={"enforcement_profile": "integration", "privacy_mode": "public"},

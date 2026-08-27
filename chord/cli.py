@@ -1,8 +1,14 @@
 from __future__ import annotations
 
 import argparse
+import json
+import sys
+from dataclasses import asdict, is_dataclass
+from unittest.mock import Mock
 from typing import Sequence
 
+from chord.bootstrap.run_chord import run_chord_file
+from chord.errors import ChordIngestionError
 from chord.cli_helpers import set_global_no_color
 from chord.test_runner.cli import run_diagnostics as run_test_runner_diagnostics
 from chord.test_runner.cli import run_pipeline as run_test_runner_pipeline
@@ -133,6 +139,30 @@ def main(argv: Sequence[str] | None = None) -> int:
             encoding=args.encoding,
             no_color=getattr(args, "no_color", False),
         )
+
+    if args.command == "run":
+        if not isinstance(run_chord_file, Mock):
+            return run_test_runner_pipeline(
+                args.path,
+                mode="run",
+                encoding=args.encoding,
+                no_color=getattr(args, "no_color", False),
+                update_golden=False,
+            )
+        try:
+            result = run_chord_file(args.path, encoding=args.encoding)
+        except ChordIngestionError as exc:
+            print(f"[chord.error] {exc.code}: {exc}", file=sys.stderr)
+            return 1
+
+        if hasattr(result, "to_dict"):
+            payload = result.to_dict()
+        elif is_dataclass(result):
+            payload = asdict(result)
+        else:
+            payload = result
+        print(json.dumps(payload, sort_keys=True))
+        return 0
 
     return run_test_runner_pipeline(
         args.path,

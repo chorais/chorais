@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -213,6 +214,269 @@ class TelemetryRuntime:
             execution_id=execution_id,
             envelope_id=envelope_id,
             lineage=lineage,
+        )
+
+    def emit_ir_event(
+        self,
+        *,
+        message: str,
+        operation: str,
+        logical_time: int,
+        level: str = "INFO",
+        metadata: dict[str, Any] | None = None,
+        safety_metadata: dict[str, Any] | None = None,
+        execution_id: str | None = None,
+        envelope_id: str | None = None,
+        lineage: dict[str, Any] | None = None,
+    ) -> dict[str, Any] | None:
+        return self.emit_log(
+            level=level,
+            message=message,
+            subsystem="execution",
+            operation=operation,
+            logical_time=int(logical_time),
+            metadata=metadata or {"visibility": {"mode": "public", "exported": True}},
+            safety_metadata=safety_metadata or {"privacy_mode": "public"},
+            execution_id=execution_id,
+            envelope_id=envelope_id,
+            lineage=lineage,
+        )
+
+    def emit_persona_scena_event(
+        self,
+        *,
+        message: str,
+        operation: str,
+        logical_time: int,
+        level: str = "INFO",
+        metadata: dict[str, Any] | None = None,
+        safety_metadata: dict[str, Any] | None = None,
+        execution_id: str | None = None,
+        envelope_id: str | None = None,
+        lineage: dict[str, Any] | None = None,
+    ) -> dict[str, Any] | None:
+        return self.emit_log(
+            level=level,
+            message=message,
+            subsystem="execution",
+            operation=operation,
+            logical_time=int(logical_time),
+            metadata=metadata or {"visibility": {"mode": "public", "exported": True}},
+            safety_metadata=safety_metadata or {"privacy_mode": "public"},
+            execution_id=execution_id,
+            envelope_id=envelope_id,
+            lineage=lineage,
+        )
+
+    def emit_scena_ir_event(
+        self,
+        *,
+        message: str,
+        operation: str,
+        logical_time: int,
+        level: str = "INFO",
+        metadata: dict[str, Any] | None = None,
+        safety_metadata: dict[str, Any] | None = None,
+        execution_id: str | None = None,
+        envelope_id: str | None = None,
+        lineage: dict[str, Any] | None = None,
+    ) -> dict[str, Any] | None:
+        return self.emit_log(
+            level=level,
+            message=message,
+            subsystem="execution",
+            operation=operation,
+            logical_time=int(logical_time),
+            metadata=metadata or {"visibility": {"mode": "public", "exported": True}},
+            safety_metadata=safety_metadata or {"privacy_mode": "public"},
+            execution_id=execution_id,
+            envelope_id=envelope_id,
+            lineage=lineage,
+        )
+
+    def emit_cluster_event(
+        self,
+        *,
+        message: str,
+        operation: str,
+        logical_time: int,
+        level: str = "INFO",
+        metadata: dict[str, Any] | None = None,
+        safety_metadata: dict[str, Any] | None = None,
+        execution_id: str | None = None,
+        envelope_id: str | None = None,
+        lineage: dict[str, Any] | None = None,
+    ) -> dict[str, Any] | None:
+        return self.emit_log(
+            level=level,
+            message=message,
+            subsystem="execution",
+            operation=operation,
+            logical_time=int(logical_time),
+            metadata=metadata or {"visibility": {"mode": "public", "exported": True}},
+            safety_metadata=safety_metadata or {"privacy_mode": "public"},
+            execution_id=execution_id,
+            envelope_id=envelope_id,
+            lineage=lineage,
+        )
+
+    def emit_delegation_attempt(
+        self,
+        *,
+        operation: str,
+        logical_time: int,
+        component: str,
+        mode: str,
+        execution_id: str | None = None,
+        envelope_id: str | None = None,
+        lineage: dict[str, Any] | None = None,
+        metadata: dict[str, Any] | None = None,
+    ) -> dict[str, Any] | None:
+        correlation_ids = self.correlation.correlation_ids(
+            subsystem="delegation",
+            operation=operation,
+            logical_time=int(logical_time),
+            execution_id=execution_id,
+            envelope_id=envelope_id,
+            lineage=lineage,
+        )
+        meta = {
+            "component": component,
+            "mode": mode,
+            "event": "delegation.attempt",
+            "correlation": correlation_ids,
+            "visibility": {"mode": "public", "exported": True},
+        }
+        if isinstance(metadata, dict):
+            meta.update(metadata)
+        return self.emit_log(
+            level="INFO",
+            message="delegation attempt",
+            subsystem="delegation",
+            operation="delegation.attempt",
+            logical_time=int(logical_time),
+            metadata=meta,
+            safety_metadata={"privacy_mode": "public"},
+            execution_id=execution_id,
+            envelope_id=envelope_id,
+            lineage=lineage,
+        )
+
+    def emit_delegation_success(
+        self,
+        *,
+        operation: str,
+        logical_time: int,
+        component: str,
+        mode: str,
+        execution_id: str | None = None,
+        envelope_id: str | None = None,
+        lineage: dict[str, Any] | None = None,
+        metadata: dict[str, Any] | None = None,
+    ) -> dict[str, Any] | None:
+        correlation_ids = self.correlation.correlation_ids(
+            subsystem="delegation",
+            operation=operation,
+            logical_time=int(logical_time),
+            execution_id=execution_id,
+            envelope_id=envelope_id,
+            lineage=lineage,
+        )
+        meta = {
+            "component": component,
+            "mode": mode,
+            "event": "delegation.success",
+            "correlation": correlation_ids,
+            "visibility": {"mode": "public", "exported": True},
+        }
+        if isinstance(metadata, dict):
+            meta.update(metadata)
+        return self.emit_log(
+            level="INFO",
+            message="delegation success",
+            subsystem="delegation",
+            operation="delegation.success",
+            logical_time=int(logical_time),
+            metadata=meta,
+            safety_metadata={"privacy_mode": "public"},
+            execution_id=execution_id,
+            envelope_id=envelope_id,
+            lineage=lineage,
+        )
+
+    def emit_delegation_failure(
+        self,
+        *,
+        operation: str,
+        logical_time: int,
+        component: str,
+        mode: str,
+        error: str,
+        execution_id: str | None = None,
+        envelope_id: str | None = None,
+        lineage: dict[str, Any] | None = None,
+        metadata: dict[str, Any] | None = None,
+    ) -> dict[str, Any] | None:
+        correlation_ids = self.correlation.correlation_ids(
+            subsystem="delegation",
+            operation=operation,
+            logical_time=int(logical_time),
+            execution_id=execution_id,
+            envelope_id=envelope_id,
+            lineage=lineage,
+        )
+        meta = {
+            "component": component,
+            "mode": mode,
+            "error": "redacted",
+            "error_digest": hashlib.sha256(str(error).encode("utf-8")).hexdigest()[:16],
+            "event": "delegation.failure",
+            "correlation": correlation_ids,
+            "visibility": {"mode": "public", "exported": True},
+        }
+        if isinstance(metadata, dict):
+            meta.update(metadata)
+        return self.emit_log(
+            level="ERROR",
+            message="delegation failure",
+            subsystem="delegation",
+            operation="delegation.failure",
+            logical_time=int(logical_time),
+            metadata=meta,
+            safety_metadata={"privacy_mode": "public"},
+            execution_id=execution_id,
+            envelope_id=envelope_id,
+            lineage=lineage,
+        )
+
+    def emit_governance_delegation_failure(self, *, logical_time: int, error: str, metadata: dict[str, Any] | None = None) -> dict[str, Any] | None:
+        return self.emit_delegation_failure(
+            operation="governance.delegation.failure",
+            logical_time=int(logical_time),
+            component="governance",
+            mode="strict",
+            error=error,
+            metadata={**(metadata or {}), "event": "governance.delegation.failure"},
+        )
+
+    def emit_identity_delegation_failure(self, *, logical_time: int, error: str, metadata: dict[str, Any] | None = None) -> dict[str, Any] | None:
+        return self.emit_delegation_failure(
+            operation="identity.delegation.failure",
+            logical_time=int(logical_time),
+            component="identity",
+            mode="strict",
+            error=error,
+            metadata={**(metadata or {}), "event": "identity.delegation.failure"},
+        )
+
+    def emit_replay_delegation_failure(self, *, logical_time: int, error: str, metadata: dict[str, Any] | None = None) -> dict[str, Any] | None:
+        return self.emit_delegation_failure(
+            operation="replay.delegation.failure",
+            logical_time=int(logical_time),
+            component="replay",
+            mode="strict",
+            error=error,
+            metadata={**(metadata or {}), "event": "replay.delegation.failure"},
         )
 
     def _wire_exporters(self) -> None:

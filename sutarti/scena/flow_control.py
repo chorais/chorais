@@ -35,7 +35,24 @@ class ScenaFlowController:
                 )
             visited.add(current_node_id)
             node = graph.nodes_by_id[current_node_id]
-            node_result = node.execute(context)
+            transition_key: str | None = None
+            next_node_id: str | None = None
+            decision_inputs = context.get("request", {}).get("decision_inputs", {})
+            has_decision_input = isinstance(decision_inputs, dict) and node.node_id in decision_inputs
+            if node.node_type == "decision" and has_decision_input:
+                transition_key, next_node_id = self.transition_engine.resolve_next(
+                    graph,
+                    current_node_id=current_node_id,
+                    request=context.get("request", {}),
+                )
+                node_result = {
+                    "node_id": node.node_id,
+                    "node_type": node.node_type,
+                    "status": "decided",
+                    "outcome": transition_key,
+                }
+            else:
+                node_result = node.execute(context)
             node_result = {
                 **dict(node_result),
                 "scena_node_id": current_node_id,
@@ -48,14 +65,19 @@ class ScenaFlowController:
                 break
 
             if node.node_type == "end":
-                terminal_transition_id = f"{current_node_id}:end"
+                terminal_transition_id = (
+                    transition_results[-1]["scena_transition_id"]
+                    if transition_results
+                    else f"{current_node_id}:end"
+                )
                 break
 
-            transition_key, next_node_id = self.transition_engine.resolve_next(
-                graph,
-                current_node_id=current_node_id,
-                request=context.get("request", {}),
-            )
+            if transition_key is None or next_node_id is None:
+                transition_key, next_node_id = self.transition_engine.resolve_next(
+                    graph,
+                    current_node_id=current_node_id,
+                    request=context.get("request", {}),
+                )
             transition_id = f"{current_node_id}:{transition_key}:{next_node_id}"
             transition_results.append(
                 {
