@@ -1,92 +1,103 @@
-flowchart TD
+flowchart LR
 
-    subgraph PersonaDefinition["Persona Definition (.chord)"]
-        PD1[reasoning_modality]
-        PD2[cognitive_priorities]
-        PD3[weighting_preferences]
-        PD4[temperament]
-        PD5[signature_hierarchy]
-        PD6[composability]
-        PD7[epistemic_operations]
-        PD8[consensus_behaviour]
-        PD9[transformation_rules]
-        PD10[behaviour_modes]
-        PD11[signals]
-        PD12[hooks]
-        PD13[memory]
+    subgraph Contracts[Contract Inputs]
+        PD[Persona definitions (.chord cognition/config)]
+        CD[Cluster definitions (.chord cognition/config)]
     end
 
-    subgraph PersonaConfig["Persona Config (.chord)"]
-        PC1[io_schema]
-        PC2[metadata_requirements]
-        PC3[io_multiplicity]
+    subgraph Models[Contract Models]
+        PM[Persona Model]
+        CM[Cluster Model]
     end
 
-    subgraph ClusterDefinition["Cluster Definition"]
-        CD1[cluster_type]
-        CD2[persona_members]
-        CD3[cluster_governance]
+    subgraph CCE[Chorais Cognition Engine]
+        S0[Stage 0 Load Contracts]
+        IO[IO Constraint Validator]
+        IR[Intent and Risk Binding Layer]
+        WE[Weight Composition Engine]
+        BM[Behaviour Mode Trigger Engine]
+        EO[Epistemic Operation Engine]
+        GA[Governance and Authority Arbiter]
+        CE[Consensus Engine\nMVP persona consensus\nFuture coalition consensus]
+        MP[Metadata Propagation Engine]
+        HO[Hook Orchestration Runtime]
+        MM[Ephemeral Memory Manager]
+        SB[Signal Bus]
+        DC[Dynamic Cluster Assembly Engine\nFuture]
+        PP[Persona Prompt Builder]
+        CP[Cluster Prompt Builder]
+        DT[Deterministic Trace Engine]
+        ST1[Stage 1 Input Binding]
+        ST2[Stage 2 Persona Execution]
+        ST3[Stage 3 Persona Consensus]
+        ST4[Stage 4 Cluster Execution]
+        ST5[Stage 5 Governance Finalisation]
+        ST6[Stage 6 Output Finalisation]
     end
 
-    PersonaDefinition --> PersonaModel
-    PersonaConfig --> PersonaModel
-    ClusterDefinition --> ClusterModel
-
-    subgraph PersonaModel["Persona Model (runtime)"]
-        PM1[Persona Traits]
-        PM2[Persona Weights]
-        PM3[Persona Hooks]
-        PM4[Persona Memory Spec]
-        PM5[Persona Epistemic Ops]
-        PM6[Persona Behaviour Modes]
+    subgraph LLM[LLM Provider]
+        LP[Provider adapter/API]
     end
 
-    subgraph ClusterModel["Cluster Model (runtime)"]
-        CM1[Cluster Composition]
-        CM2[Cluster Governance]
-        CM3[Consensus Rules]
+    subgraph Sutarti[Sutarti Execution Engine]
+        EN[Execution envelope in/out]
+        RT[Routing metadata]
+        MD[Envelope metadata projection]
     end
 
-    PersonaModel --> CognitionEngine
-    ClusterModel --> CognitionEngine
-
-    subgraph CognitionEngine["Persona Cognition Engine (PCE)"]
-        CE1[Prompt Builder]
-        CE2[Hook Executor]
-        CE3[Signal Bus]
-        CE4[Epistemic Operator Engine]
-        CE5[Persona Memory Engine]
-        CE6[Scoring & Re-ranking Engine]
-        CE7[Consensus Engine]
-        CE8[Transformation Engine]
+    subgraph Chord[Chord Pipelines]
+        PN[Persona-aware pipeline stages]
+        CN[Cluster-aware pipeline stages]
     end
 
-    CE1 --> LLMProvider
-    CE4 --> LLMProvider
-    CE6 --> LLMProvider
+    PD --> PM
+    CD --> CM
+    PM --> S0
+    CM --> S0
 
-    subgraph LLMProvider["LLM Provider"]
-        LLM1[Provider API]
-        LLM2[Model Invocation]
-        LLM3[Token Stream]
-    end
+    S0 --> ST1
+    ST1 --> IO
+    ST1 --> IR
+    IR --> WE
 
-    LLMProvider --> CE6
-    CE6 --> CE7
-    CE7 --> PersonaOutput
+    ST2 --> MM
+    ST2 --> HO
+    ST2 --> WE
+    ST2 --> BM
+    ST2 --> EO
+    ST2 --> PP
+    PP --> LP
+    LP --> ST2
+    ST2 --> SB
+    ST2 --> DT
 
-    subgraph PersonaOutput["Persona Output"]
-        PO1[argument]
-        PO2[confidence]
-        PO3[dissent]
-        PO4[metadata]
-    end
+    ST2 --> ST3
+    ST3 --> CE
+    CE --> DT
 
-    PersonaOutput --> SutartiExecution
+    ST3 --> ST4
+    ST4 --> DC
+    ST4 --> MM
+    ST4 --> HO
+    ST4 --> IO
+    ST4 --> MP
+    ST4 --> CP
+    CP --> LP
+    ST4 --> SB
+    ST4 --> DT
 
-    subgraph SutartiExecution["Sutarti Execution Engine"]
-        SE1[Envelope Builder]
-        SE2[Signature Binding]
-        SE3[Projection Integration]
-        SE4[Distributed Routing]
-    end
+    ST4 --> ST5
+    ST5 --> GA
+    GA --> DT
+    ST5 --> ST6
+    ST6 --> DT
+
+    EN --> ST1
+    RT --> ST1
+    ST6 --> MD
+    DT --> MD
+
+    PN --> ST2
+    CN --> ST4
+    ST6 --> PN
+    ST6 --> CN

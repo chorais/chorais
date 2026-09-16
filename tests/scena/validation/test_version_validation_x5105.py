@@ -48,8 +48,16 @@ class TestX5105VersionParsing(unittest.TestCase):
         result = ValidationEngine.default_engine().run(ast)
         self.assertNotIn("SCENA_VERSION_INVALID_FORMAT", [e.code for e in result.errors])
 
-    def test_invalid_semver_string_fails(self) -> None:
+    def test_2_part_semver_string_passes(self) -> None:
+        """2-part versions (e.g., 1.2) are now valid and expand to 1.2.0."""
         ast = _ast(_version("1.2", major=1, minor=2, patch=0))
+        result = ValidationEngine.default_engine().run(ast)
+        # 2-part versions are now valid, so this should not have INVALID_FORMAT error
+        self.assertNotIn("SCENA_VERSION_INVALID_FORMAT", [e.code for e in result.errors])
+
+    def test_invalid_semver_string_fails(self) -> None:
+        """Non-numeric version strings should fail."""
+        ast = _ast(_version("abc", major=1, minor=2, patch=3))
         result = ValidationEngine.default_engine().run(ast)
         self.assertIn("SCENA_VERSION_INVALID_FORMAT", [e.code for e in result.errors])
 

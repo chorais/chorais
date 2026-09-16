@@ -1,0 +1,67 @@
+
+[0;34m======================================================================[0m
+[0;34mPhase 8B.6: CLI Surface Audit[0m
+[0;34m======================================================================[0m
+
+
+[0;34m======================================================================[0m
+[0;34mEnumerating Chorais Commands[0m
+[0;34m======================================================================[0m
+
+[0;32m[INFO][0m Testing: chorais run
+[0;32m[INFO][0m   ⚠ Category C (Gap): Execute Chord files with versioning (missing versioning flags)
+[0;32m[INFO][0m Testing: chorais trace
+[0;32m[INFO][0m   ⚠ Category C (Gap): Trace analysis with versioning (missing versioning flags)
+[0;32m[INFO][0m Testing: chorais profile
+[0;32m[INFO][0m   ⚠ Category C (Gap): Execution profiling with versioning (missing versioning flags)
+[0;32m[INFO][0m Testing: chorais replay
+[0;32m[INFO][0m   ⚠ Category C (Gap): Replay analysis with versioning (missing versioning flags)
+[0;32m[INFO][0m Testing: chorais determinism
+[0;32m[INFO][0m   ⚠ Category C (Gap): Determinism analysis with versioning (missing versioning flags)
+[0;32m[INFO][0m Testing: chorais lineage
+[0;32m[INFO][0m   ⚠ Category C (Gap): Lineage debugging with versioning (missing versioning flags)
+[0;32m[INFO][0m Testing: chorais distributed
+[0;32m[INFO][0m   ⚠ Category C (Gap): Distributed execution analysis (missing versioning flags)
+[0;32m[INFO][0m Testing: chorais registry
+[0;32m[INFO][0m   ⚠ Category C (Gap): Registry operations with versioning (missing versioning flags)
+[0;32m[INFO][0m Testing: chorais workspace-list
+[0;32m[INFO][0m   ✓ Category B (Not Required): List workspace assets
+[0;32m[INFO][0m Testing: chorais workspace-validate
+[0;32m[INFO][0m   ✓ Category B (Not Required): Validate workspace
+[0;32m[INFO][0m Testing: chorais workspace-overlays
+[0;32m[INFO][0m   ✓ Category B (Not Required): Show workspace overlays
+[0;32m[INFO][0m Testing: chorais debug
+[0;32m[INFO][0m   ✓ Category B (Not Required): Debug CLI session
+[0;32m[INFO][0m Testing: chorais validate
+[0;32m[INFO][0m   ✓ Category B (Not Required): Validate Chord files
+[0;32m[INFO][0m Testing: chorais governance
+[0;32m[INFO][0m   ⚠ Category C (Gap): Governance operations with versioning (missing versioning flags)
+[0;32m[INFO][0m Testing: chorais web
+[0;32m[INFO][0m   ✓ Category B (Not Required): Embedded web server
+[0;32m[INFO][0m Testing: chorais presence
+[0;32m[INFO][0m   ✓ Category B (Not Required): Presence admin UI
+
+[0;34m======================================================================[0m
+[0;34mGenerating Compliance Report[0m
+[0;34m======================================================================[0m
+
+[0;32m[INFO][0m Compliance report: /home/calum/dev/chorais/PHASE-8B.6-CLI-NATOS-COMPLIANCE-REPORT.md
+
+[0;34m======================================================================[0m
+[0;34mGenerating Gap Analysis[0m
+[0;34m======================================================================[0m
+
+[0;32m[INFO][0m Gap analysis: /home/calum/dev/chorais/PHASE-8B.6-CLI-GAP-ANALYSIS.md
+
+[0;34m======================================================================[0m
+[0;34mAUDIT SUMMARY[0m
+[0;34m======================================================================[0m
+
+Category A (Compliant): 0
+Category B (Not Required): 7
+Category C (Gaps): 9
+
+Compliance Report: /home/calum/dev/chorais/PHASE-8B.6-CLI-NATOS-COMPLIANCE-REPORT.md
+Gap Analysis: /home/calum/dev/chorais/PHASE-8B.6-CLI-GAP-ANALYSIS.md
+
+[0;32m[INFO][0m ✅ CLI Audit Complete

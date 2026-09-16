@@ -29,7 +29,7 @@ _RESERVED_STAGE_NAMES = {
     "default",
 }
 
-_ALLOWED_STAGE_CATEGORIES = {"provider", "memory", "persona", "cluster", "custom"}
+_ALLOWED_STAGE_CATEGORIES = {"provider", "memory", "persona", "cluster", "custom", "tool"}
 
 _REFERENCE_KEY_TO_REGISTRY_CATEGORY = {
     "provider": "providers",

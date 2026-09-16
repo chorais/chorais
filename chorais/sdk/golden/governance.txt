@@ -1,0 +1,6 @@
+access_control: allowed=True
+  roles:
+    - admin
+    - developer
+abyss_ref: abyss://exec_001/gov_data_001
+compliance_status: compliant

@@ -1,0 +1,167 @@
+version: '3.9'
+
+services:
+  # Presence frontend build stage
+  presence-build:
+    build:
+      context: .
+      dockerfile: docker/presence/Dockerfile
+      target: artifacts
+    volumes:
+      - presence-build:/build
+
+  # Presence frontend - SvelteKit web UI
+  presence:
+    build:
+      context: .
+      dockerfile: docker/presence/Dockerfile
+      target: production
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      BODY_SIZE_LIMIT: 0
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+  # Presence development - watches for changes
+  presence-dev:
+    build:
+      context: .
+      dockerfile: docker/presence/Dockerfile
+      target: development
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./presence:/app
+    environment:
+      NODE_ENV: development
+    restart: unless-stopped
+
+  # Chorais runtime base - Python environment
+  chorais:
+    build:
+      context: .
+      dockerfile: docker/base/Dockerfile
+    environment:
+      PYTHONUNBUFFERED: 1
+      PYTHONDONTWRITEBYTECODE: 1
+    restart: unless-stopped
+    # Override CMD to run chorais
+    command: ["python", "-m", "chorais"]
+
+  # Chord compiler/runtime
+  chord:
+    build:
+      context: .
+      dockerfile: docker/base/Dockerfile
+    environment:
+      PYTHONUNBUFFERED: 1
+      PYTHONDONTWRITEBYTECODE: 1
+    restart: unless-stopped
+    # Override CMD to run chord
+    command: ["chord"]
+
+  # Sutarti distributed runtime
+  sutarti:
+    build:
+      context: .
+      dockerfile: docker/base/Dockerfile
+    environment:
+      PYTHONUNBUFFERED: 1
+      PYTHONDONTWRITEBYTECODE: 1
+    restart: unless-stopped
+    # Override CMD to run sutarti
+    command: ["sutarti"]
+
+  # Chorais Web Backend (FastAPI + Presence)
+  chorais-web:
+    build:
+      context: .
+      dockerfile: docker/web/Dockerfile
+      target: production
+    container_name: chorais-web
+    ports:
+      - "${WEB_PORT:-8000}:${WEB_PORT:-8000}"
+      - "${WEB_TLS_PORT:-8443}:${WEB_TLS_PORT:-8443}"
+    environment:
+      CHORAIS_CONFIG: /etc/chorais/config.yaml
+      WEB_PORT: ${WEB_PORT:-8000}
+      WEB_MODE: ${WEB_MODE:-production}
+      WEB_TLS_ENABLED: ${WEB_TLS_ENABLED:-false}
+      WEB_TLS_CERT_FILE: ${WEB_TLS_CERT_FILE:-/etc/ssl/certs/chorais.crt}
+      WEB_TLS_KEY_FILE: ${WEB_TLS_KEY_FILE:-/etc/ssl/private/chorais.key}
+      WEB_PLUGIN_ROOT: ${WEB_PLUGIN_ROOT:-/app/plugins}
+    volumes:
+      - ./config:/etc/chorais:ro
+      - presence-build:/app/presence/build:ro
+      - ./plugins:/app/plugins:ro
+      - /etc/ssl/certs:/etc/ssl/certs:ro
+      - /etc/ssl/private:/etc/ssl/private:ro
+    depends_on:
+      presence-build:
+        condition: service_completed_successfully
+    networks:
+      - chorais
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:${WEB_PORT:-8000}/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  # Reverse proxy - Nginx (TLS termination, rate limiting)
+  reverse-proxy-nginx:
+    build:
+      context: .
+      dockerfile: docker/ingress/Dockerfile
+    container_name: chorais-proxy-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/ingress/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - chorais-web
+    networks:
+      - chorais
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  # Reverse proxy - Caddy (automatic HTTPS, WebSocket support)
+  reverse-proxy-caddy:
+    image: caddy:latest-alpine
+    container_name: chorais-proxy-caddy
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./docker/ingress/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - chorais-web
+    networks:
+      - chorais
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  presence-build:
+  caddy-data:
+  caddy-config:
+
+networks:
+  chorais:
+    driver: bridge

@@ -1,0 +1,53 @@
+usage: chorais [-h] [--no-color] [--envelope-version <int>]
+               [--namespace <str>] [--output-format <str>]
+               {run,workspace-list,workspace-validate,workspace-overlays,exec-scena,validate-chord,debug,trace,profile,distributed,replay,determinism,lineage,validate,registry,governance,sutarti,web,presence}
+               ...
+
+Run Chorais local runtime tooling and observability commands.
+
+positional arguments:
+  {run,workspace-list,workspace-validate,workspace-overlays,exec-scena,validate-chord,debug,trace,profile,distributed,replay,determinism,lineage,validate,registry,governance,sutarti,web,presence}
+    run                 Run a Chord source file and print canonical JSON
+                        output.
+    workspace-list      List discovered workspace assets.
+    workspace-validate  Validate workspace asset manifests.
+    workspace-overlays  Show workspace overlays materialized into the runtime
+                        hub.
+    exec-scena          Execute scena from run_id or JSON spec and print
+                        integration payload.
+    validate-chord      Transport chord validation payload for file/uri
+                        sources.
+    debug               Run deterministic Runtime Debugger v1 CLI session.
+    trace               Run Trace Viewer v1 with deterministic
+                        timeline/stream/inspect/filter views.
+    profile             Run the Profiler v1 analyzer for execution profiling.
+    distributed         Run the Distributed Execution Visualiser v1 analyzer.
+    replay              Run the Replay Inspector v1 for replay analysis.
+    determinism         Run the Determinism Visualiser v1 analyzer.
+    lineage             Run the Lineage Debugger v1 for data flow analysis.
+    validate            Validate a chord file for runtime compatibility.
+    registry            Registry operations (inspect, check consistency, etc.)
+    governance          Governance and security operations.
+    sutarti             Sutarti embedded runtime operations.
+    web                 Start embedded web server for Chorais.
+    presence            Start standalone Presence Admin UI with live
+                        observability dashboards.
+
+options:
+  -h, --help            show this help message and exit
+  --no-color            Disable ANSI color output globally for this command
+                        invocation.
+  --envelope-version <int>
+                        Envelope version: 1 (default, backward compatible) or
+                        2 (namespace-aware)
+  --namespace <str>     Abyss namespace for versioned storage (default:
+                        exec/<execution_id>; required for v2)
+  --output-format <str>
+                        Output format for structured commands: text, json, or
+                        yaml (default: json)
+
+Examples:
+  chorais run path/to/file.chord
+  chorais debug path/to/file.chord --cmd "step-to-error" --format json
+  chorais workspace-list --workspace-root .
+  chorais exec-scena path/to/scena.json

@@ -571,6 +571,14 @@ class TransitionIR:
 
 
 @dataclass(slots=True)
+class WithBlockIR:
+    """IR for aggregate with-blocks that scope invocations to specific personas."""
+    target: str  # Persona name (e.g., "PersonaA", "PersonaB") or "_all" for all personas
+    invocations: list[InvocationIR] = field(default_factory=list)
+    source_order: int = 0
+
+
+@dataclass(slots=True)
 class StageGovernanceIR:
     metadata: dict[str, ValueIR] = field(default_factory=dict)
 
@@ -583,6 +591,23 @@ class StageIR:
     transitions: list[TransitionIR] = field(default_factory=list)
     governance: StageGovernanceIR | None = None
     source_order: int = 0
+    # Metadata for raising (G.2.4-G.2.6):
+    implicit_next: bool = False  # Goto to next stage was elided in lowering
+    original_transitions_count: int = 0  # Track explicit transitions in source
+    # Metadata for raising (G.2-C):
+    implicit_when_true: bool = False  # "when true" transition was elided
+    implicit_error_fallback: bool = False  # "on_error" fallback to global handler
+    implicit_self_loop: bool = False  # "goto self" was elided (no side effects)
+    # G.3: Parallel, wait, aggregate semantics
+    parallel_mode: bool = False  # Stage has parallel qualifier (> parallel)
+    parallel_actions: list[InvocationIR] = field(default_factory=list)  # Invocations in > parallel {...} block
+    wait_for: list[str] = field(default_factory=list)  # Stage names to wait for (> wait A, B, C)
+    aggregate_mode: bool = False  # Stage aggregates results (> aggregate)
+    # G.4: With-blocks for aggregate stages
+    with_blocks: list[WithBlockIR] = field(default_factory=list)  # Aggregate with-blocks (with <persona> {...})
+    # G.5: Timeout, freeze, continue, partial semantics for parallel stages
+    timeout_ms: int | None = None  # Timeout in milliseconds (only for parallel stages)
+    timeout_mode: str | None = None  # Timeout mode: "continue", "partial", or "freeze"
 
 
 @dataclass(slots=True, init=False)
@@ -782,6 +807,12 @@ class ScenaIR:
     identity: dict[str, ValueIR] = field(default_factory=dict)
     governance: dict[str, ValueIR] = field(default_factory=dict)
     compatibility: dict[str, ValueIR] = field(default_factory=dict)
+    # Metadata for raising (G.2.5):
+    implicit_entry: bool = False  # Entry stage was inferred (not explicit)
+    # Metadata for raising (G.2-C):
+    block_presence: dict[str, Literal["explicit", "empty", "implicit"]] = field(
+        default_factory=dict
+    )  # Track whether each scena block was explicit, empty, or implicitly omitted
 
 
 @dataclass(slots=True)

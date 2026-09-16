@@ -1,0 +1,2532 @@
+chorais
+├── __init__.py
+├── __pycache__
+│   ├── __init__.cpython-312.pyc
+│   ├── compatibility_gate.cpython-312.pyc
+│   ├── core_identity.cpython-312.pyc
+│   ├── discovery_security_gate.cpython-312.pyc
+│   ├── governance_metadata_family.cpython-312.pyc
+│   ├── registry_entry_boundary_adapter.cpython-312.pyc
+│   ├── registry_errors.cpython-312.pyc
+│   └── registry_provenance_attacher.cpython-312.pyc
+├── audit_reports
+│   ├── 2026-06-02-chorais-sutarti-runtime-integration-audit.md
+│   ├── 2026-06-02-sutarti-security-boundary-audit.md
+│   ├── 2026-06-02-sutarti-security-boundary-reaudit.md
+│   ├── BETA_READINESS_AUDIT_X140G_POST_IMPLEMENTATION_2026-05-30.md
+│   ├── BETA_READINESS_AUDIT_X140_POST_IMPLEMENTATION_2026-05-30.md
+│   ├── BETA_READINESS_AUDIT_X14_PREP_2026-05-30.md
+│   ├── codebase_cleanup_audit_pre_x144_2026-05-30.md
+│   ├── dotted_identifier_audit_20260530_233957.md
+│   ├── dry_run_capability_analysis_2026-05-30.md
+│   ├── full_infrastructure_analysis_2026-05-30.md
+│   └── x10_n1_registry_loading_discovery_precedence_diagnostic_2026-05-30.md
+├── chaos
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── cascade_validation.cpython-312.pyc
+│   │   ├── chaos_adapter.cpython-312.pyc
+│   │   ├── chaos_endpoints.cpython-312.pyc
+│   │   ├── chaos_models.cpython-312.pyc
+│   │   └── mesh_chaos_engine.cpython-312.pyc
+│   ├── cascade_validation.py
+│   ├── chaos_adapter.py
+│   ├── chaos_endpoints.py
+│   ├── chaos_models.py
+│   └── mesh_chaos_engine.py
+├── chord
+│   ├── __pycache__
+│   │   ├── defaults.cpython-312.pyc
+│   │   └── expander.cpython-312.pyc
+│   ├── defaults.py
+│   └── expander.py
+├── cli
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── chord_runner.cpython-312.pyc
+│   │   ├── cli_output_wrapper.cpython-312.pyc
+│   │   ├── debug_cli.cpython-312.pyc
+│   │   ├── dependency_graph.cpython-312.pyc
+│   │   ├── envelope_io.cpython-312.pyc
+│   │   ├── error_formatter.cpython-312.pyc
+│   │   ├── exec_scena.cpython-312.pyc
+│   │   ├── governance_utils.cpython-312.pyc
+│   │   ├── logging.cpython-312.pyc
+│   │   ├── main.cpython-312.pyc
+│   │   ├── output.cpython-312.pyc
+│   │   ├── presence_runner.cpython-312.pyc
+│   │   ├── profiling.cpython-312.pyc
+│   │   ├── registry_inspector.cpython-312.pyc
+│   │   ├── registry_loader.cpython-312.pyc
+│   │   ├── security_analyzer.cpython-312.pyc
+│   │   ├── sutarti_launcher.cpython-312.pyc
+│   │   └── text_formatters.cpython-312.pyc
+│   ├── chord_runner.py
+│   ├── cli_output_wrapper.py
+│   ├── cognition_integration.py
+│   ├── debug_cli.py
+│   ├── dependency_graph.py
+│   ├── envelope_io.py
+│   ├── error_formatter.py
+│   ├── exec_scena.py
+│   ├── governance_utils.py
+│   ├── logging.py
+│   ├── main.py
+│   ├── output.py
+│   ├── presence_runner.py
+│   ├── profiling.py
+│   ├── registry_inspector.py
+│   ├── registry_loader.py
+│   ├── security_analyzer.py
+│   ├── sutarti_launcher.py
+│   └── text_formatters.py
+├── cluster
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── registry.cpython-312.pyc
+│   └── registry.py
+├── cognition
+│   └── tests
+├── compatibility_gate.py
+├── core_identity.py
+├── deployment
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── tls.cpython-312.pyc
+│   └── tls.py
+├── discovery_security_gate.py
+├── distributed
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── stability_envelope.cpython-312.pyc
+│   │   └── stability_envelope_propagation.cpython-312.pyc
+│   ├── endpoints
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── audit.cpython-312.pyc
+│   │   │   ├── base.cpython-312.pyc
+│   │   │   ├── contracts.cpython-312.pyc
+│   │   │   ├── execution.cpython-312.pyc
+│   │   │   ├── governance.cpython-312.pyc
+│   │   │   ├── provenance.cpython-312.pyc
+│   │   │   ├── rbac.cpython-312.pyc
+│   │   │   ├── registry.cpython-312.pyc
+│   │   │   ├── routing.cpython-312.pyc
+│   │   │   └── safety.cpython-312.pyc
+│   │   ├── audit.py
+│   │   ├── base.py
+│   │   ├── contracts.py
+│   │   ├── execution.py
+│   │   ├── governance.py
+│   │   ├── provenance.py
+│   │   ├── rbac.py
+│   │   ├── registry.py
+│   │   ├── routing.py
+│   │   └── safety.py
+│   ├── endpoints.py
+│   ├── schema
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── base.cpython-312.pyc
+│   │   │   ├── compatibility.cpython-312.pyc
+│   │   │   ├── endpoints.cpython-312.pyc
+│   │   │   ├── validator.cpython-312.pyc
+│   │   │   └── versioning.cpython-312.pyc
+│   │   ├── base.py
+│   │   ├── capability.py
+│   │   ├── compatibility.py
+│   │   ├── endpoints.py
+│   │   ├── governance.py
+│   │   ├── persona.py
+│   │   ├── plugin.py
+│   │   ├── posture.py
+│   │   ├── provenance.py
+│   │   ├── rbac.py
+│   │   ├── registry.py
+│   │   ├── scena.py
+│   │   ├── trust.py
+│   │   ├── validator.py
+│   │   └── versioning.py
+│   ├── schema.py
+│   ├── stability_envelope.py
+│   └── stability_envelope_propagation.py
+├── execution
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── defaults_registry.cpython-312.pyc
+│   │   ├── discovery.cpython-312.pyc
+│   │   ├── distributed_registry_conflict_resolver.cpython-312.pyc
+│   │   ├── distributed_registry_sync_engine.cpython-312.pyc
+│   │   ├── engine.cpython-312.pyc
+│   │   ├── error_router.cpython-312.pyc
+│   │   ├── event_router.cpython-312.pyc
+│   │   ├── factory.cpython-312.pyc
+│   │   ├── federation_metadata_bridge.cpython-312.pyc
+│   │   ├── golden_regeneration_runner.cpython-312.pyc
+│   │   ├── governance_metadata_bridge.cpython-312.pyc
+│   │   ├── hook_manager.cpython-312.pyc
+│   │   ├── hub.cpython-312.pyc
+│   │   ├── memory_store.cpython-312.pyc
+│   │   ├── mock_engine.cpython-312.pyc
+│   │   ├── node_executor.cpython-312.pyc
+│   │   ├── precedence_engine.cpython-312.pyc
+│   │   ├── registry.cpython-312.pyc
+│   │   ├── registry_contract_matrix_runner.cpython-312.pyc
+│   │   ├── registry_contract_test_matrix.cpython-312.pyc
+│   │   ├── registry_errors.cpython-312.pyc
+│   │   ├── registry_federation_readiness_contract.cpython-312.pyc
+│   │   ├── registry_governance_metadata_contract.cpython-312.pyc
+│   │   ├── registry_precedence_overlay_contract.cpython-312.pyc
+│   │   ├── registry_provenance_contract.cpython-312.pyc
+│   │   ├── registry_security_gate_contract.cpython-312.pyc
+│   │   ├── registry_shim_boundary_migration_contract.cpython-312.pyc
+│   │   ├── registry_version_compatibility_contract.cpython-312.pyc
+│   │   ├── replay_engine.cpython-312.pyc
+│   │   ├── runtime_cache.cpython-312.pyc
+│   │   ├── runtime_evaluator_invocation.cpython-312.pyc
+│   │   ├── runtime_registry.cpython-312.pyc
+│   │   ├── runtime_replay.cpython-312.pyc
+│   │   ├── runtime_security_enforcement.cpython-312.pyc
+│   │   ├── security_determinism.cpython-312.pyc
+│   │   ├── security_diagnostics.cpython-312.pyc
+│   │   ├── security_provenance.cpython-312.pyc
+│   │   ├── security_replay_enforcement.cpython-312.pyc
+│   │   ├── shim_lifecycle_bridge.cpython-312.pyc
+│   │   ├── signal_manager.cpython-312.pyc
+│   │   ├── sutarti_bridge.cpython-312.pyc
+│   │   ├── sync_engine.cpython-312.pyc
+│   │   ├── types.cpython-312.pyc
+│   │   ├── x9_enforcement_conformance_report.cpython-312.pyc
+│   │   ├── x9_enforcement_contract.cpython-312.pyc
+│   │   └── x9_enforcement_runtime.cpython-312.pyc
+│   ├── canonical_registry_contract.py
+│   ├── compat
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   └── provider_registry_shim.cpython-312.pyc
+│   │   └── provider_registry_shim.py
+│   ├── defaults_registry.py
+│   ├── diagnostics
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   └── behavioral_trace.cpython-312.pyc
+│   │   └── behavioral_trace.py
+│   ├── discovery.py
+│   ├── distributed_registry_conflict_resolver.py
+│   ├── distributed_registry_consistency_contract.py
+│   ├── distributed_registry_sync_engine.py
+│   ├── engine.py
+│   ├── error_router.py
+│   ├── evaluators
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── behavioral.cpython-312.pyc
+│   │   │   ├── cache.cpython-312.pyc
+│   │   │   ├── compatibility.cpython-312.pyc
+│   │   │   ├── contract.cpython-312.pyc
+│   │   │   ├── federation.cpython-312.pyc
+│   │   │   ├── governance.cpython-312.pyc
+│   │   │   ├── pipeline.cpython-312.pyc
+│   │   │   ├── precedence.cpython-312.pyc
+│   │   │   ├── replay_sealing.cpython-312.pyc
+│   │   │   ├── security.cpython-312.pyc
+│   │   │   ├── test_harness.cpython-312-pytest-7.4.4.pyc
+│   │   │   ├── test_harness.cpython-312-pytest-9.0.2.pyc
+│   │   │   ├── test_harness.cpython-312-pytest-9.1.1.pyc
+│   │   │   └── test_harness.cpython-312.pyc
+│   │   ├── behavioral.py
+│   │   ├── cache.py
+│   │   ├── compatibility.py
+│   │   ├── contract.py
+│   │   ├── federation.py
+│   │   ├── governance.py
+│   │   ├── pipeline.py
+│   │   ├── precedence.py
+│   │   ├── replay_sealing.py
+│   │   ├── security.py
+│   │   └── test_harness.py
+│   ├── event_router.py
+│   ├── factory.py
+│   ├── federation_metadata_bridge.py
+│   ├── golden_regeneration_runner.py
+│   ├── governance_metadata_bridge.py
+│   ├── governor
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── orchestration_runtime.cpython-312.pyc
+│   │   │   └── runtime.cpython-312.pyc
+│   │   ├── orchestration_runtime.py
+│   │   └── runtime.py
+│   ├── hook_manager.py
+│   ├── hub.py
+│   ├── ingress
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── policy_runtime.cpython-312.pyc
+│   │   │   ├── routing_runtime.cpython-312.pyc
+│   │   │   └── runtime.cpython-312.pyc
+│   │   ├── policy_runtime.py
+│   │   ├── routing_runtime.py
+│   │   └── runtime.py
+│   ├── memory
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   └── runtime.cpython-312.pyc
+│   │   └── runtime.py
+│   ├── memory_store.py
+│   ├── mock_engine.py
+│   ├── node_executor.py
+│   ├── orchestrator
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── clock.cpython-312.pyc
+│   │   │   ├── error_handler.cpython-312.pyc
+│   │   │   ├── finalization_runtime.cpython-312.pyc
+│   │   │   ├── runtime.cpython-312.pyc
+│   │   │   └── stage_coordinator.cpython-312.pyc
+│   │   ├── clock.py
+│   │   ├── error_handler.py
+│   │   ├── finalization_runtime.py
+│   │   ├── runtime.py
+│   │   └── stage_coordinator.py
+│   ├── precedence_engine.py
+│   ├── provider
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── execution_runtime.cpython-312.pyc
+│   │   │   ├── retry_fallback_runtime.cpython-312.pyc
+│   │   │   └── runtime.cpython-312.pyc
+│   │   ├── execution_runtime.py
+│   │   ├── retry_fallback_runtime.py
+│   │   └── runtime.py
+│   ├── registry.py
+│   ├── registry_contract_matrix_runner.py
+│   ├── registry_contract_test_matrix.py
+│   ├── registry_entry_boundary_adapter.py
+│   ├── registry_errors.py
+│   ├── registry_federation_readiness_contract.py
+│   ├── registry_governance_metadata_contract.py
+│   ├── registry_precedence_overlay_contract.py
+│   ├── registry_provenance_contract.py
+│   ├── registry_security_gate_contract.py
+│   ├── registry_shim_boundary_migration_contract.py
+│   ├── registry_version_compatibility_contract.py
+│   ├── replay_engine.py
+│   ├── runtime_cache.py
+│   ├── runtime_evaluator_invocation.py
+│   ├── runtime_registry.py
+│   ├── runtime_replay.py
+│   ├── runtime_security_enforcement.py
+│   ├── safety
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── escalation_runtime.cpython-312.pyc
+│   │   │   ├── pipeline_runtime.cpython-312.pyc
+│   │   │   └── runtime.cpython-312.pyc
+│   │   ├── escalation_runtime.py
+│   │   ├── pipeline_runtime.py
+│   │   └── runtime.py
+│   ├── security_determinism.py
+│   ├── security_diagnostics.py
+│   ├── security_provenance.py
+│   ├── security_replay_enforcement.py
+│   ├── shim_lifecycle_bridge.py
+│   ├── signal_manager.py
+│   ├── sutarti_bridge.py
+│   ├── sync_engine.py
+│   ├── types.py
+│   ├── x9_enforcement_conformance_report.py
+│   ├── x9_enforcement_contract.py
+│   └── x9_enforcement_runtime.py
+├── governance
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── compliance_report.cpython-312.pyc
+│   │   ├── dashboard.cpython-312.pyc
+│   │   ├── determinism_audit.cpython-312.pyc
+│   │   ├── drift.cpython-312.pyc
+│   │   ├── nightly_jobs.cpython-312.pyc
+│   │   └── slo.cpython-312.pyc
+│   ├── compliance_report.py
+│   ├── dashboard.py
+│   ├── determinism_audit.py
+│   ├── drift.py
+│   ├── nightly_jobs.py
+│   └── slo.py
+├── governance_metadata_family.py
+├── governor
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── models.cpython-312.pyc
+│   │   └── registry.cpython-312.pyc
+│   ├── backend
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   └── interface.cpython-312.pyc
+│   │   └── interface.py
+│   ├── models.py
+│   └── registry.py
+├── ingress
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── models.cpython-312.pyc
+│   │   └── registry.cpython-312.pyc
+│   ├── backend
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   └── interface.cpython-312.pyc
+│   │   └── interface.py
+│   ├── models.py
+│   └── registry.py
+├── lsp
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── scena_handlers.cpython-312.pyc
+│   └── scena_handlers.py
+├── memory
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── adapter.cpython-312.pyc
+│   │   ├── backend.cpython-312.pyc
+│   │   ├── memory_runtime.cpython-312.pyc
+│   │   ├── models.cpython-312.pyc
+│   │   ├── pipeline.cpython-312.pyc
+│   │   ├── registry.cpython-312.pyc
+│   │   ├── runtime.cpython-312.pyc
+│   │   └── write_pipeline.cpython-312.pyc
+│   ├── adapter.py
+│   ├── backend.py
+│   ├── backends
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── faiss_vector_memory.cpython-312.pyc
+│   │   │   ├── in_memory.cpython-312.pyc
+│   │   │   └── sqlite_memory.cpython-312.pyc
+│   │   ├── faiss_vector_memory.py
+│   │   ├── in_memory.py
+│   │   └── sqlite_memory.py
+│   ├── memory_runtime.py
+│   ├── models.py
+│   ├── nodes
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── delete_node.cpython-312.pyc
+│   │   │   ├── read_node.cpython-312.pyc
+│   │   │   ├── search_node.cpython-312.pyc
+│   │   │   └── write_node.cpython-312.pyc
+│   │   ├── delete_node.py
+│   │   ├── read_node.py
+│   │   ├── search_node.py
+│   │   └── write_node.py
+│   ├── pipeline.py
+│   ├── registry.py
+│   ├── runtime.py
+│   └── write_pipeline.py
+├── natos
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── abyss.cpython-312.pyc
+│   │   ├── abyss_file.cpython-312.pyc
+│   │   ├── abyss_store.cpython-312.pyc
+│   │   ├── cli_hydration.cpython-312.pyc
+│   │   ├── determinism_hardening.cpython-312.pyc
+│   │   ├── envelope_converters.cpython-312.pyc
+│   │   ├── envelope_converters_abyss.cpython-312.pyc
+│   │   ├── execution_identity.cpython-312.pyc
+│   │   ├── hardening.cpython-312.pyc
+│   │   ├── hydration.cpython-312.pyc
+│   │   ├── natos_envelope.cpython-312.pyc
+│   │   ├── payload_routing.cpython-312.pyc
+│   │   ├── streaming.cpython-312.pyc
+│   │   └── virtual_abyss.cpython-312.pyc
+│   ├── abyss.py
+│   ├── abyss_file.py
+│   ├── abyss_store.py
+│   ├── cli_hydration.py
+│   ├── determinism_hardening.py
+│   ├── envelope_converters.py
+│   ├── envelope_converters_abyss.py
+│   ├── execution_identity.py
+│   ├── hardening.py
+│   ├── hydration.py
+│   ├── natos_envelope.py
+│   ├── payload_routing.py
+│   ├── streaming.py
+│   └── virtual_abyss.py
+├── observability
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── _core.cpython-312.pyc
+│   │   ├── determinism_visualiser_v1.cpython-312.pyc
+│   │   ├── distributed_visualiser_v1.cpython-312.pyc
+│   │   ├── lineage_debugger_v1.cpython-312.pyc
+│   │   ├── profiler_v1.cpython-312.pyc
+│   │   ├── replay_inspector_v1.cpython-312.pyc
+│   │   └── trace_viewer_v1.cpython-312.pyc
+│   ├── _core.py
+│   ├── determinism_visualiser_v1.py
+│   ├── distributed_visualiser_v1.py
+│   ├── lineage_debugger_v1.py
+│   ├── profiler_v1.py
+│   ├── replay_inspector_v1.py
+│   └── trace_viewer_v1.py
+├── orchestrator
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── models.cpython-312.pyc
+│   └── models.py
+├── performance
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── certification_engine.cpython-312.pyc
+│   │   ├── certification_models.cpython-312.pyc
+│   │   ├── latency_throughput_certification.cpython-312.pyc
+│   │   ├── load_engine.cpython-312.pyc
+│   │   └── stress_engine.cpython-312.pyc
+│   ├── certification_endpoints.py
+│   ├── certification_engine.py
+│   ├── certification_models.py
+│   ├── latency_throughput_certification.py
+│   ├── load_engine.py
+│   └── stress_engine.py
+├── persona
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── capability_resolution.cpython-312.pyc
+│   │   ├── registry.cpython-312.pyc
+│   │   └── semantic_enforcement.cpython-312.pyc
+│   ├── capability_resolution.py
+│   ├── registry.py
+│   └── semantic_enforcement.py
+├── pipes
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── adapter.cpython-312.pyc
+│   │   └── registry.cpython-312.pyc
+│   ├── adapter.py
+│   ├── adapters
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── aggregate.cpython-312.pyc
+│   │   │   ├── emit.cpython-312.pyc
+│   │   │   ├── extract.cpython-312.pyc
+│   │   │   ├── route.cpython-312.pyc
+│   │   │   ├── sanitize.cpython-312.pyc
+│   │   │   └── transform.cpython-312.pyc
+│   │   ├── aggregate.py
+│   │   ├── emit.py
+│   │   ├── extract.py
+│   │   ├── route.py
+│   │   ├── sanitize.py
+│   │   └── transform.py
+│   ├── chains
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   └── registry.cpython-312.pyc
+│   │   ├── adapters
+│   │   │   ├── __init__.py
+│   │   │   ├── __pycache__
+│   │   │   │   ├── __init__.cpython-312.pyc
+│   │   │   │   ├── branching_chain_adapter.cpython-312.pyc
+│   │   │   │   ├── conditional_chain_adapter.cpython-312.pyc
+│   │   │   │   └── linear_chain_adapter.cpython-312.pyc
+│   │   │   ├── branching_chain_adapter.py
+│   │   │   ├── conditional_chain_adapter.py
+│   │   │   └── linear_chain_adapter.py
+│   │   └── registry.py
+│   ├── optimizer
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── optimizer_engine.cpython-312.pyc
+│   │   │   ├── optimizer_metadata.cpython-312.pyc
+│   │   │   └── optimizer_rules.cpython-312.pyc
+│   │   ├── optimizer_engine.py
+│   │   ├── optimizer_metadata.py
+│   │   └── optimizer_rules.py
+│   └── registry.py
+├── provider
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   └── __init__.cpython-312.pyc
+│   └── backend
+│       ├── __init__.py
+│       ├── __pycache__
+│       │   ├── __init__.cpython-312.pyc
+│       │   └── interface.cpython-312.pyc
+│       └── interface.py
+├── providers
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── adapter.cpython-312.pyc
+│   │   ├── certification.cpython-312.pyc
+│   │   ├── certification_models.cpython-312.pyc
+│   │   ├── external_adapter.cpython-312.pyc
+│   │   ├── governance.cpython-312.pyc
+│   │   ├── governance_models.cpython-312.pyc
+│   │   ├── lmstudio_llm.cpython-312.pyc
+│   │   ├── mock_provider.cpython-312.pyc
+│   │   ├── models.cpython-312.pyc
+│   │   ├── ollama_embeddings.cpython-312.pyc
+│   │   ├── ollama_llm.cpython-312.pyc
+│   │   ├── openai_embeddings.cpython-312.pyc
+│   │   ├── openai_llm.cpython-312.pyc
+│   │   ├── provenance.cpython-312.pyc
+│   │   ├── provenance_models.cpython-312.pyc
+│   │   ├── registry.cpython-312.pyc
+│   │   └── vllm_llm.cpython-312.pyc
+│   ├── adapter.py
+│   ├── certification.py
+│   ├── certification_adapter.py
+│   ├── certification_endpoints.py
+│   ├── certification_models.py
+│   ├── external_adapter.py
+│   ├── external_endpoints.py
+│   ├── governance.py
+│   ├── governance_endpoints.py
+│   ├── governance_models.py
+│   ├── lmstudio_llm.py
+│   ├── mock_provider.py
+│   ├── models.py
+│   ├── ollama_embeddings.py
+│   ├── ollama_llm.py
+│   ├── openai_embeddings.py
+│   ├── openai_llm.py
+│   ├── provenance.py
+│   ├── provenance_endpoints.py
+│   ├── provenance_models.py
+│   ├── registry.py
+│   └── vllm_llm.py
+├── registry
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── base_registry.cpython-312.pyc
+│   └── base_registry.py
+├── registry_entry_boundary_adapter.py
+├── registry_errors.py
+├── registry_provenance_attacher.py
+├── routing
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── distributed_planner.cpython-312.pyc
+│   │   ├── distributed_router.cpython-312.pyc
+│   │   ├── distributed_scheduler.cpython-312.pyc
+│   │   ├── route_execution_plan.cpython-312.pyc
+│   │   ├── route_governance.cpython-312.pyc
+│   │   ├── route_planner.cpython-312.pyc
+│   │   ├── route_provenance.cpython-312.pyc
+│   │   ├── route_registry_bridge.cpython-312.pyc
+│   │   └── route_scorer.cpython-312.pyc
+│   ├── cluster_routing.py
+│   ├── distributed_planner.py
+│   ├── distributed_router.py
+│   ├── distributed_scheduler.py
+│   ├── persona_routing.py
+│   ├── route_execution_plan.py
+│   ├── route_governance.py
+│   ├── route_graph.py
+│   ├── route_planner.py
+│   ├── route_provenance.py
+│   ├── route_registry_bridge.py
+│   ├── route_scorer.py
+│   └── scena_routing.py
+├── runtime
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── admissibility.cpython-312.pyc
+│   │   ├── assembly_executor.cpython-312.pyc
+│   │   ├── attestation.cpython-312.pyc
+│   │   ├── canon_confidence.cpython-312.pyc
+│   │   ├── canonicalization.cpython-312.pyc
+│   │   ├── chord_executor.cpython-312.pyc
+│   │   ├── chord_loader.cpython-312.pyc
+│   │   ├── chord_validator.cpython-312.pyc
+│   │   ├── chorus_executor.cpython-312.pyc
+│   │   ├── cluster_executor.cpython-312.pyc
+│   │   ├── context.cpython-312.pyc
+│   │   ├── context_builder.cpython-312.pyc
+│   │   ├── determinism_contract.cpython-312.pyc
+│   │   ├── deterministic_merge.cpython-312.pyc
+│   │   ├── diagnostics.cpython-312.pyc
+│   │   ├── distributed_consistency.cpython-312.pyc
+│   │   ├── distributed_hooks_v2.cpython-312.pyc
+│   │   ├── distributed_planner.cpython-312.pyc
+│   │   ├── distributed_routing.cpython-312.pyc
+│   │   ├── distributed_scheduler.cpython-312.pyc
+│   │   ├── drift_detection_framework.cpython-312.pyc
+│   │   ├── entrypoint.cpython-312.pyc
+│   │   ├── errors.cpython-312.pyc
+│   │   ├── errors_v2.cpython-312.pyc
+│   │   ├── executable_plan.cpython-312.pyc
+│   │   ├── execution_engine.cpython-312.pyc
+│   │   ├── governance_defaults.cpython-312.pyc
+│   │   ├── governance_profile_introspector.cpython-312.pyc
+│   │   ├── governance_profile_resolver.cpython-312.pyc
+│   │   ├── governance_provider_pipe_contract.cpython-312.pyc
+│   │   ├── intrinsic_tools.cpython-312.pyc
+│   │   ├── invocation_executor_v2.cpython-312.pyc
+│   │   ├── invocation_planner_v2.cpython-312.pyc
+│   │   ├── memory_adapter.cpython-312.pyc
+│   │   ├── memory_governance.cpython-312.pyc
+│   │   ├── observability.cpython-312.pyc
+│   │   ├── operational_simulation.cpython-312.pyc
+│   │   ├── operator_config.cpython-312.pyc
+│   │   ├── orchestration_surface_compatibility.cpython-312.pyc
+│   │   ├── persona_executor.cpython-312.pyc
+│   │   ├── persona_gate_v2.cpython-312.pyc
+│   │   ├── policy_violation_handler.cpython-312.pyc
+│   │   ├── predicate_evaluator.cpython-312.pyc
+│   │   ├── provenance_certification.cpython-312.pyc
+│   │   ├── provenance_chain.cpython-312.pyc
+│   │   ├── provenance_lifecycle.cpython-312.pyc
+│   │   ├── provider_adapter.cpython-312.pyc
+│   │   ├── provider_backed_tools.cpython-312.pyc
+│   │   ├── provider_binding_v1.cpython-312.pyc
+│   │   ├── provider_fidelity.cpython-312.pyc
+│   │   ├── provider_runtime.cpython-312.pyc
+│   │   ├── provider_simulation.cpython-312.pyc
+│   │   ├── recovery_v2.cpython-312.pyc
+│   │   ├── release_manifest.cpython-312.pyc
+│   │   ├── release_manifest_integration.cpython-312.pyc
+│   │   ├── replay_contract.cpython-312.pyc
+│   │   ├── replay_harness.cpython-312.pyc
+│   │   ├── replay_observability.cpython-312.pyc
+│   │   ├── replay_validation.cpython-312.pyc
+│   │   ├── routing_v2.cpython-312.pyc
+│   │   ├── runtime_classes.cpython-312.pyc
+│   │   ├── runtime_debugger_v1.cpython-312.pyc
+│   │   ├── runtime_loop.cpython-312.pyc
+│   │   ├── runtime_loop_debug.cpython-312.pyc
+│   │   ├── runtime_loop_observability.cpython-312.pyc
+│   │   ├── runtime_loop_v2.cpython-312.pyc
+│   │   ├── scena_executor.cpython-312.pyc
+│   │   ├── scena_invocation.cpython-312.pyc
+│   │   ├── scena_persona_builder.cpython-312.pyc
+│   │   ├── scena_runtime.cpython-312.pyc
+│   │   ├── sealing_v2.cpython-312.pyc
+│   │   ├── slo_enforcement.cpython-312.pyc
+│   │   ├── slo_integration.cpython-312.pyc
+│   │   ├── stability_envelope.cpython-312.pyc
+│   │   ├── stability_envelope_drift_detection.cpython-312.pyc
+│   │   ├── stability_envelope_engine.cpython-312.pyc
+│   │   ├── stability_envelope_registry.cpython-312.pyc
+│   │   ├── stability_envelope_slo_enforcement.cpython-312.pyc
+│   │   ├── stage_executor.cpython-312.pyc
+│   │   ├── state_transition_v2.cpython-312.pyc
+│   │   ├── surface_fence.cpython-312.pyc
+│   │   ├── tool_governance.cpython-312.pyc
+│   │   ├── tool_invoker.cpython-312.pyc
+│   │   ├── trace_auditor.cpython-312.pyc
+│   │   ├── trace_compactor.cpython-312.pyc
+│   │   ├── trace_governance.cpython-312.pyc
+│   │   └── transition_router.cpython-312.pyc
+│   ├── admissibility.py
+│   ├── api_freeze_manifest.json
+│   ├── assembly_executor.py
+│   ├── attestation.py
+│   ├── canon_confidence.py
+│   ├── canonicalization.py
+│   ├── chaos
+│   │   ├── __pycache__
+│   │   │   ├── engine.cpython-312.pyc
+│   │   │   ├── governance_denial.cpython-312.pyc
+│   │   │   ├── partition.cpython-312.pyc
+│   │   │   └── telemetry.cpython-312.pyc
+│   │   ├── engine.py
+│   │   ├── governance_denial.py
+│   │   ├── governance_endpoints.py
+│   │   ├── partition.py
+│   │   ├── partition_endpoints.py
+│   │   ├── telemetry.py
+│   │   └── websocket_handlers.py
+│   ├── chord_executor.py
+│   ├── chord_loader.py
+│   ├── chord_validator.py
+│   ├── chorus_executor.py
+│   ├── cli_lsp_schema_snapshot.json
+│   ├── cluster_executor.py
+│   ├── context.py
+│   ├── context_builder.py
+│   ├── determinism_contract.py
+│   ├── deterministic_merge.py
+│   ├── diagnostics.py
+│   ├── distributed_consistency.py
+│   ├── distributed_determinism_scoring.py
+│   ├── distributed_envelope_propagation.py
+│   ├── distributed_hooks_v2.py
+│   ├── distributed_planner.py
+│   ├── distributed_routing.py
+│   ├── distributed_routing_endpoints.py
+│   ├── distributed_scheduler.py
+│   ├── drift_detection_framework.py
+│   ├── entrypoint.py
+│   ├── errors.py
+│   ├── errors_v2.py
+│   ├── executable_plan.py
+│   ├── execution_engine.py
+│   ├── fastlane
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── certification.cpython-312.pyc
+│   │   │   ├── envelope.cpython-312.pyc
+│   │   │   ├── plugin_metadata.cpython-312.pyc
+│   │   │   ├── provenance.cpython-312.pyc
+│   │   │   ├── routing.cpython-312.pyc
+│   │   │   └── schema.cpython-312.pyc
+│   │   ├── certification.py
+│   │   ├── envelope.py
+│   │   ├── plugin_metadata.py
+│   │   ├── provenance.py
+│   │   ├── routing.py
+│   │   └── schema.py
+│   ├── governance_defaults.py
+│   ├── governance_matrices.py
+│   ├── governance_profile_introspector.py
+│   ├── governance_profile_resolver.py
+│   ├── governance_provider_pipe_contract.py
+│   ├── intrinsic_tools.py
+│   ├── invocation_executor_v2.py
+│   ├── invocation_planner_v2.py
+│   ├── mcp
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── client.cpython-312.pyc
+│   │   │   ├── envelopes.cpython-312.pyc
+│   │   │   ├── errors.cpython-312.pyc
+│   │   │   ├── provider.cpython-312.pyc
+│   │   │   ├── tool_wrappers.cpython-312.pyc
+│   │   │   └── unified_error_mapping.cpython-312.pyc
+│   │   ├── client.py
+│   │   ├── envelopes.py
+│   │   ├── errors.py
+│   │   ├── provider.py
+│   │   ├── tool_wrappers.py
+│   │   └── unified_error_mapping.py
+│   ├── memory_adapter.py
+│   ├── memory_governance.py
+│   ├── observability.py
+│   ├── operational_simulation.py
+│   ├── operator_config.py
+│   ├── orchestration
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── chorus_core.cpython-312.pyc
+│   │   │   ├── chorus_metadata.cpython-312.pyc
+│   │   │   ├── chorus_observability.cpython-312.pyc
+│   │   │   ├── chorus_policy.cpython-312.pyc
+│   │   │   ├── cluster.cpython-312.pyc
+│   │   │   ├── common.cpython-312.pyc
+│   │   │   ├── graph_runtime.cpython-312.pyc
+│   │   │   ├── identity_governance.cpython-312.pyc
+│   │   │   └── persona.cpython-312.pyc
+│   │   ├── chorus_core.py
+│   │   ├── chorus_metadata.py
+│   │   ├── chorus_observability.py
+│   │   ├── chorus_policy.py
+│   │   ├── cluster.py
+│   │   ├── common.py
+│   │   ├── graph_runtime.py
+│   │   ├── identity_governance.py
+│   │   └── persona.py
+│   ├── orchestration_surface_compatibility.py
+│   ├── persona_executor.py
+│   ├── persona_gate_v2.py
+│   ├── policy_violation_handler.py
+│   ├── predicate_evaluator.py
+│   ├── provenance_certification.py
+│   ├── provenance_chain.py
+│   ├── provenance_lifecycle.py
+│   ├── provider_adapter.py
+│   ├── provider_backed_tools.py
+│   ├── provider_binding_v1.py
+│   ├── provider_fidelity.py
+│   ├── provider_runtime.py
+│   ├── provider_simulation.py
+│   ├── recovery_v2.py
+│   ├── release_manifest.py
+│   ├── release_manifest_integration.py
+│   ├── replay_contract.py
+│   ├── replay_harness.py
+│   ├── replay_observability.py
+│   ├── replay_validation.py
+│   ├── routing_v2.py
+│   ├── runtime_classes.py
+│   ├── runtime_debugger_v1.py
+│   ├── runtime_loop.py
+│   ├── runtime_loop_debug.py
+│   ├── runtime_loop_observability.py
+│   ├── runtime_loop_v2.py
+│   ├── runtime_trace_schema.json
+│   ├── scena_executor.py
+│   ├── scena_invocation.py
+│   ├── scena_persona_builder.py
+│   ├── scena_runtime.py
+│   ├── sealing_v2.py
+│   ├── slo_enforcement.py
+│   ├── slo_integration.py
+│   ├── stability_envelope.py
+│   ├── stability_envelope_drift_detection.py
+│   ├── stability_envelope_engine.py
+│   ├── stability_envelope_registry.py
+│   ├── stability_envelope_slo_enforcement.py
+│   ├── stage_executor.py
+│   ├── state_transition_v2.py
+│   ├── surface_fence.py
+│   ├── tool_governance.py
+│   ├── tool_invoker.py
+│   ├── trace_auditor.py
+│   ├── trace_compactor.py
+│   ├── trace_governance.py
+│   ├── transition_router.py
+│   └── user_runtime
+│       ├── __init__.py
+│       ├── __pycache__
+│       │   ├── __init__.cpython-312.pyc
+│       │   ├── artifacts.cpython-312.pyc
+│       │   ├── background_status.cpython-312.pyc
+│       │   ├── error_reporting.cpython-312.pyc
+│       │   ├── formatting.cpython-312.pyc
+│       │   ├── operator_views.cpython-312.pyc
+│       │   ├── story_mode.cpython-312.pyc
+│       │   ├── structured_output.cpython-312.pyc
+│       │   └── summary.cpython-312.pyc
+│       ├── artifacts.py
+│       ├── background_status.py
+│       ├── error_reporting.py
+│       ├── formatting.py
+│       ├── operator_views.py
+│       ├── plugins
+│       │   ├── __init__.py
+│       │   ├── __pycache__
+│       │   │   ├── __init__.cpython-312.pyc
+│       │   │   ├── base.cpython-312.pyc
+│       │   │   └── registry.cpython-312.pyc
+│       │   ├── base.py
+│       │   └── registry.py
+│       ├── story_mode.py
+│       ├── structured_output.py
+│       └── summary.py
+├── safety
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── adapter.cpython-312.pyc
+│   │   ├── models.cpython-312.pyc
+│   │   ├── registry.cpython-312.pyc
+│   │   └── runtime.cpython-312.pyc
+│   ├── adapter.py
+│   ├── backend
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   └── interface.cpython-312.pyc
+│   │   └── interface.py
+│   ├── models.py
+│   ├── registry.py
+│   └── runtime.py
+├── scena
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── ast.cpython-312.pyc
+│   │   ├── canonical.cpython-312.pyc
+│   │   ├── compiled.cpython-312.pyc
+│   │   ├── errors.cpython-312.pyc
+│   │   ├── execution_envelope.cpython-312.pyc
+│   │   ├── expanded.cpython-312.pyc
+│   │   ├── ingestion.cpython-312.pyc
+│   │   ├── persistence.cpython-312.pyc
+│   │   ├── registry.cpython-312.pyc
+│   │   ├── types.cpython-312.pyc
+│   │   ├── validated.cpython-312.pyc
+│   │   └── versioning.cpython-312.pyc
+│   ├── ast.py
+│   ├── canonical.py
+│   ├── canonicalisation
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── api.cpython-312.pyc
+│   │   │   ├── context.cpython-312.pyc
+│   │   │   ├── drift_guard.cpython-312.pyc
+│   │   │   ├── engine.cpython-312.pyc
+│   │   │   ├── errors.cpython-312.pyc
+│   │   │   ├── hashing.cpython-312.pyc
+│   │   │   ├── metadata.cpython-312.pyc
+│   │   │   ├── ordering.cpython-312.pyc
+│   │   │   └── serialisation.cpython-312.pyc
+│   │   ├── api.py
+│   │   ├── context.py
+│   │   ├── drift_guard.py
+│   │   ├── engine.py
+│   │   ├── errors.py
+│   │   ├── hashing.py
+│   │   ├── metadata.py
+│   │   ├── ordering.py
+│   │   ├── passes
+│   │   │   ├── __init__.py
+│   │   │   ├── __pycache__
+│   │   │   │   ├── __init__.cpython-312.pyc
+│   │   │   │   ├── error_normalisation.cpython-312.pyc
+│   │   │   │   ├── hashing.cpython-312.pyc
+│   │   │   │   ├── metadata_normalisation.cpython-312.pyc
+│   │   │   │   ├── serialisation.cpython-312.pyc
+│   │   │   │   ├── stage_normalisation.cpython-312.pyc
+│   │   │   │   ├── trace_normalisation.cpython-312.pyc
+│   │   │   │   └── transition_normalisation.cpython-312.pyc
+│   │   │   ├── error_normalisation.py
+│   │   │   ├── hashing.py
+│   │   │   ├── metadata_normalisation.py
+│   │   │   ├── serialisation.py
+│   │   │   ├── stage_normalisation.py
+│   │   │   ├── trace_normalisation.py
+│   │   │   └── transition_normalisation.py
+│   │   └── serialisation.py
+│   ├── compiled.py
+│   ├── errors.py
+│   ├── execution_envelope.py
+│   ├── expanded.py
+│   ├── expansion
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── api.cpython-312.pyc
+│   │   │   ├── context.cpython-312.pyc
+│   │   │   ├── engine.cpython-312.pyc
+│   │   │   ├── errors.cpython-312.pyc
+│   │   │   ├── model.cpython-312.pyc
+│   │   │   └── trace.cpython-312.pyc
+│   │   ├── api.py
+│   │   ├── context.py
+│   │   ├── engine.py
+│   │   ├── errors.py
+│   │   ├── model.py
+│   │   ├── passes
+│   │   │   ├── __init__.py
+│   │   │   ├── __pycache__
+│   │   │   │   ├── __init__.cpython-312.pyc
+│   │   │   │   ├── cycle_detection.cpython-312.pyc
+│   │   │   │   ├── determinism.cpython-312.pyc
+│   │   │   │   ├── error_aggregation.cpython-312.pyc
+│   │   │   │   ├── expansion_application.cpython-312.pyc
+│   │   │   │   ├── inheritance_resolution.cpython-312.pyc
+│   │   │   │   ├── metadata_resolution.cpython-312.pyc
+│   │   │   │   ├── overlay_application.cpython-312.pyc
+│   │   │   │   └── trace_finalisation.cpython-312.pyc
+│   │   │   ├── cycle_detection.py
+│   │   │   ├── determinism.py
+│   │   │   ├── error_aggregation.py
+│   │   │   ├── expansion_application.py
+│   │   │   ├── inheritance_resolution.py
+│   │   │   ├── metadata_resolution.py
+│   │   │   ├── overlay_application.py
+│   │   │   └── trace_finalisation.py
+│   │   └── trace.py
+│   ├── ingestion.py
+│   ├── persistence.py
+│   ├── registry.py
+│   ├── types.py
+│   ├── validated.py
+│   ├── validation
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── api.cpython-312.pyc
+│   │   │   ├── context.cpython-312.pyc
+│   │   │   ├── defaults.cpython-312.pyc
+│   │   │   ├── engine.cpython-312.pyc
+│   │   │   ├── errors.cpython-312.pyc
+│   │   │   ├── paths.cpython-312.pyc
+│   │   │   ├── resolvers.cpython-312.pyc
+│   │   │   ├── schemas.cpython-312.pyc
+│   │   │   └── utils.cpython-312.pyc
+│   │   ├── api.py
+│   │   ├── context.py
+│   │   ├── defaults.py
+│   │   ├── engine.py
+│   │   ├── errors.py
+│   │   ├── passes
+│   │   │   ├── __init__.py
+│   │   │   ├── __pycache__
+│   │   │   │   ├── __init__.cpython-312.pyc
+│   │   │   │   ├── determinism_validation.cpython-312.pyc
+│   │   │   │   ├── error_aggregation.cpython-312.pyc
+│   │   │   │   ├── metadata_validation.cpython-312.pyc
+│   │   │   │   ├── overlay_expansion_prevalidation.cpython-312.pyc
+│   │   │   │   ├── stage_validation.cpython-312.pyc
+│   │   │   │   ├── transition_validation.cpython-312.pyc
+│   │   │   │   └── version_validation.cpython-312.pyc
+│   │   │   ├── determinism_validation.py
+│   │   │   ├── error_aggregation.py
+│   │   │   ├── metadata_validation.py
+│   │   │   ├── overlay_expansion_prevalidation.py
+│   │   │   ├── stage_validation.py
+│   │   │   ├── transition_validation.py
+│   │   │   └── version_validation.py
+│   │   ├── paths.py
+│   │   ├── resolvers.py
+│   │   ├── schemas.py
+│   │   └── utils.py
+│   └── versioning.py
+├── sdk
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── abyss_resolver.cpython-312.pyc
+│   │   ├── determinism.cpython-312.pyc
+│   │   ├── envelopes.cpython-312.pyc
+│   │   ├── formatters.cpython-312.pyc
+│   │   └── hydration.cpython-312.pyc
+│   ├── abyss_resolver.py
+│   ├── determinism.py
+│   ├── envelopes.py
+│   ├── fixtures
+│   │   ├── cluster.json
+│   │   ├── determinism.json
+│   │   ├── diagram.json
+│   │   ├── governance.json
+│   │   ├── lineage.json
+│   │   ├── message_event.json
+│   │   ├── presence.json
+│   │   ├── profiling.json
+│   │   ├── runtime_status.json
+│   │   ├── test_results.json
+│   │   └── workspace.json
+│   ├── formatters.py
+│   ├── golden
+│   │   ├── cluster.canonical.json
+│   │   ├── cluster.txt
+│   │   ├── determinism.canonical.json
+│   │   ├── determinism.txt
+│   │   ├── diagram.canonical.json
+│   │   ├── diagram.txt
+│   │   ├── governance.canonical.json
+│   │   ├── governance.txt
+│   │   ├── lineage.canonical.json
+│   │   ├── lineage.txt
+│   │   ├── message_event.canonical.json
+│   │   ├── message_event.txt
+│   │   ├── presence.canonical.json
+│   │   ├── presence.txt
+│   │   ├── profiling.canonical.json
+│   │   ├── profiling.txt
+│   │   ├── runtime_status.canonical.json
+│   │   ├── runtime_status.txt
+│   │   ├── test_results.canonical.json
+│   │   ├── test_results.txt
+│   │   ├── workspace.canonical.json
+│   │   └── workspace.txt
+│   └── hydration.py
+├── simulator
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── mesh_simulator.cpython-312.pyc
+│   ├── mesh_endpoints.py
+│   └── mesh_simulator.py
+├── stress
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── mesh_stress_engine.cpython-312.pyc
+│   │   ├── stress_adapter.cpython-312.pyc
+│   │   ├── stress_endpoints.cpython-312.pyc
+│   │   └── stress_models.cpython-312.pyc
+│   ├── mesh_stress_engine.py
+│   ├── stress_adapter.py
+│   ├── stress_endpoints.py
+│   └── stress_models.py
+├── web
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── app.cpython-312.pyc
+│   │   ├── config.cpython-312.pyc
+│   │   ├── embedded.cpython-312.pyc
+│   │   ├── network.cpython-312.pyc
+│   │   ├── plugin_metadata.cpython-312.pyc
+│   │   ├── plugin_ui_service.cpython-312.pyc
+│   │   ├── standalone.cpython-312.pyc
+│   │   ├── standalone_cli.cpython-312.pyc
+│   │   └── unified.cpython-312.pyc
+│   ├── api
+│   │   └── routing_endpoints.py
+│   ├── app.py
+│   ├── auth
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── csrf.cpython-312.pyc
+│   │   │   ├── endpoints.cpython-312.pyc
+│   │   │   ├── middleware.cpython-312.pyc
+│   │   │   ├── oauth.cpython-312.pyc
+│   │   │   ├── password_file.cpython-312.pyc
+│   │   │   ├── rbac.cpython-312.pyc
+│   │   │   ├── sessions.cpython-312.pyc
+│   │   │   └── user_file.cpython-312.pyc
+│   │   ├── csrf.py
+│   │   ├── endpoints.py
+│   │   ├── middleware.py
+│   │   ├── oauth.py
+│   │   ├── password_file.py
+│   │   ├── providers
+│   │   │   ├── __init__.py
+│   │   │   ├── __pycache__
+│   │   │   │   ├── __init__.cpython-312.pyc
+│   │   │   │   ├── google.cpython-312.pyc
+│   │   │   │   └── microsoft.cpython-312.pyc
+│   │   │   ├── google.py
+│   │   │   └── microsoft.py
+│   │   ├── rbac.py
+│   │   ├── sessions.py
+│   │   └── user_file.py
+│   ├── config.py
+│   ├── csrf
+│   │   ├── __pycache__
+│   │   │   └── protector.cpython-312.pyc
+│   │   └── protector.py
+│   ├── embedded.py
+│   ├── live
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── events.cpython-312.pyc
+│   │   │   ├── manager.cpython-312.pyc
+│   │   │   ├── polling.cpython-312.pyc
+│   │   │   ├── resilience.cpython-312.pyc
+│   │   │   └── websocket.cpython-312.pyc
+│   │   ├── events.py
+│   │   ├── manager.py
+│   │   ├── polling.py
+│   │   ├── resilience.py
+│   │   └── websocket.py
+│   ├── mesh
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── adapter.cpython-312.pyc
+│   │   │   ├── endpoints.cpython-312.pyc
+│   │   │   ├── live_ws.cpython-312.pyc
+│   │   │   ├── models.cpython-312.pyc
+│   │   │   ├── performance_models.cpython-312.pyc
+│   │   │   ├── telemetry_adapter.cpython-312.pyc
+│   │   │   ├── telemetry_endpoints.cpython-312.pyc
+│   │   │   └── telemetry_models.cpython-312.pyc
+│   │   ├── adapter.py
+│   │   ├── endpoints.py
+│   │   ├── live_ws.py
+│   │   ├── models.py
+│   │   ├── performance_endpoints.py
+│   │   ├── performance_models.py
+│   │   ├── telemetry_adapter.py
+│   │   ├── telemetry_endpoints.py
+│   │   └── telemetry_models.py
+│   ├── network.py
+│   ├── plugin_metadata.py
+│   ├── plugin_ui_service.py
+│   ├── plugins
+│   │   ├── endpoints.py
+│   │   ├── metadata.py
+│   │   └── schema.py
+│   ├── rbac
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── enforcer.cpython-312.pyc
+│   │   │   └── models.cpython-312.pyc
+│   │   ├── enforcer.py
+│   │   └── models.py
+│   ├── routes
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── health.cpython-312.pyc
+│   │   │   └── runtime.cpython-312.pyc
+│   │   ├── auth_stub.py
+│   │   ├── health.py
+│   │   └── runtime.py
+│   ├── security
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── audit.cpython-312.pyc
+│   │   │   ├── certification.cpython-312.pyc
+│   │   │   ├── certification_envelope.cpython-312.pyc
+│   │   │   ├── csrf.cpython-312.pyc
+│   │   │   ├── envelope.cpython-312.pyc
+│   │   │   ├── envelope_adapter.cpython-312.pyc
+│   │   │   ├── middleware.cpython-312.pyc
+│   │   │   ├── rate_limit.cpython-312.pyc
+│   │   │   ├── rate_limit_unification.cpython-312.pyc
+│   │   │   └── session.cpython-312.pyc
+│   │   ├── audit.py
+│   │   ├── certification.py
+│   │   ├── certification_envelope.py
+│   │   ├── csrf.py
+│   │   ├── envelope.py
+│   │   ├── envelope_adapter.py
+│   │   ├── middleware.py
+│   │   ├── rate_limit.py
+│   │   ├── rate_limit_unification.py
+│   │   └── session.py
+│   ├── session
+│   │   ├── __pycache__
+│   │   │   └── manager.cpython-312.pyc
+│   │   └── manager.py
+│   ├── standalone.py
+│   ├── standalone_cli.py
+│   ├── static
+│   │   ├── _app
+│   │   │   ├── env.js
+│   │   │   ├── immutable
+│   │   │   │   ├── assets
+│   │   │   │   │   ├── 0.CTF2KI8t.css
+│   │   │   │   │   ├── 10.CMTcBqYb.css
+│   │   │   │   │   ├── 12.Cv-iQrwk.css
+│   │   │   │   │   ├── 18.z8xZ14X6.css
+│   │   │   │   │   ├── 19.ccs4jFdF.css
+│   │   │   │   │   ├── 2.D4ZsLrGH.css
+│   │   │   │   │   ├── 20.CpP4DN0j.css
+│   │   │   │   │   ├── 27.HtcqfO9Z.css
+│   │   │   │   │   ├── 28.CjB8r5PG.css
+│   │   │   │   │   ├── 29.DDOkMSaG.css
+│   │   │   │   │   ├── 3.BKZqVbS8.css
+│   │   │   │   │   ├── 30.CEpfXsWx.css
+│   │   │   │   │   ├── 31.iFkIAqyr.css
+│   │   │   │   │   ├── 32.MuMBFbgA.css
+│   │   │   │   │   ├── 34.BbA0tbkE.css
+│   │   │   │   │   └── 4.BnndITIh.css
+│   │   │   │   ├── chunks
+│   │   │   │   │   ├── BOYTbKgv.js
+│   │   │   │   │   ├── BdDOsYBx.js
+│   │   │   │   │   ├── BzSQQ-Qj.js
+│   │   │   │   │   ├── C1FmrZbK.js
+│   │   │   │   │   ├── CA9InHgm.js
+│   │   │   │   │   ├── CC84_c5M.js
+│   │   │   │   │   ├── CY4r40Tu.js
+│   │   │   │   │   ├── D5oIl-q2.js
+│   │   │   │   │   ├── DOBhwdDo.js
+│   │   │   │   │   ├── DjRZVn4E.js
+│   │   │   │   │   ├── RIq6w2hX.js
+│   │   │   │   │   ├── TQyo8pjx.js
+│   │   │   │   │   ├── eTqa-DHu.js
+│   │   │   │   │   ├── lP35E7ET.js
+│   │   │   │   │   ├── v-2QE3Rd.js
+│   │   │   │   │   └── wbPk3Yxo.js
+│   │   │   │   ├── entry
+│   │   │   │   │   ├── app.ZD0m-RKg.js
+│   │   │   │   │   └── start.Chi2NnXL.js
+│   │   │   │   └── nodes
+│   │   │   │       ├── 0.BzotzY90.js
+│   │   │   │       ├── 1.r3kb54PV.js
+│   │   │   │       ├── 10.D9DNMhEq.js
+│   │   │   │       ├── 11.dndZ0gV7.js
+│   │   │   │       ├── 12.D1MN8Gmi.js
+│   │   │   │       ├── 13.DF7koRk9.js
+│   │   │   │       ├── 14.Czioc65I.js
+│   │   │   │       ├── 15.0wrC6ojI.js
+│   │   │   │       ├── 16.CwnPy-dl.js
+│   │   │   │       ├── 17.DNuYJAcZ.js
+│   │   │   │       ├── 18.BcpJXb09.js
+│   │   │   │       ├── 19.h-TSJwIj.js
+│   │   │   │       ├── 2.Csv943k_.js
+│   │   │   │       ├── 20.B2kDlqmm.js
+│   │   │   │       ├── 21.D6UXusJr.js
+│   │   │   │       ├── 22.CH2Sbtbm.js
+│   │   │   │       ├── 23.CXMETSiz.js
+│   │   │   │       ├── 24.jjL03fXX.js
+│   │   │   │       ├── 25.CqDio6L2.js
+│   │   │   │       ├── 26.Bwv-n1Vl.js
+│   │   │   │       ├── 27.DEIBTM0W.js
+│   │   │   │       ├── 28.9aPqhSdP.js
+│   │   │   │       ├── 29.DC2Halkm.js
+│   │   │   │       ├── 3.DQtAA_F1.js
+│   │   │   │       ├── 30.B-N8GPkg.js
+│   │   │   │       ├── 31.DqkCkgPS.js
+│   │   │   │       ├── 32.BAtJ3yMV.js
+│   │   │   │       ├── 33.PD1PlD-d.js
+│   │   │   │       ├── 34.Dgq-fzPq.js
+│   │   │   │       ├── 4.FIwVzICm.js
+│   │   │   │       ├── 5.CXMYAMfJ.js
+│   │   │   │       ├── 6.CU6NOfHa.js
+│   │   │   │       ├── 7.CyuoUliN.js
+│   │   │   │       ├── 8.amA9wMVT.js
+│   │   │   │       └── 9.DVE0YdQS.js
+│   │   │   └── version.json
+│   │   └── index.html
+│   ├── telemetry
+│   │   ├── __pycache__
+│   │   │   └── chaos_telemetry.cpython-312.pyc
+│   │   └── chaos_telemetry.py
+│   └── unified.py
+├── workspace
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── registry.cpython-312.pyc
+│   └── registry.py
+└── x10
+    ├── __init__.py
+    ├── personas
+    │   ├── __init__.py
+    │   ├── adapter_interface.py
+    │   ├── adapters.py
+    │   ├── bundles
+    │   │   ├── analyst_core
+    │   │   │   └── persona.json
+    │   │   └── operator_guard
+    │   │       └── persona.json
+    │   ├── registry.py
+    │   └── schema.py
+    ├── providers
+    │   ├── __init__.py
+    │   ├── adapter_interface.py
+    │   ├── adapters.py
+    │   ├── bundles
+    │   │   ├── echo_basic
+    │   │   │   └── provider.json
+    │   │   └── upper_ops
+    │   │       └── provider.json
+    │   ├── registry.py
+    │   └── schema.py
+    └── scena_library
+        ├── __init__.py
+        ├── bundles
+        │   └── core_patterns
+        │       └── library.json
+        ├── registry.py
+        └── schema.py
+sutarti
+├── __init__.py
+├── __pycache__
+│   └── __init__.cpython-312.pyc
+├── cli
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── certs.cpython-312.pyc
+│   │   ├── client.cpython-312.pyc
+│   │   └── main.cpython-312.pyc
+│   ├── certs.py
+│   ├── client.py
+│   └── main.py
+├── cluster
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── adapter.cpython-312.pyc
+│   │   ├── dispatch.cpython-312.pyc
+│   │   ├── envelopes.cpython-312.pyc
+│   │   ├── errors.cpython-312.pyc
+│   │   ├── execution_envelopes.cpython-312.pyc
+│   │   ├── execution_runtime.cpython-312.pyc
+│   │   ├── failover.cpython-312.pyc
+│   │   ├── load_balancing.cpython-312.pyc
+│   │   ├── metadata.cpython-312.pyc
+│   │   ├── node_schema.cpython-312.pyc
+│   │   ├── registry.cpython-312.pyc
+│   │   ├── retry.cpython-312.pyc
+│   │   ├── routing.cpython-312.pyc
+│   │   ├── safety.cpython-312.pyc
+│   │   ├── scheduling.cpython-312.pyc
+│   │   ├── topology.cpython-312.pyc
+│   │   └── verification.cpython-312.pyc
+│   ├── adapter.py
+│   ├── dispatch.py
+│   ├── envelopes.py
+│   ├── errors.py
+│   ├── execution_envelopes.py
+│   ├── execution_runtime.py
+│   ├── failover.py
+│   ├── load_balancing.py
+│   ├── metadata.py
+│   ├── node_schema.py
+│   ├── registry.py
+│   ├── retry.py
+│   ├── routing.py
+│   ├── safety.py
+│   ├── scheduling.py
+│   ├── topology.py
+│   └── verification.py
+├── engine
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   └── __init__.cpython-312.pyc
+│   ├── communication
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── crypto.cpython-312.pyc
+│   │   │   ├── envelope.cpython-312.pyc
+│   │   │   ├── errors.cpython-312.pyc
+│   │   │   ├── serializer.cpython-312.pyc
+│   │   │   ├── signer.cpython-312.pyc
+│   │   │   ├── transport.cpython-312.pyc
+│   │   │   └── verifier.cpython-312.pyc
+│   │   ├── crypto.py
+│   │   ├── envelope.py
+│   │   ├── errors.py
+│   │   ├── serializer.py
+│   │   ├── signer.py
+│   │   ├── transport.py
+│   │   └── verifier.py
+│   ├── distributed_service
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── errors.cpython-312.pyc
+│   │   │   └── service.cpython-312.pyc
+│   │   ├── errors.py
+│   │   └── service.py
+│   ├── execution
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── backoff.cpython-312.pyc
+│   │   │   ├── envelope_builder.cpython-312.pyc
+│   │   │   ├── errors.cpython-312.pyc
+│   │   │   ├── executor.cpython-312.pyc
+│   │   │   ├── lineage.cpython-312.pyc
+│   │   │   ├── retry.cpython-312.pyc
+│   │   │   └── scheduler.cpython-312.pyc
+│   │   ├── backoff.py
+│   │   ├── envelope_builder.py
+│   │   ├── errors.py
+│   │   ├── executor.py
+│   │   ├── lineage.py
+│   │   ├── retry.py
+│   │   └── scheduler.py
+│   ├── local_service
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── errors.cpython-312.pyc
+│   │   │   └── service.cpython-312.pyc
+│   │   ├── errors.py
+│   │   └── service.py
+│   ├── registry
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── contracts.cpython-312.pyc
+│   │   │   ├── errors.cpython-312.pyc
+│   │   │   ├── hub.cpython-312.pyc
+│   │   │   ├── loader.cpython-312.pyc
+│   │   │   ├── registry_projection.cpython-312.pyc
+│   │   │   └── sync_adapter.cpython-312.pyc
+│   │   ├── contracts.py
+│   │   ├── errors.py
+│   │   ├── hub.py
+│   │   ├── loader.py
+│   │   ├── registry_projection.py
+│   │   ├── resolver.py
+│   │   └── sync_adapter.py
+│   ├── runtime
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── config.cpython-312.pyc
+│   │   │   ├── engine.cpython-312.pyc
+│   │   │   ├── errors.cpython-312.pyc
+│   │   │   └── state.cpython-312.pyc
+│   │   ├── config.py
+│   │   ├── engine.py
+│   │   ├── errors.py
+│   │   ├── interfaces.py
+│   │   └── state.py
+│   ├── substrate
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── compatibility.cpython-312.pyc
+│   │   │   ├── contracts.cpython-312.pyc
+│   │   │   ├── errors.cpython-312.pyc
+│   │   │   ├── memory_runtime.cpython-312.pyc
+│   │   │   ├── substrate_state.cpython-312.pyc
+│   │   │   └── tool_runtime.cpython-312.pyc
+│   │   ├── compatibility.py
+│   │   ├── contracts.py
+│   │   ├── errors.py
+│   │   ├── memory_runtime.py
+│   │   ├── substrate_state.py
+│   │   └── tool_runtime.py
+│   ├── sync
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── errors.cpython-312.pyc
+│   │   │   ├── sync_engine.cpython-312.pyc
+│   │   │   ├── sync_messages.cpython-312.pyc
+│   │   │   ├── sync_protocol.cpython-312.pyc
+│   │   │   └── sync_scheduler.cpython-312.pyc
+│   │   ├── errors.py
+│   │   ├── sync_engine.py
+│   │   ├── sync_messages.py
+│   │   ├── sync_protocol.py
+│   │   └── sync_scheduler.py
+│   └── telemetry
+│       ├── __init__.py
+│       ├── __pycache__
+│       │   ├── __init__.cpython-312.pyc
+│       │   ├── correlation.cpython-312.pyc
+│       │   ├── errors.cpython-312.pyc
+│       │   ├── logging.cpython-312.pyc
+│       │   ├── metrics.cpython-312.pyc
+│       │   ├── runtime.cpython-312.pyc
+│       │   ├── safety.cpython-312.pyc
+│       │   ├── tracing.cpython-312.pyc
+│       │   └── verification.cpython-312.pyc
+│       ├── correlation.py
+│       ├── dashboards
+│       │   ├── __init__.py
+│       │   ├── __pycache__
+│       │   │   ├── __init__.cpython-312.pyc
+│       │   │   └── governance.cpython-312.pyc
+│       │   └── governance.py
+│       ├── errors.py
+│       ├── exporters
+│       │   ├── __init__.py
+│       │   ├── __pycache__
+│       │   │   ├── __init__.cpython-312.pyc
+│       │   │   ├── file_exporter.cpython-312.pyc
+│       │   │   ├── governance.cpython-312.pyc
+│       │   │   ├── inprocess.cpython-312.pyc
+│       │   │   ├── otel_exporter.cpython-312.pyc
+│       │   │   ├── otel_logs.cpython-312.pyc
+│       │   │   ├── otel_metrics.cpython-312.pyc
+│       │   │   ├── otel_traces.cpython-312.pyc
+│       │   │   ├── prometheus.cpython-312.pyc
+│       │   │   ├── prometheus_exporter.cpython-312.pyc
+│       │   │   ├── safety.cpython-312.pyc
+│       │   │   └── verification.cpython-312.pyc
+│       │   ├── file_exporter.py
+│       │   ├── governance.py
+│       │   ├── inprocess.py
+│       │   ├── otel_exporter.py
+│       │   ├── otel_logs.py
+│       │   ├── otel_metrics.py
+│       │   ├── otel_traces.py
+│       │   ├── prometheus.py
+│       │   ├── prometheus_exporter.py
+│       │   ├── safety.py
+│       │   └── verification.py
+│       ├── governance
+│       │   ├── __init__.py
+│       │   ├── __pycache__
+│       │   │   ├── __init__.cpython-312.pyc
+│       │   │   ├── correlation.cpython-312.pyc
+│       │   │   ├── enforcement.cpython-312.pyc
+│       │   │   ├── naming.cpython-312.pyc
+│       │   │   ├── privacy.cpython-312.pyc
+│       │   │   ├── retention.cpython-312.pyc
+│       │   │   ├── sampling.cpython-312.pyc
+│       │   │   ├── schema.cpython-312.pyc
+│       │   │   └── verification.cpython-312.pyc
+│       │   ├── correlation.py
+│       │   ├── enforcement.py
+│       │   ├── naming.py
+│       │   ├── privacy.py
+│       │   ├── retention.py
+│       │   ├── sampling.py
+│       │   ├── schema.py
+│       │   └── verification.py
+│       ├── logging.py
+│       ├── metrics.py
+│       ├── runtime.py
+│       ├── safety.py
+│       ├── tracing.py
+│       └── verification.py
+├── ir
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── errors.cpython-312.pyc
+│   │   ├── mapping_execution.cpython-312.pyc
+│   │   ├── mapping_persona.cpython-312.pyc
+│   │   ├── mapping_scena.cpython-312.pyc
+│   │   ├── metadata.cpython-312.pyc
+│   │   ├── registry.cpython-312.pyc
+│   │   ├── safety.cpython-312.pyc
+│   │   ├── schema.cpython-312.pyc
+│   │   └── verification.cpython-312.pyc
+│   ├── errors.py
+│   ├── mapping_execution.py
+│   ├── mapping_persona.py
+│   ├── mapping_scena.py
+│   ├── metadata.py
+│   ├── registry.py
+│   ├── safety.py
+│   ├── schema.py
+│   ├── transforms
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── canonicalization.cpython-312.pyc
+│   │   │   ├── diff.cpython-312.pyc
+│   │   │   ├── normalization.cpython-312.pyc
+│   │   │   ├── optimization.cpython-312.pyc
+│   │   │   ├── rewrite_rules.cpython-312.pyc
+│   │   │   ├── runtime.cpython-312.pyc
+│   │   │   ├── semantic.cpython-312.pyc
+│   │   │   └── structural.cpython-312.pyc
+│   │   ├── canonicalization.py
+│   │   ├── diff.py
+│   │   ├── normalization.py
+│   │   ├── optimization.py
+│   │   ├── rewrite_rules.py
+│   │   ├── runtime.py
+│   │   ├── semantic.py
+│   │   └── structural.py
+│   ├── validation.py
+│   └── verification.py
+├── mesh
+│   ├── __pycache__
+│   │   └── clustering.cpython-312.pyc
+│   └── clustering.py
+├── persona
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── contracts.cpython-312.pyc
+│   │   ├── error_mapper.cpython-312.pyc
+│   │   ├── errors.cpython-312.pyc
+│   │   ├── execution_adapter.cpython-312.pyc
+│   │   ├── memory_adapter.cpython-312.pyc
+│   │   ├── memory_errors.cpython-312.pyc
+│   │   ├── memory_safety.cpython-312.pyc
+│   │   ├── memory_schema.cpython-312.pyc
+│   │   ├── memory_store.cpython-312.pyc
+│   │   ├── memory_verification.cpython-312.pyc
+│   │   ├── registry.cpython-312.pyc
+│   │   ├── safety.cpython-312.pyc
+│   │   └── verification.cpython-312.pyc
+│   ├── contracts.py
+│   ├── error_mapper.py
+│   ├── errors.py
+│   ├── execution_adapter.py
+│   ├── memory_adapter.py
+│   ├── memory_errors.py
+│   ├── memory_safety.py
+│   ├── memory_schema.py
+│   ├── memory_store.py
+│   ├── memory_verification.py
+│   ├── registry.py
+│   ├── safety.py
+│   └── verification.py
+├── persona_scena
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── envelopes.cpython-312.pyc
+│   │   ├── invocation_rules.cpython-312.pyc
+│   │   ├── return_rules.cpython-312.pyc
+│   │   ├── runtime.cpython-312.pyc
+│   │   ├── safety.cpython-312.pyc
+│   │   ├── validation.cpython-312.pyc
+│   │   └── verification.cpython-312.pyc
+│   ├── envelopes.py
+│   ├── errors.py
+│   ├── invocation_rules.py
+│   ├── return_rules.py
+│   ├── runtime.py
+│   ├── safety.py
+│   ├── validation.py
+│   └── verification.py
+├── provider
+│   ├── __pycache__
+│   │   └── governance.cpython-312.pyc
+│   └── governance.py
+├── registry
+│   ├── __pycache__
+│   │   └── distributed.cpython-312.pyc
+│   └── distributed.py
+├── runtime
+│   ├── __pycache__
+│   │   └── core.cpython-312.pyc
+│   └── core.py
+├── scena
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── branching.cpython-312.pyc
+│   │   ├── contracts.cpython-312.pyc
+│   │   ├── errors.cpython-312.pyc
+│   │   ├── execution_adapter.cpython-312.pyc
+│   │   ├── flow_control.cpython-312.pyc
+│   │   ├── graph_builder.cpython-312.pyc
+│   │   ├── graph_schema.cpython-312.pyc
+│   │   ├── metadata.cpython-312.pyc
+│   │   ├── nodes.cpython-312.pyc
+│   │   ├── registry.cpython-312.pyc
+│   │   ├── safety.cpython-312.pyc
+│   │   ├── transition_engine.cpython-312.pyc
+│   │   └── verification.cpython-312.pyc
+│   ├── branching.py
+│   ├── contracts.py
+│   ├── errors.py
+│   ├── execution_adapter.py
+│   ├── flow_control.py
+│   ├── graph_builder.py
+│   ├── graph_schema.py
+│   ├── metadata.py
+│   ├── nodes.py
+│   ├── registry.py
+│   ├── safety.py
+│   ├── transition_engine.py
+│   └── verification.py
+├── scena_ir
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── envelopes.cpython-312.pyc
+│   │   ├── invocation_rules.cpython-312.pyc
+│   │   ├── return_rules.cpython-312.pyc
+│   │   ├── runtime.cpython-312.pyc
+│   │   ├── safety.cpython-312.pyc
+│   │   ├── validation.cpython-312.pyc
+│   │   └── verification.cpython-312.pyc
+│   ├── envelopes.py
+│   ├── invocation_rules.py
+│   ├── return_rules.py
+│   ├── runtime.py
+│   ├── safety.py
+│   ├── validation.py
+│   └── verification.py
+└── web
+    ├── __pycache__
+    │   ├── api.cpython-312.pyc
+    │   ├── error_formatter.cpython-312.pyc
+    │   ├── websocket_handlers.cpython-312.pyc
+    │   └── ws_error_formatter.cpython-312.pyc
+    ├── api.py
+    ├── error_formatter.py
+    ├── websocket_handlers.py
+    └── ws_error_formatter.py
+cognition
+├── __init__.py
+├── __pycache__
+│   └── __init__.cpython-312.pyc
+├── adapter
+│   ├── __pycache__
+│   │   └── provider_adapter.cpython-312.pyc
+│   └── provider_adapter.py
+├── analysis
+│   ├── __pycache__
+│   │   ├── contract_consistency_checker.cpython-312.pyc
+│   │   └── placeholder_gap_detector.cpython-312.pyc
+│   ├── contract_consistency_checker.py
+│   └── placeholder_gap_detector.py
+├── behaviour
+│   ├── __pycache__
+│   │   └── engine.cpython-312.pyc
+│   └── engine.py
+├── cli
+│   ├── __init__.py
+│   ├── __main__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── __main__.cpython-312.pyc
+│   │   ├── main.cpython-312.pyc
+│   │   └── resolve.cpython-312.pyc
+│   ├── main.py
+│   └── resolve.py
+├── cluster
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── model.cpython-312.pyc
+│   └── model.py
+├── consensus
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── engine.cpython-312.pyc
+│   └── engine.py
+├── consistency
+├── contracts
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── contract_compatibility.cpython-312.pyc
+│   │   ├── contract_diff.cpython-312.pyc
+│   │   ├── contract_evolution_guard.cpython-312.pyc
+│   │   ├── contract_runtime_integration.cpython-312.pyc
+│   │   └── contract_version.cpython-312.pyc
+│   ├── contract_compatibility.py
+│   ├── contract_diff.py
+│   ├── contract_evolution_guard.py
+│   ├── contract_runtime_integration.py
+│   └── contract_version.py
+├── crc
+│   ├── __pycache__
+│   │   ├── crc_assembler.cpython-312.pyc
+│   │   └── execution_wrapper.cpython-312.pyc
+│   ├── crc_assembler.py
+│   ├── execution_wrapper.py
+│   └── replay_envelope.py
+├── debugger
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── adapter.cpython-312.pyc
+│   │   ├── bridge.cpython-312.pyc
+│   │   └── cli.cpython-312.pyc
+│   ├── adapter.py
+│   ├── bridge.py
+│   └── cli.py
+├── e2e_envelope
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── ece_builder.cpython-312.pyc
+│   │   ├── ece_runtime_integration.cpython-312.pyc
+│   │   ├── ece_schema.cpython-312.pyc
+│   │   ├── ece_serializer.cpython-312.pyc
+│   │   └── ece_validator.cpython-312.pyc
+│   ├── ece_builder.py
+│   ├── ece_runtime_integration.py
+│   ├── ece_schema.py
+│   ├── ece_serializer.py
+│   └── ece_validator.py
+├── engine
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── contracts.cpython-312.pyc
+│   │   ├── exceptions.cpython-312.pyc
+│   │   ├── orchestrator.cpython-312.pyc
+│   │   └── runtime.cpython-312.pyc
+│   ├── contracts.py
+│   ├── exceptions.py
+│   ├── orchestrator.py
+│   └── runtime.py
+├── epistemic_ops
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── engine.cpython-312.pyc
+│   └── engine.py
+├── fault_injection
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── fim_failure_classifier.cpython-312.pyc
+│   │   ├── fim_fault_engine.cpython-312.pyc
+│   │   ├── fim_fault_matrix.cpython-312.pyc
+│   │   ├── fim_fault_vectors.cpython-312.pyc
+│   │   └── fim_runtime_integration.cpython-312.pyc
+│   ├── fim_failure_classifier.py
+│   ├── fim_fault_engine.py
+│   ├── fim_fault_matrix.py
+│   ├── fim_fault_vectors.py
+│   └── fim_runtime_integration.py
+├── final_verification
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── fvc_certification_bundle.cpython-312.pyc
+│   │   ├── fvc_failure_classifier.cpython-312.pyc
+│   │   ├── fvc_matrix.cpython-312.pyc
+│   │   ├── fvc_runtime_integration.cpython-312.pyc
+│   │   └── fvc_verification_engine.cpython-312.pyc
+│   ├── fvc_certification_bundle.py
+│   ├── fvc_failure_classifier.py
+│   ├── fvc_matrix.py
+│   ├── fvc_runtime_integration.py
+│   └── fvc_verification_engine.py
+├── governance
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── arbiter.cpython-312.pyc
+│   └── arbiter.py
+├── hooks
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── runtime.cpython-312.pyc
+│   └── runtime.py
+├── invariants
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── invariant_base.cpython-312.pyc
+│   │   ├── invariant_runtime_integration.cpython-312.pyc
+│   │   ├── memory_invariants.cpython-312.pyc
+│   │   ├── persona_invariants.cpython-312.pyc
+│   │   ├── provider_invariants.cpython-312.pyc
+│   │   ├── query_invariants.cpython-312.pyc
+│   │   ├── replay_invariants.cpython-312.pyc
+│   │   ├── safety_invariants.cpython-312.pyc
+│   │   └── tool_invariants.cpython-312.pyc
+│   ├── invariant_base.py
+│   ├── invariant_runtime_integration.py
+│   ├── memory_invariants.py
+│   ├── persona_invariants.py
+│   ├── provider_invariants.py
+│   ├── query_invariants.py
+│   ├── replay_invariants.py
+│   ├── safety_invariants.py
+│   └── tool_invariants.py
+├── invocation
+│   ├── __pycache__
+│   │   └── provider_invoker.cpython-312.pyc
+│   └── provider_invoker.py
+├── io
+│   ├── __pycache__
+│   │   └── validator.cpython-312.pyc
+│   └── validator.py
+├── memory
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── manager.cpython-312.pyc
+│   │   ├── memory_compliance_tags.cpython-312.pyc
+│   │   ├── memory_extraction_scoping.cpython-312.pyc
+│   │   ├── memory_item_schema.cpython-312.pyc
+│   │   ├── memory_runtime_integration.cpython-312.pyc
+│   │   └── memory_visibility_enforcer.cpython-312.pyc
+│   ├── manager.py
+│   ├── memory_compliance_tags.py
+│   ├── memory_extraction_scoping.py
+│   ├── memory_item_schema.py
+│   ├── memory_runtime_integration.py
+│   └── memory_visibility_enforcer.py
+├── metadata
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── engine.cpython-312.pyc
+│   └── engine.py
+├── normalisation
+│   ├── __pycache__
+│   │   └── provider_normaliser.cpython-312.pyc
+│   └── provider_normaliser.py
+├── persona
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── model.cpython-312.pyc
+│   │   ├── persona_state_audit.cpython-312.pyc
+│   │   ├── persona_state_conflict.cpython-312.pyc
+│   │   ├── persona_state_manager.cpython-312.pyc
+│   │   ├── persona_state_mutation.cpython-312.pyc
+│   │   └── persona_state_snapshot.cpython-312.pyc
+│   ├── model.py
+│   ├── persona_state_audit.py
+│   ├── persona_state_conflict.py
+│   ├── persona_state_manager.py
+│   ├── persona_state_mutation.py
+│   └── persona_state_snapshot.py
+├── pipeline_invariants
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── pipeline_invariant_engine.cpython-312.pyc
+│   │   ├── pipeline_invariant_graph.cpython-312.pyc
+│   │   ├── pipeline_invariant_runtime_integration.cpython-312.pyc
+│   │   └── pipeline_violation_envelope.cpython-312.pyc
+│   ├── pipeline_invariant_engine.py
+│   ├── pipeline_invariant_graph.py
+│   ├── pipeline_invariant_runtime_integration.py
+│   └── pipeline_violation_envelope.py
+├── prompt_builder
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── cluster.cpython-312.pyc
+│   │   └── persona.cpython-312.pyc
+│   ├── cluster.py
+│   ├── persona.py
+│   └── verification.txt
+├── provider
+│   ├── __pycache__
+│   │   ├── azure.cpython-312.pyc
+│   │   ├── base.cpython-312.pyc
+│   │   ├── claude.cpython-312.pyc
+│   │   ├── dispatcher.cpython-312.pyc
+│   │   ├── error_classifier.cpython-312.pyc
+│   │   ├── error_drift.cpython-312.pyc
+│   │   ├── error_envelope.cpython-312.pyc
+│   │   ├── error_mapping.cpython-312.pyc
+│   │   ├── error_retry.cpython-312.pyc
+│   │   ├── gemini.cpython-312.pyc
+│   │   ├── local.cpython-312.pyc
+│   │   ├── ollama.cpython-312.pyc
+│   │   ├── openai.cpython-312.pyc
+│   │   ├── render.cpython-312.pyc
+│   │   ├── truncation.cpython-312.pyc
+│   │   └── vllm.cpython-312.pyc
+│   ├── azure.py
+│   ├── base.py
+│   ├── claude.py
+│   ├── dispatcher.py
+│   ├── error_classifier.py
+│   ├── error_drift.py
+│   ├── error_envelope.py
+│   ├── error_mapping.py
+│   ├── error_retry.py
+│   ├── gemini.py
+│   ├── local.py
+│   ├── ollama.py
+│   ├── openai.py
+│   ├── render.py
+│   ├── truncation.py
+│   └── vllm.py
+├── provider_certification
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── mpdc_certification_engine.cpython-312.pyc
+│   │   ├── mpdc_failure_classifier.cpython-312.pyc
+│   │   ├── mpdc_provider_matrix.cpython-312.pyc
+│   │   ├── mpdc_provider_profiles.cpython-312.pyc
+│   │   └── mpdc_runtime_integration.cpython-312.pyc
+│   ├── mpdc_certification_engine.py
+│   ├── mpdc_failure_classifier.py
+│   ├── mpdc_provider_matrix.py
+│   ├── mpdc_provider_profiles.py
+│   └── mpdc_runtime_integration.py
+├── query
+│   ├── __pycache__
+│   │   ├── query_hash.cpython-312.pyc
+│   │   ├── query_normalizer.cpython-312.pyc
+│   │   ├── query_parameters.cpython-312.pyc
+│   │   ├── query_runtime_integration.cpython-312.pyc
+│   │   └── query_validator.cpython-312.pyc
+│   ├── query_hash.py
+│   ├── query_normalizer.py
+│   ├── query_parameters.py
+│   ├── query_runtime_integration.py
+│   └── query_validator.py
+├── registry
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── chord_adapter.cpython-312.pyc
+│   │   └── resolve.cpython-312.pyc
+│   ├── chord_adapter.py
+│   └── resolve.py
+├── renderer
+│   ├── __pycache__
+│   │   ├── json_renderer.cpython-312.pyc
+│   │   └── text_renderer.cpython-312.pyc
+│   ├── json_renderer.py
+│   └── text_renderer.py
+├── replay
+│   ├── __pycache__
+│   │   ├── replay_classifier.cpython-312.pyc
+│   │   ├── replay_drift.cpython-312.pyc
+│   │   ├── replay_envelope.cpython-312.pyc
+│   │   ├── replay_runtime_integration.cpython-312.pyc
+│   │   └── replay_validator.cpython-312.pyc
+│   ├── replay_classifier.py
+│   ├── replay_drift.py
+│   ├── replay_envelope.py
+│   ├── replay_runtime_integration.py
+│   └── replay_validator.py
+├── router
+│   ├── __pycache__
+│   │   └── provider_router.cpython-312.pyc
+│   └── provider_router.py
+├── runtime_orchestration
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── dre_failure_handler.cpython-312.pyc
+│   │   ├── dre_router.cpython-312.pyc
+│   │   ├── dre_routing_context.cpython-312.pyc
+│   │   ├── dre_routing_graph.cpython-312.pyc
+│   │   ├── dre_routing_rules.cpython-312.pyc
+│   │   ├── dre_runtime_integration.cpython-312.pyc
+│   │   ├── ele_drift_detector.cpython-312.pyc
+│   │   ├── ele_failure_handler.cpython-312.pyc
+│   │   ├── ele_loop_engine.cpython-312.pyc
+│   │   ├── ele_loop_model.cpython-312.pyc
+│   │   ├── ele_loop_state.cpython-312.pyc
+│   │   ├── ele_runtime_integration.cpython-312.pyc
+│   │   ├── emm_failure_handler.cpython-312.pyc
+│   │   ├── emm_mode_enforcer.cpython-312.pyc
+│   │   ├── emm_mode_model.cpython-312.pyc
+│   │   ├── emm_mode_selector.cpython-312.pyc
+│   │   ├── emm_runtime_integration.cpython-312.pyc
+│   │   ├── mes_failure_handler.cpython-312.pyc
+│   │   ├── mes_runtime_integration.cpython-312.pyc
+│   │   ├── mes_schedule_graph.cpython-312.pyc
+│   │   ├── mes_scheduler.cpython-312.pyc
+│   │   ├── mes_stage_model.cpython-312.pyc
+│   │   ├── ode_determinism_engine.cpython-312.pyc
+│   │   ├── ode_determinism_model.cpython-312.pyc
+│   │   ├── ode_drift_quantifier.cpython-312.pyc
+│   │   ├── ode_failure_handler.cpython-312.pyc
+│   │   ├── ode_invariant_engine.cpython-312.pyc
+│   │   ├── ode_runtime_integration.cpython-312.pyc
+│   │   ├── ovc2_certification_bundle.cpython-312.pyc
+│   │   ├── ovc2_failure_classifier.cpython-312.pyc
+│   │   ├── ovc2_matrix.cpython-312.pyc
+│   │   ├── ovc2_regression_detector.cpython-312.pyc
+│   │   ├── ovc2_runtime_integration.cpython-312.pyc
+│   │   ├── ovc2_verification_engine.cpython-312.pyc
+│   │   ├── ovc_certification_bundle.cpython-312.pyc
+│   │   ├── ovc_failure_classifier.cpython-312.pyc
+│   │   ├── ovc_matrix.cpython-312.pyc
+│   │   ├── ovc_runtime_integration.cpython-312.pyc
+│   │   ├── ovc_verification_engine.cpython-312.pyc
+│   │   ├── rol_execution_context.cpython-312.pyc
+│   │   ├── rol_execution_graph.cpython-312.pyc
+│   │   ├── rol_failure_handler.cpython-312.pyc
+│   │   ├── rol_orchestrator.cpython-312.pyc
+│   │   ├── rol_runtime_integration.cpython-312.pyc
+│   │   └── rol_scheduler.cpython-312.pyc
+│   ├── dre_failure_handler.py
+│   ├── dre_router.py
+│   ├── dre_routing_context.py
+│   ├── dre_routing_graph.py
+│   ├── dre_routing_rules.py
+│   ├── dre_runtime_integration.py
+│   ├── ele_drift_detector.py
+│   ├── ele_failure_handler.py
+│   ├── ele_loop_engine.py
+│   ├── ele_loop_model.py
+│   ├── ele_loop_state.py
+│   ├── ele_runtime_integration.py
+│   ├── emm_failure_handler.py
+│   ├── emm_mode_enforcer.py
+│   ├── emm_mode_model.py
+│   ├── emm_mode_selector.py
+│   ├── emm_runtime_integration.py
+│   ├── mes_failure_handler.py
+│   ├── mes_runtime_integration.py
+│   ├── mes_schedule_graph.py
+│   ├── mes_scheduler.py
+│   ├── mes_stage_model.py
+│   ├── ode_determinism_engine.py
+│   ├── ode_determinism_model.py
+│   ├── ode_drift_quantifier.py
+│   ├── ode_failure_handler.py
+│   ├── ode_invariant_engine.py
+│   ├── ode_runtime_integration.py
+│   ├── ovc2_certification_bundle.py
+│   ├── ovc2_failure_classifier.py
+│   ├── ovc2_matrix.py
+│   ├── ovc2_regression_detector.py
+│   ├── ovc2_runtime_integration.py
+│   ├── ovc2_verification_engine.py
+│   ├── ovc_certification_bundle.py
+│   ├── ovc_failure_classifier.py
+│   ├── ovc_matrix.py
+│   ├── ovc_runtime_integration.py
+│   ├── ovc_verification_engine.py
+│   ├── rol_execution_context.py
+│   ├── rol_execution_graph.py
+│   ├── rol_failure_handler.py
+│   ├── rol_orchestrator.py
+│   ├── rol_runtime_integration.py
+│   └── rol_scheduler.py
+├── signals
+│   └── __init__.py
+├── simulation
+│   ├── __init__.py
+│   ├── __main__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── __main__.cpython-312.pyc
+│   │   ├── cli.cpython-312.pyc
+│   │   ├── cluster_simulator.cpython-312.pyc
+│   │   ├── evaluator.cpython-312.pyc
+│   │   ├── metrics.cpython-312.pyc
+│   │   └── persona_scoring.cpython-312.pyc
+│   ├── cli.py
+│   ├── cluster_simulator.py
+│   ├── evaluator.py
+│   ├── metrics.py
+│   └── persona_scoring.py
+├── stress_tests
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── dst_cycle_runner.cpython-312.pyc
+│   │   ├── dst_drift_analyzer.cpython-312.pyc
+│   │   ├── dst_failure_classifier.cpython-312.pyc
+│   │   ├── dst_runtime_integration.cpython-312.pyc
+│   │   └── dst_scenario_matrix.cpython-312.pyc
+│   ├── dst_cycle_runner.py
+│   ├── dst_drift_analyzer.py
+│   ├── dst_failure_classifier.py
+│   ├── dst_runtime_integration.py
+│   └── dst_scenario_matrix.py
+├── tooling
+│   ├── __pycache__
+│   │   ├── tool_result_classifier.cpython-312.pyc
+│   │   ├── tool_result_envelope.cpython-312.pyc
+│   │   ├── tool_result_memory.cpython-312.pyc
+│   │   ├── tool_result_replay.cpython-312.pyc
+│   │   └── tool_result_safety.cpython-312.pyc
+│   ├── tool_result_classifier.py
+│   ├── tool_result_envelope.py
+│   ├── tool_result_memory.py
+│   ├── tool_result_replay.py
+│   └── tool_result_safety.py
+├── tools
+│   ├── __init__.py
+│   ├── benchmark.py
+│   ├── debug_personas.py
+│   └── trace_viewer.py
+├── trace
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── engine.cpython-312.pyc
+│   │   └── model.cpython-312.pyc
+│   ├── engine.py
+│   └── model.py
+├── ui
+│   ├── __init__.py
+│   ├── __main__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── __main__.cpython-312.pyc
+│   │   ├── cli.cpython-312.pyc
+│   │   ├── cluster_viewer.cpython-312.pyc
+│   │   ├── persona_viewer.cpython-312.pyc
+│   │   ├── trace_timeline.cpython-312.pyc
+│   │   └── tui.cpython-312.pyc
+│   ├── cli.py
+│   ├── cluster_viewer.py
+│   ├── persona_viewer.py
+│   ├── trace_timeline.py
+│   └── tui.py
+├── validator
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── crc_validator.cpython-312.pyc
+│   └── crc_validator.py
+├── verification
+│   ├── __init__.py
+│   ├── runner.py
+│   └── session_log.py
+└── weights
+    ├── __pycache__
+    │   └── engine.cpython-312.pyc
+    └── engine.py
+chord
+├── __pycache__
+│   ├── cli.cpython-312.pyc
+│   ├── errors.cpython-312.pyc
+│   └── semver_resolver.cpython-312.pyc
+├── bootstrap
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── chord_to_scena.cpython-312.pyc
+│   │   └── run_chord.cpython-312.pyc
+│   ├── chord_to_scena.py
+│   └── run_chord.py
+├── cli.py
+├── cli_helpers
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── formatter.cpython-312.pyc
+│   │   ├── graph.cpython-312.pyc
+│   │   ├── inspector.cpython-312.pyc
+│   │   ├── linting.cpython-312.pyc
+│   │   ├── output_system.cpython-312.pyc
+│   │   ├── persona_resolver.cpython-312.pyc
+│   │   ├── pipeline.cpython-312.pyc
+│   │   ├── trace.cpython-312.pyc
+│   │   └── visualiser.cpython-312.pyc
+│   ├── formatter.py
+│   ├── graph.py
+│   ├── inspector.py
+│   ├── linting.py
+│   ├── output_system.py
+│   ├── persona_resolver.py
+│   ├── pipeline.py
+│   ├── trace.py
+│   └── visualiser.py
+├── emitter
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── canonical.cpython-312.pyc
+│   │   ├── common.cpython-312.pyc
+│   │   ├── developer.cpython-312.pyc
+│   │   └── interpolated_string.cpython-312.pyc
+│   ├── canonical.py
+│   ├── common.py
+│   ├── developer.py
+│   └── interpolated_string.py
+├── errors.py
+├── expansion
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── engine.cpython-312.pyc
+│   └── engine.py
+├── grammar
+│   └── Chord.g4
+├── ir
+│   ├── __pycache__
+│   │   ├── builder.cpython-312.pyc
+│   │   ├── effective_builder.cpython-312.pyc
+│   │   ├── filter_evaluator.cpython-312.pyc
+│   │   ├── filter_registry.cpython-312.pyc
+│   │   ├── inheritance.cpython-312.pyc
+│   │   ├── interpolation_validator.cpython-312.pyc
+│   │   ├── normalizer.cpython-312.pyc
+│   │   ├── pipe_registry.cpython-312.pyc
+│   │   ├── types.cpython-312.pyc
+│   │   └── validator.cpython-312.pyc
+│   ├── builder.py
+│   ├── effective_builder.py
+│   ├── filter_evaluator.py
+│   ├── filter_registry.py
+│   ├── inheritance.py
+│   ├── interpolation_validator.py
+│   ├── normalizer.py
+│   ├── pipe_registry.py
+│   ├── types.py
+│   └── validator.py
+├── parser
+│   ├── __pycache__
+│   │   └── ast.cpython-312.pyc
+│   ├── ast.py
+│   └── generated
+│       ├── Chord.interp
+│       ├── Chord.tokens
+│       ├── ChordLexer.interp
+│       ├── ChordLexer.py
+│       ├── ChordLexer.tokens
+│       ├── ChordParser.py
+│       ├── ChordVisitor.py
+│       ├── __pycache__
+│       │   ├── ChordLexer.cpython-312.pyc
+│       │   ├── ChordParser.cpython-312.pyc
+│       │   └── ChordVisitor.cpython-312.pyc
+│       ├── ast_model_v2.json
+│       └── ast_model_v2.py
+├── pipeline_v2
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── errors.cpython-312.pyc
+│   │   ├── handoff.cpython-312.pyc
+│   │   ├── lowering.cpython-312.pyc
+│   │   ├── ordering.cpython-312.pyc
+│   │   ├── pipeline.cpython-312.pyc
+│   │   ├── projection.cpython-312.pyc
+│   │   ├── semantic_enforcement.cpython-312.pyc
+│   │   ├── semantic_projection.cpython-312.pyc
+│   │   └── types.cpython-312.pyc
+│   ├── errors.py
+│   ├── handoff.py
+│   ├── lowering.py
+│   ├── ordering.py
+│   ├── pipeline.py
+│   ├── projection.py
+│   ├── semantic_enforcement.py
+│   ├── semantic_projection.py
+│   └── types.py
+├── stdlib
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── import_graph.cpython-312.pyc
+│   │   └── loader.cpython-312.pyc
+│   ├── import_graph.py
+│   └── loader.py
+├── test_runner
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── cli.cpython-312.pyc
+│   │   ├── effective_ir_adapter.cpython-312.pyc
+│   │   ├── errors.cpython-312.pyc
+│   │   ├── golden_file.cpython-312.pyc
+│   │   ├── ir_adapter.cpython-312.pyc
+│   │   ├── loader.cpython-312.pyc
+│   │   ├── replay_validator.cpython-312.pyc
+│   │   ├── reporter.cpython-312.pyc
+│   │   ├── runtime_adapter.cpython-312.pyc
+│   │   └── scena_adapter.cpython-312.pyc
+│   ├── cli.py
+│   ├── diagnostics
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── effective_ir_diagnostics.cpython-312.pyc
+│   │   │   ├── explain.cpython-312.pyc
+│   │   │   ├── ir_diagnostics.cpython-312.pyc
+│   │   │   ├── reporter_diagnostics.cpython-312.pyc
+│   │   │   └── scena_diagnostics.cpython-312.pyc
+│   │   ├── effective_ir_diagnostics.py
+│   │   ├── explain.py
+│   │   ├── ir_diagnostics.py
+│   │   ├── reporter_diagnostics.py
+│   │   └── scena_diagnostics.py
+│   ├── effective_ir_adapter.py
+│   ├── errors.py
+│   ├── golden_file.py
+│   ├── ir_adapter.py
+│   ├── loader.py
+│   ├── replay_validator.py
+│   ├── reporter.py
+│   ├── runtime_adapter.py
+│   └── scena_adapter.py
+├── upgrade
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── minor_to_major.cpython-312.pyc
+│   └── minor_to_major.py
+└── validation
+    ├── __init__.py
+    ├── __pycache__
+    │   ├── __init__.cpython-312.pyc
+    │   └── minor_validator.cpython-312.pyc
+    └── minor_validator.py
+
+343 directories, 2187 files

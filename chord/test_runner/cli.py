@@ -56,8 +56,19 @@ def run_pipeline(
     encoding: str = "utf-8",
     no_color: bool = False,
     update_golden: bool = False,
+    generate_golden: bool = False,
+    suppress_golden_warning: bool = False,
 ) -> int:
     """Run the staged test-runner pipeline.
+
+    Args:
+        path: Path to the .chord source file.
+        mode: Execution mode ("test" or "run").
+        encoding: File encoding (default: utf-8).
+        no_color: Disable ANSI color output.
+        update_golden: Update golden output file instead of validating.
+        generate_golden: Auto-create golden files when missing.
+        suppress_golden_warning: Suppress warnings when golden files are missing.
 
     TODO: Add machine-readable stage telemetry output mode.
     """
@@ -126,12 +137,17 @@ def run_pipeline(
                 source_path=loaded.path,
                 actual_payload=canonical_runtime,
                 update=update_golden,
+                generate=generate_golden,
+                suppress_warning=suppress_golden_warning,
             )
             if golden.matched:
                 if golden.exists:
                     reporter.success(f"{golden.message}: {golden.path}")
                 else:
-                    reporter.warn(f"{golden.message}: {golden.path}")
+                    if not suppress_golden_warning:
+                        reporter.warn(f"{golden.message}: {golden.path}")
+                    else:
+                        reporter.info(f"{golden.message}: {golden.path}")
             else:
                 raise StageExecutionError("golden", f"{golden.message}: {golden.path}")
 

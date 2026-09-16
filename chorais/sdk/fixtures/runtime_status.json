@@ -1,0 +1,18 @@
+{
+  "created_at": "2026-09-09T00:00:00Z",
+  "envelope_kind": "output",
+  "envelope_type": "output.runtime_status",
+  "id": "runtime_fixture_001",
+  "metadata": {
+    "execution_id": "exec_001",
+    "runtime_id": "rt_001"
+  },
+  "natos_version": "1.0.0",
+  "payload": {
+    "abyss_ref": "abyss://exec_001/runtime_data_001",
+    "nodes": 2,
+    "status": "running",
+    "uptime_seconds": 3600
+  },
+  "trace_hash": "f95cdbdbcdfdee36ccddf9a939078e3d"
+}

@@ -262,3 +262,4 @@ class SafetyResponse(DistributedBaseResponse):
     combined_decision: Dict[str, Any] = Field(default_factory=dict, description="Combined decision")
     safe_to_execute: bool = Field(default=True, description="Safe to execute")
     risk_factors: List[str] = Field(default_factory=list, description="Risk factors")
+    error_count: int = Field(default=0, description="Number of errors encountered")

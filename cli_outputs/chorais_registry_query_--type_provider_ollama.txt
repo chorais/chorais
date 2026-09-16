@@ -1,0 +1,13 @@
+{
+  "entries": [],
+  "query_params": {
+    "governance": null,
+    "namespace": null,
+    "pattern": "ollama",
+    "provenance": null,
+    "regex": false,
+    "type": "provider",
+    "version": null
+  },
+  "total_results": 0
+}

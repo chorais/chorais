@@ -278,6 +278,11 @@ class ScenaAST:
             invocation_kinds = {row["kind"] for row in invocations}
             if invocation_kinds == {"memory"}:
                 stage_kind = "memory"
+            elif invocation_kinds == {"tool"}:
+                stage_kind = "tool"
+            elif "tool" in invocation_kinds:
+                # Mixed tool and other invocations defaults to tool stage
+                stage_kind = "tool"
 
             stage_metadata_values: dict[str, Any] = {}
             if stage.governance is not None:
@@ -293,6 +298,18 @@ class ScenaAST:
                 "invocations": invocations,
                 "transitions": transition_payloads,
             }
+            
+            # For tool stages, add tool_ids from invocations
+            if stage_kind == "tool":
+                tool_ids = [inv["target"] for inv in invocations if inv.get("kind") == "tool"]
+                if tool_ids:
+                    stage_config["tool_ids"] = tool_ids
+                    # Set defaults for tool stage configuration
+                    if "provider_id" not in stage_config:
+                        stage_config["provider_id"] = "default"
+                    if "sequential_only" not in stage_config:
+                        stage_config["sequential_only"] = True
+            
             stages.append(
                 StageAST(
                     name=stage.name,

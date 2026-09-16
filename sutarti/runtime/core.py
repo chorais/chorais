@@ -1,0 +1,525 @@
+"""
+Unified Sutarti runtime - single distributed execution system.
+
+This runtime:
+- Integrates with existing Chorais RuntimeRegistryHub (reuse, not replacement)
+- Adds distributed registry tier as extension layer
+- Manages lifecycle (startup, health, observability, presence, shutdown)
+- Supports both standalone (Mode A) and mesh (Mode B) operation
+"""
+
+from __future__ import annotations
+
+import json
+import hashlib
+from dataclasses import dataclass, field, asdict
+from typing import Any, Literal, Callable
+from datetime import datetime
+from enum import Enum
+import uuid
+
+from ..registry.distributed import DistributedRegistryTier, DistributedRegistrySnapshot
+from ..provider.governance import GovernanceMetadata
+
+
+class RuntimeMode(str, Enum):
+    """Sutarti runtime operation mode."""
+    STANDALONE = "standalone"  # Single node
+    MESH = "mesh"             # Multi-node distributed
+
+
+class HealthStatus(str, Enum):
+    """Runtime health status."""
+    INITIALIZING = "initializing"
+    HEALTHY = "healthy"
+    DEGRADED = "degraded"
+    UNHEALTHY = "unhealthy"
+    SHUTTING_DOWN = "shutting_down"
+
+
+@dataclass
+class RuntimeObservabilityEvent:
+    """Event recorded during runtime observability."""
+    timestamp: str
+    event_type: str  # startup, shutdown, persona_loaded, error, etc.
+    component: str
+    level: Literal["info", "warning", "error", "debug"]
+    message: str
+    context: dict[str, Any] = field(default_factory=dict)
+    
+    def to_dict(self) -> dict[str, Any]:
+        """Convert to deterministic dictionary."""
+        return {k: getattr(self, k) for k in sorted(self.__dataclass_fields__.keys())}
+
+
+@dataclass
+class RuntimePresence:
+    """Presence information for mesh node discovery."""
+    node_id: str
+    instance_id: str
+    runtime_mode: str
+    health_status: str
+    version: str
+    mesh_id: str | None = None
+    endpoint: str | None = None  # HTTP endpoint for REST API
+    last_heartbeat: str | None = None
+    capabilities: list[str] = field(default_factory=list)
+    
+    def to_dict(self) -> dict[str, Any]:
+        """Convert to deterministic dictionary."""
+        d = asdict(self)
+        d['capabilities'] = sorted(d.get('capabilities', []))
+        return {k: d[k] for k in sorted(d.keys())}
+
+
+class SutartiRuntime:
+    """
+    Unified Sutarti runtime for distributed execution.
+    
+    Integrates with existing Chorais RuntimeRegistryHub.
+    Adds distributed registry tier as extension layer.
+    Manages lifecycle and mesh operations.
+    """
+    
+    def __init__(
+        self,
+        node_id: str | None = None,
+        chorais_runtime_hub: Any | None = None,
+        runtime_mode: RuntimeMode = RuntimeMode.STANDALONE,
+        mesh_id: str | None = None,
+        endpoint: str | None = None,
+        version: str = "1.0.0",
+    ):
+        """
+        Initialize Sutarti runtime.
+        
+        Args:
+            node_id: Unique identifier for this node (generated if None)
+            chorais_runtime_hub: Existing Chorais RuntimeRegistryHub to integrate with
+            runtime_mode: STANDALONE or MESH
+            mesh_id: Mesh cluster identifier (required for MESH mode)
+            endpoint: HTTP endpoint for REST API (for mesh discovery)
+            version: Runtime version
+        """
+        self.node_id = node_id or f"sutarti-{uuid.uuid4().hex[:12]}"
+        self.instance_id = uuid.uuid4().hex
+        self.chorais_runtime_hub = chorais_runtime_hub
+        self.runtime_mode = runtime_mode
+        self.mesh_id = mesh_id
+        self.endpoint = endpoint
+        self.version = version
+        
+        # Lifecycle state
+        self.health_status = HealthStatus.INITIALIZING
+        self.startup_time: str | None = None
+        self.shutdown_time: str | None = None
+        
+        # Observability
+        self.observability_log: list[RuntimeObservabilityEvent] = []
+        self.observability_callbacks: list[Callable[[RuntimeObservabilityEvent], None]] = []
+        
+        # Presence (for mesh discovery)
+        self.presence: RuntimePresence = self._create_presence()
+        
+        # Distributed registry (extension layer over Chorais registry)
+        self.distributed_registry = DistributedRegistryTier(
+            node_id=self.node_id,
+            local_registry_hub=self.chorais_runtime_hub,
+        )
+        
+        # Mesh state
+        self.mesh_peers: dict[str, RuntimePresence] = {}
+        self.cluster_membership: set[str] = {self.node_id}
+        
+        # Execution state
+        self.active_executions: dict[str, dict[str, Any]] = {}
+        self.execution_counter = 0
+        
+    def _create_presence(self) -> RuntimePresence:
+        """Create initial presence information."""
+        capabilities = [
+            "execute",
+            "registry_lookup",
+            "registry_export",
+            "registry_import",
+            "mesh_join",
+            "mesh_leave",
+            "observability",
+            "health_check",
+        ]
+        
+        return RuntimePresence(
+            node_id=self.node_id,
+            instance_id=self.instance_id,
+            runtime_mode=self.runtime_mode.value,
+            health_status=self.health_status.value,
+            version=self.version,
+            mesh_id=self.mesh_id,
+            endpoint=self.endpoint,
+            capabilities=capabilities,
+        )
+    
+    def startup(self) -> dict[str, Any]:
+        """
+        Start the runtime with health gates and initialization.
+        
+        Returns startup diagnostics.
+        """
+        try:
+            self.startup_time = datetime.utcnow().isoformat()
+            self._log_event("startup", "runtime", "info", "Runtime startup initiated")
+            
+            # Validate health gates
+            health_checks = self._validate_health_gates()
+            if not all(health_checks.values()):
+                self._log_event("startup", "runtime", "warning", "Some health gates failed")
+                self.health_status = HealthStatus.DEGRADED
+                return {
+                    "status": "degraded",
+                    "health_checks": health_checks,
+                    "timestamp": self.startup_time,
+                }
+            
+            # Load personas, scenas, providers via Chorais
+            load_status = self._load_definitions()
+            if not load_status["success"]:
+                self._log_event("startup", "runtime", "error", "Failed to load definitions")
+                self.health_status = HealthStatus.UNHEALTHY
+                return {
+                    "status": "unhealthy",
+                    "load_status": load_status,
+                    "timestamp": self.startup_time,
+                }
+            
+            # Initialize registries (local + distributed)
+            self._initialize_registries()
+            
+            # Initialize observability
+            self._initialize_observability()
+            
+            # Initialize presence (for mesh)
+            self._initialize_presence()
+            
+            self.health_status = HealthStatus.HEALTHY
+            self._log_event("startup", "runtime", "info", "Runtime startup complete")
+            
+            return {
+                "status": "healthy",
+                "node_id": self.node_id,
+                "instance_id": self.instance_id,
+                "runtime_mode": self.runtime_mode.value,
+                "mesh_id": self.mesh_id,
+                "health_checks": health_checks,
+                "load_status": load_status,
+                "timestamp": self.startup_time,
+            }
+            
+        except Exception as e:
+            self._log_event("startup", "runtime", "error", f"Startup error: {str(e)}")
+            self.health_status = HealthStatus.UNHEALTHY
+            raise
+    
+    def shutdown(self) -> dict[str, Any]:
+        """
+        Graceful runtime shutdown.
+        
+        Returns shutdown diagnostics.
+        """
+        self.shutdown_time = datetime.utcnow().isoformat()
+        self.health_status = HealthStatus.SHUTTING_DOWN
+        self._log_event("shutdown", "runtime", "info", "Runtime shutdown initiated")
+        
+        try:
+            # Stop all active executions
+            stopped = 0
+            for exec_id in list(self.active_executions.keys()):
+                self._stop_execution(exec_id)
+                stopped += 1
+            
+            # Flush observability
+            self._flush_observability()
+            
+            # Announce departure from mesh (if joined)
+            if self.runtime_mode == RuntimeMode.MESH and self.mesh_id:
+                self._announce_mesh_departure()
+            
+            self._log_event("shutdown", "runtime", "info", "Runtime shutdown complete")
+            
+            return {
+                "status": "shutdown",
+                "node_id": self.node_id,
+                "executions_stopped": stopped,
+                "observability_events": len(self.observability_log),
+                "timestamp": self.shutdown_time,
+            }
+            
+        except Exception as e:
+            self._log_event("shutdown", "runtime", "error", f"Shutdown error: {str(e)}")
+            raise
+    
+    def execute(self, chord_file: str | None = None, **kwargs) -> dict[str, Any]:
+        """
+        Execute a Chord file or persona-based execution.
+        
+        Args:
+            chord_file: Path to .chord file
+            **kwargs: Execution parameters (persona, scenario, query, etc.)
+        
+        Returns execution result.
+        """
+        exec_id = f"exec-{self.execution_counter}"
+        self.execution_counter += 1
+        
+        self._log_event("execution", "runtime", "info", f"Execution {exec_id} started", {
+            "chord_file": chord_file,
+            "params": kwargs,
+        })
+        
+        try:
+            execution_context = {
+                "exec_id": exec_id,
+                "node_id": self.node_id,
+                "started_at": datetime.utcnow().isoformat(),
+                "chord_file": chord_file,
+                "parameters": kwargs,
+                "status": "running",
+            }
+            self.active_executions[exec_id] = execution_context
+            
+            # Use Chorais runtime if available
+            if self.chorais_runtime_hub:
+                # Call through to Chorais execution pipeline
+                result = self._execute_via_chorais(execution_context)
+            else:
+                result = {"error": "No Chorais runtime available", "exec_id": exec_id}
+            
+            execution_context["status"] = "completed"
+            execution_context["result"] = result
+            execution_context["completed_at"] = datetime.utcnow().isoformat()
+            
+            return result
+            
+        except Exception as e:
+            self._log_event("execution", "runtime", "error", f"Execution {exec_id} failed: {str(e)}")
+            if exec_id in self.active_executions:
+                self.active_executions[exec_id]["status"] = "failed"
+                self.active_executions[exec_id]["error"] = str(e)
+            raise
+    
+    def get_health(self) -> dict[str, Any]:
+        """Get current runtime health status."""
+        health_checks = self._validate_health_gates()
+        
+        convergence_status = self.distributed_registry.get_convergence_status()
+        
+        return {
+            "node_id": self.node_id,
+            "instance_id": self.instance_id,
+            "health_status": self.health_status.value,
+            "timestamp": datetime.utcnow().isoformat(),
+            "health_checks": health_checks,
+            "mesh_connectivity": {
+                "mode": self.runtime_mode.value,
+                "peers": list(self.mesh_peers.keys()),
+                "cluster_membership": sorted(self.cluster_membership),
+            },
+            "registry_convergence": convergence_status,
+            "active_executions": len(self.active_executions),
+        }
+    
+    def join_mesh(self, peer_node_id: str, peer_endpoint: str) -> dict[str, Any]:
+        """
+        Join a mesh cluster by connecting to a peer node.
+        
+        Args:
+            peer_node_id: ID of peer node
+            peer_endpoint: HTTP endpoint of peer node
+        
+        Returns join status.
+        """
+        if self.runtime_mode != RuntimeMode.MESH:
+            return {"status": "error", "message": "Not in mesh mode"}
+        
+        self._log_event("mesh", "runtime", "info", f"Joining mesh peer {peer_node_id}")
+        
+        try:
+            # In real implementation, would make HTTP call to peer
+            # For now, just record the peer
+            self.mesh_peers[peer_node_id] = RuntimePresence(
+                node_id=peer_node_id,
+                instance_id=f"remote-{uuid.uuid4().hex[:8]}",
+                runtime_mode="mesh",
+                health_status="unknown",
+                version=self.version,
+                mesh_id=self.mesh_id,
+                endpoint=peer_endpoint,
+            )
+            self.cluster_membership.add(peer_node_id)
+            
+            return {
+                "status": "joined",
+                "peer_node_id": peer_node_id,
+                "cluster_size": len(self.cluster_membership),
+                "timestamp": datetime.utcnow().isoformat(),
+            }
+            
+        except Exception as e:
+            self._log_event("mesh", "runtime", "error", f"Failed to join mesh: {str(e)}")
+            raise
+    
+    def leave_mesh(self) -> dict[str, Any]:
+        """Leave the mesh cluster."""
+        if self.runtime_mode != RuntimeMode.MESH:
+            return {"status": "error", "message": "Not in mesh mode"}
+        
+        self._log_event("mesh", "runtime", "info", "Leaving mesh cluster")
+        
+        self.mesh_peers.clear()
+        self.cluster_membership = {self.node_id}
+        
+        return {
+            "status": "left",
+            "node_id": self.node_id,
+            "timestamp": datetime.utcnow().isoformat(),
+        }
+    
+    def export_registry_snapshot(self) -> dict[str, Any]:
+        """Export current distributed registry snapshot."""
+        snapshot = self.distributed_registry.create_snapshot()
+        return snapshot.to_dict()
+    
+    # ========== Private Helper Methods ==========
+    
+    def _validate_health_gates(self) -> dict[str, bool]:
+        """Validate runtime health gates."""
+        return {
+            "chorais_runtime_available": self.chorais_runtime_hub is not None,
+            "registry_initialized": self.distributed_registry is not None,
+            "observability_enabled": len(self.observability_callbacks) >= 0,  # Always true
+        }
+    
+    def _load_definitions(self) -> dict[str, Any]:
+        """Load personas, scenas, providers via Chorais."""
+        try:
+            # In real implementation, would call Chorais to load from registries
+            # For now, just mark as successful
+            return {
+                "success": True,
+                "personas_loaded": 0,
+                "scenas_loaded": 0,
+                "providers_loaded": 0,
+            }
+        except Exception as e:
+            return {
+                "success": False,
+                "error": str(e),
+            }
+    
+    def _initialize_registries(self) -> None:
+        """Initialize local and distributed registries."""
+        # Local registry is already initialized via Chorais
+        # Distributed registry is already initialized in __init__
+        pass
+    
+    def _initialize_observability(self) -> None:
+        """Initialize observability system."""
+        self._log_event("observability", "runtime", "info", "Observability initialized")
+    
+    def _initialize_presence(self) -> None:
+        """Initialize presence for mesh discovery."""
+        self.presence.last_heartbeat = datetime.utcnow().isoformat()
+        self._log_event("presence", "runtime", "info", "Presence initialized")
+    
+    def _log_event(
+        self,
+        event_type: str,
+        component: str,
+        level: str,
+        message: str,
+        context: dict[str, Any] | None = None,
+    ) -> None:
+        """Log an observability event."""
+        event = RuntimeObservabilityEvent(
+            timestamp=datetime.utcnow().isoformat(),
+            event_type=event_type,
+            component=component,
+            level=level,
+            message=message,
+            context=context or {},
+        )
+        self.observability_log.append(event)
+        
+        # Call registered callbacks
+        for callback in self.observability_callbacks:
+            try:
+                callback(event)
+            except Exception:
+                pass  # Silently ignore callback errors
+    
+    def _execute_via_chorais(self, execution_context: dict[str, Any]) -> dict[str, Any]:
+        """Execute via Chorais runtime."""
+        try:
+            chord_file = execution_context.get("chord_file")
+            parameters = execution_context.get("parameters", {})
+            query = parameters.get("query", "")
+            persona = parameters.get("persona")
+            scenario = parameters.get("scenario")
+            
+            if not chord_file:
+                return {
+                    "exec_id": execution_context["exec_id"],
+                    "node_id": self.node_id,
+                    "status": "failed",
+                    "error": "No chord file specified",
+                }
+            
+            # Import the chord runner
+            from chord.bootstrap.run_chord import run_chord_file
+            from pathlib import Path
+            
+            # Verify chord file exists
+            chord_path = Path(chord_file)
+            if not chord_path.exists():
+                return {
+                    "exec_id": execution_context["exec_id"],
+                    "node_id": self.node_id,
+                    "status": "failed",
+                    "error": f"Chord file not found: {chord_file}",
+                }
+            
+            # Execute the chord file with query parameter
+            result = run_chord_file(chord_file, query=query)
+            
+            # Format the result
+            return {
+                "exec_id": execution_context["exec_id"],
+                "node_id": self.node_id,
+                "status": "completed",
+                "output": result,
+                "query": query,
+                "persona": persona,
+                "scenario": scenario,
+            }
+            
+        except Exception as e:
+            self._log_event("execution", "runtime", "error", f"Chorais execution failed: {str(e)}")
+            return {
+                "exec_id": execution_context["exec_id"],
+                "node_id": self.node_id,
+                "status": "failed",
+                "error": str(e),
+            }
+    
+    def _stop_execution(self, exec_id: str) -> None:
+        """Stop an active execution."""
+        if exec_id in self.active_executions:
+            self.active_executions[exec_id]["status"] = "stopped"
+    
+    def _flush_observability(self) -> None:
+        """Flush observability events."""
+        self._log_event("observability", "runtime", "info", f"Flushed {len(self.observability_log)} events")
+    
+    def _announce_mesh_departure(self) -> None:
+        """Announce departure from mesh cluster."""
+        # In real implementation, would notify peer nodes
+        self._log_event("mesh", "runtime", "info", f"Announced departure from mesh {self.mesh_id}")

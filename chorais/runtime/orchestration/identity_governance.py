@@ -5,6 +5,7 @@ from enum import Enum
 from typing import Any
 
 from .common import freeze_mapping, stable_hash, to_jsonable
+from chorais.runtime.deterministic_merge import DeterministicProfileMerge
 
 
 class IdentityKind(str, Enum):

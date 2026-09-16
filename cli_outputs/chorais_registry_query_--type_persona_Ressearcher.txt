@@ -1,0 +1,13 @@
+{
+  "entries": [],
+  "query_params": {
+    "governance": null,
+    "namespace": null,
+    "pattern": "Ressearcher",
+    "provenance": null,
+    "regex": false,
+    "type": "persona",
+    "version": null
+  },
+  "total_results": 0
+}

@@ -1,0 +1,24 @@
+{
+  "summary": {
+    "total_tests": 1,
+    "total_executed": 1,
+    "passed": 0,
+    "failed": 1,
+    "timeout": 0,
+    "skipped": 0,
+    "errors": 0,
+    "pass_rate_percent": 0.0,
+    "total_duration_sec": 0.37
+  },
+  "results": [
+    {
+      "test_file": "tests/test_g5_timeout_semantics.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 0.36,
+      "error_message": "22 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    }
+  ],
+  "status": "fail"
+}

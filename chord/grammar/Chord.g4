@@ -1,7 +1,7 @@
 /**
  * Chord ANTLR Grammar
  * Generated from spec/chord.ebnf
- * spec_sha256: 322a45bc01980d4a97b909bd46f2c1c48b344ebcb844dd660a35e4a3fa01fd18
+ * spec_sha256: 0ec873e897f7383597c9d1792332cceaf450caf4da2208d20cfc8f522df10f6a
  */
 
 grammar Chord;
@@ -392,6 +392,7 @@ scenaSection
     | scenaDenyBlock
     | scenaRegistryBlock
     | scenaRunBlock
+    | scenaEntryStageField
     | scenaStageDecl
     | scenaUsesField
     | scenaMetadataBlock
@@ -400,11 +401,39 @@ scenaSection
     ;
 
 scenaStageDecl
-    : STAGE IDENTIFIER scenaStageGovernance? scenaStageBody
+    : STAGE IDENTIFIER scenaStageGovernance? scenaStageQualifier? scenaStageBody
     ;
 
 scenaStageGovernance
     : AT IDENTIFIER LPAREN IDENTIFIER RPAREN
+    ;
+
+scenaStageQualifier
+    : scenaParallelQualifier
+    | scenaWaitQualifier
+    | scenaAggregateQualifier
+    ;
+
+scenaParallelQualifier
+    : GT PARALLEL (timeoutClause)?
+    ;
+
+timeoutClause
+    : TIMEOUT NUMBER_LITERAL STRING_LITERAL timeoutMode
+    ;
+
+timeoutMode
+    : CONTINUE
+    | PARTIAL
+    | FREEZE
+    ;
+
+scenaWaitQualifier
+    : GT WAIT IDENTIFIER (COMMA IDENTIFIER)*
+    ;
+
+scenaAggregateQualifier
+    : GT AGGREGATE
     ;
 
 scenaStageBody
@@ -414,6 +443,15 @@ scenaStageBody
 scenaStageItem
     : scenaInvocationStmt
     | scenaTransitionStmt
+    | scenaWithBlock
+    ;
+
+scenaWithBlock
+    : WITH (IDENTIFIER | ALL) scenaWithBody
+    ;
+
+scenaWithBody
+    : LBRACE (scenaInvocationStmt)* RBRACE
     ;
 
 scenaInvocationStmt
@@ -514,6 +552,10 @@ scenaRegistryEntry
 
 scenaRunBlock
     : RUN LBRACE CHORUS COLON nameWithVersion RBRACE
+    ;
+
+scenaEntryStageField
+    : ENTRY_STAGE COLON IDENTIFIER
     ;
 
 scenaUsesField
@@ -987,6 +1029,7 @@ ALLOW               : 'allow' ;
 DENY                : 'deny' ;
 REGISTRY            : 'registry' ;
 RUN                 : 'run' ;
+ENTRY_STAGE         : 'entry_stage' ;
 STAGE               : 'stage' ;
 TOOL                : 'tool' ;
 GOTO                : 'goto' ;
@@ -1015,6 +1058,15 @@ COMPATIBILITY           : 'compatibility' ;
 REQUIRES                : 'requires' ;
 FORBIDS                 : 'forbids' ;
 DEFAULTS                : 'defaults' ;
+PARALLEL                : 'parallel' ;
+WAIT                    : 'wait' ;
+AGGREGATE               : 'aggregate' ;
+WITH                    : 'with' ;
+ALL                     : 'all' ;
+TIMEOUT                 : 'timeout' ;
+CONTINUE                : 'continue' ;
+PARTIAL                 : 'partial' ;
+FREEZE                  : 'freeze' ;
 REASONING_MODALITY      : 'reasoning_modality' ;
 COGNITIVE_PRIORITIES    : 'cognitive_priorities' ;
 WEIGHTING_PREFERENCES   : 'weighting_preferences' ;

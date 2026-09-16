@@ -7,6 +7,7 @@ from chord.ir.builder import IRBuilder
 from chord.ir.effective_builder import EffectiveIRBuilder
 from chord.ir.types import ScalarIR
 from chord.parser.ast import parse_chord_text
+from chord.bootstrap.chord_to_scena import _generate_default_scena
 from chorais.scena.ast import ScenaAST
 from chorais.scena.canonicalisation.api import canonicalise
 from chorais.scena.expansion.api import expand_scena
@@ -45,9 +46,11 @@ def build_pipeline_artifacts(source: str, *, filename: str | None = None) -> Pip
     file_ir = IRBuilder().build_file_ir(ast)
 
     if not file_ir.scenas:
-        raise ValueError("source contains no scena declaration")
+        # Backward compatibility: generate a default scena if none declared
+        scena_ir = _generate_default_scena(file_ir)
+    else:
+        scena_ir = next(iter(file_ir.scenas.values()))
 
-    scena_ir = next(iter(file_ir.scenas.values()))
     registry = _BootstrapRegistry(choruses=dict(file_ir.choruses))
     effective_ir = EffectiveIRBuilder(file_ir).build_scena_effective_ir(scena_ir, registry)
     scena_ast = ScenaAST.from_effective_ir(effective_ir)

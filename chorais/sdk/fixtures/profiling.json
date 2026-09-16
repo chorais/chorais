@@ -1,0 +1,23 @@
+{
+  "created_at": "2026-09-09T00:00:00Z",
+  "envelope_kind": "output",
+  "envelope_type": "output.profiling",
+  "id": "prof_fixture_001",
+  "metadata": {
+    "execution_id": "exec_001",
+    "source": "profiler"
+  },
+  "natos_version": "1.0.0",
+  "payload": {
+    "abyss_ref": "abyss://exec_001/prof_data_001",
+    "memory": {
+      "allocated_mb": 256,
+      "peak_mb": 512
+    },
+    "timing": {
+      "duration_ms": 1500,
+      "user_cpu_ms": 1200
+    }
+  },
+  "trace_hash": "e7ecf0d86713f3232c5bcc116c6a1425"
+}

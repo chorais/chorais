@@ -1,0 +1,78 @@
+# Docker Build Ignore File
+# Excludes files from Docker build context
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Version Control
+.hg
+.svn
+CVS
+
+# Development
+.venv
+venv
+env
+.env
+.env.local
+
+# Node
+node_modules
+package-lock.json
+npm-debug.log
+yarn-error.log
+dist
+build
+
+# Python
+__pycache__
+.pytest_cache
+*.pyc
+*.pyo
+*.pyd
+*.egg-info
+dist
+build
+.coverage
+htmlcov
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Project Specific
+docs
+conversation_history
+scripts
+tests
+archive
+examples
+*.md
+
+# CI/CD
+.github
+.gitlab-ci.yml
+.travis.yml
+Jenkinsfile
+azure-pipelines.yml
+
+# Cache
+.cache
+.eslintcache
+.stylelintcache
+
+# Logs
+*.log
+logs

@@ -1,0 +1,4 @@
+abyss_ref: abyss://exec_001/ws_data_001
+assets: asset1, asset2
+name: test-workspace
+root: /home/workspace

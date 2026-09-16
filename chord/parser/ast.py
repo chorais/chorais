@@ -577,6 +577,41 @@ class StageGovernanceAST(ASTNode):
 
 
 @dataclass(slots=True)
+class ParallelQualifierAST(ASTNode):
+    invocations: List[InvocationAST] = field(default_factory=list)
+    timeout_ms: int | None = None
+    timeout_mode: str | None = None
+
+    def to_dict(self) -> Dict[str, Any]:
+        result = {
+            'type': 'parallel',
+            'invocations': [inv.to_dict() for inv in self.invocations],
+        }
+        if self.timeout_ms is not None:
+            result['timeout_ms'] = self.timeout_ms
+        if self.timeout_mode is not None:
+            result['timeout_mode'] = self.timeout_mode
+        return result
+
+
+@dataclass(slots=True)
+class WaitQualifierAST(ASTNode):
+    stages: List[str] = field(default_factory=list)
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            'type': 'wait',
+            'stages': self.stages,
+        }
+
+
+@dataclass(slots=True)
+class AggregateQualifierAST(ASTNode):
+    def to_dict(self) -> Dict[str, Any]:
+        return {'type': 'aggregate'}
+
+
+@dataclass(slots=True)
 class InvocationAST(ASTNode):
     kind: str
     target: str
@@ -609,28 +644,53 @@ class TransitionAST(ASTNode):
 
 
 @dataclass(slots=True)
+class WithBlockAST(ASTNode):
+    target: str  # Persona name or "all"
+    invocations: List[InvocationAST] = field(default_factory=list)
+    source_order: int = 0
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            'type': 'with_block',
+            'target': self.target,
+            'invocations': [_ast_to_data(inv) for inv in self.invocations],
+            'source_order': self.source_order,
+        }
+
+
+@dataclass(slots=True)
 class StageAST(ASTNode):
     name: str
     governance: StageGovernanceAST | None = None
-    body: List[Union[InvocationAST, TransitionAST]] = field(default_factory=list)
+    qualifier: Union[ParallelQualifierAST, WaitQualifierAST, AggregateQualifierAST, None] = None
+    body: List[Union[InvocationAST, TransitionAST, WithBlockAST]] = field(default_factory=list)
     source_order: int = 0
 
     def to_dict(self) -> Dict[str, Any]:
         invocations: List[Dict[str, Any]] = []
         transitions: List[Dict[str, Any]] = []
+        with_blocks: List[Dict[str, Any]] = []
         for item in self.body:
             if isinstance(item, InvocationAST):
                 invocations.append(item.to_dict())
             elif isinstance(item, TransitionAST):
                 transitions.append(item.to_dict())
+            elif isinstance(item, WithBlockAST):
+                with_blocks.append(item.to_dict())
 
-        return {
+        result = {
             'name': self.name,
             'source_order': self.source_order,
             'invocations': invocations,
             'transitions': transitions,
+            'with_blocks': with_blocks,
             'governance': self.governance.to_dict() if self.governance is not None else None,
         }
+        
+        if self.qualifier is not None:
+            result['qualifier'] = self.qualifier.to_dict()
+        
+        return result
 
 
 @dataclass(slots=True)
@@ -1140,12 +1200,14 @@ class ASTBuilder(ChordVisitor):
     def visitScenaStageDecl(self, ctx: ChordParser.ScenaStageDeclContext):
         stage_name = ctx.IDENTIFIER().getText()
         governance = self.visit(ctx.scenaStageGovernance()) if ctx.scenaStageGovernance() is not None else None
+        qualifier = self.visit(ctx.scenaStageQualifier()) if ctx.scenaStageQualifier() is not None else None
         body = self.visit(ctx.scenaStageBody())
         return (
             'stage',
             StageAST(
                 name=stage_name,
                 governance=governance,
+                qualifier=qualifier,
                 body=body,
             ),
         )
@@ -1155,6 +1217,58 @@ class ASTBuilder(ChordVisitor):
             policy=ctx.IDENTIFIER(0).getText(),
             profile=ctx.IDENTIFIER(1).getText(),
         )
+
+    def visitScenaStageQualifier(self, ctx: ChordParser.ScenaStageQualifierContext):
+        if ctx.scenaParallelQualifier() is not None:
+            return self.visit(ctx.scenaParallelQualifier())
+        if ctx.scenaWaitQualifier() is not None:
+            return self.visit(ctx.scenaWaitQualifier())
+        if ctx.scenaAggregateQualifier() is not None:
+            return self.visit(ctx.scenaAggregateQualifier())
+        return None
+
+    def visitScenaParallelQualifier(self, ctx: ChordParser.ScenaParallelQualifierContext):
+        invocations: List[InvocationAST] = []
+        timeout_ms: int | None = None
+        timeout_mode: str | None = None
+        
+        # G.5: Check for optional timeout clause
+        if ctx.timeoutClause():
+            timeout_ctx = ctx.timeoutClause()
+            # Parse: TIMEOUT NUMBER_LITERAL STRING_LITERAL timeoutMode
+            # Extract duration: NUMBER_LITERAL is like "30" and STRING_LITERAL is "s"
+            number_text = timeout_ctx.NUMBER_LITERAL().getText()
+            # Convert to int, then to milliseconds
+            try:
+                seconds = float(number_text)
+                timeout_ms = int(seconds * 1000)
+            except (ValueError, TypeError):
+                timeout_ms = None
+            
+            # Extract timeout mode (continue, partial, freeze)
+            if timeout_ctx.timeoutMode():
+                mode_ctx = timeout_ctx.timeoutMode()
+                if mode_ctx.CONTINUE():
+                    timeout_mode = "continue"
+                elif mode_ctx.PARTIAL():
+                    timeout_mode = "partial"
+                elif mode_ctx.FREEZE():
+                    timeout_mode = "freeze"
+        
+        return ParallelQualifierAST(
+            invocations=invocations,
+            timeout_ms=timeout_ms,
+            timeout_mode=timeout_mode
+        )
+
+    def visitScenaWaitQualifier(self, ctx: ChordParser.ScenaWaitQualifierContext):
+        stages: List[str] = []
+        for id_ctx in ctx.IDENTIFIER():
+            stages.append(id_ctx.getText())
+        return WaitQualifierAST(stages=stages)
+
+    def visitScenaAggregateQualifier(self, ctx: ChordParser.ScenaAggregateQualifierContext):
+        return AggregateQualifierAST()
 
     def visitScenaStageBody(self, ctx: ChordParser.ScenaStageBodyContext):
         items: List[Union[InvocationAST, TransitionAST]] = []
@@ -1179,6 +1293,8 @@ class ASTBuilder(ChordVisitor):
             return self.visit(ctx.scenaInvocationStmt())
         if ctx.scenaTransitionStmt() is not None:
             return self.visit(ctx.scenaTransitionStmt())
+        if ctx.scenaWithBlock() is not None:
+            return self.visit(ctx.scenaWithBlock())
         return None
 
     def visitScenaInvocationStmt(self, ctx: ChordParser.ScenaInvocationStmtContext):
@@ -1235,6 +1351,30 @@ class ASTBuilder(ChordVisitor):
             kind='on_error',
             target_stage=target_stage,
         )
+
+    def visitScenaWithBlock(self, ctx: ChordParser.ScenaWithBlockContext):
+        # Extract target: IDENTIFIER or "all"
+        if ctx.ALL() is not None:
+            target = "all"
+        else:
+            target = ctx.IDENTIFIER().getText()
+        
+        # Extract invocations from the with body
+        invocations = self.visit(ctx.scenaWithBody())
+        
+        return WithBlockAST(
+            target=target,
+            invocations=invocations,
+        )
+
+    def visitScenaWithBody(self, ctx: ChordParser.ScenaWithBodyContext):
+        # Extract invocation statements from the body
+        invocations = []
+        for inv_ctx in ctx.scenaInvocationStmt():
+            inv = self.visit(inv_ctx)
+            if inv is not None:
+                invocations.append(inv)
+        return invocations
 
     def visitResourcesBlock(self, ctx: ChordParser.ScenaResourcesBlockContext):
         return ('resources', ResourcesAST(self.visit(ctx.mapValue())))

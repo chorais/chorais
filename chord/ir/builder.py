@@ -658,6 +658,8 @@ class IRBuilder:
         run = RunChorusIR(name="", version="")
         stages: dict[str, StageIR] = {}
         entry_stage: str | None = None
+        implicit_entry: bool = False  # Track if entry_stage was inferred
+        block_presence: dict[str, str] = {}  # Track: explicit/empty/implicit for each block
         uses: list[DependencyIR] = []
         metadata = MetadataIR(values={})
         profile_refs: list[str] = []
@@ -767,6 +769,7 @@ class IRBuilder:
                 elif key == "entry_stage":
                     if isinstance(value, str) and value.strip():
                         entry_stage = value.strip()
+                        implicit_entry = False  # Explicit entry_stage
                 elif key == "uses":
                     uses = self._build_chorus_uses(value)
                 elif key == "metadata":
@@ -786,8 +789,27 @@ class IRBuilder:
 
         if stages and entry_stage is None:
             entry_stage = next(iter(stages))
+            implicit_entry = True  # Inferred first stage as entry
 
         entry_stage = self._validate_scena_stage_graph(stages=stages, entry_stage=entry_stage)
+
+        # Track block presence (G.2-C): explicit, empty, or implicit
+        block_presence = self._determine_scena_block_presence(
+            resources=resources,
+            providers=providers,
+            memory=memory,
+            safety=safety,
+            ingress=ingress,
+            allow=allow,
+            deny=deny,
+            registry=registry,
+            run=run,
+            uses=uses,
+            metadata=metadata,
+            identity=identity,
+            governance=governance,
+            compatibility=compatibility,
+        )
 
         return ScenaIR(
             name=name_ref.name,
@@ -809,7 +831,93 @@ class IRBuilder:
             identity=identity,
             governance=governance,
             compatibility=compatibility,
+            implicit_entry=implicit_entry,
+            block_presence=block_presence,
         )
+
+    def _determine_scena_block_presence(
+        self,
+        resources: ResourcesIR,
+        providers: ProviderConfigIR,
+        memory: MemoryConfigIR,
+        safety: SafetyConfigIR,
+        ingress: IngressIR,
+        allow: AllowIR,
+        deny: DenyIR,
+        registry: RegistryOverlayIR,
+        run: RunChorusIR,
+        uses: list[DependencyIR],
+        metadata: MetadataIR,
+        identity: dict[str, ValueIR],
+        governance: dict[str, ValueIR],
+        compatibility: dict[str, ValueIR],
+    ) -> dict[str, str]:
+        """
+        Determine presence status for each scena block.
+        
+        Returns:
+            Dict mapping block name to "explicit", "empty", or "implicit"
+        """
+        block_presence: dict[str, str] = {}
+        
+        # Check each block: if it has content, it's explicit; if empty but present, it's empty
+        # G.2-C: For now, mark blocks as explicit/implicit based on whether they have content
+        # Simplified heuristic: non-empty blocks are explicit, empty blocks are implicit
+        
+        if resources.categories:
+            block_presence["resources"] = "explicit"
+        
+        if providers.values:
+            block_presence["providers"] = "explicit"
+        
+        if memory.values:
+            block_presence["memory"] = "explicit"
+        
+        if safety.values:
+            block_presence["safety"] = "explicit"
+        
+        if ingress.entries:
+            block_presence["ingress"] = "explicit"
+        
+        if allow.patterns:
+            block_presence["allow"] = "explicit"
+        
+        if deny.patterns:
+            block_presence["deny"] = "explicit"
+        
+        if registry.entries:
+            block_presence["registry"] = "explicit"
+        
+        if run.name:
+            block_presence["run"] = "explicit"
+        
+        if uses:
+            block_presence["uses"] = "explicit"
+        
+        if metadata.values:
+            block_presence["metadata"] = "explicit"
+        
+        if identity:
+            block_presence["identity"] = "explicit"
+        
+        if governance:
+            block_presence["governance"] = "explicit"
+        
+        if compatibility:
+            block_presence["compatibility"] = "explicit"
+        
+        # Mark any missing blocks as "implicit" (using defaults)
+        all_block_names = {
+            "resources", "providers", "memory", "safety", "ingress",
+            "allow", "deny", "registry", "run", "uses", "metadata",
+            "identity", "governance", "compatibility"
+        }
+        
+        for block_name in all_block_names:
+            if block_name not in block_presence:
+                block_presence[block_name] = "implicit"
+        
+        return block_presence
 
     def _build_scena_stages(self, ast_stages: Any) -> dict[str, StageIR]:
         """Build deterministic scena stage graph from AST-like data."""
@@ -860,20 +968,65 @@ class IRBuilder:
             stage_names_seen.add(name)
 
             invocations = self._build_stage_invocations(data.get("invocations"), stage_name=name)
-            transitions = self._build_stage_transitions(data.get("transitions"), stage_name=name)
+            raw_transitions = self._build_stage_transitions(data.get("transitions"), stage_name=name)
 
             governance_data = data.get("governance")
             governance: StageGovernanceIR | None = None
             if isinstance(governance_data, dict):
                 governance = StageGovernanceIR(metadata=self.map_fields(governance_data))
 
+            # G.2.4: Goto-elision logic
+            # If stage has NO explicit transitions and is NOT final, apply elision
+            is_final_stage = (ordered_index == len(rows_sorted) - 1)
+            implicit_next = (len(raw_transitions) == 0 and not is_final_stage)
+            
+            # G.2-C: Detect implicit transitions
+            # - implicit_when_true: single "when true" condition
+            # - implicit_error_fallback: no explicit on_error (would fall through)
+            # - implicit_self_loop: transition to itself with no side effects (rare)
+            
+            implicit_when_true = self._detect_implicit_when_true(raw_transitions)
+            implicit_error_fallback = self._detect_implicit_error_fallback(raw_transitions)
+            implicit_self_loop = self._detect_implicit_self_loop(raw_transitions, stage_name=name)
+            
+            # Store original transition count for verification
+            original_transitions_count = len(raw_transitions)
+            
+            # For implicit_next stages, keep transitions empty (implicit goto to next)
+            # For explicit stages, keep transitions as-is
+            final_transitions = [] if implicit_next else raw_transitions
+
+            # G.3: Extract parallel, wait, aggregate qualifiers
+            parallel_mode, parallel_actions, timeout_ms, timeout_mode = self._extract_parallel_qualifier(data)
+            # Invocations in a parallel block belong exclusively to
+            # ``parallel_actions``; do not also expose them as regular actions.
+            if parallel_mode and parallel_actions:
+                invocations = []
+            wait_for = self._extract_wait_qualifier(data)
+            aggregate_mode = self._extract_aggregate_qualifier(data)
+            
+            # G.4: Extract with-blocks
+            with_blocks = self._extract_with_blocks(data, stage_name=name)
+
             stages[stage_id] = StageIR(
                 id=stage_id,
                 name=name,
                 invocations=invocations,
-                transitions=transitions,
+                transitions=final_transitions,
                 governance=governance,
                 source_order=source_order,
+                implicit_next=implicit_next,
+                original_transitions_count=original_transitions_count,
+                implicit_when_true=implicit_when_true,
+                implicit_error_fallback=implicit_error_fallback,
+                implicit_self_loop=implicit_self_loop,
+                parallel_mode=parallel_mode,
+                parallel_actions=parallel_actions,
+                wait_for=wait_for,
+                aggregate_mode=aggregate_mode,
+                with_blocks=with_blocks,
+                timeout_ms=timeout_ms,
+                timeout_mode=timeout_mode,
             )
 
         return stages
@@ -994,6 +1147,168 @@ class IRBuilder:
         if isinstance(value, int):
             return value if value >= 0 else default
         return default
+
+    def _detect_implicit_when_true(self, transitions: list[TransitionIR]) -> bool:
+        """
+        Detect if stage has a single "when true" transition (tautologically true condition).
+        
+        G.2-C: Mark as implicit if there's exactly one "when" transition with predicate "true".
+        """
+        when_transitions = [t for t in transitions if t.kind == "when"]
+        if len(when_transitions) != 1:
+            return False
+        
+        when_trans = when_transitions[0]
+        # Check if predicate is "true" (case-insensitive)
+        return when_trans.predicate is not None and when_trans.predicate.strip().lower() == "true"
+
+    def _detect_implicit_error_fallback(self, transitions: list[TransitionIR]) -> bool:
+        """
+        Detect if stage has no explicit "on_error" transition.
+        
+        G.2-C: If there's no on_error, would fall through to implicit global error handler.
+        """
+        error_transitions = [t for t in transitions if t.kind == "on_error"]
+        return len(error_transitions) == 0
+
+    def _detect_implicit_self_loop(self, transitions: list[TransitionIR], *, stage_name: str) -> bool:
+        """
+        Detect if stage has a transition to itself (rare case).
+        
+        G.2-C: Mark as implicit_self_loop if a transition targets the same stage.
+        Note: This is uncommon and typically indicates a retry loop.
+        """
+        for trans in transitions:
+            # Check if transition target matches current stage name
+            # Note: At this point, targets are stage names (not yet resolved to IDs)
+            if trans.target_stage == stage_name:
+                return True
+        return False
+
+    def _extract_parallel_qualifier(self, stage_data: dict[str, Any]) -> tuple[bool, list[InvocationIR], int | None, str | None]:
+        """
+        G.3/G.5: Extract parallel qualifier and timeout from stage data.
+        
+        Returns: (parallel_mode, parallel_actions, timeout_ms, timeout_mode)
+        - parallel_mode: True if stage has > parallel qualifier
+        - parallel_actions: list of invocations from > parallel {...} block
+        - timeout_ms: Timeout in milliseconds (G.5) or None
+        - timeout_mode: Timeout mode "continue", "partial", "freeze" (G.5) or None
+        
+        NOTE: Due to parser grammar constraints, when stage body is optional,
+        invocations in `> parallel { ... }` may be parsed into either:
+        1. qualifier.invocations (ideal), OR
+        2. stage_data['invocations'] (workaround)
+        
+        This method checks both locations for parallel mode detection.
+        """
+        qualifier = stage_data.get("qualifier") or {}
+        if not isinstance(qualifier, dict):
+            return False, [], None, None
+        
+        if qualifier.get("type") != "parallel":
+            return False, [], None, None
+        
+        # Parallel mode is enabled
+        parallel_mode = True
+        
+        # G.5: Extract timeout information if present
+        timeout_ms = qualifier.get("timeout_ms")
+        timeout_mode = qualifier.get("timeout_mode")
+        
+        # Try to get invocations from qualifier first (ideal case)
+        parallel_invocations = qualifier.get("invocations")
+        if parallel_invocations:
+            invocations = self._build_stage_invocations(parallel_invocations, stage_name=stage_data.get("name", ""))
+            return parallel_mode, invocations, timeout_ms, timeout_mode
+        
+        # Fallback: check if invocations ended up in stage body instead
+        # This handles the case where `> parallel { tool X }` parses as:
+        # - qualifier with type="parallel" but no invocations list
+        # - stage_data['invocations'] contains the tools
+        body_invocations = stage_data.get("invocations") or []
+        if body_invocations:
+            # Use body invocations as parallel actions (they were meant for > parallel block)
+            invocations = self._build_stage_invocations(body_invocations, stage_name=stage_data.get("name", ""))
+            return parallel_mode, invocations, timeout_ms, timeout_mode
+        
+        # Parallel mode without any invocations (just `> parallel` qualifier)
+        return parallel_mode, [], timeout_ms, timeout_mode
+
+    def _extract_wait_qualifier(self, stage_data: dict[str, Any]) -> list[str]:
+        """
+        G.3: Extract wait qualifier from stage data.
+        
+        Returns: list of stage names to wait for (> wait A, B, C)
+        """
+        qualifier = stage_data.get("qualifier") or {}
+        if not isinstance(qualifier, dict):
+            return []
+        
+        if qualifier.get("type") != "wait":
+            return []
+        
+        wait_stages = qualifier.get("stages") or []
+        if not isinstance(wait_stages, list):
+            return []
+        
+        # Extract stage names (filter out non-strings)
+        stage_names = [str(s).strip() for s in wait_stages if isinstance(s, str) and s.strip()]
+        return stage_names
+
+    def _extract_aggregate_qualifier(self, stage_data: dict[str, Any]) -> bool:
+        """
+        G.3: Extract aggregate qualifier from stage data.
+        
+        Returns: True if stage has > aggregate qualifier
+        """
+        qualifier = stage_data.get("qualifier") or {}
+        if not isinstance(qualifier, dict):
+            return False
+        
+        return qualifier.get("type") == "aggregate"
+
+    def _extract_with_blocks(self, stage_data: dict[str, Any], *, stage_name: str) -> list:
+        """
+        G.4: Extract with-blocks from stage data.
+        
+        Returns: List of WithBlockIR objects
+        """
+        from chord.ir.types import WithBlockIR
+        
+        with_blocks_raw = stage_data.get("with_blocks") or []
+        if not isinstance(with_blocks_raw, list):
+            return []
+        
+        result: list[WithBlockIR] = []
+        for index, block_data in enumerate(with_blocks_raw):
+            if not isinstance(block_data, dict):
+                continue
+            
+            block_type = block_data.get("type")
+            if block_type != "with_block":
+                continue
+            
+            target = block_data.get("target")
+            if not isinstance(target, str) or not target.strip():
+                raise ValueError(f"With-block target must be non-empty for stage '{stage_name}'")
+            
+            # Normalize "all" target
+            normalized_target = "_all" if target.lower() == "all" else target
+            
+            # Extract invocations from the with-block
+            invocations_raw = block_data.get("invocations") or []
+            invocations = self._build_stage_invocations(invocations_raw, stage_name=stage_name)
+            
+            source_order = self._coerce_non_negative_int(block_data.get("source_order"), default=index)
+            
+            result.append(WithBlockIR(
+                target=normalized_target,
+                invocations=invocations,
+                source_order=source_order,
+            ))
+        
+        return result
 
     def _build_chorus_assemblies(self, ast_assemblies: Any) -> dict[str, AssemblyRefIR]:
         """Convert AST assemblies list to dict[alias, AssemblyRefIR]."""

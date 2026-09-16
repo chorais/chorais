@@ -111,6 +111,7 @@ persona > cognition Researcher@1.0 {
       }
       cross_reference {
         max_sources: 10
+        graceful_empty_sources: true
       }
     }
   }

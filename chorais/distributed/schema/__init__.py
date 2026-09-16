@@ -35,6 +35,18 @@ from chorais.distributed.schema.compatibility import (
     get_compatibility_checker,
     reset_compatibility_checker,
 )
+from chorais.distributed.schema.envelope_versioning import (
+    VersionStatus,
+    EnvelopeVersion,
+    VersionRegistry,
+    VersionNegotiator,
+    get_version_registry,
+    get_version_negotiator,
+    register_envelope_version,
+    parse_versioned_envelope_name,
+    resolve_envelope_version,
+    negotiate_envelope_version,
+)
 
 __all__ = [
     # Base
@@ -56,4 +68,15 @@ __all__ = [
     "CompatibilityChecker",
     "get_compatibility_checker",
     "reset_compatibility_checker",
+    # Envelope Versioning (Phase 8)
+    "VersionStatus",
+    "EnvelopeVersion",
+    "VersionRegistry",
+    "VersionNegotiator",
+    "get_version_registry",
+    "get_version_negotiator",
+    "register_envelope_version",
+    "parse_versioned_envelope_name",
+    "resolve_envelope_version",
+    "negotiate_envelope_version",
 ]

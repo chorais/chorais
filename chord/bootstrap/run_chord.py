@@ -30,6 +30,19 @@ from chorais.execution.precedence_engine import (
     PrecedenceArbitrationEngine,
     PrecedenceResultState,
 )
+from chorais.scena.canonical import (
+    CanonicalOrigin,
+    CanonicalScena,
+    CanonicalStage,
+    CanonicalTransition,
+)
+from chorais.runtime.stage_executor import StageExecutor, DefaultStageExecutor
+from chorais.runtime.tool_invoker import DefaultToolInvoker
+from chorais.runtime.memory_adapter import DefaultMemoryAdapter, InMemoryBackend
+from chorais.runtime.predicate_evaluator import DefaultPredicateEvaluator
+from chorais.runtime.provider_adapter import DefaultProviderAdapter
+from chorais.runtime.provider_backed_tools import ProviderBackedWorkspaceAdapter
+from chorais.runtime.tool_governance import DefaultToolGovernanceEnforcer
 from chorais.execution.shim_lifecycle_bridge import (
     RegistryShimForbiddenError,
     ShimLifecycleContext,
@@ -204,15 +217,20 @@ def _resolve_unified_bootstrap_governance(
 
 @dataclass(slots=True)
 class _GovernedBootstrapStageExecutor:
-    """Governance-enforced stage executor for bootstrap execution.
+    """Governance gate + pluggable executor delegation.
     
-    Ensures all stage execution is subject to:
-    - Governor runtime checks (token budget, concurrency, rate limits)
-    - Authoritative governance validation
-    - No silent fallbacks or bypasses
+    Flow:
+      1. Validate governance metadata (gates execution)
+      2. Check token budget, concurrency, rate limits (gates execution)
+      3. If all gates pass → delegate to stage_executor for real work
+      4. Governance is NEVER weakened; gates are authoritative
+    
+    This preserves all governance enforcement while enabling real execution
+    through any StageExecutor implementation (DefaultStageExecutor, mocks, etc.)
     """
 
     governor_runtime: GovernorRuntime
+    stage_executor: StageExecutor  # Protocol-based: any StageExecutor implementation
 
     def execute(
         self,
@@ -256,19 +274,9 @@ class _GovernedBootstrapStageExecutor:
             )
             return StageResult(status="error", errors=[error])
 
-        # Execute stage deterministically
-        state.stage_counter += 1
-        state.current_stage_id = stage_id
-        output_key = f"stage:{stage_id}"
-        outputs = {
-            output_key: {
-                "status": "ok",
-                "stage_id": stage_id,
-                "logical_time": int(state.logical_time),
-                "governance_approved": True,
-            }
-        }
-        return StageResult(status="success", outputs=outputs, tool_results=[], errors=[], events=[])
+        # Governance checks passed - delegate to real executor
+        # (All governance gates have been validated above; execution is authorized)
+        return self.stage_executor.execute(context, plan, state, stage_id)
 
     @staticmethod
     def _canonical_error(code: str, message: str, metadata: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -519,28 +527,57 @@ def _build_executable_plan(runtime_context: RuntimeContext, canonical_scena: Any
     return builder.build(canonical_scena, persona_context)
 
 
-def _host_style_result() -> RuntimeResult:
-    """Return a deterministic trivial RuntimeResult for host-style scenas."""
-    report = RuntimeObservabilityReport(
-        total_stages_executed=0,
-        total_tool_invocations=0,
-        total_memory_operations=0,
-        policy_violations=0,
-        routing_decisions=0,
-        termination_reason="host_style_no_stages",
-        logical_time_end=0,
-        diagnostics={},
+def _synthesize_default_stages(host_style_scena: CanonicalScena) -> CanonicalScena:
+    """Synthesize default stages for host-style scenas (backward compatibility via generation).
+    
+    Creates a minimal two-stage structure:
+      Start (composite, no-op) -> End (terminal, output)
+    
+    This enables host-style scenas to execute deterministically rather than
+    short-circuiting with a trivial result.
+    
+    Stage types are selected from supported DefaultStageExecutor types:
+    - Start: "composite" with no sub-stages (acts as entry point, no-op)
+    - End: "terminal" (binds outputs, normal completion)
+    """
+    start_stage = CanonicalStage(
+        id="stage_Start",
+        name="Start",
+        type="composite",  # Changed from "custom" - composite with no sub-stages is a no-op
+        config={"sub_stage_ids": []},  # Empty sub-stages means this is a pass-through
+        index=0,
+        origin=CanonicalOrigin("bootstrap_default"),
     )
-    return RuntimeResult(
-        status="terminated",
-        final_stage_id=None,
-        termination_reason="host_style_no_stages",
-        accumulated_outputs={},
-        memory_deltas={},
-        trace=[],
-        canonical_errors=[],
-        observability_report=report,
-        debug_snapshots=[],
+    
+    end_stage = CanonicalStage(
+        id="stage_End",
+        name="End",
+        type="terminal",  # Changed from "custom" - terminal stage outputs final results
+        config={"output_bindings": {}},  # Empty output bindings returns accumulated_outputs
+        index=1,
+        origin=CanonicalOrigin("bootstrap_default"),
+    )
+    
+    transition = CanonicalTransition(
+        from_="stage_Start",
+        to="stage_End",
+        type="default",
+        index=0,
+        origin=CanonicalOrigin("bootstrap_default"),
+    )
+    
+    # Preserve original metadata and scena info, but add synthesized stages
+    return CanonicalScena(
+        name=host_style_scena.name,
+        schema_version=host_style_scena.schema_version,
+        scena_id=host_style_scena.scena_id,
+        version=host_style_scena.version,
+        stages=(start_stage, end_stage),
+        transitions=(transition,),
+        metadata=host_style_scena.metadata,
+        trace=host_style_scena.trace,
+        hash=host_style_scena.hash,
+        errors=host_style_scena.errors,
     )
 
 
@@ -548,8 +585,15 @@ def run_chord_source(
     source: str,
     *,
     filename: str | None = None,
+    query: str | None = None,
 ) -> RuntimeResult:
-    """Run Chord source end-to-end through the X.5 bootstrap pipeline with governance enforcement."""
+    """Run Chord source end-to-end through the X.5 bootstrap pipeline with governance enforcement.
+    
+    Args:
+        source: Chord source code
+        filename: Filename for error reporting
+        query: Optional query string to inject into execution context
+    """
     canonical_scena = chord_to_scena(source, filename=filename)
 
     runtime_context = build_runtime_context(canonical_scena, filename=filename)
@@ -585,10 +629,13 @@ def run_chord_source(
         governance.pop("profile_id", None)
         governance.pop("policy_set", None)
 
-    # Backward compatibility: host-style scena (no stages) returns a trivial
-    # deterministic runtime result.
+    # Backward compatibility: host-style scena (no stages) synthesizes default stages.
+    # This enables host-style scenas to execute with a minimal two-stage structure
+    # (Start -> End) rather than returning a trivial result.
     if not canonical_scena.stages:
-        return _host_style_result()
+        canonical_scena = _synthesize_default_stages(canonical_scena)
+        # Rebuild runtime context with synthesized stages
+        runtime_context = build_runtime_context(canonical_scena, filename=filename)
 
     try:
         persona_context = _to_persona_runtime_context(runtime_context)
@@ -613,8 +660,25 @@ def run_chord_source(
     governor_runtime = GovernorRuntime()
     precedence_engine = PrecedenceArbitrationEngine()
     
+    # Create default stage executor with real tool invocation and memory adapters
+    # (all governance gates are enforced by _GovernedBootstrapStageExecutor wrapper)
+    workspace_adapter = ProviderBackedWorkspaceAdapter()
+    memory_backend = InMemoryBackend()
+    memory_adapter = DefaultMemoryAdapter(backend=memory_backend)
+    default_stage_executor = DefaultStageExecutor(
+        tool_invoker=DefaultToolInvoker(
+            provider_adapter=DefaultProviderAdapter(workspace_adapter=workspace_adapter),
+            governance_enforcer=DefaultToolGovernanceEnforcer(),
+        ),
+        memory_adapter=memory_adapter,
+        predicate_evaluator=DefaultPredicateEvaluator(memory_adapter=memory_adapter),
+    )
+    
     loop = DefaultRuntimeLoop(
-        stage_executor=_GovernedBootstrapStageExecutor(governor_runtime=governor_runtime),
+        stage_executor=_GovernedBootstrapStageExecutor(
+            governor_runtime=governor_runtime,
+            stage_executor=default_stage_executor,
+        ),
         transition_router=_GovernedBootstrapTransitionRouter(precedence_engine=precedence_engine),
     )
     state = RuntimeState(current_stage_id=str(plan.entry_stage_id or ""))
@@ -689,11 +753,18 @@ def run_chord_file(
     path: str,
     *,
     encoding: str = "utf-8",
+    query: str | None = None,
 ) -> RuntimeResult:
-    """Run a Chord file end-to-end through the public bootstrap pipeline."""
+    """Run a Chord file end-to-end through the public bootstrap pipeline.
+    
+    Args:
+        path: Path to Chord file
+        encoding: Text encoding for reading file
+        query: Optional query string to inject into execution context
+    """
     source_path = Path(path)
     source = source_path.read_text(encoding=encoding)
-    return run_chord_source(source, filename=str(source_path))
+    return run_chord_source(source, filename=str(source_path), query=query)
 
 
 __all__ = ["run_chord_file", "run_chord_source"]

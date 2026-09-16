@@ -1,0 +1,57 @@
+usage: chord [-h] [--envelope-version {1,2}] [--namespace NAMESPACE]
+             [--output-format {json,yaml,text}] [--no-color]
+             {run,test,visualise,explain,inspect} ...
+
+Chord Runtime: Run Chord source through the canonical ingestion and runtime pipeline.
+
+This command provides orchestrated execution of Chord programs with built-in validation,
+diagnostics, visualization, and test-runner support.
+
+positional arguments:
+  {run,test,visualise,explain,inspect}
+    run                 Execute a Chord source file through the unified staged
+                        pipeline.
+    test                Run validation pipeline with golden file comparison.
+    visualise           Generate Mermaid diagrams from Chord artifacts.
+    explain             Show stage-by-stage diagnostics summary.
+    inspect             Inspect deterministic diagnostics artifacts.
+
+options:
+  -h, --help            show this help message and exit
+  --envelope-version {1,2}
+                        NatosEnvelope version: 1 (default, backward
+                        compatible) or 2 (namespace-aware, deterministic
+                        rewriting)
+  --namespace NAMESPACE
+                        Abyss namespace for versioned storage. Default:
+                        exec/<execution_id>. Format:
+                        [team|user|system]/<identifier>[/<subpath>]*
+  --output-format {json,yaml,text}
+                        Output format for structured commands. Default: json
+                        for structured, text for utilities. Can also be set
+                        via OUTPUT_FORMAT env var.
+  --no-color            Disable ANSI color and styling in output. Can also be
+                        set via NO_COLOR env var.
+
+Examples:
+  # Run a program
+  chord run program.chord
+
+  # Run tests with golden file generation
+  chord test program.chord --generate-golden
+
+  # Visualize the IR as a Mermaid diagram
+  chord visualise program.chord --output ir.mmd
+
+  # Explain diagnostics with JSON output
+  chord explain program.chord --output json
+
+  # Inspect scena artifacts
+  chord inspect scena program.chord
+
+  # Run with custom encoding
+  chord run program.chord --encoding utf-8
+
+Environment Variables:
+  CHORAIS_OUTPUT_FORMAT  Set default output format (text, json, yaml).
+                         CLI --output flag takes precedence.

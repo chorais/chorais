@@ -187,11 +187,18 @@ class TestRunChordDeterminism(unittest.TestCase):
 
 class TestRunChordBackwardCompatibility(unittest.TestCase):
 
-    def test_host_style_scena_executes(self) -> None:
+    def test_host_style_scena_executes_with_default_stages(self) -> None:
+        """Host-style scenas (no explicit stages) now synthesize default stages.
+        
+        Previously returned 'host_style_no_stages' trivial result.
+        Now synthesizes Start -> End stages and executes normally.
+        """
         result = run_chord_source(_host_style_source())
         self.assertEqual(result.status, "terminated")
-        self.assertEqual(result.termination_reason, "host_style_no_stages")
-        self.assertIsNone(result.final_stage_id)
+        # Synthesized default stages now execute instead of returning trivial result
+        self.assertIn(result.termination_reason, ("normal_no_transitions", "completed"))
+        # Execution should be non-trivial (at least Stage Start attempted)
+        self.assertIsNotNone(result.observability_report)
 
 
 class TestRunChordErrorPropagation(unittest.TestCase):

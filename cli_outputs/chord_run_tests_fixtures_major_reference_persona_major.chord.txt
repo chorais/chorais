@@ -1,0 +1,1 @@
+[31m[1m[error] [chord.parse_error] mismatched input near 'provider' expected '[', '}' at line 7:2 in "/home/calum/dev/chorais/tests/fixtures/major/reference_persona_major.chord" | kind=mismatched_input; offending_token=provider; expected_tokens=['[', '}']; snippet=  provider: "openai"\n  ^[0m

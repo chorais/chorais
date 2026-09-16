@@ -10,16 +10,28 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
   "antlr4-python3-runtime==4.9.2",
+  "bcrypt>=4.1.0",
   "cryptography==46.0.7",
+  "fastapi>=0.104.0",
+  "httpx>=0.24.0",
+  "pyyaml>=6.0",
+  "uvicorn[standard]>=0.24.0",
   "zstandard==0.25.0",
 ]
 
 [project.scripts]
-chord = "chorais.cli.main:main"
+chord = "chord.cli:main"
+chord-sanity = "chord.tools.chord_sanity:main"
+chord-test-all = "chord.tools.chord_test_runner:main"
+chorais = "chorais.cli.main:main"
+chorais-web = "chorais.web.standalone_cli:main"
+sutarti = "sutarti.cli.main:main"
 ensemble = "ensemble.cli.main:main"
+cognition = "cognition.cli.main:main"
+cognition-ui = "cognition.ui.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["chord*", "chorais*", "ensemble*"]
+include = ["chord*", "chorais*", "sutarti*", "ensemble*"]
 
 [tool.pytest.ini_options]
 markers = [

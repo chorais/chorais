@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-09-09T00:00:00Z",
+  "envelope_kind": "output",
+  "envelope_type": "output.determinism_check",
+  "id": "determ_fixture_001",
+  "metadata": {
+    "execution_id": "exec_001",
+    "test_run": "1"
+  },
+  "natos_version": "1.0.0",
+  "payload": {
+    "abyss_ref": "abyss://exec_001/determ_data_001",
+    "deterministic": true,
+    "diffs": []
+  },
+  "trace_hash": "1f115150dd8e8cf00eaf366c2d6b2441"
+}

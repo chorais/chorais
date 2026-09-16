@@ -1,0 +1,49 @@
+usage: sutarti [-h] [--envelope-version {1,2}] [--namespace NAMESPACE]
+               [--output-format {json,yaml,text}] [--no-color]
+               [--mode {standalone,mesh}] [--node-id NODE_ID]
+               [--mesh-id MESH_ID] [--endpoint ENDPOINT] [--insecure]
+               [--output {text,json,yaml}]
+               {start,stop,status,exec,registry,cluster,health,observe} ...
+
+Sutarti Distributed Runtime CLI - unified execution and mesh management.
+
+positional arguments:
+  {start,stop,status,exec,registry,cluster,health,observe}
+                        Available commands
+    start               Start Sutarti runtime
+    stop                Stop Sutarti runtime
+    status              Show runtime status
+    exec                Execute a Chord file
+    registry            Registry operations
+    cluster             Cluster operations
+    health              Check runtime health
+    observe             Show observability events
+
+options:
+  -h, --help            show this help message and exit
+  --envelope-version {1,2}
+                        NatosEnvelope version: 1 (default, backward
+                        compatible) or 2 (namespace-aware, deterministic
+                        rewriting)
+  --namespace NAMESPACE
+                        Abyss namespace for versioned storage. Default:
+                        exec/<execution_id>. Format:
+                        [team|user|system]/<identifier>[/<subpath>]*
+  --output-format {json,yaml,text}
+                        Output format for structured commands. Default: json
+                        for structured, text for utilities. Can also be set
+                        via OUTPUT_FORMAT env var.
+  --no-color            Disable ANSI color and styling in output. Can also be
+                        set via NO_COLOR env var.
+  --mode {standalone,mesh}
+                        Runtime mode: standalone (single node) or mesh
+                        (distributed)
+  --node-id NODE_ID     Unique node identifier (auto-generated if not
+                        provided)
+  --mesh-id MESH_ID     Mesh cluster ID (required for mesh mode)
+  --endpoint ENDPOINT   HTTP endpoint for Sutarti server (default:
+                        http://127.0.0.1:8080)
+  --insecure            Skip SSL certificate verification (for self-signed
+                        certs)
+  --output {text,json,yaml}
+                        Output format

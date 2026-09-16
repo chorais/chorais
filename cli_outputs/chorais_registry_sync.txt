@@ -1,0 +1,4 @@
+usage: chorais registry [-h]
+                        {inspect,distributed-inspect,dependencies,check-consistency,query}
+                        ...
+chorais registry: error: argument registry_command: invalid choice: 'sync' (choose from 'inspect', 'distributed-inspect', 'dependencies', 'check-consistency', 'query')

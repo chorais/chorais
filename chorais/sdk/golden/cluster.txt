@@ -1,0 +1,12 @@
+abyss_ref: abyss://exec_001/cluster_data_001
+leader: node-0
+nodes:
+  - hostname: node-0.local
+    node_id: node-0
+    role: leader
+    status: online
+  - hostname: node-1.local
+    node_id: node-1
+    role: follower
+    status: online
+size: 2

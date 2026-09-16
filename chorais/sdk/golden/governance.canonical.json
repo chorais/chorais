@@ -1,0 +1,23 @@
+{
+  "created_at": "2026-09-09T00:00:00Z",
+  "envelope_kind": "output",
+  "envelope_type": "output.governance",
+  "id": "gov_fixture_001",
+  "metadata": {
+    "execution_id": "exec_001",
+    "policy_version": "1.0"
+  },
+  "natos_version": "1.0.0",
+  "payload": {
+    "abyss_ref": "abyss://exec_001/gov_data_001",
+    "access_control": {
+      "allowed": true,
+      "roles": [
+        "admin",
+        "developer"
+      ]
+    },
+    "compliance_status": "compliant"
+  },
+  "trace_hash": "4c9a60e76a4fb6a3a4d0d3753a1cc54f"
+}

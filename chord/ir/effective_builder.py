@@ -10,6 +10,7 @@ from typing import Any, Protocol
 
 from chorais.governance_metadata_family import find_legacy_governance_fields
 from chord.ir.filter_registry import FilterRegistry
+from chorais.runtime.deterministic_merge import DeterministicProfileMerge
 
 from chord.ir.normalizer import GraphNormalizer
 from chorais.registry_entry_boundary_adapter import (
@@ -285,10 +286,12 @@ class EffectiveIRBuilder:
     - Assumes input IR is already validated (Task 3).
     - Produces new Effective IR objects.
     - Does not mutate the source IR.
+    - Supports optional stdlib_registry for fallback profile resolution.
     """
 
-    def __init__(self, file_ir: ChordFileIR):
+    def __init__(self, file_ir: ChordFileIR, stdlib_registry: Any | None = None):
         self.file_ir = file_ir
+        self.stdlib_registry = stdlib_registry
         self._filter_registry = FilterRegistry()
         self.boundary_diagnostics: list[dict[str, Any]] = []
         self.compatibility_diagnostics: list[dict[str, Any]] = []
@@ -312,10 +315,87 @@ class EffectiveIRBuilder:
     )
     _DEFAULT_PROFILE_REF = "chorais@1.0"
 
+    # Comprehensive registry attribute mapping for all object types
+    # Maps logical object type names to their registry attribute names
+    _REGISTRY_CATEGORIES = {
+        # Governance objects
+        "profile": "profiles",
+        "posture": "postures",
+        # Persona/Cluster objects
+        "persona": "personas",
+        "cluster": "clusters",
+        # Expansion/Composition objects
+        "expansion": "expansions",
+        # Runtime registry objects (from RuntimeRegistryHub)
+        "provider": "providers",
+        "memory": "memory",
+        "safety": "safety",
+        "ingress": "ingress",
+        "governor": "governors",
+        "pipe": "pipes",
+        "pipe_chain": "pipe_chains",
+        "workspace": "workspace",
+        "scena": "scenas",
+    }
+
     @staticmethod
     def _trace(lines: list[str] | None, message: str) -> None:
         if lines is not None:
             lines.append(message)
+
+    def _resolve_from_registry(
+        self,
+        *,
+        object_type: str,
+        object_ref: str,
+        file_registry_dict: dict[str, Any] | None = None,
+    ) -> Any | None:
+        """Resolve any object type from file IR or stdlib/runtime registry.
+
+        This generic method supports resolution of any object stored in the
+        registry (profiles, postures, personas, clusters, expansions, pipes,
+        filters, providers, memory backends, safety pipelines, etc.) by checking
+        the file IR first, then falling back to the stdlib registry.
+
+        The method is designed to work with:
+        1. StdlibRegistry (chord.stdlib.loader) - for personas, clusters, profiles, postures
+        2. RuntimeRegistryHub (chorais.execution.hub) - for runtime objects like providers, pipes, etc.
+        3. Any registry-like object that exposes attribute-based access to typed collections
+
+        Args:
+            object_type: The type of object to resolve (e.g., "profile", "posture", "pipe", "provider")
+            object_ref: The reference key for the object (e.g., "chorais@1.0", "openai", "redis")
+            file_registry_dict: Optional dict to check first (from file_ir)
+
+        Returns:
+            The resolved object IR, or None if not found.
+        """
+        # Try file registry first (highest priority)
+        if file_registry_dict is not None and object_ref in file_registry_dict:
+            return file_registry_dict[object_ref]
+
+        # Try stdlib registry as fallback
+        if self.stdlib_registry is not None:
+            registry_attr = self._REGISTRY_CATEGORIES.get(object_type)
+            if registry_attr:
+                try:
+                    # Attempt direct attribute access (works for StdlibRegistry)
+                    registry_dict = getattr(self.stdlib_registry, registry_attr, None)
+                    if isinstance(registry_dict, dict) and object_ref in registry_dict:
+                        return registry_dict[object_ref]
+
+                    # Fallback: try get_registry() method (works for RuntimeRegistryHub)
+                    if hasattr(self.stdlib_registry, "get_registry"):
+                        try:
+                            reg = self.stdlib_registry.get_registry(registry_attr)
+                            if reg is not None and hasattr(reg, "get"):
+                                return reg.get(object_ref)
+                        except (AttributeError, KeyError, TypeError):
+                            pass
+                except (AttributeError, TypeError):
+                    pass
+
+        return None
 
     @staticmethod
     def _entity_kind_from_ref(entity_ref: str) -> str:
@@ -382,10 +462,12 @@ class EffectiveIRBuilder:
         base: dict[str, ValueIR],
         override: dict[str, ValueIR],
     ) -> dict[str, ValueIR]:
+        """Merge flat map values with deterministic key ordering."""
         merged = copy.deepcopy(base)
         for key, value in override.items():
             merged[key] = copy.deepcopy(value)
-        return merged
+        # Return with sorted keys for determinism
+        return {k: merged[k] for k in sorted(merged.keys())}
 
     def _extract_profile_blocks(
         self,
@@ -406,10 +488,13 @@ class EffectiveIRBuilder:
         self,
         profile_irs: list[ProfileDefinitionIR],
     ) -> dict[str, dict[str, ValueIR]]:
+        """Merge profile blocks with deterministic ordering."""
         merged = self._empty_governance_blocks()
+        
         for profile_ir in profile_irs:
             profile_blocks = self._extract_profile_blocks(profile_ir)
             for block_name in self._GOVERNANCE_BLOCKS:
+                # Use deterministic merge with sorted keys
                 merged[block_name] = self._merge_flat_map_values(
                     merged[block_name],
                     profile_blocks[block_name],
@@ -426,7 +511,12 @@ class EffectiveIRBuilder:
         profiles: list[ProfileDefinitionIR] = []
         diagnostics: list[GovernanceDiagnostic] = []
         for profile_ref in profile_refs:
-            profile_ir = self.file_ir.profiles.get(profile_ref)
+            # Use generic registry resolution pattern
+            profile_ir = self._resolve_from_registry(
+                object_type="profile",
+                object_ref=profile_ref,
+                file_registry_dict=self.file_ir.profiles,
+            )
             if profile_ir is None:
                 diagnostics.append(
                     self._governance_diagnostic(
@@ -503,7 +593,12 @@ class EffectiveIRBuilder:
     ) -> PostureDefinitionIR | None:
         if posture_ref is None:
             return None
-        posture_ir = self.file_ir.postures.get(posture_ref)
+        # Use generic registry resolution pattern
+        posture_ir = self._resolve_from_registry(
+            object_type="posture",
+            object_ref=posture_ref,
+            file_registry_dict=self.file_ir.postures,
+        )
         if posture_ir is None:
             self._raise_governance_error(
                 message=f"Posture resolution failed for {entity_kind} '{entity_ref}'.",

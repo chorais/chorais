@@ -1,0 +1,27 @@
+{
+  "created_at": "2026-09-09T00:00:00Z",
+  "envelope_kind": "output",
+  "envelope_type": "output.presence",
+  "id": "pres_fixture_001",
+  "metadata": {
+    "execution_id": "exec_001",
+    "source": "mesh"
+  },
+  "natos_version": "1.0.0",
+  "payload": {
+    "abyss_ref": "abyss://exec_001/pres_data_001",
+    "nodes": [
+      {
+        "hostname": "node-0.local",
+        "node_id": "node-0",
+        "status": "online"
+      },
+      {
+        "hostname": "node-1.local",
+        "node_id": "node-1",
+        "status": "online"
+      }
+    ]
+  },
+  "trace_hash": "35d5c672ec126214ef576a9d210d4ce8"
+}

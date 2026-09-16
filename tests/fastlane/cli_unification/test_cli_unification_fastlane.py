@@ -63,8 +63,10 @@ def _patch_fast_pipeline(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dic
         source_path: Path,
         actual_payload: dict[str, object],
         update: bool = False,
+        generate: bool = False,
+        suppress_warning: bool = False,
     ) -> SimpleNamespace:
-        _ = (source_path, actual_payload, update)
+        _ = (source_path, actual_payload, update, generate, suppress_warning)
         calls["golden"] += 1
         return SimpleNamespace(matched=True, exists=True, message="golden file matched", path=source_path)
 
@@ -92,8 +94,10 @@ def test_cli_smoke_run_and_test_commands_route_to_unified_pipeline(
         encoding: str = "utf-8",
         no_color: bool = False,
         update_golden: bool = False,
+        generate_golden: bool = False,
+        suppress_golden_warning: bool = False,
     ) -> int:
-        _ = (encoding, no_color, update_golden)
+        _ = (encoding, no_color, update_golden, generate_golden, suppress_golden_warning)
         recorded.append((mode, path))
         return 0
 

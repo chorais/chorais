@@ -1,0 +1,21 @@
+{
+  "created_at": "2026-09-09T00:00:00Z",
+  "envelope_kind": "output",
+  "envelope_type": "output.workspace",
+  "id": "ws_fixture_001",
+  "metadata": {
+    "execution_id": "exec_001",
+    "workspace_id": "ws_001"
+  },
+  "natos_version": "1.0.0",
+  "payload": {
+    "abyss_ref": "abyss://exec_001/ws_data_001",
+    "assets": [
+      "asset1",
+      "asset2"
+    ],
+    "name": "test-workspace",
+    "root": "/home/workspace"
+  },
+  "trace_hash": "713598f3646b69179d7f29aab73f5c0e"
+}

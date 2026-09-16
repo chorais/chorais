@@ -4,46 +4,93 @@ import argparse
 import json
 import sys
 from dataclasses import asdict, is_dataclass
+from pathlib import Path
 from unittest.mock import Mock
 from typing import Sequence
 
 from chord.bootstrap.run_chord import run_chord_file
 from chord.errors import ChordIngestionError
-from chord.cli_helpers import set_global_no_color
+from chord.cli_helpers import (
+    generate_mermaid_from_json,
+    set_global_no_color,
+    UnifiedOutputFormatter,
+    OutputFormat,
+)
 from chord.test_runner.cli import run_diagnostics as run_test_runner_diagnostics
 from chord.test_runner.cli import run_pipeline as run_test_runner_pipeline
+
+# Import standardized argument parsing from chorais CLI utilities
+try:
+    from chorais.cli.argparse_utils import (
+        add_global_versioning_flags,
+        parse_args_with_standard_behavior,
+        get_output_format_from_args_or_env,
+        should_use_color,
+        create_version_context_from_args,
+        colorize_json_output,
+    )
+except ImportError:
+    # Fallback if not available
+    def add_global_versioning_flags(parser):
+        parser.add_argument('--envelope-version', type=int, choices=[1, 2], default=1,
+                          help='NatosEnvelope version (1=backward compat, 2=namespace-aware)')
+        parser.add_argument('--namespace', type=str, default=None,
+                          help='Abyss namespace prefix (format: prefix/identifier)')
+        parser.add_argument('--output-format', type=str, choices=['json', 'yaml', 'text'], 
+                          dest='output_format',
+                          help='Output format (overrides CHORAIS_OUTPUT_FORMAT)')
+        parser.add_argument('--no-color', action='store_true',
+                          help='Disable ANSI color output')
 
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="chord",
-        description="Run Chord source through the canonical ingestion and runtime pipeline.",
+        description=(
+            "Chord Runtime: Run Chord source through the canonical ingestion and runtime pipeline.\n"
+            "\n"
+            "This command provides orchestrated execution of Chord programs with built-in validation,\n"
+            "diagnostics, visualization, and test-runner support."
+        ),
         epilog=(
             "Examples:\n"
-            "  chord run path/to/file.chord\n"
-            "  chord test path/to/file.chord\n"
-            "  chord explain path/to/file.chord\n"
-            "  chord inspect scena path/to/file.chord\n"
-            "  chord inspect ir path/to/file.chord\n"
-            "  chord inspect effective-ir path/to/file.chord\n"
-            "  chord run path/to/file.chord --no-color\n"
-            "  chord run path/to/file.chord --encoding utf-8"
+            "  # Run a program\n"
+            "  chord run program.chord\n"
+            "\n"
+            "  # Run tests with golden file generation\n"
+            "  chord test program.chord --generate-golden\n"
+            "\n"
+            "  # Visualize the IR as a Mermaid diagram\n"
+            "  chord visualise program.chord --output ir.mmd\n"
+            "\n"
+            "  # Explain diagnostics with JSON output\n"
+            "  chord explain program.chord --output json\n"
+            "\n"
+            "  # Inspect scena artifacts\n"
+            "  chord inspect scena program.chord\n"
+            "\n"
+            "  # Run with custom encoding\n"
+            "  chord run program.chord --encoding utf-8\n"
+            "\n"
+            "Environment Variables:\n"
+            "  CHORAIS_OUTPUT_FORMAT  Set default output format (text, json, yaml).\n"
+            "                         CLI --output flag takes precedence."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument(
-        "--no-color",
-        action="store_true",
-        help="Disable ANSI color output globally for this command invocation.",
-    )
+    
+    # Add global versioning flags BEFORE subparsers
+    add_global_versioning_flags(parser)
+    
     subparsers = parser.add_subparsers(dest="command", required=True)
 
+    # Run command
     run_parser = subparsers.add_parser(
         "run",
-        help="Run a Chord source file through the unified staged pipeline.",
+        help="Execute a Chord source file through the unified staged pipeline.",
         description=(
-            "Run a Chord source file through the unified staged pipeline "
-            "and print canonical runtime JSON output."
+            "Execute a Chord source file through the unified ingestion and runtime pipeline.\n"
+            "Produces canonical runtime JSON output."
         ),
     )
     run_parser.add_argument("path", help="Path to the .chord source file")
@@ -55,13 +102,32 @@ def _build_parser() -> argparse.ArgumentParser:
     run_parser.add_argument(
         "--no-color",
         action="store_true",
-        help="Disable ANSI color output for run-mode errors.",
+        help="Disable ANSI color output for error reporting.",
+    )
+    run_parser.add_argument(
+        "--output",
+        choices=["text", "json", "yaml"],
+        help="Output format (text, json, yaml). Overrides CHORAIS_OUTPUT_FORMAT.",
     )
 
+    # Test command
     test_parser = subparsers.add_parser(
         "test",
-        help="Run staged Chord test-runner validation pipeline.",
-        description="Run staged Chord test-runner validation pipeline.",
+        help="Run validation pipeline with golden file comparison.",
+        description=(
+            "Run Chord test-runner validation pipeline with optional golden file handling.\n"
+            "\n"
+            "The test pipeline includes:\n"
+            "  1. Load & parse source\n"
+            "  2. Build canonical scena\n"
+            "  3. Build intermediate representation (IR)\n"
+            "  4. Build effective IR\n"
+            "  5. Execute runtime\n"
+            "  6. Compare against golden file (if present)\n"
+            "\n"
+            "Use --generate-golden to auto-create missing golden files,\n"
+            "or --update-golden to refresh existing golden files."
+        ),
     )
     test_parser.add_argument("path", help="Path to the .chord source file")
     test_parser.add_argument(
@@ -79,11 +145,64 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Update golden output file instead of validating it.",
     )
+    test_parser.add_argument(
+        "--generate-golden",
+        action="store_true",
+        help="Auto-create golden files when missing.",
+    )
+    test_parser.add_argument(
+        "--no-golden-warning",
+        action="store_true",
+        help="Suppress warnings when golden files are missing.",
+    )
+    test_parser.add_argument(
+        "--output",
+        choices=["text", "json", "yaml"],
+        help="Output format (text, json, yaml). Overrides CHORAIS_OUTPUT_FORMAT.",
+    )
 
+    # Visualise command (NEW)
+    visualise_parser = subparsers.add_parser(
+        "visualise",
+        help="Generate Mermaid diagrams from Chord artifacts.",
+        description=(
+            "Generate deterministic Mermaid diagrams from Chord artifacts.\n"
+            "\n"
+            "Automatically detects artifact type (scena, IR, runtime) from JSON structure.\n"
+            "Can also be used to visualize exported JSON files from previous runs."
+        ),
+    )
+    visualise_parser.add_argument(
+        "path",
+        help="Path to the .chord source file or JSON artifact file",
+    )
+    visualise_parser.add_argument(
+        "--type",
+        choices=["scena", "ir", "runtime", "auto"],
+        default="auto",
+        help="Artifact type to visualize. Auto-detected if not specified.",
+    )
+    visualise_parser.add_argument(
+        "--output",
+        help="Output file for the Mermaid diagram (default: stdout)",
+    )
+    visualise_parser.add_argument(
+        "--encoding",
+        default="utf-8",
+        help="File encoding for reading source (default: utf-8)",
+    )
+
+    # Explain command
     explain_parser = subparsers.add_parser(
         "explain",
-        help="Show stage-by-stage diagnostics summary for a Chord source file.",
-        description="Show structured diagnostics for load/scena/IR/effective-IR stages.",
+        help="Show stage-by-stage diagnostics summary.",
+        description=(
+            "Show structured diagnostics for all pipeline stages:\n"
+            "  - Load: Source parsing and validation\n"
+            "  - Scena: Canonical state machine construction\n"
+            "  - IR: Intermediate representation building\n"
+            "  - Effective IR: Final IR with optimizations"
+        ),
     )
     explain_parser.add_argument("path", help="Path to the .chord source file")
     explain_parser.add_argument(
@@ -91,11 +210,17 @@ def _build_parser() -> argparse.ArgumentParser:
         default="utf-8",
         help="File encoding for reading source (default: utf-8)",
     )
+    explain_parser.add_argument(
+        "--output",
+        choices=["text", "json", "yaml"],
+        help="Output format (text, json, yaml). Overrides CHORAIS_OUTPUT_FORMAT.",
+    )
 
+    # Inspect command
     inspect_parser = subparsers.add_parser(
         "inspect",
-        help="Inspect deterministic diagnostics artifacts for a Chord source file.",
-        description="Inspect scena, IR, or effective-IR diagnostics artifacts.",
+        help="Inspect deterministic diagnostics artifacts.",
+        description="Inspect scena, IR, or effective-IR diagnostics artifacts in detail.",
     )
     inspect_subparsers = inspect_parser.add_subparsers(dest="inspect_target", required=True)
 
@@ -103,12 +228,18 @@ def _build_parser() -> argparse.ArgumentParser:
         target_parser = inspect_subparsers.add_parser(
             inspect_target,
             help=f"Inspect {inspect_target} diagnostics output.",
+            description=f"Detailed inspection of {inspect_target} diagnostics artifacts.",
         )
         target_parser.add_argument("path", help="Path to the .chord source file")
         target_parser.add_argument(
             "--encoding",
             default="utf-8",
             help="File encoding for reading source (default: utf-8)",
+        )
+        target_parser.add_argument(
+            "--output",
+            choices=["text", "json", "yaml"],
+            help="Output format (text, json, yaml). Overrides CHORAIS_OUTPUT_FORMAT.",
         )
 
     return parser
@@ -119,9 +250,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     set_global_no_color(getattr(args, "no_color", False))
 
-    if args.command not in {"run", "test", "explain", "inspect"}:
+    if args.command not in {"run", "test", "explain", "inspect", "visualise"}:
         parser.print_help()
         return 2
+
+    # Handle visualise command
+    if args.command == "visualise":
+        return _handle_visualise(args)
 
     if args.command == "explain":
         return run_test_runner_diagnostics(
@@ -164,13 +299,63 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(json.dumps(payload, sort_keys=True))
         return 0
 
-    return run_test_runner_pipeline(
-        args.path,
-        mode=args.command,
-        encoding=args.encoding,
-        no_color=getattr(args, "no_color", False),
-        update_golden=getattr(args, "update_golden", False),
-    )
+    # Handle test command with new flags
+    if args.command == "test":
+        return run_test_runner_pipeline(
+            args.path,
+            mode=args.command,
+            encoding=args.encoding,
+            no_color=getattr(args, "no_color", False),
+            update_golden=getattr(args, "update_golden", False),
+            generate_golden=getattr(args, "generate_golden", False),
+            suppress_golden_warning=getattr(args, "no_golden_warning", False),
+        )
+
+    return 0
+
+
+def _handle_visualise(args: argparse.Namespace) -> int:
+    """Handle the visualise command.
+    
+    Generates Mermaid diagrams from Chord artifacts.
+    """
+    try:
+        path = Path(args.path)
+        
+        # Try to generate diagram
+        if path.suffix == ".chord":
+            # For .chord files, we'd need to parse and extract artifacts
+            # For now, show a helpful message
+            print(
+                "[info] To visualize a .chord file, first export its IR/scena to JSON, "
+                "then visualize the JSON.",
+                file=sys.stderr,
+            )
+            return 1
+        
+        # For JSON files, generate diagram
+        if path.suffix == ".json":
+            diagram = generate_mermaid_from_json(path, artifact_type=args.type)
+            
+            # Output result
+            if args.output:
+                output_path = Path(args.output)
+                output_path.write_text(diagram, encoding="utf-8")
+                print(f"[ok] Diagram written to: {output_path}")
+                return 0
+            else:
+                print(diagram)
+                return 0
+        
+        print(
+            f"[error] Unsupported file format: {path.suffix}. "
+            "Expected .chord or .json",
+            file=sys.stderr,
+        )
+        return 1
+    except Exception as exc:
+        print(f"[error] Failed to generate diagram: {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

@@ -1,0 +1,17 @@
+flowchart TD
+    subgraph Local["Local System (A)"]
+        A1[Chorais RegistryHub<br/>authoritative local entries]
+        A2[Sutarti Registry Projection Layer]
+    end
+
+    subgraph Remote["Remote Systems (B, C, ...)"]
+        B1[Remote Registry Claims]
+        B2[Remote Metadata<br/>identity + replay + provenance]
+    end
+
+    A1 --> A2
+    B1 --> A2
+    B2 --> A2
+
+    A2 --> C[Deterministic Merge<br/>rank/version/conflict proofs]
+    C --> D[Projected Registry Snapshot]

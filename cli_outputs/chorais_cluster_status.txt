@@ -1,0 +1,4 @@
+usage: chorais [-h] [--no-color]
+               {run,workspace-list,workspace-validate,workspace-overlays,exec-scena,validate-chord,debug,trace,profile,distributed,replay,determinism,lineage,validate,registry,governance,sutarti,web,presence}
+               ...
+chorais: error: argument command: invalid choice: 'cluster' (choose from 'run', 'workspace-list', 'workspace-validate', 'workspace-overlays', 'exec-scena', 'validate-chord', 'debug', 'trace', 'profile', 'distributed', 'replay', 'determinism', 'lineage', 'validate', 'registry', 'governance', 'sutarti', 'web', 'presence')

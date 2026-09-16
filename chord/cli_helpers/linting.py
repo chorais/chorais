@@ -7,6 +7,7 @@ from chord.ir.builder import IRBuilder
 from chord.ir.effective_builder import EffectiveIRBuilder
 from chord.ir.types import ScalarIR
 from chord.parser.ast import parse_chord_text
+from chord.bootstrap.chord_to_scena import _generate_default_scena
 from chorais.runtime.runtime_classes import to_canonical_dict
 from chorais.scena.ast import ScenaAST
 from chorais.scena.validation.api import validate_scena
@@ -33,34 +34,41 @@ def lint_chord_source(source: str, *, filename: str | None = None) -> dict[str, 
         file_ir = IRBuilder().build_file_ir(ast)
 
         if not file_ir.scenas:
-            diagnostics.append(
-                {
-                    "code": "chord.ir_error",
-                    "message": "source contains no scena declaration",
-                    "severity": "error",
-                    "stage": "ir",
-                    "filename": filename,
-                }
-            )
-        else:
-            scena_ir = next(iter(file_ir.scenas.values()))
-            registry = _BootstrapRegistry(dict(file_ir.choruses))
-            effective_ir = EffectiveIRBuilder(file_ir).build_scena_effective_ir(scena_ir, registry)
-            scena_ast = ScenaAST.from_effective_ir(effective_ir)
-            validated = validate_scena(scena_ast, registry=None)
-
-            for item in validated.errors:
-                payload = to_canonical_dict(item)
+            # Backward compatibility: generate a default scena if none declared
+            try:
+                scena_ir = _generate_default_scena(file_ir)
+            except ValueError as exc:
                 diagnostics.append(
                     {
-                        "code": payload.get("code", "scena.validation.unknown"),
-                        "message": payload.get("message", "validation error"),
-                        "severity": payload.get("severity", "error"),
-                        "stage": "validation",
-                        "semantic_path": payload.get("semantic_path"),
-                        "ast_path": payload.get("ast_path", []),
+                        "code": "chord.ir_error",
+                        "message": str(exc),
+                        "severity": "error",
+                        "stage": "ir",
+                        "filename": filename,
                     }
                 )
+                return {"diagnostics": diagnostics}
+        else:
+            scena_ir = next(iter(file_ir.scenas.values()))
+        
+        # Process the scena (whether explicit or default)
+        registry = _BootstrapRegistry(dict(file_ir.choruses))
+        effective_ir = EffectiveIRBuilder(file_ir).build_scena_effective_ir(scena_ir, registry)
+        scena_ast = ScenaAST.from_effective_ir(effective_ir)
+        validated = validate_scena(scena_ast, registry=None)
+
+        for item in validated.errors:
+            payload = to_canonical_dict(item)
+            diagnostics.append(
+                {
+                    "code": payload.get("code", "scena.validation.unknown"),
+                    "message": payload.get("message", "validation error"),
+                    "severity": payload.get("severity", "error"),
+                    "stage": "validation",
+                    "semantic_path": payload.get("semantic_path"),
+                    "ast_path": payload.get("ast_path", []),
+                }
+            )
 
     except ChordIngestionError as exc:
         diagnostics.append(

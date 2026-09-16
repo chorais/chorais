@@ -1,0 +1,4 @@
+Total: 46
+Passed: 45
+Failed: 0
+Skipped: 1

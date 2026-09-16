@@ -1,0 +1,50 @@
+"""Mesh infrastructure for distributed system visualization (CEIT-2.8.5.1)."""
+
+from .adapter import MeshAdapter, get_mesh_adapter
+from .endpoints import router
+from .models import (
+    CertificationMetadata,
+    CertificationStatus,
+    FastlaneMetadata,
+    FastlaneStatus,
+    MeshNode,
+    MeshTopology,
+    NodeCapability,
+    NodeHealth,
+    NodePosture,
+    NodeTrustRank,
+    ProvenanceSummary,
+    RoutingEdge,
+    RoutingPlan,
+    SchemaMetadata,
+    clear_current_mesh_topology,
+    create_mesh_node,
+    create_mesh_topology,
+    get_current_mesh_topology,
+    set_current_mesh_topology,
+)
+
+__all__ = [
+    "MeshAdapter",
+    "get_mesh_adapter",
+    "router",
+    "CertificationMetadata",
+    "CertificationStatus",
+    "FastlaneMetadata",
+    "FastlaneStatus",
+    "MeshNode",
+    "MeshTopology",
+    "NodeCapability",
+    "NodeHealth",
+    "NodePosture",
+    "NodeTrustRank",
+    "ProvenanceSummary",
+    "RoutingEdge",
+    "RoutingPlan",
+    "SchemaMetadata",
+    "clear_current_mesh_topology",
+    "create_mesh_node",
+    "create_mesh_topology",
+    "get_current_mesh_topology",
+    "set_current_mesh_topology",
+]

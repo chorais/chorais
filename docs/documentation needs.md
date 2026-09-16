@@ -1,23 +1,3 @@
-Absolutely — this is the right moment to zoom out and capture the **full documentation surface area** we’ll eventually need, *without* diluting the architectural/specification thread we’re in right now.
-
-What you want is a **high‑level, structured inventory** of everything that must exist for Chord, Choruses, Personas, Clusters, Scena, Governance, and the Runtime to be:
-
-- understandable  
-- teachable  
-- adoptable  
-- maintainable  
-- internally consistent  
-- externally coherent  
-
-…and then we park it until implementation stabilises.
-
-Below is that inventory — the “documentation blueprint” — organised into the major categories we’ll eventually need to produce.
-
-This is not the documentation itself.  
-It’s the **map of the documentation**.
-
----
-
 # **📘 Chord / Choruses Documentation Blueprint (High‑Level Inventory)**  
 *A complete list of what we will eventually need to write, once the implementation and spec stabilise.*
 

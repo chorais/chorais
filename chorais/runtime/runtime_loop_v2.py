@@ -11,6 +11,7 @@ from .invocation_executor_v2 import InvocationExecutionErrorV2, InvocationExecut
 from .invocation_planner_v2 import InvocationPlanningErrorV2, InvocationPlannerV2
 from .persona_gate_v2 import PersonaGateErrorV2, PersonaGateV2
 from .recovery_v2 import RecoveryEngineV2
+from .replay_validation import ReplayValidationPipeline
 from .routing_v2 import RoutingErrorV2, RoutingV2
 from .sealing_v2 import SealedRuntimeArtifactsV2, SealingEngineV2
 from .state_transition_v2 import StateTransitionEngineV2
@@ -110,6 +111,11 @@ class RuntimeLoopV2:
 
         try:
             self._validate_intake_contract(normalized_request)
+            
+            # HITL-3 Batch D: Validate replay envelope before execution
+            replay_reference = normalized_request.get("replay_reference") or {}
+            if replay_reference:
+                self._validate_replay_envelope(replay_reference)
 
             persona_decision = self._persona_gate.evaluate(normalized_request["persona_context"])
             effective_ir = self._apply_persona_recovery_policy(
@@ -450,6 +456,34 @@ class RuntimeLoopV2:
                     message="determinism_profile.profile_id is required",
                     metadata={"field": "determinism_profile.profile_id"},
                 )
+
+    def _validate_replay_envelope(self, replay_reference: Mapping[str, Any]) -> None:
+        """
+        HITL-3 Batch D: Validate replay envelope before execution.
+        
+        Runs full validation pipeline to ensure:
+        - Scena validation
+        - Governance validation
+        - Persona/profile validation
+        - Registry validation
+        - EffectiveIR validation
+        
+        Raises ReplayModeErrorV2 if envelope contains invalid data.
+        """
+        pipeline = ReplayValidationPipeline()
+        result = pipeline.validate(replay_reference)
+        
+        if not result.is_valid:
+            # Convert validation errors to deterministic JSON
+            error_details = {
+                "validation_errors": [e.to_dict() for e in result.errors],
+                "validation_warnings": [w.to_dict() for w in result.warnings],
+            }
+            raise ReplayModeErrorV2(
+                code="E-REPLAY-VALIDATION-FAILED",
+                message=f"replay envelope validation failed: {len(result.errors)} error(s)",
+                metadata=error_details,
+            )
 
     def _apply_persona_recovery_policy(
         self,

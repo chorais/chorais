@@ -1,0 +1,99 @@
+[1m[36m[diag] inspect effective-ir[0m
+{
+  "artifact": {
+    "allow": {
+      "patterns": {}
+    },
+    "artifact_graph": {
+      "assemblies": [
+        "SkyAnswer@1.0"
+      ],
+      "choruses": [
+        "SkyExplanation@1.0"
+      ],
+      "clusters": [],
+      "personas": [
+        "Researcher@1.0"
+      ]
+    },
+    "deny": {
+      "patterns": {}
+    },
+    "entry_stage": null,
+    "governance_envelope": {
+      "behavioral": {},
+      "compatibility": {
+        "postures": {
+          "items": [
+            {
+              "value": "chorais@1.0.0"
+            }
+          ]
+        }
+      },
+      "ethics": {},
+      "forensics": {},
+      "governance": {},
+      "identity": {},
+      "lifecycle": {},
+      "metadata": {},
+      "posture_ref": null,
+      "profiles": [
+        "chorais@1.0"
+      ]
+    },
+    "ingress": {
+      "entries": {}
+    },
+    "memory": {
+      "values": {
+        "sky_answer": {
+          "entries": {
+            "scope": {
+              "value": "session"
+            },
+            "writable": {
+              "value": true
+            }
+          }
+        }
+      }
+    },
+    "metadata": {},
+    "name": "SkyRun",
+    "providers": {
+      "values": {
+        "ollama": {
+          "entries": {
+            "backend": {
+              "value": "ollama"
+            },
+            "model": {
+              "value": "llama3"
+            }
+          }
+        }
+      }
+    },
+    "registry": {
+      "entries": {}
+    },
+    "resources": {
+      "categories": {}
+    },
+    "run": {
+      "name": "SkyExplanation",
+      "version": "1.0"
+    },
+    "safety": {
+      "values": {}
+    },
+    "stages": {},
+    "uses": [],
+    "version": "1.0.0"
+  },
+  "command": "inspect",
+  "file": "/home/calum/dev/chorais/tests/fixtures/breakthrough/sky_blue.chord",
+  "scena_key": "SkyRun@1.0.0",
+  "target": "effective-ir"
+}

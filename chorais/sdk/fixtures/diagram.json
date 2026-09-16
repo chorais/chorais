@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-09-09T00:00:00Z",
+  "envelope_kind": "output",
+  "envelope_type": "output.diagram",
+  "id": "diag_fixture_001",
+  "metadata": {
+    "execution_id": "exec_001",
+    "format": "mermaid"
+  },
+  "natos_version": "1.0.0",
+  "payload": {
+    "abyss_ref": "abyss://exec_001/diag_data_001",
+    "content": "graph TD\\n  A[Start] --> B[Process]\\n  B --> C[End]",
+    "diagram_type": "flowchart"
+  },
+  "trace_hash": "de716b4858ae367509af271aed9a1fec"
+}

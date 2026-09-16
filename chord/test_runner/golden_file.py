@@ -31,8 +31,17 @@ def compare_golden(
     source_path: Path,
     actual_payload: dict[str, Any],
     update: bool = False,
+    generate: bool = False,
+    suppress_warning: bool = False,
 ) -> GoldenComparison:
     """Compare runtime payload against a golden file.
+    
+    Args:
+        source_path: Path to the source file.
+        actual_payload: The actual runtime payload to compare/store.
+        update: If True, update the golden file with the actual payload.
+        generate: If True, auto-create golden files when missing.
+        suppress_warning: If True, suppress warnings when golden files are missing.
 
     TODO: Add semantic diff reporting for mismatch diagnostics.
     """
@@ -48,12 +57,43 @@ def compare_golden(
             message="golden file updated",
         )
 
+    if generate:
+        # Auto-create golden files when missing
+        if not path.exists():
+            path.write_text(encoded, encoding="utf-8")
+            return GoldenComparison(
+                matched=True,
+                path=path,
+                exists=True,
+                message="golden file generated (missing file auto-created)",
+            )
+        # If file exists, proceed to normal comparison
+        expected = path.read_text(encoding="utf-8")
+        if expected == encoded:
+            return GoldenComparison(
+                matched=True,
+                path=path,
+                exists=True,
+                message="golden file matched",
+            )
+        return GoldenComparison(
+            matched=False,
+            path=path,
+            exists=True,
+            message="golden file mismatch",
+        )
+
     if not path.exists():
+        message = (
+            "golden file not found; comparison skipped"
+            if suppress_warning
+            else "golden file not found; comparison skipped (use --generate-golden to auto-create)"
+        )
         return GoldenComparison(
             matched=True,
             path=path,
             exists=False,
-            message="golden file not found; comparison skipped",
+            message=message,
         )
 
     expected = path.read_text(encoding="utf-8")

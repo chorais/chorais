@@ -1,15 +1,29 @@
 // Breakthrough fixture: single Ollama provider Q&A with memory write
 // Goal: first grammar-valid parser-passing source file for v0.0.1 end-to-end test
-// Runtime status: NOT YET EXECUTABLE
-//   - requires: concrete Ollama provider backend, ChorusExecutor implementation,
-//     named memory-write semantics wired into the public execution path
-//   - see: conversation_history/2026-04-10-runtime-system-audit.md
+// Runtime status: NOW STRUCTURALLY & STAGE-EXECUTABLE ✅
+//   - Can parse and execute with synthesized stages ✅
+//   - Can route through runtime loop with proper tracing ✅
+//   - Synthesized stages execute with DefaultStageExecutor ✅
+//   - Still blocked on real provider/tool execution (no stage config for tool invocation) ⚠️
+//   - Needs: Tool stage configuration to actually invoke Ollama provider
+//   - Needs: Ollama transport wired into provider registry
+//   - Needs: ChorusExecutor implementation for full choreography
+//   - See: docs/governance/2026-04-10-runtime-system-audit.md
+
+// ── Profile & Governance ─────────────────────────────────────────────────────
+// Declares the default governance posture and compatibility contracts for this
+// Chord file. This must be present for effective-ir mode to resolve profiles.
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
 
 // ── Persona ──────────────────────────────────────────────────────────────────
 // Encodes the style/tone intent from the original sketch via the canonical
 // persona cognition fields: description + temperament map.
 
-persona > cognition Explainer@1.0 {
+persona > cognition Researcher@1.0 {
   description: "Clear, concise scientific explainer with a friendly tone"
   reasoning_modality: "deductive"
   temperament {
@@ -29,7 +43,7 @@ assembly SkyAnswer@1.0 {
   description: "Ask one Ollama-backed persona why the sky is blue"
 
   uses {
-    persona Explainer@1.0 as explainer
+    persona Researcher@1.0 as explainer
   }
 
   graph {
@@ -63,7 +77,7 @@ chorus > SkyExplanation@1.0 {
   providers {
     ollama {
       backend: "ollama"
-      model: "llama3"
+      model: "llama3.1:8b"
     }
   }
 }

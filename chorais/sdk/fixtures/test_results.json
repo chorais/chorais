@@ -1,0 +1,19 @@
+{
+  "created_at": "2026-09-09T00:00:00Z",
+  "envelope_kind": "output",
+  "envelope_type": "output.test_results",
+  "id": "tests_fixture_001",
+  "metadata": {
+    "execution_id": "exec_001",
+    "test_suite": "suite_001"
+  },
+  "natos_version": "1.0.0",
+  "payload": {
+    "abyss_ref": "abyss://exec_001/test_data_001",
+    "failed": 0,
+    "passed": 45,
+    "skipped": 1,
+    "total": 46
+  },
+  "trace_hash": "29a32017943ed3a935092c91d6842a1f"
+}

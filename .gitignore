@@ -75,4 +75,21 @@ code-archive/**
 ehthumbs.db
 Desktop.ini
 
-conversation_history/**
+# ==============================
+# REORGANIZATION NOTES (Sept 2026)
+# ==============================
+# DO NOT ignore conversation_history/ — all session logs are tracked
+# DO NOT ignore docs/ — all documentation is tracked
+# DO NOT ignore scripts/ — all utility scripts are tracked
+# DO NOT ignore tests/results/ — all test outputs are tracked
+# Empty folders use .gitkeep to enable tracking
+
+# Exclude only temporary build artifacts and caches
+scripts/__pycache__/
+tests/__pycache__/
+tests/results/__pycache__/
+
+# Build artifacts (generated, not tracked)
+_runtime.egg-info/
+chorus_runtime.egg-info/
+*.egg-info/

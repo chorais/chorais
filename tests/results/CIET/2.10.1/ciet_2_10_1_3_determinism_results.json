@@ -1,0 +1,62 @@
+{
+  "canonical_hashes": {
+    "Context Determinism": "12e2fee3e66b50453bebf2e816cba29e86c97483f16474484dfa69543a704836",
+    "DeterministicRuntime Determinism": "eee989933299f68a2168386d3bc6f13d25f5ec6b86fd689baf883a500a44647e",
+    "ECE Enforcement Determinism": "d23a7b3862093885d261a74404658e7e1ba49001e78a4fdb4fdc711827349c37",
+    "PersonaExecutor Determinism": "74c0ba968a32fc184b6e8a79634a18cfbdb8829c58e2cd03cd97ff620997f2e7",
+    "Provider Adapter Determinism": "d3d89af70d3ad9502edc78cb8d7d4246b5a9b696e13486eeeee4c997cbfe68c2",
+    "RuntimeRegistryHub Determinism": "2948ac956152b6a8526e33cbf82c4be28030c81e4e6cb9defe3e1552e03676b8"
+  },
+  "execution_date": "2026-08-21",
+  "summary": {
+    "failed": 0,
+    "pass_rate": "100.0%",
+    "passed": 6,
+    "total_tests": 6
+  },
+  "test_results": [
+    {
+      "all_identical": true,
+      "canonical_hash": "2948ac956152b6a8526e33cbf82c4be28030c81e4e6cb9defe3e1552e03676b8",
+      "loads": 3,
+      "status": "\u2713 PASS",
+      "test_name": "RuntimeRegistryHub Determinism"
+    },
+    {
+      "all_identical": true,
+      "canonical_hash": "74c0ba968a32fc184b6e8a79634a18cfbdb8829c58e2cd03cd97ff620997f2e7",
+      "starts": 3,
+      "status": "\u2713 PASS",
+      "test_name": "PersonaExecutor Determinism"
+    },
+    {
+      "all_identical": true,
+      "canonical_hash": "12e2fee3e66b50453bebf2e816cba29e86c97483f16474484dfa69543a704836",
+      "snapshots": 3,
+      "status": "\u2713 PASS",
+      "test_name": "Context Determinism",
+      "validation_errors": []
+    },
+    {
+      "all_identical": true,
+      "canonical_hash": "d3d89af70d3ad9502edc78cb8d7d4246b5a9b696e13486eeeee4c997cbfe68c2",
+      "invocations": 3,
+      "status": "\u2713 PASS",
+      "test_name": "Provider Adapter Determinism"
+    },
+    {
+      "all_identical": true,
+      "canonical_hash": "d23a7b3862093885d261a74404658e7e1ba49001e78a4fdb4fdc711827349c37",
+      "evaluations": 3,
+      "status": "\u2713 PASS",
+      "test_name": "ECE Enforcement Determinism"
+    },
+    {
+      "all_identical": true,
+      "canonical_hash": "eee989933299f68a2168386d3bc6f13d25f5ec6b86fd689baf883a500a44647e",
+      "runs": 3,
+      "status": "\u2713 PASS",
+      "test_name": "DeterministicRuntime Determinism"
+    }
+  ]
+}

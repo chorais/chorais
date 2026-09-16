@@ -23,6 +23,8 @@ bridge boundary.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
+from pathlib import Path
 
 from chord.errors import (
     ChordCanonicalisationError,
@@ -31,6 +33,7 @@ from chord.errors import (
     ChordParseError,
     ChordScenaValidationError,
 )
+from chord.stdlib.loader import StandardLibrary, StdlibRegistry
 from chorais.scena.ast import ScenaAST
 from chorais.scena.canonical import CanonicalScena
 from chorais.scena.canonicalisation.api import canonicalise
@@ -38,7 +41,7 @@ from chorais.scena.expansion.api import expand_scena
 from chorais.scena.validation.api import validate_scena
 from chord.ir.builder import IRBuilder
 from chord.ir.effective_builder import EffectiveIRBuilder
-from chord.ir.types import ScalarIR
+from chord.ir.types import ScalarIR, ScenaIR, RunChorusIR
 from chord.parser.ast import parse_chord_text
 
 
@@ -59,6 +62,104 @@ class _BootstrapRegistry:
 
     def merged_registry_entries(self) -> dict[str, ScalarIR]:
         return {}
+
+
+def _load_stdlib_registry_for_bootstrap() -> StdlibRegistry | None:
+    """Load the StdlibRegistry for governance profile resolution.
+    
+    Attempts to locate and load the standard library from:
+    1. CHORAIS_STD_DIR environment variable
+    2. Repository-local standard_library/ directory
+    3. Current working directory standard_library/
+    
+    Returns:
+        Populated StdlibRegistry, or None if stdlib cannot be located/loaded
+    """
+    stdlib_path = None
+    
+    # Try CHORAIS_STD_DIR environment variable first
+    env_path = os.environ.get("CHORAIS_STD_DIR")
+    if env_path:
+        stdlib_path = Path(env_path)
+        if stdlib_path.exists() and stdlib_path.is_dir():
+            try:
+                registry = StdlibRegistry()
+                StandardLibrary.load_all(registry, base_path=stdlib_path)
+                return registry
+            except Exception:
+                pass
+    
+    # Try cwd/standard_library
+    cwd_stdlib = Path.cwd() / "standard_library"
+    if cwd_stdlib.exists() and cwd_stdlib.is_dir():
+        try:
+            registry = StdlibRegistry()
+            StandardLibrary.load_all(registry, base_path=cwd_stdlib)
+            return registry
+        except Exception:
+            pass
+    
+    # Try parent directories (up to 5 levels)
+    current = Path.cwd()
+    for _ in range(5):
+        parent_stdlib = current.parent / "standard_library"
+        if parent_stdlib.exists() and parent_stdlib.is_dir():
+            try:
+                registry = StdlibRegistry()
+                StandardLibrary.load_all(registry, base_path=parent_stdlib)
+                return registry
+            except Exception:
+                pass
+        current = current.parent
+        if current == current.parent:  # Reached filesystem root
+            break
+    
+    return None
+
+
+def _generate_default_scena(file_ir) -> ScenaIR:
+    """Generate a default scena when none is explicitly declared.
+    
+    This enables backward compatibility with chord files that don't have
+    an explicit scena block. The default scena simply runs the first
+    chorus declared in the file.
+    
+    Args:
+        file_ir: ChordFileIR containing choruses and other declarations
+        
+    Returns:
+        ScenaIR with minimal configuration to run a chorus
+        
+    Raises:
+        ValueError: If no choruses are present in the file
+    """
+    if not file_ir.choruses:
+        raise ValueError(
+            "Cannot generate default scena: no choruses declared in source"
+        )
+    
+    # Use the first chorus as the default target
+    chorus_key = next(iter(file_ir.choruses.keys()))
+    chorus_ir = file_ir.choruses[chorus_key]
+    
+    # Extract name and version from the chorus IR (not the key)
+    chorus_name = chorus_ir.name
+    chorus_version = chorus_ir.version
+    
+    # Generate a default scena that delegates to the chorus
+    default_scena = ScenaIR(
+        name="DefaultScena",
+        version="1.0",
+        run=RunChorusIR(
+            name=chorus_name,
+            version=chorus_version,
+        ),
+        stages={},  # No explicit stages; all execution happens via chorus
+        entry_stage=None,
+    )
+    
+    return default_scena
+
 
 
 def chord_to_scena(
@@ -122,17 +223,23 @@ def chord_to_scena(
         ) from exc
 
     if not file_ir.scenas:
-        raise ChordIRError(
-            "source contains no scena declaration",
-            filename=filename,
-        )
-
-    scena_ir = next(iter(file_ir.scenas.values()))
+        # Backward compatibility: generate a default scena if none declared
+        try:
+            default_scena = _generate_default_scena(file_ir)
+            scena_ir = default_scena
+        except ValueError as exc:
+            raise ChordIRError(
+                str(exc),
+                filename=filename,
+            ) from exc
+    else:
+        scena_ir = next(iter(file_ir.scenas.values()))
 
     # ── 3. ChordIRError — effective IR ──────────────────────────────────────
     try:
         registry = _BootstrapRegistry(choruses=dict(file_ir.choruses))
-        effective_ir = EffectiveIRBuilder(file_ir).build_scena_effective_ir(
+        stdlib_registry = _load_stdlib_registry_for_bootstrap()
+        effective_ir = EffectiveIRBuilder(file_ir, stdlib_registry=stdlib_registry).build_scena_effective_ir(
             scena_ir, registry
         )
     except Exception as exc:

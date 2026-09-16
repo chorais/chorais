@@ -3,26 +3,26 @@ profile chorais@1.0 {
   compatibility: { postures ["chorais@1.0.0"] }
 }
 
-persona > cognition Worker@1.0 {
+persona > cognition Worker@1.0.0 {
   description: "worker"
 }
 
-persona > cognition Reviewer@1.0 {
+persona > cognition Reviewer@1.0.0 {
   description: "reviewer"
 }
 
-assembly Main@1.0 {
+assembly Main@1.0.0 {
   description: "main assembly"
 }
 
-assembly Backup@1.0 {
+assembly Backup@1.0.0 {
   description: "backup assembly"
 }
 
-chorus > FullSuite@1.0 {
+chorus > FullSuite@1.0.0 {
   assemblies {
-    alpha Main@1.0
-    beta Backup@1.0
+    alpha Main@1.0.0
+    beta Backup@1.0.0
   }
   routing {
     default: "alpha"
@@ -30,7 +30,7 @@ chorus > FullSuite@1.0 {
     alpha: { target: "beta" }
   }
   providers {
-    llm: "openai"
+    llm: "ollama"
   }
   memory {
     enabled: true
@@ -43,10 +43,39 @@ chorus > FullSuite@1.0 {
     timeout: "30s"
   }
   uses {
-    persona Worker@1.0 as worker
-    persona Reviewer@1.0 as reviewer
+    persona Worker@1.0.0 as worker
+    persona Reviewer@1.0.0 as reviewer
   }
   metadata {
     owner: "team-chorus"
+  }
+}
+
+scena > FullSuiteScena@1.0.0 {
+  stage ProcessInput {
+    tool file_read(path: "input.txt", provider_id: "intrinsic.local")
+    goto Validate
+  }
+
+  stage Validate {
+    tool json_validate(json_text: "{\"status\":\"ok\"}", provider_id: "intrinsic.local")
+    goto ProcessQuery
+  }
+
+  stage ProcessQuery {
+    # Demonstrates query usage: reference the passed --query parameter
+    tool answer_query(query: "${input.query}", context: "my_research", provider_id: "intrinsic.local")
+    goto Complete
+  }
+
+  stage Complete {}
+
+  run {
+    chorus: FullSuite@1.0.0
+  }
+
+  metadata {
+    example: "full-suite-chorus-execution"
+    capability_model: "file_read+json_validate"
   }
 }

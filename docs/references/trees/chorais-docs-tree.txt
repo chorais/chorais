@@ -1,0 +1,1010 @@
+docs
+├── CEIT-2.8.10-IMPLEMENTATION-REPORT.md
+├── CEIT-2.8.5.4-IMPLEMENTATION-REPORT.md
+├── CEIT_TEST_0_1_FULL_REPORT.md
+├── adr
+│   ├── 0001-runtime-registry-hub-architecture.md
+│   ├── 0002-canonical-registry-contract.md
+│   ├── 0003-registry-metadata-model.md
+│   ├── 0004-registry-precedence-model.md
+│   ├── 0005-registry-provenance-model.md
+│   ├── 0006-registry-version-compatibility-model.md
+│   ├── 0007-registry-security-model.md
+│   ├── 0008-federation-readiness-contract.md
+│   ├── 0009-shim-boundary-migration-contract.md
+│   ├── 0010-registry-provenance-contract.md
+│   ├── 0011-provenance-invariants.md
+│   ├── 0012-provenance-serialization-format.md
+│   ├── 0013-provenance-governance-semantics.md
+│   ├── 0014-registry-version-compatibility-model.md
+│   ├── 0015-version-compatibility-invariants.md
+│   ├── 0016-deprecation-lifecycle-model.md
+│   ├── 0017-compatibility-governance-semantics.md
+│   ├── 0018-loader-discovery-security-gate.md
+│   ├── 0019-registry-trust-model.md
+│   ├── 0020-registry-signature-verification-model.md
+│   ├── 0021-registry-tamper-detection-model.md
+│   ├── 0022-security-governance-semantics.md
+│   ├── 0023-canonical-precedence-model.md
+│   ├── 0024-canonical-overlay-model.md
+│   ├── 0025-override-semantics.md
+│   ├── 0026-precedence-governance-semantics.md
+│   ├── 0027-precedence-invariants.md
+│   ├── 0028-canonical-governance-metadata-model.md
+│   ├── 0029-governance-metadata-invariants.md
+│   ├── 0030-governance-metadata-merge-semantics.md
+│   ├── 0031-governance-metadata-override-semantics.md
+│   ├── 0032-governance-metadata-governance-semantics.md
+│   ├── 0033-shim-boundary-contract.md
+│   ├── 0034-shim-lifecycle-model.md
+│   ├── 0035-shim-migration-strategy.md
+│   ├── 0036-shim-removal-plan.md
+│   ├── 0037-shim-removal-criteria.md
+│   ├── 0038-shim-replacement-mapping.md
+│   ├── 0039-shim-governance-semantics.md
+│   ├── 0040-shim-invariants.md
+│   ├── 0041-registry-contract-test-matrix.md
+│   ├── 0042-registry-test-taxonomy.md
+│   ├── 0043-registry-test-invariants.md
+│   ├── 0044-registry-test-error-semantics.md
+│   ├── 0045-registry-test-coverage-requirements.md
+│   ├── 0046-federation-readiness-contract.md
+│   ├── 0047-federation-metadata-model.md
+│   ├── 0048-federation-trust-model.md
+│   ├── 0049-federation-precedence-model.md
+│   ├── 0050-federation-conflict-arbitration-rules.md
+│   ├── 0051-federation-governance-semantics.md
+│   ├── 0052-federation-invariants.md
+│   ├── 0053-canonical-architecture-diagram-set.md
+│   ├── 0054-canonical-governance-policy-set.md
+│   ├── 0055-golden-test-integration-model.md
+│   ├── 0056-x8-revalidation-requirement.md
+│   ├── 0057-architecture-drift-governance.md
+│   ├── 0058-scena-lifecycle-contract.md
+│   ├── 0059-scena-retention-policy-specification.md
+│   ├── 0060-fugue-knowledge-reintegration.md
+│   ├── 0061-docs-index-refinement.md
+│   ├── 0062-ide-vscode.md
+│   ├── 0063-ide-zed.md
+│   ├── 0064-blueprints.md
+│   ├── 0064-ecosystem-blueprints.md
+│   ├── 0065-blueprints-audit.md
+│   ├── 0066-agent-context-bundles.md
+│   ├── 0067-scena-pattern-library.md
+│   ├── 0068-provider-capability-catalogue.md
+│   ├── 0069-blueprints-publishing.md
+│   ├── 0070-docs-site-automation.md
+│   ├── 0071-runtime-contract-suite.md
+│   ├── 0072-agent-bundle-publishing.md
+│   ├── 0073-cli-diagnostics-entrypoints.md
+│   ├── 0074-runtime-loop-v2.md
+│   ├── 0075-error-propagation-and-recovery-v2.md
+│   ├── 0076-scena-semantics-v2.md
+│   ├── 0077-ir-v2.md
+│   ├── 0078-effective-ir-v2.md
+│   ├── 0079-runtime-debugger-v1.md
+│   ├── 0080-debugger-cli-integration.md
+│   ├── 0081-cli-boundary-split.md
+│   ├── 0082-trace-viewer-v1.md
+│   ├── 0083-profiler-v1.md
+│   ├── 0084-distributed-execution-visualiser-v1.md
+│   ├── 0085-replay-inspector-v1.md
+│   ├── 0086-determinism-visualiser-v1.md
+│   ├── 0087-lineage-debugger-v1.md
+│   └── README.md
+├── architecture
+│   ├── x11-runtime-wiring-blueprint.md
+│   ├── x6-canonical-registry-architecture-governance-diagrams.md
+│   └── x6-x7-updated-governance-diagrams.md
+├── audit
+│   ├── 2026-06-04-chorais-registry-stdlib-deep-audit.md
+│   ├── CIET1.x-2.4-alignment-report.md
+│   ├── CIET2.4.2-semantic-audit-quiz-gate.md
+│   ├── ceit-2.7.0-distributed-substrate-audit-and-design.md
+│   ├── chorais -v1-master-audit.md
+│   ├── github-copilot-delivery-progress.md
+│   ├── ms-copilot-delivery-rpogressreport.md
+│   ├── release-v1.0-lane-c-sidas.md
+│   ├── release-v1.0-lane-c-verification.md
+│   ├── release-v1.0-path-b-sidas.md
+│   ├── release-v1.0-persona-sidas.md
+│   ├── release-v1.0-persona-verification-matrix.md
+│   └── release-v1.0-persona-verification.md
+├── chord
+│   ├── dotted_identifier_policy.md
+│   ├── grammar_reference.md
+│   ├── language_overview.md
+│   ├── references_and_paths.md
+│   └── scena_syntax.md
+├── cognition-debugger-integration.md
+├── cognition-engine-architecture.md
+├── cognition-engine-runtime.md
+├── contributing
+│   ├── README.md
+│   ├── X7_1_IMPLEMENTATION_SUMMARY.md
+│   ├── X7_1_QUICK_REFERENCE.md
+│   ├── agent-bundle-publishing.md
+│   ├── agent-context-bundles.md
+│   ├── blueprints-audit.md
+│   ├── blueprints-publishing.md
+│   ├── blueprints.md
+│   ├── bootstrap--tranche-X.8.6--bootstrap-validation.md
+│   ├── bootstrap--tranche-X.8.6--ingress-analysis.md
+│   ├── bootstrap--tranche-X.8.6--tranche-activation.md
+│   ├── cli-diagnostics.md
+│   ├── docs-index-refinement.md
+│   ├── docs-site-automation.md
+│   ├── ecosystem-blueprints.md
+│   ├── fugue-knowledge-reintegration.md
+│   ├── ide-vscode.md
+│   ├── ide-zed.md
+│   ├── provider-capability-catalogue.md
+│   ├── runtime-contract-suite.md
+│   ├── scena-pattern-library.md
+│   ├── testing--canon.md
+│   ├── testing--governance-failure-tests.md
+│   ├── testing--governance-fixtures.md
+│   ├── testing--governance-merge-tests.md
+│   ├── testing--governance-posture-tests.md
+│   ├── testing--replay.md
+│   ├── testing--runtime-fixtures-x58.md
+│   ├── testing--test_chorus_metadata_semantics_c20.md
+│   └── testing--x8-scena-doc-ingestion-test-suite-prompt.md
+├── conversation_history
+│   ├── 2026-07-13-CEIT-2.5.0-session-log.md
+│   ├── 2026-07-13-CEIT-2.5.1-session-log.md
+│   ├── 2026-07-13-CEIT-2.5.10-session-log.md
+│   ├── 2026-07-13-CEIT-2.5.11-session-log.md
+│   ├── 2026-07-13-CEIT-2.5.12-session-log.md
+│   ├── 2026-07-13-CEIT-2.5.13-session-log.md
+│   ├── 2026-07-13-CEIT-2.5.2-session-log.md
+│   ├── 2026-07-13-CEIT-2.5.3-session-log.md
+│   ├── 2026-07-13-CEIT-2.5.4-session-log.md
+│   ├── 2026-07-13-CEIT-2.5.5-session-log.md
+│   ├── 2026-07-13-CEIT-2.5.6-session-log.md
+│   ├── 2026-07-13-CEIT-2.5.7-session-log.md
+│   ├── 2026-07-13-CEIT-2.5.8-session-log.md
+│   ├── 2026-07-13-CEIT-2.5.9-session-log.md
+│   ├── 2026-07-13-CIET1.x-2.4-session-log.md
+│   ├── 2026-07-14-CEIT-2.5.14-session-log.md
+│   ├── 2026-07-14-CEIT-2.6.0-session-log.md
+│   ├── 2026-07-14-CEIT-2.6.1-session-log.md
+│   ├── 2026-07-14-CEIT-2.6.2-session-log.md
+│   ├── 2026-07-14-CEIT-2.6.3-session-log.md
+│   ├── 2026-07-14-CEIT-2.6.3.V1-session-log.md
+│   ├── 2026-07-14-CEIT-2.6.4-session-log.md
+│   ├── 2026-07-14-CEIT-2.6.5-session-log.md
+│   └── 2026-07-14-CEIT-2.6.V2-session-log.md
+├── design
+│   ├── architecture
+│   │   ├── README.md
+│   │   ├── canonicalisation-architecture.md
+│   │   ├── chord-chorais-boundary.md
+│   │   ├── diagrams
+│   │   │   └── high-level-architecture.mmd
+│   │   ├── ir-dependency-graph.md
+│   │   ├── runtime_data_model.md
+│   │   └── runtime_invariants.md
+│   ├── beta-roadmap
+│   │   ├── beta-readiness-plan.md
+│   │   └── beta-tranche-map.md
+│   ├── capabilities
+│   │   ├── core
+│   │   │   ├── contracts
+│   │   │   │   ├── core-identity-contract.md
+│   │   │   │   └── core-precedence-model.md
+│   │   │   ├── identity
+│   │   │   ├── protected-core-model.md
+│   │   │   ├── protection
+│   │   │   └── x13-core-impl-tranche-definition.md
+│   │   ├── memory
+│   │   │   └── memory-pack-v1-design.md
+│   │   ├── orchestration
+│   │   │   ├── orchestration-batching-contract.md
+│   │   │   ├── orchestration-pack-v1.md
+│   │   │   ├── orchestration-parallelism-contract.md
+│   │   │   └── orchestration-retry-policy.md
+│   │   ├── pipes
+│   │   │   ├── contracts
+│   │   │   │   ├── pipe-chain-execution-contract.md
+│   │   │   │   ├── pipe-chain-governance-contract.md
+│   │   │   │   ├── pipe-chain-metadata-schema.md
+│   │   │   │   ├── pipe-execution-contract.md
+│   │   │   │   ├── pipe-governance-contract.md
+│   │   │   │   └── pipe-metadata-schema.md
+│   │   │   ├── pipe-chains-pack-v1.md
+│   │   │   ├── pipe-subsystem-architecture-note.md
+│   │   │   └── pipes-pack-v1.md
+│   │   ├── providers
+│   │   │   ├── provider-federation-contract.md
+│   │   │   ├── provider-health-metadata.md
+│   │   │   ├── provider-pack-v1-design.md
+│   │   │   ├── provider-policy-contract.md
+│   │   │   ├── provider-registry-v2.md
+│   │   │   └── provider-routing-schema.md
+│   │   ├── rag
+│   │   │   ├── rag-chunking-policy.md
+│   │   │   ├── rag-pack-v1.1.md
+│   │   │   ├── rag-pipeline-contract.md
+│   │   │   └── rag-reranker-contract.md
+│   │   └── tools
+│   │       ├── intrinsic-tools.md
+│   │       ├── provider-backed-tools.md
+│   │       ├── provider-binding-contract.md
+│   │       ├── tool-execution-contract.md
+│   │       ├── tool-governance-contract.md
+│   │       ├── tool-metadata-schema.md
+│   │       └── tools-pack-v1.md
+│   ├── chorais
+│   │   ├── cognition-engine-api.md
+│   │   ├── cognition-engine-folder-structure.md
+│   │   ├── cognition-engine-integration.md
+│   │   ├── cognition-engine-mvp-plan.md
+│   │   ├── diagrams
+│   │   │   └── persona-cognition-engine.mmd
+│   │   ├── local-exdcution-sequence.mmd
+│   │   ├── persona-cluster-runtime-mapping.md
+│   │   └── persona-cognition-engine.md
+│   ├── chord
+│   │   ├── filters.md
+│   │   └── interpolation.md
+│   ├── cognition
+│   │   ├── cognition-engine-determinism-charter.md
+│   │   ├── cognitive-execution-contract.md
+│   │   ├── cognitive-input-contract.md
+│   │   ├── cognitive-memory-contract.md
+│   │   ├── cognitive-persona-contract.md
+│   │   ├── cognitive-replay-contract.md
+│   │   ├── cognitive-response-contract.md
+│   │   ├── cognitive-safety-contract.md
+│   │   ├── cognitive-semantic-contract.md
+│   │   ├── cognitive-tooluse-contract.md
+│   │   ├── contract-hardening-plan.md
+│   │   ├── execution-envelope-contract.md
+│   │   ├── execution-layer-enforcement-contract.md
+│   │   ├── gap-to-prompt-mapping-governance-impact.md
+│   │   ├── intake.md
+│   │   ├── ledger.json
+│   │   ├── persona-behavioural-invariants.md
+│   │   ├── runtime-enforcement-flow-failure-modes.md
+│   │   ├── safety-lattice-contract.md
+│   │   ├── tool-invocation-behavioural-contract.md
+│   │   └── verify.md
+│   ├── compiler
+│   │   ├── release-v1.0-c.compiler.contract-alignment.md
+│   │   └── release-v1.0-c.safety.semantic-enforcement.md
+│   ├── diagrams
+│   │   ├── README.md
+│   │   ├── agent-bundle-publishing
+│   │   │   └── overview.mmd
+│   │   ├── agent-context-bundles
+│   │   │   └── overview.mmd
+│   │   ├── blueprints
+│   │   │   └── overview.mmd
+│   │   ├── blueprints-audit
+│   │   │   └── overview.mmd
+│   │   ├── blueprints-publishing
+│   │   │   └── overview.mmd
+│   │   ├── cli-diagnostics
+│   │   │   └── overview.mmd
+│   │   ├── docs-index-refinement
+│   │   │   └── overview.mmd
+│   │   ├── docs-site-automation
+│   │   │   └── overview.mmd
+│   │   ├── ecosystem-blueprints
+│   │   │   └── overview.mmd
+│   │   ├── fugue-knowledge-reintegration
+│   │   │   ├── overview.mmd
+│   │   │   ├── x6-canonical-registry-architecture-governance-diagrams.mmd
+│   │   │   └── x6-x7-updated-governance-diagrams.mmd
+│   │   ├── ide-vscode
+│   │   │   └── overview.mmd
+│   │   ├── ide-zed
+│   │   │   └── overview.mmd
+│   │   ├── provider-capability-catalogue
+│   │   │   └── overview.mmd
+│   │   ├── release-v1.0-path-b-architecture.mmd
+│   │   ├── release-v1.0-path-b-b1.1-runtime-loop-v2.mmd
+│   │   ├── release-v1.0-path-b-b1.3-error-propagation-recovery-v2.mmd
+│   │   ├── release-v1.0-path-b-b2.1-scena-semantics-v2.mmd
+│   │   ├── release-v1.0-path-b-b2.2-ir-v2.mmd
+│   │   ├── release-v1.0-path-b-b2.3-effective-ir-v2.mmd
+│   │   ├── release-v1.0-path-b-b3.1-runtime-debugger-v1.mmd
+│   │   ├── runtime-contract-suite
+│   │   │   └── overview.mmd
+│   │   └── scena-pattern-library
+│   │       └── overview.mmd
+│   ├── language
+│   │   └── release-v1.0-c.language.contract-definition.md
+│   ├── persona
+│   │   ├── release-v1.0-persona.capability.resolution-engine.md
+│   │   ├── release-v1.0-persona.routing.contract-definition.md
+│   │   └── release-v1.0-persona.safety.semantic-enforcement.md
+│   ├── post-beta-roadmap.md
+│   ├── registry
+│   │   └── registry-protected-core-vs-overrideable-surfaces.md
+│   ├── sutarti
+│   │   ├── architecture
+│   │   │   ├── delegation-strict-mode.md
+│   │   │   ├── diagrams
+│   │   │   │   ├── distributed-execution.mmd
+│   │   │   │   ├── distributed-replay-sealing.mmd
+│   │   │   │   ├── multi-system-orchestration.mmd
+│   │   │   │   ├── registry-projection.mmd
+│   │   │   │   └── split-locus-state-machine.mmd
+│   │   │   ├── metadata-elevation.md
+│   │   │   └── runtime-boundary.md
+│   │   ├── registry-projection.md
+│   │   ├── release-v1.0-sutarti.cluster.implementation.bootstrap.md
+│   │   ├── release-v1.0-sutarti.cluster.implementation.execution.md
+│   │   ├── release-v1.0-sutarti.engine.communication.contract-definition.md
+│   │   ├── release-v1.0-sutarti.engine.communication.verification.contract-definition.md
+│   │   ├── release-v1.0-sutarti.engine.distributed.contract-definition.md
+│   │   ├── release-v1.0-sutarti.engine.execution.contract-definition.md
+│   │   ├── release-v1.0-sutarti.engine.execution.verification.contract-definition.md
+│   │   ├── release-v1.0-sutarti.engine.implementation.bootstrap.md
+│   │   ├── release-v1.0-sutarti.engine.implementation.communication.md
+│   │   ├── release-v1.0-sutarti.engine.implementation.distributed-service.md
+│   │   ├── release-v1.0-sutarti.engine.implementation.execution.md
+│   │   ├── release-v1.0-sutarti.engine.implementation.integration.md
+│   │   ├── release-v1.0-sutarti.engine.implementation.local-service.md
+│   │   ├── release-v1.0-sutarti.engine.implementation.registry.md
+│   │   ├── release-v1.0-sutarti.engine.implementation.substrate.md
+│   │   ├── release-v1.0-sutarti.engine.implementation.sync.md
+│   │   ├── release-v1.0-sutarti.engine.implementation.telemetry-dashboards.md
+│   │   ├── release-v1.0-sutarti.engine.implementation.telemetry-exporters.md
+│   │   ├── release-v1.0-sutarti.engine.implementation.telemetry-governance.md
+│   │   ├── release-v1.0-sutarti.engine.implementation.telemetry.md
+│   │   ├── release-v1.0-sutarti.engine.registry.contract-suite-definition.md
+│   │   ├── release-v1.0-sutarti.engine.registry.safety.semantic-enforcement.md
+│   │   ├── release-v1.0-sutarti.engine.registry.verification.contract-definition.md
+│   │   ├── release-v1.0-sutarti.engine.safety.semantic-enforcement.md
+│   │   ├── release-v1.0-sutarti.engine.verification.golden-dark-fastlane.md
+│   │   ├── release-v1.0-sutarti.ir.implementation.bootstrap.md
+│   │   ├── release-v1.0-sutarti.ir.implementation.transforms.md
+│   │   ├── release-v1.0-sutarti.persona-scena.implementation.integration.md
+│   │   ├── release-v1.0-sutarti.persona.implementation.bootstrap.md
+│   │   ├── release-v1.0-sutarti.persona.implementation.memory.md
+│   │   ├── release-v1.0-sutarti.scena-ir.implementation.integration.md
+│   │   ├── release-v1.0-sutarti.scena.implementation.bootstrap.md
+│   │   ├── release-v1.0-sutarti.scena.implementation.execution-graph.md
+│   │   ├── release-v1.0-sutarti.tool-and-memory.substrate.contract-definition.md
+│   │   ├── release-v1.0-sutarti.tool-and-memory.substrate.safety.semantic-enforcement.md
+│   │   ├── release-v1.0-sutarti.tool-and-memory.substrate.verification.contract-definition.md
+│   │   └── security-boundary.md
+│   ├── tranches
+│   │   ├── README.md
+│   │   ├── ceit-2.7.0-distributed-substrate-implementation-spec.md
+│   │   ├── decors--tranche-X.6--2026-04-13-branch-0-x6-insight-analysis.md
+│   │   ├── decors--tranche-X.6--2026-04-13-branch-0-x6-preamble-session-log.md
+│   │   ├── decors--tranche-X.7--2026-04-13-branch-0-x7-insight-analysis.md
+│   │   ├── decors--tranche-X.8--2026-04-13-branch-0-x8-insight-analysis.md
+│   │   ├── decors--tranche-X.8--2026-04-13-branch-0-x8-preamble-session-log.md
+│   │   ├── decors--tranche-X.8.5--day-0-decor.md
+│   │   ├── decors--tranche-X.8.6--conceptual-artefacts--X.8.6.3-precedence-surface-model.md
+│   │   ├── decors--tranche-X.8.6--conceptual-artefacts--X.8.6.4-precedence-ordering-rules.md
+│   │   ├── decors--tranche-X.8.6--day-0-decor.md
+│   │   ├── decors--tranche-X.8.6--preamble-interpretation.md
+│   │   ├── decors--tranche-X.8.6--reconciled-decor.md
+│   │   ├── decors--tranche-X.8.6--update-01.md
+│   │   ├── decors--tranche-X.8.7--day-0-decor.md
+│   │   ├── decors--tranche-X.8.7--reconciled-decor.md
+│   │   ├── decors--tranche-X.9--day-0-decor.md
+│   │   ├── developer-experience.agent-context-bundles.md
+│   │   ├── developer-experience.cli-diagnostics.md
+│   │   ├── developer-experience.docs-index-refinement.md
+│   │   ├── developer-experience.docs-site-automation.md
+│   │   ├── developer-experience.fugue-knowledge-reintegration.md
+│   │   ├── developer-experience.ide-vscode.md
+│   │   ├── developer-experience.ide-zed.md
+│   │   ├── ecosystem.agent-bundle-publishing.md
+│   │   ├── ecosystem.blueprints-audit-prompt.md
+│   │   ├── ecosystem.blueprints-publishing.md
+│   │   ├── ecosystem.blueprints.md
+│   │   ├── ecosystem.provider-capability-catalogue.md
+│   │   ├── ecosystem.runtime-contract-suite.md
+│   │   ├── ecosystem.scena-pattern-library.md
+│   │   ├── fugue-knowledge-reintegration-migration-manifest.md
+│   │   ├── reclassification_report.md
+│   │   ├── release-v1.0-path-b-b1.1-runtime-loop-v2-design.md
+│   │   ├── release-v1.0-path-b-b1.3-error-propagation-recovery-v2-design.md
+│   │   ├── release-v1.0-path-b-b2.1-scena-semantics-v2-design.md
+│   │   ├── release-v1.0-path-b-b2.2-ir-v2-design.md
+│   │   ├── release-v1.0-path-b-b2.3-effective-ir-v2-design.md
+│   │   ├── release-v1.0-path-b-b2.4-compiler-pipeline-v2-implementation.md
+│   │   ├── release-v1.0-path-b-b3.1-runtime-debugger-v1-design.md
+│   │   ├── release-v1.0-path-b-b3.2-runtime-debugger-v1-implementation.md
+│   │   ├── release-v1.0-path-b-b3.3-debugger-cli-integration-design.md
+│   │   ├── release-v1.0-path-b-b3.4-debugger-cli-integration-implementation.md
+│   │   ├── release-v1.0-path-b-b3.4.split-cli-boundary-audit-command-surface-split-design.md
+│   │   ├── release-v1.0-path-b-b3.m1-determinism-visualiser-v1-design.md
+│   │   ├── release-v1.0-path-b-b3.m1-distributed-execution-visualiser-v1-design.md
+│   │   ├── release-v1.0-path-b-b3.m1-lineage-debugger-v1-design.md
+│   │   ├── release-v1.0-path-b-b3.m1-observability-tools-unified-design.md
+│   │   ├── release-v1.0-path-b-b3.m1-profiler-v1-design.md
+│   │   ├── release-v1.0-path-b-b3.m1-replay-inspector-v1-design.md
+│   │   ├── release-v1.0-path-b-b3.m1-trace-viewer-v1-design.md
+│   │   ├── release-v1.0-path-b-b3.m2-observability-tools-unified-implementation.md
+│   │   ├── release-v1.0-path-b-b3.m3-observability-tools-unified-implementation.md
+│   │   ├── release-v1.0-path-b-overview.md
+│   │   ├── release-v1.0-path-c-overview.md
+│   │   ├── release-v1.0-path-persona-overview.md
+│   │   ├── tickets--tranche-X.8.6--X.8.6.3-fill.md
+│   │   └── tickets--tranche-X.8.6--X.8.6.4-fill.md
+│   ├── x11-real-execution-tranche-map.md
+│   └── x11-scena-execution-and-invocation-design.md
+├── diagrams
+│   ├── pipeline-diagram.md
+│   └── x8-scena-registry-storage-architecture-diagram.md
+├── documentation needs.md
+├── examples
+│   ├── README.md
+│   ├── basic_scena.md
+│   ├── chord-example-cli-workflow.md
+│   ├── chord-example-language-basic-syntax.md
+│   ├── chord-example-language-governance-transitions.md
+│   ├── chord-example-lsp-workflow.md
+│   ├── chord-example-persona-compatibility.md
+│   ├── chord-example-provider-selection.md
+│   ├── chord-example-scena-macro-strict-guard.md
+│   ├── chord-example-scena-template-two-stage.md
+│   ├── mcp_scena.md
+│   ├── provider_scena.md
+│   └── replay_inspection.md
+├── for-agents.md
+├── for-contributors.md
+├── for-developers.md
+├── governance
+│   ├── 08-closure-report.md
+│   ├── 09-archival.md
+│   ├── 2026-03-27-ebnf-to-ir-audit.md
+│   ├── 2026-04-10-runtime-system-audit.md
+│   ├── AI-Identities-alignment.md
+│   ├── CIET1.x-2.4-ledger.json
+│   ├── Chorais-Governance-Summary.md
+│   ├── README.md
+│   ├── bootstrap_governance_notes.md
+│   ├── ci_regression_forward_concerns.md
+│   ├── detected_concerns_todo.md
+│   ├── overview.md
+│   ├── path-b-governance-charter.md
+│   ├── remaining-post-X-branch-todo.md
+│   ├── x13-capability-lane-numbering-policy.md
+│   ├── x5-6-1-identity-metadata-scoping.md
+│   ├── x5-6-2-governance-surfaces-metadata.md
+│   ├── x5-6-3-behavioral-drift-governance-metadata.md
+│   ├── x5-6-4-lifecycle-governance-metadata.md
+│   ├── x5-6-5-forensics-incident-response-metadata.md
+│   ├── x5-6-6-ethical-organizational-governance-metadata.md
+│   ├── x5-6-7-standard-library-plugin-provider-compatibility.md
+│   ├── x6-federation-readiness-policy.md
+│   ├── x6-registry-governance-metadata-policy.md
+│   ├── x6-registry-precedence-policy.md
+│   ├── x6-registry-provenance-policy.md
+│   ├── x6-registry-security-policy.md
+│   ├── x6-registry-version-compatibility-policy.md
+│   ├── x6-shim-migration-policy.md
+│   ├── x6-x7-contract-integration-summary.md
+│   ├── x8-2-0-evaluator-framework-tranche-framing-mandate.md
+│   ├── x8-2-1-o-x81-gc-signoff-statement.md
+│   ├── x8-2-1-o-x81-issues-remediation-plan.md
+│   ├── x8-2-1-o-x81-tranche-validation-report.md
+│   ├── x8-2-a-evaluator-canonical-interface-contract.md
+│   ├── x8-2-b-evaluator-invocation-pipeline-ordering-contract.md
+│   ├── x8-2-c-governance-evaluator-canonicalization.md
+│   ├── x8-2-d-security-evaluator-canonicalization.md
+│   ├── x8-2-e-precedence-evaluator-canonicalization.md
+│   ├── x8-2-f-federation-evaluator-canonicalization.md
+│   ├── x8-2-g-compatibility-evaluator-canonicalization.md
+│   ├── x8-2-h-replay-sealing-evaluator-canonicalization.md
+│   ├── x8-2-i-evaluator-integration-with-runtime-registry-hub.md
+│   ├── x8-2-j-evaluator-diagnostic-domain-and-error-model.md
+│   ├── x8-2-k-evaluator-test-harness-and-determinism-framework.md
+│   ├── x8-2-l-evaluator-cross-interaction-contract.md
+│   ├── x8-2-m-evaluator-performance-and-caching-contract.md
+│   ├── x8-3-0-evaluator-runtime-and-execution-semantics-tranche-framing-mandate.md
+│   ├── x8-3-1-runtime-evaluator-invocation-model.md
+│   ├── x8-4-0-security-gate-enforcement-tranche-framing-mandate.md
+│   ├── x8-conformance-report-template-x69.md
+│   ├── x8-conformance-report-x69-baseline.md
+│   ├── x8-drift-analysis-template-x69.md
+│   ├── x8-drift-analysis-x69-baseline.md
+│   ├── x8-revalidation-requirement-x69.md
+│   ├── x9-remediation-ticket-register-x69.md
+│   └── x9-remediation-ticket-template-x69.md
+├── guides
+├── implementation-summary-ceit-2.7.0.md
+├── index.md
+├── naming
+│   └── chorais-naming-spec.md
+├── other
+├── personas
+│   ├── cluster-field-taxonomy.md
+│   ├── cognition-requirements-specification.md
+│   ├── missing-runtime-subsystems.md
+│   ├── persona-field-taxonomy.md
+│   ├── proposed-runtime-behaviour-model.md
+│   └── release-v1.0-path-b-runtime-implementer.md
+├── providers
+│   ├── capabilities.md
+│   ├── mcp_envelopes.md
+│   ├── mcp_error_mapping.md
+│   ├── mcp_overview.md
+│   └── provider_binding_v1.md
+├── registry-contract.md
+├── runtime
+│   ├── api_freeze_contract.md
+│   ├── entrypoint.md
+│   ├── envelopes.md
+│   ├── errors.md
+│   ├── metadata.md
+│   └── overview.md
+├── scena
+│   ├── effective_ir.md
+│   ├── ir.md
+│   ├── overview.md
+│   └── runtime_pipeline.md
+├── site-automation
+│   ├── README.md
+│   ├── audit-expansion-notes.md
+│   ├── cross-linking
+│   │   ├── README.md
+│   │   ├── automation.md
+│   │   ├── entries
+│   │   │   ├── cross-link-determinism-rules.md
+│   │   │   ├── cross-link-generation-rules.md
+│   │   │   └── cross-link-validation-rules.md
+│   │   └── examples
+│   │       └── usage-example.md
+│   ├── diagrams
+│   │   ├── README.md
+│   │   ├── automation.md
+│   │   ├── entries
+│   │   │   ├── diagram-determinism-rules.md
+│   │   │   ├── diagram-generation-rules.md
+│   │   │   └── diagram.schema.json
+│   │   └── examples
+│   │       └── usage-example.md
+│   ├── examples
+│   │   ├── README.md
+│   │   ├── automation.md
+│   │   ├── entries
+│   │   │   ├── example-cross-links.md
+│   │   │   ├── example-index.md
+│   │   │   ├── example-navigation-tree.md
+│   │   │   └── example-versioned-docs-site.md
+│   │   └── examples
+│   │       └── usage-example.md
+│   ├── governance
+│   │   ├── README.md
+│   │   ├── automation.md
+│   │   ├── entries
+│   │   │   ├── approval-rules.md
+│   │   │   ├── audit-integration-rules.md
+│   │   │   ├── docs-site-governance-rules.md
+│   │   │   ├── release-gate-rules.md
+│   │   │   └── review-rules.md
+│   │   └── examples
+│   │       └── usage-example.md
+│   ├── indexing
+│   │   ├── README.md
+│   │   ├── automation.md
+│   │   ├── entries
+│   │   │   ├── index-determinism-rules.md
+│   │   │   ├── index-generation-rules.md
+│   │   │   ├── index-governance-rules.md
+│   │   │   └── index.schema.json
+│   │   └── examples
+│   │       └── usage-example.md
+│   ├── maintenance.md
+│   ├── metadata
+│   │   ├── README.md
+│   │   ├── automation.md
+│   │   ├── entries
+│   │   │   ├── determinism-markers.md
+│   │   │   ├── docs-site.schema.json
+│   │   │   └── governance-markers.md
+│   │   └── examples
+│   │       └── usage-example.md
+│   ├── navigation
+│   │   ├── README.md
+│   │   ├── automation.md
+│   │   ├── entries
+│   │   │   ├── category-grouping-rules.md
+│   │   │   ├── cross-surface-navigation.md
+│   │   │   ├── deterministic-ordering.md
+│   │   │   └── navigation-generation-rules.md
+│   │   └── examples
+│   │       └── usage-example.md
+│   ├── publishing
+│   │   ├── README.md
+│   │   ├── automation.md
+│   │   ├── entries
+│   │   │   ├── publish.schema.json
+│   │   │   ├── publishing-determinism-rules.md
+│   │   │   ├── publishing-governance-rules.md
+│   │   │   └── publishing-workflow.md
+│   │   └── examples
+│   │       └── usage-example.md
+│   ├── taxonomy.md
+│   ├── usage.md
+│   └── versioning
+│       ├── README.md
+│       ├── automation.md
+│       ├── entries
+│       │   ├── compatibility-rules.md
+│       │   ├── docs-site-versioning-rules.md
+│       │   ├── version-negotiation-rules.md
+│       │   └── version.schema.json
+│       └── examples
+│           └── usage-example.md
+├── spec
+│   ├── README.md
+│   ├── chorais
+│   │   ├── chorais-execution-model.md
+│   │   ├── chorais-governance-failure-semantics.md
+│   │   ├── chorais-governance-model.md
+│   │   ├── chorais-introspection-surfaces.md
+│   │   └── chorais-registry-schema.md
+│   ├── chord
+│   │   ├── chord-cli-extensions.md
+│   │   ├── chord-cli.md
+│   │   ├── chord-default-profile-injection.md
+│   │   ├── chord-developer-ergonomics-drift-report-xm5.md
+│   │   ├── chord-developer-ergonomics-test-plan-xm5.md
+│   │   ├── chord-docs-navigation.md
+│   │   ├── chord-docs-site.md
+│   │   ├── chord-docs-versioning.md
+│   │   ├── chord-documentation-alignment-plan-xm1.md
+│   │   ├── chord-documentation-drift-report-xm6.md
+│   │   ├── chord-documentation-publication-bundle-xm6.md
+│   │   ├── chord-drift-report-xm1.md
+│   │   ├── chord-ebnf-frozen.md
+│   │   ├── chord-effective-ir.md
+│   │   ├── chord-ensemble-governance.md
+│   │   ├── chord-ensemble-overview.md
+│   │   ├── chord-ensemble-structure.md
+│   │   ├── chord-example-gallery.md
+│   │   ├── chord-full-system-mvp-validation-report-xm7.md
+│   │   ├── chord-governance-blocks.md
+│   │   ├── chord-governance-metadata-contract-frozen-xm3.md
+│   │   ├── chord-ir-scena-drift-report-xm3.md
+│   │   ├── chord-ir-semantic-contract-frozen-xm3.md
+│   │   ├── chord-language-spec.md
+│   │   ├── chord-lowering-contract-frozen-xm3.md
+│   │   ├── chord-lsp-editor-integration.md
+│   │   ├── chord-lsp-features.md
+│   │   ├── chord-lsp-server.md
+│   │   ├── chord-mvp-readiness-verdict-xm8.md
+│   │   ├── chord-onboarding-cli.md
+│   │   ├── chord-onboarding-ecosystem-overview.md
+│   │   ├── chord-onboarding-examples.md
+│   │   ├── chord-onboarding-lsp.md
+│   │   ├── chord-onboarding.md
+│   │   ├── chord-persona-bundles.md
+│   │   ├── chord-persona-capabilities.md
+│   │   ├── chord-persona-registry.md
+│   │   ├── chord-profiles-and-postures.md
+│   │   ├── chord-provider-bundles.md
+│   │   ├── chord-provider-capabilities.md
+│   │   ├── chord-provider-registry.md
+│   │   ├── chord-scena-library.md
+│   │   ├── chord-scena-macros.md
+│   │   ├── chord-scena-semantic-contract-frozen-xm3.md
+│   │   ├── chord-scena-templates.md
+│   │   ├── chord-semantic-golden-dark-test-plan-xm3.md
+│   │   └── chord-syntax-golden-dark-test-plan-xm1.md
+│   ├── evaluators
+│   │   └── X.8.2.tranche-closure.md
+│   ├── governance
+│   │   ├── x.8.5-governance-boundaries.md
+│   │   ├── x.8.5-governance-determinism.md
+│   │   ├── x.8.5-governance-diagnostics.md
+│   │   ├── x.8.5-governance-posture-model.md
+│   │   └── x.8.5-governance-provenance.md
+│   ├── registry
+│   │   ├── canonical-federation-readiness-interfaces.md
+│   │   ├── canonical-federation-readiness-invariants.md
+│   │   ├── canonical-governance-metadata-interfaces.md
+│   │   ├── canonical-governance-metadata-invariants.md
+│   │   ├── canonical-loader-discovery-security-gate-interfaces.md
+│   │   ├── canonical-loader-discovery-security-gate-invariants.md
+│   │   ├── canonical-precedence-overlay-interfaces.md
+│   │   ├── canonical-precedence-overlay-invariants.md
+│   │   ├── canonical-registry-contract-test-matrix-interfaces.md
+│   │   ├── canonical-registry-contract-test-matrix-invariants.md
+│   │   ├── canonical-registry-invariants.md
+│   │   ├── canonical-registry-provenance-invariants.md
+│   │   ├── canonical-registry-provenance-serialization.md
+│   │   ├── canonical-registry-version-compatibility-evaluation-contract.md
+│   │   ├── canonical-registry-version-compatibility-invariants.md
+│   │   ├── canonical-shim-boundary-migration-interfaces.md
+│   │   └── canonical-shim-boundary-migration-invariants.md
+│   ├── runtime
+│   │   ├── X.8.3.tranche-closure.md
+│   │   ├── canon-confidence.md
+│   │   ├── concurrency-determinism.md
+│   │   ├── expansion-severity-policy.md
+│   │   ├── governance-runtime-envelope.md
+│   │   ├── provenance-chain.md
+│   │   ├── replay-contract.md
+│   │   ├── replay-goldens.md
+│   │   ├── runtime-admissibility.md
+│   │   ├── runtime-ceilings.md
+│   │   ├── runtime-drift-report-xm4.md
+│   │   ├── runtime-overview-xm4.md
+│   │   ├── runtime-surface-map-xm4.md
+│   │   ├── runtime_trace_schema.json
+│   │   ├── scena-creation-ingestion-materialization-spec.md
+│   │   └── trace-minimum-contract.md
+│   ├── security
+│   │   ├── X.8.4.4.runtime-security-enforcement.md
+│   │   └── X.8.4.5.federated-security.md
+│   ├── test_plugin_hot_reload_x27.md
+│   ├── test_reverse_proxy_ws_x27.md
+│   ├── test_security_ui_x27.md
+│   └── test_ws_security_x27.md
+├── specs
+│   ├── runtime
+│   │   └── scena-creation-ingestion-materialization-spec.md
+│   ├── runtime_trace_schema.json
+│   └── security
+│       ├── X.8.4.1.loader-discovery-security-gate.md
+│       ├── X.8.4.2.binding-trust-enforcement.md
+│       ├── X.8.4.3.security-posture-model.md
+│       ├── X.8.4.4.runtime-security-enforcement.md
+│       ├── X.8.4.5.federated-security.md
+│       ├── X.8.4.6.security-provenance-model.md
+│       ├── X.8.4.7.security-diagnostics-model.md
+│       ├── X.8.4.8.security-determinism-model.md
+│       ├── X.8.4.9.security-replay-enforcement.md
+│       ├── X.8.4.conformance-manifest.json
+│       └── X.8.4.tranche-closure.md
+├── start-here.md
+├── test_dir
+│   └── test.txt
+└── user
+    ├── observability-tools-guide.md
+    ├── runtime-debugger-cli-guide.md
+    └── runtime-debugger-v1-guide.md
+conversation_history
+├── 2026-03-27-ebnf-to-ir-audit.md
+├── 2026-03-27-ir-builder-normalisation-contract.md
+├── 2026-03-27-task-3-ir-validator.md
+├── 2026-03-27-task-4-effective-ir.md
+├── 2026-03-27-task-5-execution-normalization.md
+├── 2026-03-27-task-6-execution-engine.md
+├── 2026-03-28-branch-0-task-7-pipe-interpolators.md
+├── 2026-03-28-branch-0-task-8-stdlib-regression-suite.md
+├── 2026-03-28-branch-0-task-9-minor-chord-and-expansions.md
+├── 2026-03-29-branch-0-task-10-execution-semantics-runtime-foundations.md
+├── 2026-03-29-branch-0-task-x-chorais-rename-runtime-split-and-chorus-scena.md
+├── 2026-03-30-branch-0-task-x2-chorus-language-construct-integration.md
+├── 2026-03-30-branch-0-task-x3-scena-language-construct-integration.md
+├── 2026-03-31-branch-0-task-x4-runtime-integration-session-log.md
+├── 2026-04-03-branch-0-task-x5-scena-semantics-session-log.md
+├── 2026-04-04-branch-0-task-x5-2-expansion-engine-session-log.md
+├── 2026-04-04-branch-0-task-x5-3-canonicalisation-engine-session-log.md
+├── 2026-04-07-branch-0-task-x5-4-runtime-execution-platform-session-log.md
+├── 2026-04-08-branch-0-task-x5-5-orchestration-layer-session-log.md
+├── 2026-04-09-branch-0-task-x5-5-c20-c21-c22-session-log.md
+├── 2026-04-09-branch-0-task-x5-5-c23-session-log.md
+├── 2026-04-09-branch-0-task-x5-5-c24-session-log.md
+├── 2026-04-09-branch-0-task-x5-5-c25-decision-log.md
+├── 2026-04-09-branch-0-task-x5-5-c25-session-log.md
+├── 2026-04-09-branch-0-task-x5-5-c26-decision-log.md
+├── 2026-04-09-branch-0-task-x5-5-c26-session-log.md
+├── 2026-04-09-branch-0-task-x5-5-c27-decision-log.md
+├── 2026-04-09-branch-0-task-x5-5-c27-session-log.md
+├── 2026-04-09-branch-0-task-x5-5-c28-decision-log.md
+├── 2026-04-09-branch-0-task-x5-5-c28-session-log.md
+├── 2026-04-09-branch-0-task-x5-5-c29-decision-log.md
+├── 2026-04-09-branch-0-task-x5-5-c29-session-log.md
+├── 2026-04-09-x55-orchestration-complete-index.md
+├── 2026-04-10-branch-0-task-x5-6-raise-ai-identities-alignment-session-log.md
+├── 2026-04-10-branch-0-task-x5-7-governance-integration-session-log.md
+├── 2026-04-10-branch-0-task-x5-8-runtime-governance-session-log.md
+├── 2026-04-10-runtime-system-audit.md
+├── 2026-04-11-branch-0-task-x5-9-deterministic-replay-session-log.md
+├── 2026-04-13-branch-0-x6-0-implementation-completion.md
+├── 2026-04-13-branch-0-x6-0-ingestion-session-log.md
+├── 2026-04-13-branch-0-x6-1-ingestion-session-log.md
+├── 2026-04-13-branch-0-x6-1-session-log.md
+├── 2026-04-13-branch-0-x6-2-ingestion-session-log.md
+├── 2026-04-13-branch-0-x6-2-session-log.md
+├── 2026-04-13-branch-0-x6-3-ingestion-session-log.md
+├── 2026-04-13-branch-0-x6-3-session-log.md
+├── 2026-04-13-branch-0-x6-4-ingestion-session-log.md
+├── 2026-04-13-branch-0-x6-4-session-log.md
+├── 2026-04-13-branch-0-x6-5-ingestion-session-log.md
+├── 2026-04-13-branch-0-x6-5-session-log.md
+├── 2026-04-13-branch-0-x6-6-ingestion-session-log.md
+├── 2026-04-13-branch-0-x6-6-session-log.md
+├── 2026-04-13-branch-0-x6-7-ingestion-session-log.md
+├── 2026-04-13-branch-0-x6-7-session-log.md
+├── 2026-04-13-branch-0-x6-8-ingestion-session-log.md
+├── 2026-04-13-branch-0-x6-8-session-log.md
+├── 2026-04-13-branch-0-x6-9-ingestion-session-log.md
+├── 2026-04-13-branch-0-x6-9-session-log.md
+├── 2026-04-13-branch-0-x6-insight-analysis.md
+├── 2026-04-13-branch-0-x6-preamble-session-log.md
+├── 2026-04-13-branch-0-x7-insight-analysis.md
+├── 2026-04-13-branch-0-x7-session-log.md
+├── 2026-04-13-branch-0-x72-provenance-attachment-session.md
+├── 2026-04-13-branch-0-x8-insight-analysis.md
+├── 2026-04-13-branch-0-x8-preamble-session-log.md
+├── 2026-04-13-branch-0-x8-session-log.md
+├── 2026-04-XX-branch-0-task-x7-compatibility-gate-x73-session-log.md
+├── 2026-05-18-x8-8-5-governance-metadata-normalisation-session-log.md
+├── 2026-05-19-branch-0-x8-8-tranche-closure.md
+├── 2026-05-25-branch-0-x8-9-runtime-canonicalization-federated-enforcement-alignment-session-log.md
+├── 2026-05-26-branch-0-x8-13-implementation-conformance-remediation-session-log.md
+├── 2026-05-27-branch-0-x8-14-canonical-runtime-object-specification-session-log.md
+├── 2026-05-27-branch-0-x8-14r-governance-metadata-family-consolidation-session-log.md
+├── 2026-05-27-branch-0-x8-15-persona-cluster-behavioural-matrices-session-log.md
+├── 2026-05-27-branch-0-x8-15r-x8-16r-matrix-contract-population-session-log.md
+├── 2026-05-27-branch-0-x8-16-provider-pipe-governance-specification-session-log.md
+├── 2026-05-27-branch-0-x8-17-evaluator-runtime-canonicalization-session-log.md
+├── 2026-05-27-branch-0-x8-17r-canonicalization-purity-explicit-only-session-log.md
+├── 2026-05-27-branch-0-x8-18-runtime-loop-specification-deterministic-execution-contract-session-log.md
+├── 2026-05-27-branch-0-x8-second-pass-audit-delta-report.md
+├── 2026-05-29-branch-0-task-xm6-documentation-publication-session-log.md
+├── 2026-05-29-branch-0-task-xm7-full-system-mvp-validation-session-log.md
+├── 2026-05-29-branch-0-task-xm8-mvp-readiness-lockdown-session-log.md
+├── 2026-05-29-branch-0-x10-ecosystem-expansion-lane-session-log.md
+├── 2026-05-29-branch-0-x101-provider-registry-session-log.md
+├── 2026-05-29-branch-0-x102-persona-bundles-session-log.md
+├── 2026-05-29-branch-0-x103-scena-library-session-log.md
+├── 2026-05-29-branch-0-x104-cli-extensions-session-log.md
+├── 2026-05-29-branch-0-x105-lsp-server-session-log.md
+├── 2026-05-29-branch-0-x106-docs-site-session-log.md
+├── 2026-05-29-branch-0-x107-example-gallery-session-log.md
+├── 2026-05-29-branch-0-x108-onboarding-session-log.md
+├── 2026-05-29-branch-0-x10n-ensemble-consolidation-session-log.md
+├── 2026-05-29-branch-0-xm1-chord-language-spec-freeze-session-log.md
+├── 2026-05-29-branch-0-xm2-parser-diagnostics-hardening-session-log.md
+├── 2026-05-29-branch-0-xm3-ir-scena-validation-freeze-session-log.md
+├── 2026-05-29-branch-0-xm4-runtime-surface-fencing-session-log.md
+├── 2026-05-29-branch-0-xm5-developer-ergonomics-hardening-session-log.md
+├── 2026-05-30-branch-0-x10n2-ecosystem-migration-session-log.md
+├── 2026-05-30-branch-0-x10n3-workspace-alignment-session-log.md
+├── 2026-05-30-branch-0-x11-session-log.md
+├── 2026-05-30-branch-0-x13-t1-intrinsic-tools-session-log.md
+├── 2026-05-30-branch-0-x13-t2-provider-backed-tools-session-log.md
+├── 2026-05-30-branch-0-x13-t3-tool-invoker-session-log.md
+├── 2026-05-30-branch-0-x13-t4-provider-binding-v1-session-log.md
+├── 2026-05-30-branch-0-x13-t5-provider-binding-v1-replay-sealing-validation-session-log.md
+├── 2026-05-30-branch-0-x13-t6-full-test-consolidation-regression-sweep-session-log.md
+├── 2026-05-30-branch-0-x13-t7-documentation-and-examples-session-log.md
+├── 2026-05-30-x10n3-workspace-discovery-spec.md
+├── 2026-05-31-b3-m1-observability-tools-unified-design.md
+├── 2026-05-31-b3-m2-observability-tools-unified-implementation.md
+├── 2026-05-31-b3-m3-observability-tools-unified-implementation.md
+├── 2026-05-31-b3-m4-observability-tools-unified-tests-docs.md
+├── 2026-05-31-b3-m5-fix-trace-viewer-implementation-alignment.md
+├── 2026-05-31-b3-m5-fix2-trace-viewer-envelope-contract-completion.md
+├── 2026-05-31-branch-0-agent-bundle-publishing-prompt-a-session-log.md
+├── 2026-05-31-branch-0-agent-bundle-publishing-prompt-b-session-log.md
+├── 2026-05-31-branch-0-agent-context-bundles-prompt-a-session-log.md
+├── 2026-05-31-branch-0-agent-context-bundles-prompt-b-session-log.md
+├── 2026-05-31-branch-0-blueprints-publishing-prompt-a-session-log.md
+├── 2026-05-31-branch-0-blueprints-publishing-prompt-b-session-log.md
+├── 2026-05-31-branch-0-developer-experience-docs-index-refinement-session-log.md
+├── 2026-05-31-branch-0-developer-experience-ide-vscode-prompt-a-session-log.md
+├── 2026-05-31-branch-0-developer-experience-ide-vscode-prompt-b-session-log.md
+├── 2026-05-31-branch-0-developer-experience-ide-zed-prompt-a-session-log.md
+├── 2026-05-31-branch-0-developer-experience-ide-zed-prompt-b-session-log.md
+├── 2026-05-31-branch-0-docs-site-automation-prompt-a-session-log.md
+├── 2026-05-31-branch-0-docs-site-automation-prompt-b-session-log.md
+├── 2026-05-31-branch-0-ecosystem-blueprints-audit-prompt-session-log.md
+├── 2026-05-31-branch-0-ecosystem-blueprints-prompt-a-session-log.md
+├── 2026-05-31-branch-0-ecosystem-blueprints-prompt-b-session-log.md
+├── 2026-05-31-branch-0-provider-capability-catalogue-prompt-a-session-log.md
+├── 2026-05-31-branch-0-provider-capability-catalogue-prompt-b-session-log.md
+├── 2026-05-31-branch-0-runtime-contract-suite-prompt-a-session-log.md
+├── 2026-05-31-branch-0-runtime-contract-suite-prompt-b-session-log.md
+├── 2026-05-31-branch-0-scena-pattern-library-prompt-a-session-log.md
+├── 2026-05-31-branch-0-scena-pattern-library-prompt-b-session-log.md
+├── 2026-05-31-c.refactor.semantic-renaming.md
+├── 2026-05-31-c.safety.semantic-enforcement.md
+├── 2026-05-31-c.verification.golden-dark-fastlane.md
+├── 2026-05-31-ca-language-definition-irv2.md
+├── 2026-05-31-cb-compiler-regeneration-lowering-projection.md
+├── 2026-05-31-persona.capability.resolution-engine.md
+├── 2026-05-31-persona.routing.contract-definition.md
+├── 2026-05-31-persona.safety.semantic-enforcement.md
+├── 2026-05-31-persona.verification.golden-dark-fastlane-matrix.md
+├── 2026-05-31-persona.verification.golden-dark-fastlane.md
+├── 2026-05-31-release-v1.0-path-b-b1.1-runtime-loop-v2-design.md
+├── 2026-05-31-release-v1.0-path-b-b1.2-runtime-loop-v2-implementation.md
+├── 2026-05-31-release-v1.0-path-b-b1.2.1-runtime-loop-v2-fix-forward.md
+├── 2026-05-31-release-v1.0-path-b-b1.3-error-propagation-recovery-v2-design.md
+├── 2026-05-31-release-v1.0-path-b-b1.3.1-error-propagation-recovery-v2-fix-forward.md
+├── 2026-05-31-release-v1.0-path-b-b1.3.1-error-propagation-recovery-v2-implementation.md
+├── 2026-05-31-release-v1.0-path-b-b2.1-scena-semantics-v2-design.md
+├── 2026-05-31-release-v1.0-path-b-b2.2-ir-v2-design.md
+├── 2026-05-31-release-v1.0-path-b-b2.3-effective-ir-v2-design.md
+├── 2026-05-31-release-v1.0-path-b-b2.4-compiler-pipeline-v2-implementation.md
+├── 2026-05-31-release-v1.0-path-b-b3.1-runtime-debugger-v1-design.md
+├── 2026-05-31-release-v1.0-path-b-b3.2-runtime-debugger-v1-implementation.md
+├── 2026-05-31-release-v1.0-path-b-b3.2.1-runtime-debugger-v1-golden-dark-docs.md
+├── 2026-05-31-release-v1.0-path-b-b3.3-debugger-cli-integration-design.md
+├── 2026-05-31-release-v1.0-path-b-b3.4-debugger-cli-integration-implementation.md
+├── 2026-05-31-release-v1.0-path-b-b3.4.1-debugger-cli-golden-dark-docs.md
+├── 2026-05-31-release-v1.0-path-b-b3.4.fix-debugger-cli-determinism-boundary.md
+├── 2026-05-31-release-v1.0-path-b-b3.4.split-cli-boundary-audit.md
+├── 2026-05-31-release-v1.0-path-b-b3.4.split-patch-v2-sutarti.md
+├── 2026-05-31-sutarti.engine.communication.contract-definition.md
+├── 2026-05-31-sutarti.engine.communication.verification.contract-definition.md
+├── 2026-05-31-sutarti.engine.distributed.contract-definition.md
+├── 2026-05-31-sutarti.engine.execution.contract-definition.md
+├── 2026-05-31-sutarti.engine.execution.verification.contract-definition.md
+├── 2026-05-31-sutarti.engine.implementation.bootstrap.md
+├── 2026-05-31-sutarti.engine.implementation.communication.md
+├── 2026-05-31-sutarti.engine.implementation.registry.md
+├── 2026-05-31-sutarti.engine.registry.contract-suite-definition.md
+├── 2026-05-31-sutarti.engine.registry.safety.semantic-enforcement.md
+├── 2026-05-31-sutarti.engine.registry.verification.contract-definition.md
+├── 2026-05-31-sutarti.engine.safety.semantic-enforcement.md
+├── 2026-05-31-sutarti.engine.verification.golden-dark-fastlane.md
+├── 2026-05-31-sutarti.tool-and-memory.substrate.contract-definition.md
+├── 2026-05-31-sutarti.tool-and-memory.substrate.safety.semantic-enforcement.md
+├── 2026-05-31-sutarti.tool-and-memory.substrate.verification.contract-definition.md
+├── 2026-06-01-sutarti.engine.implementation.distributed-service.md
+├── 2026-06-01-sutarti.engine.implementation.execution.md
+├── 2026-06-01-sutarti.engine.implementation.integration.md
+├── 2026-06-01-sutarti.engine.implementation.local-service.md
+├── 2026-06-01-sutarti.engine.implementation.substrate.md
+├── 2026-06-01-sutarti.engine.implementation.sync.md
+├── 2026-06-01-sutarti.engine.implementation.telemetry-dashboards.md
+├── 2026-06-01-sutarti.engine.implementation.telemetry-exporters.md
+├── 2026-06-01-sutarti.engine.implementation.telemetry-governance.md
+├── 2026-06-01-sutarti.engine.implementation.telemetry.md
+├── 2026-06-01-sutarti.ir.implementation.bootstrap.md
+├── 2026-06-01-sutarti.ir.implementation.transforms.md
+├── 2026-06-01-sutarti.persona-scena.implementation.integration.md
+├── 2026-06-01-sutarti.persona.implementation.bootstrap.md
+├── 2026-06-01-sutarti.persona.implementation.memory.md
+├── 2026-06-01-sutarti.scena-ir.implementation.integration.md
+├── 2026-06-01-sutarti.scena.implementation.bootstrap.md
+├── 2026-06-01-sutarti.scena.implementation.execution-graph.md
+├── 2026-06-02-sutarti-engine-delegation-strict-enforcement.md
+├── 2026-06-02-sutarti-governance-elevation-implementer-persona.md
+├── 2026-06-02-sutarti-security-cryptography-hardening.md
+├── 2026-06-02-sutarti.cluster.implementation.bootstrap.md
+├── 2026-06-02-sutarti.cluster.implementation.execution.md
+├── 2026-06-02-sutarti.final.regression.md
+├── 2026-06-02-sutarti.registry.projection.md
+├── 2026-06-02-sutarti.security.boundary.audit.md
+├── baseline ticket log
+├── ci_regression_forward_concerns.md
+├── cognition.provider.ollama_vllm.jsonl
+├── cognition.registry.integration.jsonl
+├── detected_concerns_todo.md
+├── documentation needs.md
+└── remaining-post-X-branch-todo.md
+governance
+├── canonicalization
+│   ├── authoritative_canonicalization_charter.md
+│   ├── behavioral_matrix_contract.md
+│   ├── canonicalization_determinism_framework.md
+│   ├── cross_surface_continuity_matrix.md
+│   ├── golden_regeneration_contract.md
+│   ├── ir_canonical_contract_addendum.md
+│   ├── registry_canonical_merge_contract.md
+│   ├── replay_contract_integration.md
+│   └── scena_canonical_contract_addendum.md
+├── diagnostics
+│   ├── canonical_diagnostics_continuity_contract.md
+│   └── federation_evaluator_diagnostics_alignment.md
+├── evaluator
+│   └── evaluator_envelope_governance_specification.md
+├── federation
+│   └── federation_metadata_alignment_standard.md
+├── runtime
+│   └── canonical_runtime_continuity_contract.md
+└── tranche_closure
+    ├── x8_9_closure_and_x9_handoff.md
+    └── x8_impl_conformance_and_x9_alignment_report.md
+
+110 directories, 898 files

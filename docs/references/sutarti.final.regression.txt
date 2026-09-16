@@ -1,0 +1,857 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0
+rootdir: /home/calum/dev/chorais
+configfile: pyproject.toml
+plugins: timeout-2.4.0
+timeout: 15.0s
+timeout method: signal
+timeout func_only: False
+collected 5410 items
+
+tests/unit/observability/test_determinism_visualiser_v1_dark.py .....    [  0%]
+tests/unit/observability/test_determinism_visualiser_v1_golden.py ....   [  0%]
+tests/unit/observability/test_distributed_visualiser_v1_dark.py .....    [  0%]
+tests/unit/observability/test_distributed_visualiser_v1_golden.py ....   [  0%]
+tests/unit/observability/test_lineage_debugger_v1_dark.py .....          [  0%]
+tests/unit/observability/test_lineage_debugger_v1_golden.py ....         [  0%]
+tests/unit/observability/test_profiler_v1_dark.py .....                  [  0%]
+tests/unit/observability/test_profiler_v1_golden.py ....                 [  0%]
+tests/unit/observability/test_replay_inspector_v1_dark.py .....          [  0%]
+tests/unit/observability/test_replay_inspector_v1_golden.py ....         [  0%]
+tests/unit/observability/test_trace_viewer_v1_dark.py .........          [  0%]
+tests/unit/observability/test_trace_viewer_v1_golden.py ........         [  1%]
+tests/unit/test_assembly_executor.py ................                    [  1%]
+tests/unit/test_ast.py ............                                      [  1%]
+tests/unit/test_behavioral_drift_governance_metadata_x563.py ........    [  1%]
+tests/unit/test_bootstrap_governance_x881.py ...............             [  2%]
+tests/unit/test_boundary_diagnostics_x81f.py ........................... [  2%]
+.........                                                                [  2%]
+tests/unit/test_canonical_persona_cluster_failure_x4112.py ......        [  2%]
+tests/unit/test_capability_and_authority_semantics_x55c23.py ........... [  3%]
+................                                                         [  3%]
+tests/unit/test_chord_emitter.py .............                           [  3%]
+tests/unit/test_chord_to_scena_x5410a.py .............                   [  3%]
+tests/unit/test_chorus_annotation_semantics_x55c9.py ..................  [  4%]
+tests/unit/test_chorus_canonical_form_x55c2.py .........                 [  4%]
+tests/unit/test_chorus_canonical_hash_semantics_x55c12.py ...........    [  4%]
+tests/unit/test_chorus_context_semantics_x55c7.py ..........             [  4%]
+tests/unit/test_chorus_data_model_x5504.py ..........                    [  4%]
+tests/unit/test_chorus_deterministic_replay_semantics_x55c13.py ........ [  5%]
+                                                                         [  5%]
+tests/unit/test_chorus_effective_ir.py ..                                [  5%]
+tests/unit/test_chorus_emitter.py ...                                    [  5%]
+tests/unit/test_chorus_error_propagation_semantics_x55c22.py ........... [  5%]
+....                                                                     [  5%]
+tests/unit/test_chorus_execution_trace_semantics_x55c11.py ............. [  5%]
+                                                                         [  5%]
+tests/unit/test_chorus_expansion_semantics_x55c8.py ...........          [  5%]
+tests/unit/test_chorus_global_context_semantics_x55c18.py ......         [  5%]
+tests/unit/test_chorus_governance_enforcement_semantics_x55c14.py ...... [  6%]
+..                                                                       [  6%]
+tests/unit/test_chorus_governance_semantics_x55c6.py ..........          [  6%]
+tests/unit/test_chorus_ir.py ..                                          [  6%]
+tests/unit/test_chorus_ir_literals.py ...                                [  6%]
+tests/unit/test_chorus_memory_isolation_propagation_semantics_x55c16.py . [  6%]
+.......                                                                  [  6%]
+tests/unit/test_chorus_metadata_semantics_integration_x55c20.py ........ [  6%]
+.......................                                                  [  7%]
+tests/unit/test_chorus_metadata_semantics_x55c4.py .........             [  7%]
+tests/unit/test_chorus_parser.py ...                                     [  7%]
+tests/unit/test_chorus_provider_invocation_semantics_x55c17.py .......   [  7%]
+tests/unit/test_chorus_replay_governance_semantics_x55c201.py .......... [  7%]
+.......                                                                  [  7%]
+tests/unit/test_chorus_retry_semantics_x55c202.py ....................   [  8%]
+tests/unit/test_chorus_runtime_contract_x55c3.py .........               [  8%]
+tests/unit/test_chorus_safety_posture_semantics_x55c15.py .........      [  8%]
+tests/unit/test_chorus_scena_lowering_semantics_x55c10.py .............. [  8%]
+...                                                                      [  8%]
+tests/unit/test_chorus_scheduling_semantics_x55c5.py ..........          [  9%]
+tests/unit/test_chorus_termination_semantics_x55c21.py ............      [  9%]
+tests/unit/test_chorus_transition_semantics_x55c19.py ......             [  9%]
+tests/unit/test_chorus_validator.py .....                                [  9%]
+tests/unit/test_cli_run_chord_x5410e.py ...                              [  9%]
+tests/unit/test_cluster_annotation_semantics_x55b9.py .................. [  9%]
+................                                                         [ 10%]
+tests/unit/test_cluster_behavioral_semantics_x55b4.py .................. [ 10%]
+.................                                                        [ 10%]
+tests/unit/test_cluster_canonical_form_x55b2.py ........................ [ 11%]
+.                                                                        [ 11%]
+tests/unit/test_cluster_data_model_x5503.py .....                        [ 11%]
+tests/unit/test_cluster_executor.py .......                              [ 11%]
+tests/unit/test_cluster_expansion_semantics_x55b8.py ................... [ 11%]
+............                                                             [ 12%]
+tests/unit/test_cluster_governance_semantics_x55b5.py .................. [ 12%]
+..................................                                       [ 12%]
+tests/unit/test_cluster_runtime_contract_x55b3.py ...................... [ 13%]
+....                                                                     [ 13%]
+tests/unit/test_cluster_scena_lowering_semantics_x55b11.py ............. [ 13%]
+..............                                                           [ 13%]
+tests/unit/test_cluster_scheduling_semantics_x55b6.py .................. [ 14%]
+....                                                                     [ 14%]
+tests/unit/test_compatibility_evaluator_x82g.py ...............          [ 14%]
+tests/unit/test_compatibility_gate_integration_x73.py .......            [ 14%]
+tests/unit/test_compatibility_gate_x73.py ..............                 [ 15%]
+tests/unit/test_compiler_pipeline_v2_b24.py ......................       [ 15%]
+tests/unit/test_determinism_contract_x549a.py .........                  [ 15%]
+tests/unit/test_discovery_security_gate_golden_x74.py .............      [ 15%]
+tests/unit/test_discovery_security_gate_integration_x74.py ............. [ 16%]
+.......                                                                  [ 16%]
+tests/unit/test_discovery_security_gate_x74.py ......................... [ 16%]
+.............                                                            [ 16%]
+tests/unit/test_docs_presence_x143.py .                                  [ 16%]
+tests/unit/test_docs_scena_ingestion_stability_x81l.py ...........       [ 17%]
+tests/unit/test_effective_ir_governance_merge_x573.py .....              [ 17%]
+tests/unit/test_effective_ir_to_scena_ast_x5410a1.py ......              [ 17%]
+tests/unit/test_end_to_end_execution.py .......                          [ 17%]
+tests/unit/test_error_router.py ....................                     [ 17%]
+tests/unit/test_ethical_organizational_governance_metadata_x566.py ..... [ 17%]
+..                                                                       [ 17%]
+tests/unit/test_evaluator_caching_x82m.py ....                           [ 18%]
+tests/unit/test_evaluator_contract_x82a.py ..........                    [ 18%]
+tests/unit/test_evaluator_cross_interaction_x82l.py .........            [ 18%]
+tests/unit/test_evaluator_diagnostics_x82j.py ........                   [ 18%]
+tests/unit/test_evaluator_harness_determinism_x82k.py ........           [ 18%]
+tests/unit/test_evaluator_pipeline_x82b.py ............                  [ 18%]
+tests/unit/test_event_router.py ..................                       [ 19%]
+tests/unit/test_executable_plan_builder_x541b.py ....................... [ 19%]
+.................                                                        [ 19%]
+tests/unit/test_execution_assembly.py .....                              [ 20%]
+tests/unit/test_execution_cluster.py .....                               [ 20%]
+tests/unit/test_execution_context.py ...................                 [ 20%]
+tests/unit/test_execution_engine.py ................                     [ 20%]
+tests/unit/test_execution_engine_factory.py ........                     [ 20%]
+tests/unit/test_execution_logging.py ........                            [ 21%]
+tests/unit/test_execution_persona.py .......                             [ 21%]
+tests/unit/test_expansion_engine.py ................                     [ 21%]
+tests/unit/test_expansion_regression_suite.py ...........                [ 21%]
+tests/unit/test_federated_security_enforcement_x845.py ........          [ 21%]
+tests/unit/test_federation_evaluator_x82f.py ..................          [ 22%]
+tests/unit/test_federation_metadata_bridge_integration_x79.py .....      [ 22%]
+tests/unit/test_federation_metadata_bridge_x79.py ......                 [ 22%]
+tests/unit/test_filter_registry.py ........                              [ 22%]
+tests/unit/test_forensics_incident_response_metadata_x565.py .....       [ 22%]
+tests/unit/test_governance_authoritative_x883.py ..........              [ 22%]
+tests/unit/test_governance_diagnostics_x575.py ........                  [ 22%]
+tests/unit/test_governance_evaluator_x82c.py ...............             [ 23%]
+tests/unit/test_governance_failure_semantics_x577a.py ...                [ 23%]
+tests/unit/test_governance_fixture_semantics_x577.py ...........         [ 23%]
+tests/unit/test_governance_golden_examples_x577.py ....                  [ 23%]
+tests/unit/test_governance_introspection_x576.py .....                   [ 23%]
+tests/unit/test_governance_metadata_bridge_golden_x76.py .....           [ 23%]
+tests/unit/test_governance_metadata_bridge_integration_x76.py ......     [ 23%]
+tests/unit/test_governance_metadata_bridge_x76.py ..........             [ 24%]
+tests/unit/test_governance_profile_introspection_x548c.py .......        [ 24%]
+tests/unit/test_governance_profile_resolution_x548a.py ........          [ 24%]
+tests/unit/test_governance_surfaces_metadata_x562.py ........            [ 24%]
+tests/unit/test_governor_backend_interface_x471.py ...............       [ 24%]
+tests/unit/test_governor_data_models_x470.py ..................          [ 25%]
+tests/unit/test_governor_orchestration_runtime_x474.py ...........       [ 25%]
+tests/unit/test_governor_runtime_hub_integration_x473.py ......          [ 25%]
+tests/unit/test_governor_runtime_x472.py ............                    [ 25%]
+tests/unit/test_hook_manager.py ........                                 [ 25%]
+tests/unit/test_identity_governance_foundations_x560.py ..........       [ 25%]
+tests/unit/test_identity_metadata_scoping_x561.py ........               [ 26%]
+tests/unit/test_identity_state_isolation_x4112.py .                      [ 26%]
+tests/unit/test_ingestion_error_normalisation_x5410a2.py ............... [ 26%]
+.......................                                                  [ 26%]
+tests/unit/test_ingress_backend_interface_x451.py ...................... [ 27%]
+....                                                                     [ 27%]
+tests/unit/test_ingress_data_models_x450.py .....................        [ 27%]
+tests/unit/test_ingress_runtime_hub_integration_x454.py .......          [ 27%]
+tests/unit/test_intrinsic_tools_x1355.py .............                   [ 28%]
+tests/unit/test_ir_assembly_builder.py ......                            [ 28%]
+tests/unit/test_ir_builder.py ......................................     [ 28%]
+tests/unit/test_ir_builder_filters.py ..                                 [ 28%]
+tests/unit/test_ir_builder_utils.py .........                            [ 29%]
+tests/unit/test_ir_effective_builder.py ................................ [ 29%]
+..............................                                           [ 30%]
+tests/unit/test_ir_effective_builder_e2e.py ..                           [ 30%]
+tests/unit/test_ir_effective_builder_filters.py ..                       [ 30%]
+tests/unit/test_ir_file_builder.py ......                                [ 30%]
+tests/unit/test_ir_graph_builder.py ..........................           [ 30%]
+tests/unit/test_ir_node_builder.py ................                      [ 31%]
+tests/unit/test_ir_normalizer.py ...................................     [ 31%]
+tests/unit/test_ir_normalizer_e2e.py ..                                  [ 31%]
+tests/unit/test_ir_persona_cluster_builder.py ......                     [ 32%]
+tests/unit/test_ir_validator.py ........................................ [ 32%]
+........................................................................ [ 34%]
+..................                                                       [ 34%]
+tests/unit/test_lifecycle_governance_metadata_x564.py .......            [ 34%]
+tests/unit/test_loader_discovery_security_gate_authoritative_x841.py ... [ 34%]
+.....                                                                    [ 34%]
+tests/unit/test_mcp_client_x1360.py ....                                 [ 34%]
+tests/unit/test_mcp_envelope_mapping_x1360.py ....                       [ 34%]
+tests/unit/test_mcp_invoker_integration_x1360.py .....                   [ 34%]
+tests/unit/test_mcp_provider_x1360.py ....                               [ 35%]
+tests/unit/test_mcp_wrappers_x1360.py ....                               [ 35%]
+tests/unit/test_memory_adapter_x545a.py .....                            [ 35%]
+tests/unit/test_memory_backend_interface_x431.py ....................... [ 35%]
+............                                                             [ 35%]
+tests/unit/test_memory_context_trace_governance_integration_x55c28.py .. [ 35%]
+.........                                                                [ 36%]
+tests/unit/test_memory_data_models_x430.py ............................. [ 36%]
+...................................................                      [ 37%]
+tests/unit/test_memory_governance_x545b.py .....                         [ 37%]
+tests/unit/test_memory_retrieval_pipeline_x432.py ...................... [ 38%]
+....................................                                     [ 38%]
+tests/unit/test_memory_runtime_hub_x434.py ............................. [ 39%]
+......                                                                   [ 39%]
+tests/unit/test_memory_runtime_orchestration_x435.py ................... [ 39%]
+.....                                                                    [ 39%]
+tests/unit/test_memory_store.py .....................................    [ 40%]
+tests/unit/test_memory_write_pipeline_x433.py .......................... [ 40%]
+.......................                                                  [ 41%]
+tests/unit/test_metadata_governance_model_x5505.py ..................... [ 41%]
+....                                                                     [ 41%]
+tests/unit/test_metadata_override_governance_x55c29.py ..........        [ 41%]
+tests/unit/test_minor_profile_semantics.py .............                 [ 42%]
+tests/unit/test_minor_to_major_upgrade.py ............                   [ 42%]
+tests/unit/test_mock_execution_engine.py ........                        [ 42%]
+tests/unit/test_node_executor.py ................                        [ 42%]
+tests/unit/test_orchestration_canonical_forms_x5506.py ................. [ 43%]
+...........                                                              [ 43%]
+tests/unit/test_orchestration_data_model_x5501.py ....                   [ 43%]
+tests/unit/test_orchestrator_clock_injection_x48b.py ...                 [ 43%]
+tests/unit/test_orchestrator_cross_subsystem_progression_x486.py ....... [ 43%]
+...                                                                      [ 43%]
+tests/unit/test_orchestrator_data_models_x480.py ................        [ 44%]
+tests/unit/test_orchestrator_deterministic_replay_x48f.py ..             [ 44%]
+tests/unit/test_orchestrator_error_escalation_x484.py ......             [ 44%]
+tests/unit/test_orchestrator_finalization_runtime_x485.py .......        [ 44%]
+tests/unit/test_orchestrator_governance_x882.py ...........              [ 44%]
+tests/unit/test_orchestrator_run_and_finalize_x48a.py ...                [ 44%]
+tests/unit/test_orchestrator_stage_coordinator_x482.py ............      [ 44%]
+tests/unit/test_orchestrator_subsystem_integration_x483.py ..            [ 44%]
+tests/unit/test_packaging_metadata_x14.py .                              [ 44%]
+tests/unit/test_parser_profiles_postures_x571.py .......                 [ 44%]
+tests/unit/test_parser_scena_stages_x538.py .....                        [ 45%]
+tests/unit/test_persona_annotation_semantics_x55a9.py .................. [ 45%]
+...........                                                              [ 45%]
+tests/unit/test_persona_behavioral_profile_semantics_x55a4.py .......... [ 45%]
+......................                                                   [ 46%]
+tests/unit/test_persona_canonical_form_x55a2.py ........................ [ 46%]
+......................                                                   [ 47%]
+tests/unit/test_persona_capability_resolution_engine.py ...              [ 47%]
+tests/unit/test_persona_cluster_ordering_independence_x4112.py .         [ 47%]
+tests/unit/test_persona_cluster_registry_runtime.py .............        [ 47%]
+tests/unit/test_persona_context_semantics_x55a7.py ..................... [ 47%]
+........                                                                 [ 47%]
+tests/unit/test_persona_data_model_x5502.py .....                        [ 47%]
+tests/unit/test_persona_declaration_semantics_x55a1.py ................. [ 48%]
+..............................                                           [ 48%]
+tests/unit/test_persona_executor.py ........                             [ 49%]
+tests/unit/test_persona_expansion_semantics_x55a8.py ................... [ 49%]
+..........                                                               [ 49%]
+tests/unit/test_persona_inheritance_compatibility.py ..............      [ 49%]
+tests/unit/test_persona_matrix_dark.py ...........                       [ 50%]
+tests/unit/test_persona_matrix_golden.py ........                        [ 50%]
+tests/unit/test_persona_registry_integration_semantics_x55a10.py ....... [ 50%]
+.................                                                        [ 50%]
+tests/unit/test_persona_runtime_context_x541a.py ...........             [ 50%]
+tests/unit/test_persona_runtime_contract_x55a3.py ...................... [ 51%]
+............                                                             [ 51%]
+tests/unit/test_persona_safety_governance_semantics_x55a5.py ........... [ 51%]
+.....................                                                    [ 52%]
+tests/unit/test_persona_scena_lowering_semantics_x55a11.py ............. [ 52%]
+............                                                             [ 52%]
+tests/unit/test_persona_scheduling_semantics_x55a6.py .................. [ 52%]
+............                                                             [ 53%]
+tests/unit/test_persona_semantic_enforcement.py ....                     [ 53%]
+tests/unit/test_persona_verification_dark.py .                           [ 53%]
+tests/unit/test_persona_verification_golden.py ..                        [ 53%]
+tests/unit/test_pipe_discovery_x81h.py ........                          [ 53%]
+tests/unit/test_pipe_enforcement_x81i.py ........                        [ 53%]
+tests/unit/test_pipe_registry.py ......................................  [ 54%]
+tests/unit/test_pipe_registry_x81g.py .................................. [ 54%]
+...............                                                          [ 55%]
+tests/unit/test_policy_violation_handler_x548b.py ........               [ 55%]
+tests/unit/test_posture_model_specifications_x568.py ................... [ 55%]
+...........................                                              [ 56%]
+tests/unit/test_precedence_authoritative_x8816.py .......                [ 56%]
+tests/unit/test_precedence_engine_x865.py ..........                     [ 56%]
+tests/unit/test_precedence_evaluator_x82e.py ..............              [ 56%]
+tests/unit/test_predicate_evaluator_x543b.py .........                   [ 56%]
+tests/unit/test_principal_identity_and_role_binding_x55c24.py .......... [ 56%]
+............................                                             [ 57%]
+tests/unit/test_provider_access_control_and_registry_enforcement_x55c26.py . [ 57%]
+................                                                         [ 57%]
+tests/unit/test_provider_adapter_layer.py ............                   [ 58%]
+tests/unit/test_provider_adapter_x544b.py .....                          [ 58%]
+tests/unit/test_provider_backed_tools_x1355.py ..............            [ 58%]
+tests/unit/test_provider_backend_interface_x461.py ...........           [ 58%]
+tests/unit/test_provider_binding_v1_x1355.py .........                   [ 58%]
+tests/unit/test_provider_data_models_x460.py ........................    [ 59%]
+tests/unit/test_provider_execution_runtime_x462.py ........              [ 59%]
+tests/unit/test_provider_registry.py .......................             [ 59%]
+tests/unit/test_provider_registry_compat_shim.py .....                   [ 59%]
+tests/unit/test_provider_retry_fallback_runtime_x463.py .......          [ 60%]
+tests/unit/test_provider_runtime_hub_integration_x464.py .....           [ 60%]
+tests/unit/test_provider_runtime_orchestration_x465.py .....             [ 60%]
+tests/unit/test_registry_autodiscovery.py .............................. [ 60%]
+....                                                                     [ 60%]
+tests/unit/test_registry_category_loader_x410.py ......                  [ 60%]
+tests/unit/test_registry_contract_matrix_runner_integration_x78.py ..... [ 61%]
+...........                                                              [ 61%]
+tests/unit/test_registry_contract_matrix_runner_x78.py .....             [ 61%]
+tests/unit/test_registry_contract_test_matrix_x67.py .....               [ 61%]
+tests/unit/test_registry_entry_authoritative_storage_x81.py ............ [ 61%]
+............                                                             [ 61%]
+tests/unit/test_registry_entry_boundary_adapter_x71.py ..                [ 61%]
+tests/unit/test_registry_entry_boundary_integration_x71.py ..            [ 61%]
+tests/unit/test_registry_error_model.py ........                         [ 62%]
+tests/unit/test_registry_federation_readiness_contract_x68.py .....      [ 62%]
+tests/unit/test_registry_governance_metadata_contract_x65.py .....       [ 62%]
+tests/unit/test_registry_hub_x4registries.py ........................... [ 62%]
+.......................                                                  [ 63%]
+tests/unit/test_registry_loader_governance_and_plugin_security_semantics_x55c27.py . [ 63%]
+...........                                                              [ 63%]
+tests/unit/test_registry_precedence_overlay_contract_x64.py .....        [ 63%]
+tests/unit/test_registry_provenance_attachment_x72.py ......             [ 63%]
+tests/unit/test_registry_provenance_contract_x61.py .....                [ 63%]
+tests/unit/test_registry_security_gate_contract_x63.py .....             [ 63%]
+tests/unit/test_registry_shim_boundary_migration_contract_x66.py .....   [ 63%]
+tests/unit/test_registry_version_compatibility_contract_x62.py ......    [ 63%]
+tests/unit/test_replay_sealing_evaluator_x82h.py .............           [ 64%]
+tests/unit/test_run_chord_x5410c.py ..............                       [ 64%]
+tests/unit/test_runtime_api_freeze_x141.py ...........                   [ 64%]
+tests/unit/test_runtime_api_surface_freeze_x140.py ....                  [ 64%]
+tests/unit/test_runtime_caching_x836.py ......                           [ 64%]
+tests/unit/test_runtime_context.py ..................................... [ 65%]
+                                                                         [ 65%]
+tests/unit/test_runtime_context_builder_x5410b.py ...................... [ 65%]
+...........................                                              [ 66%]
+tests/unit/test_runtime_context_x41_models.py ...............            [ 66%]
+tests/unit/test_runtime_data_model_x5400.py ......                       [ 66%]
+tests/unit/test_runtime_debugger_cli_b341_dark.py ...........            [ 67%]
+tests/unit/test_runtime_debugger_cli_b341_golden.py .............        [ 67%]
+tests/unit/test_runtime_debugger_v1_b32.py ....................          [ 67%]
+tests/unit/test_runtime_debugger_v1_b321_dark.py ..........              [ 67%]
+tests/unit/test_runtime_debugger_v1_b321_golden.py .........             [ 68%]
+tests/unit/test_runtime_diagnostics_x837.py ....                         [ 68%]
+tests/unit/test_runtime_errors_diagnostics.py .........                  [ 68%]
+tests/unit/test_runtime_errors_v2_b13.py ...........                     [ 68%]
+tests/unit/test_runtime_evaluator_invocation_x831.py ................... [ 68%]
+..                                                                       [ 68%]
+tests/unit/test_runtime_execution_engine.py .......                      [ 68%]
+tests/unit/test_runtime_golden_regeneration_runner_x8132.py ............ [ 69%]
+                                                                         [ 69%]
+tests/unit/test_runtime_loop_debug_x546c.py .........                    [ 69%]
+tests/unit/test_runtime_loop_observability_x546b.py ......               [ 69%]
+tests/unit/test_runtime_loop_v2_b12.py ...................               [ 69%]
+tests/unit/test_runtime_loop_x546a.py .......                            [ 69%]
+tests/unit/test_runtime_orchestrator_integration_x839.py .....           [ 70%]
+tests/unit/test_runtime_provider_x42.py .................                [ 70%]
+tests/unit/test_runtime_registry_hub_evaluator_integration_x82i.py ..... [ 70%]
+                                                                         [ 70%]
+tests/unit/test_runtime_replay_engine_x8133.py .....F.....               [ 70%]
+tests/unit/test_runtime_replay_semantics_x838.py ......................  [ 71%]
+tests/unit/test_runtime_safety_memory_hooks.py ..................        [ 71%]
+tests/unit/test_runtime_security_enforcement_x844.py .......             [ 71%]
+tests/unit/test_runtime_surface_fencing_xm4.py ....                      [ 71%]
+tests/unit/test_safety_backend_interface_x441.py .................       [ 71%]
+tests/unit/test_safety_data_models_x440.py ............................  [ 72%]
+tests/unit/test_scena_effective_ir.py ........                           [ 72%]
+tests/unit/test_scena_emitter.py .................................       [ 73%]
+tests/unit/test_scena_end_to_end_dependency_graph.py ................... [ 73%]
+.....                                                                    [ 73%]
+tests/unit/test_scena_end_to_end_effective_ir.py ....................... [ 74%]
+.......                                                                  [ 74%]
+tests/unit/test_scena_end_to_end_emitter.py ............................ [ 74%]
+........                                                                 [ 74%]
+tests/unit/test_scena_end_to_end_parser_ir.py .......................... [ 75%]
+                                                                         [ 75%]
+tests/unit/test_scena_end_to_end_validator.py .......................... [ 75%]
+...........                                                              [ 76%]
+tests/unit/test_scena_execution_envelope_x81n.py ....................... [ 76%]
+........                                                                 [ 76%]
+tests/unit/test_scena_full_integration.py ........                       [ 76%]
+tests/unit/test_scena_ingestion_x81l.py .........                        [ 76%]
+tests/unit/test_scena_ir.py ..........                                   [ 77%]
+tests/unit/test_scena_ir_stage_graph_x5337.py .....                      [ 77%]
+tests/unit/test_scena_orchestrator_runtime_x481.py ........              [ 77%]
+tests/unit/test_scena_parser.py ........                                 [ 77%]
+tests/unit/test_scena_persistence_x81m.py .............................. [ 78%]
+................................                                         [ 78%]
+tests/unit/test_scena_registry_x81k.py ........                          [ 78%]
+tests/unit/test_scena_validator.py ......                                [ 78%]
+tests/unit/test_security_classes_and_governance_band_x55c25.py ......... [ 79%]
+...............................                                          [ 79%]
+tests/unit/test_security_determinism_x848.py ........................... [ 80%]
+.............................................                            [ 80%]
+tests/unit/test_security_diagnostics_x847.py .....                       [ 81%]
+tests/unit/test_security_evaluator_x82d.py ......................        [ 81%]
+tests/unit/test_security_provenance_x846.py ............................ [ 81%]
+..                                                                       [ 82%]
+tests/unit/test_security_replay_enforcement_x849.py .................... [ 82%]
+...........................................                              [ 83%]
+tests/unit/test_semantic_enforcement_csafety.py .....                    [ 83%]
+tests/unit/test_shim_lifecycle_bridge_golden_x77.py ....                 [ 83%]
+tests/unit/test_shim_lifecycle_bridge_golden_x87.py ..........           [ 83%]
+tests/unit/test_shim_lifecycle_bridge_integration_x77.py ..              [ 83%]
+tests/unit/test_shim_lifecycle_bridge_integration_x87.py ............... [ 83%]
+.                                                                        [ 83%]
+tests/unit/test_shim_lifecycle_bridge_x77.py ....                        [ 83%]
+tests/unit/test_shim_lifecycle_bridge_x87.py ........................... [ 84%]
+......                                                                   [ 84%]
+tests/unit/test_shim_lifecycle_x8815.py ................................ [ 85%]
+.....................                                                    [ 85%]
+tests/unit/test_signal_manager.py ...............                        [ 85%]
+tests/unit/test_stage_execution_policies_x542b.py ........               [ 85%]
+tests/unit/test_stage_executor_memory_x542a_d2.py ........               [ 86%]
+tests/unit/test_stage_executor_x542a.py ................                 [ 86%]
+tests/unit/test_standard_library_plugin_provider_compatibility_x567.py . [ 86%]
+.........................                                                [ 86%]
+tests/unit/test_stdlib_builder_precedence_x8888.py ....                  [ 86%]
+tests/unit/test_stdlib_default_profile_injection_x574.py .......         [ 87%]
+tests/unit/test_stdlib_import_graph.py ..................                [ 87%]
+tests/unit/test_stdlib_loader.py ....................................... [ 88%]
+.........                                                                [ 88%]
+tests/unit/test_stdlib_loader_integration.py .....                       [ 88%]
+tests/unit/test_stdlib_plugin_loader.py ..........................       [ 88%]
+tests/unit/test_stdlib_regression_suite.py ..                            [ 88%]
+tests/unit/test_stdlib_structure_validation.py ....                      [ 88%]
+tests/unit/test_sutarti_cluster_bootstrap_dark.py ......                 [ 89%]
+tests/unit/test_sutarti_cluster_execution_dark.py .....                  [ 89%]
+tests/unit/test_sutarti_communication_dark.py ......                     [ 89%]
+tests/unit/test_sutarti_delegation_strict.py .....                       [ 89%]
+tests/unit/test_sutarti_distributed_service_dark.py .........            [ 89%]
+tests/unit/test_sutarti_execution_dark.py .......                        [ 89%]
+tests/unit/test_sutarti_execution_delegation.py .                        [ 89%]
+tests/unit/test_sutarti_identity_elevation.py ..                         [ 89%]
+tests/unit/test_sutarti_integration_dark.py ......                       [ 89%]
+tests/unit/test_sutarti_ir_bootstrap_dark.py ......                      [ 89%]
+tests/unit/test_sutarti_ir_transforms_dark.py ...                        [ 90%]
+tests/unit/test_sutarti_local_service_dark.py ......                     [ 90%]
+tests/unit/test_sutarti_persona_bootstrap_dark.py .....                  [ 90%]
+tests/unit/test_sutarti_persona_memory_dark.py ....                      [ 90%]
+tests/unit/test_sutarti_persona_scena_integration_dark.py .....          [ 90%]
+tests/unit/test_sutarti_registry_projection.py ...                       [ 90%]
+tests/unit/test_sutarti_scena_bootstrap_dark.py ......                   [ 90%]
+tests/unit/test_sutarti_scena_execution_graph_dark.py ......             [ 90%]
+tests/unit/test_sutarti_scena_ir_integration_dark.py .....               [ 90%]
+tests/unit/test_sutarti_security_boundary_audit.py ..                    [ 90%]
+tests/unit/test_sutarti_substrate_dark.py .......                        [ 90%]
+tests/unit/test_sutarti_sync_dark.py ........                            [ 91%]
+tests/unit/test_sutarti_telemetry_dark.py ......                         [ 91%]
+tests/unit/test_sutarti_telemetry_dashboards_dark.py ....                [ 91%]
+tests/unit/test_sutarti_telemetry_exporters_dark.py .....                [ 91%]
+tests/unit/test_sutarti_telemetry_governance_dark.py .....               [ 91%]
+tests/unit/test_sync_execution_engine.py ................                [ 91%]
+tests/unit/test_tool_governance_x544c.py ......                          [ 91%]
+tests/unit/test_tool_invoker_x1355.py .............                      [ 92%]
+tests/unit/test_tool_invoker_x544a.py .......                            [ 92%]
+tests/unit/test_trace_auditor_x547a.py ........                          [ 92%]
+tests/unit/test_trace_compactor_x547c.py .......                         [ 92%]
+tests/unit/test_trace_context.py ...........                             [ 92%]
+tests/unit/test_trace_governance_x547b.py ......................         [ 93%]
+tests/unit/test_transition_governance_x884.py ..........                 [ 93%]
+tests/unit/test_transition_router_x543a.py ..........                    [ 93%]
+tests/unit/test_workspace_registry_x81j.py ........                      [ 93%]
+tests/unit/test_x13_3_pipes_pack.py ......                               [ 93%]
+tests/unit/test_x13_4_2_pipe_optimizer_pack.py .......                   [ 93%]
+tests/unit/test_x13_4_pipe_chains_pack.py .......                        [ 93%]
+tests/unit/test_x13_core_impl_enforcement.py .......                     [ 94%]
+tests/fastlane/cli_diagnostics/test_cli_diagnostics_fastlane.py .....    [ 94%]
+tests/fastlane/cli_unification/test_cli_unification_fastlane.py .......  [ 94%]
+tests/fastlane/test_fastlane_conformance_reports.py ..                   [ 94%]
+tests/fastlane/test_fastlane_dark_pipeline.py ......                     [ 94%]
+tests/fastlane/test_fastlane_determinism.py ..                           [ 94%]
+tests/fastlane/test_fastlane_enforcement_matrix.py ......                [ 94%]
+tests/fastlane/test_fastlane_golden_pipeline.py ..                       [ 94%]
+tests/fastlane/test_fastlane_governance_metadata.py ..                   [ 94%]
+tests/fastlane/test_fastlane_loader_discovery.py ..                      [ 94%]
+tests/fastlane/test_fastlane_no_drift.py ..                              [ 94%]
+tests/fastlane/test_fastlane_persona_matrix.py ......                    [ 94%]
+tests/fastlane/test_fastlane_persona_provider.py ..                      [ 94%]
+tests/fastlane/test_fastlane_persona_verification.py ..                  [ 94%]
+tests/fastlane/test_fastlane_runtime_debugger_stability.py .....         [ 95%]
+tests/fastlane/test_fastlane_trace_replay.py ..                          [ 95%]
+tests/fastlane/test_intrinsic_tools_fastlane_x13.py ...                  [ 95%]
+tests/fastlane/test_mcp_fastlane_x13.py ..                               [ 95%]
+tests/fastlane/test_provider_backed_tools_fastlane_x13.py ..             [ 95%]
+tests/fastlane/test_provider_binding_fastlane_x13.py ..                  [ 95%]
+tests/fastlane/test_replay_sealing_fastlane_x13.py ..                    [ 95%]
+tests/fastlane/test_sutarti_cluster_bootstrap_fastlane.py ..             [ 95%]
+tests/fastlane/test_sutarti_cluster_execution_fastlane.py .              [ 95%]
+tests/fastlane/test_sutarti_communication_fastlane.py ...                [ 95%]
+tests/fastlane/test_sutarti_delegation_strict_fastlane.py ...            [ 95%]
+tests/fastlane/test_sutarti_distributed_fastlane.py .                    [ 95%]
+tests/fastlane/test_sutarti_distributed_service_fastlane.py ...          [ 95%]
+tests/fastlane/test_sutarti_execution_fastlane.py ....                   [ 95%]
+tests/fastlane/test_sutarti_integration_fastlane.py ...                  [ 95%]
+tests/fastlane/test_sutarti_ir_bootstrap_fastlane.py .                   [ 95%]
+tests/fastlane/test_sutarti_ir_transforms_fastlane.py .                  [ 95%]
+tests/fastlane/test_sutarti_local_service_fastlane.py ...                [ 95%]
+tests/fastlane/test_sutarti_persona_bootstrap_fastlane.py ...            [ 95%]
+tests/fastlane/test_sutarti_persona_memory_fastlane.py ...               [ 95%]
+tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py ..     [ 95%]
+tests/fastlane/test_sutarti_registry_projection_fastlane.py .            [ 95%]
+tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py ..               [ 95%]
+tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py ..         [ 96%]
+tests/fastlane/test_sutarti_scena_ir_integration_fastlane.py ..          [ 96%]
+tests/fastlane/test_sutarti_substrate_fastlane.py .....                  [ 96%]
+tests/fastlane/test_sutarti_sync_fastlane.py ....                        [ 96%]
+tests/fastlane/test_sutarti_telemetry_dashboards_fastlane.py ...         [ 96%]
+tests/fastlane/test_sutarti_telemetry_exporters_fastlane.py ...          [ 96%]
+tests/fastlane/test_sutarti_telemetry_fastlane.py ...                    [ 96%]
+tests/fastlane/test_sutarti_telemetry_governance_fastlane.py ...         [ 96%]
+tests/fastlane/test_tool_invoker_fastlane_x13.py ..                      [ 96%]
+tests/fastlane/test_x13_3_pipes_fastlane.py ......                       [ 96%]
+tests/fastlane/test_x13_4_2_pipe_optimizer_fastlane.py ......            [ 96%]
+tests/fastlane/test_x13_4_pipe_chains_fastlane.py ......                 [ 96%]
+tests/fastlane/test_x13_core_fastlane.py ......                          [ 96%]
+tests/fastlane/x1011/test_fastlane_x1011_consistency.py .                [ 96%]
+tests/fastlane/x1011/test_fastlane_x10_viability.py ..                   [ 96%]
+tests/fastlane/x1011/test_fastlane_x11_cli.py .                          [ 96%]
+tests/fastlane/x1011/test_fastlane_x11_execution.py ..                   [ 97%]
+tests/fastlane/x1011/test_fastlane_x11_lsp.py ..                         [ 97%]
+tests/fastlane/x1011/test_fastlane_x12_snapshot_authority.py ..          [ 97%]
+tests/fastlane/x1011/test_fastlane_x12_stress_representative.py .        [ 97%]
+tests/fastlane/x1011/test_fastlane_x12_typed_errors.py ..                [ 97%]
+tests/fastlane/x1011/test_fastlane_x13_memory_minimal.py .               [ 97%]
+tests/fastlane/x1011/test_fastlane_x13_provider_minimal.py .             [ 97%]
+tests/golden/architecture/test_x69_architecture_diagrams_golden.py .     [ 97%]
+tests/golden/governance/test_x69_governance_policies_golden.py .         [ 97%]
+tests/golden/governance/test_x69_registry_schema_and_invariants_golden.py . [ 97%]
+..                                                                       [ 97%]
+tests/golden/governance/test_x69_x8_revalidation_presence_golden.py .    [ 97%]
+tests/golden/governance/test_x710_contract_wiring_golden.py ..           [ 97%]
+tests/golden/governance/test_x710_evaluator_shadow_mode_golden.py .      [ 97%]
+tests/golden/governance/test_x710_matrix_conformance_golden.py ...       [ 97%]
+tests/golden/governance/test_x710_metadata_propagation_golden.py .       [ 97%]
+tests/golden/governance/test_x710_schema_and_invariant_golden.py ..      [ 97%]
+tests/golden/governance/test_x71_boundary_adapter_diagnostics_golden.py . [ 97%]
+                                                                         [ 97%]
+tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py . [ 97%]
+........                                                                 [ 97%]
+tests/golden/governance/test_x79_federation_metadata_golden.py ...       [ 97%]
+tests/golden/governance/test_x8132_runtime_golden_regeneration_golden.py . [ 97%]
+                                                                         [ 97%]
+tests/golden/governance/test_x8133_replay_canonicalization_stage_golden.py . [ 97%]
+                                                                         [ 97%]
+tests/golden/governance/test_x8133_replay_conformance_gate_golden.py .   [ 97%]
+tests/golden/governance/test_x8133_replay_continuity_matrix_golden.py .  [ 97%]
+tests/golden/governance/test_x8133_replay_engine_golden.py .             [ 97%]
+tests/golden/governance/test_x8133_replay_governance_security_divergence_golden.py . [ 97%]
+                                                                         [ 97%]
+tests/golden/governance/test_x8134_golden_regeneration_binding_golden.py . [ 97%]
+...                                                                      [ 97%]
+tests/golden/governance/test_x8134_golden_regeneration_canonicalization_golden.py . [ 97%]
+..                                                                       [ 97%]
+tests/golden/governance/test_x8134_golden_regeneration_conformance_gate_golden.py . [ 97%]
+..                                                                       [ 98%]
+tests/golden/governance/test_x8135_canonical_conformance_hash_gate_golden.py . [ 98%]
+...                                                                      [ 98%]
+tests/golden/governance/test_x8135_canonical_conformance_hash_golden.py . [ 98%]
+...                                                                      [ 98%]
+tests/golden/governance/test_x8136_canonical_conformance_report_golden.py . [ 98%]
+.....                                                                    [ 98%]
+tests/golden/test_sutarti_cluster_bootstrap_golden.py ....               [ 98%]
+tests/golden/test_sutarti_cluster_execution_golden.py ...                [ 98%]
+tests/golden/test_sutarti_communication_golden.py .....                  [ 98%]
+tests/golden/test_sutarti_delegation_strict_golden.py .                  [ 98%]
+tests/golden/test_sutarti_distributed_service_golden.py .....            [ 98%]
+tests/golden/test_sutarti_execution_golden.py .....                      [ 98%]
+tests/golden/test_sutarti_governance_elevation_golden.py .               [ 98%]
+tests/golden/test_sutarti_integration_golden.py .....                    [ 98%]
+tests/golden/test_sutarti_ir_bootstrap_golden.py ..                      [ 98%]
+tests/golden/test_sutarti_ir_transforms_golden.py ..                     [ 98%]
+tests/golden/test_sutarti_local_service_golden.py .....                  [ 98%]
+tests/golden/test_sutarti_persona_bootstrap_golden.py ....               [ 99%]
+tests/golden/test_sutarti_persona_memory_golden.py ...                   [ 99%]
+tests/golden/test_sutarti_persona_scena_integration_golden.py ....       [ 99%]
+tests/golden/test_sutarti_registry_projection_golden.py .                [ 99%]
+tests/golden/test_sutarti_scena_bootstrap_golden.py .....                [ 99%]
+tests/golden/test_sutarti_scena_execution_graph_golden.py ....           [ 99%]
+tests/golden/test_sutarti_scena_ir_integration_golden.py ....            [ 99%]
+tests/golden/test_sutarti_substrate_golden.py .....                      [ 99%]
+tests/golden/test_sutarti_sync_golden.py ....                            [ 99%]
+tests/golden/test_sutarti_telemetry_dashboards_golden.py ...             [ 99%]
+tests/golden/test_sutarti_telemetry_exporters_golden.py ....             [ 99%]
+tests/golden/test_sutarti_telemetry_golden.py .....                      [ 99%]
+tests/golden/test_sutarti_telemetry_governance_golden.py .....           [ 99%]
+tests/runtime_failure/test_dark_x86.py .                                 [ 99%]
+tests/runtime_failure/test_sutarti_registry_projection_dark.py ....      [100%]
+
+=================================== FAILURES ===================================
+_____________ test_replay_canonicalization_stage_is_deterministic ______________
+
+    def test_replay_canonicalization_stage_is_deterministic() -> None:
+        stage_a = run_replay_canonicalization_stage()
+        stage_b = run_replay_canonicalization_stage()
+    
+        assert isinstance(stage_a, ReplayCanonicalizationStageResult)
+>       assert stage_a.canonical_payload() == stage_b.canonical_payload()
+E       AssertionError: assert {'behavioral_...00d1664', ...} == {'behavioral_...a688f11', ...}
+E         
+E         Omitting 9 identical items, use -vv to show
+E         Differing items:
+E         {'replay_result': {'behavioral_equivalence_match': True, 'continuity_status': 'pass', 'determinism_fingerprint': 'b5d5f1c1e39d0e7b52ca713b8a3ab755e14e12a6141ef941e8d8c974618f5918', 'diagnostics': [], ...}} != {'replay_result': {'behavioral_equivalence_match': True, 'continuity_status': 'pass', 'determinism_fingerprint': '9d13607bd6ca2a6cddd982c202c043754947fe25697cc3ec8c536ca103ff2a31', 'diagnostics': [], ...}}
+E         {'continuity_matrix': {'diagnostics': [], 'entries': [{'behavioral_equivalence_match': True, 'conforman...
+E         
+E         ...Full output truncated (6 lines hidden), use '-vv' to show
+
+tests/unit/test_runtime_replay_engine_x8133.py:253: AssertionError
+=============================== warnings summary ===============================
+tests/unit/test_security_provenance_x846.py: 27 warnings
+  /home/calum/dev/chorais/tests/unit/test_security_provenance_x846.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return datetime.utcnow().isoformat() + "Z"
+
+tests/unit/test_security_provenance_x846.py: 25 warnings
+  /home/calum/dev/chorais/tests/unit/test_security_provenance_x846.py:58: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    future = datetime.utcnow() + timedelta(hours=1)
+
+tests/unit/test_security_provenance_x846.py::TestSignatureValidation::test_signature_issued_in_future_fails
+  /home/calum/dev/chorais/tests/unit/test_security_provenance_x846.py:37: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    future = datetime.utcnow() + timedelta(hours=1)
+
+tests/unit/test_security_provenance_x846.py::TestSignatureValidation::test_signature_expired_fails
+tests/unit/test_security_provenance_x846.py::TestChainValidation::test_chain_expired_link_fails
+  /home/calum/dev/chorais/tests/unit/test_security_provenance_x846.py:44: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    past = datetime.utcnow() - timedelta(hours=1)
+
+tests/unit/test_security_provenance_x846.py::TestSignatureValidation::test_signature_expired_fails
+tests/unit/test_security_provenance_x846.py::TestChainValidation::test_chain_expired_link_fails
+  /home/calum/dev/chorais/tests/unit/test_security_provenance_x846.py:51: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    past = datetime.utcnow() - timedelta(hours=1)
+
+tests/unit/test_sutarti_execution_dark.py::test_dark_tampered_lineage_rejected_with_deterministic_envelope
+tests/unit/test_sutarti_execution_dark.py::test_dark_tampered_hash_rejected_with_deterministic_envelope
+tests/unit/test_sutarti_execution_dark.py::test_dark_cross_instance_mismatch_rejected
+tests/golden/test_sutarti_execution_golden.py::test_golden_deterministic_scheduling_and_dependency_resolution
+tests/golden/test_sutarti_execution_golden.py::test_golden_deterministic_retry_and_backoff_behavior
+tests/golden/test_sutarti_execution_golden.py::test_golden_deterministic_envelope_and_lineage
+tests/golden/test_sutarti_execution_golden.py::test_golden_identical_execution_behavior_across_runtimes_and_instances
+tests/golden/test_sutarti_execution_golden.py::test_golden_execution_safety_and_verification_hooks
+  /home/calum/dev/chorais/sutarti/engine/execution/executor.py:300: RuntimeWarning: chorais runtime hub unavailable for dependency delegation; proceeding with local substrate fallback
+    self._attempt_chorais_dependency(category="providers", entry_id=tool_id)
+
+tests/unit/test_sutarti_execution_dark.py::test_dark_tampered_lineage_rejected_with_deterministic_envelope
+tests/unit/test_sutarti_execution_dark.py::test_dark_tampered_hash_rejected_with_deterministic_envelope
+tests/unit/test_sutarti_execution_dark.py::test_dark_cross_instance_mismatch_rejected
+tests/golden/test_sutarti_execution_golden.py::test_golden_deterministic_scheduling_and_dependency_resolution
+tests/golden/test_sutarti_execution_golden.py::test_golden_deterministic_retry_and_backoff_behavior
+tests/golden/test_sutarti_execution_golden.py::test_golden_deterministic_envelope_and_lineage
+tests/golden/test_sutarti_execution_golden.py::test_golden_identical_execution_behavior_across_runtimes_and_instances
+tests/golden/test_sutarti_execution_golden.py::test_golden_execution_safety_and_verification_hooks
+  /home/calum/dev/chorais/sutarti/engine/execution/executor.py:314: RuntimeWarning: chorais runtime hub unavailable for dependency delegation; proceeding with local substrate fallback
+    self._attempt_chorais_dependency(category="memory", entry_id=memory_id)
+
+tests/unit/test_sutarti_persona_bootstrap_dark.py::test_dark_invalid_persona_execution_request_rejected
+  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_bootstrap_dark.py:68: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+    adapter.execute(ExecutorRuntime(), persona_id="sutarti.bootstrap", steps=[], logical_time=0)
+
+tests/unit/test_sutarti_persona_bootstrap_dark.py::test_dark_missing_persona_id_rejected
+  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_bootstrap_dark.py:79: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+    adapter.execute(ExecutorRuntime(), persona_id="", steps=_steps(), logical_time=0)
+
+tests/unit/test_sutarti_persona_memory_dark.py::test_dark_non_mapping_persona_memory_operation_rejected
+  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_memory_dark.py:76: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+    adapter.execute(
+
+tests/unit/test_sutarti_persona_scena_integration_dark.py::test_dark_invalid_persona_to_scena_invocation_rejected
+  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_scena_integration_dark.py:72: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+    adapter.execute(
+
+tests/unit/test_sutarti_persona_scena_integration_dark.py::test_dark_unsafe_persona_scena_operation_rejected
+  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_scena_integration_dark.py:91: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+    adapter.execute(
+
+tests/unit/test_sutarti_persona_scena_integration_dark.py::test_dark_invalid_scena_to_persona_invocation_rejected
+  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_scena_integration_dark.py:127: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    scena_adapter.execute(
+
+tests/unit/test_sutarti_scena_bootstrap_dark.py::test_dark_invalid_scena_decision_input_rejected
+  /home/calum/dev/chorais/tests/unit/test_sutarti_scena_bootstrap_dark.py:122: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    ScenaExecutionAdapter(registry=registry).execute(
+
+tests/unit/test_sutarti_scena_execution_graph_dark.py::test_dark_invalid_decision_branch_rejected
+  /home/calum/dev/chorais/tests/unit/test_sutarti_scena_execution_graph_dark.py:109: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    ScenaExecutionAdapter(registry=registry).execute(
+
+tests/unit/test_sutarti_scena_ir_integration_dark.py::test_dark_invalid_scena_to_ir_invocation_rejected
+  /home/calum/dev/chorais/tests/unit/test_sutarti_scena_ir_integration_dark.py:74: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    adapter.execute(
+
+tests/fastlane/test_sutarti_cluster_bootstrap_fastlane.py::test_fastlane_minimal_persona_cluster_invocation
+tests/golden/test_sutarti_cluster_execution_golden.py::test_golden_cluster_execution_engine_integration
+tests/golden/test_sutarti_persona_bootstrap_golden.py::test_golden_deterministic_persona_execution_and_engine_integration
+tests/golden/test_sutarti_persona_memory_golden.py::test_golden_deterministic_persona_memory_engine_execution
+tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_engine_routes_cover_persona_scena_execution
+  /home/calum/dev/chorais/sutarti/engine/runtime/engine.py:1573: RuntimeWarning: chorais delegation failed; falling back to Sutarti local execution
+    return self._handle_delegation_failure(
+
+tests/fastlane/test_sutarti_distributed_fastlane.py::test_distributed_projection_sync_and_lookup_fastlane
+  /home/calum/dev/chorais/sutarti/engine/registry/registry_projection.py:433: RuntimeWarning: governance delegation failed for personas:persona.remote; falling back to distributed projection
+    self.governance_failure_handler(family=family, entry_id=entry_id, error=error)
+
+tests/fastlane/test_sutarti_ir_bootstrap_fastlane.py::test_fastlane_minimal_ir_load_and_mappings
+  /home/calum/dev/chorais/tests/fastlane/test_sutarti_ir_bootstrap_fastlane.py:38: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+    execution_projection = IRExecutionMapper().map_request(contract)
+
+tests/fastlane/test_sutarti_ir_transforms_fastlane.py::test_fastlane_transform_runtime_idempotent_and_mapper_ready
+  /home/calum/dev/chorais/tests/fastlane/test_sutarti_ir_transforms_fastlane.py:42: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+    mapped = IRExecutionMapper(transformer=runtime).map_request(transformed_twice)
+
+tests/fastlane/test_sutarti_persona_bootstrap_fastlane.py::test_fastlane_minimal_persona_execution
+  /home/calum/dev/chorais/tests/fastlane/test_sutarti_persona_bootstrap_fastlane.py:41: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+    result = adapter.execute(ExecutorRuntime(), persona_id="sutarti.bootstrap", steps=_steps(), logical_time=1)
+
+tests/fastlane/test_sutarti_persona_memory_fastlane.py::test_fastlane_minimal_persona_execution_with_memory
+  /home/calum/dev/chorais/tests/fastlane/test_sutarti_persona_memory_fastlane.py:54: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+    result = adapter.execute(
+
+tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py::test_fastlane_minimal_persona_to_scena_invocation
+  /home/calum/dev/chorais/tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py:62: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+    result = adapter.execute(
+
+tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py::test_fastlane_minimal_persona_to_scena_invocation
+tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_persona_to_scena_invocation_and_envelope_identity
+tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_persona_integration
+  /home/calum/dev/chorais/sutarti/persona/execution_adapter.py:236: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    scena_result = self.scena.execute(
+
+tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py::test_fastlane_minimal_persona_to_scena_invocation
+tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py::test_fastlane_minimal_scena_to_persona_invocation
+tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py::test_fastlane_minimal_scena_persona_invocation
+tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py::test_fastlane_minimal_graph_persona_invocation
+tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_persona_to_scena_invocation_and_envelope_identity
+tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_scena_to_persona_invocation_and_telemetry
+tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_persona_integration
+tests/golden/test_sutarti_scena_execution_graph_golden.py::test_golden_deterministic_graph_persona_and_ir_integration
+  /home/calum/dev/chorais/sutarti/scena/execution_adapter.py:40: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+    result = self.adapter.execute(executor, **kwargs)
+
+tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py::test_fastlane_minimal_scena_to_persona_invocation
+  /home/calum/dev/chorais/tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py:78: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    scena_result = ScenaExecutionAdapter(registry=scena_registry).execute(
+
+tests/fastlane/test_sutarti_registry_projection_fastlane.py::test_registry_projection_fastlane_sync_then_resolve
+  /home/calum/dev/chorais/sutarti/engine/registry/registry_projection.py:433: RuntimeWarning: governance delegation failed for personas:persona.fast; falling back to distributed projection
+    self.governance_failure_handler(family=family, entry_id=entry_id, error=error)
+
+tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py::test_fastlane_minimal_scena_execution
+  /home/calum/dev/chorais/tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py:89: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    result = ScenaExecutionAdapter(registry=registry).execute(
+
+tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py::test_fastlane_minimal_scena_persona_invocation
+  /home/calum/dev/chorais/tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py:107: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    result = scena_adapter.execute(
+
+tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py::test_fastlane_minimal_graph_execution
+  /home/calum/dev/chorais/tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py:88: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    result = ScenaExecutionAdapter(registry=registry).execute(
+
+tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py::test_fastlane_minimal_graph_persona_invocation
+  /home/calum/dev/chorais/tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py:107: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    result = scena_adapter.execute(
+
+tests/fastlane/test_sutarti_scena_ir_integration_fastlane.py::test_fastlane_minimal_scena_to_ir_invocation
+  /home/calum/dev/chorais/tests/fastlane/test_sutarti_scena_ir_integration_fastlane.py:71: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    result = adapter.execute(
+
+tests/fastlane/test_sutarti_scena_ir_integration_fastlane.py::test_fastlane_minimal_scena_to_ir_invocation
+tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
+tests/golden/test_sutarti_scena_ir_integration_golden.py::test_golden_scena_to_ir_invocation_and_envelope_identity
+tests/golden/test_sutarti_scena_ir_integration_golden.py::test_golden_engine_routes_cover_scena_ir_execution
+  /home/calum/dev/chorais/sutarti/scena/execution_adapter.py:209: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+    mapped_ir = self.ir_execution_mapper.map_request(
+
+tests/golden/test_sutarti_cluster_bootstrap_golden.py::test_golden_engine_cluster_route_scena_execution
+tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
+tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_engine_routes_cover_persona_scena_execution
+tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_engine_scena_execution
+tests/golden/test_sutarti_scena_execution_graph_golden.py::test_golden_deterministic_engine_graph_execution
+tests/golden/test_sutarti_scena_ir_integration_golden.py::test_golden_engine_routes_cover_scena_ir_execution
+  /home/calum/dev/chorais/sutarti/engine/runtime/engine.py:1589: RuntimeWarning: chorais delegation returned incompatible execution shape; falling back to Sutarti local execution
+    return self._handle_delegation_failure(
+
+tests/golden/test_sutarti_integration_golden.py::test_golden_deterministic_routing
+tests/golden/test_sutarti_integration_golden.py::test_golden_deterministic_safety_verification_orchestration
+tests/golden/test_sutarti_local_service_golden.py::test_golden_deterministic_local_api_behavior
+  /home/calum/dev/chorais/sutarti/engine/execution/executor.py:300: RuntimeWarning: chorais dependency delegation failed; proceeding with local substrate fallback
+    self._attempt_chorais_dependency(category="providers", entry_id=tool_id)
+
+tests/golden/test_sutarti_integration_golden.py::test_golden_deterministic_routing
+tests/golden/test_sutarti_integration_golden.py::test_golden_deterministic_safety_verification_orchestration
+tests/golden/test_sutarti_local_service_golden.py::test_golden_deterministic_local_api_behavior
+  /home/calum/dev/chorais/sutarti/engine/execution/executor.py:314: RuntimeWarning: chorais dependency delegation failed; proceeding with local substrate fallback
+    self._attempt_chorais_dependency(category="memory", entry_id=memory_id)
+
+tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
+  /home/calum/dev/chorais/tests/golden/test_sutarti_ir_bootstrap_golden.py:103: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+    execution_projection = execution_mapper.map_request(scena_contract)
+
+tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
+  /home/calum/dev/chorais/tests/golden/test_sutarti_ir_bootstrap_golden.py:116: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    ).execute(
+
+tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
+  /home/calum/dev/chorais/tests/golden/test_sutarti_ir_bootstrap_golden.py:130: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+    ).execute(
+
+tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
+  /home/calum/dev/chorais/sutarti/persona/execution_adapter.py:167: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+    mapped_ir = self.ir_execution_mapper.map_request(
+
+tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
+tests/golden/test_sutarti_scena_ir_integration_golden.py::test_golden_engine_routes_cover_scena_ir_execution
+  /home/calum/dev/chorais/sutarti/engine/runtime/engine.py:1326: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+    mapped = self.state.ir_execution_mapper.map_request(
+
+tests/golden/test_sutarti_ir_transforms_golden.py::test_golden_ir_transforms_engine_and_execution_mapper_integration
+  /home/calum/dev/chorais/tests/golden/test_sutarti_ir_transforms_golden.py:78: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+    mapped = mapper.map_request(contract)
+
+tests/golden/test_sutarti_local_service_golden.py::test_golden_deterministic_registry_tool_memory_calls
+  /home/calum/dev/chorais/sutarti/engine/registry/registry_projection.py:433: RuntimeWarning: governance delegation failed for workspace:ws-1; falling back to distributed projection
+    self.governance_failure_handler(family=family, entry_id=entry_id, error=error)
+
+tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_persona_to_scena_invocation_and_envelope_identity
+  /home/calum/dev/chorais/tests/golden/test_sutarti_persona_scena_integration_golden.py:67: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+    result = adapter.execute(
+
+tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_scena_to_persona_invocation_and_telemetry
+  /home/calum/dev/chorais/tests/golden/test_sutarti_persona_scena_integration_golden.py:96: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    result = scena_adapter.execute(
+
+tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_execution_and_telemetry
+  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_bootstrap_golden.py:131: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    left = ScenaExecutionAdapter(registry=left_registry, telemetry=left_telemetry).execute(
+
+tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_execution_and_telemetry
+  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_bootstrap_golden.py:137: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    right = ScenaExecutionAdapter(registry=right_registry, telemetry=right_telemetry).execute(
+
+tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_persona_integration
+  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_bootstrap_golden.py:160: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+    result = persona_adapter.execute(
+
+tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_ir_integration_stubbed
+  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_bootstrap_golden.py:180: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    result = ScenaExecutionAdapter(registry=registry).execute(
+
+tests/golden/test_sutarti_scena_execution_graph_golden.py::test_golden_deterministic_graph_execution_and_envelopes
+  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_execution_graph_golden.py:162: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    left = ScenaExecutionAdapter(registry=left_registry, telemetry=telemetry_left).execute(
+
+tests/golden/test_sutarti_scena_execution_graph_golden.py::test_golden_deterministic_graph_execution_and_envelopes
+  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_execution_graph_golden.py:169: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    right = ScenaExecutionAdapter(registry=right_registry, telemetry=telemetry_right).execute(
+
+tests/golden/test_sutarti_scena_execution_graph_golden.py::test_golden_deterministic_graph_persona_and_ir_integration
+  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_execution_graph_golden.py:196: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    persona_result = scena_adapter.execute(
+
+tests/golden/test_sutarti_scena_execution_graph_golden.py::test_golden_deterministic_graph_persona_and_ir_integration
+  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_execution_graph_golden.py:204: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    ir_result = scena_adapter.execute(
+
+tests/golden/test_sutarti_scena_ir_integration_golden.py::test_golden_scena_to_ir_invocation_and_envelope_identity
+  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_ir_integration_golden.py:76: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+    result = adapter.execute(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/unit/test_runtime_replay_engine_x8133.py::test_replay_canonicalization_stage_is_deterministic
+================ 1 failed, 5409 passed, 146 warnings in 39.80s =================

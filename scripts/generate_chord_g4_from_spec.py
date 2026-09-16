@@ -421,6 +421,7 @@ scenaSection
     | scenaDenyBlock
     | scenaRegistryBlock
     | scenaRunBlock
+    | scenaEntryStageField
     | scenaStageDecl
     | scenaUsesField
     | scenaMetadataBlock
@@ -429,11 +430,39 @@ scenaSection
     ;
 
 scenaStageDecl
-    : STAGE IDENTIFIER scenaStageGovernance? scenaStageBody
+    : STAGE IDENTIFIER scenaStageGovernance? scenaStageQualifier? scenaStageBody
     ;
 
 scenaStageGovernance
     : AT IDENTIFIER LPAREN IDENTIFIER RPAREN
+    ;
+
+scenaStageQualifier
+    : scenaParallelQualifier
+    | scenaWaitQualifier
+    | scenaAggregateQualifier
+    ;
+
+scenaParallelQualifier
+    : GT PARALLEL (timeoutClause)?
+    ;
+
+timeoutClause
+    : TIMEOUT NUMBER_LITERAL STRING_LITERAL timeoutMode
+    ;
+
+timeoutMode
+    : CONTINUE
+    | PARTIAL
+    | FREEZE
+    ;
+
+scenaWaitQualifier
+    : GT WAIT IDENTIFIER (COMMA IDENTIFIER)*
+    ;
+
+scenaAggregateQualifier
+    : GT AGGREGATE
     ;
 
 scenaStageBody
@@ -443,6 +472,15 @@ scenaStageBody
 scenaStageItem
     : scenaInvocationStmt
     | scenaTransitionStmt
+    | scenaWithBlock
+    ;
+
+scenaWithBlock
+    : WITH (IDENTIFIER | ALL) scenaWithBody
+    ;
+
+scenaWithBody
+    : LBRACE (scenaInvocationStmt)* RBRACE
     ;
 
 scenaInvocationStmt
@@ -543,6 +581,10 @@ scenaRegistryEntry
 
 scenaRunBlock
     : RUN LBRACE CHORUS COLON nameWithVersion RBRACE
+    ;
+
+scenaEntryStageField
+    : ENTRY_STAGE COLON IDENTIFIER
     ;
 
 scenaUsesField
@@ -1016,6 +1058,7 @@ ALLOW               : 'allow' ;
 DENY                : 'deny' ;
 REGISTRY            : 'registry' ;
 RUN                 : 'run' ;
+ENTRY_STAGE         : 'entry_stage' ;
 STAGE               : 'stage' ;
 TOOL                : 'tool' ;
 GOTO                : 'goto' ;
@@ -1044,6 +1087,15 @@ COMPATIBILITY           : 'compatibility' ;
 REQUIRES                : 'requires' ;
 FORBIDS                 : 'forbids' ;
 DEFAULTS                : 'defaults' ;
+PARALLEL                : 'parallel' ;
+WAIT                    : 'wait' ;
+AGGREGATE               : 'aggregate' ;
+WITH                    : 'with' ;
+ALL                     : 'all' ;
+TIMEOUT                 : 'timeout' ;
+CONTINUE                : 'continue' ;
+PARTIAL                 : 'partial' ;
+FREEZE                  : 'freeze' ;
 REASONING_MODALITY      : 'reasoning_modality' ;
 COGNITIVE_PRIORITIES    : 'cognitive_priorities' ;
 WEIGHTING_PREFERENCES   : 'weighting_preferences' ;

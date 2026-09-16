@@ -1,0 +1,12 @@
+abyss_ref: abyss://exec_001/lineage_data_001
+edges:
+  - source: node_a
+    target: node_b
+    type: depends_on
+nodes:
+  - execution_id: exec_001
+    id: node_a
+    kind: operation
+  - execution_id: exec_001
+    id: node_b
+    kind: operation

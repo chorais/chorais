@@ -45,7 +45,7 @@ class TestChordErgonomicsCliXM5(unittest.TestCase):
         help_text = _build_parser().format_help()
 
         self.assertIn("Examples:", help_text)
-        self.assertIn("chord run path/to/file.chord", help_text)
+        self.assertIn("chord run program.chord", help_text)
 
     def test_cli_ingestion_error_prefix_is_consistent(self) -> None:
         with unittest.mock.patch(

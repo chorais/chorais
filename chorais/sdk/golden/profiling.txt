@@ -1,0 +1,13 @@
+{
+  "allocated_mb": 256,
+  "abyss_ref": "abyss://exec_001/prof_data_001",
+  "memory": {
+    "allocated_mb": 256,
+    "peak_mb": 512
+  },
+  "peak_mb": 512,
+  "timing": {
+    "duration_ms": 1500,
+    "user_cpu_ms": 1200
+  }
+}

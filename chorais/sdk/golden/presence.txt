@@ -1,0 +1,8 @@
+abyss_ref: abyss://exec_001/pres_data_001
+nodes:
+  - hostname: node-0
+    node_id: node-0.local
+    status: online
+  - hostname: node-1
+    node_id: node-1.local
+    status: online

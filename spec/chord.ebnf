@@ -38,7 +38,9 @@ ReservedKeyword  ::= "persona" | "cluster" | "assembly" | "chorus" | "scena"
                    | "use" | "uses"
                    | "identity" | "governance" | "behavioral"
                    | "lifecycle" | "forensics" | "ethics" | "compatibility"
-                   | "requires" | "forbids" | "defaults" ;
+                   | "requires" | "forbids" | "defaults"
+                   | "parallel" | "wait" | "aggregate" | "with"
+                   | "timeout" | "continue" | "partial" | "freeze" ;
 
 ReferencePart    ::= Identifier
                    | ReservedKeyword ;
@@ -366,7 +368,7 @@ ChorusGovernanceBlock
 ChorusCompatibilityBlock
                  ::= "compatibility" _ [ ":" _ ] Map ;
 
-/* ---------- Scena ---------- */
+/* ---------- Scena — G.3 Extended with Parallel, Wait, Aggregate Semantics ---------- */
 
 ScenaDecl        ::= "scena" _ ">" _ NameWithVersion _ ScenaBody ;
 
@@ -381,21 +383,45 @@ ScenaSection     ::= ScenaResourcesBlock
                    | ScenaDenyBlock
                    | ScenaRegistryBlock
                    | ScenaRunBlock
+                   | ScenaEntryStageField
                    | ScenaStageDecl
                    | ScenaUsesField
                    | ScenaMetadataBlock
                    | ScenaGovernanceBlock
                    | ScenaCompatibilityBlock ;
 
-ScenaStageDecl   ::= "stage" _ Identifier _ [ ScenaStageGovernance _ ] ScenaStageBody ;
+ScenaStageDecl   ::= "stage" _ Identifier _ [ ScenaStageGovernance _ ] [ ScenaStageQualifier _ ] ScenaStageBody ;
 
 ScenaStageGovernance
                  ::= "@" Identifier "(" Identifier ")" ;
 
+ScenaStageQualifier
+                 ::= ScenaParallelQualifier
+                   | ScenaWaitQualifier
+                   | ScenaAggregateQualifier ;
+
+ScenaParallelQualifier
+                 ::= ">" _ "parallel" _ (TimeoutClause)? ;
+
+TimeoutClause   ::= "timeout" _ Integer "s" _ TimeoutMode ;
+
+TimeoutMode     ::= "continue" | "partial" | "freeze" ;
+
+ScenaWaitQualifier
+                 ::= ">" _ "wait" _ Identifier { _ "," _ Identifier } ;
+
+ScenaAggregateQualifier
+                 ::= ">" _ "aggregate" ;
+
 ScenaStageBody   ::= "{" _ { ScenaStageItem _ } "}" ;
 
 ScenaStageItem   ::= ScenaInvocationStmt
-                   | ScenaTransitionStmt ;
+                   | ScenaTransitionStmt
+                   | ScenaWithBlock ;
+
+ScenaWithBlock   ::= "with" _ (Identifier | "all") _ ScenaWithBody ;
+
+ScenaWithBody    ::= "{" _ { ScenaInvocationStmt _ } "}" ;
 
 ScenaInvocationStmt
                  ::= ("tool" | "memory") _ Identifier _ [ ScenaInvocationArgs ] ;
@@ -465,6 +491,9 @@ ScenaRegistryEntry
                  ::= ReferencePart _ ":" _ PrimitiveValue ;
 
 ScenaRunBlock    ::= "run" _ "{" _ "chorus" _ ":" _ NameWithVersion _ "}" ;
+
+ScenaEntryStageField
+                 ::= "entry_stage" _ ":" _ Identifier ;
 
 ScenaUsesField   ::= "uses" _ [ ":" _ ] UsesBlock ;
 

@@ -1,0 +1,35 @@
+{
+  "analysis_timestamp": "2026-07-16T10:05:38.541965",
+  "test_suite_metrics": {
+    "generated_at": "2026-07-16T10:04:40.387854",
+    "total_test_files": 1522,
+    "total_test_cases": 21008,
+    "total_slow_tests": 0,
+    "total_fixtures": 0
+  },
+  "tranche_distribution": {
+    "Unclassified": 539,
+    "Persona-X.2": 347,
+    "Chorus-X.5": 207,
+    "Golden-Tests": 54,
+    "Dark-Tests": 59,
+    "CEIT-2.8.4": 74,
+    "MVP-X.1": 111,
+    "Cognition": 131
+  },
+  "drift_heatmap": {
+    "NONE": 1489,
+    "HIGH": 16,
+    "MEDIUM": 17
+  },
+  "subsystem_failures": {
+    "unknown": 11
+  },
+  "recommendations": {
+    "high_priority": "Fix HIGH drift files (16 files)",
+    "medium_priority": "Modernize MEDIUM drift files (17 files)",
+    "low_priority": "Expand coverage for new subsystems"
+  },
+  "total_drift_analysis_files": 33,
+  "modernization_percentage": 145.3
+}

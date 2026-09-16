@@ -117,7 +117,7 @@ class TestX55C23AuthorityChecking:
             authority_required_roles=("role:developer",),
         )
 
-        from chorais.runtime.orchestration_legacy_surface import _check_authority_required
+        from chorais.runtime.orchestration_surface_compatibility import _check_authority_required
 
         passed, errors = _check_authority_required(principal_res, authority)
         assert passed
@@ -139,7 +139,7 @@ class TestX55C23AuthorityChecking:
             authority_required_roles=("role:orchestration-admin",),
         )
 
-        from chorais.runtime.orchestration_legacy_surface import _check_authority_required
+        from chorais.runtime.orchestration_surface_compatibility import _check_authority_required
 
         passed, errors = _check_authority_required(principal_res, authority)
         assert not passed
@@ -161,7 +161,7 @@ class TestX55C23AuthorityChecking:
             authority_required_roles=("role:developer", "role:reviewer"),
         )
 
-        from chorais.runtime.orchestration_legacy_surface import _check_authority_required
+        from chorais.runtime.orchestration_surface_compatibility import _check_authority_required
 
         passed, errors = _check_authority_required(principal_res, authority)
         assert passed
@@ -179,7 +179,7 @@ class TestX55C23CapabilityChecking:
             effective_capabilities=("invoke_provider:openai", "read_memory:shared"),
         )
 
-        from chorais.runtime.orchestration_legacy_surface import _check_capabilities_required
+        from chorais.runtime.orchestration_surface_compatibility import _check_capabilities_required
 
         passed, errors = _check_capabilities_required(principal_res, ["invoke_provider:openai"])
         assert passed
@@ -193,7 +193,7 @@ class TestX55C23CapabilityChecking:
             effective_capabilities=("invoke_provider:openai",),
         )
 
-        from chorais.runtime.orchestration_legacy_surface import _check_capabilities_required
+        from chorais.runtime.orchestration_surface_compatibility import _check_capabilities_required
 
         passed, errors = _check_capabilities_required(principal_res, ["read_memory:shared"])
         assert not passed
@@ -209,7 +209,7 @@ class TestX55C23CapabilityChecking:
 
         # Note: actual wildcard matching is not implemented in current code,
         # but this tests the infrastructure
-        from chorais.runtime.orchestration_legacy_surface import _check_capabilities_required
+        from chorais.runtime.orchestration_surface_compatibility import _check_capabilities_required
 
         passed, errors = _check_capabilities_required(principal_res, ["invoke_provider:*"])
         assert passed
@@ -257,7 +257,7 @@ class TestX55C23SafetyPosture:
             ceiling_capabilities_forbidden=("forbidden_capability",),
         )
 
-        from chorais.runtime.orchestration_legacy_surface import _check_safety_posture
+        from chorais.runtime.orchestration_surface_compatibility import _check_safety_posture
 
         passed, errors = _check_safety_posture(principal_res, safety)
         assert not passed

@@ -1,0 +1,7 @@
+{
+  "abyss_ref": "abyss://exec_001/event_data_001",
+  "event_type": "log",
+  "message": "Test message event",
+  "sequence": 0,
+  "timestamp": "2026-09-09T00:00:00Z"
+}

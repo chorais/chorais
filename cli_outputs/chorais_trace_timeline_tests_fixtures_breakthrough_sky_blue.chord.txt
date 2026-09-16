@@ -1,0 +1,33 @@
+{
+  "columns": [
+    "field",
+    "value"
+  ],
+  "details": {
+    "error_code": "chorais.observability.invalid_envelope"
+  },
+  "message": "Expecting value: line 1 column 1 (char 0)",
+  "rows": [
+    {
+      "field": "tool",
+      "value": "trace_v1"
+    },
+    {
+      "field": "status",
+      "value": "error"
+    },
+    {
+      "field": "message",
+      "value": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "field": "details",
+      "value": {
+        "error_code": "chorais.observability.invalid_envelope"
+      }
+    }
+  ],
+  "status": "error",
+  "tool": "trace_v1",
+  "version": "1.0"
+}

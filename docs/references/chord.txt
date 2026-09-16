@@ -1,0 +1,179 @@
+chord
+├── __pycache__
+│   ├── cli.cpython-312.pyc
+│   ├── errors.cpython-312.pyc
+│   └── semver_resolver.cpython-312.pyc
+├── bootstrap
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── chord_to_scena.cpython-312.pyc
+│   │   └── run_chord.cpython-312.pyc
+│   ├── chord_to_scena.py
+│   └── run_chord.py
+├── cli.py
+├── cli_helpers
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── formatter.cpython-312.pyc
+│   │   ├── graph.cpython-312.pyc
+│   │   ├── inspector.cpython-312.pyc
+│   │   ├── linting.cpython-312.pyc
+│   │   ├── output_system.cpython-312.pyc
+│   │   ├── persona_resolver.cpython-312.pyc
+│   │   ├── pipeline.cpython-312.pyc
+│   │   ├── trace.cpython-312.pyc
+│   │   └── visualiser.cpython-312.pyc
+│   ├── formatter.py
+│   ├── graph.py
+│   ├── inspector.py
+│   ├── linting.py
+│   ├── output_system.py
+│   ├── persona_resolver.py
+│   ├── pipeline.py
+│   ├── trace.py
+│   └── visualiser.py
+├── emitter
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── canonical.cpython-312.pyc
+│   │   ├── common.cpython-312.pyc
+│   │   ├── developer.cpython-312.pyc
+│   │   └── interpolated_string.cpython-312.pyc
+│   ├── canonical.py
+│   ├── common.py
+│   ├── developer.py
+│   └── interpolated_string.py
+├── errors.py
+├── expansion
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── engine.cpython-312.pyc
+│   └── engine.py
+├── grammar
+│   └── Chord.g4
+├── ir
+│   ├── __pycache__
+│   │   ├── builder.cpython-312.pyc
+│   │   ├── effective_builder.cpython-312.pyc
+│   │   ├── filter_evaluator.cpython-312.pyc
+│   │   ├── filter_registry.cpython-312.pyc
+│   │   ├── inheritance.cpython-312.pyc
+│   │   ├── interpolation_validator.cpython-312.pyc
+│   │   ├── normalizer.cpython-312.pyc
+│   │   ├── pipe_registry.cpython-312.pyc
+│   │   ├── types.cpython-312.pyc
+│   │   └── validator.cpython-312.pyc
+│   ├── builder.py
+│   ├── effective_builder.py
+│   ├── filter_evaluator.py
+│   ├── filter_registry.py
+│   ├── inheritance.py
+│   ├── interpolation_validator.py
+│   ├── normalizer.py
+│   ├── pipe_registry.py
+│   ├── types.py
+│   └── validator.py
+├── parser
+│   ├── __pycache__
+│   │   └── ast.cpython-312.pyc
+│   ├── ast.py
+│   └── generated
+│       ├── Chord.interp
+│       ├── Chord.tokens
+│       ├── ChordLexer.interp
+│       ├── ChordLexer.py
+│       ├── ChordLexer.tokens
+│       ├── ChordParser.py
+│       ├── ChordVisitor.py
+│       ├── __pycache__
+│       │   ├── ChordLexer.cpython-312.pyc
+│       │   ├── ChordParser.cpython-312.pyc
+│       │   └── ChordVisitor.cpython-312.pyc
+│       ├── ast_model_v2.json
+│       └── ast_model_v2.py
+├── pipeline_v2
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── errors.cpython-312.pyc
+│   │   ├── handoff.cpython-312.pyc
+│   │   ├── lowering.cpython-312.pyc
+│   │   ├── ordering.cpython-312.pyc
+│   │   ├── pipeline.cpython-312.pyc
+│   │   ├── projection.cpython-312.pyc
+│   │   ├── semantic_enforcement.cpython-312.pyc
+│   │   ├── semantic_projection.cpython-312.pyc
+│   │   └── types.cpython-312.pyc
+│   ├── errors.py
+│   ├── handoff.py
+│   ├── lowering.py
+│   ├── ordering.py
+│   ├── pipeline.py
+│   ├── projection.py
+│   ├── semantic_enforcement.py
+│   ├── semantic_projection.py
+│   └── types.py
+├── stdlib
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── import_graph.cpython-312.pyc
+│   │   └── loader.cpython-312.pyc
+│   ├── import_graph.py
+│   └── loader.py
+├── test_runner
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── cli.cpython-312.pyc
+│   │   ├── effective_ir_adapter.cpython-312.pyc
+│   │   ├── errors.cpython-312.pyc
+│   │   ├── golden_file.cpython-312.pyc
+│   │   ├── ir_adapter.cpython-312.pyc
+│   │   ├── loader.cpython-312.pyc
+│   │   ├── replay_validator.cpython-312.pyc
+│   │   ├── reporter.cpython-312.pyc
+│   │   ├── runtime_adapter.cpython-312.pyc
+│   │   └── scena_adapter.cpython-312.pyc
+│   ├── cli.py
+│   ├── diagnostics
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── effective_ir_diagnostics.cpython-312.pyc
+│   │   │   ├── explain.cpython-312.pyc
+│   │   │   ├── ir_diagnostics.cpython-312.pyc
+│   │   │   ├── reporter_diagnostics.cpython-312.pyc
+│   │   │   └── scena_diagnostics.cpython-312.pyc
+│   │   ├── effective_ir_diagnostics.py
+│   │   ├── explain.py
+│   │   ├── ir_diagnostics.py
+│   │   ├── reporter_diagnostics.py
+│   │   └── scena_diagnostics.py
+│   ├── effective_ir_adapter.py
+│   ├── errors.py
+│   ├── golden_file.py
+│   ├── ir_adapter.py
+│   ├── loader.py
+│   ├── replay_validator.py
+│   ├── reporter.py
+│   ├── runtime_adapter.py
+│   └── scena_adapter.py
+├── upgrade
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── minor_to_major.cpython-312.pyc
+│   └── minor_to_major.py
+└── validation
+    ├── __init__.py
+    ├── __pycache__
+    │   ├── __init__.cpython-312.pyc
+    │   └── minor_validator.cpython-312.pyc
+    └── minor_validator.py
+
+29 directories, 148 files

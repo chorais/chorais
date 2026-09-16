@@ -1,0 +1,5 @@
+usage: sutarti [-h] [--mode {standalone,mesh}] [--node-id NODE_ID]
+               [--mesh-id MESH_ID] [--endpoint ENDPOINT] [--insecure]
+               [--output {text,json,yaml}]
+               {start,stop,status,exec,registry,cluster,health,observe} ...
+sutarti: error: argument command: invalid choice: 'scena' (choose from 'start', 'stop', 'status', 'exec', 'registry', 'cluster', 'health', 'observe')

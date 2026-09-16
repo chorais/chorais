@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any, Mapping, Sequence
@@ -21,6 +22,7 @@ from chorais.cli.exec_scena import (
     render_payload,
     validate_chord_transport,
 )
+from chorais.cli.error_formatter import format_cli_error_output, format_cli_error_dict
 from chorais.cli.debug_cli import run_debug_cli
 from chorais.execution.discovery import RuntimeRegistryHubBuilder
 from chorais.observability import (
@@ -38,6 +40,53 @@ from chorais.observability import (
 )
 from chorais.runtime.runtime_classes import to_canonical_dict
 from ensemble.workspace.loader import WorkspaceAssetLoader, WorkspaceAssetValidationError
+
+
+def _ensure_stdlib_registry_available() -> None:
+    """
+    Ensure the stdlib registry is available by checking CHORAIS_STD_DIR env var
+    or finding it in default locations.
+    
+    Raises helpful error message if stdlib not found.
+    """
+    # Check CHORAIS_STD_DIR environment variable
+    if os.environ.get("CHORAIS_STD_DIR"):
+        std_path = Path(os.environ["CHORAIS_STD_DIR"])
+        if std_path.exists():
+            return  # All good
+    
+    # Check cwd/standard_library
+    if (Path.cwd() / "standard_library").exists():
+        return  # All good
+    
+    # Check project root (parent directories)
+    current = Path.cwd()
+    for _ in range(5):  # Check up to 5 levels
+        if (current / "standard_library").exists():
+            # Set env var for subprocesses
+            os.environ["CHORAIS_STD_DIR"] = str(current / "standard_library")
+            return
+        parent = current.parent
+        if parent == current:
+            break  # Reached root
+        current = parent
+    
+    # Not found - provide helpful error message
+    error_msg = (
+        "Cannot find standard_library directory.\n"
+        "  Checked:\n"
+        "    - CHORAIS_STD_DIR environment variable\n"
+        "    - {cwd}/standard_library\n"
+        "    - parent directories\n"
+        "\n"
+        "Fix: Set CHORAIS_STD_DIR to point to the standard_library directory:\n"
+        "  export CHORAIS_STD_DIR=/path/to/chorais/standard_library\n"
+        "\n"
+        "Or run this command from the Chorais project root."
+    ).format(cwd=Path.cwd())
+    
+    print(json.dumps({"error": error_msg}, indent=2))
+    sys.exit(1)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -58,18 +107,55 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Disable ANSI color output globally for this command invocation.",
     )
+    
+    # Phase 8B.6: Add versioning flags for NatosEnvelope support
+    parser.add_argument(
+        "--envelope-version",
+        type=int,
+        default=1,
+        choices=[1, 2],
+        metavar="<int>",
+        help="Envelope version: 1 (default, backward compatible) or 2 (namespace-aware)",
+    )
+    
+    parser.add_argument(
+        "--namespace",
+        type=str,
+        default=None,
+        metavar="<str>",
+        help="Abyss namespace for versioned storage (default: exec/<execution_id>; required for v2)",
+    )
+    
+    parser.add_argument(
+        "--output-format",
+        type=str,
+        choices=["text", "json", "yaml"],
+        default="json",
+        metavar="<str>",
+        help="Output format for structured commands: text, json, or yaml (default: json)",
+    )
+    
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     run_parser = subparsers.add_parser(
         "run",
         help="Run a Chord source file and print canonical JSON output.",
-        description="Run a Chord source file and print the canonical runtime result as JSON.",
+        description="Run a Chord source file and print the canonical runtime result as JSON. "
+                    "Optionally save execution envelope to disk for debugging and replay.",
     )
     run_parser.add_argument("path", help="Path to the .chord source file")
     run_parser.add_argument(
         "--encoding",
         default="utf-8",
         help="File encoding for reading source (default: utf-8)",
+    )
+    run_parser.add_argument(
+        "--envelope-out",
+        help="Path to save execution envelope JSON (for debugging/replay)",
+    )
+    run_parser.add_argument(
+        "--trace-output",
+        help="Path to save execution trace as deterministic JSON (extracted from envelope)",
     )
 
     workspace_list = subparsers.add_parser(
@@ -128,6 +214,11 @@ def _build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Path to replay trace JSON used for replay alignment surfaces",
     )
+    debug_parser.add_argument(
+        "--trace-output",
+        default=None,
+        help="Path to save execution trace as deterministic JSON (extracted from debugger session)",
+    )
 
     def add_observability_parser(
         name: str,
@@ -139,12 +230,20 @@ def _build_parser() -> argparse.ArgumentParser:
             "envelope",
             nargs="?",
             default="{}",
-            help="Envelope payload as JSON string (default: '{}').",
+            help="Envelope payload as JSON string (default: '{}' - use --envelope-file to load from disk).",
+        )
+        tool_parser.add_argument(
+            "--envelope-file",
+            help="Load envelope from file instead of command line argument",
         )
         tool_parser.add_argument(
             "--reference-envelope",
             default=None,
             help="Optional reference envelope JSON string for deterministic diffing.",
+        )
+        tool_parser.add_argument(
+            "--reference-envelope-file",
+            help="Load reference envelope from file",
         )
         tool_parser.add_argument(
             "--domain",
@@ -258,17 +357,31 @@ def _build_parser() -> argparse.ArgumentParser:
     trace_parser = subparsers.add_parser(
         "trace",
         help="Run Trace Viewer v1 with deterministic timeline/stream/inspect/filter views.",
-        description="Run Trace Viewer v1 using deterministic subcommands defined by B3.M1.",
+        description="Run Trace Viewer v1 using deterministic subcommands defined by B3.M1. "
+                    "Inspect execution traces, events, and timelines. Load envelopes from disk with --envelope-file or pass JSON directly.",
+        epilog="Examples:\n"
+               "  chorais trace timeline '{{\"trace\": [...]}}' --format json\n"
+               "  chorais trace inspect --envelope-file /tmp/execution.json\n"
+               "  chorais trace stream '{{\"trace\": [...]}}' --domain my_domain\n"
+               "See docs/user/debugging.md for complete guide.",
     )
     trace_subparsers = trace_parser.add_subparsers(dest="trace_command", required=True)
 
     def add_trace_subcommand(name: str, help_text: str) -> None:
         subcommand = trace_subparsers.add_parser(name, help=help_text, description=help_text)
-        subcommand.add_argument("envelope", help="Trace envelope payload as JSON object string.")
+        subcommand.add_argument("envelope", nargs="?", default="{}", help="Trace envelope payload as JSON object string (or '{}' to use --envelope-file).")
+        subcommand.add_argument(
+            "--envelope-file",
+            help="Load envelope from file instead of command line",
+        )
         subcommand.add_argument(
             "--reference-envelope",
             default=None,
             help="Optional reference envelope JSON string for deterministic diffing.",
+        )
+        subcommand.add_argument(
+            "--reference-envelope-file",
+            help="Load reference envelope from file",
         )
         add_trace_filter_arguments(subcommand)
 
@@ -279,28 +392,33 @@ def _build_parser() -> argparse.ArgumentParser:
 
     add_observability_parser(
         "profile",
-        "Run the Profiler v1 deterministic analyzer.",
-        "Run the deterministic Profiler v1 implementation.",
+        "Run the Profiler v1 analyzer for execution profiling.",
+        "Analyze execution performance and resource usage. Shows function timings, memory usage, and CPU metrics. "
+        "Load envelope from disk with --envelope-file or pass JSON directly. See docs/user/debugging.md for examples.",
     )
     add_observability_parser(
         "distributed",
-        "Run the Distributed Execution Visualiser v1 deterministic analyzer.",
-        "Run the deterministic Distributed Execution Visualiser v1 implementation.",
+        "Run the Distributed Execution Visualiser v1 analyzer.",
+        "Visualize distributed execution across mesh nodes. Shows node coordination, message passing, and state synchronization. "
+        "Deterministic JSON output for cross-node comparison. See docs/user/debugging.md for examples.",
     )
     add_observability_parser(
         "replay",
-        "Run the Replay Inspector v1 deterministic analyzer.",
-        "Run the deterministic Replay Inspector v1 implementation.",
+        "Run the Replay Inspector v1 for replay analysis.",
+        "Replay and analyze recorded executions. Compare against reference envelopes to detect divergence or changes. "
+        "Supports deterministic hash comparison for reproducibility verification. See docs/user/debugging.md for examples.",
     )
     add_observability_parser(
         "determinism",
-        "Run the Determinism Visualiser v1 deterministic analyzer.",
-        "Run the deterministic Determinism Visualiser v1 implementation.",
+        "Run the Determinism Visualiser v1 analyzer.",
+        "Analyze determinism of execution by comparing trace hashes and event sequences. "
+        "Detect non-deterministic behavior and identify sources of divergence. See docs/user/debugging.md for examples.",
     )
     add_observability_parser(
         "lineage",
-        "Run the Lineage Debugger v1 deterministic analyzer.",
-        "Run the deterministic Lineage Debugger v1 implementation.",
+        "Run the Lineage Debugger v1 for data flow analysis.",
+        "Inspect data lineage and execution dependencies. Trace data flow through transformations and cross-module calls. "
+        "Shows source inputs, intermediate steps, and final outputs. See docs/user/debugging.md for examples.",
     )
 
     # New CEIT-2.8.0 CLI commands
@@ -312,6 +430,99 @@ def _build_parser() -> argparse.ArgumentParser:
     validate_parser.add_argument("--encoding", default="utf-8", help="File encoding (default: utf-8)")
     validate_parser.add_argument("--verbose", action="store_true", help="Verbose output")
 
+    # Phase 8B.8: Abyss storage operations
+    abyss_parser = subparsers.add_parser(
+        "abyss",
+        help="Abyss storage and versioning operations.",
+        description="Store, retrieve, and manage versioned objects in Abyss distributed storage. "
+                    "Support canonical AbyssRef URI format (abyss://namespace/folder/type/name@vN).",
+    )
+    abyss_subparsers = abyss_parser.add_subparsers(dest="abyss_command", required=True)
+
+    abyss_store = abyss_subparsers.add_parser(
+        "store",
+        help="Store an object in Abyss storage.",
+        description="Store a file or envelope object in Abyss storage with versioning. "
+                    "Generates canonical AbyssRef URI for retrieval.",
+    )
+    abyss_store.add_argument(
+        "file",
+        help="Path to file or envelope to store",
+    )
+    abyss_store.add_argument(
+        "--type",
+        default="object",
+        help="Object type classification (default: object)",
+    )
+    abyss_store.add_argument(
+        "--namespace",
+        required=True,
+        help="Abyss namespace (format: prefix/identifier[/subpath]*)",
+    )
+    abyss_store.add_argument(
+        "--name",
+        help="Custom object name (default: filename)",
+    )
+    abyss_store.add_argument(
+        "--folder",
+        default="default",
+        help="Storage folder within namespace (default: default)",
+    )
+
+    abyss_get = abyss_subparsers.add_parser(
+        "get",
+        help="Retrieve an object from Abyss storage.",
+        description="Retrieve a versioned object from Abyss using canonical AbyssRef URI. "
+                    "Supports version specification and automatic version negotiation.",
+    )
+    abyss_get.add_argument(
+        "ref",
+        help="AbyssRef URI (abyss://namespace/folder/type/name@vN or namespace/type/name)",
+    )
+    abyss_get.add_argument(
+        "--version",
+        help="Specific version to retrieve (default: latest)",
+    )
+    abyss_get.add_argument(
+        "--output",
+        help="Output file path (default: stdout)",
+    )
+    abyss_get.add_argument(
+        "--envelope",
+        action="store_true",
+        help="Wrap output in NatosEnvelope",
+    )
+
+    abyss_list = abyss_subparsers.add_parser(
+        "list",
+        help="List objects in Abyss namespace.",
+        description="List all versioned objects in an Abyss namespace with versions and metadata. "
+                    "Supports filtering by type and folder.",
+    )
+    abyss_list.add_argument(
+        "namespace",
+        help="Abyss namespace to list",
+    )
+    abyss_list.add_argument(
+        "--folder",
+        help="Filter to specific folder (optional)",
+    )
+    abyss_list.add_argument(
+        "--type",
+        help="Filter by object type (optional)",
+    )
+    abyss_list.add_argument(
+        "--recursive",
+        action="store_true",
+        help="Recursively list subfolders",
+    )
+    abyss_list.add_argument(
+        "--format",
+        choices=["json", "yaml", "text"],
+        default="json",
+        help="Output format",
+    )
+
     registry_parser = subparsers.add_parser(
         "registry",
         help="Registry operations (inspect, check consistency, etc.)",
@@ -321,11 +532,33 @@ def _build_parser() -> argparse.ArgumentParser:
     registry_inspect = registry_subparsers.add_parser(
         "inspect",
         help="Inspect local registry state.",
+        description="Inspect and display all registry entries from stdlib, workspace, and plugins. "
+                    "Shows total entries, entries by namespace, and detailed entry metadata.",
+        epilog="Examples:\n"
+               "  chorais registry inspect\n"
+               "    Display all registry entries with summary statistics.\n"
+               "  chorais registry inspect | jq '.summary'\n"
+               "    Show only the summary statistics.",
     )
 
     registry_distributed = registry_subparsers.add_parser(
         "distributed-inspect",
         help="Inspect distributed registry topology.",
+        description="Inspect distributed registry state from a Sutarti runtime endpoint. "
+                    "Supports standalone chorais-web, sutarti, and mesh deployments.",
+    )
+    registry_distributed.add_argument(
+        "--endpoint",
+        default="http://localhost:8080",
+        help="Remote endpoint URL (default: http://localhost:8080)",
+    )
+    registry_distributed.add_argument(
+        "--node",
+        help="Specific node ID to inspect (optional)",
+    )
+    registry_distributed.add_argument(
+        "--mesh",
+        help="Mesh name to inspect (optional)",
     )
 
     registry_deps = registry_subparsers.add_parser(
@@ -337,20 +570,153 @@ def _build_parser() -> argparse.ArgumentParser:
     registry_consistency = registry_subparsers.add_parser(
         "check-consistency",
         help="Check registry consistency.",
+        description="Check registry consistency across namespaces (stdlib, workspace, plugins). "
+                    "Validates namespace collisions, version conflicts, governance metadata, "
+                    "stdlib immutability, and provenance chains.",
+    )
+    
+    registry_query = registry_subparsers.add_parser(
+        "query",
+        help="Query registry entries with filters.",
+        description="Query registry entries with support for pattern matching, namespace filtering, "
+                    "type filtering, version filtering, governance metadata filtering, "
+                    "and provenance filtering. Supports regex patterns with --regex flag.",
+    )
+    registry_query.add_argument(
+        "pattern",
+        nargs="?",
+        default="",
+        help="Pattern to match against entry keys (supports regex with --regex)",
+    )
+    registry_query.add_argument(
+        "--namespace",
+        help="Filter by namespace (stdlib, workspace, plugins)",
+    )
+    registry_query.add_argument(
+        "--type",
+        help="Filter by entry type (persona, pipe, cluster, etc.)",
+    )
+    registry_query.add_argument(
+        "--version",
+        help="Filter by version (e.g., 1.0.0)",
+    )
+    registry_query.add_argument(
+        "--governance",
+        help="Filter by governance posture or metadata",
+    )
+    registry_query.add_argument(
+        "--provenance",
+        help="Filter by provenance hash or chain",
+    )
+    registry_query.add_argument(
+        "--regex",
+        action="store_true",
+        help="Use regex pattern matching (instead of substring match)",
     )
 
     governance_parser = subparsers.add_parser(
         "governance",
         help="Governance and security operations.",
+        description="Inspect, analyze, and manage governance posture. View defaults, apply policies, and validate security.",
     )
     governance_subparsers = governance_parser.add_subparsers(dest="governance_command", required=True)
 
     governance_analyze = governance_subparsers.add_parser(
         "analyze",
-        help="Analyze governance and security posture.",
+        help="Analyze governance and security posture for a chord file.",
+        description="Analyze governance metadata and security policies for a chord file. "
+                    "Shows compliance with governance profiles and security constraints.",
     )
     governance_analyze.add_argument("path", help="Path to the .chord source file")
     governance_analyze.add_argument("--verbose", action="store_true", help="Verbose output")
+    
+    governance_summary = governance_subparsers.add_parser(
+        "summary",
+        help="Show current active governance posture and policies.",
+        description="Display the active governance posture, policies, and provenance chain. "
+                    "Deterministic JSON output shows current security context.",
+    )
+    
+    governance_defaults = governance_subparsers.add_parser(
+        "defaults",
+        help="Show default governance profiles from registry.",
+        description="Display default governance profiles for stdlib, workspace, and plugins. "
+                    "Shows what governance postures are applied by default to each namespace.",
+    )
+    
+    governance_inspect = governance_subparsers.add_parser(
+        "inspect",
+        help="Inspect a governance profile file.",
+        description="Load and validate a governance profile file (YAML or JSON). "
+                    "Shows posture, policies, and metadata from the profile.",
+    )
+    governance_inspect.add_argument(
+        "path",
+        help="Path to governance profile file (YAML or JSON)",
+    )
+
+    # New Phase 8B.8: Governance compliance, drift, SLO, and dashboard subcommands
+    governance_compliance = governance_subparsers.add_parser(
+        "compliance",
+        help="Check compliance status against governance policies.",
+        description="Analyze current execution against active governance policies. "
+                    "Shows which policies are met, which are at risk, and provides remediation guidance.",
+    )
+    governance_compliance.add_argument(
+        "--namespace",
+        help="Specific namespace to check (default: all active namespaces)",
+    )
+    governance_compliance.add_argument(
+        "--strict",
+        action="store_true",
+        help="Fail on any policy violation",
+    )
+
+    governance_drift = governance_subparsers.add_parser(
+        "drift",
+        help="Detect governance policy drift.",
+        description="Compare current governance state against recorded baseline. "
+                    "Identifies unintended changes to security policies and access controls.",
+    )
+    governance_drift.add_argument(
+        "--baseline-envelope",
+        help="Path to baseline governance envelope for comparison",
+    )
+    governance_drift.add_argument(
+        "--output-diff",
+        help="Save drift analysis as diff format",
+    )
+
+    governance_slo = governance_subparsers.add_parser(
+        "slo",
+        help="Display SLO (Service Level Objective) status.",
+        description="Show SLO compliance for governance policies. "
+                    "Displays error budgets, violation rates, and remediation status.",
+    )
+    governance_slo.add_argument(
+        "--metric",
+        choices=["policy_violations", "audit_lag", "remediation_time", "all"],
+        default="all",
+        help="Specific SLO metric to display",
+    )
+
+    governance_dashboard = governance_subparsers.add_parser(
+        "dashboard",
+        help="Show comprehensive governance dashboard.",
+        description="Unified view of governance posture, compliance, drift, and SLO metrics. "
+                    "Deterministic JSON output for monitoring integration.",
+    )
+    governance_dashboard.add_argument(
+        "--format",
+        choices=["json", "yaml", "text", "html"],
+        default="json",
+        help="Dashboard output format",
+    )
+    governance_dashboard.add_argument(
+        "--include-trends",
+        action="store_true",
+        help="Include historical trend data in dashboard",
+    )
 
     sutarti_parser = subparsers.add_parser(
         "sutarti",
@@ -375,6 +741,35 @@ def _build_parser() -> argparse.ArgumentParser:
     web_parser.add_argument("--host", default=None, help="Host to bind to (default: 0.0.0.0)")
     web_parser.add_argument("--port", type=int, default=None, help="Port to listen on (default: 8080)")
     web_parser.add_argument("--reload", action="store_true", help="Enable auto-reload for development")
+
+    # Standalone Presence Admin UI command (HITL-2)
+    presence_parser = subparsers.add_parser(
+        "presence",
+        help="Start standalone Presence Admin UI with live observability dashboards.",
+        description="Start a dedicated frontend webserver for Presence Admin UI with live data from Sutarti runtime.",
+    )
+    presence_parser.add_argument(
+        "--endpoint",
+        default="http://localhost:8080",
+        help="Backend endpoint for Sutarti runtime (default: http://localhost:8080)",
+    )
+    presence_parser.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help="Host to bind presence admin UI to (default: 127.0.0.1)",
+    )
+    presence_parser.add_argument(
+        "--port",
+        type=int,
+        default=5173,
+        help="Port to listen on for presence UI (default: 5173)",
+    )
+    presence_parser.add_argument(
+        "--mode",
+        choices=["dev", "preview"],
+        default="preview",
+        help="UI server mode: dev (SvelteKit dev) or preview (static) (default: preview)",
+    )
 
     return parser
 
@@ -437,8 +832,28 @@ def _collect_observability_filters(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def _run_observability_tool(tool: object, args: argparse.Namespace) -> int:
-    envelope = _decode_observability_envelope(getattr(args, "envelope", "{}"))
-    reference_envelope = _decode_observability_envelope(getattr(args, "reference_envelope", None))
+    from chorais.cli.envelope_io import EnvelopeIO
+    
+    # Load envelope from file if specified
+    if getattr(args, "envelope_file", None):
+        try:
+            envelope = EnvelopeIO.load_envelope(args.envelope_file)
+        except Exception as exc:
+            print(json.dumps({"error": f"Failed to load envelope: {exc}"}, indent=2))
+            return 1
+    else:
+        envelope = _decode_observability_envelope(getattr(args, "envelope", "{}"))
+    
+    # Load reference envelope if specified
+    if getattr(args, "reference_envelope_file", None):
+        try:
+            reference_envelope = EnvelopeIO.load_envelope(args.reference_envelope_file)
+        except Exception as exc:
+            print(json.dumps({"error": f"Failed to load reference envelope: {exc}"}, indent=2))
+            return 1
+    else:
+        reference_envelope = _decode_observability_envelope(getattr(args, "reference_envelope", None))
+    
     filters = _collect_observability_filters(args)
     result = tool.analyze(
         envelope=envelope,
@@ -471,10 +886,97 @@ def main(argv: Sequence[str] | None = None) -> int:
     set_global_no_color(bool(getattr(args, "no_color", False)))
     err = CliOutputFormatter(no_color=bool(getattr(args, "no_color", False)), stream=sys.stderr)
 
+    # Phase 8B.6: Initialize versioning context
+    from chorais.cli.versioning_integration import (
+        CLIVersioningIntegration,
+        CLIVersionedCommand,
+    )
+    from chorais.cli.versioning import CLIVersionContext
+    from chorais.cli.cli_output_wrapper import CLIOutputWrapper
+    
+    version_context = CLIVersioningIntegration.create_version_context(args)
+    output_wrapper = CLIVersioningIntegration.create_output_wrapper(args, cli_name="chorais")
+    CLIVersioningIntegration.apply_color_settings(args)
+
+    # Ensure stdlib registry is available for commands that need it
+    commands_needing_stdlib = {
+        "run", "debug", "registry", "governance", "trace", 
+        "profile", "distributed", "replay", "determinism", "lineage"
+    }
+    if getattr(args, "command", None) in commands_needing_stdlib:
+        _ensure_stdlib_registry_available()
+
     try:
         if args.command == "run":
+            from chorais.cli.envelope_io import EnvelopeIO
+            from chorais.natos.natos_envelope import NatosEnvelopeType
+            
             result = run_chord_file(args.path, encoding=args.encoding)
-            print(json.dumps(to_canonical_dict(result), sort_keys=True, indent=2))
+            result_dict = to_canonical_dict(result)
+            
+            # Phase 8B.6: Create NatosEnvelope output with versioning
+            envelope_output = {
+                "envelope_version": version_context.envelope_version,
+                "envelope_type": NatosEnvelopeType.RUNTIME_SUCCESS.value,
+                "execution_id": version_context.execution_id,
+                "namespace": version_context.namespace,
+                "trace_id": version_context.trace_id,
+                "runtime_result": result_dict,
+                "source_file": str(args.path),
+            }
+            
+            # Print result
+            output_format = getattr(args, 'output_format', 'json')
+            if output_format == 'json':
+                print(json.dumps(envelope_output, sort_keys=True, indent=2))
+            elif output_format == 'yaml':
+                try:
+                    import yaml
+                    print(yaml.dump(envelope_output, default_flow_style=False, sort_keys=True))
+                except ImportError:
+                    print(json.dumps(envelope_output, sort_keys=True, indent=2))
+            else:
+                print(json.dumps(envelope_output, sort_keys=True, indent=2))
+            
+            
+            # Extract and save trace if requested
+            if args.trace_output:
+                try:
+                    # Try to extract trace from result
+                    trace = None
+                    if isinstance(result, dict) and "trace" in result:
+                        trace = result["trace"]
+                    elif isinstance(result_dict, dict) and "trace" in result_dict:
+                        trace = result_dict["trace"]
+                    
+                    if trace is None:
+                        print(json.dumps({"error": f"No trace found in execution result"}, indent=2), file=sys.stderr)
+                        return 1
+                    
+                    # Save trace as deterministic JSON
+                    trace_data = {
+                        "trace": trace,
+                        "source": str(args.path),
+                        "execution_mode": "run",
+                    }
+                    EnvelopeIO.save_envelope(trace_data, args.trace_output)
+                except IOError as e:
+                    error_msg = f"Failed to save trace to {args.trace_output}: {e}"
+                    print(json.dumps({"error": error_msg}, indent=2), file=sys.stderr)
+                    return 1
+            
+            # Save envelope if requested
+            if args.envelope_out:
+                # Create minimal envelope from result
+                envelope = {
+                    "execution_result": result_dict,
+                    "metadata": {
+                        "source": args.path,
+                        "execution_mode": "run",
+                    }
+                }
+                EnvelopeIO.save_envelope(envelope, args.envelope_out)
+            
             return 0
 
         if args.command == "workspace-list":
@@ -532,13 +1034,35 @@ def main(argv: Sequence[str] | None = None) -> int:
                 fmt=str(args.debug_format),
                 command=args.cmd,
                 replay_trace=args.replay_trace,
+                trace_output=getattr(args, "trace_output", None),
             )
 
         if args.command == "trace":
+            from chorais.cli.envelope_io import EnvelopeIO
+            
             trace_filters = _collect_observability_filters(args)
             trace_filters["view"] = str(args.trace_command)
-            envelope = _decode_observability_envelope(getattr(args, "envelope", "{}"))
-            reference_envelope = _decode_observability_envelope(getattr(args, "reference_envelope", None))
+            
+            # Load envelope from file if specified
+            if getattr(args, "envelope_file", None):
+                try:
+                    envelope = EnvelopeIO.load_envelope(args.envelope_file)
+                except Exception as exc:
+                    print(json.dumps({"error": f"Failed to load envelope: {exc}"}, indent=2))
+                    return 1
+            else:
+                envelope = _decode_observability_envelope(getattr(args, "envelope", "{}"))
+            
+            # Load reference envelope if specified
+            if getattr(args, "reference_envelope_file", None):
+                try:
+                    reference_envelope = EnvelopeIO.load_envelope(args.reference_envelope_file)
+                except Exception as exc:
+                    print(json.dumps({"error": f"Failed to load reference envelope: {exc}"}, indent=2))
+                    return 1
+            else:
+                reference_envelope = _decode_observability_envelope(getattr(args, "reference_envelope", None))
+            
             result = TraceViewerV1().analyze(
                 envelope,
                 reference_envelope=reference_envelope,
@@ -575,18 +1099,70 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 1
 
         if args.command == "registry":
-            from chorais.cli.registry_inspector import RegistryInspector
-            inspector = RegistryInspector()
+            from chorais.cli.registry_loader import load_registry
+            import requests
+            from urllib.parse import urljoin
             
             if args.registry_command == "inspect":
-                result = inspector.inspect_local_registry()
-                print(json.dumps(result, indent=2, sort_keys=True))
-                return 0
+                try:
+                    # Load full registry (stdlib + workspace + plugins)
+                    loader = load_registry(workspace_roots=[str(Path.cwd())])
+                    
+                    # Build inspection result
+                    all_entries = loader.get_all_entries()
+                    entries_by_namespace = {}
+                    for namespace in {"stdlib", "workspace", "plugins"}:
+                        ns_entries = loader.get_entries_by_namespace(namespace)
+                        if ns_entries:
+                            entries_by_namespace[namespace] = [e.to_dict() for e in ns_entries]
+                    
+                    result = {
+                        "registry_type": "local",
+                        "total_entries": len(all_entries),
+                        "summary": loader.get_summary(),
+                        "entries_by_namespace": entries_by_namespace,
+                    }
+                    print(json.dumps(result, indent=2, sort_keys=True))
+                    return 0
+                except Exception as exc:
+                    result = {
+                        "error": str(exc),
+                        "status": "failed",
+                        "registry_type": "local",
+                    }
+                    print(json.dumps(result, indent=2, sort_keys=True), file=sys.stderr)
+                    return 1
             
             if args.registry_command == "distributed-inspect":
-                result = inspector.inspect_distributed_registry()
-                print(json.dumps(result, indent=2, sort_keys=True))
-                return 0
+                # Connect to remote endpoint and inspect distributed registry
+                endpoint = args.endpoint or "http://localhost:8080"
+                node_id = getattr(args, "node", None)
+                mesh_name = getattr(args, "mesh", None)
+                
+                try:
+                    # Try to get distributed registry info from endpoint
+                    url = urljoin(endpoint, "/api/registry/distributed")
+                    response = requests.get(url, timeout=5)
+                    response.raise_for_status()
+                    result = response.json()
+                    
+                    # Add request parameters for context
+                    result["requested_endpoint"] = endpoint
+                    if node_id:
+                        result["requested_node"] = node_id
+                    if mesh_name:
+                        result["requested_mesh"] = mesh_name
+                    
+                    print(json.dumps(result, indent=2, sort_keys=True))
+                    return 0
+                except Exception as exc:
+                    result = {
+                        "error": str(exc),
+                        "endpoint": endpoint,
+                        "status": "unreachable",
+                    }
+                    print(json.dumps(result, indent=2, sort_keys=True))
+                    return 1
             
             if args.registry_command == "dependencies":
                 from chorais.cli.dependency_graph import DependencyGraphBuilder, DependencyAnalyzer
@@ -605,11 +1181,83 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 0
             
             if args.registry_command == "check-consistency":
-                result = inspector.check_consistency()
-                print(json.dumps(result, indent=2, sort_keys=True))
-                return 0
+                try:
+                    # Load full registry and check consistency
+                    loader = load_registry(workspace_roots=[str(Path.cwd())])
+                    
+                    # Run consistency checks
+                    consistency_report = loader.validate_consistency()
+                    
+                    result = {
+                        "registry_type": "local",
+                        "consistency_report": consistency_report,
+                        "summary": loader.get_summary(),
+                    }
+                    print(json.dumps(result, indent=2, sort_keys=True))
+                    return 0 if consistency_report.get("is_consistent", False) else 1
+                except Exception as exc:
+                    result = {
+                        "error": str(exc),
+                        "status": "failed",
+                        "registry_type": "local",
+                    }
+                    print(json.dumps(result, indent=2, sort_keys=True), file=sys.stderr)
+                    return 1
+            
+            if args.registry_command == "query":
+                try:
+                    # Load full registry and query entries
+                    loader = load_registry(workspace_roots=[str(Path.cwd())])
+                    
+                    # Get filter parameters
+                    pattern = getattr(args, "pattern", "")
+                    namespace = getattr(args, "namespace", None)
+                    type_name = getattr(args, "type", None)
+                    version = getattr(args, "version", None)
+                    governance = getattr(args, "governance", None)
+                    provenance = getattr(args, "provenance", None)
+                    regex_mode = getattr(args, "regex", False)
+                    
+                    # Execute query
+                    entries = loader.query(
+                        pattern=pattern if pattern else None,
+                        namespace=namespace,
+                        type_name=type_name,
+                        version=version,
+                        governance=governance,
+                        provenance=provenance,
+                        regex=regex_mode,
+                    )
+                    
+                    result = {
+                        "query_params": {
+                            "pattern": pattern,
+                            "namespace": namespace,
+                            "type": type_name,
+                            "version": version,
+                            "governance": governance,
+                            "provenance": provenance,
+                            "regex": regex_mode,
+                        },
+                        "total_results": len(entries),
+                        "entries": [e.to_dict() for e in entries],
+                    }
+                    print(json.dumps(result, indent=2, sort_keys=True))
+                    return 0
+                except Exception as exc:
+                    result = {
+                        "error": str(exc),
+                        "status": "failed",
+                        "query_params": {
+                            "pattern": getattr(args, "pattern", ""),
+                            "namespace": getattr(args, "namespace", None),
+                        },
+                    }
+                    print(json.dumps(result, indent=2, sort_keys=True), file=sys.stderr)
+                    return 1
 
         if args.command == "governance":
+            from chorais.cli.governance_utils import GovernanceInspector, GovernanceDefaults
             from chorais.cli.security_analyzer import SecurityAnalyzer
             from chorais.cli.chord_runner import ChordRunner
             
@@ -627,6 +1275,117 @@ def main(argv: Sequence[str] | None = None) -> int:
                 }
                 print(json.dumps(output, indent=2, sort_keys=True))
                 return 0 if result.status == "success" else 1
+            
+            if args.governance_command == "summary":
+                inspector = GovernanceInspector()
+                summary = inspector.get_governance_summary()
+                print(json.dumps(summary, indent=2, sort_keys=True))
+                return 0
+            
+            if args.governance_command == "defaults":
+                defaults = GovernanceDefaults.get_defaults()
+                print(json.dumps(defaults, indent=2, sort_keys=True))
+                return 0
+            
+            if args.governance_command == "inspect":
+                inspector = GovernanceInspector()
+                profile = inspector.get_governance_profile(args.path)
+                print(json.dumps(profile, indent=2, sort_keys=True))
+                return 0 if profile.get("status") == "loaded" else 1
+
+            # Phase 8B.8: New governance subcommands
+            if args.governance_command == "compliance":
+                inspector = GovernanceInspector()
+                compliance_report = inspector.check_compliance(
+                    namespace=getattr(args, "namespace", None),
+                    strict=bool(getattr(args, "strict", False)),
+                )
+                print(json.dumps(compliance_report, indent=2, sort_keys=True))
+                return 0 if compliance_report.get("status") == "compliant" else 1
+            
+            if args.governance_command == "drift":
+                inspector = GovernanceInspector()
+                drift_report = inspector.detect_drift(
+                    baseline_envelope=getattr(args, "baseline_envelope", None),
+                    output_diff=getattr(args, "output_diff", None),
+                )
+                print(json.dumps(drift_report, indent=2, sort_keys=True))
+                return 0 if not drift_report.get("has_drift", True) else 1
+            
+            if args.governance_command == "slo":
+                inspector = GovernanceInspector()
+                slo_status = inspector.get_slo_status(
+                    metric=getattr(args, "metric", "all"),
+                )
+                print(json.dumps(slo_status, indent=2, sort_keys=True))
+                return 0
+            
+            if args.governance_command == "dashboard":
+                inspector = GovernanceInspector()
+                dashboard = inspector.get_governance_dashboard(
+                    format=getattr(args, "format", "json"),
+                    include_trends=bool(getattr(args, "include_trends", False)),
+                )
+                if getattr(args, "format", "json") == "json":
+                    print(json.dumps(dashboard, indent=2, sort_keys=True))
+                else:
+                    print(dashboard)
+                return 0
+
+        if args.command == "abyss":
+            from chorais.cli.abyss_client import AbyssClient, AbyssStorageError
+            
+            client = AbyssClient()
+            
+            if args.abyss_command == "store":
+                try:
+                    result = client.store_object(
+                        file_path=str(args.file),
+                        namespace=str(args.namespace),
+                        object_type=str(getattr(args, "type", "object")),
+                        name=getattr(args, "name", None),
+                        folder=str(getattr(args, "folder", "default")),
+                    )
+                    print(json.dumps(result, indent=2, sort_keys=True))
+                    return 0 if result.get("status") == "stored" else 1
+                except AbyssStorageError as e:
+                    print(json.dumps({"error": str(e), "status": "error"}, indent=2))
+                    return 1
+            
+            if args.abyss_command == "get":
+                try:
+                    result = client.get_object(
+                        ref=str(args.ref),
+                        version=getattr(args, "version", None),
+                        output_file=getattr(args, "output", None),
+                        wrap_envelope=bool(getattr(args, "envelope", False)),
+                    )
+                    if getattr(args, "output", None):
+                        print(json.dumps({"status": "retrieved", "file": getattr(args, "output")}, indent=2))
+                    else:
+                        print(result)
+                    return 0 if result.get("status") == "retrieved" else 1
+                except AbyssStorageError as e:
+                    print(json.dumps({"error": str(e), "status": "error"}, indent=2))
+                    return 1
+            
+            if args.abyss_command == "list":
+                try:
+                    results = client.list_objects(
+                        namespace=str(args.namespace),
+                        folder=getattr(args, "folder", None),
+                        object_type=getattr(args, "type", None),
+                        recursive=bool(getattr(args, "recursive", False)),
+                        format=str(getattr(args, "format", "json")),
+                    )
+                    if isinstance(results, str):
+                        print(results)
+                    else:
+                        print(json.dumps(results, indent=2, sort_keys=True))
+                    return 0
+                except AbyssStorageError as e:
+                    print(json.dumps({"error": str(e), "status": "error"}, indent=2))
+                    return 1
 
         if args.command == "sutarti":
             from chorais.cli.sutarti_launcher import SutartiLauncher, SutartiConfig, ChoraisEmbedConfig
@@ -655,10 +1414,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                     return 1
 
         if args.command == "web":
-            from chorais.web import run_embedded
+            from chorais.web import run_unified_web
             
             try:
-                run_embedded(
+                run_unified_web(
                     config_path=args.config,
                     host=args.host,
                     port=args.port,
@@ -672,10 +1431,35 @@ def main(argv: Sequence[str] | None = None) -> int:
                 err.error(f"[chorais.web_error] {e}")
                 return 1
 
+        if args.command == "presence":
+            from chorais.cli.presence_runner import PresenceRunner
+            
+            try:
+                runner = PresenceRunner(
+                    endpoint=args.endpoint,
+                    host=args.host,
+                    port=args.port,
+                    mode=args.mode,
+                )
+                runner.run()
+                return 0
+            except KeyboardInterrupt:
+                print("\nShutdown requested.")
+                return 0
+            except Exception as e:
+                err.error(f"[chorais.presence_error] {e}")
+                return 1
+
         parser.print_help()
         return 2
     except (ChordIngestionError, ChordRuntimeError) as exc:
-        err.error(f"[chorais.error] {exc}")
+        # Output canonical MCP error JSON for runtime/ingestion errors
+        error_json = format_cli_error_output(
+            exc,
+            stage_id="cli.chord_runtime",
+            context={"error_type": type(exc).__name__}
+        )
+        print(error_json)
         return 1
     except ValueError as exc:
         if args.command in {"trace", "profile", "distributed", "replay", "determinism", "lineage"}:
@@ -688,16 +1472,40 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
             )
             return 1
-        err.error(f"[chorais.error] {exc}")
+        # Output canonical MCP error JSON for value errors
+        error_json = format_cli_error_output(
+            exc,
+            stage_id="cli.validation",
+            context={"error_type": "ValueError"}
+        )
+        print(error_json)
         return 1
     except WorkspaceAssetValidationError as exc:
-        err.error(f"[chorais.workspace_error] {exc}")
+        # Output canonical MCP error JSON for workspace errors
+        error_json = format_cli_error_output(
+            exc,
+            stage_id="cli.workspace_validation",
+            context={"error_type": "WorkspaceAssetValidationError"}
+        )
+        print(error_json)
         return 1
     except (ScenaIntegrationError, ChordValidationTransportError) as exc:
-        err.error(f"[chorais.integration_error] {exc}")
+        # Output canonical MCP error JSON for scena/chord errors
+        error_json = format_cli_error_output(
+            exc,
+            stage_id="cli.scena_validation" if isinstance(exc, ScenaIntegrationError) else "cli.chord_validation",
+            context={"error_type": type(exc).__name__}
+        )
+        print(error_json)
         return 1
     except OSError as exc:
-        err.error(f"[chorais.io_error] {exc}")
+        # Output canonical MCP error JSON for IO errors
+        error_json = format_cli_error_output(
+            exc,
+            stage_id="cli.io",
+            context={"error_type": "OSError"}
+        )
+        print(error_json)
         return 1
 
 

@@ -1,0 +1,189 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-07-13T00:00:00Z",
+  "tranche_bundle": "CEIT-1.x + CEIT-2.x (Cognition Engine Implementation & Governance Alignment)",
+  "ledger_entries": [
+    {
+      "tranche": "CEIT-1.1",
+      "title": "JSON Mode Renderer",
+      "result": "success",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "complete",
+      "implementation": "cognition/renderer/json_renderer.py",
+      "test_file": "tests/cognition/test_json_renderer.py",
+      "test_count": 7,
+      "notes": "All 7 tests (Golden & Dark) passed. Correct pruning of empty optional fields, successful mapping of required CIC fields, and verified deterministic serialization without side effects or schema drift."
+    },
+    {
+      "tranche": "CEIT-1.2",
+      "title": "Text Mode Renderer",
+      "result": "success",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "complete",
+      "implementation": "cognition/renderer/text_renderer.py",
+      "test_file": "tests/cognition/test_text_renderer.py",
+      "test_count": 7,
+      "notes": "All 7 tests (Golden & Dark) passed. Verified successful pruning of persona components, correct construction of System/User/Assistant blocks, and stable deterministic JSON serialization within the System block."
+    },
+    {
+      "tranche": "CEIT-1.3",
+      "title": "CRC 1.0 Schema Validator",
+      "result": "success",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "complete",
+      "implementation": "cognition/validator/crc_validator.py",
+      "test_file": "tests/cognition/test_crc_validator.py",
+      "test_count": 10,
+      "notes": "All 10 tests (Golden & Dark) passed. Validated presence of required fields, type correctness for optional fields, and robust rejection of forbidden CIC/execution/metadata fields."
+    },
+    {
+      "tranche": "CEIT-1.4",
+      "title": "Provider Capability Router",
+      "result": "success",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "complete",
+      "implementation": "cognition/router/provider_router.py",
+      "test_file": "tests/cognition/test_provider_router.py",
+      "notes": "Deterministic mode selection based on provider capabilities verified."
+    },
+    {
+      "tranche": "CEIT-1.5",
+      "title": "Provider Invocation Layer",
+      "result": "success",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "complete",
+      "implementation": "cognition/invocation/provider_invoker.py",
+      "test_file": "tests/cognition/test_provider_invoker.py",
+      "notes": "Verified payload construction for both JSON (with field stripping) and Text modes, adapter invocation error handling, and strict non-mutation of input datasets."
+    },
+    {
+      "tranche": "CEIT-1.6",
+      "title": "Provider Adapter Layer",
+      "result": "success",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "complete",
+      "implementation": "cognition/adapter/provider_adapter.py",
+      "test_file": "tests/cognition/test_provider_adapter.py",
+      "test_count": 8,
+      "notes": "All 8 tests (Golden & Dark) passed. Validated deterministic adapter request filtering, non-mutation of payload/registry, error handling, and correct adapter invocation."
+    },
+    {
+      "tranche": "CEIT-1.7",
+      "title": "Provider Response Normalisation Layer",
+      "result": "success",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "complete",
+      "implementation": "cognition/normalisation/provider_normaliser.py",
+      "test_file": "tests/cognition/test_provider_normaliser.py",
+      "test_count": 9,
+      "notes": "All 9 golden and dark tests (including mutation, nested field extraction, list sorting/deduplication) passed successfully."
+    },
+    {
+      "tranche": "CEIT-1.8",
+      "title": "CRC Logical Core Assembly",
+      "result": "success",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "complete",
+      "implementation": "cognition/crc/crc_assembler.py",
+      "test_file": "tests/cognition/test_crc_assembler.py",
+      "notes": "CRC-logical schema alignment confirmed. Determinism compliance confirmed – identical inputs yield byte-for-byte identical outputs. Omission-when-empty compliance confirmed. Input immutability verified."
+    },
+    {
+      "tranche": "CEIT-1.9",
+      "title": "Provider Metadata Canonicalizer",
+      "result": "not_started",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "not_started",
+      "design_reference": "docs/design/cognition/execution-envelope-contract.md (Section 4.3)",
+      "notes": "Provider Metadata Canonicalizer design exists; implementation not started."
+    },
+    {
+      "tranche": "CEIT-1.10",
+      "title": "Replay Envelope Layer",
+      "result": "success",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "complete",
+      "implementation": "cognition/crc/replay_envelope.py",
+      "test_file": "tests/cognition/test_replay_envelope.py",
+      "notes": "EE-1.0 schema alignment confirmed. Replay timestamp correctness, replay ID correctness, lineage correctness, defaulting behaviour, canonical ordering, and input immutability all verified. All contract requirements satisfied."
+    },
+    {
+      "tranche": "CEIT-1.11",
+      "title": "CSC 1.0 Safety Enforcer",
+      "result": "not_started",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "not_started",
+      "design_reference": "docs/design/cognition/cognitive-safety-contract.md",
+      "notes": "CSC 1.0 Safety Enforcer design exists; implementation not started."
+    },
+    {
+      "tranche": "CEIT-1.12",
+      "title": "Replay Controller Implementation",
+      "result": "not_started",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "not_started",
+      "design_reference": "fugue_docs/session_logs/tranche_ceit-1/ticket-map.md (CEIT-1.12)",
+      "notes": "Replay Controller Implementation design exists; implementation not started."
+    },
+    {
+      "tranche": "CEIT-1.13",
+      "title": "Determinism Regression Test Suite",
+      "result": "not_started",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "not_started",
+      "design_reference": "fugue_docs/session_logs/tranche_ceit-1/ticket-map.md (CEIT-1.13)",
+      "notes": "Determinism Regression Test Suite design exists; implementation not started."
+    },
+    {
+      "tranche": "CEIT-1.14",
+      "title": "Contract Compliance Test Suite",
+      "result": "not_started",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "not_started",
+      "design_reference": "fugue_docs/session_logs/tranche_ceit-1/ticket-map.md (CEIT-1.14)",
+      "notes": "Contract Compliance Test Suite design exists; implementation not started."
+    },
+    {
+      "tranche": "CEIT-2.1",
+      "title": "Cognitive Semantic Contract",
+      "result": "success",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "complete",
+      "contract_file": "docs/design/cognition/cognitive-semantic-contract.md",
+      "notes": "CEIT-2.1 semantic layer verified. Ready for CEIT-2.2."
+    },
+    {
+      "tranche": "CEIT-2.2",
+      "title": "Persona Behavioural Invariants",
+      "result": "success",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "complete",
+      "contract_file": "docs/design/cognition/persona-behavioural-invariants.md",
+      "notes": "CEIT-2.2 behavioural layer verified. Ready for CEIT-2.3."
+    },
+    {
+      "tranche": "CEIT-2.3",
+      "title": "Safety Lattice Enforcement",
+      "result": "success",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "complete",
+      "contract_file": "docs/design/cognition/safety-lattice-contract.md",
+      "notes": "CEIT-2.3 safety lattice defined and verified."
+    },
+    {
+      "tranche": "CEIT-2.4",
+      "title": "Tool Invocation Behavioural Contract",
+      "result": "success",
+      "timestamp": "2026-07-13T00:00:00Z",
+      "status": "complete",
+      "contract_file": "docs/design/cognition/tool-invocation-behavioural-contract.md",
+      "notes": "CEIT-2.4 tool invocation behavioural layer verified. Ready for CEIT-2.4.1."
+    }
+  ],
+  "summary": {
+    "total_entries": 18,
+    "complete": 10,
+    "not_started": 5,
+    "pending_implementation": ["CEIT-1.9", "CEIT-1.11", "CEIT-1.12", "CEIT-1.13", "CEIT-1.14"]
+  }
+}

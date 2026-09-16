@@ -145,12 +145,39 @@ def build_debug_session(assembly_or_chorus: str, fmt: str) -> DebugCliSession:
     )
 
 
+def _save_trace_to_file(cli: DebugCliSession, trace_output: str) -> None:
+    """Save trace from debugger session to file."""
+    import sys
+    from chorais.cli.envelope_io import EnvelopeIO
+    
+    try:
+        # Extract trace events from session
+        trace = cli.session.timeline if hasattr(cli.session, "timeline") else []
+        
+        if not trace:
+            error_msg = f"No trace found in debug session"
+            print(json.dumps({"error": error_msg}, indent=2), file=sys.stderr)
+            return
+        
+        # Save trace as deterministic JSON
+        trace_data = {
+            "trace": trace,
+            "source": cli.assembly,
+            "execution_mode": "debug",
+        }
+        EnvelopeIO.save_envelope(trace_data, trace_output)
+    except IOError as e:
+        error_msg = f"Failed to save trace to {trace_output}: {e}"
+        print(json.dumps({"error": error_msg}, indent=2), file=sys.stderr)
+
+
 def run_debug_cli(
     *,
     assembly_or_chorus: str,
     fmt: str = "table",
     command: str | None = None,
     replay_trace: str | None = None,
+    trace_output: str | None = None,
 ) -> int:
     if fmt not in {"table", "json", "ndjson"}:
         raise ValueError("debug format must be one of: table, json, ndjson")
@@ -163,6 +190,11 @@ def run_debug_cli(
         output = _dispatch_line(cli, command)
         if output:
             print(output)
+        
+        # Save trace if requested
+        if trace_output:
+            _save_trace_to_file(cli, trace_output)
+        
         return 0
 
     print(_banner(cli))
@@ -181,6 +213,10 @@ def run_debug_cli(
 
         if line in {"debug.quit", "quit", "exit"}:
             break
+
+    # Save trace if requested on exit
+    if trace_output:
+        _save_trace_to_file(cli, trace_output)
 
     return 0
 

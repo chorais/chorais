@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    participant Client as Caller
+    participant SutA as Sutarti Engine (System A)
+    participant ChorA as Chorais (System A)
+    participant SutB as Sutarti Engine (System B)
+    participant ChorB as Chorais (System B)
+
+    Client->>SutA: execute assembly step
+    SutA->>SutA: inspect registry projection<br/>provider=A, memory=B
+
+    Note over SutA: Build split-locus plan<br/>Locus A = provider<br/>Locus B = memory
+
+    SutA->>SutB: request memory context<br/>distributed envelope
+    SutB->>ChorB: delegate memory read/write
+    ChorB->>SutB: memory result + replay seal
+    SutB->>SutA: return memory output + provenance
+
+    SutA->>ChorA: delegate provider invocation<br/>with memory output
+    ChorA->>SutA: provider result + replay seal
+
+    SutA->>SutA: merge distributed lineage<br/>A + B
+    SutA->>Client: final output

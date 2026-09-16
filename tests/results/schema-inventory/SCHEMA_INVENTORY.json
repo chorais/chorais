@@ -1,0 +1,360 @@
+{
+  "schema_inventory": {
+    "generated_at": "2026-07-15",
+    "workspace": "/home/calum/dev/chorais",
+    "scena_ir_schemas": [
+      {
+        "file": "chorais/scena/validation/schemas.py",
+        "type": "schema_validation",
+        "description": "Lightweight schema validation system for stage, metadata, and config validation passes (X.5.1.8). Implements JSON Schema-like validation.",
+        "classes": [
+          "ScenaValidationError",
+          "validate_schema()",
+          "validate_metadata_schema()",
+          "validate_config_schema()"
+        ],
+        "validation_approach": "Dict-based validation with type checking, enum membership, nested dict support, and list item validation"
+      },
+      {
+        "file": "ensemble/scena_library/schema.py",
+        "type": "scena_library_schema",
+        "description": "Scena library metadata schema (v1) for template and macro definitions. Defines frozen dataclasses with validation.",
+        "classes": [
+          "TemplateParameter",
+          "TemplateMetadata",
+          "MacroParameter",
+          "MacroMetadata",
+          "ScenaLibraryMetadata",
+          "ScenaLibraryValidationError"
+        ],
+        "validation_approach": "Frozen dataclasses with from_dict() validation, strict type checking, and deterministic lowering guarantees"
+      },
+      {
+        "file": "chorais/x10/scena_library/schema.py",
+        "type": "scena_library_schema",
+        "description": "X10 Scena library schema (v1) - alternate location with identical structure to ensemble version",
+        "classes": [
+          "TemplateParameter",
+          "TemplateMetadata",
+          "MacroParameter",
+          "MacroMetadata",
+          "ScenaLibraryMetadata"
+        ],
+        "validation_approach": "Frozen dataclasses with canonical validation and determinism token exclusion"
+      },
+      {
+        "file": "sutarti/scena/metadata.py",
+        "type": "scena_metadata",
+        "description": "Scena execution metadata with canonical serialization. Defines scena description, tags, capabilities, constraints, and telemetry metadata.",
+        "classes": [
+          "ScenaMetadata",
+          "_freeze_value()",
+          "thaw_value()"
+        ],
+        "validation_approach": "Frozen dataclass with MappingProxyType for immutable metadata and CanonicalSerializer integration"
+      },
+      {
+        "file": "sutarti/scena/graph_schema.py",
+        "type": "scena_execution_graph",
+        "description": "Scena execution graph schema defining nodes, edges, and transitions. Ensures determinism by excluding random/time/uuid tokens.",
+        "classes": [
+          "ScenaGraphSchema",
+          "IRNode",
+          "IREdge",
+          "_freeze_edges()"
+        ],
+        "validation_approach": "Frozen dataclass with nondeterminism token scanning and canonical edge normalization"
+      }
+    ],
+    "persona_schemas": [
+      {
+        "file": "chorais/x10/personas/schema.py",
+        "type": "persona_metadata",
+        "description": "X10 Persona bundle metadata schema (v1). Defines persona capabilities, compatibility with providers/governance, and adapter references.",
+        "classes": [
+          "PersonaCapabilityDeclaration",
+          "GovernanceCompatibility",
+          "ProviderCompatibility",
+          "AdapterReference",
+          "PersonaMetadata",
+          "PersonaBundleValidationError"
+        ],
+        "validation_approach": "Frozen dataclasses with from_dict() validation, compatibility matrix enforcement, and adapter entrypoint validation"
+      },
+      {
+        "file": "ensemble/personas/schema.py",
+        "type": "persona_metadata",
+        "description": "Ensemble persona schema - same structure as X10 version with identical validation",
+        "classes": [
+          "PersonaCapabilityDeclaration",
+          "GovernanceCompatibility",
+          "ProviderCompatibility",
+          "AdapterReference",
+          "PersonaMetadata"
+        ],
+        "validation_approach": "Frozen dataclasses with decision_styles, tool_affinities, interaction_modes capability extraction"
+      },
+      {
+        "file": "sutarti/persona/memory_schema.py",
+        "type": "persona_memory",
+        "description": "Persona memory schema (MESC 1.0) with safety scoping and compliance tagging for deterministic memory extraction.",
+        "classes": [
+          "PersonaMemoryEntry",
+          "PersonaMemorySchemaError",
+          "_freeze_value()",
+          "_thaw_value()"
+        ],
+        "validation_approach": "Frozen dataclass with memory type/visibility validation and MappingProxyType for immutability"
+      }
+    ],
+    "registry_schemas": [
+      {
+        "file": "chorais/x10/providers/schema.py",
+        "type": "provider_metadata",
+        "description": "X10 Provider bundle metadata schema (v1). Defines capabilities, persona compatibility, governance compatibility, and adapter references.",
+        "classes": [
+          "CapabilityDeclaration",
+          "PersonaCompatibility",
+          "GovernanceCompatibility",
+          "AdapterReference",
+          "ProviderMetadata",
+          "ProviderBundleValidationError"
+        ],
+        "validation_approach": "Frozen dataclasses with from_dict() validation, model normalization, and adapter entrypoint checking"
+      },
+      {
+        "file": "ensemble/providers/schema.py",
+        "type": "provider_metadata",
+        "description": "Ensemble provider schema - same structure as X10 with model capability declaration",
+        "classes": [
+          "CapabilityDeclaration",
+          "PersonaCompatibility",
+          "GovernanceCompatibility",
+          "AdapterReference",
+          "ProviderMetadata"
+        ],
+        "validation_approach": "Streaming/batch/tools/vision capability flags with supported_models tuple"
+      }
+    ],
+    "governance_schemas": [
+      {
+        "file": "sutarti/engine/telemetry/governance/schema.py",
+        "type": "telemetry_governance",
+        "description": "Telemetry schema governance defining allowed log attributes, metric labels, and trace attributes. Enforces audit compliance.",
+        "classes": [
+          "TelemetrySchemaGovernance"
+        ],
+        "validation_approach": "Frozen dataclass with frozenset constraints for log attributes, metric labels, and trace attributes"
+      },
+      {
+        "file": "chorais/execution/registry_governance_metadata_contract.py",
+        "type": "registry_governance",
+        "description": "Registry governance metadata contract defining risk classification, impact levels, and compliance requirements.",
+        "classes": [
+          "RegistryGovernanceRiskClass",
+          "RegistryGovernanceImpactClass",
+          "RegistryGovernanceEnvelopeMetadata",
+          "RegistryGovernanceIdentity",
+          "RegistryCapabilityMetadata",
+          "RegistryBehavioralMetadata",
+          "RegistryLifecycleMetadata",
+          "RegistryEthicsMetadata",
+          "RegistryCompatibilityMetadata",
+          "RegistryForensicsMetadata",
+          "MetadataSchemaViolationError"
+        ],
+        "validation_approach": "Frozen dataclasses with Enum-based risk/impact classification and timestamp-based lifecycle tracking"
+      }
+    ],
+    "provenance_schemas": [
+      {
+        "file": "chorais/execution/registry_provenance_contract.py",
+        "type": "registry_provenance",
+        "description": "Registry provenance contract (X.6.1) for canonical provenance data models, deterministic serialization, and governance-facing validation.",
+        "classes": [
+          "RegistryProvenanceTrustLevel",
+          "RegistryProvenanceSignatureStatus",
+          "RegistryProvenanceTamperStatus"
+        ],
+        "validation_approach": "Enum-based trust levels (TRUSTED, AUTHORIZED, GUEST, UNTRUSTED) with signature and tamper state tracking"
+      }
+    ],
+    "rbac_and_capability_schemas": [
+      {
+        "file": "chorais/web/plugin_metadata.py",
+        "type": "plugin_metadata",
+        "description": "Plugin metadata schema defining UI components (pages, panels, widgets), live config, and role-based access (RBAC).",
+        "classes": [
+          "PluginRole",
+          "PluginPage",
+          "PluginPanel",
+          "PluginWidget",
+          "PluginUISchema",
+          "PluginLiveConfig",
+          "PluginMetadata"
+        ],
+        "validation_approach": "Frozen dataclasses with PluginRole enum (VIEWER, OPERATOR, ADMIN) and UI component definitions"
+      },
+      {
+        "file": "presence/src/lib/plugins/types.ts",
+        "type": "plugin_metadata_typescript",
+        "description": "TypeScript plugin metadata interface for frontend plugin system with PluginPage, PluginPanel, PluginWidget types.",
+        "classes": [
+          "PluginMetadata",
+          "PluginPage",
+          "PluginPanel",
+          "PluginWidget"
+        ],
+        "validation_approach": "TypeScript interfaces with role and component routing"
+      }
+    ],
+    "safety_and_posture_schemas": [
+      {
+        "file": "chorais/safety/models.py",
+        "type": "safety_models",
+        "description": "Core runtime data models for the Safety subsystem (X.4.4.0). Defines safety signals, sources, severity levels, and escalation policies.",
+        "classes": [
+          "SafetySource",
+          "SafetySeverity",
+          "EscalationPolicy",
+          "SafetyRegistryError"
+        ],
+        "validation_approach": "Literal type annotations with frozenset allowed values for sources and policies"
+      },
+      {
+        "file": "cognition/memory/memory_item_schema.py",
+        "type": "memory_safety",
+        "description": "Memory Item Schema (MESC 1.0) with safety classification, visibility constraints, and compliance tagging.",
+        "classes": [
+          "MemoryType",
+          "SafetyLevel",
+          "MemoryItemSchema"
+        ],
+        "validation_approach": "Enum-based SafetyLevel (LOW, MEDIUM, HIGH, CRITICAL) with get_index() ordering"
+      }
+    ],
+    "audit_and_logging_schemas": [
+      {
+        "file": "cognition/e2e_envelope/ece_schema.py",
+        "type": "cognition_envelope",
+        "description": "ECE 1.0 Schema - Canonical End-to-End Cognition Envelope with contracts, invariants, stress, faults, providers, replay, persona, memory, tools, and safety tracking.",
+        "classes": [
+          "ECEStatus",
+          "ECESchema"
+        ],
+        "validation_approach": "Dataclass with ECEStatus enum (CREATED, VALIDATED, EXECUTED, FAILED) and nested dict compartments"
+      },
+      {
+        "file": "cognition/replay/replay_envelope.py",
+        "type": "replay_envelope",
+        "description": "RDBC 1.0 (Replay Determinism Boundaries Contract) - Replay Envelope schema for determinism tracking with drift indicators.",
+        "classes": [
+          "ProviderDeterminismType",
+          "MismatchType",
+          "DriftIndicator"
+        ],
+        "validation_approach": "Enum-based determinism classification (DETERMINISTIC, NON_DETERMINISTIC) with drift tracking dataclass"
+      }
+    ],
+    "ir_and_infrastructure_schemas": [
+      {
+        "file": "sutarti/ir/schema.py",
+        "type": "ir_metadata",
+        "description": "IR Schema (Intermediate Representation) defining IR nodes, edges, payload, and visibility with determinism validation.",
+        "classes": [
+          "IRNode",
+          "IREdge",
+          "IRSchema",
+          "IRContractError",
+          "_freeze_nodes()"
+        ],
+        "validation_approach": "Frozen dataclass with nondeterministic token scanning and canonical node/edge ordering"
+      },
+      {
+        "file": "sutarti/ir/metadata.py",
+        "type": "ir_metadata_definition",
+        "description": "IR metadata with description, tags, capabilities, constraints, and telemetry metadata.",
+        "classes": [
+          "IRMetadata",
+          "_freeze_value()",
+          "_thaw_value()"
+        ],
+        "validation_approach": "Frozen dataclass with MappingProxyType immutability and value serialization helpers"
+      },
+      {
+        "file": "sutarti/cluster/metadata.py",
+        "type": "cluster_metadata",
+        "description": "Cluster metadata schema with description, tags, capabilities, constraints, and cluster telemetry metadata.",
+        "classes": [
+          "ClusterMetadata",
+          "_freeze_value()",
+          "thaw_value()"
+        ],
+        "validation_approach": "Frozen dataclass with canonical value freezing for immutable metadata representation"
+      },
+      {
+        "file": "sutarti/cluster/node_schema.py",
+        "type": "cluster_node",
+        "description": "Cluster node schema defining node ID, role (primary/secondary/worker/gateway), capabilities, constraints, and metadata.",
+        "classes": [
+          "ClusterNode",
+          "_freeze_value()",
+          "_ALLOWED_NODE_ROLES"
+        ],
+        "validation_approach": "Frozen dataclass with allowed role enumeration and CanonicalSigner integration"
+      }
+    ],
+    "plugin_and_distributed_schemas": [
+      {
+        "file": "chorais/runtime/distributed_envelope_propagation.py",
+        "type": "distributed_envelope",
+        "description": "Distributed envelope propagation handling for chain metadata tracking across partitions.",
+        "classes": [
+          "DistributedEnvelopeMetadata"
+        ],
+        "validation_approach": "Metadata with node_id, partition_id, parent/child tracking for distributed execution"
+      },
+      {
+        "file": "chorais/execution/governance_metadata_bridge.py",
+        "type": "governance_bridge",
+        "description": "Bridge between governance contracts and runtime metadata envelopes.",
+        "classes": [
+          "RegistryGovernanceEnvelopeMetadata"
+        ],
+        "validation_approach": "Envelope wrapping governance metadata with compliance tracking"
+      }
+    ],
+    "runtime_and_orchestration_schemas": [
+      {
+        "file": "chorais/runtime/orchestration/chorus_metadata.py",
+        "type": "chorus_runtime_metadata",
+        "description": "Chorus runtime metadata with canonical, semantic, and validation result types for orchestration.",
+        "classes": [
+          "ChorusAnnotationCanonical",
+          "ChorusContextCanonical",
+          "ChorusGovernanceCanonical",
+          "ChorusMetadataCanonical"
+        ],
+        "validation_approach": "Lazy-loaded orchestration metadata from legacy_surface with semantic enforcement"
+      }
+    ],
+    "summary_statistics": {
+      "total_schema_files": 25,
+      "schema_categories": 13,
+      "frozen_dataclasses": 60,
+      "enum_types": 12,
+      "validation_error_classes": 8,
+      "primary_validation_approach": "Frozen dataclasses with from_dict() factory methods and canonical serialization",
+      "key_patterns": [
+        "Schema versioning (v1, X10, MESC 1.0, etc.)",
+        "Immutability via frozen dataclasses and MappingProxyType",
+        "Determinism validation (token scanning, nondeterministic exclusion)",
+        "Compatibility matrices (Persona-Provider, Provider-Governance)",
+        "Canonical serialization for audit/replay",
+        "Enum-based trust/risk/safety classification",
+        "Telemetry governance constraints",
+        "Adapter entrypoint validation"
+      ]
+    }
+  }
+}

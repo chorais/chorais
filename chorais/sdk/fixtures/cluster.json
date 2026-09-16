@@ -1,0 +1,31 @@
+{
+  "created_at": "2026-09-09T00:00:00Z",
+  "envelope_kind": "output",
+  "envelope_type": "output.cluster",
+  "id": "cluster_fixture_001",
+  "metadata": {
+    "execution_id": "exec_001",
+    "mesh_id": "mesh_001"
+  },
+  "natos_version": "1.0.0",
+  "payload": {
+    "abyss_ref": "abyss://exec_001/cluster_data_001",
+    "leader": "node-0",
+    "nodes": [
+      {
+        "hostname": "node-0.local",
+        "node_id": "node-0",
+        "role": "leader",
+        "status": "online"
+      },
+      {
+        "hostname": "node-1.local",
+        "node_id": "node-1",
+        "role": "follower",
+        "status": "online"
+      }
+    ],
+    "size": 2
+  },
+  "trace_hash": "184b42f4beb12dd84547ceb2cbaffa26"
+}

@@ -1,0 +1,19 @@
+{
+  "created_at": "2026-09-09T00:00:00Z",
+  "envelope_kind": "message",
+  "envelope_type": "message.event",
+  "id": "event_fixture_001",
+  "metadata": {
+    "event_source": "logger",
+    "execution_id": "exec_001"
+  },
+  "natos_version": "1.0.0",
+  "payload": {
+    "abyss_ref": "abyss://exec_001/event_data_001",
+    "event_type": "log",
+    "message": "Test message event",
+    "sequence": 0,
+    "timestamp": "2026-09-09T00:00:00Z"
+  },
+  "trace_hash": "79cb05e61abdabb369c6216087ea8327"
+}
