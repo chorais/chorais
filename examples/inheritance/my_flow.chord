@@ -1,0 +1,18 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly MyAssembly@1.0 {}
+
+chorus > MySuite@1.0 {
+  assemblies {
+    my MyAssembly@1.0
+  }
+}
+
+scena > MyFlow@1.0 {
+  run {
+    chorus: MySuite@1.0
+  }
+}
