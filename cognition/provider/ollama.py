@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import socket
+import subprocess
 import urllib.error
 import urllib.request
 from typing import Any, Mapping
@@ -30,6 +31,70 @@ class OllamaClient(LLMClient):
         self.max_tokens = int(os.getenv("OLLAMA_MAX_TOKENS", str(max_tokens)))
         self.timeout_seconds = int(os.getenv("OLLAMA_TIMEOUT_SECONDS", str(timeout_seconds)))
 
+    def _request_with_curl(self, prompt_text: str) -> Mapping[str, Any]:
+        """Fallback HTTP request using curl subprocess. Handles both JSON and JSONL responses."""
+        body = {
+            "model": self.model,
+            "prompt": prompt_text,
+            "options": {
+                "temperature": self.temperature,
+                "num_predict": self.max_tokens,
+            },
+        }
+        data = json.dumps(body)
+        
+        try:
+            result = subprocess.run(
+                ["curl", "-s", "-X", "POST", self.endpoint, "-d", data],
+                capture_output=True,
+                text=True,
+                timeout=self.timeout_seconds,
+            )
+            
+            if result.returncode != 0:
+                raise ProviderError("ollama", "curl_error", result.stderr)
+            
+            if result.stdout.strip():
+                raw = result.stdout.strip()
+                
+                # First try single JSON object payload
+                try:
+                    payload = json.loads(raw)
+                    if isinstance(payload, dict):
+                        return payload
+                except json.JSONDecodeError:
+                    pass
+                
+                # Fallback to JSONL parsing
+                responses: list[str] = []
+                for line in raw.splitlines():
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        obj = json.loads(line)
+                        if isinstance(obj, dict):
+                            if "response" in obj:
+                                responses.append(str(obj.get("response", "")))
+                            if bool(obj.get("done")):
+                                break
+                    except json.JSONDecodeError:
+                        continue
+                
+                if responses:
+                    return {"response": "".join(responses)}
+                
+                # If nothing was parsed, raise an error
+                raise ProviderError("ollama", "invalid_json", f"Could not parse response: {raw[:100]}")
+            
+            return {"response": ""}
+        except subprocess.TimeoutExpired:
+            raise ProviderError("ollama", "timeout", f"curl timed out after {self.timeout_seconds}s")
+        except ProviderError:
+            raise
+        except Exception as exc:
+            raise ProviderError("ollama", "curl_error", str(exc))
+
     def _request(self, prompt_text: str) -> Mapping[str, Any]:
         if not self.model:
             raise ProviderError("ollama", "missing_config", "OLLAMA_MODEL not set")
@@ -39,22 +104,17 @@ class OllamaClient(LLMClient):
         body = {
             "model": self.model,
             "prompt": prompt_text,
-            "stream": True,
             "options": {
                 "temperature": self.temperature,
                 "num_predict": self.max_tokens,
             },
         }
         data = json.dumps(body).encode("utf-8")
+        print(f"Calling Endpoint at [{self.endpoint}]")
         req = urllib.request.Request(
             self.endpoint,
             data=data,
-            headers={
-                "Content-Type": "application/json",
-                "Accept": "application/json",
-                "Content-Length": str(len(data)),
-                "Connection": "close",
-            },
+
         )
 
         def _parse_jsonl(raw_text: str) -> dict[str, Any]:
@@ -158,14 +218,16 @@ class OllamaClient(LLMClient):
                 "timeout",
                 f"request timed out after {self.timeout_seconds}s",
             ) from exc
-        except socket.timeout as exc:
-            raise ProviderError(
-                "ollama",
-                "timeout",
-                f"request timed out after {self.timeout_seconds}s",
-            ) from exc
         except urllib.error.URLError as exc:
-            raise ProviderError("ollama", "network_error", str(exc.reason)) from exc
+            # Try curl as a fallback when urllib fails (e.g., on some macOS Python builds)
+            try:
+                return self._request_with_curl(prompt_text)
+            except ProviderError as curl_err:
+                # If curl also fails with a ProviderError, raise that
+                raise
+            except Exception as curl_exc:
+                # If curl fails with some other error, raise the original urllib error
+                raise ProviderError("ollama", "network_error", str(exc.reason)) from exc
 
     def generate(self, prompt: Mapping[str, Any]) -> str:
         rendered = render_text_prompt(prompt)
