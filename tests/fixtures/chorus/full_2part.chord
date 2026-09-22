@@ -40,7 +40,7 @@ chorus > FullSuite@1.0 {
     mode: "strict"
   }
   execution {
-    timeout: "30s"
+    default_timeout: "30s"
   }
   uses {
     persona Worker@1.0 as worker

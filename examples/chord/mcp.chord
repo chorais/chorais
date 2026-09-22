@@ -39,12 +39,12 @@ scena > MCPScena@1.0.0 {
   }
 
   stage MCPHappyPath {
-    tool llm_generate(prompt: "mcp hello", provider_id: "mcp.default")
+    tool LlmGenerate(prompt: "mcp hello", provider_id: "mcp.default")
     goto MCPDarkPath
   }
 
   stage MCPDarkPath {
-    tool llm_generate(prompt: "mcp mismatch", provider_id: "mcp.mismatch")
+    tool LlmGenerate(prompt: "mcp mismatch", provider_id: "mcp.mismatch")
     on_error Complete
   }
 

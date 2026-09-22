@@ -70,7 +70,9 @@ class TestParallelActions:
         assert stage_a is not None, f"Stage A not found. Available: {list(scena_ir.stages.keys())}"
         assert stage_a.parallel_mode is True
         assert len(stage_a.parallel_actions) == 1
-        assert stage_a.parallel_actions[0].target == "X"
+        # J.3 (4B.3): target is the provider canonical ID; dsl_name is the DSL surface name.
+        assert stage_a.parallel_actions[0].target == "x"
+        assert stage_a.parallel_actions[0].dsl_name == "X"
         assert len(stage_a.invocations) == 0  # Regular invocations empty
     
     def test_multiple_parallel_actions(self) -> None:
@@ -95,7 +97,8 @@ class TestParallelActions:
         assert stage_a is not None
         assert stage_a.parallel_mode is True
         assert len(stage_a.parallel_actions) == 3
-        assert [inv.target for inv in stage_a.parallel_actions] == ["X", "Y", "Z"]
+        assert [inv.dsl_name for inv in stage_a.parallel_actions] == ["X", "Y", "Z"]
+        assert [inv.target for inv in stage_a.parallel_actions] == ["x", "y", "z"]
     
     def test_parallel_with_transitions(self) -> None:
         """Parallel actions with explicit transitions."""
@@ -480,7 +483,9 @@ class TestBackwardCompatibility:
         assert stage_a.wait_for == []
         assert stage_a.aggregate_mode is False
         assert len(stage_a.invocations) == 1
-        assert stage_a.invocations[0].target == "X"
+        # J.3 (4B.3): target is the provider canonical ID; dsl_name is the DSL surface name.
+        assert stage_a.invocations[0].target == "x"
+        assert stage_a.invocations[0].dsl_name == "X"
     
     def test_multiple_stages_no_qualifiers(self) -> None:
         """Multi-stage scena without qualifiers works."""

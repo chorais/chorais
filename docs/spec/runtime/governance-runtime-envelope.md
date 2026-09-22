@@ -39,7 +39,7 @@ RuntimeIdentityEnvelope {
 ```
 
 Identity invariants:
-- execution_id is deterministic UUIDv5 derived from scena_id + timestamp_started + effective_ir_hash.
+- execution_id is deterministic UUIDv5 derived from scena_id + effective_ir_hash only. It must NOT depend on timestamp_started (a per-execution wall-clock value), because a deterministic execution_id must be reproducible across executions. (Corrected in Batch J.0-REMEDIATION: the former `scena_id + timestamp_started + effective_ir_hash` derivation was contradictory — a UUIDv5 derived from a per-execution timestamp cannot be deterministic.)
 - initiator_identity is immutable across execution lifecycle.
 - owner_identity is mutable through ownership transfer events.
 - effective_execution_identity is configurable but always acts on behalf of owner_identity.

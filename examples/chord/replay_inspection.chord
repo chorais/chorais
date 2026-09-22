@@ -33,7 +33,7 @@ scena > ReplayInspectionScena@1.0.0 {
   }
 
   stage GenerateReplay {
-    tool llm_generate(prompt: "inspect replay", provider_id: "provider.default")
+    tool LlmGenerate(prompt: "inspect replay", provider_id: "provider.default")
     goto Finalize
   }
 

@@ -23,19 +23,19 @@ SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
 # Functions
 print_header() {
-    echo -e "${BLUE}▶ $1${NC}"
+    printf "${BLUE}▶ %s${NC}\n" "$1" >&2
 }
 
 print_success() {
-    echo -e "${GREEN}✓ $1${NC}"
+    printf "${GREEN}✓ %s${NC}\n" "$1" >&2
 }
 
 print_warning() {
-    echo -e "${YELLOW}⚠ $1${NC}"
+    printf "${YELLOW}⚠ %s${NC}\n" "$1" >&2
 }
 
 print_error() {
-    echo -e "${RED}✗ $1${NC}"
+    printf "${RED}✗ %s${NC}\n" "$1" >&2
 }
 
 detect_os() {
@@ -66,16 +66,16 @@ check_python() {
     
     if [ -z "$python_cmd" ]; then
         print_error "Python ${PYTHON_VERSION} or later not found"
-        echo
-        echo "Installation instructions:"
+        echo "" >&2
+        echo "Installation instructions:" >&2
         case $os in
             linux)
-                echo "  Ubuntu/Debian: sudo apt-get install python${PYTHON_VERSION} python${PYTHON_VERSION}-venv"
-                echo "  Fedora/RHEL: sudo dnf install python${PYTHON_VERSION} python${PYTHON_VERSION}-venv"
+                echo "  Ubuntu/Debian: sudo apt-get install python${PYTHON_VERSION} python${PYTHON_VERSION}-venv" >&2
+                echo "  Fedora/RHEL: sudo dnf install python${PYTHON_VERSION} python${PYTHON_VERSION}-venv" >&2
                 ;;
             macos)
-                echo "  Using Homebrew: brew install python@${PYTHON_VERSION}"
-                echo "  Or download from: https://www.python.org/downloads/"
+                echo "  Using Homebrew: brew install python@${PYTHON_VERSION}" >&2
+                echo "  Or download from: https://www.python.org/downloads/" >&2
                 ;;
         esac
         exit 1
@@ -125,23 +125,32 @@ create_venv() {
 activate_and_install() {
     print_header "Installing Chorais and CLI tools..."
     
-    # Source the activation script
-    source "$VENV_DIR/bin/activate"
-    
-    # Upgrade pip
-    python -m pip install --upgrade pip setuptools wheel
-    
-    if [ "$USE_UV" = true ] && command -v uv &> /dev/null; then
-        print_header "Using uv for fast dependency installation..."
-        uv sync --frozen
-        uv pip install -e .
-    else
-        print_header "Installing dependencies with pip..."
-        if [ -f requirements.txt ]; then
-            pip install -r requirements.txt
+    # Source the activation script in a subshell to avoid changing parent shell state
+    (
+        source "$VENV_DIR/bin/activate"
+        
+        # Upgrade pip
+        python -m pip install --upgrade pip setuptools wheel > /dev/null 2>&1
+        
+        if [ "$USE_UV" = true ] && command -v uv &> /dev/null; then
+            printf "${BLUE}▶ Using uv for fast dependency installation...${NC}\n" >&2
+            
+            # Check if uv.lock exists; if not, create it first
+            if [ ! -f "$SCRIPT_DIR/uv.lock" ]; then
+                printf "${YELLOW}⚠ Creating uv.lock (first run)...${NC}\n" >&2
+                uv lock
+            fi
+            
+            uv sync
+            uv pip install -e .
+        else
+            printf "${BLUE}▶ Installing dependencies with pip...${NC}\n" >&2
+            if [ -f requirements.txt ]; then
+                pip install -r requirements.txt
+            fi
+            pip install -e .
         fi
-        pip install -e .
-    fi
+    )
     
     print_success "Chorais and CLI tools installed"
 }
@@ -201,60 +210,62 @@ EOF
 verify_installation() {
     print_header "Verifying CLI commands..."
     
-    source "$VENV_DIR/bin/activate"
-    
-    local commands=("chord" "chorais" "sutarti" "cognition" "chord-sanity" "chord-test-all" "chorais-web" "cognition-ui")
-    local all_found=true
-    
-    for cmd in "${commands[@]}"; do
-        if command -v "$cmd" &> /dev/null; then
-            print_success "$cmd available"
-        else
-            print_warning "$cmd not found (may be optional)"
-            all_found=false
+    (
+        source "$VENV_DIR/bin/activate"
+        
+        local commands=("chord" "chorais" "sutarti" "cognition" "chord-sanity" "chord-test-all" "chorais-web" "cognition-ui")
+        local all_found=true
+        
+        for cmd in "${commands[@]}"; do
+            if command -v "$cmd" &> /dev/null; then
+                printf "${GREEN}✓ %s available${NC}\n" "$cmd" >&2
+            else
+                printf "${YELLOW}⚠ %s not found (may be optional)${NC}\n" "$cmd" >&2
+                all_found=false
+            fi
+        done
+        
+        if [ "$all_found" = true ]; then
+            echo "" >&2
+            printf "${GREEN}✓ All CLI commands available!${NC}\n" >&2
         fi
-    done
-    
-    if [ "$all_found" = true ]; then
-        echo
-        print_success "All CLI commands available!"
-    fi
+    )
 }
 
 print_next_steps() {
     echo
-    echo -e "${BLUE}════════════════════════════════════════════════${NC}"
-    echo -e "${GREEN}Installation Complete!${NC}"
-    echo -e "${BLUE}════════════════════════════════════════════════${NC}"
+    printf "${BLUE}════════════════════════════════════════════════${NC}\n"
+    printf "${GREEN}Installation Complete!${NC}\n"
+    printf "${BLUE}════════════════════════════════════════════════${NC}\n"
     echo
     echo "Next steps:"
     echo
     echo "1. Activate the environment:"
-    echo -e "   ${YELLOW}source .venv/bin/activate${NC}"
+    printf "   ${YELLOW}source .venv/bin/activate${NC}\n"
     echo
     echo "2. Or use the alias (if added to shell):"
-    echo -e "   ${YELLOW}chorais-env${NC}"
+    printf "   ${YELLOW}chorais-env${NC}\n"
     echo
     echo "3. Verify installation:"
-    echo -e "   ${YELLOW}chord --help${NC}"
-    echo -e "   ${YELLOW}chorais --help${NC}"
-    echo -e "   ${YELLOW}sutarti --help${NC}"
+    printf "   ${YELLOW}chord --help${NC}\n"
+    printf "   ${YELLOW}chorais --help${NC}\n"
+    printf "   ${YELLOW}sutarti --help${NC}\n"
     echo
     echo "4. Start the web dashboard:"
-    echo -e "   ${YELLOW}chorais-web${NC}"
+    printf "   ${YELLOW}chorais-web${NC}\n"
     echo
     echo "5. Run a Chord program:"
-    echo -e "   ${YELLOW}chord run examples/chord/basic.chord${NC}"
+    printf "   ${YELLOW}chord run examples/chord/basic.chord${NC}\n"
     echo
 }
 
 main() {
-    echo -e "${BLUE}"
+    printf "${BLUE}"
     echo "╔═════════════════════════════════════════╗"
     echo "║    Chorais Installation Script          ║"
     echo "║    Governance-first Execution Engine    ║"
     echo "╚═════════════════════════════════════════╝"
-    echo -e "${NC}"
+    printf "${NC}"
     echo
     
     # Change to script directory

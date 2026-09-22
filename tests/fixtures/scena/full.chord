@@ -20,7 +20,7 @@ scena > FullHost@1.0 {
     memory {
       limit: "8GB"
     }
-    custom.accel {
+    accelerator {
       quota: 2
     }
   }

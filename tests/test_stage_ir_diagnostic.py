@@ -6,7 +6,7 @@ from chord.parser.ast import parse_chord_file
 from chord.ir.builder import IRBuilder
 
 # Test with a known scena file with stages
-test_file = Path("/home/calum/dev/chorais/ecosystem/scena-pattern-library/branching/templates/conditional.scena.chord")
+test_file = Path("./ecosystem/scena-pattern-library/branching/templates/conditional.scena.chord")
 
 print(f"Testing: {test_file}")
 print(f"File exists: {test_file.exists()}")
@@ -25,7 +25,7 @@ for decl in ast.get("declarations", []):
         print(f"\n[2] AST Scena Found:")
         print(f"  Name: {scena_name}")
         print(f"  Version: {scena_version}")
-        
+
         # Check for stages in AST
         has_stages_in_ast = False
         for body_item in decl.get("body", []):
@@ -34,7 +34,7 @@ for decl in ast.get("declarations", []):
                 print(f"  Stages in AST: YES ({len(body_item['stages'])} stages)")
                 for stage in body_item["stages"]:
                     print(f"    - {stage.get('name')}")
-        
+
         if not has_stages_in_ast:
             print(f"  Stages in AST: NO")
 
@@ -53,7 +53,7 @@ for key, scena_ir in ir.scenas.items():
     print(f"  Version: {scena_ir.version}")
     print(f"  Stages dict: {scena_ir.stages}")
     print(f"  Stages count: {len(scena_ir.stages) if scena_ir.stages else 0}")
-    
+
     if scena_ir.stages:
         print(f"  Stage details:")
         for stage_id, stage_ir in scena_ir.stages.items():

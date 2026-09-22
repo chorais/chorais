@@ -4,8 +4,4 @@ persona > cognition LitePersona@1.0 {
   memory {
     scope: "session"
   }
-  provider: "openai"
-  safety {
-    deny: ["violence"]
-  }
 }

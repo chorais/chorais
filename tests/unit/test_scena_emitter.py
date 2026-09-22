@@ -58,8 +58,8 @@ def _full_scena() -> ScenaIR:
                     name="memory",
                     entries={"limit": StringIR("8GB")},
                 ),
-                "custom.gpu": ResourceCategoryIR(
-                    name="custom.gpu",
+                "gpu": ResourceCategoryIR(
+                    name="gpu",
                     entries={"vram": StringIR("16GB")},
                 ),
             }

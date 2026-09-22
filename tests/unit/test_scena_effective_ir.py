@@ -86,7 +86,7 @@ class TestScenaEffectiveIR(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertEqual(
             list(first.resources.categories.keys()),
-            ["compute", "memory", "custom.accel"],
+            ["compute", "memory", "accelerator"],
         )
         self.assertEqual(list(first.ingress.entries.keys()), ["api"])
 

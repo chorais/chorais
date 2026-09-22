@@ -1,3 +1,4 @@
+// @expect_parse_error
 assembly Main@1.0 {}
 
 chorus > Suite@1.0 {

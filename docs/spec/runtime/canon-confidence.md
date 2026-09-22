@@ -227,9 +227,13 @@ def calculate_determinism_guarantees_factor(
 	if nondeterministic_events:
 		score -= 0.1 * len(nondeterministic_events)
     
-	# Check if result indicates deterministic execution
-	if hasattr(result, 'simulation_used') and result.simulation_used:
-		score += 0.05  # Simulation increases determinism
+	# Simulation is NOT a determinism boost.
+	# Simulation fallback is a degradation (see Degradation Model:
+	# `simulation_fallback_used`, impact -0.05). Using a simulated outcome
+	# reduces confidence in determinism guarantees; it never increases it.
+	# (Corrected in Batch J.0-REMEDIATION: the former `score += 0.05` boost
+	# was removed because the implementation does not apply it and the
+	# semantics are contradictory.)
     
 	# Check replay divergences
 	governance_changes = len([e for e in provenance.governance_chain 

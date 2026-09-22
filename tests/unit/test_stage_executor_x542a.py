@@ -123,7 +123,7 @@ class TestStageExecutorX542A(unittest.TestCase):
             randomness_seed="seed-1",
             runtime_clock=RuntimeClock(logical_time=0),
             trace_id="trace-1",
-            initial_payload={"user": {"name": "Calum"}, "topic": "music"},
+            initial_payload={"user": {"name": "Dave"}, "topic": "music"},
             governance_metadata=governance_metadata or {},
             provider_bindings=provider_bindings or {},
         )
@@ -163,7 +163,7 @@ class TestStageExecutorX542A(unittest.TestCase):
                 "gpt-5": ToolInvocationResult(
                     tool_id="gpt-5",
                     status="success",
-                    payload={"answer": "Hello Calum"},
+                    payload={"answer": "Hello Dave"},
                 )
             }
         )
@@ -189,8 +189,8 @@ class TestStageExecutorX542A(unittest.TestCase):
         result = executor.execute(self._context(providers=("openai",)), plan, state, "prompt-1")
 
         self.assertEqual(result.status, "success")
-        self.assertEqual(result.outputs["answer"], "Hello Calum")
-        self.assertEqual(result.outputs["rendered_prompt"], "Hello Calum")
+        self.assertEqual(result.outputs["answer"], "Hello Dave")
+        self.assertEqual(result.outputs["rendered_prompt"], "Hello Dave")
         self.assertEqual(state.stage_locals, {})
         self.assertEqual(tool_invoker.requests[0].redaction_metadata["name"], "internal")
         self.assertEqual([event["event_kind"] for event in result.events], ["stage_start", "tool_invocation", "tool_result", "stage_end"])

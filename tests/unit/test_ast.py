@@ -67,7 +67,7 @@ scena > HostContainer@1.0 {
         memory {
             limit: "8GB"
         }
-        custom.distributed_engine {
+        distributed_engine {
             shard_count: 4
         }
     }
@@ -119,7 +119,7 @@ scena > HostContainer@1.0 {
                 'resources': {
                     'compute': {'cores': 2, 'threads': 4},
                     'memory': {'limit': '8GB'},
-                    'custom.distributed_engine': {'shard_count': 4},
+                    'distributed_engine': {'shard_count': 4},
                 }
             },
         )

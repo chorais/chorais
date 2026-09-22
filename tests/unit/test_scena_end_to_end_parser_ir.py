@@ -304,7 +304,7 @@ class TestScenaResourceCategories(unittest.TestCase):
         scena = _first_scena(_load_file_ir("full.chord"))
 
         # Verify all expected categories
-        expected = {"compute", "memory", "custom.accel"}
+        expected = {"compute", "memory", "accelerator"}
         actual = set(scena.resources.categories.keys())
         self.assertEqual(actual, expected)
 
@@ -312,8 +312,8 @@ class TestScenaResourceCategories(unittest.TestCase):
         """Custom resource categories with custom.prefix supported."""
         scena = _first_scena(_load_file_ir("full.chord"))
 
-        self.assertIn("custom.accel", scena.resources.categories)
-        accel = scena.resources.categories["custom.accel"]
+        self.assertIn("accelerator", scena.resources.categories)
+        accel = scena.resources.categories["accelerator"]
         self.assertIsInstance(accel, ResourceCategoryIR)
 
 

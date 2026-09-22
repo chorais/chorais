@@ -13,7 +13,7 @@ chorus > Suite@1.0 {
 
 scena > Invocations@1.0.0 {
   stage Work {
-    tool call_api(url: "https://example.com", timeout: 30)
+    tool call_api(url: "https://example.com", default_timeout: 30)
     memory write(scope: "log", value: "done")
     goto End
   }

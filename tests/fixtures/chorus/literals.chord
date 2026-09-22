@@ -31,7 +31,7 @@ chorus > LiteralSuite@1.0 {
     }
   }
   execution {
-    timeout: "30s"
+    default_timeout: "30s"
     stream: false
     retries: 2
   }

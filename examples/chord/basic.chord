@@ -26,13 +26,13 @@ chorus > BasicSuite@1.0.0 {
 
 scena > BasicIntrinsicScena@1.0.0 {
   stage ReadFile {
-    tool file_read(path: "tests/fixtures/scena/minimal.chord", provider_id: "intrinsic.local")
+    tool FileRead(path: "tests/fixtures/scena/minimal.chord", provider_id: "intrinsic.local")
     goto ValidateAndSplit
   }
 
   stage ValidateAndSplit {
-    tool json_validate(json_text: "{\"alpha\":1}", provider_id: "intrinsic.local")
-    tool text_split(text: "alpha beta gamma", provider_id: "intrinsic.local")
+    tool JsonValidate(json_text: "{\"alpha\":1}", provider_id: "intrinsic.local")
+    tool TextSplit(text: "alpha beta gamma", provider_id: "intrinsic.local")
     on_error Complete
   }
 

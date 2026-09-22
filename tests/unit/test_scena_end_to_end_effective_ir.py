@@ -130,7 +130,7 @@ class TestScenaEffectiveIRResourceCategories(unittest.TestCase):
 
         self.assertIn("compute", effective.resources.categories)
         self.assertIn("memory", effective.resources.categories)
-        self.assertIn("custom.accel", effective.resources.categories)
+        self.assertIn("accelerator", effective.resources.categories)
 
     def test_nested_resource_categories_preserved(self):
         """Nested resource categories are preserved in effective IR."""
@@ -141,8 +141,8 @@ class TestScenaEffectiveIRResourceCategories(unittest.TestCase):
         effective = EffectiveIRBuilder(file_ir).build_scena_effective_ir(scena, registry)
 
         # Verify custom category
-        self.assertIn("custom.accel", effective.resources.categories)
-        accel = effective.resources.categories["custom.accel"]
+        self.assertIn("accelerator", effective.resources.categories)
+        accel = effective.resources.categories["accelerator"]
         self.assertIsInstance(accel, ResourceCategoryEffectiveIR)
 
     def test_resource_scalars_correctly_typed_in_effective_ir(self):

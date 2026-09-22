@@ -67,9 +67,15 @@ def _fingerprint(validated: ValidatedScena) -> str:
 
 
 def _assert_snapshot(test_case: unittest.TestCase, snapshot_name: str, payload: Any) -> None:
+    import os
     path = SNAPSHOT_DIR / snapshot_name
-    expected = path.read_text(encoding="utf-8")
     actual = _json_text(payload)
+    
+    if os.environ.get("UPDATE_SNAPSHOTS") == "1":
+        path.write_text(actual, encoding="utf-8")
+        return
+
+    expected = path.read_text(encoding="utf-8")
 
     if expected == actual:
         return
@@ -207,16 +213,21 @@ def _error_ast() -> ScenaAST:
     )
 
 
+from chord.lowering.scena_merge import ScenaMerger
+
 def _validate_fixture_pipeline(fixture_name: str) -> ValidatedScena:
     path = PIPELINE_FIXTURE_DIR / fixture_name
     parsed_ast = parse_chord_file(str(path))
     file_ir = IRBuilder().build_file_ir(parsed_ast)
     scena_ir = next(iter(file_ir.scenas.values()))
+    
+    registry = _ScenaRegistry(choruses=dict(file_ir.choruses))
     effective = EffectiveIRBuilder(file_ir).build_scena_effective_ir(
         scena_ir,
-        _ScenaRegistry(choruses=file_ir.choruses),
+        registry,
     )
-    semantic_ast = ScenaAST.from_effective_ir(effective)
+    ast = ScenaAST.from_effective_ir(effective)
+    return validate_scena(ast, registry=None)
     return validate_scena(semantic_ast)
 
 
@@ -233,7 +244,7 @@ class TestX5109StructuralRegression(unittest.TestCase):
 
         self.assertEqual(
             tuple(field.name for field in dataclasses.fields(ValidatedScena)),
-            ("name", "version", "stages", "transitions", "overlays", "expansions", "metadata", "errors"),
+            ("name", "version", "extends", "stages", "transitions", "overlays", "expansions", "metadata", "errors"),
         )
         self.assertEqual(
             tuple(field.name for field in dataclasses.fields(ValidatedStage)),

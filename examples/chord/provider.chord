@@ -37,22 +37,22 @@ scena > ProviderBackedScena@1.0.0 {
   }
 
   stage Generate {
-    tool llm_generate(prompt: "provider-backed hello", provider_id: "provider.default")
+    tool LlmGenerate(prompt: "provider-backed hello", provider_id: "provider.default")
     goto Fetch
   }
 
   stage Fetch {
-    tool http_fetch(url: "https://example.com", method: "GET", provider_id: "provider.default")
+    tool HttpFetch(url: "https://example.com", method: "GET", provider_id: "provider.default")
     goto Embed
   }
 
   stage Embed {
-    tool embed(texts: ["alpha", "beta", "gamma"], provider_id: "provider.default")
+    tool Embed(texts: ["alpha", "beta", "gamma"], provider_id: "provider.default")
     goto CapabilityMismatch
   }
 
   stage CapabilityMismatch {
-    tool llm_generate(prompt: "should fail", provider_id: "provider.embedding-only")
+    tool LlmGenerate(prompt: "should fail", provider_id: "provider.embedding-only")
     on_error Complete
   }
 

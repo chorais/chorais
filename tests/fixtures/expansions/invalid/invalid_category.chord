@@ -1,3 +1,4 @@
+// @expect_parse_error
 expansion > unknown InvalidCategory@1.0 {
   description: "bad"
 }
