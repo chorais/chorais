@@ -166,12 +166,14 @@ class VersionAST:
 class ScenaAST:
     name: str
     version: VersionAST
+    extends: str | None = None
     stages: tuple[StageAST, ...] = ()
     transitions: tuple[TransitionAST, ...] = ()
     overlays: tuple[OverlayAST, ...] = ()
     expansions: tuple[ExpansionAST, ...] = ()
     metadata: MetadataAST = field(default_factory=MetadataAST)
     source_order: tuple[str, ...] = ()
+    origins: Mapping[str, str] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         if not self.name:
@@ -186,6 +188,8 @@ class ScenaAST:
             object.__setattr__(self, "expansions", tuple(self.expansions))
         if isinstance(self.source_order, list):
             object.__setattr__(self, "source_order", tuple(self.source_order))
+        if isinstance(self.origins, dict):
+            object.__setattr__(self, "origins", _freeze_mapping(self.origins))
 
     def to_dict(self) -> dict[str, Any]:
         """Convert ScenaAST to dictionary for debugging and serialisation."""
@@ -198,6 +202,7 @@ class ScenaAST:
             "expansions": [exp.to_dict() for exp in self.expansions],
             "metadata": self.metadata.to_dict(),
             "source_order": list(self.source_order),
+            "origins": dict(self.origins),
         }
 
     @classmethod
@@ -274,15 +279,10 @@ class ScenaAST:
                     )
                 )
 
-            stage_kind = "custom"
-            invocation_kinds = {row["kind"] for row in invocations}
-            if invocation_kinds == {"memory"}:
-                stage_kind = "memory"
-            elif invocation_kinds == {"tool"}:
-                stage_kind = "tool"
-            elif "tool" in invocation_kinds:
-                # Mixed tool and other invocations defaults to tool stage
-                stage_kind = "tool"
+            # J.3 (4B.4): stage kind comes from the explicit StageIR.stage_type
+            # (populated from explicit typing anchors at lowering), never inferred
+            # from invocation kinds or names.
+            stage_kind = getattr(stage, "stage_type", None) or "custom"
 
             stage_metadata_values: dict[str, Any] = {}
             if stage.governance is not None:

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 
+from chord.ir.types import ConcurrencyDeterminismIR
 from chorais.runtime.replay_contract import (
     CONFIDENCE_MODEL_VERSION,
     CanonConfidenceDegradation,
@@ -40,11 +41,55 @@ MISMATCH_SEVERITY: dict[ReplayMismatchDomain, float] = {
 }
 
 
+def compute_concurrency_determinism_score(
+    *,
+    unique_hashes: int,
+    total_runs: int,
+    expected_unique_hashes: int = 1,
+    violations: list[str] | None = None,
+) -> ConcurrencyDeterminismIR:
+    """Compute a deterministic concurrency determinism score (SC-1…SC-3, SC-6, SC-7).
+
+    Pure function of the concurrency run results; performs no wall-clock, network,
+    or random access (SC-7).
+
+    - SC-1: score is a pure function of ``unique_hashes`` and ``total_runs``.
+    - SC-2: if all concurrent runs produce identical hashes, score is 1.0.
+    - SC-3: if hashes diverge, score degrades proportionally to the number of
+      distinct hashes.
+    - SC-5: divergence beyond ``expected_unique_hashes`` records a
+      ``concurrency_determinism_violation`` (no boost, per CC-12/CC-13).
+    """
+
+    violations = list(violations or [])
+    if total_runs <= 0:
+        # No evidence to compare: nothing diverged, so score is 1.0.
+        score = 1.0
+    elif unique_hashes <= 1:
+        # SC-2: all concurrent runs produced identical hashes.
+        score = 1.0
+    else:
+        # SC-3: degrade proportionally to the number of distinct hashes.
+        # More distinct hashes => lower score, clamped to [0, 1].
+        score = max(0.0, 1.0 - (unique_hashes - 1) / max(1, total_runs))
+
+    if unique_hashes > expected_unique_hashes:
+        violations.append("concurrency_determinism_violation")
+
+    return ConcurrencyDeterminismIR(
+        expected_runs=total_runs,
+        expected_unique_hashes=expected_unique_hashes,
+        determinism_score=score,
+        violations=violations,
+    )
+
+
 def compute_canon_confidence(
     replay_result: ReplayResult,
     provenance: ProvenanceBundle,
     equivalence: ReplayEquivalenceReport,
     *,
+    concurrency_determinism: ConcurrencyDeterminismIR | None = None,
     confidence_model_version: str = CONFIDENCE_MODEL_VERSION,
 ) -> CanonConfidenceScore:
     """Compute deterministic canon confidence score from replay evidence.
@@ -84,6 +129,7 @@ def compute_canon_confidence(
     determinism_contribution = _evaluate_determinism_guarantees(
         replay_result=replay_result,
         equivalence=equivalence,
+        concurrency_determinism=concurrency_determinism,
         degradations=degradations,
     )
     factors.append(
@@ -239,6 +285,7 @@ def _evaluate_determinism_guarantees(
     *,
     replay_result: ReplayResult,
     equivalence: ReplayEquivalenceReport,
+    concurrency_determinism: ConcurrencyDeterminismIR | None,
     degradations: list[CanonConfidenceDegradation],
 ) -> float:
     weight = FACTOR_WEIGHTS["determinism_guarantees"]
@@ -277,6 +324,26 @@ def _evaluate_determinism_guarantees(
         degradations.append(
             CanonConfidenceDegradation(reason="simulation_fallback_used", impact=-0.05)
         )
+
+    # SC-4/SC-5: feed the concurrency determinism score into the determinism
+    # factor. A violation degrades (no boost, per CC-12/CC-13).
+    if concurrency_determinism is not None:
+        if "concurrency_determinism_violation" in concurrency_determinism.violations:
+            score -= 0.12
+            degradations.append(
+                CanonConfidenceDegradation(
+                    reason="concurrency_determinism_violation", impact=-0.12
+                )
+            )
+        elif concurrency_determinism.determinism_score < 1.0:
+            # Proportional degradation for partial divergence (SC-3).
+            penalty = 0.12 * (1.0 - concurrency_determinism.determinism_score)
+            score -= penalty
+            degradations.append(
+                CanonConfidenceDegradation(
+                    reason="concurrency_determinism_divergence", impact=-penalty
+                )
+            )
     return max(0.0, score)
 
 

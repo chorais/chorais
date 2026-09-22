@@ -157,6 +157,21 @@ def _build_parser() -> argparse.ArgumentParser:
         "--trace-output",
         help="Path to save execution trace as deterministic JSON (extracted from envelope)",
     )
+    run_parser.add_argument(
+        "--mode",
+        choices=["new", "replay"],
+        default="new",
+        help="Execution mode: new (default) or replay (requires --envelope-in)",
+    )
+    run_parser.add_argument(
+        "--envelope-in",
+        help="Path to lineage envelope (required for replay mode)",
+    )
+    run_parser.add_argument(
+        "--replay-golden-validate",
+        action="store_true",
+        help="Run replay-golden validation and surface the report",
+    )
 
     workspace_list = subparsers.add_parser(
         "workspace-list",
@@ -218,6 +233,31 @@ def _build_parser() -> argparse.ArgumentParser:
         "--trace-output",
         default=None,
         help="Path to save execution trace as deterministic JSON (extracted from debugger session)",
+    )
+    debug_parser.add_argument(
+        "--hydration",
+        action="store_true",
+        help="Show runtime hydration logs",
+    )
+    debug_parser.add_argument(
+        "--validation",
+        action="store_true",
+        help="Show runtime validation logs",
+    )
+    debug_parser.add_argument(
+        "--envelope",
+        action="store_true",
+        help="Show runtime envelope logs",
+    )
+    debug_parser.add_argument(
+        "--replay",
+        action="store_true",
+        help="Show replay reconstruction logs",
+    )
+    debug_parser.add_argument(
+        "--drift",
+        action="store_true",
+        help="Show drift detection logs",
     )
 
     def add_observability_parser(
@@ -382,6 +422,31 @@ def _build_parser() -> argparse.ArgumentParser:
         subcommand.add_argument(
             "--reference-envelope-file",
             help="Load reference envelope from file",
+        )
+        subcommand.add_argument(
+            "--hydration-events",
+            action="store_true",
+            help="Show runtime hydration events",
+        )
+        subcommand.add_argument(
+            "--validation-events",
+            action="store_true",
+            help="Show runtime validation events",
+        )
+        subcommand.add_argument(
+            "--envelope-events",
+            action="store_true",
+            help="Show runtime envelope events",
+        )
+        subcommand.add_argument(
+            "--replay-events",
+            action="store_true",
+            help="Show replay events",
+        )
+        subcommand.add_argument(
+            "--drift-events",
+            action="store_true",
+            help="Show drift events",
         )
         add_trace_filter_arguments(subcommand)
 
@@ -718,6 +783,42 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Include historical trend data in dashboard",
     )
 
+    governance_runtime = governance_subparsers.add_parser(
+        "runtime",
+        help="Show runtime governance metadata from an execution envelope.",
+        description="Load an execution envelope and show governance posture, requirements, "
+                    "forbids, compatibility, and drift events.",
+    )
+    governance_runtime.add_argument(
+        "envelope",
+        help="Path to execution envelope JSON file",
+    )
+    governance_runtime.add_argument(
+        "--posture",
+        action="store_true",
+        help="Show governance posture",
+    )
+    governance_runtime.add_argument(
+        "--requirements",
+        action="store_true",
+        help="Show governance requirements",
+    )
+    governance_runtime.add_argument(
+        "--forbids",
+        action="store_true",
+        help="Show governance forbids",
+    )
+    governance_runtime.add_argument(
+        "--compatibility",
+        action="store_true",
+        help="Show governance compatibility",
+    )
+    governance_runtime.add_argument(
+        "--drift",
+        action="store_true",
+        help="Show governance drift events",
+    )
+
     sutarti_parser = subparsers.add_parser(
         "sutarti",
         help="Sutarti embedded runtime operations.",
@@ -911,6 +1012,33 @@ def main(argv: Sequence[str] | None = None) -> int:
             from chorais.cli.envelope_io import EnvelopeIO
             from chorais.natos.natos_envelope import NatosEnvelopeType
             
+            # Phase I.5: Runtime hydration pipeline path (new/replay/golden).
+            mode = getattr(args, "mode", "new")
+            envelope_in = getattr(args, "envelope_in", None)
+            replay_golden = bool(getattr(args, "replay_golden_validate", False))
+            if mode == "replay" or envelope_in or replay_golden:
+                from chorais.cli.runtime_cli import (
+                    ReplayEligibilityError,
+                    RuntimeCliError,
+                    build_runtime_cli_output,
+                    format_output,
+                )
+                try:
+                    output = build_runtime_cli_output(
+                        str(args.path),
+                        mode=mode,
+                        envelope_in=envelope_in,
+                        run_id=version_context.execution_id,
+                        include_golden=replay_golden,
+                    )
+                except (RuntimeCliError, ReplayEligibilityError) as exc:
+                    print(json.dumps({"error": str(exc)}, indent=2), file=sys.stderr)
+                    return 1
+                print(format_output(output, getattr(args, "output_format", "json")))
+                if args.envelope_out:
+                    EnvelopeIO.save_envelope(output["envelope"], args.envelope_out)
+                return 0
+            
             result = run_chord_file(args.path, encoding=args.encoding)
             result_dict = to_canonical_dict(result)
             
@@ -1029,6 +1157,32 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
 
         if args.command == "debug":
+            runtime_flags = [
+                bool(getattr(args, f, False))
+                for f in ("hydration", "validation", "envelope", "replay", "drift")
+            ]
+            if any(runtime_flags):
+                from chorais.cli.runtime_cli import (
+                    RuntimeCliError,
+                    build_debug_output,
+                    format_output,
+                    load_envelope_dict,
+                )
+                try:
+                    envelope_dict = load_envelope_dict(str(args.assembly_or_chorus))
+                except RuntimeCliError as exc:
+                    print(json.dumps({"error": str(exc)}, indent=2), file=sys.stderr)
+                    return 1
+                output = build_debug_output(
+                    envelope_dict,
+                    hydration=bool(getattr(args, "hydration", False)),
+                    validation=bool(getattr(args, "validation", False)),
+                    envelope=bool(getattr(args, "envelope", False)),
+                    replay=bool(getattr(args, "replay", False)),
+                    drift=bool(getattr(args, "drift", False)),
+                )
+                print(format_output(output, getattr(args, "output_format", "json")))
+                return 0
             return run_debug_cli(
                 assembly_or_chorus=str(args.assembly_or_chorus),
                 fmt=str(args.debug_format),
@@ -1039,6 +1193,46 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         if args.command == "trace":
             from chorais.cli.envelope_io import EnvelopeIO
+            
+            event_flags = [
+                bool(getattr(args, f, False))
+                for f in (
+                    "hydration_events",
+                    "validation_events",
+                    "envelope_events",
+                    "replay_events",
+                    "drift_events",
+                )
+            ]
+            if any(event_flags):
+                from chorais.cli.runtime_cli import (
+                    RuntimeCliError,
+                    build_trace_output,
+                    format_output,
+                    load_envelope_dict,
+                )
+                try:
+                    if getattr(args, "envelope_file", None):
+                        envelope_dict = load_envelope_dict(args.envelope_file)
+                    else:
+                        envelope_arg = getattr(args, "envelope", "{}")
+                        if isinstance(envelope_arg, str) and Path(envelope_arg).exists():
+                            envelope_dict = load_envelope_dict(envelope_arg)
+                        else:
+                            envelope_dict = _decode_observability_envelope(envelope_arg)
+                except (RuntimeCliError, ValueError) as exc:
+                    print(json.dumps({"error": str(exc)}, indent=2), file=sys.stderr)
+                    return 1
+                output = build_trace_output(
+                    envelope_dict,
+                    hydration_events=bool(getattr(args, "hydration_events", False)),
+                    validation_events=bool(getattr(args, "validation_events", False)),
+                    envelope_events=bool(getattr(args, "envelope_events", False)),
+                    replay_events=bool(getattr(args, "replay_events", False)),
+                    drift_events=bool(getattr(args, "drift_events", False)),
+                )
+                print(format_output(output, getattr(args, "output_format", "json")))
+                return 0
             
             trace_filters = _collect_observability_filters(args)
             trace_filters["view"] = str(args.trace_command)
@@ -1330,6 +1524,29 @@ def main(argv: Sequence[str] | None = None) -> int:
                     print(json.dumps(dashboard, indent=2, sort_keys=True))
                 else:
                     print(dashboard)
+                return 0
+
+            if args.governance_command == "runtime":
+                from chorais.cli.runtime_cli import (
+                    RuntimeCliError,
+                    build_governance_output,
+                    format_output,
+                    load_envelope_dict,
+                )
+                try:
+                    envelope_dict = load_envelope_dict(str(args.envelope))
+                except RuntimeCliError as exc:
+                    print(json.dumps({"error": str(exc)}, indent=2), file=sys.stderr)
+                    return 1
+                output = build_governance_output(
+                    envelope_dict,
+                    posture=bool(getattr(args, "posture", False)),
+                    requirements=bool(getattr(args, "requirements", False)),
+                    forbids=bool(getattr(args, "forbids", False)),
+                    compatibility=bool(getattr(args, "compatibility", False)),
+                    drift=bool(getattr(args, "drift", False)),
+                )
+                print(format_output(output, getattr(args, "output_format", "json")))
                 return 0
 
         if args.command == "abyss":

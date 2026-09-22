@@ -28,6 +28,18 @@ def GovernanceDiagnostic(*args: Any, **kwargs: Any) -> Any:
     return _GovernanceDiagnostic(*args, **kwargs)
 
 
+#: Fixed logical epoch for deterministic audit timestamps (RA-24).
+#: Audit timestamps are derived from a per-engine logical clock rather than
+#: wall-clock so that admissibility diagnostics are reproducible across replays.
+_LOGICAL_EPOCH = datetime(2026, 1, 1, tzinfo=timezone.utc)
+_LOGICAL_STEP = timedelta(milliseconds=1)
+
+
+def _logical_timestamp(tick: int) -> datetime:
+    """Return a deterministic logical timestamp for the given tick (RA-24)."""
+    return _LOGICAL_EPOCH + tick * _LOGICAL_STEP
+
+
 @dataclass(frozen=True, slots=True)
 class RuntimeCeilings:
     """Runtime governance ceilings — maximum allowances for execution.
@@ -126,7 +138,7 @@ class RuntimeAuditMetadata:
     
     Traces provenance, override sources, and policy decisions.
     """
-    created_at: datetime = field(default_factory=datetime.utcnow)
+    created_at: datetime = field(default_factory=lambda: _LOGICAL_EPOCH)
     created_by: str = ""
     policy_source: str = ""  # "registry", "workspace", "operator"
     override_history: tuple[str, ...] = field(default_factory=tuple)
@@ -170,7 +182,7 @@ class AdmissibilityResult:
     allowed: bool
     reasons: list[GovernanceDiagnostic] = field(default_factory=list)
     envelope_hash: str = ""
-    evaluated_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    evaluated_at: datetime = field(default_factory=lambda: _LOGICAL_EPOCH)
 
 
 @dataclass(slots=True)
@@ -340,6 +352,12 @@ class ProviderCapabilityEvaluationEngine:
 
     def __init__(self) -> None:
         self.events: list[RuntimeAuditEvent] = []
+        self._logical_tick = 0
+
+    def _next_audit_timestamp(self) -> datetime:
+        ts = _logical_timestamp(self._logical_tick)
+        self._logical_tick += 1
+        return ts
 
     def evaluate_provider_capabilities(
         self,
@@ -358,7 +376,7 @@ class ProviderCapabilityEvaluationEngine:
 
         self.events.append(
             RuntimeAuditEvent(
-                timestamp=datetime.now(timezone.utc),
+                timestamp=self._next_audit_timestamp(),
                 event_type="provider_selected",
                 details={
                     "provider": runtime_context.selected_provider,
@@ -466,7 +484,7 @@ class ProviderCapabilityEvaluationEngine:
     def _emit_violation_event(self, diagnostic: GovernanceDiagnostic) -> None:
         self.events.append(
             RuntimeAuditEvent(
-                timestamp=datetime.now(timezone.utc),
+                timestamp=self._next_audit_timestamp(),
                 event_type="provider_capability_violation",
                 details={
                     "code": diagnostic.code,
@@ -759,6 +777,12 @@ class CeilingEvaluationEngine:
 
     def __init__(self) -> None:
         self.events: list[RuntimeAuditEvent] = []
+        self._logical_tick = 0
+
+    def _next_audit_timestamp(self) -> datetime:
+        ts = _logical_timestamp(self._logical_tick)
+        self._logical_tick += 1
+        return ts
 
     def evaluate_ceilings(
         self,
@@ -826,7 +850,7 @@ class CeilingEvaluationEngine:
     def _emit_violation_event(self, diagnostic: GovernanceDiagnostic) -> None:
         self.events.append(
             RuntimeAuditEvent(
-                timestamp=datetime.now(timezone.utc),
+                timestamp=self._next_audit_timestamp(),
                 event_type="ceiling_violation",
                 details={
                     "code": diagnostic.code,
@@ -1091,6 +1115,12 @@ class RuntimeAdmissibilityEngine:
         self.last_trace_overlay: ExecutionTraceGovernanceOverlay | None = None
         self.last_provenance_bundle: object | None = None
         self.failure_engine = RuntimeFailureSemanticsEngine()
+        self._logical_tick = 0
+
+    def _next_audit_timestamp(self) -> datetime:
+        ts = _logical_timestamp(self._logical_tick)
+        self._logical_tick += 1
+        return ts
 
     def evaluate_admissibility(
         self,
@@ -1122,7 +1152,7 @@ class RuntimeAdmissibilityEngine:
             )
         audit_events: list[RuntimeAuditEvent] = [
             RuntimeAuditEvent(
-                timestamp=datetime.now(timezone.utc),
+                timestamp=self._next_audit_timestamp(),
                 event_type="execution_started",
                 details={
                     "execution_id": identity.execution_id,
@@ -1133,7 +1163,7 @@ class RuntimeAdmissibilityEngine:
         if identity.operator_id is not None:
             audit_events.append(
                 RuntimeAuditEvent(
-                    timestamp=datetime.now(timezone.utc),
+                    timestamp=self._next_audit_timestamp(),
                     event_type="operator_override_used",
                     details={"operator_id": identity.operator_id},
                 )
@@ -1185,7 +1215,7 @@ class RuntimeAdmissibilityEngine:
         envelope_hash = self._compute_envelope_hash(effective_ir_governance, rge)
         audit_events.append(
             RuntimeAuditEvent(
-                timestamp=datetime.now(timezone.utc),
+                timestamp=self._next_audit_timestamp(),
                 event_type="admissibility_pass" if allowed else "admissibility_fail",
                 details={
                     "diagnostic_count": len(diagnostics),
@@ -1195,14 +1225,14 @@ class RuntimeAdmissibilityEngine:
         )
         audit_events.append(
             RuntimeAuditEvent(
-                timestamp=datetime.now(timezone.utc),
+                timestamp=self._next_audit_timestamp(),
                 event_type="execution_finished" if allowed else "execution_aborted",
                 details={"execution_id": identity.execution_id},
             )
         )
         audit_events.append(
             RuntimeAuditEvent(
-                timestamp=datetime.now(timezone.utc),
+                timestamp=self._next_audit_timestamp(),
                 event_type="trace_emitted",
                 details={
                     "execution_id": identity.execution_id,
@@ -1217,7 +1247,7 @@ class RuntimeAdmissibilityEngine:
         if isinstance(surfaced, RuntimeFailure):
             audit_events.append(
                 RuntimeAuditEvent(
-                    timestamp=datetime.now(timezone.utc),
+                    timestamp=self._next_audit_timestamp(),
                     event_type="runtime_failure_surfaced",
                     details={"code": surfaced.code, "fatal": surfaced.fatal},
                 )
@@ -1225,7 +1255,7 @@ class RuntimeAdmissibilityEngine:
         elif isinstance(surfaced, OperationalError):
             audit_events.append(
                 RuntimeAuditEvent(
-                    timestamp=datetime.now(timezone.utc),
+                    timestamp=self._next_audit_timestamp(),
                     event_type="operational_error_surfaced",
                     details={
                         "code": surfaced.code,
@@ -1237,7 +1267,7 @@ class RuntimeAdmissibilityEngine:
         elif isinstance(surfaced, RuntimeStasisEvent):
             audit_events.append(
                 RuntimeAuditEvent(
-                    timestamp=datetime.now(timezone.utc),
+                    timestamp=self._next_audit_timestamp(),
                     event_type="runtime_stasis_event",
                     details={
                         "reason": surfaced.reason,
@@ -1251,7 +1281,7 @@ class RuntimeAdmissibilityEngine:
             allowed=allowed,
             reasons=diagnostics,
             envelope_hash=envelope_hash,
-            evaluated_at=datetime.now(timezone.utc),
+            evaluated_at=self._next_audit_timestamp(),
         )
         self.last_trace_overlay = ExecutionTraceGovernanceOverlay(
             rge_hash=rge_hash,
@@ -1286,7 +1316,7 @@ class RuntimeAdmissibilityEngine:
     ) -> AdmissibilityResult:
         restart_events: list[RuntimeAuditEvent] = [
             RuntimeAuditEvent(
-                timestamp=datetime.now(timezone.utc),
+                timestamp=self._next_audit_timestamp(),
                 event_type="restart_triggered",
                 details={"execution_id": identity.execution_id},
             )
@@ -1299,7 +1329,7 @@ class RuntimeAdmissibilityEngine:
             )
             restart_events.append(
                 RuntimeAuditEvent(
-                    timestamp=datetime.now(timezone.utc),
+                    timestamp=self._next_audit_timestamp(),
                     event_type="admissibility_fail",
                     details={"code": diagnostic.code},
                 )
@@ -1308,7 +1338,7 @@ class RuntimeAdmissibilityEngine:
                 allowed=False,
                 reasons=[diagnostic],
                 envelope_hash=self._compute_envelope_hash(effective_ir_governance, rge),
-                evaluated_at=datetime.now(timezone.utc),
+                evaluated_at=self._next_audit_timestamp(),
             )
             self._finalize_restart_audit(
                 result=result,
@@ -1330,7 +1360,7 @@ class RuntimeAdmissibilityEngine:
         if drift_detected:
             restart_events.append(
                 RuntimeAuditEvent(
-                    timestamp=datetime.now(timezone.utc),
+                    timestamp=self._next_audit_timestamp(),
                     event_type="permission_drift_detected",
                     details={"drift_detected": True},
                 )
@@ -1353,7 +1383,7 @@ class RuntimeAdmissibilityEngine:
                 self._append_audit_events(
                     [
                         RuntimeAuditEvent(
-                            timestamp=datetime.now(timezone.utc),
+                            timestamp=self._next_audit_timestamp(),
                             event_type="runtime_failure_surfaced",
                             details={"code": "RESTART_AUTHORIZATION_LEVEL_CHANGED", "fatal": True},
                         )
@@ -1387,7 +1417,7 @@ class RuntimeAdmissibilityEngine:
             events = []
         events.append(
             RuntimeAuditEvent(
-                timestamp=datetime.now(timezone.utc),
+                timestamp=self._next_audit_timestamp(),
                 event_type="ownership_transfer",
                 details={
                     "execution_id": identity.execution_id,
@@ -1422,7 +1452,7 @@ class RuntimeAdmissibilityEngine:
         lowered = self._is_lowered_envelope(previous_rge=previous_rge, lowered_rge=lowered_rge)
         lowering_events: list[RuntimeAuditEvent] = [
             RuntimeAuditEvent(
-                timestamp=datetime.now(timezone.utc),
+                timestamp=self._next_audit_timestamp(),
                 event_type="scena_lowering_detected",
                 details={"lowered": lowered},
             )
@@ -1450,7 +1480,7 @@ class RuntimeAdmissibilityEngine:
             )
             lowering_events.append(
                 RuntimeAuditEvent(
-                    timestamp=datetime.now(timezone.utc),
+                    timestamp=self._next_audit_timestamp(),
                     event_type="runtime_failure_surfaced",
                     details={"code": "runtime_failure.scena_lowering_incompatible", "fatal": True},
                 )
@@ -2251,7 +2281,10 @@ class RuntimeAdmissibilityEngine:
         scena_id = "<unknown_scena>"
         workspace_id = rge.audit.policy_source or "<unknown_workspace>"
         operator_id = rge.audit.created_by or None
-        seed = f"{scena_id}|{timestamp_started.isoformat()}|{effective_ir_hash}"
+        # execution_id must be deterministic across executions (GRE-01).
+        # It is derived from scena_id + effective_ir_hash only, NOT from the
+        # per-execution wall-clock timestamp_started. (Batch J.0-REMEDIATION)
+        seed = f"{scena_id}|{effective_ir_hash}"
         execution_id = str(uuid.uuid5(uuid.NAMESPACE_URL, seed))
         initiator_identity = rge.audit.created_by or "<unknown_initiator>"
         owner_identity = initiator_identity

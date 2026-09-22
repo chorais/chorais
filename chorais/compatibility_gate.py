@@ -75,29 +75,59 @@ class CompatibilityDiagnostic:
     details: dict[str, Any] = field(default_factory=dict)
 
 
-def evaluate_compatibility_shadow(
+@dataclass(frozen=True)
+class CompatibilityOverride:
+    """Lightweight override contract for shadow-mode compatibility evaluation.
+
+    Mirrors the X.6.2 RegistryCompatibilityOverride policy knobs without
+    importing the authoritative contract module (avoids import cycles).
+    """
+    override_id: str
+    approver: str
+    reason: str
+    allow_major_mismatch: bool = False
+    allow_minor_mismatch: bool = True
+    allow_patch_mismatch: bool = True
+
+
+@dataclass(frozen=True)
+class CompatibilityShadowResult:
+    """Shadow-mode compatibility result with override attribution."""
+    compatible: bool
+    diagnostics: list[dict[str, Any]]
+    override_applied: bool = False
+
+
+def evaluate_compatibility_shadow_contract(
     required_version: str,
     candidate_version: str,
     *,
     compatibility_level: str = "patch_flexible",
     deprecated: bool = False,
     deprecation_stage: str = "active",
-) -> tuple[bool, list[dict[str, Any]]]:
+    override: Optional[CompatibilityOverride] = None,
+) -> CompatibilityShadowResult:
     """
-    Evaluate version compatibility in shadow mode (never throws).
-    
+    Evaluate version compatibility in shadow mode with override attribution.
+
+    Implements the X.6.2 override contract: when an override permits a mismatch
+    that would otherwise reject, ``override_applied`` is set True in the output.
+    Never throws.
+
     Args:
         required_version: Current version requirement (e.g., "1.2.0")
         candidate_version: Version being evaluated (e.g., "1.3.0")
         compatibility_level: How flexible to be (patch_flexible, minor_flexible, strict)
         deprecated: Whether variant is deprecated
         deprecation_stage: Deprecation lifecycle (active, soft_deprecation, hard_deprecation, removed)
-        
+        override: Optional override permitting otherwise-rejected mismatches
+
     Returns:
-        (is_compatible, list_of_diagnostics)
+        CompatibilityShadowResult(compatible, diagnostics, override_applied)
     """
     diagnostics: list[dict[str, Any]] = []
-    
+    override_applied = False
+
     try:
         required = SemanticVersionTuple.parse(required_version)
         candidate = SemanticVersionTuple.parse(candidate_version)
@@ -109,23 +139,29 @@ def evaluate_compatibility_shadow(
             "entry_name": candidate_version,
             "message": f"Malformed version: required={required_version}, candidate={candidate_version}",
         })
-        return (False, diagnostics)
-    
-    # Check major version match (always required)
+        return CompatibilityShadowResult(False, diagnostics, override_applied)
+
+    # Check major version match (always required unless override allows)
     if required.major != candidate.major:
-        diagnostics.append({
-            "code": "X7301",
-            "severity": "error",
-            "category": "version",
-            "entry_name": str(candidate),
-            "message": f"Incompatible major version: required {required.major}, got {candidate.major}",
-            "details": {"required_major": required.major, "candidate_major": candidate.major},
-        })
-        return (False, diagnostics)
-    
+        if override is None or not override.allow_major_mismatch:
+            diagnostics.append({
+                "code": "X7301",
+                "severity": "error",
+                "category": "version",
+                "entry_name": str(candidate),
+                "message": f"Incompatible major version: required {required.major}, got {candidate.major}",
+                "details": {"required_major": required.major, "candidate_major": candidate.major},
+            })
+            return CompatibilityShadowResult(False, diagnostics, override_applied)
+        override_applied = True
+
     # Check minor version based on compatibility level
     if required.minor != candidate.minor:
-        if compatibility_level == "strict":
+        minor_allowed = compatibility_level in ("minor_flexible", "patch_flexible")
+        if override is not None and override.allow_minor_mismatch:
+            minor_allowed = True
+            override_applied = True
+        if not minor_allowed:
             diagnostics.append({
                 "code": "X7302",
                 "severity": "error",
@@ -134,44 +170,43 @@ def evaluate_compatibility_shadow(
                 "message": f"Incompatible minor version (strict mode): required {required.minor}, got {candidate.minor}",
                 "details": {"required_minor": required.minor, "candidate_minor": candidate.minor},
             })
-            return (False, diagnostics)
-        else:
-            # minor_flexible and patch_flexible allow minor mismatch
-            if candidate.minor < required.minor:
-                diagnostics.append({
-                    "code": "X7302",
-                    "severity": "warning",
-                    "category": "version",
-                    "entry_name": str(candidate),
-                    "message": f"Lower minor version: required {required.minor}, got {candidate.minor}",
-                    "details": {"required_minor": required.minor, "candidate_minor": candidate.minor},
-                })
-    
+            return CompatibilityShadowResult(False, diagnostics, override_applied)
+        if candidate.minor < required.minor:
+            diagnostics.append({
+                "code": "X7302",
+                "severity": "warning",
+                "category": "version",
+                "entry_name": str(candidate),
+                "message": f"Lower minor version: required {required.minor}, got {candidate.minor}",
+                "details": {"required_minor": required.minor, "candidate_minor": candidate.minor},
+            })
+
     # Check patch version based on compatibility level
     if required.patch != candidate.patch:
-        if compatibility_level in ("strict", "minor_flexible"):
-            if compatibility_level == "strict":
-                diagnostics.append({
-                    "code": "X7303",
-                    "severity": "error",
-                    "category": "version",
-                    "entry_name": str(candidate),
-                    "message": f"Incompatible patch version (strict mode): required {required.patch}, got {candidate.patch}",
-                    "details": {"required_patch": required.patch, "candidate_patch": candidate.patch},
-                })
-                return (False, diagnostics)
-            elif compatibility_level == "minor_flexible":
-                if candidate.patch < required.patch:
-                    diagnostics.append({
-                        "code": "X7303",
-                        "severity": "warning",
-                        "category": "version",
-                        "entry_name": str(candidate),
-                        "message": f"Lower patch version: required {required.patch}, got {candidate.patch}",
-                        "details": {"required_patch": required.patch, "candidate_patch": candidate.patch},
-                    })
-        # patch_flexible allows any patch version
-    
+        patch_allowed = compatibility_level in ("minor_flexible", "patch_flexible")
+        if override is not None and override.allow_patch_mismatch:
+            patch_allowed = True
+            override_applied = True
+        if not patch_allowed:
+            diagnostics.append({
+                "code": "X7303",
+                "severity": "error",
+                "category": "version",
+                "entry_name": str(candidate),
+                "message": f"Incompatible patch version (strict mode): required {required.patch}, got {candidate.patch}",
+                "details": {"required_patch": required.patch, "candidate_patch": candidate.patch},
+            })
+            return CompatibilityShadowResult(False, diagnostics, override_applied)
+        if candidate.patch < required.patch and compatibility_level == "minor_flexible":
+            diagnostics.append({
+                "code": "X7303",
+                "severity": "warning",
+                "category": "version",
+                "entry_name": str(candidate),
+                "message": f"Lower patch version: required {required.patch}, got {candidate.patch}",
+                "details": {"required_patch": required.patch, "candidate_patch": candidate.patch},
+            })
+
     # Check deprecation status
     if deprecation_stage == "removed":
         diagnostics.append({
@@ -181,16 +216,18 @@ def evaluate_compatibility_shadow(
             "entry_name": str(candidate),
             "message": f"Version {candidate} has been removed",
         })
-        return (False, diagnostics)
+        return CompatibilityShadowResult(False, diagnostics, override_applied)
     elif deprecation_stage == "hard_deprecation":
-        diagnostics.append({
-            "code": "X7305",
-            "severity": "error",
-            "category": "deprecation",
-            "entry_name": str(candidate),
-            "message": f"Version {candidate} is in hard deprecation",
-        })
-        return (False, diagnostics)
+        if override is None:
+            diagnostics.append({
+                "code": "X7305",
+                "severity": "error",
+                "category": "deprecation",
+                "entry_name": str(candidate),
+                "message": f"Version {candidate} is in hard deprecation",
+            })
+            return CompatibilityShadowResult(False, diagnostics, override_applied)
+        override_applied = True
     elif deprecation_stage == "soft_deprecation":
         diagnostics.append({
             "code": "X7306",
@@ -199,8 +236,41 @@ def evaluate_compatibility_shadow(
             "entry_name": str(candidate),
             "message": f"Version {candidate} is in soft deprecation",
         })
-    
-    return (True, diagnostics)
+
+    return CompatibilityShadowResult(True, diagnostics, override_applied)
+
+
+def evaluate_compatibility_shadow(
+    required_version: str,
+    candidate_version: str,
+    *,
+    compatibility_level: str = "patch_flexible",
+    deprecated: bool = False,
+    deprecation_stage: str = "active",
+) -> tuple[bool, list[dict[str, Any]]]:
+    """
+    Evaluate version compatibility in shadow mode (never throws).
+
+    Backward-compatible wrapper over :func:`evaluate_compatibility_shadow_contract`.
+
+    Args:
+        required_version: Current version requirement (e.g., "1.2.0")
+        candidate_version: Version being evaluated (e.g., "1.3.0")
+        compatibility_level: How flexible to be (patch_flexible, minor_flexible, strict)
+        deprecated: Whether variant is deprecated
+        deprecation_stage: Deprecation lifecycle (active, soft_deprecation, hard_deprecation, removed)
+
+    Returns:
+        (is_compatible, list_of_diagnostics)
+    """
+    result = evaluate_compatibility_shadow_contract(
+        required_version,
+        candidate_version,
+        compatibility_level=compatibility_level,
+        deprecated=deprecated,
+        deprecation_stage=deprecation_stage,
+    )
+    return (result.compatible, result.diagnostics)
 
 
 def validate_version_metadata_shadow(

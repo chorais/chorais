@@ -179,12 +179,14 @@ class ValidatedScena:
     
     name: str
     version: VersionAST | None = None
+    extends: str | None = None
     stages: tuple[ValidatedStage, ...] = ()
     transitions: tuple[ValidatedTransition, ...] = ()
     overlays: tuple[ValidatedOverlay, ...] = ()
     expansions: tuple[ValidatedExpansion, ...] = ()
     metadata: ValidatedMetadata | None = None
     errors: tuple[ScenaValidationError, ...] = ()
+    origins: Mapping[str, str] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         if not self.name:
@@ -199,6 +201,8 @@ class ValidatedScena:
             object.__setattr__(self, "expansions", tuple(self.expansions))
         if isinstance(self.errors, list):
             object.__setattr__(self, "errors", tuple(self.errors))
+        if isinstance(self.origins, dict):
+            object.__setattr__(self, "origins", _freeze_mapping(self.origins))
 
     @property
     def has_errors(self) -> bool:
@@ -243,12 +247,14 @@ class ValidatedScena:
         return {
             "name": self.name,
             "version": self.version.raw if self.version else None,
+            "extends": self.extends,
             "stages": [stage.to_dict() for stage in self.stages],
             "transitions": [trans.to_dict() for trans in self.transitions],
             "overlays": [overlay.to_dict() for overlay in self.overlays],
             "expansions": [exp.to_dict() for exp in self.expansions],
             "metadata": self.metadata.to_dict() if self.metadata else None,
             "errors": [err.to_dict() for err in self.errors] if self.errors else [],
+            "origins": dict(self.origins),
         }
 
     def validation_summary(self) -> str:
@@ -393,12 +399,14 @@ class ValidatedScena:
         return cls(
             name=ast.name,
             version=ast.version,
+            extends=ast.extends.get("name", "") + "@" + ast.extends.get("version", "") if isinstance(ast.extends, dict) and "name" in ast.extends else (ast.extends if isinstance(ast.extends, str) else None),
             stages=stages,
             transitions=transitions,
             overlays=overlays,
             expansions=expansions,
             metadata=root_metadata if ast.metadata else None,
             errors=(),
+            origins={},
         )
 
 

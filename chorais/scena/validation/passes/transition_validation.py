@@ -18,7 +18,7 @@ from chorais.scena.validation.utils import is_string, sort_transitions
 
 from chorais.scena.validation.passes import ValidationPass
 
-_ALLOWED_TRANSITION_KINDS = {"persona", "cluster", "custom", "memory"}
+_ALLOWED_TRANSITION_KINDS = {"persona", "cluster", "custom", "memory", "tool"}
 
 
 def _transition_path(transition: TransitionAST, *suffix: str) -> tuple[str, ...]:
@@ -122,33 +122,25 @@ class TransitionValidationPass(ValidationPass):
             to_kind = _stage_kind(to_stage) if to_stage is not None else ""
 
             if from_stage is not None and to_stage is not None:
-                if from_kind != to_kind:
-                    transition_errors.append(
-                        error(
-                            "SCENA_TRANSITION_TYPE_MISMATCH",
-                            (
-                                f"Transition kind mismatch: '{transition.from_}' is {from_kind}, "
-                                f"'{transition.to}' is {to_kind}"
-                            ),
-                            ast_path=_transition_path(transition),
-                        )
-                    )
-                    transition_errors.append(
-                        error(
-                            "SCENA_TRANSITION_INVALID_DIRECTION",
-                            (
-                                f"Invalid transition direction {from_kind} -> {to_kind} "
-                                f"for '{transition.from_}:{transition.to}'"
-                            ),
-                            ast_path=_transition_path(transition),
-                        )
-                    )
-                elif from_kind not in _ALLOWED_TRANSITION_KINDS:
+                # J.3 (4B.2): Transition legality is by membership, not equality.
+                # Stages relate by execution order and concurrency, not type sameness.
+                if from_kind not in _ALLOWED_TRANSITION_KINDS:
                     transition_errors.append(
                         error(
                             "SCENA_TRANSITION_ILLEGAL",
                             (
                                 f"Illegal transition kind '{from_kind}' for "
+                                f"'{transition.from_}:{transition.to}'"
+                            ),
+                            ast_path=_transition_path(transition),
+                        )
+                    )
+                if to_kind not in _ALLOWED_TRANSITION_KINDS:
+                    transition_errors.append(
+                        error(
+                            "SCENA_TRANSITION_ILLEGAL",
+                            (
+                                f"Illegal transition kind '{to_kind}' for "
                                 f"'{transition.from_}:{transition.to}'"
                             ),
                             ast_path=_transition_path(transition),
