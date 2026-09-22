@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Literal
+from typing import Literal, Any
 
 
 def _value_ir_to_pretty(value: ValueIR) -> str:
@@ -368,6 +368,13 @@ class AssemblyIR:
     identity: dict[str, ValueIR] = field(default_factory=dict)
     governance: dict[str, ValueIR] = field(default_factory=dict)
     compatibility: dict[str, ValueIR] = field(default_factory=dict)
+    extends: str | None = None
+    origins: dict[str, str] = field(default_factory=dict)
+    
+    # H.3.3: Deterministic merge reporting, traces and conflicts
+    merge_report: dict[str, Any] = field(default_factory=lambda: {"parent_chain": [], "fragment_order": [], "override_map": {}})
+    conflicts: list[dict[str, Any]] = field(default_factory=list)
+    inheritance_traces: list[dict[str, Any]] = field(default_factory=list)
 
 
 @dataclass(slots=True)
@@ -439,7 +446,6 @@ class EffectiveAssemblyIR:
     name: str
     version: str
     description: str | None
-    metadata: dict[str, ValueIR]
     inputs: dict[str, ValueIR]
     outputs: dict[str, ValueIR]
     uses: dict[str, NameVersionRef]
@@ -448,6 +454,14 @@ class EffectiveAssemblyIR:
     memory: dict[str, ValueIR]
     hooks: dict[str, HookIR]
     signals: dict[str, SignalIR]
+    extends: str | None = None
+    origins: dict[str, str] = field(default_factory=dict)
+    
+    # H.3.3: Deterministic merge reporting, traces and conflicts
+    merge_report: dict[str, Any] = field(default_factory=lambda: {"parent_chain": [], "fragment_order": [], "override_map": {}})
+    conflicts: list[dict[str, Any]] = field(default_factory=list)
+    inheritance_traces: list[dict[str, Any]] = field(default_factory=list)
+    metadata: dict[str, ValueIR] = field(default_factory=dict)
     profile: str | None = None
     overrides_applied: bool = True
     governance_envelope: GovernanceEnvelopeIR = field(default_factory=GovernanceEnvelopeIR)
@@ -556,10 +570,18 @@ class RunChorusIR:
 
 @dataclass(slots=True)
 class InvocationIR:
-    kind: Literal["tool", "memory"]
+    kind: Literal["tool", "persona", "cluster", "memory", "custom"]
     target: str
     arguments: dict[str, ValueIR] = field(default_factory=dict)
     source_order: int = 0
+    # J.3 (4A.4/4B.3): DSL surface identifier vs provider canonical target.
+    # ``dsl_name`` is the CapitalCase DSL invocation name (e.g. ``FileRead``);
+    # ``target`` is the provider canonical ID (e.g. ``file_read``). For legacy
+    # snake_case DSL, ``dsl_name`` equals ``target`` (deprecated surface).
+    dsl_name: str | None = None
+    # J.2/J.3 determinism metadata (IR-internal, not emitted as source syntax):
+    seq: int = 0  # Deterministic action sequence number (ORD-3, ORD-4)
+    logical_tick: int = 0  # Logical-clock tick at action dispatch (TS-1)
 
 
 @dataclass(slots=True)
@@ -568,6 +590,7 @@ class TransitionIR:
     target_stage: str
     predicate: str | None = None
     source_order: int = 0
+    origin: str | None = None
 
 
 @dataclass(slots=True)
@@ -579,8 +602,46 @@ class WithBlockIR:
 
 
 @dataclass(slots=True)
+class AsBlockIR:
+    """J.3 (4A/4B): block-level typing anchor `as tool { ... }`.
+
+    Invocations inside the block inherit ``type`` unless they carry an explicit
+    invocation-level prefix. Flattened into the parent stage's invocation list
+    during lowering; retained here for raising fidelity.
+    """
+
+    type: str  # tool | persona | cluster | memory | custom
+    invocations: list[InvocationIR] = field(default_factory=list)
+    source_order: int = 0
+
+
+@dataclass(slots=True)
 class StageGovernanceIR:
     metadata: dict[str, ValueIR] = field(default_factory=dict)
+
+
+@dataclass(slots=True)
+class DependencyEdgeIR:
+    """Typed dependency edge for wait-list and barrier semantics (ORD-13…ORD-16).
+
+    ``wait_for: list[str]`` is retained as a derived convenience view over these
+    edges for backward compatibility.
+    """
+
+    target_stage: str  # Stage name to wait for
+    seq: int = 0  # Deterministic edge sequence number
+    barrier: bool = True  # Barrier semantics (ORD-14)
+    source_order: int = 0
+
+
+@dataclass(slots=True)
+class ConcurrencyDeterminismIR:
+    """Concurrency determinism scoring metadata (SC-1…SC-7)."""
+
+    expected_runs: int = 0
+    expected_unique_hashes: int = 1
+    determinism_score: float = 1.0
+    violations: list[str] = field(default_factory=list)  # e.g. "concurrency_determinism_violation"
 
 
 @dataclass(slots=True)
@@ -605,9 +666,22 @@ class StageIR:
     aggregate_mode: bool = False  # Stage aggregates results (> aggregate)
     # G.4: With-blocks for aggregate stages
     with_blocks: list[WithBlockIR] = field(default_factory=list)  # Aggregate with-blocks (with <persona> {...})
+    origin: str | None = None
     # G.5: Timeout, freeze, continue, partial semantics for parallel stages
     timeout_ms: int | None = None  # Timeout in milliseconds (only for parallel stages)
     timeout_mode: str | None = None  # Timeout mode: "continue", "partial", or "freeze"
+    # J.2/J.3 determinism metadata (IR-internal, not emitted as source syntax):
+    seq: int = 0  # Deterministic stage sequence number (ORD-1)
+    canonical_order: int = 0  # Canonical topological order index (ORD-20)
+    logical_tick: int = 0  # Logical-clock tick at stage dispatch (TS-1)
+    # J.3 first-class concurrency qualifiers:
+    parallel_strategy: str | None = None  # > parallel strategy <name>
+    deterministic: bool = False  # > deterministic (determinism-critical assertion)
+    barrier_stages: list[str] = field(default_factory=list)  # > barrier <stage> (J.3)
+    dependency_edges: list[DependencyEdgeIR] = field(default_factory=list)  # Typed edges (ORD-13…16)
+    replay_metadata: dict[str, ValueIR] = field(default_factory=dict)  # RPL-1…RPL-8
+    # J.3 explicit stage typing (4B.4): populated from explicit anchors, never inferred.
+    stage_type: str = "custom"  # persona | cluster | custom | memory | tool
 
 
 @dataclass(slots=True, init=False)
@@ -665,6 +739,8 @@ class ChorusIR:
     identity: dict[str, ValueIR] = field(default_factory=dict)
     governance: dict[str, ValueIR] = field(default_factory=dict)
     compatibility: dict[str, ValueIR] = field(default_factory=dict)
+    # J.2/J.3 concurrency determinism metadata (SC-1…SC-7):
+    concurrency_determinism: ConcurrencyDeterminismIR = field(default_factory=ConcurrencyDeterminismIR)
 
 
 @dataclass(slots=True)
@@ -764,6 +840,8 @@ class ScenaArtifactGraphEffectiveIR:
 class ScenaEffectiveIR:
     name: str
     version: str
+    extends: str | None = None
+    origins: dict[str, str] = field(default_factory=dict)
     resources: ResourcesEffectiveIR = field(default_factory=lambda: ResourcesEffectiveIR(categories={}))
     providers: ProviderConfigEffectiveIR = field(default_factory=lambda: ProviderConfigEffectiveIR(values={}))
     memory: MemoryConfigEffectiveIR = field(default_factory=lambda: MemoryConfigEffectiveIR(values={}))
@@ -779,6 +857,15 @@ class ScenaEffectiveIR:
     artifact_graph: ScenaArtifactGraphEffectiveIR = field(default_factory=ScenaArtifactGraphEffectiveIR)
     metadata: dict[str, ValueIR] = field(default_factory=dict)
     governance_envelope: GovernanceEnvelopeIR = field(default_factory=GovernanceEnvelopeIR)
+    
+    # H.3.3: Deterministic merge reporting, traces and conflicts
+    merge_report: dict[str, Any] = field(default_factory=lambda: {"parent_chain": [], "fragment_order": [], "override_map": {}})
+    conflicts: list[dict[str, Any]] = field(default_factory=list)
+    inheritance_traces: list[dict[str, Any]] = field(default_factory=list)
+    # J.2/J.3 concurrency determinism metadata (propagated through effective-IR):
+    stage_order: list[str] = field(default_factory=list)  # Canonical stage order (ORD-20)
+    concurrency_determinism: ConcurrencyDeterminismIR = field(default_factory=ConcurrencyDeterminismIR)  # SC-1…SC-7
+    replay_metadata: dict[str, ValueIR] = field(default_factory=dict)  # RPL-1…RPL-8
 
     def pretty_governance(self) -> str:
         return self.governance_envelope.pretty(entity_label=f"Scena: {self.name}@{self.version}")
@@ -790,6 +877,8 @@ class ScenaIR:
 
     name: str
     version: str
+    extends: str | None = None
+    origins: dict[str, str] = field(default_factory=dict)
     resources: ResourcesIR = field(default_factory=lambda: ResourcesIR(categories={}))
     providers: ProviderConfigIR = field(default_factory=lambda: ProviderConfigIR(values={}))
     memory: MemoryConfigIR = field(default_factory=lambda: MemoryConfigIR(values={}))
@@ -809,10 +898,19 @@ class ScenaIR:
     compatibility: dict[str, ValueIR] = field(default_factory=dict)
     # Metadata for raising (G.2.5):
     implicit_entry: bool = False  # Entry stage was inferred (not explicit)
+    
+    # H.3.3: Deterministic merge reporting, traces and conflicts
+    merge_report: dict[str, Any] = field(default_factory=lambda: {"parent_chain": [], "fragment_order": [], "override_map": {}})
+    conflicts: list[dict[str, Any]] = field(default_factory=list)
+    inheritance_traces: list[dict[str, Any]] = field(default_factory=list)
     # Metadata for raising (G.2-C):
     block_presence: dict[str, Literal["explicit", "empty", "implicit"]] = field(
         default_factory=dict
     )  # Track whether each scena block was explicit, empty, or implicitly omitted
+    # J.2/J.3 concurrency determinism metadata:
+    stage_order: list[str] = field(default_factory=list)  # Canonical stage order (ORD-20)
+    concurrency_determinism: ConcurrencyDeterminismIR = field(default_factory=ConcurrencyDeterminismIR)  # SC-1…SC-7
+    replay_metadata: dict[str, ValueIR] = field(default_factory=dict)  # RPL-1…RPL-8
 
 
 @dataclass(slots=True)

@@ -1,6 +1,6 @@
-# Generated from /home/calum/dev/chorais/chord/grammar/Chord.g4 by ANTLR 4.9.2
+# Generated from chord/grammar/Chord.g4 by ANTLR 4.13.2
 from antlr4 import *
-if __name__ is not None and "." in __name__:
+if "." in __name__:
     from .ChordParser import ChordParser
 else:
     from ChordParser import ChordParser
@@ -364,8 +364,58 @@ class ChordVisitor(ParseTreeVisitor):
         return self.visitChildren(ctx)
 
 
+    # Visit a parse tree produced by ChordParser#scenaTypeAnchor.
+    def visitScenaTypeAnchor(self, ctx:ChordParser.ScenaTypeAnchorContext):
+        return self.visitChildren(ctx)
+
+
     # Visit a parse tree produced by ChordParser#scenaStageGovernance.
     def visitScenaStageGovernance(self, ctx:ChordParser.ScenaStageGovernanceContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaStageQualifier.
+    def visitScenaStageQualifier(self, ctx:ChordParser.ScenaStageQualifierContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaParallelQualifier.
+    def visitScenaParallelQualifier(self, ctx:ChordParser.ScenaParallelQualifierContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#timeoutClause.
+    def visitTimeoutClause(self, ctx:ChordParser.TimeoutClauseContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#timeoutMode.
+    def visitTimeoutMode(self, ctx:ChordParser.TimeoutModeContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaStrategyQualifier.
+    def visitScenaStrategyQualifier(self, ctx:ChordParser.ScenaStrategyQualifierContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaBarrierQualifier.
+    def visitScenaBarrierQualifier(self, ctx:ChordParser.ScenaBarrierQualifierContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaDeterministicQualifier.
+    def visitScenaDeterministicQualifier(self, ctx:ChordParser.ScenaDeterministicQualifierContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaWaitQualifier.
+    def visitScenaWaitQualifier(self, ctx:ChordParser.ScenaWaitQualifierContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaAggregateQualifier.
+    def visitScenaAggregateQualifier(self, ctx:ChordParser.ScenaAggregateQualifierContext):
         return self.visitChildren(ctx)
 
 
@@ -376,6 +426,26 @@ class ChordVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by ChordParser#scenaStageItem.
     def visitScenaStageItem(self, ctx:ChordParser.ScenaStageItemContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaAsBlock.
+    def visitScenaAsBlock(self, ctx:ChordParser.ScenaAsBlockContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaAsBody.
+    def visitScenaAsBody(self, ctx:ChordParser.ScenaAsBodyContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaWithBlock.
+    def visitScenaWithBlock(self, ctx:ChordParser.ScenaWithBlockContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaWithBody.
+    def visitScenaWithBody(self, ctx:ChordParser.ScenaWithBodyContext):
         return self.visitChildren(ctx)
 
 
@@ -496,6 +566,11 @@ class ChordVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by ChordParser#scenaRunBlock.
     def visitScenaRunBlock(self, ctx:ChordParser.ScenaRunBlockContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#scenaEntryStageField.
+    def visitScenaEntryStageField(self, ctx:ChordParser.ScenaEntryStageFieldContext):
         return self.visitChildren(ctx)
 
 

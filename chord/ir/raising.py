@@ -110,7 +110,10 @@ def raise_scena_to_chord(scena_ir: ScenaIR) -> str:
     lines: list[str] = []
     
     # Header
-    lines.append(f"scena > {scena_ir.name}@{scena_ir.version} {{")
+    if getattr(scena_ir, "extends", None):
+        lines.append(f"scena > {scena_ir.name}@{scena_ir.version} extends {scena_ir.extends} {{")
+    else:
+        lines.append(f"scena > {scena_ir.name}@{scena_ir.version} {{")
     
     # Entry stage (only if explicit, not inferred)
     if not scena_ir.implicit_entry and scena_ir.entry_stage:
@@ -202,24 +205,30 @@ def _raise_stage_to_chord(stage_ir: StageIR) -> list[str]:
     
     # G.3: Reconstruct stage header with qualifiers
     stage_header = f"  stage {stage_ir.name}"
+    # J.3 (4A/4B): preserve explicit stage-level typing anchor. "custom" is the
+    # default (no anchor) and is not emitted.
+    if stage_ir.stage_type and stage_ir.stage_type != "custom":
+        stage_header += f" : {stage_ir.stage_type}"
     
     if stage_ir.parallel_mode:
-        # G.5: Add timeout clause if present
+        # G.5: Add timeout clause if present; J.3: add strategy qualifier if present.
+        qualifier_parts = ["> parallel"]
         if stage_ir.timeout_ms is not None and stage_ir.timeout_mode is not None:
             # Convert milliseconds back to seconds
             seconds = stage_ir.timeout_ms // 1000
-            qualifier_str = f"> parallel timeout {seconds}s {stage_ir.timeout_mode}"
-        else:
-            qualifier_str = "> parallel"
+            qualifier_parts.append(f"timeout {seconds}s {stage_ir.timeout_mode}")
+        if stage_ir.parallel_strategy:
+            qualifier_parts.append(f"strategy {stage_ir.parallel_strategy}")
+        qualifier_str = " ".join(qualifier_parts)
         
         if stage_ir.parallel_actions:
-            # > parallel [timeout Ns MODE] { invocations }
+            # > parallel [timeout Ns MODE] [strategy NAME] { invocations }
             lines.append(f"{stage_header} {qualifier_str} {{")
             for invocation in stage_ir.parallel_actions:
                 inv_line = _raise_invocation_to_chord(invocation)
                 lines.append(f"    {inv_line}")
         else:
-            # > parallel [timeout Ns MODE] (no block)
+            # > parallel [timeout Ns MODE] [strategy NAME] (no block)
             lines.append(f"{stage_header} {qualifier_str} {{")
     elif stage_ir.wait_for:
         # > wait A, B, C
@@ -228,6 +237,13 @@ def _raise_stage_to_chord(stage_ir: StageIR) -> list[str]:
     elif stage_ir.aggregate_mode:
         # > aggregate
         lines.append(f"{stage_header} > aggregate {{")
+    elif stage_ir.barrier_stages:
+        # J.3: > barrier <stage>
+        barrier_list = ", ".join(stage_ir.barrier_stages)
+        lines.append(f"{stage_header} > barrier {barrier_list} {{")
+    elif stage_ir.deterministic:
+        # J.3: > deterministic
+        lines.append(f"{stage_header} > deterministic {{")
     else:
         # No qualifiers: stage StageName { ... }
         lines.append(f"{stage_header} {{")
@@ -297,8 +313,11 @@ def _raise_invocation_to_chord(invocation: InvocationIR) -> str:
             val_str = _raise_value_to_chord(value)
             arg_parts.append(f"{key}: {val_str}")
         args_str = f"({', '.join(arg_parts)})"
-    
-    return f"{invocation.kind} {invocation.target}{args_str}"
+
+    # J.3 (4A.4): emit the DSL surface name (CapitalCase) when present, never
+    # reconstruct it from the provider canonical target.
+    name = invocation.dsl_name or invocation.target
+    return f"{invocation.kind} {name}{args_str}"
 
 
 def _raise_transition_to_chord(transition: TransitionIR) -> str:

@@ -12,7 +12,7 @@ from __future__ import annotations
 import re
 import ast
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Literal, cast
 
 from chord.ir.types import (
     AllowIR,
@@ -23,8 +23,10 @@ from chord.ir.types import (
     ChordFileIR,
     ChorusIR,
     ClusterIR,
+    ConcurrencyDeterminismIR,
     DependencyIR,
     DenyIR,
+    DependencyEdgeIR,
     EdgeIR,
     ExecutionFlagsIR,
     ExpansionDependencyIR,
@@ -84,6 +86,31 @@ _EXPANSION_CATEGORIES = {
     "composition",
     "general",
 }
+
+
+def _is_capitalcase_dsl_name(name: str) -> bool:
+    """J.3 (4B.3): True if ``name`` is a CapitalCase DSL invocation name.
+
+    A CapitalCase DSL name has no underscores and contains at least one
+    uppercase letter (e.g. ``FileRead``). Legacy snake_case provider IDs
+    (e.g. ``file_read``) are not DSL names and are left unmapped.
+    """
+    return "_" not in name and any(ch.isupper() for ch in name)
+
+
+def _dsl_name_to_provider_id(name: str) -> str:
+    """J.3 (4B.3): Map a CapitalCase DSL name to its provider canonical ID.
+
+    Reverse of the derivation rule (split canonical ID on underscores,
+    capitalise each segment, concatenate): ``FileRead -> file_read``,
+    ``JsonValidate -> json_validate``, ``TextSplit -> text_split``.
+    """
+    out: list[str] = []
+    for index, ch in enumerate(name):
+        if ch.isupper() and index > 0:
+            out.append("_")
+        out.append(ch.lower())
+    return "".join(out)
 
 
 class IRBuilder:
@@ -301,7 +328,7 @@ class IRBuilder:
         profiles: dict[str, ProfileDefinitionIR] = {}
         postures: dict[str, PostureDefinitionIR] = {}
         choruses: dict[str, ChorusIR] = {}
-        scenas: dict[str, ScenaIR] = {}
+        scenas: dict[str, list[ScenaIR]] = {}
 
         for decl in declarations:
             if not isinstance(decl, dict):
@@ -389,17 +416,24 @@ class IRBuilder:
             elif decl_type == "scena":
                 scena_ir = self.build_scena_ir(decl)
                 key = f"{scena_ir.name}@{scena_ir.version}"
-                scenas[key] = scena_ir
+                if key not in scenas:
+                    scenas[key] = []
+                scenas[key].append(scena_ir)
 
             else:
                 raise ValueError(f"Unknown top-level declaration type: {decl_type}")
+
+        # Run Scena Merger
+        from chord.lowering.scena_merge import ScenaMerger
+        merger = ScenaMerger()
+        merged_scenas = merger.merge_scenas(scenas)
 
         self.log(
             "build_file_ir: "
             f"personas={len(personas)} clusters={len(clusters)} "
             f"assemblies={len(assemblies)} profiles={len(profiles)} "
             f"postures={len(postures)} expansions={len(expansions)} "
-            f"choruses={len(choruses)} scenas={len(scenas)}"
+            f"choruses={len(choruses)} scenas={len(merged_scenas)}"
         )
         return ChordFileIR(
             personas=personas,
@@ -409,7 +443,7 @@ class IRBuilder:
             postures=postures,
             expansions=expansions,
             choruses=choruses,
-            scenas=scenas,
+            scenas=merged_scenas,
         )
 
     def build_profile_definition_ir(self, ast_profile: dict[str, Any]) -> ProfileDefinitionIR:
@@ -811,9 +845,20 @@ class IRBuilder:
             compatibility=compatibility,
         )
 
+        extends = None
+        extends_ref = ast_scena.get("extends")
+        if isinstance(extends_ref, dict) and "name" in extends_ref:
+            extends = f"{extends_ref['name']}@{extends_ref.get('version', '')}"
+        elif isinstance(extends_ref, str):
+            extends = extends_ref
+
+        # J.3: Derive canonical stage order, concurrency determinism score, and replay metadata.
+        stage_order, concurrency_determinism, replay_metadata = self._compute_scena_determinism_metadata(stages)
+
         return ScenaIR(
             name=name_ref.name,
             version=name_ref.version,
+            extends=extends,
             resources=resources,
             providers=providers,
             memory=memory,
@@ -833,6 +878,9 @@ class IRBuilder:
             compatibility=compatibility,
             implicit_entry=implicit_entry,
             block_presence=block_presence,
+            stage_order=stage_order,
+            concurrency_determinism=concurrency_determinism,
+            replay_metadata=replay_metadata,
         )
 
     def _determine_scena_block_presence(
@@ -967,7 +1015,46 @@ class IRBuilder:
             stage_ids_seen.add(stage_id)
             stage_names_seen.add(name)
 
-            invocations = self._build_stage_invocations(data.get("invocations"), stage_name=name)
+            # J.3 (4A/4B/4C): explicit stage-level typing anchor. stage_type is
+            # set ONLY from an explicit `stage Name : tool/...` anchor; otherwise
+            # it defaults to "custom". It is never inferred from invocation kinds.
+            explicit_stage_type = data.get("stage_type")
+            stage_type = (
+                explicit_stage_type.strip()
+                if isinstance(explicit_stage_type, str) and explicit_stage_type.strip()
+                else "custom"
+            )
+
+            invocations = self._build_stage_invocations(
+                data.get("invocations"),
+                stage_name=name,
+                default_kind=explicit_stage_type,
+            )
+
+            # J.3 (4A/4B): block-level typing anchors `as tool { ... }` are
+            # flattened into the stage's invocation list. Invocations inside the
+            # block inherit the block type unless they carry an explicit
+            # invocation-level prefix.
+            as_blocks = data.get("as_blocks") or []
+            if isinstance(as_blocks, list):
+                for block_data in as_blocks:
+                    if not isinstance(block_data, dict):
+                        continue
+                    block_type = block_data.get("block_type")
+                    if not isinstance(block_type, str) or not block_type.strip():
+                        continue
+                    invocations.extend(
+                        self._build_stage_invocations(
+                            block_data.get("invocations"),
+                            stage_name=name,
+                            default_kind=block_type.strip(),
+                        )
+                    )
+            invocations = sorted(
+                invocations,
+                key=lambda item: (item.source_order, item.kind, item.target),
+            )
+
             raw_transitions = self._build_stage_transitions(data.get("transitions"), stage_name=name)
 
             governance_data = data.get("governance")
@@ -997,13 +1084,16 @@ class IRBuilder:
             final_transitions = [] if implicit_next else raw_transitions
 
             # G.3: Extract parallel, wait, aggregate qualifiers
-            parallel_mode, parallel_actions, timeout_ms, timeout_mode = self._extract_parallel_qualifier(data)
+            parallel_mode, parallel_actions, timeout_ms, timeout_mode, parallel_strategy = self._extract_parallel_qualifier(data)
             # Invocations in a parallel block belong exclusively to
             # ``parallel_actions``; do not also expose them as regular actions.
             if parallel_mode and parallel_actions:
                 invocations = []
             wait_for = self._extract_wait_qualifier(data)
             aggregate_mode = self._extract_aggregate_qualifier(data)
+            # J.3: Extract barrier and deterministic qualifiers
+            barrier_stages = self._extract_barrier_qualifier(data)
+            deterministic = self._extract_deterministic_qualifier(data)
             
             # G.4: Extract with-blocks
             with_blocks = self._extract_with_blocks(data, stage_name=name)
@@ -1027,11 +1117,171 @@ class IRBuilder:
                 with_blocks=with_blocks,
                 timeout_ms=timeout_ms,
                 timeout_mode=timeout_mode,
+                seq=ordered_index,
+                parallel_strategy=parallel_strategy,
+                deterministic=deterministic,
+                barrier_stages=barrier_stages,
+                stage_type=stage_type,
             )
+
+        # J.3: Post-process determinism metadata (canonical order + dependency edges)
+        self._finalize_stage_determinism(stages)
 
         return stages
 
-    def _build_stage_invocations(self, raw_invocations: Any, *, stage_name: str) -> list[InvocationIR]:
+    def _finalize_stage_determinism(self, stages: dict[str, StageIR]) -> None:
+        """
+        J.3: Populate canonical topological order and typed dependency edges.
+
+        - ``dependency_edges`` is populated from ``> wait`` and ``> barrier``
+          (both barrier semantics, ORD-13…ORD-16).
+        - ``canonical_order`` is a deterministic topological sort of the
+          dependency graph with stable tie-break by declared sequence number
+          (ORD-20, ORD-21).
+        """
+        if not stages:
+            return
+
+        id_by_name = {stage.name: stage_id for stage_id, stage in stages.items()}
+
+        # Populate typed dependency edges from wait_for + barrier stages.
+        for stage in stages.values():
+            edges: list[DependencyEdgeIR] = []
+            seen: set[str] = set()
+            for target_name in list(stage.wait_for) + list(stage.barrier_stages):
+                if target_name in seen:
+                    continue
+                seen.add(target_name)
+                edges.append(
+                    DependencyEdgeIR(
+                        target_stage=target_name,
+                        seq=len(edges),
+                        barrier=True,
+                        source_order=len(edges),
+                    )
+                )
+            stage.dependency_edges = edges
+
+        # Deterministic topological sort (Kahn's algorithm, stable tie-break by seq).
+        order = self._compute_canonical_stage_order(stages, id_by_name=id_by_name)
+        for index, stage_id in enumerate(order):
+            stages[stage_id].canonical_order = index
+
+    def _compute_canonical_stage_order(
+        self,
+        stages: dict[str, StageIR],
+        *,
+        id_by_name: dict[str, str],
+    ) -> list[str]:
+        """
+        J.3: Deterministic topological order of the stage dependency graph.
+
+        Uses Kahn's algorithm with a stable tie-break by declared sequence
+        number (``seq``) so the order is identical on every run and Python
+        version (ORD-20, ORD-21).
+        """
+        import heapq
+
+        # Build adjacency: stage_id -> set of stage_ids it depends on (must precede it).
+        dependents: dict[str, set[str]] = {sid: set() for sid in stages}
+        in_degree: dict[str, int] = {sid: 0 for sid in stages}
+
+        for stage_id, stage in stages.items():
+            for edge in stage.dependency_edges:
+                dep_id = id_by_name.get(edge.target_stage)
+                if dep_id is None or dep_id == stage_id:
+                    continue
+                if dep_id not in dependents[stage_id]:
+                    dependents[stage_id].add(dep_id)
+                    in_degree[stage_id] += 1
+
+        # Min-heap keyed by (seq, stage_id) for a stable, deterministic order.
+        ready: list[tuple[int, str]] = [
+            (stages[sid].seq, sid) for sid, deg in in_degree.items() if deg == 0
+        ]
+        heapq.heapify(ready)
+
+        result: list[str] = []
+        while ready:
+            _, stage_id = heapq.heappop(ready)
+            result.append(stage_id)
+            for other_id, deps in dependents.items():
+                if stage_id in deps:
+                    deps.discard(stage_id)
+                    in_degree[other_id] -= 1
+                    if in_degree[other_id] == 0:
+                        heapq.heappush(ready, (stages[other_id].seq, other_id))
+
+        # If a cycle exists, fall back to declared order for the remaining nodes.
+        if len(result) < len(stages):
+            remaining = sorted(
+                (sid for sid in stages if sid not in result),
+                key=lambda sid: (stages[sid].seq, sid),
+            )
+            result.extend(remaining)
+
+        return result
+
+    def _compute_scena_determinism_metadata(
+        self, stages: dict[str, StageIR]
+    ) -> tuple[list[str], ConcurrencyDeterminismIR, dict[str, ValueIR]]:
+        """
+        J.3: Derive canonical stage order, concurrency determinism score, and replay metadata.
+
+        - ``stage_order`` is the canonical topological order (ORD-20), stable across runs.
+        - ``concurrency_determinism`` carries the SC-1…SC-7 scoring metadata.
+        - ``replay_metadata`` carries RPL-1…RPL-8 replay/drift expectations.
+        """
+        if not stages:
+            return [], ConcurrencyDeterminismIR(), {}
+
+        # Canonical stage order (ORD-20): stable topological order by canonical_order, then seq.
+        stage_order = [
+            sid
+            for sid, _ in sorted(
+                stages.items(),
+                key=lambda kv: (kv[1].canonical_order, kv[1].seq, kv[0]),
+            )
+        ]
+
+        has_parallel = any(s.parallel_mode for s in stages.values())
+        has_barrier = any(s.barrier_stages or s.wait_for for s in stages.values())
+        has_deterministic = any(s.deterministic for s in stages.values())
+        has_aggregate = any(s.aggregate_mode for s in stages.values())
+
+        score = 1.0
+        violations: list[str] = []
+        if has_parallel and not has_deterministic:
+            score -= 0.2
+            violations.append("parallel_without_deterministic_assertion")
+        if has_aggregate:
+            score -= 0.1
+        score = round(max(0.0, min(1.0, score)), 3)
+
+        concurrency_determinism = ConcurrencyDeterminismIR(
+            expected_runs=1,
+            expected_unique_hashes=1,
+            determinism_score=score,
+            violations=violations,
+        )
+
+        replay_metadata: dict[str, ValueIR] = {
+            "stage_order": ListIR(items=[StringIR(value=sid) for sid in stage_order]),
+            "determinism_score": NumberIR(value=score),
+            "has_parallel": BooleanIR(value=has_parallel),
+            "has_barrier": BooleanIR(value=has_barrier),
+            "has_deterministic": BooleanIR(value=has_deterministic),
+        }
+
+        return stage_order, concurrency_determinism, replay_metadata
+
+    def _build_stage_invocations(
+        self,
+        raw_invocations: Any,
+        *,
+        stage_name: str,
+        default_kind: str | None = None,
+    ) -> list[InvocationIR]:
         if not isinstance(raw_invocations, list):
             return []
 
@@ -1041,12 +1291,32 @@ class IRBuilder:
                 continue
 
             kind = raw.get("kind")
-            if kind not in {"tool", "memory"}:
+            if kind is None:
+                # J.3 (4A/4C): implicit CapitalCase invocation. Resolve via
+                # block type -> stage type (explicit anchor only) -> error.
+                # No inference from invocation names is ever performed.
+                if default_kind is not None:
+                    kind = default_kind
+                else:
+                    raise ValueError(
+                        f"Invocation in stage '{stage_name}' has no explicit type anchor "
+                        "(no invocation prefix, no block type, no stage type)"
+                    )
+            if kind not in {"tool", "persona", "cluster", "memory", "custom"}:
                 raise ValueError(f"Invalid invocation kind for stage '{stage_name}': {kind!r}")
 
             target = raw.get("target")
             if not isinstance(target, str) or not target.strip():
                 raise ValueError(f"Invocation target must be non-empty for stage '{stage_name}'")
+            target = target.strip()
+
+            # J.3 (4A.4/4B.3): separate the DSL surface name from the provider
+            # canonical ID. ``dsl_name`` is the CapitalCase DSL name; ``target``
+            # is the provider canonical ID. Legacy snake_case DSL keeps
+            # ``dsl_name == target`` (deprecated surface, phased out).
+            dsl_name = target
+            if kind == "tool" and _is_capitalcase_dsl_name(target):
+                target = _dsl_name_to_provider_id(target)
 
             source_order = self._coerce_non_negative_int(raw.get("source_order"), default=index)
             arguments_raw = raw.get("arguments")
@@ -1060,8 +1330,9 @@ class IRBuilder:
 
             rows.append(
                 InvocationIR(
-                    kind=kind,
-                    target=target.strip(),
+                    kind=cast(Literal["tool", "persona", "cluster", "memory", "custom"], kind),
+                    target=target,
+                    dsl_name=dsl_name,
                     arguments=arguments,
                     source_order=source_order,
                 )
@@ -1129,9 +1400,9 @@ class IRBuilder:
                 if target_id in stage_id_by_name:
                     transition.target_stage = stage_id_by_name[target_id]
                     continue
-                raise ValueError(
-                    f"Stage '{stage.name}' transition references unknown stage: {target_id}"
-                )
+                # If there's an extends clause, the target might exist in the parent.
+                # Validation will be fully completed after ScenaMerger runs.
+                continue
 
         return normalized_entry_stage
 
@@ -1185,15 +1456,16 @@ class IRBuilder:
                 return True
         return False
 
-    def _extract_parallel_qualifier(self, stage_data: dict[str, Any]) -> tuple[bool, list[InvocationIR], int | None, str | None]:
+    def _extract_parallel_qualifier(self, stage_data: dict[str, Any]) -> tuple[bool, list[InvocationIR], int | None, str | None, str | None]:
         """
-        G.3/G.5: Extract parallel qualifier and timeout from stage data.
+        G.3/G.5/J.3: Extract parallel qualifier, timeout, and strategy from stage data.
         
-        Returns: (parallel_mode, parallel_actions, timeout_ms, timeout_mode)
+        Returns: (parallel_mode, parallel_actions, timeout_ms, timeout_mode, strategy)
         - parallel_mode: True if stage has > parallel qualifier
         - parallel_actions: list of invocations from > parallel {...} block
         - timeout_ms: Timeout in milliseconds (G.5) or None
         - timeout_mode: Timeout mode "continue", "partial", "freeze" (G.5) or None
+        - strategy: concurrency strategy name from `> parallel strategy <name>` (J.3) or None
         
         NOTE: Due to parser grammar constraints, when stage body is optional,
         invocations in `> parallel { ... }` may be parsed into either:
@@ -1204,10 +1476,10 @@ class IRBuilder:
         """
         qualifier = stage_data.get("qualifier") or {}
         if not isinstance(qualifier, dict):
-            return False, [], None, None
+            return False, [], None, None, None
         
         if qualifier.get("type") != "parallel":
-            return False, [], None, None
+            return False, [], None, None, None
         
         # Parallel mode is enabled
         parallel_mode = True
@@ -1216,11 +1488,18 @@ class IRBuilder:
         timeout_ms = qualifier.get("timeout_ms")
         timeout_mode = qualifier.get("timeout_mode")
         
+        # J.3: Extract concurrency strategy name if present
+        strategy = qualifier.get("strategy")
+        if not isinstance(strategy, str) or not strategy.strip():
+            strategy = None
+        else:
+            strategy = strategy.strip()
+        
         # Try to get invocations from qualifier first (ideal case)
         parallel_invocations = qualifier.get("invocations")
         if parallel_invocations:
             invocations = self._build_stage_invocations(parallel_invocations, stage_name=stage_data.get("name", ""))
-            return parallel_mode, invocations, timeout_ms, timeout_mode
+            return parallel_mode, invocations, timeout_ms, timeout_mode, strategy
         
         # Fallback: check if invocations ended up in stage body instead
         # This handles the case where `> parallel { tool X }` parses as:
@@ -1230,10 +1509,37 @@ class IRBuilder:
         if body_invocations:
             # Use body invocations as parallel actions (they were meant for > parallel block)
             invocations = self._build_stage_invocations(body_invocations, stage_name=stage_data.get("name", ""))
-            return parallel_mode, invocations, timeout_ms, timeout_mode
+            return parallel_mode, invocations, timeout_ms, timeout_mode, strategy
         
         # Parallel mode without any invocations (just `> parallel` qualifier)
-        return parallel_mode, [], timeout_ms, timeout_mode
+        return parallel_mode, [], timeout_ms, timeout_mode, strategy
+
+    def _extract_barrier_qualifier(self, stage_data: dict[str, Any]) -> list[str]:
+        """
+        J.3: Extract barrier qualifier from stage data.
+        
+        Returns: list of stage names to barrier on (> barrier A, B)
+        """
+        qualifier = stage_data.get("qualifier") or {}
+        if not isinstance(qualifier, dict):
+            return []
+        if qualifier.get("type") != "barrier":
+            return []
+        stage = qualifier.get("stage")
+        if not isinstance(stage, str) or not stage.strip():
+            return []
+        return [stage.strip()]
+
+    def _extract_deterministic_qualifier(self, stage_data: dict[str, Any]) -> bool:
+        """
+        J.3: Extract deterministic qualifier from stage data.
+        
+        Returns: True if stage has > deterministic qualifier
+        """
+        qualifier = stage_data.get("qualifier") or {}
+        if not isinstance(qualifier, dict):
+            return False
+        return qualifier.get("type") == "deterministic"
 
     def _extract_wait_qualifier(self, stage_data: dict[str, Any]) -> list[str]:
         """
@@ -1511,6 +1817,13 @@ class IRBuilder:
         name = name_ref.name
         version = name_ref.version
 
+        extends = None
+        extends_ref = ast_assembly.get("extends")
+        if isinstance(extends_ref, dict) and "name" in extends_ref:
+            extends = f"{extends_ref['name']}@{extends_ref.get('version', '')}"
+        elif isinstance(extends_ref, str):
+            extends = extends_ref
+
         description: str | None = None
         inputs: dict[str, ValueIR] = {}
         outputs: dict[str, ValueIR] = {}
@@ -1608,6 +1921,7 @@ class IRBuilder:
             identity=identity,
             governance=governance,
             compatibility=compatibility,
+            extends=extends,
         )
 
     def build_assembly_uses(self, ast_uses: Any) -> list[UseIR]:

@@ -1,7 +1,7 @@
 /**
  * Chord ANTLR Grammar
  * Generated from spec/chord.ebnf
- * spec_sha256: 0ec873e897f7383597c9d1792332cceaf450caf4da2208d20cfc8f522df10f6a
+ * spec_sha256: d145cbe839baa244fd49dbc3a6b66846e86db41e51bdb89f4980205085332b8e
  */
 
 grammar Chord;
@@ -83,7 +83,7 @@ useProfileField
     ;
 
 identityField
-    : IDENTITY (COLON)? mapValue
+    : IDENTITY (COLON)? value
     ;
 
 governanceField
@@ -375,7 +375,7 @@ chorusCompatibilityBlock
 // ---------- Scenas ----------
 
 scenaDecl
-    : SCENA GT nameWithVersion scenaBody
+    : SCENA GT nameWithVersion ( EXTENDS nameWithVersion )? scenaBody
     ;
 
 scenaBody
@@ -401,7 +401,15 @@ scenaSection
     ;
 
 scenaStageDecl
-    : STAGE IDENTIFIER scenaStageGovernance? scenaStageQualifier? scenaStageBody
+    : STAGE IDENTIFIER (COLON scenaTypeAnchor)? scenaStageGovernance? scenaStageQualifier? scenaStageBody
+    ;
+
+scenaTypeAnchor
+    : TOOL
+    | PERSONA
+    | CLUSTER
+    | MEMORY
+    | CUSTOM
     ;
 
 scenaStageGovernance
@@ -412,10 +420,12 @@ scenaStageQualifier
     : scenaParallelQualifier
     | scenaWaitQualifier
     | scenaAggregateQualifier
+    | scenaBarrierQualifier
+    | scenaDeterministicQualifier
     ;
 
 scenaParallelQualifier
-    : GT PARALLEL (timeoutClause)?
+    : GT PARALLEL (timeoutClause)? (scenaStrategyQualifier)?
     ;
 
 timeoutClause
@@ -426,6 +436,18 @@ timeoutMode
     : CONTINUE
     | PARTIAL
     | FREEZE
+    ;
+
+scenaStrategyQualifier
+    : STRATEGY IDENTIFIER
+    ;
+
+scenaBarrierQualifier
+    : GT BARRIER IDENTIFIER
+    ;
+
+scenaDeterministicQualifier
+    : GT DETERMINISTIC
     ;
 
 scenaWaitQualifier
@@ -444,6 +466,15 @@ scenaStageItem
     : scenaInvocationStmt
     | scenaTransitionStmt
     | scenaWithBlock
+    | scenaAsBlock
+    ;
+
+scenaAsBlock
+    : AS scenaTypeAnchor scenaAsBody
+    ;
+
+scenaAsBody
+    : LBRACE (scenaInvocationStmt)* RBRACE
     ;
 
 scenaWithBlock
@@ -455,7 +486,7 @@ scenaWithBody
     ;
 
 scenaInvocationStmt
-    : (TOOL | MEMORY) IDENTIFIER scenaInvocationArgs?
+    : (scenaTypeAnchor)? IDENTIFIER scenaInvocationArgs?
     ;
 
 scenaInvocationArgs
@@ -494,7 +525,7 @@ scenaProvidersBlock
     ;
 
 scenaProviderEntry
-    : mapKey COLON mapValue
+    : mapKey COLON value
     ;
 
 scenaMemoryBlock
@@ -624,7 +655,7 @@ expansionUseEntry
 // ---------- Assemblies ----------
 
 assemblyDecl
-    : ASSEMBLY nameWithVersion assemblyBody
+    : ASSEMBLY nameWithVersion ( EXTENDS nameWithVersion )? assemblyBody
     ;
 
 assemblyBody
@@ -751,7 +782,7 @@ graphBlock
     ;
 
 graphEdge
-    : mapKey ARROW mapKey
+    : (mapKey | nameWithVersion) ARROW (mapKey | nameWithVersion)
     ;
 
 graphDirective
@@ -759,7 +790,7 @@ graphDirective
     ;
 
 assemblyNodesField
-    : NODES COLON nodesBlock
+    : NODES (COLON)? nodesBlock
     ;
 
 nodesBlock
@@ -993,7 +1024,7 @@ reference
     ;
 
 version
-    : NUMBER_LITERAL (DOT NUMBER_LITERAL)*
+    : NUMBER_LITERAL (DOT NUMBER_LITERAL)* | 'latest'
     ;
 
 // ============================================================================
@@ -1007,6 +1038,7 @@ CLUSTER             : 'cluster' ;
 ASSEMBLY            : 'assembly' ;
 CHORUS              : 'chorus' ;
 SCENA               : 'scena' ;
+EXTENDS             : 'extends' ;
 EXPANSION           : 'expansion' ;
 COGNITION           : 'cognition' ;
 CONFIG              : 'config' ;
@@ -1032,6 +1064,7 @@ RUN                 : 'run' ;
 ENTRY_STAGE         : 'entry_stage' ;
 STAGE               : 'stage' ;
 TOOL                : 'tool' ;
+CUSTOM              : 'custom' ;
 GOTO                : 'goto' ;
 WHEN                : 'when' ;
 ON_ERROR            : 'on_error' ;
@@ -1061,6 +1094,9 @@ DEFAULTS                : 'defaults' ;
 PARALLEL                : 'parallel' ;
 WAIT                    : 'wait' ;
 AGGREGATE               : 'aggregate' ;
+STRATEGY                : 'strategy' ;
+BARRIER                 : 'barrier' ;
+DETERMINISTIC           : 'deterministic' ;
 WITH                    : 'with' ;
 ALL                     : 'all' ;
 TIMEOUT                 : 'timeout' ;

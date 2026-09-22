@@ -1,5 +1,5 @@
 {
-  "production_count": 106,
+  "production_count": 113,
   "productions": [
     {
       "ast_node": "ChordFileAstNode",
@@ -321,44 +321,53 @@
     {
       "ast_node": "VersionAstNode",
       "expression": {
-        "items": [
+        "kind": "choice",
+        "options": [
           {
-            "kind": "ref",
-            "name": "Digit"
-          },
-          {
-            "kind": "repeat",
-            "value": {
-              "kind": "choice",
-              "options": [
-                {
-                  "kind": "ref",
-                  "name": "Digit"
-                },
-                {
-                  "items": [
-                    {
-                      "kind": "literal",
-                      "value": "\".\""
-                    },
+            "items": [
+              {
+                "kind": "ref",
+                "name": "Digit"
+              },
+              {
+                "kind": "repeat",
+                "value": {
+                  "kind": "choice",
+                  "options": [
                     {
                       "kind": "ref",
                       "name": "Digit"
+                    },
+                    {
+                      "items": [
+                        {
+                          "kind": "literal",
+                          "value": "\".\""
+                        },
+                        {
+                          "kind": "ref",
+                          "name": "Digit"
+                        }
+                      ],
+                      "kind": "sequence"
                     }
-                  ],
-                  "kind": "sequence"
+                  ]
                 }
-              ]
-            }
+              }
+            ],
+            "kind": "sequence"
+          },
+          {
+            "kind": "literal",
+            "value": "\"latest\""
           }
-        ],
-        "kind": "sequence"
+        ]
       },
       "fields": [
         {
           "name": "digit",
           "repeated": false,
-          "required": true,
+          "required": false,
           "source": "Digit"
         },
         {
@@ -369,7 +378,7 @@
         }
       ],
       "name": "Version",
-      "rhs": "Digit { Digit | \".\" Digit }"
+      "rhs": "Digit { Digit | \".\" Digit } | \"latest\""
     },
     {
       "ast_node": "NameWithVersionAstNode",
@@ -603,12 +612,44 @@
           {
             "kind": "literal",
             "value": "\"defaults\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"parallel\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"wait\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"aggregate\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"with\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"timeout\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"continue\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"partial\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"freeze\""
           }
         ]
       },
       "fields": [],
       "name": "ReservedKeyword",
-      "rhs": "\"persona\" | \"cluster\" | \"assembly\" | \"chorus\" | \"scena\" | \"stage\" | \"tool\" | \"goto\" | \"when\" | \"on_error\" | \"cognition\" | \"config\" | \"node\" | \"using\" | \"args\" | \"assemblies\" | \"routing\" | \"providers\" | \"models\" | \"execution\" | \"memory\" | \"phases\" | \"resources\" | \"ingress\" | \"allow\" | \"deny\" | \"registry\" | \"run\" | \"output\" | \"return\" | \"true\" | \"false\" | \"null\" | \"metadata\" | \"profile\" | \"posture\" | \"use\" | \"uses\" | \"identity\" | \"governance\" | \"behavioral\" | \"lifecycle\" | \"forensics\" | \"ethics\" | \"compatibility\" | \"requires\" | \"forbids\" | \"defaults\""
+      "rhs": "\"persona\" | \"cluster\" | \"assembly\" | \"chorus\" | \"scena\" | \"stage\" | \"tool\" | \"goto\" | \"when\" | \"on_error\" | \"cognition\" | \"config\" | \"node\" | \"using\" | \"args\" | \"assemblies\" | \"routing\" | \"providers\" | \"models\" | \"execution\" | \"memory\" | \"phases\" | \"resources\" | \"ingress\" | \"allow\" | \"deny\" | \"registry\" | \"run\" | \"output\" | \"return\" | \"true\" | \"false\" | \"null\" | \"metadata\" | \"profile\" | \"posture\" | \"use\" | \"uses\" | \"identity\" | \"governance\" | \"behavioral\" | \"lifecycle\" | \"forensics\" | \"ethics\" | \"compatibility\" | \"requires\" | \"forbids\" | \"defaults\" | \"parallel\" | \"wait\" | \"aggregate\" | \"with\" | \"timeout\" | \"continue\" | \"partial\" | \"freeze\""
     },
     {
       "ast_node": "ReferencePartAstNode",
@@ -3502,6 +3543,30 @@
             "name": "_"
           },
           {
+            "kind": "optional",
+            "value": {
+              "items": [
+                {
+                  "kind": "literal",
+                  "value": "\"extends\""
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                },
+                {
+                  "kind": "ref",
+                  "name": "NameWithVersion"
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                }
+              ],
+              "kind": "sequence"
+            }
+          },
+          {
             "kind": "ref",
             "name": "ScenaBody"
           }
@@ -3522,6 +3587,18 @@
           "source": "NameWithVersion"
         },
         {
+          "name": "_",
+          "repeated": false,
+          "required": false,
+          "source": "_"
+        },
+        {
+          "name": "name_with_version",
+          "repeated": false,
+          "required": false,
+          "source": "NameWithVersion"
+        },
+        {
           "name": "scena_body",
           "repeated": false,
           "required": true,
@@ -3529,7 +3606,7 @@
         }
       ],
       "name": "ScenaDecl",
-      "rhs": "\"scena\" _ \">\" _ NameWithVersion _ ScenaBody"
+      "rhs": "\"scena\" _ \">\" _ NameWithVersion _ [ \"extends\" _ NameWithVersion _ ] ScenaBody"
     },
     {
       "ast_node": "ScenaBodyAstNode",
@@ -3632,6 +3709,10 @@
           },
           {
             "kind": "ref",
+            "name": "ScenaEntryStageField"
+          },
+          {
+            "kind": "ref",
             "name": "ScenaStageDecl"
           },
           {
@@ -3708,6 +3789,12 @@
           "source": "ScenaRunBlock"
         },
         {
+          "name": "scena_entry_stage_field",
+          "repeated": false,
+          "required": false,
+          "source": "ScenaEntryStageField"
+        },
+        {
           "name": "scena_stage_decl",
           "repeated": false,
           "required": false,
@@ -3739,7 +3826,7 @@
         }
       ],
       "name": "ScenaSection",
-      "rhs": "ScenaResourcesBlock | ScenaProvidersBlock | ScenaMemoryBlock | ScenaSafetyBlock | ScenaIngressBlock | ScenaAllowBlock | ScenaDenyBlock | ScenaRegistryBlock | ScenaRunBlock | ScenaStageDecl | ScenaUsesField | ScenaMetadataBlock | ScenaGovernanceBlock | ScenaCompatibilityBlock"
+      "rhs": "ScenaResourcesBlock | ScenaProvidersBlock | ScenaMemoryBlock | ScenaSafetyBlock | ScenaIngressBlock | ScenaAllowBlock | ScenaDenyBlock | ScenaRegistryBlock | ScenaRunBlock | ScenaEntryStageField | ScenaStageDecl | ScenaUsesField | ScenaMetadataBlock | ScenaGovernanceBlock | ScenaCompatibilityBlock"
     },
     {
       "ast_node": "ScenaStageDeclAstNode",
@@ -3766,8 +3853,48 @@
             "value": {
               "items": [
                 {
+                  "kind": "literal",
+                  "value": "\":\""
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                },
+                {
+                  "kind": "ref",
+                  "name": "ScenaTypeAnchor"
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                }
+              ],
+              "kind": "sequence"
+            }
+          },
+          {
+            "kind": "optional",
+            "value": {
+              "items": [
+                {
                   "kind": "ref",
                   "name": "ScenaStageGovernance"
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                }
+              ],
+              "kind": "sequence"
+            }
+          },
+          {
+            "kind": "optional",
+            "value": {
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "ScenaStageQualifier"
                 },
                 {
                   "kind": "ref",
@@ -3798,16 +3925,28 @@
           "source": "Identifier"
         },
         {
+          "name": "_",
+          "repeated": false,
+          "required": false,
+          "source": "_"
+        },
+        {
+          "name": "scena_type_anchor",
+          "repeated": false,
+          "required": false,
+          "source": "ScenaTypeAnchor"
+        },
+        {
           "name": "scena_stage_governance",
           "repeated": false,
           "required": false,
           "source": "ScenaStageGovernance"
         },
         {
-          "name": "_",
+          "name": "scena_stage_qualifier",
           "repeated": false,
           "required": false,
-          "source": "_"
+          "source": "ScenaStageQualifier"
         },
         {
           "name": "scena_stage_body",
@@ -3817,7 +3956,115 @@
         }
       ],
       "name": "ScenaStageDecl",
-      "rhs": "\"stage\" _ Identifier _ [ ScenaStageGovernance _ ] ScenaStageBody"
+      "rhs": "\"stage\" _ Identifier _ [ \":\" _ ScenaTypeAnchor _ ] [ ScenaStageGovernance _ ] [ ScenaStageQualifier _ ] ScenaStageBody"
+    },
+    {
+      "ast_node": "ScenaTypeAnchorAstNode",
+      "expression": {
+        "kind": "choice",
+        "options": [
+          {
+            "kind": "literal",
+            "value": "\"tool\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"persona\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"cluster\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"memory\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"custom\""
+          }
+        ]
+      },
+      "fields": [],
+      "name": "ScenaTypeAnchor",
+      "rhs": "\"tool\" | \"persona\" | \"cluster\" | \"memory\" | \"custom\""
+    },
+    {
+      "ast_node": "TimeoutClauseAstNode",
+      "expression": {
+        "items": [
+          {
+            "kind": "literal",
+            "value": "\"timeout\""
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "ref",
+            "name": "Integer"
+          },
+          {
+            "kind": "literal",
+            "value": "\"s\""
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "ref",
+            "name": "TimeoutMode"
+          }
+        ],
+        "kind": "sequence"
+      },
+      "fields": [
+        {
+          "name": "_",
+          "repeated": false,
+          "required": true,
+          "source": "_"
+        },
+        {
+          "name": "integer",
+          "repeated": false,
+          "required": true,
+          "source": "Integer"
+        },
+        {
+          "name": "timeout_mode",
+          "repeated": false,
+          "required": true,
+          "source": "TimeoutMode"
+        }
+      ],
+      "name": "TimeoutClause",
+      "rhs": "\"timeout\" _ Integer \"s\" _ TimeoutMode"
+    },
+    {
+      "ast_node": "TimeoutModeAstNode",
+      "expression": {
+        "kind": "choice",
+        "options": [
+          {
+            "kind": "literal",
+            "value": "\"continue\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"partial\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"freeze\""
+          }
+        ]
+      },
+      "fields": [],
+      "name": "TimeoutMode",
+      "rhs": "\"continue\" | \"partial\" | \"freeze\""
     },
     {
       "ast_node": "ScenaStageBodyAstNode",
@@ -3889,6 +4136,14 @@
           {
             "kind": "ref",
             "name": "ScenaTransitionStmt"
+          },
+          {
+            "kind": "ref",
+            "name": "ScenaWithBlock"
+          },
+          {
+            "kind": "ref",
+            "name": "ScenaAsBlock"
           }
         ]
       },
@@ -3904,10 +4159,250 @@
           "repeated": false,
           "required": false,
           "source": "ScenaTransitionStmt"
+        },
+        {
+          "name": "scena_with_block",
+          "repeated": false,
+          "required": false,
+          "source": "ScenaWithBlock"
+        },
+        {
+          "name": "scena_as_block",
+          "repeated": false,
+          "required": false,
+          "source": "ScenaAsBlock"
         }
       ],
       "name": "ScenaStageItem",
-      "rhs": "ScenaInvocationStmt | ScenaTransitionStmt"
+      "rhs": "ScenaInvocationStmt | ScenaTransitionStmt | ScenaWithBlock | ScenaAsBlock"
+    },
+    {
+      "ast_node": "ScenaAsBlockAstNode",
+      "expression": {
+        "items": [
+          {
+            "kind": "literal",
+            "value": "\"as\""
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "ref",
+            "name": "ScenaTypeAnchor"
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "ref",
+            "name": "ScenaAsBody"
+          }
+        ],
+        "kind": "sequence"
+      },
+      "fields": [
+        {
+          "name": "_",
+          "repeated": false,
+          "required": true,
+          "source": "_"
+        },
+        {
+          "name": "scena_type_anchor",
+          "repeated": false,
+          "required": true,
+          "source": "ScenaTypeAnchor"
+        },
+        {
+          "name": "scena_as_body",
+          "repeated": false,
+          "required": true,
+          "source": "ScenaAsBody"
+        }
+      ],
+      "name": "ScenaAsBlock",
+      "rhs": "\"as\" _ ScenaTypeAnchor _ ScenaAsBody"
+    },
+    {
+      "ast_node": "ScenaAsBodyAstNode",
+      "expression": {
+        "items": [
+          {
+            "kind": "literal",
+            "value": "\"{\""
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "repeat",
+            "value": {
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "ScenaInvocationStmt"
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                }
+              ],
+              "kind": "sequence"
+            }
+          },
+          {
+            "kind": "literal",
+            "value": "\"}\""
+          }
+        ],
+        "kind": "sequence"
+      },
+      "fields": [
+        {
+          "name": "_",
+          "repeated": false,
+          "required": true,
+          "source": "_"
+        },
+        {
+          "name": "scena_invocation_stmt",
+          "repeated": true,
+          "required": false,
+          "source": "ScenaInvocationStmt"
+        },
+        {
+          "name": "_",
+          "repeated": true,
+          "required": false,
+          "source": "_"
+        }
+      ],
+      "name": "ScenaAsBody",
+      "rhs": "\"{\" _ { ScenaInvocationStmt _ } \"}\""
+    },
+    {
+      "ast_node": "ScenaWithBlockAstNode",
+      "expression": {
+        "items": [
+          {
+            "kind": "literal",
+            "value": "\"with\""
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "group",
+            "value": {
+              "kind": "choice",
+              "options": [
+                {
+                  "kind": "ref",
+                  "name": "Identifier"
+                },
+                {
+                  "kind": "literal",
+                  "value": "\"all\""
+                }
+              ]
+            }
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "ref",
+            "name": "ScenaWithBody"
+          }
+        ],
+        "kind": "sequence"
+      },
+      "fields": [
+        {
+          "name": "_",
+          "repeated": false,
+          "required": true,
+          "source": "_"
+        },
+        {
+          "name": "identifier",
+          "repeated": false,
+          "required": false,
+          "source": "Identifier"
+        },
+        {
+          "name": "scena_with_body",
+          "repeated": false,
+          "required": true,
+          "source": "ScenaWithBody"
+        }
+      ],
+      "name": "ScenaWithBlock",
+      "rhs": "\"with\" _ (Identifier | \"all\") _ ScenaWithBody"
+    },
+    {
+      "ast_node": "ScenaWithBodyAstNode",
+      "expression": {
+        "items": [
+          {
+            "kind": "literal",
+            "value": "\"{\""
+          },
+          {
+            "kind": "ref",
+            "name": "_"
+          },
+          {
+            "kind": "repeat",
+            "value": {
+              "items": [
+                {
+                  "kind": "ref",
+                  "name": "ScenaInvocationStmt"
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                }
+              ],
+              "kind": "sequence"
+            }
+          },
+          {
+            "kind": "literal",
+            "value": "\"}\""
+          }
+        ],
+        "kind": "sequence"
+      },
+      "fields": [
+        {
+          "name": "_",
+          "repeated": false,
+          "required": true,
+          "source": "_"
+        },
+        {
+          "name": "scena_invocation_stmt",
+          "repeated": true,
+          "required": false,
+          "source": "ScenaInvocationStmt"
+        },
+        {
+          "name": "_",
+          "repeated": true,
+          "required": false,
+          "source": "_"
+        }
+      ],
+      "name": "ScenaWithBody",
+      "rhs": "\"{\" _ { ScenaInvocationStmt _ } \"}\""
     },
     {
       "ast_node": "ScenaMemoryBlockAstNode",
@@ -4615,6 +5110,30 @@
             "name": "_"
           },
           {
+            "kind": "optional",
+            "value": {
+              "items": [
+                {
+                  "kind": "literal",
+                  "value": "\"extends\""
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                },
+                {
+                  "kind": "ref",
+                  "name": "NameWithVersion"
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                }
+              ],
+              "kind": "sequence"
+            }
+          },
+          {
             "kind": "ref",
             "name": "AssemblyBody"
           }
@@ -4635,6 +5154,18 @@
           "source": "NameWithVersion"
         },
         {
+          "name": "_",
+          "repeated": false,
+          "required": false,
+          "source": "_"
+        },
+        {
+          "name": "name_with_version",
+          "repeated": false,
+          "required": false,
+          "source": "NameWithVersion"
+        },
+        {
           "name": "assembly_body",
           "repeated": false,
           "required": true,
@@ -4642,7 +5173,7 @@
         }
       ],
       "name": "AssemblyDecl",
-      "rhs": "\"assembly\" _ NameWithVersion _ AssemblyBody"
+      "rhs": "\"assembly\" _ NameWithVersion _ [ \"extends\" _ NameWithVersion _ ] AssemblyBody"
     },
     {
       "ast_node": "AssemblyBodyAstNode",
@@ -6234,5 +6765,5 @@
   ],
   "schema_version": "ast-model-v2/1.0",
   "source": "spec/chord.ebnf",
-  "spec_sha256": "322a45bc01980d4a97b909bd46f2c1c48b344ebcb844dd660a35e4a3fa01fd18"
+  "spec_sha256": "d145cbe839baa244fd49dbc3a6b66846e86db41e51bdb89f4980205085332b8e"
 }

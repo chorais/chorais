@@ -106,6 +106,7 @@ from chord.ir.types import (
     StringIR,
     ValueIR,
     DenyEffectiveIR,
+    ConcurrencyDeterminismIR,
 )
 
 
@@ -2353,6 +2354,7 @@ class EffectiveIRBuilder:
         effective = EffectiveAssemblyIR(
             name=assembly_ir.name,
             version=assembly_ir.version,
+            extends=assembly_ir.extends,
             description=assembly_ir.description,
             metadata=resolved_metadata,
             inputs=resolved_inputs,
@@ -2366,6 +2368,10 @@ class EffectiveIRBuilder:
             profile=assembly_ir.profile,
             overrides_applied=True,
             governance_envelope=governance_envelope,
+            origins=copy.deepcopy(getattr(assembly_ir, "origins", {})),
+            merge_report=copy.deepcopy(getattr(assembly_ir, "merge_report", {"parent_chain": [], "fragment_order": [], "override_map": {}})),
+            conflicts=copy.deepcopy(getattr(assembly_ir, "conflicts", [])),
+            inheritance_traces=copy.deepcopy(getattr(assembly_ir, "inheritance_traces", [])),
         )
 
         # Normalize graph into execution-ready form. Connectivity strictness is
@@ -3076,6 +3082,7 @@ class EffectiveIRBuilder:
         return ScenaEffectiveIR(
             name=scena_ir.name,
             version=scena_ir.version,
+            extends=scena_ir.extends,
             resources=ResourcesEffectiveIR(categories=resources),
             providers=ProviderConfigEffectiveIR(values=copy.deepcopy(scena_ir.providers.values)),
             memory=MemoryConfigEffectiveIR(values=copy.deepcopy(scena_ir.memory.values)),
@@ -3094,6 +3101,13 @@ class EffectiveIRBuilder:
             artifact_graph=artifact_graph,
             metadata=metadata_values,
             governance_envelope=governance_envelope,
+            origins=copy.deepcopy(getattr(scena_ir, "origins", {})),
+            merge_report=copy.deepcopy(getattr(scena_ir, "merge_report", {"parent_chain": [], "fragment_order": [], "override_map": {}})),
+            conflicts=copy.deepcopy(getattr(scena_ir, "conflicts", [])),
+            inheritance_traces=copy.deepcopy(getattr(scena_ir, "inheritance_traces", [])),
+            stage_order=list(getattr(scena_ir, "stage_order", [])),
+            concurrency_determinism=copy.deepcopy(getattr(scena_ir, "concurrency_determinism", ConcurrencyDeterminismIR())),
+            replay_metadata=copy.deepcopy(getattr(scena_ir, "replay_metadata", {})),
         )
 
     def _copy_scena_stages(self, stages: dict[str, StageIR]) -> dict[str, StageIR]:
@@ -3109,6 +3123,7 @@ class EffectiveIRBuilder:
                     InvocationIR(
                         kind=inv.kind,
                         target=inv.target,
+                        dsl_name=inv.dsl_name,
                         arguments={
                             key: copy.deepcopy(inv.arguments[key])
                             for key in sorted(inv.arguments)
@@ -3127,6 +3142,7 @@ class EffectiveIRBuilder:
                         target_stage=transition.target_stage,
                         predicate=transition.predicate,
                         source_order=transition.source_order,
+                        origin=getattr(transition, "origin", None),
                     )
                     for transition in stage.transitions
                 ],
@@ -3142,6 +3158,25 @@ class EffectiveIRBuilder:
                     }
                 )
 
+            parallel_actions = sorted(
+                [
+                    InvocationIR(
+                        kind=inv.kind,
+                        target=inv.target,
+                        dsl_name=inv.dsl_name,
+                        arguments={
+                            key: copy.deepcopy(inv.arguments[key])
+                            for key in sorted(inv.arguments)
+                        },
+                        source_order=inv.source_order,
+                        seq=inv.seq,
+                        logical_tick=inv.logical_tick,
+                    )
+                    for inv in stage.parallel_actions
+                ],
+                key=lambda item: (item.source_order, item.kind, item.target),
+            )
+
             copied[stage_id] = StageIR(
                 id=stage.id,
                 name=stage.name,
@@ -3149,6 +3184,28 @@ class EffectiveIRBuilder:
                 transitions=transitions,
                 governance=governance,
                 source_order=stage.source_order,
+                origin=getattr(stage, "origin", None),
+                implicit_next=stage.implicit_next,
+                original_transitions_count=stage.original_transitions_count,
+                implicit_when_true=stage.implicit_when_true,
+                implicit_error_fallback=stage.implicit_error_fallback,
+                implicit_self_loop=stage.implicit_self_loop,
+                parallel_mode=stage.parallel_mode,
+                parallel_actions=parallel_actions,
+                wait_for=list(stage.wait_for),
+                aggregate_mode=stage.aggregate_mode,
+                with_blocks=copy.deepcopy(stage.with_blocks),
+                timeout_ms=stage.timeout_ms,
+                timeout_mode=stage.timeout_mode,
+                seq=stage.seq,
+                canonical_order=stage.canonical_order,
+                logical_tick=stage.logical_tick,
+                parallel_strategy=stage.parallel_strategy,
+                deterministic=stage.deterministic,
+                barrier_stages=list(stage.barrier_stages),
+                dependency_edges=copy.deepcopy(stage.dependency_edges),
+                replay_metadata=copy.deepcopy(stage.replay_metadata),
+                stage_type=stage.stage_type,
             )
 
         return copied

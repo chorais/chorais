@@ -28,6 +28,8 @@ class _BootstrapRegistry:
         return {}
 
 
+from chord.lowering.scena_merge import ScenaMerger
+
 @dataclass(frozen=True)
 class PipelineArtifacts:
     ast: dict[str, Any]

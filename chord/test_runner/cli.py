@@ -168,11 +168,34 @@ def run_diagnostics(
     target: str | None = None,
     encoding: str = "utf-8",
     no_color: bool = False,
+    origins: bool = False,
+    inheritance: bool = False,
+    conflicts: bool = False,
+    traces: bool = False,
+    round_trip: bool = False,
+    output_format: str | None = None,
+    quiet: bool = False,
 ) -> int:
     """Run diagnostics command entrypoint through adapter wrappers.
 
-    TODO: Add explicit diagnostics schema-version selection when versioned payloads are introduced.
+    Supports H.3.4 inheritance inspection flags:
+    - origins: Show origin map
+    - inheritance: Show parent chain + merge report
+    - conflicts: Show inheritance conflicts
+    - traces: Show inheritance traces
+    - round_trip: Verify deterministic round-trip
     """
+    from chord.cli_helpers.inspector import (
+        inspect_scena_origins,
+        inspect_scena_inheritance,
+        inspect_scena_conflicts,
+        inspect_scena_traces,
+        inspect_assembly_origins,
+        inspect_assembly_inheritance,
+        inspect_assembly_conflicts,
+        inspect_assembly_traces,
+    )
+    
     reporter = DiagnosticsReporter(no_color=no_color)
     try:
         if command == "explain":
@@ -184,6 +207,61 @@ def run_diagnostics(
             reporter.error(f"unsupported diagnostics command: {command}")
             return 1
 
+        # H.3.4: Handle inheritance inspection flags
+        if target in ("scena", "assembly") and any([origins, inheritance, conflicts, traces, round_trip]):
+            # Build effective IR object directly (not dict)
+            loaded = loader.load_chord_file(path, encoding=encoding)
+            ir_artifacts = ir_adapter.build_ir(loaded.source, filename=loaded.filename)
+            effective_artifacts = effective_ir_adapter.build_effective_ir(ir_artifacts.file_ir)
+            effective_ir = effective_artifacts.effective_ir
+            
+            if not effective_ir:
+                reporter.error(f"Failed to build EffectiveIR for {target}")
+                return 1
+            
+            output_format = output_format or "text"
+            
+            # Build output based on requested flags
+            outputs = []
+            
+            if quiet:
+                # In quiet mode, only show conflicts
+                if target == "scena":
+                    outputs.append(inspect_scena_conflicts(effective_ir, output_format, no_color))
+                else:
+                    outputs.append(inspect_assembly_conflicts(effective_ir, output_format, no_color))
+            else:
+                # Show all requested sections
+                if origins or not any([inheritance, conflicts, traces, round_trip]):
+                    if target == "scena":
+                        outputs.append(inspect_scena_origins(effective_ir, output_format, no_color))
+                    else:
+                        outputs.append(inspect_assembly_origins(effective_ir, output_format, no_color))
+                
+                if inheritance:
+                    if target == "scena":
+                        outputs.append(inspect_scena_inheritance(effective_ir, output_format, no_color))
+                    else:
+                        outputs.append(inspect_assembly_inheritance(effective_ir, output_format, no_color))
+                
+                if conflicts:
+                    if target == "scena":
+                        outputs.append(inspect_scena_conflicts(effective_ir, output_format, no_color))
+                    else:
+                        outputs.append(inspect_assembly_conflicts(effective_ir, output_format, no_color))
+                
+                if traces:
+                    if target == "scena":
+                        outputs.append(inspect_scena_traces(effective_ir, output_format, no_color))
+                    else:
+                        outputs.append(inspect_assembly_traces(effective_ir, output_format, no_color))
+            
+            # Print outputs
+            output_str = "\n\n".join(outputs) if output_format == "text" else "\n".join(outputs)
+            print(output_str)
+            return 0
+
+        # Standard inspect targets
         if target == "scena":
             payload = collect_scena_dump(path, encoding=encoding)
             reporter.report_inspect("scena", payload)
@@ -197,6 +275,11 @@ def run_diagnostics(
         if target == "effective-ir":
             payload = collect_effective_ir_dump(path, encoding=encoding)
             reporter.report_inspect("effective-ir", payload)
+            return 0
+
+        if target == "assembly":
+            payload = collect_effective_ir_dump(path, encoding=encoding)  # Same collection for now
+            reporter.report_inspect("assembly", payload)
             return 0
 
         reporter.error(f"unsupported inspect target: {target}")

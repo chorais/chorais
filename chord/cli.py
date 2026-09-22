@@ -224,7 +224,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     inspect_subparsers = inspect_parser.add_subparsers(dest="inspect_target", required=True)
 
-    for inspect_target in ("scena", "ir", "effective-ir"):
+    for inspect_target in ("scena", "ir", "effective-ir", "assembly"):
         target_parser = inspect_subparsers.add_parser(
             inspect_target,
             help=f"Inspect {inspect_target} diagnostics output.",
@@ -241,6 +241,123 @@ def _build_parser() -> argparse.ArgumentParser:
             choices=["text", "json", "yaml"],
             help="Output format (text, json, yaml). Overrides CHORAIS_OUTPUT_FORMAT.",
         )
+        
+        # H.3.4 Inheritance inspection flags (only for scena/assembly)
+        if inspect_target in ("scena", "assembly"):
+            target_parser.add_argument(
+                "--origins",
+                action="store_true",
+                help="Show origin map (where each element came from)",
+            )
+            target_parser.add_argument(
+                "--inheritance",
+                action="store_true",
+                help="Show parent chain + merge report",
+            )
+            target_parser.add_argument(
+                "--conflicts",
+                action="store_true",
+                help="Show inheritance conflicts",
+            )
+            target_parser.add_argument(
+                "--traces",
+                action="store_true",
+                help="Show InheritanceTrace events",
+            )
+            target_parser.add_argument(
+                "--round-trip",
+                action="store_true",
+                help="Verify deterministic round-trip stability",
+            )
+
+    # H.3.4 Inheritance command (shorthand alias for inspect --inheritance --traces)
+    inheritance_parser = subparsers.add_parser(
+        "inheritance",
+        help="Inspect inheritance semantics (shorthand for inspect --inheritance --traces).",
+        description="Show full inheritance diagnostics: parent chain, merge report, origins, conflicts, traces.",
+    )
+    inheritance_subparsers = inheritance_parser.add_subparsers(dest="inheritance_target", required=True)
+    
+    for inheritance_target in ("scena", "assembly"):
+        target_parser = inheritance_subparsers.add_parser(
+            inheritance_target,
+            help=f"Inspect {inheritance_target} inheritance semantics.",
+            description=f"Show all inheritance information for {inheritance_target}.",
+        )
+        target_parser.add_argument("path", help="Path to the .chord source file")
+        target_parser.add_argument(
+            "--encoding",
+            default="utf-8",
+            help="File encoding for reading source (default: utf-8)",
+        )
+        target_parser.add_argument(
+            "--output",
+            choices=["text", "json", "yaml"],
+            help="Output format (text, json, yaml)",
+        )
+        target_parser.add_argument(
+            "--quiet",
+            action="store_true",
+            help="Show conflicts only",
+        )
+
+    # Config command group for managing defaults
+    config_parser = subparsers.add_parser(
+        "config",
+        help="Manage Chorais configuration and defaults.",
+        description="Commands for viewing, validating, editing, and resetting configuration files.",
+    )
+    config_subparsers = config_parser.add_subparsers(dest="config_command", required=True)
+
+    # config list
+    list_parser = config_subparsers.add_parser(
+        "list",
+        help="Show loaded defaults and config sources.",
+    )
+    list_parser.add_argument(
+        "--format",
+        choices=["text", "json", "yaml"],
+        default="text",
+        help="Output format (default: text)",
+    )
+    list_parser.add_argument(
+        "--persona-only",
+        action="store_true",
+        help="Show only persona defaults",
+    )
+    list_parser.add_argument(
+        "--sources-only",
+        action="store_true",
+        help="Show only config file locations",
+    )
+
+    # config validate
+    validate_parser = config_subparsers.add_parser(
+        "validate",
+        help="Validate configuration files.",
+    )
+
+    # config edit
+    edit_parser = config_subparsers.add_parser(
+        "edit",
+        help="Edit configuration file in $EDITOR.",
+    )
+    edit_parser.add_argument(
+        "--project",
+        action="store_true",
+        help="Edit project config (./chorais.yaml) instead of user config",
+    )
+
+    # config reset
+    reset_parser = config_subparsers.add_parser(
+        "reset",
+        help="Reset configuration to built-in defaults.",
+    )
+    reset_parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Skip confirmation prompt",
+    )
 
     return parser
 
@@ -250,9 +367,38 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     set_global_no_color(getattr(args, "no_color", False))
 
-    if args.command not in {"run", "test", "explain", "inspect", "visualise"}:
+    if args.command not in {"run", "test", "explain", "inspect", "inheritance", "visualise", "config"}:
         parser.print_help()
         return 2
+
+    # Handle config command
+    if args.command == "config":
+        from chord.cli_helpers.config_commands import (
+            list_command,
+            validate_command,
+            edit_command,
+            reset_command,
+        )
+        
+        if args.config_command == "list":
+            list_command(
+                format=args.format,
+                persona_only=args.persona_only,
+                sources_only=args.sources_only,
+            )
+            return 0
+        elif args.config_command == "validate":
+            validate_command()
+            return 0
+        elif args.config_command == "edit":
+            edit_command(project=args.project)
+            return 0
+        elif args.config_command == "reset":
+            reset_command(force=args.force)
+            return 0
+        else:
+            parser.print_help()
+            return 2
 
     # Handle visualise command
     if args.command == "visualise":
@@ -273,6 +419,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             target=args.inspect_target,
             encoding=args.encoding,
             no_color=getattr(args, "no_color", False),
+            origins=getattr(args, "origins", False),
+            inheritance=getattr(args, "inheritance", False),
+            conflicts=getattr(args, "conflicts", False),
+            traces=getattr(args, "traces", False),
+            round_trip=getattr(args, "round_trip", False),
+            output_format=getattr(args, "output", None),
         )
 
     if args.command == "run":
@@ -309,6 +461,23 @@ def main(argv: Sequence[str] | None = None) -> int:
             update_golden=getattr(args, "update_golden", False),
             generate_golden=getattr(args, "generate_golden", False),
             suppress_golden_warning=getattr(args, "no_golden_warning", False),
+        )
+    
+    # Handle inheritance command (shorthand for inspect --inheritance --traces)
+    if args.command == "inheritance":
+        return run_test_runner_diagnostics(
+            args.path,
+            command="inspect",
+            target=args.inheritance_target,
+            encoding=args.encoding,
+            no_color=getattr(args, "no_color", False),
+            origins=True,  # Always show origins
+            inheritance=True,  # Always show inheritance
+            conflicts=True,  # Always show conflicts
+            traces=True,  # Always show traces
+            round_trip=False,
+            output_format=getattr(args, "output", None),
+            quiet=getattr(args, "quiet", False),
         )
 
     return 0

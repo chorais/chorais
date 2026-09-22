@@ -327,6 +327,7 @@ class _Emitter:
             hooks=ir.hooks,
             signals=ir.signals,
             overrides=ir.overrides,
+            extends=getattr(ir, "extends", None),
         )
 
     def _emit_effective_assembly(self, ir: EffectiveAssemblyIR) -> list[str]:
@@ -346,6 +347,7 @@ class _Emitter:
             hooks=ir.hooks,
             signals=ir.signals,
             overrides=[],
+            extends=getattr(ir, "extends", None),
         )
 
     def _emit_assembly_common(
@@ -365,8 +367,12 @@ class _Emitter:
         hooks: dict[str, HookIR],
         signals: dict[str, SignalIR],
         overrides: list[OverrideIR],
+        extends: str | None = None,
     ) -> list[str]:
-        lines = [f"assembly {name}@{version} {{"]
+        if extends:
+            lines = [f"assembly {name}@{version} extends {extends} {{"]
+        else:
+            lines = [f"assembly {name}@{version} {{"]
         sections: list[list[str]] = []
 
         if description is not None:

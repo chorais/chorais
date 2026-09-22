@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-SPEC_SHA256 = "322a45bc01980d4a97b909bd46f2c1c48b344ebcb844dd660a35e4a3fa01fd18"
+SPEC_SHA256 = "d145cbe839baa244fd49dbc3a6b66846e86db41e51bdb89f4980205085332b8e"
 
 @dataclass(frozen=True, slots=True)
 class ProductionNode:
@@ -338,6 +338,21 @@ class ScenaStageDeclAstNode(ProductionNode):
     value: Any = None
 
 @dataclass(frozen=True, slots=True)
+class ScenaTypeAnchorAstNode(ProductionNode):
+    production: str = "ScenaTypeAnchor"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class TimeoutClauseAstNode(ProductionNode):
+    production: str = "TimeoutClause"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class TimeoutModeAstNode(ProductionNode):
+    production: str = "TimeoutMode"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
 class ScenaStageBodyAstNode(ProductionNode):
     production: str = "ScenaStageBody"
     value: Any = None
@@ -345,6 +360,26 @@ class ScenaStageBodyAstNode(ProductionNode):
 @dataclass(frozen=True, slots=True)
 class ScenaStageItemAstNode(ProductionNode):
     production: str = "ScenaStageItem"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class ScenaAsBlockAstNode(ProductionNode):
+    production: str = "ScenaAsBlock"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class ScenaAsBodyAstNode(ProductionNode):
+    production: str = "ScenaAsBody"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class ScenaWithBlockAstNode(ProductionNode):
+    production: str = "ScenaWithBlock"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class ScenaWithBodyAstNode(ProductionNode):
+    production: str = "ScenaWithBody"
     value: Any = None
 
 @dataclass(frozen=True, slots=True)
@@ -608,8 +643,15 @@ PRODUCTION_INDEX = {
     "ScenaBody": ScenaBodyAstNode,
     "ScenaSection": ScenaSectionAstNode,
     "ScenaStageDecl": ScenaStageDeclAstNode,
+    "ScenaTypeAnchor": ScenaTypeAnchorAstNode,
+    "TimeoutClause": TimeoutClauseAstNode,
+    "TimeoutMode": TimeoutModeAstNode,
     "ScenaStageBody": ScenaStageBodyAstNode,
     "ScenaStageItem": ScenaStageItemAstNode,
+    "ScenaAsBlock": ScenaAsBlockAstNode,
+    "ScenaAsBody": ScenaAsBodyAstNode,
+    "ScenaWithBlock": ScenaWithBlockAstNode,
+    "ScenaWithBody": ScenaWithBodyAstNode,
     "ScenaMemoryBlock": ScenaMemoryBlockAstNode,
     "ScenaMemoryEntry": ScenaMemoryEntryAstNode,
     "ScenaSafetyBlock": ScenaSafetyBlockAstNode,

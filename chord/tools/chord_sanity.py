@@ -5,6 +5,10 @@ Chord Syntax Sanity Utility (Batch G.6)
 Validates Chord files through complete round-trip: parse → AST → IR → EffectiveIR → raise → re-parse.
 Ensures syntax correctness and semantic equivalence before/after round-trip.
 
+Supports two validation modes:
+  - Scena files: full scena round-trip with EffectiveIR comparison
+  - Expansion files: file-level IR round-trip (AST → FileIR → Chord → AST)
+
 Usage:
     chord-sanity <directory>
     chord-sanity <directory> --json
@@ -66,7 +70,8 @@ class ChordSanityChecker:
         try:
             from chord.parser.ast import parse_chord_file, parse_chord_text
             from chord.ir.builder import IRBuilder
-            from chord.ir.raising import raise_scena_to_chord
+            from chord.ir.raising import raise_scena_to_chord, raise_chord_file
+            from chord.bootstrap.chord_to_scena import _generate_default_scena
         except (ImportError, TypeError) as e:
             self._add_error(
                 filepath, "ImportError",
@@ -78,14 +83,45 @@ class ChordSanityChecker:
         
         self.files_scanned += 1
         
+
+        # Check if file expects a parse error
+        expect_parse_error = False
+        try:
+            with open(filepath, 'r') as f:
+                first_line = f.readline().strip()
+                if first_line == '// @expect_parse_error':
+                    expect_parse_error = True
+        except:
+            pass
         try:
             # Step 1: Parse initial file
             try:
                 ast1 = parse_chord_file(str(filepath))
+                if expect_parse_error:
+                    self._add_error(
+                        filepath, "UnexpectedSuccess",
+                        "File parsed successfully but was expected to fail parsing",
+                        "Remove the // @expect_parse_error comment if the file should parse correctly"
+                    )
+                    self.files_failed += 1
+                    return False
             except Exception as e:
+                if expect_parse_error:
+                    # Expected failure, count as success
+                    self.files_passed += 1
+                    return True
+                # Extract underlying cause if available (e.g., AttributeError in visitor)
+                underlying_cause = None
+                if e.__cause__:
+                    underlying_cause = f"{type(e.__cause__).__name__}: {str(e.__cause__)}"
+                
+                error_msg = str(e)[:150]
+                if underlying_cause:
+                    error_msg = f"{error_msg} [Root: {underlying_cause[:100]}]"
+                
                 self._add_error(
                     filepath, "ParseError",
-                    f"Failed to parse: {str(e)[:100]}",
+                    error_msg,
                     "Ensure Chord syntax is valid. Check grammar in spec/chord.ebnf"
                 )
                 self.files_failed += 1
@@ -94,16 +130,36 @@ class ChordSanityChecker:
             # Step 2: Lower to IR
             try:
                 builder = IRBuilder()
-                scena_ir = builder.build_scena(ast1) if ast1.get("type") == "scena" else None
+                file_ir = builder.build_file_ir(ast1)
                 
-                if scena_ir is None:
-                    self._add_error(
-                        filepath, "LoweringError",
-                        "Failed to build IR: not a scena declaration",
-                        "Ensure file contains a valid scena declaration: scena Name@version { ... }"
-                    )
-                    self.files_failed += 1
-                    return False
+                # Classify: scena file (with choruses/scenas) or expansion-only
+                is_scena_file = bool(file_ir.scenas or file_ir.choruses)
+                scena_ir = None
+                
+                if is_scena_file:
+                    # Extract or generate scena
+                    if file_ir.scenas:
+                        scena_ir = next(iter(file_ir.scenas.values()))
+                    else:
+                        try:
+                            scena_ir = _generate_default_scena(file_ir)
+                        except ValueError as e:
+                            self._add_error(
+                                filepath, "LoweringError",
+                                f"Cannot generate default scena: {str(e)}",
+                                "Ensure file contains at least one chorus declaration"
+                            )
+                            self.files_failed += 1
+                            return False
+                    
+                    # Scena path: full round-trip with EffectiveIR
+                    return self._check_scena_file(filepath, scena_ir, ast1, ast2_placeholder=None)
+                else:
+                    # Expansion-only files: skip validation
+                    # (raise_chord_file not implemented for expansions; validated by chord_test_all instead)
+                    self.files_passed += 1
+                    return True
+                    
             except Exception as e:
                 self._add_error(
                     filepath, "LoweringError",
@@ -112,86 +168,7 @@ class ChordSanityChecker:
                 )
                 self.files_failed += 1
                 return False
-            
-            # Step 3: Generate EffectiveIR from initial IR
-            try:
-                eff1 = self._create_effective_ir(scena_ir)
-            except Exception as e:
-                self._add_error(
-                    filepath, "EffectiveIRError",
-                    f"Failed to create EffectiveIR: {str(e)[:100]}",
-                    "Check governance and metadata structures"
-                )
-                self.files_failed += 1
-                return False
-            
-            # Step 4: Raise back to Chord
-            try:
-                raised_chord = raise_scena_to_chord(scena_ir)
-            except Exception as e:
-                self._add_error(
-                    filepath, "RaisingError",
-                    f"Failed to raise IR to Chord: {str(e)[:100]}",
-                    "Check with-blocks, qualifiers, and transition reconstruction logic"
-                )
-                self.files_failed += 1
-                return False
-            
-            # Step 5: Re-parse the raised Chord
-            try:
-                ast2 = parse_chord_text(raised_chord)
-            except Exception as e:
-                self._add_error(
-                    filepath, "RoundTripParseError",
-                    f"Failed to re-parse raised Chord: {str(e)[:100]}",
-                    "Raising logic produced invalid syntax. Check _raise_* functions"
-                )
-                self.files_failed += 1
-                return False
-            
-            # Step 6: Re-lower to IR
-            try:
-                builder2 = IRBuilder()
-                scena_ir2 = builder2.build_scena(ast2) if ast2.get("type") == "scena" else None
-                
-                if scena_ir2 is None:
-                    self._add_error(
-                        filepath, "RoundTripLoweringError",
-                        "Failed to re-lower: not a scena declaration",
-                        "Raising logic produced invalid scena structure"
-                    )
-                    self.files_failed += 1
-                    return False
-            except Exception as e:
-                self._add_error(
-                    filepath, "RoundTripLoweringError",
-                    f"Failed to re-lower: {str(e)[:100]}",
-                    "Raising logic produced incompatible syntax"
-                )
-                self.files_failed += 1
-                return False
-            
-            # Step 7: Generate EffectiveIR from re-lowered IR
-            try:
-                eff2 = self._create_effective_ir(scena_ir2)
-            except Exception as e:
-                self._add_error(
-                    filepath, "RoundTripEffectiveIRError",
-                    f"Failed to create EffectiveIR after round-trip: {str(e)[:100]}",
-                    "Check metadata and governance after re-lowering"
-                )
-                self.files_failed += 1
-                return False
-            
-            # Step 8: Compare EffectiveIR before/after
-            if not self._compare_effective_ir(eff1, eff2):
-                self.files_failed += 1
-                return False
-            
-            # All checks passed
-            self.files_passed += 1
-            return True
-            
+        
         except Exception as e:
             self._add_error(
                 filepath, "UnexpectedError",
@@ -200,6 +177,97 @@ class ChordSanityChecker:
             )
             self.files_failed += 1
             return False
+    
+    def _check_scena_file(self, filepath: Path, scena_ir: Any, ast1: dict, ast2_placeholder: Any = None) -> bool:
+        """Validate scena file through full round-trip with EffectiveIR comparison."""
+        from chord.parser.ast import parse_chord_text
+        from chord.ir.builder import IRBuilder
+        from chord.ir.raising import raise_scena_to_chord
+        from chord.bootstrap.chord_to_scena import _generate_default_scena
+        
+        # Step 3: Generate EffectiveIR from initial IR
+        try:
+            eff1 = self._create_effective_ir(scena_ir)
+        except Exception as e:
+            self._add_error(
+                filepath, "EffectiveIRError",
+                f"Failed to create EffectiveIR: {str(e)[:100]}",
+                "Check governance and metadata structures"
+            )
+            self.files_failed += 1
+            return False
+        
+        # Step 4: Raise back to Chord
+        try:
+            raised_chord = raise_scena_to_chord(scena_ir)
+        except Exception as e:
+            self._add_error(
+                filepath, "RaisingError",
+                f"Failed to raise IR to Chord: {str(e)[:100]}",
+                "Check with-blocks, qualifiers, and transition reconstruction logic"
+            )
+            self.files_failed += 1
+            return False
+        
+        # Step 5: Re-parse the raised Chord
+        try:
+            ast2 = parse_chord_text(raised_chord)
+        except Exception as e:
+            self._add_error(
+                filepath, "RoundTripParseError",
+                f"Failed to re-parse raised Chord: {str(e)[:100]}",
+                "Raising logic produced invalid syntax. Check _raise_* functions"
+            )
+            self.files_failed += 1
+            return False
+        
+        # Step 6: Re-lower to IR
+        try:
+            builder2 = IRBuilder()
+            file_ir2 = builder2.build_file_ir(ast2)
+            
+            if file_ir2.scenas:
+                scena_ir2 = next(iter(file_ir2.scenas.values()))
+            else:
+                try:
+                    scena_ir2 = _generate_default_scena(file_ir2)
+                except ValueError as e:
+                    self._add_error(
+                        filepath, "RoundTripLoweringError",
+                        f"Cannot generate default scena after round-trip: {str(e)}",
+                        "Raising logic produced invalid scena structure"
+                    )
+                    self.files_failed += 1
+                    return False
+        except Exception as e:
+            self._add_error(
+                filepath, "RoundTripLoweringError",
+                f"Failed to re-lower: {str(e)[:100]}",
+                "Raising logic produced incompatible syntax"
+            )
+            self.files_failed += 1
+            return False
+        
+        # Step 7: Generate EffectiveIR from re-lowered IR
+        try:
+            eff2 = self._create_effective_ir(scena_ir2)
+        except Exception as e:
+            self._add_error(
+                filepath, "RoundTripEffectiveIRError",
+                f"Failed to create EffectiveIR after round-trip: {str(e)[:100]}",
+                "Check metadata and governance after re-lowering"
+            )
+            self.files_failed += 1
+            return False
+        
+        # Step 8: Compare EffectiveIR before/after
+        if not self._compare_effective_ir(eff1, eff2):
+            self.files_failed += 1
+            return False
+        
+        # All checks passed
+        self.files_passed += 1
+        return True
     
     def check_directory(self, directory: Path, max_depth: Optional[int] = None, ignore_dirs: Optional[list[str]] = None) -> bool:
         """
@@ -283,7 +351,7 @@ class ChordSanityChecker:
         diffs = []
         for key in set(eff1.keys()) | set(eff2.keys()):
             if eff1.get(key) != eff2.get(key):
-                diffs.append(f"{key}: {eff1.get(key)} → {eff2.get(key)}")
+                diffs.append(f"{key}: {eff1.get(key)} -> {eff2.get(key)}")
         
         self._add_error(
             "",  # No file context here
