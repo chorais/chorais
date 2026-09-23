@@ -1,0 +1,40 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > MainSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > ConcurrencyFull@1.0 {
+  run {
+    chorus: MainSuite@1.0
+  }
+  stage Ingest > parallel {
+    tool FetchMetrics
+    tool FetchLogs
+    tool FetchTraces
+  }
+  stage ResearchA > parallel timeout 2m continue strategy fanout {}
+  stage ResearchB > parallel timeout 10s partial {}
+  stage ResearchC > parallel timeout 5s freeze {}
+  stage BarrierSync > barrier ResearchC {
+    tool VerifyCheckpoint
+  }
+  stage JoinAll > wait ResearchA, ResearchB {
+    tool ProcessResults
+  }
+  stage AggregateResults > aggregate {
+    tool Normalize
+    tool Summarize
+  }
+  stage Seal > deterministic {
+    tool CanonHash
+  }
+  entry_stage: Ingest
+}

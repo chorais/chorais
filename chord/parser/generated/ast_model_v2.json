@@ -1,5 +1,5 @@
 {
-  "production_count": 113,
+  "production_count": 115,
   "productions": [
     {
       "ast_node": "ChordFileAstNode",
@@ -58,6 +58,10 @@
         "options": [
           {
             "kind": "ref",
+            "name": "PersonaDecl"
+          },
+          {
+            "kind": "ref",
             "name": "PersonaCognitionDecl"
           },
           {
@@ -99,6 +103,12 @@
         ]
       },
       "fields": [
+        {
+          "name": "persona_decl",
+          "repeated": false,
+          "required": false,
+          "source": "PersonaDecl"
+        },
         {
           "name": "persona_cognition_decl",
           "repeated": false,
@@ -161,7 +171,7 @@
         }
       ],
       "name": "TopLevelDecl",
-      "rhs": "PersonaCognitionDecl | PersonaConfigDecl | ClusterCognitionDecl | ClusterConfigDecl | ChorusDecl | ScenaDecl | ExpansionDecl | AssemblyDecl | ProfileDecl | PostureDecl"
+      "rhs": "PersonaDecl | PersonaCognitionDecl | PersonaConfigDecl | ClusterCognitionDecl | ClusterConfigDecl | ChorusDecl | ScenaDecl | ExpansionDecl | AssemblyDecl | ProfileDecl | PostureDecl"
     },
     {
       "ast_node": "IdentifierAstNode",
@@ -644,12 +654,32 @@
           {
             "kind": "literal",
             "value": "\"freeze\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"inheritance\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"visibility\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"imports\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"capabilities\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"override\""
           }
         ]
       },
       "fields": [],
       "name": "ReservedKeyword",
-      "rhs": "\"persona\" | \"cluster\" | \"assembly\" | \"chorus\" | \"scena\" | \"stage\" | \"tool\" | \"goto\" | \"when\" | \"on_error\" | \"cognition\" | \"config\" | \"node\" | \"using\" | \"args\" | \"assemblies\" | \"routing\" | \"providers\" | \"models\" | \"execution\" | \"memory\" | \"phases\" | \"resources\" | \"ingress\" | \"allow\" | \"deny\" | \"registry\" | \"run\" | \"output\" | \"return\" | \"true\" | \"false\" | \"null\" | \"metadata\" | \"profile\" | \"posture\" | \"use\" | \"uses\" | \"identity\" | \"governance\" | \"behavioral\" | \"lifecycle\" | \"forensics\" | \"ethics\" | \"compatibility\" | \"requires\" | \"forbids\" | \"defaults\" | \"parallel\" | \"wait\" | \"aggregate\" | \"with\" | \"timeout\" | \"continue\" | \"partial\" | \"freeze\""
+      "rhs": "\"persona\" | \"cluster\" | \"assembly\" | \"chorus\" | \"scena\" | \"stage\" | \"tool\" | \"goto\" | \"when\" | \"on_error\" | \"cognition\" | \"config\" | \"node\" | \"using\" | \"args\" | \"assemblies\" | \"routing\" | \"providers\" | \"models\" | \"execution\" | \"memory\" | \"phases\" | \"resources\" | \"ingress\" | \"allow\" | \"deny\" | \"registry\" | \"run\" | \"output\" | \"return\" | \"true\" | \"false\" | \"null\" | \"metadata\" | \"profile\" | \"posture\" | \"use\" | \"uses\" | \"identity\" | \"governance\" | \"behavioral\" | \"lifecycle\" | \"forensics\" | \"ethics\" | \"compatibility\" | \"requires\" | \"forbids\" | \"defaults\" | \"parallel\" | \"wait\" | \"aggregate\" | \"with\" | \"timeout\" | \"continue\" | \"partial\" | \"freeze\" | \"inheritance\" | \"visibility\" | \"imports\" | \"capabilities\" | \"override\""
     },
     {
       "ast_node": "ReferencePartAstNode",
@@ -4003,11 +4033,7 @@
           },
           {
             "kind": "ref",
-            "name": "Integer"
-          },
-          {
-            "kind": "literal",
-            "value": "\"s\""
+            "name": "Duration"
           },
           {
             "kind": "ref",
@@ -4028,10 +4054,10 @@
           "source": "_"
         },
         {
-          "name": "integer",
+          "name": "duration",
           "repeated": false,
           "required": true,
-          "source": "Integer"
+          "source": "Duration"
         },
         {
           "name": "timeout_mode",
@@ -4041,7 +4067,70 @@
         }
       ],
       "name": "TimeoutClause",
-      "rhs": "\"timeout\" _ Integer \"s\" _ TimeoutMode"
+      "rhs": "\"timeout\" _ Duration _ TimeoutMode"
+    },
+    {
+      "ast_node": "DurationAstNode",
+      "expression": {
+        "items": [
+          {
+            "kind": "ref",
+            "name": "Digit"
+          },
+          {
+            "kind": "literal",
+            "value": "+"
+          },
+          {
+            "kind": "ref",
+            "name": "TimeUnit"
+          }
+        ],
+        "kind": "sequence"
+      },
+      "fields": [
+        {
+          "name": "digit",
+          "repeated": false,
+          "required": true,
+          "source": "Digit"
+        },
+        {
+          "name": "time_unit",
+          "repeated": false,
+          "required": true,
+          "source": "TimeUnit"
+        }
+      ],
+      "name": "Duration",
+      "rhs": "Digit+ TimeUnit"
+    },
+    {
+      "ast_node": "TimeUnitAstNode",
+      "expression": {
+        "kind": "choice",
+        "options": [
+          {
+            "kind": "literal",
+            "value": "\"ms\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"s\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"m\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"h\""
+          }
+        ]
+      },
+      "fields": [],
+      "name": "TimeUnit",
+      "rhs": "\"ms\" | \"s\" | \"m\" | \"h\""
     },
     {
       "ast_node": "TimeoutModeAstNode",
@@ -6765,5 +6854,5 @@
   ],
   "schema_version": "ast-model-v2/1.0",
   "source": "spec/chord.ebnf",
-  "spec_sha256": "d145cbe839baa244fd49dbc3a6b66846e86db41e51bdb89f4980205085332b8e"
+  "spec_sha256": "794f82655a7d384782d4e8ab4a8162724bdfab20e9b63b26f130b0524924cc03"
 }

@@ -1,7 +1,7 @@
 /**
  * Chord ANTLR Grammar
  * Generated from spec/chord.ebnf
- * spec_sha256: d145cbe839baa244fd49dbc3a6b66846e86db41e51bdb89f4980205085332b8e
+ * spec_sha256: 794f82655a7d384782d4e8ab4a8162724bdfab20e9b63b26f130b0524924cc03
  */
 
 grammar Chord;
@@ -15,7 +15,8 @@ chordFile
     ;
 
 topLevelDecl
-    : personaCognitionDecl
+    : personaDecl
+    | personaCognitionDecl
     | personaConfigDecl
     | clusterCognitionDecl
     | clusterConfigDecl
@@ -239,6 +240,51 @@ personaConfigField
     | memoryField
     ;
 
+// ---------- Persona (unified) ----------
+
+personaDecl
+    : PERSONA GT nameWithVersion personaBody
+    ;
+
+personaBody
+    : LBRACE (personaSection)* RBRACE
+    ;
+
+personaSection
+    : COGNITION personaCognitionBody
+    | CONFIG personaConfigBody
+    | INHERITANCE personaInheritanceBody
+    | VISIBILITY personaVisibilityBody
+    | IMPORTS personaImportsBody
+    | USES personaUsesBody
+    | OVERRIDES personaOverridesBody
+    | CAPABILITIES personaCapabilitiesBody
+    ;
+
+personaInheritanceBody
+    : LBRACE (EXTENDS nameWithVersion)* RBRACE
+    ;
+
+personaVisibilityBody
+    : LBRACE IDENTIFIER STRING_LITERAL RBRACE
+    ;
+
+personaImportsBody
+    : LBRACE (PERSONA nameWithVersion)* RBRACE
+    ;
+
+personaUsesBody
+    : LBRACE (COGNITION nameWithVersion | CONFIG nameWithVersion)* RBRACE
+    ;
+
+personaOverridesBody
+    : LBRACE (OVERRIDE nameWithVersion mapValue)* RBRACE
+    ;
+
+personaCapabilitiesBody
+    : LBRACE (REQUIRES STRING_LITERAL)* RBRACE
+    ;
+
 // ---------- Cluster cognition/config ----------
 
 clusterCognitionDecl
@@ -429,7 +475,7 @@ scenaParallelQualifier
     ;
 
 timeoutClause
-    : TIMEOUT NUMBER_LITERAL STRING_LITERAL timeoutMode
+    : TIMEOUT DURATION_LITERAL timeoutMode
     ;
 
 timeoutMode
@@ -1076,6 +1122,11 @@ USES                : 'uses' ;
 GRAPH               : 'graph' ;
 NODES               : 'nodes' ;
 OVERRIDES           : 'overrides' ;
+INHERITANCE         : 'inheritance' ;
+VISIBILITY          : 'visibility' ;
+IMPORTS             : 'imports' ;
+CAPABILITIES        : 'capabilities' ;
+OVERRIDE            : 'override' ;
 AS                  : 'as' ;
 DESCRIPTION             : 'description' ;
 PROFILE                 : 'profile' ;
@@ -1149,6 +1200,7 @@ RPAREN              : ')' ;
 
 STRING_LITERAL      : '"' (~["\n\\] | '\\' .)* '"' ;
 NUMBER_LITERAL      : '-'? INT ('.' INT)? ([eE] [+-]? INT)? ;
+DURATION_LITERAL    : INT ('ms' | 's' | 'm' | 'h') ;
 
 WS                  : [ \t\r\n]+ -> skip ;
 LINE_COMMENT        : ('//' | '#') ~[\r\n]* -> skip ;

@@ -1,0 +1,28 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > MainSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > BarrierSync@1.0 {
+  run {
+    chorus: MainSuite@1.0
+  }
+  stage WorkerA > parallel {
+    tool PublishDraft
+  }
+  stage Checkpoint > barrier WorkerA {
+    tool VerifyCheckpoint
+  }
+  stage Finalize > deterministic {
+    tool SealReplay
+  }
+  entry_stage: WorkerA
+}

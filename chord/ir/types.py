@@ -379,6 +379,14 @@ class AssemblyIR:
 
 @dataclass(slots=True)
 class PersonaIR:
+    # K.2 schema contract (Batch K): the seven canonical persona surfaces are
+    # cognition, config, overrides, imports, inheritance, visibility and
+    # capabilities. identity/governance/compatibility/profile are K.1
+    # dedicated fields: they are authored/raised under config { } (Addendum 7
+    # §1) and the config dict itself MUST NOT carry extracted keys.
+    # overrides["_conflicts"] is an internal-only namespace and is never
+    # raised. There is deliberately no `uses` field: uses-merges resolve into
+    # cognition/config at lowering (resolved form, Addendum 7 §4).
     name: str
     version: str
     cognition: dict[str, ValueIR]
@@ -388,6 +396,11 @@ class PersonaIR:
     identity: dict[str, ValueIR] = field(default_factory=dict)
     governance: dict[str, ValueIR] = field(default_factory=dict)
     compatibility: dict[str, ValueIR] = field(default_factory=dict)
+    inheritance: dict[str, ValueIR] = field(default_factory=dict)
+    visibility: dict[str, ValueIR] = field(default_factory=dict)
+    imports: dict[str, ValueIR] = field(default_factory=dict)
+    overrides: dict[str, ValueIR] = field(default_factory=dict)
+    capabilities: dict[str, ValueIR] = field(default_factory=dict)
 
 
 @dataclass(slots=True)
@@ -401,6 +414,11 @@ class ClusterIR:
     identity: dict[str, ValueIR] = field(default_factory=dict)
     governance: dict[str, ValueIR] = field(default_factory=dict)
     compatibility: dict[str, ValueIR] = field(default_factory=dict)
+    inheritance: dict[str, ValueIR] = field(default_factory=dict)
+    visibility: dict[str, ValueIR] = field(default_factory=dict)
+    imports: dict[str, ValueIR] = field(default_factory=dict)
+    overrides: dict[str, ValueIR] = field(default_factory=dict)
+    capabilities: dict[str, ValueIR] = field(default_factory=dict)
 
 
 @dataclass(slots=True)
@@ -416,6 +434,17 @@ class PersonaEffectiveIR:
     forensics_metadata: dict[str, ValueIR] = field(default_factory=dict)
     ethical_metadata: dict[str, ValueIR] = field(default_factory=dict)
     compatibility_metadata: dict[str, ValueIR] = field(default_factory=dict)
+    # K.2 persona envelope fields (Batch K): mirror the canonical PersonaIR
+    # surfaces in resolved form. No uses blocks; overrides exclude the
+    # internal "_conflicts" namespace. Hydration into the runtime envelope
+    # is deferred to K.4 (Addendum 7 §7).
+    persona_cognition: dict[str, ValueIR] = field(default_factory=dict)
+    persona_config: dict[str, ValueIR] = field(default_factory=dict)
+    persona_overrides: dict[str, ValueIR] = field(default_factory=dict)
+    persona_imports: dict[str, ValueIR] = field(default_factory=dict)
+    persona_inheritance: dict[str, ValueIR] = field(default_factory=dict)
+    persona_visibility: dict[str, ValueIR] = field(default_factory=dict)
+    persona_capabilities: dict[str, ValueIR] = field(default_factory=dict)
     governance_envelope: GovernanceEnvelopeIR = field(default_factory=GovernanceEnvelopeIR)
 
     def pretty_governance(self) -> str:

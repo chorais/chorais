@@ -1,4 +1,4 @@
-# Generated from chord/grammar/Chord.g4 by ANTLR 4.13.2
+# Generated from /Users/calum.shaw-mackay/dev/chorais/chord/grammar/Chord.g4 by ANTLR 4.13.2
 from antlr4 import *
 if "." in __name__:
     from .ChordParser import ChordParser
@@ -231,6 +231,51 @@ class ChordVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by ChordParser#personaConfigField.
     def visitPersonaConfigField(self, ctx:ChordParser.PersonaConfigFieldContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#personaDecl.
+    def visitPersonaDecl(self, ctx:ChordParser.PersonaDeclContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#personaBody.
+    def visitPersonaBody(self, ctx:ChordParser.PersonaBodyContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#personaSection.
+    def visitPersonaSection(self, ctx:ChordParser.PersonaSectionContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#personaInheritanceBody.
+    def visitPersonaInheritanceBody(self, ctx:ChordParser.PersonaInheritanceBodyContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#personaVisibilityBody.
+    def visitPersonaVisibilityBody(self, ctx:ChordParser.PersonaVisibilityBodyContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#personaImportsBody.
+    def visitPersonaImportsBody(self, ctx:ChordParser.PersonaImportsBodyContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#personaUsesBody.
+    def visitPersonaUsesBody(self, ctx:ChordParser.PersonaUsesBodyContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#personaOverridesBody.
+    def visitPersonaOverridesBody(self, ctx:ChordParser.PersonaOverridesBodyContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by ChordParser#personaCapabilitiesBody.
+    def visitPersonaCapabilitiesBody(self, ctx:ChordParser.PersonaCapabilitiesBodyContext):
         return self.visitChildren(ctx)
 
 

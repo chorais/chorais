@@ -24,6 +24,8 @@ Use ADRs when you need to understand why a design or governance decision exists,
 - [ADR-0069 Blueprints Publishing Workflow](0069-blueprints-publishing.md)
 - [ADR-0070 Docs-Site Automation System](0070-docs-site-automation.md)
 - [ADR-0071 Runtime Contract Suite](0071-runtime-contract-suite.md)
+- [ADR-0090 Unified Persona Grammar](0090-unified-persona-grammar.md)
+- [ADR-0091 Persona EBNF/ANTLR Coupling](0091-persona-ebnf-antlr-coupling.md)
 
 ## Related Categories
 

@@ -2204,6 +2204,20 @@ class EffectiveIRBuilder:
             forensics_metadata=copy.deepcopy(governance_envelope.forensics),
             ethical_metadata=copy.deepcopy(governance_envelope.ethics),
             compatibility_metadata=copy.deepcopy(governance_envelope.compatibility),
+            # K.2 persona envelope fields: resolved PersonaIR surfaces,
+            # deep-copied for isolation. overrides exclude the internal
+            # "_conflicts" namespace (never raised, never hydrated).
+            persona_cognition=copy.deepcopy(persona_ir.cognition),
+            persona_config=copy.deepcopy(persona_ir.config),
+            persona_overrides={
+                key: copy.deepcopy(value)
+                for key, value in persona_ir.overrides.items()
+                if key != "_conflicts"
+            },
+            persona_imports=copy.deepcopy(persona_ir.imports),
+            persona_inheritance=copy.deepcopy(persona_ir.inheritance),
+            persona_visibility=copy.deepcopy(persona_ir.visibility),
+            persona_capabilities=copy.deepcopy(persona_ir.capabilities),
             governance_envelope=governance_envelope,
         )
 

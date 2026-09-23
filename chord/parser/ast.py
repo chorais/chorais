@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Union
 
-from antlr4 import CommonTokenStream, InputStream
+from antlr4 import CommonTokenStream, InputStream, TerminalNode
 from antlr4.Token import Token
 from antlr4.error.ErrorListener import ErrorListener
 from antlr4.error.ErrorStrategy import DefaultErrorStrategy
@@ -861,6 +861,30 @@ class ScenaDecl(ASTNode):
         return result
 
 
+_DURATION_MULTIPLIERS_MS = {"ms": 1, "s": 1000, "m": 60000, "h": 3600000}
+_DURATION_RE = re.compile(r"^([0-9]+)(ms|s|m|h)$")
+
+
+def _duration_literal_to_ms(text: str) -> int:
+    """Convert a Chord duration literal (e.g. "500ms", "30s", "2m", "5h") to milliseconds.
+
+    Integer arithmetic only: every surface unit maps exactly into the
+    millisecond IR representation, so no float rounding is involved.
+    """
+    match = _DURATION_RE.match(text)
+    if match is None:
+        raise ChordParseError(
+            f"invalid timeout duration {text!r}: expected a positive integer "
+            "followed by a unit of ms, s, m, or h (e.g. 500ms, 30s, 2m, 5h)"
+        )
+    value = int(match.group(1))
+    if value == 0:
+        raise ChordParseError(
+            f"invalid timeout duration {text!r}: timeout must be greater than zero"
+        )
+    return value * _DURATION_MULTIPLIERS_MS[match.group(2)]
+
+
 class ASTBuilder(ChordVisitor):
     """Visitor that builds a JSON-friendly AST from the Chord parse tree."""
 
@@ -890,6 +914,85 @@ class ASTBuilder(ChordVisitor):
 
     def visitPersonaConfigDecl(self, ctx: ChordParser.PersonaConfigDeclContext):
         return self._body_node('persona_config', ctx.nameWithVersion(), ctx.personaConfigBody())
+    def visitPersonaDecl(self, ctx: ChordParser.PersonaDeclContext):
+        name_ref = self.visit(ctx.nameWithVersion())
+        body = self.visit(ctx.personaBody())
+        return {
+            'type': 'persona',
+            'name': name_ref,
+            'body': body,
+        }
+
+    def visitPersonaBody(self, ctx: ChordParser.PersonaBodyContext):
+        body: Dict[str, Any] = {}
+        for section in ctx.personaSection():
+            value = self.visit(section)
+            if value is None:
+                continue
+            key, section_value = value
+            body[key] = section_value
+        return body
+
+    def visitPersonaSection(self, ctx: ChordParser.PersonaSectionContext):
+        if ctx.COGNITION() is not None:
+            return ('cognition', self.visit(ctx.personaCognitionBody()))
+        if ctx.CONFIG() is not None:
+            return ('config', self.visit(ctx.personaConfigBody()))
+        if ctx.INHERITANCE() is not None:
+            return ('inheritance', self.visit(ctx.personaInheritanceBody()))
+        if ctx.VISIBILITY() is not None:
+            return ('visibility', self.visit(ctx.personaVisibilityBody()))
+        if ctx.IMPORTS() is not None:
+            return ('imports', self.visit(ctx.personaImportsBody()))
+        if ctx.USES() is not None:
+            return ('uses', self.visit(ctx.personaUsesBody()))
+        if ctx.OVERRIDES() is not None:
+            return ('overrides', self.visit(ctx.personaOverridesBody()))
+        if ctx.CAPABILITIES() is not None:
+            return ('capabilities', self.visit(ctx.personaCapabilitiesBody()))
+        return None
+
+    def visitPersonaInheritanceBody(self, ctx: ChordParser.PersonaInheritanceBodyContext):
+        return [self.visit(x) for x in ctx.nameWithVersion()]
+
+    def visitPersonaVisibilityBody(self, ctx: ChordParser.PersonaVisibilityBodyContext):
+        key = ctx.IDENTIFIER().getText()
+        value = _unquote_string(ctx.STRING_LITERAL().getText())
+        return {key: value}
+
+    def visitPersonaImportsBody(self, ctx: ChordParser.PersonaImportsBodyContext):
+        return [self.visit(x) for x in ctx.nameWithVersion()]
+
+    def visitPersonaUsesBody(self, ctx: ChordParser.PersonaUsesBodyContext):
+        cognition: List[str] = []
+        config: List[str] = []
+        current: Optional[str] = None
+        for child in ctx.getChildren():
+            if isinstance(child, TerminalNode):
+                if child.getSymbol().type == ChordParser.COGNITION:
+                    current = 'cognition'
+                elif child.getSymbol().type == ChordParser.CONFIG:
+                    current = 'config'
+            else:
+                nv = self.visit(child)
+                ref = f"{nv['name']}@{nv['version']}"
+                if current == 'cognition':
+                    cognition.append(ref)
+                elif current == 'config':
+                    config.append(ref)
+        return {'cognition': cognition, 'config': config}
+
+    def visitPersonaOverridesBody(self, ctx: ChordParser.PersonaOverridesBodyContext):
+        overrides: List[Dict[str, Any]] = []
+        for i in range(len(ctx.OVERRIDE())):
+            nv = self.visit(ctx.nameWithVersion(i))
+            mv = self.visit(ctx.mapValue(i))
+            overrides.append({f"{nv['name']}@{nv['version']}": mv})
+        return overrides
+
+    def visitPersonaCapabilitiesBody(self, ctx: ChordParser.PersonaCapabilitiesBodyContext):
+        return [_unquote_string(s.getText()) for s in ctx.STRING_LITERAL()]
+
 
     def visitClusterCognitionDecl(self, ctx: ChordParser.ClusterCognitionDeclContext):
         return self._body_node('cluster_cognition', ctx.nameWithVersion(), ctx.clusterCognitionBody())
@@ -1332,15 +1435,10 @@ class ASTBuilder(ChordVisitor):
         # G.5: Check for optional timeout clause
         if ctx.timeoutClause():
             timeout_ctx = ctx.timeoutClause()
-            # Parse: TIMEOUT NUMBER_LITERAL STRING_LITERAL timeoutMode
-            # Extract duration: NUMBER_LITERAL is like "30" and STRING_LITERAL is "s"
-            number_text = timeout_ctx.NUMBER_LITERAL().getText()
-            # Convert to int, then to milliseconds
-            try:
-                seconds = float(number_text)
-                timeout_ms = int(seconds * 1000)
-            except (ValueError, TypeError):
-                timeout_ms = None
+            # Parse: TIMEOUT DURATION_LITERAL timeoutMode — duration is a fused
+            # integer+unit token ("500ms", "30s", "2m", "5h"); normalized to
+            # milliseconds for the IR.
+            timeout_ms = _duration_literal_to_ms(timeout_ctx.DURATION_LITERAL().getText())
             
             # Extract timeout mode (continue, partial, freeze)
             if timeout_ctx.timeoutMode():

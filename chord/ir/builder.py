@@ -135,6 +135,10 @@ class IRBuilder:
             debug: Enable debug logging during conversion.
         """
         self.debug = debug
+        self._persona_uses: dict[str, dict[str, list[str]]] = {}
+        # Batch K (Addendum 7 §6): deterministic parser/IR-level diagnostics.
+        # Each entry: {code, severity, category, message}.
+        self.diagnostics: list[dict[str, str]] = []
 
     def log(self, message: str):
         if self.debug:
@@ -317,6 +321,11 @@ class IRBuilder:
         if ast_file.get("type") != "chord_file":
             raise ValueError(f"Expected chord_file AST, got {ast_file.get('type')}")
 
+        # Per-file builder state (Addendum 7): uses directives are per-file,
+        # and diagnostics must not leak across build_file_ir invocations.
+        self._persona_uses = {}
+        self.diagnostics = []
+
         declarations = ast_file.get("declarations") or []
         if not isinstance(declarations, list):
             raise ValueError("Expected chord_file.declarations to be a list")
@@ -336,7 +345,7 @@ class IRBuilder:
 
             decl_type = decl.get("type")
 
-            if decl_type in {"persona_cognition", "persona_config"}:
+            if decl_type in {"persona_cognition", "persona_config", "persona"}:
                 persona_ir = self.build_persona_ir(decl)
                 key = f"{persona_ir.name}@{persona_ir.version}"
                 existing = personas.get(key)
@@ -360,6 +369,11 @@ class IRBuilder:
                         identity={**existing.identity, **persona_ir.identity},
                         governance={**existing.governance, **persona_ir.governance},
                         compatibility={**existing.compatibility, **persona_ir.compatibility},
+                        inheritance={**existing.inheritance, **persona_ir.inheritance},
+                        visibility={**existing.visibility, **persona_ir.visibility},
+                        imports={**existing.imports, **persona_ir.imports},
+                        overrides={**existing.overrides, **persona_ir.overrides},
+                        capabilities={**existing.capabilities, **persona_ir.capabilities},
                     )
 
             elif decl_type in {"cluster_cognition", "cluster_config"}:
@@ -427,6 +441,8 @@ class IRBuilder:
         from chord.lowering.scena_merge import ScenaMerger
         merger = ScenaMerger()
         merged_scenas = merger.merge_scenas(scenas)
+
+        self._resolve_persona_uses(personas)
 
         self.log(
             "build_file_ir: "
@@ -1667,18 +1683,23 @@ class IRBuilder:
     def build_persona_ir(self, ast_persona: dict[str, Any]) -> PersonaIR:
         """
         Convert an AST persona declaration into PersonaIR.
-        
-        Args:
-            ast_persona: Dict-based AST for a persona declaration
-        
-        Returns:
-            PersonaIR with cognition/config fields populated.
+
+        Supports both the legacy split forms (persona_cognition / persona_config)
+        and the unified persona grammar (persona > X@Y { cognition { } config { } ... }).
+
+        For the unified form:
+          - imports lowers into PersonaIR.imports (metadata visibility only)
+          - uses is a compile-time composition directive: its references are
+            recorded and merged into cognition/config during build_file_ir
+            (conflicts resolved via persona override semantics -> overrides)
+          - inheritance/visibility/capabilities/overrides lower into their
+            corresponding PersonaIR fields
         """
         if not isinstance(ast_persona, dict):
             raise ValueError(f"Expected persona AST dict, got {type(ast_persona)}")
 
         decl_type = ast_persona.get("type")
-        if decl_type not in {"persona_cognition", "persona_config"}:
+        if decl_type not in {"persona_cognition", "persona_config", "persona"}:
             raise ValueError(f"Unsupported persona declaration type: {decl_type}")
 
         try:
@@ -1688,6 +1709,67 @@ class IRBuilder:
         name = name_ref.name
         version = name_ref.version
 
+        if decl_type == "persona":
+            body = ast_persona.get("body") or {}
+            if not isinstance(body, dict):
+                raise ValueError("Unified persona body must be a dict")
+
+            cognition = self.build_persona_fields(body.get("cognition"))
+            config = self.build_persona_fields(body.get("config"))
+            inheritance = self._persona_refs_block(body.get("inheritance"), "extends")
+            visibility = self._persona_visibility_block(body.get("visibility"))
+            imports = self._persona_refs_block(body.get("imports"), "persona")
+            capabilities = self._persona_capabilities_block(body.get("capabilities"))
+            overrides = self._persona_overrides_block(body.get("overrides"))
+
+            uses = body.get("uses")
+            if uses:
+                self._persona_uses[f"{name}@{version}"] = uses
+
+            # Addendum 7 §1: identity/governance/compatibility are extracted
+            # EXCLUSIVELY from config { }; never from cognition { }.
+            # Addendum 7 §1 + ruling P-1: profile may come from either block;
+            # config wins when both declare it.
+            profile = self._extract_profile(config)
+            if profile is None:
+                profile = self._extract_profile(cognition)
+            profile_refs = self._extract_profile_refs(config)
+            if not profile_refs:
+                profile_refs = self._extract_profile_refs(cognition)
+            identity = self._extract_map_block(config, "identity")
+            governance = self._extract_map_block(config, "governance")
+            compatibility = self._extract_map_block(config, "compatibility")
+
+            return PersonaIR(
+                name=name,
+                version=version,
+                cognition=cognition,
+                config=config,
+                profile=profile,
+                profile_refs=profile_refs,
+                identity=identity,
+                governance=governance,
+                compatibility=compatibility,
+                inheritance=inheritance,
+                visibility=visibility,
+                imports=imports,
+                overrides=overrides,
+                capabilities=capabilities,
+            )
+
+        # Legacy split forms (persona_cognition / persona_config).
+        # Addendum 7 §6: emit deterministic deprecation diagnostics at IR level.
+        legacy_kind = "cognition" if decl_type == "persona_cognition" else "config"
+        self.diagnostics.append({
+            "code": "BATCHK-DEP-001",
+            "severity": "warning",
+            "category": "persona",
+            "message": (
+                f"persona > {legacy_kind} {name}@{version} is deprecated; "
+                f"use unified syntax: "
+                f"persona > {name}@{version} {{ cognition {{ ... }} config {{ ... }} }}"
+            ),
+        })
         fields = self.build_persona_fields(ast_persona.get("body"))
         profile = self._extract_profile(fields)
         profile_refs = self._extract_profile_refs(fields)
@@ -1714,6 +1796,149 @@ class IRBuilder:
             governance=governance,
             compatibility=compatibility,
         )
+
+    def _persona_refs_block(self, refs: Any, key: str) -> dict[str, ValueIR]:
+        """Convert a list of name@version refs into {key: ListIR[StringIR]}."""
+        if not refs:
+            return {}
+        items: list[ValueIR] = []
+        if isinstance(refs, list):
+            for ref in refs:
+                if isinstance(ref, dict):
+                    n = self.get_identifier(ref.get("name"))
+                    v = self.get_identifier(ref.get("version"))
+                    items.append(StringIR(f"{n}@{v}"))
+                elif isinstance(ref, str):
+                    items.append(StringIR(ref))
+        return {key: ListIR(items=items)}
+
+    def _persona_visibility_block(self, vis: Any) -> dict[str, ValueIR]:
+        """Convert a visibility map (e.g. {scope: public}) into dict[str, ValueIR]."""
+        if not isinstance(vis, dict):
+            return {}
+        return {k: self.convert_value(v) for k, v in vis.items()}
+
+    def _persona_capabilities_block(self, caps: Any) -> dict[str, ValueIR]:
+        """Convert a capabilities list into {requires: ListIR[StringIR]}."""
+        if not caps:
+            return {}
+        items: list[ValueIR] = []
+        if isinstance(caps, list):
+            for c in caps:
+                if isinstance(c, str):
+                    items.append(StringIR(c))
+        return {"requires": ListIR(items=items)}
+
+    def _persona_overrides_block(self, overrides: Any) -> dict[str, ValueIR]:
+        """Convert an overrides list of {ref: map} into dict[str, ValueIR]."""
+        if not overrides:
+            return {}
+        result: dict[str, ValueIR] = {}
+        if isinstance(overrides, list):
+            for entry in overrides:
+                if isinstance(entry, dict):
+                    for ref, mv in entry.items():
+                        result[ref] = self.convert_value(mv)
+        return result
+
+    def _resolve_persona_uses(self, personas: dict[str, PersonaIR]) -> None:
+        """Resolve compile-time `uses` composition directives by merging.
+
+        Addendum 7 §5: merge is TRANSITIVE (A uses B and B uses C → A receives
+        merged(B, C)) and ORDERED (personas resolve in declaration order; within
+        a uses block, cognition refs merge before config refs, each in source
+        order — the deterministic reading of the grammar's grouped visitor
+        output). Addendum 7 §3: on conflict the caller's explicit declaration
+        wins and the conflict is recorded under the reserved namespace
+        ``overrides["_conflicts"]`` (never raised). Referenced personas are
+        fully resolved before merging, so referenced cognition/config is the
+        ref's resolved (transitive) form. Cycle-break is deterministic: a
+        persona already in the resolution stack is not re-entered.
+        """
+        resolved: set[str] = set()
+        in_progress: set[str] = set()
+        for key in self._persona_uses:  # insertion order == declaration order
+            self._resolve_persona_uses_for(key, personas, resolved, in_progress)
+
+    def _resolve_persona_uses_for(
+        self,
+        key: str,
+        personas: dict[str, PersonaIR],
+        resolved: set[str],
+        in_progress: set[str],
+    ) -> None:
+        """Resolve one persona's uses directives (memoized, cycle-safe)."""
+        if key in resolved or key not in self._persona_uses:
+            return
+        if key in in_progress:
+            return  # deterministic cycle break
+        in_progress.add(key)
+        try:
+            uses = self._persona_uses[key]
+            persona = personas.get(key)
+            if persona is None:
+                return
+
+            # Resolve referenced personas first (Addendum 7 §5 transitivity).
+            for ref in uses.get("cognition") or []:
+                self._resolve_persona_uses_for(ref, personas, resolved, in_progress)
+            for ref in uses.get("config") or []:
+                self._resolve_persona_uses_for(ref, personas, resolved, in_progress)
+
+            cognition = dict(persona.cognition)
+            config = dict(persona.config)
+            overrides = dict(persona.overrides)
+            # Preserve any pre-existing conflict records deterministically.
+            existing_conflicts: list[ValueIR] = []
+            prior = overrides.pop("_conflicts", None)
+            if isinstance(prior, ListIR):
+                existing_conflicts = list(prior.items)
+            conflicts: list[ValueIR] = list(existing_conflicts)
+
+            for ref in uses.get("cognition") or []:
+                ref_persona = personas.get(ref)
+                if ref_persona is None:
+                    continue
+                for k, v in ref_persona.cognition.items():
+                    if k in cognition:
+                        # Caller's explicit declaration wins (override
+                        # semantics); record only genuine value differences.
+                        if cognition[k] != v:
+                            conflicts.append(MapIR(entries={
+                                "key": StringIR(k),
+                                "source_ref": StringIR(ref),
+                                "candidates": ListIR(items=[cognition[k], v]),
+                                "resolved": cognition[k],
+                                "origin": StringIR("uses-merge"),
+                            }))
+                    else:
+                        cognition[k] = v
+
+            for ref in uses.get("config") or []:
+                ref_persona = personas.get(ref)
+                if ref_persona is None:
+                    continue
+                for k, v in ref_persona.config.items():
+                    if k in config:
+                        if config[k] != v:
+                            conflicts.append(MapIR(entries={
+                                "key": StringIR(k),
+                                "source_ref": StringIR(ref),
+                                "candidates": ListIR(items=[config[k], v]),
+                                "resolved": config[k],
+                                "origin": StringIR("uses-merge"),
+                            }))
+                    else:
+                        config[k] = v
+
+            if conflicts:
+                overrides["_conflicts"] = ListIR(items=conflicts)
+            persona.cognition = cognition
+            persona.config = config
+            persona.overrides = overrides
+        finally:
+            in_progress.discard(key)
+            resolved.add(key)
 
     def build_cluster_ir(self, ast_cluster: dict[str, Any]) -> ClusterIR:
         """

@@ -38,6 +38,7 @@ from __future__ import annotations
 
 from chord.ir.types import (
     ChordFileIR,
+    PersonaIR,
     ScenaIR,
     StageIR,
     TransitionIR,
@@ -68,13 +69,111 @@ def raise_chord_file(ir: ChordFileIR) -> str:
         Reconstructed Chord source code as string
     """
     lines: list[str] = []
-    
+
+    # Process all personas in order
+    for persona_ir in ir.personas.values():
+        lines.append(raise_persona_to_chord(persona_ir))
+        lines.append("")  # Blank line between declarations
+
     # Process all scenas in order
     for scena_ir in ir.scenas.values():
         lines.append(raise_scena_to_chord(scena_ir))
         lines.append("")  # Blank line between declarations
-    
+
     return "\n".join(lines).strip()
+
+
+def raise_persona_to_chord(persona_ir: PersonaIR) -> str:
+    """
+    Reconstruct a unified persona declaration from PersonaIR.
+
+    Emits the fully-resolved unified form. `uses` is a compile-time
+    composition directive that is resolved during lowering (its referenced
+    cognition/config are merged into PersonaIR.cognition/config), so raising
+    emits the merged cognition/config directly rather than a `uses` block
+    (Addendum 7 §4: no uses reconstruction without provenance).
+
+    Per Addendum 7 §2, extracted identity/governance/compatibility metadata
+    is raised back into the config block (config-first extraction home).
+    Uses-merge conflicts recorded under overrides["_conflicts"] are NOT
+    raised (Addendum 7 §3: reserved metadata namespace never emitted).
+    """
+    lines = [f"persona > {persona_ir.name}@{persona_ir.version} {{"]
+
+    if persona_ir.cognition:
+        lines.append("  cognition {")
+        for key in sorted(persona_ir.cognition):
+            lines.append(f"    {key}: {_raise_value_to_chord(persona_ir.cognition[key])}")
+        lines.append("  }")
+
+    # Config block: plain keys first, then extracted metadata
+    # (identity/governance/compatibility — Addendum 7 §1/§2), then profile,
+    # then profile refs. Metadata emitted in deterministic sorted order.
+    config_lines: list[str] = []
+    for key in sorted(persona_ir.config):
+        config_lines.append(f"    {key}: {_raise_value_to_chord(persona_ir.config[key])}")
+    for key in ("compatibility", "governance", "identity"):
+        metadata = getattr(persona_ir, key)
+        if metadata:
+            metadata_value = _raise_value_to_chord(MapIR(entries=dict(metadata)))
+            config_lines.append(f"    {key}: {metadata_value}")
+    if persona_ir.profile is not None:
+        escaped_profile = persona_ir.profile.replace('"', '\\"')
+        config_lines.append(f'    profile: "{escaped_profile}"')
+    for ref in persona_ir.profile_refs:
+        escaped_ref = ref.replace('"', '\\"')
+        config_lines.append(f'    use profile "{escaped_ref}"')
+
+    if config_lines:
+        lines.append("  config {")
+        lines.extend(config_lines)
+        lines.append("  }")
+
+    if persona_ir.inheritance:
+        lines.append("  inheritance {")
+        extends = persona_ir.inheritance.get("extends")
+        if isinstance(extends, ListIR):
+            for item in extends.items:
+                if isinstance(item, StringIR):
+                    lines.append(f"    extends {item.value}")
+        lines.append("  }")
+
+    if persona_ir.visibility:
+        lines.append("  visibility {")
+        for key in sorted(persona_ir.visibility):
+            lines.append(f"    {key} {_raise_value_to_chord(persona_ir.visibility[key])}")
+        lines.append("  }")
+
+    if persona_ir.imports:
+        lines.append("  imports {")
+        personas = persona_ir.imports.get("persona")
+        if isinstance(personas, ListIR):
+            for item in personas.items:
+                if isinstance(item, StringIR):
+                    lines.append(f"    persona {item.value}")
+        lines.append("  }")
+
+    # Addendum 7 §3: _conflicts is a reserved metadata namespace; never raised.
+    raiseable_overrides = {
+        ref: value for ref, value in persona_ir.overrides.items() if ref != "_conflicts"
+    }
+    if raiseable_overrides:
+        lines.append("  overrides {")
+        for ref in sorted(raiseable_overrides):
+            lines.append(f"    override {ref} {_raise_value_to_chord(raiseable_overrides[ref])}")
+        lines.append("  }")
+
+    if persona_ir.capabilities:
+        lines.append("  capabilities {")
+        requires = persona_ir.capabilities.get("requires")
+        if isinstance(requires, ListIR):
+            for item in requires.items:
+                if isinstance(item, StringIR):
+                    lines.append(f'    requires "{item.value}"')
+        lines.append("  }")
+
+    lines.append("}")
+    return "\n".join(lines)
 
 
 def raise_scena_to_chord(scena_ir: ScenaIR) -> str:
@@ -186,6 +285,22 @@ def raise_scena_to_chord(scena_ir: ScenaIR) -> str:
     return "\n".join(lines)
 
 
+def _format_duration_ms(timeout_ms: int) -> str:
+    """Render a millisecond duration as canonical Chord duration syntax.
+
+    Chooses the largest unit among h/m/s/ms that divides the value evenly, so
+    every parsed timeout round-trips losslessly (e.g. 120000 -> "2m",
+    90000 -> "90s", 1500 -> "1500ms"). Since "ms" always divides, every
+    non-negative timeout is representable.
+    """
+    if timeout_ms <= 0:
+        raise ValueError(f"timeout_ms must be positive, got {timeout_ms}")
+    for unit_ms, suffix in ((3600000, "h"), (60000, "m"), (1000, "s"), (1, "ms")):
+        if timeout_ms % unit_ms == 0:
+            return f"{timeout_ms // unit_ms}{suffix}"
+    raise AssertionError("unreachable: ms unit always divides")
+
+
 def _raise_stage_to_chord(stage_ir: StageIR) -> list[str]:
     """
     Reconstruct single stage from IR.
@@ -214,9 +329,11 @@ def _raise_stage_to_chord(stage_ir: StageIR) -> list[str]:
         # G.5: Add timeout clause if present; J.3: add strategy qualifier if present.
         qualifier_parts = ["> parallel"]
         if stage_ir.timeout_ms is not None and stage_ir.timeout_mode is not None:
-            # Convert milliseconds back to seconds
-            seconds = stage_ir.timeout_ms // 1000
-            qualifier_parts.append(f"timeout {seconds}s {stage_ir.timeout_mode}")
+            # G.5/ADR-0089: canonical duration syntax (largest exact unit),
+            # so raised text always re-parses and round-trips.
+            qualifier_parts.append(
+                f"timeout {_format_duration_ms(stage_ir.timeout_ms)} {stage_ir.timeout_mode}"
+            )
         if stage_ir.parallel_strategy:
             qualifier_parts.append(f"strategy {stage_ir.parallel_strategy}")
         qualifier_str = " ".join(qualifier_parts)

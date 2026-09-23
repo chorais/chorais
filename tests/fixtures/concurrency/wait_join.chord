@@ -1,0 +1,25 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > MainSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > WaitJoin@1.0 {
+  run {
+    chorus: MainSuite@1.0
+  }
+  stage ResearcherA > parallel {}
+  stage ResearcherB > parallel {}
+  stage ResearcherC > parallel {}
+  stage JoinResults > wait ResearcherA, ResearcherB, ResearcherC {
+    tool ProcessResults
+  }
+  entry_stage: ResearcherA
+}

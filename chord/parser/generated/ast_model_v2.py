@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-SPEC_SHA256 = "d145cbe839baa244fd49dbc3a6b66846e86db41e51bdb89f4980205085332b8e"
+SPEC_SHA256 = "794f82655a7d384782d4e8ab4a8162724bdfab20e9b63b26f130b0524924cc03"
 
 @dataclass(frozen=True, slots=True)
 class ProductionNode:
@@ -348,6 +348,16 @@ class TimeoutClauseAstNode(ProductionNode):
     value: Any = None
 
 @dataclass(frozen=True, slots=True)
+class DurationAstNode(ProductionNode):
+    production: str = "Duration"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class TimeUnitAstNode(ProductionNode):
+    production: str = "TimeUnit"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
 class TimeoutModeAstNode(ProductionNode):
     production: str = "TimeoutMode"
     value: Any = None
@@ -645,6 +655,8 @@ PRODUCTION_INDEX = {
     "ScenaStageDecl": ScenaStageDeclAstNode,
     "ScenaTypeAnchor": ScenaTypeAnchorAstNode,
     "TimeoutClause": TimeoutClauseAstNode,
+    "Duration": DurationAstNode,
+    "TimeUnit": TimeUnitAstNode,
     "TimeoutMode": TimeoutModeAstNode,
     "ScenaStageBody": ScenaStageBodyAstNode,
     "ScenaStageItem": ScenaStageItemAstNode,
