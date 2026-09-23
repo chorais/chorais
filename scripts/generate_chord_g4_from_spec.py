@@ -44,7 +44,8 @@ chordFile
     ;
 
 topLevelDecl
-    : personaCognitionDecl
+    : personaDecl
+    | personaCognitionDecl
     | personaConfigDecl
     | clusterCognitionDecl
     | clusterConfigDecl
@@ -112,7 +113,7 @@ useProfileField
     ;
 
 identityField
-    : IDENTITY (COLON)? mapValue
+    : IDENTITY (COLON)? value
     ;
 
 governanceField
@@ -268,6 +269,51 @@ personaConfigField
     | memoryField
     ;
 
+// ---------- Persona (unified) ----------
+
+personaDecl
+    : PERSONA GT nameWithVersion personaBody
+    ;
+
+personaBody
+    : LBRACE (personaSection)* RBRACE
+    ;
+
+personaSection
+    : COGNITION personaCognitionBody
+    | CONFIG personaConfigBody
+    | INHERITANCE personaInheritanceBody
+    | VISIBILITY personaVisibilityBody
+    | IMPORTS personaImportsBody
+    | USES personaUsesBody
+    | OVERRIDES personaOverridesBody
+    | CAPABILITIES personaCapabilitiesBody
+    ;
+
+personaInheritanceBody
+    : LBRACE (EXTENDS nameWithVersion)* RBRACE
+    ;
+
+personaVisibilityBody
+    : LBRACE IDENTIFIER STRING_LITERAL RBRACE
+    ;
+
+personaImportsBody
+    : LBRACE (PERSONA nameWithVersion)* RBRACE
+    ;
+
+personaUsesBody
+    : LBRACE (COGNITION nameWithVersion | CONFIG nameWithVersion)* RBRACE
+    ;
+
+personaOverridesBody
+    : LBRACE (OVERRIDE nameWithVersion mapValue)* RBRACE
+    ;
+
+personaCapabilitiesBody
+    : LBRACE (REQUIRES STRING_LITERAL)* RBRACE
+    ;
+
 // ---------- Cluster cognition/config ----------
 
 clusterCognitionDecl
@@ -404,7 +450,7 @@ chorusCompatibilityBlock
 // ---------- Scenas ----------
 
 scenaDecl
-    : SCENA GT nameWithVersion scenaBody
+    : SCENA GT nameWithVersion ( EXTENDS nameWithVersion )? scenaBody
     ;
 
 scenaBody
@@ -430,7 +476,15 @@ scenaSection
     ;
 
 scenaStageDecl
-    : STAGE IDENTIFIER scenaStageGovernance? scenaStageQualifier? scenaStageBody
+    : STAGE IDENTIFIER (COLON scenaTypeAnchor)? scenaStageGovernance? scenaStageQualifier? scenaStageBody
+    ;
+
+scenaTypeAnchor
+    : TOOL
+    | PERSONA
+    | CLUSTER
+    | MEMORY
+    | CUSTOM
     ;
 
 scenaStageGovernance
@@ -441,20 +495,34 @@ scenaStageQualifier
     : scenaParallelQualifier
     | scenaWaitQualifier
     | scenaAggregateQualifier
+    | scenaBarrierQualifier
+    | scenaDeterministicQualifier
     ;
 
 scenaParallelQualifier
-    : GT PARALLEL (timeoutClause)?
+    : GT PARALLEL (timeoutClause)? (scenaStrategyQualifier)?
     ;
 
 timeoutClause
-    : TIMEOUT NUMBER_LITERAL STRING_LITERAL timeoutMode
+    : TIMEOUT DURATION_LITERAL timeoutMode
     ;
 
 timeoutMode
     : CONTINUE
     | PARTIAL
     | FREEZE
+    ;
+
+scenaStrategyQualifier
+    : STRATEGY IDENTIFIER
+    ;
+
+scenaBarrierQualifier
+    : GT BARRIER IDENTIFIER
+    ;
+
+scenaDeterministicQualifier
+    : GT DETERMINISTIC
     ;
 
 scenaWaitQualifier
@@ -473,6 +541,15 @@ scenaStageItem
     : scenaInvocationStmt
     | scenaTransitionStmt
     | scenaWithBlock
+    | scenaAsBlock
+    ;
+
+scenaAsBlock
+    : AS scenaTypeAnchor scenaAsBody
+    ;
+
+scenaAsBody
+    : LBRACE (scenaInvocationStmt)* RBRACE
     ;
 
 scenaWithBlock
@@ -484,7 +561,7 @@ scenaWithBody
     ;
 
 scenaInvocationStmt
-    : (TOOL | MEMORY) IDENTIFIER scenaInvocationArgs?
+    : (scenaTypeAnchor)? IDENTIFIER scenaInvocationArgs?
     ;
 
 scenaInvocationArgs
@@ -523,7 +600,7 @@ scenaProvidersBlock
     ;
 
 scenaProviderEntry
-    : mapKey COLON mapValue
+    : mapKey COLON value
     ;
 
 scenaMemoryBlock
@@ -653,7 +730,7 @@ expansionUseEntry
 // ---------- Assemblies ----------
 
 assemblyDecl
-    : ASSEMBLY nameWithVersion assemblyBody
+    : ASSEMBLY nameWithVersion ( EXTENDS nameWithVersion )? assemblyBody
     ;
 
 assemblyBody
@@ -780,7 +857,7 @@ graphBlock
     ;
 
 graphEdge
-    : mapKey ARROW mapKey
+    : (mapKey | nameWithVersion) ARROW (mapKey | nameWithVersion)
     ;
 
 graphDirective
@@ -788,7 +865,7 @@ graphDirective
     ;
 
 assemblyNodesField
-    : NODES COLON nodesBlock
+    : NODES (COLON)? nodesBlock
     ;
 
 nodesBlock
@@ -1022,7 +1099,7 @@ reference
     ;
 
 version
-    : NUMBER_LITERAL (DOT NUMBER_LITERAL)*
+    : NUMBER_LITERAL (DOT NUMBER_LITERAL)* | 'latest'
     ;
 
 // ============================================================================
@@ -1036,6 +1113,7 @@ CLUSTER             : 'cluster' ;
 ASSEMBLY            : 'assembly' ;
 CHORUS              : 'chorus' ;
 SCENA               : 'scena' ;
+EXTENDS             : 'extends' ;
 EXPANSION           : 'expansion' ;
 COGNITION           : 'cognition' ;
 CONFIG              : 'config' ;
@@ -1061,6 +1139,7 @@ RUN                 : 'run' ;
 ENTRY_STAGE         : 'entry_stage' ;
 STAGE               : 'stage' ;
 TOOL                : 'tool' ;
+CUSTOM              : 'custom' ;
 GOTO                : 'goto' ;
 WHEN                : 'when' ;
 ON_ERROR            : 'on_error' ;
@@ -1072,6 +1151,11 @@ USES                : 'uses' ;
 GRAPH               : 'graph' ;
 NODES               : 'nodes' ;
 OVERRIDES           : 'overrides' ;
+INHERITANCE         : 'inheritance' ;
+VISIBILITY          : 'visibility' ;
+IMPORTS             : 'imports' ;
+CAPABILITIES        : 'capabilities' ;
+OVERRIDE            : 'override' ;
 AS                  : 'as' ;
 DESCRIPTION             : 'description' ;
 PROFILE                 : 'profile' ;
@@ -1090,6 +1174,9 @@ DEFAULTS                : 'defaults' ;
 PARALLEL                : 'parallel' ;
 WAIT                    : 'wait' ;
 AGGREGATE               : 'aggregate' ;
+STRATEGY                : 'strategy' ;
+BARRIER                 : 'barrier' ;
+DETERMINISTIC           : 'deterministic' ;
 WITH                    : 'with' ;
 ALL                     : 'all' ;
 TIMEOUT                 : 'timeout' ;
@@ -1142,6 +1229,7 @@ RPAREN              : ')' ;
 
 STRING_LITERAL      : '"' (~["\n\\] | '\\' .)* '"' ;
 NUMBER_LITERAL      : '-'? INT ('.' INT)? ([eE] [+-]? INT)? ;
+DURATION_LITERAL    : INT ('ms' | 's' | 'm' | 'h') ;
 
 WS                  : [ \t\r\n]+ -> skip ;
 LINE_COMMENT        : ('//' | '#') ~[\r\n]* -> skip ;

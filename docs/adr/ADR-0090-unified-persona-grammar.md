@@ -108,7 +108,35 @@ class PersonaIR:
     # NOTE: NO `uses` field. `uses` is a compile-time composition directive that lowers
     # into cognition/config (merged) and overrides (conflict metadata). Raising emits
     # the fully resolved persona; `uses` is NOT reconstructed (Addendum 7 §4).
+    # K.2: the seven canonical surfaces (cognition, config, overrides, imports,
+    # inheritance, visibility, capabilities) are SCHEMA-LOCKED by
+    # tests/unit/test_persona_effective_envelope.py.
 ```
+
+### EffectiveIR Persona Envelope (K.2)
+
+`PersonaEffectiveIR` mirrors the canonical `PersonaIR` surfaces in resolved form via
+seven envelope fields — `persona_cognition`, `persona_config`, `persona_overrides`,
+`persona_imports`, `persona_inheritance`, `persona_visibility`, `persona_capabilities`
+— populated by `build_effective_persona` as deep copies:
+
+- EffectiveIR receives fully resolved cognition/config; it does NOT receive `uses` blocks.
+- `persona_overrides` excludes the internal `"_conflicts"` namespace (never raised, never hydrated).
+- Injected metadata (Addendum 6) never enters the `persona_*` mirrors; registry/org/security
+  posture metadata reach EffectiveIR only via the resolved `governance_envelope`.
+- `profile_refs` are not mirrored — `governance_envelope.profiles` carries the resolved refs.
+- The legacy H.2 inheritance path constructs `PersonaEffectiveIR` without the new fields;
+  they default to empty dicts (additive-safe).
+- Runtime envelope hydration is deferred to K.4 — K.2 delivers EffectiveIR schema fields only.
+
+### Provenance Schema Integration (K.2 documentation note)
+
+When provenance tagging lands in K.5/K.6, it attaches at the `ValueIR` level
+(`provenance: "authored" | "derived" | "injected"`, user ruling P-3). The tag propagates
+automatically into `PersonaIR` dicts and the `PersonaEffectiveIR.persona_*` mirrors via
+deep copy — no further schema change is required. Lowering tags values at extraction
+time; raising filters on the tag; round-trip determinism is evaluated over
+AUTHORED + safe DERIVED values only.
 
 ### Old Syntax
 

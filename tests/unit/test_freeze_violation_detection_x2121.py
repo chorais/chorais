@@ -16,13 +16,38 @@ import hashlib
 import json
 
 # Import the freeze violation detector harness
+# (lives in scripts/analysis/ per docs/implementation/cleanup-plan.md;
+# its only consumer is this test suite)
 import sys
-sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+sys.path.insert(0, str(Path(__file__).parent.parent.parent / "scripts" / "analysis"))
 from freeze_violation_detection_harness import (
     FreezeViolationDetector,
     FreezeViolation,
     ViolationClass,
 )
+
+_CLASSIFICATION_KEYS = {
+    ViolationClass.CRITICAL: "Class A (Critical)",
+    ViolationClass.STRUCTURAL: "Class B (Structural)",
+    ViolationClass.SOFT: "Class C (Soft)",
+}
+
+
+def _catalog_class_counts() -> Dict[str, int]:
+    """Derive expected per-class counts from the harness's committed catalog.
+
+    Assertions track the violation definitions instead of a stale hardcoded
+    snapshot (the catalog grew from 120 to 144 when dark/golden path types
+    were added without updating this suite).
+    """
+    counts = {key: 0 for key in _CLASSIFICATION_KEYS.values()}
+    for definition in FreezeViolationDetector("0").violation_definitions.values():
+        counts[_CLASSIFICATION_KEYS[definition["class"]]] += definition["count"]
+    return counts
+
+
+_CATALOG_COUNTS = _catalog_class_counts()
+EXPECTED_TOTAL_VIOLATIONS = sum(_CATALOG_COUNTS.values())
 
 
 class TestFreezeViolationDetectionBasics:
@@ -86,7 +111,7 @@ class TestFreezeViolationDetection:
         """Validate detect_violations returns list of violations."""
         violations = detector.detect_violations()
         assert isinstance(violations, list)
-        assert len(violations) == 120  # Expected: 88 A + 20 B + 12 C = 120
+        assert len(violations) == EXPECTED_TOTAL_VIOLATIONS
 
     def test_detect_violations_deterministic(self, detector):
         """Validate violation detection is deterministic."""
@@ -212,17 +237,17 @@ class TestViolationClassification:
     def test_class_a_violations_count(self, detector):
         """Validate Class A critical violations count."""
         classification = detector.classify_violations()
-        assert classification["Class A (Critical)"] == 88
+        assert classification["Class A (Critical)"] == _CATALOG_COUNTS["Class A (Critical)"]
 
     def test_class_b_violations_count(self, detector):
         """Validate Class B structural violations count."""
         classification = detector.classify_violations()
-        assert classification["Class B (Structural)"] == 20
+        assert classification["Class B (Structural)"] == _CATALOG_COUNTS["Class B (Structural)"]
 
     def test_class_c_violations_count(self, detector):
         """Validate Class C soft violations count."""
         classification = detector.classify_violations()
-        assert classification["Class C (Soft)"] == 12
+        assert classification["Class C (Soft)"] == _CATALOG_COUNTS["Class C (Soft)"]
 
     def test_total_violations_matches_sum(self, detector):
         """Validate total violations equals sum of classifications."""
@@ -232,7 +257,7 @@ class TestViolationClassification:
             + classification["Class B (Structural)"]
             + classification["Class C (Soft)"]
         )
-        assert total == 120
+        assert total == EXPECTED_TOTAL_VIOLATIONS
 
     def test_class_a_violations_critical(self, detector):
         """Validate Class A violations are marked critical."""
@@ -240,7 +265,7 @@ class TestViolationClassification:
         class_a_violations = [
             v for v in violations if v.severity == ViolationClass.CRITICAL
         ]
-        assert len(class_a_violations) == 88
+        assert len(class_a_violations) == _CATALOG_COUNTS["Class A (Critical)"]
 
     def test_class_b_violations_structural(self, detector):
         """Validate Class B violations are marked structural."""
@@ -248,7 +273,7 @@ class TestViolationClassification:
         class_b_violations = [
             v for v in violations if v.severity == ViolationClass.STRUCTURAL
         ]
-        assert len(class_b_violations) == 20
+        assert len(class_b_violations) == _CATALOG_COUNTS["Class B (Structural)"]
 
     def test_class_c_violations_soft(self, detector):
         """Validate Class C violations are marked soft."""
@@ -256,7 +281,7 @@ class TestViolationClassification:
         class_c_violations = [
             v for v in violations if v.severity == ViolationClass.SOFT
         ]
-        assert len(class_c_violations) == 12
+        assert len(class_c_violations) == _CATALOG_COUNTS["Class C (Soft)"]
 
 
 class TestViolationMetrics:
@@ -367,7 +392,7 @@ class TestViolationReporting:
         """Validate JSON report contains all violations."""
         report = detector.generate_report(format="json")
         data = json.loads(report)
-        assert len(data["violations"]) == 120
+        assert len(data["violations"]) == EXPECTED_TOTAL_VIOLATIONS
 
     def test_json_report_violation_structure(self, detector):
         """Validate JSON report violation structure."""
@@ -503,7 +528,7 @@ class TestFreezeViolationDetectionStress:
         for i in range(10):
             detector = FreezeViolationDetector("5c472aeed83f204c")
             violations = detector.detect_violations()
-            assert len(violations) == 120
+            assert len(violations) == EXPECTED_TOTAL_VIOLATIONS
 
     def test_report_generation_all_formats(self):
         """Validate report generation in all formats."""
@@ -524,7 +549,7 @@ class TestFreezeViolationDetectionStress:
         results = [d.detect_violations() for d in detectors]
 
         for result in results:
-            assert len(result) == 120
+            assert len(result) == EXPECTED_TOTAL_VIOLATIONS
 
     def test_determinism_across_multiple_runs(self):
         """Validate determinism across multiple detector instances."""

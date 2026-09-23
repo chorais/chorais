@@ -1,6 +1,7 @@
 ChordFile        ::= _ { TopLevelDecl _ } ;
 
-TopLevelDecl     ::= PersonaCognitionDecl
+TopLevelDecl     ::= PersonaDecl
+                   | PersonaCognitionDecl
                    | PersonaConfigDecl
                    | ClusterCognitionDecl
                    | ClusterConfigDecl
@@ -40,7 +41,9 @@ ReservedKeyword  ::= "persona" | "cluster" | "assembly" | "chorus" | "scena"
                    | "lifecycle" | "forensics" | "ethics" | "compatibility"
                    | "requires" | "forbids" | "defaults"
                    | "parallel" | "wait" | "aggregate" | "with"
-                   | "timeout" | "continue" | "partial" | "freeze" ;
+                   | "timeout" | "continue" | "partial" | "freeze"
+                   | "inheritance" | "visibility" | "imports" | "capabilities"
+                   | "override" ;
 
 ReferencePart    ::= Identifier
                    | ReservedKeyword ;
@@ -263,6 +266,42 @@ PersonaConfigField
                    | SignalsField
                    | MemoryField ;
 
+/* ---------- Persona (unified) ---------- */
+
+PersonaDecl
+                 ::= "persona" _ ">" _ NameWithVersion _ PersonaBody ;
+
+PersonaBody
+                 ::= "{" _ { PersonaSection _ } "}" ;
+
+PersonaSection
+                 ::= "cognition" _ PersonaCognitionBody
+                   | "config" _ PersonaConfigBody
+                   | "inheritance" _ PersonaInheritanceBody
+                   | "visibility" _ PersonaVisibilityBody
+                   | "imports" _ PersonaImportsBody
+                   | "uses" _ PersonaUsesBody
+                   | "overrides" _ PersonaOverridesBody
+                   | "capabilities" _ PersonaCapabilitiesBody ;
+
+PersonaInheritanceBody
+                 ::= "{" _ { "extends" _ NameWithVersion _ } "}" ;
+
+PersonaVisibilityBody
+                 ::= "{" _ Identifier _ StringLiteral _ "}" ;
+
+PersonaImportsBody
+                 ::= "{" _ { "persona" _ NameWithVersion _ } "}" ;
+
+PersonaUsesBody
+                 ::= "{" _ { ( "cognition" _ NameWithVersion | "config" _ NameWithVersion ) _ } "}" ;
+
+PersonaOverridesBody
+                 ::= "{" _ { "override" _ NameWithVersion _ Map _ } "}" ;
+
+PersonaCapabilitiesBody
+                 ::= "{" _ { "requires" _ StringLiteral _ } "}" ;
+
 /* ---------- Cluster cognition/config ---------- */
 
 ClusterCognitionDecl
@@ -407,7 +446,11 @@ ScenaStageQualifier
 ScenaParallelQualifier
                  ::= ">" _ "parallel" _ (TimeoutClause)? (ScenaStrategyQualifier)? ;
 
-TimeoutClause   ::= "timeout" _ Integer "s" _ TimeoutMode ;
+TimeoutClause   ::= "timeout" _ Duration _ TimeoutMode ;
+
+Duration        ::= Digit+ TimeUnit ;
+
+TimeUnit        ::= "ms" | "s" | "m" | "h" ;
 
 TimeoutMode     ::= "continue" | "partial" | "freeze" ;
 

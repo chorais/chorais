@@ -693,7 +693,116 @@ for appraisal rather than silently mass-fixed:
 
 ---
 
-## 10. Session Log Maintenance
+## 10. Phase K.2 — PersonaIR Schema Definition & EffectiveIR Envelope Integration
+
+**Status:** 🟢 COMPLETE (2026-09-23). Schema and envelope phase; **no grammar changes**
+(gate remained CLOSED), no runtime hydration changes (deferred to K.4), no provenance
+implementation (deferred to K.5/K.6), no cluster grammar unification (ECOS scope).
+
+### 10.1 K.2 Mandate (user opening prompt, binding)
+
+- `PersonaIR` MUST contain the seven canonical surfaces — `cognition`, `config`,
+  `overrides`, `imports`, `inheritance`, `visibility`, `capabilities` — and MUST NOT
+  gain a `uses` field.
+- `PersonaEffectiveIR` MUST include `persona_cognition`, `persona_config`,
+  `persona_overrides`, `persona_imports`, `persona_inheritance`, `persona_visibility`,
+  `persona_capabilities` — resolved cognition/config, no uses blocks, no injected
+  metadata; envelope hydration deferred to K.4.
+- Provenance model documented only (spec + ADR-0090 + ADR-0091 schema-level notes).
+- Round-trip determinism remains defined over authored + safe derived metadata only.
+
+### 10.2 Schema Changes (code)
+
+- `chord/ir/types.py` — `PersonaIR`: schema-contract comment added documenting the
+  seven canonical surfaces, the K.1 dedicated fields, the no-`uses` invariant, and the
+  `overrides["_conflicts"]` reserved namespace. No field changes required — K.1
+  lowering already produces the mandated shape.
+- `chord/ir/types.py` — `PersonaEffectiveIR`: seven `persona_*` envelope fields added
+  (all `dict[str, ValueIR]`, `default_factory=dict`), placed after
+  `compatibility_metadata`, before `governance_envelope`.
+- `chord/ir/effective_builder.py` — `build_effective_persona`: the seven fields are
+  populated with `copy.deepcopy` from `PersonaIR`; `persona_overrides` excludes
+  `"_conflicts"`. Pre-K.2 fields (`fields`, `*_metadata`, `governance_envelope`)
+  unchanged.
+
+### 10.3 GC Rulings Applied (recorded for user appraisal)
+
+These rulings were made by GC to keep K.2 unblocked; each is conservative and
+consistent with the addenda. Flagged for appraisal, not treated as user-confirmed:
+
+1. **K.2-R1 — PersonaIR retains K.1 dedicated fields.** "identity/governance/
+   compatibility stored ONLY under config { }" is interpreted as the authored/raised
+   home of that metadata (Addendum 7 §1) — the `config` dict never carries the
+   extracted keys (already tested in K.1). The dedicated fields (`identity`,
+   `governance`, `compatibility`, `profile`, `profile_refs`) remain the in-IR storage;
+   removing them would break K.1 tests and contradict ADR-0090's IR sketch.
+2. **K.2-R2 — `persona_overrides` excludes `_conflicts`.** The reserved namespace is
+   internal-only (never raised per Addendum 7 §3), so the envelope mirror excludes it
+   too. Conflict telemetry, if wanted at runtime, would arrive via a K.4 diagnostics
+   channel rather than through the envelope mirror.
+3. **K.2-R3 — `profile_refs` not mirrored into the envelope.**
+   `governance_envelope.profiles` already carries the RESOLVED profile refs and
+   `PersonaEffectiveIR.profile` already exists; mirroring raw refs would duplicate
+   resolution state.
+4. **K.2-R4 — legacy H.2 inheritance path left default-empty.**
+   `chord/ir/inheritance.py` constructs `PersonaEffectiveIR` without the new fields;
+   they default to empty dicts. Documented as additive-safe rather than retrofitting
+   the legacy path (which ECOS will revisit).
+
+### 10.4 Validation Results
+
+| Check | Command | Result |
+|---|---|---|
+| K.2 schema-lock + envelope tests | `pytest tests/unit/test_persona_effective_envelope.py tests/unit/test_persona_unified_grammar.py tests/unit/test_ir_persona_cluster_builder.py` | **30 passed** (13 new K.2 + 10 K.1 + 7 legacy) |
+| Effective-builder suites | `pytest tests/unit/test_ir_effective_builder.py tests/unit/test_ir_builder.py` | **100 passed** |
+| Fixture sanity gate | `chord-sanity tests/` | **70/70 passed** |
+| Pre-existing failures | 5 runtime/stdlib test files vs commit `3847a9c` (isolated worktree) | **identical failures at HEAD and working tree** — none introduced by K.2 (see §10.5) |
+
+New test coverage (`tests/unit/test_persona_effective_envelope.py`): `PersonaIR` /
+`PersonaEffectiveIR` schema locks (seven canonical surfaces, no `uses`, K.1 dedicated
+fields retained, legacy construction additive-safe); envelope population mirrors all
+canonical surfaces; resolved-form cognition (uses merged); config free of extracted
+metadata keys; `persona_overrides` excludes `_conflicts` while preserving authored
+override entries; no `uses` surface anywhere in the envelope; deep-copy isolation in
+both directions; pre-K.2 envelope fields still populated.
+
+### 10.5 Pre-Existing Test Failures (recorded for user appraisal)
+
+Per user directive, recorded rather than silently fixed. A broad
+`pytest tests/unit -k "persona or cluster or effective or raising or inheritance"`
+run surfaces **9 failed + 7 errors** outside Batch K surfaces. Verification via an
+isolated git worktree at commit `3847a9c` (last commit, pre-Batch-K working tree)
+shows the **same failures exist at HEAD** — they pre-date the entire Batch K working
+tree and are NOT K.1/K.2 regressions:
+
+1. **Runtime replay tests** (`test_runtime_errors_v2_b13.py`, `test_runtime_loop_v2_b12.py`,
+   `test_runtime_errors_diagnostics.py`): replay error-code assertions
+   (`E-REPLAY-VALIDATION-FAILED` vs expected `E-PERSONA-INA…`) and a test-helper
+   signature mismatch (`capture_error() takes 1 positional argument but 2 were given`).
+   Runtime-side test outdatedness relative to the hardened persona paths.
+2. **Stdlib loader tests** (`test_stdlib_loader.py`, `test_stdlib_loader_integration.py`):
+   `StdlibLoadError` / `ChordParseError` — checked-in `standard_library/` chord sources
+   no longer parse under the hardened grammar (see §9.8 finding 1) or reference files
+   the loader cannot resolve.
+
+Suggested disposition (for user decision): schedule a stdlib chord-source migration
+(aligned with the ECOS/Batch-K grammar) and a runtime test refresh, likely as a K.5
+validation item or a dedicated remediation ticket.
+
+### 10.6 Documentation Updates (this phase)
+
+- Spec (`docs/design/persona/Batch-K-Persona-Grammar-Hardening-Spec.md`): new §5.4
+  (PersonaIR schema, schema-locked), new §7.0 (EffectiveIR persona envelope fields),
+  §7 pre-existing K.4 planning bullets relabelled §7.0.1, §10.3 K.2 provenance
+  integration-plan note. No section renumbering.
+- `ADR-0090`: IR section schema-lock note; new "EffectiveIR Persona Envelope (K.2)"
+  and "Provenance Schema Integration (K.2 documentation note)" subsections.
+- `ADR-0091`: K.2 schema-level provenance note (no schema change needed when tagging
+  lands; ValueIR tag propagates via deep copy; raising filters on tag).
+
+---
+
+## 11. Session Log Maintenance
 
 This log will be updated at each phase completion (K.0 → K.1 → ... → K.5) with:
 
@@ -704,9 +813,10 @@ This log will be updated at each phase completion (K.0 → K.1 → ... → K.5) 
 - Changes to timeline
 - Clarifications requested and received
 
-**Last Updated:** 2026-09-23 (K.1 COMPLETE — unified lowering/raising implemented,
-diagnostics shipped, 16 unit tests + chord-sanity 70/70 green; rulings P-1/P-2/P-3
-recorded as confirmed; grammar-drift findings recorded in §9.8 for appraisal)
+**Last Updated:** 2026-09-23 (K.2 COMPLETE — PersonaIR schema locked, PersonaEffectiveIR
+persona envelope fields added and populated, 13 new unit tests, 92+100 unit tests green,
+chord-sanity 70/70; GC rulings K.2-R1..R4 recorded in §10.3 for appraisal; pre-existing
+runtime/stdlib failures recorded in §10.5 for appraisal; grammar gate remained CLOSED)
 
 ---
 

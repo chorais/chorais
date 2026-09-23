@@ -329,6 +329,34 @@ Old syntax is marked **deprecated** but remains functional. Round-tripping raise
 - Imports are resolved deterministically.
 - Overrides are validated and conflict-resolved.
 
+### 5.4 PersonaIR Schema (K.2 — schema-locked)
+
+`PersonaIR` (`chord/ir/types.py`) carries the **seven canonical persona surfaces**:
+
+| Field | Type | Notes |
+|---|---|---|
+| `cognition` | `dict[str, ValueIR]` | merged cognition (uses-resolved, transitive + ordered) |
+| `config` | `dict[str, ValueIR]` | merged config; MUST NOT carry extracted `identity`/`governance`/`compatibility`/`profile` keys |
+| `overrides` | `dict[str, ValueIR]` | authored override entries; reserved `overrides["_conflicts"]` namespace records uses-conflicts (never raised) |
+| `imports` | `dict[str, ValueIR]` | `persona X@1.0` entries — metadata visibility only |
+| `inheritance` | `dict[str, ValueIR]` | `extends Base@1.0` entries |
+| `visibility` | `dict[str, ValueIR]` | `scope public/private` |
+| `capabilities` | `dict[str, ValueIR]` | `requires "X"` entries — ECOS capability model |
+
+K.1 dedicated fields are retained alongside the canonical surfaces (GC ruling K.2-R1):
+`profile`, `profile_refs`, `identity`, `governance`, `compatibility`. They are the
+authored/raised home of the metadata extracted from `config { }` (Addendum 7 §1).
+
+**Schema invariants (binding, schema-locked by `tests/unit/test_persona_effective_envelope.py`):**
+
+- There is **no `PersonaIR.uses`** — uses composition resolves into `cognition`/`config`
+  at lowering (resolved form, Addendum 7 §4).
+- `config` never carries the extracted metadata keys (extraction removes them).
+- `overrides["_conflicts"]` uses the accepted schema
+  `{key, source_ref, candidates, resolved, origin: "uses-merge"}` (ruling P-2).
+- Provenance tagging (`authored | derived | injected`) is **documented but NOT implemented**
+  in K.2 — implementation is deferred to K.5/K.6 (Addendum 6, §10.3).
+
 ---
 
 ## 6. Raising Semantics (K.3)
@@ -348,6 +376,37 @@ Old syntax is marked **deprecated** but remains functional. Round-tripping raise
 ---
 
 ## 7. Runtime & Envelope Integration (K.4)
+
+### 7.0 EffectiveIR Persona Envelope Fields (K.2 — schema-locked)
+
+`PersonaEffectiveIR` (`chord/ir/types.py`) now mirrors the canonical `PersonaIR` surfaces
+in **resolved form** via seven envelope fields, populated by `build_effective_persona`
+(`chord/ir/effective_builder.py`) as deep copies:
+
+| Envelope field | Mirrors | Notes |
+|---|---|---|
+| `persona_cognition` | `PersonaIR.cognition` | resolved (uses-merged) cognition |
+| `persona_config` | `PersonaIR.config` | resolved config; free of extracted metadata keys |
+| `persona_overrides` | `PersonaIR.overrides` | **excludes `_conflicts`** (internal-only namespace, GC ruling K.2-R2) |
+| `persona_imports` | `PersonaIR.imports` | |
+| `persona_inheritance` | `PersonaIR.inheritance` | |
+| `persona_visibility` | `PersonaIR.visibility` | |
+| `persona_capabilities` | `PersonaIR.capabilities` | |
+
+Contract:
+
+- EffectiveIR receives **fully resolved** cognition/config; it does NOT receive `uses` blocks.
+- EffectiveIR does NOT receive injected metadata (Addendum 6): registry/org/security posture
+  metadata enter only via the resolved governance envelope, never via the `persona_*` mirrors.
+- Authored + safe derived metadata is preserved; injected metadata is excluded entirely.
+- `profile_refs` are NOT mirrored into the envelope — `governance_envelope.profiles` carries
+  the RESOLVED profile refs (GC ruling K.2-R3); `PersonaEffectiveIR.profile` already exists.
+- The legacy H.2 construction path (`chord/ir/inheritance.py`) leaves the new fields
+  default-empty — additive-safe, documented (GC ruling K.2-R4).
+- **Runtime envelope hydration is deferred to K.4.** K.2 delivers the EffectiveIR schema
+  fields only; no runtime code consumes them yet.
+
+### 7.0.1 Runtime hydration (K.4 — unchanged from K.1 planning)
 
 - Runtime hydration consumes `PersonaIR` exclusively.
 - `PersonaRuntimeContext` is derived from `PersonaIR`.
@@ -446,6 +505,14 @@ deferred to K.5/K.6.
 (Option P-1) is the preferred representation; the namespace pattern (Option P-2)
 remains available as a secondary pattern if needed. Implementation is still
 deferred to K.5/K.6 — this K.1 phase records the decision only.
+
+**K.2 schema-level integration plan (documentation only, no code):** when provenance
+tagging lands in K.5/K.6, it attaches at the `ValueIR` level, which propagates
+automatically into `PersonaIR` dicts and the `PersonaEffectiveIR.persona_*` mirrors —
+no further schema change is required for Option P-1. Lowering tags values at
+extraction time; the envelope mirrors inherit the tags via deep copy; raising filters
+on the tag. Round-trip determinism will be evaluated over `AUTHORED + safe DERIVED`
+values only (§10.2).
 
 ### 10.4 Raising/Lowering Implications (binding when implemented)
 

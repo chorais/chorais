@@ -114,6 +114,12 @@ Lowering tags metadata with provenance; raising emits AUTHORED + safe DERIVED on
 The IR representation (ValueIR provenance tag vs namespace partition) is documented;
 implementation is deferred to K.5/K.6.
 
+**K.2 schema-level note:** the representation decision stands (ValueIR provenance tag,
+ruling P-3). K.2 schema-locked `PersonaIR` and `PersonaEffectiveIR` such that no further
+schema change is needed when tagging lands: tags attach at `ValueIR`, propagate into the
+`PersonaIR` dicts and the `PersonaEffectiveIR.persona_*` envelope mirrors via deep copy,
+and raising filters on the tag. The envelope mirrors never carry injected metadata.
+
 ## Consequences
 
 - **Positive:** EBNF ↔ ANTLR4 stay aligned; unified grammar is parseable; old syntax
