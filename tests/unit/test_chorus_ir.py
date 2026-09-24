@@ -30,11 +30,11 @@ class TestChorusIRFromFixtures(unittest.TestCase):
     def test_full_fixture_builds_full_chorus_ir(self):
         file_ir = _load_file_ir("full.chord")
 
-        self.assertIn("FullSuite@1.0", file_ir.choruses)
-        self.assertIn("Main@1.0", file_ir.assemblies)
-        self.assertIn("Backup@1.0", file_ir.assemblies)
+        self.assertIn("FullSuite@1.0.0", file_ir.choruses)
+        self.assertIn("Main@1.0.0", file_ir.assemblies)
+        self.assertIn("Backup@1.0.0", file_ir.assemblies)
 
-        chorus = file_ir.choruses["FullSuite@1.0"]
+        chorus = file_ir.choruses["FullSuite@1.0.0"]
         self.assertEqual(sorted(chorus.assemblies.keys()), ["alpha", "beta"])
         self.assertIsNotNone(chorus.routing)
         self.assertIsNotNone(chorus.providers)
@@ -44,7 +44,7 @@ class TestChorusIRFromFixtures(unittest.TestCase):
         self.assertIsNotNone(chorus.metadata)
         self.assertEqual(len(chorus.uses), 2)
         self.assertEqual(chorus.routing.values["default"], StringIR("alpha"))
-        self.assertEqual(chorus.providers.values["llm"], StringIR("openai"))
+        self.assertEqual(chorus.providers.values["llm"], StringIR("ollama"))
         self.assertEqual(chorus.memory.values["enabled"], BooleanIR(True))
 
 

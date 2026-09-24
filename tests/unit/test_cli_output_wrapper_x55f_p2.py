@@ -54,7 +54,8 @@ class TestCLIOutputWrapper:
             execution_id="test-exec-001",
         )
         assert isinstance(output, str)
-        assert "output.json" in output  # Should contain envelope type
+        assert "JSON Output" in output  # Type-identifiable header
+        assert "result" in output  # Payload is readable
 
     def test_output_error_returns_string(self):
         """Test error output returns formatted string."""
@@ -64,14 +65,16 @@ class TestCLIOutputWrapper:
             error_message="Test error message",
         )
         assert isinstance(output, str)
-        assert "runtime.error" in output  # Should contain envelope type
+        assert "Execution Failed" in output  # Type-identifiable header
+        assert "TestError" in output  # Error type is identified
 
     def test_output_text_returns_string(self):
         """Test text output returns formatted string."""
         wrapper = CLIOutputWrapper()
         output = wrapper.output_text(text="Hello, world!")
         assert isinstance(output, str)
-        assert "output.text" in output  # Should contain envelope type
+        assert "Text Output" in output  # Type-identifiable header
+        assert "Hello, world!" in output  # Payload is readable
 
     def test_json_format_produces_valid_json(self):
         """Test JSON format produces valid JSON."""
@@ -120,9 +123,9 @@ class TestCLIOutputWrapper:
             data={"result": "ok"},
             execution_id="test-exec-001",
         )
-        # Should contain readable header
-        assert "output.json" in output
-        assert "Metadata:" in output or "Output:" in output
+        # Should contain readable header and payload
+        assert "JSON Output" in output
+        assert "result" in output
 
     def test_initialize_and_get_cli_output(self):
         """Test global wrapper initialization and retrieval."""

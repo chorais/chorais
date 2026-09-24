@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from chorais.runtime.scena_executor import ScenaExecutor, ScenaRuntimeProvenanceError
+from tests.mvp.scena._snapshot_hub_stub import SnapshotAuthorityHubMixin
 
 
 @dataclass
@@ -29,9 +30,9 @@ class _FakeScenaRegistry:
         del run_id, target
 
 
-class _FakeHub:
+class _FakeHub(SnapshotAuthorityHubMixin):
     def __init__(self, run_id: str = "run-x116-dark", *, blocked: bool = False) -> None:
-        self._run_id = run_id
+        self._init_snapshot_state(run_id)
         self._registry = _FakeScenaRegistry(run_id)
         self._blocked = blocked
         self.providers = {"provider.alpha": object()}
@@ -144,7 +145,11 @@ class TestScenaProvenanceDarkX116(unittest.TestCase):
         self.assertNotIn("n2", result.node_results)
         failed_prov = result.node_results["n1"].provenance
         self.assertEqual(failed_prov["outcome"]["status"], "failed")
-        self.assertEqual(failed_prov["outcome"]["error_type"], "RuntimeError")
+        # Executor wraps raw provider failures as TypedProviderError
+        # (scena_executor.py provider-kind branch) — equivalent-or-stronger
+        # than the pre-typed "RuntimeError" expectation.
+        self.assertEqual(failed_prov["outcome"]["error_type"], "TypedProviderError")
+        self.assertEqual(failed_prov["outcome"]["error_code"], "runtime.provider.failed")
         self.assertTrue(failed_prov["pre_node_snapshot_id"])
         self.assertTrue(failed_prov["post_node_snapshot_id"])
         self.assertTrue(any(item.get("provenance_ref", {}).get("node_id") == "n1" for item in result.diagnostics))

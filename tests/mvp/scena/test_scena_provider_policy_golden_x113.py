@@ -8,6 +8,21 @@ from chorais.runtime.context import ExecutionContext, MemoryContext, ProviderCon
 from chorais.runtime.errors import ProviderInvocationRuntimeError
 from chorais.runtime.scena_executor import ScenaExecutor
 from chorais.runtime.scena_invocation import ProviderInvocationEngine, ProviderInvocationResult
+from tests.mvp.scena._snapshot_hub_stub import SnapshotAuthorityHubMixin
+
+
+class _CodedProviderInvocationError(ProviderInvocationRuntimeError):
+    """Test-side provider error carrying the retryable kind as error_code.
+
+    ``_retry_allowed_for_error`` matches retry_on codes against error_code /
+    error_type / class name; the runtime contract is coded-error based, so the
+    test encodes the kind via the code rather than the message.
+    """
+
+    def __init__(self, error_code: str) -> None:
+        super().__init__(error_code)
+        self.error_code = error_code
+        self.error_type = error_code
 
 
 class _FakeScenaRegistry:
@@ -26,8 +41,9 @@ class _FakeScenaRegistry:
         del run_id, target
 
 
-class _FakeHub:
+class _FakeHub(SnapshotAuthorityHubMixin):
     def __init__(self, run_id: str = "run-x113") -> None:
+        self._init_snapshot_state(run_id)
         self.providers = {"provider.context": object(), "provider.fallback": object()}
         self._registry = _FakeScenaRegistry(run_id)
 
@@ -112,8 +128,8 @@ class TestScenaProviderPolicyGoldenX113(unittest.TestCase):
             with patch(
                 "chorais.runtime.scena_invocation.invoke_provider",
                 side_effect=[
-                    ProviderInvocationRuntimeError("provider_econnreset"),
-                    ProviderInvocationRuntimeError("provider_econnreset"),
+                    _CodedProviderInvocationError("provider_econnreset"),
+                    _CodedProviderInvocationError("provider_econnreset"),
                     type("ProviderResponse", (), {"output_text": "ok", "provider_name": "provider.context", "model_name": "model.context", "metadata": {}})(),
                 ],
             ) as mock_invoke:
@@ -144,7 +160,7 @@ class TestScenaProviderPolicyGoldenX113(unittest.TestCase):
             with patch(
                 "chorais.runtime.scena_invocation.invoke_provider",
                 side_effect=[
-                    ProviderInvocationRuntimeError("provider_timeout"),
+                    _CodedProviderInvocationError("provider_timeout"),
                     type("ProviderResponse", (), {"output_text": "ok", "provider_name": "provider.context", "model_name": "model.context", "metadata": {}})(),
                 ],
             ):

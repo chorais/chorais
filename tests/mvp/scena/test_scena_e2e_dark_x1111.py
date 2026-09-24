@@ -15,6 +15,7 @@ from chorais.cli.exec_scena import (
     validate_chord_transport,
 )
 from chorais.cli.main import main
+from chorais.runtime.errors import TypedScenaNormalizationError, TypedSnapshotMissingError
 from chorais.lsp.scena_handlers import ScenaIntegrationNotFoundError, ScenaLSPHandlers
 from chorais.runtime.scena_executor import (
     ScenaExecutionContractError,
@@ -22,7 +23,6 @@ from chorais.runtime.scena_executor import (
     ScenaGraphNormalizationError,
     ScenaRuntimeDiagnosticsError,
     ScenaRuntimeProvenanceError,
-    ScenaRuntimeSnapshotError,
 )
 
 
@@ -128,8 +128,10 @@ class TestScenaE2EDarkX1111(unittest.TestCase):
                 {"id": "dup", "kind": "provider", "provider": "provider.integration", "model": "model.integration", "prompt": "b", "output_name": "o2"},
             ],
         }
-        with self.assertRaises(ScenaGraphNormalizationError):
+        with self.assertRaises(TypedScenaNormalizationError) as normalization_ctx:
             ScenaExecutor(_PermissiveHub(build_integration_hub())).execute_spec(spec, initial_context={"variables": {}})
+        self.assertIsInstance(normalization_ctx.exception.underlying, ScenaGraphNormalizationError)
+        self.assertIn("duplicate node id 'dup'", str(normalization_ctx.exception.underlying))
 
     def test_governance_blocked_yields_blocked_status_and_minimal_provenance(self) -> None:
         spec = {
@@ -225,8 +227,9 @@ class TestScenaE2EDarkX1111(unittest.TestCase):
                 cluster_executor=_StubClusterExecutor(),
             ).execute_spec(spec, initial_context={"variables": {}})
 
-        with self.assertRaises(ScenaRuntimeSnapshotError):
+        with self.assertRaises(TypedSnapshotMissingError) as snapshot_ctx:
             ScenaExecutor(_BrokenSnapshotHub(_PermissiveHub(build_integration_hub()))).execute_spec(spec, initial_context={"variables": {}})
+        self.assertEqual(snapshot_ctx.exception.details["missing_fields"], ["snapshot_id"])
 
         with self.assertRaises(ScenaRuntimeDiagnosticsError):
             _BrokenDiagnosticsExecutor(
@@ -246,7 +249,10 @@ class TestScenaE2EDarkX1111(unittest.TestCase):
             with redirect_stdout(out), redirect_stderr(err):
                 code = main(["exec-scena", str(spec_path), "--json"])
             self.assertEqual(code, 1)
-            self.assertIn("chord.integration_error", err.getvalue())
+            payload = json.loads(out.getvalue())
+            self.assertEqual(payload["error_code"], "runtime.execution.invocation_failed")
+            self.assertEqual(payload["stage_id"], "cli.scena_validation")
+            self.assertEqual(payload["metadata"]["exception_type"], "ScenaIntegrationError")
 
         handlers = ScenaLSPHandlers()
         with self.assertRaises(ScenaIntegrationError):

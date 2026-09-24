@@ -8,6 +8,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 from chord.bootstrap.run_chord import run_chord_source
+from chord.cli import main as chord_cli_main
 from chorais.cli.main import main as cli_main
 from chord.cli_helpers.pipeline import build_pipeline_artifacts
 from chorais.runtime.runtime_classes import to_canonical_dict
@@ -18,6 +19,15 @@ from ensemble.docs.site_builder import build_site
 from ensemble.examples import load_gallery_index
 from ensemble.lsp.server import ChoraisLSPServer
 from tests.fastlane._fastlane_helpers import digest
+
+
+def _extract_json_payload(output: str) -> dict[str, object]:
+    # chord CLI prefixes JSON payloads with a colored [diag] banner; fastlane diagnostics
+    # tests use the same extract-first-JSON-object convention.
+    start = output.find("{")
+    if start < 0:
+        raise AssertionError("Expected JSON payload in CLI output")
+    return json.loads(output[start : output.rfind("}") + 1])
 
 
 class TestExamplesGoldenX107(unittest.TestCase):
@@ -58,56 +68,73 @@ class TestExamplesGoldenX107(unittest.TestCase):
                 self.assertEqual(digest(first), digest(second))
 
     def test_cli_run_is_deterministic_for_all_examples(self) -> None:
+        # Phase 8B.6 NATOS envelopes stamp execution_id/namespace/trace_id per invocation;
+        # these are sanctioned per-run identity fields (cf. the forbidden-nondeterministic-key
+        # convention in tests/test_golden_ingestion.py), so determinism is asserted modulo them.
+        identity_fields = ("execution_id", "namespace", "trace_id")
+
         for example in self.gallery.all_examples():
             with self.subTest(example=example.example_id):
                 source_path = self.root / example.source
 
-                out1 = io.StringIO()
-                err1 = io.StringIO()
-                with redirect_stdout(out1), redirect_stderr(err1):
-                    code1 = cli_main(["run", str(source_path)])
+                payloads = []
+                for _ in range(2):
+                    out = io.StringIO()
+                    err = io.StringIO()
+                    with redirect_stdout(out), redirect_stderr(err):
+                        code = cli_main(["run", str(source_path)])
 
-                out2 = io.StringIO()
-                err2 = io.StringIO()
-                with redirect_stdout(out2), redirect_stderr(err2):
-                    code2 = cli_main(["run", str(source_path)])
+                    self.assertEqual(code, 0)
+                    self.assertEqual(err.getvalue(), "")
+                    payload = json.loads(out.getvalue())
+                    for field in identity_fields:
+                        payload.pop(field, None)
+                    payloads.append(payload)
 
-                self.assertEqual(code1, 0)
-                self.assertEqual(code2, 0)
-                self.assertEqual(err1.getvalue(), "")
-                self.assertEqual(err2.getvalue(), "")
-                self.assertEqual(digest(out1.getvalue()), digest(out2.getvalue()))
+                self.assertEqual(digest(payloads[0]), digest(payloads[1]))
 
     def test_cli_extensions_workflow_example_is_deterministic(self) -> None:
         source_path = self.root / "ensemble/examples/cli/cli_pipeline_walkthrough/source.chord"
 
+        # The X.10.4 fmt/lint/graph surface was retired from the chorais CLI; the sanctioned
+        # read-only diagnostics set is chord explain/inspect plus chorais validate-chord.
         command_payloads: dict[str, str] = {}
-        for command in ("fmt", "lint", "explain", "inspect", "graph"):
-            out1 = io.StringIO()
-            err1 = io.StringIO()
-            with redirect_stdout(out1), redirect_stderr(err1):
-                code1 = cli_main([command, str(source_path)])
+        for command, argv, runner in (
+            ("explain", ["explain", str(source_path)], chord_cli_main),
+            ("inspect-scena", ["inspect", "scena", str(source_path)], chord_cli_main),
+            ("inspect-ir", ["inspect", "ir", str(source_path)], chord_cli_main),
+            ("inspect-effective-ir", ["inspect", "effective-ir", str(source_path)], chord_cli_main),
+            ("validate-chord", ["validate-chord", str(source_path)], cli_main),
+        ):
+            outs = []
+            for _ in range(2):
+                out = io.StringIO()
+                err = io.StringIO()
+                with redirect_stdout(out), redirect_stderr(err):
+                    code = runner(argv)
 
-            out2 = io.StringIO()
-            err2 = io.StringIO()
-            with redirect_stdout(out2), redirect_stderr(err2):
-                code2 = cli_main([command, str(source_path)])
+                self.assertEqual(code, 0)
+                self.assertEqual(err.getvalue(), "")
+                outs.append(out.getvalue())
+            self.assertEqual(digest(outs[0]), digest(outs[1]))
+            command_payloads[command] = outs[0]
 
-            self.assertEqual(code1, 0)
-            self.assertEqual(code2, 0)
-            self.assertEqual(err1.getvalue(), "")
-            self.assertEqual(err2.getvalue(), "")
-            self.assertEqual(digest(out1.getvalue()), digest(out2.getvalue()))
-            command_payloads[command] = out1.getvalue()
+        explain_payload = _extract_json_payload(command_payloads["explain"])
+        scena_payload = _extract_json_payload(command_payloads["inspect-scena"])
+        effective_payload = _extract_json_payload(command_payloads["inspect-effective-ir"])
+        validate_payload = _extract_json_payload(command_payloads["validate-chord"])
 
-        lint_payload = json.loads(command_payloads["lint"])
-        explain_payload = json.loads(command_payloads["explain"])
-        inspect_payload = json.loads(command_payloads["inspect"])
-
-        self.assertEqual(lint_payload["status"], "ok")
-        self.assertIn("canonical_scena", explain_payload)
-        self.assertIn("governance_envelope", inspect_payload)
-        self.assertIn("Start -> Done [goto]", command_payloads["graph"])
+        self.assertEqual(validate_payload["runtime_validation"]["status"], "ok")
+        self.assertEqual(set(explain_payload["artifacts"]), {"ir", "effective_ir", "scena"})
+        self.assertIn("governance_envelope", json.dumps(effective_payload))
+        goto_transitions = [
+            item
+            for item in scena_payload["artifact"]["transitions"]
+            if item.get("from_") == "Start"
+            and item.get("to") == "Done"
+            and item.get("metadata", {}).get("values", {}).get("kind") == "goto"
+        ]
+        self.assertTrue(goto_transitions)
 
     def test_provider_persona_and_scena_library_workflows_are_deterministic(self) -> None:
         providers = ProviderBundleLoader()

@@ -3,6 +3,9 @@
 Coverage:
 - AC1/AC2: chord_to_scena implemented, full pipeline wired
 - AC3: backward compatibility (host-style, no stages)
+- Default-scena back-compat: a chorus with no scena lowers via the
+  generated default scena; lowering fails (ChordIRError) only when there
+  is NO scena AND NO chorus
 - AC4: determinism (same input → same canonical)
 - AC5: tests pass
 """
@@ -31,6 +34,17 @@ chorus > MainSuite@1.0 {
     main Main@1.0
   }
 }
+"""
+
+# No scena and no chorus: the only missing-scena shape that still raises
+# ChordIRError under the default-scena back-compat contract.
+_NO_SCENA_NO_CHORUS = """\
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
 """
 
 
@@ -74,10 +88,12 @@ scena > MultiStage@1.2.0 {
 
 
 def _source_with_invocations() -> str:
+    # NB: `timeout` is a reserved grammar keyword (Chord.g4 TIMEOUT, used by
+    # `parallel > timeout` clauses), so tool args cannot be named `timeout`.
     return _HOST_PREAMBLE + """\
 scena > WithInvocations@1.0.0 {
   stage Work {
-    tool call_api(url: "https://example.com", timeout: 30)
+    tool call_api(url: "https://example.com", timeout_ms: 30)
     memory write(scope: "log", value: "done")
     goto End
   }
@@ -239,14 +255,22 @@ class TestChordToScenaX5410A(unittest.TestCase):
 
     # Failure propagation (AC5 complement)
 
-    def test_no_scena_declaration_raises(self) -> None:
-        """Source with no scena declaration raises ChordIRError."""
-        source = _HOST_PREAMBLE  # only assembly + chorus, no scena
+    # Default-scena back-compat contract (X.5.4.10.A)
 
+    def test_no_scena_and_no_chorus_raises_chord_ir_error(self) -> None:
+        """Source with no scena AND no chorus raises ChordIRError."""
         with self.assertRaises(ChordIRError) as ctx:
-            chord_to_scena(source)
+            chord_to_scena(_NO_SCENA_NO_CHORUS)
 
-        self.assertIn("no scena declaration", str(ctx.exception))
+        self.assertIn("no choruses declared", str(ctx.exception))
+
+    def test_no_scena_with_chorus_lowers_via_default_scena(self) -> None:
+        """Chorus without scena lowers via the generated default scena."""
+        result = chord_to_scena(_HOST_PREAMBLE)  # assembly + chorus, no scena
+
+        self.assertIsInstance(result, CanonicalScena)
+        self.assertEqual(result.name, "DefaultScena")
+        self.assertEqual(len(result.stages), 0)
 
     def test_validation_error_is_raised_not_swallowed(self) -> None:
         """Validation errors raise ChordScenaValidationError."""

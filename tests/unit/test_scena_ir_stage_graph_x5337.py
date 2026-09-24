@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from chord.ir.builder import IRBuilder
 from chord.ir.effective_builder import EffectiveIRBuilder
 from chord.ir.types import ChordFileIR, ChorusIR, RunChorusIR, ScenaIR, StageIR, StringIR
+from chorais.scena.ast import ScenaAST
 from tests.fixtures.governance.canonical_fixtures import canonical_postures, canonical_profiles
 
 
@@ -117,6 +118,11 @@ class TestX5337ScenaStageGraphIR(unittest.TestCase):
             self.builder.build_scena_ir(ast)
 
     def test_transition_target_must_reference_known_stage(self) -> None:
+        # Since the inheritance batch, IRBuilder defers transition-target validation
+        # to post-merge: a target may exist in a parent scena via `extends`, so
+        # build_scena_ir no longer raises. The unknown-target ValueError is raised
+        # when the merged EffectiveIR is converted to the semantic ScenaAST
+        # (chorais/scena/ast.py), after inheritance resolution.
         ast = {
             "type": "scena",
             "name": {"name": "BadTransition", "version": "1.0"},
@@ -129,11 +135,33 @@ class TestX5337ScenaStageGraphIR(unittest.TestCase):
                         }
                     ]
                 },
+                {"run": {"chorus": "MainSuite@1.0"}},
             ],
         }
 
+        scena = self.builder.build_scena_ir(ast)
+        self.assertEqual(
+            [t.target_stage for s in scena.stages.values() for t in s.transitions],
+            ["missing"],
+        )
+
+        chorus = ChorusIR(name="MainSuite", version="1.0", profile_refs=["chorais@1.0"])
+        file_ir = ChordFileIR(
+            personas={},
+            clusters={},
+            assemblies={},
+            profiles=canonical_profiles(),
+            postures=canonical_postures(),
+            choruses={"MainSuite@1.0": chorus},
+            scenas={"BadTransition@1.0": scena},
+        )
+        effective = EffectiveIRBuilder(file_ir).build_scena_effective_ir(
+            scena,
+            _ScenaRegistry(choruses={"MainSuite@1.0": chorus}),
+        )
+
         with self.assertRaises(ValueError):
-            self.builder.build_scena_ir(ast)
+            ScenaAST.from_effective_ir(effective)
 
     def test_effective_ir_preserves_stage_graph_ordering(self) -> None:
         scena = ScenaIR(

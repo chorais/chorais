@@ -36,15 +36,15 @@ class TestChorusEffectiveIRFromFixtures(unittest.TestCase):
         IRValidator().validate_file(file_ir)
 
         builder = EffectiveIRBuilder(file_ir)
-        effective = builder.build_chorus_effective_ir(file_ir.choruses["FullSuite@1.0"])
+        effective = builder.build_chorus_effective_ir(file_ir.choruses["FullSuite@1.0.0"])
 
         self.assertEqual(sorted(effective.assemblies.keys()), ["alpha", "beta"])
         self.assertEqual(effective.routing["default"], StringIR("alpha"))
         self.assertEqual(effective.routing["fallback"], StringIR("beta"))
-        self.assertEqual(effective.providers["llm"], StringIR("openai"))
+        self.assertEqual(effective.providers["llm"], StringIR("ollama"))
         self.assertEqual(effective.memory["enabled"], BooleanIR(True))
         self.assertEqual(effective.safety["mode"], StringIR("strict"))
-        self.assertEqual(effective.execution["timeout"], StringIR("30s"))
+        self.assertEqual(effective.execution["default_timeout"], StringIR("30s"))
 
 
 if __name__ == "__main__":

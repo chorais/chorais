@@ -38,6 +38,17 @@ chorus > Suite@1.0 {
 }
 """
 
+# No scena and no chorus: the only missing-scena shape that still raises
+# ChordIRError under the default-scena back-compat contract.
+_NO_SCENA_NO_CHORUS = """\
+profile chorais@1.0 {
+    posture: "chorais@1.0.0"
+    compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+"""
+
 
 def _minimal_scena(name: str = "Test") -> str:
     return _PREAMBLE + f"""\
@@ -135,8 +146,11 @@ class TestChordErrorFormatting(unittest.TestCase):
 
     def test_format_message_only(self) -> None:
         """format() with no location or filename."""
-        err = ChordIRError("no scena declaration")
-        self.assertEqual(err.format(), '[chord.ir_error] no scena declaration')
+        err = ChordIRError("Cannot generate default scena: no choruses declared in source")
+        self.assertEqual(
+            err.format(),
+            '[chord.ir_error] Cannot generate default scena: no choruses declared in source',
+        )
 
     def test_format_with_filename(self) -> None:
         """format() with filename."""
@@ -253,27 +267,37 @@ scena > Broken@1.0.0 {
 
         self.assertEqual(ctx.exception.filename, "bad.chord")
 
-    # IR error — no scena declaration
-    def test_no_scena_declaration_raises_chord_ir_error(self) -> None:
-        """Source with no scena declaration raises ChordIRError."""
+    # IR error — no scena AND no chorus (default-scena back-compat contract:
+    # a chorus with no scena lowers via the default scena instead)
+    def test_no_scena_and_no_chorus_raises_chord_ir_error(self) -> None:
+        """Source with no scena and no chorus raises ChordIRError."""
         with self.assertRaises(ChordIRError) as ctx:
-            chord_to_scena(_PREAMBLE)
+            chord_to_scena(_NO_SCENA_NO_CHORUS)
 
         err = ctx.exception
         self.assertEqual(err.code, "chord.ir_error")
-        self.assertIn("no scena declaration", err.message)
+        self.assertIn("no choruses declared", err.message)
 
     def test_ir_error_attaches_filename(self) -> None:
         """ChordIRError has the filename attached."""
         with self.assertRaises(ChordIRError) as ctx:
-            chord_to_scena(_PREAMBLE, filename="src.chord")
+            chord_to_scena(_NO_SCENA_NO_CHORUS, filename="src.chord")
 
         self.assertEqual(ctx.exception.filename, "src.chord")
 
     def test_ir_error_is_chord_ingestion_error(self) -> None:
         """ChordIRError is catchable as ChordIngestionError."""
         with self.assertRaises(ChordIngestionError):
-            chord_to_scena(_PREAMBLE)
+            chord_to_scena(_NO_SCENA_NO_CHORUS)
+
+    def test_no_scena_with_chorus_lowers_via_default_scena(self) -> None:
+        """Chorus without scena does not raise; it lowers via the default scena."""
+        from chorais.scena.canonical import CanonicalScena
+
+        result = chord_to_scena(_PREAMBLE)
+
+        self.assertIsInstance(result, CanonicalScena)
+        self.assertEqual(result.name, "DefaultScena")
 
     # Validation error
     def test_reserved_stage_name_raises_chord_scena_validation_error(self) -> None:
@@ -324,8 +348,8 @@ scena > Reserved@1.0.0 {
         bad_sources = [
             # parse-level exception
             _PREAMBLE + "scena > X@1.0.0 { stage scena {} run { chorus: Suite@1.0 } }\n",
-            # ir-level: no scena
-            _PREAMBLE,
+            # ir-level: no scena and no chorus
+            _NO_SCENA_NO_CHORUS,
             # validation-level: reserved name
             _PREAMBLE + "scena > Y@1.0.0 { stage transition { tool noop() } run { chorus: Suite@1.0 } }\n",
         ]
@@ -369,7 +393,10 @@ scena > Reserved@1.0.0 {
 
     def test_ir_error_format_is_deterministic(self) -> None:
         """ChordIRError.format() is deterministic across multiple calls."""
-        err = ChordIRError("source contains no scena declaration", filename="f.chord")
+        err = ChordIRError(
+            "Cannot generate default scena: no choruses declared in source",
+            filename="f.chord",
+        )
         self.assertEqual(err.format(), err.format())
 
     # Successful path still works (backward compat)

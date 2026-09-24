@@ -14,6 +14,8 @@ import sys
 from pathlib import Path
 from dataclasses import asdict
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from chord.parser.ast import parse_chord_file
@@ -107,7 +109,7 @@ def scenas_equal(scena1, scena2) -> tuple[bool, list[str]]:
     return len(issues) == 0, issues
 
 
-def test_roundtrip(chord_file: Path) -> tuple[bool, str, list[str]]:
+def roundtrip_check(chord_file: Path, temp_path: Path = Path("/tmp/roundtrip_test.chord")) -> tuple[bool, str, list[str]]:
     """
     Test one chord file through full round-trip cycle.
     
@@ -143,7 +145,6 @@ def test_roundtrip(chord_file: Path) -> tuple[bool, str, list[str]]:
         
         # Phase 4: Parse reconstructed Chord
         # Write to temp file for parsing (parser requires file path)
-        temp_path = Path("/tmp/roundtrip_test.chord")
         temp_path.write_text(raised_chord)
         
         try:
@@ -181,6 +182,18 @@ def test_roundtrip(chord_file: Path) -> tuple[bool, str, list[str]]:
         return False, f"Exception: {type(e).__name__}", [str(e)]
 
 
+# pytest-native retrofit (G.2.6): the script driver above is preserved for
+# standalone use; under pytest the same corpus is parametrized and asserted.
+@pytest.mark.parametrize(
+    "chord_file",
+    sorted((Path(__file__).parent.parent / "tests").glob("**/*.chord")),
+    ids=lambda p: str(p.relative_to(Path(__file__).parent.parent)),
+)
+def test_roundtrip(chord_file: Path, tmp_path: Path) -> None:
+    success, summary, issues = roundtrip_check(chord_file, temp_path=tmp_path / "roundtrip_test.chord")
+    assert success, f"{summary}: {issues[:5]}"
+
+
 def main() -> int:
     """Run round-trip tests on all stage-bearing testfiles."""
     print("="*70)
@@ -201,7 +214,7 @@ def main() -> int:
     failed = 0
     
     for chord_file in chord_files:
-        success, summary, issues = test_roundtrip(chord_file)
+        success, summary, issues = roundtrip_check(chord_file)
         
         results.append({
             "file": str(chord_file.relative_to(test_dir.parent)),

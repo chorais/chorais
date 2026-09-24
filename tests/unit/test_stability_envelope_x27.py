@@ -163,12 +163,28 @@ class TestSubsystemEnvelope:
         assert len(env.metrics) > 0
     
     def test_subsystem_envelope_canonical_hash(self):
-        """Test deterministic hashing."""
-        env1 = create_baseline_routing_envelope()
-        env2 = create_baseline_routing_envelope()
-        
-        # Same envelopes should have same hash
+        """Test deterministic hashing over fixed inputs.
+
+        created_at participates in canonical identity (it is part of the
+        canonical_hash payload), so hashes match when all field values —
+        including the mint timestamp — are equal. Factories accept an
+        injectable created_at for deterministic construction.
+
+        Batch K session log section 17.5, ruling K-STAB-1 option (b):
+        injectability + test retrofit; canonical_hash semantics unchanged
+        (mint timestamp remains part of canonical identity).
+        """
+        frozen_at = "2026-01-01T00:00:00+00:00"
+        env1 = create_baseline_routing_envelope(created_at=frozen_at)
+        env2 = create_baseline_routing_envelope(created_at=frozen_at)
+
+        # Same envelopes (identical field values) should have same hash
         assert env1.canonical_hash() == env2.canonical_hash()
+
+        # Mint timestamp is part of canonical identity: a different
+        # created_at yields a different hash (K-STAB-1 (b), no semantics change)
+        env3 = create_baseline_routing_envelope(created_at="2026-01-02T00:00:00+00:00")
+        assert env1.canonical_hash() != env3.canonical_hash()
     
     def test_subsystem_envelope_get_metric(self):
         """Test retrieving metric from envelope."""

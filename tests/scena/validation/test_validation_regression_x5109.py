@@ -244,7 +244,7 @@ class TestX5109StructuralRegression(unittest.TestCase):
 
         self.assertEqual(
             tuple(field.name for field in dataclasses.fields(ValidatedScena)),
-            ("name", "version", "extends", "stages", "transitions", "overlays", "expansions", "metadata", "errors"),
+            ("name", "version", "extends", "stages", "transitions", "overlays", "expansions", "metadata", "errors", "origins"),
         )
         self.assertEqual(
             tuple(field.name for field in dataclasses.fields(ValidatedStage)),

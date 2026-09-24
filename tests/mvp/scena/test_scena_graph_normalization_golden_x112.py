@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from chorais.runtime.scena_executor import NormalizedGraph, ScenaExecutor
+from tests.mvp.scena._snapshot_hub_stub import SnapshotAuthorityHubMixin
 
 
 @dataclass
@@ -50,8 +51,9 @@ class _PipeUpper:
         return str(value).upper()
 
 
-class _FakeHub:
+class _FakeHub(SnapshotAuthorityHubMixin):
     def __init__(self, run_id: str = "run-x112") -> None:
+        self._init_snapshot_state(run_id)
         self._run_id = run_id
         self._scena_registry = _FakeScenaRegistry(run_id)
         self.providers = {}

@@ -9,6 +9,7 @@ from chorais.memory.models import EmbeddingVector, MemoryEntry, ScoredEntry
 from chorais.runtime.context import ExecutionContext, MemoryContext, ProviderContext
 from chorais.runtime.scena_executor import ScenaExecutor
 from chorais.runtime.scena_invocation import MemoryInvocationEngine
+from tests.mvp.scena._snapshot_hub_stub import SnapshotAuthorityHubMixin
 
 
 class _FakeMemoryBackend:
@@ -42,8 +43,9 @@ class _FakeMemoryBackend:
         return {"supports_write": True}
 
 
-class _FakeHub:
+class _FakeHub(SnapshotAuthorityHubMixin):
     def __init__(self, run_id: str = "run-x113-memory") -> None:
+        self._init_snapshot_state(run_id)
         self.backend = _FakeMemoryBackend()
         self.providers = {}
         self._run_id = run_id

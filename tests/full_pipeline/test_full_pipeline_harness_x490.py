@@ -63,6 +63,7 @@ class TestFullPipelineHarnessX490(unittest.TestCase):
                 "ingress",
                 "memory",
                 "personas",
+                "pipe_chains",
                 "pipes",
                 "providers",
                 "safety",

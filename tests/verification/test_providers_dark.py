@@ -8,10 +8,22 @@ from cognition.provider.vllm import VllmClient
 
 
 class _MockResponse:
+
     def __init__(self, payload: bytes) -> None:
+
         self._payload = payload
 
-    def read(self) -> bytes:
+        self._consumed = False
+
+
+    def read(self, _size: int = -1) -> bytes:
+
+        # Exhaustible stream semantics: a real HTTP response ends with an empty
+        # read. Returning the payload forever spins the clients' read-until-empty
+        # loops forever.
+        if self._consumed:
+            return b""
+        self._consumed = True
         return self._payload
 
     def __enter__(self) -> "_MockResponse":
@@ -34,13 +46,29 @@ def test_dark_vllm_missing_model_config() -> None:
 
 
 def test_dark_ollama_network_error(monkeypatch) -> None:
+
     client = OllamaClient(model="llama3", endpoint="http://localhost:11434/api/generate")
 
+
+
     def _raise_url_error(*_args, **_kwargs):
+
         raise urllib.error.URLError("timed out")
 
+
+
+    def _no_curl_fallback(_self, _prompt_text):
+        # Keep the dark test hermetic: without this patch the client's curl
+        # fallback escapes the urlopen monkeypatch and can reach a live local
+        # Ollama server. The client maps non-ProviderError curl failures to
+        # [ollama:network_error] by design (except Exception branch).
+        raise FileNotFoundError("curl disabled for dark test")
+
     monkeypatch.setattr("urllib.request.urlopen", _raise_url_error)
+
+    monkeypatch.setattr(OllamaClient, "_request_with_curl", _no_curl_fallback)
     output = client.generate({"prompt": "x"})
+
     assert output.startswith("[ollama:network_error]")
 
 

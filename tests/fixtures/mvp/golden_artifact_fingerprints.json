@@ -11,7 +11,7 @@
   },
   "effective_ir": {
     "entry_stage": "start__0",
-    "fingerprint": "da18970df95e061962aeb56d8ce94c34b9acd6f04913c59ab1b2e61f50593fa1",
+    "fingerprint": "172e202dc751aae42367b3443969375b9d02c55dd71b46042a47f3f7b9aea83b",
     "name": "Simple",
     "profiles": [
       "chorais@1.0"
@@ -47,15 +47,17 @@
   },
   "runtime_result": {
     "final_stage_id": "stage_Start",
-    "fingerprint": "74bfd8ca2430c9650ed2dc633da1ac352d7f406c6a71e49d3fa07081a8dfa935",
+    "fingerprint": "f924fdb2ba3711f01e9b0af87961e81d3f2aecd97d0e747638a2ee12a791c4ce",
     "status": "terminated",
     "termination_reason": "normal_no_transitions",
-    "trace_event_count": 9,
+    "trace_event_count": 11,
     "trace_event_kinds": [
       "runtime_loop_start",
       "runtime_loop_observability_start",
       "stage_execution_start",
       "stage_observability_start",
+      "stage_start",
+      "stage_end",
       "stage_execution_end",
       "stage_observability_end",
       "routing_observability",

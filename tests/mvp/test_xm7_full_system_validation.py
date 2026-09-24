@@ -268,8 +268,9 @@ class TestXM7DarkPipelines(unittest.TestCase):
             code = chord_cli_main(["run", "does-not-exist.chord"])
 
         self.assertEqual(code, 1)
-        self.assertEqual(out.getvalue(), "")
-        self.assertIn("[chord.io_error]", err.getvalue())
+        self.assertIn("[error]", out.getvalue())
+        self.assertIn("No such file or directory", out.getvalue())
+        self.assertIn("does-not-exist.chord", out.getvalue())
 
     def test_dark_stdlib_loader_error_surface(self) -> None:
         with tempfile.TemporaryDirectory() as td:

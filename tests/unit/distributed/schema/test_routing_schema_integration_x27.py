@@ -159,9 +159,18 @@ class TestSchedulerSchemaIntegration:
         scheduler = DistributedScheduler()
 
         # Create plan that will trigger validation
+
         plan = MagicMock()
+
         plan.route_id = "test_route"
+
         plan.nodes = []
+        # A bare MagicMock would auto-create a truthy fallback_plan child, and the
+        # scheduler recurses into schedule(fallback_plan) unboundedly (each level
+        # auto-creates another fallback). The test intends graceful handling of
+        # schema validation errors, not fallback exploration; the sibling test
+        # sets fallback_plan = None for the same reason.
+        plan.fallback_plan = None
 
         # Should handle validation errors gracefully
         results = await scheduler.schedule(plan)

@@ -12,7 +12,14 @@ def _normalize_for_parity(value):
             key: _normalize_for_parity(item)
             for key, item in value.items()
             if key not in {"timestamp", "started_at", "finished_at", "latency_ms"} and "snapshot" not in key
+            # Timing-derived keys (e.g. duration_ms, total_duration_ms) are wall-clock
+            # measurements that legitimately differ between the two execution paths
+            # under load; parity is structural, not timing-based.
+            and not str(key).endswith("_ms")
         }
+    if isinstance(value, list):
+        return [_normalize_for_parity(item) for item in value]
+    return value
     if isinstance(value, list):
         return [_normalize_for_parity(item) for item in value]
     return value

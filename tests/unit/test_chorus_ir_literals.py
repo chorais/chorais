@@ -83,7 +83,7 @@ class TestChorusIRLiteralTyping(unittest.TestCase):
         self.assertIsInstance(memory["options"].entries["fallback"], NullIR)
 
         execution = chorus.execution.values
-        self.assertEqual(execution["timeout"], StringIR("30s"))
+        self.assertEqual(execution["default_timeout"], StringIR("30s"))
         self.assertEqual(execution["stream"], BooleanIR(False))
         self.assertEqual(execution["retries"], NumberIR(2))
 

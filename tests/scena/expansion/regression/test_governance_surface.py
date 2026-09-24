@@ -3,7 +3,14 @@ from __future__ import annotations
 from pathlib import Path
 
 
-_SESSION_LOG = Path(__file__).resolve().parents[4] / "conversation_history" / "2026-04-04-branch-0-task-x5-2-expansion-engine-session-log.md"
+_SESSION_LOG = (
+    Path(__file__).resolve().parents[4]
+    / "archive"
+    / "fugue_docs"
+    / "session_logs"
+    / "tranche-X.5"
+    / "2026-04-04-branch-0-task-x5-2-expansion-engine-session-log.md"
+)
 
 
 def _section(text: str, header: str) -> str:

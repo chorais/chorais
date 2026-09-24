@@ -32,7 +32,7 @@ class TestChorusParserFixtures(unittest.TestCase):
         chorus = _chorus_decl(ast)
         section_names = [next(iter(section)) for section in chorus["body"]]
 
-        self.assertEqual(chorus["name"], {"name": "FullSuite", "version": "1.0"})
+        self.assertEqual(chorus["name"], {"name": "FullSuite", "version": "1.0.0"})
         self.assertEqual(
             section_names,
             ["assemblies", "routing", "providers", "memory", "safety", "execution", "uses", "metadata"],

@@ -13,7 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 DIAGRAM_DOC = REPO_ROOT / "docs/diagrams/x8-scena-registry-storage-architecture-diagram.md"
 RETENTION_ADR = REPO_ROOT / "docs/adr/0059-scena-retention-policy-specification.md"
-INGESTION_SPEC = REPO_ROOT / "docs/specs/runtime/scena-creation-ingestion-materialization-spec.md"
+INGESTION_SPEC = REPO_ROOT / "docs/spec/runtime/scena-creation-ingestion-materialization-spec.md"
 ADR_0058 = REPO_ROOT / "docs/adr/0058-scena-lifecycle-contract.md"
 
 TARGET_DOCS = [DIAGRAM_DOC, RETENTION_ADR, INGESTION_SPEC]

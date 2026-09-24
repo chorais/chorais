@@ -1,14 +1,14 @@
 {
-  "column": 8,
   "code": "chord.parse_error",
+  "column": 8,
   "error_kind": "mismatched_input",
   "expected_tokens": [
     "'>'",
     "IDENTIFIER"
   ],
   "filename": "tests/golden/errors/parse_error.chord",
-  "format": "[chord.parse_error] mismatched input near 'scena' expected '>', IDENTIFIER at line 8:8 in \"tests/golden/errors/parse_error.chord\" | kind=mismatched_input; offending_token=scena; expected_tokens=['>', IDENTIFIER]; snippet=  stage scena {}\\n        ^",
-  "line": 8,
+  "format": "[chord.parse_error] mismatched input near 'scena' expected '>', IDENTIFIER at line 9:8 in \"tests/golden/errors/parse_error.chord\" | kind=mismatched_input; offending_token=scena; expected_tokens=['>', IDENTIFIER]; snippet=  stage scena {}\\n        ^",
+  "line": 9,
   "message": "mismatched input near 'scena' expected '>', IDENTIFIER",
   "offending_token": "scena",
   "snippet": "  stage scena {}\n        ^",

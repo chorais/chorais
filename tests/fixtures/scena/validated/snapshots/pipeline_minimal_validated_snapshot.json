@@ -1,9 +1,32 @@
 {
-  "errors": [],
+  "errors": [
+    {
+      "ast_path": [
+        "scena",
+        "version",
+        "compatibility"
+      ],
+      "code": "SCENA_VERSION_DEPRECATED",
+      "message": "Version '1.0.0' is deprecated (recommended >= 1.1.0)",
+      "origin": {
+        "path": "scena.version.compatibility",
+        "source_name": "version",
+        "source_type": "validated"
+      },
+      "semantic_path": "scena.version.compatibility",
+      "severity": "warning",
+      "suggested_fix": "Upgrade to a supported, non-deprecated version or feature."
+    }
+  ],
   "expansions": [],
   "extends": null,
-  "metadata": null,
+  "metadata": {
+    "errors": [],
+    "schema": null,
+    "values": {}
+  },
   "name": "MinimalHost",
+  "origins": {},
   "overlays": [],
   "stages": [],
   "transitions": [],

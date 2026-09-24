@@ -151,8 +151,14 @@ profile invalid@1.0 {
 
     def test_missing_profile_declaration(self) -> None:
         """Test error when profile is missing."""
+        # Batch K (P1-B): the hardened governance envelope injects the default
+        # profile (chorais@1.0) when an entity declares none, so mere absence of
+        # a profile declaration is no longer an error. The intent is preserved by
+        # referencing a profile that has no declaration anywhere.
         source = """\
-assembly Test@1.0 {}
+assembly Test@1.0 {
+  profile: "missing@1.0"
+}
 chorus > Suite@1.0 { assemblies { main Test@1.0 } }
 scena > Test@1.0 {
   stage Start { tool noop() }

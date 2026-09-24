@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import dataclasses
 import unittest
 
 from chord.emitter import (
@@ -368,7 +369,31 @@ class TestScenaRoundTrip(unittest.TestCase):
     def test_round_trip_ir_equality(self):
         ir = _full_scena()
         rebuilt = self._round_trip(ir)
-        self.assertEqual(rebuilt, ir)
+        # The rebuild path goes through build_file_ir + ScenaMerger, which annotates
+        # pipeline-derived provenance on the rebuilt scena (H.3.3/Batch K norm):
+        # fragment origins, merge report, and builder block presence. Compare the
+        # structural fields exactly; pin the provenance annotations separately.
+        pipeline_derived_fields = {"origins", "merge_report", "block_presence"}
+        for field in dataclasses.fields(ScenaIR):
+            if field.name in pipeline_derived_fields:
+                continue
+            self.assertEqual(
+                getattr(rebuilt, field.name),
+                getattr(ir, field.name),
+                msg=f"round-trip mismatch on field {field.name}",
+            )
+        self.assertEqual(
+            rebuilt.origins,
+            {
+                "metadata.owner": "fragment:0",
+                "providers.llm": "fragment:0",
+                "memory.backend": "fragment:0",
+                "safety.policy": "fragment:0",
+            },
+        )
+        self.assertEqual(rebuilt.merge_report["fragment_order"], ["fragment:0"])
+        self.assertEqual(rebuilt.merge_report["parent_chain"], [])
+        self.assertEqual(rebuilt.block_presence.get("metadata"), "explicit")
 
 
 class TestScenaDeveloperEmitter(unittest.TestCase):

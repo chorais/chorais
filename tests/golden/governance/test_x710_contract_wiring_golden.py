@@ -106,16 +106,20 @@ EXPECTED_SNAPSHOT = """{
     "extra_category_present": true,
     "federation_keys": [
       "clusters:Review@1.0",
+      "clusters:Review@1.0.0",
       "memory:vector",
       "personas:Analyst@1.0",
+      "personas:Analyst@1.0.0",
       "providers:openai",
       "safety:content_filter",
       "tools:spellcheck"
     ],
     "governance_keys": [
       "clusters:Review@1.0",
+      "clusters:Review@1.0.0",
       "memory:vector",
       "personas:Analyst@1.0",
+      "personas:Analyst@1.0.0",
       "providers:openai",
       "safety:content_filter",
       "tools:spellcheck"

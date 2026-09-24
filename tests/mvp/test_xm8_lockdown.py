@@ -50,8 +50,8 @@ class TestXM8Lockdown(unittest.TestCase):
         self.assertEqual(
             manifest["locked_surfaces"],
             {
-                "grammar_version": "X.M.1",
-                "ebnf_version": "X.M.1",
+                "grammar_version": "X.M.2",
+                "ebnf_version": "X.M.2",
                 "ir_version": "X.M.3",
                 "scena_version": "X.M.3",
                 "governance_metadata_version": "X.M.3",

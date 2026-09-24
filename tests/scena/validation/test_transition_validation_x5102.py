@@ -60,11 +60,16 @@ class TestX5102EndpointValidation(unittest.TestCase):
         result = ValidationEngine.default_engine().run(ast)
         self.assertIn("SCENA_TRANSITION_UNKNOWN_TO_STAGE", [e.code for e in result.errors])
 
-    def test_mismatched_stage_types(self) -> None:
+    def test_transition_between_different_stage_types_is_legal(self) -> None:
+        # J.3 4B.2 governance clarification (2026-09-22): transition legality is by
+        # membership in the allowed-kind set, not kind equality. A persona -> cluster
+        # transition is legal; SCENA_TRANSITION_TYPE_MISMATCH no longer exists.
         stages = (_stage("a", "persona"), _stage("b", "cluster"))
         ast = _ast(stages, (_transition("a", "b"),))
         result = ValidationEngine.default_engine().run(ast)
-        self.assertIn("SCENA_TRANSITION_TYPE_MISMATCH", [e.code for e in result.errors])
+        codes = [e.code for e in result.errors]
+        self.assertNotIn("SCENA_TRANSITION_TYPE_MISMATCH", codes)
+        self.assertNotIn("SCENA_TRANSITION_ILLEGAL", codes)
 
     def test_illegal_transition_non_persona_cluster(self) -> None:
         stages = (_stage("a", "provider"), _stage("b", "provider"))

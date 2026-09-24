@@ -16,7 +16,7 @@ from chorais.runtime.runtime_classes import to_canonical_dict
 from tests.fastlane._fastlane_helpers import digest
 
 ROOT = Path(__file__).resolve().parents[2]
-DOC_ROOT = ROOT / "fugue_docs" / "specs"
+DOC_ROOT = ROOT / "docs" / "spec"
 
 CHORD_DOCS_WITH_EXAMPLES = (
     DOC_ROOT / "chord" / "chord-language-spec.md",

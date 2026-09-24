@@ -7,7 +7,10 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
-from chorais.cli.main import main
+# Diagnostics commands (explain/inspect) were re-homed to the chord language CLI
+# alongside fmt/lint/graph per ADR-0081 (cli boundary split) and ADR-0073
+# (cli diagnostics entrypoints).
+from chord.cli import main
 
 
 def _invalid_source() -> str:
@@ -76,18 +79,23 @@ class TestCliDarkX104(unittest.TestCase):
                 code = main(["explain", str(source_path)])
 
             self.assertEqual(code, 1)
-            self.assertEqual(out.getvalue(), "")
-            self.assertIn("[chord.error]", err.getvalue())
+            # ADR-0073 diagnostics contract: error is reported on stdout.
+            self.assertEqual(err.getvalue(), "")
+            self.assertIn("[error]", out.getvalue())
+            self.assertIn("[chord.parse_error]", out.getvalue())
 
     def test_inspect_missing_file_reports_io_error(self) -> None:
         out = io.StringIO()
         err = io.StringIO()
         with redirect_stdout(out), redirect_stderr(err):
-            code = main(["inspect", "missing-file.chord"])
+            code = main(["inspect", "scena", "missing-file.chord"])
 
         self.assertEqual(code, 1)
-        self.assertEqual(out.getvalue(), "")
-        self.assertIn("[chord.io_error]", err.getvalue())
+        # ADR-0073 diagnostics contract: error is reported on stdout.
+        self.assertEqual(err.getvalue(), "")
+        self.assertIn("[error]", out.getvalue())
+        self.assertIn("[Errno 2]", out.getvalue())
+        self.assertIn("missing-file.chord", out.getvalue())
 
     def test_graph_without_scena_fails(self) -> None:
         with tempfile.TemporaryDirectory() as td:

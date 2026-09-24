@@ -15,6 +15,12 @@ Covers (Addendum 7 — Consolidated Clarification Directive):
 - round-trip determinism: parse -> IR -> raise -> parse -> IR -> raise
   produces textually identical raised source
 
+K.3 additions (lowering/raising pipeline integration):
+- deterministic collapse of repeated `use profile` entries (order-preserving,
+  duplicate-free, round-trip-stable — spec §5.5, session log §9.8 drift fix)
+- split-declaration collation dedups `profile_refs` (order-preserving)
+- profile declared only in cognition raises inside `config { }` (P-1 fallback)
+
 Grammar note: description/reasoning_modality/profile require COLON in the
 hardened grammar; these tests use colon forms exclusively.
 """
@@ -173,6 +179,34 @@ persona > cognition Legacy@1.0 {
 
 persona > config LegacyCfg@1.0 {
     governance { max_stages 10 }
+}
+"""
+
+USE_PROFILE_COLLAPSE_SRC = """\
+persona > RefUser@1.0 {
+    config {
+        use profile "alpha@1.0"
+        use profile "beta@1.0"
+        use profile "alpha@1.0"
+        use profile "gamma@1.0"
+        use profile "beta@1.0"
+    }
+}
+"""
+
+SPLIT_REFS_SRC = """\
+persona > cognition SplitUser@1.0 {
+    description: "Split user"
+}
+
+persona > config SplitUser@1.0 {
+    use profile "alpha@1.0"
+    use profile "beta@1.0"
+}
+
+persona > config SplitUser@1.0 {
+    use profile "alpha@1.0"
+    use profile "gamma@1.0"
 }
 """
 
@@ -382,6 +416,89 @@ class TestUnifiedPersonaLowering(unittest.TestCase):
         raised2 = raise_chord_file(file_ir2)
 
         self.assertEqual(raised2, raised1)
+
+
+class TestUseProfileCollapseK3(unittest.TestCase):
+    """K.3 acceptance criterion C — deterministic use-profile collapse (spec §5.5)."""
+
+    def test_use_profile_entries_collapse_preserving_order(self):
+        builder, file_ir = _build(USE_PROFILE_COLLAPSE_SRC)
+        user = file_ir.personas["RefUser@1.0"]
+
+        # Order of first appearance preserved; duplicates dropped.
+        self.assertEqual(
+            user.profile_refs,
+            ["alpha@1.0", "beta@1.0", "gamma@1.0"],
+        )
+        # use_profile is extracted out of config (never stays a config key)
+        self.assertNotIn("use_profile", user.config)
+        self.assertEqual(builder.diagnostics, [])
+
+    def test_map_fields_collapses_repeated_use_profile_into_list_ir(self):
+        builder = IRBuilder()
+        fields = [
+            {"use_profile": "alpha@1.0"},
+            {"use_profile": "beta@1.0"},
+            {"use_profile": "alpha@1.0"},
+            {"use_profile": "gamma@1.0"},
+            {"use_profile": "beta@1.0"},
+        ]
+        out = builder.build_persona_fields(fields)
+        self.assertIsInstance(out["use_profile"], ListIR)
+        self.assertEqual(
+            [item.value for item in out["use_profile"].items],
+            ["alpha@1.0", "beta@1.0", "gamma@1.0"],
+        )
+        # Single occurrence keeps the scalar representation (back-compat)
+        single = builder.build_persona_fields([{"use_profile": "solo@1.0"}])
+        self.assertIsInstance(single["use_profile"], StringIR)
+        self.assertEqual(single["use_profile"].value, "solo@1.0")
+
+    def test_split_declaration_refs_collapse_ordered(self):
+        builder, file_ir = _build(SPLIT_REFS_SRC)
+        split = file_ir.personas["SplitUser@1.0"]
+
+        # Collation of the three legacy split declarations dedups refs
+        # in first-appearance order: alpha, beta (decl 1) then gamma (decl 2).
+        self.assertEqual(
+            split.profile_refs,
+            ["alpha@1.0", "beta@1.0", "gamma@1.0"],
+        )
+        codes = [d["code"] for d in builder.diagnostics]
+        self.assertEqual(codes, ["BATCHK-DEP-001"] * 3)
+
+    def test_use_profile_round_trip_stable(self):
+        _, file_ir1 = _build(USE_PROFILE_COLLAPSE_SRC)
+        raised1 = raise_chord_file(file_ir1)
+
+        # Collapsed refs raise one line per ref, in order
+        raised_refs = [
+            line.strip() for line in raised1.splitlines() if "use profile" in line
+        ]
+        self.assertEqual(
+            raised_refs,
+            ['use profile "alpha@1.0"', 'use profile "beta@1.0"', 'use profile "gamma@1.0"'],
+        )
+
+        # Re-parse collapses identically; raise₂ == raise₁
+        _, file_ir2 = _build(raised1)
+        self.assertEqual(
+            file_ir2.personas["RefUser@1.0"].profile_refs,
+            ["alpha@1.0", "beta@1.0", "gamma@1.0"],
+        )
+        raised2 = raise_chord_file(file_ir2)
+        self.assertEqual(raised2, raised1)
+
+    def test_cognition_only_profile_raises_into_config(self):
+        _, file_ir = _build(PROFILE_FALLBACK_SRC)
+        raised = raise_chord_file(file_ir)
+
+        cog_only = file_ir.personas["CogOnly@1.0"]
+        self.assertEqual(cog_only.profile, "cognition-profile")
+        # P-1 fallback raising: profile raises inside config { }, not cognition
+        self.assertIn("config {", raised)
+        self.assertIn('profile: "cognition-profile"', raised)
+        self.assertNotIn("cognition {", raised)
 
 
 if __name__ == "__main__":

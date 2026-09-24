@@ -4,6 +4,7 @@ import unittest
 from typing import Any
 
 from chorais.runtime.scena_executor import ScenaExecutor
+from tests.mvp.scena._snapshot_hub_stub import SnapshotAuthorityHubMixin
 
 
 class _FakeScenaRegistry:
@@ -22,9 +23,9 @@ class _FakeScenaRegistry:
         del run_id, target
 
 
-class _FakeHub:
+class _FakeHub(SnapshotAuthorityHubMixin):
     def __init__(self, run_id: str = "run-x114-int") -> None:
-        self._run_id = run_id
+        self._init_snapshot_state(run_id)
         self.providers = {"provider.a": object()}
         self._registry = _FakeScenaRegistry(run_id)
 

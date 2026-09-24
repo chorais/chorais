@@ -9,13 +9,15 @@ Verify: Semantic equivalence at each layer
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from chord.parser.ast import parse_chord_file
 from chord.ir.builder import IRBuilder
 from chord.ir.raising import raise_chord_file
 
-def test_roundtrip_file(chord_file_path: str) -> dict:
+def roundtrip_file_check(chord_file_path: str, temp_path: Path = Path("/tmp/roundtrip_test.chord")) -> dict:
     """Test roundtrip for a single .chord file"""
     path = Path(chord_file_path)
     
@@ -32,7 +34,6 @@ def test_roundtrip_file(chord_file_path: str) -> dict:
         
         # Step 4: Parse reconstructed Chord → AST2
         # (Need to write to temp file since parser expects a path)
-        temp_path = Path("/tmp/roundtrip_test.chord")
         temp_path.write_text(chord_text)
         ast2 = parse_chord_file(str(temp_path))
         
@@ -151,7 +152,7 @@ def main():
         if not path.exists():
             continue
         
-        result = test_roundtrip_file(testfile)
+        result = roundtrip_file_check(testfile)
         
         status = "✓ PASS" if result["roundtrip_ok"] else "✗ FAIL"
         print(f"{status} {path.name}")
@@ -173,3 +174,29 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+# pytest-native retrofit (G.2-B): the script driver above is preserved for
+# standalone use; under pytest the same corpus is parametrized and asserted.
+_ROUNDTRIP_FIXTURES = [
+    p
+    for p in (
+        "tests/fixtures/chorus/full.chord",
+        "tests/fixtures/chorus/full_2part.chord",
+        "tests/fixtures/chorus/conditional.chord",
+        "tests/fixtures/chorus/expansions.chord",
+        "tests/fixtures/chorus/governance_metadata_error.chord",
+        "tests/fixtures/chorus/invocations.chord",
+        "tests/fixtures/chorus/multi_stage.chord",
+        "tests/fixtures/chorus/simple.chord",
+        "tests/fixtures/chorus/transitions.chord",
+        "tests/fixtures/chorus/invalid.chord",
+    )
+    if Path(p).exists()
+]
+
+
+@pytest.mark.parametrize("chord_file_path", _ROUNDTRIP_FIXTURES)
+def test_roundtrip_file(chord_file_path: str, tmp_path: Path) -> None:
+    result = roundtrip_file_check(chord_file_path, temp_path=tmp_path / "roundtrip_test.chord")
+    assert result["roundtrip_ok"], result["issues"]
