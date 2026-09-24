@@ -10,13 +10,24 @@ determinism from the H-series.
 
 Design reference: ``HITL-3-BATCH-I-I.1-RUNTIME-HYDRATION.md``.
 
+Batch K — Phase K.4 addition: the unified persona grammar's resolved
+surfaces (``PersonaIR`` / ``PersonaEffectiveIR`` envelope) hydrate into
+``RuntimePersona``. Hydration is deterministic and read-only: the same
+PersonaIR always yields an equal RuntimePersona, and input IR structures
+are never mutated. Provenance (Addendum 6) is honoured: authored metadata
+hydrates, safe derived metadata hydrates, and — since K.5/K.6 provenance
+tagging — INJECTED metadata is stripped at this persona exit (K.5-Q3).
+Tags themselves are in-memory only and never reach canonical serialization
+(K.5-Q2).
+
 Constraints honoured here:
 - H-series semantics are not modified.
 - No concurrency is introduced (reserved for Batch J).
-- No persona grammar changes (reserved for Batch K).
+- No persona grammar changes (the Batch K grammar gate stays closed).
 - Assembly inheritance is NOT resolved (deferred to Batch J/K); assemblies are
   hydrated as-is.
 - ``origins`` is used for provenance (MetadataEnvelope is deferred).
+- PersonaIR / EffectiveIR inputs are read-only: hydration never mutates them.
 """
 
 from __future__ import annotations
@@ -34,10 +45,13 @@ from chord.ir.types import (
     MapIR,
     NullIR,
     NumberIR,
+    PersonaEffectiveIR,
+    PersonaIR,
     ReferenceIR,
     ScenaEffectiveIR,
     StringIR,
     ValueIR,
+    strip_injected_values,
 )
 from chorais.execution.hub import RuntimeRegistryHub
 from chorais.runtime.errors import TypedRuntimeError
@@ -45,6 +59,7 @@ from chorais.runtime.errors import TypedRuntimeError
 __all__ = [
     "HydrationLogEntry",
     "RuntimeProviderInstance",
+    "RuntimePersona",
     "RuntimePersonaContext",
     "RuntimeSafetyGuard",
     "RuntimeResourceHandle",
@@ -179,6 +194,104 @@ class RuntimeProviderInstance:
 
 
 @dataclass(frozen=True, slots=True)
+class RuntimePersona:
+    """A fully hydrated runtime persona (Batch K — Phase K.4).
+
+    Hydrated deterministically from the unified persona grammar's resolved
+    surfaces (``PersonaIR`` or the ``PersonaEffectiveIR`` envelope). Surfaces
+    keep stored dict order — deterministic from lowering — while canonical
+    serialization sorts independently. ``overrides["_conflicts"]`` is never
+    hydrated (internal-only namespace, Addendum 7 §3). There is deliberately
+    no ``uses`` surface: uses merges resolve into cognition/config at
+    lowering (resolved form, Addendum 7 §4).
+    """
+
+    name: str
+    version: str
+    cognition: Mapping[str, Any]
+    config: Mapping[str, Any]
+    identity: Mapping[str, Any]
+    governance: Mapping[str, Any]
+    compatibility: Mapping[str, Any]
+    profile: str | None
+    overrides: Mapping[str, Any]
+    imports: Mapping[str, Any]
+    inheritance: Mapping[str, Any]
+    visibility: Mapping[str, Any]
+    capabilities: Mapping[str, Any]
+    ordering_index: int = 0
+
+    # Surfaces normalised read-only in __post_init__ (plain tuples are not
+    # dataclass fields, so they do not affect equality or canonical output).
+    _SURFACES = (
+        "cognition",
+        "config",
+        "identity",
+        "governance",
+        "compatibility",
+        "overrides",
+        "imports",
+        "inheritance",
+        "visibility",
+        "capabilities",
+    )
+
+    def __post_init__(self) -> None:
+        # Wrap every surface read-only. frozen+slots dataclasses require
+        # object.__setattr__ for post-init normalisation.
+        for surface_name in self._SURFACES:
+            object.__setattr__(
+                self,
+                surface_name,
+                MappingProxyType(dict(getattr(self, surface_name))),
+            )
+
+    @property
+    def persona_id(self) -> str:
+        """Canonical ``name@version`` persona id (derived, never stored)."""
+        return canonical_entity_key(self.name, self.version)
+
+    @property
+    def configuration(self) -> dict[str, Any]:
+        """Deterministic merged configuration view for the runtime persona.
+
+        Collision-free by construction: ``config`` never carries extracted
+        identity/governance/compatibility keys (K.1 config-only extraction,
+        Addendum 7 §1). ``profile`` joins as a scalar under config-wins
+        precedence (P-1): the dedicated field fills only when config lacks
+        the key.
+        """
+        merged = dict(self.config)
+        merged.update(self.identity)
+        merged.update(self.governance)
+        merged.update(self.compatibility)
+        if self.profile is not None:
+            merged.setdefault("profile", self.profile)
+        return merged
+
+    def to_canonical_dict(self) -> dict[str, Any]:
+        return {
+            "name": self.name,
+            "version": self.version,
+            "cognition": dict(sorted(self.cognition.items())),
+            "config": dict(sorted(self.config.items())),
+            "identity": dict(sorted(self.identity.items())),
+            "governance": dict(sorted(self.governance.items())),
+            "compatibility": dict(sorted(self.compatibility.items())),
+            "profile": self.profile,
+            "overrides": dict(sorted(self.overrides.items())),
+            "imports": dict(sorted(self.imports.items())),
+            "inheritance": dict(sorted(self.inheritance.items())),
+            "visibility": dict(sorted(self.visibility.items())),
+            "capabilities": dict(sorted(self.capabilities.items())),
+            "ordering_index": self.ordering_index,
+        }
+
+    def to_canonical_json(self) -> str:
+        return json.dumps(self.to_canonical_dict(), sort_keys=True, indent=2)
+
+
+@dataclass(frozen=True, slots=True)
 class RuntimePersonaContext:
     """A hydrated runtime persona context."""
 
@@ -186,13 +299,21 @@ class RuntimePersonaContext:
     payload: Mapping[str, Any]
     inheritance_chain: tuple[str, ...]
     ordering_index: int
+    # K.4: fully resolved runtime persona, embedded only when scena hydration
+    # is given the persona's PersonaEffectiveIR. None preserves the Batch I
+    # payload-only hydration and the original canonical-dict shape exactly
+    # (zero envelope-hash churn for legacy flows).
+    runtime_persona: RuntimePersona | None = None
 
     def to_canonical_dict(self) -> dict[str, Any]:
-        return {
+        canonical = {
             "name": self.name,
             "inheritance_chain": list(self.inheritance_chain),
             "ordering_index": self.ordering_index,
         }
+        if self.runtime_persona is not None:
+            canonical["runtime_persona"] = self.runtime_persona.to_canonical_dict()
+        return canonical
 
 
 @dataclass(frozen=True, slots=True)
@@ -517,17 +638,27 @@ class RuntimeHydrationLayer:
         hub: RuntimeRegistryHub,
         *,
         timestamp: str | None = None,
+        persona_effective_ir: PersonaEffectiveIR | None = None,
     ) -> RuntimeScena:
         """Hydrate a ``ScenaEffectiveIR`` into a ``RuntimeScena``.
 
         The pipeline order is fixed and deterministic:
         providers → persona → safety → resources → transitions.
+
+        K.4: ``persona_effective_ir`` optionally supplies the fully resolved
+        ``PersonaEffectiveIR`` for the scena's persona dependency. When given,
+        it is hydrated into a ``RuntimePersona`` and embedded in the persona
+        context; a key mismatch against the scena's persona dependency raises
+        ``PersonaHydrationError``. When omitted, hydration behaves exactly as
+        in Batch I (payload-only persona context).
         """
         ts = timestamp if timestamp is not None else self._timestamp
         logs: list[HydrationLogEntry] = []
 
         providers, provider_config = self._hydrate_providers(effective_ir, hub, ts, logs)
-        persona, persona_chain = self._hydrate_persona(effective_ir, hub, ts, logs)
+        persona, persona_chain = self._hydrate_persona(
+            effective_ir, hub, ts, logs, persona_effective_ir
+        )
         safety_guards, safety_posture = self._hydrate_safety(effective_ir, hub, ts, logs)
         resources = self._hydrate_resources(effective_ir, ts, logs)
         entry_stage, stages, transition_graph = self._hydrate_transitions(effective_ir, ts, logs)
@@ -551,6 +682,129 @@ class RuntimeHydrationLayer:
             conflicts=tuple(dict(c) for c in effective_ir.conflicts),
             inheritance_traces=tuple(dict(t) for t in effective_ir.inheritance_traces),
             hydration_logs=tuple(logs),
+        )
+
+    # -- persona hydration entry points (K.4) ------------------------------
+    def hydrate_persona(
+        self, persona_ir: PersonaIR, *, ordering_index: int = 0
+    ) -> RuntimePersona:
+        """Hydrate a unified ``PersonaIR`` into a ``RuntimePersona`` (K.4).
+
+        Deterministic: the same PersonaIR always yields an equal
+        RuntimePersona. The input IR is read-only. ``overrides["_conflicts"]`
+        is excluded defensively (never hydrated, Addendum 7 §3).
+        """
+        return self._build_runtime_persona(
+            name=persona_ir.name,
+            version=persona_ir.version,
+            cognition=persona_ir.cognition,
+            config=persona_ir.config,
+            identity=persona_ir.identity,
+            governance=persona_ir.governance,
+            compatibility=persona_ir.compatibility,
+            profile=persona_ir.profile,
+            overrides=persona_ir.overrides,
+            imports=persona_ir.imports,
+            inheritance=persona_ir.inheritance,
+            visibility=persona_ir.visibility,
+            capabilities=persona_ir.capabilities,
+            ordering_index=ordering_index,
+        )
+
+    def hydrate_persona_effective(
+        self, persona_effective_ir: PersonaEffectiveIR, *, ordering_index: int = 0
+    ) -> RuntimePersona:
+        """Hydrate a ``PersonaEffectiveIR`` envelope into a ``RuntimePersona`` (K.4).
+
+        Uses the seven resolved ``persona_*`` surfaces plus the envelope-
+        resolved identity/governance/compatibility metadata and profile.
+        No uses-block reconstruction. Since K.5/K.6 provenance tagging,
+        INJECTED entries are stripped here (persona-exit enforcement, K.5-Q3).
+        """
+        return self._build_runtime_persona(
+            name=persona_effective_ir.name,
+            version=persona_effective_ir.version,
+            cognition=persona_effective_ir.persona_cognition,
+            config=persona_effective_ir.persona_config,
+            identity=persona_effective_ir.identity_metadata,
+            governance=persona_effective_ir.governance_metadata,
+            compatibility=persona_effective_ir.compatibility_metadata,
+            profile=persona_effective_ir.profile,
+            overrides=persona_effective_ir.persona_overrides,
+            imports=persona_effective_ir.persona_imports,
+            inheritance=persona_effective_ir.persona_inheritance,
+            visibility=persona_effective_ir.persona_visibility,
+            capabilities=persona_effective_ir.persona_capabilities,
+            ordering_index=ordering_index,
+        )
+
+    @staticmethod
+    def _build_runtime_persona(
+        *,
+        name: str,
+        version: str,
+        cognition: Mapping[str, ValueIR],
+        config: Mapping[str, ValueIR],
+        identity: Mapping[str, ValueIR],
+        governance: Mapping[str, ValueIR],
+        compatibility: Mapping[str, ValueIR],
+        profile: str | None,
+        overrides: Mapping[str, ValueIR],
+        imports: Mapping[str, ValueIR],
+        inheritance: Mapping[str, ValueIR],
+        visibility: Mapping[str, ValueIR],
+        capabilities: Mapping[str, ValueIR],
+        ordering_index: int,
+    ) -> RuntimePersona:
+        """Shared deterministic persona-hydration helper (K.4).
+
+        - surfaces convert via ``value_to_python`` (deterministic, read-only);
+          input IR structures are never mutated
+        - stored dict order is preserved (deterministic from lowering);
+          canonical serialization sorts independently
+        - ``overrides["_conflicts"]`` is excluded defensively
+        - K.5/K.6: INJECTED provenance entries are stripped before conversion
+          (persona-exit enforcement, K.5-Q3; defensive — nothing injects today)
+        """
+        # K.5/K.6 provenance enforcement (Addendum 6; K.5-Q3): INJECTED
+        # metadata never hydrates. Tags are compile-time annotations only and
+        # do not survive ``value_to_python`` (K.5-Q2), so canonical RuntimePersona
+        # shapes are unchanged.
+        cognition = strip_injected_values(cognition)
+        config = strip_injected_values(config)
+        identity = strip_injected_values(identity)
+        governance = strip_injected_values(governance)
+        compatibility = strip_injected_values(compatibility)
+        overrides = strip_injected_values(overrides)
+        imports = strip_injected_values(imports)
+        inheritance = strip_injected_values(inheritance)
+        visibility = strip_injected_values(visibility)
+        capabilities = strip_injected_values(capabilities)
+        return RuntimePersona(
+            name=name,
+            version=version,
+            cognition={key: value_to_python(value) for key, value in cognition.items()},
+            config={key: value_to_python(value) for key, value in config.items()},
+            identity={key: value_to_python(value) for key, value in identity.items()},
+            governance={key: value_to_python(value) for key, value in governance.items()},
+            compatibility={
+                key: value_to_python(value) for key, value in compatibility.items()
+            },
+            profile=profile,
+            overrides={
+                key: value_to_python(value)
+                for key, value in overrides.items()
+                if key != "_conflicts"
+            },
+            imports={key: value_to_python(value) for key, value in imports.items()},
+            inheritance={
+                key: value_to_python(value) for key, value in inheritance.items()
+            },
+            visibility={key: value_to_python(value) for key, value in visibility.items()},
+            capabilities={
+                key: value_to_python(value) for key, value in capabilities.items()
+            },
+            ordering_index=ordering_index,
         )
 
     # -- providers ---------------------------------------------------------
@@ -605,6 +859,7 @@ class RuntimeHydrationLayer:
         hub: RuntimeRegistryHub,
         ts: str,
         logs: list[HydrationLogEntry],
+        persona_effective_ir: PersonaEffectiveIR | None = None,
     ) -> tuple[RuntimePersonaContext | None, tuple[str, ...]]:
         persona_dep = None
         for dep in effective_ir.uses:
@@ -626,11 +881,26 @@ class RuntimeHydrationLayer:
             ) from exc
         origin = effective_ir.origins.get(persona_key, "")
         chain = tuple(part.strip() for part in origin.split(">") if part.strip())
+        runtime_persona = None
+        if persona_effective_ir is not None:
+            effective_key = canonical_entity_key(
+                persona_effective_ir.name, persona_effective_ir.version
+            )
+            if effective_key != persona_key:
+                raise PersonaHydrationError(
+                    persona=persona_key,
+                    message=(
+                        f"persona effective IR '{effective_key}' does not match the "
+                        f"scena persona dependency '{persona_key}'"
+                    ),
+                )
+            runtime_persona = self.hydrate_persona_effective(persona_effective_ir)
         context = RuntimePersonaContext(
             name=persona_key,
             payload=dict(payload),
             inheritance_chain=chain,
             ordering_index=0,
+            runtime_persona=runtime_persona,
         )
         logs.append(
             HydrationLogEntry(

@@ -11,6 +11,7 @@ RuntimeDiagnosticsBundle is immutable (frozen dataclass) and deterministic.
 
 from dataclasses import dataclass, field
 from typing import Any, Optional, Dict, List
+import json
 import time
 
 
@@ -999,16 +1000,67 @@ class RuntimeDiagnosticsCollector:
 # Backward Compatibility: Error Capture/Format (from old diagnostics module)
 # ============================================================================
 
-def capture_error(exception: Exception) -> dict:
-    """Capture exception info for diagnostics."""
+def _diagnostics_context_value(context: Any, key: str) -> Any:
+    """Read a field from a diagnostics context (Mapping or attribute object)."""
+    if context is None:
+        return None
+    if isinstance(context, dict):
+        return context.get(key)
+    return getattr(context, key, None)
+
+
+def capture_error(exception: Exception, context: Any = None) -> dict:
+    """Capture exception info for diagnostics.
+
+    Rich engine contract (2-arg form used by ExecutionEngine):
+    - ``error_type`` (mirrored to legacy ``exception_type``): class name
+    - ``message``: str(exception)
+    - ``context_snapshot``: the exception's own context snapshot, if present
+    - ``persona_id`` / ``provider_metadata`` / ``logs``: projected from the
+      execution context when provided
+    - ``traceback``: legacy capture contract retained
+
+    Deterministic: contains no wall-clock fields.
+    """
     import traceback
-    return {
-        'exception_type': type(exception).__name__,
-        'message': str(exception),
-        'traceback': traceback.format_exc()
+    diagnostics: Dict[str, Any] = {
+        "error_type": type(exception).__name__,
+        "exception_type": type(exception).__name__,
+        "message": str(exception),
+        "traceback": traceback.format_exc(),
     }
+    snapshot = getattr(exception, "context_snapshot", None)
+    if isinstance(snapshot, dict) and snapshot:
+        diagnostics["context_snapshot"] = dict(snapshot)
+    if context is not None:
+        metadata = _diagnostics_context_value(context, "metadata")
+        if isinstance(metadata, dict):
+            persona_id = metadata.get("persona_id")
+            if persona_id is not None:
+                diagnostics["persona_id"] = persona_id
+        provider_info = _diagnostics_context_value(context, "provider_info")
+        if isinstance(provider_info, dict):
+            diagnostics["provider_metadata"] = dict(provider_info)
+        logs = _diagnostics_context_value(context, "logs")
+        if isinstance(logs, (list, tuple)):
+            diagnostics["logs"] = list(logs)
+    return diagnostics
 
 
-def format_error(error_info: dict) -> str:
-    """Format captured error info for display."""
-    return f"{error_info.get('exception_type', 'Unknown')}: {error_info.get('message', 'No message')}"
+def format_error(error_info: Any) -> str:
+    """Format captured error info for display (deterministic).
+
+    Exception-object form (engine contract): deterministic JSON payload with
+    ``error_type``/``message`` and no traceback by default.
+    Dict form (legacy): ``"Type: message"`` text.
+    """
+    if isinstance(error_info, dict):
+        return f"{error_info.get('exception_type', 'Unknown')}: {error_info.get('message', 'No message')}"
+    payload: Dict[str, Any] = {
+        "error_type": type(error_info).__name__,
+        "message": str(error_info),
+    }
+    snapshot = getattr(error_info, "context_snapshot", None)
+    if isinstance(snapshot, dict) and snapshot:
+        payload["context_snapshot"] = dict(snapshot)
+    return json.dumps(payload, sort_keys=True, separators=(",", ":"))

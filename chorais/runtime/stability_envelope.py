@@ -395,7 +395,24 @@ class EnvelopeContext:
 # DEFAULT ENVELOPES FOR ALL SUBSYSTEMS
 # ============================================================================
 
-def create_baseline_routing_envelope() -> SubsystemEnvelope:
+def _resolve_created_at(created_at: Optional[str]) -> str:
+    """Resolve the envelope mint timestamp.
+
+    created_at participates in canonical identity (it is part of the
+    canonical_hash payload), so deterministic construction requires an
+    explicit timestamp. Defaults to wall-clock UTC when not injected.
+
+    Batch K session log section 17.5, ruling K-STAB-1 option (b):
+    injectability + test retrofit; canonical_hash semantics unchanged.
+    """
+    return (
+        created_at
+        if created_at is not None
+        else datetime.now(timezone.utc).isoformat()
+    )
+
+
+def create_baseline_routing_envelope(created_at: Optional[str] = None) -> SubsystemEnvelope:
     """Create baseline performance envelope for routing subsystem."""
     return SubsystemEnvelope(
         subsystem=SubsystemName.ROUTING,
@@ -439,10 +456,11 @@ def create_baseline_routing_envelope() -> SubsystemEnvelope:
             ),
         },
         version="1.0.0",
+        created_at=_resolve_created_at(created_at),
     )
 
 
-def create_baseline_schema_envelope() -> SubsystemEnvelope:
+def create_baseline_schema_envelope(created_at: Optional[str] = None) -> SubsystemEnvelope:
     """Create baseline envelope for schema subsystem."""
     return SubsystemEnvelope(
         subsystem=SubsystemName.SCHEMA,
@@ -469,10 +487,11 @@ def create_baseline_schema_envelope() -> SubsystemEnvelope:
             ),
         },
         version="1.0.0",
+        created_at=_resolve_created_at(created_at),
     )
 
 
-def create_baseline_certification_envelope() -> SubsystemEnvelope:
+def create_baseline_certification_envelope(created_at: Optional[str] = None) -> SubsystemEnvelope:
     """Create baseline envelope for certification subsystem."""
     return SubsystemEnvelope(
         subsystem=SubsystemName.CERTIFICATION,
@@ -508,10 +527,11 @@ def create_baseline_certification_envelope() -> SubsystemEnvelope:
             ),
         },
         version="1.0.0",
+        created_at=_resolve_created_at(created_at),
     )
 
 
-def create_baseline_provenance_envelope() -> SubsystemEnvelope:
+def create_baseline_provenance_envelope(created_at: Optional[str] = None) -> SubsystemEnvelope:
     """Create baseline envelope for provenance subsystem."""
     return SubsystemEnvelope(
         subsystem=SubsystemName.PROVENANCE,
@@ -538,10 +558,11 @@ def create_baseline_provenance_envelope() -> SubsystemEnvelope:
             ),
         },
         version="1.0.0",
+        created_at=_resolve_created_at(created_at),
     )
 
 
-def create_baseline_fastlane_envelope() -> SubsystemEnvelope:
+def create_baseline_fastlane_envelope(created_at: Optional[str] = None) -> SubsystemEnvelope:
     """Create baseline envelope for fastlane subsystem."""
     return SubsystemEnvelope(
         subsystem=SubsystemName.FASTLANE,
@@ -576,10 +597,11 @@ def create_baseline_fastlane_envelope() -> SubsystemEnvelope:
             ),
         },
         version="1.0.0",
+        created_at=_resolve_created_at(created_at),
     )
 
 
-def create_baseline_chaos_envelope() -> SubsystemEnvelope:
+def create_baseline_chaos_envelope(created_at: Optional[str] = None) -> SubsystemEnvelope:
     """Create baseline envelope for chaos subsystem."""
     return SubsystemEnvelope(
         subsystem=SubsystemName.CHAOS,
@@ -605,10 +627,11 @@ def create_baseline_chaos_envelope() -> SubsystemEnvelope:
             ),
         },
         version="1.0.0",
+        created_at=_resolve_created_at(created_at),
     )
 
 
-def create_baseline_performance_envelope() -> SubsystemEnvelope:
+def create_baseline_performance_envelope(created_at: Optional[str] = None) -> SubsystemEnvelope:
     """Create baseline envelope for performance subsystem."""
     return SubsystemEnvelope(
         subsystem=SubsystemName.PERFORMANCE,
@@ -634,10 +657,11 @@ def create_baseline_performance_envelope() -> SubsystemEnvelope:
             ),
         },
         version="1.0.0",
+        created_at=_resolve_created_at(created_at),
     )
 
 
-def create_baseline_distributed_consistency_envelope() -> SubsystemEnvelope:
+def create_baseline_distributed_consistency_envelope(created_at: Optional[str] = None) -> SubsystemEnvelope:
     """Create baseline envelope for distributed consistency."""
     return SubsystemEnvelope(
         subsystem=SubsystemName.DISTRIBUTED_CONSISTENCY,
@@ -664,6 +688,7 @@ def create_baseline_distributed_consistency_envelope() -> SubsystemEnvelope:
             ),
         },
         version="1.0.0",
+        created_at=_resolve_created_at(created_at),
     )
 
 

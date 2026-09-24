@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import subprocess
 import time
@@ -99,14 +100,37 @@ class TestRunSummary:
 
 class ChordTestRunner:
     """Main test runner with timeout support."""
-    
+
     TEST_TIMEOUT_SEC = 15
-    
+
+    # K-R3 (3b): per-file caps for heavy files whose full-suite duration is
+    # legitimate under parallel load (large goldens, heavy runtime,
+    # network-dependent). Floor is 90s, scaled up if the global override raises
+    # the base; all other files keep the default TEST_TIMEOUT_SEC * 2 cap.
+    HEAVY_FILE_TIMEOUT_SEC: dict[str, int] = {
+        "tests/mvp/examples/test_examples_golden_x107.py": 90,
+        "tests/test_golden_runtime.py": 90,
+        "tests/scena-pattern-library/golden/test_scena_pattern_library_golden.py": 90,
+        "tests/unit/test_hitl_1_batch_b.py": 90,
+        "tests/unit/distributed/schema/test_routing_schema_integration_x27.py": 90,
+        "tests/verification/test_providers_dark.py": 90,
+    }
+
     def __init__(self, verbose: bool = False, max_workers: int = 4):
         self.verbose = verbose
         self.max_workers = max_workers
+        self.base_timeout = int(os.environ.get("TEST_TIMEOUT_SEC", str(self.TEST_TIMEOUT_SEC)))
         self.results: list[TestResult] = []
         self.test_files: list[Path] = []
+
+    def _file_timeout(self, test_file: Path) -> int:
+        """Subprocess cap for one test file: default = base × 2 (cleanup buffer);
+        heavy-file floors are never undercut by the default."""
+        rel = os.path.normpath(str(test_file)).replace(os.sep, "/")
+        floor = self.HEAVY_FILE_TIMEOUT_SEC.get(rel)
+        if floor is not None:
+            return max(floor, self.base_timeout * 2)
+        return self.base_timeout * 2
     
     def discover_tests(self, test_dir: Path, pattern: Optional[str] = None) -> list[Path]:
         """
@@ -198,7 +222,7 @@ class ChordTestRunner:
                 cmd,
                 capture_output=True,
                 text=True,
-                timeout=self.TEST_TIMEOUT_SEC * 2  # Give extra buffer for cleanup
+                timeout=self._file_timeout(test_file)
             )
             
             duration = time.time() - start_time

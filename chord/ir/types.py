@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass, field
-from typing import Literal, Any
+from typing import Literal, Any, Mapping
 
 
 def _value_ir_to_pretty(value: ValueIR) -> str:
@@ -47,8 +48,34 @@ def _pretty_block(name: str, values: dict[str, ValueIR]) -> list[str]:
     return lines
 
 
+# ---------------------------------------------------------------------------
+# Provenance model (Batch K K.5/K.6 — Addendum 6, Persona Metadata Provenance
+# Model). Every ValueIR carries a compile-time, in-memory provenance tag:
+#
+#   authored  — explicitly written by the persona author (the default)
+#   derived   — computed deterministically during lowering/composition
+#               (uses merge, profile/posture resolution, conflict records,
+#               inheritance/capability propagation, bundle synthesis)
+#   injected  — system-side overlays (registry/org policy/security posture/
+#               environment bindings/capability gating); never raised, never
+#               enveloped at a persona exit, never hydrated
+#
+# K.5-Q2: the tag is excluded from equality (compare=False) and repr
+# (repr=False), so Batch I shapes, equality semantics and canonical
+# serialization are untouched — provenance is an internal governance signal
+# only. K.5-Q3: enforcement (strip) is applied solely at the three persona
+# exits; assembly/cluster/scena envelopes receive tags but are ECOS-scoped.
+# ---------------------------------------------------------------------------
+PROVENANCE_AUTHORED = "authored"
+PROVENANCE_DERIVED = "derived"
+PROVENANCE_INJECTED = "injected"
+
+
+@dataclass(slots=True)
 class ValueIR:
-    pass
+    provenance: str = field(
+        default=PROVENANCE_AUTHORED, kw_only=True, compare=False, repr=False
+    )
 
 
 class ScalarIR(ValueIR):
@@ -147,6 +174,42 @@ class HeredocIR(ValueIR):
     terminator: str
     content: str
     interpolations: list[ReferenceIR] | None
+
+
+# ---------------------------------------------------------------------------
+# Provenance helpers (Batch K K.5/K.6 — Addendum 6; enforcement surfaces are
+# the three persona exits per K.5-Q3).
+# ---------------------------------------------------------------------------
+def is_injected(value: ValueIR) -> bool:
+    """Return True when ``value`` carries the ``injected`` provenance tag."""
+    return getattr(value, "provenance", PROVENANCE_AUTHORED) == PROVENANCE_INJECTED
+
+
+def tag_derived(value: ValueIR) -> ValueIR:
+    """Deep-copy ``value`` and tag the copy as ``derived`` (Addendum 6).
+
+    Used at lowering merge points (uses merge, profile/posture resolution)
+    so derived metadata never aliases the source's authored ValueIR graph.
+    """
+    copied = copy.deepcopy(value)
+    copied.provenance = PROVENANCE_DERIVED
+    return copied
+
+
+def tag_derived_mapping(mapping: Mapping[str, ValueIR]) -> dict[str, ValueIR]:
+    """Deep-copy + tag every entry of ``mapping`` as ``derived``."""
+    return {key: tag_derived(value) for key, value in mapping.items()}
+
+
+def strip_injected_values(mapping: Mapping[str, ValueIR]) -> dict[str, ValueIR]:
+    """Entry-level filter that drops top-level entries tagged ``injected``.
+
+    Applied only at the persona exits (``build_effective_persona``,
+    ``raise_persona_to_chord`` and ``RuntimeHydrationLayer``). Assembly,
+    cluster and scena envelopes receive tags but are NOT stripped here
+    (their unification/enforcement is ECOS-scoped, K.5-Q3).
+    """
+    return {key: value for key, value in mapping.items() if not is_injected(value)}
 
 
 @dataclass(slots=True)

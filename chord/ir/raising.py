@@ -53,6 +53,7 @@ from chord.ir.types import (
     ReferenceIR,
     InterpolatedStringIR,
     HeredocIR,
+    strip_injected_values,
 )
 
 
@@ -97,23 +98,38 @@ def raise_persona_to_chord(persona_ir: PersonaIR) -> str:
     is raised back into the config block (config-first extraction home).
     Uses-merge conflicts recorded under overrides["_conflicts"] are NOT
     raised (Addendum 7 §3: reserved metadata namespace never emitted).
+
+    K.5/K.6 provenance enforcement (Addendum 6; K.5-Q3): raising emits
+    AUTHORED + safe DERIVED metadata only. INJECTED metadata is stripped
+    entry-level from every raiseable surface (defensive today — nothing
+    injects at lowering, so output is byte-identical without injected tags).
     """
+    # K.5 provenance-stripped raiseable views (persona exit enforcement).
+    cognition = strip_injected_values(persona_ir.cognition)
+    config = strip_injected_values(persona_ir.config)
+    inheritance = strip_injected_values(persona_ir.inheritance)
+    visibility = strip_injected_values(persona_ir.visibility)
+    imports = strip_injected_values(persona_ir.imports)
+    capabilities = strip_injected_values(persona_ir.capabilities)
+    identity = strip_injected_values(persona_ir.identity)
+    governance = strip_injected_values(persona_ir.governance)
+    compatibility = strip_injected_values(persona_ir.compatibility)
+
     lines = [f"persona > {persona_ir.name}@{persona_ir.version} {{"]
 
-    if persona_ir.cognition:
+    if cognition:
         lines.append("  cognition {")
-        for key in sorted(persona_ir.cognition):
-            lines.append(f"    {key}: {_raise_value_to_chord(persona_ir.cognition[key])}")
+        for key in sorted(cognition):
+            lines.append(f"    {key}: {_raise_value_to_chord(cognition[key])}")
         lines.append("  }")
 
     # Config block: plain keys first, then extracted metadata
     # (identity/governance/compatibility — Addendum 7 §1/§2), then profile,
     # then profile refs. Metadata emitted in deterministic sorted order.
     config_lines: list[str] = []
-    for key in sorted(persona_ir.config):
-        config_lines.append(f"    {key}: {_raise_value_to_chord(persona_ir.config[key])}")
-    for key in ("compatibility", "governance", "identity"):
-        metadata = getattr(persona_ir, key)
+    for key in sorted(config):
+        config_lines.append(f"    {key}: {_raise_value_to_chord(config[key])}")
+    for key, metadata in (("compatibility", compatibility), ("governance", governance), ("identity", identity)):
         if metadata:
             metadata_value = _raise_value_to_chord(MapIR(entries=dict(metadata)))
             config_lines.append(f"    {key}: {metadata_value}")
@@ -129,24 +145,24 @@ def raise_persona_to_chord(persona_ir: PersonaIR) -> str:
         lines.extend(config_lines)
         lines.append("  }")
 
-    if persona_ir.inheritance:
+    if inheritance:
         lines.append("  inheritance {")
-        extends = persona_ir.inheritance.get("extends")
+        extends = inheritance.get("extends")
         if isinstance(extends, ListIR):
             for item in extends.items:
                 if isinstance(item, StringIR):
                     lines.append(f"    extends {item.value}")
         lines.append("  }")
 
-    if persona_ir.visibility:
+    if visibility:
         lines.append("  visibility {")
-        for key in sorted(persona_ir.visibility):
-            lines.append(f"    {key} {_raise_value_to_chord(persona_ir.visibility[key])}")
+        for key in sorted(visibility):
+            lines.append(f"    {key} {_raise_value_to_chord(visibility[key])}")
         lines.append("  }")
 
-    if persona_ir.imports:
+    if imports:
         lines.append("  imports {")
-        personas = persona_ir.imports.get("persona")
+        personas = imports.get("persona")
         if isinstance(personas, ListIR):
             for item in personas.items:
                 if isinstance(item, StringIR):
@@ -154,8 +170,11 @@ def raise_persona_to_chord(persona_ir: PersonaIR) -> str:
         lines.append("  }")
 
     # Addendum 7 §3: _conflicts is a reserved metadata namespace; never raised.
+    # K.5: INJECTED entries are additionally stripped (persona exit).
     raiseable_overrides = {
-        ref: value for ref, value in persona_ir.overrides.items() if ref != "_conflicts"
+        ref: value
+        for ref, value in strip_injected_values(persona_ir.overrides).items()
+        if ref != "_conflicts"
     }
     if raiseable_overrides:
         lines.append("  overrides {")
@@ -163,9 +182,9 @@ def raise_persona_to_chord(persona_ir: PersonaIR) -> str:
             lines.append(f"    override {ref} {_raise_value_to_chord(raiseable_overrides[ref])}")
         lines.append("  }")
 
-    if persona_ir.capabilities:
+    if capabilities:
         lines.append("  capabilities {")
-        requires = persona_ir.capabilities.get("requires")
+        requires = capabilities.get("requires")
         if isinstance(requires, ListIR):
             for item in requires.items:
                 if isinstance(item, StringIR):

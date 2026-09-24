@@ -1,0 +1,25 @@
+// Batch K / K.4 fixture — persona visibility (public/private) and imports.
+persona > Shared@1.0 {
+    cognition {
+        description: "Shared"
+    }
+    visibility {
+        scope "private"
+    }
+}
+
+persona > Public@1.0 {
+    cognition {
+        description: "Public persona"
+        reasoning_modality: "analytical"
+    }
+    config {
+        identity { role "public" }
+    }
+    visibility {
+        scope "public"
+    }
+    imports {
+        persona Shared@1.0
+    }
+}

@@ -1,0 +1,26 @@
+// Batch K / K.4 fixture — uses-conflict detection and recording.
+// Caller's io_multiplicity ("pair") conflicts with Base's ("bounded");
+// lowering records the conflict under overrides["_conflicts"], which is
+// never raised and never hydrated.
+persona > Base@1.0 {
+    cognition {
+        description: "Base persona"
+        reasoning_modality: "analytical"
+    }
+    config {
+        io_multiplicity { mode "bounded" }
+    }
+}
+
+persona > Caller@1.0 {
+    cognition {
+        description: "Caller persona"
+    }
+    config {
+        io_multiplicity { mode "pair" }
+    }
+    uses {
+        cognition Base@1.0
+        config Base@1.0
+    }
+}

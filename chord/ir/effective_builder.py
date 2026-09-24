@@ -107,6 +107,10 @@ from chord.ir.types import (
     ValueIR,
     DenyEffectiveIR,
     ConcurrencyDeterminismIR,
+    is_injected,
+    strip_injected_values,
+    tag_derived,
+    tag_derived_mapping,
 )
 
 
@@ -458,6 +462,16 @@ class EffectiveIRBuilder:
             return copy.deepcopy(value.entries)
         return {}
 
+    def _tagged_map_entries(self, value: ValueIR | None) -> dict[str, ValueIR]:
+        """MapIR entries as deep-copied DERIVED-tagged values (K.5 provenance).
+
+        Profile-sourced metadata is DERIVED: composition over authored profile
+        surfaces (Addendum 6 §2; K.4-R1 / K.5-Q1).
+        """
+        if isinstance(value, MapIR):
+            return tag_derived_mapping(value.entries)
+        return {}
+
     def _merge_flat_map_values(
         self,
         base: dict[str, ValueIR],
@@ -475,14 +489,15 @@ class EffectiveIRBuilder:
         profile_ir: ProfileDefinitionIR,
     ) -> dict[str, dict[str, ValueIR]]:
         blocks = self._empty_governance_blocks()
-        blocks["identity"] = copy.deepcopy(profile_ir.identity)
-        blocks["governance"] = copy.deepcopy(profile_ir.governance)
-        blocks["compatibility"] = copy.deepcopy(profile_ir.compatibility)
-        blocks["behavioral"] = self._map_entries_or_empty(profile_ir.metadata.get("behavioral"))
-        blocks["lifecycle"] = self._map_entries_or_empty(profile_ir.metadata.get("lifecycle"))
-        blocks["forensics"] = self._map_entries_or_empty(profile_ir.metadata.get("forensics"))
-        blocks["ethics"] = self._map_entries_or_empty(profile_ir.metadata.get("ethics"))
-        blocks["metadata"] = self._map_entries_or_empty(profile_ir.metadata.get("metadata"))
+        # K.5 provenance: profile-sourced values are DERIVED (Addendum 6 §2).
+        blocks["identity"] = tag_derived_mapping(profile_ir.identity)
+        blocks["governance"] = tag_derived_mapping(profile_ir.governance)
+        blocks["compatibility"] = tag_derived_mapping(profile_ir.compatibility)
+        blocks["behavioral"] = self._tagged_map_entries(profile_ir.metadata.get("behavioral"))
+        blocks["lifecycle"] = self._tagged_map_entries(profile_ir.metadata.get("lifecycle"))
+        blocks["forensics"] = self._tagged_map_entries(profile_ir.metadata.get("forensics"))
+        blocks["ethics"] = self._tagged_map_entries(profile_ir.metadata.get("ethics"))
+        blocks["metadata"] = self._tagged_map_entries(profile_ir.metadata.get("metadata"))
         return blocks
 
     def _merge_profile_blocks(
@@ -828,7 +843,10 @@ class EffectiveIRBuilder:
             block = result[block_name]
             for key, value in defaults[block_name].items():
                 if key not in block:
-                    block[key] = copy.deepcopy(value)
+                    # K.5 provenance: posture defaults are DERIVED — profile/
+                    # posture resolution over authored surfaces (K.5-Q1),
+                    # never INJECTED (no org/tenant/env/gating path today).
+                    block[key] = tag_derived(value)
                     self._trace(
                         posture_trace,
                         f"applied default {block_name}.{key} = {value!r}",
@@ -2147,6 +2165,28 @@ class EffectiveIRBuilder:
             overrides=overrides,
         )
 
+    def _strip_envelope_injected(
+        self, envelope: GovernanceEnvelopeIR
+    ) -> GovernanceEnvelopeIR:
+        """Persona-boundary provenance enforcement (K.5/K.6, K.5-Q3).
+
+        Drops INJECTED entries from every envelope block. Applied ONLY at the
+        persona exit (``build_effective_persona``); assembly/cluster/scena
+        envelopes receive tags but are deliberately not stripped (ECOS-scoped).
+        """
+        return GovernanceEnvelopeIR(
+            posture_ref=envelope.posture_ref,
+            profiles=list(envelope.profiles),
+            identity=strip_injected_values(copy.deepcopy(envelope.identity)),
+            governance=strip_injected_values(copy.deepcopy(envelope.governance)),
+            behavioral=strip_injected_values(copy.deepcopy(envelope.behavioral)),
+            lifecycle=strip_injected_values(copy.deepcopy(envelope.lifecycle)),
+            forensics=strip_injected_values(copy.deepcopy(envelope.forensics)),
+            ethics=strip_injected_values(copy.deepcopy(envelope.ethics)),
+            compatibility=strip_injected_values(copy.deepcopy(envelope.compatibility)),
+            metadata=strip_injected_values(copy.deepcopy(envelope.metadata)),
+        )
+
     def build_effective_persona(self, persona_ir: PersonaIR) -> PersonaEffectiveIR:
         base_fields = self.merge_cognition_and_config(
             persona_ir.cognition,
@@ -2192,6 +2232,11 @@ class EffectiveIRBuilder:
                 layer="workspace_overlay",
                 governance_envelope=governance_envelope,
             )
+        # K.5/K.6 provenance enforcement (Addendum 6; K.5-Q3): the persona
+        # boundary strips INJECTED metadata from the stored envelope and the
+        # persona_* mirrors. Derived metadata (profile/posture resolution,
+        # uses merge) is preserved; injected metadata must never surface.
+        governance_envelope = self._strip_envelope_injected(governance_envelope)
         return PersonaEffectiveIR(
             name=persona_ir.name,
             version=persona_ir.version,
@@ -2206,18 +2251,19 @@ class EffectiveIRBuilder:
             compatibility_metadata=copy.deepcopy(governance_envelope.compatibility),
             # K.2 persona envelope fields: resolved PersonaIR surfaces,
             # deep-copied for isolation. overrides exclude the internal
-            # "_conflicts" namespace (never raised, never hydrated).
-            persona_cognition=copy.deepcopy(persona_ir.cognition),
-            persona_config=copy.deepcopy(persona_ir.config),
+            # "_conflicts" namespace (never raised, never hydrated). K.5:
+            # INJECTED entries are stripped at this persona boundary.
+            persona_cognition=strip_injected_values(copy.deepcopy(persona_ir.cognition)),
+            persona_config=strip_injected_values(copy.deepcopy(persona_ir.config)),
             persona_overrides={
                 key: copy.deepcopy(value)
                 for key, value in persona_ir.overrides.items()
-                if key != "_conflicts"
+                if key != "_conflicts" and not is_injected(value)
             },
-            persona_imports=copy.deepcopy(persona_ir.imports),
-            persona_inheritance=copy.deepcopy(persona_ir.inheritance),
-            persona_visibility=copy.deepcopy(persona_ir.visibility),
-            persona_capabilities=copy.deepcopy(persona_ir.capabilities),
+            persona_imports=strip_injected_values(copy.deepcopy(persona_ir.imports)),
+            persona_inheritance=strip_injected_values(copy.deepcopy(persona_ir.inheritance)),
+            persona_visibility=strip_injected_values(copy.deepcopy(persona_ir.visibility)),
+            persona_capabilities=strip_injected_values(copy.deepcopy(persona_ir.capabilities)),
             governance_envelope=governance_envelope,
         )
 

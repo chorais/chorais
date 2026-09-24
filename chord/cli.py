@@ -9,9 +9,13 @@ from unittest.mock import Mock
 from typing import Sequence
 
 from chord.bootstrap.run_chord import run_chord_file
-from chord.errors import ChordIngestionError
+from chord.errors import ChordIngestionError, ChordRuntimeError
 from chord.cli_helpers import (
+    build_pipeline_artifacts,
+    build_scena_transition_graph_text,
+    format_chord_source,
     generate_mermaid_from_json,
+    lint_chord_source,
     set_global_no_color,
     UnifiedOutputFormatter,
     OutputFormat,
@@ -192,6 +196,45 @@ def _build_parser() -> argparse.ArgumentParser:
         help="File encoding for reading source (default: utf-8)",
     )
 
+    # Fmt command
+    fmt_parser = subparsers.add_parser(
+        "fmt",
+        help="Pretty-print Chord source using deterministic canonical formatting.",
+        description="Pretty-print Chord source using deterministic canonical formatting.",
+    )
+    fmt_parser.add_argument("path", help="Path to the .chord source file")
+    fmt_parser.add_argument(
+        "--encoding",
+        default="utf-8",
+        help="File encoding for reading source (default: utf-8)",
+    )
+
+    # Lint command
+    lint_parser = subparsers.add_parser(
+        "lint",
+        help="Run deterministic frozen diagnostics and print structured lint JSON.",
+        description="Run deterministic frozen diagnostics and print structured lint JSON.",
+    )
+    lint_parser.add_argument("path", help="Path to the .chord source file")
+    lint_parser.add_argument(
+        "--encoding",
+        default="utf-8",
+        help="File encoding for reading source (default: utf-8)",
+    )
+
+    # Graph command
+    graph_parser = subparsers.add_parser(
+        "graph",
+        help="Print deterministic text-only scena transition dependency graph.",
+        description="Print deterministic text-only scena transition dependency graph.",
+    )
+    graph_parser.add_argument("path", help="Path to the .chord source file")
+    graph_parser.add_argument(
+        "--encoding",
+        default="utf-8",
+        help="File encoding for reading source (default: utf-8)",
+    )
+
     # Explain command
     explain_parser = subparsers.add_parser(
         "explain",
@@ -367,7 +410,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     set_global_no_color(getattr(args, "no_color", False))
 
-    if args.command not in {"run", "test", "explain", "inspect", "inheritance", "visualise", "config"}:
+    if args.command not in {"run", "test", "explain", "inspect", "inheritance", "visualise", "config", "fmt", "lint", "graph"}:
         parser.print_help()
         return 2
 
@@ -403,6 +446,35 @@ def main(argv: Sequence[str] | None = None) -> int:
     # Handle visualise command
     if args.command == "visualise":
         return _handle_visualise(args)
+
+    # Handle fmt/lint/graph language-tool commands (re-homed from the mixed-root CLI
+    # to the chord language root per ADR-0081 / B3.4.SPLIT).
+    if args.command in {"fmt", "lint", "graph"}:
+        try:
+            with open(args.path, "r", encoding=args.encoding) as handle:
+                source = handle.read()
+
+            if args.command == "fmt":
+                print(format_chord_source(source, filename=args.path), end="")
+                return 0
+
+            if args.command == "lint":
+                payload = lint_chord_source(source, filename=args.path)
+                print(json.dumps(payload, sort_keys=True, indent=2))
+                return 0 if payload.get("status") == "ok" else 1
+
+            artifacts = build_pipeline_artifacts(source, filename=args.path)
+            print(build_scena_transition_graph_text(artifacts.effective_ir), end="")
+            return 0
+        except (ChordIngestionError, ChordRuntimeError) as exc:
+            print(f"[chord.error] {exc}", file=sys.stderr)
+            return 1
+        except ValueError as exc:
+            print(f"[chord.error] {exc}", file=sys.stderr)
+            return 1
+        except OSError as exc:
+            print(f"[chord.io_error] {exc}", file=sys.stderr)
+            return 1
 
     if args.command == "explain":
         return run_test_runner_diagnostics(

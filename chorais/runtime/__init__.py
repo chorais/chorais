@@ -1,7 +1,29 @@
 import importlib
 
+# Names whose submodules participate in the chorais.execution <-> chorais.runtime
+# import cycle (execution_engine imports chorais.execution.hub; scena_executor
+# imports scena_invocation -> provider_runtime -> chorais.execution.provider).
+# Resolving them lazily via __getattr__ keeps `import chorais.execution.hub`
+# safe even when it triggers chorais.runtime package initialization first.
+_DEFERRED_EXPORTS: dict[str, str] = {
+    "ExecutionEngine": ".execution_engine",
+    "ExecutionEngineContextError": ".execution_engine",
+    "ExecutionEngineDispatchError": ".execution_engine",
+    "ExecutionEngineError": ".execution_engine",
+    "ScenaExecutionContractError": ".scena_executor",
+    "ScenaExecutionResult": ".scena_executor",
+    "ScenaExecutor": ".scena_executor",
+}
+
 
 def __getattr__(name: str):
+    deferred_module = _DEFERRED_EXPORTS.get(name)
+    if deferred_module is not None:
+        module = importlib.import_module(deferred_module, __name__)
+        value = getattr(module, name)
+        globals()[name] = value
+        return value
+
     # Lazy compatibility fallback for legacy orchestration runtime symbols.
     _legacy_surface_runtime = importlib.import_module(f"{__name__}.orchestration_surface_compatibility")
 
@@ -10,14 +32,6 @@ def __getattr__(name: str):
         globals()[name] = value
         return value
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-
-
-from .execution_engine import (
-    ExecutionEngine,
-    ExecutionEngineContextError,
-    ExecutionEngineDispatchError,
-    ExecutionEngineError,
-)
 from .runtime_loop import (
     DefaultRuntimeLoop,
     RuntimeErrorPropagationSpec,
@@ -239,7 +253,7 @@ from .mcp import (
     mcp_to_chorais_success,
     parse_mcp_tool_response,
 )
-from .scena_executor import ScenaExecutionContractError, ScenaExecutionResult, ScenaExecutor
+
 from .runtime_loop_v2 import RuntimeLoopV2, RuntimeLoopV2Error, RuntimeLoopV2Request, RuntimeLoopV2Result
 from .persona_gate_v2 import PersonaGateDecisionV2, PersonaGateErrorV2, PersonaGateV2
 from .routing_v2 import RouteEntryV2, RoutePlanV2, RoutingErrorV2, RoutingV2

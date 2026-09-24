@@ -154,7 +154,9 @@ class ChordIRError(ChordIngestionError):
     - ``IRBuilder.build_file_ir`` failures
     - ``EffectiveIRBuilder.build_scena_effective_ir`` failures
     - ``ScenaAST.from_effective_ir`` failures
-    - missing scena declaration in source
+    - source with neither a scena nor a chorus declaration (default-scena
+      back-compat: a chorus with no scena lowers via the generated default
+      scena instead — see ``chord.bootstrap.chord_to_scena``)
 
     Error domain: ``chord.ir_error``
     """

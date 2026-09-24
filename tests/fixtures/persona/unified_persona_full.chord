@@ -1,0 +1,52 @@
+// Batch K / K.4 fixture — unified persona grammar, all seven surfaces.
+// Exercises: cognition, config (identity/compatibility/profile/use profile),
+// inheritance, visibility, imports, uses (resolved merge), overrides,
+// capabilities. Round-trip target: raise(lower(src)) is deterministic.
+persona > Base@1.0 {
+    cognition {
+        reasoning_modality: "analytical"
+    }
+    config {
+        governance { max_stages 50 }
+        io_multiplicity { mode "bounded" }
+    }
+}
+
+persona > Shared@1.0 {
+    cognition {
+        description: "Shared"
+    }
+}
+
+persona > Analyst@1.0 {
+    cognition {
+        description: "Analyst persona"
+    }
+    config {
+        identity { role "analyst" }
+        compatibility { supported_envelopes ["gov-v1"] }
+        profile: "regulated@1.0"
+        use profile "base@1.0"
+    }
+    inheritance {
+        extends Base@1.0
+    }
+    visibility {
+        scope "public"
+    }
+    imports {
+        persona Shared@1.0
+    }
+    uses {
+        cognition Base@1.0
+        config Base@1.0
+    }
+    overrides {
+        override Base@1.0 {
+            config { governance { max_stages 30 } }
+        }
+    }
+    capabilities {
+        requires "risk-analysis"
+    }
+}

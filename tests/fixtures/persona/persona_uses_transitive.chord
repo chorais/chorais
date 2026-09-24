@@ -1,0 +1,34 @@
+// Batch K / K.4 fixture — transitive, declaration-ordered uses merge.
+// Top uses Mid; Mid uses Leaf; Top receives merged(Mid, Leaf) deterministically.
+persona > Leaf@1.0 {
+    cognition {
+        description: "Leaf"
+        reasoning_modality: "causal"
+    }
+    config {
+        io_multiplicity { mode "single" }
+    }
+}
+
+persona > Mid@1.0 {
+    cognition {
+        description: "Mid"
+    }
+    config {
+        io_multiplicity { mode "pair" }
+    }
+    uses {
+        cognition Leaf@1.0
+        config Leaf@1.0
+    }
+}
+
+persona > Top@1.0 {
+    cognition {
+        description: "Top"
+    }
+    uses {
+        cognition Mid@1.0
+        config Mid@1.0
+    }
+}

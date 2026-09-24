@@ -72,6 +72,7 @@ from chord.ir.types import (
     OverrideIR,
     UseIR,
     ValueIR,
+    tag_derived,
 )
 
 
@@ -231,11 +232,29 @@ class IRBuilder:
 
         if isinstance(ast_map, list):
             out: dict[str, ValueIR] = {}
+            use_profile_refs: list[str] = []
+            has_non_string_ref = False
             for item in ast_map:
                 if not isinstance(item, dict):
                     continue
                 for key, value in item.items():
-                    out[key] = self.convert_value(value)
+                    converted = self.convert_value(value)
+                    if key == "use_profile":
+                        if isinstance(converted, StringIR):
+                            # Repeated `use profile` entries collapse deterministically
+                            # (spec §5.5): preserve order of appearance, drop duplicates.
+                            if converted.value not in use_profile_refs:
+                                use_profile_refs.append(converted.value)
+                            continue
+                        has_non_string_ref = True
+                    out[key] = converted
+            if use_profile_refs and not has_non_string_ref:
+                if len(use_profile_refs) == 1:
+                    out["use_profile"] = StringIR(value=use_profile_refs[0])
+                else:
+                    out["use_profile"] = ListIR(
+                        items=[StringIR(value=ref) for ref in use_profile_refs]
+                    )
             return out
 
         return {}
@@ -264,6 +283,16 @@ class IRBuilder:
                 refs.append(item.value)
             return refs
         raise ValueError("use_profile must be a string literal")
+
+    @staticmethod
+    def _merge_profile_refs(*ref_lists: list[str]) -> list[str]:
+        """Order-preserving dedup across collated split declarations (spec §5.5)."""
+        merged: list[str] = []
+        for refs in ref_lists:
+            for ref in refs:
+                if ref not in merged:
+                    merged.append(ref)
+        return merged
 
     @staticmethod
     def _extract_map_block(fields: dict[str, ValueIR], key: str) -> dict[str, ValueIR]:
@@ -365,7 +394,9 @@ class IRBuilder:
                         cognition=cognition,
                         config=config,
                         profile=persona_ir.profile if persona_ir.profile is not None else existing.profile,
-                        profile_refs=[*existing.profile_refs, *persona_ir.profile_refs],
+                        profile_refs=self._merge_profile_refs(
+                            existing.profile_refs, persona_ir.profile_refs
+                        ),
                         identity={**existing.identity, **persona_ir.identity},
                         governance={**existing.governance, **persona_ir.governance},
                         compatibility={**existing.compatibility, **persona_ir.compatibility},
@@ -396,7 +427,9 @@ class IRBuilder:
                         cognition=cognition,
                         config=config,
                         profile=cluster_ir.profile if cluster_ir.profile is not None else existing.profile,
-                        profile_refs=[*existing.profile_refs, *cluster_ir.profile_refs],
+                        profile_refs=self._merge_profile_refs(
+                            existing.profile_refs, cluster_ir.profile_refs
+                        ),
                         identity={**existing.identity, **cluster_ir.identity},
                         governance={**existing.governance, **cluster_ir.governance},
                         compatibility={**existing.compatibility, **cluster_ir.compatibility},
@@ -1904,15 +1937,21 @@ class IRBuilder:
                         # Caller's explicit declaration wins (override
                         # semantics); record only genuine value differences.
                         if cognition[k] != v:
-                            conflicts.append(MapIR(entries={
+                            # K.5 provenance: conflict records are DERIVED
+                            # (deterministic conflict resolution output);
+                            # candidate values keep their original tags.
+                            conflicts.append(tag_derived(MapIR(entries={
                                 "key": StringIR(k),
                                 "source_ref": StringIR(ref),
                                 "candidates": ListIR(items=[cognition[k], v]),
                                 "resolved": cognition[k],
                                 "origin": StringIR("uses-merge"),
-                            }))
+                            })))
                     else:
-                        cognition[k] = v
+                        # K.5 provenance: uses-merged values are DERIVED and
+                        # deep-copied so they never alias the ref persona's
+                        # authored ValueIR graph (Addendum 6 §2).
+                        cognition[k] = tag_derived(v)
 
             for ref in uses.get("config") or []:
                 ref_persona = personas.get(ref)
@@ -1921,18 +1960,18 @@ class IRBuilder:
                 for k, v in ref_persona.config.items():
                     if k in config:
                         if config[k] != v:
-                            conflicts.append(MapIR(entries={
+                            conflicts.append(tag_derived(MapIR(entries={
                                 "key": StringIR(k),
                                 "source_ref": StringIR(ref),
                                 "candidates": ListIR(items=[config[k], v]),
                                 "resolved": config[k],
                                 "origin": StringIR("uses-merge"),
-                            }))
+                            })))
                     else:
-                        config[k] = v
+                        config[k] = tag_derived(v)
 
             if conflicts:
-                overrides["_conflicts"] = ListIR(items=conflicts)
+                overrides["_conflicts"] = tag_derived(ListIR(items=conflicts))
             persona.cognition = cognition
             persona.config = config
             persona.overrides = overrides

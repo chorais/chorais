@@ -1,0 +1,54 @@
+// Batch K / K.4 fixture — runtime hydration scena integration.
+// Persona declarations coexist with scena scaffolding; the scena embeds
+// the persona via `uses { persona ... }` (Batch I compatibility surface).
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+profile base@1.0 {
+  posture: "standard@1.0"
+  compatibility: { postures ["standard@1.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > MainSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+persona > Base@1.0 {
+  cognition {
+    reasoning_modality: "analytical"
+  }
+  config {
+    io_multiplicity { mode "bounded" }
+  }
+}
+
+persona > Analyst@1.0 {
+  cognition {
+    description: "Analyst persona"
+  }
+  config {
+    identity { role "analyst" }
+    use profile "base@1.0"
+  }
+  visibility {
+    scope "public"
+  }
+  capabilities {
+    requires "risk-analysis"
+  }
+}
+
+scena > HydratedFlow@1.0 {
+  run {
+    chorus: MainSuite@1.0
+  }
+  uses {
+    persona Analyst@1.0 as analyst
+  }
+}

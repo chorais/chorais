@@ -1,0 +1,23 @@
+// Batch K / K.4 fixture — use profile references with duplicate collapse.
+// Repeated `use profile` entries collapse deterministically preserving
+// order of first appearance (K.3 §9.8 drift fix): the collapsed
+// profile_refs list is [base@1.0, regulated@1.0].
+persona > Refs@1.0 {
+    cognition {
+        description: "Profile refs persona"
+    }
+    config {
+        use profile "base@1.0"
+        use profile "regulated@1.0"
+        use profile "base@1.0"
+    }
+}
+
+persona > SingleRef@1.0 {
+    cognition {
+        description: "Single profile ref"
+    }
+    config {
+        use profile "base@1.0"
+    }
+}
