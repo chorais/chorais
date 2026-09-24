@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import os
 import sys
@@ -127,17 +128,19 @@ def main(argv: list[str] | None = None) -> int:
             return 2
 
         output_text = "\n\n".join(rendered)
-        
-        # Use unified output formatter
-        formatter = UnifiedOutputFormatter()
-        formatted = formatter.format(
-            data=output_text,
+
+        # Use unified output formatter: emit via .output(), never .format
+        # (format holds the OutputFormat selection, not a callable).
+        stream = io.StringIO()
+        formatter = UnifiedOutputFormatter(
             output_format=output_format,
-            no_color=use_color is False,
+            no_color=not use_color,
+            stream=stream,
         )
-        
+        formatter.output(output_text)
+
         # Output with explicit flushing
-        _output_with_flush(formatted)
+        _output_with_flush(stream.getvalue().rstrip("\n"))
         return 0
 
     except Exception as e:

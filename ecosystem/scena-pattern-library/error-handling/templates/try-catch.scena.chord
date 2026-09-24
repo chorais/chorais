@@ -1,8 +1,19 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
 scena > try_catch@1.0.0 {
-  entry_stage: "Start"
+  entry_stage: Start
   stage Start {
-    invocation StepOne -> intrinsic.local
-    transition goto Complete
+    tool StepOne(provider_id: "intrinsic.local")
+    goto Complete
   }
   stage Complete {}
+
+  run {
+    chorus: PatternChorus@1.0.0
+  }
 }
+
+chorus > PatternChorus@1.0.0 {}
