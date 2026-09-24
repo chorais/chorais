@@ -1,0 +1,92 @@
+// ============================================================================
+// Base Scena
+// ============================================================================
+scena > BaseFlow@1.0 {
+    metadata {
+        owner: "platform-team"
+    }
+
+    providers {
+        llm: "openai-gpt4"
+    }
+
+    uses {
+        persona SupportAgent@1.0 as agent
+    }
+
+    stage Start {
+        tool greet_user(text: "hello", provider_id: "llm")
+        goto End
+    }
+
+    stage End {}
+}
+
+// ============================================================================
+// Child Scena (tests scena extends)
+// ============================================================================
+scena > ChildFlow@1.0 extends BaseFlow@1.0 {
+
+    // Override metadata
+    metadata {
+        owner: "support-team"
+    }
+
+    // Override provider binding
+    providers {
+        llm: "openai-gpt4o"
+    }
+
+    // Override a stage from the parent
+    stage Start {
+        tool greet_user(text: "hi there", provider_id: "llm")
+        goto End
+    }
+
+    // Add a new stage
+    stage Escalate {
+        tool escalate_to_human(reason: "manual", provider_id: "internal")
+        goto End
+    }
+}
+
+// ============================================================================
+// Base Assembly
+// ============================================================================
+assembly BaseAssembly@1.0 {
+    metadata {
+        tier: "core"
+    }
+
+    graph {
+        agent -> BaseFlow@1.0
+    }
+}
+
+// ============================================================================
+// Child Assembly (tests assembly extends)
+// ============================================================================
+assembly ChildAssembly@1.0 extends BaseAssembly@1.0 {
+
+    metadata {
+        tier: "support"
+    }
+
+    graph {
+        agent -> ChildFlow@1.0
+    }
+}
+
+// ============================================================================
+// Minimal Persona (for binding tests)
+// ============================================================================
+persona > cognition SupportAgent@1.0 {
+    temperament {
+        creativity: 0.1
+        precision: 0.9
+    }
+}
+
+persona > config SupportAgent@1.0 {
+    identity: "support-agent"
+}
