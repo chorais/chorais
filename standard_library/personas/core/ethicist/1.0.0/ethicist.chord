@@ -62,7 +62,7 @@ persona > cognition Ethicist@1.0 {
         governance {
           harm_minimisation: 0.3
         }
-        strategy {
+        strategic {
           rights_and_duties: 0.2
         }
       }

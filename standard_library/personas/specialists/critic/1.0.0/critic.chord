@@ -60,7 +60,7 @@ persona > cognition Critic@1.0 {
         analyst {
           contradiction_exposure: 0.2
         }
-        strategy {
+        strategic {
           stress_testing: 0.2
         }
       }

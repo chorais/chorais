@@ -60,7 +60,7 @@ cluster > cognition Synthesiser@1.0 {
         synthesis {
           coherence: 0.3
         }
-        strategy {
+        strategic {
           compatibility_mapping: 0.2
         }
       }

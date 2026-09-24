@@ -59,7 +59,7 @@ cluster > cognition Arbiter@1.0 {
         synthesis {
           coherence: 0.2
         }
-        strategy {
+        strategic {
           support_strength: 0.2
         }
       }

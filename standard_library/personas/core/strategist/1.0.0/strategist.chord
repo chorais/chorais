@@ -57,7 +57,7 @@ persona > cognition Strategist@1.0 {
       }
 
       cluster_type {
-        strategy {
+        strategic {
           scenario_evaluation: 0.3
           tradeoff_analysis: 0.2
         }
