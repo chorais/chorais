@@ -1,6 +1,6 @@
 # ADR-0091: Persona EBNF/ANTLR Coupling
 
-**Status:** Accepted (Batch K) — K.1: grammar forms approved AND applied; EBNF/ANTLR file changes signed off
+**Status:** Accepted (Batch K) — K.1: grammar forms approved AND applied; EBNF/ANTLR file changes signed off — **Batch K FINALIZED** (k7 closure baseline, 2026-09-24)
 **Date:** 2026-09-22
 **Anchor:** DECOR-X.8.5 (Governance Provenance Model)
 **Tranche:** Batch K — Persona Grammar Hardening & Persona Lowering
@@ -120,6 +120,14 @@ schema change is needed when tagging lands: tags attach at `ValueIR`, propagate 
 `PersonaIR` dicts and the `PersonaEffectiveIR.persona_*` envelope mirrors via deep copy,
 and raising filters on the tag. The envelope mirrors never carry injected metadata.
 
+**K.5/K.6 delivery note:** provenance tagging is now implemented on `ValueIR`
+(compile-time in-memory tag, `compare=False`/`repr=False`, default `authored`).
+Grammar surfaces are unchanged — the tag is invisible to EBNF/ANTLR4 and to all
+canonical serialization forms. Lowering tags uses-merge values, `_conflicts`
+records, profile-sourced envelope blocks and posture defaults as DERIVED
+(K.5-Q1); raising and runtime hydration strip INJECTED entries at the three
+persona exits only (K.5-Q3). Delivery record: spec §10.5 and ADR-0090.
+
 ## Consequences
 
 - **Positive:** EBNF ↔ ANTLR4 stay aligned; unified grammar is parseable; old syntax
@@ -136,6 +144,25 @@ and raising filters on the tag. The envelope mirrors never carry injected metada
 2. **Update only EBNF, leave ANTLR4 frozen.** Rejected: parser would not accept the new
    grammar.
 
+## Batch K Closure
+
+**Status: Batch K FINALIZED** — closure-stamped 2026-09-24 against the k7
+full-suite baseline (99.7% pass, 0 timeouts, 0 errors, zero persona-scope
+residuals; `testsuite-k7.json` is the authoritative closure baseline;
+session log §18).
+
+- **Provenance tagging is fully implemented and stable** (K.5/K.6): the tag
+  is invisible to EBNF/ANTLR4 and to all canonical serialization forms — no
+  grammar-surface drift; deterministic round-trip (`raise₂ == raise₁`)
+  validated across the k4–k7 runs.
+- The EBNF/ANTLR4 coupled pair is in lock-step at the post-freeze unified
+  persona grammar; the grammar change gate is CLOSED to further modification
+  outside a successor tranche ruling.
+- Successor work (domain remediation, replay reference contract decision,
+  remaining k7 failure buckets) is chartered in the successor tranche
+  charter:
+  [HITL-3-BATCH-K-SUCCESSOR-TRANCHE-CHARTER.md](../../conversation_history/HITL-3/Batch-K/HITL-3-BATCH-K-SUCCESSOR-TRANCHE-CHARTER.md).
+
 ## References
 
 - `spec/chord.ebnf`
@@ -144,3 +171,4 @@ and raising filters on the tag. The envelope mirrors never carry injected metada
 - `docs/spec/chord/chord-ebnf-frozen.md` (X.M.1 freeze + change gate)
 - `docs/design/persona/Batch-K-Persona-Grammar-Hardening-Spec.md`
 - `docs/adr/ADR-0090-unified-persona-grammar.md`
+- Successor tranche charter: `conversation_history/HITL-3/Batch-K/HITL-3-BATCH-K-SUCCESSOR-TRANCHE-CHARTER.md`

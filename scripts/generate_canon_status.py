@@ -20,7 +20,7 @@ from typing import Any
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_LOG_PATH = REPO_ROOT / "conversation_history" / "2026-03-31-branch-0-task-x4-runtime-integration-session-log.md"
+DEFAULT_LOG_PATH = REPO_ROOT / "conversation_history" / "BRANCH-0_core-runtime" / "X0-initial-tasks" / "X.1-x2-ebnf-ir" / "2026-03-31-branch-0-task-x4-runtime-integration-session-log.md"
 
 BEGIN_MARKER = "<!-- BEGIN CURRENT BRANCH VERIFICATION -->"
 END_MARKER = "<!-- END CURRENT BRANCH VERIFICATION -->"
