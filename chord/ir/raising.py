@@ -273,9 +273,18 @@ def raise_scena_to_chord(scena_ir: ScenaIR) -> str:
     if scena_ir.run.name:
         lines.append(f'  run {{ chorus: {scena_ir.run.name}@{scena_ir.run.version} }}')
     
-    # Stages (in source order)
-    sorted_stages = sorted(scena_ir.stages.values(), key=lambda s: s.source_order)
-    for stage_ir in sorted_stages:
+    # Stages (in source order). G.2.6 round-trip (Batch L, ruling L-Q1):
+    # stages inherited via `extends` are marked by ScenaMerger with origin
+    # "extends:<parent>"; they are re-derived by the merger on re-parse, so
+    # re-declaring them inside the child would assign fresh own-source
+    # source_order that cannot reproduce the merged IR (stage ids embed
+    # source_order). Emit only child-declared stages.
+    own_stages = [
+        stage_ir
+        for stage_ir in sorted(scena_ir.stages.values(), key=lambda s: s.source_order)
+        if not str(getattr(stage_ir, "origin", None) or "").startswith("extends:")
+    ]
+    for stage_ir in own_stages:
         lines.extend(_raise_stage_to_chord(stage_ir))
     
     # Uses block
