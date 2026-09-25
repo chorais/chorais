@@ -259,6 +259,6 @@ class TestPermissionDatabase:
     def test_permissions_are_strings(self):
         """Test all permissions are strings."""
         for role, perms in PERMISSIONS.items():
-            assert isinstance(perms, list)
+            assert isinstance(perms, (list, set, tuple))
             for perm in perms:
                 assert isinstance(perm, str)

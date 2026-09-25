@@ -63,7 +63,7 @@ class TestProvenanceEvents:
     def test_get_events_multiple_filters(self, client):
         """Test events endpoint with different schema types."""
         for schema_type in ["execution_plan", "governance", "provenance"]:
-            response = client.get(f"/events?schema_type={schema_type}")
+            response = client.get(f"/api/distributed/provenance/events?schema_type={schema_type}")
             assert response.status_code == 200
 
 
@@ -73,7 +73,7 @@ class TestProvenanceChain:
     def test_get_chain_by_id(self, client):
         """Test getting provenance chain by ID."""
         provenance_id = "prov_chain_123"
-        response = client.get(f"/chain/{provenance_id}")
+        response = client.get(f"/api/distributed/provenance/chain/{provenance_id}")
         assert response.status_code == 200
         data = response.json()
 
@@ -96,15 +96,15 @@ class TestProvenanceChain:
         """Test chain retrieval is deterministic."""
         provenance_id = "prov_chain_det"
 
-        response1 = client.get(f"/chain/{provenance_id}")
-        response2 = client.get(f"/chain/{provenance_id}")
+        response1 = client.get(f"/api/distributed/provenance/chain/{provenance_id}")
+        response2 = client.get(f"/api/distributed/provenance/chain/{provenance_id}")
 
         assert response1.status_code == response2.status_code
 
     def test_get_multiple_chains(self, client):
         """Test retrieving multiple different chains."""
         for chain_id in ["chain_1", "chain_2", "chain_3"]:
-            response = client.get(f"/chain/{chain_id}")
+            response = client.get(f"/api/distributed/provenance/chain/{chain_id}")
             assert response.status_code == 200
             data = response.json()
             assert data["chain_id"] == chain_id
@@ -116,7 +116,7 @@ class TestProvenanceReplay:
     def test_replay_operation_basic(self, client):
         """Test replaying operation from provenance."""
         provenance_id = "prov_replay_123"
-        response = client.get(f"/replay/{provenance_id}")
+        response = client.get(f"/api/distributed/provenance/replay/{provenance_id}")
         assert response.status_code == 200
         data = response.json()
 
@@ -145,8 +145,8 @@ class TestProvenanceReplay:
         """Test replay is deterministic."""
         provenance_id = "prov_replay_det"
 
-        response1 = client.get(f"/replay/{provenance_id}")
-        response2 = client.get(f"/replay/{provenance_id}")
+        response1 = client.get(f"/api/distributed/provenance/replay/{provenance_id}")
+        response2 = client.get(f"/api/distributed/provenance/replay/{provenance_id}")
 
         # Both should have same status
         assert response1.json()["status"] == response2.json()["status"]

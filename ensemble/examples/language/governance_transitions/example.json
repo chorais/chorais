@@ -11,5 +11,5 @@
     "deterministic-canonicalisation"
   ],
   "source": "ensemble/examples/language/governance_transitions/source.chord",
-  "docs_page": "fugue_docs/specs/chord/examples/chord-example-language-governance-transitions.md"
+  "docs_page": "docs/examples/chord-example-language-governance-transitions.md"
 }

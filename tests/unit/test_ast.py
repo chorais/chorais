@@ -180,7 +180,7 @@ chorus > SystemAtlas@1.0 {
     providers: { primary "openai" }
     memory: { backend "local" }
     safety: { mode "strict" }
-    execution: { timeout 30 }
+    execution: { step_limit 30 }
     uses {
         persona Researcher@1.0 as analyst
         cluster Mediator@1.0 as router
@@ -211,7 +211,7 @@ chorus > SystemAtlas@1.0 {
         self.assertEqual(body[2], {'providers': {'primary': 'openai'}})
         self.assertEqual(body[3], {'memory': {'backend': 'local'}})
         self.assertEqual(body[4], {'safety': {'mode': 'strict'}})
-        self.assertEqual(body[5], {'execution': {'timeout': 30}})
+        self.assertEqual(body[5], {'execution': {'step_limit': 30}})
         self.assertEqual(
             body[6],
             {

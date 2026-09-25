@@ -166,6 +166,8 @@ class DefaultStageExecutor:
             return self._execute_terminal_stage(context, plan, state, stage)
         if stage_type == "error":
             return self._execute_error_stage(context, plan, state, stage)
+        if stage_type == "custom":
+            return self._execute_custom_stage(stage)
 
         error = self._canonical_error(
             code="runtime.stage.unsupported_stage_type",
@@ -174,6 +176,16 @@ class DefaultStageExecutor:
             metadata={"stage_id": stage.stage_id, "stage_type": stage_type},
         )
         return StageResult(status="error", errors=[error])
+
+    def _execute_custom_stage(self, stage: ExecutableStage) -> StageResult:
+        """Walk a custom stage without live-executing its invocations.
+
+        Custom stages carry declarative invocations; the ratified contract walks
+        the stage, emits wrapper events, and lets loop machinery handle routing
+        and transitions.  Live invocation execution (tool registry / memory ops)
+        is ECOS-scope follow-up, not Batch L.
+        """
+        return StageResult(status="success")
 
     def _execute_prompt_stage(
         self,

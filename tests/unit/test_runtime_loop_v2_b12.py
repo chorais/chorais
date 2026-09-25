@@ -363,6 +363,120 @@ def test_replay_persona_reenforcement() -> None:
     assert replay.errors[0].code == "E-PERSONA-INACTIVE"
 
 
+# ---------------------------------------------------------------------------
+# Batch L (L-R1): hybrid replay contract — full-envelope replay tests.
+# Digest-only references (above) bypass ReplayValidationPipeline; full-envelope
+# references run the complete pipeline and remain subject to digest comparison.
+# ---------------------------------------------------------------------------
+
+
+def _full_envelope_replay_reference(result: Any) -> dict[str, Any]:
+    """Build a full-envelope replay reference from a sealed baseline result.
+
+    Carries the complete replay pipeline surface: persona metadata, IR
+    (EffectiveIR), runtime envelope, digests, provenance, transitions, and
+    execution order.
+    """
+    evidence = result.result_envelope.get("determinism_evidence", {})
+    return {
+        # Digest fields — enforced by _enforce_replay_mode after sealing.
+        "route_plan_digest": result.replay_envelope.get("route_plan_digest"),
+        "transition_digest_chain": result.replay_envelope.get("transition_digest_chain"),
+        "execution_order_vector": evidence.get("execution_order_vector", []),
+        "output_digest": result.replay_envelope.get("output_digest"),
+        "final_state_hash": result.replay_envelope.get("final_state_hash"),
+        "error_chain_digest": result.replay_envelope.get("error_chain_digest"),
+        # Pipeline envelope components — validated by ReplayValidationPipeline.
+        "scena": {
+            "scena_id": "scena.b12.replay",
+            "version": "1.0.0",
+            "transitions": [
+                {"transition_id": "t1", "from_state": "invoke.a", "to_state": "invoke.b"},
+            ],
+        },
+        "governance": {"posture": {"level": "strict"}, "profiles": {}},
+        "persona": {
+            "persona_id": "persona.runtime@1.0",
+            "version": "1.0.0",
+            "profile": {},
+        },
+        "registry": {
+            "entries": {
+                "cap.alpha": {"name": "cap.alpha"},
+            },
+        },
+        "effective_ir": {
+            "ir_id": "ir.b12.replay",
+            "tool_map": {
+                "invoke.a": {"name": "invoke.a"},
+            },
+        },
+        # Runtime envelope + provenance binding (deterministic carried surface).
+        "runtime_envelope": {
+            "schema_version": result.replay_envelope.get("schema_version"),
+            "run_id": result.run_id,
+        },
+        "provenance": {
+            "determinism_profile_id": "determinism.v2.default",
+            "persona_id": "persona.runtime@1.0",
+        },
+    }
+
+
+def test_full_envelope_replay_reference_passes_validation_pipeline() -> None:
+    loop = RuntimeLoopV2()
+    baseline = loop.run(request=_request(), provider_invoker=_provider_invoker)
+    replay_reference = _full_envelope_replay_reference(baseline)
+
+    replay = loop.run(
+        request=_request(replay_mode="STRICT_REPLAY", replay_reference=replay_reference),
+        provider_invoker=_provider_invoker,
+    )
+
+    assert replay.state == STATE_SEALED
+    assert replay.errors == ()
+    # Sealed digests must match the full-envelope reference digests.
+    assert replay.replay_envelope["route_plan_digest"] == baseline.replay_envelope["route_plan_digest"]
+    assert replay.replay_envelope["output_digest"] == baseline.replay_envelope["output_digest"]
+    assert replay.replay_envelope["final_state_hash"] == baseline.replay_envelope["final_state_hash"]
+
+
+def test_full_envelope_replay_reference_rejects_invalid_envelope() -> None:
+    loop = RuntimeLoopV2()
+    baseline = loop.run(request=_request(), provider_invoker=_provider_invoker)
+    replay_reference = _full_envelope_replay_reference(baseline)
+    # Full-envelope mode must route through the pipeline: dropping the required
+    # scena.transitions field forces a pipeline validation error.
+    replay_reference["scena"] = {"scena_id": "scena.b12.replay", "version": "1.0.0"}
+
+    replay = loop.run(
+        request=_request(replay_mode="STRICT_REPLAY", replay_reference=replay_reference),
+        provider_invoker=_provider_invoker,
+    )
+
+    assert replay.state == STATE_FAILED
+    assert replay.errors[0].code == "E-REPLAY-VALIDATION-FAILED"
+    validation_errors = replay.errors[0].metadata["metadata"]["validation_errors"]
+    assert any(error["code"] == "E-REPLAY-VAL-SCENA-REQUIRED" for error in validation_errors)
+
+
+def test_full_envelope_replay_reference_digest_mismatch_still_enforced() -> None:
+    loop = RuntimeLoopV2()
+    baseline = loop.run(request=_request(), provider_invoker=_provider_invoker)
+    replay_reference = dict(_full_envelope_replay_reference(baseline))
+    replay_reference["output_digest"] = "tampered-digest"
+
+    replay = loop.run(
+        request=_request(replay_mode="VALIDATING_REPLAY", replay_reference=replay_reference),
+        provider_invoker=_provider_invoker,
+    )
+
+    assert replay.state == STATE_FAILED
+    assert replay.errors[0].code == "E-REPLAY-VALIDATION-MISMATCH"
+    mismatches = replay.errors[0].metadata["metadata"]["mismatches"]
+    assert mismatches["output_digest"]["expected"] == "tampered-digest"
+
+
 def test_distributed_hooks_are_deterministic() -> None:
     hooks = DistributedRuntimeHooksV2()
     events = (

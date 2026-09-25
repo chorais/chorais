@@ -188,10 +188,14 @@ class TestWebSocketEndpoints:
         
         handler = PresenceWebSocketHandler()
         
-        # Verify the handler has async methods
+        # Real message surface: connections register via accept_connection and
+        # events broadcast to subscribed channels via broadcast_presence_event;
+        # inbound message handling lives in the resilience layer, so the old
+        # private _handle_message/_send_heartbeat hooks no longer exist.
         assert hasattr(handler, 'accept_connection')
-        assert hasattr(handler, '_handle_message')
-        assert hasattr(handler, '_send_heartbeat')
+        assert hasattr(handler, 'broadcast_presence_event')
+        assert hasattr(handler, 'connections')
+        assert handler.heartbeat_interval > 0
 
 
 # ============================================================
@@ -345,21 +349,20 @@ class TestArchitecturalClarification:
         from chorais.cli.main import _build_parser
         
         parser = _build_parser()
-        # Parse with just the web command
-        args = parser.parse_args(["web", "--help"])
+        # Parse without --help (argparse exits(0) on --help): a successful
+        # parse proves the subcommand exists and binds args.command.
+        args = parser.parse_args(["web"])
         
-        # This will fail with SystemExit, but that's expected for --help
-        # The test passes if it doesn't error during parsing
-        assert args.command == "web" or True  # web command exists
+        assert args.command == "web"
     
     def test_chorais_presence_command_exists(self):
         """chorais presence command MUST exist."""
         from chorais.cli.main import _build_parser
         
         parser = _build_parser()
-        args = parser.parse_args(["presence", "--help"])
+        args = parser.parse_args(["presence"])
         
-        assert args.command == "presence" or True
+        assert args.command == "presence"
 
 
 if __name__ == "__main__":

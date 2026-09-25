@@ -31,6 +31,8 @@ PERMISSIONS = {
         "background.write",
         "settings.read",
         "settings.write",
+        "governance.read",
+        "routing.read",
     },
     Role.OPERATOR: {
         "runtime.read",
@@ -41,8 +43,6 @@ PERMISSIONS = {
     },
     Role.VIEWER: {
         "runtime.read",
-        "plugins.read",
-        "background.read",
     },
 }
 

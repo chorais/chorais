@@ -41,7 +41,7 @@
       "severity": "error"
     }
   ],
-  "hash": "88fea77b0453951670ca51ba418c6ab1005e6ccecfd5e3058a508a9365496fb5",
+  "hash": "b2aec57a0b6ca6e3d40c136ca2cac6a6ec94ac1de0b7a78c3c6a71e9371f4b91",
   "metadata": {
     "errors": [],
     "schema": null,
@@ -81,7 +81,7 @@
         "invocations": [
           {
             "arguments": {
-              "timeout": 30,
+              "default_timeout": 30,
               "url": "https://example.com"
             },
             "kind": "tool",

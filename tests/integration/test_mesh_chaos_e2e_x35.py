@@ -58,8 +58,11 @@ class TestChaosEngineE2E:
         # Validate result
         assert result.status == ChaosStatus.COMPLETED
         assert result.event_count > 0
-        assert len(result.affected_nodes) > 0
-        assert result.duration_seconds == 5
+        # ChaosScenario carries no aggregate affected_nodes list (that lives
+        # on ChaosTestResult); affected nodes surface on the generated events.
+        event_nodes = {node for event in result.events for node in event.affected_nodes}
+        assert len(event_nodes) > 0
+        assert result.node_config.duration_seconds == 5
     
     @pytest.mark.asyncio
     async def test_routing_chaos_execution_end_to_end(self, chaos_engine):

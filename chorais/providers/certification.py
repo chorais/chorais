@@ -41,9 +41,15 @@ class ProviderCertificationEngine:
         metadata: Optional[Dict[str, str]] = None,
     ) -> ProviderCertificate:
         """Create new provider certificate."""
+        # Callers may pass plain-string identifiers; coerce to the str-Enum members
+        # so downstream `.value` access and enum-typed fields remain valid.
+        provider_type = ProviderType(provider_type)
+        certificate_scope = CertificateScope(certificate_scope)
         certificate_id = f"cert_{uuid.uuid4().hex[:16]}"
         now = datetime.now(timezone.utc).isoformat() + "Z"
-        expires_at = (datetime.now(timezone.utc) + timedelta(days=validity_days)).isoformat() + "Z"
+        # isoformat() already carries +00:00 for tz-aware datetimes; appending "Z"
+        # would produce a nonstandard suffix that breaks fromisoformat parsing.
+        expires_at = (datetime.now(timezone.utc) + timedelta(days=validity_days)).isoformat()
         
         # Generate signature
         public_key_id = f"key_{uuid.uuid4().hex[:12]}"
@@ -60,7 +66,9 @@ class ProviderCertificationEngine:
             provider_name=provider_name,
             provider_type=provider_type,
             certificate_scope=certificate_scope,
-            certificate_status=CertificateStatus.CREATED,
+            # Certificates are valid from issuance; validate_certificate gates on
+            # expiry and revocation, matching create_runtime_certificate semantics.
+            certificate_status=CertificateStatus.ACTIVE,
             certificate_expiry=expires_at,
             issued_at=now,
             issuer=issuer,
@@ -77,7 +85,7 @@ class ProviderCertificationEngine:
     def validate_certificate(
         self,
         certificate_id: str,
-        validation_data: Dict[str, str],
+        validation_data: Optional[Dict[str, str]] = None,
     ) -> Tuple[bool, str]:
         """Validate provider certificate against determinism/safety/routing criteria."""
         if certificate_id not in self.certificates:

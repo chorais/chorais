@@ -54,16 +54,23 @@ def log_distributed_response(
         envelope: DistributedResponseEnvelope
         endpoint: Endpoint path (e.g., "/api/distributed/execute")
     """
+    # Callers pass either the dataclass DistributedResponseEnvelope (which has
+    # error_count()) or pydantic response models (which do not; SafetyResponse
+    # even carries error_count as an int field). Access defensively so audit
+    # logging never breaks response handling.
+    errors = getattr(envelope, "errors", None)
+    if not isinstance(errors, (list, tuple)):
+        errors = []
     log_entry = {
         "timestamp_utc": datetime.utcnow().isoformat(),
         "event_type": "distributed_response",
         "endpoint": endpoint,
-        "request_id": envelope.request_id,
+        "request_id": getattr(envelope, "request_id", None),
         "status": envelope.status.value if hasattr(envelope.status, 'value') else envelope.status,
-        "error_count": envelope.error_count(),
-        "execution_time_ms": envelope.execution_time_ms,
-        "provenance_id": envelope.provenance_id,
-        "routing_plan_id": envelope.routing_plan_id,
+        "error_count": len(errors),
+        "execution_time_ms": getattr(envelope, "execution_time_ms", None),
+        "provenance_id": getattr(envelope, "provenance_id", None),
+        "routing_plan_id": getattr(envelope, "routing_plan_id", None),
     }
 
     logger.info(f"Distributed response: {log_entry}")

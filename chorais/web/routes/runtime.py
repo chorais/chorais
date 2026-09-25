@@ -6,7 +6,7 @@ Exposes user_runtime functionality via REST API.
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, Query, Depends
+from fastapi import APIRouter, HTTPException, Query, Depends, Request
 from typing import Any, Optional
 import json
 
@@ -24,7 +24,6 @@ from chorais.runtime.user_runtime import (
     RegistryArtifact,
 )
 from chorais.web.auth import require_permission
-from chorais.web.auth.sessions import Session, get_session
 
 router = APIRouter()
 
@@ -231,8 +230,8 @@ async def get_background_status(
 
 @router.get("/plugins")
 async def get_plugins(
+    request: Request,
     _: None = Depends(require_permission("plugins.read")),
-    session: Optional[Session] = Depends(get_session),
 ) -> dict[str, Any]:
     """
     Get plugin registry with UI schema and live channels.
@@ -251,8 +250,9 @@ async def get_plugins(
         # Get UI metadata service
         ui_service = get_plugin_ui_service()
         
-        # Get user roles for RBAC filtering
-        user_roles = session.user_roles if session else ['viewer']
+        # Get user roles for RBAC filtering (attached by AuthMiddleware)
+        session = getattr(request.state, "session", None)
+        user_roles = session.roles if session else ['viewer']
         
         # Get RBAC-filtered plugins with UI schema
         plugins_with_ui = ui_service.get_plugins_for_user(user_roles)

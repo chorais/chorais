@@ -92,6 +92,7 @@ async def list_governance_policies(
             return GovernanceResponse(
                 request_id=request_id,
                 status="failed",
+                approved=False,
                 errors=[error.to_dict()],
                 execution_time_ms=int((time.time() - start_time) * 1000),
             )
@@ -111,6 +112,7 @@ async def list_governance_policies(
                 return GovernanceResponse(
                     request_id=request_id,
                     status="failed",
+                    approved=False,
                     errors=[error.to_dict()],
                     execution_time_ms=int((time.time() - start_time) * 1000),
                 )
@@ -119,7 +121,7 @@ async def list_governance_policies(
             request_id=request_id,
             status="success",
             approved=True,
-            decisions={"policies_listed": len(policies)},
+            decisions={"policies_listed": str(len(policies))},
             execution_time_ms=int((time.time() - start_time) * 1000),
         )
         log_distributed_response(response, "/api/distributed/governance/policies")
@@ -134,6 +136,7 @@ async def list_governance_policies(
         return GovernanceResponse(
             request_id=request_id,
             status="failed",
+            approved=False,
             errors=[error.to_dict()],
             execution_time_ms=int((time.time() - start_time) * 1000),
         )

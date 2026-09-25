@@ -207,7 +207,7 @@ class TestFastlaneCertificationCacheBasic:
         """Cache certificate chain."""
         cache = FastlaneCertificationCache(default_ttl_seconds=300)
 
-        snapshot = cache.put_certificate_chain(
+        snapshot = cache.put_chain_snapshot(
             chain_id="chain_1",
             chain_length=2,
             root_issuer="root_ca",
@@ -237,7 +237,7 @@ class TestFastlanePluginMetadataCacheBasic:
         assert snapshot is not None
         assert snapshot.plugin_name == "plugin_1"
 
-        retrieved = cache.get_plugin_manifest("manifest_hash_1")
+        retrieved = cache.get_plugin_manifest("plugin_1")
         assert retrieved is not None
         assert retrieved.plugin_name == "plugin_1"
 
@@ -253,11 +253,11 @@ class TestFastlanePluginMetadataCacheBasic:
             live_channel_metadata={},
         )
 
-        assert cache.get_plugin_manifest("manifest_hash_1") is not None
+        assert cache.get_plugin_manifest("plugin_1") is not None
 
         time.sleep(1.1)
 
-        assert cache.get_plugin_manifest("manifest_hash_1") is None
+        assert cache.get_plugin_manifest("plugin_1") is None
 
 
 class TestFastlaneCacheDeterminism:

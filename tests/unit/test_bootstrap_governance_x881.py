@@ -24,6 +24,24 @@ from chorais.governor.models import GovernorDecision, TokenUsage
 from chorais.runtime.runtime_classes import PersonaRuntimeContext, RuntimeState, StageResult
 
 
+def _make_governed_executor(governor: MagicMock) -> tuple:
+    """Build a governed executor whose stage work is delegated to a stub.
+
+    Production is gate-then-delegate: gates pass → stage_executor.execute(...);
+    denied → canonical error result without delegation. The stub preserves the
+    pre-delegation observable shape so assertions cover both contracts.
+    """
+    stub = MagicMock(name="stage_executor")
+    stub.execute.return_value = StageResult(
+        status="success",
+        outputs={"stage:Start": {"governance_approved": True}},
+    )
+    return (
+        _GovernedBootstrapStageExecutor(governor_runtime=governor, stage_executor=stub),
+        stub,
+    )
+
+
 # ── AC1: Bootstrap Governance Enforcement ──────────────────────────────────
 
 class TestBootstrapGovernanceEnforcement(unittest.TestCase):
@@ -45,7 +63,7 @@ class TestBootstrapGovernanceEnforcement(unittest.TestCase):
         )
         mock_governor.check_and_gate.return_value = mock_decision
 
-        executor = _GovernedBootstrapStageExecutor(governor_runtime=mock_governor)
+        executor, stub = _make_governed_executor(mock_governor)
 
         context = PersonaRuntimeContext(
             persona_id="test:persona",
@@ -79,6 +97,7 @@ class TestBootstrapGovernanceEnforcement(unittest.TestCase):
         self.assertEqual(result.status, "error")
         self.assertTrue(len(result.errors) > 0)
         self.assertIn("execution_denied", result.errors[0]["code"])
+        stub.execute.assert_not_called()
 
     def test_governed_executor_allows_approved_execution(self) -> None:
         """T2: Governed executor permits execution when governance allows."""
@@ -96,7 +115,7 @@ class TestBootstrapGovernanceEnforcement(unittest.TestCase):
         )
         mock_governor.check_and_gate.return_value = mock_decision
 
-        executor = _GovernedBootstrapStageExecutor(governor_runtime=mock_governor)
+        executor, stub = _make_governed_executor(mock_governor)
 
         context = PersonaRuntimeContext(
             persona_id="test:persona",
@@ -131,6 +150,8 @@ class TestBootstrapGovernanceEnforcement(unittest.TestCase):
         self.assertEqual(len(result.errors), 0)
         self.assertIn("stage:Start", result.outputs)
         self.assertTrue(result.outputs["stage:Start"]["governance_approved"])
+        mock_governor.check_and_gate.assert_called_once()
+        stub.execute.assert_called_once()
 
 
 # ── AC2: No Shadow Governance ──────────────────────────────────────────────
@@ -163,7 +184,7 @@ class TestNoShadowGovernance(unittest.TestCase):
         )
         mock_governor.check_and_gate.return_value = mock_decision
 
-        executor = _GovernedBootstrapStageExecutor(governor_runtime=mock_governor)
+        executor, stub = _make_governed_executor(mock_governor)
         context = PersonaRuntimeContext(
             persona_id="test",
             correlation_id="test",
@@ -193,6 +214,7 @@ class TestNoShadowGovernance(unittest.TestCase):
 
         executor.execute(context, MagicMock(), state, "Start")
         mock_governor.check_and_gate.assert_called_once()
+        stub.execute.assert_called_once()
 
 
 # ── AC3: Precedence Enforcement ────────────────────────────────────────────
@@ -286,7 +308,7 @@ class TestMetadataCompleteness(unittest.TestCase):
         # B-category test retirement: missing-context hard-fail is obsolete post-P02.
         """Ungoverned bootstrap flow succeeds when governance_metadata is omitted."""
         mock_governor = MagicMock(spec=GovernorRuntime)
-        executor = _GovernedBootstrapStageExecutor(governor_runtime=mock_governor)
+        executor, stub = _make_governed_executor(mock_governor)
 
         context = PersonaRuntimeContext(
             persona_id="test",
@@ -310,11 +332,12 @@ class TestMetadataCompleteness(unittest.TestCase):
 
         self.assertEqual(result.status, "success")
         self.assertEqual(result.errors, [])
+        stub.execute.assert_called_once()
 
     def test_executor_rejects_deprecated_governance_metadata_field(self) -> None:
         """Executor must fail when deprecated metadata['governance_metadata'] is used."""
         mock_governor = MagicMock(spec=GovernorRuntime)
-        executor = _GovernedBootstrapStageExecutor(governor_runtime=mock_governor)
+        executor, stub = _make_governed_executor(mock_governor)
 
         context = PersonaRuntimeContext(
             persona_id="test",
@@ -338,6 +361,7 @@ class TestMetadataCompleteness(unittest.TestCase):
 
         self.assertEqual(result.status, "error")
         self.assertIn("invalid_metadata", result.errors[0]["code"])
+        stub.execute.assert_not_called()
 
 
 # ── AC6: No Bypass Paths ───────────────────────────────────────────────────
@@ -409,8 +433,8 @@ class TestDeterministicBehaviour(unittest.TestCase):
         )
         mock_governor_2.check_and_gate.return_value = mock_decision_2
 
-        executor_1 = _GovernedBootstrapStageExecutor(governor_runtime=mock_governor_1)
-        executor_2 = _GovernedBootstrapStageExecutor(governor_runtime=mock_governor_2)
+        executor_1, stub_1 = _make_governed_executor(mock_governor_1)
+        executor_2, stub_2 = _make_governed_executor(mock_governor_2)
 
         context = PersonaRuntimeContext(
             persona_id="test",
@@ -441,6 +465,8 @@ class TestDeterministicBehaviour(unittest.TestCase):
                 result_1.outputs["stage:Start"]["governance_approved"],
                 result_2.outputs["stage:Start"]["governance_approved"],
             )
+        stub_1.execute.assert_called_once()
+        stub_2.execute.assert_called_once()
 
 
 if __name__ == "__main__":

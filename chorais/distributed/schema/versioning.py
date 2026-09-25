@@ -41,7 +41,7 @@ class VersionNegotiationRecord:
         """Convert to deterministic dict."""
         return {
             "timestamp_utc": self.timestamp_utc,
-            "component_a": component_a,
+            "component_a": self.component_a,
             "component_a_version": self.component_a_version,
             "component_b": self.component_b,
             "component_b_version": self.component_b_version,

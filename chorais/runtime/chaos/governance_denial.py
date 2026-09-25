@@ -120,6 +120,7 @@ class GovernanceDenialSimulator:
         affected_nodes: List[str],
         duration_seconds: int,
         denial_rate_percent: int = 100,
+        cascade_denials: bool = False,
     ) -> DenialPolicy:
         """Create RBAC denial scenario."""
         denial_id = f"denial_{uuid.uuid4().hex[:12]}"
@@ -131,7 +132,7 @@ class GovernanceDenialSimulator:
             affected_nodes=affected_nodes,
             denial_rate_percent=denial_rate_percent,
             duration_seconds=duration_seconds,
-            cascade_denials=False,
+            cascade_denials=cascade_denials,
         )
         
         self.denials[denial_id] = denial
@@ -258,6 +259,36 @@ class GovernanceDenialSimulator:
         node_id: Optional[str] = None,
     ) -> tuple[bool, Optional[GovernanceViolation]]:
         """Check if operation is allowed under current denials."""
+        import random
+        
+        # Cascading denials deny ANY operation on affected nodes
+        if node_id:
+            for denial_id in sorted(self.node_denial_map.get(node_id, set())):
+                if self.denial_status.get(denial_id) != DenialStatus.ACTIVE:
+                    continue
+                
+                denial = self.denials[denial_id]
+                if not denial.cascade_denials:
+                    continue
+                
+                if random.randint(0, 99) < denial.denial_rate_percent:
+                    self.denial_request_count[denial_id] = self.denial_request_count.get(denial_id, 0) + 1
+                    
+                    now = datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')
+                    violation = GovernanceViolation(
+                        violation_id=f"vio_{uuid.uuid4().hex[:12]}",
+                        denial_id=denial_id,
+                        violation_type=denial.denial_type,
+                        timestamp_utc=now,
+                        operation=operation,
+                        node_id=node_id,
+                        reason=f"Cascading governance denial {denial.denial_type} active on node",
+                        severity="warn",
+                    )
+                    
+                    self.violations[denial_id].append(violation)
+                    return False, violation
+        
         if operation not in self.operation_denial_map:
             return True, None
         
@@ -272,7 +303,6 @@ class GovernanceDenialSimulator:
                 continue
             
             # Check denial rate
-            import random
             if random.randint(0, 99) < denial.denial_rate_percent:
                 self.denial_request_count[denial_id] = self.denial_request_count.get(denial_id, 0) + 1
                 

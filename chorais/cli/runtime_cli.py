@@ -519,12 +519,27 @@ def _now_ts() -> CanonicalTimestamp:
     return CanonicalTimestamp.from_datetime(datetime.now(timezone.utc))
 
 
-def _build_identity_chain(envelope: ExecutionEnvelope) -> IdentityChain:
+def _chain_ts(timestamp: str | None) -> CanonicalTimestamp:
+    # Hydration-layer convention: a supplied pipeline timestamp is an opaque
+    # deterministic string embedded as-is; None keeps wall-clock behavior.
+    if timestamp is not None:
+        return CanonicalTimestamp(iso8601_utc=timestamp)
+    return _now_ts()
+
+
+# Mirrors the deterministic replay-reconstruction convention in
+# runtime/replay_harness.py (_reconstruct_identity).
+_DETERMINISTIC_REPLAY_STARTED = datetime(2026, 1, 1, tzinfo=timezone.utc)
+
+
+def _build_identity_chain(
+    envelope: ExecutionEnvelope, timestamp: str | None = None
+) -> IdentityChain:
     return IdentityChain(
         initiator_identity=IdentityRef(id="system", type="system"),
         execution_identity_events=[
             ExecutionIdentityEvent(
-                at=_now_ts(),
+                at=_chain_ts(timestamp),
                 identity=IdentityRef(id=envelope.scena_id, type="scena"),
                 scope="scena",
                 reason="replay_reconstruction",
@@ -533,12 +548,14 @@ def _build_identity_chain(envelope: ExecutionEnvelope) -> IdentityChain:
     )
 
 
-def _build_governance_chain(envelope: ExecutionEnvelope) -> GovernanceDecisionChain:
+def _build_governance_chain(
+    envelope: ExecutionEnvelope, timestamp: str | None = None
+) -> GovernanceDecisionChain:
     decisions = []
     for index, requirement in enumerate(envelope.governance_requirements):
         decisions.append(
             GovernanceDecision(
-                at=_now_ts(),
+                at=_chain_ts(timestamp),
                 stage="governance",
                 decision="allow",
                 reason=f"requirement:{requirement}",
@@ -547,14 +564,16 @@ def _build_governance_chain(envelope: ExecutionEnvelope) -> GovernanceDecisionCh
     return GovernanceDecisionChain(decisions=decisions)
 
 
-def _build_provider_chain(envelope: ExecutionEnvelope) -> ProviderSelectionChain:
+def _build_provider_chain(
+    envelope: ExecutionEnvelope, timestamp: str | None = None
+) -> ProviderSelectionChain:
     events = []
     for index, (alias, provider) in enumerate(
         sorted(envelope.embedded_runtime_scena.providers.items())
     ):
         events.append(
             ProviderSelectionEvent(
-                at=_now_ts(),
+                at=_chain_ts(timestamp),
                 provider_id=provider.provider_name,
                 model_family="",
                 model_name="",
@@ -564,11 +583,13 @@ def _build_provider_chain(envelope: ExecutionEnvelope) -> ProviderSelectionChain
     return ProviderSelectionChain(events=events)
 
 
-def _build_replay_context(envelope: ExecutionEnvelope) -> ReplayContext:
+def _build_replay_context(
+    envelope: ExecutionEnvelope, timestamp: str | None = None
+) -> ReplayContext:
     return ReplayContext(
         effective_ir_hash=envelope.envelope_construction_hash,
         rge_hash=envelope.envelope_determinism_hash,
-        identity_chain=_build_identity_chain(envelope),
+        identity_chain=_build_identity_chain(envelope, timestamp),
         ceiling_snapshot=CeilingStateSnapshot(
             recursion_depth=0,
             persona_hop_count=0,
@@ -595,7 +616,9 @@ def _build_replay_context(envelope: ExecutionEnvelope) -> ReplayContext:
     )
 
 
-def _build_audit_record(envelope: ExecutionEnvelope) -> RuntimeAuditRecord:
+def _build_audit_record(
+    envelope: ExecutionEnvelope, timestamp: str | None = None
+) -> RuntimeAuditRecord:
     return RuntimeAuditRecord(
         execution_id=envelope.run_id,
         rge_hash=envelope.envelope_determinism_hash,
@@ -635,7 +658,11 @@ def _build_audit_record(envelope: ExecutionEnvelope) -> RuntimeAuditRecord:
             cluster_id=None,
             assembly_id=None,
             chorus_id=None,
-            timestamp_started=datetime.now(timezone.utc),
+            timestamp_started=(
+                _DETERMINISTIC_REPLAY_STARTED
+                if timestamp is not None
+                else datetime.now(timezone.utc)
+            ),
         ),
         events=(),
     )
@@ -644,27 +671,33 @@ def _build_audit_record(envelope: ExecutionEnvelope) -> RuntimeAuditRecord:
 def build_replay_contract(
     envelope: ExecutionEnvelope,
     replay_envelope: ExecutionEnvelope | None = None,
+    timestamp: str | None = None,
 ) -> dict[str, Any]:
     """Build the Replay Contract structures for an envelope.
 
     Returns a dict with serialized ``replay_context``, ``replay_result``,
     ``provenance_bundle``, ``equivalence_report``, and ``canon_confidence``.
+
+    When ``timestamp`` is supplied it is treated as an opaque deterministic
+    timestamp (hydration-layer convention): chain events and the audit
+    record become deterministic. With ``None``, wall-clock timestamps are
+    preserved.
     """
     replay_envelope = replay_envelope or envelope
 
-    replay_context = _build_replay_context(envelope)
+    replay_context = _build_replay_context(envelope, timestamp)
     provenance = ProvenanceBundle(
-        identity_chain=_build_identity_chain(envelope),
-        governance_chain=_build_governance_chain(envelope),
+        identity_chain=_build_identity_chain(envelope, timestamp),
+        governance_chain=_build_governance_chain(envelope, timestamp),
         operational_chain=OperationalEventChain(events=[]),
         restart_chain=RestartEventChain(events=[]),
         lowering_chain=LoweringEventChain(events=[]),
-        provider_chain=_build_provider_chain(envelope),
+        provider_chain=_build_provider_chain(envelope, timestamp),
         final_outcome=ScenaOutcome.SUCCESS,
         schema_version=REPLAY_SCHEMA_VERSION,
     )
 
-    audit_record = _build_audit_record(envelope)
+    audit_record = _build_audit_record(envelope, timestamp)
     replay_result = ReplayResult(
         governance_decisions=provenance.governance_chain,
         diagnostics=[],
@@ -897,7 +930,7 @@ def build_runtime_cli_output(
     if include_drift:
         output["drift"] = run_drift_detection(envelope_dict)
     if include_contract:
-        output["replay_contract"] = build_replay_contract(envelope)
+        output["replay_contract"] = build_replay_contract(envelope, timestamp=timestamp)
     if include_golden:
         output["replay_golden"] = replay_golden_validate(envelope_dict)
     return output

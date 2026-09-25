@@ -127,7 +127,10 @@ class TestRuntimeDataModelX5400(unittest.TestCase):
         self.assertIn("trace", payload)
 
     def test_trace_schema_enum_matches_runtime_contract(self):
-        schema_path = Path("docs/specs/runtime_trace_schema.json")
+        # Batch L (Gap 5): schema relocated from docs/specs/ to the runtime
+        # contract surface (chorais/runtime/) with a docs mirror at
+        # docs/spec/runtime/. Resolve from the repo root for cwd stability.
+        schema_path = Path(__file__).resolve().parents[2] / "chorais" / "runtime" / "runtime_trace_schema.json"
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
 
         enum_values = tuple(schema["properties"]["event_kind"]["enum"])

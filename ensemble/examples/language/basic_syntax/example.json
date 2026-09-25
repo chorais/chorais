@@ -11,5 +11,5 @@
     "deterministic-lowering"
   ],
   "source": "ensemble/examples/language/basic_syntax/source.chord",
-  "docs_page": "fugue_docs/specs/chord/examples/chord-example-language-basic-syntax.md"
+  "docs_page": "docs/examples/chord-example-language-basic-syntax.md"
 }

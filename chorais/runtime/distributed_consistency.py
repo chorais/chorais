@@ -443,13 +443,39 @@ class SchemaConsistencyChecker(ConsistencyChecker):
         versions = set(str(v) for v in observed_states.values())
         result.affected_nodes = set(observed_states.keys())
         
+        # Semver-aware classification: differing major versions are
+        # incompatible regardless of drift count. Non-parseable version
+        # strings fall back to distinct-version counting semantics.
+        majors: set = set()
+        versions_parseable = True
+        for v in versions:
+            parts = v.split(".")
+            if len(parts) == 3 and all(p.isdigit() for p in parts):
+                majors.add(int(parts[0]))
+            else:
+                versions_parseable = False
+                break
+        
         if len(versions) == 1:
             # All versions match
             result.is_consistent = True
             result.severity = ConsistencySeverity.INFO
             result.consistency_level = ConsistencyLevel.GLOBAL
+        elif versions_parseable and len(majors) > 1:
+            # Major version divergence — incompatible per semver
+            result.is_consistent = False
+            result.severity = ConsistencySeverity.ERROR
+            result.consistency_level = ConsistencyLevel.PARTITION
+            result.violation_reason = f"Schema major version divergence: majors={sorted(majors)}"
+            result.tolerance_exceeded = True
+            result.requires_governance = True
+            result.corrective_actions = [
+                "escalate_to_governance",
+                "initiate_compatibility_check",
+                "trigger_schema_revert"
+            ]
         elif len(versions) == 2:
-            # Compatible versions
+            # Compatible versions (same-major skew)
             result.is_consistent = True
             result.severity = ConsistencySeverity.WARN
             result.consistency_level = ConsistencyLevel.PARTITION

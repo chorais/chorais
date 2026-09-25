@@ -11,5 +11,5 @@
     "x10.2"
   ],
   "source": "ensemble/examples/personas/persona_compatibility_workflow/source.chord",
-  "docs_page": "fugue_docs/specs/chord/examples/chord-example-persona-compatibility.md"
+  "docs_page": "docs/examples/chord-example-persona-compatibility.md"
 }

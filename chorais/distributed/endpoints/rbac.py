@@ -89,7 +89,7 @@ def check_routing_rbac(envelope: DistributedRequestEnvelope) -> bool:
     required_level = ROLE_HIERARCHY.get("operator", 1)
     user_level = max(
         [ROLE_HIERARCHY.get(role, 0) for role in envelope.caller_roles],
-        default=0,
+        default=-1,
     )
 
     if user_level < required_level:
@@ -130,7 +130,7 @@ def check_registry_rbac(envelope: DistributedRequestEnvelope, operation: str) ->
     required_level = ROLE_HIERARCHY.get(required_role, 0)
     user_level = max(
         [ROLE_HIERARCHY.get(role, 0) for role in envelope.caller_roles],
-        default=0,
+        default=-1,
     )
 
     if user_level < required_level:
@@ -165,7 +165,7 @@ def check_governance_rbac(envelope: DistributedRequestEnvelope) -> bool:
     required_level = ROLE_HIERARCHY.get("operator", 1)
     user_level = max(
         [ROLE_HIERARCHY.get(role, 0) for role in envelope.caller_roles],
-        default=0,
+        default=-1,
     )
 
     if user_level < required_level:
@@ -199,7 +199,7 @@ def check_safety_rbac(envelope: DistributedRequestEnvelope) -> bool:
     required_level = ROLE_HIERARCHY.get("viewer", 0)
     user_level = max(
         [ROLE_HIERARCHY.get(role, 0) for role in envelope.caller_roles],
-        default=0,
+        default=-1,
     )
 
     if user_level < required_level:
@@ -233,7 +233,7 @@ def check_provenance_rbac(envelope: DistributedRequestEnvelope) -> bool:
     required_level = ROLE_HIERARCHY.get("viewer", 0)
     user_level = max(
         [ROLE_HIERARCHY.get(role, 0) for role in envelope.caller_roles],
-        default=0,
+        default=-1,
     )
 
     if user_level < required_level:

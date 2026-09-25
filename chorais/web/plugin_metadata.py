@@ -126,8 +126,10 @@ def validate_plugin_yaml(yaml_data: Dict[str, Any]) -> PluginMetadata:
             raise PluginMetadataError(f"Invalid role: {role}")
     
     # Parse UI schema
+    ui_data = yaml_data.get('ui', {})
+    if not isinstance(ui_data, dict):
+        raise PluginMetadataError("'ui' must be an object")
     try:
-        ui_data = yaml_data.get('ui', {})
         pages = [
             PluginPage(
                 id=p['id'],
@@ -163,8 +165,10 @@ def validate_plugin_yaml(yaml_data: Dict[str, Any]) -> PluginMetadata:
         raise PluginMetadataError(f"Invalid UI schema: {e}")
     
     # Parse live config
+    live_data = yaml_data.get('live', {})
+    if not isinstance(live_data, dict):
+        raise PluginMetadataError("'live' must be an object")
     try:
-        live_data = yaml_data.get('live', {})
         channels = live_data.get('channels', [])
         if not isinstance(channels, list):
             raise PluginMetadataError("'live.channels' must be a list")

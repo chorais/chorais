@@ -160,7 +160,7 @@ async def get_provenance_chain(
 
         # Get provenance chain
         events = []
-        chain_id = None
+        chain_id = provenance_id
         if PROVENANCE_AVAILABLE:
             try:
                 provenance = get_distributed_provenance()

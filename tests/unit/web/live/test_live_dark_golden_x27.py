@@ -106,8 +106,9 @@ class TestThrottlingEdgeCases:
         reset_manager()
         manager = LiveFeedManager()
         
-        # Manually set throttle to 0 for testing
-        manager.THROTTLE_INTERVAL = 0  # type: ignore
+        # Register a subscriber so broadcasts reach the callback
+        await manager.register_client('client-1')
+        await manager.subscribe('client-1', 'runtime_summary')
         
         callback = AsyncMock()
         await manager.register_broadcast_callback('runtime_summary', callback)
@@ -117,7 +118,8 @@ class TestThrottlingEdgeCases:
             event = RuntimeSummaryEvent('healthy', i, '1.0', 'prod', now_iso())
             await manager.broadcast_event('runtime_summary', event)
         
-        # All broadcasts should happen
+        # The first broadcast passes the throttle baseline immediately;
+        # subsequent events coalesce within the throttle window
         assert callback.call_count >= 1
 
 
@@ -133,8 +135,10 @@ class TestUnauthorizedSubscription:
         from chorais.web.auth.sessions import Session
         session = Session(
             session_id='test',
-            user_email='test@example.com',
-            user_roles=['viewer'],  # No governance access
+            user_id='user-1',
+            email='test@example.com',
+            roles=['viewer'],  # No governance access
+            csrf_token='test-csrf-token',
             created_at=0,
             expires_at=9999999999,
         )
@@ -182,13 +186,11 @@ class TestEventDeserialization:
             'data': {}
         }
         
-        # Should return None or raise
-        try:
-            result = deserialize_event(event_dict)
-            assert result is None
-        except ValueError:
-            # Expected - unknown type
-            pass
+        # deserialize_event takes a JSON string; unknown types parse through
+        # as plain dicts (type validation happens at a higher layer)
+        result = deserialize_event(json.dumps(event_dict))
+        assert result['type'] == 'unknown_event_type'
+        assert result['data'] == {}
     
     def test_deserialize_null_data(self):
         """Dark test: Deserialize with null data."""
@@ -248,7 +250,7 @@ class TestMemoryLeaks:
         
         # Should have no lingering subscriptions
         stats = await manager.get_stats()
-        assert stats['total_clients'] == 0
+        assert stats['connected_clients'] == 0
     
     @pytest.mark.asyncio
     async def test_event_queue_bounded(self):
@@ -323,7 +325,7 @@ class TestDeterministicEventSchemas:
         
         events = [
             RuntimeSummaryEvent('healthy', 0, '1.0', 'prod', ts),
-            ArtifactsEvent([], 0, ts),
+            ArtifactsEvent('artifact-1', 'bundle.tar', ts, 1024, 'added', ts),
         ]
         
         for event in events:

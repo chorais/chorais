@@ -119,6 +119,35 @@ class SchemaVersion:
             other.patch,
         )
 
+    def __lt__(self, other: "SchemaVersion") -> bool:
+        """Semver-aligned ordering on (major, minor, patch)."""
+        return (self.major, self.minor, self.patch) < (
+            other.major,
+            other.minor,
+            other.patch,
+        )
+
+    def __le__(self, other: "SchemaVersion") -> bool:
+        return (self.major, self.minor, self.patch) <= (
+            other.major,
+            other.minor,
+            other.patch,
+        )
+
+    def __gt__(self, other: "SchemaVersion") -> bool:
+        return (self.major, self.minor, self.patch) > (
+            other.major,
+            other.minor,
+            other.patch,
+        )
+
+    def __ge__(self, other: "SchemaVersion") -> bool:
+        return (self.major, self.minor, self.patch) >= (
+            other.major,
+            other.minor,
+            other.patch,
+        )
+
     def to_dict(self) -> Dict[str, int]:
         """Convert to deterministic dict."""
         return {"major": self.major, "minor": self.minor, "patch": self.patch}

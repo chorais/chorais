@@ -14,5 +14,5 @@
     "x10.5"
   ],
   "source": "ensemble/examples/lsp/lsp_editor_workflow/source.chord",
-  "docs_page": "fugue_docs/specs/chord/examples/chord-example-lsp-workflow.md"
+  "docs_page": "docs/examples/chord-example-lsp-workflow.md"
 }

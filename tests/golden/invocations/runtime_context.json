@@ -43,7 +43,7 @@
         "invocations": [
           {
             "arguments": {
-              "timeout": 30,
+              "default_timeout": 30,
               "url": "https://example.com"
             },
             "kind": "tool",
@@ -93,7 +93,7 @@
   "tool_registry": {
     "call_api": {
       "args_schema": {
-        "timeout": 30,
+        "default_timeout": 30,
         "url": "https://example.com"
       },
       "stage_id": "stage_Work"

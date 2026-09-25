@@ -88,5 +88,5 @@ persona > cognition SupportAgent@1.0 {
 }
 
 persona > config SupportAgent@1.0 {
-    identity: "support-agent"
+    identity { role "support-agent" }
 }

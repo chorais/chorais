@@ -1,33 +1,32 @@
 """
 Tests for plugin metadata endpoint (CEIT-2.8.4.6)
+
+Modernized in Batch L: ``/api/runtime/plugins`` now requires an authenticated
+session with ``plugins.read`` (401 when unauthenticated), so endpoint tests
+run against the real app with a logged-in admin. The service is injected via
+the real ``plugin_ui_service._service`` global (the retired approach patched
+``chorais.web.routes.runtime.get_plugin_ui_service``, which is a function-local
+import and not a module attribute).
 """
 
+import bcrypt
 import pytest
 from fastapi.testclient import TestClient
-from chorais.web.routes.runtime import router
-from chorais.web.auth import require_permission
-from chorais.web.auth.sessions import SessionStore, Session
+from pathlib import Path
+from chorais.web.config import WebConfig
+from chorais.web.app import create_app
+from chorais.web.auth import AuthService, PasswordManager, set_auth_service
+from chorais.web.plugin_metadata import validate_plugin_yaml
 from chorais.web.plugin_ui_service import (
     PluginUIService,
-    get_plugin_ui_service,
     reset_plugin_ui_service,
 )
-from unittest.mock import patch, MagicMock
-import tempfile
-import os
-import json
-
-
-@pytest.fixture
-def temp_plugin_dir():
-    """Create temporary plugin directory"""
-    with tempfile.TemporaryDirectory() as tmpdir:
-        yield tmpdir
+import chorais.web.plugin_ui_service as plugin_ui_module
 
 
 @pytest.fixture
 def mock_plugin_metadata():
-    """Return mock plugin metadata"""
+    """Return raw plugin.yaml-shaped metadata"""
     return {
         'plugin_a': {
             'name': 'plugin_a',
@@ -73,94 +72,124 @@ def mock_plugin_metadata():
     }
 
 
+@pytest.fixture
+def auth_client():
+    """Test client against the real app, authenticated as admin."""
+    config = WebConfig(
+        enabled=True,
+        mode="embedded",
+        port=8080,
+        admin_password_file=Path("/tmp/admin.pass"),
+        user_file=Path("/tmp/users.yaml"),
+        plugin_root=Path("/tmp/plugins"),
+        logo_path="/static/logo.png",
+    )
+    app = create_app(config)
+
+    password_manager = PasswordManager(password_file=Path("/tmp/admin.pass"))
+    hashed_password = bcrypt.hashpw(
+        b"test_admin_password", bcrypt.gensalt()
+    ).decode("utf-8")
+    auth_service = AuthService(
+        admin_password_hash=hashed_password,
+        users=[],
+        password_manager=password_manager,
+    )
+    set_auth_service(auth_service)
+
+    # https base_url so the middleware's Secure session cookies are sent on
+    # every request (over http://testserver httpx only carries them once).
+    client = TestClient(app, base_url="https://testserver")
+    response = client.post(
+        "/auth/login",
+        json={"username": "admin", "password": "test_admin_password"},
+    )
+    assert response.status_code == 200
+    return client
+
+
+@pytest.fixture
+def plugin_service(mock_plugin_metadata):
+    """Install a real PluginUIService (RBAC-filtered metadata) as the global.
+
+    The endpoint resolves the service via the module global, so injecting
+    there exercises the real ``PluginUIService.get_plugins_for_user`` path.
+    """
+    reset_plugin_ui_service()
+    service = PluginUIService(Path("/tmp/plugins-nonexistent"))
+    service.plugins_cache = {
+        name: validate_plugin_yaml(raw)
+        for name, raw in mock_plugin_metadata.items()
+    }
+    plugin_ui_module._service = service
+    yield service
+    reset_plugin_ui_service()
+
+
 class TestGetPluginsEndpoint:
     """Test /api/runtime/plugins endpoint"""
 
-    def test_plugins_endpoint_returns_200(self):
-        """Test endpoint returns 200 OK"""
-        from fastapi import FastAPI
-        
-        app = FastAPI()
-        app.include_router(router, prefix='/api')
-        client = TestClient(app)
-        
-        response = client.get('/api/runtime/plugins')
+    def test_plugins_endpoint_returns_200(self, auth_client, plugin_service):
+        """Test endpoint returns 200 OK for an authenticated admin"""
+        response = auth_client.get('/api/runtime/plugins')
         assert response.status_code == 200
 
-    def test_plugins_endpoint_returns_plugins_list(self):
+    def test_plugins_endpoint_returns_plugins_list(self, auth_client, plugin_service):
         """Test endpoint returns plugins list"""
-        from fastapi import FastAPI
-        
-        app = FastAPI()
-        app.include_router(router, prefix='/api')
-        client = TestClient(app)
-        
-        response = client.get('/api/runtime/plugins')
+        response = auth_client.get('/api/runtime/plugins')
         assert response.status_code == 200
         data = response.json()
         assert 'plugins' in data
         assert isinstance(data['plugins'], list)
 
-    def test_plugins_endpoint_returns_count(self):
+    def test_plugins_endpoint_returns_count(self, auth_client, plugin_service):
         """Test endpoint includes count field"""
-        from fastapi import FastAPI
-        
-        app = FastAPI()
-        app.include_router(router, prefix='/api')
-        client = TestClient(app)
-        
-        response = client.get('/api/runtime/plugins')
+        response = auth_client.get('/api/runtime/plugins')
+        assert response.status_code == 200
         data = response.json()
         assert 'count' in data
         assert data['count'] == len(data['plugins'])
 
-    def test_plugins_endpoint_includes_ui_schema(self):
+    def test_plugins_endpoint_includes_ui_schema(self, auth_client, plugin_service):
         """Test that plugins include UI schema"""
-        from fastapi import FastAPI
-        from chorais.web.plugin_ui_service import get_plugin_ui_service
-        
-        app = FastAPI()
-        app.include_router(router, prefix='/api')
-        client = TestClient(app)
-        
-        with patch('chorais.web.routes.runtime.get_plugin_ui_service') as mock_service:
-            service_instance = MagicMock()
-            service_instance.get_plugins_for_user.return_value = [
-                {
-                    'name': 'test_plugin',
-                    'version': '1.0.0',
-                    'ui': {'pages': [], 'panels': [], 'widgets': []},
-                    'live': {'channels': []}
-                }
-            ]
-            mock_service.return_value = service_instance
-            
-            response = client.get('/api/runtime/plugins')
-            # Verify the endpoint structure
-            assert response.status_code in [200, 403]  # May need auth
+        response = auth_client.get('/api/runtime/plugins')
+        assert response.status_code == 200
+        data = response.json()
 
-    def test_plugins_endpoint_includes_live_channels(self):
+        # Admin sees plugin_b (roles=['admin']); its to_dict always carries
+        # the full UI schema shape.
+        assert len(data['plugins']) == 1
+        ui = data['plugins'][0]['ui']
+        assert 'pages' in ui
+        assert 'panels' in ui
+        assert 'widgets' in ui
+        assert len(ui['panels']) == 1
+        assert ui['panels'][0]['id'] == 'status'
+
+    def test_plugins_endpoint_includes_live_channels(self, auth_client, plugin_service):
         """Test that plugins include live channel configuration"""
+        response = auth_client.get('/api/runtime/plugins')
+        assert response.status_code == 200
+        data = response.json()
+
+        plugin = data['plugins'][0]
+        assert plugin['name'] == 'plugin_b'
+        assert plugin['live']['channels'] == [
+            'plugin:plugin_b:events',
+            'plugin:plugin_b:errors',
+        ]
+
+    def test_plugins_endpoint_requires_auth(self):
+        """Test endpoint requires an authenticated session (plugins.read)."""
         from fastapi import FastAPI
-        
+
         app = FastAPI()
-        app.include_router(router, prefix='/api')
+        from chorais.web.routes.runtime import router
+        app.include_router(router, prefix='/api/runtime')
         client = TestClient(app)
-        
-        with patch('chorais.web.routes.runtime.get_plugin_ui_service') as mock_service:
-            service_instance = MagicMock()
-            service_instance.get_plugins_for_user.return_value = [
-                {
-                    'name': 'test_plugin',
-                    'version': '1.0.0',
-                    'live': {'channels': ['plugin:test:events']},
-                    'ui': {'pages': [], 'panels': [], 'widgets': []}
-                }
-            ]
-            mock_service.return_value = service_instance
-            
-            # Verify mocking works
-            assert mock_service.return_value.get_plugins_for_user(['viewer'])[0]['live']['channels']
+
+        response = client.get('/api/runtime/plugins')
+        assert response.status_code == 401
 
 
 class TestPluginMetadataFormat:
@@ -213,55 +242,79 @@ class TestPluginMetadataFormat:
 
 
 class TestRBACFiltering:
-    """Test RBAC filtering of plugins"""
+    """Test RBAC filtering of plugins.
 
-    def test_viewer_can_access_viewer_plugins(self):
+    Production uses exact role-set intersection (no admin wildcard), so an
+    admin whose only role is 'admin' sees operator/admin/all-roles plugins
+    but not viewer-only ones.
+    """
+
+    @pytest.fixture
+    def sample_plugins(self, mock_plugin_metadata):
+        """Real metadata objects validated from the raw fixture."""
+        return {
+            name: validate_plugin_yaml(raw)
+            for name, raw in mock_plugin_metadata.items()
+        }
+
+    def test_viewer_can_access_viewer_plugins(self, plugin_service, sample_plugins):
         """Test viewer role can access viewer plugins"""
-        # This test verifies the RBAC filtering logic
-        # Viewer should see plugins where 'viewer' is in allowed roles
-        pass
+        plugin_service.plugins_cache = sample_plugins
 
-    def test_operator_cannot_access_admin_only_plugins(self):
+        result = plugin_service.get_plugins_for_user(['viewer'])
+
+        assert 'plugin_a' in {p['name'] for p in result}
+
+    def test_operator_cannot_access_admin_only_plugins(self, plugin_service, sample_plugins):
         """Test operator role cannot access admin-only plugins"""
-        pass
+        plugin_service.plugins_cache = sample_plugins
 
-    def test_admin_can_access_all_plugins(self):
-        """Test admin role can access all plugins"""
-        pass
+        result = plugin_service.get_plugins_for_user(['operator'])
 
-    def test_multiple_roles_provide_access(self):
+        assert 'plugin_b' not in {p['name'] for p in result}
+
+    def test_admin_can_access_all_plugins(self, plugin_service, sample_plugins):
+        """Test admin role can access all admin-permitted plugins"""
+        plugin_service.plugins_cache = sample_plugins
+
+        result = plugin_service.get_plugins_for_user(['admin'])
+
+        names = {p['name'] for p in result}
+        # plugin_a allows only viewer/operator -- not visible to a bare admin
+        assert names == {'plugin_b'}
+
+    def test_multiple_roles_provide_access(self, plugin_service, sample_plugins):
         """Test user with multiple roles has union of access"""
-        pass
+        plugin_service.plugins_cache = sample_plugins
+
+        result = plugin_service.get_plugins_for_user(['viewer', 'operator', 'admin'])
+
+        names = {p['name'] for p in result}
+        assert names == {'plugin_a', 'plugin_b'}
 
 
 class TestPluginMetadataEndpointIntegration:
     """Integration tests for plugin metadata endpoint"""
 
-    def test_endpoint_with_no_plugins(self):
+    def test_endpoint_with_no_plugins(self, auth_client):
         """Test endpoint when no plugins available"""
-        from fastapi import FastAPI
-        
-        app = FastAPI()
-        app.include_router(router, prefix='/api')
-        client = TestClient(app)
-        
-        with patch('chorais.web.routes.runtime.get_plugin_ui_service') as mock_service:
-            service_instance = MagicMock()
-            service_instance.get_plugins_for_user.return_value = []
-            mock_service.return_value = service_instance
-            
-            # Test would work here with proper endpoint setup
-
-    def test_endpoint_response_is_json(self):
-        """Test endpoint returns valid JSON"""
-        from fastapi import FastAPI
-        
-        app = FastAPI()
-        app.include_router(router, prefix='/api')
-        client = TestClient(app)
-        
-        response = client.get('/api/runtime/plugins')
-        # Should not raise
-        if response.status_code == 200:
+        # plugin_service fixture not requested: cache starts empty
+        reset_plugin_ui_service()
+        service = PluginUIService(Path("/tmp/plugins-nonexistent"))
+        plugin_ui_module._service = service
+        try:
+            response = auth_client.get('/api/runtime/plugins')
+            assert response.status_code == 200
             data = response.json()
-            assert data is not None
+            assert data['status'] == 'ok'
+            assert data['plugins'] == []
+            assert data['count'] == 0
+        finally:
+            reset_plugin_ui_service()
+
+    def test_endpoint_response_is_json(self, auth_client, plugin_service):
+        """Test endpoint returns valid JSON"""
+        response = auth_client.get('/api/runtime/plugins')
+        assert response.status_code == 200
+        data = response.json()
+        assert data['status'] == 'ok'

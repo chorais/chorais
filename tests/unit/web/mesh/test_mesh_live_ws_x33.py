@@ -35,8 +35,7 @@ class TestConnectionManager:
         ws = AsyncMock()
         envelope = SecurityEnvelopeRequest(
             user_id="user_0",
-            roles=["admin"],
-            permissions=["mesh:telemetry:read"],
+            caller_roles=["admin"],
         )
 
         await manager.connect("client_0", ws, envelope)
@@ -52,8 +51,7 @@ class TestConnectionManager:
         ws = AsyncMock()
         envelope = SecurityEnvelopeRequest(
             user_id="user_0",
-            roles=["admin"],
-            permissions=["mesh:telemetry:read"],
+            caller_roles=["admin"],
         )
 
         await manager.connect("client_0", ws, envelope)
@@ -86,8 +84,7 @@ class TestConnectionManager:
         ws = AsyncMock()
         envelope = SecurityEnvelopeRequest(
             user_id="user_0",
-            roles=["admin"],
-            permissions=["mesh:telemetry:read"],
+            caller_roles=["admin"],
         )
 
         await manager.connect("client_0", ws, envelope)

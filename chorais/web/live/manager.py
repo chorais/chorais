@@ -32,6 +32,7 @@ class LiveFeedManager:
         self.clients: Set[str] = set()  # Connected WebSocket client IDs
         self.subscriptions: Dict[str, Set[str]] = defaultdict(set)  # channel -> client IDs
         self.event_queue: Dict[str, List[LiveEvent]] = defaultdict(list)  # channel -> events
+        self.last_events: Dict[str, LiveEvent] = {}  # channel -> last broadcast (retained for polling)
         self.last_broadcast_time: Dict[str, float] = defaultdict(float)  # channel -> last send time
         self.broadcast_callbacks: Dict[str, List[Callable]] = defaultdict(list)  # channel -> callbacks
         self.lock = asyncio.Lock()
@@ -72,6 +73,10 @@ class LiveFeedManager:
             # Enqueue event
             self.event_queue[channel].append(event)
             
+            # Retain the latest event per channel so polling consumers
+            # can retrieve it even after the queue is coalesced
+            self.last_events[channel] = event
+            
             # Check throttle
             now = time.time()
             time_since_last = now - self.last_broadcast_time[channel]
@@ -110,11 +115,14 @@ class LiveFeedManager:
             self.broadcast_callbacks[channel].append(callback)
     
     async def get_latest_event(self, channel: str) -> Optional[LiveEvent]:
-        """Get the latest event for a channel (for polling)."""
+        """Get the latest event for a channel (for polling).
+        
+        Returns the retained last-event snapshot for the channel so the
+        most recent broadcast is always retrievable, independent of
+        queue coalescing/throttling state.
+        """
         async with self.lock:
-            if self.event_queue[channel]:
-                return self.event_queue[channel][-1]
-            return None
+            return self.last_events.get(channel)
     
     async def get_subscriber_count(self, channel: str) -> int:
         """Get number of subscribers to a channel."""

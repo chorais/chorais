@@ -34,8 +34,9 @@ class DeterminismSchemaMissingError(FileNotFoundError):
 # independent of current working directory. This preserves determinism semantics
 # by keeping schema validation mandatory and explicit.
 _RUNTIME_TRACE_SCHEMA_PATH = Path(__file__).resolve().parent / "runtime_trace_schema.json"
+# Batch L (Gap 5) relocation baseline: docs mirror moved docs/specs/ → docs/spec/runtime/.
 _RUNTIME_TRACE_SCHEMA_DOCS_PATH = (
-    Path(__file__).resolve().parents[2] / "docs" / "specs" / "runtime_trace_schema.json"
+    Path(__file__).resolve().parents[2] / "docs" / "spec" / "runtime" / "runtime_trace_schema.json"
 )
 
 

@@ -1,5 +1,6 @@
 """Tests for WebSocket live data endpoint (CEIT-2.8.4.5)."""
 
+import asyncio
 import pytest
 import json
 from unittest.mock import AsyncMock, MagicMock, patch
@@ -39,8 +40,10 @@ def session():
     """Create a test session with viewer role."""
     return Session(
         session_id='test-session',
-        user_email='test@example.com',
-        user_roles=['viewer'],
+        user_id='user-1',
+        email='test@example.com',
+        roles=['viewer'],
+        csrf_token='test-csrf-token',
         created_at=0,
         expires_at=9999999999,
     )
@@ -63,15 +66,29 @@ class TestConnectionHandling:
     
     @pytest.mark.asyncio
     async def test_register_client_on_connect(self, manager, mock_websocket, session):
-        """Test client is registered on connection."""
-        mock_websocket.receive_text.side_effect = Exception('Stop test')
+        """Test client is registered on connection and cleaned up after."""
+        from starlette.websockets import WebSocketDisconnect
         
-        try:
-            await manager.handle_connection(mock_websocket, 'client-1', session)
-        except Exception:
-            pass
+        release = asyncio.Event()
         
+        async def receive_block():
+            await release.wait()
+            raise WebSocketDisconnect(1000)
+        
+        mock_websocket.receive_text.side_effect = receive_block
+        
+        task = asyncio.create_task(
+            manager.handle_connection(mock_websocket, 'client-1', session)
+        )
+        
+        # While connected, the client is registered
+        await asyncio.sleep(0.01)
         assert 'client-1' in manager.connections
+        
+        # Disconnect and verify cleanup
+        release.set()
+        await task
+        assert 'client-1' not in manager.connections
     
     @pytest.mark.asyncio
     async def test_send_heartbeat(self, manager, mock_websocket, session):
@@ -147,8 +164,8 @@ class TestRBACEnforcement:
         
         # Viewer can read runtime
         assert manager._check_permission('runtime_summary', user_roles)
-        # Viewer cannot modify
-        assert not manager._check_permission('admin_commands', user_roles)
+        # Viewer cannot access governance channels
+        assert not manager._check_permission('replay', user_roles)
     
     def test_check_permission_operator(self, manager):
         """Test operator permissions."""
@@ -162,9 +179,9 @@ class TestRBACEnforcement:
         """Test admin permissions."""
         user_roles = ['admin']
         
-        # Admin can access everything
+        # Admin can access all channels including governance/routing
         assert manager._check_permission('runtime_summary', user_roles)
-        assert manager._check_permission('admin_commands', user_roles)
+        assert manager._check_permission('routing', user_roles)
     
     def test_check_permission_unknown_channel(self, manager):
         """Test unknown channel returns false."""
@@ -176,13 +193,13 @@ class TestRBACEnforcement:
         user_roles = ['viewer']
         
         # Viewer cannot access routing
-        assert not manager._check_permission('admin_commands', user_roles)
+        assert not manager._check_permission('routing', user_roles)
     
     @pytest.mark.asyncio
     async def test_unauthorized_subscription_rejected(self, manager, session):
         """Test unauthorized subscription is rejected."""
         # Modify session to have no permissions
-        session.user_roles = []
+        session.roles = []
         
         message = {
             'action': 'subscribe',
@@ -231,18 +248,19 @@ class TestHeartbeat:
     @pytest.mark.asyncio
     async def test_heartbeat_sends_ping(self, manager, mock_websocket):
         """Test heartbeat sends ping messages."""
-        # Start heartbeat with short timeout
-        task = asyncio.create_task(manager._heartbeat(mock_websocket, 'client-1'))
-        
-        # Wait for first heartbeat
-        await asyncio.sleep(0.1)
-        
-        # Cancel the task
-        task.cancel()
-        try:
-            await task
-        except asyncio.CancelledError:
-            pass
+        # Patch the interval so the first ping fires within the test window
+        with patch('chorais.web.live.websocket.HEARTBEAT_INTERVAL', 0.01):
+            task = asyncio.create_task(manager._heartbeat(mock_websocket, 'client-1'))
+            
+            # Wait for first heartbeat
+            await asyncio.sleep(0.1)
+            
+            # Cancel the task
+            task.cancel()
+            try:
+                await task
+            except asyncio.CancelledError:
+                pass
         
         # Verify ping was sent
         assert mock_websocket.send_json.called

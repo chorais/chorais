@@ -145,6 +145,7 @@ class TestDistributedGovernanceDenialScenarios:
     
     def setup_method(self):
         """Setup test environment."""
+        reset_denial_simulator()
         self.denial_sim = get_denial_simulator()
     
     @pytest.mark.asyncio
@@ -275,6 +276,8 @@ class TestDistributedChaosPropagation:
     
     def setup_method(self):
         """Setup test environment."""
+        reset_partition_simulator()
+        reset_denial_simulator()
         self.chaos_engine = get_runtime_chaos_engine()
         self.partition_sim = get_partition_simulator()
         self.denial_sim = get_denial_simulator()

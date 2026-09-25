@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import io
+import json
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -65,7 +66,7 @@ class TestX10N2MigrationIntegration(unittest.TestCase):
             core_out = io.StringIO()
             core_err = io.StringIO()
             with redirect_stdout(core_out), redirect_stderr(core_err):
-                core_code = core_cli_main(["fmt", str(source_path)])
+                core_code = core_cli_main(["validate-chord", str(source_path)])
 
             eco_out = io.StringIO()
             eco_err = io.StringIO()
@@ -76,7 +77,8 @@ class TestX10N2MigrationIntegration(unittest.TestCase):
             self.assertEqual(eco_code, 0)
             self.assertEqual(core_err.getvalue(), "")
             self.assertEqual(eco_err.getvalue(), "")
-            self.assertIn("scena > Integration@1.0.0", core_out.getvalue())
+            core_payload = json.loads(core_out.getvalue())
+            self.assertEqual(core_payload["runtime_validation"]["status"], "ok")
             self.assertIn("Curated onboarding examples", eco_out.getvalue())
 
     def test_lsp_uses_snapshot_loader_data(self) -> None:

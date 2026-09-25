@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import ast
 import importlib
 import json
@@ -40,7 +41,9 @@ def _build_context() -> PersonaRuntimeContext:
 
 def _parse_cli_schema() -> dict[str, dict[str, list[str]]]:
     parser = _build_parser()
-    subparsers_action = next(action for action in parser._actions if getattr(action, "choices", None))
+    subparsers_action = next(
+        action for action in parser._actions if isinstance(action, argparse._SubParsersAction)
+    )
     commands: dict[str, dict[str, list[str]]] = {}
     for name, subparser in sorted(subparsers_action.choices.items()):
         options: list[str] = []

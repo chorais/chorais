@@ -1,11 +1,23 @@
 {
   "cli": {
     "commands": {
+      "abyss": {
+        "options": [],
+        "positionals": [
+          "abyss_command"
+        ]
+      },
       "debug": {
         "options": [
           "--cmd",
+          "--drift",
+          "--envelope",
           "--format",
-          "--replay-trace"
+          "--hydration",
+          "--replay",
+          "--replay-trace",
+          "--trace-output",
+          "--validation"
         ],
         "positionals": [
           "assembly_or_chorus"
@@ -14,13 +26,15 @@
       "determinism": {
         "options": [
           "--domain",
+          "--envelope-file",
           "--error",
           "--format",
           "--kind",
           "--lane",
           "--mismatch-domain",
           "--name",
-          "--reference-envelope"
+          "--reference-envelope",
+          "--reference-envelope-file"
         ],
         "positionals": [
           "envelope"
@@ -29,13 +43,15 @@
       "distributed": {
         "options": [
           "--domain",
+          "--envelope-file",
           "--error",
           "--format",
           "--kind",
           "--lane",
           "--mismatch-domain",
           "--name",
-          "--reference-envelope"
+          "--reference-envelope",
+          "--reference-envelope-file"
         ],
         "positionals": [
           "envelope"
@@ -59,28 +75,41 @@
       "lineage": {
         "options": [
           "--domain",
+          "--envelope-file",
           "--error",
           "--format",
           "--kind",
           "--lane",
           "--mismatch-domain",
           "--name",
-          "--reference-envelope"
+          "--reference-envelope",
+          "--reference-envelope-file"
         ],
         "positionals": [
           "envelope"
         ]
       },
+      "presence": {
+        "options": [
+          "--endpoint",
+          "--host",
+          "--mode",
+          "--port"
+        ],
+        "positionals": []
+      },
       "profile": {
         "options": [
           "--domain",
+          "--envelope-file",
           "--error",
           "--format",
           "--kind",
           "--lane",
           "--mismatch-domain",
           "--name",
-          "--reference-envelope"
+          "--reference-envelope",
+          "--reference-envelope-file"
         ],
         "positionals": [
           "envelope"
@@ -95,13 +124,15 @@
       "replay": {
         "options": [
           "--domain",
+          "--envelope-file",
           "--error",
           "--format",
           "--kind",
           "--lane",
           "--mismatch-domain",
           "--name",
-          "--reference-envelope"
+          "--reference-envelope",
+          "--reference-envelope-file"
         ],
         "positionals": [
           "envelope"
@@ -109,7 +140,12 @@
       },
       "run": {
         "options": [
-          "--encoding"
+          "--encoding",
+          "--envelope-in",
+          "--envelope-out",
+          "--mode",
+          "--replay-golden-validate",
+          "--trace-output"
         ],
         "positionals": [
           "path"

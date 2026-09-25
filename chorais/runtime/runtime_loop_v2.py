@@ -44,6 +44,28 @@ def _hash(value: Any) -> str:
     return hashlib.sha256(_canonical_json(value).encode("utf-8")).hexdigest()
 
 
+# Batch L (HITL-3): hybrid replay reference contract. A replay reference is
+# "full-envelope" when it carries any non-empty pipeline envelope component;
+# otherwise it is a digest-only reference. Only full-envelope references are
+# routed through the Batch D ReplayValidationPipeline; digest-only references
+# bypass pipeline validation and are enforced solely by digest comparison
+# (_enforce_replay_mode) after sealing.
+_REPLAY_FULL_ENVELOPE_COMPONENTS: tuple[str, ...] = (
+    "scena",
+    "governance",
+    "persona",
+    "registry",
+    "effective_ir",
+)
+
+
+def _is_full_envelope_replay_reference(replay_reference: Mapping[str, Any]) -> bool:
+    return any(
+        isinstance(replay_reference.get(component), Mapping) and replay_reference.get(component)
+        for component in _REPLAY_FULL_ENVELOPE_COMPONENTS
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class RuntimeLoopV2Error:
     code: str
@@ -460,16 +482,25 @@ class RuntimeLoopV2:
     def _validate_replay_envelope(self, replay_reference: Mapping[str, Any]) -> None:
         """
         HITL-3 Batch D: Validate replay envelope before execution.
-        
-        Runs full validation pipeline to ensure:
+
+        Batch L hybrid contract (L-R1): the full validation pipeline runs only
+        for full-envelope replay references (scena/governance/persona/
+        registry/effective_ir present). Digest-only references bypass pipeline
+        validation; their integrity is enforced by digest comparison in
+        _enforce_replay_mode after sealing.
+
+        Full-envelope mode validates:
         - Scena validation
         - Governance validation
         - Persona/profile validation
         - Registry validation
         - EffectiveIR validation
-        
-        Raises ReplayModeErrorV2 if envelope contains invalid data.
+
+        Raises ReplayModeErrorV2 if a full envelope contains invalid data.
         """
+        if not _is_full_envelope_replay_reference(replay_reference):
+            return
+
         pipeline = ReplayValidationPipeline()
         result = pipeline.validate(replay_reference)
         

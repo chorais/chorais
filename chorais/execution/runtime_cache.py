@@ -17,9 +17,12 @@ from typing import Any, Callable
 
 
 def _resolve_runtime_trace_schema_fingerprint() -> str:
-    docs_schema = Path(__file__).resolve().parents[2] / "docs" / "specs" / "runtime_trace_schema.json"
+    # Batch L (Gap 5) relocation baseline: the runtime package copy is the
+    # canonical contract surface; the docs mirror (docs/spec/runtime/) is the
+    # fallback. The retired docs/specs/ location is no longer referenced.
     runtime_schema = Path(__file__).resolve().parents[1] / "runtime" / "runtime_trace_schema.json"
-    schema_path = docs_schema if docs_schema.exists() else runtime_schema
+    docs_schema = Path(__file__).resolve().parents[2] / "docs" / "spec" / "runtime" / "runtime_trace_schema.json"
+    schema_path = runtime_schema if runtime_schema.exists() else docs_schema
     if not schema_path.exists():
         return "missing"
     payload = schema_path.read_text(encoding="utf-8")

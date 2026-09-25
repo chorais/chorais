@@ -9,16 +9,19 @@ from chorais.web.live import (
     now_iso,
     get_polling_handler,
     reset_polling_handler,
+    reset_manager,
 )
 
 
 @pytest.fixture
 def handler():
-    """Create a fresh handler for each test."""
+    """Create a fresh handler backed by a fresh feed manager."""
+    reset_manager()
     reset_polling_handler()
     hdlr = PollingHandler()
     yield hdlr
     reset_polling_handler()
+    reset_manager()
 
 
 class TestGetLatestEvent:
@@ -106,7 +109,7 @@ class TestMultipleChannels:
     async def test_get_latest_event_different_channels(self, handler):
         """Test getting latest events from different channels."""
         event1 = RuntimeSummaryEvent('healthy', 0, '1.0', 'prod', now_iso())
-        event2 = ArtifactsEvent([], 0, now_iso())
+        event2 = ArtifactsEvent('artifact-1', 'report.pdf', now_iso(), 2048, 'added', now_iso())
         
         await handler.feed_manager.broadcast_event('runtime_summary', event1)
         await handler.feed_manager.broadcast_event('artifacts', event2)
@@ -124,7 +127,7 @@ class TestMultipleChannels:
         """Test getting status from multiple channels."""
         ts = now_iso()
         event1 = RuntimeSummaryEvent('healthy', 0, '1.0', 'prod', ts)
-        event2 = ArtifactsEvent([], 0, ts)
+        event2 = ArtifactsEvent('artifact-1', 'report.pdf', ts, 2048, 'added', ts)
         
         await handler.feed_manager.broadcast_event('runtime_summary', event1)
         await handler.feed_manager.broadcast_event('artifacts', event2)

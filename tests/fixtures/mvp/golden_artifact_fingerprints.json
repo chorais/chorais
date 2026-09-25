@@ -47,7 +47,7 @@
   },
   "runtime_result": {
     "final_stage_id": "stage_Start",
-    "fingerprint": "f924fdb2ba3711f01e9b0af87961e81d3f2aecd97d0e747638a2ee12a791c4ce",
+    "fingerprint": "a7b0bd8934ed5aa05a8d80c7812b00b9d90bad7e6b57d9f24df7154792ff32b5",
     "status": "terminated",
     "termination_reason": "normal_no_transitions",
     "trace_event_count": 11,

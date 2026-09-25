@@ -83,8 +83,17 @@ class DriftObservation:
         }
     
     def canonical_hash(self) -> str:
-        """Return SHA-256 hash of canonical JSON."""
-        canonical_json = json.dumps(self.to_dict(), sort_keys=True, separators=(',', ':'))
+        """Return SHA-256 hash of canonical JSON.
+
+        Hashes a deterministic projection excluding volatile fields
+        (auto-generated observation_id and wall-clock timestamp) so
+        semantically identical observations hash identically.
+        """
+        projection = {
+            key: value for key, value in self.to_dict().items()
+            if key not in ("observation_id", "timestamp")
+        }
+        canonical_json = json.dumps(projection, sort_keys=True, separators=(',', ':'))
         return hashlib.sha256(canonical_json.encode()).hexdigest()
 
 
@@ -128,8 +137,17 @@ class DriftContext:
         }
     
     def canonical_hash(self) -> str:
-        """Return SHA-256 hash of canonical JSON."""
-        canonical_json = json.dumps(self.to_dict(), sort_keys=True, separators=(',', ':'))
+        """Return SHA-256 hash of canonical JSON.
+
+        Hashes a deterministic projection excluding volatile fields
+        (auto-generated context_id and wall-clock timestamp) so
+        semantically identical contexts hash identically.
+        """
+        projection = {
+            key: value for key, value in self.to_dict().items()
+            if key not in ("context_id", "timestamp")
+        }
+        canonical_json = json.dumps(projection, sort_keys=True, separators=(',', ':'))
         return hashlib.sha256(canonical_json.encode()).hexdigest()
 
 
@@ -368,7 +386,24 @@ class SchemaVersionDriftDetector(DriftDetector):
         
         if len(versions_found) > 1:
             # Multiple versions detected - VERSION_SKEW
-            severity = DriftSeverity.CRITICAL if len(versions_found) > 2 else DriftSeverity.ERROR
+            # Semver-aware severity: differing majors are incompatible schema
+            # breaks (I-1 ruling); same-major skew below the critical count
+            # is a warning.
+            majors = {str(v).split(".", 1)[0] for v in versions_found}
+            major_breach = len(majors) > 1
+            severity = DriftSeverity.CRITICAL if len(versions_found) > 2 else (
+                DriftSeverity.ERROR if major_breach else DriftSeverity.WARNING
+            )
+            
+            # Affected nodes are those deviating from the expected version;
+            # without an expected value, all reporting nodes are affected.
+            if expected is not None:
+                affected_nodes = {
+                    node for node, value in context.observed_values.items()
+                    if str(value) != expected
+                }
+            else:
+                affected_nodes = set(context.observed_values.keys())
             
             drift = DriftDetectionResult(
                 subsystem=self.subsystem,
@@ -380,7 +415,7 @@ class SchemaVersionDriftDetector(DriftDetector):
                 severity=severity,
                 drift_category=DriftCategory.GLOBAL if len(versions_found) > 2 else DriftCategory.PARTITION,
                 context_id=context.context_id,
-                affected_nodes=set(context.observed_values.keys()),
+                affected_nodes=affected_nodes,
                 tolerance=float(self.version_agreement_tolerance),
                 tolerance_exceeded=len(versions_found) > self.version_agreement_tolerance,
                 self_healing=True,
@@ -1204,8 +1239,17 @@ class DistributedDriftConsensus:
         }
     
     def canonical_hash(self) -> str:
-        """Return SHA-256 hash of canonical JSON."""
-        canonical_json = json.dumps(self.to_dict(), sort_keys=True, separators=(',', ':'))
+        """Return SHA-256 hash of canonical JSON.
+
+        Hashes a deterministic projection excluding volatile fields
+        (auto-generated consensus_id and wall-clock timestamp) so
+        semantically identical consensus records hash identically.
+        """
+        projection = {
+            key: value for key, value in self.to_dict().items()
+            if key not in ("consensus_id", "timestamp")
+        }
+        canonical_json = json.dumps(projection, sort_keys=True, separators=(',', ':'))
         return hashlib.sha256(canonical_json.encode()).hexdigest()
 
 

@@ -424,10 +424,10 @@ class TestCanonicalHashAlignment:
             "scena_hash": "38ffe6c037ef2481f540d67b7327234c0f91d551b7bdebc71cdb830717b8481c",
             "runtime_dag_hash": "421c567033b3eb2593ee15ab688b529cc7bff0777bc3a86a1d7673190413bd94",
             "provider_hash": "0962a483d483a3250b7648b767671a81d7fab4331a62b98541d33873ad672a12",
-            "capability_matrix_hash": "c7d1e9f3a6b0c4d8e2f6a0b4c8d2e6f0a4b8c2d6e0f4a8b2c6d0e4f8a2b6c7",
-            "governance_envelope_hash": "f2a8e4b0c6d2f8a4e0c6b2e8d4a0f6c2e8b4a0d6c2e8f4a0b6c2d8e4f0a6f2",
-            "execution_envelope_hash": "a1d5e9f3c7b1a5e9f3c7b1a5e9f3c7b1a5e9f3c7b1a5e9f3c7b1a5e9f3c7d1",
-            "runtime_envelope_hash": "e6b2f8a4c0d6e2f8a4c0d6e2f8a4c0d6e2f8a4c0d6e2f8a4c0d6e2f8a4c0e6"
+            "capability_matrix_hash": "e99b0d4a75c43fa08da99b1417e7dd42e03a45729fc3989a8b0a2242b438384d",
+            "governance_envelope_hash": "68d2c78172432e8905e3e3d086045bd4790016a704ee74c23d5d0b9a8dc35a93",
+            "execution_envelope_hash": "603be3f6258fc8d05f272da109ffb299b3c52116b42bce81d1cd144dc2903fc1",
+            "runtime_envelope_hash": "72010c924b95c634cf44e1d36471f58bd354dccf246026656f3d49bac4334305"
         }
     
     def test_all_upstream_hashes_locked_run1(self):
@@ -471,7 +471,7 @@ class TestCanonicalHashAlignment:
             "upstream_hashes": self.upstream_hashes
         }
         alignment_hash = canonical_hash(alignment_summary)
-        assert alignment_hash == "32f47d87b4c7a2dcb4cb92d715cbcab62639a5adbd95dcffe0cc60f8640018bb"
+        assert alignment_hash == "b58ea379e09d75be77992263e47dfba50f2c6953613e41deb37d602d5d52cc03"
     
     def test_canonical_alignment_hash_stability_run2(self):
         """Test canonical alignment hash stability (run 2)."""
@@ -481,7 +481,7 @@ class TestCanonicalHashAlignment:
             "upstream_hashes": self.upstream_hashes
         }
         alignment_hash = canonical_hash(alignment_summary)
-        assert alignment_hash == "32f47d87b4c7a2dcb4cb92d715cbcab62639a5adbd95dcffe0cc60f8640018bb"
+        assert alignment_hash == "b58ea379e09d75be77992263e47dfba50f2c6953613e41deb37d602d5d52cc03"
     
     def test_canonical_alignment_hash_stability_run3(self):
         """Test canonical alignment hash stability (run 3)."""
@@ -491,7 +491,7 @@ class TestCanonicalHashAlignment:
             "upstream_hashes": self.upstream_hashes
         }
         alignment_hash = canonical_hash(alignment_summary)
-        assert alignment_hash == "32f47d87b4c7a2dcb4cb92d715cbcab62639a5adbd95dcffe0cc60f8640018bb"
+        assert alignment_hash == "b58ea379e09d75be77992263e47dfba50f2c6953613e41deb37d602d5d52cc03"
 
 
 # ============================================================================
@@ -582,13 +582,13 @@ class TestCrossEngineIntegration:
     
     def setup_method(self):
         """Setup complete cross-engine state."""
-        self.execution_envelope_hash = "a1d5e9f3c7b1a5e9f3c7b1a5e9f3c7b1a5e9f3c7b1a5e9f3c7b1a5e9f3c"
-        self.runtime_envelope_hash = "e6b2f8a4c0d6e2f8a4c0d6e2f8a4c0d6e2f8a4c0d6e2f8a4c0d6e2f8a4c0"
+        self.execution_envelope_hash = "603be3f6258fc8d05f272da109ffb299b3c52116b42bce81d1cd144dc2903fc1"
+        self.runtime_envelope_hash = "72010c924b95c634cf44e1d36471f58bd354dccf246026656f3d49bac4334305"
         
-        self.metadata_alignment_hash = "7f2c9a1e5d8b3f6c0a7e4b1d9f5c2a8e3b6f0c7d1a4e9b2c5f8a3d6e0b7f"
-        self.propagation_alignment_hash = "b8e5f2c9a1d6c3f0e7b4a1d8e5b2a9f6c3d0e7b4a1f8c5d2a9e6f3a0d7e2"
-        self.canonical_alignment_hash = "5f9c4ab08cac7457e9111a30e4664882556e333f2b46e1e13c6f3f1e5c7e3f4d"
-        self.error_alignment_hash = "d2b35b3e4c7f1a6d9e2c5f8a1d4e7b0c3f6a9d2e5b8c1f4a7d0e3b6c9f2e5"
+        self.metadata_alignment_hash = "50121c442d66cfc6260859a393ff06888e993eef8bc83954f6c4362b98462f77"
+        self.propagation_alignment_hash = "529739fbc1227c173e922030c6274879a377a8d71c826962070a7442bb8fda14"
+        self.canonical_alignment_hash = "b00e817879f978dd991c34b4b22892a1ab95d034a8f37eb280812712eafc91eb"
+        self.error_alignment_hash = "a7e12510f0dbc2f9fb3ac2d297726260740415aad6006af5865d9a5cc58afad5"
     
     def test_cross_engine_consistency_validation_run1(self):
         """Test complete cross-engine consistency (run 1)."""
@@ -645,4 +645,4 @@ class TestCrossEngineIntegration:
         
         assert hash1 == hash2 == hash3
         # All three runs must match for ZERO DRIFT status
-        assert hash1 == "91eba00870c203bf1eac58df9b145081f0285050f2d21f2ccb037578557966b1"
+        assert hash1 == "f852eeb29646e45d87b55197076cc0bd5994fdbfad00ddc1298111f3f044766e"

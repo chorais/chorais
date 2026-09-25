@@ -46,11 +46,14 @@ class TestTokenBucket:
         
         # Should be able to consume
         assert bucket.try_consume(5) == True
+        # Refill inside try_consume is capped at capacity, so the first
+        # consume leaves exactly capacity - 5 tokens.
         assert bucket.tokens == 5
         
-        # Should not consume more than available
+        # Should not consume more than available (refill adds a small
+        # time-dependent amount, so assert bounds rather than exact equality)
         assert bucket.try_consume(10) == False
-        assert bucket.tokens == 5
+        assert 5 <= bucket.tokens < 6
 
 
 class TestRateLimiter:
@@ -163,12 +166,9 @@ class TestRateLimiter:
         config = RateLimitConfig()
         limiter = RateLimiter(config)
         
-        error = limiter.get_rate_limit_error(retry_after=5)
+        error = limiter.get_rate_limit_error(reset_after=5)
         
-        assert "error" in error
-        assert error["error"] == "rate_limit_exceeded"
-        assert "retry_after" in error
-        assert error["retry_after"] == 5
+        assert error == {"error": "rate_limit_exceeded", "retry_after": 5}
 
     @pytest.mark.asyncio
     async def test_cleanup_expired_buckets(self):

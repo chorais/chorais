@@ -156,10 +156,12 @@ class TestDistributedRequestEnvelope:
         envelope1 = DistributedRequestEnvelope(
             request_id="fixed_id",
             caller_id="user1",
+            timestamp_utc="2026-01-01T00:00:00Z",
         )
         envelope2 = DistributedRequestEnvelope(
             request_id="fixed_id",
             caller_id="user1",
+            timestamp_utc="2026-01-01T00:00:00Z",
         )
 
         assert envelope1.integrity_hash() == envelope2.integrity_hash()
@@ -318,10 +320,12 @@ class TestDistributedResponseEnvelope:
         response1 = DistributedResponseEnvelope(
             request_id="req_fixed",
             status=ResponseStatus.SUCCESS,
+            timestamp_utc="2026-01-01T00:00:00Z",
         )
         response2 = DistributedResponseEnvelope(
             request_id="req_fixed",
             status=ResponseStatus.SUCCESS,
+            timestamp_utc="2026-01-01T00:00:00Z",
         )
 
         assert response1.integrity_hash() == response2.integrity_hash()

@@ -35,7 +35,7 @@
         "invocations": [
           {
             "arguments": {
-              "timeout": 30,
+              "default_timeout": 30,
               "url": "https://example.com"
             },
             "kind": "tool",

@@ -247,5 +247,7 @@ def get_rate_limiter(config: RateLimitConfig = None) -> RateLimiter:
 async def reset_rate_limiter() -> None:
     """Reset rate limiter (for testing)."""
     global _rate_limiter
-    if _rate_limiter:
-        _rate_limiter.buckets.clear()
+    # Null the singleton so the next get_rate_limiter() call honors a new
+    # config; the previous implementation cleared a non-existent ``buckets``
+    # attribute and left the stale instance in place.
+    _rate_limiter = None

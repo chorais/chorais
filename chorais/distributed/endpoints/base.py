@@ -38,8 +38,11 @@ class ResponseStatus(str, Enum):
 
 
 @dataclass(frozen=True)
-class DistributedError:
+class DistributedError(Exception):
     """Structured error representation for distributed operations.
+
+    Inherits from Exception so RBAC/governance checks can raise it and
+    endpoint handlers can catch it with standard try/except semantics.
 
     Attributes:
         code: Error code (e.g., "RBAC_DENIED", "SCHEMA_INVALID", "ROUTING_FAILED")

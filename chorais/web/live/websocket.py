@@ -101,7 +101,7 @@ class WebSocketLiveManager:
             return
         
         # Validate RBAC
-        if session and not self._check_permission(channel, session.user_roles):
+        if session and not self._check_permission(channel, session.roles):
             logger.warning(f"Unauthorized subscription: {client_id} -> {channel}")
             await self._send_error(
                 self.connections[client_id],

@@ -27,21 +27,21 @@ class TestClientManagement:
     async def test_register_client(self, manager):
         """Test registering a client."""
         await manager.register_client('client-1')
-        assert 'client-1' in manager.subscriptions
+        assert 'client-1' in manager.clients
     
     @pytest.mark.asyncio
     async def test_unregister_client(self, manager):
         """Test unregistering a client."""
         await manager.register_client('client-1')
         await manager.unregister_client('client-1')
-        assert 'client-1' not in manager.subscriptions
+        assert 'client-1' not in manager.clients
     
     @pytest.mark.asyncio
     async def test_register_multiple_clients(self, manager):
         """Test registering multiple clients."""
         for i in range(3):
             await manager.register_client(f'client-{i}')
-        assert len(manager.subscriptions) == 3
+        assert len(manager.clients) == 3
 
 
 class TestSubscriptionManagement:
@@ -52,7 +52,7 @@ class TestSubscriptionManagement:
         """Test subscribing to a channel."""
         await manager.register_client('client-1')
         await manager.subscribe('client-1', 'runtime_summary')
-        assert 'runtime_summary' in manager.subscriptions['client-1']
+        assert 'client-1' in manager.subscriptions['runtime_summary']
     
     @pytest.mark.asyncio
     async def test_unsubscribe_from_channel(self, manager):
@@ -60,7 +60,7 @@ class TestSubscriptionManagement:
         await manager.register_client('client-1')
         await manager.subscribe('client-1', 'runtime_summary')
         await manager.unsubscribe('client-1', 'runtime_summary')
-        assert 'runtime_summary' not in manager.subscriptions['client-1']
+        assert 'client-1' not in manager.subscriptions['runtime_summary']
     
     @pytest.mark.asyncio
     async def test_subscribe_multiple_channels(self, manager):
@@ -69,7 +69,8 @@ class TestSubscriptionManagement:
         channels = ['runtime_summary', 'artifacts', 'background_jobs']
         for channel in channels:
             await manager.subscribe('client-1', channel)
-        assert len(manager.subscriptions['client-1']) == 3
+        assert all('client-1' in manager.subscriptions[ch] for ch in channels)
+        assert len(manager.subscriptions) == 3
 
 
 class TestBroadcasting:
@@ -94,6 +95,10 @@ class TestBroadcasting:
         """Test broadcast calls registered callback."""
         callback = AsyncMock()
         await manager.register_broadcast_callback('runtime_summary', callback)
+        
+        # Broadcasts deliver to subscribed clients
+        await manager.register_client('client-1')
+        await manager.subscribe('client-1', 'runtime_summary')
         
         event = RuntimeSummaryEvent('healthy', 0, '1.0', 'prod', now_iso())
         await manager.broadcast_event('runtime_summary', event)
@@ -233,9 +238,11 @@ class TestStats:
         await manager.subscribe('client-1', 'runtime_summary')
         
         stats = await manager.get_stats()
-        assert 'total_clients' in stats
-        assert 'total_subscriptions' in stats
-        assert stats['total_clients'] == 1
+        assert 'connected_clients' in stats
+        assert 'channels' in stats
+        assert 'subscriptions' in stats
+        assert stats['connected_clients'] == 1
+        assert stats['subscriptions']['runtime_summary'] == 1
     
     @pytest.mark.asyncio
     async def test_stats_with_multiple_subscribers(self, manager):
@@ -245,5 +252,5 @@ class TestStats:
             await manager.subscribe(f'client-{i}', 'runtime_summary')
         
         stats = await manager.get_stats()
-        assert stats['total_clients'] == 5
-        assert stats['total_subscriptions'] >= 5
+        assert stats['connected_clients'] == 5
+        assert stats['subscriptions']['runtime_summary'] == 5

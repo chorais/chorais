@@ -60,7 +60,7 @@ class ExecutionRequest(DistributedBaseRequest):
     """
 
     operation_type: str = Field(default="execution", description="Operation type")
-    execution_plan: Dict[str, Any] = Field(default_factory=dict, description="Execution plan")
+    execution_plan: Dict[str, Any] = Field(description="Execution plan")
     schema_version: str = Field(default="1.0.0", description="Schema version")
     retry_count: int = Field(default=0, description="Retry count")
     allow_degraded_mode: bool = Field(default=False, description="Allow degraded mode")

@@ -3,7 +3,9 @@
   "canonical_errors": [],
   "debug_snapshots": [],
   "final_stage_id": "stage_Guarded",
-  "memory_deltas": {},
+  "memory_deltas": {
+    "stage_Guarded": []
+  },
   "observability_report": {
     "diagnostics": {
       "entry_stage_id": "stage_Guarded",
@@ -20,7 +22,7 @@
         "success": 1
       }
     },
-    "logical_time_end": 9,
+    "logical_time_end": 11,
     "policy_violations": 0,
     "routing_decisions": 1,
     "termination_reason": "normal_no_transitions",
@@ -73,9 +75,29 @@
       "source": "runtime_loop"
     },
     {
-      "event_id": "stage_Guarded:00000005:stage_execution_end",
-      "event_kind": "stage_execution_end",
+      "event_id": "stage_Guarded:00000005:stage_start",
+      "event_kind": "stage_start",
       "logical_time": 5,
+      "metadata": {
+        "stage_id": "stage_Guarded",
+        "stage_type": "custom"
+      },
+      "source": "stage_executor"
+    },
+    {
+      "event_id": "stage_Guarded:00000006:stage_end",
+      "event_kind": "stage_end",
+      "logical_time": 6,
+      "metadata": {
+        "stage_id": "stage_Guarded",
+        "status": "success"
+      },
+      "source": "stage_executor"
+    },
+    {
+      "event_id": "stage_Guarded:00000007:stage_execution_end",
+      "event_kind": "stage_execution_end",
+      "logical_time": 7,
       "metadata": {
         "stage_id": "stage_Guarded",
         "status": "success"
@@ -83,9 +105,9 @@
       "source": "runtime_loop"
     },
     {
-      "event_id": "stage_Guarded:00000006:stage_observability_end",
+      "event_id": "stage_Guarded:00000008:stage_observability_end",
       "event_kind": "stage_observability_end",
-      "logical_time": 6,
+      "logical_time": 8,
       "metadata": {
         "memory_operations": 0,
         "policy_violations": 0,
@@ -96,9 +118,9 @@
       "source": "runtime_loop"
     },
     {
-      "event_id": "stage_Guarded:00000007:routing_observability",
+      "event_id": "stage_Guarded:00000009:routing_observability",
       "event_kind": "routing_observability",
-      "logical_time": 7,
+      "logical_time": 9,
       "metadata": {
         "next_stage_id": "",
         "next_step_kind": "terminate_success",
@@ -108,9 +130,9 @@
       "source": "runtime_loop"
     },
     {
-      "event_id": "stage_Guarded:00000008:runtime_loop_observability_end",
+      "event_id": "stage_Guarded:00000010:runtime_loop_observability_end",
       "event_kind": "runtime_loop_observability_end",
-      "logical_time": 8,
+      "logical_time": 10,
       "metadata": {
         "stage_id": "stage_Guarded",
         "termination_reason": "normal_no_transitions"
@@ -118,9 +140,9 @@
       "source": "runtime_loop"
     },
     {
-      "event_id": "stage_Guarded:00000009:runtime_loop_terminated",
+      "event_id": "stage_Guarded:00000011:runtime_loop_terminated",
       "event_kind": "runtime_loop_terminated",
-      "logical_time": 9,
+      "logical_time": 11,
       "metadata": {
         "stage_id": "stage_Guarded",
         "status": "terminated",

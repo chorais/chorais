@@ -11,5 +11,5 @@
     "x10.3"
   ],
   "source": "ensemble/examples/scena_library/macro_strict_guard/source.chord",
-  "docs_page": "fugue_docs/specs/chord/examples/chord-example-scena-macro-strict-guard.md"
+  "docs_page": "docs/examples/chord-example-scena-macro-strict-guard.md"
 }

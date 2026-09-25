@@ -61,7 +61,7 @@ class TestMeshEndpoints:
         result = await get_mesh_topology(None)
 
         assert result["topology_id"] == "test_topo"
-        assert result["nodes"] == 3
+        assert len(result["nodes"]) == 3
 
     @pytest.mark.asyncio
     async def test_list_mesh_nodes_no_filter(self):
@@ -182,7 +182,7 @@ class TestMeshEndpointEmpty:
         """Test getting empty mesh topology."""
         result = await get_mesh_topology(None)
 
-        assert result["nodes"] == 0
+        assert result["nodes"] == []
 
     @pytest.mark.asyncio
     async def test_list_mesh_nodes_empty(self):

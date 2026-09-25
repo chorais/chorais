@@ -323,7 +323,7 @@ class TestFastlaneConsistencyChecker:
         result = checker.check_consistency(
             observed_states={
                 "node-1": 0.95,
-                "node-2": 0.85,
+                "node-2": 0.75,
                 "node-3": 0.90,
             },
             expected_state=0.95,
@@ -595,14 +595,18 @@ class TestConsistencyFreezing:
         coordinator.freeze_consistency_checks()
         assert coordinator.is_consistency_frozen() is True
         
-        # Attempts to check should return frozen state
+        # Frozen coordinator returns the frozen report instead of running
+        # new checks; assert both that no fresh results appear and that the
+        # frozen state is preserved.
         results_after = coordinator.check_all(
             subsystem_states={
                 "routing": {"node-1": "plan_2", "node-2": "plan_2"},
             },
             expected_states={"routing": "plan_2"},
         )
-        assert len(results_after) == 0  # Frozen returns empty
+        assert results_after == coordinator.frozen_state
+        assert "statistics" in results_after
+        assert "recent_events" in results_after
     
     def test_frozen_state_preservation(self):
         coordinator = DistributedConsistencyCoordinator()

@@ -63,7 +63,7 @@ class TestSafetyPosture:
     def test_evaluate_posture_multiple_nodes(self, client):
         """Test evaluating posture for multiple nodes."""
         for node_id in ["node_1", "node_2", "node_3"]:
-            response = client.get(f"/posture?target_node={node_id}")
+            response = client.get(f"/api/distributed/safety/posture?target_node={node_id}")
             assert response.status_code == 200
 
 

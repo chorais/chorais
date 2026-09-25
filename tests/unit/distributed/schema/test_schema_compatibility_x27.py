@@ -176,7 +176,10 @@ class TestCompatibilityChecker:
     def test_check_multi_schema_compatibility_partial_incompatible(self):
         """Test multi-schema check with incompatibilities."""
         checker = CompatibilityChecker()
+        # Matrix rules are directional: register both directions, matching
+        # the DEFAULT_RULES convention of pairwise double-registration.
         checker.matrix.set_compatibility("scena", "custom", CompatibilityLevel.NONE)
+        checker.matrix.set_compatibility("custom", "scena", CompatibilityLevel.NONE)
 
         schemas = {
             "scena": SchemaVersion(1, 0, 0),

@@ -234,8 +234,8 @@ def test_replay_contract_structure(chord_path, new_envelope):
 def test_replay_contract_hashes_deterministic(chord_path):
     result = run_runtime_pipeline(chord_path, mode="new", run_id="run-001", timestamp="t0")
     envelope = result["execution_envelope"]
-    c1 = build_replay_contract(envelope)
-    c2 = build_replay_contract(envelope)
+    c1 = build_replay_contract(envelope, timestamp="t0")
+    c2 = build_replay_contract(envelope, timestamp="t0")
     assert c1["replay_context_hash"] == c2["replay_context_hash"]
     assert c1["provenance_bundle_hash"] == c2["provenance_bundle_hash"]
 

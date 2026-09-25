@@ -45,7 +45,7 @@ from chorais.distributed.endpoints.audit import (
 
 # Try to import routing components
 try:
-    from chorais.routing.distributed_planner import get_distributed_planner
+    from chorais.routing.distributed_planner import get_distributed_planner, PlanningRequest
     from chorais.routing.distributed_scheduler import get_distributed_scheduler
     ROUTING_AVAILABLE = True
 except ImportError:
@@ -88,8 +88,8 @@ async def execute_distributed(
     request_id = exec_request.request_id
 
     try:
-        # Extract caller info
-        caller_roles = get_user_roles_from_request(request)
+        # Extract caller info: body-declared roles are authoritative; auth stub is fallback
+        caller_roles = exec_request.caller_roles or get_user_roles_from_request(request)
         envelope = DistributedRequestEnvelope(
             request_id=request_id,
             caller_id=exec_request.caller_id,
@@ -153,21 +153,28 @@ async def execute_distributed(
                 planner = get_distributed_planner()
                 scheduler = get_distributed_scheduler()
 
-                # Plan execution
-                plan_result = await planner.plan_for_execution(envelope)
-                routing_plan_id = getattr(plan_result, "plan_id", None)
+                # Plan execution (planner contract is PlanningRequest, not the wire envelope)
+                plan_request = PlanningRequest(
+                    request_id=request_id,
+                    request_type="execution",
+                    user_id=exec_request.caller_id,
+                    user_role=caller_roles[0] if caller_roles else "viewer",
+                )
+                plan_result = await planner.plan_for_execution(plan_request)
 
-                # Schedule execution
-                if plan_result and hasattr(plan_result, "plan"):
+                # Schedule execution only when planning produced a routable plan;
+                # otherwise execute without routing (planner present but graph-less)
+                if plan_result.success and getattr(plan_result, "plan", None) is not None:
+                    routing_plan_id = getattr(plan_result.plan, "route_id", None)
                     exec_results = await scheduler.schedule(plan_result.plan)
+                    # Return results
+                    results = {
+                        "execution_count": len(exec_results) if isinstance(exec_results, list) else 1,
+                        "executions": exec_results if isinstance(exec_results, list) else [exec_results],
+                    }
                 else:
-                    exec_results = []
-
-                # Return results
-                results = {
-                    "execution_count": len(exec_results) if isinstance(exec_results, list) else 1,
-                    "executions": exec_results if isinstance(exec_results, list) else [exec_results],
-                }
+                    routing_plan_id = None
+                    results = {"status": "executed_without_routing"}
 
                 response = ExecutionResponse(
                     request_id=request_id,
