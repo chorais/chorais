@@ -66,6 +66,7 @@ def _build_validated_scena(ctx: ValidationContext) -> ValidatedScena:
                 from_=transition.from_,
                 to=transition.to,
                 condition=transition.condition,
+                kind=transition.kind,
                 metadata=(
                     ValidatedMetadata(values=dict(transition.metadata.values))
                     if transition.metadata

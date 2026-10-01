@@ -250,14 +250,13 @@ def _load_debug_artifacts(path_or_source: str) -> tuple[list[RuntimeTraceEvent],
 def _from_chord_source(source: str) -> tuple[list[RuntimeTraceEvent], dict[str, object], dict[str, object]]:
     runtime = run_chord_source(source)
     timeline = [dict(event) for event in runtime.trace]
-    try:
-        scena_ir = chord_to_scena(source)
-        compiled = compile_scena_ir_v2(scena_ir)
-        return timeline, dict(compiled.scena_evaluator_envelope), dict(compiled.evaluator_runtime_envelope)
-    except Exception:
-        # Some chord inputs in examples do not include compiler-v2 metadata.
-        # Fallback envelopes preserve deterministic debugger startup without mutating runtime semantics.
-        return timeline, _fallback_scena_envelope(timeline), _fallback_runtime_envelope(timeline)
+    # R-A(c) M.2.1 (D-6 unmask): compiler-v2 failures surface as failures.
+    # The previous silent fallback fabricated envelopes for every chord input
+    # (compile_scena_ir_v2 always raises on CanonicalScena), masking the
+    # broken V2 wiring. The _fallback_* helpers are retained but now uncalled.
+    scena_ir = chord_to_scena(source)
+    compiled = compile_scena_ir_v2(scena_ir)
+    return timeline, dict(compiled.scena_evaluator_envelope), dict(compiled.evaluator_runtime_envelope)
 
 
 def _fallback_scena_envelope(timeline: Sequence[RuntimeTraceEvent]) -> dict[str, object]:

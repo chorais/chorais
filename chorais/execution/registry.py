@@ -126,6 +126,14 @@ class ProviderRegistry(ABC):
     """
     Abstract base class for provider registries.
 
+    .. deprecated:: Batch M (HITL-3, R-E)
+        Deprecated-by-contract: superseded by the hub-backed provider
+        registry (``chorais.providers.registry.ProviderRegistry`` / runtime
+        registry hub). Retained for the legacy ExecutionEngine wiring path;
+        migration surface: ``chorais.execution.compat.provider_registry_shim``.
+        New provider integrations must bind through the hub. Record-only
+        under Batch M — no behavioural change.
+
     The Registry is the ONLY coupling point between the ExecutionEngine
     and the outside world.
 

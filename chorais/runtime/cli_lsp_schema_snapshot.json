@@ -7,6 +7,12 @@
           "abyss_command"
         ]
       },
+      "cognition": {
+        "options": [],
+        "positionals": [
+          "cognition_command"
+        ]
+      },
       "debug": {
         "options": [
           "--cmd",

@@ -28,6 +28,7 @@ class NatosEnvelopeKind(str, Enum):
     REGISTRY = "registry"
     MEMORY = "memory"
     CALL = "call"
+    DELEGATION = "delegation"
     MESSAGE = "message"
     OUTPUT = "output"
     ABYSS = "abyss"
@@ -62,6 +63,15 @@ class NatosEnvelopeType(str, Enum):
     CALL_PROVIDER = "call.provider"
     CALL_TOOL = "call.tool"
     CALL_PERSONA = "call.persona"
+
+    # Delegation (M.4 S2 — Q-M4-1 Option C: NATOS is the inter-authority
+    # lingua franca at boundary granularity; R1: V1-only extension, V2
+    # untouched, no V3, no second delegation representation. Payload is the
+    # D-3 boundary contract's canonical representation: NATOS begins at
+    # delegation materialisation and ends at cognition boundary handling
+    # (ADR-0092); cognition internals remain NATOS-free.)
+    DELEGATION_REQUEST = "delegation.request"
+    DELEGATION_RESPONSE = "delegation.response"
 
     # Message
     MESSAGE_MESH = "message.mesh"

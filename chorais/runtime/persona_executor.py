@@ -1,12 +1,14 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from typing import Any, Protocol
-
+from pathlib import Path
+from typing import Any, Mapping, Protocol
 from chorais.execution.compat import coerce_runtime_registry_hub
 from chorais.execution.hub import RuntimeRegistryHub
+from chorais.natos.execution_identity import compute_delegation_identity
 from chorais.registry_entry_boundary_adapter import (
     BoundaryContext,
     construct_registry_entry,
@@ -23,6 +25,7 @@ from chorais.memory.runtime import (
     memory_retrieve,
     memory_writeback,
 )
+from chorais.natos.natos_envelope import NatosEnvelope, NatosEnvelopeKind, NatosEnvelopeType
 from chorais.providers.adapter import (
     ProviderError,
     ProviderNormalizationError,
@@ -134,14 +137,25 @@ class PersonaExecutor:
 
         request_payload = self._normalize_request(persona_ir, input_data, memory_entries, context)
         self._emit_log(context, logs, "persona.provider.invoke.start")
-        response = self._invoke_provider(provider_name, model_name, request_payload, context)
+        response = self._invoke_provider(
+            provider_name, model_name, request_payload, context, persona_ir=persona_ir
+        )
         output_text = response.output
         provider_metadata = {
             "provider": provider_name,
             "model": model_name,
             **dict(response.metadata),
         }
-        self._emit_log(context, logs, "persona.provider.invoke.ok")
+        if provider_metadata.get("delegated"):
+            self._emit_log(
+                context,
+                logs,
+                "persona.provider.delegated.ok "
+                f"actor={provider_metadata.get('actor_reference')} "
+                f"delegation_execution_id={provider_metadata.get('delegation_execution_id')}",
+            )
+        else:
+            self._emit_log(context, logs, "persona.provider.invoke.ok")
 
         self._emit_log(context, logs, "persona.post_safety.start")
         post_violations = self._run_post_safety(persona_ir, output_text, context)
@@ -331,6 +345,8 @@ class PersonaExecutor:
         model_name: str,
         request_payload: dict[str, Any],
         context: Any,
+        *,
+        persona_ir: PersonaIR | PersonaEffectiveIR | None = None,
     ) -> ProviderResponse:
         x9_result = run_x9_gate_with_session_log(
             call_site="persona",
@@ -350,6 +366,21 @@ class PersonaExecutor:
                 f"X.9 enforcement blocked provider invocation: {x9_result.reason}",
                 context_snapshot=context_snapshot_from_context(context),
             )
+
+        # ADR-0092 delegation seam (M.4.4 S3; DR-S3). Order is binding:
+        # X.9 gate (above) -> DelegationProfile consult -> authorised?
+        # No authorised policy (or profile denies) => existing in-process
+        # provider path below, unchanged.
+        if persona_ir is not None:
+            delegated = self._execute_via_delegation(
+                persona_ir=persona_ir,
+                provider_name=provider_name,
+                model_name=model_name,
+                request_payload=request_payload,
+                context=context,
+            )
+            if delegated is not None:
+                return delegated
 
         diagnostics = validate_registry_entry(
             construct_registry_entry(
@@ -426,6 +457,358 @@ class PersonaExecutor:
                 context_snapshot=context_snapshot_from_context(context),
                 underlying=exc,
             ) from exc
+
+    # ------------------------------------------------------------------
+    # ADR-0092 delegation seam (M.4.4 S3; rulings DR-S3, D-1..D-5, R4, R5)
+    #
+    # Chorais orchestrates; Cognition executes cognition. This seam is
+    # persona-gated (D-1): the X.9 gate runs first (order preserved), then
+    # the DelegationProfile decides whether the bridge crossing is
+    # authorised. Default profile (no authored delegation rules) stays on
+    # the in-process provider path — delegation engages only when
+    # policy-authorised (DR-S3 binding clarification).
+    # ------------------------------------------------------------------
+
+    def _execute_via_delegation(
+        self,
+        *,
+        persona_ir: PersonaIR | PersonaEffectiveIR,
+        provider_name: str,
+        model_name: str,
+        request_payload: dict[str, Any],
+        context: Any,
+    ) -> ProviderResponse | None:
+        """Attempt bridge delegation; None means "stay on the in-process path"."""
+        profile = self._delegation_policy(persona_ir)
+        if profile is None:
+            return None
+
+        actor_reference = f"{persona_ir.name}@{persona_ir.version}"
+        if not self._delegation_authorised(profile, actor_reference, context):
+            return None
+
+        try:
+            request = self._build_delegation_request(
+                persona_ir=persona_ir,
+                actor_reference=actor_reference,
+                provider_name=provider_name,
+                model_name=model_name,
+                request_payload=request_payload,
+                context=context,
+            )
+            envelope = self._materialise_delegation_request(request)
+            response_envelope = self._invoke_cognition_delegation(envelope)
+            response = self._dematerialise_delegation_response(response_envelope, request)
+        except Exception as exc:
+            raise PersonaExecutionError(
+                f"Cognition delegation failed: {exc}",
+                context_snapshot=context_snapshot_from_context(context),
+                underlying=exc,
+            ) from exc
+
+        return self._delegation_provider_response(response, provider_name, model_name)
+
+    @staticmethod
+    def _delegation_policy(persona_ir: PersonaIR | PersonaEffectiveIR) -> Any | None:
+        """Resolve the authoritative DelegationProfile for this persona (R4).
+
+        Sourced from the authored ``governance_metadata['delegation']`` rules
+        map and derived through the authoritative GovernanceProfile coercion
+        — no second policy system. None means "no authored policy" which the
+        authorisation predicate treats as in-process (default-green).
+        """
+        governance_metadata = getattr(persona_ir, "governance_metadata", None)
+        if not isinstance(governance_metadata, dict):
+            return None
+        raw_rules = governance_metadata.get("delegation")
+        if raw_rules is None:
+            return None
+
+        rules = value_ir_to_python(raw_rules) if isinstance(raw_rules, ValueIR) else raw_rules
+        if not isinstance(rules, dict):
+            raise ValueError(
+                "authored governance metadata 'delegation' must be a mapping of delegation rules"
+            )
+
+        from chorais.runtime.orchestration import GovernanceProfile
+
+        return GovernanceProfile(delegation_rules=rules).delegation
+
+    @staticmethod
+    def _delegation_explicit(context: Any) -> bool:
+        """Explicit execution request carrier (DR-S3 sub-ruling 3).
+
+        Single carrier: a truthy ``delegation`` entry in the runtime context's
+        ``execution_flags`` state container.
+        """
+        flags = getattr(context, "execution_flags", None)
+        if not isinstance(flags, dict):
+            return False
+        return bool(flags.get("delegation"))
+
+    @staticmethod
+    def _delegation_authorised(profile: Any, actor_reference: str, context: Any) -> bool:
+        """DR-S3 authorisation predicate (sub-rulings 1-4)."""
+        if profile.max_depth < 1:
+            # max_depth counts bridge crossings; 0 prohibits delegation.
+            return False
+        if actor_reference in profile.forbidden_targets:
+            # Forbidden wins always.
+            return False
+        if profile.allowed_targets and actor_reference not in profile.allowed_targets:
+            # Exact string match; empty allowed_targets = unrestricted.
+            return False
+        if profile.require_explicit and not PersonaExecutor._delegation_explicit(context):
+            return False
+        return True
+
+    def _build_delegation_request(
+        self,
+        *,
+        persona_ir: PersonaIR | PersonaEffectiveIR,
+        actor_reference: str,
+        provider_name: str,
+        model_name: str,
+        request_payload: dict[str, Any],
+        context: Any,
+    ) -> Any:
+        from cognition.delegation import ActorType, DelegationRequest
+
+        execution_id = str(
+            getattr(context, "execution_id", None) or getattr(context, "request_id", None) or ""
+        ).strip()
+        if not execution_id:
+            raise ValueError(
+                "Delegation requires a non-empty execution identity "
+                "(context.execution_id or context.request_id)"
+            )
+
+        stage_id = str(
+            getattr(context, "cluster_id", None)
+            or getattr(context, "assembly_id", None)
+            or getattr(context, "persona_id", None)
+            or "persona"
+        )
+
+        # D-4 (values-in-context): memory values travel in the request
+        # context; stores remain Chorais-owned. memory_references carry only
+        # entries with an explicit stable identity (``id``/``ref``).
+        memory_entries = request_payload.get("memory")
+        memory_entries = memory_entries if isinstance(memory_entries, list) else []
+        memory_references = []
+        for entry in memory_entries:
+            if isinstance(entry, dict):
+                ref = entry.get("id") or entry.get("ref")
+                if isinstance(ref, str) and ref.strip():
+                    memory_references.append(ref)
+
+        provider_cfg = request_payload.get("provider_config")
+        provider_cfg = provider_cfg if isinstance(provider_cfg, dict) else {}
+
+        context_values = {
+            "execution_id": execution_id,
+            "trace_id": getattr(context, "trace_id", None),
+            "memory_values": [
+                entry for entry in memory_entries if isinstance(entry, (dict, str))
+            ],
+        }
+        execution_parameters = {
+            "temperature": provider_cfg.get("temperature", 0.0),
+            "max_tokens": provider_cfg.get("max_tokens", 512),
+            "requested_provider": provider_name,
+            "requested_model": model_name,
+        }
+
+        # D-8 (readiness §9, RATIFIED as DR-1): Chorais assigns the
+        # per-execution delegation counter at delegation time — scope is per
+        # scena execution (DR-1) — and computes the delegation identity over
+        # the §9.1 stable-field list. The counter is incremented only on the
+        # authorised delegation path, so the default in-process path remains
+        # untouched (DR-S3 default-green).
+        counter = self._next_delegation_counter(context)
+        identity = compute_delegation_identity(
+            execution_id=execution_id,
+            stage_id=stage_id,
+            actor_reference=actor_reference,
+            actor_type=ActorType.PERSONA.value,
+            context_values=context_values,
+            execution_parameters=execution_parameters,
+            delegation_counter=counter,
+        )
+
+        return DelegationRequest(
+            execution_id=execution_id,
+            stage_id=stage_id,
+            actor_reference=actor_reference,
+            actor_type=ActorType.PERSONA,
+            # Verbatim prompt source (shared with the in-process path);
+            # memory injection stays cognition-side via values-in-context.
+            query=self._request_prompt(request_payload.get("input")),
+            context=context_values,
+            # D-8: stable fields plus the counter/identity pair; wall-clock
+            # state is excluded from the identity inputs (readiness §9.2).
+            runtime_metadata={
+                "provider": provider_name,
+                "model": model_name,
+                "delegation_counter": counter,
+                "delegation_identity": identity,
+            },
+            # D-5: read-only governance envelope, same derivation the X.9
+            # gate consumes (single governance derivation, two consumers).
+            governance_metadata=self._build_x9_persona_provider_metadata(context),
+            memory_references=memory_references,
+            execution_parameters=execution_parameters,
+        )
+
+    def _next_delegation_counter(self, context: Any) -> int:
+        """Assign the per-execution delegation counter (readiness §9.3; DR-1).
+
+        Lives at the execution context's metadata TOP LEVEL. Placement note
+        (S4 sourcing decision, recorded for ratification): ``metadata
+        ['runtime']`` is a per-persona-execution snapshot — wholesale
+        replaced by ``_initialize_context`` on every execution — so per-scena
+        state cannot live there. The metadata top level persists across all
+        persona executions sharing one execution context, which is exactly
+        the DR-1 scope: one counter per scena execution, fresh contexts start
+        at zero, the first delegated crossing is 1 — the
+        ``tool_invocation_counter`` analog. Corrupt state fails loudly
+        (§9.6 / M-S9). The counter never leaks into governance metadata or
+        in-process provider payloads (verified at S4: X.9 reads only
+        ``metadata['governanceMetadata']``; the executor and cluster
+        executor use keyed metadata access only).
+        """
+        metadata = self._ensure_metadata(context)
+        raw = metadata.get("delegation_counter", 0)
+        if isinstance(raw, bool) or not isinstance(raw, int):
+            raise TypeError(
+                "context metadata delegation_counter must be an int, "
+                f"got {type(raw).__name__}"
+            )
+        counter = raw + 1
+        metadata["delegation_counter"] = counter
+        return counter
+
+    @staticmethod
+    def _materialise_delegation_request(request: Any) -> NatosEnvelope:
+        """D-2/Q-M4-1: NATOS begins at delegation materialisation."""
+        identity = request.runtime_metadata.get("delegation_identity")
+        if not isinstance(identity, str) or not identity.strip():
+            # D-8 §9.6: no silent fallback, no default identity — a delegation
+            # envelope without a computed identity is a contract violation.
+            raise ValueError(
+                "delegation request must carry a computed delegation identity "
+                "(runtime_metadata['delegation_identity']) before materialisation"
+            )
+        payload = request.to_dict()
+        trace_hash = hashlib.sha256(
+            json.dumps(payload, sort_keys=True, default=str).encode()
+        ).hexdigest()
+        return NatosEnvelope.create(
+            envelope_kind=NatosEnvelopeKind.DELEGATION,
+            envelope_type=NatosEnvelopeType.DELEGATION_REQUEST,
+            # D-8 stable identity lifecycle (§9.3): the envelope id derives
+            # from the delegation identity — replay-stable, not wall-clock
+            # (closes the S3 uuid-envelope-id observation, S3 report §5.5).
+            envelope_id=f"delegation-request-{identity}",
+            trace_hash=trace_hash,
+            metadata={
+                "execution_id": request.execution_id,
+                "stage_id": request.stage_id,
+                "actor_reference": request.actor_reference,
+            },
+            payload=payload,
+        )
+
+    def _invoke_cognition_delegation(self, envelope: NatosEnvelope) -> dict[str, Any]:
+        """Cross the bridge: hand the request envelope to the Cognition facade.
+
+        R5: the runtime-hub resolution path is activated by passing the hub;
+        no parallel registry-resolution path exists.
+        """
+        from cognition.engine.runtime import CognitionEngineRuntime
+
+        runtime = CognitionEngineRuntime()
+        return runtime.execute_delegation(
+            envelope.to_dict(),
+            repo_root=Path(__file__).resolve().parents[2],
+            runtime_hub=self._registry_hub,
+        )
+
+    @staticmethod
+    def _dematerialise_delegation_response(envelope_dict: Any, request: Any) -> Any:
+        """Cognition boundary returns a NATOS envelope; validate loudly."""
+        from cognition.delegation import DelegationResponse
+
+        if not isinstance(envelope_dict, dict):
+            raise TypeError("delegation response must be a NATOS envelope dict")
+        if envelope_dict.get("envelope_kind") != "delegation":
+            raise ValueError(
+                "delegation response envelope_kind must be 'delegation', "
+                f"got {envelope_dict.get('envelope_kind')!r}"
+            )
+        if envelope_dict.get("envelope_type") != "delegation.response":
+            raise ValueError(
+                "delegation response envelope_type must be 'delegation.response', "
+                f"got {envelope_dict.get('envelope_type')!r}"
+            )
+        payload = envelope_dict.get("payload")
+        if not isinstance(payload, Mapping):
+            raise TypeError("delegation response envelope payload must be a mapping")
+        response = DelegationResponse.from_dict(payload)
+        if not response.echoes(request):
+            raise ValueError(
+                "delegation response identity drift: response does not echo "
+                "request execution_id/actor_reference"
+            )
+        # D-8 (§9.3/§9.4): the response replay_metadata must echo the counter
+        # and identity Chorais assigned at delegation time. Cognition echoes
+        # and never re-derives (S1 crossing freeze) — drift fails loudly.
+        counter = request.runtime_metadata.get("delegation_counter")
+        identity = request.runtime_metadata.get("delegation_identity")
+        if counter is not None or identity is not None:
+            replay = response.replay_metadata
+            if (
+                replay.get("delegation_counter") != counter
+                or replay.get("delegation_identity") != identity
+            ):
+                raise ValueError(
+                    "delegation response replay drift: replay_metadata does not "
+                    "echo request delegation_counter/delegation_identity"
+                )
+        return response
+
+    @staticmethod
+    def _delegation_provider_response(
+        response: Any,
+        provider_name: str,
+        model_name: str,
+    ) -> ProviderResponse:
+        """Wrap the DelegationResponse for the executor's post-provider flow.
+
+        Output convention (pinned in S3 tests): ``outputs['output']`` string
+        when present, else canonical JSON of the outputs mapping. No provider
+        adapter is invoked on this path — provider execution wiring into the
+        delegated path is recorded M.5 scope (absent provider execution).
+        """
+        outputs = response.outputs
+        rendered = outputs.get("output")
+        if not isinstance(rendered, str):
+            rendered = json.dumps(
+                _delegation_jsonable(dict(outputs)), sort_keys=True, default=str
+            )
+        return ProviderResponse(
+            provider_name=provider_name,
+            model_name=model_name,
+            output_text=rendered,
+            raw_output={"delegation_response": response.to_dict()},
+            metadata={
+                "delegated": True,
+                "delegation_execution_id": response.execution_id,
+                "actor_reference": response.actor_reference,
+                "requested_provider": provider_name,
+                "requested_model": model_name,
+            },
+        )
 
     def _to_provider_request(
         self,
@@ -795,6 +1178,23 @@ class PersonaExecutor:
         log_func = getattr(context, "log", None)
         if callable(log_func):
             log_func(level="INFO", message=message, source="PersonaExecutor", category="persona")
+
+
+def _delegation_jsonable(value: Any) -> Any:
+    """JSON-safe projection for delegated output rendering.
+
+    The frozen DelegationResponse contract holds MappingProxyType values;
+    rendering them through ``json.dumps(default=str)`` would leak repr
+    strings. Project back to plain JSON structures first (M-S9: preserve,
+    canonicalise, or fail — this is canonicalisation, not mutation).
+    """
+    if isinstance(value, Mapping):
+        return {str(key): _delegation_jsonable(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_delegation_jsonable(item) for item in value]
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    return str(value)
 
 
 def value_ir_to_python(value: ValueIR) -> Any:

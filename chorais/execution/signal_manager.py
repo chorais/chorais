@@ -16,7 +16,7 @@ from datetime import datetime
 from typing import Any
 
 from chorais.execution.types import Event, ExecutionContext, ExecutionLogEntry
-from chord.ir.types import EffectiveAssemblyIR, NodeIR, SignalIR
+from chord.ir.types import AssemblyEffectiveIR, NodeIR, SignalIR
 
 _BUILTIN_SIGNALS = frozenset({"on_start", "on_complete", "on_error"})
 
@@ -53,7 +53,7 @@ class SignalManager:
 
     def emit_assembly_signal(
         self,
-        effective_ir: EffectiveAssemblyIR,
+        effective_ir: AssemblyEffectiveIR,
         signal_name: str,
         context: ExecutionContext,
         data: dict[str, Any] | None = None,

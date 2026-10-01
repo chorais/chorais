@@ -18,7 +18,7 @@ from datetime import datetime
 from typing import Any
 
 from chorais.execution.types import Event, ExecutionContext, ExecutionLogEntry
-from chord.ir.types import EffectiveAssemblyIR, NormalizedGraph
+from chord.ir.types import AssemblyEffectiveIR, NormalizedGraph
 
 
 class EventRouter:
@@ -57,7 +57,7 @@ class EventRouter:
     def process_events(
         self,
         context: ExecutionContext,
-        effective_ir: EffectiveAssemblyIR,
+        effective_ir: AssemblyEffectiveIR,
     ) -> list[str]:
         """
         Process all pending events and return list of triggered nodes.

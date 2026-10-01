@@ -71,6 +71,7 @@ class TransitionAST:
     from_: str
     to: str
     condition: str | None = None
+    kind: str = "default"  # authored transition kind (TransitionIR.kind): "goto"|"when"|"on_error"|"default"
     metadata: MetadataAST | None = None
 
     def __post_init__(self) -> None:
@@ -83,6 +84,7 @@ class TransitionAST:
             "from_": self.from_,
             "to": self.to,
             "condition": self.condition,
+            "kind": self.kind,
             "metadata": self.metadata.to_dict() if self.metadata else None,
         }
 
@@ -270,6 +272,7 @@ class ScenaAST:
                         from_=stage.name,
                         to=target_stage_name,
                         condition=predicate if transition.kind == "when" else None,
+                        kind=transition.kind,
                         metadata=MetadataAST(
                             values={
                                 "kind": transition.kind,

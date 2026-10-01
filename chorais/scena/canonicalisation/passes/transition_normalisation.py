@@ -5,7 +5,10 @@ Transforms every ``ExpandedTransition`` in the canonicalisation context into a
 
 Applies:
 - field normalisation (whitespace stripping)
-- canonical type assignment (default: ``"default"``)
+- canonical type assignment via the ratified lossless mapping table
+  (Batch M / M.2.1 R-C): ``goto``→``goto``, ``when``→``conditional``,
+  ``on_error``→``error``, untyped/default→``default`` (whose predicate
+  fall-through to ``always`` is defined by ``_normalise_predicate``)
 - origin flattening to ``CanonicalOrigin`` (§5.3)
 - minimal metadata stub (refined by X.5.3.2 MetadataNormalisationPass)
 - canonical ordering by ``(from_, to, type)`` lexicographically (§4.2)
@@ -21,6 +24,19 @@ from chorais.scena.canonicalisation.passes.stage_normalisation import (
     _flatten_origin,
     _stub_canonicalise_metadata,
 )
+
+
+# Ratified transition-kind → canonical-type mapping (Batch M / M.2.1 R-C).
+# Authored TransitionIR.kind values must survive canonicalisation unchanged in
+# meaning (M-S9: no silent semantic degradation). Untyped transitions retain
+# the canonical "default" type; the predicate layer maps "default" to
+# "always" (executable_plan._normalise_predicate).
+TRANSITION_KIND_TO_CANONICAL_TYPE = {
+    "goto": "goto",
+    "when": "conditional",
+    "on_error": "error",
+    "default": "default",
+}
 
 
 class TransitionNormalisationPass:
@@ -56,7 +72,9 @@ class TransitionNormalisationPass:
                 CanonicalTransition(
                     from_=normalised_from,
                     to=normalised_to,
-                    type="default",     # ExpandedTransition carries no type; X.5.3+ may set
+                    type=TRANSITION_KIND_TO_CANONICAL_TYPE.get(
+                        expanded_trans.kind, "default"
+                    ),
                     condition=expanded_trans.condition,
                     metadata=canon_metadata,
                     index=0,            # placeholder — assigned below after sort
@@ -82,4 +100,4 @@ class TransitionNormalisationPass:
             ctx.canon_transition_index[(indexed.from_, indexed.to)] = indexed
 
 
-__all__ = ["TransitionNormalisationPass"]
+__all__ = ["TransitionNormalisationPass", "TRANSITION_KIND_TO_CANONICAL_TYPE"]

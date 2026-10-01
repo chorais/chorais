@@ -22,6 +22,7 @@ from chorais.cli.exec_scena import (
     render_payload,
     validate_chord_transport,
 )
+from chorais.cli.cognition_integration import register_cognition_subcommand
 from chorais.cli.error_formatter import format_cli_error_output, format_cli_error_dict
 from chorais.cli.debug_cli import run_debug_cli
 from chorais.execution.discovery import RuntimeRegistryHubBuilder
@@ -819,6 +820,9 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Show governance drift events",
     )
 
+    # M.4 S7: ADR-0092 Mode B — Chorais Cognition Mode (R7/R8).
+    register_cognition_subcommand(subparsers)
+
     sutarti_parser = subparsers.add_parser(
         "sutarti",
         help="Sutarti embedded runtime operations.",
@@ -1548,6 +1552,11 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
                 print(format_output(output, getattr(args, "output_format", "json")))
                 return 0
+
+        if args.command == "cognition":
+            from chorais.cli.cognition_integration import handle_cognition_command
+
+            return handle_cognition_command(args, version_context=version_context)
 
         if args.command == "abyss":
             from chorais.cli.abyss_client import AbyssClient, AbyssStorageError

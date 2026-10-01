@@ -8,7 +8,7 @@ from chord.ir.types import (
     AssemblyIR,
     ClusterIR,
     EdgeIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     GraphIR,
     NameVersionRef,
     NodeIR,
@@ -91,7 +91,7 @@ class AssemblyExecutor:
 
     def execute(
         self,
-        assembly_ir: AssemblyIR | EffectiveAssemblyIR,
+        assembly_ir: AssemblyIR | AssemblyEffectiveIR,
         input_data: Any,
         context: Any,
     ) -> AssemblyResult:
@@ -181,7 +181,7 @@ class AssemblyExecutor:
 
     def _initialize_context(
         self,
-        assembly_ir: AssemblyIR | EffectiveAssemblyIR,
+        assembly_ir: AssemblyIR | AssemblyEffectiveIR,
         context: Any,
         logs: list[str],
     ) -> None:
@@ -206,7 +206,7 @@ class AssemblyExecutor:
 
     def _extract_graph(
         self,
-        assembly_ir: AssemblyIR | EffectiveAssemblyIR,
+        assembly_ir: AssemblyIR | AssemblyEffectiveIR,
     ) -> tuple[list[str], dict[str, list[str]], dict[str, list[str]]]:
         """
         Return (node_ids, adjacency, reverse_adjacency) from whatever graph
@@ -239,7 +239,7 @@ class AssemblyExecutor:
     def _build_from_graphir(
         self,
         graph: GraphIR,
-        assembly_ir: AssemblyIR | EffectiveAssemblyIR,
+        assembly_ir: AssemblyIR | AssemblyEffectiveIR,
     ) -> tuple[list[str], dict[str, list[str]], dict[str, list[str]]]:
         node_dict = getattr(assembly_ir, "nodes", {}) or {}
         graph_node_dict = getattr(graph, "nodes", {}) or {}
@@ -268,7 +268,7 @@ class AssemblyExecutor:
         nodes: list[str],
         adjacency: dict[str, list[str]],
         reverse_adjacency: dict[str, list[str]],
-        assembly_ir: AssemblyIR | EffectiveAssemblyIR,
+        assembly_ir: AssemblyIR | AssemblyEffectiveIR,
     ) -> None:
         node_set = set(nodes)
         assembly_nodes = getattr(assembly_ir, "nodes", {}) or {}
@@ -369,7 +369,7 @@ class AssemblyExecutor:
     def _resolve_node(
         self,
         node_id: str,
-        assembly_ir: AssemblyIR | EffectiveAssemblyIR,
+        assembly_ir: AssemblyIR | AssemblyEffectiveIR,
     ) -> NodeIR:
         nodes = getattr(assembly_ir, "nodes", {}) or {}
         if node_id not in nodes:
@@ -384,7 +384,7 @@ class AssemblyExecutor:
         node_ir: NodeIR,
         input_data: Any,
         context: Any,
-        assembly_ir: AssemblyIR | EffectiveAssemblyIR,
+        assembly_ir: AssemblyIR | AssemblyEffectiveIR,
     ) -> PersonaResult | ClusterResult | Any:
         kind = self._determine_node_kind(node_ir, assembly_ir)
 
@@ -404,7 +404,7 @@ class AssemblyExecutor:
     def _determine_node_kind(
         self,
         node_ir: NodeIR,
-        assembly_ir: AssemblyIR | EffectiveAssemblyIR,
+        assembly_ir: AssemblyIR | AssemblyEffectiveIR,
     ) -> str:
         using = node_ir.using
 
@@ -417,7 +417,7 @@ class AssemblyExecutor:
             name = str(using)
             version = None
 
-        # Check uses list (AssemblyIR) or uses dict (EffectiveAssemblyIR)
+        # Check uses list (AssemblyIR) or uses dict (AssemblyEffectiveIR)
         uses = getattr(assembly_ir, "uses", None)
         if isinstance(uses, list):
             for use in uses:
@@ -426,7 +426,7 @@ class AssemblyExecutor:
         elif isinstance(uses, dict):
             for alias, ref in uses.items():
                 if isinstance(ref, NameVersionRef) and ref.name == name:
-                    # EffectiveAssemblyIR doesn't carry kind; infer from context key
+                    # AssemblyEffectiveIR doesn't carry kind; infer from context key
                     return _NODE_KIND_PERSONA
 
         # Fallback: treat as persona
@@ -518,7 +518,7 @@ class AssemblyExecutor:
         self,
         ordered_nodes: list[str],
         node_outputs: dict[str, Any],
-        assembly_ir: AssemblyIR | EffectiveAssemblyIR,
+        assembly_ir: AssemblyIR | AssemblyEffectiveIR,
     ) -> Any:
         """
         The final output is the output of the last node in execution order

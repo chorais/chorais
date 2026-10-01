@@ -21,6 +21,7 @@ from chord.ir.pipe_registry import PipeRegistry
 from chorais.execution.registry import ProviderRegistry
 from chorais.execution.types import Event, ExecutionContext, ExecutionLogEntry
 from chord.ir.types import (
+    FilterCallIR,
     BooleanIR,
     HeredocIR,
     InterpolatedStringIR,
@@ -30,7 +31,6 @@ from chord.ir.types import (
     NodeIR,
     NullIR,
     NumberIR,
-    PipeCallIR,
     ReferenceIR,
     StringIR,
     ValueIR,
@@ -328,7 +328,7 @@ class NodeExecutor:
 
         return current
 
-    def _apply_pipe_call(self, value: Any, pipe_call: PipeCallIR) -> Any:
+    def _apply_pipe_call(self, value: Any, pipe_call: FilterCallIR) -> Any:
         args = [self._parse_argument(arg) for arg in pipe_call.args]
         return self._pipe_registry.execute(pipe_call.name, value, *args)
 

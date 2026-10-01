@@ -19,7 +19,7 @@ from chord.ir.types import (
     ReferenceIR,
     StringIR,
     ValueIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
 )
 
 
@@ -52,7 +52,7 @@ class HookManager:
 
     def execute_assembly_hook(
         self,
-        effective_ir: EffectiveAssemblyIR,
+        effective_ir: AssemblyEffectiveIR,
         hook_name: str,
         context: ExecutionContext,
         payload: dict[str, Any] | None = None,

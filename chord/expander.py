@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 from typing import Any, Optional
-from chorais.chord.defaults import get_defaults, DefaultProfiles
+from chord.defaults import get_defaults, DefaultProfiles
 
 
 class MinorChordExpander:

@@ -1,159 +1,360 @@
-"""Cognition CLI Subcommand Integration for Chorais.
+"""Chorais Cognition Mode (ADR-0092 Mode B) — S7 uplift.
 
-Adds `chorais cognition` subcommand that integrates the existing
-Cognition engine as a unified CLI interface.
+Authoritative registered Mode B surface per R7: cognition through Chorais.
+This module owns the thin runtime-backed cognition command family wired into
+the standard CLI setup (``chorais/cli/main.py``):
 
-Commands:
-  chorais cognition run <query>
-  chorais cognition explain <query>
+  chorais cognition run <query> --persona <ref> [--provider <name>]
   chorais cognition inspect {personas,clusters,providers}
-  chorais cognition trace <query>
-  chorais cognition replay <execution-id>
+
+R8 (one cognition implementation, one runtime, one bridge): the shared
+delegation core (``run_cognition_delegation``) builds the D-3 boundary
+request, materialises it through the authoritative NATOS constructor
+(``PersonaExecutor._materialise_delegation_request``), crosses the ONE
+delegation bridge (``CognitionEngineRuntime.execute_delegation``) with the
+runtime hub passed through (R5), and dematerialises the response through the
+authoritative loud validator (``PersonaExecutor._dematerialise_delegation_response``).
+Mode A (``cognition/cli/main.py``) remains the clean-room developer harness
+and is unchanged.
+
+S7 disposition (M.4.3 authorisation package §2; S7 clarification binding):
+fabricated handlers, fabricated traces, fabricated registry output and
+fabricated replay paths from the pre-uplift surface are removed, not
+preserved. The fabricated ``explain``/``trace``/``replay`` commands had no
+real capability behind them (explain is a query variant of run; traces ride
+``DelegationResponse.traces`` in run's output; replay is Chorais-runtime
+owned — ``chorais run --mode replay`` — and D-7 forbids replay from
+re-delegating). ``--cluster`` is not offered: cluster actor execution is
+deferred (session log §16.25.2) and the bridge's PersonaModel check rejects
+non-persona actors loudly. Per-command ``--output`` is superseded by the
+standard global ``--output-format`` flag.
+
+Identity carriage (D-8, ratified as DR-1): identity is computed Chorais-side
+via the authoritative identity owner (``compute_delegation_identity``). A CLI
+invocation is a fresh execution, so its delegation counter is 1 — the first
+delegated crossing, mirroring DR-1's fresh-context semantics. The facade
+echoes the counter/identity pair verbatim; the CLI never re-derives it.
 """
+
+from __future__ import annotations
 
 import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Mapping, Tuple
 
-from chorais.cli.cli_output_wrapper import CLIOutputWrapper, OutputFormat
-from chorais.natos import (
-    NatosEnvelopeType,
-    NatosFragment,
-)
+from chorais.cli.error_formatter import format_cli_error_output
+from chorais.cli.versioning_integration import CLIVersioningIntegration
 
-# Lazy imports to avoid circular dependencies
-_cognition_runtime = None
-_cognition_engine = None
+# Default actor reference (aligned with the Mode A harness default persona).
+DEFAULT_PERSONA_REFERENCE = "analyst@1.0.0"
+
+# Canonical stage identifier for the CLI delegation ingress.
+CLI_STAGE_ID = "cognition.cli"
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
-def _get_cognition_runtime():
-    """Lazy-load cognition runtime."""
-    global _cognition_runtime
-    if _cognition_runtime is None:
+# ============================================================================
+# Runtime-backed context assembly (R7 Mode B responsibilities)
+# ============================================================================
+
+
+def build_runtime_hub() -> Any:
+    """Build the runtime registry hub for the CLI ingress (R5/R7).
+
+    Mirrors the proven ``workspace-overlays`` live pattern: workspace overlays
+    from the current working directory. Actor resolution still falls back to
+    the stdlib scope inside the single resolver path when the hub does not
+    carry the requested actor.
+    """
+    from chorais.execution.discovery import RuntimeRegistryHubBuilder
+
+    return (
+        RuntimeRegistryHubBuilder()
+        .with_workspace_overlays(workspace_roots=[str(Path.cwd().resolve())])
+        .build()
+    )
+
+
+# ============================================================================
+# Shared delegation core (R8: one cognition implementation, one bridge)
+# ============================================================================
+
+
+def run_cognition_delegation(
+    *,
+    query: str,
+    actor_reference: str,
+    provider: str = "",
+    execution_id: str = "",
+    trace_id: str | None = None,
+    runtime_hub: Any = None,
+    repo_root: Path | None = None,
+) -> Tuple[Any, Mapping[str, Any]]:
+    """Execute one delegated cognitive actor through the ADR-0092 bridge.
+
+    This is the single shared execution core for Mode B: both the query
+    command and the file-ergonomics command route through it (R8).
+
+    Returns the dematerialised ``DelegationResponse`` and the real NATOS
+    delegation response envelope dict as received across the boundary.
+    Failures are loud (contract validation, resolution, identity, echo).
+
+    Note (recorded for DR-S7-1): the CLI ingress does not consult the
+    authored ``DelegationProfile`` — DR-S3 ruled profile consultation for the
+    workflow seam, where the authored PersonaIR is on-path. The CLI command
+    is itself the explicit delegation request; policy consultation for this
+    ingress is raised as a decision request in the S7 report.
+    """
+    from cognition.delegation import ActorType, DelegationRequest
+    from cognition.engine.runtime import CognitionEngineRuntime
+    from chorais.natos.execution_identity import compute_delegation_identity
+    from chorais.runtime.persona_executor import PersonaExecutor
+
+    execution_id = str(execution_id or "").strip()
+    if not execution_id:
+        # Seam parity (persona_executor.py: loud identity requirement).
+        raise ValueError(
+            "delegation requires a non-empty execution identity"
+        )
+
+    counter = 1
+    context_values: dict[str, Any] = {
+        "execution_id": execution_id,
+        "trace_id": trace_id,
+    }
+    execution_parameters: dict[str, Any] = {
+        "requested_provider": provider,
+    }
+    identity = compute_delegation_identity(
+        execution_id=execution_id,
+        stage_id=CLI_STAGE_ID,
+        actor_reference=actor_reference,
+        actor_type=ActorType.PERSONA.value,
+        context_values=context_values,
+        execution_parameters=execution_parameters,
+        delegation_counter=counter,
+    )
+
+    request = DelegationRequest(
+        execution_id=execution_id,
+        stage_id=CLI_STAGE_ID,
+        actor_reference=actor_reference,
+        actor_type=ActorType.PERSONA,
+        # Canonical task input, verbatim (DR-S6-2 lineage).
+        query=query,
+        context=context_values,
+        runtime_metadata={
+            "provider": provider,
+            "delegation_counter": counter,
+            "delegation_identity": identity,
+        },
+        # D-5: read-only governance envelope — the CLI carries none; memory
+        # persistence activation is M.5 work (Ruling 11), so no references.
+        governance_metadata={},
+        memory_references=(),
+        execution_parameters=execution_parameters,
+    )
+
+    envelope = PersonaExecutor._materialise_delegation_request(request)
+    response_envelope = CognitionEngineRuntime().execute_delegation(
+        envelope.to_dict(),
+        repo_root=repo_root or REPO_ROOT,
+        runtime_hub=runtime_hub if runtime_hub is not None else build_runtime_hub(),
+    )
+    response = PersonaExecutor._dematerialise_delegation_response(
+        response_envelope, request
+    )
+    return response, response_envelope
+
+
+# ============================================================================
+# Output emission (live chorais CLI alignment)
+# ============================================================================
+
+
+def emit_delegation_response(
+    response: Any,
+    response_envelope: Mapping[str, Any],
+    *,
+    output_format: str = "json",
+) -> None:
+    """Emit the REAL delegation response envelope (no re-wrapping).
+
+    json/yaml print the response envelope as received across the boundary;
+    text prints minimal key=value lines in the Mode A harness style. No V2
+    wrapping and no fabricated fragments (R1: one delegation representation).
+    """
+    fmt = str(output_format or "json")
+    if fmt == "text":
+        outputs = response.outputs
+        output_value = outputs.get("output") if isinstance(outputs, Mapping) else None
+        if not isinstance(output_value, str):
+            output_value = json.dumps(outputs, sort_keys=True, default=str)
+        print(f"execution_id={response.execution_id}")
+        print(f"actor_reference={response.actor_reference}")
+        print(f"output={output_value}")
+        print(f"trace_hash={response_envelope.get('trace_hash', '')}")
+        return
+    if fmt == "yaml":
         try:
-            from cognition.engine.runtime import CognitionEngineRuntime
-            _cognition_runtime = CognitionEngineRuntime()
+            import yaml
+
+            print(yaml.dump(dict(response_envelope), default_flow_style=False, sort_keys=True))
+            return
         except ImportError:
-            raise RuntimeError(
-                "Cognition engine not available. Install cognition module."
+            # Run-path alignment: fall back to canonical JSON.
+            pass
+    print(json.dumps(dict(response_envelope), sort_keys=True, indent=2))
+
+
+# ============================================================================
+# Command handlers
+# ============================================================================
+
+
+def handle_cognition_run(
+    args: argparse.Namespace, version_context: Any = None
+) -> int:
+    """Handle ``chorais cognition run <query>`` — delegated cognition."""
+    try:
+        vc = (
+            version_context
+            if version_context is not None
+            else CLIVersioningIntegration.create_version_context(args)
+        )
+        response, response_envelope = run_cognition_delegation(
+            query=args.query,
+            actor_reference=args.persona,
+            provider=getattr(args, "provider", "") or "",
+            execution_id=vc.execution_id,
+            trace_id=vc.trace_id,
+        )
+        emit_delegation_response(
+            response,
+            response_envelope,
+            output_format=getattr(args, "output_format", "json") or "json",
+        )
+        return 0
+    except Exception as exc:
+        print(
+            format_cli_error_output(
+                exc,
+                stage_id="cli.cognition.run",
+                context={"error_type": type(exc).__name__},
             )
-    return _cognition_runtime
+        )
+        return 1
 
 
-def _get_cognition_engine():
-    """Lazy-load cognition engine module."""
-    global _cognition_engine
-    if _cognition_engine is None:
-        try:
-            import cognition.engine
-            _cognition_engine = cognition.engine
-        except ImportError:
-            raise RuntimeError(
-                "Cognition engine not available. Install cognition module."
+def handle_cognition_inspect(args: argparse.Namespace) -> int:
+    """Handle ``chorais cognition inspect`` — real registry inspection.
+
+    Backed exclusively by the hub's own snapshot surfaces
+    (``get_persona_snapshot`` / ``get_cluster_snapshot`` /
+    ``get_provider_snapshot``); no fabricated registry data.
+    """
+    try:
+        hub = build_runtime_hub()
+        if args.artifact == "personas":
+            snapshot = hub.get_persona_snapshot()
+        elif args.artifact == "clusters":
+            snapshot = hub.get_cluster_snapshot()
+        else:
+            snapshot = hub.get_provider_snapshot()
+        print(json.dumps(dict(snapshot), sort_keys=True, indent=2))
+        return 0
+    except Exception as exc:
+        print(
+            format_cli_error_output(
+                exc,
+                stage_id="cli.cognition.inspect",
+                context={
+                    "error_type": type(exc).__name__,
+                    "artifact": str(getattr(args, "artifact", "")),
+                },
             )
-    return _cognition_engine
+        )
+        return 1
 
 
-def register_cognition_subcommand(subparsers) -> argparse.ArgumentParser:
-    """Register cognition subcommand to argparse.
+def handle_cognition_command(
+    args: argparse.Namespace, version_context: Any = None
+) -> int:
+    """Route ``chorais cognition`` subcommands (exit-code convention)."""
+    if args.cognition_command == "run":
+        return handle_cognition_run(args, version_context)
+    if args.cognition_command == "inspect":
+        return handle_cognition_inspect(args)
+    print(
+        format_cli_error_output(
+            ValueError(f"unknown cognition subcommand: {args.cognition_command}"),
+            stage_id="cli.cognition",
+            context={"error_type": "ValueError"},
+        )
+    )
+    return 1
 
-    Args:
-        subparsers: argparse subparsers object
 
-    Returns:
-        Cognition subparser
+# ============================================================================
+# Registration (standard CLI setup)
+# ============================================================================
+
+
+def register_cognition_subcommand(subparsers: Any) -> argparse.ArgumentParser:
+    """Register the ``cognition`` command group into the standard CLI setup.
+
+    Called by ``chorais/cli/main.py::_build_parser``. The grammar carries the
+    bridge-native semantics only: single-actor query execution (one actor per
+    delegation — bridge granularity) and registry inspection.
     """
     cognition_parser = subparsers.add_parser(
         "cognition",
-        help="Cognition engine integration — query execution and analysis.",
+        help="Cognition engine operations via the ADR-0092 delegation bridge.",
         description=(
-            "Cognition engine commands for query execution, persona management, "
-            "and analysis workflows.\n"
+            "Chorais Cognition Mode (ADR-0092 Mode B): delegate cognitive "
+            "actors through the Chorais↔Cognition delegation boundary.\n"
             "\n"
-            "The Cognition engine provides:\n"
-            "  - Query execution with multiple personas\n"
-            "  - Persona introspection and discovery\n"
-            "  - Execution tracing and replay\n"
-            "  - Deterministic analysis results"
+            "run      — delegate a query to a persona actor\n"
+            "inspect  — inspect the registry surfaces cognition resolves against"
         ),
     )
-
     cognition_subparsers = cognition_parser.add_subparsers(
-        dest="cognition_command",
-        help="Cognition subcommands",
+        dest="cognition_command", required=True
     )
 
-    # Run command
     run_parser = cognition_subparsers.add_parser(
         "run",
-        help="Execute Cognition query",
+        help="Delegate a query to a persona actor through the bridge.",
         description=(
-            "Execute a query through the Cognition engine with specified personas.\n"
-            "\n"
-            "Output: Cognition analysis result as JSON/YAML/text"
+            "Build a runtime-backed delegation request (Chorais-side identity), "
+            "cross the ADR-0092 bridge to the cognition engine, and emit the "
+            "real delegation response envelope."
         ),
     )
-    run_parser.add_argument(
-        "query",
-        help="Query text or prompt for analysis",
-    )
+    run_parser.add_argument("query", help="Canonical task query for the delegated actor")
     run_parser.add_argument(
         "--persona",
-        action="append",
-        default=[],
-        help="Persona reference (e.g., analyst@1.0). Can be repeated.",
-    )
-    run_parser.add_argument(
-        "--cluster",
-        help="Cluster reference (e.g., arbiter@1.0)",
+        default=DEFAULT_PERSONA_REFERENCE,
+        help=(
+            "Persona actor reference (name@version; default "
+            f"{DEFAULT_PERSONA_REFERENCE}). One actor per delegation."
+        ),
     )
     run_parser.add_argument(
         "--provider",
-        help="LLM provider (openai, anthropic, etc.)",
-    )
-    run_parser.add_argument(
-        "--output",
-        choices=["text", "json", "yaml"],
-        help="Output format (overrides CHORAIS_OUTPUT_FORMAT)",
+        default="",
+        help="Requested provider name (carried as an execution parameter)",
     )
 
-    # Explain command
-    explain_parser = cognition_subparsers.add_parser(
-        "explain",
-        help="Explain Cognition execution",
-        description=(
-            "Show step-by-step explanation of Cognition query processing.\n"
-            "\n"
-            "Output: Detailed explanation with reasoning trace"
-        ),
-    )
-    explain_parser.add_argument(
-        "query",
-        help="Query text to explain",
-    )
-    explain_parser.add_argument(
-        "--persona",
-        action="append",
-        default=[],
-        help="Persona to use for explanation",
-    )
-    explain_parser.add_argument(
-        "--output",
-        choices=["text", "json", "yaml"],
-        help="Output format",
-    )
-
-    # Inspect command
     inspect_parser = cognition_subparsers.add_parser(
         "inspect",
-        help="Inspect Cognition registry",
+        help="Inspect the registry surfaces cognition resolves against.",
         description=(
-            "Inspect Cognition system registry:\n"
-            "  personas  — List available personas\n"
-            "  clusters  — List available clusters\n"
-            "  providers — List LLM providers"
+            "Real runtime-hub inspection: personas, clusters and providers as "
+            "registered in the runtime registry hub."
         ),
     )
     inspect_parser.add_argument(
@@ -161,306 +362,5 @@ def register_cognition_subcommand(subparsers) -> argparse.ArgumentParser:
         choices=["personas", "clusters", "providers"],
         help="Registry artifact to inspect",
     )
-    inspect_parser.add_argument(
-        "--output",
-        choices=["text", "json", "yaml"],
-        help="Output format",
-    )
-
-    # Trace command
-    trace_parser = cognition_subparsers.add_parser(
-        "trace",
-        help="Show execution trace",
-        description=(
-            "Display detailed execution trace for a Cognition query.\n"
-            "\n"
-            "Output: Timeline of execution steps with metadata"
-        ),
-    )
-    trace_parser.add_argument(
-        "query",
-        help="Query to trace",
-    )
-    trace_parser.add_argument(
-        "--persona",
-        action="append",
-        default=[],
-        help="Persona reference",
-    )
-    trace_parser.add_argument(
-        "--filter",
-        help="Filter trace events by type",
-    )
-    trace_parser.add_argument(
-        "--output",
-        choices=["text", "json", "yaml"],
-        help="Output format",
-    )
-
-    # Replay command
-    replay_parser = cognition_subparsers.add_parser(
-        "replay",
-        help="Replay Cognition execution",
-        description=(
-            "Deterministically replay a previous Cognition execution.\n"
-            "\n"
-            "Output: Replay result with determinism verification"
-        ),
-    )
-    replay_parser.add_argument(
-        "execution_id",
-        help="Execution ID to replay",
-    )
-    replay_parser.add_argument(
-        "--verify-determinism",
-        action="store_true",
-        default=True,
-        help="Verify determinism of replay (default: true)",
-    )
-    replay_parser.add_argument(
-        "--output",
-        choices=["text", "json", "yaml"],
-        help="Output format",
-    )
 
     return cognition_parser
-
-
-def handle_cognition_run(args: argparse.Namespace, wrapper: CLIOutputWrapper) -> int:
-    """Handle `chorais cognition run` command.
-
-    Args:
-        args: Parsed arguments
-        wrapper: CLI output wrapper
-
-    Returns:
-        Exit code
-    """
-    try:
-        # Lazy-load cognition engine
-        runtime = _get_cognition_runtime()
-
-        # For now, return a stub result
-        # In full implementation, would execute through Cognition engine
-        result = {
-            "query": args.query,
-            "personas": args.persona or ["analyst@1.0"],
-            "status": "executed",
-            "result": "Cognition query execution placeholder",
-        }
-
-        # Create execution metadata fragment
-        execution_fragment = NatosFragment(
-            fragment_kind="execution",
-            data={
-                "engine": "cognition",
-                "version": "1.0.0",
-                "persona_count": len(args.persona) or 1,
-            },
-        )
-
-        wrapper.print_success(
-            data=result,
-            envelope_type=NatosEnvelopeType.OUTPUT_JSON,
-            execution_id="cognition-run-001",
-            fragments={"execution": execution_fragment},
-        )
-        return 0
-
-    except Exception as e:
-        wrapper.print_error(
-            error_type="CognitionExecutionError",
-            error_message=str(e),
-            error_details={"query": args.query},
-        )
-        return 1
-
-
-def handle_cognition_explain(args: argparse.Namespace, wrapper: CLIOutputWrapper) -> int:
-    """Handle `chorais cognition explain` command.
-
-    Args:
-        args: Parsed arguments
-        wrapper: CLI output wrapper
-
-    Returns:
-        Exit code
-    """
-    try:
-        result = {
-            "query": args.query,
-            "explanation": "Step-by-step explanation of Cognition processing",
-            "steps": [
-                {"stage": "parse", "status": "complete"},
-                {"stage": "resolve_personas", "status": "complete"},
-                {"stage": "execute", "status": "complete"},
-                {"stage": "format_output", "status": "complete"},
-            ],
-        }
-
-        wrapper.print_success(
-            data=result,
-            envelope_type=NatosEnvelopeType.LANGUAGE_EXPLAIN,
-            execution_id="cognition-explain-001",
-        )
-        return 0
-
-    except Exception as e:
-        wrapper.print_error(
-            error_type="CognitionExplainError",
-            error_message=str(e),
-        )
-        return 1
-
-
-def handle_cognition_inspect(args: argparse.Namespace, wrapper: CLIOutputWrapper) -> int:
-    """Handle `chorais cognition inspect` command.
-
-    Args:
-        args: Parsed arguments
-        wrapper: CLI output wrapper
-
-    Returns:
-        Exit code
-    """
-    try:
-        # Stub registry results
-        registry_data = {
-            "personas": [
-                {"id": "analyst@1.0", "name": "Analyst", "version": "1.0"},
-                {"id": "researcher@1.0", "name": "Researcher", "version": "1.0"},
-                {"id": "engineer@1.0", "name": "Engineer", "version": "1.0"},
-            ],
-            "clusters": [
-                {"id": "arbiter@1.0", "name": "Arbiter", "version": "1.0"},
-            ],
-            "providers": [
-                {"id": "openai", "name": "OpenAI", "available": True},
-                {"id": "anthropic", "name": "Anthropic", "available": True},
-            ],
-        }
-
-        # Return requested artifact
-        if args.artifact == "personas":
-            result = {"personas": registry_data["personas"]}
-        elif args.artifact == "clusters":
-            result = {"clusters": registry_data["clusters"]}
-        else:  # providers
-            result = {"providers": registry_data["providers"]}
-
-        wrapper.print_success(
-            data=result,
-            envelope_type=NatosEnvelopeType.REGISTRY_INSPECTION,
-            execution_id="cognition-inspect-001",
-        )
-        return 0
-
-    except Exception as e:
-        wrapper.print_error(
-            error_type="CognitionInspectError",
-            error_message=str(e),
-        )
-        return 1
-
-
-def handle_cognition_trace(args: argparse.Namespace, wrapper: CLIOutputWrapper) -> int:
-    """Handle `chorais cognition trace` command.
-
-    Args:
-        args: Parsed arguments
-        wrapper: CLI output wrapper
-
-    Returns:
-        Exit code
-    """
-    try:
-        result = {
-            "query": args.query,
-            "execution_id": "exec-cognition-12345",
-            "trace": [
-                {"timestamp": "2026-09-08T14:00:00Z", "event": "query_received"},
-                {"timestamp": "2026-09-08T14:00:01Z", "event": "personas_loaded"},
-                {"timestamp": "2026-09-08T14:00:02Z", "event": "execution_started"},
-                {"timestamp": "2026-09-08T14:00:10Z", "event": "execution_complete"},
-            ],
-        }
-
-        wrapper.print_success(
-            data=result,
-            envelope_type=NatosEnvelopeType.LANGUAGE_TRACE,
-            execution_id="cognition-trace-001",
-        )
-        return 0
-
-    except Exception as e:
-        wrapper.print_error(
-            error_type="CognitionTraceError",
-            error_message=str(e),
-        )
-        return 1
-
-
-def handle_cognition_replay(args: argparse.Namespace, wrapper: CLIOutputWrapper) -> int:
-    """Handle `chorais cognition replay` command.
-
-    Args:
-        args: Parsed arguments
-        wrapper: CLI output wrapper
-
-    Returns:
-        Exit code
-    """
-    try:
-        result = {
-            "execution_id": args.execution_id,
-            "replay_status": "complete",
-            "determinism_verified": args.verify_determinism,
-            "trace_hash_match": True,
-        }
-
-        wrapper.print_success(
-            data=result,
-            envelope_type=NatosEnvelopeType.RUNTIME_REPLAY,
-            execution_id="cognition-replay-001",
-        )
-        return 0
-
-    except Exception as e:
-        wrapper.print_error(
-            error_type="CognitionReplayError",
-            error_message=str(e),
-            error_details={"execution_id": args.execution_id},
-        )
-        return 1
-
-
-def handle_cognition_command(args: argparse.Namespace) -> int:
-    """Main handler for cognition subcommand.
-
-    Args:
-        args: Parsed arguments
-
-    Returns:
-        Exit code
-    """
-    # Initialize output wrapper
-    output_format = getattr(args, "output", None)
-    wrapper = CLIOutputWrapper(cli_name="chorais", output_format=output_format)
-
-    # Route to appropriate handler
-    if args.cognition_command == "run":
-        return handle_cognition_run(args, wrapper)
-    elif args.cognition_command == "explain":
-        return handle_cognition_explain(args, wrapper)
-    elif args.cognition_command == "inspect":
-        return handle_cognition_inspect(args, wrapper)
-    elif args.cognition_command == "trace":
-        return handle_cognition_trace(args, wrapper)
-    elif args.cognition_command == "replay":
-        return handle_cognition_replay(args, wrapper)
-    else:
-        wrapper.print_error(
-            error_type="UnknownCommand",
-            error_message=f"Unknown cognition subcommand: {args.cognition_command}",
-        )
-        return 1

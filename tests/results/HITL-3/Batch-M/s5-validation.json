@@ -1,0 +1,312 @@
+{
+  "summary": {
+    "total_tests": 4,
+    "total_executed": 37,
+    "passed": 37,
+    "failed": 0,
+    "timeout": 0,
+    "skipped": 0,
+    "errors": 0,
+    "pass_rate_percent": 100.0,
+    "total_duration_sec": 1.19
+  },
+  "results": [
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s5_retirement_dark.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s5_retirement_dark.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s5_retirement_dark.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s5_retirement_dark.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s5_retirement_dark.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s5_retirement_dark.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s5_retirement_dark.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s5_retirement_dark.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s5_retirement_dark.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s5_retirement_dark.py",
+      "test_name": "test_9",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s5_retirement_dark.py",
+      "test_name": "test_10",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s5_retirement_dark.py",
+      "test_name": "test_11",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s5_retirement_unit.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s5_retirement_unit.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s5_retirement_unit.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s5_retirement_unit.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s5_retirement_unit.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s5_retirement_unit.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s5_retirement_unit.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s5_retirement_unit.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s5_retirement_unit.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s5_retirement_unit.py",
+      "test_name": "test_9",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s5_retirement_unit.py",
+      "test_name": "test_10",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s5_retirement_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s5_retirement_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s5_retirement_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s5_retirement_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s5_retirement_golden.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s5_retirement_golden.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s5_retirement_golden.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/integration/test_hitl_3_batch_m_s5_retirement_integration.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.17,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/integration/test_hitl_3_batch_m_s5_retirement_integration.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.17,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/integration/test_hitl_3_batch_m_s5_retirement_integration.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.17,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/integration/test_hitl_3_batch_m_s5_retirement_integration.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.17,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/integration/test_hitl_3_batch_m_s5_retirement_integration.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.17,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/integration/test_hitl_3_batch_m_s5_retirement_integration.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.17,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/integration/test_hitl_3_batch_m_s5_retirement_integration.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.17,
+      "error_message": "",
+      "suggestion": ""
+    }
+  ],
+  "status": "pass"
+}

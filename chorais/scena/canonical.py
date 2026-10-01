@@ -353,7 +353,7 @@ class CanonicalTransition:
     
     from_: str
     to: str
-    type: str = "default"  # canonical transition type (X.5.3.0.A): "default"|"conditional"|"error"|"always"
+    type: str = "default"  # canonical transition type (X.5.3.0.A + Batch M R-C): "default"|"goto"|"conditional"|"error"|"always"
     condition: str | None = None  # guard expression (implementation detail; carried from ExpandedTransition)
     metadata: CanonicalMetadata | None = None
     index: int = 0  # canonical transition index

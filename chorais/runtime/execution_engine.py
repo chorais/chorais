@@ -9,7 +9,7 @@ from chord.ir.types import (
     AssemblyIR,
     ClusterEffectiveIR,
     ClusterIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     PersonaEffectiveIR,
     PersonaIR,
 )
@@ -168,10 +168,10 @@ class ExecutionEngine:
 
     def execute_assembly(
         self,
-        assembly_ir: AssemblyIR | EffectiveAssemblyIR,
+        assembly_ir: AssemblyIR | AssemblyEffectiveIR,
         input_data: Any,
     ) -> AssemblyResult:
-        if not isinstance(assembly_ir, (AssemblyIR, EffectiveAssemblyIR)):
+        if not isinstance(assembly_ir, (AssemblyIR, AssemblyEffectiveIR)):
             raise ExecutionEngineDispatchError("assembly", "invalid assembly IR type")
         context = self._build_context("assembly", assembly_ir, input_data)
         engine_logs: list[str] = []

@@ -15,7 +15,7 @@ Out of scope and delegated:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, is_dataclass, replace
 from datetime import datetime, timezone
 from enum import Enum
 import re
@@ -1575,16 +1575,70 @@ def _entry_hash(entry: Any) -> str:
     return canonical_hash(payload)
 
 
+# Q-M2.1-4 (x8133): hub construction stamps RegistryLifecycleMetadata with
+# wall-clock timestamps. They are audit/observability data but must not
+# participate in deterministic replay identity, so lifecycle stamps are
+# normalised to this sentinel for hashing purposes only. The sentinel renders
+# as 1970-01-01T00:00:00Z in canonical JSON, keeping hashes auditable.
+_LIFECYCLE_HASH_SENTINEL = datetime(1970, 1, 1, tzinfo=timezone.utc)
+
+
+def _normalise_lifecycle_stamps(value: Any) -> Any:
+    """Return a hash-stable projection of governance metadata carriers.
+
+    Q-M2.1-4 (x8133 closure determination): lifecycle stamps — authored or
+    hub-stamped — must not influence deterministic identity calculations.
+    Frozen dataclasses are rebuilt via ``replace`` (no mutation); the caller's
+    original object is never altered. Other datetimes (e.g. authored
+    ``ScenaConfig.created_at``) remain in identity by design.
+    """
+    try:
+        if not is_dataclass(value) or isinstance(value, type):
+            return value
+        lifecycle = getattr(value, "lifecycle", None)
+        if (
+            lifecycle is None
+            or not is_dataclass(lifecycle)
+            or isinstance(lifecycle, type)
+        ):
+            return value
+        if isinstance(
+            getattr(lifecycle, "creation_timestamp", None), datetime
+        ) and isinstance(getattr(lifecycle, "update_timestamp", None), datetime):
+            return replace(
+                value,
+                lifecycle=replace(
+                    lifecycle,
+                    creation_timestamp=_LIFECYCLE_HASH_SENTINEL,
+                    update_timestamp=_LIFECYCLE_HASH_SENTINEL,
+                ),
+            )
+        return value
+    except (TypeError, ValueError):
+        return value
+
+
+def _stable_value(value: Any) -> Any:
+    """Recursively normalise hash-payload values (Q-M2.1-4 Vector 3).
+
+    Lifecycle-stamped governance dataclasses also reach deterministic identity
+    nested inside dict values (e.g. enforcement_decisions[*].replay_metadata
+    .governance_contract from the X9 trace snapshot); the original shallow
+    Mapping branch let them pass at depth. Lifecycle-stamp normalisation now
+    applies at every level.
+    """
+    if isinstance(value, Mapping):
+        return {k: _stable_value(value[k]) for k in sorted(value)}
+    return _normalise_lifecycle_stamps(value)
+
+
 def _stable_meta(metadata: Mapping[str, Any]) -> dict[str, Any]:
     normalized: dict[str, Any] = {}
     for key in sorted(metadata):
         value = metadata[key]
         if key == "runtime_context":
             continue
-        if isinstance(value, Mapping):
-            normalized[key] = {k: value[k] for k in sorted(value)}
-        else:
-            normalized[key] = value
+        normalized[key] = _stable_value(value)
     return normalized
 
 

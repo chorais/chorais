@@ -1,0 +1,436 @@
+======================================================================
+CHORD TEST RUNNER REPORT
+======================================================================
+
+Tests discovered:  1192 files
+Tests executed:    17252
+Tests passed:      17240 ✓
+Tests failed:      12 ✗
+Tests timed out:   0 ⏱
+Tests skipped:     17 ○
+Tests with errors: 0 ⚠
+Pass rate:         99.9%
+Total duration:    131.10s
+
+FAILURES:
+----------------------------------------------------------------------
+
+Test: tests/mvp/cli/test_cli_golden_x104.py::<multiple>
+Status: FAILED
+Duration: 1.21s
+Error: 5 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+STDOUT:
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 5 items
+
+tests/mvp/cli/test_cli_golden_x104.py FFFFF                              [100%]
+
+=================================== FAILURES ===================================
+_________ TestCliGoldenX104.test_explain_outputs_all_pipeline_sections _________
+/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/argparse.py:1943: in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/argparse.py:2188: in _parse_known_args
+    stop_index = consume_positionals(start_index)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/argparse.py:2141: in consume_positionals
+    take_action(action, args)
+/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/argparse.py:2003: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/argparse.py:2523: in _get_values
+    self._check_value(action, value[0])
+/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/argparse.py:2573: in _check_value
+    raise ArgumentError(action, msg % args)
+E   argparse.ArgumentError: argument command: inval
+
+Test: tests/mvp/ensemble/test_x10n2_migration_integration.py::<multiple>
+Status: FAILED
+Duration: 0.87s
+Error: 1 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+STDOUT:
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 3 items
+
+tests/mvp/ensemble/test_x10n2_migration_integration.py F..               [100%]
+
+=================================== FAILURES ===================================
+________ TestX10N2MigrationIntegration.test_core_vs_ecosystem_cli_split ________
+/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/argparse.py:1943: in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/argparse.py:2188: in _parse_known_args
+    stop_index = consume_positionals(start_index)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/argparse.py:2141: in consume_positionals
+    take_action(action, args)
+/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/argparse.py:2003: in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/argparse.py:2523: in _get_values
+    self._check_value(action, value[0])
+/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/argparse.py:2573: in _check_value
+    raise ArgumentError(action, msg % args)
+E   argparse.ArgumentError: argument command: inval
+
+Test: tests/test_provider_systems_x286.py::<multiple>
+Status: FAILED
+Duration: 0.58s
+Error: 13 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+STDOUT:
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 24 items
+
+tests/test_provider_systems_x286.py FFFFFFFFFFF...........FF             [100%]
+
+=================================== FAILURES ===================================
+______________ TestProviderCertification.test_create_certificate _______________
+tests/test_provider_systems_x286.py:28: in test_create_certificate
+    cert = self.cert_engine.create_certificate(
+chorais/providers/certification.py:50: in create_certificate
+    signature_data = f"{certificate_id}_{provider_id}_{certificate_scope.value}_{now}"
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'str' object has no attribute 'value'
+_____________ TestProviderCertification.test_validate_certificate ______________
+tests/test_provider_systems_x286.py:46: in test_validate_certificate
+    cert = self.cert_engine.create_certificate(
+chorais/providers/certification.py:50: in create_certificate
+    signature_data = f"{certificate_id}_{provider_id}_{certificate_scope.value}_{now}"
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'str' object has no attribute 'value'
+______________ TestProviderCertification.test_certificate_expiry _______________
+tests/test_provider_systems_x286.py:61: in test_certificate_expiry
+    cert = self.cert_engine.create_certificate(
+chorais/providers/certification.py:50: in create_certificate
+    signature_data = f"{certificate_id}_{provider_id}_{certificate_scope.value}_{now}"
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'str' object has no attribute 'value
+
+Test: tests/test_golden_ingestion.py::<multiple>
+Status: FAILED
+Duration: 9.43s
+Error: 1 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+STDOUT:
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 2 items
+
+tests/test_golden_ingestion.py ..                                       [100%]
+
+=================================== FAILURES ===================================
+_ TestGoldenIngestion.test_canonical_scena_matches_golden (fixture='invocations') _
+tests/test_golden_ingestion.py:71: in test_canonical_scena_matches_golden
+    self.assertEqual(_stable_json(actual), _stable_json(expected))
+E   AssertionError: '{\n [1240 chars]h": "b2aec57a0b6ca6e3d40c136ca2cac6a6ec94ac1de[5507 chars]}\n}' != '{\n [1240 chars]h": "88fea77b0453951670ca51ba418c6ab1005e6ccec[5499 chars]}\n}'
+E   Diff is 7207 characters long. Set self.maxDiff to None to see it.
+=========================== short test summary info ============================
+SUBFAILED(fixture='invocations') tests/test_golden_ingestion.py::TestGoldenIngestion::test_canonical_scena_matches_golden
+========================= 1 failed, 2 passed in 9.07s ==========================
+
+
+Test: tests/test_golden_runtime.py::<multiple>
+Status: FAILED
+Duration: 14.69s
+Error: 9 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+STDOUT:
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 4 items
+
+tests/test_golden_runtime.py ....                               [100%]
+
+=================================== FAILURES ===================================
+_ TestGoldenRuntime.test_executable_plan_matches_golden (fixture='invocations') _
+tests/test_golden_runtime.py:79: in test_executable_plan_matches_golden
+    self.assertEqual(_stable_json(actual), _stable_json(expected))
+E   AssertionError: '{\n [876 chars]    "default_timeout": 30,\n              "url[1357 chars]}\n}' != '{\n [876 chars]    "timeout": 30,\n              "url": "http[1349 chars]}\n}'
+E   Diff is 2444 characters long. Set self.maxDiff to None to see it.
+_ TestGoldenRuntime.test_runtime_context_matches_golden (fixture='invocations') _
+tests/test_golden_runtime.py:54: in test_runtime_context_matches_golden
+    self.assertEqual(_stable_json(actual), _stable_json(expected))
+E   AssertionError: '{\n [1002 chars]    "default_timeout": 30,\n              "url[1334 chars]}\n}' != '{\n [1002 chars]    "timeout": 30,\n              "url": "http[1318 chars]}\n}'
+E   Diff is 2603 characters long. Set self.maxDiff to None to see it.
+___ TestGoldenRuntime.test_runtime_result_matches_golden (fixture='simple') ____
+tests/test_golden_runtime.py:92: in test_runtime_result_matches_golden
+    self.assertEqual(_stable_json(actual), _stable_json(expected))
+E   AssertionError: '{\n [20 chars]s": {\n    "__last_error__": {\n      "code": [4860 chars]]\n}' != '{\n [20 chars]s": {},\n  "canonical_errors": [],\n  "debug_s[3721 chars]]\n}'
+E   Diff is 6921 characters long. Set self.maxDiff to None to see it.
+_ TestGoldenRuntime.test_runtime_
+
+Test: tests/unit/test_ast.py::<multiple>
+Status: FAILED
+Duration: 0.45s
+Error: 1 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+STDOUT:
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 12 items
+
+tests/unit/test_ast.py ......F.....                                      [100%]
+
+=================================== FAILURES ===================================
+____________ TestChordAstParser.test_full_chorus_declaration_parses ____________
+tests/unit/test_ast.py:192: in test_full_chorus_declaration_parses
+    ast = parse_chord_text(text)
+          ^^^^^^^^^^^^^^^^^^^^^^
+chord/parser/ast.py:2017: in parse_chord_text
+    raise listener.to_chord_parse_error(filename=filename)
+E   chord.errors.ChordParseError: [chord.parse_error] mismatched input near 'timeout' expected '[', '}' at line 8:17 | kind=mismatched_input; offending_token=timeout; expected_tokens=['[', '}']; snippet=    execution: { timeout 30 }\n                 ^
+=========================== short test summary info ============================
+FAILED tests/unit/test_ast.py::TestChordAstParser::test_full_chorus_declaration_parses
+========================= 1 failed, 11 passed in 0.21s =========================
+
+
+Test: tests/unit/runtime/fastlane/test_fastlane_caches_x30.py::<multiple>
+Status: FAILED
+Duration: 3.82s
+Error: 3 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+STDOUT:
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 18 items
+
+tests/unit/runtime/fastlane/test_fastlane_caches_x30.py .............FFF [ 88%]
+..                                                                       [100%]
+
+=================================== FAILURES ===================================
+________ TestFastlaneCertificationCacheBasic.test_put_certificate_chain ________
+tests/unit/runtime/fastlane/test_fastlane_caches_x30.py:210: in test_put_certificate_chain
+    snapshot = cache.put_certificate_chain(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'FastlaneCertificationCache' object has no attribute 'put_certificate_chain'
+____ TestFastlanePluginMetadataCacheBasic.test_put_and_get_plugin_manifest _____
+tests/unit/runtime/fastlane/test_fastlane_caches_x30.py:241: in test_put_and_get_plugin_manifest
+    assert retrieved is not None
+E   assert None is not None
+_____ TestFastlanePluginMetadataCacheBasic.test_plugin_metadata_ttl_expiry _____
+tests/unit/runtime/fastlane/test_fastlane_caches_x30.py:256: in test_plugin_metadata_ttl_expiry
+    assert cache.get_plugin_manifest("manifest_hash_1") is not None
+E   AssertionError: assert None is not None
+E    +  where None = get_plugin_manifest('manifest_hash_1')
+E    +    where get_plugin_manifest = <chorais.runtime.fastlane.plugin_metadata.FastlanePluginMetadataCache object at 0x10b569340>.get_plugin_manifest
+=========================== short test summary info ============================
+FAILED tests/unit/runtime/fastlane/test_fastlane_caches_x30.py::TestFastlaneCertificationCacheBasic::test_put_certificate_chain
+FAILED tests/unit/runtime/fastlane/test_fastlane_caches_x30
+
+Test: tests/unit/test_bootstrap_governance_x881.py::<multiple>
+Status: FAILED
+Duration: 0.49s
+Error: 6 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+STDOUT:
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 15 items
+
+tests/unit/test_bootstrap_governance_x881.py FFF.....FF....F             [100%]
+
+=================================== FAILURES ===================================
+_ TestBootstrapGovernanceEnforcement.test_governed_executor_allows_approved_execution _
+tests/unit/test_bootstrap_governance_x881.py:99: in test_governed_executor_allows_approved_execution
+    executor = _GovernedBootstrapStageExecutor(governor_runtime=mock_governor)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _GovernedBootstrapStageExecutor.__init__() missing 1 required positional argument: 'stage_executor'
+_ TestBootstrapGovernanceEnforcement.test_governed_executor_blocks_denied_execution _
+tests/unit/test_bootstrap_governance_x881.py:48: in test_governed_executor_blocks_denied_execution
+    executor = _GovernedBootstrapStageExecutor(governor_runtime=mock_governor)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _GovernedBootstrapStageExecutor.__init__() missing 1 required positional argument: 'stage_executor'
+_____ TestNoShadowGovernance.test_bootstrap_executor_calls_check_and_gate ______
+tests/unit/test_bootstrap_governance_x881.py:166: in test_bootstrap_executor_calls_check_and_gate
+    executor = _GovernedBootstrapStageExecutor(governor_runtime=mock_governor)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _GovernedBootstrapStageExecutor.__init__() missing 1 required positional argument: 'stage_executor'
+_ TestMetadataCompleteness.test_executor_allows_ungoverned_flow_without
+
+Test: tests/unit/test_cross_engine_audit_x2021.py::<multiple>
+Status: FAILED
+Duration: 0.47s
+Error: 7 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+STDOUT:
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 32 items
+
+tests/unit/test_cross_engine_audit_x2021.py ..............FFF.FFF....... [ 87%]
+...F                                                                     [100%]
+
+=================================== FAILURES ===================================
+_______ TestCanonicalHashAlignment.test_all_upstream_hashes_locked_run1 ________
+tests/unit/test_cross_engine_audit_x2021.py:436: in test_all_upstream_hashes_locked_run1
+    assert len(hash_value) == 64, f"{hash_name} not 64-char hex"
+E   AssertionError: capability_matrix_hash not 64-char hex
+E   assert 62 == 64
+E    +  where 62 = len('c7d1e9f3a6b0c4d8e2f6a0b4c8d2e6f0a4b8c2d6e0f4a8b2c6d0e4f8a2b6c7')
+_______ TestCanonicalHashAlignment.test_all_upstream_hashes_locked_run2 ________
+tests/unit/test_cross_engine_audit_x2021.py:442: in test_all_upstream_hashes_locked_run2
+    assert len(hash_value) == 64, f"{hash_name} not 64-char hex"
+E   AssertionError: capability_matrix_hash not 64-char hex
+E   assert 62 == 64
+E    +  where 62 = len('c7d1e9f3a6b0c4d8e2f6a0b4c8d2e6f0a4b8c2d6e0f4a8b2c6d0e4f8a2b6c7')
+_______ TestCanonicalHashAlignment.test_all_upstream_hashes_locked_run3 ________
+tests/unit/test_cross_engine_audit_x2021.py:448: in test_all_upstream_hashes_locked_run3
+    assert len(hash_value) == 64, f"{hash_name} not 64-char hex"
+E   AssertionError: capability_matrix_hash not 64-char hex
+E   assert 62 == 64
+E    +  where 62 = len('c7d1e9f3a6b0c4d8e2f6a0b4c8d2e6f0a4b8c2d6e0f4a8b2c6d0e4f8a2b6c7')
+___ TestCanonicalHashAlignment.test_canonical_alignment_hash_stability_run1 ____
+tests/unit/test_cross_engine_audit_x2021.py:474: in test_canonical_alignm
+
+Test: tests/unit/test_drift_detection_framework_x28.py::<multiple>
+Status: FAILED
+Duration: 0.64s
+Error: 4 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+STDOUT:
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 47 items
+
+tests/unit/test_drift_detection_framework_x28.py .F..F.F................ [ 48%]
+.........F..............                                                 [100%]
+
+=================================== FAILURES ===================================
+_____________ TestDriftObservation.test_observation_canonical_hash _____________
+tests/unit/test_drift_detection_framework_x28.py:120: in test_observation_canonical_hash
+    assert obs1.canonical_hash() == obs2.canonical_hash()
+E   AssertionError: assert '31e61c1bec90...0fd95d9c4044f' == '74186a865a47...4fd246761a5ce'
+E     
+E     - 74186a865a4791c6e3a3560978f37277100fd76ada9e97db3a84fd246761a5ce
+E     + 31e61c1bec901a0f4705a986faf821900a8aa46793893fabab10fd95d9c4044f
+_________________ TestDriftContext.test_context_canonical_hash _________________
+tests/unit/test_drift_detection_framework_x28.py:170: in test_context_canonical_hash
+    assert context1.canonical_hash() == context2.canonical_hash()
+E   AssertionError: assert 'd828cc93c4be...cc34c71969094' == '4e0b83e9fb7d...5b435d7d2b79b'
+E     
+E     - 4e0b83e9fb7da3e4dffeac936fa80fe695288dd60ca080f48765b435d7d2b79b
+E     + d828cc93c4bebbfcb3a14d5705f6083c27c54c997ec31cab9c2cc34c71969094
+__________ TestSchemaVersionDriftDetector.test_version_skew_two_nodes __________
+tests/unit/test_drift_detection_framework_x28.py:206: in test_version_skew_two_nodes
+    assert drift.severity == DriftSeverity.WARNING
+E   AssertionError: assert <DriftSeverity.ERROR: 'error'> == <DriftSeverity.WARNING: 'warning'>
+E    +  where <DriftSeverity.ERROR: 'error'> = DriftDetectionResult(drift_id='1d7f9762-1978-4b22-a65
+
+Test: tests/unit/test_runtime_api_freeze_x141.py::<multiple>
+Status: FAILED
+Duration: 1.26s
+Error: 1 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+STDOUT:
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 11 items
+
+tests/unit/test_runtime_api_freeze_x141.py .F.........                   [100%]
+
+=================================== FAILURES ===================================
+___________ TestRuntimeAPIFreezeX141.test_cli_schema_snapshot_frozen ___________
+tests/unit/test_runtime_api_freeze_x141.py:248: in test_cli_schema_snapshot_frozen
+    observed = _parse_cli_schema()
+               ^^^^^^^^^^^^^^^^^^^
+tests/unit/test_runtime_api_freeze_x141.py:45: in _parse_cli_schema
+    for name, subparser in sorted(subparsers_action.choices.items()):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'list' object has no attribute 'items'
+=========================== short test summary info ============================
+FAILED tests/unit/test_runtime_api_freeze_x141.py::TestRuntimeAPIFreezeX141::test_cli_schema_snapshot_frozen
+========================= 1 failed, 10 passed in 0.84s =========================
+
+
+Test: tests/unit/test_stress_test_alignment_pass_3_x1023.py::<multiple>
+Status: FAILED
+Duration: 0.54s
+Error: 10 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+STDOUT:
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 27 items
+
+tests/unit/test_stress_test_alignment_pass_3_x1023.py .F..F.....F..F.F.. [ 66%]
+F.F..FFF.                                                                [100%]
+
+=================================== FAILURES ===================================
+_ TestHighConcurrencyMetadataAlignment.test_metadata_normalization_consistency _
+tests/unit/test_stress_test_alignment_pass_3_x1023.py:258: in test_metadata_normalization_consistency
+    assert len(set(hashes)) == 1, "Metadata normalization non-deterministic"
+E   AssertionError: Metadata normalization non-deterministic
+E   assert 5 == 1
+E    +  where 5 = len({'25e9d23f084e6f930446ae5f7704fabaf4d1802ce9246cda1d847fa03fd281d3', '45967ce6515fb4c3a085d0c577e9d480d1158fefcb872f43...4f7b4c4643fec708f71678a865bebcaca4b020a3338b369cc', 'c1dc0d568bbf43c7635743bd4ed44cf08f7c46de4b8a518de4c4b9a18e2065f0'})
+E    +    where {'25e9d23f084e6f930446ae5f7704fabaf4d1802ce9246cda1d847fa03fd281d3', '45967ce6515fb4c3a085d0c577e9d480d1158fefcb872f43...4f7b4c4643fec708f71678a865bebcaca4b020a3338b369cc', 'c1dc0d568bbf43c7635743bd4ed44cf08f7c46de4b8a518de4c4b9a18e2065f0'} = set(['7ec535cf321dca74f7b4c4643fec708f71678a865bebcaca4b020a3338b369cc', '45967ce6515fb4c3a085d0c577e9d480d1158fefcb872f43...7635743bd4ed44cf08f7c46de4b8a518de4c4b9a18e2065f0', '25e9d23f084e6f930446ae5f7704fabaf4d1802ce9246cda1d847fa03fd281d3'])
+_ TestHighConcurrencyMetadataAlignment.test_high_concurrency_metadata_zero_drift _
+tests/unit/test_stress_test_alignment_pass_3_x1023.py:311: in test_high_concurrency_metadata_zero_drift
+    assert len(set(hashes)) == 1, "Zero-drift tolerance violated in 
+
+======================================================================

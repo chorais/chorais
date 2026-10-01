@@ -13,7 +13,7 @@ from datetime import datetime
 from typing import Any
 
 from chorais.execution.types import Event, ExecutionContext, ExecutionLogEntry
-from chord.ir.types import EffectiveAssemblyIR
+from chord.ir.types import AssemblyEffectiveIR
 
 
 class NodeExecutionError(Exception):
@@ -61,7 +61,7 @@ class ErrorRouter:
         node_id: str,
         error: Exception,
         context: ExecutionContext,
-        effective_ir: EffectiveAssemblyIR,
+        effective_ir: AssemblyEffectiveIR,
         fail_fast: bool = False,
     ) -> list[str]:
         """
@@ -150,7 +150,7 @@ class ErrorRouter:
     # Helpers
     # ------------------------------------------------------------------
 
-    def _get_error_routes(self, effective_ir: EffectiveAssemblyIR) -> list[Any]:
+    def _get_error_routes(self, effective_ir: AssemblyEffectiveIR) -> list[Any]:
         """Return the error routes from the graph, or an empty list."""
         if not hasattr(effective_ir.graph, "error_routes"):
             return []

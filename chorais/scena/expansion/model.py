@@ -95,6 +95,7 @@ class ExpandedTransition:
     from_: str
     to: str
     condition: str | None
+    kind: str = "default"  # authored transition kind (TransitionIR.kind): "goto"|"when"|"on_error"|"default"
     metadata: ExpandedMetadata = field(default_factory=ExpandedMetadata)
     origin: ExpansionOrigin = field(default_factory=ExpansionOrigin)
     index: int | None = None
@@ -110,6 +111,7 @@ class ExpandedTransition:
             "from_": self.from_,
             "to": self.to,
             "condition": self.condition,
+            "kind": self.kind,
             "metadata": self.metadata.to_dict(),
             "origin": self.origin.to_dict(),
             "index": self.index,

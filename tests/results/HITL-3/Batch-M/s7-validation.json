@@ -1,0 +1,440 @@
+{
+  "summary": {
+    "total_tests": 4,
+    "total_executed": 53,
+    "passed": 53,
+    "failed": 0,
+    "timeout": 0,
+    "skipped": 0,
+    "errors": 0,
+    "pass_rate_percent": 100.0,
+    "total_duration_sec": 2.39
+  },
+  "results": [
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s7_cli_mode_b_dark.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s7_cli_mode_b_dark.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s7_cli_mode_b_dark.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s7_cli_mode_b_dark.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s7_cli_mode_b_dark.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s7_cli_mode_b_dark.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s7_cli_mode_b_dark.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s7_cli_mode_b_dark.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s7_cli_mode_b_dark.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s7_cli_mode_b_dark.py",
+      "test_name": "test_9",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/dark/test_hitl_3_batch_m_s7_cli_mode_b_dark.py",
+      "test_name": "test_10",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_9",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_10",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_11",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_12",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_13",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_14",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_15",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_16",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_17",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_18",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_19",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_20",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_21",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_22",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_23",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "test_24",
+      "status": "passed",
+      "duration_sec": 0.09,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/integration/test_hitl_3_batch_m_s7_cli_mode_b_integration.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/integration/test_hitl_3_batch_m_s7_cli_mode_b_integration.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/integration/test_hitl_3_batch_m_s7_cli_mode_b_integration.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/integration/test_hitl_3_batch_m_s7_cli_mode_b_integration.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/integration/test_hitl_3_batch_m_s7_cli_mode_b_integration.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/integration/test_hitl_3_batch_m_s7_cli_mode_b_integration.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/integration/test_hitl_3_batch_m_s7_cli_mode_b_integration.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/integration/test_hitl_3_batch_m_s7_cli_mode_b_integration.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s7_cli_mode_b_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.27,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s7_cli_mode_b_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.27,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s7_cli_mode_b_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.27,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s7_cli_mode_b_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.27,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s7_cli_mode_b_golden.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.27,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s7_cli_mode_b_golden.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.27,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s7_cli_mode_b_golden.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.27,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s7_cli_mode_b_golden.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.27,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s7_cli_mode_b_golden.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 0.27,
+      "error_message": "",
+      "suggestion": ""
+    }
+  ],
+  "status": "pass"
+}

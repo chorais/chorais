@@ -26,7 +26,7 @@ from chord.ir.types import (
     BooleanIR,
     ClusterEffectiveIR,
     ClusterIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     ListIR,
     MapIR,
     NullIR,
@@ -561,7 +561,7 @@ _AnyIR = (
     | ClusterIR
     | ClusterEffectiveIR
     | AssemblyIR
-    | EffectiveAssemblyIR
+    | AssemblyEffectiveIR
 )
 
 
@@ -583,7 +583,7 @@ class ExecutionContextBuilder:
             | ClusterIR
             | ClusterEffectiveIR
             | AssemblyIR
-            | EffectiveAssemblyIR
+            | AssemblyEffectiveIR
         ),
         input_data: Any = None,
     ) -> ExecutionContext:
@@ -617,7 +617,7 @@ class ExecutionContextBuilder:
             persona_id = f"{ir.name}@{ir.version}"
         elif isinstance(ir, (ClusterIR, ClusterEffectiveIR)):
             cluster_id = f"{ir.name}@{ir.version}"
-        elif isinstance(ir, (AssemblyIR, EffectiveAssemblyIR)):
+        elif isinstance(ir, (AssemblyIR, AssemblyEffectiveIR)):
             assembly_id = f"{ir.name}@{ir.version}"
 
         ir_fields = self._get_ir_fields(ir)
@@ -667,7 +667,7 @@ class ExecutionContextBuilder:
             | ClusterIR
             | ClusterEffectiveIR
             | AssemblyIR
-            | EffectiveAssemblyIR
+            | AssemblyEffectiveIR
         ),
     ) -> dict[str, ValueIR]:
         """Extract the relevant field dict from any IR type."""
@@ -678,7 +678,7 @@ class ExecutionContextBuilder:
             merged.update(ir.cognition)
             merged.update(ir.config)
             return merged
-        if isinstance(ir, (AssemblyIR, EffectiveAssemblyIR)):
+        if isinstance(ir, (AssemblyIR, AssemblyEffectiveIR)):
             return ir.metadata
         return {}
 

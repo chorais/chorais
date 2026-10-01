@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
-from chord.ir.types import EffectiveAssemblyIR
+from chord.ir.types import AssemblyEffectiveIR
 
 from .types import ExecutionResult
 
@@ -30,7 +30,7 @@ class ExecutionEngine(ABC):
     Abstract base class for all Chord execution engines.
 
     Execution engines are responsible for orchestrating the deterministic
-    execution of an assembly graph. They consume EffectiveAssemblyIR and
+    execution of an assembly graph. They consume AssemblyEffectiveIR and
     produce ExecutionResult.
 
     Subclasses may implement different execution strategies (synchronous,
@@ -42,12 +42,12 @@ class ExecutionEngine(ABC):
     """
 
     @abstractmethod
-    def run(self, effective_ir: EffectiveAssemblyIR) -> ExecutionResult:
+    def run(self, effective_ir: AssemblyEffectiveIR) -> ExecutionResult:
         """
         Execute an assembly and return the result.
 
         Args:
-            effective_ir: The EffectiveAssemblyIR to execute (output of Task 4).
+            effective_ir: The AssemblyEffectiveIR to execute (output of Task 4).
 
         Returns:
             ExecutionResult containing:

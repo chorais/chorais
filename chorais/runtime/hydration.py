@@ -28,6 +28,16 @@ Constraints honoured here:
   hydrated as-is.
 - ``origins`` is used for provenance (MetadataEnvelope is deferred).
 - PersonaIR / EffectiveIR inputs are read-only: hydration never mutates them.
+
+Batch M — M.1 (provider-surface row-12, ruling R-C Hybrid): scena provider
+hydration accepts both the canonical map form
+(``alias: { provider: "backend", ... }``) and the legacy string form
+(``alias: "backend"``) as an explicit, documented compatibility pathway at
+the hydration boundary. Authored chord sources require the map form at scena
+scope (``ScenaProviderEntry ::= ReferencePart ":" Map``). Both forms
+canonicalise to the single internal form ``provider_config[alias] =
+backend_name``; residual map keys are preserved as the instance's runtime
+``config``.
 """
 
 from __future__ import annotations
@@ -819,33 +829,67 @@ class RuntimeHydrationLayer:
         provider_config: dict[str, Any] = {}
         values = effective_ir.providers.values
         for index, alias in enumerate(sorted(values.keys())):
-            provider_name = value_to_python(values[alias])
-            if not isinstance(provider_name, str) or not provider_name:
+            raw_value = values[alias]
+            python_value = value_to_python(raw_value)
+            config: dict[str, Any] = {}
+            if isinstance(raw_value, MapIR):
+                # Batch M row-12 (ruling R-C Hybrid): the map form is the
+                # canonical authored representation. ``provider`` names the
+                # backend; residual keys are carried as the instance's runtime
+                # config so map-form semantics are fully preserved.
+                if "provider" not in python_value:
+                    raise ProviderHydrationError(
+                        provider=alias,
+                        message=(
+                            f"provider '{alias}' map form requires a "
+                            "'provider' key naming the backend"
+                        ),
+                    )
+                backend_name = python_value["provider"]
+                if not isinstance(backend_name, str) or not backend_name:
+                    raise ProviderHydrationError(
+                        provider=alias,
+                        message=(
+                            f"provider '{alias}' 'provider' key must be a "
+                            "non-empty string"
+                        ),
+                    )
+                config = {
+                    key: value
+                    for key, value in python_value.items()
+                    if key != "provider"
+                }
+            elif isinstance(python_value, str) and python_value:
+                # Row-12 R-C compatibility pathway: the legacy string form is
+                # accepted only at this hydration boundary (authored scena
+                # sources require the map form since the grammar narrowing).
+                backend_name = python_value
+            else:
                 raise ProviderHydrationError(
                     provider=alias,
                     message=f"provider '{alias}' resolved to a non-string name",
                 )
             try:
-                adapter = hub.get_provider(provider_name)
+                adapter = hub.get_provider(backend_name)
             except Exception as exc:
                 raise ProviderHydrationError(
                     provider=alias,
-                    message=f"provider '{provider_name}' is not available at runtime",
+                    message=f"provider '{backend_name}' is not available at runtime",
                     underlying=exc,
                 ) from exc
             providers[alias] = RuntimeProviderInstance(
                 alias=alias,
-                provider_name=provider_name,
-                config={},
+                provider_name=backend_name,
+                config=config,
                 ordering_index=index,
                 adapter=adapter,
             )
-            provider_config[alias] = provider_name
+            provider_config[alias] = backend_name
             logs.append(
                 HydrationLogEntry(
                     timestamp=ts,
                     step="provider",
-                    resolved_object=provider_name,
+                    resolved_object=backend_name,
                     provenance=effective_ir.origins.get(alias, ""),
                     ordering_index=index,
                 )

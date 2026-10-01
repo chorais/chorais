@@ -214,6 +214,7 @@ class TransitionValidationPass(ValidationPass):
                     from_=transition.from_,
                     to=transition.to,
                     condition=transition.condition,
+                    kind=transition.kind,
                     metadata=ValidatedMetadata(
                         values=dict(metadata_obj.values),
                         schema=metadata_schema,

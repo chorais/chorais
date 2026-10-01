@@ -133,6 +133,10 @@ def _normalise_predicate(trans: CanonicalTransition) -> PredicateIR:
         return PredicateIR(kind="error")
     if kind == "always":
         return PredicateIR(kind="always")
+    if kind == "goto":
+        # Authored goto: unconditional edge — always-fires predicate
+        # (ratified Batch M / M.2.1 R-C mapping table).
+        return PredicateIR(kind="always")
     if trans.condition:
         normalised = trans.condition.strip()
         return PredicateIR(kind="conditional", expression=normalised, raw=trans.condition)
@@ -149,7 +153,6 @@ class ExecutablePlanBuilder:
     """Transforms a CanonicalScena + PersonaRuntimeContext into a deterministic ExecutablePlan."""
 
     governance_resolver: Callable[[str], Mapping[str, Any] | None]
-    provider_registry: Mapping[str, Any]
     tool_registry: Mapping[str, Any]
 
     def build(

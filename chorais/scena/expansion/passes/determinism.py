@@ -124,6 +124,7 @@ class ExpansionDeterminismPass:
                 from_=transition.from_,
                 to=transition.to,
                 condition=transition.condition,
+                kind=transition.kind,
                 metadata=ExpandedMetadata(
                     values=_sort_nested(dict(transition.metadata.values)),
                     origin=transition.metadata.origin,
@@ -156,6 +157,7 @@ class ExpansionDeterminismPass:
                 from_=transition.from_,
                 to=transition.to,
                 condition=transition.condition,
+                kind=transition.kind,
                 metadata=transition.metadata,
                 origin=transition.origin,
                 index=idx,

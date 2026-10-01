@@ -156,6 +156,7 @@ class DeterminismValidationPass(ValidationPass):
                 to=transition.to,
                 index=index,
                 condition=transition.condition,
+                kind=transition.kind,
                 metadata=_normalized_metadata(transition.metadata),
                 is_valid=transition.is_valid,
                 error=transition.error,

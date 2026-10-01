@@ -1,0 +1,32 @@
+{
+  "summary": {
+    "total_tests": 1224,
+    "total_executed": 17907,
+    "passed": 17905,
+    "failed": 0,
+    "timeout": 2,
+    "skipped": 17,
+    "errors": 0,
+    "pass_rate_percent": 100.0,
+    "total_duration_sec": 609.85
+  },
+  "results": [
+    {
+      "test_file": "tests/unit/test_registry_contract_matrix_runner_integration_x78.py",
+      "test_name": "<all>",
+      "status": "timeout",
+      "duration_sec": 30.06,
+      "error_message": "Test file exceeded 30s timeout",
+      "suggestion": "Check for infinite loops or excessive computation in tests"
+    },
+    {
+      "test_file": "tests/unit/test_runtime_golden_regeneration_runner_x8132.py",
+      "test_name": "<all>",
+      "status": "timeout",
+      "duration_sec": 30.37,
+      "error_message": "Test file exceeded 30s timeout",
+      "suggestion": "Check for infinite loops or excessive computation in tests"
+    }
+  ],
+  "status": "fail"
+}

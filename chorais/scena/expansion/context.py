@@ -60,6 +60,7 @@ class ExpansionContext:
                     from_=transition.from_,
                     to=transition.to,
                     condition=transition.condition,
+                    kind=transition.kind,
                     metadata=_validated_metadata_to_expanded(transition.metadata),
                     origin=ExpansionOrigin(
                         ast_path=f"transitions[{transition.index}]",

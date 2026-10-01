@@ -25,7 +25,7 @@ from chorais.execution.node_executor import NodeExecutor
 from chorais.execution.registry import ProviderRegistry
 from chorais.execution.signal_manager import SignalManager
 from chorais.execution.types import Event, ExecutionContext, ExecutionLogEntry, ExecutionResult
-from chord.ir.types import EffectiveAssemblyIR, StringIR
+from chord.ir.types import AssemblyEffectiveIR, StringIR
 
 
 class SyncExecutionEngine(ExecutionEngine):
@@ -69,7 +69,7 @@ class SyncExecutionEngine(ExecutionEngine):
         self.memory_store = MemoryStore()
         self.signal_manager = SignalManager()
 
-    def run(self, effective_ir: EffectiveAssemblyIR, trace_id: str | None = None) -> ExecutionResult:
+    def run(self, effective_ir: AssemblyEffectiveIR, trace_id: str | None = None) -> ExecutionResult:
         """
         Execute an assembly synchronously.
 
@@ -433,7 +433,7 @@ class SyncExecutionEngine(ExecutionEngine):
 
     def _assemble_outputs(
         self,
-        effective_ir: EffectiveAssemblyIR,
+        effective_ir: AssemblyEffectiveIR,
         context: ExecutionContext,
     ) -> dict[str, Any]:
         """

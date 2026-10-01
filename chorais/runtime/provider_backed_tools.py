@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, Mapping
 
+from .provider_binding_v1 import ProviderRegistryRecordV1
 from .runtime_classes import PersonaRuntimeContext, to_canonical_dict
 
 
@@ -42,14 +43,12 @@ _PROVIDER_BACKED_TOOL_SPECS: dict[str, dict[str, Any]] = {
 _PROVIDER_BACKED_TOOL_IDS: tuple[str, ...] = tuple(sorted(_PROVIDER_BACKED_TOOL_SPECS.keys()))
 
 
-@dataclass(frozen=True, slots=True)
-class ProviderRegistryEntry:
-    provider_id: str
-    provider_name: str
-    provider_version: str
-    capabilities: tuple[str, ...]
-    enabled: bool = True
-    provider_parameters: Mapping[str, Any] = field(default_factory=dict)
+# R-E merge (M-R3: one implementation, one authority): this name was a
+# field-identical duplicate of ``ProviderRegistryRecordV1``
+# (provider_binding_v1.py). The V1 record is the canonical definition; this
+# module keeps the public-name re-export for the frozen runtime API surface
+# (x140/x141).
+ProviderRegistryEntry = ProviderRegistryRecordV1
 
 
 class ProviderBackedToolError(RuntimeError):

@@ -270,6 +270,7 @@ class MetadataResolutionPass:
             from_=transition.from_,
             to=transition.to,
             condition=transition.condition,
+            kind=transition.kind,
             metadata=ExpandedMetadata(values=merged, origin=transition.metadata.origin),
             origin=transition.origin,
             index=transition.index,

@@ -1,0 +1,2736 @@
+{
+  "summary": {
+    "total_tests": 62,
+    "total_executed": 340,
+    "passed": 340,
+    "failed": 0,
+    "timeout": 0,
+    "skipped": 0,
+    "errors": 0,
+    "pass_rate_percent": 100.0,
+    "total_duration_sec": 28.36
+  },
+  "results": [
+    {
+      "test_file": "tests/golden/architecture/test_x69_architecture_diagrams_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.25,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x69_governance_policies_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.27,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x69_x8_revalidation_presence_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.27,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x69_registry_schema_and_invariants_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.18,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x69_registry_schema_and_invariants_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.18,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x69_registry_schema_and_invariants_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.18,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x710_evaluator_shadow_mode_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.31,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x710_schema_and_invariant_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.15,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x710_schema_and_invariant_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.15,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x710_contract_wiring_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.35,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x710_contract_wiring_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.35,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x710_metadata_propagation_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.77,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x71_boundary_adapter_diagnostics_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.5,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x79_federation_metadata_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.33,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x79_federation_metadata_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.33,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x79_federation_metadata_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.33,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8132_runtime_golden_regeneration_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 1.45,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8133_replay_canonicalization_stage_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 1.11,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8133_replay_conformance_gate_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 1.77,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8133_replay_continuity_matrix_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 1.89,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8133_replay_engine_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 1.36,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8133_replay_governance_security_divergence_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 1.4,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.66,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.66,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.66,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.66,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.66,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.66,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.66,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.66,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 0.66,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x710_matrix_conformance_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 2.85,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x710_matrix_conformance_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 2.85,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x710_matrix_conformance_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 2.85,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8134_golden_regeneration_binding_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.79,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8134_golden_regeneration_binding_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.79,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8134_golden_regeneration_binding_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.79,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8134_golden_regeneration_binding_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.79,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8134_golden_regeneration_conformance_gate_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 1.22,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8134_golden_regeneration_conformance_gate_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 1.22,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8134_golden_regeneration_conformance_gate_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 1.22,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8134_golden_regeneration_canonicalization_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 2.14,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8134_golden_regeneration_canonicalization_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 2.14,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8134_golden_regeneration_canonicalization_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 2.14,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_chord_execution_golden_x27.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.23,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_chord_execution_golden_x27.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.23,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_chord_execution_golden_x27.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.23,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_chord_execution_golden_x27.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.23,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_chord_execution_golden_x27.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.23,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_chord_execution_golden_x27.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.23,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_chord_execution_golden_x27.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.23,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_chord_execution_golden_x27.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.23,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8135_canonical_conformance_hash_gate_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 1.95,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8135_canonical_conformance_hash_gate_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 1.95,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8135_canonical_conformance_hash_gate_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 1.95,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8135_canonical_conformance_hash_gate_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 1.95,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8135_canonical_conformance_hash_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 1.95,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8135_canonical_conformance_hash_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 1.95,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8135_canonical_conformance_hash_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 1.95,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8135_canonical_conformance_hash_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 1.95,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_cli_golden_x27.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.21,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_cli_golden_x27.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.21,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_cli_golden_x27.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.21,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_cli_golden_x27.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.21,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_cli_golden_x27.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.21,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_cli_golden_x27.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.21,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_cli_golden_x27.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.21,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_cli_golden_x27.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.21,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_cli_golden_x27.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 0.21,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_cli_golden_x27.py",
+      "test_name": "test_9",
+      "status": "passed",
+      "duration_sec": 0.21,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_determinism_golden_x27.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_determinism_golden_x27.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_determinism_golden_x27.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_determinism_golden_x27.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_determinism_golden_x27.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_determinism_golden_x27.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_determinism_golden_x27.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_determinism_golden_x27.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_determinism_golden_x27.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_determinism_golden_x27.py",
+      "test_name": "test_9",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_determinism_golden_x27.py",
+      "test_name": "test_10",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_determinism_golden_x27.py",
+      "test_name": "test_11",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_determinism_golden_x27.py",
+      "test_name": "test_12",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_determinism_golden_x27.py",
+      "test_name": "test_13",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8136_canonical_conformance_report_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 1.16,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8136_canonical_conformance_report_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 1.16,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8136_canonical_conformance_report_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 1.16,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8136_canonical_conformance_report_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 1.16,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8136_canonical_conformance_report_golden.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 1.16,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/governance/test_x8136_canonical_conformance_report_golden.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 1.16,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_envelope_golden_x27.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_envelope_golden_x27.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_envelope_golden_x27.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_envelope_golden_x27.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_envelope_golden_x27.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_envelope_golden_x27.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_envelope_golden_x27.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_envelope_golden_x27.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_envelope_golden_x27.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_envelope_golden_x27.py",
+      "test_name": "test_9",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_governance_golden_x27.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.08,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_governance_golden_x27.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.08,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_governance_golden_x27.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.08,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_governance_golden_x27.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.08,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_governance_golden_x27.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.08,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_governance_golden_x27.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.08,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_governance_golden_x27.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.08,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_governance_golden_x27.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.08,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_governance_golden_x27.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 0.08,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_governance_golden_x27.py",
+      "test_name": "test_9",
+      "status": "passed",
+      "duration_sec": 0.08,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_9",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_10",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_11",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_12",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_13",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_14",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_15",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_16",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_17",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_18",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_19",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_20",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_21",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_routing_golden_x27.py",
+      "test_name": "test_22",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_9",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_10",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_11",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_12",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_13",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_14",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_15",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_16",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_17",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "test_name": "test_18",
+      "status": "passed",
+      "duration_sec": 0.02,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_9",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_10",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_11",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_12",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_13",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_14",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_15",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_16",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_17",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_18",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_19",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_20",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_21",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_22",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_23",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_24",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_25",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_26",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_27",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_28",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_29",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_distributed_replay_golden_x27.py",
+      "test_name": "test_30",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_end_to_end_golden_x27.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_end_to_end_golden_x27.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_end_to_end_golden_x27.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_end_to_end_golden_x27.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_end_to_end_golden_x27.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_end_to_end_golden_x27.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_end_to_end_golden_x27.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_end_to_end_golden_x27.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_end_to_end_golden_x27.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_end_to_end_golden_x27.py",
+      "test_name": "test_9",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_end_to_end_golden_x27.py",
+      "test_name": "test_10",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_end_to_end_golden_x27.py",
+      "test_name": "test_11",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_end_to_end_golden_x27.py",
+      "test_name": "test_12",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_end_to_end_golden_x27.py",
+      "test_name": "test_13",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_end_to_end_golden_x27.py",
+      "test_name": "test_14",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_end_to_end_golden_x27.py",
+      "test_name": "test_15",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_end_to_end_golden_x27.py",
+      "test_name": "test_16",
+      "status": "passed",
+      "duration_sec": 0.04,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s2_natos_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s2_natos_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s2_natos_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s2_natos_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s2_natos_golden.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s2_natos_golden.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s2_natos_golden.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s2_natos_golden.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s2_natos_golden.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s2_natos_golden.py",
+      "test_name": "test_9",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s2_natos_golden.py",
+      "test_name": "test_10",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s2_natos_golden.py",
+      "test_name": "test_11",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s2_natos_golden.py",
+      "test_name": "test_12",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s6_renderer_query_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s6_renderer_query_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s6_renderer_query_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s6_renderer_query_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s6_renderer_query_golden.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s6_renderer_query_golden.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s6_renderer_query_golden.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.05,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_communication_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_communication_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_communication_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_communication_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_communication_golden.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_delegation_strict_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.39,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_cluster_execution_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.33,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_cluster_execution_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.33,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_cluster_execution_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.33,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_cluster_bootstrap_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.26,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_cluster_bootstrap_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.26,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_cluster_bootstrap_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.26,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_cluster_bootstrap_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.26,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_execution_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_execution_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_execution_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_execution_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_execution_golden.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.07,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_governance_elevation_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.87,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_distributed_service_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.19,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_distributed_service_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.19,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_distributed_service_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.19,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_distributed_service_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.19,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_distributed_service_golden.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.19,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_integration_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.18,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_integration_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.18,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_integration_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.18,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_integration_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.18,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_integration_golden.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.18,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_ir_transforms_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.4,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_ir_transforms_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.4,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_ir_bootstrap_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.42,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_ir_bootstrap_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.42,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_local_service_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.17,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_local_service_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.17,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_local_service_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.17,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_local_service_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.17,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_local_service_golden.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.17,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_persona_bootstrap_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.2,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_persona_bootstrap_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.2,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_persona_bootstrap_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.2,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_persona_bootstrap_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.2,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_persona_memory_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.26,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_persona_memory_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.26,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_persona_memory_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.26,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_persona_scena_integration_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.19,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_persona_scena_integration_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.19,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_persona_scena_integration_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.19,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_persona_scena_integration_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.19,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_registry_projection_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.53,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_scena_bootstrap_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.15,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_scena_bootstrap_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.15,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_scena_bootstrap_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.15,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_scena_bootstrap_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.15,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_scena_bootstrap_golden.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.15,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_substrate_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_substrate_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_substrate_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_substrate_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_substrate_golden.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s3_delegation_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.6,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s3_delegation_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.6,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s3_delegation_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.6,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s3_delegation_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.6,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s3_delegation_golden.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.6,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s3_delegation_golden.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.6,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s3_delegation_golden.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.6,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_hitl_3_batch_m_s3_delegation_golden.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.6,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_scena_execution_graph_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.2,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_scena_execution_graph_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.2,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_scena_execution_graph_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.2,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_scena_execution_graph_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.2,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_scena_ir_integration_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.23,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_scena_ir_integration_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.23,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_scena_ir_integration_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.23,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_scena_ir_integration_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.23,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_sync_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.1,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_sync_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.1,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_sync_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.1,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_sync_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.1,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_telemetry_dashboards_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_telemetry_dashboards_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_telemetry_dashboards_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.13,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_telemetry_exporters_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.1,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_telemetry_exporters_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.1,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_telemetry_exporters_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.1,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_telemetry_exporters_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.1,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_unified_runtime_golden_x27.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_unified_runtime_golden_x27.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_unified_runtime_golden_x27.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_unified_runtime_golden_x27.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_unified_runtime_golden_x27.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_unified_runtime_golden_x27.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_unified_runtime_golden_x27.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_unified_runtime_golden_x27.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_unified_runtime_golden_x27.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_unified_runtime_golden_x27.py",
+      "test_name": "test_9",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_unified_runtime_golden_x27.py",
+      "test_name": "test_10",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_unified_runtime_golden_x27.py",
+      "test_name": "test_11",
+      "status": "passed",
+      "duration_sec": 0.03,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_telemetry_governance_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_telemetry_governance_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_telemetry_governance_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_telemetry_governance_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_telemetry_governance_golden.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.06,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_telemetry_golden.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.15,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_telemetry_golden.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.15,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_telemetry_golden.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.15,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_telemetry_golden.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.15,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_sutarti_telemetry_golden.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.15,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_web_runtime_endpoints_x27.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 0.45,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_web_runtime_endpoints_x27.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 0.45,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_web_runtime_endpoints_x27.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 0.45,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_web_runtime_endpoints_x27.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 0.45,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_web_runtime_endpoints_x27.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 0.45,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_web_runtime_endpoints_x27.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 0.45,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_web_runtime_endpoints_x27.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 0.45,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_web_runtime_endpoints_x27.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 0.45,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_web_runtime_endpoints_x27.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 0.45,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_web_runtime_endpoints_x27.py",
+      "test_name": "test_9",
+      "status": "passed",
+      "duration_sec": 0.45,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/golden/test_web_runtime_endpoints_x27.py",
+      "test_name": "test_10",
+      "status": "passed",
+      "duration_sec": 0.45,
+      "error_message": "",
+      "suggestion": ""
+    }
+  ],
+  "status": "pass"
+}

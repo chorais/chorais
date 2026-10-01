@@ -96,6 +96,7 @@ class ValidatedTransition:
     to: str
     index: int = 0
     condition: str | None = None
+    kind: str = "default"  # authored transition kind (TransitionIR.kind): "goto"|"when"|"on_error"|"default"
     metadata: ValidatedMetadata | None = None
     is_valid: bool = True
     error: ScenaValidationError | None = None
@@ -113,6 +114,7 @@ class ValidatedTransition:
             "to": self.to,
             "index": self.index,
             "condition": self.condition,
+            "kind": self.kind,
             "metadata": self.metadata.to_dict() if self.metadata else None,
             "is_valid": self.is_valid,
             "error": self.error.to_dict() if self.error else None,
@@ -346,6 +348,7 @@ class ValidatedScena:
                 to=transition.to,
                 index=index,
                 condition=transition.condition,
+                kind=transition.kind,
                 metadata=ValidatedMetadata(
                     values=transition.metadata.values if transition.metadata else {},
                     schema=None,

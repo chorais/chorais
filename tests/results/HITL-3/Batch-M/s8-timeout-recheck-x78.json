@@ -1,0 +1,144 @@
+{
+  "summary": {
+    "total_tests": 1,
+    "total_executed": 16,
+    "passed": 16,
+    "failed": 0,
+    "timeout": 0,
+    "skipped": 0,
+    "errors": 0,
+    "pass_rate_percent": 100.0,
+    "total_duration_sec": 20.51
+  },
+  "results": [
+    {
+      "test_file": "tests/unit/test_registry_contract_matrix_runner_integration_x78.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 1.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_registry_contract_matrix_runner_integration_x78.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 1.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_registry_contract_matrix_runner_integration_x78.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 1.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_registry_contract_matrix_runner_integration_x78.py",
+      "test_name": "test_3",
+      "status": "passed",
+      "duration_sec": 1.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_registry_contract_matrix_runner_integration_x78.py",
+      "test_name": "test_4",
+      "status": "passed",
+      "duration_sec": 1.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_registry_contract_matrix_runner_integration_x78.py",
+      "test_name": "test_5",
+      "status": "passed",
+      "duration_sec": 1.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_registry_contract_matrix_runner_integration_x78.py",
+      "test_name": "test_6",
+      "status": "passed",
+      "duration_sec": 1.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_registry_contract_matrix_runner_integration_x78.py",
+      "test_name": "test_7",
+      "status": "passed",
+      "duration_sec": 1.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_registry_contract_matrix_runner_integration_x78.py",
+      "test_name": "test_8",
+      "status": "passed",
+      "duration_sec": 1.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_registry_contract_matrix_runner_integration_x78.py",
+      "test_name": "test_9",
+      "status": "passed",
+      "duration_sec": 1.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_registry_contract_matrix_runner_integration_x78.py",
+      "test_name": "test_10",
+      "status": "passed",
+      "duration_sec": 1.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_registry_contract_matrix_runner_integration_x78.py",
+      "test_name": "test_11",
+      "status": "passed",
+      "duration_sec": 1.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_registry_contract_matrix_runner_integration_x78.py",
+      "test_name": "test_12",
+      "status": "passed",
+      "duration_sec": 1.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_registry_contract_matrix_runner_integration_x78.py",
+      "test_name": "test_13",
+      "status": "passed",
+      "duration_sec": 1.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_registry_contract_matrix_runner_integration_x78.py",
+      "test_name": "test_14",
+      "status": "passed",
+      "duration_sec": 1.28,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/unit/test_registry_contract_matrix_runner_integration_x78.py",
+      "test_name": "test_15",
+      "status": "passed",
+      "duration_sec": 1.28,
+      "error_message": "",
+      "suggestion": ""
+    }
+  ],
+  "status": "pass"
+}

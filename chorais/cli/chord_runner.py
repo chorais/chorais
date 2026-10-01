@@ -118,17 +118,19 @@ class ChordRunner:
             )
         
         except Exception as exc:
+            # R-A(c) M.2.1 (D-6 unmask): failures surface unconditionally with
+            # exception identity — not flattened into a verbose-gated message.
+            error = f"{type(exc).__name__}: {exc}"
             log.status = "failure"
-            log.error_message = str(exc)
+            log.error_message = error
             
-            if self.verbose:
-                self.logger.error(f"Chord execution failed: {exc}")
+            self.logger.error(f"Chord execution failed: {error}")
             
             return ChordRunResult(
                 status="failure",
                 output={},
                 log=log,
-                error_message=str(exc),
+                error_message=error,
             )
     
     def validate(self, chord_path: str) -> tuple[bool, Optional[str]]:
@@ -153,7 +155,8 @@ class ChordRunner:
             
             return True, None
         except Exception as exc:
-            return False, str(exc)
+            # R-A(c) M.2.1 (D-6 unmask): failure identity surfaces explicitly.
+            return False, f"{type(exc).__name__}: {exc}"
     
     def debug_plan(self, chord_path: str, cluster_state: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]:
         """

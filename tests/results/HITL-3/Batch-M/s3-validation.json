@@ -1,0 +1,15 @@
+{
+  "summary": {
+    "total_tests": 4,
+    "total_executed": 76,
+    "passed": 76,
+    "failed": 0,
+    "timeout": 0,
+    "skipped": 0,
+    "errors": 0,
+    "pass_rate_percent": 100.0,
+    "total_duration_sec": 4.26
+  },
+  "results": [],
+  "status": "pass"
+}

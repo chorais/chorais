@@ -1,0 +1,40 @@
+{
+  "summary": {
+    "total_tests": 1,
+    "total_executed": 3,
+    "passed": 3,
+    "failed": 0,
+    "timeout": 0,
+    "skipped": 0,
+    "errors": 0,
+    "pass_rate_percent": 100.0,
+    "total_duration_sec": 4.45
+  },
+  "results": [
+    {
+      "test_file": "tests/mvp/test_xm8_lockdown.py",
+      "test_name": "test_0",
+      "status": "passed",
+      "duration_sec": 1.48,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/mvp/test_xm8_lockdown.py",
+      "test_name": "test_1",
+      "status": "passed",
+      "duration_sec": 1.48,
+      "error_message": "",
+      "suggestion": ""
+    },
+    {
+      "test_file": "tests/mvp/test_xm8_lockdown.py",
+      "test_name": "test_2",
+      "status": "passed",
+      "duration_sec": 1.48,
+      "error_message": "",
+      "suggestion": ""
+    }
+  ],
+  "status": "pass"
+}

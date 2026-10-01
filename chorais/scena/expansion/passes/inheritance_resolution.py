@@ -672,6 +672,7 @@ class InheritanceResolutionPass:
                 from_=child.from_,
                 to=child.to,
                 condition=condition,
+                kind=child.kind,
                 metadata=ExpandedMetadata(values=metadata, origin=next_metadata_origin),
                 origin=next_origin,
                 index=child.index,

@@ -1,0 +1,56 @@
+{
+  "summary": {
+    "total_tests": 1201,
+    "total_executed": 17600,
+    "passed": 17595,
+    "failed": 1,
+    "timeout": 4,
+    "skipped": 17,
+    "errors": 0,
+    "pass_rate_percent": 100.0,
+    "total_duration_sec": 367.5
+  },
+  "results": [
+    {
+      "test_file": "tests/full_pipeline/test_full_pipeline_regression_suite_x4914.py",
+      "test_name": "<all>",
+      "status": "timeout",
+      "duration_sec": 30.15,
+      "error_message": "Test file exceeded 30s timeout",
+      "suggestion": "Check for infinite loops or excessive computation in tests"
+    },
+    {
+      "test_file": "tests/golden/governance/test_x710_matrix_conformance_golden.py",
+      "test_name": "<all>",
+      "status": "timeout",
+      "duration_sec": 30.01,
+      "error_message": "Test file exceeded 30s timeout",
+      "suggestion": "Check for infinite loops or excessive computation in tests"
+    },
+    {
+      "test_file": "tests/integration/test_web_standalone_x27.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 14.39,
+      "error_message": "2 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/test_golden_ingestion.py",
+      "test_name": "<all>",
+      "status": "timeout",
+      "duration_sec": 30.02,
+      "error_message": "Test file exceeded 30s timeout",
+      "suggestion": "Check for infinite loops or excessive computation in tests"
+    },
+    {
+      "test_file": "tests/test_hitl_3_batch_b_registry_inspect.py",
+      "test_name": "<all>",
+      "status": "timeout",
+      "duration_sec": 30.02,
+      "error_message": "Test file exceeded 30s timeout",
+      "suggestion": "Check for infinite loops or excessive computation in tests"
+    }
+  ],
+  "status": "fail"
+}
