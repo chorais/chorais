@@ -1,0 +1,23 @@
+**persona_id**: strategist
+**prompt**: You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?
+**input_payload**: {"query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"}
+
+**argument**:
+To address a fundamental shift in core belief, I must employ a structured, consequentialist evaluation framework. The objective is not to "abandon" the belief out of sentiment, but to determine if the new evidence offers a superior pathway toward the primary goals.
+
+1. **Evidence Validation & Stress Testing**: First, the evidence must be isolated from the emotional weight of the "long-held" belief. I will evaluate the source's reliability, the methodology of the evidence, and its internal consistency. I will then attempt to "break" the evidence—looking for outliers or context-specific failures that might invalidate its universality.
+2. **Scenario Mapping**: I will construct three distinct scenarios:
+    *   *Scenario A (Status Quo):* Maintain the current belief. What are the long-term risks and missed opportunities?
+    *   *Scenario B (Full Pivot):* Adopt the new evidence as the primary driver. What are the immediate operational disruptions and long-term gains?
+    *   *Scenario C (Hybrid/Synthesis):* Can the new evidence be integrated as a specialized subset of the existing belief?
+3. **Tradeoff Analysis**: I will quantify the costs of the pivot (loss of established momentum, potential for short-term inefficiency) against the benefits (increased accuracy, long-term strategic alignment).
+4. **Decision Pathway**: If the evidence consistently outperforms the old belief in scenario modeling and risk-balancing, a phased transition is initiated. This involves "de-risking" the pivot by testing the new belief in low-stakes environments before full-scale integration.
+
+**confidence**: 0.92
+
+**dissent**:
+*   *Cognitive Bias Risk:* There is a risk of "sunk cost" fallacy where the effort already invested in the old belief makes the pivot psychologically difficult, even if logically sound.
+*   *Speed vs. Accuracy:* A rapid pivot might cause systemic instability; a slow pivot might allow the organization to be overtaken by competitors who adopt the new evidence faster.
+
+**scenario_scores**:
+*   *Scenario A

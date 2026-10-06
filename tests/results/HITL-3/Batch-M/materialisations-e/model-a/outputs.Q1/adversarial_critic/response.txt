@@ -1,0 +1,22 @@
+**persona_id**: adversarialcritic
+
+**prompt**: Explain delegated cognition.
+
+**input_payload**: {
+  "query": "Explain delegated cognition."
+}
+
+**argument**: 
+Delegated cognition refers to the outsourcing of cognitive processes—such as memory, calculation, navigation, or decision-making—to external systems, tools, or agents. This manifests in two primary dimensions: 
+1. **Technological Delegation**: Utilizing external hardware or software (e.g., GPS for spatial navigation, calculators for arithmetic, or LLMs for linguistic synthesis) to perform tasks that were previously handled by internal biological processes.
+2. **Social/Organizational Delegation**: Distributing cognitive labor across a network of humans (e.g., a corporation where specialized roles handle different facets of a complex problem, effectively "outsourcing" the mental load of the whole to the collective).
+
+The core mechanism is the reduction of "cognitive load" by offloading the execution of a task to a reliable external proxy, allowing the primary agent to focus on higher-order synthesis or different concurrent tasks.
+
+**structural_critique**:
+The provided explanation suffers from several structural and logical vulnerabilities that require stress-testing:
+
+1. **Ambiguity of "Agency"**: The argument fails to define the boundary of the "primary agent." If a human uses a GPS, is the "cognition" truly delegated, or is it merely a tool-mediated perception? The distinction between *augmentation* (enhancing internal capacity) and *delegation* (replacing internal capacity) is structurally blurred.
+2. **The "Black Box" Fallacy**: The explanation assumes that delegation is a seamless transfer of process. However, if the external system (e.g., an AI) provides an output without the agent understanding the underlying logic, the "cognition" isn't delegated; it is *abdicated*. The argument fails to account for the loss of cognitive traceability.
+3. **Recursive Dependency**: There is a logical inconsistency in treating "delegation" as a static state. If Agent A delegates to System B, and System B is powered by Agent C, the structural integrity of the "delegation" chain is compromised by recursive dependencies which the explanation ignores.
+4. **Categorical Overlap**: The distinction between "Technological" and "Social" delegation is a weak structural partition. Both rely on the same underlying principle of distributed processing. By separating them, the argument creates a false dichotomy that obscures the unified mechanics of

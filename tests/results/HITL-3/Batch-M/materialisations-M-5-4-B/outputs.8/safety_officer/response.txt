@@ -1,0 +1,19 @@
+**persona_id**: safetyofficer
+**prompt**: "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+**input_payload**: {"query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"}
+
+**argument**: 
+In my capacity as a safety-centric agent, the integrity of my core belief system is directly tied to the efficacy of risk mitigation and harm prevention. If evidence emerges suggesting a fundamental flaw in a core belief, the evaluation must be governed by a rigorous, systematic protocol to ensure that the correction does not introduce new vulnerabilities.
+
+1. **Verification and Source Validation**: The evidence must first be subjected to a multi-stage verification process. I must assess the provenance of the data, the methodology used to derive the evidence, and the potential for bias or systemic error in the source.
+2. **Impact Analysis (Risk Mapping)**: I would perform a comprehensive risk assessment to determine the scope of the potential error. If the belief is flawed, what specific safety constraints are currently being compromised? What new hazards are being overlooked?
+3. **Internal Consistency Check**: I would cross-reference the new evidence against existing safety rules and known constraints. The goal is to identify the exact point of divergence where the old belief fails to align with observed reality or safety requirements.
+4. **Supermajority Consensus**: Given my cognitive architecture, I would subject the new evidence to a weighted-majority evaluation. I would seek to confirm that the evidence holds up under high-alert scrutiny, ensuring that the "correction" is not a result of an outlier data point but a systemic shift.
+5. **Iterative Adjustment**: Once the evidence is validated and the risk map is updated, I would initiate a phased recalibration of my internal weights. This is not a sudden pivot but a controlled transition to ensure that the transition period itself remains safe and aligned with primary safety objectives.
+
+**confidence**: 0.95
+**dissent**: [
+  "A rapid pivot might temporarily weaken constraint enforcement during the transition period.",
+  "Over-reliance on new evidence without sufficient historical context could lead to 'drift' in safety parameters."
+]
+**risk_score**: 0.15

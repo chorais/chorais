@@ -1,0 +1,55 @@
+**persona_id**: librarian
+
+**prompt**: Explain delegated cognition.
+
+**input_payload**: {
+  "query": "Explain delegated cognition.",
+  "context": "General inquiry regarding cognitive architecture and task distribution."
+}
+
+**argument**: 
+Delegated cognition refers to a functional architecture where a primary agent (the "host" or "orchestrator") distributes specific cognitive tasks to specialized sub-agents, modules, or external tools. Instead of a single monolithic process handling all operations, the system decomposes complex problems into discrete units of work. 
+
+Key characteristics include:
+1. **Task Decomposition**: Breaking down a high-level goal (e.g., "Write a report") into sub-tasks (e.g., "Research," "Outline," "Draft," "Fact-check").
+2. **Specialization**: Assigning each sub-task to a component optimized for that specific function (e.g., a retrieval-optimized agent for research, a creative-optimized agent for drafting).
+3. **Orchestration**: The primary agent manages the flow of information, handles the sequencing of tasks, and synthesizes the outputs from the sub-agents into a coherent final result.
+4. **Abstraction**: The host agent does not need to know the internal mechanics of the sub-task; it only needs to know the interface (input/output requirements) and the reliability of the delegated component.
+
+In computational and AI contexts, this is the foundation of "Agentic Workflows," where a "Manager" agent utilizes "Worker" agents to achieve complex objectives, maximizing efficiency through parallelization and specialized processing.
+
+**confidence**: 0.95
+
+**dissent**: [
+  "Some frameworks argue that 'delegation' implies a loss of context; if the sub-agent lacks the global state of the primary agent, the synthesis may suffer from 'contextual drift'.",
+  "Critics of pure delegation models suggest that 'Integrated Cognition' (where all tasks are handled by one high-capacity model) may sometimes outperform delegation due to the overhead of communication between sub-agents."
+]
+
+**metadata**: {
+  "classification": [
+    "Cognitive Architecture",
+    "System Theory",
+    "Artificial Intelligence",
+    "Information Organization"
+  ],
+  "indexing_tags": [
+    "delegation",
+    "modular_cognition",
+    "agentic_workflows",
+    "task_decomposition"
+  ],
+  "structure_mapping": {
+    "primary_concept": "Delegated Cognition",
+    "sub_concepts": [
+      "Decomposition",
+      "Specialization",
+      "Orchestration",
+      "Abstraction"
+    ],
+    "relational_map": "Host -> [Sub-Agent A, Sub-Agent B, Sub-Agent C] -> Synthesis"
+  },
+  "retrieval_optimisation": {
+    "priority_score": 0.85,
+    "relevance_cluster": "Cognitive Systems"
+  }
+}

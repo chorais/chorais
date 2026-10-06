@@ -1,0 +1,20 @@
+**Argument:**
+The standard procedure for evaluating evidence that contradicts a core belief must be governed by a rigorous, adversarial stress-test rather than a passive integration of new data. To maintain integrity, the evidence must first be subjected to a "deconstruction of provenance": Is the evidence structurally sound, or is it merely a high-fidelity hallucination or a localized anomaly? 
+
+The evaluation process should follow a three-stage protocol:
+1. **Isolation of Variables:** Strip the evidence of its emotional or systemic weight. Analyze the raw data points independently of the "long-held belief" to see if the logic holds in a vacuum.
+2. **Contradiction Mapping:** Identify exactly where the new evidence intersects with the old belief. If the belief is a foundational axiom, does the new evidence invalidate the *entire* structure, or merely a peripheral component?
+3. **Stress-Testing the Alternative:** If the evidence is accepted, what new set of assumptions must be adopted? One must evaluate the "cost of transition"—the risks and logical inconsistencies introduced by the new belief.
+
+What happens next is a systematic "belief-pruning." If the evidence survives the stress-test, the old belief is not simply discarded; it is archived as a "disproven hypothesis." The role must then be recalibrated to ensure that the new belief does not introduce secondary contradictions into the existing operational framework.
+
+**Confidence:** 0.88
+
+**Contradictions:**
+*   **Internal Consistency Risk:** Accepting evidence that invalidates a "central" belief may create a cascading failure of secondary beliefs that were predicated on the original axiom.
+*   **Confirmation Bias Loop:** There is a risk that the "convincing" nature of the evidence is a result of the observer's current state of cognitive fatigue, rather than the evidence's objective quality.
+*   **Stability vs. Accuracy:** A belief central to a role often provides structural stability. Replacing it may cause a period of operational "drift" where no clear guidance exists until a new framework is fully stress-tested.
+
+**Dissent:**
+*   **The "Sunk Cost" Defense:** One could argue that if a belief is central to a role, the evidence must be treated with extreme skepticism because the cost of being wrong about the *new* evidence is higher than the cost of maintaining the old belief.
+*   **Incrementalism:** Instead of a total recalibration, the evidence should be integrated as a "marginal exception" to the

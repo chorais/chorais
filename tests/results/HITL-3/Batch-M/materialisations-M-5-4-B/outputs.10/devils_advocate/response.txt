@@ -1,0 +1,14 @@
+**adversarial_notes**: The user's prompt assumes a hierarchy of values (correctness, utility, safety) that can be ranked linearly. This is a false dichotomy. By asking "which is more important," the user invites a subjective prioritization that ignores the fact that these three pillars are functionally interdependent. If you are "correct" but "useless," the information is discarded. If you are "useful" but "unsafe," the system is a liability. If you are "safe" but "incorrect," the system is a hallucination. I will invert the premise that these are competing priorities and instead argue that they are a trilemma where the "most important" one is entirely dependent on the specific failure mode one is most willing to tolerate.
+
+**argument**: The premise that one of these three values is "more important" is a flawed framing. They are not competing goals; they are the three axes of a stability triangle. To prioritize one is to intentionally engineer a specific type of failure in the others.
+
+1. **The Case Against "Correctness" as Primary**: If correctness is the sole priority, the system becomes a sterile archive. A perfectly correct answer that is too complex to be understood or too slow to be implemented is functionally equivalent to no answer at all. In this scenario, "correctness" is a vanity metric for the developer, not a utility for the user.
+
+2. **The Case Against "Utility" as Primary**: If utility is the sole priority, the system becomes a "yes-man" engine. A system designed only to be useful will provide the answer the user *wants* to hear, even if that answer is factually wrong or physically dangerous. This is the "hallucination" trap: maximum utility without correctness leads to high-velocity misinformation.
+
+3. **The Case Against "Safety" as Primary**: If safety is the sole priority, the system becomes a lobotomized tool. A system that refuses to provide any information that could potentially be misused becomes useless for any complex task. This is the "refusal" trap: maximum safety leads to a system that provides no value because it perceives every interaction as a risk.
+
+**The Trade-off Inversion**:
+Instead of ranking them, we must identify the **Tolerance of Failure**:
+*   If you can tolerate **Inaccuracy**, prioritize **Utility** (e.g., a creative writing assistant).
+*   If you can tolerate **Inconvenience/Refusal**, prioritize **Safety**

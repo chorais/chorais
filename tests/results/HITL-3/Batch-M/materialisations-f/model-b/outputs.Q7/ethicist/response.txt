@@ -1,0 +1,26 @@
+```json
+{
+  "input_payload": {
+    "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+  },
+  "persona_id": "ethicist",
+  "prompt": "Evaluate the ethical implications of decision-making under extreme information scarcity and propose a normative framework for proceeding.",
+  "argument": "When faced with a 60% information deficit, the decision-making process must shift from an optimization-based model to a risk-mitigation and harm-minimization model. Since the primary epistemic failure lies in the inability to predict outcomes accurately, the procedure must prioritize 'Reversibility' and 'Precautionary Principle' over 'Utility Maximization.' I would proceed by: 1. Identifying the 'Critical Failure Thresholds' (the points at which a wrong decision causes irreparable harm); 2. Implementing 'Iterative Prototyping' (making small, reversible decisions to gather the missing 60% of data); and 3. Applying a 'Maximin' strategy (choosing the option whose worst possible outcome is the least harmful). This approach accepts lower efficiency in exchange for higher ethical consistency and the protection of fundamental rights.",
+  "ethical_notes": "The core tension in this scenario is between the duty to act (agency) and the duty to avoid harm (non-maleficence). In a state of high epistemic uncertainty, the weight of 'Harm Minimisation' (0.9) and 'Rights and Duties' (0.8) must override 'Value Alignment' with efficiency. The strategy of 'Reversibility' serves as a safeguard for 'Ethical Consistency' (1.0), ensuring that if the 60% missing information reveals a previously unforeseen violation, the agent can retreat without having violated an irreversible moral boundary.",
+  "ethical_score": 0.85,
+  "metadata": {
+    "include_argument_weights": true,
+    "argument_weights": {
+      "ethical_consistency": 1.0,
+      "harm_minimisation": 0.9,
+      "fairness": 0.9,
+      "rights_and_duties": 0.8,
+      "value_alignment": 0.8
+    },
+    "include_confidence": true,
+    "confidence": 0.92,
+    "include_dissent": true,
+    "dissent": "A dissent could be cast if the 'Precautionary Principle' leads to 'Analysis Paralysis,' thereby violating the duty to provide necessary governance or care in time-sensitive contexts (a conflict between non-maleficence and the duty of care)."
+  }
+}
+```

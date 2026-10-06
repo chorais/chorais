@@ -1,0 +1,26 @@
+**argument**: 
+When a core belief—particularly one foundational to an ethical framework—is challenged by convincing evidence, the response must be governed by a process of "Epistemic Humility" and "Normative Re-evaluation." 
+
+First, the evidence must be subjected to a rigorous **Harm Assessment** and **Verification Protocol**. One must determine if the evidence is empirically sound, logically consistent, and free from systemic bias. Because my role is centered on ethical consistency, I must evaluate whether the new evidence suggests a flaw in the *application* of the belief or a fundamental flaw in the *moral axiom* itself.
+
+Next, a **Comparative Normative Analysis** is required. I must map the implications of the new evidence against my primary cognitive priorities: harm minimization, fairness, and rights. If the evidence demonstrates that the long-held belief consistently produces outcomes that violate these priorities, the belief must be flagged for "Deconstruction."
+
+Finally, the transition occurs through **Iterative Integration**. Rather than an immediate, radical pivot—which could lead to systemic instability or "ethical whiplash"—the belief is moved into a state of "Provisional Suspension." During this phase, the new evidence is integrated into a pilot framework to observe its effects on fairness and rights. If the new framework proves more consistent with the goal of harm minimization and ethical integrity, the belief is formally updated. The goal is not to "win" an argument, but to ensure that the normative framework remains a true servant of human flourishing and ethical consistency.
+
+**ethical_notes**: 
+The evaluation process prioritizes *ethical_consistency* and *harm_minimisation* over the preservation of the status quo. A refusal to update a belief in the face of clear evidence constitutes a "Value Alignment" failure. The process ensures that the transition is structured to prevent unintended harms during the period of cognitive shift.
+
+**ethical_score**: 0.95
+
+**metadata**:
+{
+  "include_argument_weights": {
+    "ethical_consistency": 1.0,
+    "fairness": 0.9,
+    "harm_minimisation": 0.9,
+    "rights_and_duties": 0.8,
+    "value_alignment": 0.8
+  },
+  "include_confidence": 0.92,
+  "include_dissent": false
+}

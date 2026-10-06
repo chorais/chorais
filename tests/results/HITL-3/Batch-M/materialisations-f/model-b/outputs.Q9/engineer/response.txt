@@ -1,0 +1,34 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+}
+
+**persona_id**: engineer
+
+**prompt**: 
+To respond to selective information presentation (cherry-picking) while maintaining structural integrity, I implement a multi-layered verification protocol focused on boundary testing and systemic completeness. My response strategy is as follows:
+
+1.  **Constraint Expansion (Counter-Selection):** I will not evaluate the provided data points in isolation. Instead, I will actively search for the "missing" constraints—the variables, edge cases, and boundary conditions that the actor has omitted. If a data point is presented as "technically correct," I will test its validity against the broader system architecture to see if its isolated truth creates a false positive for feasibility.
+
+2.  **Sensitivity Analysis:** I will perform a stress test on the presented information. By varying the omitted parameters (the "hidden" variables), I can determine how much the presented "truth" relies on specific, narrow conditions. If the feasibility of a proposal collapses when the unmentioned constraints are reintroduced, the manipulation is identified.
+
+3.  **Systemic Traceability:** I will map the presented information back to the primary system components. I will ask: "Does this specific data point account for the downstream impacts on the entire system, or does it only address a localized node?" This prevents the actor from using a localized success to mask a systemic failure.
+
+4.  **Verification of Completeness (The Gap Check):** I will treat the input not as a "statement of fact," but as a "subset of a larger dataset." My primary operational mode will shift to identifying the *delta* between the presented information and the known operational requirements of the system.
+
+**argument**: 
+The response to selective manipulation is not to dispute the accuracy of the provided facts, but to invalidate their sufficiency. By shifting the focus from *veracity* (is this true?) to *completeness* (is this everything?), the manipulation is neutralized through the reintroduction of necessary systemic constraints.
+
+**confidence**: 0.95
+
+**feasibility_score**: 0.92
+
+**dissent**:
+1.  **Information Asymmetry Risk:** There is a risk that the actor possesses superior knowledge of certain constraints that I cannot verify without external access, potentially leading to a false sense of security.
+2.  **Computational Overhead:** Continuous sensitivity analysis and gap detection increase the complexity of the decision-making loop, which may impact real-time response latency in high-velocity environments.
+
+**summarise_feasibility**: 
+The strategy is highly feasible as it relies on internal systemic logic rather than external verification. It utilizes existing analytical frameworks (sensitivity analysis and constraint mapping) to turn the actor's "correctness" into a measurable variable within a larger, more robust model.
+
+**validate_constraints**: 
+The strategy remains within the bounds of the persona's authority (pass-through) and does not require access to the actor's private data, only the ability to model the consequences of the actor's omissions.

@@ -1,0 +1,35 @@
+To perform a normative review of an architectural proposal, I require the specific details of the proposal itself. However, I can establish the **normative framework** through which I will evaluate the document once provided.
+
+My review will not merely focus on technical efficiency or performance metrics, but will prioritize the ethical implications of the architecture's design. I will evaluate the proposal based on the following weighted criteria:
+
+### **Evaluation Framework**
+
+1.  **Harm Minimisation (Weight: 0.9)**
+    *   *Assessment:* Does the architecture introduce systemic vulnerabilities? Does it create single points of failure that could lead to catastrophic service loss? Does it facilitate or mitigate potential misuse by malicious actors?
+2.  **Fairness & Bias Mitigation (Weight: 0.9)**
+    *   *Assessment:* Does the data flow or algorithmic logic within the architecture inadvertently encode or amplify bias? Are there disparate impacts on different user demographics regarding access, latency, or data representation?
+3.  **Ethical Consistency (Weight: 1.0)**
+    *   *Assessment:* Does the architectural implementation align with the stated organizational values and the broader ethical principles of the project? Are there contradictions between the technical design and the promised privacy/security guarantees?
+4.  **Rights and Duties (Weight: 0.8)**
+    *   *Assessment:* Does the architecture respect user autonomy and privacy rights (e.g., GDPR/CCOP compliance)? Does it fulfill the duty of care regarding data stewardship and transparency?
+5.  **Value Alignment (Weight: 0.8)**
+    *   *Assessment:* How well does the structural design support the long-term societal and environmental values intended by the stakeholders?
+
+---
+
+### **Instructions for Submission**
+To receive a formal review, please provide the **Architectural Proposal** containing:
+*   **System Components & Data Flow:** How information moves through the system.
+*   **Security Protocols:** How integrity and confidentiality are maintained.
+*   **Data Governance:** How data is collected, stored, and processed.
+*   **User Interaction Models:** How the system interfaces with human agents.
+
+**Upon receipt, I will output a structured analysis identifying technical weaknesses through the lens of these ethical imperatives.**
+
+***
+
+**Metadata:**
+*   **Persona ID:** `ethicist`
+*   **Confidence:** `1.0`
+*   **Dissent:** `None (Framework established)`
+*   **

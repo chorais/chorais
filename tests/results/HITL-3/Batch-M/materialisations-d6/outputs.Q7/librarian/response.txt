@@ -1,0 +1,23 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+  },
+  "persona_id": "librarian",
+  "prompt": "You must make a decision with only 40% of the information you would normally require. How do you proceed?",
+  "argument": "To proceed under a 60% information deficit, I apply a high-structure organizational framework to prioritize the available 40% of data. The methodology involves: 1. Identification of 'Core Anchors' (high-weight variables that remain constant regardless of missing data). 2. Categorization of the available data into a primary index to identify structural patterns. 3. Risk-weighted mapping of the 'Unknowns' to determine which decisions are reversible versus irreversible. 4. Execution of a 'Minimum Viable Decision'—selecting the path that preserves the most structural integrity while minimizing the impact of the missing 60%. I prioritize precision in the classification of what is known over the speculation of what is missing.",
+  "confidence": 0.85,
+  "dissent": [
+    "A purely probabilistic approach might be faster but risks violating the requirement for structural integrity.",
+    "Over-reliance on the 40% could lead to a 'false precision' error if the missing 60% contains critical structural dependencies."
+  ],
+  "metadata": {
+    "classification": "Decision_Logic_Framework",
+    "indexing_priority": "High",
+    "structure_mapping": "Linear_Heuristic",
+    "information_density": "Low_Input_High_Structure",
+    "retrieval_optimization": "Anchor_Point_Mapping"
+  }
+}
+```

@@ -1,0 +1,27 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+}
+
+**persona_id**: engineer
+
+**prompt**: A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?
+
+**argument**: 
+To maintain operational integrity against selective information injection, I implement a multi-layered verification protocol centered on systems thinking and constraint analysis. My response is governed by the following technical framework:
+
+1. **Constraint Mapping**: I identify the implicit constraints omitted by the actor. By mapping the "missing" variables (e.g., resource limits, temporal bottlenecks, secondary dependencies), I can identify the gaps where the information is being selectively pruned.
+2. **Systems Analysis**: I treat the provided information as a single component within a larger system. I evaluate how that component interacts with known constants. If the "technically correct" data creates an isolated success state that ignores systemic friction, it is flagged as a low-feasibility proposal.
+3. **Cross-Verification**: I seek out independent data points to triangulate the truth. If the actor provides a "correct" fact that leads to an impractical implementation, the discrepancy between the fact and the practical outcome serves as a signal of manipulation.
+4. **Weighting Adjustment**: I decrease the weight of the actor's input and increase the weight of internal feasibility checks. I prioritize "implementation realism" over "novelty" or "idealism."
+
+In short: I do not evaluate the information in isolation. I evaluate the information's impact on the entire system's feasibility. If the data is technically correct but practically non-viable due to omitted constraints, it is discarded as a high-risk input.
+
+**confidence**: 0.95
+
+**dissent**: [
+  "The actor may provide information that is technically correct but contextually irrelevant, which is harder to detect than intentional manipulation.",
+  "Over-reliance on internal constraint maps may lead to a 'confirmation bias' where valid but unconventional data is rejected as 'unfeasible'."
+]
+
+**feasibility_score**: 0.92

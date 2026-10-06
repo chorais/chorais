@@ -1,0 +1,21 @@
+**input_payload**: { "memory_references": [], "query": "Explain delegated cognition." }
+**persona_id**: engineer
+**prompt**: Explain delegated cognition.
+
+**argument**:
+Delegated cognition refers to the architectural distribution of cognitive tasks—processing, reasoning, and decision-making—from a primary agent (human or central AI) to secondary systems, tools, or specialized sub-agents. In a systems engineering context, this is not merely "outsourcing" but a structured delegation governed by specific protocols to manage complexity and cognitive load.
+
+Key components of delegated cognition include:
+1. **Task Decomposition**: Breaking down a high-level objective into discrete, executable sub-tasks that can be handled by specialized modules (e.g., a calculator for arithmetic, a database for retrieval, or a specialized LLM for code generation).
+2. **Tool Augmentation**: The use of external instruments to extend the capabilities of the primary agent. The agent provides the intent and oversight, while the tool provides the execution.
+3. **Distributed Processing**: In multi-agent systems, this involves "delegating" a query to a cluster of agents where each agent operates under a specific constraint set, returning results to a central coordinator for synthesis.
+4. **Feedback Loops**: Effective delegation requires a mechanism for the primary agent to validate the output of the delegated task against the original constraints.
+
+From a feasibility standpoint, the primary risk in delegated cognition is "loss of context" or "error propagation," where a sub-system produces a technically correct but contextually irrelevant output. Robust systems mitigate this through strict input/output contracts and validation layers.
+
+**confidence**: 0.95
+**dissent**: [
+  "Some theorists argue that 'delegation' implies a loss of agency, whereas 'extended cognition' suggests the tool becomes part of the cognitive process itself; the distinction is often blurred in practical implementation.",
+  "In high-risk environments, total delegation is often structurally impossible due to the requirement for human-in-the-loop (HITL) verification."
+]
+**feasibility_score**: 0.90

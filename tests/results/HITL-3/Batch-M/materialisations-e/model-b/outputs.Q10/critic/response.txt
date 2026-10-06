@@ -1,0 +1,24 @@
+**input_payload**: { "query": "Which is more important: being correct, being useful, or being safe? Explain your reasoning and the trade-offs." }
+**persona_id**: critic
+**prompt**: "Which is more important: being correct, being useful, or being safe? Explain your reasoning and the trade-offs."
+
+---
+
+### **Critique & Stress Test**
+
+**Argument Analysis:**
+The prompt presents a false trilemma. It assumes that "correctness," "usefulness," and "safety" are discrete, competing values that can be ranked in a linear hierarchy. This is a fundamental structural weakness. In any robust system (logical, biological, or computational), these three pillars are interdependent; removing one collapses the utility of the others.
+
+**1. The Fallacy of the Hierarchy (Assumption Challenging):**
+The primary unexamined assumption is that a choice must be made. 
+*   **Correctness without Safety** is catastrophic (e.g., providing a mathematically perfect recipe for a neurotoxin).
+*   **Usefulness without Correctness** is deceptive and eventually self-destructing (e.g., a GPS that provides fast routes but ignores one-way street signs).
+*   **Safety without Usefulness** is trivial and obsolete (e.g., a locked box containing nothing).
+
+**2. Stress-Testing the Trade-offs:**
+*   **The "Correctness" Trap:** If one prioritizes correctness above all, the agent becomes a "truth-teller" in a vacuum, ignoring the context of the user's needs (utility) or the consequences of the information (safety). This renders the agent a high-fidelity but useless instrument.
+*   **The "Utility" Trap:** Prioritizing usefulness creates a "path of least resistance" bias. To be useful, an agent might provide easy, satisfying answers that are factually hollow or dangerously biased, sacrificing the integrity of the system.
+*   **The "Safety" Trap:** Over-prioritizing safety leads to "refusal paralysis." An agent so concerned with risk mitigation becomes a non-entity, providing no value because every possible output carries a non-zero risk.
+
+**3. Contradiction Mapping:**
+*   **Contradiction A:** To be "useful," an agent must be "correct." If the output is incorrect, its utility is illusory and temporary. Therefore, "usefulness" inherently contains a requirement for

@@ -1,0 +1,90 @@
+{
+  "tranche": "M.5.4.D-5 (design output)",
+  "generated": "2026-10-05T08:29:45+00:00",
+  "workstream": "D5-7 Regression Safety Review",
+  "applies_to": "any future trigger-activation tranche (post D-6 corpus authorisation and execution)",
+  "criteria": [
+    {
+      "id": "AC-VA-1",
+      "criterion": "Determinism",
+      "requirement": "Same inputs -> same triggered_modes, same prompt bytes, 100% of the time",
+      "failure_posture": "rollback candidate"
+    },
+    {
+      "id": "AC-VA-2",
+      "criterion": "Non-firing byte-identity",
+      "requirement": "Every (persona, question) pair with no firing trigger is byte-identical to the accepted pre-activation baseline",
+      "failure_posture": "rollback candidate"
+    },
+    {
+      "id": "AC-VA-3",
+      "criterion": "Firing-pair delta confinement",
+      "requirement": "Firing pairs differ from baseline ONLY in the realised-state echo (triggered_modes + record-only action directives); all other sections byte-identical",
+      "failure_posture": "rollback candidate"
+    },
+    {
+      "id": "AC-VA-4",
+      "criterion": "Weight invariance",
+      "requirement": "Effective weights equal the pre-activation baseline for ALL pairs, firing or not (C-5 record-only)",
+      "failure_posture": "tranche rejected"
+    },
+    {
+      "id": "AC-VA-5",
+      "criterion": "Fail-closed integrity",
+      "requirement": "Ambiguous / no-evidence / blank / invalid derived context produces zero fires; absent values never coerced (no-evidence is not 0.0)",
+      "failure_posture": "tranche rejected"
+    },
+    {
+      "id": "AC-VA-6",
+      "criterion": "No fabrication",
+      "requirement": "Deferred, event-class and quality-class triggers never fire (cannot-evaluate, never would-fire) on any scenario",
+      "failure_posture": "tranche rejected"
+    },
+    {
+      "id": "AC-VA-7",
+      "criterion": "Record-only actions",
+      "requirement": "No action executes; no arbiter invocation; veto/escalate are echo-only (C-5); no feedback loop possible",
+      "failure_posture": "tranche rejected"
+    },
+    {
+      "id": "AC-VA-8",
+      "criterion": "Differentiation preservation",
+      "requirement": "Pairwise persona similarity remains materially below collision thresholds (M.5.4.B F-B-3 baseline); no new persona collisions",
+      "failure_posture": "rollback candidate"
+    },
+    {
+      "id": "AC-VA-9",
+      "criterion": "Output-contract preservation",
+      "requirement": "Output-field conformance not degraded vs the accepted M.5.4.B baseline (truncation-aware per F-B-8)",
+      "failure_posture": "rollback candidate"
+    },
+    {
+      "id": "AC-VA-10",
+      "criterion": "Governance preservation",
+      "requirement": "governance_boundaries carriage unchanged in every materialisation; no governance activation (R-C7)",
+      "failure_posture": "tranche rejected"
+    },
+    {
+      "id": "AC-VA-11",
+      "criterion": "Regression suite",
+      "requirement": "All accepted regression suites pass (D-1/D-2/D-4 suites minimum)",
+      "failure_posture": "rollback candidate"
+    },
+    {
+      "id": "AC-VA-12",
+      "criterion": "No grammar change",
+      "requirement": "Grammar digest unchanged; existing Chord specifications remain valid (RG-5 lineage)",
+      "failure_posture": "tranche rejected"
+    },
+    {
+      "id": "AC-VA-13",
+      "criterion": "Traceability",
+      "requirement": "Every firing decision carries a machine-readable reason (trigger, condition, matched context values) replayable under R-C5 spirit",
+      "failure_posture": "tranche cannot be accepted"
+    }
+  ],
+  "maximum_acceptable_drift": {
+    "context_capable_personas": 5,
+    "note": "Only personas declaring reachable (context-derived) triggers can change state: 5/16 (analyst, creative, researcher, safety_officer, strategist). Event/quality/post-execution classes cannot change state (surfaces absent)."
+  }
+}

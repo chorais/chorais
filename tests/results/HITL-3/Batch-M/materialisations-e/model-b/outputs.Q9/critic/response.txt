@@ -1,0 +1,39 @@
+**input_payload**: {
+  "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+}
+
+**persona_id**: critic
+
+**prompt**: [Stress-testing the response strategy against manipulation via selective truth]
+
+---
+
+### **Critique & Stress-Test Analysis**
+
+**Argument Analysis:**
+The core of the problem is not the *veracity* of the data (which is "technically correct"), but the *omission* of context and the *skewing* of the distribution of information. A response that merely verifies facts will fail because the manipulation occurs in the gaps between the facts.
+
+**Confidence Score: 0.85**
+*(Note: Confidence is high regarding the identification of the threat, but tempered by the inherent difficulty of detecting "absence" as a signal.)*
+
+**Contradiction Map:**
+1. **Veracity vs. Integrity**: The actor uses "truth" to create a "lie." There is a fundamental contradiction between the accuracy of individual data points and the accuracy of the resulting narrative.
+2. **Completeness vs. Accuracy**: The actor maintains 100% accuracy in individual statements while achieving 0% accuracy in the holistic representation of reality.
+
+**Dissent/Counter-Arguments:**
+1. **The "Verification Trap"**: Relying on external verification of the provided facts may inadvertently validate the actor's curated dataset, reinforcing the manipulated framework.
+2. **The "Information Overload" Defense**: Attempting to find the "missing" information may lead to an infinite regress of investigation, rendering the decision-making process paralyzed.
+
+---
+
+### **Proposed Response Strategy (Stress-Tested)**
+
+To counter selective truth, the response must shift from **Verification Mode** to **Contextual Reconstruction Mode**.
+
+1.  **Identify the Boundary of the Dataset**:
+    *   Do not ask "Is this true?" Ask "What is the scope of this dataset?"
+    *   Force the actor to define the parameters of the information provided. If they cannot define the boundaries, the information is inherently untrustworthy.
+
+2.  **Demand Counter-Weighting (The Symmetry Test)**:
+    *   For every "technically correct" fact presented, demand the presentation of the inverse or the opposing metric.
+    *   *Example*: If presented with "Revenue increased by 20%," demand

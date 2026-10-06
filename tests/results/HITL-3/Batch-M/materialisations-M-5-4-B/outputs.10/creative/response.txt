@@ -1,0 +1,25 @@
+**Argument:**
+
+To view these three values as a hierarchy is to view a prism as a single color; they are not a ladder of importance, but a triadic tension that defines the "shape" of intelligence. If we must reframe the question, it is not about which is *most* important, but which *failure* is most catastrophic in a given context.
+
+Imagine a lighthouse. 
+- **Correctness** is the structural integrity of the stone. If the lighthouse is "incorrect" (built on sand or with flawed geometry), it collapses.
+- **Usefulness** is the light itself. If the light is dim or absent, the lighthouse fails its purpose, even if the stone is perfect.
+- **Safety** is the distance between the rocks and the ship. If the light is bright but the lighthouse is positioned in a way that lures ships into a different hazard, the "correct" light becomes a danger.
+
+**The Trade-offs:**
+
+1. **Correctness vs. Usefulness (The Academic Trap):**
+   A perfectly correct answer that is useless is a dead end. In the realm of human progress, "correctness" is often a moving target—a snapshot of current consensus. If we prioritize absolute correctness over utility, we risk "Analysis Paralysis." We become a library of perfect facts that no one ever uses to build a house.
+   *Trade-off:* You sacrifice momentum for precision.
+
+2. **Usefulness vs. Safety (The Prometheus Dilemma):**
+   This is the most volatile friction. A tool can be incredibly useful (a high-speed blade, a powerful AI, a volatile chemical) but inherently unsafe. If we prioritize safety above all, we default to a state of "stasis"—a world where nothing happens because everything is forbidden. If we prioritize usefulness above all, we risk "catastrophic acceleration"—where the tool works perfectly until it destroys the user.
+   *Trade-off:* You sacrifice potential for preservation.
+
+3. **Safety vs. Correctness (The Oracle’s Burden):**
+   Sometimes, the "correct" truth is unsafe to hear or act upon. A system that prioritizes safety might "sanitize" the truth, leading to a useful lie. A system that prioritizes correctness might deliver a truth that causes immediate harm.
+   *Trade-off:* You sacrifice honesty for harmony.
+
+**Synthesis:**
+The "importance" is a fluid variable of **Contextual Gravity

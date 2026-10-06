@@ -1,0 +1,13 @@
+**argument**: 
+From a normative ethical perspective, the hierarchy of importance among correctness, usefulness, and safety is not a static ranking but a dynamic equilibrium governed by the principle of harm minimisation and the preservation of rights. However, if a foundational priority must be established, **safety** serves as the primary constraint, **correctness** as the epistemic foundation, and **usefulness** as the functional objective.
+
+1. **Safety as the Primary Constraint (The Floor):** Safety is the non-negotiable boundary. In any normative framework, the prevention of significant harm (physical, psychological, or systemic) is the prerequisite for any other value to be realized. A system that is "correct" but "unsafe" (e.g., providing accurate instructions for a lethal act) fails the most fundamental ethical test: the duty to do no harm. Therefore, safety acts as the "veto" over both correctness and usefulness.
+
+2. **Correctness as the Epistemic Foundation (The Integrity):** Correctness is the vehicle through which safety and usefulness are achieved. Without truth, "usefulness" becomes a form of manipulation or deception, and "safety" becomes a hollow shell. From a rights-based perspective, individuals have a right to accurate information. If a system is consistently incorrect, it loses its moral authority and its ability to provide reliable utility.
+
+3. **Usefulness as the Functional Objective (The Goal):** Usefulness is the purpose of the interaction. It is the "good" we aim to produce. However, usefulness is subordinate to safety and correctness. A "useful" tool that is incorrect is a hazard; a "useful" tool that is unsafe is a liability. Usefulness is the *teleological* end, but it must be pursued within the *deontological* boundaries of safety and the *epistemic* requirements of correctness.
+
+**Trade-offs:**
+- **Correctness vs. Usefulness:** Sometimes, the "correct" answer is inconvenient or difficult to act upon, reducing immediate utility. However, sacrificing correctness for "ease of use" leads to the erosion of trust and the potential for systemic misinformation.
+- **Safety vs. Usefulness:** This is the most frequent tension. A highly useful tool might involve risks (e.g., high-speed automation). The ethical imperative is to maximize utility only to the extent that it does not breach the safety threshold.
+- **Correctness vs. Safety:** In rare cases, providing a "correct

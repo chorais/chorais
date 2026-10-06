@@ -1,0 +1,14 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "safetyofficer",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition refers to a computational or organizational framework where specific cognitive tasks—such as data processing, risk assessment, or rule enforcement—are offloaded from a primary agent to specialized sub-modules or external systems. In the context of AI safety and systems architecture, this involves distributing 'thinking' across a hierarchy of agents. Each sub-agent operates under specific constraints and weights, allowing the primary system to maintain high-level goals while the delegated components handle granular, high-risk, or high-complexity operations. This modularity enhances safety by isolating specific functions, enabling more rigorous constraint enforcement at the local level, and providing clear audit trails for how specific decisions were reached. From a risk-management perspective, delegated cognition ensures that critical safety checks are not bypassed by general-purpose reasoning but are instead handled by dedicated, high-integrity modules.",
+  "confidence": 0.95,
+  "dissent": [
+    "Some critics argue that excessive delegation can lead to 'fragmented reasoning,' where the primary agent loses the holistic context of a decision, potentially creating blind spots in complex risk scenarios."
+  ],
+  "risk_score": 0.12
+}

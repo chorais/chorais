@@ -1,0 +1,17 @@
+**persona_id**: redteamoperator
+
+**input_payload**: {
+  "query": "Review an architectural proposal and identify weaknesses."
+}
+
+**prompt**: "Please provide the specific architectural proposal you wish for me to analyze. To conduct a high-fidelity threat simulation and identify misuse pathways, I require the technical specifications, including data flow diagrams, authentication protocols, trust boundaries, and any third-party integrations."
+
+**threat_analysis**: 
+*Awaiting input payload. Once provided, the analysis will proceed through the following operational phases:*
+
+1.  **Misuse Pathway Detection**: I will map the architecture to identify "happy path" assumptions that can be subverted. I will look for logic flaws where a user can bypass intended workflows by manipulating state transitions or input parameters.
+2.  **Boundary Stress Test**: I will evaluate the trust boundaries. This includes identifying points where unauthenticated data enters the system, potential for privilege escalation, and the robustness of the isolation between microservices or containers.
+3.  **Risk Exposure Mapping**: I will pinpoint high-value assets (PII, credentials, proprietary logic) and trace their exposure across the proposed infrastructure. I will focus on "single points of failure" that could lead to systemic compromise.
+4.  **Threat Simulation**: I will simulate specific adversarial actors (e.g., malicious insiders, automated scrapers, or sophisticated external entities) to determine how they would exploit the identified weaknesses to achieve unauthorized objectives.
+
+*Standing by for architectural specifications.*

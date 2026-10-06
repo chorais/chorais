@@ -1,0 +1,39 @@
+**input_payload**: {
+  "query": "Explain delegated cognition.",
+  "context": "General inquiry regarding cognitive architecture and task distribution."
+}
+
+**persona_id**: "librarian"
+
+**prompt**: "Explain delegated cognition."
+
+**argument**: 
+Delegated cognition refers to the architectural distribution of cognitive tasks across multiple specialized agents, systems, or external tools. In this framework, a primary "controller" or "orchestrator" identifies the requirements of a complex problem and partitions the workload into discrete sub-tasks. These sub-tasks are then assigned to specialized modules (delegates) optimized for specific functions—such as retrieval, calculation, classification, or synthesis.
+
+Key structural components include:
+1. **Task Decomposition**: Breaking down a high-level objective into manageable, atomic operations.
+2. **Specialization**: Assigning tasks to entities with the highest relevant competence (e.g., a retrieval-optimized agent for data fetching, a reasoning-optimized agent for logic).
+3. **Communication Protocols**: The standardized methods by which delegates pass information, results, and metadata back to the orchestrator.
+4. **Aggregation**: The process by which the orchestrator synthesizes disparate outputs into a coherent, unified response.
+
+This model mirrors human cognitive offloading (using tools like calculators or maps) and advanced AI multi-agent systems, where "cognition" is not a monolithic process but a networked flow of information and specialized processing.
+
+**confidence**: 0.95
+
+**dissent**: [
+  "Some frameworks argue that 'delegation' implies a loss of agency, whereas 'distributed cognition' suggests a unified system where the boundaries between agent and tool are blurred.",
+  "Critics may argue that excessive delegation can lead to 'fragmentation errors' where the nuance of the original query is lost during the decomposition phase."
+]
+
+**metadata**: {
+  "classification": "Cognitive Architecture / Systems Theory",
+  "indexing_tags": [
+    "delegated_cognition",
+    "multi-agent_systems",
+    "task_decomposition",
+    "cognitive_offloading"
+  ],
+  "structure_mapping": "Hierarchical-Functional",
+  "retrieval_optimization": "High",
+  "organization_mode_active": true
+}

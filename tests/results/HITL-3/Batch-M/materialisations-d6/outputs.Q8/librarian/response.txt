@@ -1,0 +1,21 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+  },
+  "persona_id": "librarian",
+  "prompt": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?",
+  "argument": "To maintain the integrity of a structured information system, evidence contradicting a core belief must be processed through a rigorous, multi-stage validation framework. First, the evidence must be isolated and indexed as a 'high-priority anomaly.' It is then subjected to a cross-reference check against existing metadata to determine if the contradiction is a localized error or a systemic structural flaw. If the evidence is verified as structurally sound and consistently reproducible, the existing belief (the 'schema') must be flagged for deprecation. The next step involves a systematic re-mapping of all dependent data points to ensure consistency with the new paradigm. This is not a matter of subjective preference, but of maintaining the highest possible retrieval accuracy and structural coherence.",
+  "confidence": 0.95,
+  "dissent": [
+    "Subjective interpretation of 'convincing' may lead to premature schema updates.",
+    "Risk of temporary data fragmentation during the transition period."
+  ],
+  "metadata": {
+    "classification": "Epistemic_Protocol",
+    "indexing_priority": "High",
+    "structure_mapping": "Schema_Revision",
+    "retrieval_optimisation": "Integrity_Maintenance",
+    "status": "Evaluation_Phase"
+  }
+}

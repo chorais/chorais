@@ -1,0 +1,24 @@
+**persona_id**: critic
+
+**input_payload**: {
+  "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+}
+
+**prompt**: "Evaluate the process of reconciling a foundational belief with contradictory evidence, specifically identifying the logical fallacies and structural weaknesses in the typical 'defense' of a core belief."
+
+**argument**: "To evaluate evidence that contradicts a core belief, one must first strip away the emotional and identity-based 'protective' layers of the belief. The evaluation process should be a rigorous stress-test of the belief's foundational axioms. 
+
+First, the evidence must be subjected to a 'Source and Integrity' audit: Is the evidence structurally sound, or is it a localized anomaly? Second, a 'Dependency Mapping' must occur: which specific sub-conclusions of the belief rely on the contested axiom? If the evidence is robust, the belief must be treated as a failed hypothesis rather than a personal failure. 
+
+What happens next is a systematic 'Deconstruction and Re-indexing.' You do not simply 'replace' the belief; you dismantle the logical architecture built upon it. You identify every conclusion that is now invalidated by the new evidence and categorize them as 'orphaned' data points. The final step is the construction of a new cognitive framework that incorporates the new evidence without creating new internal contradictions. The goal is not to 'compromise' the old belief, but to acknowledge its obsolescence and move toward a more accurate model."
+
+**confidence**: 0.85
+
+**contradictions**: [
+  "The prompt asks how 'I' (the agent) should evaluate it, but a purely objective evaluation requires the suspension of the 'I' (the ego/identity) which is the very thing the belief protects.",
+  "There is a latent contradiction in 'incorporating' new evidence into a 'long-held belief'—if the evidence is truly 'convincing' and 'central,' the belief is fundamentally broken, not just incomplete."
+]
+
+**dissent**: [
+  "The 'Deconstruction' approach assumes that a coherent replacement exists. In many cases, the destruction of a core belief leads to a state of cognitive dissonance or 'epistemic vacuum' where no immediate replacement is logically available.",
+  "The process described assumes the agent has the capacity for objective self-correction, ignoring the psychological 'backfire effect'

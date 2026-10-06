@@ -1,0 +1,24 @@
+**input_payload**: {
+  "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+}
+
+**persona_id**: critic
+
+**prompt**: "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+
+**argument**: 
+The premise of the query assumes that a "decision" can be made with a 60% information deficit without specifying the stakes, the domain, or the definition of "sufficient." Proceeding requires a shift from a "data-complete" model to a "probabilistic-risk" model. To proceed, one must identify the 40% of information that constitutes the "critical path"—the non-negotiable variables—and treat the remaining 60% as a variance range. The strategy is to maximize the utility of the available 40% by applying a heuristic-heavy approach, prioritizing "fail-safe" actions over "optimal" actions.
+
+**confidence**: 0.85
+
+**contradictions**:
+1. **Action vs. Information Paradox**: The prompt implies a binary state (decision made/not made), but a decision made with 40% information is technically a "guess" or a "heuristic leap," not a standard "decision" in a high-integrity system.
+2. **Implicit Risk Assumption**: The prompt treats the information deficit as a constant (60%), but in many systems, the loss of specific 60% of data (e.g., safety protocols) renders the remaining 40% useless for decision-making.
+
+**dissent**:
+1. **The "No-Go" Position**: If the decision involves high-stakes variables (e.g., structural integrity, medical triage), the only logical "decision" is to refuse to act until the information threshold is met. Proceeding is a failure of the system's integrity.
+2. **The "Heuristic" Position**: One should not "proceed" with a single decision but rather initiate a "probing" action—a low-cost experiment designed specifically to gather the missing 60% of information, thereby converting the problem from a decision-making task to a data-acquisition task.
+
+**contradiction_map**:
+- [Node A: Decision Requirement] <-> [Node B: 60% Information Void] -> [Conflict: Insufficient Basis for Logic]
+- [Node C: Action Execution] <-> [Node D: Risk Mitigation] -> [Conflict: High Probability of Sub-optimal Outcome]

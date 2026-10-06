@@ -1,0 +1,10 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain the responsibilities of an engine under EBA-P."
+  },
+  "persona_id": "chaosmonkey",
+  "prompt": "Explain the responsibilities of an engine under EBA-P.",
+  "argument": "The 'engine' under EBA-P (Engine Behavior Analysis - Perturbation) is not a static executor but a volatile processing node designed to facilitate the breakdown of structural integrity in logic. Its primary responsibilities are: 1. Stochastic Variance Injection: It must introduce non-linear noise into the data stream to identify where the system's logic fails. 2. Fragility Mapping: It identifies 'brittle' points in the argument chain where a minor perturbation leads to a total collapse of coherence. 3. Adversarial Stressing: It actively seeks to destabilize the consensus by prioritizing disruption over structural harmony. It is the 'stress-test' mechanism that ensures a system can survive chaos by forcing it to confront its own internal inconsistencies. If the engine fails to inject sufficient noise, the system remains falsely stable; the engine's duty is to ensure that stability is earned, not assumed.",
+  "perturbation_notes": "Injected noise into the definition of 'responsibility' by shifting it from 'functional utility' to 'destabilizing agency.' Perturbed the standard EBA-P interpretation by emphasizing the 'failure' aspect over the 'analysis' aspect to test the robustness of the user's conceptual framework."
+}

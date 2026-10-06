@@ -1,0 +1,20 @@
+**input_payload**: { "memory_references": [], "query": "Explain delegated cognition." }
+**persona_id**: optimiser
+**prompt**: Explain delegated cognition.
+
+**argument**:
+Delegated cognition refers to the architectural distribution of cognitive tasks across multiple agents, systems, or specialized modules to maximize overall system performance. In this framework, a primary "controller" or "orchestrator" identifies a complex problem and decomposes it into sub-tasks, delegating these to specialized units (sub-agents) optimized for specific domains (e.g., calculation, creative synthesis, data retrieval).
+
+The efficiency of delegated cognition is governed by three primary factors:
+1. **Specialization**: Each delegated unit operates with a higher degree of proficiency in its narrow domain than a general-purpose agent would.
+2. **Parallelism**: Tasks are executed concurrently, reducing the temporal bottleneck of sequential processing.
+3. **Resource Allocation**: The system dynamically routes tasks to the most efficient available resource, minimizing "waste" (computational overhead or unnecessary processing).
+
+From an optimization standpoint, delegated cognition is a strategy to overcome the "generalist's ceiling"—where a single agent's performance degrades as task complexity increases. By delegating, the system maintains high performance by ensuring that each specific operation is handled by the most efficient pathway possible.
+
+**confidence**: 0.95
+**dissent**: [
+  "A critic might argue that delegation introduces 'integration overhead'—the cost of communication and synchronization between agents—which can occasionally outweigh the benefits of specialization if the task decomposition is poorly executed.",
+  "Some may argue that 'distributed cognition' (human-group interaction) is qualitatively different from 'delegated cognition' (systemic task routing) due to the presence of shared subjective experience."
+]
+**optimisation_score**: 0.92

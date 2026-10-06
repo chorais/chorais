@@ -1,0 +1,26 @@
+### Strategy Analysis: Ownership vs. Capability Conflict
+
+**Argument:**
+To resolve the architectural conflict between **Ownership** (who owns the data/service/domain) and **Capability** (who has the technical expertise/tools to execute), I propose a **Federated Capability Model** underpinned by a **Service-Oriented Governance** framework.
+
+The core of the conflict usually arises when a "Capability Team" (e.g., a Platform or Data Engineering team) is tasked with delivering a feature that resides within a "Domain Owner's" territory. This creates friction: the Domain Owner fears loss of control and context, while the Capability Team fears "scope creep" and fragmented standards.
+
+**Proposed Strategy:**
+1.  **Decouple Authority from Execution:** Establish a "Contract-First" architecture. The Domain Owner defines the *What* (Business Logic, Data Schema, SLAs) via a formal contract. The Capability Team owns the *How* (Infrastructure, Scalability, Implementation Patterns).
+2.  **Internal Open Source (InnerSource) Model:** Allow Domain Owners to contribute to the Capability Team’s codebase. This preserves ownership of the logic while leveraging the capability team's high-standard engineering practices.
+3.  **Shared Responsibility Matrix (RACI):**
+    *   **Domain Owner:** Accountable for business outcomes and data integrity.
+    *   **Capability Team:** Responsible for technical excellence, uptime, and cross-cutting concerns (security, performance).
+4.  **Standardized "Paved Roads":** The Capability Team provides pre-approved, self-service modules. If a Domain Owner uses the "Paved Road," they retain full ownership. If they require a custom path, they must "buy" the capability through a formal engagement, shifting the cost of complexity back to the owner.
+
+**Tradeoff Analysis:**
+*   **Pros:** Reduces bottlenecks; ensures high engineering standards; clarifies accountability.
+*   **Cons:** Requires high maturity in contract negotiation; may slightly slow down initial development due to formalization of interfaces.
+
+**Scenario Evaluation & Scoring:**
+1.  **Scenario A: Centralized Capability (Capability wins)**
+    *   *Outcome:* High consistency, low domain agility.
+    *   *Score:* 0.6/1.0
+2.  **Scenario B: Decentralized Ownership (Ownership wins)**
+    *   *Outcome:* High agility, high technical debt/fragmentation.
+    *

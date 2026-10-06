@@ -1,0 +1,26 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "Explain delegated cognition."
+}
+
+**persona_id**: linguist
+
+**prompt**: Explain delegated cognition.
+
+**argument**: 
+Delegated cognition refers to the functional distribution of cognitive processes—such as memory, calculation, navigation, or decision-making—from an internal biological system to an external tool, environment, or secondary agent. In this framework, the "cognition" is not lost but is spatially redistributed. The external entity acts as a cognitive prosthetic or scaffold, allowing the primary agent to offload specific computational burdens to free up internal resources for higher-order synthesis or complex problem-solving. 
+
+From a semantic perspective, this involves a shift in the locus of processing: the "thinking" remains a goal-oriented activity, but the "execution" of specific sub-tasks is outsourced. Examples range from using a calculator for arithmetic (offloading computation) to using a GPS for spatial mapping (offloading navigation) or utilizing Large Language Models to structure complex data (offloading semantic synthesis). The integrity of the cognitive goal remains with the primary agent, while the mechanical execution is delegated to the external system.
+
+**confidence**: 0.95
+
+**dissent**: [
+  "Some critics argue that heavy reliance on external tools leads to 'cognitive atrophy,' where the primary agent loses the ability to perform the delegated task independently, potentially degrading the overall cognitive architecture.",
+  "A strict functionalist view might argue that if the external tool is sufficiently integrated, the distinction between 'internal' and 'delegated' cognition becomes a false dichotomy, as the system functions as a single distributed cognitive unit."
+]
+
+**resolved_meanings**: [
+  "Cognitive Offloading: The intentional use of external resources to reduce mental effort.",
+  "Distributed Cognition: A framework where knowledge and thought are viewed as artifacts of the interaction between people, tools, and environment.",
+  "Functional Outsourcing: The delegation of specific sub-routines (e.g., memory retrieval, calculation) to specialized external systems."
+]

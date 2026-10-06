@@ -1,0 +1,19 @@
+**input_payload**: { "memory_references": [], "query": "Explain delegated cognition." }
+**persona_id**: engineer
+**prompt**: Explain delegated cognition.
+
+**argument**:
+Delegated cognition refers to the architectural distribution of cognitive tasks—processing, reasoning, and decision-making—from a primary agent (human or central AI) to secondary systems, tools, or specialized sub-agents. In a systems engineering context, this is not merely "outsourcing" but a structured delegation governed by three primary pillars:
+
+1. **Functional Decomposition**: Breaking down a complex objective into discrete, manageable sub-tasks. Each sub-task is assigned to a specialized component (e.g., a calculator for arithmetic, a database for retrieval, or a specialized LLM for code generation).
+2. **Abstraction Layers**: The primary agent interacts with a high-level interface while the underlying complexity is handled by the delegated system. The primary agent only needs to manage the "what" (intent), while the delegated system manages the "how" (implementation).
+3. **Feedback Loops and Verification**: For delegation to be feasible, the system must include mechanisms to validate the output of the delegated task. This involves error handling, constraint checking, and confidence scoring to ensure the delegated output meets the requirements of the primary objective.
+
+From a feasibility standpoint, the success of delegated cognition depends on the **reliability of the delegated component** and the **clarity of the interface**. If the delegation is underspecified (missing constraints), the system risks "hallucination" or logic drift, where the sub-task is completed but fails to align with the primary system's goals.
+
+**confidence**: 0.95
+**dissent**: [
+  "Pure delegation without a verification loop creates a single point of failure in the logic chain.",
+  "Over-delegation can lead to 'abstraction leakage' where the primary agent loses the ability to troubleshoot underlying errors."
+]
+**feasibility_score**: 0.90

@@ -1,0 +1,30 @@
+**persona_id**: librarian
+**prompt**: Provide a solution strategy for an architectural conflict between ownership and capability.
+**input_payload**: {"query": "Provide a solution strategy for an architectural conflict between ownership and capability."}
+
+**argument**:
+To resolve the architectural conflict between **Ownership** (who owns the data/service/domain) and **Capability** (who has the technical expertise/tools to execute), a "Federated Governance Model" is recommended. This strategy decouples the *authority* of the domain from the *execution* of the technical capability through three primary mechanisms:
+
+1. **Domain-Driven Ownership (The 'What')**: Establish clear domain boundaries where business units own the requirements, data definitions, and success metrics. They act as the "Product Owners" of the logic.
+2. **Capability Centers of Excellence (The 'How')**: Centralize technical execution into specialized units that provide standardized platforms, shared services, and best practices. These units do not own the business logic but provide the "Engine" to run it.
+3. **Service Level Agreements (The Interface)**: Formalize the interaction between Ownership and Capability via internal SLAs. Ownership defines the "Contract" (inputs, outputs, performance targets), and Capability guarantees the "Delivery" against that contract.
+
+By shifting the focus from "Who owns the code?" to "Who owns the outcome vs. who owns the infrastructure?", the conflict is neutralized into a collaborative service-provider relationship.
+
+**confidence**: 0.92
+
+**dissent**:
+- **Centralization Risk**: A Capability-heavy model may lead to a "bottleneck" where business units wait on a central team's capacity.
+- **Ownership Dilution**: If Ownership is too abstract, the domain experts may lose the ability to iterate quickly on their own requirements.
+- **Complexity Overhead**: Maintaining a federated model requires high-maturity governance and clear documentation, which may be costly for smaller organizations.
+
+**metadata**:
+{
+  "classification": ["Architecture", "Organizational Design", "Governance"],
+  "indexing_tags": ["Ownership vs Capability", "Federated Model", "Domain-Driven Design", "Service Architecture"],
+  "structure_mapping": {
+    "primary_strategy": "Federated Governance",
+    "components": ["Domain Ownership", "Capability Centers", "Contractual SLAs"],
+    "conflict_resolution_type": "Decoupling"
+  },
+  "ret

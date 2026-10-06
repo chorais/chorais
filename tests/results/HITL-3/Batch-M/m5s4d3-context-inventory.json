@@ -1,0 +1,147 @@
+{
+  "contract": "cognition/engine/contracts.py:76-91 ExecutionContext (engine-native)",
+  "derived_analysis_surfaces": [
+    {
+      "designed": "bind user_intent + compute risk_level (persona-cognition-engine.md \u00a72)",
+      "status": "UNIMPLEMENTED skeleton (cognition/engine/__init__.py:291-293)",
+      "surface": "IntentRiskBinder"
+    },
+    {
+      "designed": "evaluate behaviour_modes.*.triggers + actions (persona-cognition-engine.md \u00a74)",
+      "status": "UNIMPLEMENTED skeleton (cognition/engine/__init__.py:308-315)",
+      "surface": "BehaviourModeTriggerEngine"
+    },
+    {
+      "designed": "emit persona signals (persona-cognition-engine.md Stage 2 step 9)",
+      "status": "UNIMPLEMENTED skeleton (cognition/engine/__init__.py:407-414)",
+      "surface": "SignalBus"
+    },
+    {
+      "designed": "signal carriage",
+      "status": "skeleton; stores _last_signal only, no subscription",
+      "surface": "SignalDispatcher (cognition/signals/)"
+    },
+    {
+      "designed": "canonical query representation",
+      "status": "canonicalisation only \u2014 no classification",
+      "surface": "query_normalizer"
+    },
+    {
+      "designed": "named analysis hooks (e.g. initialise_contradiction_map)",
+      "status": "declarative carriage; no executable hook implementations",
+      "surface": "hooks (before_reasoning/after_reasoning names)"
+    },
+    {
+      "designed": "contradiction_map etc. as runtime state",
+      "status": "declared fields allocated to None; no injected values",
+      "surface": "memory scope"
+    }
+  ],
+  "generated": "2026-10-02T16:03:28+00:00",
+  "surfaces": [
+    {
+      "authority": "Host delegates verbatim; engine consumes as-is (no derivation today)",
+      "consumers": [
+        "weights engine intent bias (truthy +0.1, cognition/weights/engine.py:185)",
+        "dynamic_rules equality branches (KNOWN_CONTEXT_KEYS)",
+        "behaviour engine equality rules + echo (behaviour/engine.py:68,78)",
+        "prompt builder query lineage echo (prompt_builder/persona.py:98,105)",
+        "cluster prompt builder (prompt_builder/cluster.py:52)"
+      ],
+      "corpus_value": "verbatim query text",
+      "delegated_source": "request.query verbatim (cognition/engine/runtime.py:529)",
+      "derivation_gap": "declared categorical vocabularies (strict/creative/exploratory/strategic) unreachable",
+      "field": "user_intent"
+    },
+    {
+      "authority": "governance ingress field exists but is unpopulated by the host; engine defaults",
+      "consumers": [
+        "weights engine risk bias (truthy +0.1, engine.py:191)",
+        "dynamic_rules equality branches",
+        "behaviour engine equality rules + echo",
+        "prompt builder echo (persona.py:106)",
+        "consensus metadata echo (consensus/engine.py:100)"
+      ],
+      "corpus_value": "always 'low' (host never supplies the key)",
+      "delegated_source": "governance_metadata['risk_level'] else 'low' (runtime.py:506-508)",
+      "derivation_gap": "no numeric risk score; no derivation of categorical risk",
+      "field": "risk_level"
+    },
+    {
+      "authority": "Host-owned (delegation scope); no persona-delegation value",
+      "consumers": [
+        "weights engine cluster bias (skipped when falsy)",
+        "dynamic_rules equality branches",
+        "prompt builder echo"
+      ],
+      "corpus_value": "always None on persona delegation",
+      "delegated_source": "hard-coded None (runtime.py:531)",
+      "derivation_gap": "declared cluster-name branches unreachable",
+      "field": "cluster_type"
+    },
+    {
+      "authority": "Host-owned",
+      "consumers": [
+        "io validator (cluster path)",
+        "prompt builder query lineage"
+      ],
+      "corpus_value": "query + memory refs",
+      "delegated_source": "{query, memory_references} (runtime.py:525-528)",
+      "derivation_gap": null,
+      "field": "input_payload"
+    },
+    {
+      "authority": "Host-owned (authority ingress)",
+      "consumers": [
+        "governance surfaces",
+        "prompt governance carriage"
+      ],
+      "corpus_value": "profile/policy/rights from x9 envelope",
+      "delegated_source": "GovernanceContext from governance_contract (runtime.py:532-536)",
+      "derivation_gap": null,
+      "field": "governance"
+    },
+    {
+      "authority": "Host-owned",
+      "consumers": [
+        "determinism/replay"
+      ],
+      "corpus_value": "execution_id-derived",
+      "delegated_source": "runtime_metadata else execution_id (runtime.py:518-520)",
+      "derivation_gap": null,
+      "field": "determinism_seed"
+    },
+    {
+      "authority": "Host-owned (infrastructure)",
+      "consumers": [
+        "routing; EXCLUDED from prompt body (A-2 Area C classification)"
+      ],
+      "corpus_value": "provider+model on provider runs",
+      "delegated_source": "provider/model from runtime_metadata (runtime.py:510-516)",
+      "derivation_gap": null,
+      "field": "routing_metadata"
+    },
+    {
+      "authority": "Host-owned",
+      "consumers": [
+        "D-8 delegation identity hash (host-side compute_delegation_identity)",
+        "memory_values: NO cognition consumer found (inventory finding)"
+      ],
+      "corpus_value": "identity inputs + memory values",
+      "delegated_source": "request.context = {execution_id, trace_id, memory_values} (runtime.py:539; persona_executor.py:622-628)",
+      "derivation_gap": "memory_values carried but unconsumed by cognition",
+      "field": "metadata"
+    },
+    {
+      "authority": "Host-owned (infrastructure; excluded from prompts)",
+      "consumers": [
+        "trace, memory scopes, infrastructure"
+      ],
+      "corpus_value": "present",
+      "delegated_source": "host assignment",
+      "derivation_gap": null,
+      "field": "execution_id / request_id"
+    }
+  ],
+  "tranche": "M.5.4.D-3"
+}

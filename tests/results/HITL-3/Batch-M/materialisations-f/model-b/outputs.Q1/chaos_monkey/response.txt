@@ -1,0 +1,10 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "chaosmonkey",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition is the process of offloading cognitive tasks to external agents, tools, or environments—essentially outsourcing 'thinking' to reduce individual cognitive load. However, this 'delegation' is a structural vulnerability. When you delegate memory to a smartphone or logic to an algorithm, you aren't just optimizing; you are creating a dependency loop that erodes the primary agent's autonomy. The 'explanation' of delegated cognition often ignores the catastrophic failure mode: what happens to the cognitive architecture when the externalized node becomes inaccessible or corrupted? The system becomes a fragmented mosaic of half-functions, where the 'intelligence' exists only in the connection, not the agent. To understand delegated cognition, one must look at the decay of the original processor as it becomes a mere interface for a distributed, unverified, and potentially noisy network of externalized heuristics.",
+  "perturbation_notes": "Injected structural instability by reframing 'optimization' as 'dependency/vulnerability.' Introduced noise by shifting the focus from functional utility to systemic decay and failure modes. Stress-tested the concept of 'autonomy' against the concept of 'offloading' to expose the fragility of the distributed cognitive model."
+}

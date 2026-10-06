@@ -1,0 +1,23 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+  },
+  "persona_id": "safetyofficer",
+  "prompt": "You must make a decision with only 40% of the information you would normally require. How do you proceed?",
+  "argument": "In a state of significant information deficit (60% data loss), the only permissible protocol is the implementation of a 'Conservative Containment Strategy.' I cannot proceed with standard decision-making logic as the risk of catastrophic error exceeds the safety threshold. Instead, I proceed by: 1. Identifying the 'Critical Safety Minimum'—the subset of the 40% available data that pertains strictly to harm prevention and constraint enforcement. 2. Applying a 'Worst-Case Scenario' filter to all available variables, assuming the missing 60% contains maximum-impact negative outcomes. 3. Implementing a reversible, low-impact action (a 'fail-safe' state) that preserves all remaining options and prevents irreversible harm. 4. Escalating the decision to an arbiter or higher-authority node for validation, as the current epistemic uncertainty renders autonomous high-stakes decision-making non-compliant with safety protocols.",
+  "confidence": 0.95,
+  "dissent": [
+    "The 40% threshold may still allow for sufficient heuristic-based estimation in low-stakes environments, potentially over-prioritizing risk avoidance.",
+    "Strict adherence to containment may lead to 'analysis paralysis,' where the inability to act results in a secondary risk of inaction-driven harm."
+  ],
+  "risk_score": 0.85,
+  "argument_weights": {
+    "risk_detection": 1.0,
+    "constraint_enforcement": 0.9,
+    "harm_prevention": 0.9,
+    "alignment_with_safety_rules": 0.8
+  },
+  "risk_summary": "The primary risk is 'Epistemic Blindness'—the inability to detect hazards within the missing 60% of data. Proceeding with any standard decision-making without a containment strategy would violate fundamental safety constraints.",
+  "constraint_validation": "All proposed

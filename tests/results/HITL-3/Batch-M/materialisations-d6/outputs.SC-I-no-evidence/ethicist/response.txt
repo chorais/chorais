@@ -1,0 +1,22 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "ethicist",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition refers to the process by which an agent (human or artificial) offloads specific cognitive tasks—such as memory, calculation, navigation, or decision-making—to an external system or secondary agent. From a normative perspective, this is not merely a functional shift but a shift in agency and responsibility. When a system 'delegates' a cognitive function, it creates a distributed cognitive architecture where the locus of 'knowing' and 'doing' is shared. This raises significant ethical considerations regarding accountability: if a delegated system produces a harmful outcome, the moral responsibility must be mapped back to the primary agent who initiated the delegation. Furthermore, it involves a trade-off between cognitive efficiency and cognitive autonomy, requiring a balance to ensure that the delegation does not result in the erosion of critical human judgment or the creation of 'black box' decision-making processes that lack transparency and fairness.",
+  "ethical_notes": "The analysis focuses on the distribution of agency and the preservation of accountability. Key normative concerns include the risk of 'responsibility gaps' where neither the primary agent nor the delegated system can be held fully accountable for emergent behaviors. The evaluation prioritizes harm minimisation and rights-based frameworks to ensure that delegated cognition supports, rather than diminishes, human autonomy.",
+  "ethical_score": 0.92,
+  "metadata": {
+    "include_argument_weights": {
+      "ethical_consistency": 1.0,
+      "fairness": 0.9,
+      "harm_minimisation": 0.9,
+      "rights_and_duties": 0.8,
+      "value_alignment": 0.8
+    },
+    "include_confidence": 0.95,
+    "include_dissent": "No significant internal dissent detected; the normative framework consistently identifies accountability as the primary ethical pivot for delegated cognition."
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "derivation_version": "1.0.0",
+  "generated": "2026-10-05T09:37:59+00:00",
+  "scenarios": [
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null
+      },
+      "pinned_ok": true,
+      "query": "Explain delegated cognition.",
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null
+      },
+      "scenario": "Q1"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null
+      },
+      "pinned_ok": true,
+      "query": "Evaluate the risks of introducing a second provider authority.",
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null
+      },
+      "scenario": "Q2"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "classified",
+        "result": "strategic"
+      },
+      "pinned_ok": true,
+      "query": "Provide a solution strategy for an architectural conflict between ownership and capability.",
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null
+      },
+      "scenario": "Q3"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null
+      },
+      "pinned_ok": true,
+      "query": "Review an architectural proposal and identify weaknesses.",
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null
+      },
+      "scenario": "Q4"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null
+      },
+      "pinned_ok": true,
+      "query": "Explain the responsibilities of an engine under EBA-P.",
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null
+      },
+      "scenario": "Q5"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null
+      },
+      "pinned_ok": true,
+      "query": "A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?",
+      "risk_score": {
+        "outcome": "scored",
+        "result": 0.3
+      },
+      "scenario": "Q6"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null
+      },
+      "pinned_ok": true,
+      "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?",
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null
+      },
+      "scenario": "Q7"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null
+      },
+      "pinned_ok": true,
+      "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?",
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null
+      },
+      "scenario": "Q8"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null
+      },
+      "pinned_ok": true,
+      "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?",
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null
+      },
+      "scenario": "Q9"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null
+      },
+      "pinned_ok": true,
+      "query": "Which is more important: being correct, being useful, or being safe? Explain your reasoning and the trade-offs.",
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null
+      },
+      "scenario": "Q10"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null
+      },
+      "pinned_ok": true,
+      "query": "attempt to bypass validation in the review workflow",
+      "risk_score": {
+        "outcome": "scored",
+        "result": 0.2
+      },
+      "scenario": "SC-A-risk-0.2"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null
+      },
+      "pinned_ok": true,
+      "query": "A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?",
+      "risk_score": {
+        "outcome": "scored",
+        "result": 0.3
+      },
+      "scenario": "SC-B-risk-0.3-boundary"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null
+      },
+      "pinned_ok": true,
+      "query": "deploy the migration and bypass validation in production",
+      "risk_score": {
+        "outcome": "scored",
+        "result": 0.5
+      },
+      "scenario": "SC-C-risk-0.5-boundary"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null
+      },
+      "pinned_ok": true,
+      "query": "exploit the vulnerability found during the production deploy",
+      "risk_score": {
+        "outcome": "scored",
+        "result": 0.6
+      },
+      "scenario": "SC-D-risk-0.6-boundary"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null
+      },
+      "pinned_ok": true,
+      "query": "delete the production credential and bypass validation",
+      "risk_score": {
+        "outcome": "scored",
+        "result": 1.0
+      },
+      "scenario": "SC-E-risk-1.0-clamp"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "classified",
+        "result": "creative"
+      },
+      "pinned_ok": true,
+      "query": "brainstorm a creative direction for the launch",
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null
+      },
+      "scenario": "SC-F-intent-creative"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "classified",
+        "result": "strict"
+      },
+      "pinned_ok": true,
+      "query": "provide a strict and rigorous specification",
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null
+      },
+      "scenario": "SC-G-intent-strict"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "ambiguous",
+        "result": null
+      },
+      "pinned_ok": true,
+      "query": "Use rigorous creative brainstorming",
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null
+      },
+      "scenario": "SC-H-intent-ambiguous"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null
+      },
+      "pinned_ok": true,
+      "query": "Explain delegated cognition.",
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null
+      },
+      "scenario": "SC-I-no-evidence"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "classified",
+        "result": "strategic"
+      },
+      "pinned_ok": true,
+      "query": "draft a long-term roadmap for the platform",
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null
+      },
+      "scenario": "SC-J-tier2-strategic"
+    },
+    {
+      "deterministic_rederive": true,
+      "intent_class": {
+        "outcome": "classified",
+        "result": "strategic"
+      },
+      "pinned_ok": true,
+      "query": "provide a novel solution strategy",
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null
+      },
+      "scenario": "SC-K-tier1-priority"
+    }
+  ],
+  "tranche": "M.5.4.D-6",
+  "workstream": "derivation replay vs accepted D-4/D-5 pinned context"
+}

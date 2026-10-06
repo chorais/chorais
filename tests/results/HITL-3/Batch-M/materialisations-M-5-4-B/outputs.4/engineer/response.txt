@@ -1,0 +1,20 @@
+To provide a rigorous feasibility analysis, I require the specific architectural proposal you wish for me to review. 
+
+However, to ensure the highest level of implementation realism, please provide the proposal along with any known **constraints** (budget, timeline, regulatory requirements, hardware limitations) and **system components** (tech stack, existing infrastructure, third-party integrations).
+
+Once provided, I will evaluate the proposal based on the following engineering priorities:
+
+1.  **Constraint Alignment:** Does the architecture violate any hard technical or operational boundaries?
+2.  **Implementation Realism:** Are the proposed components compatible, and is the integration logic practical?
+3.  **Systems Thinking:** Are there hidden bottlenecks, single points of failure, or cascading dependencies?
+4.  **Scalability & Maintainability:** Does the design degrade under load or become unmanageable over time?
+
+**Please submit the proposal.**
+
+***
+
+**Initial State Analysis:**
+*   **Persona ID:** engineer
+*   **Feasibility Score:** N/A (Awaiting Input)
+*   **Confidence:** 0.0 (Awaiting Input)
+*   **Dissent:** [No proposal provided for analysis]

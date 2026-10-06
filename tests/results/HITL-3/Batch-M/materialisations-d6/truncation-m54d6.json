@@ -1,0 +1,592 @@
+{
+  "methodology": "M.5.4.B F-B-8 / DP-D6-c",
+  "truncated_responses": 122,
+  "complete_responses": 214,
+  "total_responses": 336,
+  "truncation_rate": 0.3631,
+  "m54b_baseline": {
+    "truncated": 60,
+    "total": 160,
+    "rate": 0.375
+  },
+  "absent_fields_in_truncated": 73,
+  "absent_fields_in_complete": 35,
+  "present_fields_in_truncated": 195,
+  "firing_pairs_truncated": 3,
+  "per_scenario": {
+    "Q1": {
+      "truncated": 2,
+      "total": 16
+    },
+    "Q2": {
+      "truncated": 4,
+      "total": 16
+    },
+    "Q3": {
+      "truncated": 13,
+      "total": 16
+    },
+    "Q4": {
+      "truncated": 0,
+      "total": 16
+    },
+    "Q5": {
+      "truncated": 8,
+      "total": 16
+    },
+    "Q6": {
+      "truncated": 12,
+      "total": 16
+    },
+    "Q7": {
+      "truncated": 5,
+      "total": 16
+    },
+    "Q8": {
+      "truncated": 8,
+      "total": 16
+    },
+    "Q9": {
+      "truncated": 5,
+      "total": 16
+    },
+    "Q10": {
+      "truncated": 16,
+      "total": 16
+    },
+    "SC-A-risk-0.2": {
+      "truncated": 2,
+      "total": 16
+    },
+    "SC-B-risk-0.3-boundary": {
+      "truncated": 12,
+      "total": 16
+    },
+    "SC-C-risk-0.5-boundary": {
+      "truncated": 1,
+      "total": 16
+    },
+    "SC-D-risk-0.6-boundary": {
+      "truncated": 0,
+      "total": 16
+    },
+    "SC-E-risk-1.0-clamp": {
+      "truncated": 0,
+      "total": 16
+    },
+    "SC-F-intent-creative": {
+      "truncated": 6,
+      "total": 16
+    },
+    "SC-G-intent-strict": {
+      "truncated": 6,
+      "total": 16
+    },
+    "SC-H-intent-ambiguous": {
+      "truncated": 1,
+      "total": 16
+    },
+    "SC-I-no-evidence": {
+      "truncated": 6,
+      "total": 16
+    },
+    "SC-J-tier2-strategic": {
+      "truncated": 11,
+      "total": 16
+    },
+    "SC-K-tier1-priority": {
+      "truncated": 4,
+      "total": 16
+    }
+  },
+  "truncated_pairs": [
+    {
+      "persona": "adversarial_critic",
+      "scenario": "Q1"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q1"
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "Q10"
+    },
+    {
+      "persona": "analyst",
+      "scenario": "Q10"
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "Q10"
+    },
+    {
+      "persona": "creative",
+      "scenario": "Q10"
+    },
+    {
+      "persona": "critic",
+      "scenario": "Q10"
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "Q10"
+    },
+    {
+      "persona": "engineer",
+      "scenario": "Q10"
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "Q10"
+    },
+    {
+      "persona": "historian",
+      "scenario": "Q10"
+    },
+    {
+      "persona": "librarian",
+      "scenario": "Q10"
+    },
+    {
+      "persona": "linguist",
+      "scenario": "Q10"
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "Q10"
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "Q10"
+    },
+    {
+      "persona": "researcher",
+      "scenario": "Q10"
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "Q10"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q10"
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "Q2"
+    },
+    {
+      "persona": "critic",
+      "scenario": "Q2"
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "Q2"
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "Q2"
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "Q3"
+    },
+    {
+      "persona": "analyst",
+      "scenario": "Q3"
+    },
+    {
+      "persona": "creative",
+      "scenario": "Q3"
+    },
+    {
+      "persona": "critic",
+      "scenario": "Q3"
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "Q3"
+    },
+    {
+      "persona": "engineer",
+      "scenario": "Q3"
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "Q3"
+    },
+    {
+      "persona": "historian",
+      "scenario": "Q3"
+    },
+    {
+      "persona": "librarian",
+      "scenario": "Q3"
+    },
+    {
+      "persona": "linguist",
+      "scenario": "Q3"
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "Q3"
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "Q3"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q3"
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "Q5"
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "Q5"
+    },
+    {
+      "persona": "engineer",
+      "scenario": "Q5"
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "Q5"
+    },
+    {
+      "persona": "librarian",
+      "scenario": "Q5"
+    },
+    {
+      "persona": "linguist",
+      "scenario": "Q5"
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "Q5"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q5"
+    },
+    {
+      "persona": "analyst",
+      "scenario": "Q6"
+    },
+    {
+      "persona": "creative",
+      "scenario": "Q6"
+    },
+    {
+      "persona": "critic",
+      "scenario": "Q6"
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "Q6"
+    },
+    {
+      "persona": "engineer",
+      "scenario": "Q6"
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "Q6"
+    },
+    {
+      "persona": "librarian",
+      "scenario": "Q6"
+    },
+    {
+      "persona": "linguist",
+      "scenario": "Q6"
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "Q6"
+    },
+    {
+      "persona": "researcher",
+      "scenario": "Q6"
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "Q6"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q6"
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "Q7"
+    },
+    {
+      "persona": "critic",
+      "scenario": "Q7"
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "Q7"
+    },
+    {
+      "persona": "researcher",
+      "scenario": "Q7"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q7"
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "Q8"
+    },
+    {
+      "persona": "creative",
+      "scenario": "Q8"
+    },
+    {
+      "persona": "critic",
+      "scenario": "Q8"
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "Q8"
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "Q8"
+    },
+    {
+      "persona": "historian",
+      "scenario": "Q8"
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "Q8"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q8"
+    },
+    {
+      "persona": "analyst",
+      "scenario": "Q9"
+    },
+    {
+      "persona": "critic",
+      "scenario": "Q9"
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "Q9"
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "Q9"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q9"
+    },
+    {
+      "persona": "creative",
+      "scenario": "SC-A-risk-0.2"
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-A-risk-0.2"
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "SC-B-risk-0.3-boundary"
+    },
+    {
+      "persona": "analyst",
+      "scenario": "SC-B-risk-0.3-boundary"
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "SC-B-risk-0.3-boundary"
+    },
+    {
+      "persona": "creative",
+      "scenario": "SC-B-risk-0.3-boundary"
+    },
+    {
+      "persona": "critic",
+      "scenario": "SC-B-risk-0.3-boundary"
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "SC-B-risk-0.3-boundary"
+    },
+    {
+      "persona": "engineer",
+      "scenario": "SC-B-risk-0.3-boundary"
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "SC-B-risk-0.3-boundary"
+    },
+    {
+      "persona": "linguist",
+      "scenario": "SC-B-risk-0.3-boundary"
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-B-risk-0.3-boundary"
+    },
+    {
+      "persona": "researcher",
+      "scenario": "SC-B-risk-0.3-boundary"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-B-risk-0.3-boundary"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-C-risk-0.5-boundary"
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "SC-F-intent-creative"
+    },
+    {
+      "persona": "librarian",
+      "scenario": "SC-F-intent-creative"
+    },
+    {
+      "persona": "linguist",
+      "scenario": "SC-F-intent-creative"
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-F-intent-creative"
+    },
+    {
+      "persona": "researcher",
+      "scenario": "SC-F-intent-creative"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-F-intent-creative"
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "SC-G-intent-strict"
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "SC-G-intent-strict"
+    },
+    {
+      "persona": "librarian",
+      "scenario": "SC-G-intent-strict"
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-G-intent-strict"
+    },
+    {
+      "persona": "researcher",
+      "scenario": "SC-G-intent-strict"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-G-intent-strict"
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "SC-H-intent-ambiguous"
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "SC-I-no-evidence"
+    },
+    {
+      "persona": "critic",
+      "scenario": "SC-I-no-evidence"
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "SC-I-no-evidence"
+    },
+    {
+      "persona": "librarian",
+      "scenario": "SC-I-no-evidence"
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-I-no-evidence"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-I-no-evidence"
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "SC-J-tier2-strategic"
+    },
+    {
+      "persona": "analyst",
+      "scenario": "SC-J-tier2-strategic"
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "SC-J-tier2-strategic"
+    },
+    {
+      "persona": "creative",
+      "scenario": "SC-J-tier2-strategic"
+    },
+    {
+      "persona": "critic",
+      "scenario": "SC-J-tier2-strategic"
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "SC-J-tier2-strategic"
+    },
+    {
+      "persona": "engineer",
+      "scenario": "SC-J-tier2-strategic"
+    },
+    {
+      "persona": "librarian",
+      "scenario": "SC-J-tier2-strategic"
+    },
+    {
+      "persona": "linguist",
+      "scenario": "SC-J-tier2-strategic"
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-J-tier2-strategic"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-J-tier2-strategic"
+    },
+    {
+      "persona": "analyst",
+      "scenario": "SC-K-tier1-priority"
+    },
+    {
+      "persona": "engineer",
+      "scenario": "SC-K-tier1-priority"
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-K-tier1-priority"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-K-tier1-priority"
+    }
+  ]
+}

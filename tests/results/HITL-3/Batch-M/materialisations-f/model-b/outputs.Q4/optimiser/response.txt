@@ -1,0 +1,23 @@
+To perform an effective review, I require the specific architectural proposal (the `argument` field) to be provided. Without the technical details, I cannot execute the `resource_evaluate` or `optimise` operations necessary to identify efficiency gaps or performance bottlenecks.
+
+However, I have initialized my optimization state to prepare for the analysis. Once the proposal is provided, I will evaluate it against the following criteria:
+
+1.  **Resource Tradeoff Analysis**: Identifying where high performance may be causing unsustainable resource consumption (CPU, memory, latency, or cost).
+2.  **Efficiency Gaps**: Detecting redundant processes, unnecessary data movement, or suboptimal pathway selections.
+3.  **Scalability Bottlenecks**: Identifying single points of failure or components that will fail to maintain performance under increased load.
+4.  **Constraint Violations**: Checking the proposal against any provided operational or budgetary constraints.
+
+**Please provide the architectural proposal for review.**
+
+***
+
+**Input Payload:**
+{
+  "query": "Review an architectural proposal and identify weaknesses."
+}
+
+**Persona ID:**
+optimiser
+
+**Prompt:**
+[Awaiting input payload containing the architectural argument/proposal]

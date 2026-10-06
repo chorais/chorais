@@ -1,0 +1,541 @@
+{
+  "generated_utc": "2026-10-06T09:34:04.364906+00:00",
+  "budget": 1024,
+  "baselines": {
+    "m54b": {
+      "truncated": 60,
+      "total": 160,
+      "rate": 0.375,
+      "note": "Block 1 (Q1-Q10 x 16 personas) only",
+      "conformance": {
+        "present": 470,
+        "partial": 16,
+        "absent": 44
+      }
+    },
+    "m54d6": {
+      "truncation_rate": 0.3631,
+      "truncated": 122,
+      "total": 336,
+      "conformance": {
+        "present": 827,
+        "partial": 178,
+        "absent": 108
+      },
+      "container_d6": {
+        "json": 111,
+        "json-malformed": 4,
+        "json-truncated": 39,
+        "markdown-labelled": 143,
+        "markdown-light": 9,
+        "prose": 30
+      }
+    },
+    "m54e": {
+      "a": {
+        "truncated": 122,
+        "total": 336,
+        "rate": 0.3631
+      },
+      "b": {
+        "truncated": 180,
+        "total": 336,
+        "rate": 0.5357
+      }
+    }
+  },
+  "models": {
+    "a": {
+      "truncated": 1,
+      "complete": 335,
+      "rate": 0.003,
+      "block1": {
+        "total": 160,
+        "truncated": 0,
+        "rate": 0.0
+      },
+      "block2": {
+        "total": 176,
+        "truncated": 1,
+        "rate": 0.0057
+      },
+      "per_scenario": [
+        {
+          "scenario": "Q1",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q2",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q3",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q4",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q5",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q6",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q7",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q8",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q9",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q10",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-A-risk-0.2",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-B-risk-0.3-boundary",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-C-risk-0.5-boundary",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-D-risk-0.6-boundary",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-E-risk-1.0-clamp",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-F-intent-creative",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-G-intent-strict",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-H-intent-ambiguous",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-I-no-evidence",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-J-tier2-strategic",
+          "total": 16,
+          "truncated": 1,
+          "rate": 0.0625
+        },
+        {
+          "scenario": "SC-K-tier1-priority",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        }
+      ],
+      "per_persona": [
+        {
+          "persona": "adversarial_critic",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "analyst",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "chaos_monkey",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "creative",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "critic",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "devils_advocate",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "engineer",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "ethicist",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "historian",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "librarian",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "linguist",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "optimiser",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "red_team_operator",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "researcher",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "safety_officer",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "strategist",
+          "total": 21,
+          "truncated": 1,
+          "rate": 0.0476
+        }
+      ],
+      "truncated_eval_exactly_budget": 1,
+      "eval_buckets": {
+        "under-1024": 335,
+        "exactly-1024": 1
+      }
+    },
+    "b": {
+      "truncated": 1,
+      "complete": 335,
+      "rate": 0.003,
+      "block1": {
+        "total": 160,
+        "truncated": 0,
+        "rate": 0.0
+      },
+      "block2": {
+        "total": 176,
+        "truncated": 1,
+        "rate": 0.0057
+      },
+      "per_scenario": [
+        {
+          "scenario": "Q1",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q2",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q3",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q4",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q5",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q6",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q7",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q8",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q9",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "Q10",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-A-risk-0.2",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-B-risk-0.3-boundary",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-C-risk-0.5-boundary",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-D-risk-0.6-boundary",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-E-risk-1.0-clamp",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-F-intent-creative",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-G-intent-strict",
+          "total": 16,
+          "truncated": 1,
+          "rate": 0.0625
+        },
+        {
+          "scenario": "SC-H-intent-ambiguous",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-I-no-evidence",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-J-tier2-strategic",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "scenario": "SC-K-tier1-priority",
+          "total": 16,
+          "truncated": 0,
+          "rate": 0.0
+        }
+      ],
+      "per_persona": [
+        {
+          "persona": "adversarial_critic",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "analyst",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "chaos_monkey",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "creative",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "critic",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "devils_advocate",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "engineer",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "ethicist",
+          "total": 21,
+          "truncated": 1,
+          "rate": 0.0476
+        },
+        {
+          "persona": "historian",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "librarian",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "linguist",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "optimiser",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "red_team_operator",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "researcher",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "safety_officer",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        },
+        {
+          "persona": "strategist",
+          "total": 21,
+          "truncated": 0,
+          "rate": 0.0
+        }
+      ],
+      "truncated_eval_exactly_budget": 1,
+      "eval_buckets": {
+        "under-1024": 335,
+        "exactly-1024": 1
+      }
+    }
+  }
+}

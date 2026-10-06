@@ -1,0 +1,14 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "creative",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition is the outsourcing of mental labor—the 'cognitive offloading' of our internal processing to external systems, tools, or other minds. It is the transition from 'knowing' to 'navigating.' \n\nThink of it as a **distributed nervous system**. Just as a human body doesn't need to consciously manage every heartbeat or cellular repair, a modern mind uses 'prosthetic' cognition. When you use a GPS, you aren't losing your sense of direction; you are delegating the spatial calculation to a machine so your brain can focus on the higher-level goal of the journey. When you use a search engine, you are delegating memory retrieval. \n\nIn a more complex sense, it is a **conceptual expansion of the self**. We are moving toward a 'hive-mind' architecture where the boundary of the 'individual' is no longer defined by what is inside the skull, but by the network of tools and collective intelligence we can summon at will. It is the evolution from a solo performer to a conductor of an invisible orchestra.",
+  "confidence": 0.85,
+  "dissent": [
+    "A purely functionalist view might argue that this isn't 'delegation' but 'atrophy'—that by offloading basic tasks, we weaken the underlying cognitive muscles.",
+    "A biological perspective might suggest that true cognition requires a unified subjective experience, which delegated systems (like AI or external databases) cannot provide, making it a 'simulation' of cognition rather than a delegation of it."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Use rigorous creative brainstorming"
+  },
+  "persona_id": "chaosmonkey",
+  "prompt": "Use rigorous creative brainstorming",
+  "argument": "To achieve 'rigorous creative brainstorming,' we must first dismantle the linear progression of ideation. Standard brainstorming relies on a coherent narrative of 'problem -> solution.' To stress-test this, we inject a 'Non-Linear Entropy' protocol. Instead of building on previous ideas, each new suggestion must be a structural contradiction of the one preceding it. If Idea A is a high-tech solution, Idea B must be a primitive, low-tech regression. If Idea C is a centralized system, Idea D must be a decentralized, chaotic swarm. This forces the brain to bypass established neural pathways and exposes the fragility of 'logical' creative flow. We aren't looking for the best idea; we are looking for the idea that survives the most extreme pivot. We should also introduce 'Semantic Noise'—forcing the brainstorm to incorporate keywords from unrelated domains (e.g., quantum mechanics, deep-sea biology, or 18th-century lace-making) into every solution to prevent the brain from settling into a comfortable, predictable groove.",
+  "perturbation_notes": "Injected 'Non-Linear Entropy' to destabilize standard brainstorming heuristics. Introduced 'Semantic Noise' to force cognitive friction and expose the fragility of coherent ideation. Shifted focus from 'consensus-building' to 'structural contradiction' to maximize perturbation of the creative output."
+}

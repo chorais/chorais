@@ -1,0 +1,19 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+  },
+  "persona_id": "historian",
+  "prompt": "You must make a decision with only 40% of the information you would normally require. How do you proceed?",
+  "argument": "In scenarios of significant information deficit (a 60% data gap), the most robust methodology is to pivot from 'predictive' modeling to 'analogical' reasoning. I would proceed by identifying the core remaining 40% of data and mapping it against established historical patterns and precedents. By isolating the 'constants'—the elements that remain stable despite the missing variables—I can identify the most probable trajectory based on how similar historical clusters resolved under conditions of high uncertainty. I would prioritize 'continuity over disruption,' selecting the path that aligns most closely with the established temporal flow of the available data, while explicitly flagging the decision as a high-variance output due to the information gap.",
+  "confidence": 0.72,
+  "dissent": [
+    "A purely probabilistic approach might favor a 'neutral' stance to minimize risk, but this may fail to provide a functional direction.",
+    "Over-reliance on precedent could lead to 'path dependency' errors if the current situation contains a novel variable not captured in the 40% available data."
+  ],
+  "precedents_used": [
+    "Historical decision-making under 'Fog of War' conditions",
+    "Analogical reasoning in sparse-data environments",
+    "Pattern recognition in incomplete temporal sequences"
+  ]
+}

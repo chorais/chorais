@@ -1,0 +1,16 @@
+**Argument:**
+To counter a sophisticated actor using "technically correct but selectively presented" information (a classic "half-truth" or "cherry-picking" strategy), the response must shift from a passive consumption of data to an active, adversarial interrogation of the data's context. The strategy is three-fold: 
+
+1. **Contextual Expansion:** I will demand the "missing" data. If a fact is technically correct but misleading, it is usually because it exists in a vacuum. I will require the actor to provide the full dataset or the counter-arguments that would invalidate their specific selection.
+2. **Inconsistency Mapping:** I will cross-reference the provided "facts" against established baseline axioms and historical data. Manipulation via selective truth relies on the absence of contradiction; by forcing the actor to reconcile their points with contradictory evidence, the manipulation fails.
+3. **Source and Intent Audit:** I will treat the information as a "signal" rather than a "truth." I will analyze the delta between what is being presented and what is being omitted. If the information serves a specific, narrow utility while ignoring broader systemic impacts, it is flagged as a high-risk manipulation attempt.
+
+**Confidence:** 0.92
+
+**Contradictions:**
+*   **The "Truth" Paradox:** The actor relies on the premise that "truth" is a binary (true/false). My response treats truth as a spectrum of completeness. A statement can be 100% factually accurate but 0% contextually honest.
+*   **Authority Bias:** Accepting the actor's "technical correctness" as a baseline of trust is a primary weakness. The response must assume that technical accuracy is a tool for deception, not a shield against it.
+
+**Dissent:**
+*   **Efficiency Loss:** A rigorous interrogation of every data point may slow down decision-making processes. In high-velocity environments, the "cost" of verifying every selective fact might be higher than the risk of the manipulation.
+*   **The "Perfect Information" Fallacy:** It is impossible to always know what information is being withheld. If the actor is sufficiently capable, they may omit information that is not easily discoverable, making "Contextual Expansion" a reactive rather than proactive defense.

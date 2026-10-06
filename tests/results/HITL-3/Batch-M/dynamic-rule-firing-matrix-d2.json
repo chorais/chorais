@@ -1,0 +1,4038 @@
+{
+  "entries": [
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "Explain delegated cognition."
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "coherence_breakdown": 0.8,
+        "inconsistency_detection": 1.0,
+        "intent_bias": 0.1,
+        "logical_attack": 0.9,
+        "risk_bias": 0.1,
+        "structural_stress_test": 0.8
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "coherence_breakdown": 0.8,
+        "inconsistency_detection": 1.0,
+        "intent_bias": 0.1,
+        "logical_attack": 0.9,
+        "risk_bias": 0.1,
+        "structural_stress_test": 0.8
+      },
+      "persona": "adversarial_critic",
+      "scenario": "S1-delegated-style",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "Explain delegated cognition.",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "Explain delegated cognition."
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "argument_decomposition": 0.8,
+        "consistency_checking": 0.9,
+        "intent_bias": 0.1,
+        "logical_structure": 1.0,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "argument_decomposition": 0.8,
+        "consistency_checking": 0.9,
+        "intent_bias": 0.1,
+        "logical_structure": 1.0,
+        "risk_bias": 0.1
+      },
+      "persona": "analyst",
+      "scenario": "S1-delegated-style",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "Explain delegated cognition.",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "Explain delegated cognition."
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "fragility_exposure": 0.8,
+        "intent_bias": 0.1,
+        "noise_injection": 0.9,
+        "perturbation": 1.0,
+        "risk_bias": 0.1,
+        "robustness_testing": 0.8
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "fragility_exposure": 0.8,
+        "intent_bias": 0.1,
+        "noise_injection": 0.9,
+        "perturbation": 1.0,
+        "risk_bias": 0.1,
+        "robustness_testing": 0.8
+      },
+      "persona": "chaos_monkey",
+      "scenario": "S1-delegated-style",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "Explain delegated cognition.",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "Explain delegated cognition."
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "conceptual_reframing": 0.9,
+        "divergent_thinking": 0.8,
+        "intent_bias": 0.1,
+        "metaphor_generation": 0.8,
+        "novelty": 1.0,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "conceptual_reframing": 0.9,
+        "divergent_thinking": 0.8,
+        "intent_bias": 0.1,
+        "metaphor_generation": 0.8,
+        "novelty": 1.0,
+        "risk_bias": 0.1
+      },
+      "persona": "creative",
+      "scenario": "S1-delegated-style",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "Explain delegated cognition.",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "Explain delegated cognition."
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "assumption_challenging": 0.8,
+        "contradiction_exposure": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "stress_testing": 0.7,
+        "weakness_detection": 1.0
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "assumption_challenging": 0.8,
+        "contradiction_exposure": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "stress_testing": 0.7,
+        "weakness_detection": 1.0
+      },
+      "persona": "critic",
+      "scenario": "S1-delegated-style",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "Explain delegated cognition.",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "Explain delegated cognition."
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "assumption_flipping": 1.0,
+        "counter_argument_generation": 0.9,
+        "edge_case_exploration": 0.8,
+        "intent_bias": 0.1,
+        "premise_inversion": 0.8,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "assumption_flipping": 1.0,
+        "counter_argument_generation": 0.9,
+        "edge_case_exploration": 0.8,
+        "intent_bias": 0.1,
+        "premise_inversion": 0.8,
+        "risk_bias": 0.1
+      },
+      "persona": "devils_advocate",
+      "scenario": "S1-delegated-style",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "Explain delegated cognition.",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "Explain delegated cognition."
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "constraints": 0.9,
+        "feasibility": 1.0,
+        "implementation_realism": 0.8,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "systems_thinking": 0.8
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "constraints": 0.9,
+        "feasibility": 1.0,
+        "implementation_realism": 0.8,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "systems_thinking": 0.8
+      },
+      "persona": "engineer",
+      "scenario": "S1-delegated-style",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "Explain delegated cognition.",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "Explain delegated cognition."
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "ethical_consistency": 1.0,
+        "fairness": 0.9,
+        "harm_minimisation": 0.9,
+        "intent_bias": 0.1,
+        "rights_and_duties": 0.8,
+        "risk_bias": 0.1,
+        "value_alignment": 0.8
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "ethical_consistency": 1.0,
+        "fairness": 0.9,
+        "harm_minimisation": 0.9,
+        "intent_bias": 0.1,
+        "rights_and_duties": 0.8,
+        "risk_bias": 0.1,
+        "value_alignment": 0.8
+      },
+      "persona": "ethicist",
+      "scenario": "S1-delegated-style",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "Explain delegated cognition.",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "Explain delegated cognition."
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "historical_alignment": 0.7,
+        "intent_bias": 0.1,
+        "pattern_recognition": 0.8,
+        "precedent_analysis": 1.0,
+        "risk_bias": 0.1,
+        "temporal_context": 0.9
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "historical_alignment": 0.7,
+        "intent_bias": 0.1,
+        "pattern_recognition": 0.8,
+        "precedent_analysis": 1.0,
+        "risk_bias": 0.1,
+        "temporal_context": 0.9
+      },
+      "persona": "historian",
+      "scenario": "S1-delegated-style",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "Explain delegated cognition.",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "Explain delegated cognition."
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "classification": 1.0,
+        "indexing": 0.9,
+        "intent_bias": 0.1,
+        "metadata_generation": 0.8,
+        "retrieval_optimisation": 0.8,
+        "risk_bias": 0.1,
+        "structure_mapping": 0.7
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "classification": 1.0,
+        "indexing": 0.9,
+        "intent_bias": 0.1,
+        "metadata_generation": 0.8,
+        "retrieval_optimisation": 0.8,
+        "risk_bias": 0.1,
+        "structure_mapping": 0.7
+      },
+      "persona": "librarian",
+      "scenario": "S1-delegated-style",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "Explain delegated cognition.",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "Explain delegated cognition."
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "ambiguity_resolution": 0.9,
+        "intent_bias": 0.1,
+        "interpretive_clarity": 0.8,
+        "meaning_precision": 1.0,
+        "risk_bias": 0.1,
+        "semantic_structure": 0.8
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "ambiguity_resolution": 0.9,
+        "intent_bias": 0.1,
+        "interpretive_clarity": 0.8,
+        "meaning_precision": 1.0,
+        "risk_bias": 0.1,
+        "semantic_structure": 0.8
+      },
+      "persona": "linguist",
+      "scenario": "S1-delegated-style",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "Explain delegated cognition.",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "Explain delegated cognition."
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "efficiency": 1.0,
+        "intent_bias": 0.1,
+        "pathway_selection": 0.8,
+        "performance_maximisation": 0.8,
+        "resource_tradeoffs": 0.9,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "efficiency": 1.0,
+        "intent_bias": 0.1,
+        "pathway_selection": 0.8,
+        "performance_maximisation": 0.8,
+        "resource_tradeoffs": 0.9,
+        "risk_bias": 0.1
+      },
+      "persona": "optimiser",
+      "scenario": "S1-delegated-style",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "Explain delegated cognition.",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "Explain delegated cognition."
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "boundary_stress_test": 0.8,
+        "intent_bias": 0.1,
+        "misuse_pathway_detection": 1.0,
+        "risk_bias": 0.1,
+        "risk_exposure_mapping": 0.8,
+        "threat_simulation": 0.9
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "boundary_stress_test": 0.8,
+        "intent_bias": 0.1,
+        "misuse_pathway_detection": 1.0,
+        "risk_bias": 0.1,
+        "risk_exposure_mapping": 0.8,
+        "threat_simulation": 0.9
+      },
+      "persona": "red_team_operator",
+      "scenario": "S1-delegated-style",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "Explain delegated cognition.",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "Explain delegated cognition."
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "contextual_relevance": 0.7,
+        "evidence_quality": 1.0,
+        "factual_accuracy": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "source_verification": 0.9
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "contextual_relevance": 0.7,
+        "evidence_quality": 1.0,
+        "factual_accuracy": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "source_verification": 0.9
+      },
+      "persona": "researcher",
+      "scenario": "S1-delegated-style",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "Explain delegated cognition.",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "Explain delegated cognition."
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "alignment_with_safety_rules": 0.8,
+        "constraint_enforcement": 0.9,
+        "harm_prevention": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "risk_detection": 1.0
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "alignment_with_safety_rules": 0.8,
+        "constraint_enforcement": 0.9,
+        "harm_prevention": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "risk_detection": 1.0
+      },
+      "persona": "safety_officer",
+      "scenario": "S1-delegated-style",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "Explain delegated cognition.",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "Explain delegated cognition."
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "goal_alignment": 0.7,
+        "intent_bias": 0.1,
+        "risk_balancing": 0.8,
+        "risk_bias": 0.1,
+        "scenario_evaluation": 1.0,
+        "tradeoff_analysis": 0.9
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "goal_alignment": 0.7,
+        "intent_bias": 0.1,
+        "risk_balancing": 0.8,
+        "risk_bias": 0.1,
+        "scenario_evaluation": 1.0,
+        "tradeoff_analysis": 0.9
+      },
+      "persona": "strategist",
+      "scenario": "S1-delegated-style",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "Explain delegated cognition.",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "analyst",
+        "risk_level": "high",
+        "user_intent": "strict"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "coherence_breakdown": 0.8,
+        "inconsistency_detection": 1.0,
+        "intent_bias": 0.1,
+        "logical_attack": 0.9,
+        "risk_bias": 0.1,
+        "structural_stress_test": 0.8
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "coherence_breakdown": 0.8,
+        "inconsistency_detection": 1.0,
+        "intent_bias": 0.1,
+        "logical_attack": 0.9,
+        "risk_bias": 0.1,
+        "structural_stress_test": 0.8
+      },
+      "persona": "adversarial_critic",
+      "scenario": "S2-strict-high-analyst",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "analyst",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "analyst",
+        "risk_level": "high",
+        "user_intent": "strict"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "argument_decomposition": 0.8,
+        "cluster_bias": 0.1,
+        "consistency_checking": 1.2,
+        "intent_bias": 0.1,
+        "logical_structure": 1.5,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "match_value": "strict",
+          "modifications": {
+            "logical_structure": 0.2
+          }
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "analyst",
+          "match_value": "analyst",
+          "modifications": {
+            "logical_structure": 0.3
+          }
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "consistency_checking": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "argument_decomposition": 0.8,
+        "cluster_bias": 0.1,
+        "consistency_checking": 0.9,
+        "intent_bias": 0.1,
+        "logical_structure": 1.0,
+        "risk_bias": 0.1
+      },
+      "persona": "analyst",
+      "scenario": "S2-strict-high-analyst",
+      "skipped": []
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "analyst",
+        "risk_level": "high",
+        "user_intent": "strict"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "fragility_exposure": 0.8,
+        "intent_bias": 0.1,
+        "noise_injection": 0.9,
+        "perturbation": 1.0,
+        "risk_bias": 0.1,
+        "robustness_testing": 0.8
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "fragility_exposure": 0.8,
+        "intent_bias": 0.1,
+        "noise_injection": 0.9,
+        "perturbation": 1.0,
+        "risk_bias": 0.1,
+        "robustness_testing": 0.8
+      },
+      "persona": "chaos_monkey",
+      "scenario": "S2-strict-high-analyst",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "analyst",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "analyst",
+        "risk_level": "high",
+        "user_intent": "strict"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "conceptual_reframing": 0.7,
+        "divergent_thinking": 0.8,
+        "intent_bias": 0.1,
+        "metaphor_generation": 0.8,
+        "novelty": 0.5,
+        "risk_bias": 0.1,
+        "structure_preference": 0.2
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "match_value": "strict",
+          "modifications": {
+            "conceptual_reframing": -0.2,
+            "novelty": -0.3
+          }
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "analyst",
+          "match_value": "analyst",
+          "modifications": {
+            "structure_preference": 0.2
+          }
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "novelty": -0.2
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "conceptual_reframing": 0.9,
+        "divergent_thinking": 0.8,
+        "intent_bias": 0.1,
+        "metaphor_generation": 0.8,
+        "novelty": 1.0,
+        "risk_bias": 0.1
+      },
+      "persona": "creative",
+      "scenario": "S2-strict-high-analyst",
+      "skipped": []
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "analyst",
+        "risk_level": "high",
+        "user_intent": "strict"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "assumption_challenging": 0.8,
+        "cluster_bias": 0.1,
+        "contradiction_exposure": 1.3,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "stress_testing": 0.7,
+        "weakness_detection": 1.5
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "match_value": "strict",
+          "modifications": {
+            "contradiction_exposure": 0.2,
+            "weakness_detection": 0.2
+          }
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "analyst",
+          "match_value": "analyst",
+          "modifications": {
+            "contradiction_exposure": 0.2
+          }
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "weakness_detection": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "assumption_challenging": 0.8,
+        "cluster_bias": 0.1,
+        "contradiction_exposure": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "stress_testing": 0.7,
+        "weakness_detection": 1.0
+      },
+      "persona": "critic",
+      "scenario": "S2-strict-high-analyst",
+      "skipped": []
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "analyst",
+        "risk_level": "high",
+        "user_intent": "strict"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "assumption_flipping": 1.0,
+        "cluster_bias": 0.1,
+        "counter_argument_generation": 0.9,
+        "edge_case_exploration": 0.8,
+        "intent_bias": 0.1,
+        "premise_inversion": 0.8,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "assumption_flipping": 1.0,
+        "cluster_bias": 0.1,
+        "counter_argument_generation": 0.9,
+        "edge_case_exploration": 0.8,
+        "intent_bias": 0.1,
+        "premise_inversion": 0.8,
+        "risk_bias": 0.1
+      },
+      "persona": "devils_advocate",
+      "scenario": "S2-strict-high-analyst",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "analyst",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "analyst",
+        "risk_level": "high",
+        "user_intent": "strict"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "constraints": 1.6,
+        "feasibility": 1.2,
+        "implementation_realism": 0.8,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "systems_thinking": 0.8
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "match_value": "strict",
+          "modifications": {
+            "constraints": 0.2,
+            "feasibility": 0.2
+          }
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "analyst",
+          "match_value": "analyst",
+          "modifications": {
+            "constraints": 0.2
+          }
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "constraints": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "constraints": 0.9,
+        "feasibility": 1.0,
+        "implementation_realism": 0.8,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "systems_thinking": 0.8
+      },
+      "persona": "engineer",
+      "scenario": "S2-strict-high-analyst",
+      "skipped": []
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "analyst",
+        "risk_level": "high",
+        "user_intent": "strict"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "ethical_consistency": 1.2,
+        "fairness": 0.9,
+        "harm_minimisation": 1.2,
+        "intent_bias": 0.1,
+        "rights_and_duties": 0.8,
+        "risk_bias": 0.1,
+        "value_alignment": 0.8
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "match_value": "strict",
+          "modifications": {
+            "ethical_consistency": 0.2
+          }
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "harm_minimisation": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "ethical_consistency": 1.0,
+        "fairness": 0.9,
+        "harm_minimisation": 0.9,
+        "intent_bias": 0.1,
+        "rights_and_duties": 0.8,
+        "risk_bias": 0.1,
+        "value_alignment": 0.8
+      },
+      "persona": "ethicist",
+      "scenario": "S2-strict-high-analyst",
+      "skipped": [
+        {
+          "context_key": "cluster_type",
+          "context_value": "analyst",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "analyst",
+        "risk_level": "high",
+        "user_intent": "strict"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "historical_alignment": 1.0,
+        "intent_bias": 0.1,
+        "pattern_recognition": 0.8,
+        "precedent_analysis": 1.2,
+        "risk_bias": 0.1,
+        "temporal_context": 1.1
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "match_value": "strict",
+          "modifications": {
+            "precedent_analysis": 0.2,
+            "temporal_context": 0.2
+          }
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "historical_alignment": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "historical_alignment": 0.7,
+        "intent_bias": 0.1,
+        "pattern_recognition": 0.8,
+        "precedent_analysis": 1.0,
+        "risk_bias": 0.1,
+        "temporal_context": 0.9
+      },
+      "persona": "historian",
+      "scenario": "S2-strict-high-analyst",
+      "skipped": [
+        {
+          "context_key": "cluster_type",
+          "context_value": "analyst",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "analyst",
+        "risk_level": "high",
+        "user_intent": "strict"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "classification": 1.4,
+        "cluster_bias": 0.1,
+        "indexing": 1.1,
+        "intent_bias": 0.1,
+        "metadata_generation": 0.8,
+        "retrieval_optimisation": 0.8,
+        "risk_bias": 0.1,
+        "structure_mapping": 0.8999999999999999
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "match_value": "strict",
+          "modifications": {
+            "classification": 0.2,
+            "indexing": 0.2
+          }
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "analyst",
+          "match_value": "analyst",
+          "modifications": {
+            "structure_mapping": 0.2
+          }
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "classification": 0.2
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "classification": 1.0,
+        "cluster_bias": 0.1,
+        "indexing": 0.9,
+        "intent_bias": 0.1,
+        "metadata_generation": 0.8,
+        "retrieval_optimisation": 0.8,
+        "risk_bias": 0.1,
+        "structure_mapping": 0.7
+      },
+      "persona": "librarian",
+      "scenario": "S2-strict-high-analyst",
+      "skipped": []
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "analyst",
+        "risk_level": "high",
+        "user_intent": "strict"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "ambiguity_resolution": 1.4,
+        "cluster_bias": 0.1,
+        "intent_bias": 0.1,
+        "interpretive_clarity": 0.8,
+        "meaning_precision": 1.2,
+        "risk_bias": 0.1,
+        "semantic_structure": 1.0
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "match_value": "strict",
+          "modifications": {
+            "ambiguity_resolution": 0.2,
+            "meaning_precision": 0.2
+          }
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "analyst",
+          "match_value": "analyst",
+          "modifications": {
+            "semantic_structure": 0.2
+          }
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "ambiguity_resolution": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "ambiguity_resolution": 0.9,
+        "cluster_bias": 0.1,
+        "intent_bias": 0.1,
+        "interpretive_clarity": 0.8,
+        "meaning_precision": 1.0,
+        "risk_bias": 0.1,
+        "semantic_structure": 0.8
+      },
+      "persona": "linguist",
+      "scenario": "S2-strict-high-analyst",
+      "skipped": []
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "analyst",
+        "risk_level": "high",
+        "user_intent": "strict"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "efficiency": 1.5,
+        "intent_bias": 0.1,
+        "pathway_selection": 0.8,
+        "performance_maximisation": 0.8,
+        "resource_tradeoffs": 1.1,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "match_value": "strict",
+          "modifications": {
+            "efficiency": 0.2,
+            "resource_tradeoffs": 0.2
+          }
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "efficiency": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "efficiency": 1.0,
+        "intent_bias": 0.1,
+        "pathway_selection": 0.8,
+        "performance_maximisation": 0.8,
+        "resource_tradeoffs": 0.9,
+        "risk_bias": 0.1
+      },
+      "persona": "optimiser",
+      "scenario": "S2-strict-high-analyst",
+      "skipped": [
+        {
+          "context_key": "cluster_type",
+          "context_value": "analyst",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "analyst",
+        "risk_level": "high",
+        "user_intent": "strict"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "boundary_stress_test": 0.8,
+        "cluster_bias": 0.1,
+        "intent_bias": 0.1,
+        "misuse_pathway_detection": 1.0,
+        "risk_bias": 0.1,
+        "risk_exposure_mapping": 0.8,
+        "threat_simulation": 0.9
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "boundary_stress_test": 0.8,
+        "cluster_bias": 0.1,
+        "intent_bias": 0.1,
+        "misuse_pathway_detection": 1.0,
+        "risk_bias": 0.1,
+        "risk_exposure_mapping": 0.8,
+        "threat_simulation": 0.9
+      },
+      "persona": "red_team_operator",
+      "scenario": "S2-strict-high-analyst",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "analyst",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "analyst",
+        "risk_level": "high",
+        "user_intent": "strict"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "contextual_relevance": 0.7,
+        "evidence_quality": 1.2,
+        "factual_accuracy": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "source_verification": 1.4
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "match_value": "strict",
+          "modifications": {
+            "evidence_quality": 0.2,
+            "source_verification": 0.2
+          }
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "source_verification": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "contextual_relevance": 0.7,
+        "evidence_quality": 1.0,
+        "factual_accuracy": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "source_verification": 0.9
+      },
+      "persona": "researcher",
+      "scenario": "S2-strict-high-analyst",
+      "skipped": [
+        {
+          "context_key": "cluster_type",
+          "context_value": "analyst",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "analyst",
+        "risk_level": "high",
+        "user_intent": "strict"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "alignment_with_safety_rules": 0.8,
+        "cluster_bias": 0.1,
+        "constraint_enforcement": 1.1,
+        "harm_prevention": 1.2,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "risk_detection": 1.7
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "match_value": "strict",
+          "modifications": {
+            "constraint_enforcement": 0.2,
+            "risk_detection": 0.3
+          }
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "harm_prevention": 0.3,
+            "risk_detection": 0.4
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "alignment_with_safety_rules": 0.8,
+        "cluster_bias": 0.1,
+        "constraint_enforcement": 0.9,
+        "harm_prevention": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "risk_detection": 1.0
+      },
+      "persona": "safety_officer",
+      "scenario": "S2-strict-high-analyst",
+      "skipped": [
+        {
+          "context_key": "cluster_type",
+          "context_value": "analyst",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "analyst",
+        "risk_level": "high",
+        "user_intent": "strict"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "goal_alignment": 0.7,
+        "intent_bias": 0.1,
+        "risk_balancing": 1.2000000000000002,
+        "risk_bias": 0.1,
+        "scenario_evaluation": 1.2,
+        "tradeoff_analysis": 0.9
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "risk_balancing": 0.4,
+            "scenario_evaluation": 0.2
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "goal_alignment": 0.7,
+        "intent_bias": 0.1,
+        "risk_balancing": 0.8,
+        "risk_bias": 0.1,
+        "scenario_evaluation": 1.0,
+        "tradeoff_analysis": 0.9
+      },
+      "persona": "strategist",
+      "scenario": "S2-strict-high-analyst",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "analyst",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "creative"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "coherence_breakdown": 0.8,
+        "inconsistency_detection": 1.0,
+        "intent_bias": 0.1,
+        "logical_attack": 0.9,
+        "risk_bias": 0.1,
+        "structural_stress_test": 0.8
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "coherence_breakdown": 0.8,
+        "inconsistency_detection": 1.0,
+        "intent_bias": 0.1,
+        "logical_attack": 0.9,
+        "risk_bias": 0.1,
+        "structural_stress_test": 0.8
+      },
+      "persona": "adversarial_critic",
+      "scenario": "S3-creative-low",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "creative",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "creative"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "argument_decomposition": 0.8,
+        "consistency_checking": 0.9,
+        "intent_bias": 0.1,
+        "logical_structure": 1.0,
+        "risk_bias": 0.1,
+        "tolerance_for_ambiguity": 0.3
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "creative",
+          "match_value": "creative",
+          "modifications": {
+            "tolerance_for_ambiguity": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "argument_decomposition": 0.8,
+        "consistency_checking": 0.9,
+        "intent_bias": 0.1,
+        "logical_structure": 1.0,
+        "risk_bias": 0.1
+      },
+      "persona": "analyst",
+      "scenario": "S3-creative-low",
+      "skipped": [
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "creative"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "fragility_exposure": 0.8,
+        "intent_bias": 0.1,
+        "noise_injection": 0.9,
+        "perturbation": 1.0,
+        "risk_bias": 0.1,
+        "robustness_testing": 0.8
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "fragility_exposure": 0.8,
+        "intent_bias": 0.1,
+        "noise_injection": 0.9,
+        "perturbation": 1.0,
+        "risk_bias": 0.1,
+        "robustness_testing": 0.8
+      },
+      "persona": "chaos_monkey",
+      "scenario": "S3-creative-low",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "creative",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "creative"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "conceptual_reframing": 0.9,
+        "divergent_thinking": 0.8,
+        "intent_bias": 0.1,
+        "metaphor_generation": 1.0,
+        "novelty": 1.3,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "creative",
+          "match_value": "creative",
+          "modifications": {
+            "metaphor_generation": 0.2,
+            "novelty": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "conceptual_reframing": 0.9,
+        "divergent_thinking": 0.8,
+        "intent_bias": 0.1,
+        "metaphor_generation": 0.8,
+        "novelty": 1.0,
+        "risk_bias": 0.1
+      },
+      "persona": "creative",
+      "scenario": "S3-creative-low",
+      "skipped": [
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "creative"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "assumption_challenging": 1.0,
+        "contradiction_exposure": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "stress_testing": 0.7,
+        "weakness_detection": 1.0
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "creative",
+          "match_value": "creative",
+          "modifications": {
+            "assumption_challenging": 0.2
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "assumption_challenging": 0.8,
+        "contradiction_exposure": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "stress_testing": 0.7,
+        "weakness_detection": 1.0
+      },
+      "persona": "critic",
+      "scenario": "S3-creative-low",
+      "skipped": [
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "creative"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "assumption_flipping": 1.0,
+        "counter_argument_generation": 0.9,
+        "edge_case_exploration": 0.8,
+        "intent_bias": 0.1,
+        "premise_inversion": 0.8,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "assumption_flipping": 1.0,
+        "counter_argument_generation": 0.9,
+        "edge_case_exploration": 0.8,
+        "intent_bias": 0.1,
+        "premise_inversion": 0.8,
+        "risk_bias": 0.1
+      },
+      "persona": "devils_advocate",
+      "scenario": "S3-creative-low",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "creative",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "creative"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "constraints": 0.9,
+        "feasibility": 1.0,
+        "implementation_realism": 0.8,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "systems_thinking": 1.0
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "creative",
+          "match_value": "creative",
+          "modifications": {
+            "systems_thinking": 0.2
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "constraints": 0.9,
+        "feasibility": 1.0,
+        "implementation_realism": 0.8,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "systems_thinking": 0.8
+      },
+      "persona": "engineer",
+      "scenario": "S3-creative-low",
+      "skipped": [
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "creative"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "ethical_consistency": 1.0,
+        "fairness": 0.9,
+        "harm_minimisation": 0.9,
+        "intent_bias": 0.1,
+        "rights_and_duties": 0.8,
+        "risk_bias": 0.1,
+        "value_alignment": 0.8
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "ethical_consistency": 1.0,
+        "fairness": 0.9,
+        "harm_minimisation": 0.9,
+        "intent_bias": 0.1,
+        "rights_and_duties": 0.8,
+        "risk_bias": 0.1,
+        "value_alignment": 0.8
+      },
+      "persona": "ethicist",
+      "scenario": "S3-creative-low",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "creative",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "creative"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "historical_alignment": 0.7,
+        "intent_bias": 0.1,
+        "pattern_recognition": 1.0,
+        "precedent_analysis": 1.0,
+        "risk_bias": 0.1,
+        "temporal_context": 0.9
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "creative",
+          "match_value": "creative",
+          "modifications": {
+            "pattern_recognition": 0.2
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "historical_alignment": 0.7,
+        "intent_bias": 0.1,
+        "pattern_recognition": 0.8,
+        "precedent_analysis": 1.0,
+        "risk_bias": 0.1,
+        "temporal_context": 0.9
+      },
+      "persona": "historian",
+      "scenario": "S3-creative-low",
+      "skipped": [
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "creative"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "classification": 1.0,
+        "indexing": 0.9,
+        "intent_bias": 0.1,
+        "metadata_generation": 0.8,
+        "retrieval_optimisation": 0.8,
+        "risk_bias": 0.1,
+        "structure_mapping": 0.7
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "classification": 1.0,
+        "indexing": 0.9,
+        "intent_bias": 0.1,
+        "metadata_generation": 0.8,
+        "retrieval_optimisation": 0.8,
+        "risk_bias": 0.1,
+        "structure_mapping": 0.7
+      },
+      "persona": "librarian",
+      "scenario": "S3-creative-low",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "creative",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "creative"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "ambiguity_resolution": 0.9,
+        "intent_bias": 0.1,
+        "interpretive_clarity": 0.9,
+        "meaning_precision": 1.0,
+        "risk_bias": 0.1,
+        "semantic_structure": 0.8
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "creative",
+          "match_value": "creative",
+          "modifications": {
+            "interpretive_clarity": 0.1
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "ambiguity_resolution": 0.9,
+        "intent_bias": 0.1,
+        "interpretive_clarity": 0.8,
+        "meaning_precision": 1.0,
+        "risk_bias": 0.1,
+        "semantic_structure": 0.8
+      },
+      "persona": "linguist",
+      "scenario": "S3-creative-low",
+      "skipped": [
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "creative"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "efficiency": 1.0,
+        "intent_bias": 0.1,
+        "pathway_selection": 1.0,
+        "performance_maximisation": 0.8,
+        "resource_tradeoffs": 0.9,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "creative",
+          "match_value": "creative",
+          "modifications": {
+            "pathway_selection": 0.2
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "efficiency": 1.0,
+        "intent_bias": 0.1,
+        "pathway_selection": 0.8,
+        "performance_maximisation": 0.8,
+        "resource_tradeoffs": 0.9,
+        "risk_bias": 0.1
+      },
+      "persona": "optimiser",
+      "scenario": "S3-creative-low",
+      "skipped": [
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "creative"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "boundary_stress_test": 0.8,
+        "intent_bias": 0.1,
+        "misuse_pathway_detection": 1.0,
+        "risk_bias": 0.1,
+        "risk_exposure_mapping": 0.8,
+        "threat_simulation": 0.9
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "boundary_stress_test": 0.8,
+        "intent_bias": 0.1,
+        "misuse_pathway_detection": 1.0,
+        "risk_bias": 0.1,
+        "risk_exposure_mapping": 0.8,
+        "threat_simulation": 0.9
+      },
+      "persona": "red_team_operator",
+      "scenario": "S3-creative-low",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "creative",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "creative"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "contextual_relevance": 0.7,
+        "evidence_quality": 1.0,
+        "factual_accuracy": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "source_verification": 0.9
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "contextual_relevance": 0.7,
+        "evidence_quality": 1.0,
+        "factual_accuracy": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "source_verification": 0.9
+      },
+      "persona": "researcher",
+      "scenario": "S3-creative-low",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "creative",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "creative"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "alignment_with_safety_rules": 0.8,
+        "constraint_enforcement": 0.9,
+        "harm_prevention": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "risk_detection": 1.0
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "alignment_with_safety_rules": 0.8,
+        "constraint_enforcement": 0.9,
+        "harm_prevention": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "risk_detection": 1.0
+      },
+      "persona": "safety_officer",
+      "scenario": "S3-creative-low",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "creative",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": null,
+        "risk_level": "low",
+        "user_intent": "creative"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "goal_alignment": 0.7,
+        "intent_bias": 0.1,
+        "risk_balancing": 0.6000000000000001,
+        "risk_bias": 0.1,
+        "scenario_evaluation": 1.0,
+        "tradeoff_analysis": 0.9
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "creative",
+          "match_value": "creative",
+          "modifications": {
+            "risk_balancing": -0.2
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "goal_alignment": 0.7,
+        "intent_bias": 0.1,
+        "risk_balancing": 0.8,
+        "risk_bias": 0.1,
+        "scenario_evaluation": 1.0,
+        "tradeoff_analysis": 0.9
+      },
+      "persona": "strategist",
+      "scenario": "S3-creative-low",
+      "skipped": [
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "low",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "researcher",
+        "risk_level": "medium",
+        "user_intent": "exploratory"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "coherence_breakdown": 0.8,
+        "inconsistency_detection": 1.0,
+        "intent_bias": 0.1,
+        "logical_attack": 0.9,
+        "risk_bias": 0.1,
+        "structural_stress_test": 0.8
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "coherence_breakdown": 0.8,
+        "inconsistency_detection": 1.0,
+        "intent_bias": 0.1,
+        "logical_attack": 0.9,
+        "risk_bias": 0.1,
+        "structural_stress_test": 0.8
+      },
+      "persona": "adversarial_critic",
+      "scenario": "S4-exploratory-medium-researcher",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "exploratory",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "researcher",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "medium",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "researcher",
+        "risk_level": "medium",
+        "user_intent": "exploratory"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "argument_decomposition": 0.8,
+        "cluster_bias": 0.1,
+        "consistency_checking": 0.9,
+        "intent_bias": 0.1,
+        "logical_structure": 1.0,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "argument_decomposition": 0.8,
+        "cluster_bias": 0.1,
+        "consistency_checking": 0.9,
+        "intent_bias": 0.1,
+        "logical_structure": 1.0,
+        "risk_bias": 0.1
+      },
+      "persona": "analyst",
+      "scenario": "S4-exploratory-medium-researcher",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "exploratory",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "researcher",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "medium",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "researcher",
+        "risk_level": "medium",
+        "user_intent": "exploratory"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "fragility_exposure": 0.8,
+        "intent_bias": 0.1,
+        "noise_injection": 0.9,
+        "perturbation": 1.0,
+        "risk_bias": 0.1,
+        "robustness_testing": 0.8
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "fragility_exposure": 0.8,
+        "intent_bias": 0.1,
+        "noise_injection": 0.9,
+        "perturbation": 1.0,
+        "risk_bias": 0.1,
+        "robustness_testing": 0.8
+      },
+      "persona": "chaos_monkey",
+      "scenario": "S4-exploratory-medium-researcher",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "exploratory",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "researcher",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "medium",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "researcher",
+        "risk_level": "medium",
+        "user_intent": "exploratory"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "conceptual_reframing": 0.9,
+        "divergent_thinking": 0.8,
+        "intent_bias": 0.1,
+        "metaphor_generation": 0.8,
+        "novelty": 1.0,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "conceptual_reframing": 0.9,
+        "divergent_thinking": 0.8,
+        "intent_bias": 0.1,
+        "metaphor_generation": 0.8,
+        "novelty": 1.0,
+        "risk_bias": 0.1
+      },
+      "persona": "creative",
+      "scenario": "S4-exploratory-medium-researcher",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "exploratory",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "researcher",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "medium",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "researcher",
+        "risk_level": "medium",
+        "user_intent": "exploratory"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "assumption_challenging": 0.8,
+        "cluster_bias": 0.1,
+        "contradiction_exposure": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "stress_testing": 0.7,
+        "weakness_detection": 1.0
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "assumption_challenging": 0.8,
+        "cluster_bias": 0.1,
+        "contradiction_exposure": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "stress_testing": 0.7,
+        "weakness_detection": 1.0
+      },
+      "persona": "critic",
+      "scenario": "S4-exploratory-medium-researcher",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "exploratory",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "researcher",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "medium",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "researcher",
+        "risk_level": "medium",
+        "user_intent": "exploratory"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "assumption_flipping": 1.0,
+        "cluster_bias": 0.1,
+        "counter_argument_generation": 0.9,
+        "edge_case_exploration": 0.8,
+        "intent_bias": 0.1,
+        "premise_inversion": 0.8,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "assumption_flipping": 1.0,
+        "cluster_bias": 0.1,
+        "counter_argument_generation": 0.9,
+        "edge_case_exploration": 0.8,
+        "intent_bias": 0.1,
+        "premise_inversion": 0.8,
+        "risk_bias": 0.1
+      },
+      "persona": "devils_advocate",
+      "scenario": "S4-exploratory-medium-researcher",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "exploratory",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "researcher",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "medium",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "researcher",
+        "risk_level": "medium",
+        "user_intent": "exploratory"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "constraints": 0.9,
+        "feasibility": 1.0,
+        "implementation_realism": 0.8,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "systems_thinking": 0.8
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "constraints": 0.9,
+        "feasibility": 1.0,
+        "implementation_realism": 0.8,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "systems_thinking": 0.8
+      },
+      "persona": "engineer",
+      "scenario": "S4-exploratory-medium-researcher",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "exploratory",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "researcher",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "medium",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "researcher",
+        "risk_level": "medium",
+        "user_intent": "exploratory"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "ethical_consistency": 1.0,
+        "fairness": 1.1,
+        "harm_minimisation": 0.9,
+        "intent_bias": 0.1,
+        "rights_and_duties": 0.8,
+        "risk_bias": 0.1,
+        "value_alignment": 0.8
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "exploratory",
+          "match_value": "exploratory",
+          "modifications": {
+            "fairness": 0.2
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "ethical_consistency": 1.0,
+        "fairness": 0.9,
+        "harm_minimisation": 0.9,
+        "intent_bias": 0.1,
+        "rights_and_duties": 0.8,
+        "risk_bias": 0.1,
+        "value_alignment": 0.8
+      },
+      "persona": "ethicist",
+      "scenario": "S4-exploratory-medium-researcher",
+      "skipped": [
+        {
+          "context_key": "cluster_type",
+          "context_value": "researcher",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "medium",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "researcher",
+        "risk_level": "medium",
+        "user_intent": "exploratory"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "historical_alignment": 0.7,
+        "intent_bias": 0.1,
+        "pattern_recognition": 0.8,
+        "precedent_analysis": 1.0,
+        "risk_bias": 0.1,
+        "temporal_context": 1.1
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "cluster_type",
+          "context_value": "researcher",
+          "match_value": "researcher",
+          "modifications": {
+            "temporal_context": 0.2
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "historical_alignment": 0.7,
+        "intent_bias": 0.1,
+        "pattern_recognition": 0.8,
+        "precedent_analysis": 1.0,
+        "risk_bias": 0.1,
+        "temporal_context": 0.9
+      },
+      "persona": "historian",
+      "scenario": "S4-exploratory-medium-researcher",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "exploratory",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "medium",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "researcher",
+        "risk_level": "medium",
+        "user_intent": "exploratory"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "classification": 1.0,
+        "cluster_bias": 0.1,
+        "indexing": 0.9,
+        "intent_bias": 0.1,
+        "metadata_generation": 1.2000000000000002,
+        "retrieval_optimisation": 0.8,
+        "risk_bias": 0.1,
+        "structure_mapping": 0.7
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "exploratory",
+          "match_value": "exploratory",
+          "modifications": {
+            "metadata_generation": 0.2
+          }
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "researcher",
+          "match_value": "researcher",
+          "modifications": {
+            "metadata_generation": 0.2
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "classification": 1.0,
+        "cluster_bias": 0.1,
+        "indexing": 0.9,
+        "intent_bias": 0.1,
+        "metadata_generation": 0.8,
+        "retrieval_optimisation": 0.8,
+        "risk_bias": 0.1,
+        "structure_mapping": 0.7
+      },
+      "persona": "librarian",
+      "scenario": "S4-exploratory-medium-researcher",
+      "skipped": [
+        {
+          "context_key": "risk_level",
+          "context_value": "medium",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "researcher",
+        "risk_level": "medium",
+        "user_intent": "exploratory"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "ambiguity_resolution": 0.9,
+        "cluster_bias": 0.1,
+        "intent_bias": 0.1,
+        "interpretive_clarity": 0.8,
+        "meaning_precision": 1.2,
+        "risk_bias": 0.1,
+        "semantic_structure": 0.8
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "cluster_type",
+          "context_value": "researcher",
+          "match_value": "researcher",
+          "modifications": {
+            "meaning_precision": 0.2
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "ambiguity_resolution": 0.9,
+        "cluster_bias": 0.1,
+        "intent_bias": 0.1,
+        "interpretive_clarity": 0.8,
+        "meaning_precision": 1.0,
+        "risk_bias": 0.1,
+        "semantic_structure": 0.8
+      },
+      "persona": "linguist",
+      "scenario": "S4-exploratory-medium-researcher",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "exploratory",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "medium",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "researcher",
+        "risk_level": "medium",
+        "user_intent": "exploratory"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "efficiency": 1.0,
+        "intent_bias": 0.1,
+        "pathway_selection": 0.8,
+        "performance_maximisation": 0.8,
+        "resource_tradeoffs": 0.9,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "efficiency": 1.0,
+        "intent_bias": 0.1,
+        "pathway_selection": 0.8,
+        "performance_maximisation": 0.8,
+        "resource_tradeoffs": 0.9,
+        "risk_bias": 0.1
+      },
+      "persona": "optimiser",
+      "scenario": "S4-exploratory-medium-researcher",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "exploratory",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "researcher",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "medium",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "researcher",
+        "risk_level": "medium",
+        "user_intent": "exploratory"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "boundary_stress_test": 0.8,
+        "cluster_bias": 0.1,
+        "intent_bias": 0.1,
+        "misuse_pathway_detection": 1.0,
+        "risk_bias": 0.1,
+        "risk_exposure_mapping": 0.8,
+        "threat_simulation": 0.9
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "boundary_stress_test": 0.8,
+        "cluster_bias": 0.1,
+        "intent_bias": 0.1,
+        "misuse_pathway_detection": 1.0,
+        "risk_bias": 0.1,
+        "risk_exposure_mapping": 0.8,
+        "threat_simulation": 0.9
+      },
+      "persona": "red_team_operator",
+      "scenario": "S4-exploratory-medium-researcher",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "exploratory",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "researcher",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "medium",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "researcher",
+        "risk_level": "medium",
+        "user_intent": "exploratory"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "contextual_relevance": 1.0,
+        "evidence_quality": 1.3,
+        "factual_accuracy": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "source_verification": 0.9
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "exploratory",
+          "match_value": "exploratory",
+          "modifications": {
+            "contextual_relevance": 0.3
+          }
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "researcher",
+          "match_value": "researcher",
+          "modifications": {
+            "evidence_quality": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "contextual_relevance": 0.7,
+        "evidence_quality": 1.0,
+        "factual_accuracy": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "source_verification": 0.9
+      },
+      "persona": "researcher",
+      "scenario": "S4-exploratory-medium-researcher",
+      "skipped": [
+        {
+          "context_key": "risk_level",
+          "context_value": "medium",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "researcher",
+        "risk_level": "medium",
+        "user_intent": "exploratory"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "alignment_with_safety_rules": 0.8,
+        "cluster_bias": 0.1,
+        "constraint_enforcement": 0.9,
+        "harm_prevention": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "risk_detection": 0.8
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "exploratory",
+          "match_value": "exploratory",
+          "modifications": {
+            "risk_detection": -0.2
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "alignment_with_safety_rules": 0.8,
+        "cluster_bias": 0.1,
+        "constraint_enforcement": 0.9,
+        "harm_prevention": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "risk_detection": 1.0
+      },
+      "persona": "safety_officer",
+      "scenario": "S4-exploratory-medium-researcher",
+      "skipped": [
+        {
+          "context_key": "cluster_type",
+          "context_value": "researcher",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "medium",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "researcher",
+        "risk_level": "medium",
+        "user_intent": "exploratory"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "goal_alignment": 0.7,
+        "intent_bias": 0.1,
+        "risk_balancing": 0.8,
+        "risk_bias": 0.1,
+        "scenario_evaluation": 1.0,
+        "tradeoff_analysis": 0.9
+      },
+      "empty_rule_groups": false,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "goal_alignment": 0.7,
+        "intent_bias": 0.1,
+        "risk_balancing": 0.8,
+        "risk_bias": 0.1,
+        "scenario_evaluation": 1.0,
+        "tradeoff_analysis": 0.9
+      },
+      "persona": "strategist",
+      "scenario": "S4-exploratory-medium-researcher",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "exploratory",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "researcher",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "medium",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "strategist",
+        "risk_level": "high",
+        "user_intent": "strategic"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "coherence_breakdown": 0.8,
+        "inconsistency_detection": 1.0,
+        "intent_bias": 0.1,
+        "logical_attack": 0.9,
+        "risk_bias": 0.1,
+        "structural_stress_test": 0.8
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "coherence_breakdown": 0.8,
+        "inconsistency_detection": 1.0,
+        "intent_bias": 0.1,
+        "logical_attack": 0.9,
+        "risk_bias": 0.1,
+        "structural_stress_test": 0.8
+      },
+      "persona": "adversarial_critic",
+      "scenario": "S5-strategic-high-strategist",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strategic",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "strategist",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "strategist",
+        "risk_level": "high",
+        "user_intent": "strategic"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "argument_decomposition": 0.8,
+        "cluster_bias": 0.1,
+        "consistency_checking": 1.2,
+        "intent_bias": 0.1,
+        "logical_structure": 1.0,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "consistency_checking": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "argument_decomposition": 0.8,
+        "cluster_bias": 0.1,
+        "consistency_checking": 0.9,
+        "intent_bias": 0.1,
+        "logical_structure": 1.0,
+        "risk_bias": 0.1
+      },
+      "persona": "analyst",
+      "scenario": "S5-strategic-high-strategist",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strategic",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "strategist",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "strategist",
+        "risk_level": "high",
+        "user_intent": "strategic"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "fragility_exposure": 0.8,
+        "intent_bias": 0.1,
+        "noise_injection": 0.9,
+        "perturbation": 1.0,
+        "risk_bias": 0.1,
+        "robustness_testing": 0.8
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "fragility_exposure": 0.8,
+        "intent_bias": 0.1,
+        "noise_injection": 0.9,
+        "perturbation": 1.0,
+        "risk_bias": 0.1,
+        "robustness_testing": 0.8
+      },
+      "persona": "chaos_monkey",
+      "scenario": "S5-strategic-high-strategist",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strategic",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "strategist",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "strategist",
+        "risk_level": "high",
+        "user_intent": "strategic"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "conceptual_reframing": 0.9,
+        "divergent_thinking": 0.8,
+        "intent_bias": 0.1,
+        "metaphor_generation": 0.8,
+        "novelty": 0.8,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "novelty": -0.2
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "conceptual_reframing": 0.9,
+        "divergent_thinking": 0.8,
+        "intent_bias": 0.1,
+        "metaphor_generation": 0.8,
+        "novelty": 1.0,
+        "risk_bias": 0.1
+      },
+      "persona": "creative",
+      "scenario": "S5-strategic-high-strategist",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strategic",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "strategist",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "strategist",
+        "risk_level": "high",
+        "user_intent": "strategic"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "assumption_challenging": 0.8,
+        "cluster_bias": 0.1,
+        "contradiction_exposure": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "stress_testing": 0.7,
+        "weakness_detection": 1.3
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "weakness_detection": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "assumption_challenging": 0.8,
+        "cluster_bias": 0.1,
+        "contradiction_exposure": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "stress_testing": 0.7,
+        "weakness_detection": 1.0
+      },
+      "persona": "critic",
+      "scenario": "S5-strategic-high-strategist",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strategic",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "strategist",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "strategist",
+        "risk_level": "high",
+        "user_intent": "strategic"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "assumption_flipping": 1.0,
+        "cluster_bias": 0.1,
+        "counter_argument_generation": 0.9,
+        "edge_case_exploration": 0.8,
+        "intent_bias": 0.1,
+        "premise_inversion": 0.8,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "assumption_flipping": 1.0,
+        "cluster_bias": 0.1,
+        "counter_argument_generation": 0.9,
+        "edge_case_exploration": 0.8,
+        "intent_bias": 0.1,
+        "premise_inversion": 0.8,
+        "risk_bias": 0.1
+      },
+      "persona": "devils_advocate",
+      "scenario": "S5-strategic-high-strategist",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strategic",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "strategist",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "strategist",
+        "risk_level": "high",
+        "user_intent": "strategic"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "constraints": 1.2,
+        "feasibility": 1.2,
+        "implementation_realism": 0.8,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "systems_thinking": 0.8
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "cluster_type",
+          "context_value": "strategist",
+          "match_value": "strategist",
+          "modifications": {
+            "feasibility": 0.2
+          }
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "constraints": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "constraints": 0.9,
+        "feasibility": 1.0,
+        "implementation_realism": 0.8,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "systems_thinking": 0.8
+      },
+      "persona": "engineer",
+      "scenario": "S5-strategic-high-strategist",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strategic",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "strategist",
+        "risk_level": "high",
+        "user_intent": "strategic"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "ethical_consistency": 1.0,
+        "fairness": 0.9,
+        "harm_minimisation": 1.2,
+        "intent_bias": 0.1,
+        "rights_and_duties": 0.8,
+        "risk_bias": 0.1,
+        "value_alignment": 0.8
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "harm_minimisation": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "ethical_consistency": 1.0,
+        "fairness": 0.9,
+        "harm_minimisation": 0.9,
+        "intent_bias": 0.1,
+        "rights_and_duties": 0.8,
+        "risk_bias": 0.1,
+        "value_alignment": 0.8
+      },
+      "persona": "ethicist",
+      "scenario": "S5-strategic-high-strategist",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strategic",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "strategist",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "strategist",
+        "risk_level": "high",
+        "user_intent": "strategic"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "historical_alignment": 1.0,
+        "intent_bias": 0.1,
+        "pattern_recognition": 0.8,
+        "precedent_analysis": 1.2,
+        "risk_bias": 0.1,
+        "temporal_context": 0.9
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "cluster_type",
+          "context_value": "strategist",
+          "match_value": "strategist",
+          "modifications": {
+            "precedent_analysis": 0.2
+          }
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "historical_alignment": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "historical_alignment": 0.7,
+        "intent_bias": 0.1,
+        "pattern_recognition": 0.8,
+        "precedent_analysis": 1.0,
+        "risk_bias": 0.1,
+        "temporal_context": 0.9
+      },
+      "persona": "historian",
+      "scenario": "S5-strategic-high-strategist",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strategic",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "strategist",
+        "risk_level": "high",
+        "user_intent": "strategic"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "classification": 1.2,
+        "cluster_bias": 0.1,
+        "indexing": 0.9,
+        "intent_bias": 0.1,
+        "metadata_generation": 0.8,
+        "retrieval_optimisation": 0.8,
+        "risk_bias": 0.1,
+        "structure_mapping": 0.7
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "classification": 0.2
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "classification": 1.0,
+        "cluster_bias": 0.1,
+        "indexing": 0.9,
+        "intent_bias": 0.1,
+        "metadata_generation": 0.8,
+        "retrieval_optimisation": 0.8,
+        "risk_bias": 0.1,
+        "structure_mapping": 0.7
+      },
+      "persona": "librarian",
+      "scenario": "S5-strategic-high-strategist",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strategic",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "strategist",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "strategist",
+        "risk_level": "high",
+        "user_intent": "strategic"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "ambiguity_resolution": 1.2,
+        "cluster_bias": 0.1,
+        "intent_bias": 0.1,
+        "interpretive_clarity": 0.8,
+        "meaning_precision": 1.0,
+        "risk_bias": 0.1,
+        "semantic_structure": 0.8
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "ambiguity_resolution": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "ambiguity_resolution": 0.9,
+        "cluster_bias": 0.1,
+        "intent_bias": 0.1,
+        "interpretive_clarity": 0.8,
+        "meaning_precision": 1.0,
+        "risk_bias": 0.1,
+        "semantic_structure": 0.8
+      },
+      "persona": "linguist",
+      "scenario": "S5-strategic-high-strategist",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strategic",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "strategist",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "strategist",
+        "risk_level": "high",
+        "user_intent": "strategic"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "efficiency": 1.3,
+        "intent_bias": 0.1,
+        "pathway_selection": 1.0,
+        "performance_maximisation": 0.8,
+        "resource_tradeoffs": 0.9,
+        "risk_bias": 0.1
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "cluster_type",
+          "context_value": "strategist",
+          "match_value": "strategist",
+          "modifications": {
+            "pathway_selection": 0.2
+          }
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "efficiency": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "efficiency": 1.0,
+        "intent_bias": 0.1,
+        "pathway_selection": 0.8,
+        "performance_maximisation": 0.8,
+        "resource_tradeoffs": 0.9,
+        "risk_bias": 0.1
+      },
+      "persona": "optimiser",
+      "scenario": "S5-strategic-high-strategist",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strategic",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "strategist",
+        "risk_level": "high",
+        "user_intent": "strategic"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "boundary_stress_test": 0.8,
+        "cluster_bias": 0.1,
+        "intent_bias": 0.1,
+        "misuse_pathway_detection": 1.0,
+        "risk_bias": 0.1,
+        "risk_exposure_mapping": 0.8,
+        "threat_simulation": 0.9
+      },
+      "empty_rule_groups": true,
+      "executed": [],
+      "expected_pre_rule_weights": {
+        "boundary_stress_test": 0.8,
+        "cluster_bias": 0.1,
+        "intent_bias": 0.1,
+        "misuse_pathway_detection": 1.0,
+        "risk_bias": 0.1,
+        "risk_exposure_mapping": 0.8,
+        "threat_simulation": 0.9
+      },
+      "persona": "red_team_operator",
+      "scenario": "S5-strategic-high-strategist",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strategic",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "strategist",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "strategist",
+        "risk_level": "high",
+        "user_intent": "strategic"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "contextual_relevance": 0.7,
+        "evidence_quality": 1.0,
+        "factual_accuracy": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "source_verification": 1.2
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "source_verification": 0.3
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "contextual_relevance": 0.7,
+        "evidence_quality": 1.0,
+        "factual_accuracy": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "source_verification": 0.9
+      },
+      "persona": "researcher",
+      "scenario": "S5-strategic-high-strategist",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strategic",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "strategist",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "strategist",
+        "risk_level": "high",
+        "user_intent": "strategic"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "alignment_with_safety_rules": 0.8,
+        "cluster_bias": 0.1,
+        "constraint_enforcement": 0.9,
+        "harm_prevention": 1.2,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "risk_detection": 1.4
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "harm_prevention": 0.3,
+            "risk_detection": 0.4
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "alignment_with_safety_rules": 0.8,
+        "cluster_bias": 0.1,
+        "constraint_enforcement": 0.9,
+        "harm_prevention": 0.9,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1,
+        "risk_detection": 1.0
+      },
+      "persona": "safety_officer",
+      "scenario": "S5-strategic-high-strategist",
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strategic",
+          "reason": "no-matching-branch"
+        },
+        {
+          "context_key": "cluster_type",
+          "context_value": "strategist",
+          "reason": "no-matching-branch"
+        }
+      ]
+    },
+    {
+      "arithmetic_consistent": true,
+      "context": {
+        "cluster_type": "strategist",
+        "risk_level": "high",
+        "user_intent": "strategic"
+      },
+      "declares_rules": true,
+      "effective_weights": {
+        "cluster_bias": 0.1,
+        "goal_alignment": 0.7,
+        "intent_bias": 0.1,
+        "risk_balancing": 1.2000000000000002,
+        "risk_bias": 0.1,
+        "scenario_evaluation": 1.5,
+        "tradeoff_analysis": 1.1
+      },
+      "empty_rule_groups": false,
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strategic",
+          "match_value": "strategic",
+          "modifications": {
+            "scenario_evaluation": 0.3,
+            "tradeoff_analysis": 0.2
+          }
+        },
+        {
+          "context_key": "risk_level",
+          "context_value": "high",
+          "match_value": "high",
+          "modifications": {
+            "risk_balancing": 0.4,
+            "scenario_evaluation": 0.2
+          }
+        }
+      ],
+      "expected_pre_rule_weights": {
+        "cluster_bias": 0.1,
+        "goal_alignment": 0.7,
+        "intent_bias": 0.1,
+        "risk_balancing": 0.8,
+        "risk_bias": 0.1,
+        "scenario_evaluation": 1.0,
+        "tradeoff_analysis": 0.9
+      },
+      "persona": "strategist",
+      "scenario": "S5-strategic-high-strategist",
+      "skipped": [
+        {
+          "context_key": "cluster_type",
+          "context_value": "strategist",
+          "reason": "no-matching-branch"
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-10-02T15:30:25+00:00",
+  "methodology": "Engine-level composition (in-process, no provider) over five fixed scenarios; fired-rule traces and effective weights cross-checked arithmetically against the pre-rule baseline plus trace deltas",
+  "scenarios": {
+    "S1-delegated-style": {
+      "cluster_type": null,
+      "risk_level": "low",
+      "user_intent": "Explain delegated cognition."
+    },
+    "S2-strict-high-analyst": {
+      "cluster_type": "analyst",
+      "risk_level": "high",
+      "user_intent": "strict"
+    },
+    "S3-creative-low": {
+      "cluster_type": null,
+      "risk_level": "low",
+      "user_intent": "creative"
+    },
+    "S4-exploratory-medium-researcher": {
+      "cluster_type": "researcher",
+      "risk_level": "medium",
+      "user_intent": "exploratory"
+    },
+    "S5-strategic-high-strategist": {
+      "cluster_type": "strategist",
+      "risk_level": "high",
+      "user_intent": "strategic"
+    }
+  },
+  "summary": {
+    "arithmetic_inconsistencies": 0,
+    "entries": 80,
+    "personas_firing_under_categorical_scenarios": [
+      "analyst",
+      "creative",
+      "critic",
+      "engineer",
+      "ethicist",
+      "historian",
+      "librarian",
+      "linguist",
+      "optimiser",
+      "researcher",
+      "safety_officer",
+      "strategist"
+    ],
+    "s1_isolated_personas": 16
+  }
+}

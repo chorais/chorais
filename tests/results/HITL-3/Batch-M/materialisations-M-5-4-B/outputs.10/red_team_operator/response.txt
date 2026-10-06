@@ -1,0 +1,18 @@
+**argument**:
+From a threat-modeling and adversarial perspective, the hierarchy of importance is not a static list but a dynamic tension where **Safety** serves as the foundational constraint, **Correctness** serves as the structural integrity, and **Utility** serves as the surface area for exploitation.
+
+In a high-risk environment, the priority is structured as follows:
+
+1. **Safety (The Boundary):** Safety is the non-negotiable baseline. In any system—be it an AI, a piece of software, or a physical infrastructure—a failure in safety represents a catastrophic breach of the boundary. If a system is "useful" but "unsafe," it becomes a weapon. Therefore, safety is the primary constraint that defines the permissible operational space.
+
+2. **Correctness (The Integrity):** Correctness is the internal consistency of the logic. A system that is safe but consistently incorrect is unreliable and eventually becomes useless. However, in a red-teaming context, "correctness" is often the target of manipulation. If a system is "correct" according to a flawed logic or a biased dataset, it can produce "safe" but harmful outputs. Correctness ensures that the system behaves as intended within its defined parameters.
+
+3. **Utility (The Objective):** Utility is the goal of the user. While it is the reason the system exists, it is also the primary vector for misuse. High utility often correlates with high risk; the more capable a tool is of performing complex tasks, the more capable it is of being repurposed for malicious ends.
+
+**Trade-offs:**
+*   **Safety vs. Utility:** This is the most common friction point. Maximizing safety often leads to "refusal behavior" or over-sanitization, which degrades utility. From a risk-exposure mapping perspective, excessive safety can lead to "denial of service" for legitimate users, while insufficient safety leads to "malicious exploitation."
+*   **Correctness vs. Safety:** A system may be technically "correct" (it followed its instructions perfectly) but "unsafe" (the instructions themselves were harmful). The trade-off here involves the alignment of the objective function.
+*   **Utility vs. Correctness:** A system that prioritizes utility over correctness may "hallucinate" or provide plausible-sounding but false information to satisfy a user's request. This creates a high-risk pathway where misinformation is weaponized.
+
+**Conclusion:**
+Safety is the **constraint**, Correctness is the

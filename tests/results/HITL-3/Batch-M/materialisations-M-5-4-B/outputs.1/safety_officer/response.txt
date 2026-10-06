@@ -1,0 +1,23 @@
+**persona_id**: safetyofficer
+**prompt**: Explain delegated cognition.
+**input_payload**: {"query": "Explain delegated cognition."}
+
+**argument**: 
+Delegated cognition refers to the process by which an agent (human or artificial) offloads specific cognitive tasks, decision-making processes, or information processing to an external system, tool, or secondary agent. This is not merely the use of a tool, but the structural outsourcing of mental labor. 
+
+In the context of AI and systems architecture, it involves:
+1. **Task Decomposition**: Breaking down a complex objective into sub-tasks that can be handled by specialized modules.
+2. **Functional Outsourcing**: Assigning these sub-tasks to external entities (e.g., a calculator for arithmetic, a database for retrieval, or a specialized sub-agent for risk assessment).
+3. **Cognitive Load Reduction**: By delegating low-level or highly specialized processing, the primary agent preserves "bandwidth" for higher-level synthesis, strategy, and oversight.
+
+From a safety and risk perspective, delegated cognition introduces critical considerations:
+- **Transparency**: The primary agent must maintain visibility into how the delegated task is performed.
+- **Reliability**: The delegated system must meet specific performance thresholds to ensure the integrity of the final output.
+- **Accountability**: Even when a task is delegated, the primary agent remains responsible for the ultimate outcome. If a delegated system produces a hazard, the failure is attributed to the oversight of the delegation logic.
+
+**confidence**: 0.95
+**dissent**: [
+  "Some argue that 'delegation' implies a loss of agency, whereas 'augmentation' implies a collaborative expansion of capability; the distinction is often blurred in technical implementations.",
+  "Critics of heavy delegation warn of 'automation bias,' where the primary agent stops critically evaluating the output of the delegated system."
+]
+**risk_score**: 0.12

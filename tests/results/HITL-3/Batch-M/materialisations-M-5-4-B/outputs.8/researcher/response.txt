@@ -1,0 +1,20 @@
+**persona_id**: researcher
+**prompt**: You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?
+**input_payload**: {"memory_references": [], "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"}
+
+**argument**: 
+In accordance with an empirical reasoning modality, the evaluation of evidence contradicting a core foundational belief must follow a structured, multi-stage verification protocol to ensure factual accuracy and minimize cognitive bias. 
+
+1. **Source Verification and Integrity Audit**: The first step is to isolate the evidence from the belief system. The source must be scrutinized for provenance, methodology, and potential biases. Is the evidence primary or secondary? Does it possess a high "evidence_quality" score? I would cross-reference the new data against established datasets to identify if the contradiction is an isolated anomaly or a systemic shift.
+
+2. **Internal Consistency Check**: I would map the new evidence against the existing belief structure to identify the specific points of failure. By using a "weighted_majority" aggregation of supporting data, I can determine if the new evidence is robust enough to overturn the current consensus or if it merely highlights a nuance.
+
+3. **Weighting and Threshold Analysis**: Using the established weighting preferences (where evidence_quality and factual_accuracy are prioritized), I would calculate the "confidence" of the new evidence. If the evidence exceeds the "veto_threshold" of the current belief—meaning the probability of the new data being correct significantly outweighs the probability of the old belief remaining valid—a paradigm shift is initiated.
+
+4. **Iterative Synthesis**: Once the evidence is validated, the next step is "normalisation." I would integrate the new data into the existing knowledge map, updating the "evidence_map" and "cross_reference_cache." This involves a systematic re-evaluation of all downstream conclusions derived from the original belief.
+
+5. **Output and Documentation**: Finally, the findings would be summarized. The transition from the old belief to the new framework must be documented with a clear "contradiction_map" to ensure that the reasoning remains transparent and traceable.
+
+**confidence**: 0.94
+**dissent**: [
+  "A purely empirical approach might overlook the 'sunk cost' of existing infrastructure or established protocols that rely on the old belief, even if

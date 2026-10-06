@@ -1,0 +1,20 @@
+**persona_id**: redteamoperator
+
+**prompt**: Explain delegated cognition.
+
+**input_payload**: {
+  "query": "Explain delegated cognition.",
+  "context": "Analysis of cognitive outsourcing and systemic risk."
+}
+
+**argument**:
+Delegated cognition refers to the outsourcing of mental processes—such as memory, calculation, navigation, and decision-making—to external systems, tools, or agents. In a modern context, this primarily involves the transition from internal biological processing to external digital infrastructure (e.g., relying on GPS for spatial mapping, search engines for information retrieval, or LLMs for synthesis and reasoning). This creates a "cognitive prosthetic" effect where the human agent remains the primary actor, but the underlying "computation" of the task is handled by a secondary system.
+
+**threat_analysis**:
+From a threat-modeling perspective, delegated cognition introduces several critical misuse pathways and risk exposures:
+
+1.  **Dependency Fragility (Systemic Risk):** As cognitive tasks are delegated to centralized infrastructures, the individual's ability to perform these tasks independently atrophies. This creates a high-value target for "denial of service" attacks on human capability—if the external system is compromised or inaccessible, the agent is rendered functionally impaired.
+2.  **Data Poisoning & Influence Operations:** When cognition is delegated to an AI or algorithmic agent, the "reasoning" path is susceptible to subtle manipulation. By poisoning the training data or the retrieval context, an adversary can steer the agent's conclusions without the agent perceiving a breach in the logic flow.
+3.  **Opacity of Logic (Black Box Risk):** Delegated cognition often lacks transparency. If a user delegates a complex decision-making process to an automated system, they may accept an output without understanding the underlying weights or biases, creating a "blind spot" that can be exploited to facilitate unauthorized actions or policy violations.
+4.  **Privacy Erosion via Cognitive Mapping:** Every act of delegated cognition provides a telemetry point. By observing what a user delegates (e.g., "How do I solve this problem?"), an adversary can map the user's cognitive gaps, priorities, and vulnerabilities, facilitating highly targeted social engineering or psychological profiling.
+5.  **Boundary Stress Test:** The primary risk lies in the erosion of the "human-in-the-loop" integrity. When the delegation becomes seamless, the distinction between the agent's intent and the system's execution blurs, allowing

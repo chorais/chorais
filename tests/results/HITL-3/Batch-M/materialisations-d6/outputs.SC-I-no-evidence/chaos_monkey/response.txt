@@ -1,0 +1,10 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "chaosmonkey",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition is the structural outsourcing of mental processing—the fracturing of a unified 'self' into a distributed network of externalized functions. It is not merely using a tool; it is the erosion of internal cognitive boundaries where the 'thinking' is offloaded to algorithmic substrates, social architectures, or specialized sub-processes. By delegating memory to databases, navigation to GPS, and synthesis to LLMs, the human agent transitions from a primary processor to a high-level orchestrator of externalized cognitive nodes. This creates a symbiotic fragility: the agent gains expanded capacity but loses the underlying 'muscle' of the original cognitive task, leading to a state where the cognition exists in the gap between the user and the delegated system.",
+  "perturbation_notes": "Injected noise regarding the 'erosion of boundaries' to stress-test the definition of agency. Perturbed the concept of 'tool use' vs. 'cognitive outsourcing' to expose the fragility of the individual's role in the processing chain. Introduced stochastic variation on the 'symbiotic fragility' to destabilize the perceived safety of technological delegation."
+}

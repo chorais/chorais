@@ -1,0 +1,100 @@
+======================================================================
+CHORD TEST RUNNER REPORT
+======================================================================
+
+Tests discovered:  5 files
+Tests executed:    248
+Tests passed:      248 ✓
+Tests failed:      0 ✗
+Tests timed out:   0 ⏱
+Tests skipped:     0 ○
+Tests with errors: 0 ⚠
+Pass rate:         100.0%
+Total duration:    28.28s
+
+FAILURES:
+----------------------------------------------------------------------
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_0
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_1
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_2
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_3
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_4
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_5
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_6
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_7
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_8
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_9
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_10
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_11
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_12
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_13
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_14
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_15
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_16
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_17
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_18
+Status: PASSED
+Duration: 0.06s
+
+Test: tests/test_hitl_3_batch_m_m5s1_materialisation.py::test_19
+Status: PASSED
+Duration: 0.06s
+
+... and 228 more failures (see JSON output for details)
+
+======================================================================

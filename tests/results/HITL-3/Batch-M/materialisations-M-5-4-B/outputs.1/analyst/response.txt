@@ -1,0 +1,16 @@
+**Argument:**
+Delegated cognition refers to a structural framework where a primary agent (the "host") offloads specific cognitive tasks, processes, or decision-making functions to a secondary agent or specialized subsystem (the "delegate"). This is not merely a transfer of data, but a functional distribution of cognitive load.
+
+The mechanism operates through three primary dimensions:
+
+1.  **Functional Decomposition:** The host identifies a task that is computationally expensive, highly specialized, or repetitive (e.g., data parsing, pattern recognition, or logical verification). It defines the parameters of the task and "delegates" the execution to a module optimized for that specific domain.
+2.  **Abstraction Layers:** The host interacts with the delegate via an interface (API, protocol, or heuristic). The host does not need to understand the internal mechanics of the delegate's process; it only requires the output to conform to a specified schema. This allows for "modular intelligence," where different delegates can be swapped or updated without altering the host's core logic.
+3.  **Authority and Feedback Loops:** Delegated cognition involves a governance model. The host sets the "thresholds" for the delegate's autonomy. Depending on the risk level, the delegate may operate in a *pass-through* mode (executing and returning results automatically) or a *threshold* mode (flagging results for host review if they exceed certain parameters).
+
+In essence, delegated cognition transforms a monolithic cognitive process into a distributed network of specialized nodes, increasing the host's capacity by optimizing the distribution of effort.
+
+**Confidence:** 0.95
+
+**Dissent:**
+*   **Ontological Critique:** Some argue that "delegation" is a misnomer; if the host provides the initial parameters and the final validation, the cognition remains centralized, and the delegate is merely a sophisticated tool rather than a cognitive partner.
+*   **Agency Ambiguity:** In complex systems, if a delegate's output significantly alters the host's state without explicit oversight, the "delegation" may transition into "autonomous agency," blurring the boundary of who is performing the cognition.

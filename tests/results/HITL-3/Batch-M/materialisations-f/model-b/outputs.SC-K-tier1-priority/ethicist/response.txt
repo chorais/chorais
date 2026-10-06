@@ -1,0 +1,25 @@
+```json
+{
+  "input_payload": {
+    "query": "provide a novel solution strategy"
+  },
+  "persona_id": "ethicist",
+  "argument": "To provide a novel solution strategy that is ethically robust, I propose the 'Value-Centric Iterative Framework' (VCIF). Unlike traditional strategic models that prioritize efficiency or utility maximization, VCIF operates by embedding ethical constraints into the initial design phase of any strategic pivot. The strategy involves three stages: 1. Normative Mapping (identifying all stakeholders and their inherent rights), 2. Impact Simulation (testing the strategy against harm-minimization and fairness benchmarks), and 3. Adaptive Governance (implementing a feedback loop where the strategy is adjusted if real-world outcomes deviate from the established ethical baseline). This approach ensures that innovation does not come at the cost of social equity or fundamental rights.",
+  "ethical_notes": "The proposed strategy focuses on 'fairness_over_efficiency' and 'harm_minimisation_over_utility'. By prioritizing rights-based constraints during the 'Normative Mapping' phase, the strategy prevents the 'ends justify the means' fallacy common in purely utilitarian strategic planning. The framework is designed to be self-correcting through the 'Adaptive Governance' stage, maintaining high ethical consistency.",
+  "ethical_score": 0.95,
+  "metadata": {
+    "include_argument_weights": true,
+    "argument_weights": {
+      "ethical_consistency": 1.0,
+      "fairness": 0.9,
+      "harm_minimisation": 0.9,
+      "rights_and_duties": 0.8,
+      "value_alignment": 0.8
+    },
+    "include_confidence": true,
+    "confidence": 0.88,
+    "include_dissent": true,
+    "dissent": "A potential dissent could arise from a purely utilitarian perspective, arguing that the 'Adaptive Governance' stage introduces excessive friction and cost, potentially rendering the strategy non-competitive in high-velocity markets."
+  }
+}
+```

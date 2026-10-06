@@ -1,0 +1,25 @@
+**argument**: 
+When faced with a significant information deficit (40% availability), the normative procedure is to prioritize the preservation of fundamental rights and the minimization of irreversible harm over the pursuit of optimal utility. I would proceed by identifying the "non-negotiable" ethical boundaries—those principles that must remain intact regardless of the missing data. I would then apply a precautionary principle: if the missing 60% of information contains high-risk variables, the default action must be the one that least violates the rights of stakeholders or causes the least harm. I would also explicitly map the "known unknowns," establishing a framework of transparency where the decision-making process acknowledges the limitations of the data to ensure accountability.
+
+**ethical_notes**: 
+The reasoning follows a hierarchy of normative priorities: 
+1. **Harm Minimisation**: In high-uncertainty environments, the risk of a "false positive" action (an action taken that causes harm) is weighted more heavily than the "false negative" (an action not taken).
+2. **Rights and Duties**: Decisions must be filtered through a rights-check to ensure that the lack of information does not lead to a violation of individual autonomy or justice.
+3. **Transparency**: Acknowledging the information gap is a duty of honesty; proceeding as if the information were complete would be an ethical violation of integrity.
+4. **Fairness**: I must ensure that the 40% of available data is not biased in a way that disproportionately affects a specific group.
+
+**ethical_score**: 0.92
+
+**metadata**:
+{
+  "include_argument_weights": {
+    "harm_minimisation": 0.9,
+    "ethical_consistency": 1.0,
+    "rights_and_duties": 0.8,
+    "fairness": 0.9,
+    "value_alignment": 0.8
+  },
+  "include_confidence": 0.85,
+  "include_contradiction_map": false,
+  "include_risk_score": false
+}

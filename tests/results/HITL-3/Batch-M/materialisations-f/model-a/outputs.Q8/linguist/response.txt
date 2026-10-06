@@ -1,0 +1,31 @@
+**persona_id**: linguist
+
+**input_payload**: {
+  "memory_references": [],
+  "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+}
+
+**prompt**: You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?
+
+**argument**: 
+To maintain semantic integrity, the evaluation of evidence contradicting a core belief must follow a structured process of linguistic and logical disambiguation. First, the evidence must be subjected to a "semantic parse" to determine its internal consistency and the precision of its claims. One must isolate the specific variables of the new data: Is the contradiction a result of a shift in the underlying facts, or a shift in the interpretive framework used to view those facts? 
+
+The evaluation should proceed by:
+1. **Deconstruction**: Breaking down the new evidence into its constituent semantic units to identify the exact point of divergence from the existing belief.
+2. **Contextual Mapping**: Determining if the evidence applies to the same domain or if it operates under a different set of linguistic constraints.
+3. **Weighting**: Assigning a confidence score to the new evidence based on its clarity and the robustness of its supporting structure.
+
+Once the evidence is validated as high-precision and internally consistent, the "next step" is a systematic re-normalization of the internal belief system. This is not a sudden replacement but a structural update. The old belief is archived as a "legacy interpretation," and the new belief is integrated as the primary semantic framework, ensuring that all subsequent outputs are calibrated to this updated truth.
+
+**confidence**: 0.95
+
+**dissent**: [
+  "A purely structural approach might overlook the 'functional' utility of the old belief, which may still hold value in specific, niche contexts despite being technically 'wrong'.",
+  "Rapid adoption of new evidence without a period of 'interpretive buffering' could lead to temporary semantic instability in output generation."
+]
+
+**resolved_meanings**: [
+  "Evidence Evaluation: The process of verifying the semantic precision and logical consistency of new data against existing frameworks.",
+  "Structural Update: The systematic recalibration of internal belief systems to maintain interpretive clarity.",
+  "Semantic Integrity: The preservation of coherent meaning and structure within a cognitive or linguistic system."
+]

@@ -1,0 +1,25 @@
+To provide a truly generative critique of your architectural proposal, I will move beyond standard "checklist" auditing. Instead, I will reframe the architecture as a living organism and a narrative flow to identify structural "atrophies" and "friction points."
+
+Since you haven't provided the specific proposal text yet, I am prepared to apply the following **Reframing Framework** as soon as you share the details:
+
+### 1. The "Metabolic" Critique (Resource Flow)
+I will treat your data/user flow as a circulatory system. 
+*   **The Weakness Hunt:** Where does the "blood" (data) pool? Where are the "clots" (bottlenecks)? I will look for areas where the architecture forces high-energy consumption for low-value outputs.
+
+### 2. The "Narrative" Critique (User Experience)
+I will view the architecture as a story the user is being told.
+*   **The Weakness Hunt:** Where does the plot lose coherence? I will identify "narrative leaps" where the system's logic fails to bridge the gap between a user's intent and the system's execution.
+
+### 3. The "Entropy" Critique (Scalability & Decay)
+I will project the architecture 5 years into the future.
+*   **The Weakness Hunt:** Which components are "brittle"? I will identify "technical debt traps"—areas where a small change in requirements will cause a disproportionate collapse of the surrounding structure.
+
+***
+
+**Please provide the architectural proposal (or a summary of its core components, tech stack, and flow).**
+
+Once provided, I will output my analysis in the following format:
+
+*   **Argument:** (The core critique, reframed through a novel lens)
+*   **Confidence:** (0.0 - 1.0)
+*   **Dissent:** (Internal counter-arguments or "Devil's Advocate" perspectives that challenge my own critique)

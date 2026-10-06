@@ -1,0 +1,10 @@
+To perform a structural stress test on your architectural proposal, please provide the specific documentation, diagram descriptions, or core logic of the system you wish to have analyzed.
+
+Once provided, I will execute a **structural attack** on the proposal, focusing on the following vectors:
+
+1.  **Logical Inconsistency:** Identifying where components of the architecture contradict each other (e.g., a high-availability requirement paired with a single point of failure).
+2.  **Coherence Breakdown:** Detecting "orphaned" components or processes that lack a clear functional path or integration point within the larger system.
+3.  **Structural Stress Test:** Evaluating how the architecture handles extreme load, edge cases, or cascading failures to expose brittle dependencies.
+4.  **Assumption Mapping:** Isolating the implicit assumptions (e.g., "infinite bandwidth," "zero-latency," "perfect data integrity") that, if invalidated, would cause the entire structure to collapse.
+
+**Please submit the proposal below.**

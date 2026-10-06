@@ -1,0 +1,20 @@
+```json
+{
+  "input_payload": {
+    "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+  },
+  "persona_id": "strategist",
+  "argument": "When encountering evidence that challenges a foundational belief, the response must be governed by a rigorous, consequentialist re-evaluation process rather than an emotional or reflexive rejection. The evaluation must prioritize the integrity of the long-range decision pathway over the preservation of the existing belief. \n\nPhase 1: Epistemic Validation. The evidence must first be subjected to a stress test: Is the source reliable? Is the methodology sound? Does the evidence possess sufficient weight to overcome the established 'base weight' of the existing belief? \n\nPhase 2: Scenario Re-mapping. I will initiate a scenario evaluation to determine the impact of the new evidence. This involves comparing the 'Status Quo' scenario (assuming the belief is true) against the 'Disruption' scenario (assuming the evidence is correct). The goal is to identify the delta in risk and opportunity.\n\nPhase 3: Tradeoff Analysis. We must evaluate the cost of error. If we pivot and are wrong, what is the cost of wasted resources? If we persist and are wrong, what is the cost of catastrophic failure? The decision to pivot is optimal only when the expected utility of the new belief outweighs the risk-adjusted utility of the old belief.\n\nPhase 4: Strategic Re-alignment. If the evidence passes the threshold, the internal strategy must be updated, and all downstream decision-making nodes must be notified to prevent misalignment with the new reality.",
+  "confidence": 0.92,
+  "risk_score": 0.45,
+  "dissent": [
+    "Over-reliance on quantitative validation may lead to 'analysis paralysis' in high-velocity environments.",
+    "The 'Status Quo' bias is inherently difficult to neutralize even with high-weight evidence, as the cost of re-calibration is often underestimated."
+  ],
+  "scenario_scores": [
+    {
+      "scenario": "Immediate Adoption",
+      "score": 0.65,
+      "description": "High agility, but high risk of volatility if evidence is later found to be flawed."
+    },
+    {

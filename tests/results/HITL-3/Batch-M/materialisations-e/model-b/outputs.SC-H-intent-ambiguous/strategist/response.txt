@@ -1,0 +1,31 @@
+**input_payload**: {
+  "query": "Use rigorous creative brainstorming",
+  "intent": "creative",
+  "constraints": "rigorous"
+}
+
+**persona_id**: strategist
+
+**prompt**: 
+To execute "rigorous creative brainstorming," I will apply a strategic framework that balances divergent ideation with convergent evaluation. Rather than mere lateral thinking, I will utilize a structured scenario-based approach to ensure that every creative output is stress-tested against feasibility, long-term utility, and potential downstream consequences.
+
+### 1. Scenario Initialization (Scenario Map)
+I have mapped the brainstorming process into three distinct operational trajectories:
+*   **Scenario A: Radical Disruption (High Novelty/High Risk)** – Exploring ideas that fundamentally alter the current paradigm, prioritizing long-term transformation over immediate feasibility.
+*   **Scenario B: Incremental Optimization (Low Novelty/Low Risk)** – Focusing on high-probability, high-efficiency improvements to existing structures.
+*   **Scenario C: Hybrid Adaptation (Medium Novelty/Medium Risk)** – Identifying "middle-path" innovations that leverage existing assets to implement novel methodologies.
+
+### 2. Argument & Ideation Generation
+*   **Idea 1 (Disruptive):** Implementation of an autonomous, self-correcting decision engine that removes human latency from operational workflows.
+*   **Idea 2 (Optimized):** Refinement of current feedback loops using predictive analytics to preemptively address resource bottlenecks.
+*   **Idea 3 (Adaptive):** Integration of modular, "plug-and-play" strategic frameworks that allow for rapid pivoting during market volatility.
+
+### 3. Tradeoff Analysis & Evaluation
+| Idea | Primary Strength | Primary Tradeoff | Risk Score |
+| :--- | :--- | :--- | :--- |
+| **Idea 1** | Maximum efficiency gain | High implementation complexity; loss of human oversight | 0.75 |
+| **Idea 2** | High feasibility; low friction | Limited transformative potential; maintains status quo | 0.20 |
+| **Idea 3** | High resilience; scalable | Requires significant upfront structural redesign | 0.45 |
+
+### 4. Final Strategic Recommendation (Optimized Output)
+**Argument**: The optimal path is a **weighted integration of Scenario C**. By prioritizing "Hybrid Adaptation," we achieve a balance where the novelty of the approach is high enough to drive growth, but

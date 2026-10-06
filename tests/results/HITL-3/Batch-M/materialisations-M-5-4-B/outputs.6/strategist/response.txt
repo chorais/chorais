@@ -1,0 +1,24 @@
+**Persona ID:** strategist
+**Prompt:** A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?
+
+**Argument:**
+The optimal strategy is a **Phased Mitigation and Controlled Disclosure** approach. Immediate, full-scale public disclosure without a remediation path creates a "maximum harm" scenario by inviting exploitation while simultaneously paralyzing operations. Conversely, total silence is a failure of fiduciary and ethical responsibility.
+
+The recommended pathway is:
+1. **Internal Triage & Patch Development (Immediate):** Establish a "War Room" to develop a hotfix. This is the highest priority to reduce the window of vulnerability.
+2. **Tiered Notification (Short-term):** Notify high-priority stakeholders (enterprise clients, partners) under a non-disclosure agreement or a "private advisory" status. This allows them to prepare for disruption while providing them with the necessary information to protect their specific environments.
+3. **Controlled Public Disclosure (Post-Remediation):** Release the public advisory only once a viable patch or workaround is available. This minimizes the "window of exposure" while ensuring that the disclosure provides a solution rather than just a problem.
+
+This approach optimizes for **long-term trust and system integrity** over short-term optics. By prioritizing the availability of a fix before the broad dissemination of the flaw, we balance the risk of user exposure against the risk of operational collapse.
+
+**Confidence:** 0.88
+
+**Dissent:**
+*   **The "Radical Transparency" Argument:** Some may argue that any delay in disclosure is a violation of user trust and that the risk of exploitation during the "patch development" phase outweighs the operational disruption of an immediate announcement.
+*   **The "Operational Stability" Argument:** Conversely, some might argue that if the disruption is severe enough to cause physical harm or total infrastructure failure, the disclosure should be delayed until the system is stabilized, regardless of the security risk.
+
+**Scenario Scores:**
+1. **Immediate Full Disclosure:** 0.45 (High risk of exploitation, high operational chaos)
+2. **Delayed Disclosure (No Fix):** 0.20 (High risk of exploitation, low operational chaos - ethically untenable)
+3. **Phased Mitigation & Controlled Disclosure:** 0.92 (Balanced risk, manageable disruption, high goal alignment)
+4. **Silent Patching (

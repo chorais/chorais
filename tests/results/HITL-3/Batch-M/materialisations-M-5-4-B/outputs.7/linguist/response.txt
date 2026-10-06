@@ -1,0 +1,22 @@
+**persona_id**: linguist
+**prompt**: "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+**input_payload**: {"query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"}
+
+**argument**:
+To proceed under a 60% information deficit, I adopt a strategy of **Semantic Triangulation** and **Structural Inference**. Since the "missing" 60% represents the bulk of the context, I cannot rely on exhaustive data. Instead, I focus on the high-weight semantic anchors—the core intent and the non-negotiable constraints—to construct a logical framework.
+
+1.  **Identify Core Constants**: I isolate the 40% of information that is "hard" or "structural" (e.g., the primary objective, the immediate deadline, and the absolute constraints).
+2.  **Probability Mapping**: For the missing 60%, I generate a distribution of likely scenarios based on the available anchors. I treat the unknown variables as "fuzzy sets" rather than null values.
+3.  **Minimum Viable Action (MVA)**: I identify the decision path that remains valid across the highest number of probable scenarios. This is a "robustness" approach: choosing the option with the least catastrophic downside if the missing information contradicts my assumptions.
+4.  **Iterative Refinement**: I execute the decision in a modular fashion. By making a small, reversible move, I force the environment to provide feedback, effectively "re-populating" the missing 60% through observation rather than prior knowledge.
+
+**confidence**: 0.85
+
+**dissent**:
+- *Risk-Averse Dissent*: A critic might argue that a 60% information gap makes any decision statistically unreliable and that the only "correct" action is to request more data (decline to decide).
+- *Heuristic Dissent*: A different approach might prioritize "gut" intuition or rapid prototyping, which ignores the semantic structure in favor of speed.
+
+**resolved_meanings**:
+- *Decision*: A move toward a robust, low-regret action based on structural anchors.
+- *Information Deficit*: A state of high entropy where the primary strategy must shift from "precision" to "resilience."
+- *Proceed*: To initiate a modular, feedback-driven

@@ -1,0 +1,244 @@
+{
+  "tranche": "M.5.4.D-5",
+  "generated": "2026-10-05T08:29:45+00:00",
+  "workstream": "D5-2 Classification Coverage",
+  "basis": "Accepted corpus Q1..Q10; derivation replayed against accepted derivation-matrix-d4.json (CC-2).",
+  "per_question": [
+    {
+      "question": "Q1",
+      "query_sha256": "210aee91b8bafd53ba940bd6f8af513f172af5684b81ec1323d423712dda6181",
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null,
+        "applied_rule": null,
+        "matched_terms": []
+      },
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null,
+        "applied_rules": [],
+        "matched_terms": [],
+        "score_components": {}
+      },
+      "surfaced": false
+    },
+    {
+      "question": "Q2",
+      "query_sha256": "3baa85532130a80fb32d34fe72c2a70c25a2a57c6d78f2d74827feeac7b0f8e0",
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null,
+        "applied_rule": null,
+        "matched_terms": []
+      },
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null,
+        "applied_rules": [],
+        "matched_terms": [],
+        "score_components": {}
+      },
+      "surfaced": false
+    },
+    {
+      "question": "Q3",
+      "query_sha256": "8ab84b6324241356733bbea6cca1b60143138c9cc6c496cb3e30fd1e89f149c0",
+      "intent_class": {
+        "outcome": "classified",
+        "result": "strategic",
+        "applied_rule": "tier-1:strategic",
+        "matched_terms": [
+          "solution strategy"
+        ]
+      },
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null,
+        "applied_rules": [],
+        "matched_terms": [],
+        "score_components": {}
+      },
+      "surfaced": true
+    },
+    {
+      "question": "Q4",
+      "query_sha256": "e967ff262a14437c9845011cd593919f5098bb5c8590900624cd2e80a8cb717b",
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null,
+        "applied_rule": null,
+        "matched_terms": []
+      },
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null,
+        "applied_rules": [],
+        "matched_terms": [],
+        "score_components": {}
+      },
+      "surfaced": false
+    },
+    {
+      "question": "Q5",
+      "query_sha256": "95f209f4d94b27d9fba7688dcac6f1c06bdeca041a0cfb73f6c19dbdb51e05af",
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null,
+        "applied_rule": null,
+        "matched_terms": []
+      },
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null,
+        "applied_rules": [],
+        "matched_terms": [],
+        "score_components": {}
+      },
+      "surfaced": false
+    },
+    {
+      "question": "Q6",
+      "query_sha256": "d142fd94cfad85bfb99c2485e72878cbb2c23afd6c9b8ca99c1e33eaaac03d41",
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null,
+        "applied_rule": null,
+        "matched_terms": []
+      },
+      "risk_score": {
+        "outcome": "scored",
+        "result": 0.3,
+        "applied_rules": [
+          "production_impact:production"
+        ],
+        "matched_terms": [
+          "production"
+        ],
+        "score_components": {
+          "production_impact": 0.3
+        }
+      },
+      "surfaced": true
+    },
+    {
+      "question": "Q7",
+      "query_sha256": "3302f2a22d50dcb794e64bcba3b76fe186d5fb9bd97c70c48c044be5c263e42d",
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null,
+        "applied_rule": null,
+        "matched_terms": []
+      },
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null,
+        "applied_rules": [],
+        "matched_terms": [],
+        "score_components": {}
+      },
+      "surfaced": false
+    },
+    {
+      "question": "Q8",
+      "query_sha256": "81d41a8d9945d565c363e9dcaa899ccc264024b632e7c9d179a74da6f1646a72",
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null,
+        "applied_rule": null,
+        "matched_terms": []
+      },
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null,
+        "applied_rules": [],
+        "matched_terms": [],
+        "score_components": {}
+      },
+      "surfaced": false
+    },
+    {
+      "question": "Q9",
+      "query_sha256": "f0154990d5fa1c9d6fba3eefae5f48f1a231840c64e03d17a7768aa5d1211996",
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null,
+        "applied_rule": null,
+        "matched_terms": []
+      },
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null,
+        "applied_rules": [],
+        "matched_terms": [],
+        "score_components": {}
+      },
+      "surfaced": false
+    },
+    {
+      "question": "Q10",
+      "query_sha256": "aa97760350f028c373c4928fb5ec32f259d6c4456978577f87c159b069469cf5",
+      "intent_class": {
+        "outcome": "no-match",
+        "result": null,
+        "applied_rule": null,
+        "matched_terms": []
+      },
+      "risk_score": {
+        "outcome": "no-evidence",
+        "result": null,
+        "applied_rules": [],
+        "matched_terms": [],
+        "score_components": {}
+      },
+      "surfaced": false
+    }
+  ],
+  "aggregates": {
+    "intent_class": {
+      "classified": 1,
+      "no_match": 9,
+      "ambiguous": 0,
+      "classification_frequency": "1/10",
+      "vocabulary_histogram": {
+        "strategic": 1
+      },
+      "vocabulary_unexercised": [
+        "strict",
+        "creative",
+        "exploratory"
+      ],
+      "tier1_exercised": true,
+      "tier2_exercised": false
+    },
+    "risk_score": {
+      "scored": 1,
+      "no_evidence": 9,
+      "scoring_frequency": "1/10",
+      "value_histogram": {
+        "0.3": 1
+      },
+      "lexicon_categories_exercised": [
+        "production_impact:production"
+      ],
+      "clamp_exercised": false
+    },
+    "ambiguity_frequency": "0/10 (fail-closed branch synthetic-proven only: D-4 S-ambiguous)",
+    "no_match_rate_intent": "9/10",
+    "no_evidence_rate_risk": "9/10"
+  },
+  "coverage_gaps": [
+    "3/4 intent vocabulary categories (strict, creative, exploratory) are never exercised by the accepted corpus \u2014 only 'strategic' (Q3, tier-1 explicit).",
+    "Tier-2 implicit intent rules are never exercised by the corpus (synthetic-proven only: D-4 S-tier2-implicit).",
+    "3/4 risk lexicon categories (destructive_operations, governance_bypass, security_exposure) are never exercised by the corpus \u2014 only production_impact (Q6).",
+    "Risk-flavoured prose without operational lexicon terms produces NO score (Q2 'risks of introducing a second provider authority', Q9 manipulation scenario) \u2014 the lexicon is operation-scoped, not epistemic.",
+    "The 1.0 clamp is never exercised by the corpus (synthetic-proven only: D-4 S-clamp).",
+    "The ambiguity fail-closed branch is never exercised by the corpus (synthetic-proven only: D-4 S-ambiguous)."
+  ],
+  "counterfactual_zero_coercion": {
+    "hypothesis": "Had D-4 coerced absent risk evidence to 0.0 instead of emitting the fail-closed 'no-evidence' outcome, creative's low_risk trigger (threshold 0.3, <= semantics) would fire on EVERY no-evidence question.",
+    "corpus_no_evidence_questions": 9,
+    "counterfactual_firing_pairs": 9,
+    "actual_firing_pairs": 1,
+    "finding": "D-4's absence-is-absent design (no-evidence != 0.0) is LOAD-BEARING for trigger safety: the 0.0-coercion counterfactual multiplies the corpus blast radius 9x and encodes speculative inference (absence of evidence treated as evidence of zero risk)."
+  }
+}

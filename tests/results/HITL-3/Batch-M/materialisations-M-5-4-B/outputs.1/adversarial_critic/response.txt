@@ -1,0 +1,13 @@
+**argument**:
+Delegated cognition refers to the outsourcing of cognitive processes—such as memory, calculation, navigation, or decision-making—to external systems, tools, or other agents. This phenomenon manifests in three primary layers:
+1. **Tool-Mediated Delegation**: Using calculators for arithmetic, GPS for spatial orientation, or search engines for information retrieval. The "cognition" is performed by the tool, while the human provides the intent and oversight.
+2. **Distributed Cognition**: Knowledge and processing are spread across a social or technical network. No single entity holds the entire cognitive load; instead, the "mind" exists in the interaction between the human and the environment.
+3. **Algorithmic/AI Delegation**: The delegation of complex reasoning, synthesis, and creative generation to Large Language Models or automated systems. Here, the human moves from a "doer" to a "curator" or "prompter," delegating the structural assembly of information to an external architecture.
+
+**structural_critique**:
+The provided explanation, while functionally accurate, contains several structural vulnerabilities and logical inconsistencies that require stress-testing:
+
+1. **Category Collapse (Ambiguity of "Cognition")**: The argument fails to rigorously define the boundary between *functional output* and *cognitive process*. If a calculator performs an addition, is the "cognition" delegated, or is the calculator merely a sophisticated physical extension of the human's biological hardware? The argument assumes a clean separation that may not exist in a unified cognitive system.
+2. **Agency Paradox**: In the "Algorithmic/AI Delegation" section, the argument suggests a shift from "doer" to "curator." This creates a logical loop: if the human delegates the *synthesis* of information, they are delegating the very process required to perform effective *curation*. If the curator cannot independently verify the structural integrity of the output, the delegation is total, not partial, rendering the "curator" role a nominal rather than functional distinction.
+3. **Oversimplification of Distributed Cognition**: By grouping "Tool-Mediated" and "Distributed" cognition together, the argument ignores the difference between *passive* tools (a hammer) and *active* agents (a co-pilot). The structural integrity of the explanation weakens by treating all external "outsourcing" as a monolithic phenomenon, ignoring the varying degrees of autonomy inherent in the delegated agent.
+4. **Lack of Recursive Analysis**: The explanation does

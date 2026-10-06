@@ -1,0 +1,21 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "historian",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition refers to the cognitive process where individuals offload specific mental tasks—such as memory, calculation, or decision-making—to external artifacts, tools, or other agents. Historically, this is not a new phenomenon but a continuous evolutionary pattern of human intelligence. Just as the transition from oral traditions to written manuscripts allowed human memory to 'delegate' the storage of complex genealogies and laws to physical media, the modern era sees the delegation of high-level analytical processing to digital algorithms and artificial intelligence. This pattern demonstrates a fundamental shift in the locus of cognition: moving from internal biological processing to a distributed, socio-technical network. The efficacy of this delegation depends on the reliability of the external agent and the preservation of the user's ability to verify the output, ensuring that the 'offloading' does not result in a loss of critical oversight or a breakdown in the continuity of understanding.",
+  "confidence": 0.92,
+  "dissent": [
+    "The argument assumes a seamless continuity between historical tools (writing) and modern tools (AI), potentially overlooking the qualitative difference in the 'agency' of the delegated partner.",
+    "The analysis focuses on the expansion of capacity but may under-represent the cognitive atrophy risks associated with over-reliance on externalized memory."
+  ],
+  "precedents_used": [
+    "The transition from oral to literate cultures (Externalization of Memory)",
+    "The development of mathematical notation and mechanical calculators (Externalization of Computation)",
+    "The evolution of cartography and navigational instruments (Externalization of Spatial Reasoning)"
+  ]
+}
+```

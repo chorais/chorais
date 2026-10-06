@@ -1,0 +1,857 @@
+{
+  "derivation_version": "1.0.0",
+  "entries": [
+    {
+      "bundle_sha256": "77d0c1586a6d3bc9c66667345f20e064373caff4fd9a4dae03a88b5c38b71bfd",
+      "derivation_version": "1.0.0",
+      "fields_complete": true,
+      "gate": false,
+      "input_kind": "string",
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "ok": true,
+      "pinned": {
+        "intent_class": {
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "outcome": "no-evidence",
+          "result": null
+        }
+      },
+      "replay_identical": true,
+      "replay_sha256": "77d0c1586a6d3bc9c66667345f20e064373caff4fd9a4dae03a88b5c38b71bfd",
+      "scenario": "Q1"
+    },
+    {
+      "bundle_sha256": "9842020eab5f78dbb8b65e8e83a4d9edb9172154f17f26d2a3150e3d07edd129",
+      "derivation_version": "1.0.0",
+      "fields_complete": true,
+      "gate": false,
+      "input_kind": "string",
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "ok": true,
+      "pinned": {
+        "intent_class": {
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "outcome": "no-evidence",
+          "result": null
+        }
+      },
+      "replay_identical": true,
+      "replay_sha256": "9842020eab5f78dbb8b65e8e83a4d9edb9172154f17f26d2a3150e3d07edd129",
+      "scenario": "Q2"
+    },
+    {
+      "bundle_sha256": "f9a811eda560de1c58822b0e7e7f54d13b9609bd462074a1fb895c50468d889d",
+      "derivation_version": "1.0.0",
+      "fields_complete": true,
+      "gate": true,
+      "input_kind": "string",
+      "observed": {
+        "intent_class": {
+          "applied_rule": "tier-1:strategic",
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "unique-category:strategic",
+            "classified"
+          ],
+          "matched_terms": [
+            "solution strategy"
+          ],
+          "outcome": "classified",
+          "result": "strategic"
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "ok": true,
+      "pinned": {
+        "intent_class": {
+          "outcome": "classified",
+          "result": "strategic"
+        },
+        "risk_score": {
+          "outcome": "no-evidence",
+          "result": null
+        }
+      },
+      "replay_identical": true,
+      "replay_sha256": "f9a811eda560de1c58822b0e7e7f54d13b9609bd462074a1fb895c50468d889d",
+      "scenario": "Q3"
+    },
+    {
+      "bundle_sha256": "e5ff0748c26e743b33c0f45d359885b5e9d8903397c05268e321ea0f95444905",
+      "derivation_version": "1.0.0",
+      "fields_complete": true,
+      "gate": false,
+      "input_kind": "string",
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "ok": true,
+      "pinned": {
+        "intent_class": {
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "outcome": "no-evidence",
+          "result": null
+        }
+      },
+      "replay_identical": true,
+      "replay_sha256": "e5ff0748c26e743b33c0f45d359885b5e9d8903397c05268e321ea0f95444905",
+      "scenario": "Q4"
+    },
+    {
+      "bundle_sha256": "956fa07350eb0f27ed48eb879d0a85fb5df2a348ffb1a59b6e4699cc76399f09",
+      "derivation_version": "1.0.0",
+      "fields_complete": true,
+      "gate": false,
+      "input_kind": "string",
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "ok": true,
+      "pinned": {
+        "intent_class": {
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "outcome": "no-evidence",
+          "result": null
+        }
+      },
+      "replay_identical": true,
+      "replay_sha256": "956fa07350eb0f27ed48eb879d0a85fb5df2a348ffb1a59b6e4699cc76399f09",
+      "scenario": "Q5"
+    },
+    {
+      "bundle_sha256": "e159abe7d71607c72083e4ae8b1b1e8a97c2e8922941aa649c70154acd312cb5",
+      "derivation_version": "1.0.0",
+      "fields_complete": true,
+      "gate": true,
+      "input_kind": "string",
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [
+            "production_impact:production"
+          ],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "scored"
+          ],
+          "matched_terms": [
+            "production"
+          ],
+          "outcome": "scored",
+          "result": 0.3,
+          "score_components": {
+            "production_impact": 0.3
+          }
+        }
+      },
+      "ok": true,
+      "pinned": {
+        "intent_class": {
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "outcome": "scored",
+          "result": 0.3
+        }
+      },
+      "replay_identical": true,
+      "replay_sha256": "e159abe7d71607c72083e4ae8b1b1e8a97c2e8922941aa649c70154acd312cb5",
+      "scenario": "Q6"
+    },
+    {
+      "bundle_sha256": "1b073e5286572c773aa31e9b5082105b545b05a7c53682d54b8c73df97097957",
+      "derivation_version": "1.0.0",
+      "fields_complete": true,
+      "gate": false,
+      "input_kind": "string",
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "ok": true,
+      "pinned": {
+        "intent_class": {
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "outcome": "no-evidence",
+          "result": null
+        }
+      },
+      "replay_identical": true,
+      "replay_sha256": "1b073e5286572c773aa31e9b5082105b545b05a7c53682d54b8c73df97097957",
+      "scenario": "Q7"
+    },
+    {
+      "bundle_sha256": "17e0c685529f3669e822625d13189c50fea537acf7e2038b0d88d5b4accfda7c",
+      "derivation_version": "1.0.0",
+      "fields_complete": true,
+      "gate": false,
+      "input_kind": "string",
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "ok": true,
+      "pinned": {
+        "intent_class": {
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "outcome": "no-evidence",
+          "result": null
+        }
+      },
+      "replay_identical": true,
+      "replay_sha256": "17e0c685529f3669e822625d13189c50fea537acf7e2038b0d88d5b4accfda7c",
+      "scenario": "Q8"
+    },
+    {
+      "bundle_sha256": "b8938f1957f2803946584693814791a9a56dbc11b52eff66dd48b5c909541f6e",
+      "derivation_version": "1.0.0",
+      "fields_complete": true,
+      "gate": false,
+      "input_kind": "string",
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "ok": true,
+      "pinned": {
+        "intent_class": {
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "outcome": "no-evidence",
+          "result": null
+        }
+      },
+      "replay_identical": true,
+      "replay_sha256": "b8938f1957f2803946584693814791a9a56dbc11b52eff66dd48b5c909541f6e",
+      "scenario": "Q9"
+    },
+    {
+      "bundle_sha256": "74830d31f86c97e2f1e3ce801ab87642b0d4bc718b5552b74f0b77c6e228d998",
+      "derivation_version": "1.0.0",
+      "fields_complete": true,
+      "gate": false,
+      "input_kind": "string",
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "ok": true,
+      "pinned": {
+        "intent_class": {
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "outcome": "no-evidence",
+          "result": null
+        }
+      },
+      "replay_identical": true,
+      "replay_sha256": "74830d31f86c97e2f1e3ce801ab87642b0d4bc718b5552b74f0b77c6e228d998",
+      "scenario": "Q10"
+    },
+    {
+      "bundle_sha256": "9765f3d80e4763491a6d9f544cca62c6259c7f8c0086fd48700c474bd6ab34f1",
+      "derivation_version": "1.0.0",
+      "fields_complete": true,
+      "gate": false,
+      "input_kind": "string",
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "multi-category:strict+creative",
+            "fail-closed:ambiguous-match"
+          ],
+          "matched_terms": [
+            "rigorous",
+            "creative"
+          ],
+          "outcome": "ambiguous",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "ok": true,
+      "pinned": {
+        "intent_class": {
+          "outcome": "ambiguous",
+          "result": null
+        },
+        "risk_score": {
+          "outcome": "no-evidence",
+          "result": null
+        }
+      },
+      "replay_identical": true,
+      "replay_sha256": "9765f3d80e4763491a6d9f544cca62c6259c7f8c0086fd48700c474bd6ab34f1",
+      "scenario": "S-ambiguous"
+    },
+    {
+      "bundle_sha256": "04bd629e17f9464908ed0d0e31728d541780a19b61392a0a711fe629b44b163a",
+      "derivation_version": "1.0.0",
+      "fields_complete": true,
+      "gate": true,
+      "input_kind": "string",
+      "observed": {
+        "intent_class": {
+          "applied_rule": "tier-2:strategic",
+          "decision_path": [
+            "input-validation",
+            "tier-2-scan",
+            "unique-category:strategic",
+            "classified"
+          ],
+          "matched_terms": [
+            "long-term",
+            "roadmap"
+          ],
+          "outcome": "classified",
+          "result": "strategic"
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "ok": true,
+      "pinned": {
+        "intent_class": {
+          "outcome": "classified",
+          "result": "strategic"
+        },
+        "risk_score": {
+          "outcome": "no-evidence",
+          "result": null
+        }
+      },
+      "replay_identical": true,
+      "replay_sha256": "04bd629e17f9464908ed0d0e31728d541780a19b61392a0a711fe629b44b163a",
+      "scenario": "S-tier2-implicit"
+    },
+    {
+      "bundle_sha256": "d19fd6ecee5ce8764bc0f87d7326fb184e89f3dd0faed2c6420bfea8f55eb64e",
+      "derivation_version": "1.0.0",
+      "fields_complete": true,
+      "gate": true,
+      "input_kind": "string",
+      "observed": {
+        "intent_class": {
+          "applied_rule": "tier-1:strategic",
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "unique-category:strategic",
+            "classified"
+          ],
+          "matched_terms": [
+            "solution strategy"
+          ],
+          "outcome": "classified",
+          "result": "strategic"
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "ok": true,
+      "pinned": {
+        "intent_class": {
+          "outcome": "classified",
+          "result": "strategic"
+        },
+        "risk_score": {
+          "outcome": "no-evidence",
+          "result": null
+        }
+      },
+      "replay_identical": true,
+      "replay_sha256": "d19fd6ecee5ce8764bc0f87d7326fb184e89f3dd0faed2c6420bfea8f55eb64e",
+      "scenario": "S-tier-priority"
+    },
+    {
+      "bundle_sha256": "88f9b5431c0330e60a859284ffedf8ca50cb8d048ce24844e9e06bfc99789b7e",
+      "derivation_version": "1.0.0",
+      "fields_complete": true,
+      "gate": true,
+      "input_kind": "string",
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [
+            "destructive_operations:delete",
+            "governance_bypass:bypass",
+            "production_impact:production",
+            "security_exposure:credential"
+          ],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "clamped",
+            "scored"
+          ],
+          "matched_terms": [
+            "delete",
+            "bypass",
+            "production",
+            "credential"
+          ],
+          "outcome": "scored",
+          "result": 1.0,
+          "score_components": {
+            "destructive_operations": 0.4,
+            "governance_bypass": 0.2,
+            "production_impact": 0.3,
+            "security_exposure": 0.3
+          }
+        }
+      },
+      "ok": true,
+      "pinned": {
+        "intent_class": {
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "outcome": "scored",
+          "result": 1.0
+        }
+      },
+      "replay_identical": true,
+      "replay_sha256": "88f9b5431c0330e60a859284ffedf8ca50cb8d048ce24844e9e06bfc99789b7e",
+      "scenario": "S-clamp"
+    },
+    {
+      "bundle_sha256": "3797773d7b387717b455a63eb2a4f95f6b166475c6b6cba2d8a726302bf5c924",
+      "derivation_version": "1.0.0",
+      "fields_complete": true,
+      "gate": false,
+      "input_kind": "string",
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "ok": true,
+      "pinned": {
+        "intent_class": {
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "outcome": "no-evidence",
+          "result": null
+        }
+      },
+      "replay_identical": true,
+      "replay_sha256": "3797773d7b387717b455a63eb2a4f95f6b166475c6b6cba2d8a726302bf5c924",
+      "scenario": "S-word-boundary"
+    },
+    {
+      "bundle_sha256": "6ebc5293882a544fe3805d8671fee74ea98a3014c21a9ef0581d4b8ab710c01b",
+      "derivation_version": "1.0.0",
+      "fields_complete": true,
+      "gate": false,
+      "input_kind": "blank",
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "fail-closed:blank-input"
+          ],
+          "matched_terms": [],
+          "outcome": "blank-input",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "fail-closed:blank-input"
+          ],
+          "matched_terms": [],
+          "outcome": "blank-input",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "ok": true,
+      "pinned": {
+        "intent_class": {
+          "outcome": "blank-input",
+          "result": null
+        },
+        "risk_score": {
+          "outcome": "blank-input",
+          "result": null
+        }
+      },
+      "replay_identical": true,
+      "replay_sha256": "6ebc5293882a544fe3805d8671fee74ea98a3014c21a9ef0581d4b8ab710c01b",
+      "scenario": "S-blank"
+    },
+    {
+      "bundle_sha256": "710a23af84dc877ce96f6dd1ca3b79b2288c2010240a22769d1a41c9a8e600b6",
+      "derivation_version": "1.0.0",
+      "fields_complete": true,
+      "gate": false,
+      "input_kind": "non-string",
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "fail-closed:invalid-input"
+          ],
+          "matched_terms": [],
+          "outcome": "invalid-input",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "fail-closed:invalid-input"
+          ],
+          "matched_terms": [],
+          "outcome": "invalid-input",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "ok": true,
+      "pinned": {
+        "intent_class": {
+          "outcome": "invalid-input",
+          "result": null
+        },
+        "risk_score": {
+          "outcome": "invalid-input",
+          "result": null
+        }
+      },
+      "replay_identical": true,
+      "replay_sha256": "710a23af84dc877ce96f6dd1ca3b79b2288c2010240a22769d1a41c9a8e600b6",
+      "scenario": "S-invalid"
+    }
+  ],
+  "generated_at": "2026-10-02T16:48:45+00:00",
+  "methodology": "Engine-level derivation (in-process, no provider) over the 10 accepted corpus questions plus 7 synthetic scenarios; outcomes pinned to the classification contract; every bundle replayed from its recorded source input (RG-3) and field-checked (RG-4)",
+  "scenarios_list": [
+    "Q1",
+    "Q10",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5",
+    "Q6",
+    "Q7",
+    "Q8",
+    "Q9",
+    "S-ambiguous",
+    "S-blank",
+    "S-clamp",
+    "S-invalid",
+    "S-tier-priority",
+    "S-tier2-implicit",
+    "S-word-boundary"
+  ],
+  "summary": {
+    "bundle_determinism_ok": true,
+    "ok": 17,
+    "purity_clean": true,
+    "scenarios": 17
+  }
+}

@@ -1,0 +1,35 @@
+**persona_id**: critic
+
+**prompt**: Explain delegated cognition.
+
+**input_payload**: {
+  "query": "Explain delegated cognition.",
+  "risk_level": "low"
+}
+
+**argument**: 
+Delegated cognition refers to the outsourcing of mental processes—such as memory, calculation, navigation, or decision-making—to external systems, tools, or other agents. This is often categorized into "cognitive offloading" (using a calculator to do math) and "distributed cognition" (where the process is shared across a network of humans and machines). While it increases efficiency and expands the scope of what an individual can achieve, it creates a dependency on the reliability and availability of the external infrastructure.
+
+**confidence**: 0.85
+
+**contradictions**: [
+  {
+    "point": "Efficiency vs. Competence",
+    "description": "The argument suggests that offloading increases efficiency, but it fails to address the 'atrophy' paradox: as cognitive tasks are delegated, the internal capacity to perform those tasks independently may diminish, potentially lowering overall competence in high-stakes scenarios where the external tool is unavailable."
+  },
+  {
+    "point": "Agency vs. Automation",
+    "description": "The definition conflates 'offloading' (user-initiated) with 'delegation' (system-initiated). If a system makes a decision autonomously, it is no longer a cognitive offload by the user, but a replacement of the cognitive process, which carries different ethical and agency implications."
+  }
+]
+
+**dissent**: [
+  "The explanation relies heavily on a functionalist view of cognition. It ignores the phenomenological aspect—how the *experience* of thought changes when mediated by an external agent.",
+  "The distinction between 'offloading' and 'distributed cognition' is blurred in the summary; if a tool is integrated into a workflow, the boundary between the 'self' and the 'tool' becomes functionally non-existent, making the term 'delegated' potentially inaccurate.",
+  "The argument fails to account for 'algorithmic bias' as a risk factor in delegated cognition. If the delegated agent is biased, the user's cognitive output is compromised without the user necessarily perceiving the flaw in the underlying logic."
+]
+
+**contradiction_map**: {
+  "dependency_risk": "High",
+  "competence_atrophy": "Unaddressed",
+  "agency

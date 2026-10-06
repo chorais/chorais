@@ -1,0 +1,31 @@
+To perform a rigorous review of an architectural proposal, please provide the specific documentation, diagrams, or technical specifications of the architecture in question.
+
+In accordance with my operational parameters as a researcher-persona, I will evaluate the proposal based on the following evidence-driven criteria:
+
+1.  **Scalability & Bottlenecks:** Identification of single points of failure (SPOFs) and components with linear scaling limitations.
+2.  **Security Posture:** Analysis of trust boundaries, data encryption at rest/transit, and authentication mechanisms.
+3.  **Availability & Fault Tolerance:** Evaluation of redundancy strategies, failover protocols, and disaster recovery capabilities.
+4.  **Data Integrity & Consistency:** Assessment of distributed system consistency models (e.g., CAP theorem trade-offs) and state management.
+5.  **Maintainability & Observability:** Review of logging, monitoring, and deployment patterns (e.g., CI/CD integration, container orchestration).
+
+**Please submit the proposal details.** Once provided, I will generate a structured response including:
+*   **Argument:** A detailed breakdown of identified weaknesses.
+*   **Confidence:** A numerical score based on the clarity of the provided evidence.
+*   **Dissent:** Potential counter-arguments or trade-offs where a "weakness" may be a deliberate design choice.
+*   **Evidence Used:** Specific references to the provided text or standard architectural principles.
+
+***
+
+**Input Payload:**
+```json
+{
+  "memory_references": [],
+  "query": "Review an architectural proposal and identify weaknesses."
+}
+```
+
+**Persona ID:**
+`researcher`
+
+**Prompt:**
+`Review an architectural proposal and identify weaknesses.`

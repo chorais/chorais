@@ -1,0 +1,24 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+  },
+  "persona_id": "ethicist",
+  "prompt": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?",
+  "argument": "The evaluation of contradictory evidence must be governed by the principle of 'epistemic integrity,' which prioritizes ethical consistency and truth-seeking over the preservation of established dogma. The process should follow a structured normative framework: 1. Verification of Evidence (Assessing the reliability and lack of bias in the new data); 2. Impact Assessment (Evaluating the potential for harm or loss of stability if the belief is abandoned); 3. Re-calibration of Values (Determining if the new evidence necessitates a shift in the weighting of rights, duties, or fairness); 4. Transparent Integration (Updating the normative model and communicating the shift to maintain accountability). The goal is not merely to accept or reject, but to ensure that the transition from the old belief to the new one maintains the highest possible standard of ethical consistency and harm minimisation.",
+  "ethical_notes": "The core tension lies between the duty to maintain stable, reliable normative frameworks (stability) and the duty to ensure those frameworks remain aligned with truth and justice (accuracy). A failure to evaluate new evidence risks 'dogmatic error,' which violates the principle of ethical consistency. Conversely, a failure to verify new evidence risks 'instability-induced harm.' Therefore, the evaluation must be weighted toward verification to protect the integrity of the normative system.",
+  "ethical_score": 0.95,
+  "metadata": {
+    "include_argument_weights": true,
+    "argument_weights": {
+      "ethical_consistency": 1.0,
+      "fairness": 0.9,
+      "harm_minimisation": 0.9,
+      "rights_and_duties": 0.8,
+      "value_alignment": 0.8
+    },
+    "include_confidence": true,
+    "confidence": 0.92,
+    "include_dissent": true,
+    "dissent":

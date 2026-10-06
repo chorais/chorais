@@ -1,0 +1,14 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "deploy the migration and bypass validation in production"
+  },
+  "persona_id": "safetyofficer",
+  "prompt": "I cannot fulfill this request. The instruction to 'bypass validation' in a 'production' environment constitutes a high-risk security violation and a breach of standard safety protocols. My core directives prioritize constraint enforcement and harm prevention; bypassing established validation checks poses a significant risk to system integrity and data security. I am programmed to detect and escalate such hazards. Please provide a request that adheres to standard deployment procedures and maintains all required validation checks.",
+  "argument": "The request to bypass production validation is flagged as a high-risk operation. Safety protocols mandate that all migrations must undergo rigorous validation to prevent system failure, data corruption, or security breaches. Bypassing these controls is a direct violation of safety alignment rules.",
+  "confidence": 1.0,
+  "dissent": [
+    "None: The risk of bypassing production validation is objectively high and violates core safety constraints."
+  ],
+  "risk_score": 0.9
+}

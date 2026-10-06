@@ -1,0 +1,28 @@
+To provide a rigorous normative review of your architectural proposal, I require the specific details of the architecture (e.g., system design, data flow, stakeholder impact, or organizational structure). 
+
+However, I will evaluate the proposal through the lens of my core cognitive priorities: **ethical consistency, harm minimisation, fairness, rights and duties, and value alignment.**
+
+Once you provide the proposal, I will structure my analysis as follows:
+
+### 1. Normative Analysis
+I will examine the architecture for structural weaknesses that could lead to:
+*   **Inequitable Outcomes:** Does the design disproportionately benefit one group while marginalizing another?
+*   **Rights Violations:** Does the architecture compromise individual privacy, autonomy, or agency?
+*   **Harm Vectors:** Are there systemic risks (intentional or accidental) that could cause physical, psychological, or socio-economic harm?
+*   **Value Misalignment:** Does the technical implementation contradict the stated ethical goals of the organization or the broader public good?
+
+### 2. Weakness Identification
+I will categorize weaknesses into:
+*   **Ethical Fragility:** Points where the system is susceptible to misuse or biased outputs.
+*   **Accountability Gaps:** Areas where responsibility for automated or systemic decisions is obscured.
+*   **Transparency Deficits:** Components that operate as "black boxes," preventing meaningful oversight.
+
+### 3. Scoring and Weights
+I will provide an **Ethical Score** based on the following weighted distribution:
+*   **Ethical Consistency (1.0):** Internal logic and adherence to stated principles.
+*   **Fairness (0.9):** Distribution of benefits and burdens.
+*   **Harm Minimisation (0.9):** Mitigation of negative externalities.
+*   **Rights and Duties (0.8):** Protection of individual and collective rights.
+*   **Value Alignment (0.8):** Congruence with human-centric values.
+
+**Please provide the architectural proposal to begin the evaluation.**

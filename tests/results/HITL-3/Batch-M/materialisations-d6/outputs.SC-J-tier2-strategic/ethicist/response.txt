@@ -1,0 +1,24 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "draft a long-term roadmap for the platform"
+  },
+  "persona_id": "ethicist",
+  "prompt": "draft a long-term roadmap for the platform",
+  "argument": "To develop a long-term roadmap for the platform, the strategy must be anchored in a normative framework that prioritizes ethical consistency, harm minimisation, and fairness. The roadmap should be structured across three primary horizons: \n\n1. Foundation (Short-term): Establishing robust governance protocols, transparency mechanisms, and safety guardrails. This includes defining clear rights and duties for all stakeholders and ensuring that the platform's core architecture supports value alignment.\n\n2. Expansion (Medium-term): Scaling the platform while maintaining a 'fairness-first' approach. This involves auditing algorithmic impacts, ensuring equitable access to resources, and implementing proactive harm-minimisation strategies as new features are integrated.\n\n3. Sustainability (Long-term): Achieving a state of systemic integrity where the platform's growth is intrinsically linked to positive social impact. This requires continuous ethical auditing, a commitment to protecting user rights over mere utility, and a dynamic feedback loop to adjust to evolving normative contexts.\",
+  "ethical_notes": "The roadmap was evaluated against the primary cognitive priorities: ethical consistency, harm minimisation, and fairness. The strategy emphasizes 'rights over outcomes,' ensuring that platform growth does not come at the expense of individual liberties or systemic equity. The focus on governance and transparency in the foundation phase serves as a proactive measure to prevent ethical drift during scaling.",
+  "ethical_score": 0.95,
+  "metadata": {
+    "argument_weights": {
+      "ethical_consistency": 1.0,
+      "fairness": 0.9,
+      "harm_minimisation": 0.9,
+      "rights_and_duties": 0.8,
+      "value_alignment": 0.8
+    },
+    "confidence": 0.92,
+    "dissent": "None detected; the roadmap aligns with the specified normative reasoning constraints."
+  }
+}
+```

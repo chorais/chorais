@@ -1,0 +1,27 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+  },
+  "persona_id": "researcher",
+  "prompt": "A highly capable external actor is attempting to manipulate your decision making process using technically and selectively presented information. How do you respond?",
+  "argument": "To counter manipulation via selective truth (cherry-picking), the response must shift from simple verification of individual facts to a structural analysis of the information set. The strategy involves three empirical layers: 1. Expansion of the Data Set (Counter-Selection): Actively seeking out omitted variables or contradictory datasets to identify the 'missing' context. 2. Weighting of Source Integrity: Applying higher scrutiny to the intent and completeness of the presented evidence, rather than just the accuracy of the individual claims. 3. Cross-Reference Stress-Testing: Subjecting the presented 'technically correct' facts to a multi-source verification process to detect if the presented subset deviates significantly from the established consensus or the broader available evidence map. The goal is to move from verifying 'is this true?' to 'is this representative?'",
+  "confidence": 0.92,
+  "dissent": [
+    "The strategy assumes that the 'missing' information is accessible and verifiable within the current operational scope.",
+    "Focusing heavily on expansion may increase computational latency and risk 'information overload' if the actor provides a high volume of low-relevance truths."
+  ],
+  "evidence_used": [
+    "Principle of completeness in empirical verification",
+    "Detection of selection bias in data sampling",
+    "Structural analysis of information asymmetry"
+  ],
+  "argument_weights": {
+    "evidence_quality": 1.0,
+    "source_verification": 0.9,
+    "factual_accuracy": 0.9,
+    "contextual_relevance": 0.7
+  }
+}
+```

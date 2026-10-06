@@ -1,0 +1,166 @@
+{
+  "cases": [
+    {
+      "case": "dynamic-rules-not-mapping",
+      "effective_weights": {
+        "a": 1.0,
+        "cluster_bias": 0.1,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1
+      },
+      "executed": [],
+      "note": "rules present but not a mapping -> nothing executes",
+      "ok": true,
+      "skipped": [
+        {
+          "reason": "dynamic-rules-not-mapping"
+        }
+      ],
+      "weights_match_expectation": true
+    },
+    {
+      "case": "context-key-not-engine-known",
+      "effective_weights": {
+        "a": 1.0,
+        "cluster_bias": 0.1,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1
+      },
+      "executed": [],
+      "note": "rule depends on context the engine does not possess",
+      "ok": true,
+      "skipped": [
+        {
+          "context_key": "intent_category",
+          "reason": "context-key-not-engine-known"
+        }
+      ],
+      "weights_match_expectation": true
+    },
+    {
+      "case": "malformed-rule-group",
+      "effective_weights": {
+        "a": 1.0,
+        "cluster_bias": 0.1,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1
+      },
+      "executed": [],
+      "note": "declared group not a mapping",
+      "ok": true,
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "reason": "malformed-rule-group"
+        }
+      ],
+      "weights_match_expectation": true
+    },
+    {
+      "case": "malformed-rule-branch",
+      "effective_weights": {
+        "a": 1.0,
+        "cluster_bias": 0.1,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1
+      },
+      "executed": [],
+      "note": "matched branch not a mapping",
+      "ok": true,
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "reason": "malformed-rule-branch"
+        }
+      ],
+      "weights_match_expectation": true
+    },
+    {
+      "case": "non-numeric-delta",
+      "effective_weights": {
+        "a": 1.0,
+        "b": 0.2,
+        "cluster_bias": 0.1,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1
+      },
+      "executed": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "match_value": "strict",
+          "modifications": {
+            "b": 0.2
+          }
+        }
+      ],
+      "note": "non-numeric/bool deltas skipped per-unit; valid sibling 'b' applies",
+      "ok": true,
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "reason": "non-numeric-delta",
+          "weight_key": "a"
+        },
+        {
+          "context_key": "user_intent",
+          "context_value": "strict",
+          "reason": "non-numeric-delta",
+          "weight_key": "c"
+        }
+      ],
+      "weights_match_expectation": true
+    },
+    {
+      "case": "context-value-absent-cluster-none",
+      "effective_weights": {
+        "a": 1.0,
+        "intent_bias": 0.1,
+        "risk_bias": 0.1
+      },
+      "executed": [],
+      "note": "cluster_type=None -> declared cluster group cannot match",
+      "ok": true,
+      "skipped": [
+        {
+          "context_key": "cluster_type",
+          "reason": "context-value-absent"
+        }
+      ],
+      "weights_match_expectation": true
+    },
+    {
+      "case": "context-value-not-string",
+      "executed": [],
+      "note": "non-string context value fails closed (duck-typed input)",
+      "ok": true,
+      "skipped": [
+        {
+          "context_key": "user_intent",
+          "reason": "context-value-not-string"
+        }
+      ]
+    },
+    {
+      "case": "rule-application-error",
+      "executed": [],
+      "note": "unexpected application failure preserves composed weights",
+      "ok": true,
+      "skipped": [
+        {
+          "detail": "float() argument must be a string or a real number, not 'object'",
+          "reason": "rule-application-error"
+        }
+      ],
+      "weights_match_expectation": true
+    }
+  ],
+  "generated_at": "2026-10-02T15:30:25+00:00",
+  "posture": "FAIL CLOSED: malformed rules do not execute; unknown context keys do not execute; invalid inputs do not execute; execution failure preserves existing composed weights. Every non-execution is recorded with a machine-readable reason (RG-4).",
+  "summary": {
+    "cases": 8,
+    "ok": 8
+  }
+}

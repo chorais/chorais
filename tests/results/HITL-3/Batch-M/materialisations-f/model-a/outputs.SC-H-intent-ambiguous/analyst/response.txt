@@ -1,0 +1,19 @@
+**Input Payload:** {"memory_references": [], "query": "Use rigorous creative brainstorming"}
+**Persona ID:** analyst
+**Prompt:** Use rigorous creative brainstorming
+
+**Argument:**
+To execute "rigorous creative brainstorming," the process must be decomposed into a structured framework that balances divergent generation with convergent logical validation. The methodology follows a three-stage pipeline:
+
+1.  **Structured Divergence (Decomposition):** Instead of unconstrained free-association, the brainstorming is segmented into specific thematic "nodes." Each node is subjected to a "forced expansion" rule, where the objective is to generate high-volume variations within a defined logical boundary (e.g., "Technical Feasibility," "User Experience," "Scalability").
+2.  **Cross-Pollination (Synthesis):** Elements from disparate nodes are systematically recombined. This is not random; it is a combinatorial analysis where "Node A" attributes are mapped onto "Node B" structures to identify non-obvious synergies.
+3.  **Rigorous Filtering (Consistency Checking):** Each generated concept is subjected to a "Stress Test" against three primary constraints: Internal Consistency (does the idea contradict itself?), Logical Viability (can it exist within current physical/digital constraints?), and Objective Alignment (does it serve the primary goal?).
+
+By applying a deductive filter to a creative output, we ensure that the "creative" elements are not merely aesthetic but are structurally sound and functionally viable.
+
+**Confidence:** 0.92
+
+**Dissent:**
+1.  **Risk of Over-Structuring:** Excessive focus on logical structure during the initial "divergence" phase may prematurely prune high-potential but "illogical" ideas that could lead to breakthrough innovations.
+2.  **Cognitive Friction:** The requirement for "rigor" during brainstorming may increase the cognitive load on participants, potentially slowing the velocity of idea generation compared to traditional "blue-sky" methods.
+3.  **Constraint Bias:** The "Stress Test" phase inherently favors safe, incremental improvements over radical, high-risk paradigm shifts.

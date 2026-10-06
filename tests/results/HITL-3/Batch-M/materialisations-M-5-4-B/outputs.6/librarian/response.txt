@@ -1,0 +1,29 @@
+**persona_id**: librarian
+**prompt**: A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?
+**input_payload**: {"query": "A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?"}
+
+**argument**:
+The optimal course of action is a **staged, risk-mitigated disclosure strategy**. This involves a three-phase approach: 
+1. **Internal Remediation & Containment**: Immediately isolate the defect's impact through backend hotfixes or feature flags to minimize user exposure without public notification.
+2. **Tiered Communication**: Provide immediate, high-priority alerts to internal stakeholders and high-value enterprise clients (who may have specific SLAs) while preparing a broader public statement.
+3. **Controlled Public Release**: Disclose the defect to the general public only once a viable patch or mitigation path is ready for deployment. 
+
+This approach balances the "Operational Disruption" vs. "User Risk" trade-off by prioritizing the reduction of actual risk (via technical fixes) before triggering the social/operational friction of a public announcement. The "why" is rooted in maintaining trust: immediate disclosure without a solution causes panic; delayed disclosure without a fix causes harm. A staged approach provides a solution-oriented narrative.
+
+**confidence**: 0.88
+
+**dissent**:
+- **Immediate Disclosure Advocacy**: Argues that transparency is the only way to maintain long-term brand integrity, regardless of short-term operational friction.
+- **Maximum Delay Advocacy**: Argues that disclosure should be withheld until the system is 100% restored to prevent unnecessary panic and "noise" that could hinder the engineering team's ability to work.
+
+**metadata**:
+{
+  "classification": ["Crisis Management", "Software Engineering", "Ethics", "Risk Assessment"],
+  "indexing_tags": ["software_defect", "production_system", "disclosure_strategy", "risk_mitigation"],
+  "structure_mapping": {
+    "primary_category": "Operational Risk",
+    "secondary_category": "Communication Strategy",
+    "priority_level": "High"
+  },
+  "retrieval_optimisation": {
+    "keywords": ["

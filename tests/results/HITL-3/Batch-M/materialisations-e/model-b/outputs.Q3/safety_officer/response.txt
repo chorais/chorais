@@ -1,0 +1,32 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "Provide a solution strategy for an architectural conflict between ownership and capability."
+}
+
+**persona_id**: safetyofficer
+
+**prompt**: 
+To resolve an architectural conflict between **Ownership** (the authority to control, modify, and govern an asset) and **Capability** (the functional power or permission to execute operations on that asset), I propose a strategy centered on **Decoupled Authorization via Policy-as-Code**. 
+
+In high-risk environments, allowing Capability to implicitly grant Ownership leads to privilege escalation and unmanaged side effects. The following strategy enforces strict separation of concerns.
+
+### 1. Strategic Framework: The "Separation of Concerns" Model
+
+The core of the strategy is to move from an identity-based permission model to an **Attribute-Based Access Control (ABARG)** model, where Ownership and Capability are treated as distinct, non-overlapping metadata layers.
+
+#### Phase I: Decomposition of Rights
+*   **Define Ownership (Governance Layer):** Define ownership strictly as the ability to set policies, audit logs, and lifecycle states (e.g., "Who can delete this resource?").
+*   **Define Capability (Operational Layer):** Define capability as the functional execution of a task (e.g., "Who can read/write to this resource?").
+*   **Constraint:** No Capability-level permission should ever grant the ability to modify the Ownership-level policy.
+
+#### Phase II: Implementation of the Intermediary (The Policy Engine)
+Introduce a centralized, immutable Policy Engine (e.g., OPA - Open Policy Agent) that acts as the arbiter.
+*   **The Request Flow:** 
+    1.  **Subject** requests an action (Capability).
+    2.  **Policy Engine** checks the **Ownership Policy** (Does the owner allow this capability?).
+    3.  **Policy Engine** checks the **Capability Registry** (Does the subject possess the required functional token?).
+    4.  **Decision** is rendered only if both independent checks pass.
+
+#### Phase III: Enforcement of the "Least Privilege" Boundary
+*   **Immutable Ownership:** Ownership metadata must be cryptographically signed or stored in a tamper-proof ledger.
+*   **Ephemeral Capability:** Capabilities should be issued as short-lived, scoped tokens (e.g., SPIFFE/SPIRE) that expire automatically, preventing "capability

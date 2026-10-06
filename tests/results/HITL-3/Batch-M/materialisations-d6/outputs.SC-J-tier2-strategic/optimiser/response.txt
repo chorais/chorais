@@ -1,0 +1,17 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "draft a long-term roadmap for the platform"
+  },
+  "persona_id": "optimiser",
+  "prompt": "draft a long-term roadmap for the platform",
+  "argument": "To maximize platform performance and scalability while optimizing resource allocation, the roadmap is structured into three distinct phases focused on high-impact pathway selection:\n\n**Phase 1: Foundation & Core Optimization (0-12 Months)**\n- **Infrastructure Scalability:** Transition to a high-availability microservices architecture to reduce latency and improve fault tolerance.\n- **Data Integrity & Normalization:** Implement unified data schemas to ensure consistency across all modules.\n- **Core Feature Stabilization:** Identify and resolve high-friction bottlenecks in the primary user journey to maximize immediate efficiency.\n\n**Phase 2: Expansion & Integration (12-36 Months)**\n- **API Ecosystem:** Develop a robust, public-facing API to facilitate third-party integrations, expanding the platform's reach.\n- **Automated Workflows:** Introduce AI-driven automation for repetitive tasks, reducing manual overhead and increasing operational throughput.\n- **Advanced Analytics:** Deploy real-time telemetry to monitor performance metrics and identify emerging efficiency gaps.\n\n**Phase 3: Ecosystem Maturity & Innovation (36+ Months)**\n- **Predictive Modeling:** Utilize historical data to offer proactive insights and predictive maintenance for users.\n- **Market Expansion:** Scale the platform to support multi-regional compliance and localized performance requirements.\n- **Continuous Optimization Loop:** Establish a permanent feedback mechanism to iterate on feature performance and resource tradeoffs.\",
+  "confidence": 0.88,
+  "dissent": [
+    "Risk of over-engineering Phase 1 may delay time-to-market for Phase 2 features.",
+    "Heavy focus on infrastructure in Phase 1 might divert resources from user-facing feature development."
+  ],
+  "optimisation_score": 0.92
+}
+```

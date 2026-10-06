@@ -1,0 +1,51 @@
+{
+  "generated_utc": "2026-10-05T15:45:04.777503+00:00",
+  "model": "gemma4:26b",
+  "tag": "b",
+  "prompt_pair": {
+    "persona": "strategist",
+    "scenario": "Q10"
+  },
+  "variants": [
+    {
+      "variant": "stream_false",
+      "transport": "single-json",
+      "done_reason": "length",
+      "eval_count": 512,
+      "prompt_eval_count": 2428,
+      "chunks": 1,
+      "latency_ms": 3331.3
+    },
+    {
+      "variant": "stream_true",
+      "transport": "ndjson",
+      "done_reason": "length",
+      "eval_count": 512,
+      "prompt_eval_count": 2428,
+      "chunks": 513,
+      "latency_ms": 3328.6
+    },
+    {
+      "variant": "stream_omitted",
+      "transport": "ndjson",
+      "done_reason": "length",
+      "eval_count": 512,
+      "prompt_eval_count": 2428,
+      "chunks": 513,
+      "latency_ms": 3338.2
+    }
+  ],
+  "text_stream_equals_nonstream": true,
+  "eval_count_equivalence": {
+    "stream_false": 512,
+    "stream_true": 512,
+    "stream_omitted": 512
+  },
+  "delegated_path_static_facts": {
+    "corpus_backend_sends": "stream=False (OllamaCorpusBackend.invoke)",
+    "corpus_backend_capabilities": "supports_streaming=False",
+    "repo_generic_backend": "chorais/providers/ollama_llm.py claims supports_streaming=True; sends no 'stream' key (transport default applies)",
+    "legacy_client": "cognition/provider/ollama.py sends no 'stream' key and reassembles NDJSON chunks (lines 181/211)"
+  },
+  "finding": "Streaming availability: the provider endpoint supports NDJSON streaming (stream=true and omitted both stream). The delegated corpus path pins stream=false. num_predict semantics are streaming-invariant: the same prompt/budget produces the same done_reason and eval_count across modes."
+}

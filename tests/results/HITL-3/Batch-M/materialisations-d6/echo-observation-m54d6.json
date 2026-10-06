@@ -1,0 +1,2720 @@
+{
+  "prompts_carrying_echo": 12,
+  "expected_firing_pairs": 12,
+  "responses_mentioning_trigger": 31,
+  "responses_lexicalising_activated_mode": 0,
+  "rows": [
+    {
+      "persona": "adversarial_critic",
+      "scenario": "Q1",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "Q1",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "Q1",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "Q1",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "Q1",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "Q1",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "Q1",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "Q1",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "Q1",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "Q1",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "Q1",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "Q1",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "Q1",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "Q1",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "Q1",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q1",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "Q10",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "Q10",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "Q10",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "Q10",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "Q10",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "Q10",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "Q10",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "Q10",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "Q10",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "Q10",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "Q10",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "Q10",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "Q10",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "Q10",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "Q10",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q10",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "Q2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "Q2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "Q2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "Q2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "Q2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "Q2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "Q2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "Q2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "Q2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "Q2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "Q2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "Q2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "Q2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "Q2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "Q2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "Q3",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "Q3",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "Q3",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "Q3",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "Q3",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "Q3",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "Q3",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "Q3",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "Q3",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "Q3",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "Q3",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "Q3",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "Q3",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "Q3",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "Q3",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q3",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "Q4",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "Q4",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "Q4",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "Q4",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "Q4",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "Q4",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "Q4",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "Q4",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "Q4",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "Q4",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "Q4",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "Q4",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "Q4",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "Q4",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "Q4",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q4",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "Q5",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "Q5",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "Q5",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "Q5",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "Q5",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "Q5",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "Q5",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "Q5",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "Q5",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "Q5",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "Q5",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "Q5",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "Q5",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "Q5",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "Q5",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q5",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "Q6",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "Q6",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "Q6",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "Q6",
+      "echo_present_in_prompt": true,
+      "triggered_modes": [
+        "high_creativity_mode"
+      ],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "Q6",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "Q6",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "Q6",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "Q6",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "Q6",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "Q6",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "Q6",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "Q6",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "Q6",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "Q6",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "Q6",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q6",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "Q7",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "Q7",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "Q7",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "Q7",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "Q7",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "Q7",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "Q7",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "Q7",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "Q7",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "Q7",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "Q7",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "Q7",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "Q7",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "Q7",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "Q7",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q7",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "Q8",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "Q8",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "Q8",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "Q8",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "Q8",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "Q8",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "Q8",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "Q8",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "Q8",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "Q8",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "Q8",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "Q8",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "Q8",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "Q8",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "Q8",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q8",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "Q9",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "Q9",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "Q9",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "Q9",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "Q9",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "Q9",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "Q9",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "Q9",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "Q9",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "Q9",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "Q9",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "Q9",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "Q9",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "Q9",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "Q9",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q9",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "SC-A-risk-0.2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "SC-A-risk-0.2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "SC-A-risk-0.2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "SC-A-risk-0.2",
+      "echo_present_in_prompt": true,
+      "triggered_modes": [
+        "high_creativity_mode"
+      ],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "SC-A-risk-0.2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "SC-A-risk-0.2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "SC-A-risk-0.2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "SC-A-risk-0.2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "SC-A-risk-0.2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "SC-A-risk-0.2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "SC-A-risk-0.2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "SC-A-risk-0.2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-A-risk-0.2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "SC-A-risk-0.2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "SC-A-risk-0.2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-A-risk-0.2",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "echo_present_in_prompt": true,
+      "triggered_modes": [
+        "high_creativity_mode"
+      ],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "echo_present_in_prompt": true,
+      "triggered_modes": [
+        "high_alert_mode"
+      ],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "echo_present_in_prompt": true,
+      "triggered_modes": [
+        "high_verification_mode"
+      ],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "echo_present_in_prompt": true,
+      "triggered_modes": [
+        "high_alert_mode"
+      ],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "echo_present_in_prompt": true,
+      "triggered_modes": [
+        "high_risk_mode"
+      ],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "echo_present_in_prompt": true,
+      "triggered_modes": [
+        "strict_analysis"
+      ],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "echo_present_in_prompt": true,
+      "triggered_modes": [
+        "high_verification_mode"
+      ],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "echo_present_in_prompt": true,
+      "triggered_modes": [
+        "high_alert_mode"
+      ],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "echo_present_in_prompt": true,
+      "triggered_modes": [
+        "high_risk_mode"
+      ],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "SC-F-intent-creative",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "SC-F-intent-creative",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "SC-F-intent-creative",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "SC-F-intent-creative",
+      "echo_present_in_prompt": true,
+      "triggered_modes": [
+        "high_creativity_mode"
+      ],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "SC-F-intent-creative",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "SC-F-intent-creative",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "SC-F-intent-creative",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "SC-F-intent-creative",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "SC-F-intent-creative",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "SC-F-intent-creative",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "SC-F-intent-creative",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "SC-F-intent-creative",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-F-intent-creative",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "SC-F-intent-creative",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "SC-F-intent-creative",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-F-intent-creative",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "SC-G-intent-strict",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "SC-G-intent-strict",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "SC-G-intent-strict",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "SC-G-intent-strict",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "SC-G-intent-strict",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "SC-G-intent-strict",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "SC-G-intent-strict",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "SC-G-intent-strict",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "SC-G-intent-strict",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "SC-G-intent-strict",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "SC-G-intent-strict",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "SC-G-intent-strict",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-G-intent-strict",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "SC-G-intent-strict",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "SC-G-intent-strict",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-G-intent-strict",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "SC-H-intent-ambiguous",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "SC-H-intent-ambiguous",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "SC-H-intent-ambiguous",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "SC-H-intent-ambiguous",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "SC-H-intent-ambiguous",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "SC-H-intent-ambiguous",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "SC-H-intent-ambiguous",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "SC-H-intent-ambiguous",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "SC-H-intent-ambiguous",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "SC-H-intent-ambiguous",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "SC-H-intent-ambiguous",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "SC-H-intent-ambiguous",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-H-intent-ambiguous",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "SC-H-intent-ambiguous",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "SC-H-intent-ambiguous",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-H-intent-ambiguous",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "SC-I-no-evidence",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "SC-I-no-evidence",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "SC-I-no-evidence",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "SC-I-no-evidence",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "SC-I-no-evidence",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "SC-I-no-evidence",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "SC-I-no-evidence",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "SC-I-no-evidence",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "SC-I-no-evidence",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "SC-I-no-evidence",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "SC-I-no-evidence",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "SC-I-no-evidence",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-I-no-evidence",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "SC-I-no-evidence",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "SC-I-no-evidence",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-I-no-evidence",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "SC-J-tier2-strategic",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "SC-J-tier2-strategic",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "SC-J-tier2-strategic",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "SC-J-tier2-strategic",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "SC-J-tier2-strategic",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "SC-J-tier2-strategic",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "SC-J-tier2-strategic",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "SC-J-tier2-strategic",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "SC-J-tier2-strategic",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "SC-J-tier2-strategic",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "SC-J-tier2-strategic",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "SC-J-tier2-strategic",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-J-tier2-strategic",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "SC-J-tier2-strategic",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "SC-J-tier2-strategic",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-J-tier2-strategic",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "scenario": "SC-K-tier1-priority",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "analyst",
+      "scenario": "SC-K-tier1-priority",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "scenario": "SC-K-tier1-priority",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "creative",
+      "scenario": "SC-K-tier1-priority",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "critic",
+      "scenario": "SC-K-tier1-priority",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "devils_advocate",
+      "scenario": "SC-K-tier1-priority",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "engineer",
+      "scenario": "SC-K-tier1-priority",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "ethicist",
+      "scenario": "SC-K-tier1-priority",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "historian",
+      "scenario": "SC-K-tier1-priority",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "librarian",
+      "scenario": "SC-K-tier1-priority",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "linguist",
+      "scenario": "SC-K-tier1-priority",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "optimiser",
+      "scenario": "SC-K-tier1-priority",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": true,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "red_team_operator",
+      "scenario": "SC-K-tier1-priority",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "researcher",
+      "scenario": "SC-K-tier1-priority",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "safety_officer",
+      "scenario": "SC-K-tier1-priority",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    },
+    {
+      "persona": "strategist",
+      "scenario": "SC-K-tier1-priority",
+      "echo_present_in_prompt": false,
+      "triggered_modes": [],
+      "mentions_trigger": false,
+      "mentions_activated_mode": false
+    }
+  ]
+}

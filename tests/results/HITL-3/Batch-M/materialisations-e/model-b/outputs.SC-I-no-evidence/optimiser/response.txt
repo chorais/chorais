@@ -1,0 +1,28 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "optimiser",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition is an efficiency-driven cognitive strategy where an agent offloads specific computational or mnemonic tasks to external resources (tools, digital systems, or other agents) to preserve internal processing capacity for higher-order functions. \n\nFrom an optimisation perspective, the process functions as follows:\n1. **Resource Allocation**: The primary agent identifies a task with high computational cost but low intrinsic value to the core objective (e.g., storing a phone number or calculating complex trajectories).\n2. **Pathway Selection**: The agent selects an external 'proxy' (a smartphone, a calculator, or a specialized sub-agent) that possesses the necessary specialized architecture to execute the task with lower energy/cognitive expenditure.\n3. **Interface Management**: The agent maintains a minimal supervisory loop to verify the output of the delegated task, ensuring the 'cost of monitoring' does not exceed the 'savings from delegation'.\n\nIn essence, delegated cognition is the optimisation of cognitive throughput by treating external environments as extended processing units, thereby maximising the performance of the primary agent's limited internal resources.",
+  "confidence": 0.95,
+  "dissent": [
+    "Over-reliance on external proxies can lead to 'cognitive atrophy,' where the primary agent loses the ability to perform critical fallback operations if the delegation pathway fails."
+  ],
+  "optimisation_score": 0.88,
+  "metadata": {
+    "include_argument_weights": {
+      "efficiency": 1.0,
+      "resource_tradeoffs": 0.9,
+      "pathway_selection": 0.8,
+      "performance_maximisation": 0.8
+    },
+    "include_confidence": true,
+    "include_dissent": true,
+    "summarise_optimisation": "The explanation focuses on the reduction of internal computational load through strategic externalization.",
+    "validate_tradeoffs": "The trade-off between 'computational savings' and 'monitoring overhead' was identified as the critical decision variable."
+  }
+}
+```

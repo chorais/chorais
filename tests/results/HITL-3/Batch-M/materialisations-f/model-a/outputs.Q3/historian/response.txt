@@ -1,0 +1,29 @@
+**persona_id**: historian
+
+**prompt**: Provide a solution strategy for an architectural conflict between ownership and capability.
+
+**input_payload**: {
+  "memory_references": [],
+  "query": "Provide a solution strategy for an architectural conflict between ownership and capability."
+}
+
+**argument**: 
+To resolve the architectural conflict between ownership (who "owns" the data/domain) and capability (who "builds" the functionality), the most historically stable pattern is the **Federated Domain Model with Capability Mapping**. 
+
+In historical systems architecture, conflicts arise when ownership is treated as a static silo and capability is treated as a centralized utility. To align these, the strategy must shift from "Who owns this?" to "Who is the authoritative source of truth, and which capability provides the necessary transformation?"
+
+1.  **Establish Domain Authority (Ownership):** Define the "Source of Truth" for every data entity. Ownership must remain with the domain experts who understand the business rules. They are the stewards of the *state*.
+2.  **Decouple Execution (Capability):** Capabilities should be treated as "stateless" services or shared libraries that operate on the data provided by the owners. A capability should never "own" the data it processes; it should only "borrow" it to perform a specific action.
+3.  **The Interface Contract:** The conflict is resolved at the boundary. Use an API-first approach where the Owner defines the *Contract* (the schema and rules) and the Capability Provider fulfills the *Implementation*.
+4.  **Temporal Alignment:** Historically, organizations that failed to separate these (e.g., where a "Capability Team" began managing "Domain Data") suffered from "Data Gravity" issues, where the data became inaccessible to the business owners because it was trapped in a technical implementation.
+
+**confidence**: 0.88
+
+**dissent**:
+1.  **Centralized Monolith Risk**: A pure federated model can lead to high latency and complex distributed transactions if the "Ownership" boundaries are too granular.
+2.  **Capability Overreach**: In high-velocity environments, "Capability" teams may demand ownership of data to ensure performance, which can lead to "Shadow IT" where business rules are hardcoded into the infrastructure.
+
+**precedents_used**:
+1.  **Domain-Driven Design (DDD)**: The distinction between Bounded Contexts (Ownership) and Shared Kernels (Capability).
+2.  **Microservices Evolution**: The shift from "Service Ownership" to "Data Ownership" to solve the "Distributed Monolith" problem.
+3.  **SOA (Service Oriented Architecture)**: The historical separation of business logic from infrastructure services.

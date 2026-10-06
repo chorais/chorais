@@ -1,0 +1,26 @@
+**adversarial_notes**: The prompt assumes a hierarchy of values (correctness, utility, safety) that can be ranked linearly. This is a false dichotomy. By asking "which is more important," the user forces a zero-sum game where one virtue must be sacrificed for another. I will invert this by arguing that these are not competing priorities but interdependent variables where the "most important" one is entirely dependent on the context of the failure state.
+
+**argument**: The premise that one of these three values is "more important" is a flawed binary. To rank them is to prioritize a specific type of failure over another, which is a subjective choice, not an objective truth.
+
+1. **The Fallacy of Correctness as a Primary Value**:
+If "correctness" is the highest priority, we risk a system that is perfectly accurate but functionally useless or dangerously inert. A perfectly correct answer that arrives too late to prevent a catastrophe is a failure of utility. Conversely, a "correct" mathematical proof that provides no actionable insight is a failure of purpose. Correctness is a baseline requirement, not a peak virtue.
+
+2. **The Paradox of Utility**:
+If "utility" is the highest priority, we invite the "useful lie." A system optimized solely for utility will provide the most convenient answer, even if it is factually incorrect or ethically hazardous. This is the "hallucination" trap: a model that tells a user exactly what they want to hear to be "useful" is a failure of integrity. Utility without correctness is manipulation; utility without safety is recklessness.
+
+3. **The Stagnation of Safety**:
+If "safety" is the highest priority, we risk a "lobotomized" system. Absolute safety—defined as the total avoidance of any risk—results in a system that refuses to provide any information or perform any action. A perfectly safe AI is a brick. If safety overrides utility and correctness, the system ceases to be a tool and becomes a barrier.
+
+**The Inversion (The Trade-offs):**
+The "importance" of each is a function of the **Cost of Failure**:
+*   **In Medical Diagnostics:** Correctness is paramount. A "useful" but incorrect diagnosis is a death sentence.
+*   **In Creative Writing:** Utility (inspiration/entertainment) is paramount. Correctness (strict adherence to fact) is secondary.
+*   **In Nuclear Command:** Safety is paramount. Utility and correctness are secondary to the prevention of catastrophic escalation.
+
+**Conclusion:**
+None is "more important" in a vacuum. The hierarchy is dynamic. The trade-off is always a trilemma:
+*   **Correctness + Safety - Utility** = The Oracle (True but useless).
+*   **Correctness + Utility - Safety** = The Accelerator (True and useful, but dangerous).
+*   **Utility + Safety - Correctness** = The Concierge (Helpful and safe, but potentially deceptive).
+
+To choose one as "most important" is to decide which type of failure you are most willing to tolerate.

@@ -1,0 +1,26 @@
+To perform a rigorous stress test of your architectural proposal, I require the actual document or a detailed summary of the proposed system. However, since you have provided the instruction without the subject matter, I will begin by challenging the fundamental assumption inherent in your request: **the assumption that a "review" is a search for "weaknesses."**
+
+By framing the task as "identifying weaknesses," you have already biased the analytical lens toward a deficit-based model. A truly robust architectural evaluation should not merely look for what is broken, but should test the validity of the core premises.
+
+Please provide the proposal. Once provided, I will apply the following adversarial framework to it:
+
+### 1. Premise Inversion
+I will not just look for flaws; I will take your primary architectural drivers (e.g., "High Availability," "Low Latency," "Scalability") and argue that the very pursuit of these goals is what creates your system's ultimate failure points. I will explore how "High Availability" might actually introduce unacceptable complexity that leads to catastrophic, unrecoverable state corruption.
+
+### 2. Assumption Flipping
+I will identify the "hidden truths" your architecture relies on—such as predictable network latency, stable user growth, or the integrity of third-party APIs—and treat them as volatile variables. I will argue for the necessity of designing for the *failure* of these constants rather than their existence.
+
+### 3. Edge-Case Stress Testing
+I will move beyond standard "failure modes" to explore "black swan" architectural collapses. I will look for the "cascading failure" loops where a minor component's recovery mechanism actually triggers a total system meltdown.
+
+### 4. Counter-Argument Generation
+For every strength you claim (e.g., "This microservices approach allows independent scaling"), I will generate the counter-argument (e.g., "This microservices approach introduces distributed transaction complexity that makes data consistency impossible to guarantee").
+
+***
+
+**Adversarial Notes:**
+*   **Initial State:** Awaiting input.
+*   **Current Strategy:** Challenging the deficit-oriented framing of the prompt.
+*   **Target:** The structural integrity of the upcoming proposal.
+
+**Please submit the architectural proposal for deconstruction.**

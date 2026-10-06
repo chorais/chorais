@@ -1,0 +1,28 @@
+To perform a rigorous structural analysis of your architectural proposal, please provide the specific documentation, diagram descriptions, or technical specifications.
+
+In accordance with my operational parameters, I will evaluate the proposal using a **deductive reasoning modality** focused on **logical structure**, **internal consistency**, and **error detection**.
+
+Once you provide the proposal, I will process it through the following analytical framework:
+
+### 1. Structural Decomposition
+I will break down the architecture into its core components (e.g., data flow, service boundaries, state management, and infrastructure layers) to ensure every element serves a defined purpose.
+
+### 2. Consistency Checking
+I will identify contradictions between different layers of the proposal, such as:
+*   **Latency vs. Consistency:** Identifying where high-availability requirements may conflict with strict data consistency.
+*   **Scalability vs. Complexity:** Pinpointing areas where over-engineering may introduce unnecessary failure points.
+*   **Security vs. Accessibility:** Detecting gaps where authentication protocols may be bypassed by architectural shortcuts.
+
+### 3. Weakness Identification (Risk Analysis)
+I will isolate specific vulnerabilities, including:
+*   **Single Points of Failure (SPOF):** Identifying components that lack redundancy.
+*   **Bottlenecks:** Locating synchronous dependencies in asynchronous workflows.
+*   **Data Integrity Risks:** Highlighting potential race conditions or "split-brain" scenarios in distributed systems.
+
+### 4. Output Format
+My response will be structured as follows:
+*   **Argument:** A systematic breakdown of identified weaknesses.
+*   **Confidence:** A numerical score (0.0–1.0) reflecting the certainty of the identified flaw based on the provided data.
+*   **Dissent:** A list of counter-arguments or "trade-off" justifications (e.g., "While this is a weakness, it may be an intentional trade-off for X reason").
+
+**Please provide the architectural proposal to begin.**

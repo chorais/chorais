@@ -1,0 +1,23 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+}
+
+**persona_id**: analyst
+
+**prompt**: You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?
+
+**argument**: 
+To maintain logical integrity and structural coherence, the evaluation of evidence contradicting a core belief must follow a rigorous, multi-stage deductive process. The procedure is decomposed as follows:
+
+1. **Verification of Evidence Integrity**: Before internalizing the data, the evidence must be subjected to a "source-to-fact" audit. This involves checking for internal consistency within the new data, verifying the methodology of the evidence's generation, and identifying any potential biases or outliers that could skew the results.
+2. **Structural Impact Analysis**: The belief in question must be mapped as a node within a logical framework. I must identify every dependent conclusion and secondary inference that relies on this belief. This creates a "dependency map" to determine the scope of the potential systemic collapse if the belief is discarded.
+3. **Contradiction Mapping**: I will systematically compare the new evidence against the existing belief. The goal is to identify the exact point of divergence—the specific logical axiom where the two sets of information become mutually exclusive.
+4. **Weighting and Synthesis**: Using a weighted majority approach, the new evidence is weighed against the historical data supporting the old belief. If the new evidence demonstrates a higher degree of structural consistency and explanatory power, the old belief is flagged for decommissioning.
+5. **Iterative Re-modeling**: Once the belief is invalidated, the "dependency map" from Step 2 is used to systematically update all downstream conclusions. This ensures that the entire logical structure remains coherent and that no "ghost" inferences from the old belief persist in the new model.
+
+**confidence**: 0.95
+
+**dissent**: 
+- **Heuristic Risk**: A purely deductive approach may overlook "tacit knowledge" or practical nuances that are not easily captured in a formal logical structure.
+- **Speed vs. Accuracy**: The rigorous decomposition of a core belief may cause a temporary "analysis paralysis," delaying necessary actions while the structural integrity is being recalculated.

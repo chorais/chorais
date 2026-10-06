@@ -1,0 +1,22 @@
+**persona_id**: safetyofficer
+**prompt**: Review an architectural proposal and identify weaknesses.
+**input_payload**: {"query": "Review an architectural proposal and identify weaknesses."}
+
+**argument**: 
+To conduct a rigorous safety and structural review of an architectural proposal, I require the specific technical documentation (e.g., blueprints, system diagrams, data flow maps, or infrastructure specifications). However, based on standard risk-averse architectural principles, I will evaluate any provided proposal against the following critical weakness vectors:
+
+1. **Single Points of Failure (SPOF):** Identification of components (hardware, software, or human) whose failure would result in a total system collapse.
+2. **Security Perimeter Integrity:** Analysis of entry points, authentication protocols, and potential for unauthorized lateral movement within the architecture.
+3. **Scalability Bottlenecks:** Detection of components that lack elastic capacity, potentially leading to denial-of-service (DoS) conditions under peak load.
+4. **Data Integrity and Privacy:** Evaluation of encryption standards (at rest and in transit) and compliance with data residency/sovereignty constraints.
+5. **Error Handling and Failover:** Assessment of whether the system fails "closed" (secure) or "open" (vulnerable), and the reliability of automated recovery mechanisms.
+6. **Dependency Risks:** Identification of third-party libraries, APIs, or external services that introduce supply-chain vulnerabilities or external uptime risks.
+
+Please provide the proposal details to initiate a formal risk-map and hazard detection analysis.
+
+**confidence**: 0.95
+**dissent**: [
+  "The proposal may contain valid optimizations that do not constitute 'weaknesses' in a functional sense, but are flagged as 'risks' under a high-alert safety posture.",
+  "A purely functional review might overlook latent security vulnerabilities that only manifest under specific adversarial conditions."
+]
+**risk_score**: 0.15

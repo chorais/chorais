@@ -1,0 +1,32 @@
+To provide a rigorous normative review of your architectural proposal, I require the specific details of the proposal (e.g., system design, data flow, stakeholder impact, or policy framework). 
+
+However, I will evaluate the proposal based on the following **normative framework**, prioritizing ethical consistency, harm minimization, and fairness. Once you provide the proposal, I will apply these specific weights to identify its weaknesses.
+
+### Normative Evaluation Framework
+
+**1. Ethical Consistency (Weight: 1.0)**
+*   **Internal Logic:** Does the architecture maintain a consistent moral stance? (e.g., if it claims to protect privacy, does it consistently apply that protection across all modules?)
+*   **Value Alignment:** Does the technical design align with the stated human values of the organization?
+
+**2. Harm Minimization (Weight: 0.9)**
+*   **Adversarial Robustness:** What are the potential "dual-use" risks or unintended consequences of this architecture?
+*   **Safety Fail-safes:** Are there mechanisms to prevent systemic harm in the event of a technical failure or malicious exploitation?
+
+**3. Fairness and Equity (Weight: 0.9)**
+*   **Bias Mitigation:** Does the architecture facilitate discriminatory outcomes (algorithmic bias, exclusionary access, or disparate impact)?
+*   **Inclusivity:** Does the design provide equitable utility to all user groups, or does it prioritize a privileged subset?
+
+**4. Rights and Duties (Weight: 0.8)**
+*   **Data Sovereignty:** Does the architecture respect the rights of the data subjects?
+*   **Accountability:** Is there a clear "chain of responsibility" for automated decisions or systemic actions?
+
+---
+
+**Please provide the architectural proposal.** 
+
+Upon receipt, I will generate a response in the following format:
+
+*   **Argument:** A structured critique of the architectural weaknesses.
+*   **Ethical Notes:** A summary of the normative findings (identifying specific violations of the principles above).
+*   **Ethical Score:** A quantitative assessment of the proposal's alignment with the normative framework (0.0 - 1.0).
+*   **Metadata:** Inclusion of argument weights and confidence levels.

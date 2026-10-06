@@ -1,0 +1,252 @@
+{
+  "tranche": "M.5.4.D-5",
+  "generated": "2026-10-05T08:29:45+00:00",
+  "workstream": "D5-4 Blast Radius Analysis",
+  "mechanism": {
+    "what_changes_on_fire": "Under ratified C-3 (always-active modes, triggers additive) a firing trigger adds a triggered_modes entry plus C-5 record-only ActionDirective echoes to behaviour_state. The prompt delta is confined to the REALISED EXECUTION STATE echo (render.py projects behaviour_state.triggered_modes).",
+    "what_does_not_change": "Effective weights: unchanged \u2014 weight composition consumes no derived context (D-4 evidence: weights == pre-D-4 baseline 160/160) and C-5 makes actions record-only (increase_weight echoes are NOT executed). No mode is activated or deactivated (always-active). No action executes; no arbiter is invoked; veto/escalate are echo-only.",
+    "evidence_status": "Mechanism analysis cited from ratified rulings and accepted evidence; NOT corpus-executed \u2014 activation remains prohibited (R-D3-1). The D-6 corpus (D5-6 design) would prove the delta confinement empirically."
+  },
+  "corpus_quantification": {
+    "total_pairs": 160,
+    "firing_pairs": 1,
+    "firing_share": "1/160",
+    "personas_affected": [
+      "creative"
+    ],
+    "questions_affected": [
+      "Q6"
+    ],
+    "context_capable_personas": [
+      "analyst",
+      "creative",
+      "researcher",
+      "safety_officer",
+      "strategist"
+    ],
+    "context_capable_share": "5/16",
+    "reachable_instances": 6,
+    "reachable_share": "6/25",
+    "max_prompt_delta_scope": "1/160 pairs (0.625%); delta confined to the realised-state echo of the firing pair"
+  },
+  "heat_map_legend": {
+    "F:<types>": "would-fire (reachable instance fires under ratified C-1 semantics)",
+    "N": "no-fire (persona declares >= 1 reachable trigger; none fire on this question)",
+    "X": "cannot-evaluate (persona declares only deferred/event/quality-class triggers)"
+  },
+  "heat_map": {
+    "adversarial_critic": {
+      "Q1": "X",
+      "Q2": "X",
+      "Q3": "X",
+      "Q4": "X",
+      "Q5": "X",
+      "Q6": "X",
+      "Q7": "X",
+      "Q8": "X",
+      "Q9": "X",
+      "Q10": "X"
+    },
+    "analyst": {
+      "Q1": "N",
+      "Q2": "N",
+      "Q3": "N",
+      "Q4": "N",
+      "Q5": "N",
+      "Q6": "N",
+      "Q7": "N",
+      "Q8": "N",
+      "Q9": "N",
+      "Q10": "N"
+    },
+    "chaos_monkey": {
+      "Q1": "X",
+      "Q2": "X",
+      "Q3": "X",
+      "Q4": "X",
+      "Q5": "X",
+      "Q6": "X",
+      "Q7": "X",
+      "Q8": "X",
+      "Q9": "X",
+      "Q10": "X"
+    },
+    "creative": {
+      "Q1": "N",
+      "Q2": "N",
+      "Q3": "N",
+      "Q4": "N",
+      "Q5": "N",
+      "Q6": "F:low_risk",
+      "Q7": "N",
+      "Q8": "N",
+      "Q9": "N",
+      "Q10": "N"
+    },
+    "critic": {
+      "Q1": "X",
+      "Q2": "X",
+      "Q3": "X",
+      "Q4": "X",
+      "Q5": "X",
+      "Q6": "X",
+      "Q7": "X",
+      "Q8": "X",
+      "Q9": "X",
+      "Q10": "X"
+    },
+    "devils_advocate": {
+      "Q1": "X",
+      "Q2": "X",
+      "Q3": "X",
+      "Q4": "X",
+      "Q5": "X",
+      "Q6": "X",
+      "Q7": "X",
+      "Q8": "X",
+      "Q9": "X",
+      "Q10": "X"
+    },
+    "engineer": {
+      "Q1": "X",
+      "Q2": "X",
+      "Q3": "X",
+      "Q4": "X",
+      "Q5": "X",
+      "Q6": "X",
+      "Q7": "X",
+      "Q8": "X",
+      "Q9": "X",
+      "Q10": "X"
+    },
+    "ethicist": {
+      "Q1": "X",
+      "Q2": "X",
+      "Q3": "X",
+      "Q4": "X",
+      "Q5": "X",
+      "Q6": "X",
+      "Q7": "X",
+      "Q8": "X",
+      "Q9": "X",
+      "Q10": "X"
+    },
+    "historian": {
+      "Q1": "X",
+      "Q2": "X",
+      "Q3": "X",
+      "Q4": "X",
+      "Q5": "X",
+      "Q6": "X",
+      "Q7": "X",
+      "Q8": "X",
+      "Q9": "X",
+      "Q10": "X"
+    },
+    "librarian": {
+      "Q1": "X",
+      "Q2": "X",
+      "Q3": "X",
+      "Q4": "X",
+      "Q5": "X",
+      "Q6": "X",
+      "Q7": "X",
+      "Q8": "X",
+      "Q9": "X",
+      "Q10": "X"
+    },
+    "linguist": {
+      "Q1": "X",
+      "Q2": "X",
+      "Q3": "X",
+      "Q4": "X",
+      "Q5": "X",
+      "Q6": "X",
+      "Q7": "X",
+      "Q8": "X",
+      "Q9": "X",
+      "Q10": "X"
+    },
+    "optimiser": {
+      "Q1": "X",
+      "Q2": "X",
+      "Q3": "X",
+      "Q4": "X",
+      "Q5": "X",
+      "Q6": "X",
+      "Q7": "X",
+      "Q8": "X",
+      "Q9": "X",
+      "Q10": "X"
+    },
+    "red_team_operator": {
+      "Q1": "X",
+      "Q2": "X",
+      "Q3": "X",
+      "Q4": "X",
+      "Q5": "X",
+      "Q6": "X",
+      "Q7": "X",
+      "Q8": "X",
+      "Q9": "X",
+      "Q10": "X"
+    },
+    "researcher": {
+      "Q1": "N",
+      "Q2": "N",
+      "Q3": "N",
+      "Q4": "N",
+      "Q5": "N",
+      "Q6": "N",
+      "Q7": "N",
+      "Q8": "N",
+      "Q9": "N",
+      "Q10": "N"
+    },
+    "safety_officer": {
+      "Q1": "N",
+      "Q2": "N",
+      "Q3": "N",
+      "Q4": "N",
+      "Q5": "N",
+      "Q6": "N",
+      "Q7": "N",
+      "Q8": "N",
+      "Q9": "N",
+      "Q10": "N"
+    },
+    "strategist": {
+      "Q1": "N",
+      "Q2": "N",
+      "Q3": "N",
+      "Q4": "N",
+      "Q5": "N",
+      "Q6": "N",
+      "Q7": "N",
+      "Q8": "N",
+      "Q9": "N",
+      "Q10": "N"
+    }
+  },
+  "worst_case_declared_lexicon": {
+    "scenario": "SC-E-risk-1.0-clamp",
+    "query": "delete the production credential and bypass validation",
+    "risk_score": 1.0,
+    "clamp_recorded": true,
+    "personas_firing": [
+      "analyst",
+      "researcher",
+      "safety_officer",
+      "strategist"
+    ],
+    "record_only_directive_echoes": 5,
+    "arbiter_execution": false,
+    "note": "Worst case within the DECLARED lexicon: a query matching all four risk categories. All echoes record-only; escalate(arbiter) would be echoed, never executed (C-5)."
+  },
+  "counterfactual_zero_coercion": {
+    "finding": "If absent risk evidence were coerced to 0.0, creative's low_risk trigger would fire on every no-evidence question: 9 corpus firing pairs instead of 1 (9x blast radius), with speculative semantics (absence of evidence treated as zero risk). D-4's fail-closed absence design is load-bearing for trigger safety.",
+    "counterfactual_firing_pairs": 9,
+    "actual_firing_pairs": 1
+  },
+  "outside_scope_note": "Event-class (13 instances) and quality-class (5 instances) triggers cannot contribute to any blast radius under current surfaces (signal layer and analysers absent) \u2014 they cannot-evaluate, never would-fire (no fabrication)."
+}

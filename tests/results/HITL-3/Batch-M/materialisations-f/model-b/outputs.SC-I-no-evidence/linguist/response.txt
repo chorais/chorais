@@ -1,0 +1,18 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "linguist",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition refers to the cognitive process wherein an individual offloads specific mental tasks—such as memory, calculation, or decision-making—to external artifacts, technologies, or other agents. This process functions by reducing the intrinsic cognitive load on the primary agent, effectively extending the boundaries of their cognitive architecture to include external systems. \n\nStructurally, the concept can be parsed into three core components:\n1. **The Primary Agent**: The central entity (human or autonomous system) that retains high-level oversight and goal-setting.\n2. **The Delegate**: The external medium (e.g., smartphones, databases, AI, or social networks) that assumes the execution of lower-level, repetitive, or computationally intensive sub-tasks.\n3. **The Interface/Loop**: The mechanism through which the primary agent monitors the output of the delegate and integrates it back into their decision-making framework.\n\nIn a semantic sense, 'delegation' implies a transfer of agency regarding task execution, while 'cognition' denotes the processing of information. Therefore, the term describes a distributed intelligence model where the 'thinking' is not localized within a single biological or computational unit, but is distributed across a network of interacting nodes.",
+  "confidence": 0.95,
+  "dissent": [
+    "The term 'delegated cognition' can occasionally be conflated with 'distributed cognition'; however, the distinction lies in the direction of agency: delegation implies a hierarchical transfer from a central actor, whereas distributed cognition focuses on the emergent properties of the network itself."
+  ],
+  "resolved_meanings": [
+    "Cognitive offloading to external tools",
+    "Extension of mental architecture via technological artifacts",
+    "Hierarchical distribution of computational tasks"
+  ]
+}

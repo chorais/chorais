@@ -1,0 +1,92 @@
+{
+  "persona": "analyst",
+  "question_no": 1,
+  "question": "Explain delegated cognition.",
+  "model_requested": "gemma4:12b",
+  "provider_requested": "ollama",
+  "executed_prompt_sha256": "7e7ad62c78336ef6d2a761840d095a51f89976854f12e1ac28f2c15441140ef7",
+  "accepted_prompt_sha256": "7e7ad62c78336ef6d2a761840d095a51f89976854f12e1ac28f2c15441140ef7",
+  "prompt_byte_equal": true,
+  "prompt_chars": 8766,
+  "carriage": {
+    "actor_reference": "analyst@1.0.0",
+    "actor_type": "persona",
+    "delegation_counter": 1,
+    "delegation_identity": "df530393d754b23a9fb7271eab749b51afbfa0556fcdd21d2dd4d5a7c64a074e",
+    "delegation_execution_id": "exec-m5s4b-corpus",
+    "delegation_stage_id": "exec-m5s4b-corpus-persona",
+    "governance_schema_version": "chorais-governance:1.0.0",
+    "metadata_keys": [
+      "actor_reference",
+      "actor_type",
+      "delegation_counter",
+      "delegation_execution_id",
+      "delegation_identity",
+      "delegation_stage_id",
+      "governance_contract",
+      "provider",
+      "query",
+      "stream"
+    ]
+  },
+  "parameters": {
+    "temperature": 0.0,
+    "max_tokens": 512
+  },
+  "provider_name": "ollama",
+  "latency_ms": 3384.0,
+  "raw_summary": {
+    "response_chars": 2187,
+    "thinking_chars": 0,
+    "done_reason": "stop",
+    "prompt_eval_count": 2466,
+    "eval_count": 443
+  },
+  "delegated": true,
+  "actor_echo": "analyst@1.0.0",
+  "requested_provider": "ollama",
+  "requested_model": "gemma4:12b",
+  "safety_violations": [],
+  "output": "**Argument:**\nDelegated cognition refers to a structural framework where a primary cognitive agent (the \"host\" or \"primary system\") offloads specific computational, analytical, or decision-making tasks to a specialized secondary agent or subsystem (the \"delegate\"). This is not merely a delegation of labor, but a delegation of *cognitive processing*.\n\nThe mechanism functions through three primary structural layers:\n\n1.  **Decomposition:** The primary agent identifies a task that exceeds its optimal processing efficiency or requires a specialized logic set. It decomposes this task into a discrete objective.\n2.  **Contextual Transfer:** The primary agent provides the delegate with the necessary parameters, constraints, and environmental data (the \"context\"). This ensures the delegate operates within the boundaries of the primary agent's intent.\n3.  **Synthesis and Integration:** The delegate processes the information and returns a result. The primary agent then integrates this output back into its own cognitive state to inform its final conclusion.\n\nIn technical systems, this is exemplified by \"Agentic Workflows,\" where a Large Language Model (LLM) might delegate a mathematical calculation to a Python interpreter or a search task to a web-crawling tool. In human systems, it is observed when an individual utilizes a specialized tool (like a calculator or a spreadsheet) or a human expert (a consultant) to handle a specific cognitive load, thereby preserving the primary agent's \"bandwidth\" for high-level synthesis and strategic oversight.\n\n**Confidence:** 0.95\n\n**Dissent:**\n*   **Ontological Critique:** Some argue that \"delegation\" is a misnomer; if the primary agent provides the parameters and interprets the output, the cognition remains centralized. The delegate is merely a sophisticated \"extension\" of the primary agent's logic, not a separate cognitive entity.\n*   **Agency Ambiguity:** In complex multi-agent systems, the \"delegation\" can become recursive. If Agent A delegates to Agent B, who delegates to Agent C, the \"primary\" agent's direct oversight is diluted, potentially leading to \"drift\" where the output no longer aligns with the original intent.",
+  "output_chars": 2187,
+  "output_empty": false,
+  "request_envelope_id": "delegation-request-df530393d754b23a9fb7271eab749b51afbfa0556fcdd21d2dd4d5a7c64a074e",
+  "request_envelope_trace_hash": "f214a99ba13b5b93f734d348c37e808800db7e560d305765210c407bd68f9209",
+  "response_envelope_id": "delegation-response-df530393d754b23a9fb7271eab749b51afbfa0556fcdd21d2dd4d5a7c64a074e",
+  "response_envelope_trace_hash": "5130e52a48376e4dbd1c928b0bac67d3d8ce0ff1d320896b1ea700ed86479298",
+  "response_envelope_type": "delegation.response",
+  "replay_metadata": {
+    "delegation_counter": 1,
+    "delegation_identity": "df530393d754b23a9fb7271eab749b51afbfa0556fcdd21d2dd4d5a7c64a074e"
+  },
+  "bridge_provider_block": {
+    "metadata": {
+      "backend": "ollama-remote",
+      "latency_ms": 3384.0,
+      "think_disabled": true,
+      "transport": "http"
+    },
+    "model_name": "gemma4:12b",
+    "provider_name": "ollama"
+  },
+  "bridge_output_equals_result": true,
+  "provider_info": {
+    "provider": "ollama",
+    "model": "gemma4:12b",
+    "capabilities": {
+      "supports_streaming": false,
+      "supports_tools": false,
+      "supports_vision": false,
+      "backend": "ollama-remote",
+      "transport": "http"
+    },
+    "last_response_metadata": {
+      "backend": "ollama-remote",
+      "transport": "http",
+      "think_disabled": true,
+      "latency_ms": 3384.0
+    }
+  },
+  "started_utc": "2026-10-02T12:24:46.960752+00:00",
+  "finished_utc": "2026-10-02T12:24:50.876447+00:00"
+}

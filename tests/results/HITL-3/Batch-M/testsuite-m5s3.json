@@ -1,0 +1,66 @@
+======================================================================
+CHORD TEST RUNNER REPORT
+======================================================================
+
+Tests discovered:  1227 files
+Tests executed:    17952
+Tests passed:      17944 ✓
+Tests failed:      1 ✗
+Tests timed out:   7 ⏱
+Tests skipped:     17 ○
+Tests with errors: 0 ⚠
+Pass rate:         100.0%
+Total duration:    654.19s
+
+FAILURES:
+----------------------------------------------------------------------
+
+Test: tests/full_pipeline/test_full_pipeline_regression_suite_x4914.py::<all>
+Status: TIMEOUT
+Duration: 30.05s
+Error: Test file exceeded 30s timeout
+Suggestion: Check for infinite loops or excessive computation in tests
+
+Test: tests/golden/governance/test_x8134_golden_regeneration_canonicalization_golden.py::<all>
+Status: TIMEOUT
+Duration: 30.14s
+Error: Test file exceeded 30s timeout
+Suggestion: Check for infinite loops or excessive computation in tests
+
+Test: tests/golden/governance/test_x8135_canonical_conformance_hash_gate_golden.py::<all>
+Status: TIMEOUT
+Duration: 30.45s
+Error: Test file exceeded 30s timeout
+Suggestion: Check for infinite loops or excessive computation in tests
+
+Test: tests/golden/governance/test_x8135_canonical_conformance_hash_golden.py::<all>
+Status: TIMEOUT
+Duration: 30.14s
+Error: Test file exceeded 30s timeout
+Suggestion: Check for infinite loops or excessive computation in tests
+
+Test: tests/golden/governance/test_x8136_canonical_conformance_report_golden.py::<all>
+Status: TIMEOUT
+Duration: 30.07s
+Error: Test file exceeded 30s timeout
+Suggestion: Check for infinite loops or excessive computation in tests
+
+Test: tests/unit/test_query_propagation_x10.py::<all>
+Status: TIMEOUT
+Duration: 30.03s
+Error: Test file exceeded 30s timeout
+Suggestion: Check for infinite loops or excessive computation in tests
+
+Test: tests/unit/test_registry_contract_matrix_runner_integration_x78.py::<all>
+Status: TIMEOUT
+Duration: 30.04s
+Error: Test file exceeded 30s timeout
+Suggestion: Check for infinite loops or excessive computation in tests
+
+Test: tests/verification/test_providers_dark.py::<multiple>
+Status: FAILED
+Duration: 0.55s
+Error: 1 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+======================================================================

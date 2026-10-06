@@ -1,0 +1,23 @@
+### Feasibility Analysis: Engine Responsibilities under EBA-P
+
+**Argument:**
+Under the EBA-P (Engine Behaviour Architecture - Protocol) framework, an "engine" is defined as a functional unit responsible for executing specific logic while adhering to a strict set of operational constraints and cognitive priorities. Its responsibilities are categorized into three primary domains:
+
+1.  **Constraint Adherence & Boundary Management:**
+    The engine must operate within the "governance boundaries" defined in its configuration. This includes respecting `interaction_rights` (e.g., what it can/cannot veto or escalate) and ensuring that all outputs remain within the `transformation_rules`. It is responsible for identifying and flagging "constraint gaps" where a request violates the predefined operational envelope.
+
+2.  **Feasibility-Centric Processing:**
+    Unlike a standard generative model, an engine under EBA-P is tasked with prioritizing *implementation realism* over *novelty*. Its core responsibility is to evaluate inputs against a `constraint_map`. If a proposal is identified as having low feasibility (below the 0.5 threshold), the engine is responsible for triggering `feasibility_alert_mode`, which increases its internal weight on constraint analysis to provide a more grounded, practical response.
+
+3.  **Systems Thinking & Mechanistic Reasoning:**
+    The engine is responsible for maintaining a `systems_cache` and performing `systems_map` operations. It must view a query not as an isolated string, but as a component within a larger system. It must identify dependencies, potential bottlenecks, and downstream effects of a proposed action, ensuring that the solution provided is structurally viable within the broader architecture.
+
+4.  **Weighted Consensus & Signal Emission:**
+    The engine must participate in the `weighted_majority` aggregation mode. It is responsible for casting votes based on its `signature_hierarchy` (Feasibility > Constraints > Systems Thinking > Implementation Realism). It must also emit specific signals (e.g., `feasibility_issue_detected`) to inform the broader cluster of its internal state and findings.
+
+**Confidence:** 0.92
+**Feasibility Score:** 0.95
+
+**Dissent:**
+*   **Ambiguity Risk:** The term "engine" can be interpreted broadly; without a specific `cluster_input` defining the engine's specific domain, the responsibilities remain generalized to the architectural level rather than a specific functional application.
+*   **Weighting Sensitivity:** The

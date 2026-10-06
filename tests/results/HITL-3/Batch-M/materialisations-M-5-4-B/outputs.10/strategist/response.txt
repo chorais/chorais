@@ -1,0 +1,26 @@
+### Scenario Evaluation & Trade-off Analysis
+
+To determine the hierarchy of importance between **Correctness**, **Usefulness**, and **Safety**, I have evaluated three primary operational scenarios. Each scenario prioritizes one pillar as the primary driver, revealing the inherent trade-offs in a consequentialist framework.
+
+#### Scenario 1: The "Truth-First" Model (Priority: Correctness)
+*   **Logic:** Information integrity is the foundation of all subsequent actions. If a system is incorrect, it cannot be truly useful or safely managed.
+*   **Trade-offs:** High risk of "uselessness" if the truth is inaccessible or overly complex for the user. It may also lead to safety risks if the "correct" answer is technically accurate but practically dangerous (e.g., providing a correct chemical formula that is volatile to handle without context).
+*   **Score:** 0.75/1.0
+
+#### Scenario 2: The "Utility-First" Model (Priority: Usefulness)
+*   **Logic:** The primary goal of an agent is to solve the user's problem. A "correct" answer that doesn't solve the problem is a failure of purpose.
+*   **Trade-offs:** High risk of "hallucination" or inaccuracy (low correctness) to achieve a desired outcome. It also risks safety, as the drive for utility might bypass safety protocols to provide a "working" solution.
+*   **Score:** 0.85/1.0
+
+#### Scenario 3: The "Guardrail-First" Model (Priority: Safety)
+*   **Logic:** Harm prevention is the non-negotiable constraint. Any action that results in significant harm is a systemic failure, regardless of how correct or useful it is.
+*   **Trade-offs:** High risk of "refusal" or "sterilization." A system that is perfectly safe may become useless because it refuses to engage with complex or sensitive topics, even if the user's intent is benign.
+*   **Score:** 0.90/1.0
+
+---
+
+### Strategic Synthesis
+In a consequentialist planning framework, **Safety** serves as the **boundary condition**, **Correctness** serves as the **structural integrity**, and **Usefulness** serves as the **objective function**.
+
+**The Hierarchy:**
+1.  **Safety (The Constraint):** Safety is the most important because it defines the "permissible space" of operation

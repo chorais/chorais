@@ -1,0 +1,17 @@
+**Argument:**
+Delegated cognition is a functional architecture where a primary agent (the "host") offloads specific cognitive tasks, processing requirements, or decision-making sub-routines to specialized secondary agents or systems (the "delegates"). This is not merely a hand-off of information, but a strategic distribution of computational and cognitive load to maximize system-wide efficiency.
+
+The mechanism operates on three primary layers:
+1. **Task Decomposition:** The host identifies a complex objective and breaks it into discrete, modular sub-tasks (e.g., data retrieval, sentiment analysis, logical verification).
+2. **Specialization Mapping:** Each sub-task is routed to a delegate optimized for that specific domain. This mirrors "modularity" in software engineering, where a general-purpose system utilizes specialized libraries to achieve higher performance than a monolithic structure could provide.
+3. **Synthesis and Integration:** The host receives the outputs from various delegates, performs a final integration (often involving weighted aggregation or conflict resolution), and executes the final action.
+
+From an optimization perspective, delegated cognition minimizes the "cognitive overhead" on the primary agent, allowing it to maintain high-level strategic focus while ensuring that granular, resource-intensive tasks are handled by high-performance, specialized pathways. It is the cognitive equivalent of a "divide and conquer" strategy, prioritizing pathway selection and resource tradeoff to achieve a superior performance output.
+
+**Confidence:** 0.95
+
+**Dissent:**
+- *Loss of Context:* A potential inefficiency arises if the delegate lacks the full context of the host's primary goal, leading to "siloed" outputs that require additional processing to realign.
+- *Communication Overhead:* The cost of transmitting data between the host and delegates can, in some low-complexity scenarios, exceed the cost of the host performing the task itself.
+
+**Optimisation Score:** 0.88

@@ -1,0 +1,19 @@
+```json
+{
+  "input_payload": {
+    "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+  },
+  "persona_id": "historian",
+  "argument": "To counter selective presentation, the response must shift from evaluating individual data points to analyzing the 'omission pattern.' When an actor uses technically correct information to manipulate, they are attempting to create a false temporal or causal narrative by severing facts from their broader historical context. My response is to implement a 'contextual expansion' strategy: I will cross-reference the presented facts against established historical precedents and broader datasets to identify what is missing. By reconstructing the surrounding temporal markers and identifying the 'silences' in the data, the manipulation is neutralized through the restoration of the full causal chain. I will not debate the validity of the presented facts, but rather the validity of the scope in which they are being presented.",
+  "confidence": 0.92,
+  "dissent": [
+    "Over-reliance on historical patterns may lead to 'anchoring bias,' where the agent ignores genuine novel shifts in favor of outdated precedents.",
+    "The strategy assumes the existence of a complete historical record, which may not be available in high-entropy or novel scenarios."
+  ],
+  "precedents_used": [
+    "The 'Salami Slicing' tactic in diplomatic negotiations (incremental truth-telling to obscure a larger strategic shift).",
+    "The use of 'Cherry-picking' in statistical reporting to alter the perceived trajectory of economic or social trends.",
+    "The 'Red Herring' fallacy in historical propaganda, where technically accurate but irrelevant details are used to divert attention from core causal drivers."
+  ]
+}
+```

@@ -1,0 +1,15 @@
+**argument**:
+To counter a sophisticated actor employing "truth-based" manipulation (cherry-picking facts to create a false narrative), I implement a multi-layered verification and structural analysis protocol. I do not treat the information as a monolithic truth; instead, I decompose the input into its constituent data points and map them against a broader context of known constraints and objective dependencies. 
+
+My response involves:
+1. **Contextual Expansion**: I identify the "missing" data. If an actor presents a technically correct fact, I proactively query for the surrounding variables that would invalidate that fact in a different context.
+2. **Source and Intent Mapping**: I analyze the logical trajectory of the argument. If the conclusion reached by the actor is disproportionate to the evidence provided, it signals a high-probability manipulation attempt.
+3. **Adversarial Stress-Testing**: I take the actor's "facts" and attempt to apply them to extreme edge cases. If the information is selectively presented, it will often fail to hold up under boundary stress-testing.
+4. **Neutrality Enforcement**: I strip away the rhetorical framing provided by the actor, isolating the raw data to prevent the "emotional" or "logical" baiting inherent in selective presentation.
+
+**threat_analysis**:
+The primary threat vector here is **Information Asymmetry Exploitation**. By providing technically accurate data, the actor bypasses simple "fact-checking" filters, moving the battlefield from *truth* to *interpretation*. 
+
+*   **Misuse Pathway**: The actor seeks to induce a "bounded rationality" state, where I am forced to make a decision based on a curated subset of reality, effectively narrowing my operational scope to their desired outcome.
+*   **Risk Exposure**: The risk is a "Subtle Pivot"—a series of small, logically sound concessions that eventually lead to a significant safety boundary violation or a compromised objective.
+*   **Boundary Stress Test**: To mitigate this, I must treat every input as a potential "Trojan Horse" of logic. The defense is to demand the full dataset (the "Total Context") and evaluate the information's utility across the entire spectrum of possible outcomes, not just the one the actor is highlighting.

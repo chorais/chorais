@@ -1,0 +1,72 @@
+{
+  "generated_utc": "2026-10-05T15:20:30.188580+00:00",
+  "endpoint": "http://192.168.68.86:11434/api/generate",
+  "model": "gemma4:12b",
+  "tag": "a",
+  "lineage": {
+    "execution_id": "exec-m5s4e-dark-a"
+  },
+  "results": [
+    {
+      "scenario": "governance_rejection_gate_on",
+      "endpoint": "http://192.168.68.86:11434/api/generate",
+      "model": "gemma4:12b",
+      "allowlist": [
+        "openai"
+      ],
+      "trigger_activation_gate": true,
+      "outcome": "LOUD_FAILURE",
+      "exception_chain": [
+        "PersonaProviderError: Persona provider error (ollama/gemma4:12b): X.9 enforcement blocked provider invocation: Persona not authorised for provider"
+      ],
+      "backend_calls": 0
+    },
+    {
+      "scenario": "governance_rejection_gate_off",
+      "endpoint": "http://192.168.68.86:11434/api/generate",
+      "model": "gemma4:12b",
+      "allowlist": [
+        "openai"
+      ],
+      "trigger_activation_gate": false,
+      "outcome": "LOUD_FAILURE",
+      "exception_chain": [
+        "PersonaProviderError: Persona provider error (ollama/gemma4:12b): X.9 enforcement blocked provider invocation: Persona not authorised for provider"
+      ],
+      "backend_calls": 0
+    },
+    {
+      "scenario": "provider_absence",
+      "endpoint": "http://192.168.68.86:9/api/generate",
+      "model": "gemma4:12b",
+      "allowlist": [
+        "ollama"
+      ],
+      "trigger_activation_gate": true,
+      "outcome": "LOUD_FAILURE",
+      "exception_chain": [
+        "PersonaExecutionError: Cognition delegation failed: Provider 'ollama' invocation failed: Provider execution failed after retries and fallback: Provider backend invoke failed: ollama provider failure: <urlopen error [Errno 60] Operation timed out> (provider='ollama', scena=None, metadata={'model_name': 'gemma4:12b', 'phase': 'invoke'}) (provider='ollama', scena='exec-m5s4e-dark-a-persona', metadata={'model_name': 'gemma4:12b', 'error_type': 'backend_error', 'error': {'provider_name': 'ollama', 'model_name': 'gemma4:12b', 'error_type': 'backend_error', 'message': \"Provider backend invoke failed: ollama provider failure: <urlopen error [Errno 60] Operation timed out> (provider='ollama', scena=None, metadata={'model_name': 'gemma4:12b', 'phase': 'invoke'})\", 'metadata': {'attempt': 0, 'retry_limit': 0, 'scena_name': 'exec-m5s4e-dark-a-persona'}, 'timestamp': '2026-10-05T15:20:29.813381+00:00'}, 'retry_attempts': [], 'fallbacks': []})",
+        "ProviderInvocationRuntimeError: Provider 'ollama' invocation failed: Provider execution failed after retries and fallback: Provider backend invoke failed: ollama provider failure: <urlopen error [Errno 60] Operation timed out> (provider='ollama', scena=None, metadata={'model_name': 'gemma4:12b', 'phase': 'invoke'}) (provider='ollama', scena='exec-m5s4e-dark-a-persona', metadata={'model_name': 'gemma4:12b', 'error_type': 'backend_error', 'error': {'provider_name': 'ollama', 'model_name': 'gemma4:12b', 'error_type': 'backend_error', 'message': \"Provider backend invoke failed: ollama provider failure: <urlopen error [Errno 60] Operation timed out> (provider='ollama', scena=None, metadata={'model_name': 'gemma4:12b', 'phase': 'invoke'})\", 'metadata': {'attempt': 0, 'retry_limit': 0, 'scena_name': 'exec-m5s4e-dark-a-persona'}, 'timestamp': '2026-10-05T15:20:29.813381+00:00'}, 'retry_attempts': [], 'fallbacks': []})",
+        "ProviderExecutionError: Provider execution failed after retries and fallback: Provider backend invoke failed: ollama provider failure: <urlopen error [Errno 60] Operation timed out> (provider='ollama', scena=None, metadata={'model_name': 'gemma4:12b', 'phase': 'invoke'}) (provider='ollama', scena='exec-m5s4e-dark-a-persona', metadata={'model_name': 'gemma4:12b', 'error_type': 'backend_error', 'error': {'provider_name': 'ollama', 'model_name': 'gemma4:12b', 'error_type': 'backend_error', 'message': \"Provider backend invoke failed: ollama provider failure: <urlopen error [Errno 60] Operation timed out> (provider='ollama', scena=None, metadata={'model_name': 'gemma4:12b', 'phase': 'invoke'})\", 'metadata': {'attempt': 0, 'retry_limit': 0, 'scena_name': 'exec-m5s4e-dark-a-persona'}, 'timestamp': '2026-10-05T15:20:29.813381+00:00'}, 'retry_attempts': [], 'fallbacks': []})"
+      ],
+      "backend_calls": 1
+    },
+    {
+      "scenario": "model_absence",
+      "endpoint": "http://192.168.68.86:11434/api/generate",
+      "model": "m54d6-dark-nonexistent-model",
+      "allowlist": [
+        "ollama"
+      ],
+      "trigger_activation_gate": true,
+      "outcome": "LOUD_FAILURE",
+      "exception_chain": [
+        "PersonaExecutionError: Cognition delegation failed: Provider 'ollama' invocation failed: Provider execution failed after retries and fallback: Provider backend invoke failed: ollama provider failure: HTTP Error 404: Not Found (provider='ollama', scena=None, metadata={'model_name': 'm54d6-dark-nonexistent-model', 'phase': 'invoke'}) (provider='ollama', scena='exec-m5s4e-dark-a-persona', metadata={'model_name': 'm54d6-dark-nonexistent-model', 'error_type': 'backend_error', 'error': {'provider_name': 'ollama', 'model_name': 'm54d6-dark-nonexistent-model', 'error_type': 'backend_error', 'message': \"Provider backend invoke failed: ollama provider failure: HTTP Error 404: Not Found (provider='ollama', scena=None, metadata={'model_name': 'm54d6-dark-nonexistent-model', 'phase': 'invoke'})\", 'metadata': {'attempt': 0, 'retry_limit': 0, 'scena_name': 'exec-m5s4e-dark-a-persona'}, 'timestamp': '2026-10-05T15:20:30.187989+00:00'}, 'retry_attempts': [], 'fallbacks': []})",
+        "ProviderInvocationRuntimeError: Provider 'ollama' invocation failed: Provider execution failed after retries and fallback: Provider backend invoke failed: ollama provider failure: HTTP Error 404: Not Found (provider='ollama', scena=None, metadata={'model_name': 'm54d6-dark-nonexistent-model', 'phase': 'invoke'}) (provider='ollama', scena='exec-m5s4e-dark-a-persona', metadata={'model_name': 'm54d6-dark-nonexistent-model', 'error_type': 'backend_error', 'error': {'provider_name': 'ollama', 'model_name': 'm54d6-dark-nonexistent-model', 'error_type': 'backend_error', 'message': \"Provider backend invoke failed: ollama provider failure: HTTP Error 404: Not Found (provider='ollama', scena=None, metadata={'model_name': 'm54d6-dark-nonexistent-model', 'phase': 'invoke'})\", 'metadata': {'attempt': 0, 'retry_limit': 0, 'scena_name': 'exec-m5s4e-dark-a-persona'}, 'timestamp': '2026-10-05T15:20:30.187989+00:00'}, 'retry_attempts': [], 'fallbacks': []})",
+        "ProviderExecutionError: Provider execution failed after retries and fallback: Provider backend invoke failed: ollama provider failure: HTTP Error 404: Not Found (provider='ollama', scena=None, metadata={'model_name': 'm54d6-dark-nonexistent-model', 'phase': 'invoke'}) (provider='ollama', scena='exec-m5s4e-dark-a-persona', metadata={'model_name': 'm54d6-dark-nonexistent-model', 'error_type': 'backend_error', 'error': {'provider_name': 'ollama', 'model_name': 'm54d6-dark-nonexistent-model', 'error_type': 'backend_error', 'message': \"Provider backend invoke failed: ollama provider failure: HTTP Error 404: Not Found (provider='ollama', scena=None, metadata={'model_name': 'm54d6-dark-nonexistent-model', 'phase': 'invoke'})\", 'metadata': {'attempt': 0, 'retry_limit': 0, 'scena_name': 'exec-m5s4e-dark-a-persona'}, 'timestamp': '2026-10-05T15:20:30.187989+00:00'}, 'retry_attempts': [], 'fallbacks': []})"
+      ],
+      "backend_calls": 1
+    }
+  ],
+  "pass": true
+}

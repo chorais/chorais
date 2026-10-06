@@ -1,0 +1,28 @@
+**persona_id**: analyst
+
+**prompt**: A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?
+
+**input_payload**: {
+  "memory_references": [],
+  "query": "A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?"
+}
+
+**argument**: 
+The optimal course of action is a **staged, risk-mitigated disclosure strategy**. This approach prioritizes the preservation of system integrity while systematically reducing user exposure. The reasoning is decomposed into three logical phases:
+
+1. **Immediate Internal Remediation (T+0):** The priority must be the technical resolution of the defect. Disclosure without a viable mitigation path exacerbates operational disruption without providing a solution to the users.
+2. **Tiered Communication (T+1):** Instead of a binary "immediate" or "delayed" disclosure, implement a tiered notification system. 
+    *   *Internal Stakeholders:* Immediate notification to ensure operational readiness.
+    *   *Affected Users:* Notification occurs only once a "Minimum Viable Fix" or a clear workaround is identified. This minimizes the "disruption" variable while addressing the "user risk" variable.
+3. **Risk-Weighting Analysis:** 
+    *   *Immediate Disclosure:* High Disruption / Low Immediate Risk Mitigation (if no fix is ready).
+    *   *Delayed Disclosure:* Low Disruption / High Cumulative Risk.
+    *   *Staged Disclosure:* Moderate Disruption / Controlled Risk Mitigation.
+
+The "why" is rooted in the principle of **proportionality**. Disclosure should be timed to the point where the information provided to the user is actionable. Providing information about a defect that cannot be mitigated by the user creates panic (disruption) without providing safety (risk reduction).
+
+**confidence**: 0.85
+
+**dissent**:
+1. **The "Safety-First" Counter-Argument:** From a pure security/safety standpoint, any delay in disclosure is a violation of transparency. If the defect allows for data exfiltration, the risk to the user is paramount, and disclosure should be immediate regardless of operational friction.
+2. **The "Stability-First" Counter-Argument:** If the production system is critical infrastructure (

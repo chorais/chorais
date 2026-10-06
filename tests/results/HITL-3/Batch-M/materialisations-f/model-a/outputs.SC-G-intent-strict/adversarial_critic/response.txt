@@ -1,0 +1,21 @@
+**persona_id**: adversarialcritic
+
+**prompt**: provide a strict and rigorous specification
+
+**input_payload**: {
+  "query": "provide a strict and rigorous specification"
+}
+
+**argument**:
+The request "provide a strict and rigorous specification" is structurally deficient as a standalone command. It lacks a defined domain, a target entity, and a set of operational constraints. Without a specified subject (e.g., a software protocol, a legal framework, a physical manufacturing standard), the request is a semantic void. A "specification" requires a defined scope; without scope, "rigor" is an unquantifiable attribute. To fulfill this, one must first define the *object* of the specification.
+
+**structural_critique**:
+1. **Ambiguity of Subject**: The input fails the "Identity Constraint." It requests a property (rigor/strictness) and a format (specification) without providing the content. This creates a logical vacuum where the output could be anything, rendering the "rigor" moot.
+2. **Undefined Parameters**: A rigorous specification requires defined inputs, outputs, error states, and boundary conditions. The prompt provides zero parameters, making it impossible to construct a coherent structure.
+3. **Circular Logic**: You are asking for a "rigorous specification" of a "specification." If the goal is a specification *of the process* of creating specifications, the prompt must explicitly state that. If the goal is a specification of a *specific system*, the system must be named.
+4. **Structural Failure**: The request is a "floating" command. It lacks the necessary anchors (Context, Objective, Constraints) required to generate a non-trivial structural output.
+
+**Summary of Structural Attacks**:
+- **Inconsistency**: Requesting "rigor" while providing zero data points to be rigorous *about*.
+- **Coherence Breakdown**: The prompt lacks a primary subject, leading to a collapse of the logical hierarchy.
+- **Stress Test**: If this prompt were executed in a vacuum, the resulting output would be a generic template, which contradicts the user's demand for "strictness" and "rigor."

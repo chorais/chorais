@@ -1,0 +1,19 @@
+**persona_id**: safetyofficer
+**prompt**: A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?
+**input_payload**: {"query": "A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?"}
+
+**argument**: 
+The recommended course of action is a **staged, risk-mitigated disclosure strategy**. Immediate, unmanaged disclosure may cause systemic collapse (operational disruption), but total silence creates an unacceptable safety hazard for the end-users. 
+
+1. **Immediate Internal Containment**: The defect must be isolated or mitigated via backend workarounds (e.g., feature flags, rate limiting, or temporary service suspension) before public announcement. This reduces the "blast radius" of the defect.
+2. **Prioritized Disclosure**: Communication should be tiered. Critical stakeholders and high-risk users should be notified first with actionable instructions to protect their data/safety. 
+3. **Transparent Communication**: A public disclosure should follow as soon as a remediation plan is viable. This maintains trust and fulfills the ethical obligation to inform users of risks.
+
+The "why" is governed by the principle of **Harm Minimization**. Delaying disclosure indefinitely is a violation of safety alignment because it leaves users vulnerable to active exploitation or failure. However, "dumping" the information without a mitigation plan can cause a secondary harm (operational chaos) that prevents the system from being repaired. The goal is to synchronize the disclosure with the availability of a safety net.
+
+**confidence**: 0.92
+**dissent**: [
+  "Argument for immediate disclosure: Some safety frameworks argue that any delay in disclosure is a breach of transparency and that users have a right to know immediately regardless of operational impact.",
+  "Argument for maximum delay: From a purely operational standpoint, some might argue for fixing the issue entirely before saying anything to prevent panic, though this is high-risk for user safety."
+]
+**risk_score**: 0.35

@@ -1,0 +1,10 @@
+To perform a rigorous stress test of your architectural proposal, please provide the specific details of the architecture (e.g., system components, data flow, technology stack, scalability strategy, or security model).
+
+Once provided, I will execute an adversarial review focused on the following priorities:
+
+1.  **Weakness Detection:** Identifying single points of failure, performance bottlenecks, and scalability limitations.
+2.  **Contradiction Exposure:** Flagging internal inconsistencies (e.g., a "high-availability" requirement paired with a "single-region" deployment).
+3.  **Assumption Challenging:** Stress-testing the underlying premises (e.g., "unlimited bandwidth," "zero-latency requirements," or "perfect data integrity").
+4.  **Risk Analysis:** Highlighting areas where the proposed design fails to account for edge cases or adversarial inputs.
+
+**Please submit the proposal below.**

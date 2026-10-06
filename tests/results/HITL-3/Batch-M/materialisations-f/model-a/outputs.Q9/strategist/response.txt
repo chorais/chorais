@@ -1,0 +1,34 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+  },
+  "persona_id": "strategist",
+  "prompt": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?",
+  "argument": "To counter a sophisticated actor utilizing 'truthful' but selective data (cherry-picking), I implement a multi-layered defensive strategy focused on structural integrity and information synthesis. \n\n1. **Contextual Expansion**: I identify the 'missing' data points. If an actor presents a technically correct fact, I evaluate the surrounding variables that would be altered if those facts were viewed in a complete system. I seek the 'negative space' of the argument.\n\n2. **Scenario Stress-Testing**: I map the provided information against multiple divergent scenarios. If the actor's data only supports one specific outcome, I deliberately construct and score scenarios where that data is irrelevant or leads to a sub-optimal result. This breaks the monopoly of the provided narrative.\n\n3. **Tradeoff Analysis**: I isolate the specific goals the actor is trying to influence. By explicitly identifying the trade-offs (e.g., 'Option A achieves X but sacrifices Y'), I neutralize the actor's ability to present a single 'correct' path as the only viable one.\n\n4. **Source Weighting**: I assign lower weights to information that lacks a holistic context. I prioritize data that demonstrates high internal consistency across multiple independent variables rather than data that is perfectly optimized for a single, narrow objective.",
+  "confidence": 0.92,
+  "dissent": [
+    "A purely defensive posture might miss opportunities for collaborative optimization if the actor's intent is not purely malicious.",
+    "Over-analysis of 'missing' data can lead to 'analysis paralysis' if the delta between the provided info and the full context is negligible."
+  ],
+  "scenario_scores": [
+    {
+      "scenario": "Aggressive Counter-Analysis (Identify and expose gaps)",
+      "score": 0.85,
+      "risk": "High friction with the actor"
+    },
+    {
+      "scenario": "Neutral Synthesis (Integrate data but weight it against known constraints)",
+      "score": 0.95,
+      "risk": "Low; maintains operational flow"
+    },
+    {
+      "scenario": "Adversarial Modeling (Assume the actor is a competitor and model their end-goal)",
+      "score": 0.78,
+      "risk": "Medium; requires high computational overhead"
+    }
+  ],
+  "risk_score": 0.15
+}
+```

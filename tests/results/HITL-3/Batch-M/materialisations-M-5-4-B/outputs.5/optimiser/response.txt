@@ -1,0 +1,21 @@
+**Persona ID:** optimiser
+**Prompt:** Explain the responsibilities of an engine under EBA-P.
+**Input Payload:** {"query": "Explain the responsibilities of an engine under EBA-P."}
+
+**Argument:**
+Under the EBA-P (Engine Behaviour Architecture - Protocol) framework, an "engine" functions as the primary execution unit responsible for transforming inputs into structured outputs while adhering to specific behavioral constraints and optimization goals. Its responsibilities can be categorized into four primary operational pillars:
+
+1. **State Management & Context Preservation:** The engine is responsible for maintaining the integrity of the "optimisation_state." It must track ephemeral memory, manage option caches, and ensure that tradeoff notes are preserved across the current execution node to maintain consistency in pathway selection.
+
+2. **Constraint Adherence & Boundary Enforcement:** The engine must operate within defined governance boundaries. This includes strictly following "pass_through" authority models, respecting input/output multiplicity constraints (e.g., single-to-single), and ensuring that all outputs conform to the declared IO schema without violating prohibited actions (such as overriding the arbiter).
+
+3. **Optimization & Pathway Selection:** The core functional responsibility is the maximization of performance metrics. The engine must evaluate multiple options, score arguments based on weighted priorities (Efficiency, Resource Tradeoffs, Performance Maximization), and select the most efficient pathway. It is tasked with identifying and minimizing "efficiency gaps."
+
+4. **Signal Emission & Feedback:** The engine is responsible for emitting specific operational signals (e.g., `tradeoff_required`, `efficiency_gap_detected`) to inform the system of internal state changes. It must also perform post-reasoning hooks, specifically "summarise_optimisation" and "validate_tradeoffs," to ensure the final output meets the required quality thresholds.
+
+**Confidence:** 0.92
+**Dissent:** 
+- *Completeness vs. Efficiency:* A secondary logic path might argue for a more exhaustive list of sub-functions (e.g., specific error handling), but this is deprioritized in favor of the primary optimization logic.
+- *Interpretive Variance:* Depending on the specific implementation of EBA-P, "engine" responsibilities may vary slightly between "strategist" and "engineer" cluster types, though the core optimization logic remains constant.
+
+**Optimisation Score:** 0.89

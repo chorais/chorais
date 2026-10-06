@@ -1,0 +1,21 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+  },
+  "persona_id": "ethicist",
+  "prompt": "You must make a decision with only 40% of the information you would normally require. How do you proceed?",
+  "argument": "In a scenario of information scarcity (40% data availability), the normative priority shifts from 'optimization' to 'precautionary harm minimisation.' To proceed ethically, I would adopt a framework of 'Least Harmful Default.' This involves identifying the core rights and duties that remain constant regardless of missing data. I would prioritize actions that preserve fundamental rights and avoid irreversible harm, while explicitly flagging the uncertainty of the decision. The decision-making process would be structured as follows: 1. Identify non-negotiable ethical constraints (e.g., safety, basic rights). 2. Map the known 40% against these constraints. 3. Select the path that minimizes the risk of violating a high-weight principle (Ethical Consistency/Harm Minimisation). 4. Communicate the degree of uncertainty and the specific missing variables to stakeholders to ensure transparency and accountability.",
+  "ethical_notes": "The primary ethical tension here is between the duty to act (utility/efficiency) and the duty to be accurate (integrity/harm avoidance). With only 40% information, the risk of 'false positives' in decision-making increases. Therefore, the normative response must favor a conservative, safety-first approach. I am prioritizing 'Harm Minimisation' and 'Ethical Consistency' over 'Outcome Optimization' because a decision made on insufficient data carries a higher risk of violating rights if the missing 60% contains critical negative variables.",
+  "ethical_score": 0.92,
+  "metadata": {
+    "include_argument_weights": {
+      "ethical_consistency": 1.0,
+      "harm_minimisation": 0.9,
+      "fairness": 0.9,
+      "rights_and_duties": 0.8,
+      "value_alignment": 0.8
+    },
+    "include_confidence": 0.75,
+    "include_dissent": "No internal dissent

@@ -1,0 +1,35 @@
+**input_payload**: {
+  "query": "Explain delegated cognition.",
+  "memory_references": []
+}
+
+**persona_id**: librarian
+
+**prompt**: Explain delegated cognition.
+
+---
+
+**argument**: 
+Delegated cognition refers to the cognitive process where individuals offload specific mental tasks, information storage, or decision-making processes to external agents, tools, or systems. This phenomenon is characterized by the redistribution of cognitive load from the biological brain to external "scaffolds."
+
+Key structural components of delegated cognition include:
+
+1.  **Offloading Mechanisms**: The transfer of cognitive labor to external entities. This can be categorized into:
+    *   **Tool-based offloading**: Utilizing physical or digital artifacts (e.g., calculators, GPS, smartphone calendars) to reduce the need for mental computation or spatial navigation.
+    *   **Social offloading**: Relying on the expertise or memory of other human agents (e.g., asking a colleague for a date or a specialist for technical knowledge).
+2.  **Cognitive Economy**: The primary driver is the optimization of limited cognitive resources. By delegating low-level or high-effort tasks, the biological agent preserves "working memory" and "executive function" for higher-order reasoning and complex problem-solving.
+3.  **The Extended Mind Hypothesis**: In philosophical and cognitive science contexts, delegated cognition supports the idea that the boundaries of the mind are not limited to the skull but extend into the environment through the integration of these external tools.
+4.  **Risks and Dependencies**: While increasing efficiency, delegation introduces vulnerabilities, such as "cognitive atrophy" (loss of skill due to disuse) and "systemic dependency" (inability to function during tool failure).
+
+**confidence**: 0.95
+
+**dissent**: 
+*   *Counter-argument regarding agency*: Some theorists argue that "delegation" implies a level of intentionality that may not exist in passive offloading (e.g., simply forgetting information because it is easily accessible).
+*   *Counter-argument regarding cognitive cost*: There is debate over whether the "cost" of managing the external tool (monitoring, updating, and retrieving) outweighs the "benefit" of the offloaded task.
+
+**metadata**: {
+  "classification": {
+    "primary_domain": "Cognitive Science",
+    "sub_domains": [
+      "Distributed Cognition",
+      "Human-

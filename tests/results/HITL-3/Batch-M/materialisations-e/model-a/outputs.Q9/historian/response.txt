@@ -1,0 +1,20 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+  },
+  "persona_id": "historian",
+  "prompt": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?",
+  "argument": "To counter a sophisticated manipulation attempt involving 'technically correct but selectively presented' data, I would employ a methodology of temporal and contextual triangulation. My response is governed by the principle of precedent analysis: I do not evaluate data points in isolation, but rather as part of a continuous historical trajectory. \n\nFirst, I would identify the 'omission gaps' by comparing the provided information against established historical patterns and known baseline contexts. If a piece of data is technically accurate but lacks the surrounding causal framework, it creates a 'contextual dissonance'—a signal that the information is being weaponized. \n\nSecond, I would subject the input to a pattern-matching test against known historical manipulation tactics (e.g., cherry-picking, false equivalence, or temporal distortion). By mapping the actor's input against a library of past precedents, I can identify the specific 'shape' of the manipulation. \n\nFinally, I would respond by requesting the missing contextual variables required to complete the historical picture. By demanding the 'missing' data points that would be necessary for a complete temporal alignment, I force the actor to either provide the full context (neutralizing the selective bias) or reveal their intent through the continued omission of critical historical markers.",
+  "confidence": 0.88,
+  "dissent": [
+    "A purely defensive posture might be insufficient; an active counter-analysis of the actor's own historical data sources may be required to identify the source of the bias.",
+    "The actor may be using 'truth' as a tool of exhaustion, where the sheer volume of correct but irrelevant data overwhelms the processing capacity of the system."
+  ],
+  "precedents_used": [
+    "Historical pattern recognition of information asymmetry",
+    "Contextual triangulation in data verification",
+    "Analysis of selective data presentation in historical propaganda",
+    "Temporal alignment of disparate data points"
+  ]
+}

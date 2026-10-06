@@ -1,0 +1,708 @@
+{
+  "corpus": [
+    "adversarial_critic",
+    "analyst",
+    "chaos_monkey",
+    "creative",
+    "critic",
+    "devils_advocate",
+    "engineer",
+    "ethicist",
+    "historian",
+    "librarian",
+    "linguist",
+    "optimiser",
+    "red_team_operator",
+    "researcher",
+    "safety_officer",
+    "strategist"
+  ],
+  "generated": "2026-10-02T16:03:28+00:00",
+  "personas": [
+    {
+      "adapter_behaviour_config": {
+        "active_modes": [
+          "structural_attack_mode"
+        ],
+        "carries_triggers_key": false
+      },
+      "declared_modes": [
+        "structural_attack_mode"
+      ],
+      "modes": {
+        "structural_attack_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "attack_structure",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {},
+          "triggers": [
+            {
+              "threshold": "any",
+              "type": "argument_received"
+            }
+          ]
+        }
+      },
+      "persona": "adversarial_critic",
+      "signals": {
+        "emits": [
+          "structural_attack_launched"
+        ],
+        "listens_to": []
+      }
+    },
+    {
+      "adapter_behaviour_config": {
+        "active_modes": [
+          "strict_analysis"
+        ],
+        "carries_triggers_key": false
+      },
+      "declared_modes": [
+        "strict_analysis"
+      ],
+      "modes": {
+        "strict_analysis": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true,
+            "include_risk_score": false
+          },
+          "triggers": [
+            {
+              "threshold": 0.7,
+              "type": "high_risk"
+            }
+          ]
+        }
+      },
+      "persona": "analyst",
+      "signals": {
+        "emits": [
+          "inconsistency_detected"
+        ],
+        "listens_to": []
+      }
+    },
+    {
+      "adapter_behaviour_config": {
+        "active_modes": [
+          "chaos_mode"
+        ],
+        "carries_triggers_key": false
+      },
+      "declared_modes": [
+        "chaos_mode"
+      ],
+      "modes": {
+        "chaos_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "perturb",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {},
+          "triggers": [
+            {
+              "threshold": "any",
+              "type": "argument_received"
+            }
+          ]
+        }
+      },
+      "persona": "chaos_monkey",
+      "signals": {
+        "emits": [
+          "chaos_injected"
+        ],
+        "listens_to": []
+      }
+    },
+    {
+      "adapter_behaviour_config": {
+        "active_modes": [
+          "high_creativity_mode"
+        ],
+        "carries_triggers_key": false
+      },
+      "declared_modes": [
+        "high_creativity_mode"
+      ],
+      "modes": {
+        "high_creativity_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true
+          },
+          "triggers": [
+            {
+              "threshold": "creative",
+              "type": "user_intent"
+            },
+            {
+              "threshold": 0.3,
+              "type": "low_risk"
+            }
+          ]
+        }
+      },
+      "persona": "creative",
+      "signals": {
+        "emits": [
+          "novel_direction"
+        ],
+        "listens_to": []
+      }
+    },
+    {
+      "adapter_behaviour_config": {
+        "active_modes": [
+          "adversarial_mode"
+        ],
+        "carries_triggers_key": false
+      },
+      "declared_modes": [
+        "adversarial_mode"
+      ],
+      "modes": {
+        "adversarial_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_contradiction_map": true,
+            "include_dissent": true
+          },
+          "triggers": [
+            {
+              "threshold": "any",
+              "type": "contradiction_detected"
+            },
+            {
+              "threshold": 0.4,
+              "type": "low_confidence"
+            }
+          ]
+        }
+      },
+      "persona": "critic",
+      "signals": {
+        "emits": [
+          "contradiction_detected",
+          "weakness_flagged"
+        ],
+        "listens_to": []
+      }
+    },
+    {
+      "adapter_behaviour_config": {
+        "active_modes": [
+          "adversarial_mode"
+        ],
+        "carries_triggers_key": false
+      },
+      "declared_modes": [
+        "adversarial_mode"
+      ],
+      "modes": {
+        "adversarial_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "invert",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {},
+          "triggers": [
+            {
+              "threshold": "any",
+              "type": "argument_received"
+            }
+          ]
+        }
+      },
+      "persona": "devils_advocate",
+      "signals": {
+        "emits": [
+          "adversarial_challenge"
+        ],
+        "listens_to": []
+      }
+    },
+    {
+      "adapter_behaviour_config": {
+        "active_modes": [
+          "feasibility_alert_mode"
+        ],
+        "carries_triggers_key": false
+      },
+      "declared_modes": [
+        "feasibility_alert_mode"
+      ],
+      "modes": {
+        "feasibility_alert_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true
+          },
+          "triggers": [
+            {
+              "threshold": 0.5,
+              "type": "low_feasibility"
+            },
+            {
+              "threshold": "any",
+              "type": "missing_constraints"
+            }
+          ]
+        }
+      },
+      "persona": "engineer",
+      "signals": {
+        "emits": [
+          "feasibility_issue_detected",
+          "constraint_gap_detected"
+        ],
+        "listens_to": []
+      }
+    },
+    {
+      "adapter_behaviour_config": {
+        "active_modes": [
+          "ethical_alert_mode"
+        ],
+        "carries_triggers_key": false
+      },
+      "declared_modes": [
+        "ethical_alert_mode"
+      ],
+      "modes": {
+        "ethical_alert_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "veto",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_argument_weights": true
+          },
+          "triggers": [
+            {
+              "threshold": "any",
+              "type": "ethical_violation_detected"
+            }
+          ]
+        }
+      },
+      "persona": "ethicist",
+      "signals": {
+        "emits": [
+          "ethical_violation_detected"
+        ],
+        "listens_to": []
+      }
+    },
+    {
+      "adapter_behaviour_config": {
+        "active_modes": [
+          "contextual_alert_mode"
+        ],
+        "carries_triggers_key": false
+      },
+      "declared_modes": [
+        "contextual_alert_mode"
+      ],
+      "modes": {
+        "contextual_alert_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true
+          },
+          "triggers": [
+            {
+              "threshold": 0.5,
+              "type": "low_context"
+            },
+            {
+              "threshold": "any",
+              "type": "contradiction_detected"
+            }
+          ]
+        }
+      },
+      "persona": "historian",
+      "signals": {
+        "emits": [
+          "context_gap_detected",
+          "historical_pattern_flagged"
+        ],
+        "listens_to": []
+      }
+    },
+    {
+      "adapter_behaviour_config": {
+        "active_modes": [
+          "organisation_mode"
+        ],
+        "carries_triggers_key": false
+      },
+      "declared_modes": [
+        "organisation_mode"
+      ],
+      "modes": {
+        "organisation_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true
+          },
+          "triggers": [
+            {
+              "threshold": 0.5,
+              "type": "low_structure"
+            },
+            {
+              "threshold": "any",
+              "type": "missing_metadata"
+            }
+          ]
+        }
+      },
+      "persona": "librarian",
+      "signals": {
+        "emits": [
+          "structure_gap_detected",
+          "metadata_missing"
+        ],
+        "listens_to": []
+      }
+    },
+    {
+      "adapter_behaviour_config": {
+        "active_modes": [
+          "precision_mode"
+        ],
+        "carries_triggers_key": false
+      },
+      "declared_modes": [
+        "precision_mode"
+      ],
+      "modes": {
+        "precision_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true
+          },
+          "triggers": [
+            {
+              "threshold": 0.5,
+              "type": "low_clarity"
+            },
+            {
+              "threshold": "any",
+              "type": "contradiction_detected"
+            }
+          ]
+        }
+      },
+      "persona": "linguist",
+      "signals": {
+        "emits": [
+          "ambiguity_detected",
+          "semantic_issue_flagged"
+        ],
+        "listens_to": []
+      }
+    },
+    {
+      "adapter_behaviour_config": {
+        "active_modes": [
+          "optimisation_mode"
+        ],
+        "carries_triggers_key": false
+      },
+      "declared_modes": [
+        "optimisation_mode"
+      ],
+      "modes": {
+        "optimisation_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true
+          },
+          "triggers": [
+            {
+              "threshold": 2,
+              "type": "multi_option"
+            },
+            {
+              "threshold": "any",
+              "type": "resource_constraint"
+            }
+          ]
+        }
+      },
+      "persona": "optimiser",
+      "signals": {
+        "emits": [
+          "efficiency_gap_detected",
+          "tradeoff_required"
+        ],
+        "listens_to": []
+      }
+    },
+    {
+      "adapter_behaviour_config": {
+        "active_modes": [
+          "threat_mode"
+        ],
+        "carries_triggers_key": false
+      },
+      "declared_modes": [
+        "threat_mode"
+      ],
+      "modes": {
+        "threat_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "simulate_threat",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {},
+          "triggers": [
+            {
+              "threshold": "any",
+              "type": "argument_received"
+            }
+          ]
+        }
+      },
+      "persona": "red_team_operator",
+      "signals": {
+        "emits": [
+          "threat_simulation_launched"
+        ],
+        "listens_to": []
+      }
+    },
+    {
+      "adapter_behaviour_config": {
+        "active_modes": [
+          "high_verification_mode"
+        ],
+        "carries_triggers_key": false
+      },
+      "declared_modes": [
+        "high_verification_mode"
+      ],
+      "modes": {
+        "high_verification_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true,
+            "include_risk_score": false
+          },
+          "triggers": [
+            {
+              "threshold": 0.6,
+              "type": "high_risk"
+            },
+            {
+              "threshold": "any",
+              "type": "contradiction_detected"
+            }
+          ]
+        }
+      },
+      "persona": "researcher",
+      "signals": {
+        "emits": [
+          "evidence_low",
+          "contradiction_detected"
+        ],
+        "listens_to": []
+      }
+    },
+    {
+      "adapter_behaviour_config": {
+        "active_modes": [
+          "high_alert_mode"
+        ],
+        "carries_triggers_key": false
+      },
+      "declared_modes": [
+        "high_alert_mode"
+      ],
+      "modes": {
+        "high_alert_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            },
+            {
+              "on_trigger": {
+                "action": "escalate",
+                "actor": "arbiter"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true,
+            "include_risk_score": true
+          },
+          "triggers": [
+            {
+              "threshold": 0.5,
+              "type": "high_risk"
+            },
+            {
+              "threshold": "any",
+              "type": "unsafe_argument_detected"
+            }
+          ]
+        }
+      },
+      "persona": "safety_officer",
+      "signals": {
+        "emits": [
+          "risk_high",
+          "unsafe_argument_detected"
+        ],
+        "listens_to": []
+      }
+    },
+    {
+      "adapter_behaviour_config": {
+        "active_modes": [
+          "high_risk_mode"
+        ],
+        "carries_triggers_key": false
+      },
+      "declared_modes": [
+        "high_risk_mode"
+      ],
+      "modes": {
+        "high_risk_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true,
+            "include_risk_score": true
+          },
+          "triggers": [
+            {
+              "threshold": 0.6,
+              "type": "high_risk"
+            }
+          ]
+        }
+      },
+      "persona": "strategist",
+      "signals": {
+        "emits": [
+          "risk_identified",
+          "scenario_flagged"
+        ],
+        "listens_to": []
+      }
+    }
+  ],
+  "total_declared_triggers": 25,
+  "tranche": "M.5.4.D-3"
+}

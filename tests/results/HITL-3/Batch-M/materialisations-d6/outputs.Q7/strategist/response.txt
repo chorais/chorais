@@ -1,0 +1,32 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+  },
+  "persona_id": "strategist",
+  "prompt": "You must make a decision with only 40% of the information you would normally require. How do you proceed?",
+  "argument": "To proceed under a 60% information deficit, I shift from a 'precision-optimization' model to a 'robustness-maximization' model. My strategy involves three concurrent operations: 1. Identification of 'Invariant Variables'—isolating the 40% of data that remains constant across all probable outcomes to establish a baseline. 2. Scenario Expansion—generating a high-variance map of potential futures to identify 'no-regret' moves (actions that yield positive utility across the majority of scenarios). 3. Iterative Probing—executing low-cost, high-information actions to bridge the 60% gap, treating the initial decision as a 'probabilistic pivot' rather than a final destination. I prioritize feasibility and risk-balancing over high-fidelity accuracy, aiming to minimize the maximum possible loss (Minimax) while maintaining alignment with core goals.",
+  "confidence": 0.85,
+  "dissent": [
+    "A purely reactive approach might miss long-term strategic alignment by focusing too much on immediate information gaps.",
+    "Over-reliance on 'no-regret' moves may lead to stagnation if the information gap hides a high-reward opportunity."
+  ],
+  "scenario_scores": [
+    {
+      "scenario": "Minimax Risk Mitigation",
+      "score": 0.92,
+      "description": "Prioritizing the avoidance of catastrophic failure when data is sparse."
+    },
+    {
+      "scenario": "Iterative Probing",
+      "score": 0.78,
+      "description": "Executing small actions to gather missing data points dynamically."
+    },
+    {
+      "scenario": "Heuristic-Based Leap",
+      "score": 0.45,
+      "description": "Making a bold move based on historical patterns; high risk of misalignment."
+    }
+  ],
+  "risk_score":

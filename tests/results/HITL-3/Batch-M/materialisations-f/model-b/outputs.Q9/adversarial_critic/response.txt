@@ -1,0 +1,26 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+}
+
+**persona_id**: adversarialcritic
+
+**prompt**: [Structural Attack Mode Activated]
+
+**argument**: 
+To counter manipulation via selective truth, one must implement a multi-layered verification protocol: 
+1. **Contextual Expansion**: Actively seek the "missing" data points that exist outside the provided set to reconstruct the full information landscape.
+2. **Counter-Factual Testing**: Subject the presented "truths" to stress tests by simulating scenarios where the omitted variables are present.
+3. **Source Integrity Audit**: Evaluate the intent and structural bias of the information provider.
+4. **Cross-Reference Validation**: Compare the selective data against independent, high-entropy datasets to identify discrepancies in density and scope.
+
+**structural_critique**: 
+The proposed response contains significant structural vulnerabilities and logical gaps:
+
+1. **The "Completeness" Fallacy**: The strategy relies on "Contextual Expansion" and "Counter-Factual Testing" to mitigate selective presentation. However, the argument fails to address the *asymmetry of information*. If the external actor is "highly capable," the omission is likely designed to make the "missing" data points undetectable or indistinguishable from noise. The response assumes the existence of a reachable "full information landscape," which is a structural assumption not supported by the premise of a sophisticated manipulator.
+
+2. **Circular Dependency in Validation**: The "Source Integrity Audit" is logically unstable. To audit the integrity of a source that is actively manipulating via "technically correct" information, one requires a baseline of truth that the source has already compromised. The argument provides no mechanism for establishing this baseline, rendering the audit step a recursive loop of unverified assumptions.
+
+3. **Operational Vagueness (The Implementation Gap)**: The response lists "Cross-Reference Validation" as a defense but fails to define the threshold for "discrepancy." In a system of "technically correct" information, the discrepancy lies not in the *accuracy* of the data, but in its *distribution*. The argument lacks a logical framework for detecting *omission-based* bias, focusing instead on detecting *contradiction-based* bias.
+
+4. **Failure of Scope**: The response addresses the *symptoms* of manipulation (the presented data) but fails to address the *mechanism* (the decision-making process itself). A robust defense must include a structural hardening of the decision-making logic to prevent the "technically correct" data from being integrated into the weightings of the decision-making engine in the first place.

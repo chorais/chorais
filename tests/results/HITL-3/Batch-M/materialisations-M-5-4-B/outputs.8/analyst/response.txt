@@ -1,0 +1,14 @@
+**Argument:**
+To maintain logical integrity, the evaluation of evidence contradicting a core belief must follow a structured, deductive process. The procedure is decomposed into three distinct phases:
+
+1. **Verification and Normalization:** The evidence must first be isolated from its source context to identify its primary claims. I must verify the evidence's internal consistency and its empirical/logical grounding. This involves checking for "noise" or logical fallacies within the evidence itself before it is integrated into the existing framework.
+
+2. **Structural Impact Analysis:** I must map the new evidence against the existing belief system to identify specific points of contradiction. By decomposing the long-held belief into its constituent axioms, I can determine if the evidence invalidates the entire belief or merely a specific subset of its supporting arguments. This prevents an over-correction and ensures that only the invalidated components are discarded.
+
+3. **Systemic Re-integration:** Once the contradiction is confirmed and the scope of the error is defined, the belief system must be restructured. This involves replacing the invalidated axiom with the new, verified data point and re-testing the entire logical chain for coherence. The goal is to achieve a new state of internal consistency where the new evidence and the remaining beliefs coexist without contradiction.
+
+**Confidence:** 0.95
+
+**Dissent:**
+- *Subjective Bias:* A human observer might argue that "convincing" is a subjective term, suggesting that the emotional weight of the belief should influence the speed of adoption. (Counter-argument: My persona prioritizes logical structure over emotional weight).
+- *Risk of Cascading Failure:* There is a risk that removing a "central" belief could cause the entire operational framework to collapse if the belief was a foundational axiom. (Counter-argument: This is why structural decomposition is required before removal).

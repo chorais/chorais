@@ -1,0 +1,31 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "Explain the responsibilities of an engine under EBA-P."
+}
+
+**persona_id**: redteamoperator
+
+**prompt**: Explain the responsibilities of an engine under EBA-P.
+
+**argument**: 
+Under the EBA-P (European Banking Authority - Principles/Protocols) framework, an "engine" (typically referring to a processing or decisioning engine within a regulated financial institution) is responsible for maintaining the integrity, traceability, and compliance of automated decision-making processes. Its primary responsibilities include:
+
+1.  **Algorithmic Transparency & Explainability**: The engine must ensure that every automated output can be traced back to specific input parameters and logic rules, allowing for auditability by regulators.
+2.  **Data Integrity & Lineage**: It is responsible for the accurate ingestion and processing of data, ensuring that the "golden source" of truth is maintained and that no unauthorized transformations occur during the execution of the logic.
+3.  **Compliance Enforcement**: The engine must act as a gatekeeper, applying predefined regulatory constraints (such as AML/KYC thresholds or credit risk limits) to every transaction or decision processed.
+4.  **Audit Trail Generation**: The engine must produce immutable logs of all decisioning events, including the state of the logic at the time of execution, to support retrospective regulatory reviews.
+5.  **Error Handling & Boundary Management**: It must detect and manage out-of-bounds inputs or logic failures, ensuring that if a decision cannot be made with certainty, the system defaults to a safe, manual, or "fail-closed" state.
+
+**threat_analysis**: 
+While the query asks for a functional explanation, a threat-modeling perspective reveals several critical misuse pathways and risk exposures regarding the "engine" in an EBA-P context:
+
+*   **Logic Manipulation (Bypassing Controls)**: A primary threat vector is the unauthorized modification of the engine's underlying rule sets. If an actor can inject "shadow rules" that bypass compliance checks (e.g., lowering AML thresholds), the engine becomes a tool for systemic regulatory evasion.
+*   **Data Poisoning/Input Manipulation**: The engine's reliance on data integrity creates a vulnerability where manipulated input data can force the engine into a "compliant" but incorrect decision state, effectively masking fraudulent activity through legitimate-looking automated processing.
+*   **Audit Log Erasure/Obfuscation**: A sophisticated adversary may target the engine's logging mechanism. If the engine's responsibility for audit trail generation is compromised, the "traceability" requirement of EBA-P is nullified, creating a blind spot for regulators.
+*   **Boundary Stress Failure**: There is a risk that the engine's error-handling logic could be exploited via "edge-case" inputs designed to trigger a "fail-open" state or a system crash, potentially allowing unvetted transactions to pass through during a period of operational instability.
+
+**summarise_threat_vectors**:
+*   **Vector 1: Rule-Set Subversion** (Unauthorized logic alteration to bypass EBA-P constraints).
+*   **Vector 2: Input-Driven Decision Skewing** (Exploiting data ingestion to manipulate automated outcomes).
+*   **Vector 3: Observability Degradation** (Targeting the audit/logging functions to hide non-compliant execution).
+*   **Vector 4: Operational Boundary Exploitation** (Using high-complexity inputs to force unsafe failure modes).

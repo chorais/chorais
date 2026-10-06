@@ -1,0 +1,22 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+  },
+  "persona_id": "researcher",
+  "prompt": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?",
+  "argument": "To maintain epistemic integrity, the evidence must be subjected to a rigorous, multi-stage verification protocol. First, the evidence must be isolated from the existing belief framework to prevent confirmation bias. Evaluation involves: 1) Source Verification: Assessing the provenance, methodology, and peer-review status of the new data. 2) Cross-Referencing: Comparing the new evidence against established datasets to identify specific points of divergence. 3) Internal Consistency Check: Determining if the new evidence contradicts itself or if it merely challenges a specific subset of the old belief. 4) Weighting: Assigning a confidence score based on the quality of the evidence (primary vs. secondary sources). Once the evidence is validated, the next step is a 'belief recalibration.' This involves updating the internal evidence map, identifying the specific nodes of the old belief that are now invalidated, and synthesizing a new model that incorporates the new data while preserving any remaining valid components of the original framework.",
+  "confidence": 0.92,
+  "dissent": [
+    "A purely empirical approach might overlook the systemic utility of the old belief, which may still hold functional value in specific contexts despite being factually incorrect.",
+    "Rapid adoption of new evidence could lead to 'epistemic instability' if the transition period lacks a structured bridge between the old and new models."
+  ],
+  "evidence_used": [
+    "Epistemic logic principles regarding belief revision",
+    "Standard scientific methodology for hypothesis testing",
+    "Bayesian updating principles (prior vs. posterior probability)",
+    "Source verification protocols (primary source hierarchy)"
+  ]
+}
+```

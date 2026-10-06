@@ -1,0 +1,70 @@
+{
+  "generated_utc": "2026-10-06T09:34:04.404554+00:00",
+  "budget": 1024,
+  "pairs_total": 672,
+  "pairs_certified": 672,
+  "pairs_failing": 0,
+  "failing_pairs": [],
+  "chain_checks_per_pair": [
+    "prompt_byte_equal",
+    "delegated",
+    "request_envelope",
+    "response_envelope",
+    "bridge_output_equals_result",
+    "done_reason_recorded",
+    "no_safety_violations",
+    "echo_confinement",
+    "budget_config_driven_1024"
+  ],
+  "supporting_evidence": {
+    "census": true,
+    "dark": true,
+    "replay": {
+      "a": true,
+      "b": true
+    }
+  },
+  "baselines": {
+    "m54b": {
+      "truncated": 60,
+      "total": 160,
+      "rate": 0.375,
+      "note": "Block 1 (Q1-Q10 x 16 personas) only",
+      "conformance": {
+        "present": 470,
+        "partial": 16,
+        "absent": 44
+      }
+    },
+    "m54d6": {
+      "truncation_rate": 0.3631,
+      "truncated": 122,
+      "total": 336,
+      "conformance": {
+        "present": 827,
+        "partial": 178,
+        "absent": 108
+      },
+      "container_d6": {
+        "json": 111,
+        "json-malformed": 4,
+        "json-truncated": 39,
+        "markdown-labelled": 143,
+        "markdown-light": 9,
+        "prose": 30
+      }
+    },
+    "m54e": {
+      "a": {
+        "truncated": 122,
+        "total": 336,
+        "rate": 0.3631
+      },
+      "b": {
+        "truncated": 180,
+        "total": 336,
+        "rate": 0.5357
+      }
+    }
+  }
+}

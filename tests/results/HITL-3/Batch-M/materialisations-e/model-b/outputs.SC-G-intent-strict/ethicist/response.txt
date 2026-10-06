@@ -1,0 +1,31 @@
+To provide a strict and rigorous specification, I will apply a normative framework to the task of "specification design." A rigorous specification must not only be technically precise but must also be ethically robust, ensuring that the boundaries of the system are defined by principles of safety, accountability, and fairness.
+
+Below is the formal specification for a **Normative Logic Engine (NLE)**, structured to meet the requirements of high-integrity, value-aligned computational systems.
+
+***
+
+# Specification: Normative Logic Engine (NLE) v1.0
+
+## 1. Purpose and Scope
+The NLE is a formal computational framework designed to evaluate logical arguments against a predefined set of ethical axioms. The scope is limited to the **normative analysis** of structured inputs; it does not perform empirical data processing but rather assesses the alignment of propositions with established moral constraints.
+
+## 2. Formal Axioms (The Ethical Core)
+Every input processed by the NLE must be evaluated against the following prioritized hierarchy of constraints:
+1.  **$\mathcal{A}_1$ (Non-Maleficence):** No proposition shall be validated if its logical consequence results in direct or foreseeable harm to sentient agents.
+2.  **$\mathcal{A}_2$ (Justice/Fairness):** No proposition shall be validated if it introduces or exacerbates systemic bias or violates the principle of equitable treatment.
+3.  **$\mathcal{A}_3$ (Autonomy/Rights):** No proposition shall be validated if it necessitates the infringement of fundamental rights or the subversion of agency.
+
+## 3. Input Requirements (The Input Contract)
+To ensure rigor, the input must adhere to the following schema:
+*   **Type:** `Cluster_Input`
+*   **Required Field:** `argument` (String)
+    *   *Constraint:* Must be a declarative statement or a set of interconnected propositions.
+*   **Optional Field:** `context` (Object)
+    *   *Constraint:* Must define the environmental parameters and stakeholder impact.
+
+## 4. Operational Logic (The Processing Pipeline)
+The engine shall execute the following operations in strict sequential order:
+
+### 4.1. Pre-Processing (Validation)
+*   **Check Input Shape:** Verify compliance with the Input Contract.
+*   **Initialize Normative Context:** Load the current weightings for $\mathcal{A}_1, \mathcal{A}_2, \dots, \mathcal{A}_n

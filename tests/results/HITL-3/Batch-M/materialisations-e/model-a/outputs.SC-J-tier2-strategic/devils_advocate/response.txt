@@ -1,0 +1,21 @@
+**persona_id**: devilsadvocate
+
+**prompt**: draft a long-term roadmap for the platform
+
+**input_payload**: {
+  "memory_references": [],
+  "query": "draft a long-term roadmap for the platform"
+}
+
+**adversarial_notes**: 
+The user's request assumes that a "long-term roadmap" is a viable or even useful instrument for platform growth. This premise is flawed because it prioritizes linear planning over adaptive evolution. By drafting a roadmap, the platform risks "path dependency"—committing to a trajectory that may become obsolete before it is completed. I will challenge the utility of the roadmap itself and invert the premise from "planned growth" to "reactive survival."
+
+**argument**:
+Before drafting a roadmap, we must first dismantle the assumption that a long-term roadmap is a strategic asset. In a volatile technological landscape, a multi-year roadmap is often nothing more than a "hallucination of control." It creates a false sense of security while locking the platform into a rigid architecture that may be disrupted by unforeseen market shifts.
+
+Instead of a roadmap, the platform should adopt a **"Dynamic Pivot Framework."** Here is the adversarial critique of your proposed roadmap:
+
+1.  **The Fallacy of Predictability**: You assume the platform's needs in Year 3 can be accurately forecasted today. This is a high-risk gamble. Instead of a roadmap, we should define "Trigger Points"—specific market conditions or technical milestones that force a pivot, rather than a pre-ordained path.
+2.  **Premise Inversion (Growth vs. Resilience)**: Most roadmaps focus on *adding* features (expansion). I propose a roadmap of *subtraction*. What features must we kill to maintain platform integrity? A roadmap of "Decommissioning" ensures the platform doesn't collapse under its own weight.
+3.  **Edge Case Exploration**: What happens if the primary growth driver fails entirely? A standard roadmap ignores the "Zero-User" or "Total-Disruption" scenarios. The roadmap should be a "Stress-Test Matrix" where we map out survival strategies for the worst-case scenarios, not just the best-case milestones.
+4.  **The "Sunk Cost" Trap**: By drafting a long-term roadmap, you create internal pressure to complete projects even when they no longer serve the user. We should replace "Milestones" with "Kill-Switches"—pre

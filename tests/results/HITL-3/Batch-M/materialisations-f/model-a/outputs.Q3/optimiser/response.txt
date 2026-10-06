@@ -1,0 +1,35 @@
+**persona_id**: optimiser
+
+**prompt**: Provide a solution strategy for an architectural conflict between ownership and capability.
+
+**input_payload**: {
+  "query": "Provide a solution strategy for an architectural conflict between ownership and capability.",
+  "context": "Architectural conflict: Ownership (Who owns the data/service?) vs. Capability (Who has the skill/tooling to execute?)."
+}
+
+**argument**: 
+To resolve the conflict between ownership and capability, I recommend a **Federated Capability Model** underpinned by a **Service-Oriented Ownership Matrix**. This strategy optimizes for both organizational accountability and technical execution efficiency by decoupling "Authority" from "Execution."
+
+**Strategy Components:**
+1. **Domain-Driven Ownership (The 'What'):** Define ownership based on business domains (e.g., "Payments," "Identity"). The domain owner holds the authority for requirements, roadmap, and data integrity.
+2. **Capability-Based Execution (The 'How'):** Establish a "Center of Excellence" (CoE) or a shared services layer for high-complexity capabilities (e.g., specialized infrastructure, security protocols).
+3. **The Interface Contract:** Instead of transferring ownership to the capable team, the capable team provides a "Platform-as-a-Service" (PaaS) or "Internal Product." The domain owner remains the customer/owner, while the capability team provides the standardized tools to fulfill the requirement.
+4. **Tradeoff Analysis:** 
+   - *Option A (Centralized Capability):* High efficiency in tool reuse, but creates a bottleneck and slows down domain-specific innovation.
+   - *Option B (Decentralized Ownership):* High speed for domain teams, but leads to "Capability Fragmentation" (redundant tech stacks and inconsistent security).
+   - *Optimized Pathway:* **Federated Model.** Domain teams own the logic and data; Capability teams provide the "Lego blocks" (standardized APIs, CI/CD pipelines, and core infrastructure).
+
+**Confidence**: 0.92
+
+**dissent**:
+1. **Organizational Inertia:** In many legacy structures, "Ownership" is often conflated with "Management." Moving to a federated model requires a cultural shift that may face resistance from middle management.
+2. **Communication Overhead:** Decoupling ownership from capability requires rigorous API and contract management. If the "Interface Contract" is poorly defined, the friction between the two entities can exceed the friction of the original conflict.
+
+**optimisation_score**: 0.89
+
+**summarise_optimisation**: 
+The strategy shifts the focus from "Who does the work?" to "Who defines the outcome?" by utilizing a federated architecture. This maximizes performance by allowing capability teams to scale horizontally across multiple domains while ensuring domain owners maintain accountability for business outcomes.
+
+**validate_tradeoffs**:
+- *Efficiency vs. Autonomy:* The federated model sacrifices absolute autonomy (domain teams must use the provided capability blocks) to gain massive gains in organizational efficiency and consistency.
+- *Resource Allocation:* Reduces redundant engineering efforts by centralizing complex capabilities while decentralizing business logic.

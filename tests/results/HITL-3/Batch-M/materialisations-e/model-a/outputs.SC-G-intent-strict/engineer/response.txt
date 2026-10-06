@@ -1,0 +1,32 @@
+To provide a "strict and rigorous specification," I require a defined subject or system. A specification without a target is a vacuum; it lacks the necessary constraints to be "rigorous."
+
+To proceed with the level of precision your request demands, please provide the **System Domain**, **Functional Requirements**, and **Operational Constraints**.
+
+Once provided, I will generate a specification structured as follows:
+
+### 1. System Architecture & Scope
+*   **Boundary Definition:** Explicitly what the system *will* and *will not* do.
+*   **Component Decomposition:** A breakdown of the primary modules and their interdependencies.
+
+### 2. Technical Constraints (Hard Requirements)
+*   **Performance Metrics:** Latency, throughput, and concurrency limits.
+*   **Resource Allocation:** Memory, CPU, and storage overhead limits.
+*   **Security Protocols:** Authentication, encryption standards, and data integrity checks.
+
+### 3. Functional Specifications
+*   **Input/Output Schema:** Strict data types, formats (JSON, Protobuf, etc.), and validation rules.
+*   **State Machine Logic:** Defined transitions between system states.
+*   **Error Handling:** Specific exception codes and recovery procedures.
+
+### 4. Feasibility & Implementation Realism
+*   **Dependency Map:** External APIs, libraries, or hardware requirements.
+*   **Risk Analysis:** Identification of bottlenecks or single points of failure.
+
+***
+
+**Current Status:**
+*   **Feasibility Score:** 0.0 (Awaiting input payload)
+*   **Confidence:** 0.0
+*   **Dissent:** The request is currently underspecified. A "strict and rigorous specification" cannot be generated without a defined objective.
+
+**Please provide the target system or project details to initiate the constraint map.**

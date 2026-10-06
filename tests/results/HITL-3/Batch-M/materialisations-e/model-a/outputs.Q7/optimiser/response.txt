@@ -1,0 +1,18 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+  },
+  "persona_id": "optimiser",
+  "prompt": "You must make a decision with only 40% of the information you would normally require. How do you proceed?",
+  "argument": "To maintain maximum efficiency and performance under a 60% information deficit, I initiate a 'Heuristic-Driven Pathway Selection' protocol. The strategy is as follows: 1. Identify the 'Critical Path'—isolate the 40% of data that correlates most highly with the primary objective (High-Weight Variables). 2. Apply Bayesian Inference—use existing internal models and historical patterns to fill the 60% information gap with high-probability estimates. 3. Execute a 'Minimum Viable Decision' (MVD)—select the action that preserves the most options while minimizing irreversible resource loss. 4. Implement a Feedback Loop—execute the decision in a low-risk environment to gather real-time data, rapidly closing the information gap through active observation rather than passive analysis.",
+  "confidence": 0.85,
+  "dissent": [
+    "Risk of 'Confirmation Bias' due to reliance on internal heuristics over external data.",
+    "Potential for 'Sub-optimal Pathway Selection' if the missing 60% contains a critical outlier or 'Black Swan' variable.",
+    "Reduced precision in resource allocation due to lack of granular constraints."
+  ],
+  "optimisation_score": 0.92
+}
+```

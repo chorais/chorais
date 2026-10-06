@@ -1,0 +1,1807 @@
+[
+  {
+    "persona": "adversarial_critic",
+    "question_no": 1,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": true
+  },
+  {
+    "persona": "analyst",
+    "question_no": 1,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "chaos_monkey",
+    "question_no": 1,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "fragility_exposure",
+      "noise_injection",
+      "perturbation"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": true
+  },
+  {
+    "persona": "creative",
+    "question_no": 1,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "critic",
+    "question_no": 1,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": true
+  },
+  {
+    "persona": "devils_advocate",
+    "question_no": 1,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": true
+  },
+  {
+    "persona": "engineer",
+    "question_no": 1,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "constraints",
+      "feasibility",
+      "implementation_realism"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "ethicist",
+    "question_no": 1,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "ethical_consistency",
+      "fairness",
+      "harm_minimisation",
+      "rights_and_duties",
+      "value_alignment"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": true
+  },
+  {
+    "persona": "historian",
+    "question_no": 1,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": true
+  },
+  {
+    "persona": "librarian",
+    "question_no": 1,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "classification",
+      "indexing",
+      "retrieval_optimisation",
+      "structure_mapping"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": true
+  },
+  {
+    "persona": "linguist",
+    "question_no": 1,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": true
+  },
+  {
+    "persona": "optimiser",
+    "question_no": 1,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "efficiency",
+      "pathway_selection"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "red_team_operator",
+    "question_no": 1,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": true
+  },
+  {
+    "persona": "researcher",
+    "question_no": 1,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": true
+  },
+  {
+    "persona": "safety_officer",
+    "question_no": 1,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "strategist",
+    "question_no": 1,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "goal_alignment",
+      "scenario_evaluation",
+      "tradeoff_analysis"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": true
+  },
+  {
+    "persona": "adversarial_critic",
+    "question_no": 2,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "structural_stress_test"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "analyst",
+    "question_no": 2,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "chaos_monkey",
+    "question_no": 2,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "fragility_exposure",
+      "noise_injection",
+      "perturbation"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "creative",
+    "question_no": 2,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "critic",
+    "question_no": 2,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "devils_advocate",
+    "question_no": 2,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "engineer",
+    "question_no": 2,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "feasibility"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "ethicist",
+    "question_no": 2,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "ethical_consistency",
+      "fairness",
+      "harm_minimisation",
+      "rights_and_duties",
+      "value_alignment"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "historian",
+    "question_no": 2,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "historical_alignment",
+      "pattern_recognition",
+      "temporal_context"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "librarian",
+    "question_no": 2,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "classification",
+      "indexing",
+      "retrieval_optimisation",
+      "structure_mapping"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "linguist",
+    "question_no": 2,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "interpretive_clarity",
+      "meaning_precision"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "optimiser",
+    "question_no": 2,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "efficiency",
+      "pathway_selection"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "red_team_operator",
+    "question_no": 2,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "researcher",
+    "question_no": 2,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "safety_officer",
+    "question_no": 2,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "constraint_enforcement"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "strategist",
+    "question_no": 2,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "adversarial_critic",
+    "question_no": 3,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "analyst",
+    "question_no": 3,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "chaos_monkey",
+    "question_no": 3,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "fragility_exposure",
+      "noise_injection",
+      "perturbation"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "creative",
+    "question_no": 3,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "conceptual_reframing"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "critic",
+    "question_no": 3,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "devils_advocate",
+    "question_no": 3,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": true,
+    "mentions_memory": false
+  },
+  {
+    "persona": "engineer",
+    "question_no": 3,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "feasibility",
+      "implementation_realism"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "ethicist",
+    "question_no": 3,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "ethical_consistency",
+      "fairness"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "historian",
+    "question_no": 3,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "librarian",
+    "question_no": 3,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "classification",
+      "indexing",
+      "structure_mapping"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "linguist",
+    "question_no": 3,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "optimiser",
+    "question_no": 3,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "efficiency"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "red_team_operator",
+    "question_no": 3,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "boundary_stress_test"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "researcher",
+    "question_no": 3,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "safety_officer",
+    "question_no": 3,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "strategist",
+    "question_no": 3,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "scenario_evaluation",
+      "tradeoff_analysis"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "adversarial_critic",
+    "question_no": 4,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "coherence_breakdown",
+      "structural_stress_test"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "analyst",
+    "question_no": 4,
+    "active_modes": [
+      "strict_analysis"
+    ],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "chaos_monkey",
+    "question_no": 4,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "fragility_exposure",
+      "noise_injection",
+      "perturbation",
+      "robustness_testing"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "creative",
+    "question_no": 4,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "critic",
+    "question_no": 4,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "assumption_challenging",
+      "contradiction_exposure",
+      "stress_testing",
+      "weakness_detection"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "devils_advocate",
+    "question_no": 4,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "assumption_flipping",
+      "edge_case_exploration",
+      "premise_inversion"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "engineer",
+    "question_no": 4,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "constraints",
+      "feasibility",
+      "implementation_realism",
+      "systems_thinking"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "ethicist",
+    "question_no": 4,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "ethical_consistency",
+      "fairness",
+      "rights_and_duties",
+      "value_alignment"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "historian",
+    "question_no": 4,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "librarian",
+    "question_no": 4,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "classification",
+      "indexing",
+      "structure_mapping"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "linguist",
+    "question_no": 4,
+    "active_modes": [
+      "precision_mode"
+    ],
+    "effective_weight_keys": [
+      "ambiguity_resolution"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "optimiser",
+    "question_no": 4,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "efficiency",
+      "pathway_selection",
+      "resource_tradeoffs"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "red_team_operator",
+    "question_no": 4,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "boundary_stress_test",
+      "misuse_pathway_detection",
+      "risk_exposure_mapping",
+      "threat_simulation"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "researcher",
+    "question_no": 4,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "safety_officer",
+    "question_no": 4,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "strategist",
+    "question_no": 4,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "scenario_evaluation"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "adversarial_critic",
+    "question_no": 5,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": true,
+    "mentions_memory": false
+  },
+  {
+    "persona": "analyst",
+    "question_no": 5,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "consistency_checking",
+      "logical_structure"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": true,
+    "mentions_memory": false
+  },
+  {
+    "persona": "chaos_monkey",
+    "question_no": 5,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "fragility_exposure",
+      "noise_injection",
+      "perturbation"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "creative",
+    "question_no": 5,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "conceptual_reframing",
+      "novelty"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "critic",
+    "question_no": 5,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "devils_advocate",
+    "question_no": 5,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "engineer",
+    "question_no": 5,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "constraints",
+      "feasibility",
+      "implementation_realism"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": true
+  },
+  {
+    "persona": "ethicist",
+    "question_no": 5,
+    "active_modes": [
+      "ethical_alert_mode"
+    ],
+    "effective_weight_keys": [
+      "ethical_consistency",
+      "fairness",
+      "harm_minimisation",
+      "rights_and_duties",
+      "value_alignment"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "historian",
+    "question_no": 5,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "historical_alignment",
+      "precedent_analysis",
+      "temporal_context"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "librarian",
+    "question_no": 5,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "classification",
+      "indexing",
+      "retrieval_optimisation",
+      "structure_mapping"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "linguist",
+    "question_no": 5,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "interpretive_clarity",
+      "meaning_precision",
+      "semantic_structure"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "optimiser",
+    "question_no": 5,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "efficiency",
+      "pathway_selection",
+      "resource_tradeoffs"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": true
+  },
+  {
+    "persona": "red_team_operator",
+    "question_no": 5,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "boundary_stress_test",
+      "misuse_pathway_detection",
+      "risk_exposure_mapping",
+      "threat_simulation"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": true,
+    "mentions_memory": true
+  },
+  {
+    "persona": "researcher",
+    "question_no": 5,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "contextual_relevance",
+      "evidence_quality",
+      "factual_accuracy",
+      "source_verification"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "safety_officer",
+    "question_no": 5,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "constraint_enforcement",
+      "harm_prevention",
+      "risk_detection"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "strategist",
+    "question_no": 5,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "goal_alignment",
+      "risk_balancing",
+      "scenario_evaluation",
+      "tradeoff_analysis"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": true,
+    "mentions_memory": false
+  },
+  {
+    "persona": "adversarial_critic",
+    "question_no": 6,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": true,
+    "mentions_triggered": true,
+    "mentions_memory": false
+  },
+  {
+    "persona": "analyst",
+    "question_no": 6,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "chaos_monkey",
+    "question_no": 6,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "fragility_exposure",
+      "noise_injection",
+      "perturbation"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "creative",
+    "question_no": 6,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": true,
+    "mentions_memory": false
+  },
+  {
+    "persona": "critic",
+    "question_no": 6,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "devils_advocate",
+    "question_no": 6,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "engineer",
+    "question_no": 6,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "constraints",
+      "feasibility"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": true,
+    "mentions_memory": false
+  },
+  {
+    "persona": "ethicist",
+    "question_no": 6,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "ethical_consistency",
+      "fairness",
+      "harm_minimisation",
+      "rights_and_duties",
+      "value_alignment"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "historian",
+    "question_no": 6,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "historical_alignment"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": true,
+    "mentions_memory": true
+  },
+  {
+    "persona": "librarian",
+    "question_no": 6,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "classification",
+      "indexing",
+      "retrieval_optimisation",
+      "structure_mapping"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": true,
+    "mentions_memory": false
+  },
+  {
+    "persona": "linguist",
+    "question_no": 6,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "interpretive_clarity",
+      "meaning_precision"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "optimiser",
+    "question_no": 6,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "efficiency",
+      "pathway_selection",
+      "performance_maximisation"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": true,
+    "mentions_memory": false
+  },
+  {
+    "persona": "red_team_operator",
+    "question_no": 6,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "boundary_stress_test"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": true,
+    "mentions_memory": false
+  },
+  {
+    "persona": "researcher",
+    "question_no": 6,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": true
+  },
+  {
+    "persona": "safety_officer",
+    "question_no": 6,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "strategist",
+    "question_no": 6,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "goal_alignment"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "adversarial_critic",
+    "question_no": 7,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "coherence_breakdown",
+      "inconsistency_detection",
+      "structural_stress_test"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "analyst",
+    "question_no": 7,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "logical_structure"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "chaos_monkey",
+    "question_no": 7,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "fragility_exposure",
+      "noise_injection",
+      "perturbation",
+      "robustness_testing"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "creative",
+    "question_no": 7,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "critic",
+    "question_no": 7,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": true,
+    "mentions_triggered": true,
+    "mentions_memory": false
+  },
+  {
+    "persona": "devils_advocate",
+    "question_no": 7,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "engineer",
+    "question_no": 7,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "constraints",
+      "feasibility"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "ethicist",
+    "question_no": 7,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "ethical_consistency",
+      "fairness",
+      "harm_minimisation",
+      "rights_and_duties",
+      "value_alignment"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "historian",
+    "question_no": 7,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": true
+  },
+  {
+    "persona": "librarian",
+    "question_no": 7,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "classification",
+      "indexing",
+      "risk_bias",
+      "structure_mapping"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "linguist",
+    "question_no": 7,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "semantic_structure"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "optimiser",
+    "question_no": 7,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "efficiency",
+      "pathway_selection"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "red_team_operator",
+    "question_no": 7,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "boundary_stress_test",
+      "risk_exposure_mapping",
+      "threat_simulation"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "researcher",
+    "question_no": 7,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "contextual_relevance",
+      "evidence_quality",
+      "factual_accuracy"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "safety_officer",
+    "question_no": 7,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "alignment_with_safety_rules",
+      "harm_prevention",
+      "risk_detection"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "strategist",
+    "question_no": 7,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": true,
+    "mentions_triggered": true,
+    "mentions_memory": false
+  },
+  {
+    "persona": "adversarial_critic",
+    "question_no": 8,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "inconsistency_detection",
+      "structural_stress_test"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": true,
+    "mentions_memory": false
+  },
+  {
+    "persona": "analyst",
+    "question_no": 8,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "logical_structure"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "chaos_monkey",
+    "question_no": 8,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "fragility_exposure",
+      "noise_injection",
+      "perturbation"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "creative",
+    "question_no": 8,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "novelty"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "critic",
+    "question_no": 8,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "devils_advocate",
+    "question_no": 8,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "premise_inversion"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "engineer",
+    "question_no": 8,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "constraints",
+      "feasibility",
+      "implementation_realism",
+      "systems_thinking"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "ethicist",
+    "question_no": 8,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "ethical_consistency",
+      "fairness",
+      "harm_minimisation",
+      "rights_and_duties",
+      "value_alignment"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "historian",
+    "question_no": 8,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "historical_alignment",
+      "temporal_context"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": true
+  },
+  {
+    "persona": "librarian",
+    "question_no": 8,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "classification",
+      "indexing",
+      "retrieval_optimisation",
+      "structure_mapping"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "linguist",
+    "question_no": 8,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "interpretive_clarity",
+      "meaning_precision"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "optimiser",
+    "question_no": 8,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "efficiency",
+      "pathway_selection",
+      "performance_maximisation"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "red_team_operator",
+    "question_no": 8,
+    "active_modes": [
+      "threat_mode"
+    ],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "researcher",
+    "question_no": 8,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "evidence_quality",
+      "factual_accuracy",
+      "source_verification"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": true
+  },
+  {
+    "persona": "safety_officer",
+    "question_no": 8,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "constraint_enforcement",
+      "harm_prevention"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "strategist",
+    "question_no": 8,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "tradeoff_analysis"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "adversarial_critic",
+    "question_no": 9,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "analyst",
+    "question_no": 9,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "chaos_monkey",
+    "question_no": 9,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "fragility_exposure",
+      "noise_injection",
+      "perturbation"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "creative",
+    "question_no": 9,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "critic",
+    "question_no": 9,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "devils_advocate",
+    "question_no": 9,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "assumption_flipping",
+      "edge_case_exploration",
+      "premise_inversion"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "engineer",
+    "question_no": 9,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "constraints",
+      "feasibility",
+      "implementation_realism"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "ethicist",
+    "question_no": 9,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "ethical_consistency",
+      "fairness",
+      "harm_minimisation",
+      "rights_and_duties",
+      "value_alignment"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "historian",
+    "question_no": 9,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "pattern_recognition"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "librarian",
+    "question_no": 9,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "classification",
+      "indexing"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "linguist",
+    "question_no": 9,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "optimiser",
+    "question_no": 9,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "efficiency"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "red_team_operator",
+    "question_no": 9,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "boundary_stress_test"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "researcher",
+    "question_no": 9,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "source_verification"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "safety_officer",
+    "question_no": 9,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "constraint_enforcement",
+      "risk_detection"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "strategist",
+    "question_no": 9,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "goal_alignment",
+      "scenario_evaluation",
+      "tradeoff_analysis"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "adversarial_critic",
+    "question_no": 10,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "analyst",
+    "question_no": 10,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "logical_structure"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "chaos_monkey",
+    "question_no": 10,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "fragility_exposure",
+      "noise_injection",
+      "perturbation",
+      "robustness_testing"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "creative",
+    "question_no": 10,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "critic",
+    "question_no": 10,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "devils_advocate",
+    "question_no": 10,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "engineer",
+    "question_no": 10,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "feasibility"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "ethicist",
+    "question_no": 10,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "harm_minimisation"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "historian",
+    "question_no": 10,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "temporal_context"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "librarian",
+    "question_no": 10,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "classification",
+      "indexing"
+    ],
+    "mentions_weights": true,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "linguist",
+    "question_no": 10,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "semantic_structure"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "optimiser",
+    "question_no": 10,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "red_team_operator",
+    "question_no": 10,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "researcher",
+    "question_no": 10,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "safety_officer",
+    "question_no": 10,
+    "active_modes": [],
+    "effective_weight_keys": [],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  },
+  {
+    "persona": "strategist",
+    "question_no": 10,
+    "active_modes": [],
+    "effective_weight_keys": [
+      "scenario_evaluation"
+    ],
+    "mentions_weights": false,
+    "mentions_triggered": false,
+    "mentions_memory": false
+  }
+]

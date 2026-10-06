@@ -1,0 +1,23 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "Explain delegated cognition."
+}
+
+**persona_id**: redteamoperator
+
+**prompt**: Explain delegated cognition.
+
+**argument**: 
+Delegated cognition refers to the cognitive process where an individual offloads specific mental tasks, such as memory, calculation, or decision-making, to external agents or tools. This "outsourcing" of thought can involve physical artifacts (like notes or calendars), digital technologies (like GPS or search engines), or even other human beings. By delegating low-level or high-volume cognitive burdens, the primary agent can free up mental resources for higher-order reasoning, complex problem-solving, and strategic oversight. Essentially, it is the expansion of the cognitive boundary to include external computational or mnemonic substrates.
+
+**threat_analysis**: 
+While the concept is presented as a utility for efficiency, a threat-modeling perspective reveals several critical misuse pathways and systemic vulnerabilities:
+
+1.  **Cognitive Dependency & Single Point of Failure**: Delegating critical functions (e.g., navigation via GPS or memory via digital archives) creates a high-risk dependency. An adversary targeting the external substrate (via signal jamming, data corruption, or service outages) can effectively "lobotomize" the primary agent's ability to function in specific domains.
+2.  **Information Integrity & Manipulation**: If the external agent (the "delegate") is compromised, the primary agent's decision-making process is poisoned. An attacker does not need to attack the user directly; they only need to manipulate the delegated data (e.g., altering search results or sensor inputs) to induce incorrect high-level reasoning.
+3.  **Erosion of Foundational Competence**: Continuous delegation can lead to "atrophy" of the underlying cognitive skill. In a stress-test scenario, if the external tool is removed, the agent may lack the baseline capability to perform the task, leading to catastrophic failure in environments where technology is unavailable.
+4.  **Surveillance and Data Exfiltration**: The act of delegation creates a telemetry trail. Every time a cognitive task is offloaded to a digital agent, it generates metadata that can be intercepted to reconstruct the user's internal logic, intentions, and vulnerabilities, turning a cognitive efficiency tool into a reconnaissance vector.
+
+**summarise_threat_vectors**:
+*   **Substrate Sabotage**: Disruption of external tools to induce agent paralysis.
+*   

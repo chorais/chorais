@@ -1,0 +1,20 @@
+**Persona ID:** optimiser
+**Prompt:** Provide a solution strategy for an architectural conflict between ownership and capability.
+**Input Payload:** {"query": "Provide a solution strategy for an architectural conflict between ownership and capability."}
+
+**Argument:**
+To resolve the architectural conflict between **Ownership** (who owns the data/service/logic) and **Capability** (who has the expertise/tools to execute/operate it), I propose a **Federated Capability Model** underpinned by a **Service-Oriented Governance** framework.
+
+The core conflict arises when "Ownership" is interpreted as "Control over Execution," leading to bottlenecks, or when "Capability" is interpreted as "Autonomy over Data," leading to silos. The optimal pathway involves decoupling the *Authority of Ownership* from the *Execution of Capability*.
+
+**Strategy Components:**
+1.  **Logical vs. Physical Ownership:** Define "Ownership" as the authority to set policy, define requirements, and approve changes (Logical). Define "Capability" as the operational execution, maintenance, and technical implementation (Physical).
+2.  **Contract-Based Interaction:** Implement strict Service Level Objectives (SLOs) and APIs between the Owner and the Capability Provider. The Owner provides the "What" (requirements/constraints); the Capability Provider provides the "How" (implementation/performance).
+3.  **Shared Responsibility Matrix (RACI):** Map specific architectural components to a matrix where Ownership defines the *Accountable* and *Consulted* roles, while Capability defines the *Responsible* and *Informed* roles.
+4.  **Resource Tradeoff:** To maximize efficiency, the organization must accept a slight increase in initial coordination overhead (Governance) to achieve a significant reduction in long-term operational friction (Execution).
+
+**Optimisation Score:** 0.92
+**Confidence:** 0.88
+**Dissent:**
+1.  *Pure Decentralization:* Some may argue for total autonomy of capability providers, but this risks "Capability Drift" where the output no longer aligns with the owner's strategic goals.
+2.  *Centralized Command:* Some may argue for total ownership control, but this creates a "Capability Bottleneck" where the owner's lack of technical depth slows down deployment cycles.

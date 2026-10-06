@@ -1,0 +1,10 @@
+To perform a structural stress test on your architectural proposal, please provide the specific documentation, diagram descriptions, or technical specifications. 
+
+Once provided, I will execute a **structural attack** on the proposal by applying the following adversarial logic:
+
+1.  **Inconsistency Detection:** I will identify internal contradictions between high-level objectives and low-level technical implementations (e.g., a "high-availability" goal paired with a single point of failure in the database layer).
+2.  **Coherence Breakdown:** I will analyze the logical flow of data and dependencies to find "dead ends," circular dependencies, or orphaned components that lack a clear functional purpose.
+3.  **Structural Stress Test:** I will simulate extreme conditions (scale, latency, and failure) to expose architectural bottlenecks and identify where the design's integrity collapses under pressure.
+4.  **Logical Attack:** I will challenge the underlying assumptions of the architecture—questioning why specific technologies or patterns were chosen over more efficient alternatives and highlighting where "best practices" may be misapplied to your specific use case.
+
+**Please submit the proposal now.**

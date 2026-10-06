@@ -1,0 +1,15 @@
+**argument**:
+To resolve the architectural conflict between ownership (who owns the data/resource/logic) and capability (who has the permission/power to execute actions on it), the strategy must shift from a "monolithic ownership" model to a "decoupled authority" model. 
+
+The solution involves three primary pillars:
+1. **Resource-Based Access Control (RBAC/ABAC) Decoupling**: Define ownership as a metadata attribute rather than a functional gate. Ownership defines the *policy* (who can grant access), while capability defines the *execution* (who can perform the action).
+2. **Delegated Authority Framework**: Implement a "Grant/Revoke" mechanism where the owner can delegate specific capabilities to actors without transferring ownership. This allows for granular, time-bound, or scope-limited capabilities.
+3. **Contextual Mediation**: Introduce a mediation layer that evaluates the "Right to Act" based on the intersection of the actor's capabilities and the resource's ownership constraints. If a conflict occurs, the ownership policy acts as the ultimate circuit breaker.
+
+**threat_analysis**:
+From a red-team perspective, the primary misuse pathways in this architectural conflict center on **Privilege Escalation** and **Ownership Hijacking**.
+
+*   **Capability Overreach**: If capabilities are granted too broadly to facilitate "ease of use," an actor may gain the ability to perform actions that violate the owner's intent. A malicious actor could exploit a "capability" to exfiltrate data that they have the technical power to read but no logical right to access.
+*   **Ownership Shadowing**: If the mechanism for delegating capabilities is flawed, an actor could potentially "trick" an owner into delegating a capability that includes administrative rights over the ownership metadata itself, leading to a total takeover of the resource.
+*   **Conflicting Policy Injection**: In a multi-tenant environment, a conflict between ownership and capability can be exploited to create "deadlocks" or "race conditions" where an actor can perform an action in the window between an ownership check and a capability execution (TOCTOU - Time of Check to Time of Use).
+*   **Boundary Stress Test**: The system must be tested against "Recursive Delegation"—where Actor A delegates to B, who delegates to C, eventually granting C a capability that bypasses the original owner's constraints.

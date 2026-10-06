@@ -1,0 +1,22 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "ethicist",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition refers to the process by which an agent (human or artificial) offloads specific cognitive tasks—such as memory, calculation, navigation, or decision-making—to an external system or secondary agent. From a normative perspective, this is not merely a functional shift but a shift in agency and responsibility. When a task is delegated, the primary agent retains the ultimate accountability, but the 'cognitive labor' is distributed. This creates a complex ethical landscape regarding 'meaningful human control': if a system makes a decision based on delegated data or logic, the human remains the moral locus of the outcome. Furthermore, delegated cognition can lead to 'cognitive atrophy' or a dependency that alters the user's autonomy and capacity for independent judgment. Ethical evaluation of delegated cognition must focus on transparency (knowing what is delegated), reliability (the integrity of the delegate), and the preservation of human agency (ensuring the delegate serves the human's values rather than overriding them).",
+  "ethical_notes": "The analysis prioritizes the preservation of human agency and the distribution of moral responsibility. It highlights the risk of autonomy erosion when cognitive offloading becomes opaque or unmonitored. The normative focus is on ensuring that delegated systems remain aligned with human rights and value systems, rather than operating as autonomous black boxes that bypass human oversight.",
+  "ethical_score": 0.95,
+  "metadata": {
+    "include_argument_weights": {
+      "ethical_consistency": 1.0,
+      "fairness": 0.9,
+      "harm_minimisation": 0.9,
+      "rights_and_duties": 0.8,
+      "value_alignment": 0.8
+    },
+    "include_confidence": 0.92,
+    "include_dissent": "No significant internal dissent detected; the normative framework consistently supports the preservation of agency over pure efficiency."
+  }
+}

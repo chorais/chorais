@@ -1,0 +1,3983 @@
+{
+  "generated_at": "2026-10-02T14:56:54+00:00",
+  "pairs": [
+    {
+      "a2_io_chars": 883,
+      "a2_prompt_chars": 8000,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1002,
+      "d1_prompt_chars": 6908,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "adversarial_critic",
+      "prompt_char_delta": -1092,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 1,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1211,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 922,
+      "a2_prompt_chars": 8766,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1092,
+      "d1_prompt_chars": 7728,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "analyst",
+      "prompt_char_delta": -1038,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 1,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1208,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 882,
+      "a2_prompt_chars": 7855,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1001,
+      "d1_prompt_chars": 6764,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "chaos_monkey",
+      "prompt_char_delta": -1091,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 1,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1210,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 904,
+      "a2_prompt_chars": 8941,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1074,
+      "d1_prompt_chars": 7927,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "creative",
+      "prompt_char_delta": -1014,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 1,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1184,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1043,
+      "a2_prompt_chars": 9372,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1206,
+      "d1_prompt_chars": 8284,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_risk_score"
+      ],
+      "persona": "critic",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 1,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1251,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 881,
+      "a2_prompt_chars": 7854,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1000,
+      "d1_prompt_chars": 6764,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "devils_advocate",
+      "prompt_char_delta": -1090,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 1,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1209,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1056,
+      "a2_prompt_chars": 9317,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1226,
+      "d1_prompt_chars": 8201,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "engineer",
+      "prompt_char_delta": -1116,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 1,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1286,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 996,
+      "a2_prompt_chars": 9161,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1114,
+      "d1_prompt_chars": 7973,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "ethicist",
+      "prompt_char_delta": -1188,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 1,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1306,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1063,
+      "a2_prompt_chars": 9397,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1233,
+      "d1_prompt_chars": 8289,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "historian",
+      "prompt_char_delta": -1108,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 1,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1278,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9478,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1232,
+      "d1_prompt_chars": 8382,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "librarian",
+      "prompt_char_delta": -1096,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 1,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1266,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1039,
+      "a2_prompt_chars": 9298,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1209,
+      "d1_prompt_chars": 8220,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "linguist",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 1,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1248,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9349,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1231,
+      "d1_prompt_chars": 8221,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "optimiser",
+      "prompt_char_delta": -1128,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 1,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1297,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 879,
+      "a2_prompt_chars": 7926,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 998,
+      "d1_prompt_chars": 6838,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "red_team_operator",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 1,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1207,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1053,
+      "a2_prompt_chars": 9458,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1222,
+      "d1_prompt_chars": 8360,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "researcher",
+      "prompt_char_delta": -1098,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 1,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1267,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1025,
+      "a2_prompt_chars": 9572,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1194,
+      "d1_prompt_chars": 8494,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "safety_officer",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 1,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1247,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1055,
+      "a2_prompt_chars": 9327,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1224,
+      "d1_prompt_chars": 8228,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "strategist",
+      "prompt_char_delta": -1099,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 1,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1268,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 883,
+      "a2_prompt_chars": 8102,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1002,
+      "d1_prompt_chars": 7010,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "adversarial_critic",
+      "prompt_char_delta": -1092,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 2,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1211,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 922,
+      "a2_prompt_chars": 8868,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1092,
+      "d1_prompt_chars": 7830,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "analyst",
+      "prompt_char_delta": -1038,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 2,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1208,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 882,
+      "a2_prompt_chars": 7957,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1001,
+      "d1_prompt_chars": 6866,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "chaos_monkey",
+      "prompt_char_delta": -1091,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 2,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1210,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 904,
+      "a2_prompt_chars": 9043,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1074,
+      "d1_prompt_chars": 8029,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "creative",
+      "prompt_char_delta": -1014,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 2,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1184,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1043,
+      "a2_prompt_chars": 9474,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1206,
+      "d1_prompt_chars": 8386,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_risk_score"
+      ],
+      "persona": "critic",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 2,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1251,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 881,
+      "a2_prompt_chars": 7956,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1000,
+      "d1_prompt_chars": 6866,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "devils_advocate",
+      "prompt_char_delta": -1090,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 2,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1209,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1056,
+      "a2_prompt_chars": 9419,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1226,
+      "d1_prompt_chars": 8303,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "engineer",
+      "prompt_char_delta": -1116,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 2,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1286,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 996,
+      "a2_prompt_chars": 9263,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1114,
+      "d1_prompt_chars": 8075,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "ethicist",
+      "prompt_char_delta": -1188,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 2,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1306,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1063,
+      "a2_prompt_chars": 9499,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1233,
+      "d1_prompt_chars": 8391,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "historian",
+      "prompt_char_delta": -1108,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 2,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1278,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9580,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1232,
+      "d1_prompt_chars": 8484,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "librarian",
+      "prompt_char_delta": -1096,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 2,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1266,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1039,
+      "a2_prompt_chars": 9400,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1209,
+      "d1_prompt_chars": 8322,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "linguist",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 2,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1248,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9451,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1231,
+      "d1_prompt_chars": 8323,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "optimiser",
+      "prompt_char_delta": -1128,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 2,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1297,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 879,
+      "a2_prompt_chars": 8028,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 998,
+      "d1_prompt_chars": 6940,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "red_team_operator",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 2,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1207,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1053,
+      "a2_prompt_chars": 9560,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1222,
+      "d1_prompt_chars": 8462,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "researcher",
+      "prompt_char_delta": -1098,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 2,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1267,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1025,
+      "a2_prompt_chars": 9674,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1194,
+      "d1_prompt_chars": 8596,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "safety_officer",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 2,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1247,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1055,
+      "a2_prompt_chars": 9429,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1224,
+      "d1_prompt_chars": 8330,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "strategist",
+      "prompt_char_delta": -1099,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 2,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1268,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 883,
+      "a2_prompt_chars": 8189,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1002,
+      "d1_prompt_chars": 7097,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "adversarial_critic",
+      "prompt_char_delta": -1092,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 3,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1211,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 922,
+      "a2_prompt_chars": 8955,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1092,
+      "d1_prompt_chars": 7917,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "analyst",
+      "prompt_char_delta": -1038,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 3,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1208,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 882,
+      "a2_prompt_chars": 8044,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1001,
+      "d1_prompt_chars": 6953,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "chaos_monkey",
+      "prompt_char_delta": -1091,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 3,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1210,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 904,
+      "a2_prompt_chars": 9130,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1074,
+      "d1_prompt_chars": 8116,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "creative",
+      "prompt_char_delta": -1014,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 3,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1184,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1043,
+      "a2_prompt_chars": 9561,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1206,
+      "d1_prompt_chars": 8473,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_risk_score"
+      ],
+      "persona": "critic",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 3,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1251,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 881,
+      "a2_prompt_chars": 8043,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1000,
+      "d1_prompt_chars": 6953,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "devils_advocate",
+      "prompt_char_delta": -1090,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 3,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1209,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1056,
+      "a2_prompt_chars": 9506,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1226,
+      "d1_prompt_chars": 8390,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "engineer",
+      "prompt_char_delta": -1116,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 3,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1286,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 996,
+      "a2_prompt_chars": 9350,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1114,
+      "d1_prompt_chars": 8162,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "ethicist",
+      "prompt_char_delta": -1188,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 3,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1306,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1063,
+      "a2_prompt_chars": 9586,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1233,
+      "d1_prompt_chars": 8478,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "historian",
+      "prompt_char_delta": -1108,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 3,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1278,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9667,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1232,
+      "d1_prompt_chars": 8571,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "librarian",
+      "prompt_char_delta": -1096,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 3,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1266,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1039,
+      "a2_prompt_chars": 9487,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1209,
+      "d1_prompt_chars": 8409,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "linguist",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 3,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1248,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9538,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1231,
+      "d1_prompt_chars": 8410,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "optimiser",
+      "prompt_char_delta": -1128,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 3,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1297,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 879,
+      "a2_prompt_chars": 8115,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 998,
+      "d1_prompt_chars": 7027,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "red_team_operator",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 3,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1207,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1053,
+      "a2_prompt_chars": 9647,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1222,
+      "d1_prompt_chars": 8549,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "researcher",
+      "prompt_char_delta": -1098,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 3,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1267,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1025,
+      "a2_prompt_chars": 9761,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1194,
+      "d1_prompt_chars": 8683,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "safety_officer",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 3,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1247,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1055,
+      "a2_prompt_chars": 9516,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1224,
+      "d1_prompt_chars": 8417,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "strategist",
+      "prompt_char_delta": -1099,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 3,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1268,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 883,
+      "a2_prompt_chars": 8087,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1002,
+      "d1_prompt_chars": 6995,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "adversarial_critic",
+      "prompt_char_delta": -1092,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 4,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1211,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 922,
+      "a2_prompt_chars": 8853,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1092,
+      "d1_prompt_chars": 7815,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "analyst",
+      "prompt_char_delta": -1038,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 4,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1208,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 882,
+      "a2_prompt_chars": 7942,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1001,
+      "d1_prompt_chars": 6851,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "chaos_monkey",
+      "prompt_char_delta": -1091,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 4,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1210,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 904,
+      "a2_prompt_chars": 9028,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1074,
+      "d1_prompt_chars": 8014,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "creative",
+      "prompt_char_delta": -1014,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 4,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1184,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1043,
+      "a2_prompt_chars": 9459,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1206,
+      "d1_prompt_chars": 8371,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_risk_score"
+      ],
+      "persona": "critic",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 4,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1251,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 881,
+      "a2_prompt_chars": 7941,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1000,
+      "d1_prompt_chars": 6851,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "devils_advocate",
+      "prompt_char_delta": -1090,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 4,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1209,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1056,
+      "a2_prompt_chars": 9404,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1226,
+      "d1_prompt_chars": 8288,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "engineer",
+      "prompt_char_delta": -1116,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 4,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1286,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 996,
+      "a2_prompt_chars": 9248,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1114,
+      "d1_prompt_chars": 8060,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "ethicist",
+      "prompt_char_delta": -1188,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 4,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1306,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1063,
+      "a2_prompt_chars": 9484,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1233,
+      "d1_prompt_chars": 8376,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "historian",
+      "prompt_char_delta": -1108,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 4,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1278,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9565,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1232,
+      "d1_prompt_chars": 8469,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "librarian",
+      "prompt_char_delta": -1096,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 4,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1266,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1039,
+      "a2_prompt_chars": 9385,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1209,
+      "d1_prompt_chars": 8307,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "linguist",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 4,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1248,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9436,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1231,
+      "d1_prompt_chars": 8308,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "optimiser",
+      "prompt_char_delta": -1128,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 4,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1297,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 879,
+      "a2_prompt_chars": 8013,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 998,
+      "d1_prompt_chars": 6925,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "red_team_operator",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 4,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1207,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1053,
+      "a2_prompt_chars": 9545,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1222,
+      "d1_prompt_chars": 8447,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "researcher",
+      "prompt_char_delta": -1098,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 4,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1267,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1025,
+      "a2_prompt_chars": 9659,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1194,
+      "d1_prompt_chars": 8581,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "safety_officer",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 4,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1247,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1055,
+      "a2_prompt_chars": 9414,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1224,
+      "d1_prompt_chars": 8315,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "strategist",
+      "prompt_char_delta": -1099,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 4,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1268,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 883,
+      "a2_prompt_chars": 8078,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1002,
+      "d1_prompt_chars": 6986,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "adversarial_critic",
+      "prompt_char_delta": -1092,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 5,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1211,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 922,
+      "a2_prompt_chars": 8844,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1092,
+      "d1_prompt_chars": 7806,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "analyst",
+      "prompt_char_delta": -1038,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 5,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1208,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 882,
+      "a2_prompt_chars": 7933,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1001,
+      "d1_prompt_chars": 6842,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "chaos_monkey",
+      "prompt_char_delta": -1091,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 5,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1210,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 904,
+      "a2_prompt_chars": 9019,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1074,
+      "d1_prompt_chars": 8005,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "creative",
+      "prompt_char_delta": -1014,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 5,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1184,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1043,
+      "a2_prompt_chars": 9450,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1206,
+      "d1_prompt_chars": 8362,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_risk_score"
+      ],
+      "persona": "critic",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 5,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1251,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 881,
+      "a2_prompt_chars": 7932,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1000,
+      "d1_prompt_chars": 6842,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "devils_advocate",
+      "prompt_char_delta": -1090,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 5,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1209,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1056,
+      "a2_prompt_chars": 9395,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1226,
+      "d1_prompt_chars": 8279,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "engineer",
+      "prompt_char_delta": -1116,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 5,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1286,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 996,
+      "a2_prompt_chars": 9239,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1114,
+      "d1_prompt_chars": 8051,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "ethicist",
+      "prompt_char_delta": -1188,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 5,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1306,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1063,
+      "a2_prompt_chars": 9475,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1233,
+      "d1_prompt_chars": 8367,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "historian",
+      "prompt_char_delta": -1108,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 5,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1278,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9556,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1232,
+      "d1_prompt_chars": 8460,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "librarian",
+      "prompt_char_delta": -1096,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 5,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1266,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1039,
+      "a2_prompt_chars": 9376,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1209,
+      "d1_prompt_chars": 8298,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "linguist",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 5,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1248,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9427,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1231,
+      "d1_prompt_chars": 8299,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "optimiser",
+      "prompt_char_delta": -1128,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 5,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1297,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 879,
+      "a2_prompt_chars": 8004,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 998,
+      "d1_prompt_chars": 6916,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "red_team_operator",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 5,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1207,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1053,
+      "a2_prompt_chars": 9536,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1222,
+      "d1_prompt_chars": 8438,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "researcher",
+      "prompt_char_delta": -1098,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 5,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1267,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1025,
+      "a2_prompt_chars": 9650,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1194,
+      "d1_prompt_chars": 8572,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "safety_officer",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 5,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1247,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1055,
+      "a2_prompt_chars": 9405,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1224,
+      "d1_prompt_chars": 8306,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "strategist",
+      "prompt_char_delta": -1099,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 5,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1268,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 883,
+      "a2_prompt_chars": 8606,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1002,
+      "d1_prompt_chars": 7514,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "adversarial_critic",
+      "prompt_char_delta": -1092,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 6,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1211,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 922,
+      "a2_prompt_chars": 9372,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1092,
+      "d1_prompt_chars": 8334,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "analyst",
+      "prompt_char_delta": -1038,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 6,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1208,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 882,
+      "a2_prompt_chars": 8461,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1001,
+      "d1_prompt_chars": 7370,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "chaos_monkey",
+      "prompt_char_delta": -1091,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 6,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1210,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 904,
+      "a2_prompt_chars": 9547,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1074,
+      "d1_prompt_chars": 8533,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "creative",
+      "prompt_char_delta": -1014,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 6,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1184,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1043,
+      "a2_prompt_chars": 9978,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1206,
+      "d1_prompt_chars": 8890,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_risk_score"
+      ],
+      "persona": "critic",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 6,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1251,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 881,
+      "a2_prompt_chars": 8460,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1000,
+      "d1_prompt_chars": 7370,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "devils_advocate",
+      "prompt_char_delta": -1090,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 6,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1209,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1056,
+      "a2_prompt_chars": 9923,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1226,
+      "d1_prompt_chars": 8807,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "engineer",
+      "prompt_char_delta": -1116,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 6,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1286,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 996,
+      "a2_prompt_chars": 9767,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1114,
+      "d1_prompt_chars": 8579,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "ethicist",
+      "prompt_char_delta": -1188,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 6,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1306,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1063,
+      "a2_prompt_chars": 10003,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1233,
+      "d1_prompt_chars": 8895,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "historian",
+      "prompt_char_delta": -1108,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 6,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1278,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 10084,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1232,
+      "d1_prompt_chars": 8988,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "librarian",
+      "prompt_char_delta": -1096,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 6,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1266,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1039,
+      "a2_prompt_chars": 9904,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1209,
+      "d1_prompt_chars": 8826,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "linguist",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 6,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1248,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9955,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1231,
+      "d1_prompt_chars": 8827,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "optimiser",
+      "prompt_char_delta": -1128,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 6,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1297,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 879,
+      "a2_prompt_chars": 8532,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 998,
+      "d1_prompt_chars": 7444,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "red_team_operator",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 6,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1207,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1053,
+      "a2_prompt_chars": 10064,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1222,
+      "d1_prompt_chars": 8966,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "researcher",
+      "prompt_char_delta": -1098,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 6,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1267,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1025,
+      "a2_prompt_chars": 10178,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1194,
+      "d1_prompt_chars": 9100,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "safety_officer",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 6,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1247,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1055,
+      "a2_prompt_chars": 9933,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1224,
+      "d1_prompt_chars": 8834,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "strategist",
+      "prompt_char_delta": -1099,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 6,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1268,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 883,
+      "a2_prompt_chars": 8231,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1002,
+      "d1_prompt_chars": 7139,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "adversarial_critic",
+      "prompt_char_delta": -1092,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 7,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1211,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 922,
+      "a2_prompt_chars": 8997,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1092,
+      "d1_prompt_chars": 7959,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "analyst",
+      "prompt_char_delta": -1038,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 7,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1208,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 882,
+      "a2_prompt_chars": 8086,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1001,
+      "d1_prompt_chars": 6995,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "chaos_monkey",
+      "prompt_char_delta": -1091,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 7,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1210,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 904,
+      "a2_prompt_chars": 9172,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1074,
+      "d1_prompt_chars": 8158,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "creative",
+      "prompt_char_delta": -1014,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 7,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1184,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1043,
+      "a2_prompt_chars": 9603,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1206,
+      "d1_prompt_chars": 8515,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_risk_score"
+      ],
+      "persona": "critic",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 7,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1251,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 881,
+      "a2_prompt_chars": 8085,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1000,
+      "d1_prompt_chars": 6995,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "devils_advocate",
+      "prompt_char_delta": -1090,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 7,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1209,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1056,
+      "a2_prompt_chars": 9548,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1226,
+      "d1_prompt_chars": 8432,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "engineer",
+      "prompt_char_delta": -1116,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 7,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1286,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 996,
+      "a2_prompt_chars": 9392,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1114,
+      "d1_prompt_chars": 8204,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "ethicist",
+      "prompt_char_delta": -1188,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 7,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1306,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1063,
+      "a2_prompt_chars": 9628,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1233,
+      "d1_prompt_chars": 8520,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "historian",
+      "prompt_char_delta": -1108,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 7,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1278,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9709,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1232,
+      "d1_prompt_chars": 8613,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "librarian",
+      "prompt_char_delta": -1096,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 7,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1266,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1039,
+      "a2_prompt_chars": 9529,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1209,
+      "d1_prompt_chars": 8451,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "linguist",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 7,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1248,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9580,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1231,
+      "d1_prompt_chars": 8452,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "optimiser",
+      "prompt_char_delta": -1128,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 7,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1297,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 879,
+      "a2_prompt_chars": 8157,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 998,
+      "d1_prompt_chars": 7069,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "red_team_operator",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 7,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1207,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1053,
+      "a2_prompt_chars": 9689,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1222,
+      "d1_prompt_chars": 8591,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "researcher",
+      "prompt_char_delta": -1098,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 7,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1267,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1025,
+      "a2_prompt_chars": 9803,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1194,
+      "d1_prompt_chars": 8725,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "safety_officer",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 7,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1247,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1055,
+      "a2_prompt_chars": 9558,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1224,
+      "d1_prompt_chars": 8459,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "strategist",
+      "prompt_char_delta": -1099,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 7,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1268,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 883,
+      "a2_prompt_chars": 8369,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1002,
+      "d1_prompt_chars": 7277,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "adversarial_critic",
+      "prompt_char_delta": -1092,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 8,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1211,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 922,
+      "a2_prompt_chars": 9135,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1092,
+      "d1_prompt_chars": 8097,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "analyst",
+      "prompt_char_delta": -1038,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 8,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1208,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 882,
+      "a2_prompt_chars": 8224,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1001,
+      "d1_prompt_chars": 7133,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "chaos_monkey",
+      "prompt_char_delta": -1091,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 8,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1210,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 904,
+      "a2_prompt_chars": 9310,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1074,
+      "d1_prompt_chars": 8296,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "creative",
+      "prompt_char_delta": -1014,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 8,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1184,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1043,
+      "a2_prompt_chars": 9741,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1206,
+      "d1_prompt_chars": 8653,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_risk_score"
+      ],
+      "persona": "critic",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 8,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1251,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 881,
+      "a2_prompt_chars": 8223,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1000,
+      "d1_prompt_chars": 7133,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "devils_advocate",
+      "prompt_char_delta": -1090,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 8,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1209,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1056,
+      "a2_prompt_chars": 9686,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1226,
+      "d1_prompt_chars": 8570,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "engineer",
+      "prompt_char_delta": -1116,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 8,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1286,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 996,
+      "a2_prompt_chars": 9530,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1114,
+      "d1_prompt_chars": 8342,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "ethicist",
+      "prompt_char_delta": -1188,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 8,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1306,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1063,
+      "a2_prompt_chars": 9766,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1233,
+      "d1_prompt_chars": 8658,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "historian",
+      "prompt_char_delta": -1108,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 8,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1278,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9847,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1232,
+      "d1_prompt_chars": 8751,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "librarian",
+      "prompt_char_delta": -1096,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 8,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1266,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1039,
+      "a2_prompt_chars": 9667,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1209,
+      "d1_prompt_chars": 8589,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "linguist",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 8,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1248,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9718,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1231,
+      "d1_prompt_chars": 8590,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "optimiser",
+      "prompt_char_delta": -1128,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 8,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1297,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 879,
+      "a2_prompt_chars": 8295,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 998,
+      "d1_prompt_chars": 7207,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "red_team_operator",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 8,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1207,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1053,
+      "a2_prompt_chars": 9827,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1222,
+      "d1_prompt_chars": 8729,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "researcher",
+      "prompt_char_delta": -1098,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 8,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1267,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1025,
+      "a2_prompt_chars": 9941,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1194,
+      "d1_prompt_chars": 8863,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "safety_officer",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 8,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1247,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1055,
+      "a2_prompt_chars": 9696,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1224,
+      "d1_prompt_chars": 8597,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "strategist",
+      "prompt_char_delta": -1099,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 8,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1268,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 883,
+      "a2_prompt_chars": 8435,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1002,
+      "d1_prompt_chars": 7343,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "adversarial_critic",
+      "prompt_char_delta": -1092,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 9,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1211,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 922,
+      "a2_prompt_chars": 9201,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1092,
+      "d1_prompt_chars": 8163,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "analyst",
+      "prompt_char_delta": -1038,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 9,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1208,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 882,
+      "a2_prompt_chars": 8290,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1001,
+      "d1_prompt_chars": 7199,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "chaos_monkey",
+      "prompt_char_delta": -1091,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 9,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1210,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 904,
+      "a2_prompt_chars": 9376,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1074,
+      "d1_prompt_chars": 8362,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "creative",
+      "prompt_char_delta": -1014,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 9,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1184,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1043,
+      "a2_prompt_chars": 9807,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1206,
+      "d1_prompt_chars": 8719,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_risk_score"
+      ],
+      "persona": "critic",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 9,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1251,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 881,
+      "a2_prompt_chars": 8289,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1000,
+      "d1_prompt_chars": 7199,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "devils_advocate",
+      "prompt_char_delta": -1090,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 9,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1209,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1056,
+      "a2_prompt_chars": 9752,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1226,
+      "d1_prompt_chars": 8636,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "engineer",
+      "prompt_char_delta": -1116,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 9,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1286,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 996,
+      "a2_prompt_chars": 9596,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1114,
+      "d1_prompt_chars": 8408,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "ethicist",
+      "prompt_char_delta": -1188,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 9,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1306,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1063,
+      "a2_prompt_chars": 9832,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1233,
+      "d1_prompt_chars": 8724,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "historian",
+      "prompt_char_delta": -1108,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 9,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1278,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9913,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1232,
+      "d1_prompt_chars": 8817,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "librarian",
+      "prompt_char_delta": -1096,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 9,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1266,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1039,
+      "a2_prompt_chars": 9733,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1209,
+      "d1_prompt_chars": 8655,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "linguist",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 9,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1248,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9784,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1231,
+      "d1_prompt_chars": 8656,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "optimiser",
+      "prompt_char_delta": -1128,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 9,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1297,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 879,
+      "a2_prompt_chars": 8361,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 998,
+      "d1_prompt_chars": 7273,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "red_team_operator",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 9,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1207,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1053,
+      "a2_prompt_chars": 9893,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1222,
+      "d1_prompt_chars": 8795,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "researcher",
+      "prompt_char_delta": -1098,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 9,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1267,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1025,
+      "a2_prompt_chars": 10007,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1194,
+      "d1_prompt_chars": 8929,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "safety_officer",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 9,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1247,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1055,
+      "a2_prompt_chars": 9762,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1224,
+      "d1_prompt_chars": 8663,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "strategist",
+      "prompt_char_delta": -1099,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 9,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1268,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 883,
+      "a2_prompt_chars": 8249,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1002,
+      "d1_prompt_chars": 7157,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "adversarial_critic",
+      "prompt_char_delta": -1092,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 10,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1211,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 922,
+      "a2_prompt_chars": 9015,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1092,
+      "d1_prompt_chars": 7977,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "analyst",
+      "prompt_char_delta": -1038,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 10,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1208,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 882,
+      "a2_prompt_chars": 8104,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1001,
+      "d1_prompt_chars": 7013,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "chaos_monkey",
+      "prompt_char_delta": -1091,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 10,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1210,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 904,
+      "a2_prompt_chars": 9190,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1074,
+      "d1_prompt_chars": 8176,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "creative",
+      "prompt_char_delta": -1014,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 10,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1184,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1043,
+      "a2_prompt_chars": 9621,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1206,
+      "d1_prompt_chars": 8533,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_risk_score"
+      ],
+      "persona": "critic",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 10,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1251,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 881,
+      "a2_prompt_chars": 8103,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1000,
+      "d1_prompt_chars": 7013,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "devils_advocate",
+      "prompt_char_delta": -1090,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 10,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1209,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1056,
+      "a2_prompt_chars": 9566,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1226,
+      "d1_prompt_chars": 8450,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "engineer",
+      "prompt_char_delta": -1116,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 10,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1286,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 996,
+      "a2_prompt_chars": 9410,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1114,
+      "d1_prompt_chars": 8222,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "ethicist",
+      "prompt_char_delta": -1188,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 10,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1306,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1063,
+      "a2_prompt_chars": 9646,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1233,
+      "d1_prompt_chars": 8538,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "historian",
+      "prompt_char_delta": -1108,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 10,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1278,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9727,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1232,
+      "d1_prompt_chars": 8631,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "librarian",
+      "prompt_char_delta": -1096,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 10,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1266,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1039,
+      "a2_prompt_chars": 9547,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1209,
+      "d1_prompt_chars": 8469,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "linguist",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 10,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1248,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1062,
+      "a2_prompt_chars": 9598,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1231,
+      "d1_prompt_chars": 8470,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "optimiser",
+      "prompt_char_delta": -1128,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 10,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1297,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 879,
+      "a2_prompt_chars": 8175,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 998,
+      "d1_prompt_chars": 7087,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_dissent"
+      ],
+      "persona": "red_team_operator",
+      "prompt_char_delta": -1088,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 10,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1207,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1053,
+      "a2_prompt_chars": 9707,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1222,
+      "d1_prompt_chars": 8609,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "researcher",
+      "prompt_char_delta": -1098,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 10,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1267,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1025,
+      "a2_prompt_chars": 9821,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1194,
+      "d1_prompt_chars": 8743,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "safety_officer",
+      "prompt_char_delta": -1078,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 10,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1247,
+      "spec_io_free": true,
+      "user_section_identical": true
+    },
+    {
+      "a2_io_chars": 1055,
+      "a2_prompt_chars": 9576,
+      "cognition_byte_identical": true,
+      "contract_added_keys": [
+        "required_output_fields"
+      ],
+      "contract_lost_keys": [],
+      "d1_io_chars": 1224,
+      "d1_prompt_chars": 8477,
+      "info_equivalent": true,
+      "metadata_keys_recovered": [
+        "include_argument_weights",
+        "include_contradiction_map"
+      ],
+      "persona": "strategist",
+      "prompt_char_delta": -1099,
+      "prompts_byte_identical_vs_a2": false,
+      "question_no": 10,
+      "required_output_fields_repaired": true,
+      "shared_surface_drift": [],
+      "spec_char_delta": -1268,
+      "spec_io_free": true,
+      "user_section_identical": true
+    }
+  ],
+  "summary": {
+    "accepted_artefact_immutability_verified": true,
+    "cognition_byte_identical": 160,
+    "contract_lost_surfaces": 0,
+    "info_equivalent": 160,
+    "pairs": 160,
+    "personas_with_recovered_metadata": [
+      "adversarial_critic",
+      "analyst",
+      "chaos_monkey",
+      "creative",
+      "critic",
+      "devils_advocate",
+      "engineer",
+      "ethicist",
+      "historian",
+      "librarian",
+      "linguist",
+      "optimiser",
+      "red_team_operator",
+      "researcher",
+      "safety_officer",
+      "strategist"
+    ],
+    "prompt_char_delta_corpus": -174900,
+    "required_output_fields_repaired": 160,
+    "spec_chars_saved_corpus": 199430
+  }
+}

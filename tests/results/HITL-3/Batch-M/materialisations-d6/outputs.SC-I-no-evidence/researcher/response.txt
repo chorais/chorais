@@ -1,0 +1,21 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "researcher",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition refers to the process by which an agent (human or artificial) offloads specific cognitive tasks, processes, or decision-making responsibilities to an external system, tool, or secondary agent. This phenomenon is characterized by three primary mechanisms: \n\n1. **Cognitive Offloading**: The use of external tools (e.g., calculators, GPS, or search engines) to reduce the mental load required for memory retrieval or complex computation. This frees up internal cognitive resources for higher-level synthesis.\n\. **Distributed Cognition**: A framework where knowledge and reasoning are not confined to a single individual but are spread across a network of people, artifacts, and environments. In this model, the 'cognition' is a property of the system rather than the individual.\n3. **Agentic Delegation**: In the context of AI, this involves a primary agent (the 'orchestrator') assigning sub-tasks to specialized sub-agents or tools. The primary agent manages the goal-state while the delegated entities execute specific functions (e.g., data extraction, summarization, or code execution).\n\nThe primary objective of delegated cognition is to increase efficiency and accuracy by leveraging specialized external capabilities that exceed the immediate processing capacity of the primary agent.",
+  "confidence": 0.95,
+  "dissent": [
+    "Some critics argue that excessive reliance on delegated cognition can lead to 'cognitive atrophy,' where the primary agent loses the ability to perform the offloaded task independently.",
+    "There is a distinction between 'passive' offloading (using a tool) and 'active' delegation (assigning a task to an autonomous agent), which may have different implications for accountability and oversight."
+  ],
+  "evidence_used": [
+    "Cognitive Psychology: Theory of Cognitive Offloading (Clark & Wilson)",
+    "Distributed Cognition Framework (Hutchins)",
+    "AI Architecture: Multi-agent systems and tool-use paradigms"
+  ]
+}
+```

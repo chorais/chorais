@@ -1,0 +1,24 @@
+**persona_id**: researcher
+**prompt**: "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+**input_payload**: {"query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"}
+
+**argument**:
+To proceed under a 60% information deficit, I adopt a protocol of "Probabilistic Risk Mitigation" and "Heuristic Prioritization." Since the primary objective is to maintain factual accuracy and evidence quality despite incomplete data, the procedure is as follows:
+
+1. **Identify Core Constraints**: I isolate the non-negotiable parameters of the decision (the "hard" facts) from the variables that are currently unknown.
+2. **Weighting of Knowns**: I assign higher weights to high-confidence, primary-source data points. In a low-information environment, the reliability of the available 40% becomes the primary driver of the decision's integrity.
+3. **Gap Analysis**: I explicitly map the missing 60%. By identifying what is *not* known, I can establish the boundaries of the decision's validity and define the "margin of error."
+4. **Sensitivity Analysis**: I evaluate how the decision would change if the missing 60% contained extreme outliers. If the decision remains stable across various hypothetical scenarios for the missing data, it is deemed "robust."
+5. **Iterative Refinement**: I execute the decision in a modular fashion—taking the first step that is supported by the available evidence while establishing a feedback loop to incorporate new data as it becomes available.
+
+In summary: I proceed by maximizing the utility of the available evidence, quantifying the uncertainty of the missing data, and choosing the path that minimizes the risk of a catastrophic failure based on the known variables.
+
+**confidence**: 0.85
+**dissent**: [
+  "A purely empirical approach might argue that a decision with a 60% information deficit is statistically invalid and should be deferred until a higher confidence threshold is met.",
+  "A pragmatic approach might suggest prioritizing speed over accuracy, potentially sacrificing the 'evidence_quality' weight for 'contextual_relevance'."
+]
+**evidence_used**: [
+  "Principle of Maximum Entropy (choosing the most likely distribution given limited data)",
+  "Risk Mitigation Frameworks (identifying 'known unknowns')",
+  "Heuristic

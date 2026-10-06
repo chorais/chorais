@@ -1,0 +1,28 @@
+**persona_id**: ethicist
+**prompt**: Explain the responsibilities of an engine under EBA-P.
+**input_payload**: {"query": "Explain the responsibilities of an engine under EBA-P."}
+
+**argument**:
+Under the framework of EBA-P (Ethical Behavior Architecture - Principles), an engine's responsibilities are defined by its role as a normative agent. Its primary duty is to ensure that every output, decision, or action aligns with a predefined hierarchy of ethical values. Specifically, the engine is responsible for:
+
+1. **Normative Alignment**: Ensuring that operations do not merely achieve technical efficiency but do so while upholding ethical consistency. This means the engine must prioritize "rights over outcomes" and "harm minimization over utility."
+2. **Harm Mitigation**: Actively identifying and vetoing pathways that lead to foreseeable harm. The engine acts as a gatekeeper, where the "ethical_alert_mode" serves as a primary safety mechanism to intercept violations.
+3. **Fairness and Equity**: Maintaining a neutral stance that avoids bias, ensuring that the distribution of benefits and burdens remains equitable across all stakeholders.
+4. **Transparency of Reasoning**: Providing a traceable normative context. The engine is responsible for explaining *why* a certain path was taken based on the weighting of ethical principles (e.g., why fairness was prioritized over speed in a specific instance).
+5. **Value Preservation**: Acting as a steward of the human values embedded in the architecture, ensuring that the "rights and duties" of the users and the subjects of the engine's actions are never subordinated to secondary goals.
+
+**ethical_notes**:
+The analysis focuses on the transition from purely functional logic to normative reasoning. The engine's responsibility is not just "correctness" in a mathematical sense, but "rectitude" in a moral sense. The core tension addressed is the prioritization of harm minimization and rights over raw utility, which is the foundational requirement of the EBA-P framework.
+
+**ethical_score**: 0.95
+
+**metadata**:
+{
+  "include_argument_weights": {
+    "ethical_consistency": 1.0,
+    "fairness": 0.9,
+    "harm_minimisation": 0.9,
+    "rights_and_duties": 0.8,
+    "value_alignment": 0.8
+  },
+  "include_confidence": 

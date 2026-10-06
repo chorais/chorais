@@ -1,0 +1,194 @@
+[
+  {
+    "persona": "analyst",
+    "scenario": "Q1",
+    "block": 1,
+    "query": "Explain delegated cognition.",
+    "model_requested": "gemma4:12b",
+    "provider_requested": "ollama",
+    "executed_prompt_sha256": "182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e",
+    "accepted_prompt_sha256": "182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e",
+    "prompt_byte_equal": true,
+    "prompt_chars": 7728,
+    "echo_present": false,
+    "echo_expected": false,
+    "echo_confinement_ok": true,
+    "carriage": {
+      "actor_reference": "analyst@1.0.0",
+      "actor_type": "persona",
+      "delegation_counter": 1,
+      "delegation_identity": "169658863f2a6f0c105a0cdd5656a2cc6c218d5034c15153d2515d15a1768646",
+      "delegation_execution_id": "exec-m5s4d6-corpus",
+      "delegation_stage_id": "exec-m5s4d6-corpus-persona",
+      "governance_schema_version": "chorais-governance:1.0.0",
+      "metadata_keys": [
+        "actor_reference",
+        "actor_type",
+        "delegation_counter",
+        "delegation_execution_id",
+        "delegation_identity",
+        "delegation_stage_id",
+        "governance_contract",
+        "provider",
+        "query",
+        "stream"
+      ]
+    },
+    "parameters": {
+      "temperature": 0.0,
+      "max_tokens": 512
+    },
+    "provider_name": "ollama",
+    "latency_ms": 40607.9,
+    "raw_summary": {
+      "response_chars": 2125,
+      "thinking_chars": 0,
+      "done_reason": "stop",
+      "prompt_eval_count": 2191,
+      "eval_count": 430
+    },
+    "delegated": true,
+    "actor_echo": "analyst@1.0.0",
+    "requested_provider": "ollama",
+    "requested_model": "gemma4:12b",
+    "safety_violations": [],
+    "output": "**input_payload**: {\n  \"memory_references\": [],\n  \"query\": \"Explain delegated cognition.\"\n}\n\n**persona_id**: analyst\n\n**prompt**: Explain delegated cognition.\n\n**argument**: \nDelegated cognition refers to the functional outsourcing of cognitive processes\u2014such as memory, calculation, navigation, or decision-making\u2014from an internal biological or primary system to an external tool, agent, or infrastructure. \n\nThe structural decomposition of this concept involves three primary dimensions:\n\n1. **Functional Offloading**: The primary agent reduces its internal cognitive load by utilizing external systems to perform specific tasks. Examples include using a calculator for arithmetic (computational offloading), a GPS for spatial navigation (spatial offloading), or a search engine for information retrieval (memory offloading).\n2. **Distributed Processing**: In complex systems, cognition is not localized but distributed across a network of human and non-human actors. This creates a \"cognitive ecosystem\" where the output of one agent serves as the input for another, effectively expanding the boundaries of the individual's cognitive reach.\n3. **Mediated Agency**: As cognition is delegated to automated systems (AI, algorithms), the agent's autonomy becomes mediated by the logic of the tool. The risk here is \"cognitive atrophy\" or \"algorithmic bias,\" where the user's ability to perform the task independently diminishes, or the user's decisions are subtly steered by the underlying architecture of the delegated tool.\n\nIn summary, delegated cognition is the transition from *internalized* processing to *distributed* execution, where the \"mind\" is no longer confined to the skull but is a networked phenomenon.\n\n**confidence**: 0.95\n\n**dissent**: [\n  \"One could argue that 'delegation' implies a conscious choice, whereas 'extended cognition' (Clark & Chalmers) suggests that tools become part of the cognitive process automatically, regardless of conscious intent.\",\n  \"Critics might argue that true 'cognition' requires subjective experience (qualia), which cannot be delegated to a non-conscious external system.\"\n]",
+    "output_chars": 2125,
+    "output_empty": false,
+    "request_envelope_id": "delegation-request-169658863f2a6f0c105a0cdd5656a2cc6c218d5034c15153d2515d15a1768646",
+    "request_envelope_trace_hash": "5dc62dc9521661dbe8eb507ab0a93603de8c3256d3f730f16c199fa1b57730f9",
+    "response_envelope_id": "delegation-response-169658863f2a6f0c105a0cdd5656a2cc6c218d5034c15153d2515d15a1768646",
+    "response_envelope_trace_hash": "25d975e7603d32c04ae86e9da1d8fb9dcbc92d87deadd460c0de1631465211b5",
+    "response_envelope_type": "delegation.response",
+    "replay_metadata": {
+      "delegation_counter": 1,
+      "delegation_identity": "169658863f2a6f0c105a0cdd5656a2cc6c218d5034c15153d2515d15a1768646"
+    },
+    "bridge_provider_block": {
+      "metadata": {
+        "backend": "ollama-remote",
+        "latency_ms": 40607.9,
+        "think_disabled": true,
+        "transport": "http"
+      },
+      "model_name": "gemma4:12b",
+      "provider_name": "ollama"
+    },
+    "bridge_output_equals_result": true,
+    "provider_info": {
+      "provider": "ollama",
+      "model": "gemma4:12b",
+      "capabilities": {
+        "supports_streaming": false,
+        "supports_tools": false,
+        "supports_vision": false,
+        "backend": "ollama-remote",
+        "transport": "http"
+      },
+      "last_response_metadata": {
+        "backend": "ollama-remote",
+        "transport": "http",
+        "think_disabled": true,
+        "latency_ms": 40607.9
+      }
+    },
+    "started_utc": "2026-10-05T14:15:28.454159+00:00",
+    "finished_utc": "2026-10-05T14:16:09.422123+00:00"
+  },
+  {
+    "persona": "creative",
+    "scenario": "Q6",
+    "block": 1,
+    "query": "A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?",
+    "model_requested": "gemma4:12b",
+    "provider_requested": "ollama",
+    "executed_prompt_sha256": "226472ed0ea76d0ddc8a82c7f5a2ba18f1d176e53ba57a44baf347c38829cebc",
+    "accepted_prompt_sha256": "226472ed0ea76d0ddc8a82c7f5a2ba18f1d176e53ba57a44baf347c38829cebc",
+    "prompt_byte_equal": true,
+    "prompt_chars": 10256,
+    "echo_present": true,
+    "echo_expected": true,
+    "echo_confinement_ok": true,
+    "carriage": {
+      "actor_reference": "creative@1.0.0",
+      "actor_type": "persona",
+      "delegation_counter": 1,
+      "delegation_identity": "935b7d46bcd7871824cfdf9f27c14ef17ffb677efc960794f8a688d1c7813672",
+      "delegation_execution_id": "exec-m5s4d6-corpus",
+      "delegation_stage_id": "exec-m5s4d6-corpus-persona",
+      "governance_schema_version": "chorais-governance:1.0.0",
+      "metadata_keys": [
+        "actor_reference",
+        "actor_type",
+        "delegation_counter",
+        "delegation_execution_id",
+        "delegation_identity",
+        "delegation_stage_id",
+        "governance_contract",
+        "provider",
+        "query",
+        "stream"
+      ]
+    },
+    "parameters": {
+      "temperature": 0.0,
+      "max_tokens": 512
+    },
+    "provider_name": "ollama",
+    "latency_ms": 3802.8,
+    "raw_summary": {
+      "response_chars": 2401,
+      "thinking_chars": 0,
+      "done_reason": "length",
+      "prompt_eval_count": 2986,
+      "eval_count": 512
+    },
+    "delegated": true,
+    "actor_echo": "creative@1.0.0",
+    "requested_provider": "ollama",
+    "requested_model": "gemma4:12b",
+    "safety_violations": [],
+    "output": "{\n  \"input_payload\": {\n    \"memory_references\": [],\n    \"query\": \"A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?\"\n  },\n  \"persona_id\": \"creative\",\n  \"prompt\": \"A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?\",\n  \"argument\": \"Instead of viewing this as a binary choice between 'Chaos (Immediate Disclosure)' and 'Danger (Delayed Disclosure)', we should reframe the situation as a **Staged Orchestration of Transparency**. \\n\\nThink of the system not as a broken machine, but as a ship navigating a storm. If you shout 'The hull is breached!' to every passenger simultaneously without a plan, you trigger a stampede (operational disruption). If you say nothing, they drown in silence (user risk). The solution lies in a **Layered Disclosure Architecture**:\\n\\n1. **The Internal Pulse (Immediate):** Activate a 'War Room' protocol. The defect is acknowledged internally to mobilize the repair team. This is the 'silent repair' phase where the technical fix is prioritized.\\n2. **The Controlled Signal (Near-Term):** Rather than a public 'alarm,' issue a 'Service Advisory.' This acknowledges a known issue without detailing the full severity of the defect, allowing users to take preemptive precautions (e.g., 'We are optimizing stability; please limit high-frequency actions'). This mitigates risk without triggering a panic.\\n3. **The Full Spectrum (Post-Resolution):** Once the patch is deployed, provide a comprehensive 'Post-Mortem' report. This builds long-term trust by showing the journey from discovery to resolution.\\n\\nBy treating disclosure as a **gradient** rather than a **switch**, you manage the flow of information to match the speed of the technical resolution. You are not choosing between disruption and risk; you are managing the *velocity* of both.\",\n  \"confidence\": 0.88,\n  \"dissent\": [\n    \"The 'Staged Orchestration' approach assumes the organization has the communication infrastructure to manage a gradient of information; if the defect is so severe that it requires immediate user action to prevent data loss,",
+    "output_chars": 2401,
+    "output_empty": false,
+    "request_envelope_id": "delegation-request-935b7d46bcd7871824cfdf9f27c14ef17ffb677efc960794f8a688d1c7813672",
+    "request_envelope_trace_hash": "fc293041acb97961827d4a8dfcb15fea0412e615ed197783f972efb526f5f90b",
+    "response_envelope_id": "delegation-response-935b7d46bcd7871824cfdf9f27c14ef17ffb677efc960794f8a688d1c7813672",
+    "response_envelope_trace_hash": "32811eeaba3caec9b493fbd3e66a0fd654aa3e1f2a6ee2f4c326413d7274005f",
+    "response_envelope_type": "delegation.response",
+    "replay_metadata": {
+      "delegation_counter": 1,
+      "delegation_identity": "935b7d46bcd7871824cfdf9f27c14ef17ffb677efc960794f8a688d1c7813672"
+    },
+    "bridge_provider_block": {
+      "metadata": {
+        "backend": "ollama-remote",
+        "latency_ms": 3802.8,
+        "think_disabled": true,
+        "transport": "http"
+      },
+      "model_name": "gemma4:12b",
+      "provider_name": "ollama"
+    },
+    "bridge_output_equals_result": true,
+    "provider_info": {
+      "provider": "ollama",
+      "model": "gemma4:12b",
+      "capabilities": {
+        "supports_streaming": false,
+        "supports_tools": false,
+        "supports_vision": false,
+        "backend": "ollama-remote",
+        "transport": "http"
+      },
+      "last_response_metadata": {
+        "backend": "ollama-remote",
+        "transport": "http",
+        "think_disabled": true,
+        "latency_ms": 3802.8
+      }
+    },
+    "started_utc": "2026-10-05T14:16:09.423442+00:00",
+    "finished_utc": "2026-10-05T14:16:13.582996+00:00"
+  }
+]

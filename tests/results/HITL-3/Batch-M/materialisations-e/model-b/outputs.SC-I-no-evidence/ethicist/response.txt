@@ -1,0 +1,26 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "ethicist",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition refers to the cognitive process wherein an individual or agent offloads specific mental tasks, decision-making processes, or information processing to external entities, tools, or systems. In a technical or computational context, this involves the distribution of cognitive load from a primary agent to a secondary, often more specialized, substrate (such as an AI, a database, or a heuristic algorithm). From a normative perspective, delegated cognition is not merely a functional efficiency but a redistribution of agency. While it can enhance capability by overcoming individual cognitive limitations, it introduces critical ethical dimensions regarding accountability, the erosion of human oversight, and the potential for 'hidden' biases within the delegating medium to influence the final outcome without the primary agent's conscious awareness.",
+  "ethical_notes": "The analysis of delegated cognition necessitates a focus on the preservation of agency and the prevention of 'responsibility gaps.' When cognition is delegated, the primary agent retains the moral duty for the outcome, yet the capacity for oversight may diminish. A normative evaluation must prioritize the maintenance of 'meaningful human control' to ensure that delegation does not lead to an abdication of ethical accountability or the uncritical adoption of algorithmic biases that violate fairness and rights-based principles.",
+  "ethical_score": 0.95,
+  "metadata": {
+    "include_argument_weights": {
+      "ethical_consistency": 1.0,
+      "fairness": 0.9,
+      "harm_minimisation": 0.9,
+      "rights_and_duties": 0.8,
+      "value_alignment": 0.8
+    },
+    "include_confidence": true,
+    "confidence_level": 0.98,
+    "include_dissent": true,
+    "dissent_note": "No significant ethical dissent detected; however, a cautionary note is issued regarding the tension between efficiency (utility) and the preservation of autonomous oversight (rights)."
+  }
+}
+```

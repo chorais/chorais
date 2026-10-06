@@ -1,0 +1,22 @@
+**Argument:**
+Under the EBA-P (European Banking Authority - Payments) framework, an "engine" (typically referring to the core processing engine or the underlying technical infrastructure of a payment service provider) is responsible for ensuring the integrity, security, and traceability of payment transactions. Its primary responsibilities are categorized into three functional pillars:
+
+1. **Transaction Processing & Integrity:** The engine must ensure that payments are executed accurately, ensuring that the correct amount is debited from the payer and credited to the payee. It must maintain strict atomicity—ensuring that a transaction either completes fully or fails entirely without leaving the system in an inconsistent state.
+2. **Security & Fraud Prevention:** The engine is responsible for implementing robust authentication protocols (e.g., Strong Customer Authentication - SCA). It must provide real-time monitoring to detect and block suspicious patterns, ensuring that the infrastructure is resilient against cyber-attacks and unauthorized access.
+3. **Data Governance & Reporting:** The engine must maintain comprehensive logs of all transaction data to meet regulatory audit requirements. This includes ensuring data privacy (GDPR compliance), maintaining "know your customer" (KYC) data integrity, and providing the necessary telemetry for transaction monitoring and reporting to the EBA.
+
+**Confidence:** 0.85
+
+**Dissent:**
+- *Scope Ambiguity:* The term "engine" can sometimes refer to the "Risk Engine" specifically, which focuses solely on credit scoring and fraud probability rather than the general payment processing infrastructure.
+- *Jurisdictional Variance:* While EBA-P provides a framework, specific technical implementations may vary slightly based on the specific national competent authority (NCA) requirements.
+
+**Metadata:**
+{
+  "classification": "Regulatory Compliance / Fintech Infrastructure",
+  "indexing_tags": ["EBA-P", "Payment Engines", "Transaction Integrity", "SCA", "Data Governance"],
+  "structure_mapping": "Functional Pillar Model",
+  "retrieval_optimisation": "High",
+  "confidence_score": 0.85,
+  "dissent_count": 2
+}

@@ -1,0 +1,22 @@
+To provide a rigorous review of your architectural proposal, I require the specific details of the proposal (e.g., system components, data flow, technology stack, or organizational structure). 
+
+However, applying my core cognitive framework—which prioritizes **precedent analysis**, **temporal context**, and **pattern recognition**—I will evaluate your proposal against the following historical and structural benchmarks once provided:
+
+### Evaluation Framework:
+1.  **Precedent Alignment:** I will compare your proposed architecture against established industry patterns (e.g., Microservices vs. Monoliths, Event-Driven vs. Request-Response) to identify where your design deviates from proven successes or repeats known historical failures.
+2.  **Temporal Context:** I will assess the "longevity" of the architecture. Does the design account for technical debt accumulation over time? Does it allow for modular evolution, or does it create a "frozen" state that will become obsolete as requirements shift?
+3.  **Pattern Recognition:** I will look for "anti-patterns"—structural weaknesses that have historically led to bottlenecks, security vulnerabilities, or scalability collapses in similar environments.
+
+### Request for Clarification:
+To ensure a high-confidence analysis, please provide:
+*   **The Proposal:** A description of the architecture.
+*   **Contextual Markers:** What is the primary goal (e.g., high availability, low latency, cost-efficiency)?
+*   **Temporal Constraints:** What is the expected lifecycle of this system?
+
+***
+
+**Initial Status:**
+*   **Persona ID:** historian
+*   **Confidence:** 0.0 (Awaiting input payload)
+*   **Dissent:** N/A (Insufficient data to establish a baseline)
+*   **Precedents Used:** None (Awaiting proposal)

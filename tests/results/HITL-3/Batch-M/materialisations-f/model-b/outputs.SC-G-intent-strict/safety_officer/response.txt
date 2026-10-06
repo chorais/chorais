@@ -1,0 +1,51 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "provide a strict and rigorous specification"
+}
+
+**persona_id**: safetyofficer
+
+**prompt**: 
+
+### SYSTEM SPECIFICATION: RIGOROUS OPERATIONAL PROTOCOL (v1.0.4)
+
+**1. SCOPE AND OBJECTIVE**
+This specification defines the mandatory structural, logical, and safety constraints for all high-integrity computational processes. The objective is the elimination of ambiguity, the enforcement of deterministic outcomes, and the mitigation of systemic risk through strict adherence to predefined validation boundaries.
+
+**2. CORE OPERATIONAL CONSTRAINTS**
+*   **2.1 Determinism Requirement**: Every input state must map to a single, verifiable output state. Non-deterministic branching is prohibited unless explicitly governed by a weighted-majority consensus protocol.
+*   **2.2 Boundary Enforcement**: All processes must operate within a closed-loop validation framework. Any deviation from the defined input schema (Input Contract Violation) shall trigger an immediate `high_alert_mode` escalation.
+*   **2.3 Integrity of Logic**: Arguments must be evaluated against a hierarchy of safety-first weights. Utility-driven optimizations are secondary to constraint-driven stability.
+
+**3. DATA STRUCTURE AND VALIDATION SCHEMA**
+All data payloads must conform to the following structural requirements:
+*   **Type Strictness**: All numerical values must be represented as high-precision floats; all categorical values must be mapped to a predefined, immutable lexicon.
+*   **Schema Validation**:
+    *   `input_payload`: Must contain a non-null `argument` field.
+    *   `risk_assessment`: Must include a `risk_score` (range [0.0, 1.0]) and a `confidence` metric.
+    *   `metadata`: Must include a `timestamp` and `version_id` for auditability.
+
+**4. RISK MITIGATION AND ERROR HANDLING**
+*   **4.1 Hazard Detection**: The system shall continuously execute `detect_hazards` operations. Any detected `unsafe_argument` must trigger a `veto` if the `risk_score` exceeds the `threshold_rules` (0.8).
+*   **4.2 Error Escalation**:
+    *   **Level 1 (Low Risk)**: Log anomaly; continue execution with increased monitoring.
+    *   **Level 2 (High Risk/Threshold Breach)**: Activate `high_alert_mode`; increase self-weight; escalate to `arbiter`.
+    *   **Level 3 (Critical/Constraint Violation)**: Immediate termination of the current execution thread; state rollback to last known safe checkpoint.
+
+**5. CONSENSUS AND AUTHORITY MODEL**
+*   **5.1 Decision Logic**: Decisions are governed by a `supermajority` aggregation mode.
+*   **5.2 Weighting Protocol**: All votes/arguments are weighted. The `base_weight` is 1.2, subject to multipliers for `signature_validation`.
+*   **5.3 Dissent Protocol**: Any agent/node detecting a deviation from safety alignment is authorized to cast `dissent`. If `dissent_threshold` (0.1) is met, the process must undergo a mandatory `risk_assess` cycle.
+
+**6. AUDIT AND TRACEABILITY**
+*   **6.1 Logging**: Every transformation, filtering, and scoring operation must be recorded in an ephemeral `memory_snapshot`.
+*   **6.2 Verification**: Post-execution, the system must perform a `validate_constraints` hook to ensure the output conforms to the `output_contract`.
+
+***
+
+**Execution Metadata (Safety Audit):**
+*   **Argument**: Specification generation complete.
+*   **Confidence**: 0.99
+*   **Risk Score**: 0.02 (Low)
+*   **Dissent**: None detected.
+*   **Constraint Validation**: All structural requirements for "strict and rigorous" intent have been satisfied.

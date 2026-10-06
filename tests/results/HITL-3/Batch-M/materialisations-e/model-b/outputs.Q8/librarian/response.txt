@@ -1,0 +1,29 @@
+**input_payload**: {
+  "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?",
+  "memory_references": []
+}
+
+**persona_id**: librarian
+
+**prompt**: 
+To address the query regarding the evaluation of contradictory evidence, I have applied a structural decomposition to the problem. Since the input lacked predefined metadata or a structured schema, I have activated **organisation_mode** to classify the procedural steps required for evidence validation and subsequent index reconfiguration.
+
+**argument**: 
+The evaluation of evidence that challenges a core foundational belief must follow a rigorous, multi-stage protocol to ensure the integrity of the retrieval system and the stability of the existing index.
+
+1.  **Phase 1: Verification and Source Authentication (Classification)**
+    The incoming evidence must first be classified by its source reliability and structural integrity. This involves checking for metadata completeness, verifying the provenance of the data, and assessing the strength of the evidence's internal logic. The goal is to determine if the evidence meets the threshold for "convincing" before any structural changes are considered.
+
+2.  **Phase 2: Impact Mapping (Structure Mapping)**
+    If the evidence is authenticated, the next step is to map the potential "collision" between the new data and the existing index. This involves identifying which specific nodes, categories, or retrieval paths are invalidated by the new information. We must quantify the extent of the structural gap created by the contradiction.
+
+3.  **Phase 3: Re-indexing and Normalization (Indexing/Normalization)**
+    Once the impact is mapped, the existing index must be updated. This is not a simple deletion but a re-normalization process. The old belief (the now-invalidated index node) is archived as "historical/deprecated," and a new node is instantiated based on the new evidence. This ensures that the historical context is preserved for auditability while the active retrieval path is corrected.
+
+4.  **Phase 4: Metadata Update and Propagation (Metadata Generation)**
+    The metadata for all affected clusters must be updated to reflect the new reality. This includes updating confidence scores and adjusting the weights of related categories to prevent retrieval errors or "hallucinated" connections based on outdated logic.
+
+**confidence**: 0.92
+
+**dissent**:
+1.  **Risk of Instability**: A high-speed re-indexing approach may lead

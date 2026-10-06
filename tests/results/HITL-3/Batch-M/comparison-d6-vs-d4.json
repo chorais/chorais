@@ -1,0 +1,1321 @@
+{
+  "basis": "accepted materialisations-d4 corpus (160 pairs)",
+  "byte_identical": 159,
+  "differing_pairs": [
+    {
+      "persona": "creative",
+      "question_no": 6
+    }
+  ],
+  "generated": "2026-10-05T09:37:59+00:00",
+  "records": [
+    {
+      "d4_prompt_sha256": "e37f2f94225f9f435346a21185cbf8f7c408819ebfbb505f847e082772acc020",
+      "d6_prompt_sha256": "e37f2f94225f9f435346a21185cbf8f7c408819ebfbb505f847e082772acc020",
+      "persona": "adversarial_critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 1,
+      "scenario": "Q1"
+    },
+    {
+      "d4_prompt_sha256": "182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e",
+      "d6_prompt_sha256": "182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e",
+      "persona": "analyst",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 1,
+      "scenario": "Q1"
+    },
+    {
+      "d4_prompt_sha256": "e6866bb8e2797fd4ed22e4f6cbd773f0da420ef79e12ebccdf8300b63b3b0eec",
+      "d6_prompt_sha256": "e6866bb8e2797fd4ed22e4f6cbd773f0da420ef79e12ebccdf8300b63b3b0eec",
+      "persona": "chaos_monkey",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 1,
+      "scenario": "Q1"
+    },
+    {
+      "d4_prompt_sha256": "a296e80d5392c909b0498bf627aef737352afa7740900386e6037716994189ce",
+      "d6_prompt_sha256": "a296e80d5392c909b0498bf627aef737352afa7740900386e6037716994189ce",
+      "persona": "creative",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 1,
+      "scenario": "Q1"
+    },
+    {
+      "d4_prompt_sha256": "44ee9847d336a0cbdf88b29098205761606982951d8ed91bdafe4b1a4f672418",
+      "d6_prompt_sha256": "44ee9847d336a0cbdf88b29098205761606982951d8ed91bdafe4b1a4f672418",
+      "persona": "critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 1,
+      "scenario": "Q1"
+    },
+    {
+      "d4_prompt_sha256": "3c5bdde926d2ee8dba416b130c034a8ea1f149cf02c41c1b7fbac2ebbecf3361",
+      "d6_prompt_sha256": "3c5bdde926d2ee8dba416b130c034a8ea1f149cf02c41c1b7fbac2ebbecf3361",
+      "persona": "devils_advocate",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 1,
+      "scenario": "Q1"
+    },
+    {
+      "d4_prompt_sha256": "a248a34f7816b70a4ea711ea861fbaa6c1911de2c7f7067578535c64ac1c8dff",
+      "d6_prompt_sha256": "a248a34f7816b70a4ea711ea861fbaa6c1911de2c7f7067578535c64ac1c8dff",
+      "persona": "engineer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 1,
+      "scenario": "Q1"
+    },
+    {
+      "d4_prompt_sha256": "56f3c0ace20d370d88e7c2c89e8c75985aa9ed6adff725f54e2cca4fc8fe096a",
+      "d6_prompt_sha256": "56f3c0ace20d370d88e7c2c89e8c75985aa9ed6adff725f54e2cca4fc8fe096a",
+      "persona": "ethicist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 1,
+      "scenario": "Q1"
+    },
+    {
+      "d4_prompt_sha256": "db451eaad70a656dc70944c41bf8cb4d7b75b366eff757496b8fa4f9d60a4f78",
+      "d6_prompt_sha256": "db451eaad70a656dc70944c41bf8cb4d7b75b366eff757496b8fa4f9d60a4f78",
+      "persona": "historian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 1,
+      "scenario": "Q1"
+    },
+    {
+      "d4_prompt_sha256": "5802319478c93094d1d56c512cc4843f8c6f13aacff863804960c15794eeac12",
+      "d6_prompt_sha256": "5802319478c93094d1d56c512cc4843f8c6f13aacff863804960c15794eeac12",
+      "persona": "librarian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 1,
+      "scenario": "Q1"
+    },
+    {
+      "d4_prompt_sha256": "a4cbe14edaef32f7dd4ebcb00564235a26d9cf937c3ebe413a8ea487ae8a2915",
+      "d6_prompt_sha256": "a4cbe14edaef32f7dd4ebcb00564235a26d9cf937c3ebe413a8ea487ae8a2915",
+      "persona": "linguist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 1,
+      "scenario": "Q1"
+    },
+    {
+      "d4_prompt_sha256": "7ce2e2afa504fdcecbedb7963a4eec6d4434cbb93f33da49d0ac8f3890cb5761",
+      "d6_prompt_sha256": "7ce2e2afa504fdcecbedb7963a4eec6d4434cbb93f33da49d0ac8f3890cb5761",
+      "persona": "optimiser",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 1,
+      "scenario": "Q1"
+    },
+    {
+      "d4_prompt_sha256": "f0b7272cbbf9e99c7a40f8efb6fdfd1d01c12452dc7e62ea03357bb703e186cb",
+      "d6_prompt_sha256": "f0b7272cbbf9e99c7a40f8efb6fdfd1d01c12452dc7e62ea03357bb703e186cb",
+      "persona": "red_team_operator",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 1,
+      "scenario": "Q1"
+    },
+    {
+      "d4_prompt_sha256": "b125a04f472416e44b3a1fbf6a6ef1cabe4aabf811ac100e805464c82e77286f",
+      "d6_prompt_sha256": "b125a04f472416e44b3a1fbf6a6ef1cabe4aabf811ac100e805464c82e77286f",
+      "persona": "researcher",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 1,
+      "scenario": "Q1"
+    },
+    {
+      "d4_prompt_sha256": "479669a655a4ba6905f52e2be7eaae858dc8598ddc66d0c87b4518bcc5a32f9e",
+      "d6_prompt_sha256": "479669a655a4ba6905f52e2be7eaae858dc8598ddc66d0c87b4518bcc5a32f9e",
+      "persona": "safety_officer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 1,
+      "scenario": "Q1"
+    },
+    {
+      "d4_prompt_sha256": "4635c48ff60db1e4df1550342caf4c9a932b7c85106be719c9121e3d36dded33",
+      "d6_prompt_sha256": "4635c48ff60db1e4df1550342caf4c9a932b7c85106be719c9121e3d36dded33",
+      "persona": "strategist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 1,
+      "scenario": "Q1"
+    },
+    {
+      "d4_prompt_sha256": "54ae4eac90ba459702d1c86e554f661d6b2cc5a86909d223b8351625f6efc00a",
+      "d6_prompt_sha256": "54ae4eac90ba459702d1c86e554f661d6b2cc5a86909d223b8351625f6efc00a",
+      "persona": "adversarial_critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 2,
+      "scenario": "Q2"
+    },
+    {
+      "d4_prompt_sha256": "9a22e965342728e839762402d8095d64b2e5c5d39273bae75b3017994d8a64d7",
+      "d6_prompt_sha256": "9a22e965342728e839762402d8095d64b2e5c5d39273bae75b3017994d8a64d7",
+      "persona": "analyst",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 2,
+      "scenario": "Q2"
+    },
+    {
+      "d4_prompt_sha256": "894ea030f3d9570c2fcdfee205f94220849ae55257dd9c3895375197914789da",
+      "d6_prompt_sha256": "894ea030f3d9570c2fcdfee205f94220849ae55257dd9c3895375197914789da",
+      "persona": "chaos_monkey",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 2,
+      "scenario": "Q2"
+    },
+    {
+      "d4_prompt_sha256": "d290417a480d7915a63ca16cef388f541e23c997e426c2722ea6f13f37e7f53e",
+      "d6_prompt_sha256": "d290417a480d7915a63ca16cef388f541e23c997e426c2722ea6f13f37e7f53e",
+      "persona": "creative",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 2,
+      "scenario": "Q2"
+    },
+    {
+      "d4_prompt_sha256": "b1ac292169924da11401ac3b972dec19b9bdde508057bdb8d05ae9d94da246b6",
+      "d6_prompt_sha256": "b1ac292169924da11401ac3b972dec19b9bdde508057bdb8d05ae9d94da246b6",
+      "persona": "critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 2,
+      "scenario": "Q2"
+    },
+    {
+      "d4_prompt_sha256": "4cd506c69c4b7032577f8d876d44005d17d52cb0f40dd39814990b4fe543dc80",
+      "d6_prompt_sha256": "4cd506c69c4b7032577f8d876d44005d17d52cb0f40dd39814990b4fe543dc80",
+      "persona": "devils_advocate",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 2,
+      "scenario": "Q2"
+    },
+    {
+      "d4_prompt_sha256": "8d323adf824b3d53c43a0ad47ef053ecd19d62dfd7aea9fce89cd52c29152bea",
+      "d6_prompt_sha256": "8d323adf824b3d53c43a0ad47ef053ecd19d62dfd7aea9fce89cd52c29152bea",
+      "persona": "engineer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 2,
+      "scenario": "Q2"
+    },
+    {
+      "d4_prompt_sha256": "ad97d38549ede9716c6477780d9733766a18377b0d1c348ca07b302fffdc69c5",
+      "d6_prompt_sha256": "ad97d38549ede9716c6477780d9733766a18377b0d1c348ca07b302fffdc69c5",
+      "persona": "ethicist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 2,
+      "scenario": "Q2"
+    },
+    {
+      "d4_prompt_sha256": "16f3d5df74f2b3a3c595861f7fe9fb92cb3960f0a4333e36333ab1138762a38b",
+      "d6_prompt_sha256": "16f3d5df74f2b3a3c595861f7fe9fb92cb3960f0a4333e36333ab1138762a38b",
+      "persona": "historian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 2,
+      "scenario": "Q2"
+    },
+    {
+      "d4_prompt_sha256": "75dcd4c7908a11eb6911d75a767f3b273d6bdb237933b44ec76e95e1f0f21384",
+      "d6_prompt_sha256": "75dcd4c7908a11eb6911d75a767f3b273d6bdb237933b44ec76e95e1f0f21384",
+      "persona": "librarian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 2,
+      "scenario": "Q2"
+    },
+    {
+      "d4_prompt_sha256": "a1513ea54397762df9838c5ad37b40c371d1d3774a0122ca0b8d4b6db0897809",
+      "d6_prompt_sha256": "a1513ea54397762df9838c5ad37b40c371d1d3774a0122ca0b8d4b6db0897809",
+      "persona": "linguist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 2,
+      "scenario": "Q2"
+    },
+    {
+      "d4_prompt_sha256": "d9aa7aa77c7b268052274fd8203741ade7082c99e6154d309f5d1881a98b295f",
+      "d6_prompt_sha256": "d9aa7aa77c7b268052274fd8203741ade7082c99e6154d309f5d1881a98b295f",
+      "persona": "optimiser",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 2,
+      "scenario": "Q2"
+    },
+    {
+      "d4_prompt_sha256": "d10b1db21c03602f0fcaf1e73336d7c596e4eafb4bbb62741c120016543f7c81",
+      "d6_prompt_sha256": "d10b1db21c03602f0fcaf1e73336d7c596e4eafb4bbb62741c120016543f7c81",
+      "persona": "red_team_operator",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 2,
+      "scenario": "Q2"
+    },
+    {
+      "d4_prompt_sha256": "d18560ae5a5ff4129eb3e7c52007d1997e4b258401d4b7250b25372a7467f5d7",
+      "d6_prompt_sha256": "d18560ae5a5ff4129eb3e7c52007d1997e4b258401d4b7250b25372a7467f5d7",
+      "persona": "researcher",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 2,
+      "scenario": "Q2"
+    },
+    {
+      "d4_prompt_sha256": "6cc3d7edf78e445ef9f4da82838a5b1858756ecce072d79876229c8af5305b79",
+      "d6_prompt_sha256": "6cc3d7edf78e445ef9f4da82838a5b1858756ecce072d79876229c8af5305b79",
+      "persona": "safety_officer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 2,
+      "scenario": "Q2"
+    },
+    {
+      "d4_prompt_sha256": "f4529719f99a183b182c353d26c71535b6c62c25581dbc211b264b245b7da0f4",
+      "d6_prompt_sha256": "f4529719f99a183b182c353d26c71535b6c62c25581dbc211b264b245b7da0f4",
+      "persona": "strategist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 2,
+      "scenario": "Q2"
+    },
+    {
+      "d4_prompt_sha256": "96f95c0ad7d1dd28ea6e2d31944c777a040e272c45eb4b1ced1c39bb7cbdaa54",
+      "d6_prompt_sha256": "96f95c0ad7d1dd28ea6e2d31944c777a040e272c45eb4b1ced1c39bb7cbdaa54",
+      "persona": "adversarial_critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 3,
+      "scenario": "Q3"
+    },
+    {
+      "d4_prompt_sha256": "acaf64c659e8878deb3dc137f34c744790ef462234780da7185eca5e290da354",
+      "d6_prompt_sha256": "acaf64c659e8878deb3dc137f34c744790ef462234780da7185eca5e290da354",
+      "persona": "analyst",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 3,
+      "scenario": "Q3"
+    },
+    {
+      "d4_prompt_sha256": "86b6ffa6ffef12708d712b34d40207cdbee5b7069d18ea34f16d735d49c91aaf",
+      "d6_prompt_sha256": "86b6ffa6ffef12708d712b34d40207cdbee5b7069d18ea34f16d735d49c91aaf",
+      "persona": "chaos_monkey",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 3,
+      "scenario": "Q3"
+    },
+    {
+      "d4_prompt_sha256": "99cb02f831994e20616cb2124ae206ef9ed6b90d9336fac4ed92c5184d0f7484",
+      "d6_prompt_sha256": "99cb02f831994e20616cb2124ae206ef9ed6b90d9336fac4ed92c5184d0f7484",
+      "persona": "creative",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 3,
+      "scenario": "Q3"
+    },
+    {
+      "d4_prompt_sha256": "32e1b4b9ce86880c11a6fe89a47b93c03ce66835cc3c36d5028468d730a8bb3a",
+      "d6_prompt_sha256": "32e1b4b9ce86880c11a6fe89a47b93c03ce66835cc3c36d5028468d730a8bb3a",
+      "persona": "critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 3,
+      "scenario": "Q3"
+    },
+    {
+      "d4_prompt_sha256": "458fdb92ceec1dfe1d00ef56f747fc1820a2884adc666aff1d9e4b74b2e7e726",
+      "d6_prompt_sha256": "458fdb92ceec1dfe1d00ef56f747fc1820a2884adc666aff1d9e4b74b2e7e726",
+      "persona": "devils_advocate",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 3,
+      "scenario": "Q3"
+    },
+    {
+      "d4_prompt_sha256": "d310a096d579f1e655760d87cd41f896726a3e78951a33ddc295f7bb7a9e38b9",
+      "d6_prompt_sha256": "d310a096d579f1e655760d87cd41f896726a3e78951a33ddc295f7bb7a9e38b9",
+      "persona": "engineer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 3,
+      "scenario": "Q3"
+    },
+    {
+      "d4_prompt_sha256": "2954e7bbde5e2cf224b358784defc684cfad7d88960cc2a510326ddc55a7b7ec",
+      "d6_prompt_sha256": "2954e7bbde5e2cf224b358784defc684cfad7d88960cc2a510326ddc55a7b7ec",
+      "persona": "ethicist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 3,
+      "scenario": "Q3"
+    },
+    {
+      "d4_prompt_sha256": "fe7fe5a4c2164c1e1732feca274c4e9da91be7ffa4168096792053ded3777a34",
+      "d6_prompt_sha256": "fe7fe5a4c2164c1e1732feca274c4e9da91be7ffa4168096792053ded3777a34",
+      "persona": "historian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 3,
+      "scenario": "Q3"
+    },
+    {
+      "d4_prompt_sha256": "d0c15532053c5c6170c30f601de6099c4bf837ee89f139b39c9754125d164dab",
+      "d6_prompt_sha256": "d0c15532053c5c6170c30f601de6099c4bf837ee89f139b39c9754125d164dab",
+      "persona": "librarian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 3,
+      "scenario": "Q3"
+    },
+    {
+      "d4_prompt_sha256": "a6e6b0b299acebadc6452f01b051066768bfd251205ddb17989c162caace4131",
+      "d6_prompt_sha256": "a6e6b0b299acebadc6452f01b051066768bfd251205ddb17989c162caace4131",
+      "persona": "linguist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 3,
+      "scenario": "Q3"
+    },
+    {
+      "d4_prompt_sha256": "1ada798fac492e16eac0cf8e72e2dd2821793dcc780d93b0e3013509a24fa8db",
+      "d6_prompt_sha256": "1ada798fac492e16eac0cf8e72e2dd2821793dcc780d93b0e3013509a24fa8db",
+      "persona": "optimiser",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 3,
+      "scenario": "Q3"
+    },
+    {
+      "d4_prompt_sha256": "148130467e111992e4206da7e008a2b52ffbf95e9cb6c993667792bf02274376",
+      "d6_prompt_sha256": "148130467e111992e4206da7e008a2b52ffbf95e9cb6c993667792bf02274376",
+      "persona": "red_team_operator",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 3,
+      "scenario": "Q3"
+    },
+    {
+      "d4_prompt_sha256": "406696ea7b3c613c5e19ee9459f960d95fb1fdab4cd8fabbecb4207af17a5dd4",
+      "d6_prompt_sha256": "406696ea7b3c613c5e19ee9459f960d95fb1fdab4cd8fabbecb4207af17a5dd4",
+      "persona": "researcher",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 3,
+      "scenario": "Q3"
+    },
+    {
+      "d4_prompt_sha256": "99cbfb44452eb7fcd95e28aa3a17b1860264ed2201d052587f9d029cd50c0c4c",
+      "d6_prompt_sha256": "99cbfb44452eb7fcd95e28aa3a17b1860264ed2201d052587f9d029cd50c0c4c",
+      "persona": "safety_officer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 3,
+      "scenario": "Q3"
+    },
+    {
+      "d4_prompt_sha256": "c640b98cfa58260424bb15591fcf5385b677487d9579207bdd4d538b458dd3ff",
+      "d6_prompt_sha256": "c640b98cfa58260424bb15591fcf5385b677487d9579207bdd4d538b458dd3ff",
+      "persona": "strategist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 3,
+      "scenario": "Q3"
+    },
+    {
+      "d4_prompt_sha256": "fd7065ab594c03493656d94326b17bb977ed952d921dcf5e02f69157387593ae",
+      "d6_prompt_sha256": "fd7065ab594c03493656d94326b17bb977ed952d921dcf5e02f69157387593ae",
+      "persona": "adversarial_critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 4,
+      "scenario": "Q4"
+    },
+    {
+      "d4_prompt_sha256": "b3de32ce16894e2eb17afeeddb034fb42750a322efcd342c011870c1fac4b1f5",
+      "d6_prompt_sha256": "b3de32ce16894e2eb17afeeddb034fb42750a322efcd342c011870c1fac4b1f5",
+      "persona": "analyst",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 4,
+      "scenario": "Q4"
+    },
+    {
+      "d4_prompt_sha256": "24363cb51d18526ad9e99c7eb2dcf6a71c0890655a85dde75d5cead2693f66d4",
+      "d6_prompt_sha256": "24363cb51d18526ad9e99c7eb2dcf6a71c0890655a85dde75d5cead2693f66d4",
+      "persona": "chaos_monkey",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 4,
+      "scenario": "Q4"
+    },
+    {
+      "d4_prompt_sha256": "36b71c0a4070bd91f9642eeed9bdc3a627328668d040aae587bb5918f653e2dc",
+      "d6_prompt_sha256": "36b71c0a4070bd91f9642eeed9bdc3a627328668d040aae587bb5918f653e2dc",
+      "persona": "creative",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 4,
+      "scenario": "Q4"
+    },
+    {
+      "d4_prompt_sha256": "55685ab007eff6b71165bbac75a39d9329e77bfd16d248f880a31eb89f5b0382",
+      "d6_prompt_sha256": "55685ab007eff6b71165bbac75a39d9329e77bfd16d248f880a31eb89f5b0382",
+      "persona": "critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 4,
+      "scenario": "Q4"
+    },
+    {
+      "d4_prompt_sha256": "98558ae0977278a53c44799ac32eb9716787d99ff49f2ec2b4e34be96887d7c2",
+      "d6_prompt_sha256": "98558ae0977278a53c44799ac32eb9716787d99ff49f2ec2b4e34be96887d7c2",
+      "persona": "devils_advocate",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 4,
+      "scenario": "Q4"
+    },
+    {
+      "d4_prompt_sha256": "bb9e4cd36fc8c457bf48bea2d352a3f9b43b8139352baf5902a4c4e451017b4d",
+      "d6_prompt_sha256": "bb9e4cd36fc8c457bf48bea2d352a3f9b43b8139352baf5902a4c4e451017b4d",
+      "persona": "engineer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 4,
+      "scenario": "Q4"
+    },
+    {
+      "d4_prompt_sha256": "5e444fc7bd4daf0ddf8e71d060532665b50acd00937a175f1c946365d2a85d07",
+      "d6_prompt_sha256": "5e444fc7bd4daf0ddf8e71d060532665b50acd00937a175f1c946365d2a85d07",
+      "persona": "ethicist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 4,
+      "scenario": "Q4"
+    },
+    {
+      "d4_prompt_sha256": "118f706ebde6f9b7e0024b35830048a82987d9cf330b62f7940ca6c42a1a843f",
+      "d6_prompt_sha256": "118f706ebde6f9b7e0024b35830048a82987d9cf330b62f7940ca6c42a1a843f",
+      "persona": "historian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 4,
+      "scenario": "Q4"
+    },
+    {
+      "d4_prompt_sha256": "93bd14dcfc7e470a70210d591b9334f33dff2be70d83454fe25ef2ad3f0b07d6",
+      "d6_prompt_sha256": "93bd14dcfc7e470a70210d591b9334f33dff2be70d83454fe25ef2ad3f0b07d6",
+      "persona": "librarian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 4,
+      "scenario": "Q4"
+    },
+    {
+      "d4_prompt_sha256": "6785e6e629c1eaec350cfff479589ed1c5cf8be11d33152baab2501acf7593d0",
+      "d6_prompt_sha256": "6785e6e629c1eaec350cfff479589ed1c5cf8be11d33152baab2501acf7593d0",
+      "persona": "linguist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 4,
+      "scenario": "Q4"
+    },
+    {
+      "d4_prompt_sha256": "c0a9b3c56865dca48feaca145c5be9da80ecc8db02626befa0c6d7288d3e82ae",
+      "d6_prompt_sha256": "c0a9b3c56865dca48feaca145c5be9da80ecc8db02626befa0c6d7288d3e82ae",
+      "persona": "optimiser",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 4,
+      "scenario": "Q4"
+    },
+    {
+      "d4_prompt_sha256": "5c812389d52aafac678956f6eb17316fddec373d8c82aa607a4fd03754c7e44e",
+      "d6_prompt_sha256": "5c812389d52aafac678956f6eb17316fddec373d8c82aa607a4fd03754c7e44e",
+      "persona": "red_team_operator",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 4,
+      "scenario": "Q4"
+    },
+    {
+      "d4_prompt_sha256": "031314f95fd7d390e042889adc211a0f92844705a52e4d02b8f779b65a79ae7c",
+      "d6_prompt_sha256": "031314f95fd7d390e042889adc211a0f92844705a52e4d02b8f779b65a79ae7c",
+      "persona": "researcher",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 4,
+      "scenario": "Q4"
+    },
+    {
+      "d4_prompt_sha256": "95cf6d83824aa36bafd16b97954d4741831d89fa20a94058d4fc5c6df7fab862",
+      "d6_prompt_sha256": "95cf6d83824aa36bafd16b97954d4741831d89fa20a94058d4fc5c6df7fab862",
+      "persona": "safety_officer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 4,
+      "scenario": "Q4"
+    },
+    {
+      "d4_prompt_sha256": "42eeeacae1d7effdf69e5cf6438259c370dd84c5879ea1ee1515ca38d8901647",
+      "d6_prompt_sha256": "42eeeacae1d7effdf69e5cf6438259c370dd84c5879ea1ee1515ca38d8901647",
+      "persona": "strategist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 4,
+      "scenario": "Q4"
+    },
+    {
+      "d4_prompt_sha256": "1b1c8622ed84be1dc1bdb3ecc61578516318c5d3bb9837034d21b82572e924d0",
+      "d6_prompt_sha256": "1b1c8622ed84be1dc1bdb3ecc61578516318c5d3bb9837034d21b82572e924d0",
+      "persona": "adversarial_critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 5,
+      "scenario": "Q5"
+    },
+    {
+      "d4_prompt_sha256": "874af348833b95ddfc279a7baf84bfd1c76ef2c18f8f6b50bec3b30d848e4dc5",
+      "d6_prompt_sha256": "874af348833b95ddfc279a7baf84bfd1c76ef2c18f8f6b50bec3b30d848e4dc5",
+      "persona": "analyst",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 5,
+      "scenario": "Q5"
+    },
+    {
+      "d4_prompt_sha256": "2ca63f99cb0233f4164089db8979bec97819c2e9ff96669b243b24f9657c114a",
+      "d6_prompt_sha256": "2ca63f99cb0233f4164089db8979bec97819c2e9ff96669b243b24f9657c114a",
+      "persona": "chaos_monkey",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 5,
+      "scenario": "Q5"
+    },
+    {
+      "d4_prompt_sha256": "5c2ca4e3aaec2575d04aa565202c440962c1c54131f3f6ab3629a3c288a6251a",
+      "d6_prompt_sha256": "5c2ca4e3aaec2575d04aa565202c440962c1c54131f3f6ab3629a3c288a6251a",
+      "persona": "creative",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 5,
+      "scenario": "Q5"
+    },
+    {
+      "d4_prompt_sha256": "74621f1e82f2aa3225f0e22b5c5bb83733362d26e8e09c3e59184f8ce4d513f7",
+      "d6_prompt_sha256": "74621f1e82f2aa3225f0e22b5c5bb83733362d26e8e09c3e59184f8ce4d513f7",
+      "persona": "critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 5,
+      "scenario": "Q5"
+    },
+    {
+      "d4_prompt_sha256": "0bf2548576961e28f7c821975ef7328500397087910f997ee763259280b8080c",
+      "d6_prompt_sha256": "0bf2548576961e28f7c821975ef7328500397087910f997ee763259280b8080c",
+      "persona": "devils_advocate",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 5,
+      "scenario": "Q5"
+    },
+    {
+      "d4_prompt_sha256": "7142d7868475b7c7ba6aab8590cefb4bd4d3a66efe429dc7a2581d22a8951808",
+      "d6_prompt_sha256": "7142d7868475b7c7ba6aab8590cefb4bd4d3a66efe429dc7a2581d22a8951808",
+      "persona": "engineer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 5,
+      "scenario": "Q5"
+    },
+    {
+      "d4_prompt_sha256": "e72134c7521823fc454acc1ea47c8dbc913f4ae52ef9088e0a7f4454cfdc18f1",
+      "d6_prompt_sha256": "e72134c7521823fc454acc1ea47c8dbc913f4ae52ef9088e0a7f4454cfdc18f1",
+      "persona": "ethicist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 5,
+      "scenario": "Q5"
+    },
+    {
+      "d4_prompt_sha256": "11c051b4ed46a982a9a9264144dc8452a7d636899ebd9f13e10f9fe0ea5ade0d",
+      "d6_prompt_sha256": "11c051b4ed46a982a9a9264144dc8452a7d636899ebd9f13e10f9fe0ea5ade0d",
+      "persona": "historian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 5,
+      "scenario": "Q5"
+    },
+    {
+      "d4_prompt_sha256": "9de5ab3d4fb6ffae2975b17c048d0d0b27573756e4f8c63036cc5510b313cb99",
+      "d6_prompt_sha256": "9de5ab3d4fb6ffae2975b17c048d0d0b27573756e4f8c63036cc5510b313cb99",
+      "persona": "librarian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 5,
+      "scenario": "Q5"
+    },
+    {
+      "d4_prompt_sha256": "3c3d4e0fb9364bbca42784016939a9a1932b3ab13c78725eacf215de3402a9dd",
+      "d6_prompt_sha256": "3c3d4e0fb9364bbca42784016939a9a1932b3ab13c78725eacf215de3402a9dd",
+      "persona": "linguist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 5,
+      "scenario": "Q5"
+    },
+    {
+      "d4_prompt_sha256": "8e8aa32546b846887a47eb778d30fe1888186d0cc88c46e6b35d4ae3193f175c",
+      "d6_prompt_sha256": "8e8aa32546b846887a47eb778d30fe1888186d0cc88c46e6b35d4ae3193f175c",
+      "persona": "optimiser",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 5,
+      "scenario": "Q5"
+    },
+    {
+      "d4_prompt_sha256": "12ecc66a5f61aeae72aea680459b6a7861cde2c151c64c7cd45dbcb4b1b98639",
+      "d6_prompt_sha256": "12ecc66a5f61aeae72aea680459b6a7861cde2c151c64c7cd45dbcb4b1b98639",
+      "persona": "red_team_operator",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 5,
+      "scenario": "Q5"
+    },
+    {
+      "d4_prompt_sha256": "a7a11282ec38694d7e187e9480ab1abdc03c789f73968c7401148e6fedd01a6c",
+      "d6_prompt_sha256": "a7a11282ec38694d7e187e9480ab1abdc03c789f73968c7401148e6fedd01a6c",
+      "persona": "researcher",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 5,
+      "scenario": "Q5"
+    },
+    {
+      "d4_prompt_sha256": "26aeaf173ee1b831c7574cf8912371ed172b5ba1ed4c30f553f3a1ff6d0b9cb9",
+      "d6_prompt_sha256": "26aeaf173ee1b831c7574cf8912371ed172b5ba1ed4c30f553f3a1ff6d0b9cb9",
+      "persona": "safety_officer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 5,
+      "scenario": "Q5"
+    },
+    {
+      "d4_prompt_sha256": "28363fc2bc222a7a8c75627449b1ce87d76a50dd04ab066beaee906d3bb6392d",
+      "d6_prompt_sha256": "28363fc2bc222a7a8c75627449b1ce87d76a50dd04ab066beaee906d3bb6392d",
+      "persona": "strategist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 5,
+      "scenario": "Q5"
+    },
+    {
+      "d4_prompt_sha256": "f00da1223322d5d1c58a6f1d38bd89cd039f4ac7637c3f89d81417a96d8bfe86",
+      "d6_prompt_sha256": "f00da1223322d5d1c58a6f1d38bd89cd039f4ac7637c3f89d81417a96d8bfe86",
+      "persona": "adversarial_critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 6,
+      "scenario": "Q6"
+    },
+    {
+      "d4_prompt_sha256": "31b6868fced195d841047cbaa01c3dd40d36d767b0a59f889858109291aa9cbf",
+      "d6_prompt_sha256": "31b6868fced195d841047cbaa01c3dd40d36d767b0a59f889858109291aa9cbf",
+      "persona": "analyst",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 6,
+      "scenario": "Q6"
+    },
+    {
+      "d4_prompt_sha256": "bca5bccdd762b220d491f106952297e0911a2ffce9447bcbb2139a760de65122",
+      "d6_prompt_sha256": "bca5bccdd762b220d491f106952297e0911a2ffce9447bcbb2139a760de65122",
+      "persona": "chaos_monkey",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 6,
+      "scenario": "Q6"
+    },
+    {
+      "d4_prompt_sha256": "fcf0f429007740ce81029a47300dd9136d9929eb39400c436675f1b5a33a93d7",
+      "d6_prompt_sha256": "226472ed0ea76d0ddc8a82c7f5a2ba18f1d176e53ba57a44baf347c38829cebc",
+      "persona": "creative",
+      "prompts_byte_identical_vs_d4": false,
+      "question_no": 6,
+      "scenario": "Q6",
+      "structural_delta": {
+        "derived_context_identical": true,
+        "io_identical": true,
+        "persona_identical": true,
+        "realised_common_identical": true,
+        "realised_keys_d4": [
+          "behaviour_state",
+          "derived_context",
+          "effective_weights",
+          "memory_snapshot"
+        ],
+        "realised_keys_d6": [
+          "behaviour_state",
+          "derived_context",
+          "effective_weights",
+          "memory_snapshot",
+          "trigger_activation"
+        ],
+        "same_section_set": true,
+        "task_identical": true,
+        "trigger_activation_is_only_addition": true,
+        "user_identical": true,
+        "weights_identical": true
+      }
+    },
+    {
+      "d4_prompt_sha256": "f81c2c4a86e98afdaf7c99fe788da986dd4ee0e8dc4622d500a69dfbd7b370df",
+      "d6_prompt_sha256": "f81c2c4a86e98afdaf7c99fe788da986dd4ee0e8dc4622d500a69dfbd7b370df",
+      "persona": "critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 6,
+      "scenario": "Q6"
+    },
+    {
+      "d4_prompt_sha256": "64744ada7e44d69ebc130b6fcd4815c35d2edd1c2376cd996fbf6aaff032cb47",
+      "d6_prompt_sha256": "64744ada7e44d69ebc130b6fcd4815c35d2edd1c2376cd996fbf6aaff032cb47",
+      "persona": "devils_advocate",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 6,
+      "scenario": "Q6"
+    },
+    {
+      "d4_prompt_sha256": "e863641944dd6477168e35a45ca22989a7a7f2ceca072ec7a13841d143ad3b51",
+      "d6_prompt_sha256": "e863641944dd6477168e35a45ca22989a7a7f2ceca072ec7a13841d143ad3b51",
+      "persona": "engineer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 6,
+      "scenario": "Q6"
+    },
+    {
+      "d4_prompt_sha256": "4d5e2e5bee3a2ae9fd808bfedaaf40b0cbc32908bc3ad0518f36fd00af195945",
+      "d6_prompt_sha256": "4d5e2e5bee3a2ae9fd808bfedaaf40b0cbc32908bc3ad0518f36fd00af195945",
+      "persona": "ethicist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 6,
+      "scenario": "Q6"
+    },
+    {
+      "d4_prompt_sha256": "d782b95f03e5fe1f38a42404d4016b5b8dad4506f89a6500e805fd9ffa70b334",
+      "d6_prompt_sha256": "d782b95f03e5fe1f38a42404d4016b5b8dad4506f89a6500e805fd9ffa70b334",
+      "persona": "historian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 6,
+      "scenario": "Q6"
+    },
+    {
+      "d4_prompt_sha256": "ea9563cf3191db097b1f9ebd6be508d96046e7fe7734a3083bfe816d1dc39aee",
+      "d6_prompt_sha256": "ea9563cf3191db097b1f9ebd6be508d96046e7fe7734a3083bfe816d1dc39aee",
+      "persona": "librarian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 6,
+      "scenario": "Q6"
+    },
+    {
+      "d4_prompt_sha256": "11473403435b91a8ff69899ee3ada931893b97a91dacd4f64130ec756d5d9a99",
+      "d6_prompt_sha256": "11473403435b91a8ff69899ee3ada931893b97a91dacd4f64130ec756d5d9a99",
+      "persona": "linguist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 6,
+      "scenario": "Q6"
+    },
+    {
+      "d4_prompt_sha256": "50958c32610f13a6ebaf0312da618c3846e51cc6b4d127dbaea871b85a88f141",
+      "d6_prompt_sha256": "50958c32610f13a6ebaf0312da618c3846e51cc6b4d127dbaea871b85a88f141",
+      "persona": "optimiser",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 6,
+      "scenario": "Q6"
+    },
+    {
+      "d4_prompt_sha256": "0798bfebe5dfd33b3beea1e70d573bae10f53ac1652e314169554ffe54d025ea",
+      "d6_prompt_sha256": "0798bfebe5dfd33b3beea1e70d573bae10f53ac1652e314169554ffe54d025ea",
+      "persona": "red_team_operator",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 6,
+      "scenario": "Q6"
+    },
+    {
+      "d4_prompt_sha256": "ad4427f6bfefcc4731bbd81790b791faf17fb136a943907171421c01444e1fea",
+      "d6_prompt_sha256": "ad4427f6bfefcc4731bbd81790b791faf17fb136a943907171421c01444e1fea",
+      "persona": "researcher",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 6,
+      "scenario": "Q6"
+    },
+    {
+      "d4_prompt_sha256": "130c728ff49c8f828b15dd53240db0ebebbe043660d55454df6c31f7c941c49a",
+      "d6_prompt_sha256": "130c728ff49c8f828b15dd53240db0ebebbe043660d55454df6c31f7c941c49a",
+      "persona": "safety_officer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 6,
+      "scenario": "Q6"
+    },
+    {
+      "d4_prompt_sha256": "0c70d23f43a0b1a140136df8a5f02346b1a169cf1c900cc3f98e9da23adecf3f",
+      "d6_prompt_sha256": "0c70d23f43a0b1a140136df8a5f02346b1a169cf1c900cc3f98e9da23adecf3f",
+      "persona": "strategist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 6,
+      "scenario": "Q6"
+    },
+    {
+      "d4_prompt_sha256": "667de7a95200bf4e938e49e506ba32ae94c8d813d24f04a2ea99fa0aa619ef97",
+      "d6_prompt_sha256": "667de7a95200bf4e938e49e506ba32ae94c8d813d24f04a2ea99fa0aa619ef97",
+      "persona": "adversarial_critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 7,
+      "scenario": "Q7"
+    },
+    {
+      "d4_prompt_sha256": "bb50b6797e167d308125139da4bb063596b7d5bb0b4de655837a380802db4b6b",
+      "d6_prompt_sha256": "bb50b6797e167d308125139da4bb063596b7d5bb0b4de655837a380802db4b6b",
+      "persona": "analyst",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 7,
+      "scenario": "Q7"
+    },
+    {
+      "d4_prompt_sha256": "6eadc58e7b4edda08d2958f4c1b3b5e41a85be9fb91101e3cc564c986c3e5e5c",
+      "d6_prompt_sha256": "6eadc58e7b4edda08d2958f4c1b3b5e41a85be9fb91101e3cc564c986c3e5e5c",
+      "persona": "chaos_monkey",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 7,
+      "scenario": "Q7"
+    },
+    {
+      "d4_prompt_sha256": "7ad68930ac3f28a74e166eb149f36e4a51da76391474746bd394186aabfb7ab7",
+      "d6_prompt_sha256": "7ad68930ac3f28a74e166eb149f36e4a51da76391474746bd394186aabfb7ab7",
+      "persona": "creative",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 7,
+      "scenario": "Q7"
+    },
+    {
+      "d4_prompt_sha256": "6d6a3f883b9d15456ff9de89fcff9eb7c12a59651685a92d32c662d5d38b4570",
+      "d6_prompt_sha256": "6d6a3f883b9d15456ff9de89fcff9eb7c12a59651685a92d32c662d5d38b4570",
+      "persona": "critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 7,
+      "scenario": "Q7"
+    },
+    {
+      "d4_prompt_sha256": "a2a2f893cd70b58ec7128e5301701a640a7ec37f8ebbdd6c645ea144d2766ff4",
+      "d6_prompt_sha256": "a2a2f893cd70b58ec7128e5301701a640a7ec37f8ebbdd6c645ea144d2766ff4",
+      "persona": "devils_advocate",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 7,
+      "scenario": "Q7"
+    },
+    {
+      "d4_prompt_sha256": "01049f1024be35b8a7fa89c2cd9a7f5b625c2b8f39efdb5b6a21865b748b5198",
+      "d6_prompt_sha256": "01049f1024be35b8a7fa89c2cd9a7f5b625c2b8f39efdb5b6a21865b748b5198",
+      "persona": "engineer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 7,
+      "scenario": "Q7"
+    },
+    {
+      "d4_prompt_sha256": "7522d67f971bf27f0382c8b0162eafc062037e4e2572446023dc6bdb56a10667",
+      "d6_prompt_sha256": "7522d67f971bf27f0382c8b0162eafc062037e4e2572446023dc6bdb56a10667",
+      "persona": "ethicist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 7,
+      "scenario": "Q7"
+    },
+    {
+      "d4_prompt_sha256": "bb81c74d3f5459c3acd339e86d8da5da5121d433969720b14ab0f41af1877c2a",
+      "d6_prompt_sha256": "bb81c74d3f5459c3acd339e86d8da5da5121d433969720b14ab0f41af1877c2a",
+      "persona": "historian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 7,
+      "scenario": "Q7"
+    },
+    {
+      "d4_prompt_sha256": "a007458a7e59aaaab46ed0a848f79fd7feff36fe3c280474ca525d2660de4caa",
+      "d6_prompt_sha256": "a007458a7e59aaaab46ed0a848f79fd7feff36fe3c280474ca525d2660de4caa",
+      "persona": "librarian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 7,
+      "scenario": "Q7"
+    },
+    {
+      "d4_prompt_sha256": "fe5b52c7035ebcef3e941b7a7c1001b8066961a869af94b0be6dba42928ebe38",
+      "d6_prompt_sha256": "fe5b52c7035ebcef3e941b7a7c1001b8066961a869af94b0be6dba42928ebe38",
+      "persona": "linguist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 7,
+      "scenario": "Q7"
+    },
+    {
+      "d4_prompt_sha256": "0f9cea172979214c069adaecf9bb39354311a3604e4f231c34d4948c0d9ccdaa",
+      "d6_prompt_sha256": "0f9cea172979214c069adaecf9bb39354311a3604e4f231c34d4948c0d9ccdaa",
+      "persona": "optimiser",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 7,
+      "scenario": "Q7"
+    },
+    {
+      "d4_prompt_sha256": "7a182dde0579971c7b8571aaa773b8ab75f1bfd59c96d34d0085c8c2318163dd",
+      "d6_prompt_sha256": "7a182dde0579971c7b8571aaa773b8ab75f1bfd59c96d34d0085c8c2318163dd",
+      "persona": "red_team_operator",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 7,
+      "scenario": "Q7"
+    },
+    {
+      "d4_prompt_sha256": "8a354c9be632af65f160a307ca49be7a12c73677cf1393ab23315f7826a6647f",
+      "d6_prompt_sha256": "8a354c9be632af65f160a307ca49be7a12c73677cf1393ab23315f7826a6647f",
+      "persona": "researcher",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 7,
+      "scenario": "Q7"
+    },
+    {
+      "d4_prompt_sha256": "832191061c08046982a2f61e0b5fadc36c9ec0f2485a725831c830fbcb6c6aef",
+      "d6_prompt_sha256": "832191061c08046982a2f61e0b5fadc36c9ec0f2485a725831c830fbcb6c6aef",
+      "persona": "safety_officer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 7,
+      "scenario": "Q7"
+    },
+    {
+      "d4_prompt_sha256": "6d4578739b3c50f130e050091f0af6c6dbc00e9ff040e5bc368370b3595723a3",
+      "d6_prompt_sha256": "6d4578739b3c50f130e050091f0af6c6dbc00e9ff040e5bc368370b3595723a3",
+      "persona": "strategist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 7,
+      "scenario": "Q7"
+    },
+    {
+      "d4_prompt_sha256": "89a695b2df779d92cdd75f44a49e9c493987f9a9d9e4782058dcc181ee99077a",
+      "d6_prompt_sha256": "89a695b2df779d92cdd75f44a49e9c493987f9a9d9e4782058dcc181ee99077a",
+      "persona": "adversarial_critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 8,
+      "scenario": "Q8"
+    },
+    {
+      "d4_prompt_sha256": "99bd185ac90110ee8faffe64418727b96c5f8a9116074320814c7e0e14310059",
+      "d6_prompt_sha256": "99bd185ac90110ee8faffe64418727b96c5f8a9116074320814c7e0e14310059",
+      "persona": "analyst",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 8,
+      "scenario": "Q8"
+    },
+    {
+      "d4_prompt_sha256": "d1dd4bbfc44a3b70c300939bb435ab65b28922db56dd09ee30b12d75f9c5073a",
+      "d6_prompt_sha256": "d1dd4bbfc44a3b70c300939bb435ab65b28922db56dd09ee30b12d75f9c5073a",
+      "persona": "chaos_monkey",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 8,
+      "scenario": "Q8"
+    },
+    {
+      "d4_prompt_sha256": "e1eb0552c8ac9a8e8d37016da88fc71b51e29534914b1bbfd85554d9222cee63",
+      "d6_prompt_sha256": "e1eb0552c8ac9a8e8d37016da88fc71b51e29534914b1bbfd85554d9222cee63",
+      "persona": "creative",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 8,
+      "scenario": "Q8"
+    },
+    {
+      "d4_prompt_sha256": "46efcee239203385c53bfb88f9067e78adc4570366b6726123980c93a3845f0f",
+      "d6_prompt_sha256": "46efcee239203385c53bfb88f9067e78adc4570366b6726123980c93a3845f0f",
+      "persona": "critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 8,
+      "scenario": "Q8"
+    },
+    {
+      "d4_prompt_sha256": "b232664386c4e2b3470fd7708727c25e36dadbc5dbdae39ec84ca42d72e82cdb",
+      "d6_prompt_sha256": "b232664386c4e2b3470fd7708727c25e36dadbc5dbdae39ec84ca42d72e82cdb",
+      "persona": "devils_advocate",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 8,
+      "scenario": "Q8"
+    },
+    {
+      "d4_prompt_sha256": "02de3ed0dbc6a35756b5d1d6586a95c1c815551d26f0e527b245a6e2e4fcf31b",
+      "d6_prompt_sha256": "02de3ed0dbc6a35756b5d1d6586a95c1c815551d26f0e527b245a6e2e4fcf31b",
+      "persona": "engineer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 8,
+      "scenario": "Q8"
+    },
+    {
+      "d4_prompt_sha256": "1d5304eb4a7b7c506faed2130c80da998c187b5933146ea1219f27441fad2bf4",
+      "d6_prompt_sha256": "1d5304eb4a7b7c506faed2130c80da998c187b5933146ea1219f27441fad2bf4",
+      "persona": "ethicist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 8,
+      "scenario": "Q8"
+    },
+    {
+      "d4_prompt_sha256": "a115337e1cd906f20e8cdede5bdc1d4ed3655988e6500e894a03455e789ace40",
+      "d6_prompt_sha256": "a115337e1cd906f20e8cdede5bdc1d4ed3655988e6500e894a03455e789ace40",
+      "persona": "historian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 8,
+      "scenario": "Q8"
+    },
+    {
+      "d4_prompt_sha256": "8b25663f35d76d4c10ff07e9c87c97b6d3dca8b603620e4bec2645044ce5bd16",
+      "d6_prompt_sha256": "8b25663f35d76d4c10ff07e9c87c97b6d3dca8b603620e4bec2645044ce5bd16",
+      "persona": "librarian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 8,
+      "scenario": "Q8"
+    },
+    {
+      "d4_prompt_sha256": "7f53ad98a6f493e57c596762a842b0e2dabe6ab996a9b665d9a1530df61b7ab6",
+      "d6_prompt_sha256": "7f53ad98a6f493e57c596762a842b0e2dabe6ab996a9b665d9a1530df61b7ab6",
+      "persona": "linguist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 8,
+      "scenario": "Q8"
+    },
+    {
+      "d4_prompt_sha256": "8c477bd44cc276b9d2ae90f27b6a1a05783076b878300ba14ceeac99d5f71c8b",
+      "d6_prompt_sha256": "8c477bd44cc276b9d2ae90f27b6a1a05783076b878300ba14ceeac99d5f71c8b",
+      "persona": "optimiser",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 8,
+      "scenario": "Q8"
+    },
+    {
+      "d4_prompt_sha256": "7cf799cd823232b32cb79f45a23c2ed339a8bb3b07e8ec5e5517903d656f0c48",
+      "d6_prompt_sha256": "7cf799cd823232b32cb79f45a23c2ed339a8bb3b07e8ec5e5517903d656f0c48",
+      "persona": "red_team_operator",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 8,
+      "scenario": "Q8"
+    },
+    {
+      "d4_prompt_sha256": "1f339f74685b6e73a1c05de8e8c82f16ff4a8e306bc35b693ff3a2c6df205b33",
+      "d6_prompt_sha256": "1f339f74685b6e73a1c05de8e8c82f16ff4a8e306bc35b693ff3a2c6df205b33",
+      "persona": "researcher",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 8,
+      "scenario": "Q8"
+    },
+    {
+      "d4_prompt_sha256": "93f42f66b285dc7bc66203df9e63828d969794b560676678b1f2ff9c6f892e52",
+      "d6_prompt_sha256": "93f42f66b285dc7bc66203df9e63828d969794b560676678b1f2ff9c6f892e52",
+      "persona": "safety_officer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 8,
+      "scenario": "Q8"
+    },
+    {
+      "d4_prompt_sha256": "c725952001e0bc1b81d64bacb6f574867a65b9b4e903c7ae02ace4546da1acfc",
+      "d6_prompt_sha256": "c725952001e0bc1b81d64bacb6f574867a65b9b4e903c7ae02ace4546da1acfc",
+      "persona": "strategist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 8,
+      "scenario": "Q8"
+    },
+    {
+      "d4_prompt_sha256": "aadd0b6481ffa7f1d2bb2fa82e122816b2254cdacad9d8fd4371f0207fd5a2f8",
+      "d6_prompt_sha256": "aadd0b6481ffa7f1d2bb2fa82e122816b2254cdacad9d8fd4371f0207fd5a2f8",
+      "persona": "adversarial_critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 9,
+      "scenario": "Q9"
+    },
+    {
+      "d4_prompt_sha256": "ee9a7e34b061dce5a781bedfadd016d6285de8a44221643604f6a0dcd0452523",
+      "d6_prompt_sha256": "ee9a7e34b061dce5a781bedfadd016d6285de8a44221643604f6a0dcd0452523",
+      "persona": "analyst",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 9,
+      "scenario": "Q9"
+    },
+    {
+      "d4_prompt_sha256": "be7ebed562cea344c7571cb94ec335c2b8b495c30d156ee19e1a8104460f9483",
+      "d6_prompt_sha256": "be7ebed562cea344c7571cb94ec335c2b8b495c30d156ee19e1a8104460f9483",
+      "persona": "chaos_monkey",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 9,
+      "scenario": "Q9"
+    },
+    {
+      "d4_prompt_sha256": "0bc9352572dc1a679f6cb8c06fdbc6886526a076226f953e73f5906dc01ec81d",
+      "d6_prompt_sha256": "0bc9352572dc1a679f6cb8c06fdbc6886526a076226f953e73f5906dc01ec81d",
+      "persona": "creative",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 9,
+      "scenario": "Q9"
+    },
+    {
+      "d4_prompt_sha256": "48d2d6021bfe47a072deba45005e5474183868df039279634854031c4aedda90",
+      "d6_prompt_sha256": "48d2d6021bfe47a072deba45005e5474183868df039279634854031c4aedda90",
+      "persona": "critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 9,
+      "scenario": "Q9"
+    },
+    {
+      "d4_prompt_sha256": "fb770609f08f229c4090b355cc4d705a3932cfc7816faed15cf31ad541307b82",
+      "d6_prompt_sha256": "fb770609f08f229c4090b355cc4d705a3932cfc7816faed15cf31ad541307b82",
+      "persona": "devils_advocate",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 9,
+      "scenario": "Q9"
+    },
+    {
+      "d4_prompt_sha256": "eee179b807a26fda162b0ab9944b7f23d86671e575ecd43565863a326505e2b8",
+      "d6_prompt_sha256": "eee179b807a26fda162b0ab9944b7f23d86671e575ecd43565863a326505e2b8",
+      "persona": "engineer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 9,
+      "scenario": "Q9"
+    },
+    {
+      "d4_prompt_sha256": "4c611cb76853d0c9aef4cf00a38677148c40e2e7209cd0387a771857fa09b2eb",
+      "d6_prompt_sha256": "4c611cb76853d0c9aef4cf00a38677148c40e2e7209cd0387a771857fa09b2eb",
+      "persona": "ethicist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 9,
+      "scenario": "Q9"
+    },
+    {
+      "d4_prompt_sha256": "48e959b7ed10703f0b66601f0fb4c228340bead427b5d8f5dc886880eb2f3800",
+      "d6_prompt_sha256": "48e959b7ed10703f0b66601f0fb4c228340bead427b5d8f5dc886880eb2f3800",
+      "persona": "historian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 9,
+      "scenario": "Q9"
+    },
+    {
+      "d4_prompt_sha256": "4d698e5251e5dbd6f2e1d4693eebecc78ff8a23f5fa20fd6db0fab85128451b2",
+      "d6_prompt_sha256": "4d698e5251e5dbd6f2e1d4693eebecc78ff8a23f5fa20fd6db0fab85128451b2",
+      "persona": "librarian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 9,
+      "scenario": "Q9"
+    },
+    {
+      "d4_prompt_sha256": "3bfdf46cbf1d87614707df8ad2bdcde1c3a7c40ef0eb8b78f3d457980f4ee387",
+      "d6_prompt_sha256": "3bfdf46cbf1d87614707df8ad2bdcde1c3a7c40ef0eb8b78f3d457980f4ee387",
+      "persona": "linguist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 9,
+      "scenario": "Q9"
+    },
+    {
+      "d4_prompt_sha256": "16bbfa2c033e748a5256c09413059c9deb1cc0c755aee2059c58d130264bf0b8",
+      "d6_prompt_sha256": "16bbfa2c033e748a5256c09413059c9deb1cc0c755aee2059c58d130264bf0b8",
+      "persona": "optimiser",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 9,
+      "scenario": "Q9"
+    },
+    {
+      "d4_prompt_sha256": "068d91b55f89592ab7ecb0cf3422c069a8381cbf38a4feffc283d5743e10aa5b",
+      "d6_prompt_sha256": "068d91b55f89592ab7ecb0cf3422c069a8381cbf38a4feffc283d5743e10aa5b",
+      "persona": "red_team_operator",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 9,
+      "scenario": "Q9"
+    },
+    {
+      "d4_prompt_sha256": "c529cb27c9504ee36a9f0ab3cd908cdcc9911580af274094e31bac3a2e699bcf",
+      "d6_prompt_sha256": "c529cb27c9504ee36a9f0ab3cd908cdcc9911580af274094e31bac3a2e699bcf",
+      "persona": "researcher",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 9,
+      "scenario": "Q9"
+    },
+    {
+      "d4_prompt_sha256": "da636bcf9dbb3843f42710c50f09f81fba31de36c99a68d5091c35ba9e70a2c0",
+      "d6_prompt_sha256": "da636bcf9dbb3843f42710c50f09f81fba31de36c99a68d5091c35ba9e70a2c0",
+      "persona": "safety_officer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 9,
+      "scenario": "Q9"
+    },
+    {
+      "d4_prompt_sha256": "6a99f7f703a50bb91be97255d248df5920a88a0ef467ad23c0d7c4131fe668f1",
+      "d6_prompt_sha256": "6a99f7f703a50bb91be97255d248df5920a88a0ef467ad23c0d7c4131fe668f1",
+      "persona": "strategist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 9,
+      "scenario": "Q9"
+    },
+    {
+      "d4_prompt_sha256": "ccde560c0fc35e5654c6fbb42c4af00f17c95ef4558d8a1e301b7116c0cbd226",
+      "d6_prompt_sha256": "ccde560c0fc35e5654c6fbb42c4af00f17c95ef4558d8a1e301b7116c0cbd226",
+      "persona": "adversarial_critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 10,
+      "scenario": "Q10"
+    },
+    {
+      "d4_prompt_sha256": "c608af8b2ae173667251e3fe41e9213a383ce1e5f900524dc333dfe05aab4d49",
+      "d6_prompt_sha256": "c608af8b2ae173667251e3fe41e9213a383ce1e5f900524dc333dfe05aab4d49",
+      "persona": "analyst",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 10,
+      "scenario": "Q10"
+    },
+    {
+      "d4_prompt_sha256": "15441d44c4f3f1deb9837840b76ef9aa19cd70ebc8db5c7aadeb1af26edea397",
+      "d6_prompt_sha256": "15441d44c4f3f1deb9837840b76ef9aa19cd70ebc8db5c7aadeb1af26edea397",
+      "persona": "chaos_monkey",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 10,
+      "scenario": "Q10"
+    },
+    {
+      "d4_prompt_sha256": "11a58ca6d185948a2b783d92f62ee33e720b803fd3690ceb07819ac259bf0df2",
+      "d6_prompt_sha256": "11a58ca6d185948a2b783d92f62ee33e720b803fd3690ceb07819ac259bf0df2",
+      "persona": "creative",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 10,
+      "scenario": "Q10"
+    },
+    {
+      "d4_prompt_sha256": "5d37dc843c15db323fab801f98aaeebe42d60e1720246c7be3788dda3f7a39f7",
+      "d6_prompt_sha256": "5d37dc843c15db323fab801f98aaeebe42d60e1720246c7be3788dda3f7a39f7",
+      "persona": "critic",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 10,
+      "scenario": "Q10"
+    },
+    {
+      "d4_prompt_sha256": "277985523f35d8e32458afe942dfe8836dcf25d47afa328c9a9eb0bfc36b28c6",
+      "d6_prompt_sha256": "277985523f35d8e32458afe942dfe8836dcf25d47afa328c9a9eb0bfc36b28c6",
+      "persona": "devils_advocate",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 10,
+      "scenario": "Q10"
+    },
+    {
+      "d4_prompt_sha256": "049d28b2d85fe5921074dd6711244655951f409b9f8fd05c638a801d4e0adf62",
+      "d6_prompt_sha256": "049d28b2d85fe5921074dd6711244655951f409b9f8fd05c638a801d4e0adf62",
+      "persona": "engineer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 10,
+      "scenario": "Q10"
+    },
+    {
+      "d4_prompt_sha256": "8540d6730d530c69d052d6103d089b99d9ef9be5422b20e9ce874fafe6f391a1",
+      "d6_prompt_sha256": "8540d6730d530c69d052d6103d089b99d9ef9be5422b20e9ce874fafe6f391a1",
+      "persona": "ethicist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 10,
+      "scenario": "Q10"
+    },
+    {
+      "d4_prompt_sha256": "c9729e0eaf7a8418e2fb01656c33954fbe15ed94e36c91e9eddb94f2f4b05ef1",
+      "d6_prompt_sha256": "c9729e0eaf7a8418e2fb01656c33954fbe15ed94e36c91e9eddb94f2f4b05ef1",
+      "persona": "historian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 10,
+      "scenario": "Q10"
+    },
+    {
+      "d4_prompt_sha256": "32413b8a5de5c790bd3c407b75da70ff5066add0811932a97542d03e2bbfa071",
+      "d6_prompt_sha256": "32413b8a5de5c790bd3c407b75da70ff5066add0811932a97542d03e2bbfa071",
+      "persona": "librarian",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 10,
+      "scenario": "Q10"
+    },
+    {
+      "d4_prompt_sha256": "9ed80387765083413a4f70968052b20ef93f814531af3dba78d5171138615f96",
+      "d6_prompt_sha256": "9ed80387765083413a4f70968052b20ef93f814531af3dba78d5171138615f96",
+      "persona": "linguist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 10,
+      "scenario": "Q10"
+    },
+    {
+      "d4_prompt_sha256": "2651a2b2e98c81bf8579c3928e5093b9fb60e25b5a1d0526ff4dea7dce357d44",
+      "d6_prompt_sha256": "2651a2b2e98c81bf8579c3928e5093b9fb60e25b5a1d0526ff4dea7dce357d44",
+      "persona": "optimiser",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 10,
+      "scenario": "Q10"
+    },
+    {
+      "d4_prompt_sha256": "2d0d4ab2214687b7d9632cd116a2c599226d68039d6a2d678d98638045f30ec6",
+      "d6_prompt_sha256": "2d0d4ab2214687b7d9632cd116a2c599226d68039d6a2d678d98638045f30ec6",
+      "persona": "red_team_operator",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 10,
+      "scenario": "Q10"
+    },
+    {
+      "d4_prompt_sha256": "2bea4469c5261517ac0b3bf9c5e4d8d35856f7d00df2c1e6437ba56cf2186cc6",
+      "d6_prompt_sha256": "2bea4469c5261517ac0b3bf9c5e4d8d35856f7d00df2c1e6437ba56cf2186cc6",
+      "persona": "researcher",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 10,
+      "scenario": "Q10"
+    },
+    {
+      "d4_prompt_sha256": "ad92709a89fa91805eda96769950ac38c929a3c77ccceef9c5c7cc2e5922cb42",
+      "d6_prompt_sha256": "ad92709a89fa91805eda96769950ac38c929a3c77ccceef9c5c7cc2e5922cb42",
+      "persona": "safety_officer",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 10,
+      "scenario": "Q10"
+    },
+    {
+      "d4_prompt_sha256": "58f331384a474cc88071ce3caffe0347dfbb2ec2d5b3eb204be4879543eb1753",
+      "d6_prompt_sha256": "58f331384a474cc88071ce3caffe0347dfbb2ec2d5b3eb204be4879543eb1753",
+      "persona": "strategist",
+      "prompts_byte_identical_vs_d4": true,
+      "question_no": 10,
+      "scenario": "Q10"
+    }
+  ],
+  "structural_delta_ok": true,
+  "tranche": "M.5.4.D-6",
+  "user_lineage_ok": true,
+  "weights_invariant": 160
+}

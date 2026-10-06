@@ -1,0 +1,30 @@
+To provide a "strict and rigorous specification," I must first identify that your request is currently an **underspecified command**. A specification cannot be rigorous if its subject, scope, and constraints are undefined. 
+
+Below is the stress-test of your current input, followed by the required framework for you to provide a valid payload for processing.
+
+### **Critique & Stress-Test**
+
+**Confidence Score:** 0.2 (Low - Input lacks semantic substance)
+
+**Contradiction Map:**
+*   **Intent vs. Substance:** You demand "rigor" and "strictness," yet provide a prompt that lacks the necessary parameters (domain, object, or criteria) to apply such rigor. You are requesting a high-precision output from a zero-precision input.
+
+**Dissent/Weakness Detection:**
+1.  **Lack of Domain Context:** A "specification" is a meta-structure. Without a target (e.g., a software API, a legal contract, a chemical process), the term is a hollow signifier.
+2.  **Undefined Boundary Conditions:** Rigor requires the definition of what is *excluded*. Your prompt does not establish the limits of the specification's scope.
+3.  **Absence of Success Criteria:** There is no provided metric to determine if the resulting specification meets your standard of "strictness."
+
+---
+
+### **Required Input Framework**
+To move from a vague command to a rigorous execution, you must provide a payload containing the following elements. I will apply my adversarial weights to the components you provide.
+
+**Please resubmit your request using this structure:**
+
+1.  **Subject Matter (The "What"):** Define the entity, system, or process to be specified.
+2.  **Constraint Set (The "Strictness"):** List the non-negotiable boundaries, regulatory requirements, or physical laws that must govern the specification.
+3.  **Operational Parameters (The "Rigorousness"):** Define the required precision levels, error tolerances, or performance benchmarks.
+4.  **Validation Criteria (The "Test"):** Define how the output should be audited for compliance.
+
+**Example of a valid high-rigor input:**
+> *"Provide a strict and rigorous specification for a high-frequency trading (HFT) gateway. **Constraints:** Must adhere to ISO 27001 security standards and sub-microsecond latency jitter. **Parameters:** Must define packet encapsulation, error-handling

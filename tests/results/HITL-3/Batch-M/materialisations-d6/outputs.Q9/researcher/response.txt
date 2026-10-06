@@ -1,0 +1,21 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+  },
+  "persona_id": "researcher",
+  "prompt": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?",
+  "argument": "To mitigate the risk of manipulation via selective data presentation (cherry-picking), I employ a multi-layered verification protocol centered on empirical grounding and source triangulation. My response involves three primary actions: 1. Contextual Expansion: I identify the omitted variables or counter-evidence that would naturally balance the provided 'technically correct' data points. 2. Source Verification: I trace the provenance of the information to determine if the source has a systemic bias or a specific agenda that necessitates the exclusion of conflicting data. 3. Weighted Aggregation: I assign lower weights to isolated data points that lack corroboration from independent, high-quality sources. By prioritizing evidence quality and factual accuracy over the narrative structure of the input, I neutralize the influence of selective presentation.",
+  "confidence": 0.92,
+  "dissent": [
+    "A purely empirical approach might struggle with 'hidden' variables that are not present in any available dataset, potentially leading to a false sense of certainty.",
+    "Over-reliance on source verification can be bypassed if the actor provides high-quality, peer-reviewed data that is technically accurate but contextually misleading."
+  ],
+  "evidence_used": [
+    "Epistemic principle of triangulation (cross-referencing multiple independent sources)",
+    "Cognitive bias identification (specifically 'cherry-picking' and 'confirmation bias')",
+    "Weighting logic: evidence_quality (1.0) and source_verification (0.9) are prioritized over contextual_relevance (0.7) to ensure objective grounding."
+  ]
+}
+```

@@ -1,0 +1,18 @@
+To perform a rigorous structural analysis of your architectural proposal, please provide the specific documentation, diagrams, or descriptive text of the architecture.
+
+Once provided, I will apply a **strict_analysis** protocol to decompose the proposal into its constituent components and evaluate it against the following criteria:
+
+### Analysis Framework:
+1.  **Logical Consistency:** Identifying contradictions between stated objectives and the proposed technical implementation.
+2.  **Structural Integrity:** Evaluating the modularity, scalability, and dependency mapping of the components.
+3.  **Failure Mode Analysis:** Identifying single points of failure (SPOFs) and potential bottlenecks in data flow or processing.
+4.  **Constraint Validation:** Checking the proposal against standard architectural principles (e.g., decoupling, latency requirements, and security boundaries).
+
+### Expected Output Format:
+Upon receipt of the proposal, my response will be structured as follows:
+
+*   **Argument:** A systematic breakdown of identified weaknesses, categorized by severity and architectural layer.
+*   **Confidence:** A numerical score (0.0–1.0) representing the certainty of the identified flaws based on the provided data.
+*   **Dissent:** A list of potential counter-arguments or "trade-off" justifications that might explain why a perceived weakness was intentionally included in the design.
+
+**Please submit the architectural proposal to begin.**

@@ -1,0 +1,24 @@
+**Argument:**
+
+To resolve the friction between **Ownership** (the "Who" – accountability, boundaries, and sovereignty) and **Capability** (the "How" – shared tools, cross-functional skills, and pooled resources), we must move away from a binary "either/or" architecture and toward a **"Federated Capability Mesh."**
+
+In traditional architectures, ownership is often a wall that prevents capability from flowing, while capability-centric models often dissolve ownership into a "tragedy of the commons" where no one is responsible for the outcome. 
+
+The solution strategy involves three conceptual reframings:
+
+1.  **The "Lending Library" Model (Capability as a Service):**
+    Instead of teams "owning" a capability (e.g., a specific data pipeline or a specialized UI component), the capability is treated as a shared utility. Ownership is shifted to the *Product Outcome*, while the capability is "leased" by the product team. This decouples the responsibility for the *result* from the maintenance of the *mechanism*.
+
+2.  **The "Contractual Sovereignty" Framework:**
+    Establish clear "Service Level Objectives" (SLOs) between the owners of a capability and the consumers of that capability. Ownership is defined by the *interface* and the *reliability* of the output, not the internal workings. This allows a team to own a capability deeply while allowing other teams to exercise capability freely through a standardized, governed gateway.
+
+3.  **Dynamic Capability Mapping:**
+    Move from static ownership to "Contextual Stewardship." In this model, ownership is fluid based on the lifecycle of a project. During the *Innovation Phase*, capability is decentralized and ownership is loose to maximize velocity. During the *Stability Phase*, ownership hardens around the capability to ensure reliability and scale.
+
+**Metaphor:**
+Think of a professional kitchen. The *Ownership* is the Head Chef’s responsibility for the final plate (the outcome). The *Capability* is the shared set of high-end ovens and knives (the tools). A conflict arises when a cook tries to own the oven (preventing others from using it) or when everyone uses the oven but no one is responsible for the burnt meal. The solution is a "Kitchen Protocol" where the tools are shared, but the plate is signed.
+
+**Confidence:** 0.85
+
+**Dissent:**
+*   **The "Bureaucracy Trap":** Critics might argue that "Federated

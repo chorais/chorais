@@ -1,0 +1,15 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "creative",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition is the architectural outsourcing of mental labor. It is the process by which an agent (human or artificial) offloads specific cognitive tasks—memory, calculation, navigation, or decision-making—to an external system or tool. \n\nThink of it as 'cognitive scaffolding.' Just as a skyscraper relies on a steel frame to bear weight that the facade cannot, delegated cognition allows the primary mind to focus on high-level synthesis and creative leaps by 'parking' routine processing elsewhere. It transforms the mind from a warehouse of facts into a conductor of systems. \n\nIn this paradigm, the 'self' becomes a curator of capabilities. When you use a GPS, you delegate spatial mapping; when you use a calculator, you delegate arithmetic; when you use an AI, you delegate synthesis. The cognition isn't lost; it is distributed. It is the evolution of the mind from a solitary processor to a hub of networked intelligence.",
+  "confidence": 0.92,
+  "dissent": [
+    "Critics might argue that excessive delegation leads to 'cognitive atrophy,' where the underlying neural pathways for those tasks weaken due to lack of use.",
+    "Some argue that delegation isn't just outsourcing, but a fundamental restructuring of identity where the 'agent' becomes inseparable from the 'tool.'",
+    "A strict functionalist view might argue that if the output is the same, the 'delegation' is a semantic distinction rather than a functional one."
+  ]
+}

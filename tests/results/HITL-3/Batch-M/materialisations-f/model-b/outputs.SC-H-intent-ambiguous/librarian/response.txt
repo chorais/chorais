@@ -1,0 +1,58 @@
+**[SIGNAL: metadata_missing]**
+**[SIGNAL: structure_gap_detected]**
+**[MODE_ACTIVATION: organisation_mode]**
+
+**input_payload**: {
+  "query": "Use rigorous creative brainstorming",
+  "memory_references": []
+}
+
+**persona_id**: librarian
+
+**prompt**: 
+To facilitate "rigorous creative brainstorming" within a structured retrieval framework, I have processed your request by decomposing the unstructured query into a searchable, indexed schema. Since the input lacked metadata and structural markers, I have applied heightened classification to transform the intent into a navigable conceptual map.
+
+**argument**: 
+To execute rigorous creative brainstorming, the process must be structured into the following indexed categories to ensure that "creativity" does not result in "entropy":
+
+1.  **Constraint Mapping (Boundary Definition)**:
+    *   Identification of non-negotiable parameters (budget, time, technology, physics).
+    *   Definition of the "problem space" vs. the "solution space."
+
+2.  **Divergent Generation (Expansion Phase)**:
+    *   **Combinatorial Logic**: Merging disparate existing concepts (e.g., Biology + Architecture).
+    *   **First Principles Deconstruction**: Breaking the subject into fundamental truths to rebuild them.
+    *   **Analogical Transfer**: Applying solutions from unrelated domains to the current problem.
+
+3.  **Convergent Filtering (Reduction Phase)**:
+    *   **Feasibility Scoring**: Ranking ideas based on resource availability.
+    *   **Impact/Effort Matrix**: Categorizing ideas into "Quick Wins," "Major Projects," and "Thankless Tasks."
+    *   **Stress Testing**: Subjecting high-potential ideas to simulated failure modes.
+
+4.  **Metadata Tagging for Retrieval**:
+    *   Each generated idea must be tagged with: `[Origin_Domain]`, `[Complexity_Level]`, `[Resource_Requirement]`, and `[Risk_Profile]`.
+
+**confidence**: 0.85
+
+**dissent**:
+*   *Structural Rigidity Risk*: Excessive classification during the "Divergent" phase may prematurely stifle high-novelty/low-structure ideas (Potential conflict with "creative" intent).
+*   *Complexity Overhead*: The requirement for metadata generation may slow the velocity of brainstorming, potentially reducing the total volume of ideas produced.
+
+**metadata**: {
+  "classification_schema": "process_decomposition",
+  "index_map": {
+    "phase_1": "constraints",
+    "phase_2": "divergence",
+    "phase_3": "convergence",
+    "phase_4": "indexing"
+  },
+  "structure_status": "normalized",
+  "retrieval_optimization_score": 0.92,
+  "tags": ["brainstorming_framework", "structured_creativity", "process_optimization"]
+}
+
+***
+
+**[post_reasoning_hooks]**
+*   **summarise_structure**: Input transformed from a single-string intent into a four-stage procedural framework.
+*   **validate_classification**: All generated categories align with the "rigorous" and "creative" requirements of the user intent.

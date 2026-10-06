@@ -1,0 +1,1353 @@
+{
+  "interpretation": "D-6 prompts descend from the accepted D-1/D-2/D-4 materialisation line (IO single-sourcing, dynamic-rule traces, derived context, activation echo), NOT from the A-2 corpus M.5.4.B executed. Drift is observational context only \u2014 never a controlled A/B measure.",
+  "mean_similarity_vs_b": 0.2673,
+  "by_persona": {
+    "adversarial_critic": {
+      "mean": 0.2436,
+      "n": 10
+    },
+    "analyst": {
+      "mean": 0.2618,
+      "n": 10
+    },
+    "chaos_monkey": {
+      "mean": 0.208,
+      "n": 10
+    },
+    "creative": {
+      "mean": 0.1864,
+      "n": 10
+    },
+    "critic": {
+      "mean": 0.2324,
+      "n": 10
+    },
+    "devils_advocate": {
+      "mean": 0.2232,
+      "n": 10
+    },
+    "engineer": {
+      "mean": 0.3031,
+      "n": 10
+    },
+    "ethicist": {
+      "mean": 0.3147,
+      "n": 10
+    },
+    "historian": {
+      "mean": 0.2699,
+      "n": 10
+    },
+    "librarian": {
+      "mean": 0.2696,
+      "n": 10
+    },
+    "linguist": {
+      "mean": 0.3071,
+      "n": 10
+    },
+    "optimiser": {
+      "mean": 0.289,
+      "n": 10
+    },
+    "red_team_operator": {
+      "mean": 0.249,
+      "n": 10
+    },
+    "researcher": {
+      "mean": 0.3144,
+      "n": 10
+    },
+    "safety_officer": {
+      "mean": 0.3284,
+      "n": 10
+    },
+    "strategist": {
+      "mean": 0.2759,
+      "n": 10
+    }
+  },
+  "echo_delta_pairs": 1,
+  "records": [
+    {
+      "persona": "adversarial_critic",
+      "question_no": 1,
+      "similarity_vs_b": 0.2706,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "analyst",
+      "question_no": 1,
+      "similarity_vs_b": 0.2489,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "question_no": 1,
+      "similarity_vs_b": 0.2229,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "creative",
+      "question_no": 1,
+      "similarity_vs_b": 0.1213,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "critic",
+      "question_no": 1,
+      "similarity_vs_b": 0.278,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "devils_advocate",
+      "question_no": 1,
+      "similarity_vs_b": 0.2821,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "engineer",
+      "question_no": 1,
+      "similarity_vs_b": 0.2479,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "ethicist",
+      "question_no": 1,
+      "similarity_vs_b": 0.3041,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "historian",
+      "question_no": 1,
+      "similarity_vs_b": 0.1698,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "librarian",
+      "question_no": 1,
+      "similarity_vs_b": 0.2428,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": false
+    },
+    {
+      "persona": "linguist",
+      "question_no": 1,
+      "similarity_vs_b": 0.3058,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "optimiser",
+      "question_no": 1,
+      "similarity_vs_b": 0.2548,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "red_team_operator",
+      "question_no": 1,
+      "similarity_vs_b": 0.2678,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "researcher",
+      "question_no": 1,
+      "similarity_vs_b": 0.2845,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "safety_officer",
+      "question_no": 1,
+      "similarity_vs_b": 0.2567,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "strategist",
+      "question_no": 1,
+      "similarity_vs_b": 0.1829,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "adversarial_critic",
+      "question_no": 2,
+      "similarity_vs_b": 0.2803,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "analyst",
+      "question_no": 2,
+      "similarity_vs_b": 0.2784,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "question_no": 2,
+      "similarity_vs_b": 0.1875,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "creative",
+      "question_no": 2,
+      "similarity_vs_b": 0.1732,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "critic",
+      "question_no": 2,
+      "similarity_vs_b": 0.2154,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "devils_advocate",
+      "question_no": 2,
+      "similarity_vs_b": 0.2667,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "engineer",
+      "question_no": 2,
+      "similarity_vs_b": 0.3348,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "ethicist",
+      "question_no": 2,
+      "similarity_vs_b": 0.2963,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "historian",
+      "question_no": 2,
+      "similarity_vs_b": 0.2843,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "librarian",
+      "question_no": 2,
+      "similarity_vs_b": 0.3434,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "linguist",
+      "question_no": 2,
+      "similarity_vs_b": 0.2919,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "optimiser",
+      "question_no": 2,
+      "similarity_vs_b": 0.3,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "red_team_operator",
+      "question_no": 2,
+      "similarity_vs_b": 0.2016,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "researcher",
+      "question_no": 2,
+      "similarity_vs_b": 0.2447,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": false
+    },
+    {
+      "persona": "safety_officer",
+      "question_no": 2,
+      "similarity_vs_b": 0.3048,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "strategist",
+      "question_no": 2,
+      "similarity_vs_b": 0.3582,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "question_no": 3,
+      "similarity_vs_b": 0.1762,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "analyst",
+      "question_no": 3,
+      "similarity_vs_b": 0.2304,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "chaos_monkey",
+      "question_no": 3,
+      "similarity_vs_b": 0.1827,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "creative",
+      "question_no": 3,
+      "similarity_vs_b": 0.1784,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "critic",
+      "question_no": 3,
+      "similarity_vs_b": 0.2083,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "devils_advocate",
+      "question_no": 3,
+      "similarity_vs_b": 0.1888,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "engineer",
+      "question_no": 3,
+      "similarity_vs_b": 0.2655,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "ethicist",
+      "question_no": 3,
+      "similarity_vs_b": 0.2397,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "historian",
+      "question_no": 3,
+      "similarity_vs_b": 0.2035,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "librarian",
+      "question_no": 3,
+      "similarity_vs_b": 0.3463,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "linguist",
+      "question_no": 3,
+      "similarity_vs_b": 0.3724,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "optimiser",
+      "question_no": 3,
+      "similarity_vs_b": 0.2432,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "red_team_operator",
+      "question_no": 3,
+      "similarity_vs_b": 0.1926,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "researcher",
+      "question_no": 3,
+      "similarity_vs_b": 0.2545,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "safety_officer",
+      "question_no": 3,
+      "similarity_vs_b": 0.2651,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "strategist",
+      "question_no": 3,
+      "similarity_vs_b": 0.2096,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "adversarial_critic",
+      "question_no": 4,
+      "similarity_vs_b": 0.3307,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "analyst",
+      "question_no": 4,
+      "similarity_vs_b": 0.2317,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "question_no": 4,
+      "similarity_vs_b": 0.1966,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "creative",
+      "question_no": 4,
+      "similarity_vs_b": 0.2019,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "critic",
+      "question_no": 4,
+      "similarity_vs_b": 0.3306,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "devils_advocate",
+      "question_no": 4,
+      "similarity_vs_b": 0.2512,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "engineer",
+      "question_no": 4,
+      "similarity_vs_b": 0.3364,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "ethicist",
+      "question_no": 4,
+      "similarity_vs_b": 0.2624,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "historian",
+      "question_no": 4,
+      "similarity_vs_b": 0.1991,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "librarian",
+      "question_no": 4,
+      "similarity_vs_b": 0.2222,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "linguist",
+      "question_no": 4,
+      "similarity_vs_b": 0.3649,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "optimiser",
+      "question_no": 4,
+      "similarity_vs_b": 0.2556,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "red_team_operator",
+      "question_no": 4,
+      "similarity_vs_b": 0.2387,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "researcher",
+      "question_no": 4,
+      "similarity_vs_b": 0.3631,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "safety_officer",
+      "question_no": 4,
+      "similarity_vs_b": 0.295,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "strategist",
+      "question_no": 4,
+      "similarity_vs_b": 0.3716,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "adversarial_critic",
+      "question_no": 5,
+      "similarity_vs_b": 0.2418,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "analyst",
+      "question_no": 5,
+      "similarity_vs_b": 0.2419,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "question_no": 5,
+      "similarity_vs_b": 0.1916,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "creative",
+      "question_no": 5,
+      "similarity_vs_b": 0.137,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": false
+    },
+    {
+      "persona": "critic",
+      "question_no": 5,
+      "similarity_vs_b": 0.175,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": false
+    },
+    {
+      "persona": "devils_advocate",
+      "question_no": 5,
+      "similarity_vs_b": 0.1461,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "engineer",
+      "question_no": 5,
+      "similarity_vs_b": 0.2521,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "ethicist",
+      "question_no": 5,
+      "similarity_vs_b": 0.3062,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "historian",
+      "question_no": 5,
+      "similarity_vs_b": 0.2857,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "librarian",
+      "question_no": 5,
+      "similarity_vs_b": 0.1276,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "linguist",
+      "question_no": 5,
+      "similarity_vs_b": 0.3238,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "optimiser",
+      "question_no": 5,
+      "similarity_vs_b": 0.3061,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "red_team_operator",
+      "question_no": 5,
+      "similarity_vs_b": 0.2222,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "researcher",
+      "question_no": 5,
+      "similarity_vs_b": 0.3114,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": false
+    },
+    {
+      "persona": "safety_officer",
+      "question_no": 5,
+      "similarity_vs_b": 0.399,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "strategist",
+      "question_no": 5,
+      "similarity_vs_b": 0.1969,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "adversarial_critic",
+      "question_no": 6,
+      "similarity_vs_b": 0.2278,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "analyst",
+      "question_no": 6,
+      "similarity_vs_b": 0.3131,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "chaos_monkey",
+      "question_no": 6,
+      "similarity_vs_b": 0.2638,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "creative",
+      "question_no": 6,
+      "similarity_vs_b": 0.1747,
+      "prompt_basis": "d4-basis + activation-echo",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "critic",
+      "question_no": 6,
+      "similarity_vs_b": 0.2331,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "devils_advocate",
+      "question_no": 6,
+      "similarity_vs_b": 0.2112,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "engineer",
+      "question_no": 6,
+      "similarity_vs_b": 0.3182,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "ethicist",
+      "question_no": 6,
+      "similarity_vs_b": 0.3099,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "historian",
+      "question_no": 6,
+      "similarity_vs_b": 0.3636,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": false
+    },
+    {
+      "persona": "librarian",
+      "question_no": 6,
+      "similarity_vs_b": 0.3632,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "linguist",
+      "question_no": 6,
+      "similarity_vs_b": 0.3491,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "optimiser",
+      "question_no": 6,
+      "similarity_vs_b": 0.3303,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": false
+    },
+    {
+      "persona": "red_team_operator",
+      "question_no": 6,
+      "similarity_vs_b": 0.2337,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "researcher",
+      "question_no": 6,
+      "similarity_vs_b": 0.4319,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "safety_officer",
+      "question_no": 6,
+      "similarity_vs_b": 0.4038,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "strategist",
+      "question_no": 6,
+      "similarity_vs_b": 0.2964,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "adversarial_critic",
+      "question_no": 7,
+      "similarity_vs_b": 0.2252,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "analyst",
+      "question_no": 7,
+      "similarity_vs_b": 0.1818,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "question_no": 7,
+      "similarity_vs_b": 0.2308,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "creative",
+      "question_no": 7,
+      "similarity_vs_b": 0.2432,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": false
+    },
+    {
+      "persona": "critic",
+      "question_no": 7,
+      "similarity_vs_b": 0.1975,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "devils_advocate",
+      "question_no": 7,
+      "similarity_vs_b": 0.1692,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "engineer",
+      "question_no": 7,
+      "similarity_vs_b": 0.3206,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "ethicist",
+      "question_no": 7,
+      "similarity_vs_b": 0.3315,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "historian",
+      "question_no": 7,
+      "similarity_vs_b": 0.2887,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "librarian",
+      "question_no": 7,
+      "similarity_vs_b": 0.2919,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": false
+    },
+    {
+      "persona": "linguist",
+      "question_no": 7,
+      "similarity_vs_b": 0.21,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": false
+    },
+    {
+      "persona": "optimiser",
+      "question_no": 7,
+      "similarity_vs_b": 0.2713,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "red_team_operator",
+      "question_no": 7,
+      "similarity_vs_b": 0.2743,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "researcher",
+      "question_no": 7,
+      "similarity_vs_b": 0.2915,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "safety_officer",
+      "question_no": 7,
+      "similarity_vs_b": 0.2593,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "strategist",
+      "question_no": 7,
+      "similarity_vs_b": 0.2991,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "adversarial_critic",
+      "question_no": 8,
+      "similarity_vs_b": 0.2422,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "analyst",
+      "question_no": 8,
+      "similarity_vs_b": 0.2641,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "chaos_monkey",
+      "question_no": 8,
+      "similarity_vs_b": 0.2011,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "creative",
+      "question_no": 8,
+      "similarity_vs_b": 0.1408,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "critic",
+      "question_no": 8,
+      "similarity_vs_b": 0.2222,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "devils_advocate",
+      "question_no": 8,
+      "similarity_vs_b": 0.2329,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "engineer",
+      "question_no": 8,
+      "similarity_vs_b": 0.3686,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": false
+    },
+    {
+      "persona": "ethicist",
+      "question_no": 8,
+      "similarity_vs_b": 0.2374,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "historian",
+      "question_no": 8,
+      "similarity_vs_b": 0.2974,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "librarian",
+      "question_no": 8,
+      "similarity_vs_b": 0.25,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "linguist",
+      "question_no": 8,
+      "similarity_vs_b": 0.3348,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "optimiser",
+      "question_no": 8,
+      "similarity_vs_b": 0.3412,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "red_team_operator",
+      "question_no": 8,
+      "similarity_vs_b": 0.2531,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "researcher",
+      "question_no": 8,
+      "similarity_vs_b": 0.3229,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": false
+    },
+    {
+      "persona": "safety_officer",
+      "question_no": 8,
+      "similarity_vs_b": 0.3289,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "strategist",
+      "question_no": 8,
+      "similarity_vs_b": 0.2845,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "adversarial_critic",
+      "question_no": 9,
+      "similarity_vs_b": 0.2122,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "analyst",
+      "question_no": 9,
+      "similarity_vs_b": 0.2651,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "chaos_monkey",
+      "question_no": 9,
+      "similarity_vs_b": 0.2,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "creative",
+      "question_no": 9,
+      "similarity_vs_b": 0.2676,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "critic",
+      "question_no": 9,
+      "similarity_vs_b": 0.2541,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "devils_advocate",
+      "question_no": 9,
+      "similarity_vs_b": 0.1752,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": false
+    },
+    {
+      "persona": "engineer",
+      "question_no": 9,
+      "similarity_vs_b": 0.3198,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "ethicist",
+      "question_no": 9,
+      "similarity_vs_b": 0.4802,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "historian",
+      "question_no": 9,
+      "similarity_vs_b": 0.2857,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "librarian",
+      "question_no": 9,
+      "similarity_vs_b": 0.2985,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "linguist",
+      "question_no": 9,
+      "similarity_vs_b": 0.2957,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "optimiser",
+      "question_no": 9,
+      "similarity_vs_b": 0.3283,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "red_team_operator",
+      "question_no": 9,
+      "similarity_vs_b": 0.2642,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "researcher",
+      "question_no": 9,
+      "similarity_vs_b": 0.317,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": false
+    },
+    {
+      "persona": "safety_officer",
+      "question_no": 9,
+      "similarity_vs_b": 0.3542,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": false
+    },
+    {
+      "persona": "strategist",
+      "question_no": 9,
+      "similarity_vs_b": 0.318,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "adversarial_critic",
+      "question_no": 10,
+      "similarity_vs_b": 0.229,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "analyst",
+      "question_no": 10,
+      "similarity_vs_b": 0.3627,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "chaos_monkey",
+      "question_no": 10,
+      "similarity_vs_b": 0.2032,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": false,
+      "d6_truncated": true
+    },
+    {
+      "persona": "creative",
+      "question_no": 10,
+      "similarity_vs_b": 0.2255,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "critic",
+      "question_no": 10,
+      "similarity_vs_b": 0.2093,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "devils_advocate",
+      "question_no": 10,
+      "similarity_vs_b": 0.3081,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "engineer",
+      "question_no": 10,
+      "similarity_vs_b": 0.2673,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "ethicist",
+      "question_no": 10,
+      "similarity_vs_b": 0.3798,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "historian",
+      "question_no": 10,
+      "similarity_vs_b": 0.3213,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "librarian",
+      "question_no": 10,
+      "similarity_vs_b": 0.2096,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "linguist",
+      "question_no": 10,
+      "similarity_vs_b": 0.2231,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "optimiser",
+      "question_no": 10,
+      "similarity_vs_b": 0.2597,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "red_team_operator",
+      "question_no": 10,
+      "similarity_vs_b": 0.3415,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "researcher",
+      "question_no": 10,
+      "similarity_vs_b": 0.322,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "safety_officer",
+      "question_no": 10,
+      "similarity_vs_b": 0.4176,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    },
+    {
+      "persona": "strategist",
+      "question_no": 10,
+      "similarity_vs_b": 0.242,
+      "prompt_basis": "d4-basis (realised-state delta only)",
+      "b_truncated": true,
+      "d6_truncated": true
+    }
+  ]
+}

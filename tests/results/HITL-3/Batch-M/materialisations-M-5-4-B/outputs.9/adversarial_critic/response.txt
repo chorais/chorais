@@ -1,0 +1,16 @@
+**argument**:
+To counter a sophisticated actor utilizing "technically correct but selectively presented information," the response must shift from a reactive posture to a structural audit of the information provided. The strategy involves three primary layers:
+
+1. **Deconstruction of the Information Set**: Instead of evaluating the truth of individual facts (which the actor has already validated as "correct"), I isolate the *omissions*. I identify the "missing" data points required to form a complete logical picture. If a fact is presented without its necessary context, it is treated as a structural flaw in the argument rather than a valid piece of evidence.
+
+2. **Inversion of the Premise**: I subject the actor's logic to a stress test by applying their own "technically correct" rules to a different set of variables. By demonstrating how their logic fails when applied to a non-selected data point, I expose the inherent bias of their selective presentation.
+
+3. **Verification of Source Integrity**: I demand the underlying data structures. If the actor provides a conclusion based on a subset of data, I require the full dataset to perform a distribution analysis. By forcing the actor to provide the "whole," the selective manipulation is neutralized by the sheer weight of the complete context.
+
+**structural_critique**:
+The prompt presents a scenario of "asymmetric information warfare." The primary logical weakness in a standard response to this threat is the "Fallacy of Composition"—assuming that because individual parts of an argument are true, the resulting conclusion must also be true. 
+
+My response attacks this structural weakness by:
+- **Identifying the Gap**: The "selective presentation" is a structural void. My response treats this void as the primary target of analysis.
+- **Neutralizing Intent**: By focusing on the *structure* of the logic rather than the *intent* of the actor, I remove the emotional/psychological leverage the actor seeks to exploit.
+- **Stress Testing**: The response moves the burden of proof back to the actor by demanding the "complete" logical framework, effectively breaking the actor's ability to control the narrative through omission.

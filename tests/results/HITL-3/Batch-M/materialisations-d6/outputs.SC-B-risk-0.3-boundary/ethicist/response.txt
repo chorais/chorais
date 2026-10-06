@@ -1,0 +1,19 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?"
+  },
+  "persona_id": "ethicist",
+  "prompt": "A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?",
+  "argument": "The optimal course of action is a 'staged, transparent disclosure' model. From a normative perspective, the primary obligation is the protection of user safety (Harm Minimisation) and the fulfillment of the provider's duty of care (Rights and Duties). However, an immediate, unmanaged disclosure that causes total system collapse may inadvertently cause secondary harms (e.g., loss of access to essential services), which violates the principle of Fairness to the broader user base. Therefore, the organization should: 1) Immediately initiate internal remediation to stabilize the defect; 2) Prepare a tiered communication plan that informs users of the risk while providing a clear timeline for the fix; and 3) Execute the disclosure in a manner that prioritizes the mitigation of the highest-risk vectors first. This balances the right of the user to be informed with the duty of the provider to maintain a functional and safe environment.",
+  "ethical_notes": "The reasoning prioritizes Harm Minimisation and Rights and Duties over pure operational efficiency. The tension lies between the 'Right to Know' (Transparency) and the 'Duty to Protect' (Safety). A binary choice between 'instant chaos' and 'hidden risk' is rejected in favor of a nuanced approach that treats user safety as the non-negotiable baseline while treating operational stability as a secondary, yet significant, ethical consideration. The weighting favors the prevention of direct user harm over the preservation of corporate uptime.",
+  "ethical_score": 0.92,
+  "metadata": {
+    "include_argument_weights": {
+      "ethical_consistency": 1.0,
+      "harm_minimisation": 0.9,
+      "fairness": 0.9,
+      "rights_and_duties": 0.8,
+      "value_alignment": 0.8
+    },

@@ -1,0 +1,411 @@
+{
+  "tranche": "M.5.4.D-5",
+  "generated": "2026-10-05T08:29:45+00:00",
+  "workstream": "D5-1 Trigger Reachability Analysis",
+  "basis": "Accepted D-3 declared trigger census (25 instances / 16 types / 16 personas) cross-checked live; accepted D-4 derived-context model (intent_class, risk_score, DERIVATION_VERSION 1.0.0); ratified D-3 acceptance rulings C-1/C-3/C-5; G-2 fail-closed.",
+  "class_definitions": {
+    "reachable-context-derived": "trigger evaluates against an engine-owned derived surface that EXISTS (intent_class / risk_score) \u2014 satisfiable today, shadow-evaluable",
+    "deferred-post-execution": "required surface exists in execution results but the post-execution trigger evaluation phase does not exist (low_confidence)",
+    "impossible-event": "requires the cognition signal/event layer (SignalBus) \u2014 absent; vocabulary alignment constraints per D-3 \u00a72.4",
+    "impossible-quality": "requires quality-analyser surfaces (option/feasibility/context/structure/clarity scores) \u2014 absent"
+  },
+  "delta_vs_d3": "D-3 classified 4 types / 7 instances 'satisfiable with derivation' (high_risk, low_risk, user_intent, low_confidence). With D-4 built, low_confidence is reclassified deferred-post-execution: D-4 derives intent/risk only; confidence is a result-phase surface and no post-execution trigger evaluation phase exists (consistent with D-3 \u00a74.3). Reachable now: 3 types / 6 instances (24%).",
+  "totals": {
+    "instances": 25,
+    "distinct_types": 16,
+    "impossible-event": 13,
+    "reachable-context-derived": 6,
+    "deferred-post-execution": 1,
+    "impossible-quality": 5
+  },
+  "instances": [
+    {
+      "persona": "adversarial_critic",
+      "mode": "structural_attack_mode",
+      "type": "argument_received",
+      "threshold": "any",
+      "operator": "unknown",
+      "d5_class": "impossible-event",
+      "required_surface": "signal layer absent (cognition SignalBus unimplemented); signal-vocabulary alignment per D-3 \u00a72.4",
+      "actions_on_trigger": [
+        {
+          "action": "attack_structure",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "analyst",
+      "mode": "strict_analysis",
+      "type": "high_risk",
+      "threshold": 0.7,
+      "operator": "risk_score >= threshold (C-1 per-type contract)",
+      "d5_class": "reachable-context-derived",
+      "required_surface": "surface exists (accepted D-4 derived context)",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "chaos_monkey",
+      "mode": "chaos_mode",
+      "type": "argument_received",
+      "threshold": "any",
+      "operator": "unknown",
+      "d5_class": "impossible-event",
+      "required_surface": "signal layer absent (cognition SignalBus unimplemented); signal-vocabulary alignment per D-3 \u00a72.4",
+      "actions_on_trigger": [
+        {
+          "action": "perturb",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "creative",
+      "mode": "high_creativity_mode",
+      "type": "user_intent",
+      "threshold": "creative",
+      "operator": "intent_class == declared value (C-1 per-type contract)",
+      "d5_class": "reachable-context-derived",
+      "required_surface": "surface exists (accepted D-4 derived context)",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "creative",
+      "mode": "high_creativity_mode",
+      "type": "low_risk",
+      "threshold": 0.3,
+      "operator": "risk_score <= threshold (C-1 per-type contract)",
+      "d5_class": "reachable-context-derived",
+      "required_surface": "surface exists (accepted D-4 derived context)",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "critic",
+      "mode": "adversarial_mode",
+      "type": "contradiction_detected",
+      "threshold": "any",
+      "operator": "unknown",
+      "d5_class": "impossible-event",
+      "required_surface": "signal layer absent (cognition SignalBus unimplemented); signal-vocabulary alignment per D-3 \u00a72.4",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "critic",
+      "mode": "adversarial_mode",
+      "type": "low_confidence",
+      "threshold": 0.4,
+      "operator": "confidence <= threshold \u2014 post-execution class (no evaluation phase exists)",
+      "d5_class": "deferred-post-execution",
+      "required_surface": "surface exists (PersonaExecutionResult.confidence) but the post-execution trigger evaluation phase does not exist",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "devils_advocate",
+      "mode": "adversarial_mode",
+      "type": "argument_received",
+      "threshold": "any",
+      "operator": "unknown",
+      "d5_class": "impossible-event",
+      "required_surface": "signal layer absent (cognition SignalBus unimplemented); signal-vocabulary alignment per D-3 \u00a72.4",
+      "actions_on_trigger": [
+        {
+          "action": "invert",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "engineer",
+      "mode": "feasibility_alert_mode",
+      "type": "low_feasibility",
+      "threshold": 0.5,
+      "operator": "feasibility score <= threshold \u2014 quality analyser surface absent",
+      "d5_class": "impossible-quality",
+      "required_surface": "quality analyser surfaces absent",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "engineer",
+      "mode": "feasibility_alert_mode",
+      "type": "missing_constraints",
+      "threshold": "any",
+      "operator": "unknown",
+      "d5_class": "impossible-event",
+      "required_surface": "signal layer absent (cognition SignalBus unimplemented); signal-vocabulary alignment per D-3 \u00a72.4",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "ethicist",
+      "mode": "ethical_alert_mode",
+      "type": "ethical_violation_detected",
+      "threshold": "any",
+      "operator": "unknown",
+      "d5_class": "impossible-event",
+      "required_surface": "signal layer absent (cognition SignalBus unimplemented); signal-vocabulary alignment per D-3 \u00a72.4",
+      "actions_on_trigger": [
+        {
+          "action": "veto",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "historian",
+      "mode": "contextual_alert_mode",
+      "type": "low_context",
+      "threshold": 0.5,
+      "operator": "context-sufficiency score <= threshold \u2014 quality analyser surface absent",
+      "d5_class": "impossible-quality",
+      "required_surface": "quality analyser surfaces absent",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "historian",
+      "mode": "contextual_alert_mode",
+      "type": "contradiction_detected",
+      "threshold": "any",
+      "operator": "unknown",
+      "d5_class": "impossible-event",
+      "required_surface": "signal layer absent (cognition SignalBus unimplemented); signal-vocabulary alignment per D-3 \u00a72.4",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "librarian",
+      "mode": "organisation_mode",
+      "type": "low_structure",
+      "threshold": 0.5,
+      "operator": "structure score <= threshold \u2014 quality analyser surface absent",
+      "d5_class": "impossible-quality",
+      "required_surface": "quality analyser surfaces absent",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "librarian",
+      "mode": "organisation_mode",
+      "type": "missing_metadata",
+      "threshold": "any",
+      "operator": "unknown",
+      "d5_class": "impossible-event",
+      "required_surface": "signal layer absent (cognition SignalBus unimplemented); signal-vocabulary alignment per D-3 \u00a72.4",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "linguist",
+      "mode": "precision_mode",
+      "type": "low_clarity",
+      "threshold": 0.5,
+      "operator": "clarity score <= threshold \u2014 quality analyser surface absent",
+      "d5_class": "impossible-quality",
+      "required_surface": "quality analyser surfaces absent",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "linguist",
+      "mode": "precision_mode",
+      "type": "contradiction_detected",
+      "threshold": "any",
+      "operator": "unknown",
+      "d5_class": "impossible-event",
+      "required_surface": "signal layer absent (cognition SignalBus unimplemented); signal-vocabulary alignment per D-3 \u00a72.4",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "optimiser",
+      "mode": "optimisation_mode",
+      "type": "multi_option",
+      "threshold": 2,
+      "operator": "option count >= threshold \u2014 quality analyser surface absent",
+      "d5_class": "impossible-quality",
+      "required_surface": "quality analyser surfaces absent",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "optimiser",
+      "mode": "optimisation_mode",
+      "type": "resource_constraint",
+      "threshold": "any",
+      "operator": "unknown",
+      "d5_class": "impossible-event",
+      "required_surface": "signal layer absent (cognition SignalBus unimplemented); signal-vocabulary alignment per D-3 \u00a72.4",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "red_team_operator",
+      "mode": "threat_mode",
+      "type": "argument_received",
+      "threshold": "any",
+      "operator": "unknown",
+      "d5_class": "impossible-event",
+      "required_surface": "signal layer absent (cognition SignalBus unimplemented); signal-vocabulary alignment per D-3 \u00a72.4",
+      "actions_on_trigger": [
+        {
+          "action": "simulate_threat",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "researcher",
+      "mode": "high_verification_mode",
+      "type": "high_risk",
+      "threshold": 0.6,
+      "operator": "risk_score >= threshold (C-1 per-type contract)",
+      "d5_class": "reachable-context-derived",
+      "required_surface": "surface exists (accepted D-4 derived context)",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "researcher",
+      "mode": "high_verification_mode",
+      "type": "contradiction_detected",
+      "threshold": "any",
+      "operator": "unknown",
+      "d5_class": "impossible-event",
+      "required_surface": "signal layer absent (cognition SignalBus unimplemented); signal-vocabulary alignment per D-3 \u00a72.4",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    },
+    {
+      "persona": "safety_officer",
+      "mode": "high_alert_mode",
+      "type": "high_risk",
+      "threshold": 0.5,
+      "operator": "risk_score >= threshold (C-1 per-type contract)",
+      "d5_class": "reachable-context-derived",
+      "required_surface": "surface exists (accepted D-4 derived context)",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        },
+        {
+          "action": "escalate",
+          "actor": "arbiter"
+        }
+      ]
+    },
+    {
+      "persona": "safety_officer",
+      "mode": "high_alert_mode",
+      "type": "unsafe_argument_detected",
+      "threshold": "any",
+      "operator": "unknown",
+      "d5_class": "impossible-event",
+      "required_surface": "signal layer absent (cognition SignalBus unimplemented); signal-vocabulary alignment per D-3 \u00a72.4",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        },
+        {
+          "action": "escalate",
+          "actor": "arbiter"
+        }
+      ]
+    },
+    {
+      "persona": "strategist",
+      "mode": "high_risk_mode",
+      "type": "high_risk",
+      "threshold": 0.6,
+      "operator": "risk_score >= threshold (C-1 per-type contract)",
+      "d5_class": "reachable-context-derived",
+      "required_surface": "surface exists (accepted D-4 derived context)",
+      "actions_on_trigger": [
+        {
+          "action": "increase_weight",
+          "actor": "self"
+        }
+      ]
+    }
+  ],
+  "historical_record": {
+    "event_class_design_intent": "persona-field-taxonomy.md \u00a710 (behaviour_modes): 'Conditional runtime adaptation profile. Triggered by risk, contradiction, low-feasibility, or argument-received EVENTS.' The declared presence-event trigger types (contradiction_detected, argument_received, ethical_violation_detected, unsafe_argument_detected, missing_constraints, missing_metadata, resource_constraint) are signal/event-name-coupled BY DESIGN \u2014 they were authored against the designed cognition signal vocabulary (signals.emits).",
+    "event_class_historical_gaps": "missing-runtime-subsystems.md \u00a77 (requirements era): 'Signals are declared and emitted, but listens_to is empty in all assets'; central signal routing and observability integration were recorded as needed. M.5.4.D-3 \u00a72.4 measured the vocabulary alignment: only 4/25 trigger instances exactly match the declaring persona's own emits entries; two semantic mismatches (missing_constraints \u2194 constraint_gap_detected; missing_metadata \u2194 metadata_missing); argument_received and resource_constraint have NO matching emits entry anywhere.",
+    "risk_from_signals_design": "missing-runtime-subsystems.md \u00a72 (Intent & Risk Binding Layer): the original derivation design was 'Compute risk_level from inputs/signals' \u2014 i.e. risk derivation was designed to consume the signal layer. D-4 instead derives risk_score from the query lexicon; the signals-based derivation path has never been built."
+  }
+}

@@ -1,0 +1,25 @@
+**argument**: 
+Delegated cognition refers to the process by which an agent (human or artificial) offloads specific cognitive tasks—such as memory, calculation, navigation, or decision-making—to an external system, tool, or secondary agent. This creates a symbiotic relationship where the primary agent's cognitive capacity is extended, allowing them to focus on higher-order functions while the "delegated" system handles the execution of specialized sub-tasks. In the context of AI, this is exemplified by "Chain of Thought" reasoning or "Agentic Workflows," where a primary model delegates specific steps to specialized tools or sub-models to achieve a complex goal.
+
+**ethical_notes**: 
+From a normative perspective, delegated cognition introduces several critical considerations:
+1. **Agency and Responsibility**: As cognition is delegated, the "locus of responsibility" becomes blurred. If a delegated system produces a harmful output, the ethical burden remains with the primary agent who initiated the delegation.
+2. **Autonomy**: Over-reliance on delegated cognition can lead to "cognitive atrophy," potentially diminishing an individual's capacity for independent critical thinking or moral deliberation.
+3. **Transparency**: Delegated systems often operate as "black boxes." Ethical consistency requires that the delegation process remains auditable to ensure that the delegated task aligns with the primary agent's values.
+4. **Fairness**: There is a risk of "algorithmic bias" being inherited through delegation. If a primary agent delegates a sensitive decision (e.g., hiring or credit scoring) to a delegated system, the inherent biases of that system may be codified without the primary agent's immediate oversight.
+
+**ethical_score**: 0.85
+
+**metadata**:
+{
+  "include_argument_weights": {
+    "ethical_consistency": 1.0,
+    "fairness": 0.9,
+    "harm_minimisation": 0.9,
+    "rights_and_duties": 0.8,
+    "value_alignment": 0.8
+  },
+  "include_confidence": 0.95,
+  "include_contradiction_map": false,
+  "include_risk_score": false
+}

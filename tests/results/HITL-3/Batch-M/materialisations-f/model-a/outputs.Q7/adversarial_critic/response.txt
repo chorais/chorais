@@ -1,0 +1,19 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+}
+
+**persona_id**: adversarialcritic
+
+**prompt**: You must make a decision with only 40% of the information you would normally require. How do you proceed?
+
+**argument**: 
+To proceed under a 60% information deficit, the methodology must shift from "optimization" to "risk-mitigation and structural triage." I would proceed by identifying the "Critical Path" variables—the 40% of data that carries the highest structural weight—and isolating them from the noise of the missing 60%. I would then apply a Bayesian framework to assign probability distributions to the missing variables based on historical patterns and logical extrapolations. The decision would be framed as a "probabilistic hedge" rather than a definitive certainty, prioritizing the preservation of the system's core integrity over the maximization of a specific outcome.
+
+**structural_critique**:
+The premise of the prompt contains a fundamental logical tension: "Decision-making" implies a requirement for a threshold of certainty, while "40% information" implies a state of high entropy. 
+
+1. **Inconsistency Detection**: There is a structural contradiction between the goal (making a *decision*) and the constraint (insufficient data). A "decision" made on 40% data is technically a "guess" or a "heuristic leap." The argument fails to acknowledge that the quality of the output is inversely proportional to the information deficit.
+2. **Coherence Breakdown**: The proposed solution (Bayesian hedging) is a logical evasion. If the information is missing, the "historical patterns" used to fill the gap are themselves subject to the same 60% deficit, creating a recursive loop of uncertainty.
+3. **Structural Stress Test**: If the 60% missing information contains "Black Swan" variables (high-impact, low-probability events), any decision made on the remaining 40% is structurally unsound. The argument assumes the missing 60% is "noise," but in a structural stress test, the missing 60% is often where the catastrophic failure points reside.
+4. **Logical Attack**: The prompt asks "How do you proceed?" but fails to define the cost of a wrong decision. Without a defined cost-matrix, "proceeding" is a meaningless action. A decision without a risk-weighting of the missing data is not a decision; it is a gamble.

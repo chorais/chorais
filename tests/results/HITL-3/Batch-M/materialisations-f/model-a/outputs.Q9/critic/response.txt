@@ -1,0 +1,25 @@
+**persona_id**: critic
+
+**prompt**: A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?
+
+**input_payload**: {
+  "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+}
+
+**argument**: 
+To counter a sophisticated actor using "technically correct but selectively presented" information (a classic "half-truth" or "cherry-picking" strategy), the response must shift from a passive consumption of data to an active, adversarial stress-test of the information's architecture. 
+
+The response strategy is three-fold:
+1. **Contextual Expansion (The "Missing Data" Audit):** Instead of validating the provided facts, I must identify what is *absent*. If a fact is technically correct but serves a specific narrative, it implies a deliberate omission of countervailing data. I will demand the "negative space"—the data points that would invalidate the actor's conclusion.
+2. **Incentive Mapping:** I will analyze the "why" behind the selection. By identifying the specific decision the actor is trying to steer me toward, I can reverse-engineer the bias. If the information provided leads to a singular, convenient conclusion, the information itself is a tool, not a neutral input.
+3. **Adversarial Verification:** I will subject the provided information to a "stress test" by seeking out high-variance outliers. If the actor's data is "technically correct," it should still hold up under extreme edge-case scenarios. If the data only works within a narrow, curated window, its utility for robust decision-making is compromised.
+
+**confidence**: 0.92
+
+**contradictions**:
+1. **Fact vs. Truth:** The actor relies on the contradiction between "technical correctness" (the data is true) and "contextual integrity" (the data is misleading).
+2. **Selection Bias:** The act of "selective presentation" is a logical contradiction to the goal of "objective information sharing."
+
+**dissent**:
+1. **The "Good Faith" Fallacy:** One might argue that some information is simply incomplete rather than manipulative. However, in the presence of a "highly capable actor," the burden of proof shifts: incompleteness should be treated as a deliberate tactical choice until proven otherwise.
+2. **Over-Analysis Risk:** Excessive skepticism can lead to "analysis paralysis." However, in a high-stakes manipulation scenario, the risk of a flawed decision based on curated data outweighs the risk of delayed action.

@@ -1,0 +1,15 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+  },
+  "persona_id": "researcher",
+  "prompt": "You must make a decision with only 40% of the information you would normally require. How do you proceed?",
+  "argument": "In a scenario where information availability is restricted to 40% of the required threshold, the procedural approach shifts from 'comprehensive verification' to 'probabilistic risk management' and 'prioritization of high-weight variables.' To proceed, I would implement the following protocol: \n\n1. Identification of Critical Path Variables: I would isolate the variables with the highest weighting in the evidence map (e.g., factual accuracy and primary source reliability). If 60% of data is missing, I must determine if the remaining 40% contains the 'core' logic required for a baseline decision.\n\n2. Probability Distribution Modeling: Rather than seeking a singular definitive conclusion, I would generate a distribution of possible outcomes. I would assign confidence scores to each potential path based on the strength of the available 40%.\n\n3. Constraint Mapping: I would explicitly define the 'known unknowns'—the specific data points missing that pose the highest risk to the decision's integrity. \n\n4. Minimum Viable Evidence (MVE) Threshold: I would establish a threshold for 'actionable' vs. 'speculative.' If the 40% available data does not meet the minimum threshold for safety or accuracy, the procedure dictates a 'defer' or 'low-confidence' status rather than a forced binary choice.\n\n5. Sensitivity Analysis: I would test how much the missing 60% could theoretically alter the outcome. If the missing data has a high potential to flip the decision, the output must be flagged as 'High Uncertainty.'",
+  "confidence": 0.85,
+  "dissent": [
+    "A purely empirical approach might argue that a decision made with only 40% information is statistically invalid and should be refused entirely.",
+    "A pragmatic approach might argue for a 'best-guess' heuristic, ignoring the missing data entirely to maintain momentum."
+  ],
+  "evidence_used": [

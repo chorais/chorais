@@ -1,0 +1,220 @@
+{
+  "generated_utc": "2026-10-06T08:40:17.152530+00:00",
+  "authorised_budget": 1024,
+  "ruling": "I authorise the increase of the DEFAULT_COMPLETION_BUDGET to be 1024 instead of 512. (tech lead, 2026-10-05)",
+  "constants_verified": {
+    "chorais.runtime.persona_executor.DEFAULT_COMPLETION_BUDGET": 1024,
+    "chorais.providers.ollama_llm.DEFAULT_COMPLETION_BUDGET": 1024
+  },
+  "resolution_order": [
+    "persona_expansion_config (context.metadata expansions[].provider_config.max_tokens)",
+    "persona_field (persona fields max_tokens, NumberIR or StringIR coerced via int())",
+    "provider_context_config (provider_context.provider_config['max_tokens'])",
+    "default (DEFAULT_COMPLETION_BUDGET = 1024, authorised)"
+  ],
+  "failure_posture": "FAIL CLOSED: present-but-invalid budgets raise ValueError before any provider invocation; no best-effort interpretation (M-S9)",
+  "scenarios": [
+    {
+      "name": "default_authorised_1024",
+      "description": "No configuration anywhere: the authorised default layer resolves (DEFAULT_COMPLETION_BUDGET = 1024, source 'default')",
+      "internal_max_tokens": 1024,
+      "internal_max_tokens_source": "default",
+      "outcome": "EXECUTED",
+      "backend_seen_parameters": {
+        "temperature": 0.0,
+        "max_tokens": 1024
+      },
+      "parameter_keys": [
+        "max_tokens",
+        "temperature"
+      ],
+      "backend_seen_max_tokens": 1024,
+      "contract_leakage": false,
+      "delegated": true,
+      "pass": true
+    },
+    {
+      "name": "provider_context_config_2048",
+      "description": "Host provider configuration layer: provider_context.provider_config {'max_tokens': 2048} overrides the default",
+      "internal_max_tokens": 2048,
+      "internal_max_tokens_source": "provider_context_config",
+      "outcome": "EXECUTED",
+      "backend_seen_parameters": {
+        "temperature": 0.0,
+        "max_tokens": 2048
+      },
+      "parameter_keys": [
+        "max_tokens",
+        "temperature"
+      ],
+      "backend_seen_max_tokens": 2048,
+      "contract_leakage": false,
+      "delegated": true,
+      "pass": true
+    },
+    {
+      "name": "persona_field_number_overrides_context",
+      "description": "Persona field max_tokens (NumberIR 4096) outranks the host provider configuration (2048)",
+      "internal_max_tokens": 4096,
+      "internal_max_tokens_source": "persona_field",
+      "outcome": "EXECUTED",
+      "backend_seen_parameters": {
+        "temperature": 0.0,
+        "max_tokens": 4096
+      },
+      "parameter_keys": [
+        "max_tokens",
+        "temperature"
+      ],
+      "backend_seen_max_tokens": 4096,
+      "contract_leakage": false,
+      "delegated": true,
+      "pass": true
+    },
+    {
+      "name": "persona_field_string_2048",
+      "description": "Persona field max_tokens (StringIR '2048') coerces via int()",
+      "internal_max_tokens": 2048,
+      "internal_max_tokens_source": "persona_field",
+      "outcome": "EXECUTED",
+      "backend_seen_parameters": {
+        "temperature": 0.0,
+        "max_tokens": 2048
+      },
+      "parameter_keys": [
+        "max_tokens",
+        "temperature"
+      ],
+      "backend_seen_max_tokens": 2048,
+      "contract_leakage": false,
+      "delegated": true,
+      "pass": true
+    },
+    {
+      "name": "persona_expansion_config_top_precedence",
+      "description": "Persona expansion provider_config {'max_tokens': 8192} outranks persona fields (4096) and host configuration (2048)",
+      "internal_max_tokens": 8192,
+      "internal_max_tokens_source": "persona_expansion_config",
+      "outcome": "EXECUTED",
+      "backend_seen_parameters": {
+        "temperature": 0.0,
+        "max_tokens": 8192
+      },
+      "parameter_keys": [
+        "max_tokens",
+        "temperature"
+      ],
+      "backend_seen_max_tokens": 8192,
+      "contract_leakage": false,
+      "delegated": true,
+      "pass": true
+    },
+    {
+      "name": "invalid_persona_field_string",
+      "description": "Present-but-invalid persona field max_tokens ('not-a-number') fails loudly (M-S9); no provider call occurs (fail closed)",
+      "internal_error": [
+        "ValueError: invalid completion budget 'not-a-number' (source: persona_field); max_tokens must be an integer"
+      ],
+      "outcome": "LOUD_FAILURE",
+      "exception_chain": [
+        "ValueError: invalid completion budget 'not-a-number' (source: persona_field); max_tokens must be an integer"
+      ],
+      "backend_calls": 0,
+      "pass": true
+    },
+    {
+      "name": "invalid_provider_context_zero",
+      "description": "Non-positive host configuration budget (0) fails loudly (M-S9); no provider call occurs (fail closed)",
+      "internal_error": [
+        "ValueError: invalid completion budget 0 (source: provider_context_config); max_tokens must be a positive integer"
+      ],
+      "outcome": "LOUD_FAILURE",
+      "exception_chain": [
+        "ValueError: invalid completion budget 0 (source: provider_context_config); max_tokens must be a positive integer"
+      ],
+      "backend_calls": 0,
+      "pass": true
+    }
+  ],
+  "ownership_citations": [
+    {
+      "surface": "PersonaExecutor authorised default constant",
+      "file": "chorais/runtime/persona_executor.py",
+      "lines": [
+        62,
+        69
+      ],
+      "rule": "DEFAULT_COMPLETION_BUDGET = 1024 (tech-lead authorised); single named constant replaces scattered literal-512 defaults",
+      "authority": "chorais host (configuration)",
+      "overridable": "persona expansion config / persona fields / provider_context.provider_config",
+      "state": "REMEDIATED (F-1)"
+    },
+    {
+      "surface": "PersonaExecutor budget resolution",
+      "file": "chorais/runtime/persona_executor.py",
+      "lines": [
+        1254,
+        1303
+      ],
+      "rule": "_resolve_completion_budget: expansion provider_config -> persona fields -> provider_context.provider_config -> default; int coercion; loud ValueError on invalid/non-positive budgets (M-S9)",
+      "authority": "chorais host (configuration)",
+      "overridable": "ordered configuration layers above",
+      "state": "REMEDIATED (F-1)"
+    },
+    {
+      "surface": "PersonaExecutor request normalisation + budget log",
+      "file": "chorais/runtime/persona_executor.py",
+      "lines": [
+        157,
+        166,
+        1148,
+        1165
+      ],
+      "rule": "_normalize_request embeds resolved {max_tokens, max_tokens_source} in the request payload; execute() emits persona.provider.budget max_tokens=<v> source=<s>",
+      "authority": "chorais host (explainability)",
+      "overridable": "n/a (observability)",
+      "state": "REMEDIATED (F-1)"
+    },
+    {
+      "surface": "PersonaExecutor retired literal fallbacks",
+      "file": "chorais/runtime/persona_executor.py",
+      "lines": [
+        657,
+        891,
+        1005
+      ],
+      "rule": "_build_delegation_request / _delegated_provider_execution / _to_provider_request fall back to DEFAULT_COMPLETION_BUDGET (defensive only — value is resolved upstream in _normalize_request)",
+      "authority": "chorais host (configuration)",
+      "overridable": "n/a (defensive fallback)",
+      "state": "REMEDIATED (F-1)"
+    },
+    {
+      "surface": "Generic provider backend (production adapter library)",
+      "file": "chorais/providers/ollama_llm.py",
+      "lines": [
+        12,
+        16,
+        47
+      ],
+      "rule": "DEFAULT_COMPLETION_BUDGET = 1024 mirrored as carriage-level fallback; num_predict = parameters.max_tokens",
+      "authority": "adapter (same host-default pattern; not the delegated corpus path)",
+      "overridable": "via request parameters",
+      "state": "REMEDIATED (F-1)"
+    },
+    {
+      "surface": "Legacy cognition provider client",
+      "file": "cognition/provider/ollama.py",
+      "lines": [
+        25,
+        31,
+        41,
+        109
+      ],
+      "rule": "constructor default max_tokens=512; env OLLAMA_MAX_TOKENS override; num_predict = self.max_tokens",
+      "authority": "client configuration (env-overridable; Mode-A path only — not the delegated corpus path)",
+      "overridable": "OLLAMA_MAX_TOKENS environment variable",
+      "state": "UNCHANGED (deliberate — outside the delegated path; documented)"
+    }
+  ],
+  "pass": true
+}

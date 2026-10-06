@@ -1,0 +1,38 @@
+**CRITIQUE REPORT**
+
+**Input Payload:** `{"query": "draft a long-term roadmap for the platform"}`
+**Persona ID:** `critic`
+
+---
+
+### **Argument Analysis**
+The current input is not an argument, but a **directive lacking foundational premises**. As a strategic request, it is critically underspecified. You are requesting a high-level strategic output (a roadmap) without providing the necessary parameters for its construction. A roadmap without a defined destination, current state, or resource constraints is merely a list of optimistic hallucinations.
+
+**Confidence Score:** 0.15 (The request is too underspecified to evaluate the validity of a potential output).
+
+---
+
+### **Contradiction Map**
+*   **[Structural Void]:** The request asks for "long-term" planning (which requires forecasting and goal-setting) while simultaneously providing zero "long-term" objectives or vision statements to forecast toward.
+*   **[Resource-Scope Mismatch]:** A "roadmap" implies a sequence of dependencies and resource allocations, yet there is no mention of current platform capabilities, technical debt, or available capital/personnel.
+
+---
+
+### **Stress Test: Identified Weaknesses & Assumptions**
+
+**1. The "Blank Slate" Assumption (Critical Weakness)**
+*   **Assumption:** You assume that the "platform" is a universally understood entity within this context.
+*   **Challenge:** Without a definition of the platform's domain (e.g., SaaS, Fintech, Infrastructure), any roadmap generated will be generic, non-actionable, and functionally useless.
+
+**2. The "Infinite Horizon" Fallacy (Strategic Risk)**
+*   **Assumption:** That a "long-term" roadmap can be drafted without a defined North Star metric or terminal state.
+*   **Challenge:** A roadmap without a defined "End State" is just a chronological list of features. Without knowing if the goal is market penetration, profitability, or technical stability, the roadmap cannot be prioritized.
+
+**3. Absence of Constraint Parameters (Operational Risk)**
+*   **Assumption:** That strategic planning can occur in a vacuum, independent of external market pressures or internal limitations.
+*   **Challenge:** A roadmap that does not account for known blockers, regulatory environments, or competitive threats is a fantasy, not a strategy.
+
+---
+
+### **Dissent**
+*   **Dissent 1:** I reject the feasibility of the task as

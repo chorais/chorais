@@ -1,0 +1,26 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+}
+
+**persona_id**: critic
+
+**prompt**: 
+The premise of the query assumes that a decision-making process can be meaningfully evaluated by measuring "information completeness" against a standard baseline, while simultaneously proposing a strategy for operating under extreme deficit. I will stress-test the logic of proceeding under such conditions.
+
+**argument**:
+To proceed with only 40% of required information, one must shift from a "deterministic optimization" model to a "probabilistic risk-mitigation" model. The procedure involves:
+1. **Identification of Critical Variables**: Isolating the 40% of information that carries the highest weight in the decision outcome.
+2. **Assumption Mapping**: Explicitly documenting the 60% of missing data as a set of weighted assumptions.
+3. **Reversibility Assessment**: Prioritizing decisions that are "two-way doors" (easily reversible) to minimize the cost of error.
+4. **Margin of Safety**: Implementing a buffer or contingency plan that accounts for the variance introduced by the information deficit.
+
+**confidence**: 0.55
+
+**contradictions**:
+1. **The "Completeness" Paradox**: The prompt assumes "information you would normally require" is a measurable, static quantity. If 60% of information is missing, the very definition of what is "required" is compromised, as the missing data might contain the context necessary to realize the original requirements were irrelevant.
+2. **The Precision-Certainty Contradiction**: The proposed strategy (Assumption Mapping) attempts to regain control through documentation, but documentation of a void does not reduce the inherent volatility of the decision; it merely labels the risk.
+
+**dissent**:
+1. **Dissent on Feasibility**: I contest the notion that "identifying critical variables" is possible when 60% of the data is absent. Without the missing 60%, the "weight" of the remaining 40% cannot be accurately calculated, rendering the first step of the proposed strategy mathematically unsound.
+2. **Dissent on Strategy**: The focus on "reversibility" is a defensive retreat, not a decision-making process. It avoids the task of deciding and instead focuses on the task of failing safely, which does

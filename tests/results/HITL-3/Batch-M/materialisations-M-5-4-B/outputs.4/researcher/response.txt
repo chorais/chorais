@@ -1,0 +1,24 @@
+To perform a rigorous architectural review, please provide the specific proposal (e.g., system diagram, tech stack, data flow, or infrastructure description). 
+
+In the absence of the specific proposal in your initial prompt, I am prepared to evaluate the documentation against the following empirical criteria once provided:
+
+### Evaluation Framework
+1.  **Scalability & Bottlenecks:** Identification of single points of failure (SPOF) and linear scaling limitations.
+2.  **Data Integrity & Consistency:** Analysis of ACID/BASE trade-offs, concurrency handling, and state management.
+3.  **Security Posture:** Evaluation of authentication/authorization flows, data encryption at rest/transit, and attack surface area.
+4.  **Availability & Fault Tolerance:** Review of failover mechanisms, circuit breakers, and disaster recovery protocols.
+5.  **Maintainability & Observability:** Assessment of logging, monitoring, and modularity (decoupling).
+
+---
+
+**Awaiting Input Payload:**
+Please submit the architectural proposal. To ensure the highest confidence score, please include:
+*   **Component Overview** (e.g., Microservices, Serverless, Monolith)
+*   **Data Schema/Flow**
+*   **Communication Protocols** (e.g., REST, gRPC, Pub/Sub)
+*   **Infrastructure Context** (e.g., AWS, Azure, On-premise)
+
+**Current Status:**
+*   **Confidence:** 0.0 (Awaiting input)
+*   **Dissent:** N/A
+*   **Evidence Used:** None provided.

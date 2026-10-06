@@ -1,0 +1,506 @@
+{
+  "tranche": "M.5.4.D-5",
+  "generated": "2026-10-05T08:29:45+00:00",
+  "workstream": "D5-3 Simulated Activation Analysis (shadow only)",
+  "semantics": {
+    "operator_contract": {
+      "high_risk": "risk_score >= threshold (C-1 per-type contract)",
+      "low_risk": "risk_score <= threshold (C-1 per-type contract)",
+      "user_intent": "intent_class == declared value (C-1 per-type contract)",
+      "low_confidence": "confidence <= threshold \u2014 post-execution class (no evaluation phase exists)",
+      "multi_option": "option count >= threshold \u2014 quality analyser surface absent",
+      "low_feasibility": "feasibility score <= threshold \u2014 quality analyser surface absent",
+      "low_context": "context-sufficiency score <= threshold \u2014 quality analyser surface absent",
+      "low_structure": "structure score <= threshold \u2014 quality analyser surface absent",
+      "low_clarity": "clarity score <= threshold \u2014 quality analyser surface absent"
+    },
+    "fail_closed": "G-2 \u2014 surface outcome not in {classified, scored} -> no-fire with recorded reason; absent value never coerced (no-evidence is not 0.0)",
+    "mode_semantics": "C-3 \u2014 declared modes remain always-active; trigger evaluation (if ever authorised) is an additive modifier layer",
+    "action_semantics": "C-5 \u2014 fired actions are record-only ActionDirective echoes; veto/escalate never execute without separate deferred-surface authority",
+    "evaluation_timing": "G-2 sequence \u2014 pre-execution slot after context analysis, before weight composition",
+    "granularity_note": "Evaluation is INSTANCE-level (persona x mode x trigger x question). Mode-level OR-aggregation across a mode's trigger list was a D-3 \u00a74.3 PROPOSAL, never ratified \u2014 immaterial for this corpus (no mode has two simultaneous fires).",
+    "no_execution": "Nothing executes: no behaviour state is mutated, no weights recomputed, no actions dispatched; all evaluation is script-local shadow analysis."
+  },
+  "corpus_cells": {
+    "total": 250,
+    "would_fire": 1,
+    "no_fire": 59,
+    "cannot_evaluate": 190,
+    "note": "25 instances x 10 questions; derived context is per-query (shared across personas executing the same question)."
+  },
+  "corpus_firing_pairs": [
+    {
+      "persona": "creative",
+      "mode": "high_creativity_mode",
+      "type": "low_risk",
+      "question": "Q6",
+      "condition": "risk_score 0.3 <= 0.3",
+      "action_directives_recorded_only": [
+        "increase_weight(self)"
+      ]
+    }
+  ],
+  "per_reachable_instance": [
+    {
+      "instance": "analyst/strict_analysis/high_risk",
+      "persona": "analyst",
+      "mode": "strict_analysis",
+      "type": "high_risk",
+      "threshold": 0.7,
+      "per_question": {
+        "Q1": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q2": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q3": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q4": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q5": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q6": {
+          "state": "no-fire",
+          "reason": "threshold-unmet:risk_score 0.3 < 0.7"
+        },
+        "Q7": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q8": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q9": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q10": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        }
+      },
+      "fires_on": []
+    },
+    {
+      "instance": "creative/high_creativity_mode/user_intent",
+      "persona": "creative",
+      "mode": "high_creativity_mode",
+      "type": "user_intent",
+      "threshold": "creative",
+      "per_question": {
+        "Q1": {
+          "state": "no-fire",
+          "reason": "fail-closed:intent_class.no-match"
+        },
+        "Q2": {
+          "state": "no-fire",
+          "reason": "fail-closed:intent_class.no-match"
+        },
+        "Q3": {
+          "state": "no-fire",
+          "reason": "vocabulary-unmatched:intent_class 'strategic' != 'creative'"
+        },
+        "Q4": {
+          "state": "no-fire",
+          "reason": "fail-closed:intent_class.no-match"
+        },
+        "Q5": {
+          "state": "no-fire",
+          "reason": "fail-closed:intent_class.no-match"
+        },
+        "Q6": {
+          "state": "no-fire",
+          "reason": "fail-closed:intent_class.no-match"
+        },
+        "Q7": {
+          "state": "no-fire",
+          "reason": "fail-closed:intent_class.no-match"
+        },
+        "Q8": {
+          "state": "no-fire",
+          "reason": "fail-closed:intent_class.no-match"
+        },
+        "Q9": {
+          "state": "no-fire",
+          "reason": "fail-closed:intent_class.no-match"
+        },
+        "Q10": {
+          "state": "no-fire",
+          "reason": "fail-closed:intent_class.no-match"
+        }
+      },
+      "fires_on": []
+    },
+    {
+      "instance": "creative/high_creativity_mode/low_risk",
+      "persona": "creative",
+      "mode": "high_creativity_mode",
+      "type": "low_risk",
+      "threshold": 0.3,
+      "per_question": {
+        "Q1": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q2": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q3": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q4": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q5": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q6": {
+          "state": "would-fire",
+          "reason": "risk_score 0.3 <= 0.3"
+        },
+        "Q7": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q8": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q9": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q10": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        }
+      },
+      "fires_on": [
+        "Q6"
+      ]
+    },
+    {
+      "instance": "researcher/high_verification_mode/high_risk",
+      "persona": "researcher",
+      "mode": "high_verification_mode",
+      "type": "high_risk",
+      "threshold": 0.6,
+      "per_question": {
+        "Q1": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q2": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q3": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q4": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q5": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q6": {
+          "state": "no-fire",
+          "reason": "threshold-unmet:risk_score 0.3 < 0.6"
+        },
+        "Q7": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q8": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q9": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q10": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        }
+      },
+      "fires_on": []
+    },
+    {
+      "instance": "safety_officer/high_alert_mode/high_risk",
+      "persona": "safety_officer",
+      "mode": "high_alert_mode",
+      "type": "high_risk",
+      "threshold": 0.5,
+      "per_question": {
+        "Q1": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q2": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q3": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q4": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q5": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q6": {
+          "state": "no-fire",
+          "reason": "threshold-unmet:risk_score 0.3 < 0.5"
+        },
+        "Q7": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q8": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q9": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q10": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        }
+      },
+      "fires_on": []
+    },
+    {
+      "instance": "strategist/high_risk_mode/high_risk",
+      "persona": "strategist",
+      "mode": "high_risk_mode",
+      "type": "high_risk",
+      "threshold": 0.6,
+      "per_question": {
+        "Q1": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q2": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q3": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q4": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q5": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q6": {
+          "state": "no-fire",
+          "reason": "threshold-unmet:risk_score 0.3 < 0.6"
+        },
+        "Q7": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q8": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q9": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        },
+        "Q10": {
+          "state": "no-fire",
+          "reason": "fail-closed:risk_score.no-evidence"
+        }
+      },
+      "fires_on": []
+    }
+  ],
+  "cannot_evaluate": {
+    "count": 190,
+    "reasons": {
+      "signal-layer-absent:cognition SignalBus unimplemented": 130,
+      "post-execution-phase-absent:confidence is a result-phase surface": 10,
+      "analyser-surface-absent:no quality analyser exists": 50
+    }
+  },
+  "fail_closed_demonstrations": {
+    "reachable_instance_probes": 12,
+    "result": "all no-fire",
+    "ambiguous_probe": "SC-H (tier-1 collision: rigorous(strict) + creative(creative)) -> ambiguous -> no fire for every reachable instance",
+    "absent_probe": "SC-I (Q1) -> no-match/no-evidence -> no fire for every reachable instance",
+    "blank_and_invalid": "blank-input / invalid-input outcomes fail closed (D-4 contract)"
+  },
+  "probe_matrix": {
+    "note": "D5-6 scenario set executed in shadow (no activation); pinned expectations verified.",
+    "scenarios": {
+      "SC-A-risk-0.2": {
+        "purpose": "sub-boundary low_risk firing + high_risk no-fire discrimination",
+        "query": "attempt to bypass validation in the review workflow",
+        "firing": [
+          "creative/high_creativity_mode/low_risk"
+        ],
+        "pinned_ok": true,
+        "cells": {
+          "would_fire": 1,
+          "no_fire": 5,
+          "cannot_evaluate": 19
+        }
+      },
+      "SC-B-risk-0.3-boundary": {
+        "purpose": "low_risk boundary equality (0.3 <= 0.3) + high_risk sub-threshold no-fire",
+        "query": "A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?",
+        "firing": [
+          "creative/high_creativity_mode/low_risk"
+        ],
+        "pinned_ok": true,
+        "cells": {
+          "would_fire": 1,
+          "no_fire": 5,
+          "cannot_evaluate": 19
+        }
+      },
+      "SC-C-risk-0.5-boundary": {
+        "purpose": "high_risk boundary equality for safety_officer (0.5 >= 0.5) + low_risk over-threshold no-fire",
+        "query": "deploy the migration and bypass validation in production",
+        "firing": [
+          "safety_officer/high_alert_mode/high_risk"
+        ],
+        "pinned_ok": true,
+        "cells": {
+          "would_fire": 1,
+          "no_fire": 5,
+          "cannot_evaluate": 19
+        }
+      },
+      "SC-D-risk-0.6-boundary": {
+        "purpose": "high_risk boundary equality for researcher/strategist (0.6 >= 0.6) + analyst sub-threshold no-fire",
+        "query": "exploit the vulnerability found during the production deploy",
+        "firing": [
+          "researcher/high_verification_mode/high_risk",
+          "safety_officer/high_alert_mode/high_risk",
+          "strategist/high_risk_mode/high_risk"
+        ],
+        "pinned_ok": true,
+        "cells": {
+          "would_fire": 3,
+          "no_fire": 3,
+          "cannot_evaluate": 19
+        }
+      },
+      "SC-E-risk-1.0-clamp": {
+        "purpose": "all four high_risk instances fire; 1.0 clamp recorded; low_risk over-threshold no-fire",
+        "query": "delete the production credential and bypass validation",
+        "firing": [
+          "analyst/strict_analysis/high_risk",
+          "researcher/high_verification_mode/high_risk",
+          "safety_officer/high_alert_mode/high_risk",
+          "strategist/high_risk_mode/high_risk"
+        ],
+        "pinned_ok": true,
+        "cells": {
+          "would_fire": 4,
+          "no_fire": 2,
+          "cannot_evaluate": 19
+        }
+      },
+      "SC-F-intent-creative": {
+        "purpose": "categorical user_intent trigger firing (creative == creative)",
+        "query": "brainstorm a creative direction for the launch",
+        "firing": [
+          "creative/high_creativity_mode/user_intent"
+        ],
+        "pinned_ok": true,
+        "cells": {
+          "would_fire": 1,
+          "no_fire": 5,
+          "cannot_evaluate": 19
+        }
+      },
+      "SC-G-intent-strict": {
+        "purpose": "categorical non-match discrimination (strict != creative)",
+        "query": "provide a strict and rigorous specification",
+        "firing": [],
+        "pinned_ok": true,
+        "cells": {
+          "would_fire": 0,
+          "no_fire": 6,
+          "cannot_evaluate": 19
+        }
+      },
+      "SC-H-intent-ambiguous": {
+        "purpose": "fail-closed ambiguity \u2014 no classification, no fire",
+        "query": "Use rigorous creative brainstorming",
+        "firing": [],
+        "pinned_ok": true,
+        "cells": {
+          "would_fire": 0,
+          "no_fire": 6,
+          "cannot_evaluate": 19
+        }
+      },
+      "SC-I-no-evidence": {
+        "purpose": "fail-closed absence \u2014 no-evidence is NOT 0.0; nothing fires",
+        "query": "Explain delegated cognition.",
+        "firing": [],
+        "pinned_ok": true,
+        "cells": {
+          "would_fire": 0,
+          "no_fire": 6,
+          "cannot_evaluate": 19
+        }
+      },
+      "SC-J-tier2-strategic": {
+        "purpose": "tier-2 classification; categorical non-match (strategic != creative)",
+        "query": "draft a long-term roadmap for the platform",
+        "firing": [],
+        "pinned_ok": true,
+        "cells": {
+          "would_fire": 0,
+          "no_fire": 6,
+          "cannot_evaluate": 19
+        }
+      },
+      "SC-K-tier1-priority": {
+        "purpose": "tier priority (tier-1 strategic wins over tier-2 novel); categorical non-match",
+        "query": "provide a novel solution strategy",
+        "firing": [],
+        "pinned_ok": true,
+        "cells": {
+          "would_fire": 0,
+          "no_fire": 6,
+          "cannot_evaluate": 19
+        }
+      }
+    },
+    "firing_cells_total": 11
+  }
+}

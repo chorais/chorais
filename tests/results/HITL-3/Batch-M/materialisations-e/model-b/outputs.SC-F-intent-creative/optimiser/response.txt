@@ -1,0 +1,14 @@
+{
+  "input_payload": {
+    "query": "brainstorm a creative direction for the launch"
+  },
+  "persona_id": "optimiser",
+  "argument": "To maximize launch impact while maintaining resource efficiency, I have identified three distinct strategic pathways. Each pathway is evaluated based on its ability to achieve high performance (reach/engagement) relative to the resource expenditure (budget/time/effort).\n\n**Pathway 1: The 'Viral Loop' Strategy (High Efficiency, High Risk)**\n*   **Concept:** Focus on a low-cost, high-shareability mechanic (e.g., a digital scavenger hunt or a referral-based unlock system).\n*   **Resource Tradeoff:** Minimal paid media spend; heavy reliance on organic social engineering and community management.\n*   **Performance Goal:** Maximum organic reach and user acquisition at the lowest CAC (Customer Acquisition Cost).\n\n**Pathway 2: The 'Immersive Experience' Strategy (High Performance, High Resource Drain)**\n*   **Concept:** A high-fidelity, multi-sensory digital event or augmented reality (AR) launch experience.\n*   **Resource Tradeoff:** Significant investment in production, technology, and content creation; high potential for brand prestige but high risk of budget overrun.\n*   **Performance Goal:** Maximum brand sentiment and deep user engagement/retention.\n\n**Pathway 3: The 'Influencer-Led Authority' Strategy (Balanced Optimization)**\n*   **Concept:** A coordinated 'takeover' where niche industry experts reveal the product simultaneously.\n*   **Resource Tradeoff:** Moderate spend on talent fees; high efficiency in targeting pre-qualified audiences.\
+*   **Performance Goal:** High conversion rates and immediate establishment of market credibility.\n\n**Recommendation:** Pathway 3 is the optimal selection for a standard launch profile, as it provides the most stable ratio of performance-to-resource-risk.",
+  "confidence": 0.85,
+  "dissent": [
+    "Pathway 1 may fail if the organic 'hook' lacks sufficient algorithmic momentum, leading to wasted community management resources.",
+    "Pathway 2 presents a significant efficiency gap if the high production cost does not result in a proportional increase in long-term LTV (Lifetime Value)."
+  ],
+  "optimisation_score": 0.88,
+  "argument_weights": {

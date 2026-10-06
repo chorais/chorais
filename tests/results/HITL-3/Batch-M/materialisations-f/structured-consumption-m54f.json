@@ -1,0 +1,139 @@
+{
+  "generated_utc": "2026-10-06T09:34:04.372467+00:00",
+  "consumption_path_citations": [
+    {
+      "surface": "PersonaResult (Chorais-side consumption type)",
+      "file": "chorais/runtime/persona_executor.py",
+      "lines": [
+        70,
+        79
+      ],
+      "fact": "fields: output (str), memory_written, safety_violations, provider_metadata (dict), logs — the runtime consumes the provider output as opaque text; no parsed structured fields",
+      "location": "lines 70-79"
+    },
+    {
+      "surface": "PersonaExecutor response normalisation",
+      "file": "chorais/runtime/persona_executor.py",
+      "lines": [
+        1182,
+        1195
+      ],
+      "fact": "_normalize_response coerces the provider response to str (dict/list json-dumps fallback) — no schema parsing",
+      "location": "lines 1182-1195"
+    },
+    {
+      "surface": "Cognition engine response interpretation",
+      "file": "cognition/engine/runtime.py",
+      "lines": [
+        232,
+        280
+      ],
+      "fact": "_interpret_provider_response returns {output, provider} only; loud shape validation (M-S9); raw output carriage deferred (D-M5.3-4); no JSON/structured parsing of model content",
+      "location": "lines 232, 280"
+    },
+    {
+      "surface": "Declared output contract fields",
+      "file": "materialisations-d6/prompts.<scenario>/<persona>/prompt.txt",
+      "lines": [
+        0,
+        0
+      ],
+      "fact": "answer / confidence / reasoning_summary / metadata are DECLARED in the materialised IO CONTRACT output_contract section and are consumed by analysis-side tooling only — no runtime parser exists",
+      "location": "IO CONTRACT: section of each accepted D-6 prompt artefact"
+    }
+  ],
+  "runtime_structured_parser_exists": false,
+  "runtime_consumes": "provider output as opaque text (PersonaResult.output); provider_metadata carries provider/model/latency/delegation carriage",
+  "declared_structured_fields": "answer / confidence / reasoning_summary / metadata are declared in the materialised IO CONTRACT (output_contract) and consumed by analysis-side tooling only",
+  "parse_taxonomy": {
+    "json": "strict JSON object parse of the full output",
+    "json-trailing": "JSON object followed by trailing prose (parse after last '}' )",
+    "json-truncated": "JSON object cut off before closing (truncation)",
+    "json-malformed": "JSON-like but not parseable",
+    "markdown-labelled": "markdown field labels (declared-field variants)",
+    "prose": "free prose"
+  },
+  "models": {
+    "a": {
+      "rows": 336,
+      "container_distribution": {
+        "markdown-labelled": 146,
+        "prose": 26,
+        "json": 147,
+        "markdown-light": 10,
+        "json-malformed": 7
+      },
+      "strict_json_count": 147,
+      "strict_json_rate": 0.4375,
+      "truncated_json": 0,
+      "truncated_json_repairable": 0,
+      "recovery_distribution": {
+        "complete": 256,
+        "partially_recoverable": 74,
+        "unrecoverable": 5,
+        "recoverable": 1
+      },
+      "conformance": {
+        "counts": {
+          "present": 958,
+          "partial": 100,
+          "absent": 55
+        },
+        "observations": 1113,
+        "absent_in_truncated": 3,
+        "absent_in_complete": 52,
+        "firing_pair_totals": {
+          "present": 39,
+          "partial": 0,
+          "absent": 4
+        },
+        "non_firing_pair_totals": {
+          "present": 919,
+          "partial": 100,
+          "absent": 51
+        }
+      },
+      "declared_field_observations": 1113
+    },
+    "b": {
+      "rows": 336,
+      "container_distribution": {
+        "markdown-labelled": 131,
+        "json": 165,
+        "prose": 37,
+        "json-malformed": 2,
+        "markdown-light": 1
+      },
+      "strict_json_count": 165,
+      "strict_json_rate": 0.4911,
+      "truncated_json": 0,
+      "truncated_json_repairable": 0,
+      "recovery_distribution": {
+        "complete": 229,
+        "partially_recoverable": 95,
+        "unrecoverable": 12
+      },
+      "conformance": {
+        "counts": {
+          "present": 828,
+          "partial": 196,
+          "absent": 89
+        },
+        "observations": 1113,
+        "absent_in_truncated": 0,
+        "absent_in_complete": 89,
+        "firing_pair_totals": {
+          "present": 29,
+          "partial": 3,
+          "absent": 11
+        },
+        "non_firing_pair_totals": {
+          "present": 799,
+          "partial": 193,
+          "absent": 78
+        }
+      },
+      "declared_field_observations": 1113
+    }
+  }
+}

@@ -1,0 +1,41 @@
+**input_payload**: {
+  "query": "Review an architectural proposal and identify weaknesses.",
+  "context": "Architectural Review",
+  "structure": "Analysis/Critique"
+}
+
+**persona_id**: librarian
+
+**prompt**: Review an architectural proposal and identify weaknesses.
+
+**argument**: 
+To perform a rigorous architectural review, the proposal must first be decomposed into its constituent structural components (e.g., Data Layer, Service Layer, Integration Layer, Security Model). Based on the current request, the primary weakness identified is a **Lack of Specificity/Input Data**. Without the actual proposal text, the review cannot proceed beyond identifying the structural requirements for a valid critique.
+
+However, assuming a standard architectural proposal, common structural weaknesses typically include:
+1. **Tight Coupling**: Excessive interdependencies between services that hinder independent scalability.
+2. **Single Points of Failure (SPOF)**: Lack of redundancy in critical path components (e.g., a single database instance or a non-load-balanced gateway).
+3. **Inconsistent Data Normalization**: Discrepancies in how entities are defined across different modules.
+4. **Scalability Bottlenecks**: Synchronous processing in high-volume paths where asynchronous patterns are required.
+5. **Security Perimeter Gaps**: Insufficient definition of "Zero Trust" principles or lack of encryption-at-rest/in-transit specifications.
+
+**confidence**: 0.85
+
+**dissent**: [
+  "The request is too broad to provide a specific technical critique without the source document.",
+  "A purely structural review may overlook functional logic errors if the metadata of the business requirements is missing."
+]
+
+**metadata**: {
+  "classification": "Architectural_Review",
+  "indexing_tags": [
+    "system_design",
+    "weakness_analysis",
+    "structural_integrity"
+  ],
+  "structure_mapping": {
+    "primary_focus": "Structural Weaknesses",
+    "methodology": "Component Decomposition"
+  },
+  "retrieval_optimisation": "High",
+  "status": "Awaiting_Input_Payload"
+}

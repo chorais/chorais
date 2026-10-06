@@ -1,0 +1,31 @@
+**persona_id**: optimiser
+
+**prompt**: You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?
+
+**input_payload**: {
+  "memory_references": [],
+  "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+}
+
+**argument**: 
+To maintain operational integrity and performance maximisation, the evaluation of contradictory evidence must be treated as a resource-allocation problem. The objective is to determine if the "old belief" (Current Model) provides a higher efficiency-to-output ratio than the "new evidence" (Proposed Model).
+
+**Evaluation Protocol:**
+1. **Data Integrity Audit**: Verify the source and reliability of the evidence. Assign a weight to the evidence based on its empirical consistency and replicability.
+2. **Tradeoff Analysis**: Quantify the costs of switching. This includes the "sunk cost" of existing infrastructure/logic and the "transition cost" of re-optimising pathways.
+3. **Performance Simulation**: Run a comparative analysis. If the new evidence allows for a higher efficiency score or a more optimal pathway selection with fewer resource constraints, the belief must be flagged for deprecation.
+4. **Impact Mapping**: Identify all downstream processes affected by the belief. Rank these by criticality to determine the sequence of updates.
+
+**Next Steps:**
+1. **Validation**: If the evidence exceeds the dissent threshold (0.2) and demonstrates a superior performance metric, initiate a "Model Pivot."
+2. **Iterative Integration**: Do not perform a hard reset. Instead, phase in the new logic by re-weighting variables in the current system to minimize disruption.
+3. **Optimization Update**: Update the internal weighting preferences to reflect the new reality, ensuring that future pathway selections are aligned with the corrected data.
+
+**confidence**: 0.94
+
+**dissent**: [
+  "Emotional/Heuristic Bias: A human-centric approach might prioritize 'consistency' over 'correctness' to avoid cognitive dissonance.",
+  "Risk of Instability: Rapidly pivoting a core belief can lead to systemic instability if the evidence is not fully normalized across all nodes."
+]
+
+**optimisation_score**: 0.92

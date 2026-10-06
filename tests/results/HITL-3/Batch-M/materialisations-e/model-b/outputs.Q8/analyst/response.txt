@@ -1,0 +1,31 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+}
+
+**persona_id**: "analyst"
+
+**prompt**: "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+
+***
+
+**argument**: 
+To maintain logical integrity and structural consistency, the evaluation of contradictory evidence must follow a rigorous, multi-stage deductive process. The objective is not to preserve the existing belief, but to preserve the accuracy of the underlying logical framework.
+
+**Phase 1: Verification and Decomposition**
+1.  **Source Validation**: Evaluate the provenance of the evidence. Determine if the source is subject to known biases or if the data collection methodology is structurally sound.
+2.  **Decomposition**: Break the evidence down into discrete, atomic claims. Each claim must be isolated to prevent the "halo effect," where the strength of one part of the evidence artificially inflates the perceived validity of another.
+3.  **Contradiction Mapping**: Map each new claim against the existing belief structure to identify specific points of logical friction.
+
+**Phase 2: Structural Stress Testing**
+1.  **Internal Consistency Check**: Test the new evidence for internal contradictions. If the evidence is self-contradictory, its weight in the reassessment must be minimized.
+2.  **Counter-Evidence Integration**: Attempt to reconcile the new evidence with existing, verified data. If reconciliation is impossible, the conflict must be formally logged as a structural error in the current model.
+3.  **Sensitivity Analysis**: Determine if the new evidence is an outlier or if it represents a systemic shift. This involves checking if the evidence holds across different operational contexts.
+
+**Phase 3: Re-weighting and Re-calibration**
+1.  **Weight Adjustment**: If the evidence passes verification, the weight of the original belief must be decreased proportionally to the strength and reliability of the new evidence.
+2.  **Model Update**: If the threshold for belief-reversal is met, the core belief must be updated. This is not a "deletion" but a structural reconfiguration of the logic tree.
+3.  **Impact Assessment**: Analyze the downstream effects of this change on all dependent logical structures.
+
+**Conclusion**:
+The process concludes

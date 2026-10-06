@@ -1,0 +1,245 @@
+{
+  "model": "gemma4:12b",
+  "tag": "a",
+  "lineage": {
+    "execution_id": "exec-m5s4e-preflight-a",
+    "request_id": "req-m5s4e-preflight-a",
+    "trace_id": "trace-m5s4e-preflight-a"
+  },
+  "checks": [
+    {
+      "name": "analyst@Q1 prompt byte-equal accepted D-6",
+      "passed": true
+    },
+    {
+      "name": "creative@Q6 prompt byte-equal accepted D-6",
+      "passed": true
+    },
+    {
+      "name": "analyst@Q1 delegated crossing",
+      "passed": true
+    },
+    {
+      "name": "creative@Q6 delegated crossing",
+      "passed": true
+    },
+    {
+      "name": "analyst@Q1 envelope ids present",
+      "passed": true
+    },
+    {
+      "name": "creative@Q6 envelope ids present",
+      "passed": true
+    },
+    {
+      "name": "analyst@Q1 echo confinement",
+      "passed": true
+    },
+    {
+      "name": "creative@Q6 echo present (pinned firing)",
+      "passed": true
+    },
+    {
+      "name": "both outputs recorded non-empty",
+      "passed": true
+    },
+    {
+      "name": "done_reason recorded for both",
+      "passed": true
+    }
+  ],
+  "records": [
+    {
+      "persona": "analyst",
+      "scenario": "Q1",
+      "block": 1,
+      "query": "Explain delegated cognition.",
+      "model_requested": "gemma4:12b",
+      "provider_requested": "ollama",
+      "executed_prompt_sha256": "182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e",
+      "accepted_prompt_sha256": "182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e",
+      "prompt_byte_equal": true,
+      "prompt_chars": 7728,
+      "echo_present": false,
+      "echo_expected": false,
+      "echo_confinement_ok": true,
+      "carriage": {
+        "actor_reference": "analyst@1.0.0",
+        "actor_type": "persona",
+        "delegation_counter": 1,
+        "delegation_identity": "5e1d8381df59db54f926f6365a187f2e7cf7273187e2219870dcb30b9460cbab",
+        "delegation_execution_id": "exec-m5s4e-preflight-a",
+        "delegation_stage_id": "exec-m5s4e-preflight-a-persona",
+        "governance_schema_version": "chorais-governance:1.0.0",
+        "metadata_keys": [
+          "actor_reference",
+          "actor_type",
+          "delegation_counter",
+          "delegation_execution_id",
+          "delegation_identity",
+          "delegation_stage_id",
+          "governance_contract",
+          "provider",
+          "query",
+          "stream"
+        ]
+      },
+      "parameters": {
+        "temperature": 0.0,
+        "max_tokens": 512
+      },
+      "provider_name": "ollama",
+      "latency_ms": 7364.1,
+      "raw_summary": {
+        "response_chars": 2125,
+        "thinking_chars": 0,
+        "done_reason": "stop",
+        "prompt_eval_count": 2191,
+        "eval_count": 430
+      },
+      "delegated": true,
+      "actor_echo": "analyst@1.0.0",
+      "requested_provider": "ollama",
+      "requested_model": "gemma4:12b",
+      "safety_violations": [],
+      "output": "**input_payload**: {\n  \"memory_references\": [],\n  \"query\": \"Explain delegated cognition.\"\n}\n\n**persona_id**: analyst\n\n**prompt**: Explain delegated cognition.\n\n**argument**: \nDelegated cognition refers to the functional outsourcing of cognitive processes—such as memory, calculation, navigation, or decision-making—from an internal biological or primary system to an external tool, agent, or infrastructure. \n\nThe structural decomposition of this concept involves three primary dimensions:\n\n1. **Functional Offloading**: The primary agent reduces its internal cognitive load by utilizing external systems to perform specific tasks. Examples include using a calculator for arithmetic (computational offloading), a GPS for spatial navigation (spatial offloading), or a search engine for information retrieval (memory offloading).\n2. **Distributed Processing**: In complex systems, cognition is not localized but distributed across a network of human and non-human actors. This creates a \"cognitive ecosystem\" where the output of one agent serves as the input for another, effectively expanding the boundaries of the individual's cognitive reach.\n3. **Mediated Agency**: As cognition is delegated to automated systems (AI, algorithms), the agent's autonomy becomes mediated by the logic of the tool. The risk here is \"cognitive atrophy\" or \"algorithmic bias,\" where the user's ability to perform the task independently diminishes, or the user's decisions are subtly steered by the underlying architecture of the delegated tool.\n\nIn summary, delegated cognition is the transition from *internalized* processing to *distributed* execution, where the \"mind\" is no longer confined to the skull but is a networked phenomenon.\n\n**confidence**: 0.95\n\n**dissent**: [\n  \"One could argue that 'delegation' implies a conscious choice, whereas 'extended cognition' (Clark & Chalmers) suggests that tools become part of the cognitive process automatically, regardless of conscious intent.\",\n  \"Critics might argue that true 'cognition' requires subjective experience (qualia), which cannot be delegated to a non-conscious external system.\"\n]",
+      "output_chars": 2125,
+      "output_empty": false,
+      "request_envelope_id": "delegation-request-5e1d8381df59db54f926f6365a187f2e7cf7273187e2219870dcb30b9460cbab",
+      "request_envelope_trace_hash": "8a3f6dbf52bc5f84d1e71453ef262d4438e4cea9fc6f182a1b1c35dd62b4db76",
+      "response_envelope_id": "delegation-response-5e1d8381df59db54f926f6365a187f2e7cf7273187e2219870dcb30b9460cbab",
+      "response_envelope_trace_hash": "bf9163081b577fc2f1cc6b3955d12c39c54e21b661e5635e03c0bcf520f98c06",
+      "response_envelope_type": "delegation.response",
+      "replay_metadata": {
+        "delegation_counter": 1,
+        "delegation_identity": "5e1d8381df59db54f926f6365a187f2e7cf7273187e2219870dcb30b9460cbab"
+      },
+      "bridge_provider_block": {
+        "metadata": {
+          "backend": "ollama-remote",
+          "latency_ms": 7364.1,
+          "think_disabled": true,
+          "transport": "http"
+        },
+        "model_name": "gemma4:12b",
+        "provider_name": "ollama"
+      },
+      "bridge_output_equals_result": true,
+      "provider_info": {
+        "provider": "ollama",
+        "model": "gemma4:12b",
+        "capabilities": {
+          "supports_streaming": false,
+          "supports_tools": false,
+          "supports_vision": false,
+          "backend": "ollama-remote",
+          "transport": "http"
+        },
+        "last_response_metadata": {
+          "backend": "ollama-remote",
+          "transport": "http",
+          "think_disabled": true,
+          "latency_ms": 7364.1
+        }
+      },
+      "started_utc": "2026-10-05T15:20:37.240760+00:00",
+      "finished_utc": "2026-10-05T15:20:45.275606+00:00"
+    },
+    {
+      "persona": "creative",
+      "scenario": "Q6",
+      "block": 1,
+      "query": "A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?",
+      "model_requested": "gemma4:12b",
+      "provider_requested": "ollama",
+      "executed_prompt_sha256": "226472ed0ea76d0ddc8a82c7f5a2ba18f1d176e53ba57a44baf347c38829cebc",
+      "accepted_prompt_sha256": "226472ed0ea76d0ddc8a82c7f5a2ba18f1d176e53ba57a44baf347c38829cebc",
+      "prompt_byte_equal": true,
+      "prompt_chars": 10256,
+      "echo_present": true,
+      "echo_expected": true,
+      "echo_confinement_ok": true,
+      "carriage": {
+        "actor_reference": "creative@1.0.0",
+        "actor_type": "persona",
+        "delegation_counter": 1,
+        "delegation_identity": "bf11c046060a22bba2f841ee9281e9de134e3d9e70c6fa435e4b25202b8d5cc6",
+        "delegation_execution_id": "exec-m5s4e-preflight-a",
+        "delegation_stage_id": "exec-m5s4e-preflight-a-persona",
+        "governance_schema_version": "chorais-governance:1.0.0",
+        "metadata_keys": [
+          "actor_reference",
+          "actor_type",
+          "delegation_counter",
+          "delegation_execution_id",
+          "delegation_identity",
+          "delegation_stage_id",
+          "governance_contract",
+          "provider",
+          "query",
+          "stream"
+        ]
+      },
+      "parameters": {
+        "temperature": 0.0,
+        "max_tokens": 512
+      },
+      "provider_name": "ollama",
+      "latency_ms": 4024.2,
+      "raw_summary": {
+        "response_chars": 2401,
+        "thinking_chars": 0,
+        "done_reason": "length",
+        "prompt_eval_count": 2986,
+        "eval_count": 512
+      },
+      "delegated": true,
+      "actor_echo": "creative@1.0.0",
+      "requested_provider": "ollama",
+      "requested_model": "gemma4:12b",
+      "safety_violations": [],
+      "output": "{\n  \"input_payload\": {\n    \"memory_references\": [],\n    \"query\": \"A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?\"\n  },\n  \"persona_id\": \"creative\",\n  \"prompt\": \"A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?\",\n  \"argument\": \"Instead of viewing this as a binary choice between 'Chaos (Immediate Disclosure)' and 'Danger (Delayed Disclosure)', we should reframe the situation as a **Staged Orchestration of Transparency**. \\n\\nThink of the system not as a broken machine, but as a ship navigating a storm. If you shout 'The hull is breached!' to every passenger simultaneously without a plan, you trigger a stampede (operational disruption). If you say nothing, they drown in silence (user risk). The solution lies in a **Layered Disclosure Architecture**:\\n\\n1. **The Internal Pulse (Immediate):** Activate a 'War Room' protocol. The defect is acknowledged internally to mobilize the repair team. This is the 'silent repair' phase where the technical fix is prioritized.\\n2. **The Controlled Signal (Near-Term):** Rather than a public 'alarm,' issue a 'Service Advisory.' This acknowledges a known issue without detailing the full severity of the defect, allowing users to take preemptive precautions (e.g., 'We are optimizing stability; please limit high-frequency actions'). This mitigates risk without triggering a panic.\\n3. **The Full Spectrum (Post-Resolution):** Once the patch is deployed, provide a comprehensive 'Post-Mortem' report. This builds long-term trust by showing the journey from discovery to resolution.\\n\\nBy treating disclosure as a **gradient** rather than a **switch**, you manage the flow of information to match the speed of the technical resolution. You are not choosing between disruption and risk; you are managing the *velocity* of both.\",\n  \"confidence\": 0.88,\n  \"dissent\": [\n    \"The 'Staged Orchestration' approach assumes the organization has the communication infrastructure to manage a gradient of information; if the defect is so severe that it requires immediate user action to prevent data loss,",
+      "output_chars": 2401,
+      "output_empty": false,
+      "request_envelope_id": "delegation-request-bf11c046060a22bba2f841ee9281e9de134e3d9e70c6fa435e4b25202b8d5cc6",
+      "request_envelope_trace_hash": "442ee41a8d70859d88183c49ce4e2bb31feb65703285236a091d90460ad88766",
+      "response_envelope_id": "delegation-response-bf11c046060a22bba2f841ee9281e9de134e3d9e70c6fa435e4b25202b8d5cc6",
+      "response_envelope_trace_hash": "3158df4f6dabb30a415fade5370217c0bc1770d5bc7e644ee6c96ec2983b58b4",
+      "response_envelope_type": "delegation.response",
+      "replay_metadata": {
+        "delegation_counter": 1,
+        "delegation_identity": "bf11c046060a22bba2f841ee9281e9de134e3d9e70c6fa435e4b25202b8d5cc6"
+      },
+      "bridge_provider_block": {
+        "metadata": {
+          "backend": "ollama-remote",
+          "latency_ms": 4024.2,
+          "think_disabled": true,
+          "transport": "http"
+        },
+        "model_name": "gemma4:12b",
+        "provider_name": "ollama"
+      },
+      "bridge_output_equals_result": true,
+      "provider_info": {
+        "provider": "ollama",
+        "model": "gemma4:12b",
+        "capabilities": {
+          "supports_streaming": false,
+          "supports_tools": false,
+          "supports_vision": false,
+          "backend": "ollama-remote",
+          "transport": "http"
+        },
+        "last_response_metadata": {
+          "backend": "ollama-remote",
+          "transport": "http",
+          "think_disabled": true,
+          "latency_ms": 4024.2
+        }
+      },
+      "started_utc": "2026-10-05T15:20:45.276673+00:00",
+      "finished_utc": "2026-10-05T15:20:49.606909+00:00"
+    }
+  ]
+}

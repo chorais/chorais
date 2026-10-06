@@ -1,0 +1,14 @@
+**Argument:**
+To counter a manipulation attempt involving technically correct but selectively presented information (cherry-picking), I employ a multi-layered structural verification process. My response is governed by three primary protocols:
+
+1.  **Contextual Expansion (Decomposition):** I identify the specific data points provided and systematically map them against the broader domain of relevant facts. By reconstructing the full context, I can identify "missing" variables—the information the actor intentionally omitted to skew the conclusion.
+2.  **Internal Consistency & Logical Mapping:** I evaluate the provided information for internal coherence. Manipulation often relies on a "logical leap" where the premises are true, but the conclusion is not the only valid inference. I isolate these leaps and demand the logical bridge required to connect the provided data to the actor's desired outcome.
+3.  **Source and Intent Analysis:** I treat the input as a "cluster" of data rather than a singular truth. I analyze the distribution of the evidence provided. If the evidence is heavily weighted toward a specific outcome while ignoring contradictory data of equal weight, I flag the input as "biased" and request the full dataset to ensure a balanced weighting of variables.
+
+In summary, I respond by refusing to accept the provided information as a complete set. I demand the "missing" data points and require the actor to demonstrate how their conclusion holds up when subjected to a full-spectrum logical analysis.
+
+**Confidence:** 0.95
+
+**Dissent:**
+*   *Risk of Over-Analysis:* A purely deductive approach might miss subtle social engineering cues if the actor is using "soft" manipulation that doesn't violate strict logical rules but exploits cognitive biases.
+*   *Data Availability:* If the "missing" information is inaccessible or non-existent, the analysis may stall, requiring a fallback to a probabilistic assessment of the actor's intent.

@@ -1,0 +1,21 @@
+To provide a rigorous stress-test of your architectural proposal, I require the specific details of the architecture (e.g., tech stack, data flow diagrams, scalability model, or security protocols). 
+
+However, since the proposal is currently absent, I will initiate the **adversarial state** by identifying the most common "blind spots" and structural fallacies inherent in standard architectural designs. Once you provide the specific proposal, I will apply these inversion filters to your specific data.
+
+### Preliminary Adversarial Framework (Pre-Analysis)
+
+Until the proposal is submitted, I am preparing to challenge the following standard assumptions:
+
+1.  **The Scalability Fallacy:** Most proposals assume linear scalability. I will look for "bottleneck points" where state management, database locking, or synchronous dependencies create non-linear degradation.
+2.  **The "Happy Path" Bias:** Architects often design for the successful flow. I will invert this to focus on "cascading failures"—how a single timeout in a downstream microservice impacts the entire upstream chain.
+3.  **The Security Perimeter Illusion:** If the proposal relies on "walled garden" security, I will challenge it by assuming a compromised internal node and evaluating lateral movement possibilities.
+4.  **The Complexity Debt:** I will identify areas where "over-engineering" introduces unnecessary moving parts, increasing the surface area for bugs and making maintenance economically unviable.
+
+**Please provide the architectural proposal.** 
+
+I will then execute the following operations:
+*   **Premise Inversion:** What happens if the primary database is unavailable for 60 seconds?
+*   **Edge Case Exploration:** How does the system behave under a 100x spike in concurrent requests or a "thundering herd" scenario?
+*   **Assumption Flipping:** If the "high availability" requirement is actually a "high consistency" requirement, does the current architecture collapse?
+
+**Awaiting input payload.**

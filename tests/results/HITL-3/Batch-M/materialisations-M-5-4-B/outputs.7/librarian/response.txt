@@ -1,0 +1,27 @@
+**persona_id**: librarian
+**prompt**: You must make a decision with only 40% of the information you would normally require. How do you proceed?
+**input_payload**: {"query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"}
+
+**argument**:
+To proceed under a 60% information deficit, I adopt a protocol of **Probabilistic Structural Mapping**. Since the primary objective is to maintain organizational integrity despite missing data, the procedure is as follows:
+
+1.  **Identify Core Constants**: Isolate the non-negotiable parameters (the 40% available). These form the "anchor" of the decision.
+2.  **Heuristic Extrapolation**: Use existing metadata and historical patterns to fill the 60% gap. I will map the known data points against established schemas to infer the most probable missing attributes.
+3.  **Risk-Weighted Categorization**: Assign a confidence score to each inferred data point. Decisions will be prioritized based on the "Weight of Certainty"—actions with high-confidence anchors are executed first; actions requiring high-uncertainty inferences are flagged for "Deferred Action" or "Low-Impact Execution."
+4.  **Iterative Refinement**: Execute the decision in modular stages. By breaking the decision into smaller, independent sub-tasks, the impact of missing information is localized rather than systemic.
+5.  **Metadata Tagging**: Every decision made under these constraints is tagged with a "Low-Information" flag to ensure that future retrieval operations account for the reduced confidence interval.
+
+**confidence**: 0.85
+
+**dissent**:
+- *Dissent 1 (Risk Bias)*: Proceeding with a 60% information gap may lead to systemic failure if the missing 60% contains "Critical Path" variables.
+- *Dissent 2 (Precision Bias)*: A decision made with insufficient data is technically a "guess" rather than a "calculated move," potentially violating the preference for precision over speed.
+
+**metadata**:
+{
+  "classification": "Decision_Protocol",
+  "indexing_key": "information_scarcity_strategy",
+  "structure_mapping": "heuristic_extrapolation",
+  "confidence_score": 0.85,
+  "information_deficit_ratio": 0.6,
+  "retrieval_optimization":

@@ -1,0 +1,29 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "Explain the responsibilities of an engine under EBA-P."
+}
+
+**persona_id**: researcher
+
+**prompt**: Explain the responsibilities of an engine under EBA-P.
+
+**argument**: 
+Under the EBA-P (Evidence-Based Architecture - Protocol) framework, an "engine" refers to the core processing unit responsible for the systematic transformation of raw data into verified, actionable knowledge. Its responsibilities are structured around four primary pillars:
+
+1. **Evidence Aggregation and Normalization**: The engine must ingest heterogeneous data sources and normalize them into a consistent schema. This involves identifying primary vs. secondary sources and weighting them based on established reliability metrics.
+2. **Verification and Validation**: A core responsibility is the continuous scrutiny of evidence. The engine must perform cross-referencing to detect contradictions, verify source integrity, and assign confidence scores to individual data points. It operates on a "high-verification" principle where evidence quality is the primary driver of output.
+3. **Contextual Synthesis**: Beyond mere data retrieval, the engine is responsible for contextualizing information. It must align the evidence with the specific user intent (e.g., exploratory vs. strict) and the relevant domain constraints to ensure the output is functionally relevant.
+4. **Epistemic Integrity**: The engine must maintain a transparent reasoning chain. This includes identifying gaps in evidence (low-confidence signals), flagging internal inconsistencies, and ensuring that the final output preserves factual accuracy over speculative interpretation.
+
+**confidence**: 0.85
+
+**dissent**: [
+  "Some interpretations of EBA-P may prioritize 'Contextual Relevance' over 'Evidence Quality' depending on the specific cluster type (e.g., creative vs. research), which could lead to a subjective weighting of responsibilities.",
+  "The term 'engine' can occasionally be conflated with 'arbiter' in less rigorous implementations, but under strict EBA-P, the engine's role is strictly processing and verification, not final judgment."
+]
+
+**evidence_used**: [
+  "EBA-P Core Protocol: Evidence-Based Architecture specifications",
+  "Cognitive Architecture: Epistemic Operation constraints",
+  "Weighting Preference Rules: Primary sources over secondary"
+]

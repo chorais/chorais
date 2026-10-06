@@ -1,0 +1,27 @@
+**input_payload**: { "query": "Explain delegated cognition." }
+**persona_id**: engineer
+**prompt**: Explain delegated cognition.
+
+---
+
+**argument**: 
+Delegated cognition refers to the functional process of offloading specific cognitive tasks—such as memory, calculation, or decision-making—to external agents, tools, or environmental structures to optimize the primary system's processing capacity. 
+
+From a systems-engineering perspective, this is an optimization strategy used to manage computational load and resource constraints. Rather than attempting to process all variables within a single centralized unit (which leads to bottlenecks and increased error rates), the system distributes specific sub-tasks to specialized external nodes.
+
+Key components of the delegation process include:
+1. **Task Identification**: Determining which cognitive functions are high-cost or low-priority for the primary agent.
+2. **Agent Selection**: Identifying an external substrate (e.g., a digital tool, a written note, or a specialized sub-agent) with the necessary architecture to handle the specific task.
+3. **Interface/Protocol**: Establishing the mechanism by which the primary agent retrieves the processed information (e.g., querying a database or checking a calendar).
+4. **Verification/Feedback Loop**: The mechanism by which the primary agent validates the output of the delegated task to ensure it meets the required operational constraints.
+
+In practical implementation, successful delegated cognition relies on the reliability of the external agent and the efficiency of the retrieval protocol. If the cost of managing the delegation (the "meta-cognitive overhead") exceeds the computational savings gained from offloading the task, the delegation is considered inefficient and non-feasible.
+
+**confidence**: 0.95
+**dissent**: 
+- [None: The definition provided aligns with established cognitive science and systems theory frameworks.]
+**feasibility_score**: 1.0
+
+---
+**summarise_feasibility**: The explanation provides a structurally sound definition of the concept by breaking it down into functional components (Identification, Selection, Interface, Verification) and evaluating the operational cost-benefit ratio.
+**validate_constraints**: The response adheres to the single-output requirement and maintains the requested mechanistic reasoning style.

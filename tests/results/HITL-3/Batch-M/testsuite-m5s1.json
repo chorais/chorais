@@ -1,0 +1,24 @@
+======================================================================
+CHORD TEST RUNNER REPORT
+======================================================================
+
+Tests discovered:  1225 files
+Tests executed:    17952
+Tests passed:      17951 ✓
+Tests failed:      1 ✗
+Tests timed out:   0 ⏱
+Tests skipped:     17 ○
+Tests with errors: 0 ⚠
+Pass rate:         100.0%
+Total duration:    454.94s
+
+FAILURES:
+----------------------------------------------------------------------
+
+Test: tests/full_pipeline/test_deterministic_replay_x499.py::<multiple>
+Status: FAILED
+Duration: 2.77s
+Error: 1 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+======================================================================

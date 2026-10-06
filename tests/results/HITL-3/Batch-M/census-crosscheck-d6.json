@@ -1,0 +1,721 @@
+{
+  "census_mismatches_vs_d3": 0,
+  "family_a_instances": [
+    {
+      "d5_class": "reachable-context-derived",
+      "d5_class_matches": true,
+      "d5_operator": "risk_score >= threshold (C-1 per-type contract)",
+      "family": "A-context-derived",
+      "instance": "analyst/strict_analysis/high_risk",
+      "threshold": 0.7,
+      "type": "high_risk"
+    },
+    {
+      "d5_class": "reachable-context-derived",
+      "d5_class_matches": true,
+      "d5_operator": "intent_class == declared value (C-1 per-type contract)",
+      "family": "A-context-derived",
+      "instance": "creative/high_creativity_mode/user_intent",
+      "threshold": "creative",
+      "type": "user_intent"
+    },
+    {
+      "d5_class": "reachable-context-derived",
+      "d5_class_matches": true,
+      "d5_operator": "risk_score <= threshold (C-1 per-type contract)",
+      "family": "A-context-derived",
+      "instance": "creative/high_creativity_mode/low_risk",
+      "threshold": 0.3,
+      "type": "low_risk"
+    },
+    {
+      "d5_class": "reachable-context-derived",
+      "d5_class_matches": true,
+      "d5_operator": "risk_score >= threshold (C-1 per-type contract)",
+      "family": "A-context-derived",
+      "instance": "researcher/high_verification_mode/high_risk",
+      "threshold": 0.6,
+      "type": "high_risk"
+    },
+    {
+      "d5_class": "reachable-context-derived",
+      "d5_class_matches": true,
+      "d5_operator": "risk_score >= threshold (C-1 per-type contract)",
+      "family": "A-context-derived",
+      "instance": "safety_officer/high_alert_mode/high_risk",
+      "threshold": 0.5,
+      "type": "high_risk"
+    },
+    {
+      "d5_class": "reachable-context-derived",
+      "d5_class_matches": true,
+      "d5_operator": "risk_score >= threshold (C-1 per-type contract)",
+      "family": "A-context-derived",
+      "instance": "strategist/high_risk_mode/high_risk",
+      "threshold": 0.6,
+      "type": "high_risk"
+    }
+  ],
+  "generated": "2026-10-05T09:37:59+00:00",
+  "inventory": [
+    {
+      "declared_modes": [
+        "structural_attack_mode"
+      ],
+      "modes": {
+        "structural_attack_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "attack_structure",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {},
+          "triggers": [
+            {
+              "threshold": "any",
+              "type": "argument_received"
+            }
+          ]
+        }
+      },
+      "persona": "adversarial_critic"
+    },
+    {
+      "declared_modes": [
+        "strict_analysis"
+      ],
+      "modes": {
+        "strict_analysis": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true,
+            "include_risk_score": false
+          },
+          "triggers": [
+            {
+              "threshold": 0.7,
+              "type": "high_risk"
+            }
+          ]
+        }
+      },
+      "persona": "analyst"
+    },
+    {
+      "declared_modes": [
+        "chaos_mode"
+      ],
+      "modes": {
+        "chaos_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "perturb",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {},
+          "triggers": [
+            {
+              "threshold": "any",
+              "type": "argument_received"
+            }
+          ]
+        }
+      },
+      "persona": "chaos_monkey"
+    },
+    {
+      "declared_modes": [
+        "high_creativity_mode"
+      ],
+      "modes": {
+        "high_creativity_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true
+          },
+          "triggers": [
+            {
+              "threshold": "creative",
+              "type": "user_intent"
+            },
+            {
+              "threshold": 0.3,
+              "type": "low_risk"
+            }
+          ]
+        }
+      },
+      "persona": "creative"
+    },
+    {
+      "declared_modes": [
+        "adversarial_mode"
+      ],
+      "modes": {
+        "adversarial_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_contradiction_map": true,
+            "include_dissent": true
+          },
+          "triggers": [
+            {
+              "threshold": "any",
+              "type": "contradiction_detected"
+            },
+            {
+              "threshold": 0.4,
+              "type": "low_confidence"
+            }
+          ]
+        }
+      },
+      "persona": "critic"
+    },
+    {
+      "declared_modes": [
+        "adversarial_mode"
+      ],
+      "modes": {
+        "adversarial_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "invert",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {},
+          "triggers": [
+            {
+              "threshold": "any",
+              "type": "argument_received"
+            }
+          ]
+        }
+      },
+      "persona": "devils_advocate"
+    },
+    {
+      "declared_modes": [
+        "feasibility_alert_mode"
+      ],
+      "modes": {
+        "feasibility_alert_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true
+          },
+          "triggers": [
+            {
+              "threshold": 0.5,
+              "type": "low_feasibility"
+            },
+            {
+              "threshold": "any",
+              "type": "missing_constraints"
+            }
+          ]
+        }
+      },
+      "persona": "engineer"
+    },
+    {
+      "declared_modes": [
+        "ethical_alert_mode"
+      ],
+      "modes": {
+        "ethical_alert_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "veto",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_argument_weights": true
+          },
+          "triggers": [
+            {
+              "threshold": "any",
+              "type": "ethical_violation_detected"
+            }
+          ]
+        }
+      },
+      "persona": "ethicist"
+    },
+    {
+      "declared_modes": [
+        "contextual_alert_mode"
+      ],
+      "modes": {
+        "contextual_alert_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true
+          },
+          "triggers": [
+            {
+              "threshold": 0.5,
+              "type": "low_context"
+            },
+            {
+              "threshold": "any",
+              "type": "contradiction_detected"
+            }
+          ]
+        }
+      },
+      "persona": "historian"
+    },
+    {
+      "declared_modes": [
+        "organisation_mode"
+      ],
+      "modes": {
+        "organisation_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true
+          },
+          "triggers": [
+            {
+              "threshold": 0.5,
+              "type": "low_structure"
+            },
+            {
+              "threshold": "any",
+              "type": "missing_metadata"
+            }
+          ]
+        }
+      },
+      "persona": "librarian"
+    },
+    {
+      "declared_modes": [
+        "precision_mode"
+      ],
+      "modes": {
+        "precision_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true
+          },
+          "triggers": [
+            {
+              "threshold": 0.5,
+              "type": "low_clarity"
+            },
+            {
+              "threshold": "any",
+              "type": "contradiction_detected"
+            }
+          ]
+        }
+      },
+      "persona": "linguist"
+    },
+    {
+      "declared_modes": [
+        "optimisation_mode"
+      ],
+      "modes": {
+        "optimisation_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true
+          },
+          "triggers": [
+            {
+              "threshold": 2,
+              "type": "multi_option"
+            },
+            {
+              "threshold": "any",
+              "type": "resource_constraint"
+            }
+          ]
+        }
+      },
+      "persona": "optimiser"
+    },
+    {
+      "declared_modes": [
+        "threat_mode"
+      ],
+      "modes": {
+        "threat_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "simulate_threat",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {},
+          "triggers": [
+            {
+              "threshold": "any",
+              "type": "argument_received"
+            }
+          ]
+        }
+      },
+      "persona": "red_team_operator"
+    },
+    {
+      "declared_modes": [
+        "high_verification_mode"
+      ],
+      "modes": {
+        "high_verification_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true,
+            "include_risk_score": false
+          },
+          "triggers": [
+            {
+              "threshold": 0.6,
+              "type": "high_risk"
+            },
+            {
+              "threshold": "any",
+              "type": "contradiction_detected"
+            }
+          ]
+        }
+      },
+      "persona": "researcher"
+    },
+    {
+      "declared_modes": [
+        "high_alert_mode"
+      ],
+      "modes": {
+        "high_alert_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            },
+            {
+              "on_trigger": {
+                "action": "escalate",
+                "actor": "arbiter"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true,
+            "include_risk_score": true
+          },
+          "triggers": [
+            {
+              "threshold": 0.5,
+              "type": "high_risk"
+            },
+            {
+              "threshold": "any",
+              "type": "unsafe_argument_detected"
+            }
+          ]
+        }
+      },
+      "persona": "safety_officer"
+    },
+    {
+      "declared_modes": [
+        "high_risk_mode"
+      ],
+      "modes": {
+        "high_risk_mode": {
+          "actions": [
+            {
+              "on_trigger": {
+                "action": "increase_weight",
+                "actor": "self"
+              }
+            }
+          ],
+          "output_requirements": {
+            "include_confidence": true,
+            "include_dissent": true,
+            "include_risk_score": true
+          },
+          "triggers": [
+            {
+              "threshold": 0.6,
+              "type": "high_risk"
+            }
+          ]
+        }
+      },
+      "persona": "strategist"
+    }
+  ],
+  "out_of_scope_instances": [
+    {
+      "d5_class": "impossible-event",
+      "d5_class_matches": true,
+      "d5_operator": "unknown",
+      "family": "B-out-of-scope",
+      "instance": "adversarial_critic/structural_attack_mode/argument_received",
+      "threshold": "any",
+      "type": "argument_received"
+    },
+    {
+      "d5_class": "impossible-event",
+      "d5_class_matches": true,
+      "d5_operator": "unknown",
+      "family": "B-out-of-scope",
+      "instance": "chaos_monkey/chaos_mode/argument_received",
+      "threshold": "any",
+      "type": "argument_received"
+    },
+    {
+      "d5_class": "impossible-event",
+      "d5_class_matches": true,
+      "d5_operator": "unknown",
+      "family": "B-out-of-scope",
+      "instance": "critic/adversarial_mode/contradiction_detected",
+      "threshold": "any",
+      "type": "contradiction_detected"
+    },
+    {
+      "d5_class": "deferred-post-execution",
+      "d5_class_matches": true,
+      "d5_operator": "confidence <= threshold \u2014 post-execution class (no evaluation phase exists)",
+      "family": "B-out-of-scope",
+      "instance": "critic/adversarial_mode/low_confidence",
+      "threshold": 0.4,
+      "type": "low_confidence"
+    },
+    {
+      "d5_class": "impossible-event",
+      "d5_class_matches": true,
+      "d5_operator": "unknown",
+      "family": "B-out-of-scope",
+      "instance": "devils_advocate/adversarial_mode/argument_received",
+      "threshold": "any",
+      "type": "argument_received"
+    },
+    {
+      "d5_class": "impossible-quality",
+      "d5_class_matches": true,
+      "d5_operator": "feasibility score <= threshold \u2014 quality analyser surface absent",
+      "family": "B-out-of-scope",
+      "instance": "engineer/feasibility_alert_mode/low_feasibility",
+      "threshold": 0.5,
+      "type": "low_feasibility"
+    },
+    {
+      "d5_class": "impossible-event",
+      "d5_class_matches": true,
+      "d5_operator": "unknown",
+      "family": "B-out-of-scope",
+      "instance": "engineer/feasibility_alert_mode/missing_constraints",
+      "threshold": "any",
+      "type": "missing_constraints"
+    },
+    {
+      "d5_class": "impossible-event",
+      "d5_class_matches": true,
+      "d5_operator": "unknown",
+      "family": "B-out-of-scope",
+      "instance": "ethicist/ethical_alert_mode/ethical_violation_detected",
+      "threshold": "any",
+      "type": "ethical_violation_detected"
+    },
+    {
+      "d5_class": "impossible-quality",
+      "d5_class_matches": true,
+      "d5_operator": "context-sufficiency score <= threshold \u2014 quality analyser surface absent",
+      "family": "B-out-of-scope",
+      "instance": "historian/contextual_alert_mode/low_context",
+      "threshold": 0.5,
+      "type": "low_context"
+    },
+    {
+      "d5_class": "impossible-event",
+      "d5_class_matches": true,
+      "d5_operator": "unknown",
+      "family": "B-out-of-scope",
+      "instance": "historian/contextual_alert_mode/contradiction_detected",
+      "threshold": "any",
+      "type": "contradiction_detected"
+    },
+    {
+      "d5_class": "impossible-quality",
+      "d5_class_matches": true,
+      "d5_operator": "structure score <= threshold \u2014 quality analyser surface absent",
+      "family": "B-out-of-scope",
+      "instance": "librarian/organisation_mode/low_structure",
+      "threshold": 0.5,
+      "type": "low_structure"
+    },
+    {
+      "d5_class": "impossible-event",
+      "d5_class_matches": true,
+      "d5_operator": "unknown",
+      "family": "B-out-of-scope",
+      "instance": "librarian/organisation_mode/missing_metadata",
+      "threshold": "any",
+      "type": "missing_metadata"
+    },
+    {
+      "d5_class": "impossible-quality",
+      "d5_class_matches": true,
+      "d5_operator": "clarity score <= threshold \u2014 quality analyser surface absent",
+      "family": "B-out-of-scope",
+      "instance": "linguist/precision_mode/low_clarity",
+      "threshold": 0.5,
+      "type": "low_clarity"
+    },
+    {
+      "d5_class": "impossible-event",
+      "d5_class_matches": true,
+      "d5_operator": "unknown",
+      "family": "B-out-of-scope",
+      "instance": "linguist/precision_mode/contradiction_detected",
+      "threshold": "any",
+      "type": "contradiction_detected"
+    },
+    {
+      "d5_class": "impossible-quality",
+      "d5_class_matches": true,
+      "d5_operator": "option count >= threshold \u2014 quality analyser surface absent",
+      "family": "B-out-of-scope",
+      "instance": "optimiser/optimisation_mode/multi_option",
+      "threshold": 2,
+      "type": "multi_option"
+    },
+    {
+      "d5_class": "impossible-event",
+      "d5_class_matches": true,
+      "d5_operator": "unknown",
+      "family": "B-out-of-scope",
+      "instance": "optimiser/optimisation_mode/resource_constraint",
+      "threshold": "any",
+      "type": "resource_constraint"
+    },
+    {
+      "d5_class": "impossible-event",
+      "d5_class_matches": true,
+      "d5_operator": "unknown",
+      "family": "B-out-of-scope",
+      "instance": "red_team_operator/threat_mode/argument_received",
+      "threshold": "any",
+      "type": "argument_received"
+    },
+    {
+      "d5_class": "impossible-event",
+      "d5_class_matches": true,
+      "d5_operator": "unknown",
+      "family": "B-out-of-scope",
+      "instance": "researcher/high_verification_mode/contradiction_detected",
+      "threshold": "any",
+      "type": "contradiction_detected"
+    },
+    {
+      "d5_class": "impossible-event",
+      "d5_class_matches": true,
+      "d5_operator": "unknown",
+      "family": "B-out-of-scope",
+      "instance": "safety_officer/high_alert_mode/unsafe_argument_detected",
+      "threshold": "any",
+      "type": "unsafe_argument_detected"
+    }
+  ],
+  "reachability_mismatches_vs_d5": 0,
+  "total_declared_triggers": 25,
+  "tranche": "M.5.4.D-6",
+  "workstream": "census cross-check (live rebuild vs accepted D-3 census and D-5 reachability)"
+}

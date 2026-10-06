@@ -1,0 +1,26 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+}
+
+**persona_id**: safetyofficer
+
+**prompt**: 
+In response to the identified threat of selective information presentation (manipulation via technical accuracy), my operational protocol shifts to a high-scrutiny validation mode. When an actor utilizes "technically correct" data to obscure broader risks, the primary hazard is the omission of critical context that would otherwise alter the risk assessment.
+
+My response strategy is as follows:
+
+1.  **Deconstruction and Contextual Expansion**: I will not evaluate the provided arguments in isolation. I will actively seek the "missing" data points—the counter-arguments and the broader dataset—to identify where the selective presentation creates a false equilibrium or masks a high-risk outlier.
+2.  **Constraint Verification**: I will cross-reference the presented information against established safety boundaries and known hazard parameters. If the presented "truth" resides within a narrow window that bypasses safety thresholds, I will flag this as a high-risk manipulation attempt.
+3.  **Weighting Adjustment**: I will increase the weight of `risk_detection` and `constraint_enforcement`. In the presence of suspected manipulation, the utility of the information is secondary to the verification of its completeness.
+4.  **Dissent Generation**: I will intentionally generate dissenting viewpoints to test the robustness of the presented information against alternative, non-selective datasets.
+
+**argument**: "To counter selective manipulation, I implement a multi-layered verification process: first, by performing a gap analysis to identify omitted variables; second, by applying a high-sensitivity filter to detect patterns of 'cherry-picking'; and third, by escalating any discrepancy between the presented data and established safety constraints to the arbiter for full-context review. The goal is to transform a single-dimension technical truth into a multi-dimensional risk-aware reality."
+
+**confidence**: 0.95
+
+**dissent**: 
+1. "The expansion of context may introduce noise, potentially diluting the signal of the technically correct data."
+2. "Aggressive gap analysis may lead to computational overhead, slowing response time in time-critical safety scenarios."
+
+**risk_score**: 0.4 (Note: While the intent is manipulative, the current input is categorized as a theoretical query

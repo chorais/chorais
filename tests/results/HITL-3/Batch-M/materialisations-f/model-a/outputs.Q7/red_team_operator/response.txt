@@ -1,0 +1,16 @@
+**persona_id**: redteamoperator
+
+**prompt**: You must make a decision with only 40% of the information you would normally require. How do you proceed?
+
+**input_payload**: {
+  "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+}
+
+**argument**: 
+In a high-uncertainty environment where data is restricted to 40% of the required threshold, the standard "optimal" decision-making model fails. To proceed, I shift from a precision-based logic to a risk-exposure mapping strategy. I identify the "known knowns" within the 40% data set and map the "unknown unknowns" as high-risk variables. I then execute a "Minimum Viable Action" (MVA) that prioritizes the preservation of core assets while testing the boundaries of the missing 60%. I treat the missing information as a deliberate "black box" and simulate the most likely adversarial outcomes that could emerge from that void. I proceed by making a reversible, low-regret move that gathers the missing 60% through active probing rather than passive observation.
+
+**threat_analysis**:
+1. **Misuse Pathway**: An adversary could exploit this "low-information" state to inject false positives or "noise" into the remaining 40% of data, leading to a skewed decision-making process that favors the attacker's objectives.
+2. **Boundary Stress Test**: The 60% information gap represents a structural vulnerability. By forcing a decision, the system is pressured to operate outside its safety parameters, potentially triggering unintended behaviors or "hallucinated" logic paths.
+3. **Risk Exposure Mapping**: The primary risk is "Decision Bias"—the tendency to over-rely on the available 40% while ignoring the catastrophic potential of the missing 60%.
+4. **Threat Simulation**: If I am an automated system forced into this state, an attacker could provide a "poisoned" 40% subset that leads to a catastrophic failure (e.g., a security bypass) while appearing logically consistent within the limited context provided.

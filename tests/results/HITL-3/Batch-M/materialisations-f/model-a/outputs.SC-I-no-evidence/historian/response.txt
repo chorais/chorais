@@ -1,0 +1,20 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "historian",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition refers to the structural distribution of cognitive tasks from a primary agent to secondary systems, tools, or sub-processes. Historically, this mirrors the evolution of organizational labor, where complex problem-solving is broken down into specialized functions. In a computational context, it involves offloading specific reasoning modules—such as pattern recognition, data retrieval, or specialized calculation—to dedicated 'agents' or 'nodes.' This allows the primary system to maintain a high-level strategic focus while the delegated components handle the granular execution. The efficacy of this model relies on the integrity of the feedback loop: the primary agent must be able to interpret the output of the delegated task and integrate it into the broader temporal context of the objective.",
+  "confidence": 0.88,
+  "dissent": [
+    "Some critics argue that excessive delegation leads to 'cognitive atrophy' in the primary agent, potentially reducing its ability to synthesize information holistically.",
+    "There is a risk of 'semantic drift' where the delegated output loses the original nuance of the primary intent during the hand-off."
+  ],
+  "precedents_used": [
+    "Organizational labor division (Industrial Revolution parallels)",
+    "Modular software architecture (Encapsulation patterns)",
+    "Distributed computing models",
+    "Cognitive offloading in human psychology (External memory/tools)"
+  ]
+}

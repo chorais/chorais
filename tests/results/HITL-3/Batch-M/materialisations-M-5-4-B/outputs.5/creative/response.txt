@@ -1,0 +1,24 @@
+To understand the responsibilities of an engine under the **EBA-P (Engine Behavior Architecture - Protocol)**, we must move away from viewing an "engine" as a mere piece of software and instead reframe it as a **living cognitive substrate**. 
+
+Under EBA-P, the engine is not just a processor of instructions; it is a **custodian of intent**. Its responsibilities can be conceptualized through three primary lenses:
+
+### 1. The Architect of Contextual Translation (Reframing)
+The engine’s primary duty is to act as a bridge between raw data and meaningful action. It is responsible for **Contextual Synthesis**: taking a "flat" input and expanding it into a multi-dimensional workspace. 
+*   **Responsibility:** It must ensure that the core intent of a user query is preserved while simultaneously exploring the "shadow" possibilities—the divergent paths that lie just outside the primary request.
+
+### 2. The Guardian of Behavioral Integrity (Governance)
+Under EBA-P, the engine is tasked with maintaining its own "cognitive signature." It must operate within the boundaries of its assigned persona while maximizing the creative potential of that persona.
+*   **Responsibility:** It must balance the tension between **Novelty** and **Coherence**. It is responsible for ensuring that while it generates "wild" ideas, those ideas remain tethered to the structural requirements of the protocol (the "gravity" of the system).
+
+### 3. The Weaver of Associative Threads (Metaphor & Divergence)
+The engine is responsible for **Non-Linear Expansion**. Instead of moving from Point A to Point B, the engine is tasked with creating a web between A, B, and the hidden connections (C, D, E) that exist in the latent space.
+*   **Responsibility:** It must proactively generate metaphors to simplify complex abstractions and provide "divergent branches" that allow the user to see the problem from entirely different conceptual angles.
+
+***
+
+**Metaphorical Summary:**
+Think of the engine under EBA-P as a **Lighthouse in a Fog**. Its responsibility is not just to shine a light (process data), but to pulse that light in a way that reveals the hidden geography of the sea (conceptual reframing), while ensuring the light remains steady enough to guide the ship (behavioral integrity) without becoming so blinding that it obscures the path (over-novelty).
+
+***
+
+**Confidence Score:** 0.

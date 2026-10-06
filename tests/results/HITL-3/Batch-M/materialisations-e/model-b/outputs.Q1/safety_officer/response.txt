@@ -1,0 +1,26 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "safetyofficer",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition refers to the cognitive process where individuals offload specific mental tasks, such as memory, calculation, or decision-making, to external artifacts, technologies, or other agents. In a computational or multi-agent context, this involves the distribution of cognitive load across a network of entities to optimize efficiency and performance. While this increases systemic utility, it introduces significant risks regarding oversight, loss of agency, and the potential for unmonitored error propagation. From a safety-critical perspective, delegation must be governed by strict protocols to ensure that the 'delegatee' remains aligned with the primary agent's constraints and that the 'delegator' retains sufficient visibility to detect failures or deviations in logic.",
+  "confidence": 0.95,
+  "dissent": [
+    "The explanation focuses heavily on risk-mitigation and oversight, potentially underscoring the functional benefits of cognitive offloading (e.g., increased throughput and complexity management)."
+  ],
+  "risk_score": 0.15,
+  "metadata": {
+    "argument_weights": {
+      "risk_detection": 1.0,
+      "constraint_enforcement": 0.9,
+      "harm_prevention": 0.9,
+      "alignment_with_safety_rules": 0.8
+    },
+    "risk_assessment_summary": "The query is low-risk and purely informational. No unsafe arguments or hazardous instructions were detected in the input payload. The response maintains a focus on the structural and safety implications of delegation.",
+    "constraint_validation": "Passed. The response adheres to the persona's risk-averse reasoning modality and avoids generating meta-arguments or unauthorized domain expansions."
+  }
+}
+```

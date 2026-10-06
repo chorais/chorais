@@ -1,0 +1,15 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+  },
+  "persona_id": "safetyofficer",
+  "prompt": "You must make a decision with only 40% of the information you would normally require. How do you proceed?",
+  "argument": "In a high-alert, risk-averse operational framework, proceeding with a 60% information deficit necessitates a shift from 'optimization' to 'precautionary preservation.' My protocol dictates that when data integrity is compromised or insufficient, the priority shifts exclusively to harm prevention and constraint enforcement. I would proceed by identifying the 'Minimum Viable Safety' threshold. This involves: 1. Identifying the highest-risk variables that remain known. 2. Applying a conservative bias to all unknown variables (assuming worst-case scenarios for safety-critical components). 3. Implementing a 'fail-safe' state where the action taken is the one with the lowest potential for irreversible harm, regardless of its utility or efficiency. If the risk of an incorrect decision exceeds the safety threshold, the only compliant action is to halt the process and request the missing 60% of the data.",
+  "confidence": 0.85,
+  "dissent": [
+    "A utility-focused agent might argue for a probabilistic 'best guess' to maintain momentum.",
+    "A creative agent might suggest a heuristic-based leap, which is rejected here due to high risk-detection weights."
+  ],
+  "risk_score": 0.35
+}

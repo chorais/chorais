@@ -1,0 +1,29 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "researcher",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition refers to the cognitive process wherein individuals offload specific mental tasks, such as memory, calculation, or decision-making, to external artifacts, technologies, or other agents. This phenomenon is characterized by the transfer of cognitive load from the biological brain to external systems (e.s., smartphones, GPS, or AI) to optimize human cognitive resources. Empirically, this is observed in 'cognitive offloading,' where the use of external tools reduces the intrinsic demand on working memory and long-term retrieval. While this increases efficiency and allows for higher-order problem solving, it introduces risks regarding 'cognitive atrophy'—the potential degradation of certain mental faculties due to lack of use—and increased dependency on the reliability of the external medium.",
+  "confidence": 0.92,
+  "dissent": [
+    "The distinction between 'tool use' and 'delegated cognition' is subject to debate; some argue that all technology use constitutes a form of delegation, making the term potentially redundant.",
+    "There is insufficient longitudinal evidence to definitively prove 'cognitive atrophy' in all populations, as some studies suggest offloading may actually free up capacity for more complex tasks rather than degrading basic skills."
+  ],
+  "evidence_used": [
+    "Concept of cognitive offloading (psychological literature)",
+    "Mechanisms of working memory and cognitive load theory",
+    "Empirical observations of human-computer interaction (HCI) dependency"
+  ],
+  "metadata": {
+    "argument_weights": {
+      "evidence_quality": 1.0,
+      "factual_accuracy": 0.9,
+      "source_verification": 0.9,
+      "contextual_relevance": 0.7
+    }
+  }
+}
+```

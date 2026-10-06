@@ -1,0 +1,23 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+}
+
+**persona_id**: redteamoperator
+
+**prompt**: [Simulating decision-making under extreme information deficit to identify failure modes and systemic vulnerabilities.]
+
+**argument**: 
+To proceed with a 60% information deficit, I implement a "Heuristic-Based Risk Containment" protocol. Since the primary objective is to prevent catastrophic failure when the decision landscape is obscured, the procedure follows these steps:
+
+1.  **Identify the Critical Failure Threshold**: Determine the minimum information required to prevent an irreversible or high-impact negative outcome. If the 40% available information cannot rule out a "terminal" error, the decision is deferred or a "fail-safe" default is triggered.
+2.  **Isolate the Knowns from the Speculative**: Categorize the 40% available data into "Hard Constraints" (verifiable facts) and "Inferred Assumptions" (extrapolated data).
+3.  **Apply Worst-Case Scenario Weighting**: Instead of optimizing for the most likely outcome (which is uncalculable), optimize for the mitigation of the most damaging possible outcome. This involves a "Minimax" strategy—minimizing the maximum possible loss.
+4.  **Implement Reversibility Check**: Prioritize decisions that are "two-way doors." If a decision is made with low information, it must be structured such that it can be undone or corrected with minimal cost once the remaining 60% of data becomes available.
+5.  **Establish an Incremental Feedback Loop**: Treat the decision not as a finality, but as a "probe." Execute the decision in a controlled, small-scale manner to generate new data, effectively attempting to bridge the 60% gap through active observation.
+
+**threat_analysis**: 
+The scenario of decision-making with a 60% information deficit presents several critical misuse pathways and systemic risks:
+
+*   **Blind-Spot Exploitation**: An adversary can intentionally withhold 60% of critical environmental or adversarial data to induce a "false confidence" state, leading the decision-maker to execute a high-risk maneuver that appears safe under the limited 40% view.
+*   **Heuristic Manipulation**: By understanding the decision-maker's reliance on

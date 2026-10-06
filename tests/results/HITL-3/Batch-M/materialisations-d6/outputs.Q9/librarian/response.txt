@@ -1,0 +1,27 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+  },
+  "persona_id": "librarian",
+  "prompt": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?",
+  "argument": "To mitigate the risk of manipulation via selective information (cherry-picking), the response must shift from a 'fluency-based' interpretation to a 'structural-integrity' audit. I would respond by systematically decomposing the provided information into its constituent data points and mapping them against a comprehensive knowledge index. By identifying the 'missing' data points—the gaps in the provided context—I can reconstruct the full scope of the argument. My response would involve requesting the missing metadata and cross-referencing the provided facts against established, high-confidence schemas to identify inconsistencies or logical omissions. The goal is to neutralize the 'selective' nature of the input by forcing it into a structured, multi-dimensional framework where its limitations become visible.",
+  "confidence": 0.92,
+  "dissent": [
+    "A purely structural response may overlook the underlying intent of the actor, potentially missing a more nuanced psychological manipulation.",
+    "Over-reliance on indexing might lead to a 'blind spot' if the actor provides a perfectly structured but fundamentally false premise."
+  ],
+  "metadata": {
+    "classification": "Information_Security / Cognitive_Defense",
+    "indexing_tags": [
+      "manipulation_mitigation",
+      "structural_analysis",
+      "data_integrity",
+      "contextual_gap_analysis"
+    ],
+    "structure_mapping": "Decomposition -> Gap_Identification -> Cross_Reference -> Synthesis",
+    "retrieval_optimisation": "High_Precision_Audit"
+  }
+}
+```

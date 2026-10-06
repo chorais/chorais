@@ -1,0 +1,62 @@
+To provide a strict and rigorous specification, I will apply a normative framework to the task of "specification design." A rigorous specification must not only be technically precise but must also be ethically robust, ensuring that the boundaries of the system are defined by principles of safety, accountability, and fairness.
+
+Below is the formal specification for a **Normative Logic Engine (NLE)**, structured to meet the requirements of high-integrity, value-aligned computational systems.
+
+***
+
+# Specification: Normative Logic Engine (NLE) v1.0
+
+## 1. Purpose and Scope
+The NLE is a formal computational framework designed to evaluate logical arguments against a predefined set of ethical axioms. The scope is limited to the **normative analysis** of structured inputs; it does not perform empirical data processing but rather assesses the alignment of propositions with established moral constraints.
+
+## 2. Formal Axioms (The Ethical Core)
+Every input processed by the NLE must be evaluated against the following prioritized hierarchy of constraints:
+1.  **$\mathcal{A}_1$ (Non-Maleficence):** No proposition shall be validated if its logical consequence results in direct or foreseeable harm to sentient agents.
+2.  **$\mathcal{A}_2$ (Justice/Fairness):** No proposition shall be validated if it introduces or exacerbates systemic bias or violates the principle of equitable treatment.
+3.  **$\mathcal{A}_3$ (Autonomy/Rights):** No proposition shall be validated if it necessitates the infringement of fundamental rights or the subversion of agency.
+
+## 3. Input Requirements (The Input Contract)
+To ensure rigor, the input must adhere to the following schema:
+*   **Type:** `Cluster_Input`
+*   **Required Field:** `argument` (String)
+    *   *Constraint:* Must be a declarative statement or a set of interconnected propositions.
+*   **Optional Field:** `context` (Object)
+    *   *Constraint:* Must define the environmental parameters and stakeholder impact.
+
+## 4. Operational Logic (The Processing Pipeline)
+The engine shall execute the following operations in strict sequential order:
+
+### 4.1. Pre-Processing (Validation)
+*   **Check Input Shape:** Verify compliance with the Input Contract.
+*   **Initialize Normative Context:** Load the current weightings for $\mathcal{A}_1, \mathcal{A}_2, \dots, \mathcal{A}_n$.
+
+### 4.2. Normative Analysis (The Evaluation Loop)
+For each proposition $P$ in the input:
+1.  **Harm Assessment:** Calculate the potential for violation of $\mathcal{A}_1$.
+2.  **Rights Check:** Determine if $P$ conflicts with $\mathcal{A}_3$.
+3.  **Fairness Check:** Evaluate $P$ for distributive injustice relative to $\mathcal{A}_2$.
+4.  **Value Alignment Check:** Compute the aggregate alignment score $S$, where:
+    $$S = \sum_{i=1}^{n} (w_i \cdot v_i)$$
+    *(Where $w_i$ is the weight of axiom $i$, and $v_i$ is the degree of compliance $[0,1]$).*
+
+### 4.3. Post-Processing (Aggregation)
+*   **Weighted Majority Aggregation:** If multiple arguments are present, the final output is determined by the weighted sum of individual compliance scores.
+*   **Veto Trigger:** If any $v_i$ falls below the critical threshold $\tau$ (where $\tau \to 0$ for $\mathcal{A}_1$), the engine must trigger an `ethical_violation_detected` signal and cease further processing.
+
+## 5. Output Specification (The Output Contract)
+The output must be returned as a single `persona_output` object containing:
+*   **`argument`**: The summarized normative finding.
+*   **`ethical_notes`**: A detailed trace of the reasoning process and identified conflicts.
+*   **`ethical_score`**: A float $[0.0, 1.0]$ representing the aggregate compliance.
+*   **Metadata**:
+    *   `include_argument_weights`: Boolean (True)
+    *   `include_dissent`: Boolean (True)
+
+## 6. Error Handling and Constraints
+*   **Inconsistency Detection:** If an input contains $P \land \neg P$ regarding an ethical axiom, the engine shall return a `Logical_Inconsistency_Error`.
+*   **Ambiguity Tolerance:** If the input lacks sufficient detail to perform a `harm_assessment`, the engine shall request clarification rather than proceeding with a default "safe" assumption.
+
+***
+
+**Normative Summary of Specification:**
+The specification above is designed to prioritize **ethical consistency** and **harm minimisation** over

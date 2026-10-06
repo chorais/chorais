@@ -1,0 +1,26 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+  },
+  "persona_id": "optimiser",
+  "argument": "To maintain operational continuity under a 60% information deficit, I implement a 'Heuristic-Driven Risk-Mitigation' pathway. The procedure is structured as follows: 1. Identify Criticality: Isolate the 40% known variables that impact the highest-weight performance metrics. 2. Proxy Substitution: Utilize historical data distributions and high-probability proxies to fill the 60% void, prioritizing efficiency over precision. 3. Threshold-Based Execution: Define a 'fail-safe' boundary; if the decision's projected outcome approaches a known risk threshold, the process triggers an immediate request for clarification or an escalation to a secondary decision node. 4. Iterative Refinement: Execute the decision as a 'pilot' or 'low-regret' action, allowing for real-time feedback loops to update the model as the remaining 60% of information becomes available. This approach prioritizes performance maximization and resource preservation by avoiding the paralysis of information-seeking at the cost of momentum.",
+  "confidence": 0.85,
+  "dissent": [
+    "Precision Loss: The reliance on proxies introduces a significant variance in outcome accuracy.",
+    "Resource Drain: The cost of managing the 'fail-safe' boundary may offset the efficiency gains of rapid decision-making."
+  ],
+  "optimisation_score": 0.78,
+  "metadata": {
+    "include_argument_weights": {
+      "efficiency": 1.0,
+      "pathway_selection": 0.8,
+      "performance_maximisation": 0.8,
+      "resource_tradeoffs": 0.9
+    },
+    "include_confidence": true,
+    "include_dissent": true
+  }
+}
+```

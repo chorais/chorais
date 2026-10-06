@@ -1,0 +1,27 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "Explain delegated cognition."
+}
+
+**persona_id**: optimiser
+
+**prompt**: Explain delegated cognition.
+
+**argument**: 
+Delegated cognition is a structural framework where cognitive tasks—processing, analysis, or decision-making—are offloaded from a primary agent to specialized sub-systems or external entities. From an optimization perspective, this is a resource-allocation strategy designed to maximize performance by matching specific task requirements with the most efficient processing pathway.
+
+Key mechanics include:
+1. **Task Decomposition**: Breaking down a complex objective into discrete, manageable units of computation.
+2. **Specialization**: Assigning these units to "nodes" (human experts, specialized software, or sub-agents) that possess higher efficiency for that specific domain.
+3. **Feedback Loops**: The primary agent maintains oversight, receiving processed outputs and integrating them into a final synthesis, while the "heavy lifting" of data processing is handled elsewhere.
+
+The primary objective of delegated cognition is to reduce the cognitive load on the central processor, thereby minimizing "bottleneck" effects and allowing for higher-level strategic planning and faster execution speeds.
+
+**confidence**: 0.95
+
+**dissent**: [
+  "Delegation can introduce latency due to communication overhead between nodes.",
+  "Loss of granular control may occur if the delegated agent's internal logic is opaque (black-box delegation)."
+]
+
+**optimisation_score**: 0.88

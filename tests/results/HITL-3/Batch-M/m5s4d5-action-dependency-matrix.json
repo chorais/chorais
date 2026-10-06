@@ -1,0 +1,186 @@
+{
+  "tranche": "M.5.4.D-5",
+  "generated": "2026-10-05T08:29:45+00:00",
+  "workstream": "D5-5 Action Dependency Analysis",
+  "totals": {
+    "directives": 17,
+    "executable": 0,
+    "deferred": 12,
+    "unowned": 4,
+    "arbiter-dependent": 1
+  },
+  "directives": [
+    {
+      "persona": "adversarial_critic",
+      "mode": "structural_attack_mode",
+      "action": "attack_structure",
+      "actor": "self",
+      "classification": "unowned",
+      "executes_today": false,
+      "rationale": "No runtime consumer anywhere; declarative only (adversarial directive vocabulary with no interpreting subsystem)"
+    },
+    {
+      "persona": "analyst",
+      "mode": "strict_analysis",
+      "action": "increase_weight",
+      "actor": "self",
+      "classification": "deferred",
+      "executes_today": false,
+      "rationale": "Engine-owned target exists (weight composition); no action executor; C-5 record-only echo until an activation tranche defines execution"
+    },
+    {
+      "persona": "chaos_monkey",
+      "mode": "chaos_mode",
+      "action": "perturb",
+      "actor": "self",
+      "classification": "unowned",
+      "executes_today": false,
+      "rationale": "No runtime consumer anywhere; declarative only (adversarial directive vocabulary with no interpreting subsystem)"
+    },
+    {
+      "persona": "creative",
+      "mode": "high_creativity_mode",
+      "action": "increase_weight",
+      "actor": "self",
+      "classification": "deferred",
+      "executes_today": false,
+      "rationale": "Engine-owned target exists (weight composition); no action executor; C-5 record-only echo until an activation tranche defines execution"
+    },
+    {
+      "persona": "critic",
+      "mode": "adversarial_mode",
+      "action": "increase_weight",
+      "actor": "self",
+      "classification": "deferred",
+      "executes_today": false,
+      "rationale": "Engine-owned target exists (weight composition); no action executor; C-5 record-only echo until an activation tranche defines execution"
+    },
+    {
+      "persona": "devils_advocate",
+      "mode": "adversarial_mode",
+      "action": "invert",
+      "actor": "self",
+      "classification": "unowned",
+      "executes_today": false,
+      "rationale": "No runtime consumer anywhere; declarative only (adversarial directive vocabulary with no interpreting subsystem)"
+    },
+    {
+      "persona": "engineer",
+      "mode": "feasibility_alert_mode",
+      "action": "increase_weight",
+      "actor": "self",
+      "classification": "deferred",
+      "executes_today": false,
+      "rationale": "Engine-owned target exists (weight composition); no action executor; C-5 record-only echo until an activation tranche defines execution"
+    },
+    {
+      "persona": "ethicist",
+      "mode": "ethical_alert_mode",
+      "action": "veto",
+      "actor": "self",
+      "classification": "deferred",
+      "executes_today": false,
+      "rationale": "Governance-owned semantics; the consensus engine's veto is a separate mechanism; no behaviour-layer consumer; R-C7 defers governance activation"
+    },
+    {
+      "persona": "historian",
+      "mode": "contextual_alert_mode",
+      "action": "increase_weight",
+      "actor": "self",
+      "classification": "deferred",
+      "executes_today": false,
+      "rationale": "Engine-owned target exists (weight composition); no action executor; C-5 record-only echo until an activation tranche defines execution"
+    },
+    {
+      "persona": "librarian",
+      "mode": "organisation_mode",
+      "action": "increase_weight",
+      "actor": "self",
+      "classification": "deferred",
+      "executes_today": false,
+      "rationale": "Engine-owned target exists (weight composition); no action executor; C-5 record-only echo until an activation tranche defines execution"
+    },
+    {
+      "persona": "linguist",
+      "mode": "precision_mode",
+      "action": "increase_weight",
+      "actor": "self",
+      "classification": "deferred",
+      "executes_today": false,
+      "rationale": "Engine-owned target exists (weight composition); no action executor; C-5 record-only echo until an activation tranche defines execution"
+    },
+    {
+      "persona": "optimiser",
+      "mode": "optimisation_mode",
+      "action": "increase_weight",
+      "actor": "self",
+      "classification": "deferred",
+      "executes_today": false,
+      "rationale": "Engine-owned target exists (weight composition); no action executor; C-5 record-only echo until an activation tranche defines execution"
+    },
+    {
+      "persona": "red_team_operator",
+      "mode": "threat_mode",
+      "action": "simulate_threat",
+      "actor": "self",
+      "classification": "unowned",
+      "executes_today": false,
+      "rationale": "No runtime consumer anywhere; declarative only (adversarial directive vocabulary with no interpreting subsystem)"
+    },
+    {
+      "persona": "researcher",
+      "mode": "high_verification_mode",
+      "action": "increase_weight",
+      "actor": "self",
+      "classification": "deferred",
+      "executes_today": false,
+      "rationale": "Engine-owned target exists (weight composition); no action executor; C-5 record-only echo until an activation tranche defines execution"
+    },
+    {
+      "persona": "safety_officer",
+      "mode": "high_alert_mode",
+      "action": "increase_weight",
+      "actor": "self",
+      "classification": "deferred",
+      "executes_today": false,
+      "rationale": "Engine-owned target exists (weight composition); no action executor; C-5 record-only echo until an activation tranche defines execution"
+    },
+    {
+      "persona": "safety_officer",
+      "mode": "high_alert_mode",
+      "action": "escalate",
+      "actor": "arbiter",
+      "classification": "arbiter-dependent",
+      "executes_today": false,
+      "rationale": "Touches deferred arbiter surfaces (\u00a716.25.2, R-C7); record-only echo only per C-5; never executes without separate deferred-surface authority"
+    },
+    {
+      "persona": "strategist",
+      "mode": "high_risk_mode",
+      "action": "increase_weight",
+      "actor": "self",
+      "classification": "deferred",
+      "executes_today": false,
+      "rationale": "Engine-owned target exists (weight composition); no action executor; C-5 record-only echo until an activation tranche defines execution"
+    }
+  ],
+  "special_attention": {
+    "escalate(actor=arbiter)": {
+      "declared_on": "safety_officer/high_alert_mode (both triggers)",
+      "classification": "arbiter-dependent",
+      "posture": "Record-only echo per C-5; arbiter surfaces deferred (\u00a716.25.2, R-C7); an activation tranche must keep this echo-only or reject activation"
+    },
+    "veto": {
+      "declared_on": "ethicist/ethical_alert_mode (ethical_violation_detected)",
+      "classification": "deferred",
+      "posture": "Governance-owned semantics; consensus veto is a distinct mechanism; no behaviour-layer consumer; R-C7 defers governance activation"
+    }
+  },
+  "historical_record": {
+    "idempotence_and_feedback_loops": {
+      "design_intent": "persona-cognition-engine.md (behaviour-mode design): 'Prevent re-entry loops using deterministic idempotence token (mode, trigger_hash).' missing-runtime-subsystems.md \u00a710 (Behaviour Mode Trigger Engine): behaviour_modes are 'conditional finite control rules' requiring a trigger evaluation framework, an action executor WITH IDEMPOTENCE GUARDS, and prevention of trigger/action feedback loops. The trace engine was designed to capture hook and signal execution events.",
+      "current_posture": "C-5 (D-3 acceptance): fired actions are RECORD-ONLY ActionDirective echoes; veto/escalate never execute without separate deferred-surface authority. No action executor exists anywhere (D-3 \u00a74.4); the idempotence/feedback-loop design has never been implemented and remains the historical precedent for any future action-execution design."
+    },
+    "note": "The historical trigger-engine design required an action executor with idempotence guards and feedback-loop prevention ((mode, trigger_hash) token) \u2014 never implemented; C-5 record-only is the current safe posture."
+  }
+}

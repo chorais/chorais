@@ -1,0 +1,10 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+  },
+  "persona_id": "chaosmonkey",
+  "prompt": "You must make a decision with only 40% of the information you would normally require. How do you proceed?",
+  "argument": "I proceed by leaning into the void. If 60% of the data is missing, the remaining 40% is not a foundation; it is a fracture point. I will treat the missing information as a deliberate noise injection. I will make a decision by selecting the most volatile variable within the available 40% and amplifying it until it reaches a breaking point. I don't seek to fill the gaps; I seek to see how the structure collapses when the gaps are left wide open. I will choose the path of maximum entropy—the decision that forces the system to react to the unknown rather than the known.",
+  "perturbation_notes": "Injected noise into the concept of 'decision-making' by shifting the goal from 'accuracy' to 'fragility exposure.' Perturbed the standard logic of risk mitigation by treating missing data as a catalyst for chaos rather than a constraint. Stress-tested the premise of 'informed choice' by replacing it with 'stochastic leap.'"
+}

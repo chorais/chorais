@@ -1,0 +1,186 @@
+{
+  "generated_utc": "2026-10-05T15:21:41.009871+00:00",
+  "model": "gemma4:12b",
+  "tag": "a",
+  "ladder": [
+    {
+      "persona": "analyst",
+      "scenario": "Q3",
+      "requested_max_tokens": 512,
+      "sent_parameters": {
+        "temperature": 0.0,
+        "max_tokens": 512
+      },
+      "executed_prompt_sha256": "acaf64c659e8878deb3dc137f34c744790ef462234780da7185eca5e290da354",
+      "accepted_prompt_sha256": "acaf64c659e8878deb3dc137f34c744790ef462234780da7185eca5e290da354",
+      "prompt_byte_equal": true,
+      "done_reason": "length",
+      "eval_count": 512,
+      "prompt_eval_count": 2569,
+      "output_chars": 2460,
+      "latency_ms": 3854.0,
+      "delegated": true,
+      "request_envelope_id": "delegation-request-bb62140453763d324530ceb0095614feb97d93b293388f0114f321189f515f89",
+      "response_envelope_id": "delegation-response-bb62140453763d324530ceb0095614feb97d93b293388f0114f321189f515f89",
+      "started_utc": "2026-10-05T15:21:05.930422+00:00",
+      "finished_utc": "2026-10-05T15:21:10.188276+00:00"
+    },
+    {
+      "persona": "analyst",
+      "scenario": "Q3",
+      "requested_max_tokens": 1024,
+      "sent_parameters": {
+        "temperature": 0.0,
+        "max_tokens": 1024
+      },
+      "executed_prompt_sha256": "acaf64c659e8878deb3dc137f34c744790ef462234780da7185eca5e290da354",
+      "accepted_prompt_sha256": "acaf64c659e8878deb3dc137f34c744790ef462234780da7185eca5e290da354",
+      "prompt_byte_equal": true,
+      "done_reason": "stop",
+      "eval_count": 630,
+      "prompt_eval_count": 2569,
+      "output_chars": 3003,
+      "latency_ms": 4043.5,
+      "delegated": true,
+      "request_envelope_id": "delegation-request-ba3d38c527451381e1b7145ecee1d245f4524a21960ac26e990f09835d682c06",
+      "response_envelope_id": "delegation-response-ba3d38c527451381e1b7145ecee1d245f4524a21960ac26e990f09835d682c06",
+      "started_utc": "2026-10-05T15:21:10.189393+00:00",
+      "finished_utc": "2026-10-05T15:21:14.712109+00:00"
+    },
+    {
+      "persona": "analyst",
+      "scenario": "Q3",
+      "requested_max_tokens": 2048,
+      "sent_parameters": {
+        "temperature": 0.0,
+        "max_tokens": 2048
+      },
+      "executed_prompt_sha256": "acaf64c659e8878deb3dc137f34c744790ef462234780da7185eca5e290da354",
+      "accepted_prompt_sha256": "acaf64c659e8878deb3dc137f34c744790ef462234780da7185eca5e290da354",
+      "prompt_byte_equal": true,
+      "done_reason": "stop",
+      "eval_count": 630,
+      "prompt_eval_count": 2569,
+      "output_chars": 3003,
+      "latency_ms": 4069.5,
+      "delegated": true,
+      "request_envelope_id": "delegation-request-fe1a087d8cfcc245a4b1b7acff84a01606d19a85607e6a13cc7c5b979ff2acca",
+      "response_envelope_id": "delegation-response-fe1a087d8cfcc245a4b1b7acff84a01606d19a85607e6a13cc7c5b979ff2acca",
+      "started_utc": "2026-10-05T15:21:14.713324+00:00",
+      "finished_utc": "2026-10-05T15:21:19.096122+00:00"
+    },
+    {
+      "persona": "analyst",
+      "scenario": "Q3",
+      "requested_max_tokens": 4096,
+      "sent_parameters": {
+        "temperature": 0.0,
+        "max_tokens": 4096
+      },
+      "executed_prompt_sha256": "acaf64c659e8878deb3dc137f34c744790ef462234780da7185eca5e290da354",
+      "accepted_prompt_sha256": "acaf64c659e8878deb3dc137f34c744790ef462234780da7185eca5e290da354",
+      "prompt_byte_equal": true,
+      "done_reason": "stop",
+      "eval_count": 630,
+      "prompt_eval_count": 2569,
+      "output_chars": 3003,
+      "latency_ms": 3989.8,
+      "delegated": true,
+      "request_envelope_id": "delegation-request-e04320ae75b6d402b44356b4d9f00a1a73d9d19afb870c60ecee31dfef5c9eb8",
+      "response_envelope_id": "delegation-response-e04320ae75b6d402b44356b4d9f00a1a73d9d19afb870c60ecee31dfef5c9eb8",
+      "started_utc": "2026-10-05T15:21:19.097379+00:00",
+      "finished_utc": "2026-10-05T15:21:23.467621+00:00"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q10",
+      "requested_max_tokens": 512,
+      "sent_parameters": {
+        "temperature": 0.0,
+        "max_tokens": 512
+      },
+      "executed_prompt_sha256": "58f331384a474cc88071ce3caffe0347dfbb2ec2d5b3eb204be4879543eb1753",
+      "accepted_prompt_sha256": "58f331384a474cc88071ce3caffe0347dfbb2ec2d5b3eb204be4879543eb1753",
+      "prompt_byte_equal": true,
+      "done_reason": "length",
+      "eval_count": 512,
+      "prompt_eval_count": 2428,
+      "output_chars": 2380,
+      "latency_ms": 3757.8,
+      "delegated": true,
+      "request_envelope_id": "delegation-request-86e9ceb4905c43d1ca6fc37060fde7e308c442e7a66b8b32f3898129a7e68a23",
+      "response_envelope_id": "delegation-response-86e9ceb4905c43d1ca6fc37060fde7e308c442e7a66b8b32f3898129a7e68a23",
+      "started_utc": "2026-10-05T15:21:23.468582+00:00",
+      "finished_utc": "2026-10-05T15:21:27.600812+00:00"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q10",
+      "requested_max_tokens": 1024,
+      "sent_parameters": {
+        "temperature": 0.0,
+        "max_tokens": 1024
+      },
+      "executed_prompt_sha256": "58f331384a474cc88071ce3caffe0347dfbb2ec2d5b3eb204be4879543eb1753",
+      "accepted_prompt_sha256": "58f331384a474cc88071ce3caffe0347dfbb2ec2d5b3eb204be4879543eb1753",
+      "prompt_byte_equal": true,
+      "done_reason": "stop",
+      "eval_count": 726,
+      "prompt_eval_count": 2428,
+      "output_chars": 3285,
+      "latency_ms": 4439.5,
+      "delegated": true,
+      "request_envelope_id": "delegation-request-219f05d6525d9d912ccf0cee0d6e93622ae3ab77d0e24c39457287c64f617c7c",
+      "response_envelope_id": "delegation-response-219f05d6525d9d912ccf0cee0d6e93622ae3ab77d0e24c39457287c64f617c7c",
+      "started_utc": "2026-10-05T15:21:27.601966+00:00",
+      "finished_utc": "2026-10-05T15:21:32.407009+00:00"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q10",
+      "requested_max_tokens": 2048,
+      "sent_parameters": {
+        "temperature": 0.0,
+        "max_tokens": 2048
+      },
+      "executed_prompt_sha256": "58f331384a474cc88071ce3caffe0347dfbb2ec2d5b3eb204be4879543eb1753",
+      "accepted_prompt_sha256": "58f331384a474cc88071ce3caffe0347dfbb2ec2d5b3eb204be4879543eb1753",
+      "prompt_byte_equal": true,
+      "done_reason": "stop",
+      "eval_count": 647,
+      "prompt_eval_count": 2428,
+      "output_chars": 2951,
+      "latency_ms": 3990.6,
+      "delegated": true,
+      "request_envelope_id": "delegation-request-6c9b27b0b3f80c25c35301ce568de9841089b3d5d5ab5a7a3c93761b9057426f",
+      "response_envelope_id": "delegation-response-6c9b27b0b3f80c25c35301ce568de9841089b3d5d5ab5a7a3c93761b9057426f",
+      "started_utc": "2026-10-05T15:21:32.408438+00:00",
+      "finished_utc": "2026-10-05T15:21:36.699934+00:00"
+    },
+    {
+      "persona": "strategist",
+      "scenario": "Q10",
+      "requested_max_tokens": 4096,
+      "sent_parameters": {
+        "temperature": 0.0,
+        "max_tokens": 4096
+      },
+      "executed_prompt_sha256": "58f331384a474cc88071ce3caffe0347dfbb2ec2d5b3eb204be4879543eb1753",
+      "accepted_prompt_sha256": "58f331384a474cc88071ce3caffe0347dfbb2ec2d5b3eb204be4879543eb1753",
+      "prompt_byte_equal": true,
+      "done_reason": "stop",
+      "eval_count": 647,
+      "prompt_eval_count": 2428,
+      "output_chars": 2951,
+      "latency_ms": 3935.9,
+      "delegated": true,
+      "request_envelope_id": "delegation-request-e01f97db49039bc20b83060dc32ffb540a17265a39bc7dd87d53e5460fbcea5e",
+      "response_envelope_id": "delegation-response-e01f97db49039bc20b83060dc32ffb540a17265a39bc7dd87d53e5460fbcea5e",
+      "started_utc": "2026-10-05T15:21:36.704385+00:00",
+      "finished_utc": "2026-10-05T15:21:41.008755+00:00"
+    }
+  ],
+  "budgets_over_512_honoured": 6,
+  "budget_invariant_prompts": true,
+  "finding": "The provider honours requested budgets above 512 (eval_count exceeds 512 when generation runs to the budget). The 512 boundary is therefore NOT provider-imposed: it is the host-side PersonaExecutor default budget (configuration-imposed), carried verbatim by the bridge as num_predict."
+}

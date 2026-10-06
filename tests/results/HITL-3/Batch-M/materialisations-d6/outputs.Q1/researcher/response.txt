@@ -1,0 +1,21 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "researcher",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition refers to the process by which an agent (human or artificial) offloads specific cognitive tasks, processes, or decision-making responsibilities to an external system, tool, or secondary agent. This phenomenon is characterized by three primary mechanisms: \n\n1. **Cognitive Offloading**: The use of external tools (e.g., calculators, GPS, or search engines) to reduce the mental load required for specific tasks, thereby freeing up internal cognitive resources for higher-level processing.\n\n2. **Distributed Cognition**: A framework where knowledge and reasoning are spread across a network of people, artifacts, and environments. In this model, 'cognition' is not localized within a single mind but emerges from the interactions between the agent and its environment.\n\n3. **Algorithmic Delegation**: In the context of AI, this involves a primary system delegating sub-tasks to specialized models or modules (e.g., a general-purpose LLM calling a specific tool for mathematical computation). This allows for increased complexity and accuracy by utilizing 'expert' sub-systems.\n\nThe primary objective of delegated cognition is to optimize efficiency and accuracy by leveraging specialized external capabilities that exceed the immediate capacity or speed of the primary agent.",
+  "confidence": 0.95,
+  "dissent": [
+    "Some critics argue that excessive delegation can lead to 'cognitive atrophy,' where the primary agent loses the ability to perform the offloaded task independently.",
+    "There is a distinction between 'passive' offloading (using a tool) and 'active' delegation (where the external system makes autonomous decisions), which carries different risks regarding agency and accountability."
+  ],
+  "evidence_used": [
+    "Cognitive Psychology: Theory of Cognitive Offloading (Risko et al.)",
+    "Distributed Cognition Framework (Hutchins, 1995)",
+    "AI Architecture: Modular and Tool-Augmented LLM frameworks"
+  ]
+}
+```

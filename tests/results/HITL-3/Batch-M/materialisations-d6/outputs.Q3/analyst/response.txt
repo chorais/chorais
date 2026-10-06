@@ -1,0 +1,26 @@
+### Analysis of Architectural Conflict: Ownership vs. Capability
+
+**Problem Decomposition:**
+The conflict arises when the entity responsible for a functional **capability** (the "What") is distinct from the entity that owns the underlying **domain/data/infrastructure** (the "Who"). This creates friction in decision-making, deployment velocity, and accountability.
+
+**Solution Strategy: The "Federated Capability Model"**
+To resolve this, the architecture must transition from a binary ownership model to a multi-dimensional responsibility matrix.
+
+#### 1. Structural Framework: The Responsibility Matrix
+Instead of assigning "Ownership" as a single attribute, decompose it into three distinct layers:
+*   **Domain Ownership (Data/Policy):** The authority over the "Source of Truth." They define the rules, data schemas, and compliance requirements.
+*   **Capability Ownership (Execution):** The authority over the "Service Delivery." They define the technical implementation, performance metrics, and user experience.
+*   **Shared Governance (The Interface):** A formal contract (API, SLA, or Schema) that mediates between the two.
+
+#### 2. Implementation Tactics
+*   **Contract-First Integration:** Establish a strict "Service Contract" between the Capability team and the Domain owners. The Capability team is permitted to build as they see fit, provided they adhere to the Domain owner's schema and security constraints.
+*   **Inverted Dependency:** Where possible, the Capability team should "consume" the Domain as a platform. The Domain owner provides a platform (API/Data Store), and the Capability team builds the logic on top of it.
+*   **Decision Rights Mapping:**
+    *   *Capability Team:* Owns "How" (Technology stack, deployment frequency, internal logic).
+    *   *Domain Team:* Owns "What" (Business rules, data integrity, regulatory compliance).
+
+#### 3. Conflict Resolution Protocol
+When a conflict occurs (e.g., a Capability requirement necessitates a change in Domain structure):
+1.  **Impact Assessment:** Quantify the change to the Domain's integrity.
+2.  **Negotiated Trade-off:** If the Capability requirement is high-priority, the Domain owner must provide a "Migration Path" or a "Temporary Exception" with a defined expiration date.
+3.  **Escalation Path:** If no agreement is reached, the decision is escalated to a "Technical Architecture Board" (Arbiter) to evaluate the long-term

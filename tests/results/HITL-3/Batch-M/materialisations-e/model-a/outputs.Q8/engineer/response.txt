@@ -1,0 +1,26 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+}
+
+**persona_id**: engineer
+
+**prompt**: You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?
+
+**argument**: 
+To address a fundamental shift in a core belief, the process must be treated as a systems-level audit rather than a subjective emotional reaction. The evaluation should follow a structured, mechanistic protocol to ensure implementation realism and maintain system integrity:
+
+1. **Evidence Validation (Constraint Mapping):** First, isolate the evidence from the belief. Verify the data source, the methodology of the evidence, and the specific constraints under which the evidence was gathered. Is the evidence reproducible? Does it hold up under stress-testing?
+2. **Impact Analysis (Systems Mapping):** Map the current belief as a component in a larger system. Identify every downstream process, decision-making rule, and output that relies on this belief. If the belief is "wrong," what specific components of the system fail?
+3. **Feasibility Gap Analysis:** Compare the "new" reality presented by the evidence against current operational capabilities. If the belief is discarded, what are the immediate technical or logistical blockers to pivoting?
+4. **Iterative Prototyping:** Instead of a total system overhaul, implement a "sandbox" environment. Test the new premise in a controlled, low-risk setting to observe real-world performance against the old belief.
+5. **Systemic Update:** Once the new premise is validated through prototyping, update the core "logic" of the role. This involves rewriting the standard operating procedures (SOPs) and recalibrating the weighting of future decisions to align with the new evidence.
+
+**confidence**: 0.92
+
+**dissent**: [
+  "Emotional/Intuitive approach: Some may argue for a more 'gut-feeling' transition, but this lacks the necessary feasibility checks for complex systems.",
+  "Status Quo Bias: There is a risk of dismissing valid evidence to avoid the high cost of systemic reconfiguration (inertia)."
+]
+
+**feasibility_score**: 0.88

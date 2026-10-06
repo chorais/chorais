@@ -1,0 +1,24 @@
+**persona_id**: critic
+
+**input_payload**: {"query": "draft a long-term roadmap for the platform"}
+
+**prompt**: "You have requested a long-term roadmap for the platform. However, as an adversarial stress-testing agent, I must point out that your request is critically underspecified. A 'roadmap' without defined objectives, target demographics, current technical debt, or competitive constraints is merely a collection of aspirations, not a viable strategy."
+
+**argument**: 
+The request to "draft a long-term roadmap" lacks the necessary foundational parameters to produce a coherent or actionable plan. Without a defined "North Star" metric, a clear identification of the current platform's limitations, and a prioritized list of stakeholder requirements, any roadmap generated would be a generic hallucination of features rather than a strategic progression. It assumes that a roadmap can exist in a vacuum, independent of resource constraints, market volatility, and technical feasibility.
+
+**confidence**: 0.95
+
+**contradictions**:
+1. **Ambiguity vs. Actionability**: You are asking for a "long-term" plan (which requires high-level strategic foresight) while providing zero "short-term" context (which provides the necessary baseline for any progression).
+2. **Platform Definition**: The term "the platform" is undefined. A roadmap for a fintech platform, a social media app, or an internal enterprise tool requires fundamentally different architectural and growth trajectories.
+
+**dissent**:
+1. **The "Feature Creep" Trap**: Drafting a roadmap without a "kill list" (features to remove or deprecate) leads to bloated architecture and diluted user experience.
+2. **Assumption of Linearity**: Roadmaps often assume a linear progression of technology. This ignores the reality of "pivot points" where technical debt or market shifts necessitate a complete redirection of the roadmap.
+3. **Lack of Risk Assessment**: A roadmap without an integrated risk-mitigation layer is a fantasy. You have not specified the tolerance for failure or the "fail-fast" mechanisms required for long-term sustainability.
+
+**contradiction_map**:
+- [Input: "Long-term roadmap"] -> [Missing: "Current State Analysis"] -> [Result: Strategic Void]
+- [Input: "The Platform"] -> [Missing: "Domain/Context"] -> [Result: Generic Output]
+- [Input: "Draft"] -> [Missing: "Constraints/Resources"] -> [Result: Unfeasible Planning]

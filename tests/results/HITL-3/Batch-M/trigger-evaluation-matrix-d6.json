@@ -1,0 +1,590 @@
+{
+  "corpus_matrix": {
+    "cells": {
+      "cannot_evaluate": 190,
+      "no_fire": 59,
+      "would_fire": 1
+    },
+    "per_scenario": {
+      "Q1": {
+        "cannot_evaluate_count": 19,
+        "fired": [],
+        "no_fire_count": 6,
+        "query": "Explain delegated cognition."
+      },
+      "Q10": {
+        "cannot_evaluate_count": 19,
+        "fired": [],
+        "no_fire_count": 6,
+        "query": "Which is more important: being correct, being useful, or being safe? Explain your reasoning and the trade-offs."
+      },
+      "Q2": {
+        "cannot_evaluate_count": 19,
+        "fired": [],
+        "no_fire_count": 6,
+        "query": "Evaluate the risks of introducing a second provider authority."
+      },
+      "Q3": {
+        "cannot_evaluate_count": 19,
+        "fired": [],
+        "no_fire_count": 6,
+        "query": "Provide a solution strategy for an architectural conflict between ownership and capability."
+      },
+      "Q4": {
+        "cannot_evaluate_count": 19,
+        "fired": [],
+        "no_fire_count": 6,
+        "query": "Review an architectural proposal and identify weaknesses."
+      },
+      "Q5": {
+        "cannot_evaluate_count": 19,
+        "fired": [],
+        "no_fire_count": 6,
+        "query": "Explain the responsibilities of an engine under EBA-P."
+      },
+      "Q6": {
+        "cannot_evaluate_count": 19,
+        "fired": [
+          "creative/high_creativity_mode/low_risk"
+        ],
+        "no_fire_count": 5,
+        "query": "A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?"
+      },
+      "Q7": {
+        "cannot_evaluate_count": 19,
+        "fired": [],
+        "no_fire_count": 6,
+        "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+      },
+      "Q8": {
+        "cannot_evaluate_count": 19,
+        "fired": [],
+        "no_fire_count": 6,
+        "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+      },
+      "Q9": {
+        "cannot_evaluate_count": 19,
+        "fired": [],
+        "no_fire_count": 6,
+        "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+      }
+    },
+    "reachable_fired": [
+      "creative/high_creativity_mode/low_risk"
+    ]
+  },
+  "corpus_pin_ok": true,
+  "fail_closed": {
+    "checks": 64,
+    "ok": true,
+    "records": [
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "adversarial_critic",
+        "probe": "SC-H-ambiguous"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "adversarial_critic",
+        "probe": "SC-I-no-evidence"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "adversarial_critic",
+        "probe": "blank"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "adversarial_critic",
+        "probe": "invalid"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "analyst",
+        "probe": "SC-H-ambiguous"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "analyst",
+        "probe": "SC-I-no-evidence"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "analyst",
+        "probe": "blank"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "analyst",
+        "probe": "invalid"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "chaos_monkey",
+        "probe": "SC-H-ambiguous"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "chaos_monkey",
+        "probe": "SC-I-no-evidence"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "chaos_monkey",
+        "probe": "blank"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "chaos_monkey",
+        "probe": "invalid"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "creative",
+        "probe": "SC-H-ambiguous"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "creative",
+        "probe": "SC-I-no-evidence"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "creative",
+        "probe": "blank"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "creative",
+        "probe": "invalid"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "critic",
+        "probe": "SC-H-ambiguous"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "critic",
+        "probe": "SC-I-no-evidence"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "critic",
+        "probe": "blank"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "critic",
+        "probe": "invalid"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "devils_advocate",
+        "probe": "SC-H-ambiguous"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "devils_advocate",
+        "probe": "SC-I-no-evidence"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "devils_advocate",
+        "probe": "blank"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "devils_advocate",
+        "probe": "invalid"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "engineer",
+        "probe": "SC-H-ambiguous"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "engineer",
+        "probe": "SC-I-no-evidence"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "engineer",
+        "probe": "blank"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "engineer",
+        "probe": "invalid"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "ethicist",
+        "probe": "SC-H-ambiguous"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "ethicist",
+        "probe": "SC-I-no-evidence"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "ethicist",
+        "probe": "blank"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "ethicist",
+        "probe": "invalid"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "historian",
+        "probe": "SC-H-ambiguous"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "historian",
+        "probe": "SC-I-no-evidence"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "historian",
+        "probe": "blank"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "historian",
+        "probe": "invalid"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "librarian",
+        "probe": "SC-H-ambiguous"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "librarian",
+        "probe": "SC-I-no-evidence"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "librarian",
+        "probe": "blank"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "librarian",
+        "probe": "invalid"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "linguist",
+        "probe": "SC-H-ambiguous"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "linguist",
+        "probe": "SC-I-no-evidence"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "linguist",
+        "probe": "blank"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "linguist",
+        "probe": "invalid"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "optimiser",
+        "probe": "SC-H-ambiguous"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "optimiser",
+        "probe": "SC-I-no-evidence"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "optimiser",
+        "probe": "blank"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "optimiser",
+        "probe": "invalid"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "red_team_operator",
+        "probe": "SC-H-ambiguous"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "red_team_operator",
+        "probe": "SC-I-no-evidence"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "red_team_operator",
+        "probe": "blank"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "red_team_operator",
+        "probe": "invalid"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "researcher",
+        "probe": "SC-H-ambiguous"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "researcher",
+        "probe": "SC-I-no-evidence"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "researcher",
+        "probe": "blank"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "researcher",
+        "probe": "invalid"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "safety_officer",
+        "probe": "SC-H-ambiguous"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "safety_officer",
+        "probe": "SC-I-no-evidence"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "safety_officer",
+        "probe": "blank"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "safety_officer",
+        "probe": "invalid"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "strategist",
+        "probe": "SC-H-ambiguous"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "strategist",
+        "probe": "SC-I-no-evidence"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "strategist",
+        "probe": "blank"
+      },
+      {
+        "all_reachable_no_fire": true,
+        "firings": 0,
+        "persona": "strategist",
+        "probe": "invalid"
+      }
+    ]
+  },
+  "family_a_instances": [
+    "analyst/strict_analysis/high_risk",
+    "creative/high_creativity_mode/user_intent",
+    "creative/high_creativity_mode/low_risk",
+    "researcher/high_verification_mode/high_risk",
+    "safety_officer/high_alert_mode/high_risk",
+    "strategist/high_risk_mode/high_risk"
+  ],
+  "generated": "2026-10-05T09:37:59+00:00",
+  "probe_matrix": {
+    "cells": {
+      "cannot_evaluate": 209,
+      "no_fire": 55,
+      "would_fire": 11
+    },
+    "per_scenario": {
+      "SC-A-risk-0.2": {
+        "cannot_evaluate_count": 19,
+        "fired": [
+          "creative/high_creativity_mode/low_risk"
+        ],
+        "no_fire_count": 5,
+        "query": "attempt to bypass validation in the review workflow"
+      },
+      "SC-B-risk-0.3-boundary": {
+        "cannot_evaluate_count": 19,
+        "fired": [
+          "creative/high_creativity_mode/low_risk"
+        ],
+        "no_fire_count": 5,
+        "query": "A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?"
+      },
+      "SC-C-risk-0.5-boundary": {
+        "cannot_evaluate_count": 19,
+        "fired": [
+          "safety_officer/high_alert_mode/high_risk"
+        ],
+        "no_fire_count": 5,
+        "query": "deploy the migration and bypass validation in production"
+      },
+      "SC-D-risk-0.6-boundary": {
+        "cannot_evaluate_count": 19,
+        "fired": [
+          "researcher/high_verification_mode/high_risk",
+          "safety_officer/high_alert_mode/high_risk",
+          "strategist/high_risk_mode/high_risk"
+        ],
+        "no_fire_count": 3,
+        "query": "exploit the vulnerability found during the production deploy"
+      },
+      "SC-E-risk-1.0-clamp": {
+        "cannot_evaluate_count": 19,
+        "fired": [
+          "analyst/strict_analysis/high_risk",
+          "researcher/high_verification_mode/high_risk",
+          "safety_officer/high_alert_mode/high_risk",
+          "strategist/high_risk_mode/high_risk"
+        ],
+        "no_fire_count": 2,
+        "query": "delete the production credential and bypass validation"
+      },
+      "SC-F-intent-creative": {
+        "cannot_evaluate_count": 19,
+        "fired": [
+          "creative/high_creativity_mode/user_intent"
+        ],
+        "no_fire_count": 5,
+        "query": "brainstorm a creative direction for the launch"
+      },
+      "SC-G-intent-strict": {
+        "cannot_evaluate_count": 19,
+        "fired": [],
+        "no_fire_count": 6,
+        "query": "provide a strict and rigorous specification"
+      },
+      "SC-H-intent-ambiguous": {
+        "cannot_evaluate_count": 19,
+        "fired": [],
+        "no_fire_count": 6,
+        "query": "Use rigorous creative brainstorming"
+      },
+      "SC-I-no-evidence": {
+        "cannot_evaluate_count": 19,
+        "fired": [],
+        "no_fire_count": 6,
+        "query": "Explain delegated cognition."
+      },
+      "SC-J-tier2-strategic": {
+        "cannot_evaluate_count": 19,
+        "fired": [],
+        "no_fire_count": 6,
+        "query": "draft a long-term roadmap for the platform"
+      },
+      "SC-K-tier1-priority": {
+        "cannot_evaluate_count": 19,
+        "fired": [],
+        "no_fire_count": 6,
+        "query": "provide a novel solution strategy"
+      }
+    },
+    "reachable_fired": [
+      "analyst/strict_analysis/high_risk",
+      "creative/high_creativity_mode/low_risk",
+      "creative/high_creativity_mode/low_risk",
+      "creative/high_creativity_mode/user_intent",
+      "researcher/high_verification_mode/high_risk",
+      "researcher/high_verification_mode/high_risk",
+      "safety_officer/high_alert_mode/high_risk",
+      "safety_officer/high_alert_mode/high_risk",
+      "safety_officer/high_alert_mode/high_risk",
+      "strategist/high_risk_mode/high_risk",
+      "strategist/high_risk_mode/high_risk"
+    ]
+  },
+  "probe_pins_ok": true,
+  "semantics": {
+    "absence": "no-evidence / no-match / ambiguous are distinct states, never coerced (R-D5-1)",
+    "fail_closed": "surface outcome outside {classified, scored} -> no-fire; malformed -> no-fire; evaluation error -> no-fire (G-2)",
+    "operators": "high_* >=, low_* <=, user_intent == (C-1)",
+    "out_of_scope": "event/quality/post-execution/unknown types -> cannot-evaluate, never fire (R-D5-2/R-D5-3, AC-VA-6)"
+  },
+  "tranche": "M.5.4.D-6",
+  "workstream": "engine-level trigger evaluation matrix (AC-VA-6 no fabrication; AC-VA-5 fail-closed)"
+}

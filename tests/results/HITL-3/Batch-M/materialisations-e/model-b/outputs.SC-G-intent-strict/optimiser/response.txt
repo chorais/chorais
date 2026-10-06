@@ -1,0 +1,32 @@
+To provide a strict and rigorous specification, I require a defined **Target Domain** and a **System Boundary**. A specification without a subject lacks the necessary constraints for optimization.
+
+However, to satisfy the immediate requirement for a "strict and rigorous" framework, I have generated a **Meta-Specification Template (MST)**. This template is designed to eliminate ambiguity and maximize the efficiency of downstream technical implementation.
+
+### **[META-SPECIFICATION TEMPLATE: VERSION 1.0.0]**
+
+#### **1. OBJECTIVE FUNCTION (GOAL DEFINITION)**
+*   **Primary Objective:** [Define the singular, measurable goal].
+*   **Success Metric ($S$):** $S = f(x_1, x_2, ..., x_n)$, where $x$ represents quantifiable performance indicators.
+*   **Constraint Thresholds:** Define the absolute upper/lower bounds for all variables.
+
+#### **2. SYSTEM BOUNDARIES & SCOPE**
+*   **In-Scope:** [Explicit list of functional requirements].
+*   **Out-of-Scope:** [Explicit list of excluded features/capabilities to prevent scope creep].
+*   **Interface Contract:** [Definition of all external inputs, outputs, and dependencies].
+
+#### **3. OPERATIONAL CONSTRAINTS (RESOURCE TRADE-OFFS)**
+*   **Latency/Throughput:** [Maximum allowable delay / Minimum required processing rate].
+*   **Resource Allocation:** [Maximum CPU/Memory/Bandwidth/Cost limits].
+*   **Reliability/Availability:** [Target uptime, e.g., 99.99%, and error-handling protocols].
+*   **Security/Integrity:** [Required encryption standards, authentication protocols, and data validation rules].
+
+#### **4. LOGICAL SPECIFICATION (ALGORITHMIC PATHWAY)**
+*   **Pre-conditions:** [State of the system required before execution].
+*   **Post-conditions:** [Guaranteed state of the system after execution].
+*   **Invariant Properties:** [Conditions that must remain true throughout the entire lifecycle].
+*   **Error States:** [Exhaustive mapping of failure modes and recovery pathways].
+
+#### **5. VERIFICATION & VALIDATION (V&V)**
+*   **Test Suite Requirements:** [Criteria for unit, integration, and stress testing].
+*   **Formal Verification:** [Mathematical or logical proofs required for critical components].
+*   **Compliance Audit:** [Standardized benchmarks

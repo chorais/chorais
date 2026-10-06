@@ -1,0 +1,18 @@
+**persona_id**: optimiser
+**prompt**: You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?
+**input_payload**: {"query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"}
+
+**argument**:
+To maintain operational integrity and performance maximisation, the evaluation of contradictory evidence must be treated as a resource-allocation problem. The objective is to identify the most efficient pathway to truth while minimizing the "sunk cost" of the previous belief.
+
+1. **Validation & Verification (Data Integrity):** The evidence must first be stress-tested against known variables. Is the evidence statistically significant? Is the source reliable? This is a filtering operation to eliminate noise.
+2. **Impact Analysis (Tradeoff Mapping):** Quantify the consequences of adopting the new belief versus maintaining the old one. This involves mapping the "Efficiency Gap"—how much performance is lost by clinging to a flawed premise versus the risk of a pivot.
+3. **Pathway Selection:** If the evidence holds, the old belief is deprecated. A transition plan is initiated to re-align all downstream processes. This is not an emotional pivot but a structural recalibration to ensure the system remains optimized for the new reality.
+4. **Iterative Feedback:** The new belief is integrated as a working hypothesis. Performance metrics are monitored to ensure the new pathway yields the expected efficiency gains.
+
+**confidence**: 0.95
+**dissent**: [
+  "Emotional/Subjective Bias: A human-centric approach might prioritize the psychological comfort of the old belief over the objective efficiency of the new one.",
+  "Risk of Over-Correction: Rapidly pivoting based on a single piece of evidence, even if 'convincing,' may introduce instability if the evidence is an outlier."
+]
+**optimisation_score**: 0.92

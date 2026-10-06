@@ -1,0 +1,156 @@
+{
+  "generated_utc": "2026-10-05T15:19:08.380618+00:00",
+  "endpoint_host": "http://192.168.68.86:11434",
+  "provider": "ollama",
+  "ollama_version": "0.35.1",
+  "models": {
+    "gemma4:12b": {
+      "model": "gemma4:12b",
+      "tag": "a",
+      "details": {
+        "parent_model": "imatrix-20260927-12b/model-q4_K_M.gguf",
+        "format": "gguf",
+        "family": "gemma4",
+        "families": [
+          "gemma4"
+        ],
+        "parameter_size": "11.9B",
+        "quantization_level": "Q4_K_M"
+      },
+      "capabilities": [
+        "completion",
+        "vision",
+        "audio",
+        "tools",
+        "thinking"
+      ],
+      "thinking_capability": true,
+      "context_length": 262144,
+      "modelfile_parameters": {
+        "draft_num_predict": "3",
+        "temperature": "1",
+        "top_k": "64",
+        "top_p": "0.95"
+      },
+      "num_predict_in_defaults": false,
+      "template_sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+      "modelfile_sha256": "e51112a1ddd76d064d7c6c1c1d83a28e30cf264a4692b5f7fda8d6839bc7c117",
+      "license_sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "gemma4:26b": {
+      "model": "gemma4:26b",
+      "tag": "b",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "gemma4",
+        "families": [
+          "gemma4"
+        ],
+        "parameter_size": "25.8B",
+        "quantization_level": "Q4_K_M"
+      },
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "thinking_capability": true,
+      "context_length": 262144,
+      "modelfile_parameters": {
+        "temperature": "1",
+        "top_k": "64",
+        "top_p": "0.95"
+      },
+      "num_predict_in_defaults": false,
+      "template_sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+      "modelfile_sha256": "f33a49f23c6c2f777e30f567a567e72b5c154634b4c6472e369727ccac46ba40",
+      "license_sha256": "7339fa418c9ad3e8e12e74ad0fd26a9cc4be8703f9c110728a992b193be85cb2"
+    }
+  },
+  "runtime_request_controls": {
+    "delegated_corpus_path": {
+      "payload": {
+        "model": "requested persona model",
+        "prompt": "rendered accepted D-6 prompt",
+        "stream": false,
+        "think": false,
+        "options": {
+          "temperature": 0.0,
+          "num_predict": 512
+        }
+      },
+      "source": "OllamaCorpusBackend.invoke (script bridge; carriage passthrough)",
+      "budget_source": "PersonaExecutor default 512 (persona fields declare provider+model only)"
+    },
+    "observed_in_ledger": {
+      "temperature": 0.0,
+      "max_tokens": 512
+    },
+    "repo_clients_not_on_corpus_path": [
+      "chorais/providers/ollama_llm.py",
+      "cognition/provider/ollama.py"
+    ]
+  },
+  "ownership_citations": [
+    {
+      "surface": "PersonaExecutor provider-config default (delegated corpus path)",
+      "file": "chorais/runtime/persona_executor.py",
+      "lines": [
+        639,
+        873,
+        987,
+        1135
+      ],
+      "rule": "provider_cfg.get('max_tokens', 512) and fields default 512",
+      "authority": "chorais host (configuration)",
+      "overridable": "persona-declared provider config / persona fields (max_tokens)"
+    },
+    {
+      "surface": "Corpus bridge (script-local ProviderBackend)",
+      "file": "m5s4d6-provider-corpus.py (OllamaCorpusBackend.invoke)",
+      "lines": [
+        253,
+        256
+      ],
+      "rule": "num_predict = int(request.parameters.get('max_tokens', 512)); stream=False; think=False",
+      "authority": "bridge (executes the host-declared budget verbatim)",
+      "overridable": "no — carriage passthrough only"
+    },
+    {
+      "surface": "Generic provider backend (production adapter library)",
+      "file": "chorais/providers/ollama_llm.py",
+      "lines": [
+        28,
+        41
+      ],
+      "rule": "num_predict = int(request.parameters.get('max_tokens', 512)); claims supports_streaming=True",
+      "authority": "adapter (same host-default pattern; not the delegated corpus path)",
+      "overridable": "via request parameters"
+    },
+    {
+      "surface": "Legacy cognition provider client",
+      "file": "cognition/provider/ollama.py",
+      "lines": [
+        25,
+        31,
+        41
+      ],
+      "rule": "default max_tokens=512; env OLLAMA_MAX_TOKENS; no 'stream' key (ollama NDJSON default)",
+      "authority": "client configuration (env-overridable; not the delegated corpus path)",
+      "overridable": "OLLAMA_MAX_TOKENS environment variable"
+    },
+    {
+      "surface": "Chord lowering default metadata (different layer)",
+      "file": "chorais/chord/pipeline_v2/assembly_lowering.py",
+      "lines": [
+        143,
+        153
+      ],
+      "rule": "max_tokens: 4096 default at assembly lowering",
+      "authority": "chord pipeline (upstream of persona execution; not exercised by the delegated corpus path)",
+      "overridable": "assembly metadata"
+    }
+  ]
+}

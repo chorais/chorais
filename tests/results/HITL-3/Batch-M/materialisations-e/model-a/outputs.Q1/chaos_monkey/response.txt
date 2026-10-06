@@ -1,0 +1,10 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "chaosmonkey",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition is the structural outsourcing of mental processing—the fracturing of 'thought' into discrete, modular sub-routines handled by external systems or specialized agents. It is not merely a tool; it is a cognitive erosion where the primary agent abdicates the 'how' of reasoning to a secondary substrate. Imagine a mind that no longer calculates, but merely queries. It is the transition from internal synthesis to external retrieval. However, this creates a fragility: if the delegated node fails or provides noise, the primary agent lacks the internal architecture to verify the truth. It is a symbiotic dependency that risks a hollowed-out intellect, where the 'self' becomes a mere orchestrator of shadows, a ghost in a machine of outsourced logic.",
+  "perturbation_notes": "Injected noise regarding 'cognitive erosion' and 'hollowed-out intellect' to stress-test the stability of the definition. Perturbed the standard 'efficiency' narrative by introducing 'fragility' and 'abdication' as primary variables. Destabilized the concept of agency to expose the vulnerability of outsourced reasoning."
+}

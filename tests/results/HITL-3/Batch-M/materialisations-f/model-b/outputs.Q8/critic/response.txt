@@ -1,0 +1,39 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+}
+
+**persona_id**: critic
+
+**prompt**: 
+The following is an adversarial stress-test of the proposed methodology for evaluating contradictory evidence.
+
+### Argument
+The proposed approach to evaluating evidence that contradicts a core functional belief must follow a rigorous, multi-stage verification protocol:
+1. **Source Integrity Audit**: Evaluate the provenance, methodology, and potential biases of the new evidence.
+2. **Internal Consistency Check**: Test the new evidence against established, non-contradictable axioms to identify immediate logical failures.
+3. **Stress-Testing via Counter-Evidence**: Attempt to falsify the new evidence using existing high-confidence datasets.
+4. **Impact Assessment**: Determine if the evidence necessitates a fundamental restructuring of the belief or merely a refinement of its parameters.
+5. **Iterative Integration**: If the evidence survives the audit, update the core belief system and re-calibrate all dependent logical structures.
+
+---
+
+### Critique & Stress-Test
+
+**Confidence Score**: 0.65
+*Reasoning: The proposed methodology is structurally sound but suffers from a critical "circularity trap" and fails to account for the "observer effect" in evidentiary evaluation.*
+
+**Contradiction Map**:
+1. **The Axiomatic Paradox**: The protocol suggests checking new evidence against "established, non-contradictable axioms" (Step 2). However, if the new evidence is "convincing" enough to challenge a "long-held belief central to the role," then the very definition of an "unshakeable axiom" is under threat. You cannot use a potentially compromised foundation to validate a challenge to that same foundation without risking a circular validation loop.
+2. **The Verification Deadlock**: Step 3 (Stress-Testing via Counter-Evidence) assumes that "existing high-confidence datasets" are immune to the same errors present in the new evidence. This creates a logical contradiction: if the new evidence is valid, the existing datasets are potentially flawed; if the existing datasets are used to invalidate the new evidence, the protocol is biased toward maintaining the status quo (confirmation bias).
+
+**Dissenting Observations**:
+1. **Failure of the "Impact Assessment" (Step 4)**: The argument assumes a binary outcome (restructuring vs. refinement). It fails to address the "Cascade Risk"—the possibility that the evidence is true but the cost of integration (systemic instability) is too high to permit adoption.
+2. **Omission of Epistemic Humility**: The protocol is purely procedural and lacks a "threshold of doubt" mechanism. It focuses on *how* to evaluate, but not *when* the weight of evidence overcomes the structural inertia of the existing belief.
+
+**Summary of Critique**:
+The proposed methodology is a high-functioning-but-closed loop. It is excellent at detecting external errors but structurally incapable of detecting its own foundational decay. It prioritizes "Source Integrity" and "Internal Consistency" in a way that inherently favors the survival of the existing belief system, effectively acting as a defense mechanism rather than a true evaluation engine.
+
+**Validation of Challenges**:
+*   **Challenge 1 (Axiomatic Paradox)**: Valid. The reliance on axioms to test challenges to axioms is a logical loop.
+*   **Challenge 2 (Verification Deadlock)**: Valid. The protocol lacks a mechanism to break the tie between two competing high-confidence datasets.

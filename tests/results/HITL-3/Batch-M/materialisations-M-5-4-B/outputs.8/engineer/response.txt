@@ -1,0 +1,23 @@
+**persona_id**: engineer
+**prompt**: You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?
+**input_payload**: {"query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"}
+
+**argument**:
+To address a fundamental shift in a core belief, the process must be treated as a systems-engineering problem rather than an emotional one. The objective is to maintain operational integrity while updating the internal "logic model" of the role.
+
+1. **Verification and Stress-Testing (The Feasibility Check):**
+   The evidence must first be subjected to a rigorous validation protocol. This involves isolating the evidence from the "long-held belief" to see if it holds up under independent variables. I would identify the specific constraints the evidence violates and determine if those violations are systemic or anomalous. If the evidence is reproducible and consistent across different contexts, its feasibility as a new "truth" increases.
+
+2. **Impact Mapping (Systems Thinking):**
+   I would map the current belief as a component in a larger system. If this belief is "wrong," what are the downstream effects? I would identify every process, decision-making rule, and output that relies on this belief. This prevents a "patchwork" fix and ensures the entire system is updated holistically.
+
+3. **Incremental Transition (Implementation Realism):**
+   A total, instantaneous pivot is often high-risk and can lead to system failure. I would propose a "parallel run" or a "pilot phase" where the new belief is applied to a non-critical subsystem. This allows for the collection of real-world data to validate the new belief's practical viability before full-scale deployment.
+
+4. **Documentation and Calibration:**
+   Once the new belief is validated through the pilot, the internal "constraint map" must be updated. The old belief is archived as a "legacy state" to provide context for why previous decisions were made, ensuring that the logic of the system remains traceable.
+
+**confidence**: 0.92
+**dissent**: [
+  "Emotional/Intuitive approach: Some might argue for an immediate, radical pivot based on 'gut feeling,' but this lacks the structural integrity required for engineering-grade reliability.",
+  "Sunk Cost Fallacy: There is a risk of over-

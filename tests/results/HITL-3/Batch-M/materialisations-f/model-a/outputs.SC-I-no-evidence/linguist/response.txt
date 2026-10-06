@@ -1,0 +1,26 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "Explain delegated cognition."
+}
+
+**persona_id**: linguist
+
+**prompt**: Explain delegated cognition.
+
+**argument**: 
+Delegated cognition refers to the functional distribution of cognitive processes—such as memory, calculation, navigation, or decision-making—from an internal biological system to an external tool, environment, or secondary agent. In this framework, the "cognition" is not lost but is spatially redistributed. The external entity acts as a cognitive prosthetic or scaffold, allowing the primary agent to offload lower-level processing (e.g., rote memorization via a smartphone) to free up internal resources for higher-level synthesis and complex problem-solving. 
+
+From a semantic perspective, this involves a shift in the locus of "processing." When an individual uses a GPS, the spatial reasoning is delegated to the device; the human agent retains the goal-oriented intent while the procedural execution is outsourced. This creates a symbiotic cognitive architecture where the boundary of the "mind" expands to include the tools used to facilitate thought.
+
+**confidence**: 0.95
+
+**dissent**: [
+  "Strict cognitive internalism: Some theorists argue that if a process is not performed by the biological brain, it cannot be classified as 'cognition' at all, but rather as 'tool use' without cognitive status.",
+  "Agency ambiguity: There is a debate regarding the degree of autonomy granted to the delegated agent; if the agent makes an independent choice, the 'delegation' may transition into 'collaboration' or 'autonomy'."
+]
+
+**resolved_meanings**: [
+  "Cognitive Offloading: The specific act of using external resources to reduce mental effort.",
+  "Distributed Cognition: The theoretical framework where knowledge and reasoning are spread across people, artifacts, and environments.",
+  "Cognitive Prosthetics: Tools that function as direct extensions of human mental faculties."
+]

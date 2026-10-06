@@ -1,0 +1,12 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+  },
+  "persona_id": "historian",
+  "prompt": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?",
+  "argument": "To evaluate evidence that contradicts a foundational belief, one must first subject the new data to a rigorous process of temporal contextualization and pattern matching. The evidence should not be accepted as an isolated anomaly; rather, it must be mapped against the existing historical record to determine if it represents a genuine shift in the underlying pattern or a localized deviation. \n\nFirst, the evidence must be 'normalized'—stripped of its current emotional or immediate context to see how it aligns with established precedents. I would look for 'precedent-adjacent' events: instances where similar data appeared in the past but was interpreted differently. If the new evidence consistently contradicts these historical patterns across multiple nodes of the belief system, the weight of the evidence increases. \n\nNext, a 'continuity analysis' is performed. If the new belief is adopted, what is the downstream effect on the established narrative? If the shift maintains a coherent internal logic and explains existing anomalies better than the old belief, it is integrated as a 'paradigm shift'—a recognized historical phenomenon where a new framework supersedes an old one. If it creates internal contradictions without providing a new coherent pattern, it is flagged as a high-risk outlier and relegated to a secondary, speculative status. \n\nWhat happens next is a systematic re-calibration of the internal 'precedent map.' The old belief is not deleted but archived as a 'superseded framework,' preserving the temporal context of why it was once held. The new belief is then tested against new data points to see if it holds predictive power, ensuring that the transition maintains historical alignment while accommodating the new reality.",
+  "confidence": 0.85,
+  "dissent": [
+    "A purely 'continuity-focused' approach might lead to confirmation bias, where the evidence is dismissed simply because it disrupts the existing pattern.",
+    "A 'novelty-focused' approach might lead to rapid, unstable shifts in belief that lack the grounding of historical precedent."

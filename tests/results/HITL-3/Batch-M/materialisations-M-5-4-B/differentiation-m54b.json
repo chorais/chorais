@@ -1,0 +1,838 @@
+{
+  "distinctiveness": {
+    "adversarial_critic": {
+      "mean_similarity": 0.1533,
+      "distinctiveness": 0.8467,
+      "n": 150
+    },
+    "analyst": {
+      "mean_similarity": 0.1762,
+      "distinctiveness": 0.8238,
+      "n": 150
+    },
+    "chaos_monkey": {
+      "mean_similarity": 0.112,
+      "distinctiveness": 0.888,
+      "n": 150
+    },
+    "creative": {
+      "mean_similarity": 0.1328,
+      "distinctiveness": 0.8672,
+      "n": 150
+    },
+    "critic": {
+      "mean_similarity": 0.163,
+      "distinctiveness": 0.837,
+      "n": 150
+    },
+    "devils_advocate": {
+      "mean_similarity": 0.1288,
+      "distinctiveness": 0.8712,
+      "n": 150
+    },
+    "engineer": {
+      "mean_similarity": 0.176,
+      "distinctiveness": 0.824,
+      "n": 150
+    },
+    "ethicist": {
+      "mean_similarity": 0.1398,
+      "distinctiveness": 0.8602,
+      "n": 150
+    },
+    "historian": {
+      "mean_similarity": 0.1597,
+      "distinctiveness": 0.8403,
+      "n": 150
+    },
+    "librarian": {
+      "mean_similarity": 0.1715,
+      "distinctiveness": 0.8285,
+      "n": 150
+    },
+    "linguist": {
+      "mean_similarity": 0.1835,
+      "distinctiveness": 0.8165,
+      "n": 150
+    },
+    "optimiser": {
+      "mean_similarity": 0.1705,
+      "distinctiveness": 0.8295,
+      "n": 150
+    },
+    "red_team_operator": {
+      "mean_similarity": 0.1457,
+      "distinctiveness": 0.8543,
+      "n": 150
+    },
+    "researcher": {
+      "mean_similarity": 0.1855,
+      "distinctiveness": 0.8145,
+      "n": 150
+    },
+    "safety_officer": {
+      "mean_similarity": 0.1805,
+      "distinctiveness": 0.8195,
+      "n": 150
+    },
+    "strategist": {
+      "mean_similarity": 0.176,
+      "distinctiveness": 0.824,
+      "n": 150
+    }
+  },
+  "pair_means": {
+    "linguist ~ researcher": {
+      "mean_similarity": 0.2364,
+      "n": 10
+    },
+    "librarian ~ linguist": {
+      "mean_similarity": 0.2168,
+      "n": 10
+    },
+    "librarian ~ researcher": {
+      "mean_similarity": 0.2353,
+      "n": 10
+    },
+    "historian ~ linguist": {
+      "mean_similarity": 0.1976,
+      "n": 10
+    },
+    "critic ~ devils_advocate": {
+      "mean_similarity": 0.1538,
+      "n": 10
+    },
+    "critic ~ researcher": {
+      "mean_similarity": 0.1838,
+      "n": 10
+    },
+    "researcher ~ strategist": {
+      "mean_similarity": 0.2177,
+      "n": 10
+    },
+    "historian ~ researcher": {
+      "mean_similarity": 0.1957,
+      "n": 10
+    },
+    "critic ~ linguist": {
+      "mean_similarity": 0.1796,
+      "n": 10
+    },
+    "critic ~ strategist": {
+      "mean_similarity": 0.1835,
+      "n": 10
+    },
+    "linguist ~ strategist": {
+      "mean_similarity": 0.1966,
+      "n": 10
+    },
+    "ethicist ~ safety_officer": {
+      "mean_similarity": 0.1784,
+      "n": 10
+    },
+    "analyst ~ librarian": {
+      "mean_similarity": 0.1959,
+      "n": 10
+    },
+    "librarian ~ safety_officer": {
+      "mean_similarity": 0.2194,
+      "n": 10
+    },
+    "ethicist ~ red_team_operator": {
+      "mean_similarity": 0.1402,
+      "n": 10
+    },
+    "red_team_operator ~ researcher": {
+      "mean_similarity": 0.1582,
+      "n": 10
+    },
+    "linguist ~ safety_officer": {
+      "mean_similarity": 0.2184,
+      "n": 10
+    },
+    "safety_officer ~ strategist": {
+      "mean_similarity": 0.2011,
+      "n": 10
+    },
+    "optimiser ~ safety_officer": {
+      "mean_similarity": 0.1965,
+      "n": 10
+    },
+    "analyst ~ linguist": {
+      "mean_similarity": 0.2186,
+      "n": 10
+    },
+    "adversarial_critic ~ researcher": {
+      "mean_similarity": 0.169,
+      "n": 10
+    },
+    "adversarial_critic ~ critic": {
+      "mean_similarity": 0.1874,
+      "n": 10
+    },
+    "critic ~ librarian": {
+      "mean_similarity": 0.1638,
+      "n": 10
+    },
+    "researcher ~ safety_officer": {
+      "mean_similarity": 0.2355,
+      "n": 10
+    },
+    "chaos_monkey ~ devils_advocate": {
+      "mean_similarity": 0.1277,
+      "n": 10
+    },
+    "red_team_operator ~ strategist": {
+      "mean_similarity": 0.1517,
+      "n": 10
+    },
+    "ethicist ~ librarian": {
+      "mean_similarity": 0.1475,
+      "n": 10
+    },
+    "engineer ~ optimiser": {
+      "mean_similarity": 0.2208,
+      "n": 10
+    },
+    "critic ~ historian": {
+      "mean_similarity": 0.1564,
+      "n": 10
+    },
+    "engineer ~ safety_officer": {
+      "mean_similarity": 0.2179,
+      "n": 10
+    },
+    "librarian ~ strategist": {
+      "mean_similarity": 0.1925,
+      "n": 10
+    },
+    "historian ~ safety_officer": {
+      "mean_similarity": 0.1892,
+      "n": 10
+    },
+    "adversarial_critic ~ strategist": {
+      "mean_similarity": 0.1532,
+      "n": 10
+    },
+    "critic ~ safety_officer": {
+      "mean_similarity": 0.1752,
+      "n": 10
+    },
+    "critic ~ red_team_operator": {
+      "mean_similarity": 0.1563,
+      "n": 10
+    },
+    "analyst ~ optimiser": {
+      "mean_similarity": 0.1905,
+      "n": 10
+    },
+    "analyst ~ safety_officer": {
+      "mean_similarity": 0.2005,
+      "n": 10
+    },
+    "adversarial_critic ~ linguist": {
+      "mean_similarity": 0.1731,
+      "n": 10
+    },
+    "linguist ~ red_team_operator": {
+      "mean_similarity": 0.1547,
+      "n": 10
+    },
+    "ethicist ~ strategist": {
+      "mean_similarity": 0.1473,
+      "n": 10
+    },
+    "creative ~ linguist": {
+      "mean_similarity": 0.1593,
+      "n": 10
+    },
+    "librarian ~ red_team_operator": {
+      "mean_similarity": 0.1418,
+      "n": 10
+    },
+    "librarian ~ optimiser": {
+      "mean_similarity": 0.1993,
+      "n": 10
+    },
+    "ethicist ~ linguist": {
+      "mean_similarity": 0.1591,
+      "n": 10
+    },
+    "analyst ~ engineer": {
+      "mean_similarity": 0.1993,
+      "n": 10
+    },
+    "ethicist ~ researcher": {
+      "mean_similarity": 0.1501,
+      "n": 10
+    },
+    "engineer ~ librarian": {
+      "mean_similarity": 0.1958,
+      "n": 10
+    },
+    "chaos_monkey ~ critic": {
+      "mean_similarity": 0.1234,
+      "n": 10
+    },
+    "chaos_monkey ~ red_team_operator": {
+      "mean_similarity": 0.1219,
+      "n": 10
+    },
+    "optimiser ~ strategist": {
+      "mean_similarity": 0.2239,
+      "n": 10
+    },
+    "chaos_monkey ~ strategist": {
+      "mean_similarity": 0.1115,
+      "n": 10
+    },
+    "devils_advocate ~ strategist": {
+      "mean_similarity": 0.1397,
+      "n": 10
+    },
+    "chaos_monkey ~ linguist": {
+      "mean_similarity": 0.1109,
+      "n": 10
+    },
+    "engineer ~ strategist": {
+      "mean_similarity": 0.2011,
+      "n": 10
+    },
+    "devils_advocate ~ safety_officer": {
+      "mean_similarity": 0.1277,
+      "n": 10
+    },
+    "historian ~ red_team_operator": {
+      "mean_similarity": 0.1278,
+      "n": 10
+    },
+    "adversarial_critic ~ librarian": {
+      "mean_similarity": 0.1506,
+      "n": 10
+    },
+    "critic ~ ethicist": {
+      "mean_similarity": 0.1254,
+      "n": 10
+    },
+    "adversarial_critic ~ devils_advocate": {
+      "mean_similarity": 0.1583,
+      "n": 10
+    },
+    "adversarial_critic ~ historian": {
+      "mean_similarity": 0.1391,
+      "n": 10
+    },
+    "chaos_monkey ~ safety_officer": {
+      "mean_similarity": 0.1018,
+      "n": 10
+    },
+    "adversarial_critic ~ safety_officer": {
+      "mean_similarity": 0.1444,
+      "n": 10
+    },
+    "historian ~ librarian": {
+      "mean_similarity": 0.171,
+      "n": 10
+    },
+    "chaos_monkey ~ ethicist": {
+      "mean_similarity": 0.1018,
+      "n": 10
+    },
+    "historian ~ strategist": {
+      "mean_similarity": 0.185,
+      "n": 10
+    },
+    "devils_advocate ~ ethicist": {
+      "mean_similarity": 0.113,
+      "n": 10
+    },
+    "analyst ~ ethicist": {
+      "mean_similarity": 0.1555,
+      "n": 10
+    },
+    "devils_advocate ~ linguist": {
+      "mean_similarity": 0.1261,
+      "n": 10
+    },
+    "red_team_operator ~ safety_officer": {
+      "mean_similarity": 0.161,
+      "n": 10
+    },
+    "devils_advocate ~ red_team_operator": {
+      "mean_similarity": 0.1272,
+      "n": 10
+    },
+    "creative ~ critic": {
+      "mean_similarity": 0.1414,
+      "n": 10
+    },
+    "creative ~ librarian": {
+      "mean_similarity": 0.1268,
+      "n": 10
+    },
+    "adversarial_critic ~ red_team_operator": {
+      "mean_similarity": 0.161,
+      "n": 10
+    },
+    "chaos_monkey ~ librarian": {
+      "mean_similarity": 0.1003,
+      "n": 10
+    },
+    "creative ~ researcher": {
+      "mean_similarity": 0.1458,
+      "n": 10
+    },
+    "engineer ~ ethicist": {
+      "mean_similarity": 0.1423,
+      "n": 10
+    },
+    "analyst ~ red_team_operator": {
+      "mean_similarity": 0.1617,
+      "n": 10
+    },
+    "engineer ~ linguist": {
+      "mean_similarity": 0.2058,
+      "n": 10
+    },
+    "creative ~ ethicist": {
+      "mean_similarity": 0.1149,
+      "n": 10
+    },
+    "linguist ~ optimiser": {
+      "mean_similarity": 0.2001,
+      "n": 10
+    },
+    "chaos_monkey ~ engineer": {
+      "mean_similarity": 0.1064,
+      "n": 10
+    },
+    "devils_advocate ~ researcher": {
+      "mean_similarity": 0.1244,
+      "n": 10
+    },
+    "analyst ~ researcher": {
+      "mean_similarity": 0.2179,
+      "n": 10
+    },
+    "analyst ~ strategist": {
+      "mean_similarity": 0.1943,
+      "n": 10
+    },
+    "creative ~ devils_advocate": {
+      "mean_similarity": 0.1244,
+      "n": 10
+    },
+    "adversarial_critic ~ ethicist": {
+      "mean_similarity": 0.1315,
+      "n": 10
+    },
+    "analyst ~ critic": {
+      "mean_similarity": 0.1901,
+      "n": 10
+    },
+    "optimiser ~ researcher": {
+      "mean_similarity": 0.1947,
+      "n": 10
+    },
+    "ethicist ~ historian": {
+      "mean_similarity": 0.1516,
+      "n": 10
+    },
+    "chaos_monkey ~ historian": {
+      "mean_similarity": 0.1117,
+      "n": 10
+    },
+    "analyst ~ historian": {
+      "mean_similarity": 0.1517,
+      "n": 10
+    },
+    "creative ~ red_team_operator": {
+      "mean_similarity": 0.1143,
+      "n": 10
+    },
+    "devils_advocate ~ librarian": {
+      "mean_similarity": 0.1152,
+      "n": 10
+    },
+    "creative ~ strategist": {
+      "mean_similarity": 0.1405,
+      "n": 10
+    },
+    "adversarial_critic ~ analyst": {
+      "mean_similarity": 0.179,
+      "n": 10
+    },
+    "devils_advocate ~ historian": {
+      "mean_similarity": 0.1249,
+      "n": 10
+    },
+    "engineer ~ researcher": {
+      "mean_similarity": 0.2134,
+      "n": 10
+    },
+    "creative ~ engineer": {
+      "mean_similarity": 0.1512,
+      "n": 10
+    },
+    "ethicist ~ optimiser": {
+      "mean_similarity": 0.1391,
+      "n": 10
+    },
+    "adversarial_critic ~ chaos_monkey": {
+      "mean_similarity": 0.1243,
+      "n": 10
+    },
+    "creative ~ safety_officer": {
+      "mean_similarity": 0.1399,
+      "n": 10
+    },
+    "chaos_monkey ~ optimiser": {
+      "mean_similarity": 0.1078,
+      "n": 10
+    },
+    "analyst ~ chaos_monkey": {
+      "mean_similarity": 0.1173,
+      "n": 10
+    },
+    "adversarial_critic ~ creative": {
+      "mean_similarity": 0.1261,
+      "n": 10
+    },
+    "critic ~ optimiser": {
+      "mean_similarity": 0.1599,
+      "n": 10
+    },
+    "analyst ~ creative": {
+      "mean_similarity": 0.1394,
+      "n": 10
+    },
+    "chaos_monkey ~ creative": {
+      "mean_similarity": 0.1084,
+      "n": 10
+    },
+    "chaos_monkey ~ researcher": {
+      "mean_similarity": 0.1049,
+      "n": 10
+    },
+    "adversarial_critic ~ optimiser": {
+      "mean_similarity": 0.1431,
+      "n": 10
+    },
+    "critic ~ engineer": {
+      "mean_similarity": 0.1646,
+      "n": 10
+    },
+    "engineer ~ red_team_operator": {
+      "mean_similarity": 0.1557,
+      "n": 10
+    },
+    "devils_advocate ~ optimiser": {
+      "mean_similarity": 0.1193,
+      "n": 10
+    },
+    "creative ~ historian": {
+      "mean_similarity": 0.1296,
+      "n": 10
+    },
+    "adversarial_critic ~ engineer": {
+      "mean_similarity": 0.1596,
+      "n": 10
+    },
+    "optimiser ~ red_team_operator": {
+      "mean_similarity": 0.1526,
+      "n": 10
+    },
+    "devils_advocate ~ engineer": {
+      "mean_similarity": 0.1201,
+      "n": 10
+    },
+    "creative ~ optimiser": {
+      "mean_similarity": 0.1303,
+      "n": 10
+    },
+    "analyst ~ devils_advocate": {
+      "mean_similarity": 0.1309,
+      "n": 10
+    },
+    "engineer ~ historian": {
+      "mean_similarity": 0.1856,
+      "n": 10
+    },
+    "historian ~ optimiser": {
+      "mean_similarity": 0.1793,
+      "n": 10
+    }
+  },
+  "per_question_top5": {
+    "1": [
+      {
+        "a": "linguist",
+        "b": "researcher",
+        "similarity": 0.2751
+      },
+      {
+        "a": "librarian",
+        "b": "linguist",
+        "similarity": 0.2565
+      },
+      {
+        "a": "librarian",
+        "b": "researcher",
+        "similarity": 0.248
+      },
+      {
+        "a": "historian",
+        "b": "linguist",
+        "similarity": 0.2441
+      },
+      {
+        "a": "critic",
+        "b": "devils_advocate",
+        "similarity": 0.2369
+      }
+    ],
+    "2": [
+      {
+        "a": "librarian",
+        "b": "safety_officer",
+        "similarity": 0.2648
+      },
+      {
+        "a": "researcher",
+        "b": "safety_officer",
+        "similarity": 0.2625
+      },
+      {
+        "a": "analyst",
+        "b": "researcher",
+        "similarity": 0.2491
+      },
+      {
+        "a": "optimiser",
+        "b": "strategist",
+        "similarity": 0.2461
+      },
+      {
+        "a": "librarian",
+        "b": "optimiser",
+        "similarity": 0.2407
+      }
+    ],
+    "3": [
+      {
+        "a": "researcher",
+        "b": "safety_officer",
+        "similarity": 0.2756
+      },
+      {
+        "a": "librarian",
+        "b": "researcher",
+        "similarity": 0.2739
+      },
+      {
+        "a": "librarian",
+        "b": "safety_officer",
+        "similarity": 0.2673
+      },
+      {
+        "a": "analyst",
+        "b": "safety_officer",
+        "similarity": 0.2619
+      },
+      {
+        "a": "linguist",
+        "b": "safety_officer",
+        "similarity": 0.2571
+      }
+    ],
+    "4": [
+      {
+        "a": "adversarial_critic",
+        "b": "critic",
+        "similarity": 0.2556
+      },
+      {
+        "a": "optimiser",
+        "b": "strategist",
+        "similarity": 0.2521
+      },
+      {
+        "a": "researcher",
+        "b": "strategist",
+        "similarity": 0.2365
+      },
+      {
+        "a": "analyst",
+        "b": "linguist",
+        "similarity": 0.2299
+      },
+      {
+        "a": "adversarial_critic",
+        "b": "red_team_operator",
+        "similarity": 0.2213
+      }
+    ],
+    "5": [
+      {
+        "a": "linguist",
+        "b": "optimiser",
+        "similarity": 0.2971
+      },
+      {
+        "a": "engineer",
+        "b": "linguist",
+        "similarity": 0.2917
+      },
+      {
+        "a": "linguist",
+        "b": "safety_officer",
+        "similarity": 0.2667
+      },
+      {
+        "a": "engineer",
+        "b": "optimiser",
+        "similarity": 0.2561
+      },
+      {
+        "a": "analyst",
+        "b": "engineer",
+        "similarity": 0.245
+      }
+    ],
+    "6": [
+      {
+        "a": "engineer",
+        "b": "researcher",
+        "similarity": 0.3348
+      },
+      {
+        "a": "engineer",
+        "b": "optimiser",
+        "similarity": 0.3262
+      },
+      {
+        "a": "researcher",
+        "b": "safety_officer",
+        "similarity": 0.3156
+      },
+      {
+        "a": "librarian",
+        "b": "optimiser",
+        "similarity": 0.3096
+      },
+      {
+        "a": "engineer",
+        "b": "librarian",
+        "similarity": 0.3074
+      }
+    ],
+    "7": [
+      {
+        "a": "librarian",
+        "b": "researcher",
+        "similarity": 0.2771
+      },
+      {
+        "a": "linguist",
+        "b": "researcher",
+        "similarity": 0.2658
+      },
+      {
+        "a": "engineer",
+        "b": "librarian",
+        "similarity": 0.2543
+      },
+      {
+        "a": "linguist",
+        "b": "optimiser",
+        "similarity": 0.2432
+      },
+      {
+        "a": "analyst",
+        "b": "researcher",
+        "similarity": 0.2346
+      }
+    ],
+    "8": [
+      {
+        "a": "researcher",
+        "b": "safety_officer",
+        "similarity": 0.2431
+      },
+      {
+        "a": "linguist",
+        "b": "researcher",
+        "similarity": 0.2336
+      },
+      {
+        "a": "engineer",
+        "b": "optimiser",
+        "similarity": 0.2295
+      },
+      {
+        "a": "librarian",
+        "b": "researcher",
+        "similarity": 0.2241
+      },
+      {
+        "a": "analyst",
+        "b": "critic",
+        "similarity": 0.2218
+      }
+    ],
+    "9": [
+      {
+        "a": "optimiser",
+        "b": "strategist",
+        "similarity": 0.3274
+      },
+      {
+        "a": "analyst",
+        "b": "researcher",
+        "similarity": 0.2881
+      },
+      {
+        "a": "researcher",
+        "b": "safety_officer",
+        "similarity": 0.2832
+      },
+      {
+        "a": "engineer",
+        "b": "optimiser",
+        "similarity": 0.2711
+      },
+      {
+        "a": "linguist",
+        "b": "safety_officer",
+        "similarity": 0.2703
+      }
+    ],
+    "10": [
+      {
+        "a": "linguist",
+        "b": "researcher",
+        "similarity": 0.2743
+      },
+      {
+        "a": "librarian",
+        "b": "linguist",
+        "similarity": 0.2629
+      },
+      {
+        "a": "librarian",
+        "b": "researcher",
+        "similarity": 0.2532
+      },
+      {
+        "a": "ethicist",
+        "b": "linguist",
+        "similarity": 0.2522
+      },
+      {
+        "a": "analyst",
+        "b": "linguist",
+        "similarity": 0.2468
+      }
+    ]
+  }
+}

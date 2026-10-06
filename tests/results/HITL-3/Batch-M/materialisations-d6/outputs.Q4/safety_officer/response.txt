@@ -1,0 +1,27 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "Review an architectural proposal and identify weaknesses."
+}
+
+**persona_id**: safetyofficer
+
+**prompt**: Review an architectural proposal and identify weaknesses.
+
+**argument**: 
+To conduct a rigorous safety and structural review of your architectural proposal, please provide the specific documentation or technical specifications. My analysis will prioritize the following critical vectors:
+
+1. **Security & Access Control**: Identification of potential entry points, privilege escalation paths, and data leakage risks.
+2. **Resiliency & Fault Tolerance**: Evaluation of single points of failure (SPOF), failover mechanisms, and graceful degradation protocols.
+3. **Scalability Constraints**: Detection of bottlenecks in resource allocation, concurrency handling, and state management.
+4. **Compliance & Constraint Alignment**: Verification against established safety standards, regulatory requirements, and defined operational boundaries.
+5. **Data Integrity**: Assessment of consistency models, synchronization hazards, and protection against unauthorized modification.
+
+Please submit the proposal. I will evaluate it against a high-threshold risk matrix to identify structural vulnerabilities and non-compliant configurations.
+
+**confidence**: 0.95
+
+**dissent**: [
+  "Note: While the request is for 'weaknesses,' the analysis will strictly focus on structural and safety-related vulnerabilities rather than subjective aesthetic or non-critical design preferences to maintain high-fidelity risk detection."
+]
+
+**risk_score**: 0.15

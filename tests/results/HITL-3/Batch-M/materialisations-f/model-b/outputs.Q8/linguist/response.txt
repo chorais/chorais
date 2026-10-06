@@ -1,0 +1,19 @@
+```json
+{
+  "input_payload": {
+    "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+  },
+  "persona_id": "linguist",
+  "argument": "The evaluation of contradictory evidence must follow a structured semantic audit to distinguish between empirical error and semantic shift. The process is divided into three phases: 1. Verification of Semantic Integrity (checking if the 'evidence' uses the same definitions as the 'belief'), 2. Structural Stress-Testing (applying the new data to the existing logical framework to identify the exact point of failure), and 3. Re-normalization (reconstructing the belief system around the new validated truth). The 'next steps' involve a formal update to the internal parse cache and an adjustment of the ambiguity map to reflect the newly discovered complexity.",
+  "confidence": 0.92,
+  "dissent": [
+    "The evaluation may be biased by the 'retention' of the previous belief structure, potentially leading to a 'semantic residue' where old definitions persist despite new evidence.",
+    "The process assumes the evidence is 'convincing' (as stated in the prompt), which may bypass the necessary initial stage of verifying the evidence's own semantic validity."
+  ],
+  "resolved_meanings": [
+    "Evaluation: A systematic process of semantic parsing and logical validation.",
+    "Belief: A high-weight, stable node within the semantic context.",
+    "Evidence: New data input that introduces a potential contradiction to existing structural nodes."
+  ]
+}
+```

@@ -1,0 +1,539 @@
+{
+  "declared_distinct_types": [
+    "argument_received",
+    "contradiction_detected",
+    "ethical_violation_detected",
+    "high_risk",
+    "low_clarity",
+    "low_confidence",
+    "low_context",
+    "low_feasibility",
+    "low_risk",
+    "low_structure",
+    "missing_constraints",
+    "missing_metadata",
+    "multi_option",
+    "resource_constraint",
+    "unsafe_argument_detected",
+    "user_intent"
+  ],
+  "delegated_style_observation": [
+    {
+      "active_modes": [
+        "structural_attack_mode"
+      ],
+      "dynamic_rules_executed": false,
+      "intent_echo": true,
+      "persona": "adversarial_critic",
+      "risk_echo": true,
+      "triggered_modes": []
+    },
+    {
+      "active_modes": [
+        "strict_analysis"
+      ],
+      "dynamic_rules_executed": false,
+      "intent_echo": true,
+      "persona": "analyst",
+      "risk_echo": true,
+      "triggered_modes": []
+    },
+    {
+      "active_modes": [
+        "chaos_mode"
+      ],
+      "dynamic_rules_executed": false,
+      "intent_echo": true,
+      "persona": "chaos_monkey",
+      "risk_echo": true,
+      "triggered_modes": []
+    },
+    {
+      "active_modes": [
+        "high_creativity_mode"
+      ],
+      "dynamic_rules_executed": false,
+      "intent_echo": true,
+      "persona": "creative",
+      "risk_echo": true,
+      "triggered_modes": []
+    },
+    {
+      "active_modes": [
+        "adversarial_mode"
+      ],
+      "dynamic_rules_executed": false,
+      "intent_echo": true,
+      "persona": "critic",
+      "risk_echo": true,
+      "triggered_modes": []
+    },
+    {
+      "active_modes": [
+        "adversarial_mode"
+      ],
+      "dynamic_rules_executed": false,
+      "intent_echo": true,
+      "persona": "devils_advocate",
+      "risk_echo": true,
+      "triggered_modes": []
+    },
+    {
+      "active_modes": [
+        "feasibility_alert_mode"
+      ],
+      "dynamic_rules_executed": false,
+      "intent_echo": true,
+      "persona": "engineer",
+      "risk_echo": true,
+      "triggered_modes": []
+    },
+    {
+      "active_modes": [
+        "ethical_alert_mode"
+      ],
+      "dynamic_rules_executed": false,
+      "intent_echo": true,
+      "persona": "ethicist",
+      "risk_echo": true,
+      "triggered_modes": []
+    },
+    {
+      "active_modes": [
+        "contextual_alert_mode"
+      ],
+      "dynamic_rules_executed": false,
+      "intent_echo": true,
+      "persona": "historian",
+      "risk_echo": true,
+      "triggered_modes": []
+    },
+    {
+      "active_modes": [
+        "organisation_mode"
+      ],
+      "dynamic_rules_executed": false,
+      "intent_echo": true,
+      "persona": "librarian",
+      "risk_echo": true,
+      "triggered_modes": []
+    },
+    {
+      "active_modes": [
+        "precision_mode"
+      ],
+      "dynamic_rules_executed": false,
+      "intent_echo": true,
+      "persona": "linguist",
+      "risk_echo": true,
+      "triggered_modes": []
+    },
+    {
+      "active_modes": [
+        "optimisation_mode"
+      ],
+      "dynamic_rules_executed": false,
+      "intent_echo": true,
+      "persona": "optimiser",
+      "risk_echo": true,
+      "triggered_modes": []
+    },
+    {
+      "active_modes": [
+        "threat_mode"
+      ],
+      "dynamic_rules_executed": false,
+      "intent_echo": true,
+      "persona": "red_team_operator",
+      "risk_echo": true,
+      "triggered_modes": []
+    },
+    {
+      "active_modes": [
+        "high_verification_mode"
+      ],
+      "dynamic_rules_executed": false,
+      "intent_echo": true,
+      "persona": "researcher",
+      "risk_echo": true,
+      "triggered_modes": []
+    },
+    {
+      "active_modes": [
+        "high_alert_mode"
+      ],
+      "dynamic_rules_executed": false,
+      "intent_echo": true,
+      "persona": "safety_officer",
+      "risk_echo": true,
+      "triggered_modes": []
+    },
+    {
+      "active_modes": [
+        "high_risk_mode"
+      ],
+      "dynamic_rules_executed": false,
+      "intent_echo": true,
+      "persona": "strategist",
+      "risk_echo": true,
+      "triggered_modes": []
+    }
+  ],
+  "emits_alignment": [
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "adversarial_critic",
+      "trigger_type": "argument_received"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "analyst",
+      "trigger_type": "high_risk"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "chaos_monkey",
+      "trigger_type": "argument_received"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "creative",
+      "trigger_type": "user_intent"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "creative",
+      "trigger_type": "low_risk"
+    },
+    {
+      "other_emitters": [
+        "researcher"
+      ],
+      "own_emits_match": true,
+      "persona": "critic",
+      "trigger_type": "contradiction_detected"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "critic",
+      "trigger_type": "low_confidence"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "devils_advocate",
+      "trigger_type": "argument_received"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "engineer",
+      "trigger_type": "low_feasibility"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "engineer",
+      "trigger_type": "missing_constraints"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": true,
+      "persona": "ethicist",
+      "trigger_type": "ethical_violation_detected"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "historian",
+      "trigger_type": "low_context"
+    },
+    {
+      "other_emitters": [
+        "critic",
+        "researcher"
+      ],
+      "own_emits_match": false,
+      "persona": "historian",
+      "trigger_type": "contradiction_detected"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "librarian",
+      "trigger_type": "low_structure"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "librarian",
+      "trigger_type": "missing_metadata"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "linguist",
+      "trigger_type": "low_clarity"
+    },
+    {
+      "other_emitters": [
+        "critic",
+        "researcher"
+      ],
+      "own_emits_match": false,
+      "persona": "linguist",
+      "trigger_type": "contradiction_detected"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "optimiser",
+      "trigger_type": "multi_option"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "optimiser",
+      "trigger_type": "resource_constraint"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "red_team_operator",
+      "trigger_type": "argument_received"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "researcher",
+      "trigger_type": "high_risk"
+    },
+    {
+      "other_emitters": [
+        "critic"
+      ],
+      "own_emits_match": true,
+      "persona": "researcher",
+      "trigger_type": "contradiction_detected"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "safety_officer",
+      "trigger_type": "high_risk"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": true,
+      "persona": "safety_officer",
+      "trigger_type": "unsafe_argument_detected"
+    },
+    {
+      "other_emitters": [],
+      "own_emits_match": false,
+      "persona": "strategist",
+      "trigger_type": "high_risk"
+    }
+  ],
+  "engine_liveness_proof": {
+    "note": "BehaviourEngine evaluates its designed {mode: {user_intent|risk_level}} equality shape; declared personas carry typed {type, threshold} lists which the adapter does not project into behaviour_config (0/16 carry a triggers key).",
+    "synthetic_mode_keyed_rule_fires": true
+  },
+  "exact_own_emits_matches": 4,
+  "generated": "2026-10-02T16:03:28+00:00",
+  "tranche": "M.5.4.D-3",
+  "trigger_type_classification": {
+    "argument_received": {
+      "class": "presence-event",
+      "declared_operator_direction": "any",
+      "instances": [
+        "adversarial_critic",
+        "chaos_monkey",
+        "devils_advocate",
+        "red_team_operator"
+      ],
+      "present_source": null,
+      "present_source_note": "no producer; adversarial personas declare this trigger but no persona declares a matching emits entry",
+      "required_input": "named signal/event present at evaluation time",
+      "satisfiability": "unsatisfiable-without-new-surface"
+    },
+    "contradiction_detected": {
+      "class": "presence-event",
+      "declared_operator_direction": "any",
+      "instances": [
+        "researcher",
+        "critic",
+        "historian",
+        "linguist"
+      ],
+      "present_source": null,
+      "present_source_note": "SignalBus/SignalDispatcher are unimplemented skeletons; researcher + critic declare emits of this exact name",
+      "required_input": "named signal/event present at evaluation time",
+      "satisfiability": "unsatisfiable-without-new-surface"
+    },
+    "ethical_violation_detected": {
+      "class": "presence-event",
+      "declared_operator_direction": "any",
+      "instances": [
+        "ethicist"
+      ],
+      "present_source": null,
+      "present_source_note": "unimplemented signal layer; ethicist declares emits of this exact name",
+      "required_input": "named signal/event present at evaluation time",
+      "satisfiability": "unsatisfiable-without-new-surface"
+    },
+    "high_risk": {
+      "class": "numeric-threshold-context",
+      "declared_operator_direction": ">=",
+      "instances": [
+        "analyst:0.7",
+        "researcher:0.6",
+        "safety_officer:0.5",
+        "strategist:0.6"
+      ],
+      "present_source": null,
+      "present_source_note": "ExecutionContext.risk_level is a categorical string ('low' default); no numeric risk score exists engine-side",
+      "required_input": "numeric risk score >= threshold",
+      "satisfiability": "satisfiable-with-derivation"
+    },
+    "low_clarity": {
+      "class": "numeric-quality-analysis",
+      "declared_operator_direction": "<=",
+      "instances": [
+        "linguist:0.5"
+      ],
+      "present_source": null,
+      "present_source_note": "no clarity analyser exists",
+      "required_input": "clarity score <= threshold",
+      "satisfiability": "unsatisfiable-without-new-surface"
+    },
+    "low_confidence": {
+      "class": "numeric-threshold-result",
+      "declared_operator_direction": "<=",
+      "instances": [
+        "critic:0.4"
+      ],
+      "present_source": "PersonaExecutionResult.confidence (post-execution state)",
+      "present_source_note": "post-execution trigger evaluation semantics do not exist; evaluate_post_execution_behaviour recomputes pre-state only",
+      "required_input": "numeric confidence <= threshold (post-execution)",
+      "satisfiability": "satisfiable-with-derivation"
+    },
+    "low_context": {
+      "class": "numeric-quality-analysis",
+      "declared_operator_direction": "<=",
+      "instances": [
+        "historian:0.5"
+      ],
+      "present_source": null,
+      "present_source_note": "no context-sufficiency analyser exists",
+      "required_input": "context sufficiency score <= threshold",
+      "satisfiability": "unsatisfiable-without-new-surface"
+    },
+    "low_feasibility": {
+      "class": "numeric-quality-analysis",
+      "declared_operator_direction": "<=",
+      "instances": [
+        "engineer:0.5"
+      ],
+      "present_source": null,
+      "present_source_note": "no feasibility analyser exists",
+      "required_input": "feasibility score <= threshold",
+      "satisfiability": "unsatisfiable-without-new-surface"
+    },
+    "low_risk": {
+      "class": "numeric-threshold-context",
+      "declared_operator_direction": "<=",
+      "instances": [
+        "creative:0.3"
+      ],
+      "present_source": null,
+      "present_source_note": "as high_risk \u2014 no numeric risk source",
+      "required_input": "numeric risk score <= threshold",
+      "satisfiability": "satisfiable-with-derivation"
+    },
+    "low_structure": {
+      "class": "numeric-quality-analysis",
+      "declared_operator_direction": "<=",
+      "instances": [
+        "librarian:0.5"
+      ],
+      "present_source": null,
+      "present_source_note": "no structure analyser exists",
+      "required_input": "structure score <= threshold",
+      "satisfiability": "unsatisfiable-without-new-surface"
+    },
+    "missing_constraints": {
+      "class": "presence-event",
+      "declared_operator_direction": "any",
+      "instances": [
+        "engineer"
+      ],
+      "present_source": null,
+      "present_source_note": "engineer declares emits 'constraint_gap_detected' \u2014 vocabulary mismatch with the trigger name",
+      "required_input": "named signal/event present at evaluation time",
+      "satisfiability": "unsatisfiable-without-new-surface"
+    },
+    "missing_metadata": {
+      "class": "presence-event",
+      "declared_operator_direction": "any",
+      "instances": [
+        "librarian"
+      ],
+      "present_source": null,
+      "present_source_note": "librarian declares emits 'metadata_missing' \u2014 vocabulary mismatch with the trigger name",
+      "required_input": "named signal/event present at evaluation time",
+      "satisfiability": "unsatisfiable-without-new-surface"
+    },
+    "multi_option": {
+      "class": "numeric-count-analysis",
+      "declared_operator_direction": ">=",
+      "instances": [
+        "optimiser:2"
+      ],
+      "present_source": null,
+      "present_source_note": "no option-count analyser exists",
+      "required_input": "option count >= threshold",
+      "satisfiability": "unsatisfiable-without-new-surface"
+    },
+    "resource_constraint": {
+      "class": "presence-event",
+      "declared_operator_direction": "any",
+      "instances": [
+        "optimiser"
+      ],
+      "present_source": null,
+      "present_source_note": "no producer; no matching emits entry",
+      "required_input": "named signal/event present at evaluation time",
+      "satisfiability": "unsatisfiable-without-new-surface"
+    },
+    "unsafe_argument_detected": {
+      "class": "presence-event",
+      "declared_operator_direction": "any",
+      "instances": [
+        "safety_officer"
+      ],
+      "present_source": null,
+      "present_source_note": "unimplemented signal layer; safety_officer declares emits of this exact name",
+      "required_input": "named signal/event present at evaluation time",
+      "satisfiability": "unsatisfiable-without-new-surface"
+    },
+    "user_intent": {
+      "class": "categorical-context",
+      "declared_operator_direction": "==",
+      "instances": [
+        "creative:'creative'"
+      ],
+      "present_source": null,
+      "present_source_note": "user_intent is the verbatim query; no deterministic intent classifier exists (query_normalizer is canonicalisation-only)",
+      "required_input": "classified intent == declared value",
+      "satisfiability": "satisfiable-with-derivation"
+    }
+  },
+  "unclassified_declared_types": []
+}

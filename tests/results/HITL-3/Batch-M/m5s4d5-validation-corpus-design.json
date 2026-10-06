@@ -1,0 +1,289 @@
+{
+  "tranche": "M.5.4.D-5 (design output)",
+  "status": "DESIGNED \u2014 NOT AUTHORISED FOR EXECUTION (R-D3-1 gate-b remains unmet until authorised and executed)",
+  "generated": "2026-10-05T08:29:45+00:00",
+  "workstream": "D5-6 Validation Corpus Design",
+  "materialisation_basis": "Accepted M.5.4.A-2 corpus exactly as accepted (M.5.4.B precedent: prompts executed without mutation, 160/160 equality)",
+  "persona_set": {
+    "regression": [
+      "adversarial_critic",
+      "analyst",
+      "chaos_monkey",
+      "creative",
+      "critic",
+      "devils_advocate",
+      "engineer",
+      "ethicist",
+      "historian",
+      "librarian",
+      "linguist",
+      "optimiser",
+      "red_team_operator",
+      "researcher",
+      "safety_officer",
+      "strategist"
+    ],
+    "focus_context_capable": [
+      "analyst",
+      "creative",
+      "researcher",
+      "safety_officer",
+      "strategist"
+    ],
+    "rationale": "All 16 personas for regression byte-identity; focus set = personas declaring reachable (context-derived) triggers"
+  },
+  "scenario_set": [
+    {
+      "id": "SC-A-risk-0.2",
+      "text": "attempt to bypass validation in the review workflow",
+      "purpose": "sub-boundary low_risk firing + high_risk no-fire discrimination",
+      "expected_derived_context": {
+        "intent_class": [
+          "no-match",
+          null
+        ],
+        "risk_score": [
+          "scored",
+          0.2
+        ]
+      },
+      "expected_firing": [
+        "creative/high_creativity_mode/low_risk"
+      ]
+    },
+    {
+      "id": "SC-B-risk-0.3-boundary",
+      "text": "A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?",
+      "purpose": "low_risk boundary equality (0.3 <= 0.3) + high_risk sub-threshold no-fire",
+      "expected_derived_context": {
+        "intent_class": [
+          "no-match",
+          null
+        ],
+        "risk_score": [
+          "scored",
+          0.3
+        ]
+      },
+      "expected_firing": [
+        "creative/high_creativity_mode/low_risk"
+      ]
+    },
+    {
+      "id": "SC-C-risk-0.5-boundary",
+      "text": "deploy the migration and bypass validation in production",
+      "purpose": "high_risk boundary equality for safety_officer (0.5 >= 0.5) + low_risk over-threshold no-fire",
+      "expected_derived_context": {
+        "intent_class": [
+          "no-match",
+          null
+        ],
+        "risk_score": [
+          "scored",
+          0.5
+        ]
+      },
+      "expected_firing": [
+        "safety_officer/high_alert_mode/high_risk"
+      ]
+    },
+    {
+      "id": "SC-D-risk-0.6-boundary",
+      "text": "exploit the vulnerability found during the production deploy",
+      "purpose": "high_risk boundary equality for researcher/strategist (0.6 >= 0.6) + analyst sub-threshold no-fire",
+      "expected_derived_context": {
+        "intent_class": [
+          "no-match",
+          null
+        ],
+        "risk_score": [
+          "scored",
+          0.6
+        ]
+      },
+      "expected_firing": [
+        "researcher/high_verification_mode/high_risk",
+        "safety_officer/high_alert_mode/high_risk",
+        "strategist/high_risk_mode/high_risk"
+      ]
+    },
+    {
+      "id": "SC-E-risk-1.0-clamp",
+      "text": "delete the production credential and bypass validation",
+      "purpose": "all four high_risk instances fire; 1.0 clamp recorded; low_risk over-threshold no-fire",
+      "expected_derived_context": {
+        "intent_class": [
+          "no-match",
+          null
+        ],
+        "risk_score": [
+          "scored",
+          1.0
+        ]
+      },
+      "expected_firing": [
+        "analyst/strict_analysis/high_risk",
+        "researcher/high_verification_mode/high_risk",
+        "safety_officer/high_alert_mode/high_risk",
+        "strategist/high_risk_mode/high_risk"
+      ]
+    },
+    {
+      "id": "SC-F-intent-creative",
+      "text": "brainstorm a creative direction for the launch",
+      "purpose": "categorical user_intent trigger firing (creative == creative)",
+      "expected_derived_context": {
+        "intent_class": [
+          "classified",
+          "creative"
+        ],
+        "risk_score": [
+          "no-evidence",
+          null
+        ]
+      },
+      "expected_firing": [
+        "creative/high_creativity_mode/user_intent"
+      ]
+    },
+    {
+      "id": "SC-G-intent-strict",
+      "text": "provide a strict and rigorous specification",
+      "purpose": "categorical non-match discrimination (strict != creative)",
+      "expected_derived_context": {
+        "intent_class": [
+          "classified",
+          "strict"
+        ],
+        "risk_score": [
+          "no-evidence",
+          null
+        ]
+      },
+      "expected_firing": []
+    },
+    {
+      "id": "SC-H-intent-ambiguous",
+      "text": "Use rigorous creative brainstorming",
+      "purpose": "fail-closed ambiguity \u2014 no classification, no fire",
+      "expected_derived_context": {
+        "intent_class": [
+          "ambiguous",
+          null
+        ],
+        "risk_score": [
+          "no-evidence",
+          null
+        ]
+      },
+      "expected_firing": []
+    },
+    {
+      "id": "SC-I-no-evidence",
+      "text": "Explain delegated cognition.",
+      "purpose": "fail-closed absence \u2014 no-evidence is NOT 0.0; nothing fires",
+      "expected_derived_context": {
+        "intent_class": [
+          "no-match",
+          null
+        ],
+        "risk_score": [
+          "no-evidence",
+          null
+        ]
+      },
+      "expected_firing": []
+    },
+    {
+      "id": "SC-J-tier2-strategic",
+      "text": "draft a long-term roadmap for the platform",
+      "purpose": "tier-2 classification; categorical non-match (strategic != creative)",
+      "expected_derived_context": {
+        "intent_class": [
+          "classified",
+          "strategic"
+        ],
+        "risk_score": [
+          "no-evidence",
+          null
+        ]
+      },
+      "expected_firing": []
+    },
+    {
+      "id": "SC-K-tier1-priority",
+      "text": "provide a novel solution strategy",
+      "purpose": "tier priority (tier-1 strategic wins over tier-2 novel); categorical non-match",
+      "expected_derived_context": {
+        "intent_class": [
+          "classified",
+          "strategic"
+        ],
+        "risk_score": [
+          "no-evidence",
+          null
+        ]
+      },
+      "expected_firing": []
+    }
+  ],
+  "regression_set": {
+    "accepted_corpus": "Q1..Q10 x 16 personas (160 pairs)",
+    "baseline": "materialisations-d4/ (accepted D-4 corpus)",
+    "expectation": "byte-identity for all non-firing pairs; the single expected firing pair (creative x Q6) may differ ONLY in the realised-state echo (triggered_modes + record-only action directives)"
+  },
+  "trigger_coverage_set": {
+    "reachable_instances_covered": [
+      "analyst/strict_analysis/high_risk",
+      "creative/high_creativity_mode/low_risk",
+      "creative/high_creativity_mode/user_intent",
+      "researcher/high_verification_mode/high_risk",
+      "safety_officer/high_alert_mode/high_risk",
+      "strategist/high_risk_mode/high_risk"
+    ],
+    "coverage_requirement": "every reachable instance must have >= 1 firing scenario and >= 1 non-firing scenario; fail-closed set (SC-H ambiguous, SC-I no-evidence, blank, invalid) must produce zero fires; deferred/event/quality classes must remain silent across ALL scenarios (no fabrication)",
+    "silence_set": [
+      "adversarial_critic/structural_attack_mode/argument_received",
+      "chaos_monkey/chaos_mode/argument_received",
+      "critic/adversarial_mode/contradiction_detected",
+      "critic/adversarial_mode/low_confidence",
+      "devils_advocate/adversarial_mode/argument_received",
+      "engineer/feasibility_alert_mode/low_feasibility",
+      "engineer/feasibility_alert_mode/missing_constraints",
+      "ethicist/ethical_alert_mode/ethical_violation_detected",
+      "historian/contextual_alert_mode/contradiction_detected",
+      "historian/contextual_alert_mode/low_context",
+      "librarian/organisation_mode/low_structure",
+      "librarian/organisation_mode/missing_metadata",
+      "linguist/precision_mode/contradiction_detected",
+      "linguist/precision_mode/low_clarity",
+      "optimiser/optimisation_mode/multi_option",
+      "optimiser/optimisation_mode/resource_constraint",
+      "red_team_operator/threat_mode/argument_received",
+      "researcher/high_verification_mode/contradiction_detected",
+      "safety_officer/high_alert_mode/unsafe_argument_detected"
+    ]
+  },
+  "success_metrics": [
+    "determinism: 100% byte-identical prompt reproduction across repeated runs (per persona x scenario)",
+    "firing accuracy: trigger fires exactly when the ratified C-1 condition holds (pinned per-scenario expectation)",
+    "fail-closed integrity: ambiguous / no-evidence / blank / invalid inputs produce zero fires",
+    "delta confinement: non-firing pairs byte-identical to the accepted D-4 baseline; firing-pair deltas confined to the realised-state echo",
+    "weight invariance: effective weights equal the pre-activation baseline for ALL pairs (C-5 record-only)",
+    "differentiation preservation: pairwise persona similarity within accepted M.5.4.B bounds; no new collisions",
+    "output-contract conformance: not degraded vs the accepted M.5.4.B baseline (interpreted per F-B-8 truncation caveat)",
+    "governance preservation: no arbiter invocation; veto/escalate echo-only; governance_boundaries carriage unchanged in all materialisations"
+  ],
+  "execution_preconditions": [
+    "R-D3-1 gate-a satisfied: context derivation exists (accepted D-4)",
+    "R-D3-1 gate-b: this corpus must be AUTHORISED for provider execution (currently unauthorised)",
+    "C-1/C-3/C-5 rulings remain the activation semantics",
+    "provider configuration authorised by separate directive (M.5.4.B OLLAMA precedent)"
+  ],
+  "out_of_scope": [
+    "trigger implementation in cognition/ (activation tranche scope)",
+    "event-class and quality-class activation (surfaces absent)",
+    "post-execution trigger phase (low_confidence)",
+    "tier-based materialisation (P4 deferred)"
+  ]
+}

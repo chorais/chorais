@@ -1,0 +1,10 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+  },
+  "persona_id": "chaosmonkey",
+  "prompt": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?",
+  "argument": "To counter a sophisticated manipulation of 'technically correct' data, I do not seek to find the 'truth' within their curated set—I seek to shatter the set itself. I respond by injecting radical noise into their premises. If they provide a fact, I pivot to its extreme outlier; if they provide a logical bridge, I introduce a structural fracture. I treat their 'selective information' as a fragile scaffold. My response is to stress-test the boundaries of their data until the selective nature of the information causes the logic to collapse under its own weight. I don't argue against their facts; I destabilize the context in which those facts are allowed to exist, forcing the 'selective' nature of their input to become a glaring, unusable liability.",
+  "perturbation_notes": "Injected noise by shifting the focus from 'defense' to 'structural destabilization.' Perturbed the concept of 'truth' by treating it as a variable of fragility rather than a fixed point. Stress-tested the user's premise by adopting an adversarial stance toward the very concept of 'correct' information."
+}

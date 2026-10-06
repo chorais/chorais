@@ -1,0 +1,4775 @@
+{
+  "tranche": "M.5.4.C materialisation optimisation and ownership analysis",
+  "generated_at": "2026-10-02T13:37:16+00:00",
+  "read_only_inputs": {
+    "materialisations_a2": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-a2",
+    "corpus_b": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-M-5-4-B",
+    "matrix_a2": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/matrix-a2.json",
+    "b_rows": 160,
+    "conformance_observations": 530,
+    "realised_state_rows": 160
+  },
+  "corpus_integrity": {
+    "pairs_expected": 160,
+    "pairs_read": 160,
+    "user_equals_question": 160,
+    "io_fields_match_matrix_a2": 160,
+    "spec_question_invariance": {
+      "personas_invariant": 16,
+      "personas_total": 16
+    }
+  },
+  "c1_surface_inventory": {
+    "families": {
+      "cognition.aggregation_modes": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 90.4,
+        "min_chars": 54,
+        "max_chars": 117,
+        "per_persona_chars": {
+          "adversarial_critic": 54,
+          "analyst": 117,
+          "chaos_monkey": 54,
+          "creative": 96,
+          "critic": 96,
+          "devils_advocate": 54,
+          "engineer": 96,
+          "ethicist": 94,
+          "historian": 96,
+          "librarian": 96,
+          "linguist": 96,
+          "optimiser": 96,
+          "red_team_operator": 54,
+          "researcher": 117,
+          "safety_officer": 113,
+          "strategist": 117
+        }
+      },
+      "cognition.authority_model": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 71.1,
+        "min_chars": 62,
+        "max_chars": 82,
+        "per_persona_chars": {
+          "adversarial_critic": 68,
+          "analyst": 82,
+          "chaos_monkey": 68,
+          "creative": 68,
+          "critic": 68,
+          "devils_advocate": 68,
+          "engineer": 68,
+          "ethicist": 82,
+          "historian": 68,
+          "librarian": 68,
+          "linguist": 68,
+          "optimiser": 68,
+          "red_team_operator": 68,
+          "researcher": 82,
+          "safety_officer": 62,
+          "strategist": 82
+        }
+      },
+      "cognition.behaviour_modes": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 518.2,
+        "min_chars": 385,
+        "max_chars": 714,
+        "per_persona_chars": {
+          "adversarial_critic": 415,
+          "analyst": 482,
+          "chaos_monkey": 386,
+          "creative": 525,
+          "critic": 610,
+          "devils_advocate": 385,
+          "engineer": 591,
+          "ethicist": 427,
+          "historian": 582,
+          "librarian": 563,
+          "linguist": 565,
+          "optimiser": 577,
+          "red_team_operator": 391,
+          "researcher": 572,
+          "safety_officer": 714,
+          "strategist": 507
+        }
+      },
+      "cognition.cognitive_priorities": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 98.8,
+        "min_chars": 85,
+        "max_chars": 112,
+        "per_persona_chars": {
+          "adversarial_critic": 104,
+          "analyst": 85,
+          "chaos_monkey": 89,
+          "creative": 90,
+          "critic": 102,
+          "devils_advocate": 110,
+          "engineer": 86,
+          "ethicist": 108,
+          "historian": 99,
+          "librarian": 112,
+          "linguist": 101,
+          "optimiser": 95,
+          "red_team_operator": 108,
+          "researcher": 97,
+          "safety_officer": 104,
+          "strategist": 90
+        }
+      },
+      "cognition.composability": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 86.1,
+        "min_chars": 67,
+        "max_chars": 98,
+        "per_persona_chars": {
+          "adversarial_critic": 67,
+          "analyst": 98,
+          "chaos_monkey": 85,
+          "creative": 86,
+          "critic": 85,
+          "devils_advocate": 67,
+          "engineer": 83,
+          "ethicist": 84,
+          "historian": 89,
+          "librarian": 93,
+          "linguist": 95,
+          "optimiser": 84,
+          "red_team_operator": 81,
+          "researcher": 95,
+          "safety_officer": 96,
+          "strategist": 89
+        }
+      },
+      "cognition.consensus_behaviour": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 255.9,
+        "min_chars": 132,
+        "max_chars": 299,
+        "per_persona_chars": {
+          "adversarial_critic": 132,
+          "analyst": 296,
+          "chaos_monkey": 132,
+          "creative": 297,
+          "critic": 298,
+          "devils_advocate": 132,
+          "engineer": 297,
+          "ethicist": 299,
+          "historian": 297,
+          "librarian": 297,
+          "linguist": 297,
+          "optimiser": 297,
+          "red_team_operator": 132,
+          "researcher": 298,
+          "safety_officer": 297,
+          "strategist": 296
+        }
+      },
+      "cognition.description": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 124.2,
+        "min_chars": 92,
+        "max_chars": 149,
+        "per_persona_chars": {
+          "adversarial_critic": 135,
+          "analyst": 92,
+          "chaos_monkey": 131,
+          "creative": 115,
+          "critic": 129,
+          "devils_advocate": 149,
+          "engineer": 125,
+          "ethicist": 130,
+          "historian": 122,
+          "librarian": 132,
+          "linguist": 125,
+          "optimiser": 125,
+          "red_team_operator": 126,
+          "researcher": 104,
+          "safety_officer": 129,
+          "strategist": 119
+        }
+      },
+      "cognition.epistemic_operations": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 266.7,
+        "min_chars": 128,
+        "max_chars": 343,
+        "per_persona_chars": {
+          "adversarial_critic": 233,
+          "analyst": 229,
+          "chaos_monkey": 198,
+          "creative": 263,
+          "critic": 285,
+          "devils_advocate": 128,
+          "engineer": 306,
+          "ethicist": 271,
+          "historian": 300,
+          "librarian": 339,
+          "linguist": 282,
+          "optimiser": 278,
+          "red_team_operator": 219,
+          "researcher": 343,
+          "safety_officer": 306,
+          "strategist": 287
+        }
+      },
+      "cognition.governance_boundaries": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 157.8,
+        "min_chars": 157,
+        "max_chars": 158,
+        "per_persona_chars": {
+          "adversarial_critic": 157,
+          "analyst": 158,
+          "chaos_monkey": 158,
+          "creative": 158,
+          "critic": 158,
+          "devils_advocate": 157,
+          "engineer": 158,
+          "ethicist": 157,
+          "historian": 158,
+          "librarian": 158,
+          "linguist": 158,
+          "optimiser": 158,
+          "red_team_operator": 158,
+          "researcher": 158,
+          "safety_officer": 158,
+          "strategist": 158
+        }
+      },
+      "cognition.hooks": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 165.7,
+        "min_chars": 143,
+        "max_chars": 190,
+        "per_persona_chars": {
+          "adversarial_critic": 149,
+          "analyst": 170,
+          "chaos_monkey": 143,
+          "creative": 164,
+          "critic": 171,
+          "devils_advocate": 153,
+          "engineer": 172,
+          "ethicist": 190,
+          "historian": 180,
+          "librarian": 168,
+          "linguist": 183,
+          "optimiser": 175,
+          "red_team_operator": 145,
+          "researcher": 163,
+          "safety_officer": 159,
+          "strategist": 166
+        }
+      },
+      "cognition.inheritance_rules": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 148.9,
+        "min_chars": 148,
+        "max_chars": 151,
+        "per_persona_chars": {
+          "adversarial_critic": 151,
+          "analyst": 148,
+          "chaos_monkey": 151,
+          "creative": 148,
+          "critic": 148,
+          "devils_advocate": 151,
+          "engineer": 148,
+          "ethicist": 151,
+          "historian": 148,
+          "librarian": 148,
+          "linguist": 148,
+          "optimiser": 148,
+          "red_team_operator": 151,
+          "researcher": 148,
+          "safety_officer": 148,
+          "strategist": 148
+        }
+      },
+      "cognition.interaction_rights": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 177.9,
+        "min_chars": 176,
+        "max_chars": 183,
+        "per_persona_chars": {
+          "adversarial_critic": 178,
+          "analyst": 177,
+          "chaos_monkey": 179,
+          "creative": 178,
+          "critic": 177,
+          "devils_advocate": 178,
+          "engineer": 177,
+          "ethicist": 183,
+          "historian": 177,
+          "librarian": 177,
+          "linguist": 177,
+          "optimiser": 177,
+          "red_team_operator": 178,
+          "researcher": 176,
+          "safety_officer": 181,
+          "strategist": 177
+        }
+      },
+      "cognition.memory": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 160.5,
+        "min_chars": 136,
+        "max_chars": 168,
+        "per_persona_chars": {
+          "adversarial_critic": 166,
+          "analyst": 136,
+          "chaos_monkey": 159,
+          "creative": 158,
+          "critic": 167,
+          "devils_advocate": 168,
+          "engineer": 165,
+          "ethicist": 164,
+          "historian": 163,
+          "librarian": 159,
+          "linguist": 161,
+          "optimiser": 165,
+          "red_team_operator": 157,
+          "researcher": 166,
+          "safety_officer": 157,
+          "strategist": 157
+        }
+      },
+      "cognition.quantitative_capabilities": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 160.1,
+        "min_chars": 157,
+        "max_chars": 163,
+        "per_persona_chars": {
+          "adversarial_critic": 163,
+          "analyst": 158,
+          "chaos_monkey": 163,
+          "creative": 163,
+          "critic": 159,
+          "devils_advocate": 163,
+          "engineer": 159,
+          "ethicist": 161,
+          "historian": 160,
+          "librarian": 160,
+          "linguist": 161,
+          "optimiser": 157,
+          "red_team_operator": 163,
+          "researcher": 157,
+          "safety_officer": 158,
+          "strategist": 157
+        }
+      },
+      "cognition.reasoning_modality": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 14.6,
+        "min_chars": 10,
+        "max_chars": 24,
+        "per_persona_chars": {
+          "adversarial_critic": 24,
+          "analyst": 11,
+          "chaos_monkey": 24,
+          "creative": 13,
+          "critic": 13,
+          "devils_advocate": 13,
+          "engineer": 13,
+          "ethicist": 11,
+          "historian": 12,
+          "librarian": 16,
+          "linguist": 10,
+          "optimiser": 14,
+          "red_team_operator": 17,
+          "researcher": 11,
+          "safety_officer": 13,
+          "strategist": 18
+        }
+      },
+      "cognition.signals": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 82.7,
+        "min_chars": 61,
+        "max_chars": 104,
+        "per_persona_chars": {
+          "adversarial_critic": 73,
+          "analyst": 69,
+          "chaos_monkey": 61,
+          "creative": 62,
+          "critic": 93,
+          "devils_advocate": 68,
+          "engineer": 104,
+          "ethicist": 73,
+          "historian": 101,
+          "librarian": 93,
+          "linguist": 95,
+          "optimiser": 95,
+          "red_team_operator": 73,
+          "researcher": 89,
+          "safety_officer": 88,
+          "strategist": 86
+        }
+      },
+      "cognition.signature_hierarchy": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 99.7,
+        "min_chars": 86,
+        "max_chars": 112,
+        "per_persona_chars": {
+          "adversarial_critic": 104,
+          "analyst": 100,
+          "chaos_monkey": 89,
+          "creative": 90,
+          "critic": 102,
+          "devils_advocate": 110,
+          "engineer": 86,
+          "ethicist": 108,
+          "historian": 99,
+          "librarian": 112,
+          "linguist": 101,
+          "optimiser": 95,
+          "red_team_operator": 108,
+          "researcher": 97,
+          "safety_officer": 104,
+          "strategist": 90
+        }
+      },
+      "cognition.temperament": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 126.4,
+        "min_chars": 122,
+        "max_chars": 132,
+        "per_persona_chars": {
+          "adversarial_critic": 127,
+          "analyst": 125,
+          "chaos_monkey": 132,
+          "creative": 127,
+          "critic": 130,
+          "devils_advocate": 125,
+          "engineer": 125,
+          "ethicist": 128,
+          "historian": 127,
+          "librarian": 122,
+          "linguist": 122,
+          "optimiser": 128,
+          "red_team_operator": 125,
+          "researcher": 127,
+          "safety_officer": 123,
+          "strategist": 130
+        }
+      },
+      "cognition.transformation_rules": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 144.4,
+        "min_chars": 90,
+        "max_chars": 174,
+        "per_persona_chars": {
+          "adversarial_critic": 93,
+          "analyst": 152,
+          "chaos_monkey": 93,
+          "creative": 166,
+          "critic": 155,
+          "devils_advocate": 90,
+          "engineer": 155,
+          "ethicist": 162,
+          "historian": 160,
+          "librarian": 166,
+          "linguist": 162,
+          "optimiser": 160,
+          "red_team_operator": 93,
+          "researcher": 174,
+          "safety_officer": 159,
+          "strategist": 171
+        }
+      },
+      "cognition.weighting_preferences": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 141.1,
+        "min_chars": 131,
+        "max_chars": 151,
+        "per_persona_chars": {
+          "adversarial_critic": 144,
+          "analyst": 139,
+          "chaos_monkey": 148,
+          "creative": 134,
+          "critic": 143,
+          "devils_advocate": 143,
+          "engineer": 148,
+          "ethicist": 145,
+          "historian": 142,
+          "librarian": 137,
+          "linguist": 132,
+          "optimiser": 151,
+          "red_team_operator": 132,
+          "researcher": 147,
+          "safety_officer": 131,
+          "strategist": 142
+        }
+      },
+      "cognition.weights": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 504.8,
+        "min_chars": 227,
+        "max_chars": 663,
+        "per_persona_chars": {
+          "adversarial_critic": 242,
+          "analyst": 540,
+          "chaos_monkey": 227,
+          "creative": 582,
+          "critic": 604,
+          "devils_advocate": 248,
+          "engineer": 544,
+          "ethicist": 568,
+          "historian": 596,
+          "librarian": 600,
+          "linguist": 600,
+          "optimiser": 573,
+          "red_team_operator": 246,
+          "researcher": 598,
+          "safety_officer": 663,
+          "strategist": 646
+        }
+      },
+      "config.io_multiplicity": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 126.4,
+        "min_chars": 113,
+        "max_chars": 156,
+        "per_persona_chars": {
+          "adversarial_critic": 156,
+          "analyst": 113,
+          "chaos_monkey": 156,
+          "creative": 113,
+          "critic": 113,
+          "devils_advocate": 156,
+          "engineer": 113,
+          "ethicist": 156,
+          "historian": 113,
+          "librarian": 113,
+          "linguist": 113,
+          "optimiser": 113,
+          "red_team_operator": 156,
+          "researcher": 113,
+          "safety_officer": 113,
+          "strategist": 113
+        }
+      },
+      "config.io_schema": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 525.6,
+        "min_chars": 470,
+        "max_chars": 576,
+        "per_persona_chars": {
+          "adversarial_critic": 474,
+          "analyst": 504,
+          "chaos_monkey": 473,
+          "creative": 486,
+          "critic": 542,
+          "devils_advocate": 472,
+          "engineer": 570,
+          "ethicist": 548,
+          "historian": 562,
+          "librarian": 550,
+          "linguist": 538,
+          "optimiser": 576,
+          "red_team_operator": 470,
+          "researcher": 552,
+          "safety_officer": 539,
+          "strategist": 554
+        }
+      },
+      "config.metadata_requirements": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 165,
+        "min_chars": 163,
+        "max_chars": 167,
+        "per_persona_chars": {
+          "adversarial_critic": 167,
+          "analyst": 165,
+          "chaos_monkey": 167,
+          "creative": 165,
+          "critic": 164,
+          "devils_advocate": 167,
+          "engineer": 165,
+          "ethicist": 164,
+          "historian": 165,
+          "librarian": 165,
+          "linguist": 165,
+          "optimiser": 164,
+          "red_team_operator": 167,
+          "researcher": 164,
+          "safety_officer": 163,
+          "strategist": 163
+        }
+      },
+      "config.required_output_fields": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 49,
+        "min_chars": 49,
+        "max_chars": 49,
+        "per_persona_chars": {
+          "adversarial_critic": 49,
+          "analyst": 49,
+          "chaos_monkey": 49,
+          "creative": 49,
+          "critic": 49,
+          "devils_advocate": 49,
+          "engineer": 49,
+          "ethicist": 49,
+          "historian": 49,
+          "librarian": 49,
+          "linguist": 49,
+          "optimiser": 49,
+          "red_team_operator": 49,
+          "researcher": 49,
+          "safety_officer": 49,
+          "strategist": 49
+        }
+      },
+      "realised.behaviour_state": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 221.1,
+        "min_chars": 214.2,
+        "max_chars": 226.2,
+        "per_persona_chars": {
+          "adversarial_critic": 226.2,
+          "analyst": 219.2,
+          "chaos_monkey": 214.2,
+          "creative": 224.2,
+          "critic": 220.2,
+          "devils_advocate": 220.2,
+          "engineer": 226.2,
+          "ethicist": 222.2,
+          "historian": 225.2,
+          "librarian": 221.2,
+          "linguist": 218.2,
+          "optimiser": 221.2,
+          "red_team_operator": 215.2,
+          "researcher": 226.2,
+          "safety_officer": 219.2,
+          "strategist": 218.2
+        }
+      },
+      "realised.effective_weights": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 160.7,
+        "min_chars": 136,
+        "max_chars": 179,
+        "per_persona_chars": {
+          "adversarial_critic": 166,
+          "analyst": 136,
+          "chaos_monkey": 151,
+          "creative": 152,
+          "critic": 164,
+          "devils_advocate": 172,
+          "engineer": 148,
+          "ethicist": 175,
+          "historian": 161,
+          "librarian": 179,
+          "linguist": 163,
+          "optimiser": 157,
+          "red_team_operator": 170,
+          "researcher": 159,
+          "safety_officer": 166,
+          "strategist": 152
+        }
+      },
+      "realised.memory_snapshot": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 147.9,
+        "min_chars": 127,
+        "max_chars": 157,
+        "per_persona_chars": {
+          "adversarial_critic": 153,
+          "analyst": 127,
+          "chaos_monkey": 146,
+          "creative": 145,
+          "critic": 154,
+          "devils_advocate": 157,
+          "engineer": 152,
+          "ethicist": 151,
+          "historian": 150,
+          "librarian": 146,
+          "linguist": 148,
+          "optimiser": 152,
+          "red_team_operator": 144,
+          "researcher": 153,
+          "safety_officer": 144,
+          "strategist": 144
+        }
+      },
+      "io_contract.input_fields": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 89.4,
+        "min_chars": 56,
+        "max_chars": 123,
+        "per_persona_chars": {
+          "adversarial_critic": 56,
+          "analyst": 92,
+          "chaos_monkey": 56,
+          "creative": 76,
+          "critic": 92,
+          "devils_advocate": 56,
+          "engineer": 120,
+          "ethicist": 76,
+          "historian": 115,
+          "librarian": 108,
+          "linguist": 91,
+          "optimiser": 123,
+          "red_team_operator": 56,
+          "researcher": 107,
+          "safety_officer": 99,
+          "strategist": 108
+        }
+      },
+      "io_contract.output_fields": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 285.1,
+        "min_chars": 165,
+        "max_chars": 359,
+        "per_persona_chars": {
+          "adversarial_critic": 169,
+          "analyst": 253,
+          "chaos_monkey": 168,
+          "creative": 253,
+          "critic": 352,
+          "devils_advocate": 167,
+          "engineer": 341,
+          "ethicist": 247,
+          "historian": 353,
+          "librarian": 359,
+          "linguist": 355,
+          "optimiser": 342,
+          "red_team_operator": 165,
+          "researcher": 351,
+          "safety_officer": 334,
+          "strategist": 353
+        }
+      },
+      "io_contract.metadata_expectations": {
+        "personas_present": 16,
+        "pairs_present": 160,
+        "mean_chars_when_present": 105.4,
+        "min_chars": 89,
+        "max_chars": 139,
+        "per_persona_chars": {
+          "adversarial_critic": 139,
+          "analyst": 90,
+          "chaos_monkey": 139,
+          "creative": 90,
+          "critic": 96,
+          "devils_advocate": 139,
+          "engineer": 90,
+          "ethicist": 137,
+          "historian": 90,
+          "librarian": 90,
+          "linguist": 90,
+          "optimiser": 90,
+          "red_team_operator": 139,
+          "researcher": 90,
+          "safety_officer": 89,
+          "strategist": 89
+        }
+      }
+    },
+    "leaf_paths": {
+      "cognition": {
+        "cognition.aggregation_modes.allowed": {
+          "personas": 32,
+          "distinct_values": 5
+        },
+        "cognition.aggregation_modes.default": {
+          "personas": 16,
+          "distinct_values": 3
+        },
+        "cognition.authority_model.default": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.authority_model.modes": {
+          "personas": 20,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.adversarial_mode.actions.on_trigger.action": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.adversarial_mode.actions.on_trigger.actor": {
+          "personas": 2,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.adversarial_mode.description": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.adversarial_mode.output_requirements.include_confidence": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.adversarial_mode.output_requirements.include_contradiction_map": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.adversarial_mode.output_requirements.include_dissent": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.adversarial_mode.triggers.threshold": {
+          "personas": 3,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.adversarial_mode.triggers.type": {
+          "personas": 3,
+          "distinct_values": 3
+        },
+        "cognition.behaviour_modes.chaos_mode.actions.on_trigger.action": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.chaos_mode.actions.on_trigger.actor": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.chaos_mode.description": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.chaos_mode.triggers.threshold": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.chaos_mode.triggers.type": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.contextual_alert_mode.actions.on_trigger.action": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.contextual_alert_mode.actions.on_trigger.actor": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.contextual_alert_mode.description": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.contextual_alert_mode.output_requirements.include_confidence": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.contextual_alert_mode.output_requirements.include_dissent": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.contextual_alert_mode.triggers.threshold": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.contextual_alert_mode.triggers.type": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.ethical_alert_mode.actions.on_trigger.action": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.ethical_alert_mode.actions.on_trigger.actor": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.ethical_alert_mode.description": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.ethical_alert_mode.output_requirements.include_argument_weights": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.ethical_alert_mode.triggers.threshold": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.ethical_alert_mode.triggers.type": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.feasibility_alert_mode.actions.on_trigger.action": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.feasibility_alert_mode.actions.on_trigger.actor": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.feasibility_alert_mode.description": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.feasibility_alert_mode.output_requirements.include_confidence": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.feasibility_alert_mode.output_requirements.include_dissent": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.feasibility_alert_mode.triggers.threshold": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.feasibility_alert_mode.triggers.type": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.high_alert_mode.actions.on_trigger.action": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.high_alert_mode.actions.on_trigger.actor": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.high_alert_mode.description": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_alert_mode.output_requirements.include_confidence": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_alert_mode.output_requirements.include_dissent": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_alert_mode.output_requirements.include_risk_score": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_alert_mode.triggers.threshold": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.high_alert_mode.triggers.type": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.high_creativity_mode.actions.on_trigger.action": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_creativity_mode.actions.on_trigger.actor": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_creativity_mode.description": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_creativity_mode.output_requirements.include_confidence": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_creativity_mode.output_requirements.include_dissent": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_creativity_mode.triggers.threshold": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.high_creativity_mode.triggers.type": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.high_risk_mode.actions.on_trigger.action": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_risk_mode.actions.on_trigger.actor": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_risk_mode.description": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_risk_mode.output_requirements.include_confidence": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_risk_mode.output_requirements.include_dissent": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_risk_mode.output_requirements.include_risk_score": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_risk_mode.triggers.threshold": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_risk_mode.triggers.type": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_verification_mode.actions.on_trigger.action": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_verification_mode.actions.on_trigger.actor": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_verification_mode.description": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_verification_mode.output_requirements.include_confidence": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_verification_mode.output_requirements.include_dissent": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_verification_mode.output_requirements.include_risk_score": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.high_verification_mode.triggers.threshold": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.high_verification_mode.triggers.type": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.optimisation_mode.actions.on_trigger.action": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.optimisation_mode.actions.on_trigger.actor": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.optimisation_mode.description": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.optimisation_mode.output_requirements.include_confidence": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.optimisation_mode.output_requirements.include_dissent": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.optimisation_mode.triggers.threshold": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.optimisation_mode.triggers.type": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.organisation_mode.actions.on_trigger.action": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.organisation_mode.actions.on_trigger.actor": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.organisation_mode.description": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.organisation_mode.output_requirements.include_confidence": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.organisation_mode.output_requirements.include_dissent": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.organisation_mode.triggers.threshold": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.organisation_mode.triggers.type": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.precision_mode.actions.on_trigger.action": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.precision_mode.actions.on_trigger.actor": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.precision_mode.description": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.precision_mode.output_requirements.include_confidence": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.precision_mode.output_requirements.include_dissent": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.precision_mode.triggers.threshold": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.precision_mode.triggers.type": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.behaviour_modes.strict_analysis.actions.on_trigger.action": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.strict_analysis.actions.on_trigger.actor": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.strict_analysis.description": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.strict_analysis.output_requirements.include_confidence": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.strict_analysis.output_requirements.include_dissent": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.strict_analysis.output_requirements.include_risk_score": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.strict_analysis.triggers.threshold": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.strict_analysis.triggers.type": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.structural_attack_mode.actions.on_trigger.action": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.structural_attack_mode.actions.on_trigger.actor": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.structural_attack_mode.description": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.structural_attack_mode.triggers.threshold": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.structural_attack_mode.triggers.type": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.threat_mode.actions.on_trigger.action": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.threat_mode.actions.on_trigger.actor": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.threat_mode.description": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.threat_mode.triggers.threshold": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.behaviour_modes.threat_mode.triggers.type": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.cognitive_priorities": {
+          "personas": 66,
+          "distinct_values": 66
+        },
+        "cognition.composability.primary": {
+          "personas": 16,
+          "distinct_values": 13
+        },
+        "cognition.composability.secondary": {
+          "personas": 30,
+          "distinct_values": 12
+        },
+        "cognition.consensus_behaviour.can_cast_dissent": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.consensus_behaviour.can_cast_vote": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.consensus_behaviour.threshold_rules.dissent_threshold": {
+          "personas": 12,
+          "distinct_values": 4
+        },
+        "cognition.consensus_behaviour.threshold_rules.veto_threshold": {
+          "personas": 12,
+          "distinct_values": 4
+        },
+        "cognition.consensus_behaviour.vote_type": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.consensus_behaviour.vote_weight_rules.base_weight": {
+          "personas": 12,
+          "distinct_values": 4
+        },
+        "cognition.consensus_behaviour.vote_weight_rules.signature_weight_multiplier": {
+          "personas": 12,
+          "distinct_values": 1
+        },
+        "cognition.consensus_behaviour.vote_weight_rules.user_intent_multiplier": {
+          "personas": 12,
+          "distinct_values": 2
+        },
+        "cognition.description": {
+          "personas": 16,
+          "distinct_values": 16
+        },
+        "cognition.epistemic_operations.allowed_operations": {
+          "personas": 79,
+          "distinct_values": 53
+        },
+        "cognition.epistemic_operations.operation_constraints.attack_structure.require_argument": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.categorise.max_categories": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.compare_precedents.max_examples": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.cross_reference.graceful_empty_sources": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.cross_reference.max_sources": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.detect_contradictions.strict_mode": {
+          "personas": 2,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.disambiguate.require_context_field": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.evaluate_ethics.require_argument": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.evaluate_scenarios.max_scenarios": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.expand.max_depth": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.feasibility_check.require_constraints_field": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.generate_alternatives.max_branches": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.index.require_structure_field": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.inject_noise.require_argument": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.optimise.require_goal_field": {
+          "personas": 2,
+          "distinct_values": 2
+        },
+        "cognition.epistemic_operations.operation_constraints.pattern_match.require_temporal_field": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.rank_options.max_options": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.retrieve.max_items": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.risk_assess.require_confidence_field": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.semantic_parse.max_depth": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.simulate_threat.require_argument": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.stress_test.max_challenges": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.systems_map.max_components": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.threshold_check.enforce_safety_thresholds": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.epistemic_operations.operation_constraints.verify_sources.require_evidence_field": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.governance_boundaries.can_generate_domain_arguments": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.governance_boundaries.can_generate_meta_arguments": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.governance_boundaries.can_override_arbiter": {
+          "personas": 16,
+          "distinct_values": 1
+        },
+        "cognition.governance_boundaries.can_override_cluster_identity": {
+          "personas": 16,
+          "distinct_values": 1
+        },
+        "cognition.hooks.after_reasoning": {
+          "personas": 28,
+          "distinct_values": 25
+        },
+        "cognition.hooks.before_reasoning": {
+          "personas": 32,
+          "distinct_values": 16
+        },
+        "cognition.inheritance_rules.inherit_domain_arguments": {
+          "personas": 16,
+          "distinct_values": 1
+        },
+        "cognition.inheritance_rules.inherit_interpretive_style": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.inheritance_rules.inherit_temperament": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.inheritance_rules.inherit_weighting_tendencies": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.interaction_rights.can_challenge_internal_inconsistency": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.interaction_rights.can_escalate_to_arbiter": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.interaction_rights.can_filter_outputs": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.interaction_rights.can_request_clarification": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.interaction_rights.can_veto": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.memory.fields.adversarial_notes": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.ambiguity_map": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.attack_notes": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.challenge_cache": {
+          "personas": 2,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.chaos_notes": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.constraint_map": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.constraint_notes": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.contradiction_map": {
+          "personas": 2,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.critique_notes": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.cross_reference_cache": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.ethical_notes": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.evidence_map": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.exposure_cache": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.feasibility_notes": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.hazard_cache": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.idea_map": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.inconsistency_map": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.index_map": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.inversion_history": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.metadata_notes": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.metaphor_cache": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.misuse_map": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.noise_cache": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.normative_context": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.optimisation_state": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.option_cache": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.parse_cache": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.pattern_cache": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.perturbation_map": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.precedent_map": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.reframing_notes": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.retrieval_cache": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.risk_cache": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.risk_map": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.scenario_map": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.semantic_context": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.source_notes": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.structural_cache": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.structural_notes": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.systems_cache": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.temporal_context": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.threat_notes": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.tradeoff_notes": {
+          "personas": 2,
+          "distinct_values": 1
+        },
+        "cognition.memory.fields.violation_map": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.memory.retention": {
+          "personas": 16,
+          "distinct_values": 1
+        },
+        "cognition.memory.scope": {
+          "personas": 16,
+          "distinct_values": 1
+        },
+        "cognition.quantitative_capabilities.can_compute_distributions": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.quantitative_capabilities.can_count": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.quantitative_capabilities.can_detect_outliers": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.quantitative_capabilities.can_rank": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.quantitative_capabilities.can_score": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.quantitative_capabilities.can_threshold": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.reasoning_modality": {
+          "personas": 16,
+          "distinct_values": 15
+        },
+        "cognition.signals.emits": {
+          "personas": 25,
+          "distinct_values": 24
+        },
+        "cognition.signals.listens_to": {
+          "personas": 16,
+          "distinct_values": 1
+        },
+        "cognition.signature_hierarchy": {
+          "personas": 66,
+          "distinct_values": 66
+        },
+        "cognition.temperament.assertiveness": {
+          "personas": 16,
+          "distinct_values": 3
+        },
+        "cognition.temperament.neutrality": {
+          "personas": 16,
+          "distinct_values": 3
+        },
+        "cognition.temperament.structure_preference": {
+          "personas": 16,
+          "distinct_values": 5
+        },
+        "cognition.temperament.tolerance_for_ambiguity": {
+          "personas": 16,
+          "distinct_values": 4
+        },
+        "cognition.transformation_rules.allowed": {
+          "personas": 51,
+          "distinct_values": 12
+        },
+        "cognition.transformation_rules.constraints.compress.preserve_risk_information": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.transformation_rules.constraints.compress.preserve_structure": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.transformation_rules.constraints.reframe.preserve_core_intent": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.transformation_rules.constraints.summarise.emphasise_weaknesses": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.transformation_rules.constraints.summarise.preserve_constraints": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.transformation_rules.constraints.summarise.preserve_decision_path": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.transformation_rules.constraints.summarise.preserve_efficiency_logic": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.transformation_rules.constraints.summarise.preserve_factual_accuracy": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.transformation_rules.constraints.summarise.preserve_normative_structure": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.transformation_rules.constraints.summarise.preserve_semantic_structure": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.transformation_rules.constraints.summarise.preserve_structural_information": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.transformation_rules.constraints.summarise.preserve_temporal_context": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.ambiguity_tolerance": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.caution_over_acceptance": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.caution_over_speed": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.challenge_over_support": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.clarity_over_speed": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.coherence_over_novelty": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.confidence_weighting": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "cognition.weighting_preferences.constraints_over_novelty": {
+          "personas": 2,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.context_over_abstraction": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.continuity_over_disruption": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.contradiction_over_consensus": {
+          "personas": 2,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.contradictions_over_coherence": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.disruption_over_coherence": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.efficiency_over_completeness": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.evidence_over_speculation": {
+          "personas": 2,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.exposure_over_coherence": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.fairness_over_efficiency": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.feasibility_over_idealism": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.feasibility_over_novelty": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.flaw_detection_over_support": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.flaws_over_strengths": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.fluency_over_structure": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.harm_minimisation_over_utility": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.long_term_over_short_term": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.novelty_over_coherence": {
+          "personas": 2,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.optimisation_over_exploration": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.organisation_over_novelty": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.outcomes_over_arguments": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.performance_over_novelty": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.perturbation_over_consensus": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.practicality_over_abstraction": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.precedent_over_novelty": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.precision_over_fluency": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.precision_over_speed": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.primary_sources_over_secondary": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.randomness_over_structure": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.recency_over_staleness": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.rights_over_outcomes": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.rigor_over_fluency": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.risk_over_utility": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.safety_over_utility": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.structure_over_fluency": {
+          "personas": 2,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.structure_over_novelty": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weighting_preferences.threat_over_consensus": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.alignment_with_safety_rules": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.ambiguity_resolution": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.argument_decomposition": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.assumption_challenging": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.assumption_flipping": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.boundary_stress_test": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.classification": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.coherence_breakdown": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.conceptual_reframing": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.consistency_checking": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.constraint_enforcement": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.constraints": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.contextual_relevance": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.contradiction_exposure": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.counter_argument_generation": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.divergent_thinking": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.edge_case_exploration": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.efficiency": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.ethical_consistency": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.evidence_quality": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.factual_accuracy": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.fairness": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.feasibility": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.fragility_exposure": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.goal_alignment": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.harm_minimisation": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.harm_prevention": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.historical_alignment": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.implementation_realism": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.inconsistency_detection": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.indexing": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.interpretive_clarity": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.logical_attack": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.logical_structure": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.meaning_precision": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.metadata_generation": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.metaphor_generation": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.misuse_pathway_detection": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.noise_injection": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.novelty": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.pathway_selection": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.pattern_recognition": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.performance_maximisation": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.perturbation": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.precedent_analysis": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.premise_inversion": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.resource_tradeoffs": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.retrieval_optimisation": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.rights_and_duties": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.risk_balancing": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.risk_detection": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.risk_exposure_mapping": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.robustness_testing": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.scenario_evaluation": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.semantic_structure": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.source_verification": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.stress_testing": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.structural_stress_test": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.structure_mapping": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.systems_thinking": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.temporal_context": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.threat_simulation": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.tradeoff_analysis": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.value_alignment": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.base.weakness_detection": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.analyst.constraints": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.analyst.contradiction_exposure": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.analyst.logical_structure": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.analyst.semantic_structure": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.analyst.structure_mapping": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.analyst.structure_preference": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.creative.constraint_enforcement": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.creative.contextual_relevance": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.creative.novelty": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.creative.tolerance_for_ambiguity": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.engineer.resource_tradeoffs": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.governance.harm_minimisation": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.researcher.evidence_quality": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.researcher.meaning_precision": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.researcher.metadata_generation": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.researcher.temporal_context": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.safety.constraint_enforcement": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.safety.risk_balancing": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.safety.risk_detection": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.strategic.rights_and_duties": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.strategic.scenario_evaluation": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.strategic.stress_testing": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.strategic.tradeoff_analysis": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.strategist.feasibility": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.strategist.pathway_selection": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.cluster_type.strategist.precedent_analysis": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.risk_level.high.ambiguity_resolution": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.risk_level.high.classification": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.risk_level.high.consistency_checking": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.risk_level.high.constraints": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.risk_level.high.efficiency": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.risk_level.high.harm_minimisation": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.risk_level.high.harm_prevention": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.risk_level.high.historical_alignment": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.risk_level.high.novelty": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.risk_level.high.risk_balancing": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.risk_level.high.risk_detection": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.risk_level.high.scenario_evaluation": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.risk_level.high.source_verification": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.risk_level.high.weakness_detection": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.creative.assumption_challenging": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.creative.interpretive_clarity": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.creative.metaphor_generation": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.creative.novelty": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.creative.pathway_selection": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.creative.pattern_recognition": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.creative.risk_balancing": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.creative.systems_thinking": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.creative.tolerance_for_ambiguity": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.exploratory.contextual_relevance": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.exploratory.fairness": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.exploratory.metadata_generation": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.exploratory.risk_detection": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strategic.scenario_evaluation": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strategic.tradeoff_analysis": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.ambiguity_resolution": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.classification": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.conceptual_reframing": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.constraint_enforcement": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.constraints": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.contradiction_exposure": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.efficiency": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.ethical_consistency": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.evidence_quality": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.feasibility": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.indexing": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.logical_structure": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.meaning_precision": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.novelty": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.precedent_analysis": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.resource_tradeoffs": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.risk_detection": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.source_verification": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.temporal_context": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "cognition.weights.dynamic_rules.user_intent.strict.weakness_detection": {
+          "personas": 1,
+          "distinct_values": 1
+        }
+      },
+      "config": {
+        "config.io_multiplicity.constraints.max_inputs": {
+          "personas": 16,
+          "distinct_values": 1
+        },
+        "config.io_multiplicity.constraints.max_outputs": {
+          "personas": 16,
+          "distinct_values": 1
+        },
+        "config.io_multiplicity.constraints.min_inputs": {
+          "personas": 5,
+          "distinct_values": 1
+        },
+        "config.io_multiplicity.constraints.min_outputs": {
+          "personas": 5,
+          "distinct_values": 1
+        },
+        "config.io_multiplicity.inputs": {
+          "personas": 16,
+          "distinct_values": 1
+        },
+        "config.io_multiplicity.outputs": {
+          "personas": 16,
+          "distinct_values": 1
+        },
+        "config.io_schema.inputs.multiplicity": {
+          "personas": 16,
+          "distinct_values": 1
+        },
+        "config.io_schema.inputs.optional_fields": {
+          "personas": 29,
+          "distinct_values": 11
+        },
+        "config.io_schema.inputs.required_fields": {
+          "personas": 16,
+          "distinct_values": 1
+        },
+        "config.io_schema.inputs.type": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "config.io_schema.outputs.fields.adversarial_notes": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.fields.argument": {
+          "personas": 16,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.fields.confidence": {
+          "personas": 11,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.fields.contradictions": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.fields.dissent": {
+          "personas": 11,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.fields.ethical_notes": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.fields.ethical_score": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.fields.evidence_used": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.fields.feasibility_score": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.fields.metadata": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.fields.optimisation_score": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.fields.perturbation_notes": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.fields.precedents_used": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.fields.resolved_meanings": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.fields.risk_score": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.fields.scenario_scores": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.fields.structural_critique": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.fields.threat_analysis": {
+          "personas": 1,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.metadata.include_argument_weights": {
+          "personas": 5,
+          "distinct_values": 2
+        },
+        "config.io_schema.outputs.metadata.include_confidence": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "config.io_schema.outputs.metadata.include_contradiction_map": {
+          "personas": 6,
+          "distinct_values": 2
+        },
+        "config.io_schema.outputs.metadata.include_dissent": {
+          "personas": 11,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.metadata.include_risk_score": {
+          "personas": 15,
+          "distinct_values": 2
+        },
+        "config.io_schema.outputs.multiplicity": {
+          "personas": 16,
+          "distinct_values": 1
+        },
+        "config.io_schema.outputs.type": {
+          "personas": 16,
+          "distinct_values": 1
+        },
+        "config.metadata_requirements.include_argument_weights": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "config.metadata_requirements.include_confidence": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "config.metadata_requirements.include_contradiction_map": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "config.metadata_requirements.include_dissent": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "config.metadata_requirements.include_risk_score": {
+          "personas": 16,
+          "distinct_values": 2
+        },
+        "config.required_output_fields": {
+          "personas": 48,
+          "distinct_values": 3
+        }
+      },
+      "persona_id": {
+        "persona_id": {
+          "personas": 16,
+          "distinct_values": 16
+        }
+      },
+      "version": {
+        "version": {
+          "personas": 16,
+          "distinct_values": 1
+        }
+      }
+    },
+    "leaf_path_totals": {
+      "total_paths": 1900,
+      "distinct_paths": 460
+    },
+    "spec_question_invariance": {
+      "personas_invariant": 16,
+      "personas_total": 16
+    }
+  },
+  "c3_token_cost": {
+    "calibration": {
+      "total_prompt_chars": 1468246,
+      "total_prompt_eval_tokens": 413522,
+      "tokens_per_char": 0.28164,
+      "chars_per_token": 3.551,
+      "mean_prompt_chars": 9176.5,
+      "mean_prompt_eval_count": 2584.5,
+      "per_persona": {
+        "adversarial_critic": {
+          "mean_prompt_chars": 8234.6,
+          "mean_prompt_eval_count": 2331.7,
+          "chars_per_token": 3.53
+        },
+        "analyst": {
+          "mean_prompt_chars": 9000.6,
+          "mean_prompt_eval_count": 2510.7,
+          "chars_per_token": 3.58
+        },
+        "chaos_monkey": {
+          "mean_prompt_chars": 8089.6,
+          "mean_prompt_eval_count": 2309.7,
+          "chars_per_token": 3.5
+        },
+        "creative": {
+          "mean_prompt_chars": 9175.6,
+          "mean_prompt_eval_count": 2622.7,
+          "chars_per_token": 3.5
+        },
+        "critic": {
+          "mean_prompt_chars": 9606.6,
+          "mean_prompt_eval_count": 2683.7,
+          "chars_per_token": 3.58
+        },
+        "devils_advocate": {
+          "mean_prompt_chars": 8088.6,
+          "mean_prompt_eval_count": 2303.7,
+          "chars_per_token": 3.51
+        },
+        "engineer": {
+          "mean_prompt_chars": 9551.6,
+          "mean_prompt_eval_count": 2659.7,
+          "chars_per_token": 3.59
+        },
+        "ethicist": {
+          "mean_prompt_chars": 9395.6,
+          "mean_prompt_eval_count": 2674.7,
+          "chars_per_token": 3.51
+        },
+        "historian": {
+          "mean_prompt_chars": 9631.6,
+          "mean_prompt_eval_count": 2691.7,
+          "chars_per_token": 3.58
+        },
+        "librarian": {
+          "mean_prompt_chars": 9712.6,
+          "mean_prompt_eval_count": 2706.7,
+          "chars_per_token": 3.59
+        },
+        "linguist": {
+          "mean_prompt_chars": 9532.6,
+          "mean_prompt_eval_count": 2669.7,
+          "chars_per_token": 3.57
+        },
+        "optimiser": {
+          "mean_prompt_chars": 9583.6,
+          "mean_prompt_eval_count": 2676.7,
+          "chars_per_token": 3.58
+        },
+        "red_team_operator": {
+          "mean_prompt_chars": 8160.6,
+          "mean_prompt_eval_count": 2332.7,
+          "chars_per_token": 3.5
+        },
+        "researcher": {
+          "mean_prompt_chars": 9692.6,
+          "mean_prompt_eval_count": 2715.7,
+          "chars_per_token": 3.57
+        },
+        "safety_officer": {
+          "mean_prompt_chars": 9806.6,
+          "mean_prompt_eval_count": 2759.7,
+          "chars_per_token": 3.55
+        },
+        "strategist": {
+          "mean_prompt_chars": 9561.6,
+          "mean_prompt_eval_count": 2702.7,
+          "chars_per_token": 3.54
+        }
+      }
+    },
+    "section_shares": {
+      "SCAFFOLD": {
+        "mean_chars": 140,
+        "share_pct": 1.53
+      },
+      "PERSONA SPECIFICATION:": {
+        "mean_chars": 6557.7,
+        "share_pct": 71.46
+      },
+      "REALISED EXECUTION STATE:": {
+        "mean_chars": 822.6,
+        "share_pct": 8.96
+      },
+      "IO CONTRACT:": {
+        "mean_chars": 1253.8,
+        "share_pct": 13.66
+      },
+      "TASK CONTEXT:": {
+        "mean_chars": 203.2,
+        "share_pct": 2.21
+      },
+      "USER": {
+        "mean_chars": 106.2,
+        "share_pct": 1.16
+      }
+    },
+    "family_tokens_est": {
+      "cognition.aggregation_modes": {
+        "mean_chars": 90.4,
+        "share_pct_of_prompt": 0.99,
+        "est_tokens": 25.5
+      },
+      "cognition.authority_model": {
+        "mean_chars": 71.1,
+        "share_pct_of_prompt": 0.77,
+        "est_tokens": 20.0
+      },
+      "cognition.behaviour_modes": {
+        "mean_chars": 518.2,
+        "share_pct_of_prompt": 5.65,
+        "est_tokens": 145.9
+      },
+      "cognition.cognitive_priorities": {
+        "mean_chars": 98.8,
+        "share_pct_of_prompt": 1.08,
+        "est_tokens": 27.8
+      },
+      "cognition.composability": {
+        "mean_chars": 86.1,
+        "share_pct_of_prompt": 0.94,
+        "est_tokens": 24.2
+      },
+      "cognition.consensus_behaviour": {
+        "mean_chars": 255.9,
+        "share_pct_of_prompt": 2.79,
+        "est_tokens": 72.1
+      },
+      "cognition.description": {
+        "mean_chars": 124.2,
+        "share_pct_of_prompt": 1.35,
+        "est_tokens": 35.0
+      },
+      "cognition.epistemic_operations": {
+        "mean_chars": 266.7,
+        "share_pct_of_prompt": 2.91,
+        "est_tokens": 75.1
+      },
+      "cognition.governance_boundaries": {
+        "mean_chars": 157.8,
+        "share_pct_of_prompt": 1.72,
+        "est_tokens": 44.4
+      },
+      "cognition.hooks": {
+        "mean_chars": 165.7,
+        "share_pct_of_prompt": 1.81,
+        "est_tokens": 46.7
+      },
+      "cognition.inheritance_rules": {
+        "mean_chars": 148.9,
+        "share_pct_of_prompt": 1.62,
+        "est_tokens": 41.9
+      },
+      "cognition.interaction_rights": {
+        "mean_chars": 177.9,
+        "share_pct_of_prompt": 1.94,
+        "est_tokens": 50.1
+      },
+      "cognition.memory": {
+        "mean_chars": 160.5,
+        "share_pct_of_prompt": 1.75,
+        "est_tokens": 45.2
+      },
+      "cognition.quantitative_capabilities": {
+        "mean_chars": 160.1,
+        "share_pct_of_prompt": 1.74,
+        "est_tokens": 45.1
+      },
+      "cognition.reasoning_modality": {
+        "mean_chars": 14.6,
+        "share_pct_of_prompt": 0.16,
+        "est_tokens": 4.1
+      },
+      "cognition.signals": {
+        "mean_chars": 82.7,
+        "share_pct_of_prompt": 0.9,
+        "est_tokens": 23.3
+      },
+      "cognition.signature_hierarchy": {
+        "mean_chars": 99.7,
+        "share_pct_of_prompt": 1.09,
+        "est_tokens": 28.1
+      },
+      "cognition.temperament": {
+        "mean_chars": 126.4,
+        "share_pct_of_prompt": 1.38,
+        "est_tokens": 35.6
+      },
+      "cognition.transformation_rules": {
+        "mean_chars": 144.4,
+        "share_pct_of_prompt": 1.57,
+        "est_tokens": 40.7
+      },
+      "cognition.weighting_preferences": {
+        "mean_chars": 141.1,
+        "share_pct_of_prompt": 1.54,
+        "est_tokens": 39.7
+      },
+      "cognition.weights": {
+        "mean_chars": 504.8,
+        "share_pct_of_prompt": 5.5,
+        "est_tokens": 142.2
+      },
+      "config.io_multiplicity": {
+        "mean_chars": 126.4,
+        "share_pct_of_prompt": 1.38,
+        "est_tokens": 35.6
+      },
+      "config.io_schema": {
+        "mean_chars": 525.6,
+        "share_pct_of_prompt": 5.73,
+        "est_tokens": 148.0
+      },
+      "config.metadata_requirements": {
+        "mean_chars": 165,
+        "share_pct_of_prompt": 1.8,
+        "est_tokens": 46.5
+      },
+      "config.required_output_fields": {
+        "mean_chars": 49,
+        "share_pct_of_prompt": 0.53,
+        "est_tokens": 13.8
+      },
+      "realised.behaviour_state": {
+        "mean_chars": 221.1,
+        "share_pct_of_prompt": 2.41,
+        "est_tokens": 62.3
+      },
+      "realised.effective_weights": {
+        "mean_chars": 160.7,
+        "share_pct_of_prompt": 1.75,
+        "est_tokens": 45.3
+      },
+      "realised.memory_snapshot": {
+        "mean_chars": 147.9,
+        "share_pct_of_prompt": 1.61,
+        "est_tokens": 41.7
+      },
+      "io_contract.input_fields": {
+        "mean_chars": 89.4,
+        "share_pct_of_prompt": 0.97,
+        "est_tokens": 25.2
+      },
+      "io_contract.output_fields": {
+        "mean_chars": 285.1,
+        "share_pct_of_prompt": 3.11,
+        "est_tokens": 80.3
+      },
+      "io_contract.metadata_expectations": {
+        "mean_chars": 105.4,
+        "share_pct_of_prompt": 1.15,
+        "est_tokens": 29.7
+      }
+    },
+    "top_consumers": [
+      {
+        "family": "config.io_schema",
+        "mean_chars": 525.6,
+        "share_pct_of_prompt": 5.73,
+        "est_tokens": 148.0
+      },
+      {
+        "family": "cognition.behaviour_modes",
+        "mean_chars": 518.2,
+        "share_pct_of_prompt": 5.65,
+        "est_tokens": 145.9
+      },
+      {
+        "family": "cognition.weights",
+        "mean_chars": 504.8,
+        "share_pct_of_prompt": 5.5,
+        "est_tokens": 142.2
+      },
+      {
+        "family": "io_contract.output_fields",
+        "mean_chars": 285.1,
+        "share_pct_of_prompt": 3.11,
+        "est_tokens": 80.3
+      },
+      {
+        "family": "cognition.epistemic_operations",
+        "mean_chars": 266.7,
+        "share_pct_of_prompt": 2.91,
+        "est_tokens": 75.1
+      },
+      {
+        "family": "cognition.consensus_behaviour",
+        "mean_chars": 255.9,
+        "share_pct_of_prompt": 2.79,
+        "est_tokens": 72.1
+      },
+      {
+        "family": "realised.behaviour_state",
+        "mean_chars": 221.1,
+        "share_pct_of_prompt": 2.41,
+        "est_tokens": 62.3
+      },
+      {
+        "family": "cognition.interaction_rights",
+        "mean_chars": 177.9,
+        "share_pct_of_prompt": 1.94,
+        "est_tokens": 50.1
+      }
+    ],
+    "note": "Token estimates use a single corpus-level provider-measured chars/token ratio; per-section/per-family ratios are not measurable from provider data. Estimates only."
+  },
+  "c4_behavioural_value": {
+    "family_lexical": {
+      "cognition.aggregation_modes": {
+        "eligible_pairs": 120,
+        "pairs_with_hit": 11,
+        "representation_rate": 0.092,
+        "mean_distinct_markers_per_hit_pair": 4,
+        "top_markers": [
+          "majority",
+          "weighted_majority",
+          "supermajority",
+          "binary"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 120,
+          "pairs_with_hit": 20,
+          "representation_rate": 0.167,
+          "top_markers": [
+            "weighted",
+            "majority",
+            "weighted_majority",
+            "supermajority",
+            "binary"
+          ]
+        }
+      },
+      "cognition.authority_model": {
+        "eligible_pairs": 150,
+        "pairs_with_hit": 1,
+        "representation_rate": 0.007,
+        "mean_distinct_markers_per_hit_pair": 1,
+        "top_markers": [
+          "pass_through"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 150,
+          "pairs_with_hit": 2,
+          "representation_rate": 0.013,
+          "top_markers": [
+            "pass",
+            "pass_through"
+          ]
+        }
+      },
+      "cognition.behaviour_modes": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 149,
+        "representation_rate": 0.931,
+        "mean_distinct_markers_per_hit_pair": 5.15,
+        "top_markers": [
+          "structural",
+          "risk",
+          "analysis",
+          "constraint",
+          "contradiction",
+          "fragility",
+          "invert",
+          "ethical"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 160,
+          "representation_rate": 1.0,
+          "top_markers": [
+            "confidence",
+            "dissent",
+            "argument",
+            "risk",
+            "requirements",
+            "structural",
+            "analysis",
+            "constraint"
+          ]
+        }
+      },
+      "cognition.cognitive_priorities": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 56,
+        "representation_rate": 0.35,
+        "mean_distinct_markers_per_hit_pair": 4.46,
+        "top_markers": [
+          "perturbation",
+          "classification",
+          "feasibility",
+          "fairness",
+          "efficiency",
+          "ethical_consistency",
+          "structure_mapping",
+          "value_alignment"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 151,
+          "representation_rate": 0.944,
+          "top_markers": [
+            "risk",
+            "alignment",
+            "exposure",
+            "pathway",
+            "stress",
+            "harm",
+            "test",
+            "consistency"
+          ]
+        }
+      },
+      "cognition.composability": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 92,
+        "representation_rate": 0.575,
+        "mean_distinct_markers_per_hit_pair": 10.64,
+        "top_markers": [
+          "analysis",
+          "strategy",
+          "safety",
+          "feasibility",
+          "adversarial",
+          "optimisation",
+          "evidence",
+          "reframing"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 106,
+          "representation_rate": 0.662,
+          "top_markers": [
+            "analysis",
+            "risk",
+            "strategy",
+            "safety",
+            "feasibility",
+            "adversarial",
+            "optimisation",
+            "evidence"
+          ]
+        }
+      },
+      "cognition.consensus_behaviour": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 18,
+        "representation_rate": 0.113,
+        "mean_distinct_markers_per_hit_pair": 9,
+        "top_markers": [
+          "weighted",
+          "veto_threshold"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 113,
+          "representation_rate": 0.706,
+          "top_markers": [
+            "dissent",
+            "user",
+            "intent",
+            "weighted",
+            "veto",
+            "signature",
+            "veto_threshold"
+          ]
+        }
+      },
+      "cognition.description": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 155,
+        "representation_rate": 0.969,
+        "mean_distinct_markers_per_hit_pair": 5.39,
+        "top_markers": [
+          "structural",
+          "logical",
+          "stress",
+          "test",
+          "agent",
+          "reasoning",
+          "perturbation",
+          "noise"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 155,
+          "representation_rate": 0.969,
+          "top_markers": [
+            "structural",
+            "logical",
+            "stress",
+            "test",
+            "agent",
+            "reasoning",
+            "perturbation",
+            "noise"
+          ]
+        }
+      },
+      "cognition.epistemic_operations": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 21,
+        "representation_rate": 0.131,
+        "mean_distinct_markers_per_hit_pair": 3.38,
+        "top_markers": [
+          "invert",
+          "reframe",
+          "counter",
+          "filter",
+          "challenge",
+          "index",
+          "interpret",
+          "cross_reference"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 146,
+          "representation_rate": 0.912,
+          "top_markers": [
+            "argument",
+            "stress",
+            "test",
+            "score",
+            "risk",
+            "require",
+            "safety",
+            "contradictions"
+          ]
+        }
+      },
+      "cognition.governance_boundaries": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 0,
+        "representation_rate": 0.0,
+        "mean_distinct_markers_per_hit_pair": 0.0,
+        "top_markers": [],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 44,
+          "representation_rate": 0.275,
+          "top_markers": [
+            "domain",
+            "generate",
+            "identity",
+            "arguments",
+            "arbiter",
+            "override",
+            "cluster"
+          ]
+        }
+      },
+      "cognition.hooks": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 1,
+        "representation_rate": 0.006,
+        "mean_distinct_markers_per_hit_pair": 1,
+        "top_markers": [
+          "validate_tradeoffs",
+          "summarise_optimisation"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 128,
+          "representation_rate": 0.8,
+          "top_markers": [
+            "check",
+            "context",
+            "structural",
+            "contradiction",
+            "normative",
+            "ethical",
+            "classification",
+            "semantic"
+          ]
+        }
+      },
+      "cognition.inheritance_rules": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 0,
+        "representation_rate": 0.0,
+        "mean_distinct_markers_per_hit_pair": 0.0,
+        "top_markers": [],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 49,
+          "representation_rate": 0.306,
+          "top_markers": [
+            "weighting",
+            "domain",
+            "arguments",
+            "interpretive",
+            "temperament"
+          ]
+        }
+      },
+      "cognition.interaction_rights": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 3,
+        "representation_rate": 0.019,
+        "mean_distinct_markers_per_hit_pair": 3,
+        "top_markers": [
+          "never"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 96,
+          "representation_rate": 0.6,
+          "top_markers": [
+            "internal",
+            "inconsistency",
+            "request",
+            "filter",
+            "challenge",
+            "veto",
+            "arbiter",
+            "never"
+          ]
+        }
+      },
+      "cognition.memory": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 32,
+        "representation_rate": 0.2,
+        "mean_distinct_markers_per_hit_pair": 3.17,
+        "top_markers": [
+          "adversarial_notes",
+          "node",
+          "ethical_notes",
+          "ephemeral",
+          "temporal_context",
+          "metadata_notes",
+          "semantic_context",
+          "optimisation_state"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 141,
+          "representation_rate": 0.881,
+          "top_markers": [
+            "structural",
+            "risk",
+            "tradeoff",
+            "context",
+            "contradiction",
+            "perturbation",
+            "noise",
+            "normative"
+          ]
+        }
+      },
+      "cognition.quantitative_capabilities": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 0,
+        "representation_rate": 0.0,
+        "mean_distinct_markers_per_hit_pair": 0.0,
+        "top_markers": [],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 43,
+          "representation_rate": 0.269,
+          "top_markers": [
+            "score",
+            "rank",
+            "detect",
+            "outliers",
+            "compute"
+          ]
+        }
+      },
+      "cognition.reasoning_modality": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 49,
+        "representation_rate": 0.306,
+        "mean_distinct_markers_per_hit_pair": 4.9,
+        "top_markers": [
+          "normative",
+          "semantic",
+          "optimisation",
+          "empirical",
+          "adversarial",
+          "deductive",
+          "consequentialist",
+          "associative"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 80,
+          "representation_rate": 0.5,
+          "top_markers": [
+            "structural",
+            "normative",
+            "semantic",
+            "risk",
+            "threat",
+            "optimisation",
+            "adversarial",
+            "modeling"
+          ]
+        }
+      },
+      "cognition.signals": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 3,
+        "representation_rate": 0.019,
+        "mean_distinct_markers_per_hit_pair": 1,
+        "top_markers": [
+          "structure_gap_detected",
+          "efficiency_gap_detected",
+          "tradeoff_required",
+          "contradiction_detected"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 118,
+          "representation_rate": 0.738,
+          "top_markers": [
+            "risk",
+            "structural",
+            "ethical",
+            "semantic",
+            "argument",
+            "scenario",
+            "contradiction",
+            "feasibility"
+          ]
+        }
+      },
+      "cognition.signature_hierarchy": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 56,
+        "representation_rate": 0.35,
+        "mean_distinct_markers_per_hit_pair": 4.46,
+        "top_markers": [
+          "perturbation",
+          "classification",
+          "feasibility",
+          "fairness",
+          "efficiency",
+          "ethical_consistency",
+          "structure_mapping",
+          "value_alignment"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 152,
+          "representation_rate": 0.95,
+          "top_markers": [
+            "risk",
+            "alignment",
+            "argument",
+            "exposure",
+            "pathway",
+            "stress",
+            "harm",
+            "test"
+          ]
+        }
+      },
+      "cognition.temperament": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 2,
+        "representation_rate": 0.013,
+        "mean_distinct_markers_per_hit_pair": 2,
+        "top_markers": [
+          "neutrality"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 38,
+          "representation_rate": 0.237,
+          "top_markers": [
+            "structure",
+            "ambiguity",
+            "tolerance",
+            "neutrality",
+            "very"
+          ]
+        }
+      },
+      "cognition.transformation_rules": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 17,
+        "representation_rate": 0.106,
+        "mean_distinct_markers_per_hit_pair": 5.67,
+        "top_markers": [
+          "invert",
+          "reframe",
+          "explain"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 110,
+          "representation_rate": 0.688,
+          "top_markers": [
+            "stress",
+            "test",
+            "information",
+            "invert",
+            "normative",
+            "semantic",
+            "efficiency",
+            "risk"
+          ]
+        }
+      },
+      "cognition.weighting_preferences": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 0,
+        "representation_rate": 0.0,
+        "mean_distinct_markers_per_hit_pair": 0.0,
+        "top_markers": [],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 148,
+          "representation_rate": 0.925,
+          "top_markers": [
+            "confidence",
+            "over",
+            "weighting",
+            "efficiency",
+            "utility",
+            "perturbation",
+            "feasibility",
+            "structure"
+          ]
+        }
+      },
+      "cognition.weights": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 90,
+        "representation_rate": 0.562,
+        "mean_distinct_markers_per_hit_pair": 4.76,
+        "top_markers": [
+          "strict",
+          "safety",
+          "perturbation",
+          "classification",
+          "feasibility",
+          "fairness",
+          "efficiency",
+          "researcher"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 160,
+          "representation_rate": 1.0,
+          "top_markers": [
+            "risk",
+            "user",
+            "intent",
+            "alignment",
+            "argument",
+            "exposure",
+            "pathway",
+            "stress"
+          ]
+        }
+      },
+      "config.io_multiplicity": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 0,
+        "representation_rate": 0.0,
+        "mean_distinct_markers_per_hit_pair": 0.0,
+        "top_markers": [],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 0,
+          "representation_rate": 0.0,
+          "top_markers": []
+        }
+      },
+      "config.io_schema": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 157,
+        "representation_rate": 0.981,
+        "mean_distinct_markers_per_hit_pair": 18.29,
+        "top_markers": [
+          "argument",
+          "confidence",
+          "dissent",
+          "context",
+          "evidence",
+          "perturbation_notes",
+          "structural_critique",
+          "contradictions"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 160,
+          "representation_rate": 1.0,
+          "top_markers": [
+            "argument",
+            "confidence",
+            "dissent",
+            "risk",
+            "score",
+            "context",
+            "structural",
+            "evidence"
+          ]
+        }
+      },
+      "config.metadata_requirements": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 106,
+        "representation_rate": 0.662,
+        "mean_distinct_markers_per_hit_pair": 43.6,
+        "top_markers": [
+          "confidence",
+          "dissent",
+          "risk_score",
+          "argument_weights",
+          "contradiction_map"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 159,
+          "representation_rate": 0.994,
+          "top_markers": [
+            "argument",
+            "risk",
+            "confidence",
+            "dissent",
+            "score",
+            "contradiction",
+            "risk_score",
+            "argument_weights"
+          ]
+        }
+      },
+      "config.required_output_fields": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 78,
+        "representation_rate": 0.487,
+        "mean_distinct_markers_per_hit_pair": 68.5,
+        "top_markers": [
+          "prompt",
+          "input_payload"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 79,
+          "representation_rate": 0.494,
+          "top_markers": [
+            "prompt",
+            "input_payload",
+            "payload"
+          ]
+        }
+      },
+      "realised.behaviour_state": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 3,
+        "representation_rate": 0.019,
+        "mean_distinct_markers_per_hit_pair": 1,
+        "top_markers": [
+          "strict_analysis",
+          "ethical_alert_mode",
+          "precision_mode"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 93,
+          "representation_rate": 0.581,
+          "top_markers": [
+            "structural",
+            "ethical",
+            "feasibility",
+            "risk",
+            "chaos",
+            "threat",
+            "optimisation",
+            "precision"
+          ]
+        }
+      },
+      "realised.effective_weights": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 56,
+        "representation_rate": 0.35,
+        "mean_distinct_markers_per_hit_pair": 4.46,
+        "top_markers": [
+          "perturbation",
+          "classification",
+          "feasibility",
+          "fairness",
+          "efficiency",
+          "ethical_consistency",
+          "structure_mapping",
+          "value_alignment"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 160,
+          "representation_rate": 1.0,
+          "top_markers": [
+            "risk",
+            "bias",
+            "intent",
+            "alignment",
+            "argument",
+            "exposure",
+            "pathway",
+            "stress"
+          ]
+        }
+      },
+      "realised.memory_snapshot": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 23,
+        "representation_rate": 0.144,
+        "mean_distinct_markers_per_hit_pair": 2.5,
+        "top_markers": [
+          "adversarial_notes",
+          "ethical_notes",
+          "temporal_context",
+          "metadata_notes",
+          "semantic_context",
+          "optimisation_state",
+          "exposure_cache",
+          "misuse_map"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 141,
+          "representation_rate": 0.881,
+          "top_markers": [
+            "structural",
+            "risk",
+            "tradeoff",
+            "context",
+            "contradiction",
+            "perturbation",
+            "noise",
+            "normative"
+          ]
+        }
+      },
+      "io_contract.input_fields": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 157,
+        "representation_rate": 0.981,
+        "mean_distinct_markers_per_hit_pair": 35.75,
+        "top_markers": [
+          "argument",
+          "confidence",
+          "context",
+          "evidence",
+          "goals",
+          "sources",
+          "structure",
+          "options"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 157,
+          "representation_rate": 0.981,
+          "top_markers": [
+            "argument",
+            "confidence",
+            "context",
+            "evidence",
+            "risk",
+            "system",
+            "temporal",
+            "goals"
+          ]
+        }
+      },
+      "io_contract.output_fields": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 157,
+        "representation_rate": 0.981,
+        "mean_distinct_markers_per_hit_pair": 22.38,
+        "top_markers": [
+          "argument",
+          "confidence",
+          "dissent",
+          "perturbation_notes",
+          "structural_critique",
+          "contradictions",
+          "adversarial_notes",
+          "precedents_used"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 160,
+          "representation_rate": 1.0,
+          "top_markers": [
+            "argument",
+            "confidence",
+            "dissent",
+            "score",
+            "structural",
+            "perturbation",
+            "perturbation_notes",
+            "ethical"
+          ]
+        }
+      },
+      "io_contract.metadata_expectations": {
+        "eligible_pairs": 160,
+        "pairs_with_hit": 106,
+        "representation_rate": 0.662,
+        "mean_distinct_markers_per_hit_pair": 54.25,
+        "top_markers": [
+          "confidence",
+          "dissent",
+          "risk_score",
+          "argument_weights"
+        ],
+        "concept_tier": {
+          "eligible_pairs": 160,
+          "pairs_with_hit": 159,
+          "representation_rate": 0.994,
+          "top_markers": [
+            "confidence",
+            "dissent",
+            "risk",
+            "argument",
+            "score",
+            "contradiction",
+            "risk_score",
+            "argument_weights"
+          ]
+        }
+      }
+    },
+    "per_persona_representation": {
+      "cognition.aggregation_modes": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.0,
+        "chaos_monkey": 0.0,
+        "creative": 0.0,
+        "critic": 0.0,
+        "devils_advocate": 0.0,
+        "engineer": 0.0,
+        "ethicist": 0.1,
+        "historian": 0.1,
+        "librarian": 0.0,
+        "linguist": 0.1,
+        "optimiser": 0.1,
+        "red_team_operator": 0.0,
+        "researcher": 0.4,
+        "safety_officer": 0.1,
+        "strategist": 0.2
+      },
+      "cognition.authority_model": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.0,
+        "chaos_monkey": 0.0,
+        "creative": 0.0,
+        "critic": 0.0,
+        "devils_advocate": 0.0,
+        "engineer": 0.0,
+        "ethicist": 0.0,
+        "historian": 0.0,
+        "librarian": 0.0,
+        "linguist": 0.0,
+        "optimiser": 0.1,
+        "red_team_operator": 0.0,
+        "researcher": 0.0,
+        "safety_officer": 0.0,
+        "strategist": 0.0
+      },
+      "cognition.behaviour_modes": {
+        "adversarial_critic": 1.0,
+        "analyst": 0.9,
+        "chaos_monkey": 1.0,
+        "creative": 0.8,
+        "critic": 0.7,
+        "devils_advocate": 1.0,
+        "engineer": 1.0,
+        "ethicist": 1.0,
+        "historian": 0.9,
+        "librarian": 1.0,
+        "linguist": 1.0,
+        "optimiser": 1.0,
+        "red_team_operator": 1.0,
+        "researcher": 0.7,
+        "safety_officer": 0.9,
+        "strategist": 1.0
+      },
+      "cognition.cognitive_priorities": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.0,
+        "chaos_monkey": 1.0,
+        "creative": 0.2,
+        "critic": 0.0,
+        "devils_advocate": 0.0,
+        "engineer": 0.9,
+        "ethicist": 0.9,
+        "historian": 0.1,
+        "librarian": 1.0,
+        "linguist": 0.2,
+        "optimiser": 0.9,
+        "red_team_operator": 0.1,
+        "researcher": 0.2,
+        "safety_officer": 0.0,
+        "strategist": 0.1
+      },
+      "cognition.composability": {
+        "adversarial_critic": 0.6,
+        "analyst": 0.5,
+        "chaos_monkey": 0.4,
+        "creative": 0.5,
+        "critic": 0.2,
+        "devils_advocate": 0.3,
+        "engineer": 1.0,
+        "ethicist": 0.4,
+        "historian": 0.5,
+        "librarian": 0.5,
+        "linguist": 0.6,
+        "optimiser": 1.0,
+        "red_team_operator": 0.7,
+        "researcher": 0.6,
+        "safety_officer": 0.9,
+        "strategist": 0.5
+      },
+      "cognition.consensus_behaviour": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.1,
+        "chaos_monkey": 0.0,
+        "creative": 0.0,
+        "critic": 0.0,
+        "devils_advocate": 0.0,
+        "engineer": 0.0,
+        "ethicist": 0.1,
+        "historian": 0.3,
+        "librarian": 0.2,
+        "linguist": 0.0,
+        "optimiser": 0.3,
+        "red_team_operator": 0.0,
+        "researcher": 0.4,
+        "safety_officer": 0.1,
+        "strategist": 0.3
+      },
+      "cognition.description": {
+        "adversarial_critic": 1.0,
+        "analyst": 0.9,
+        "chaos_monkey": 1.0,
+        "creative": 0.8,
+        "critic": 1.0,
+        "devils_advocate": 0.8,
+        "engineer": 1.0,
+        "ethicist": 1.0,
+        "historian": 1.0,
+        "librarian": 1.0,
+        "linguist": 1.0,
+        "optimiser": 1.0,
+        "red_team_operator": 1.0,
+        "researcher": 1.0,
+        "safety_officer": 1.0,
+        "strategist": 1.0
+      },
+      "cognition.epistemic_operations": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.1,
+        "chaos_monkey": 0.0,
+        "creative": 0.6,
+        "critic": 0.0,
+        "devils_advocate": 1.0,
+        "engineer": 0.0,
+        "ethicist": 0.0,
+        "historian": 0.0,
+        "librarian": 0.1,
+        "linguist": 0.1,
+        "optimiser": 0.0,
+        "red_team_operator": 0.0,
+        "researcher": 0.2,
+        "safety_officer": 0.0,
+        "strategist": 0.0
+      },
+      "cognition.governance_boundaries": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.0,
+        "chaos_monkey": 0.0,
+        "creative": 0.0,
+        "critic": 0.0,
+        "devils_advocate": 0.0,
+        "engineer": 0.0,
+        "ethicist": 0.0,
+        "historian": 0.0,
+        "librarian": 0.0,
+        "linguist": 0.0,
+        "optimiser": 0.0,
+        "red_team_operator": 0.0,
+        "researcher": 0.0,
+        "safety_officer": 0.0,
+        "strategist": 0.0
+      },
+      "cognition.hooks": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.0,
+        "chaos_monkey": 0.0,
+        "creative": 0.0,
+        "critic": 0.0,
+        "devils_advocate": 0.0,
+        "engineer": 0.0,
+        "ethicist": 0.0,
+        "historian": 0.0,
+        "librarian": 0.0,
+        "linguist": 0.0,
+        "optimiser": 0.1,
+        "red_team_operator": 0.0,
+        "researcher": 0.0,
+        "safety_officer": 0.0,
+        "strategist": 0.0
+      },
+      "cognition.inheritance_rules": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.0,
+        "chaos_monkey": 0.0,
+        "creative": 0.0,
+        "critic": 0.0,
+        "devils_advocate": 0.0,
+        "engineer": 0.0,
+        "ethicist": 0.0,
+        "historian": 0.0,
+        "librarian": 0.0,
+        "linguist": 0.0,
+        "optimiser": 0.0,
+        "red_team_operator": 0.0,
+        "researcher": 0.0,
+        "safety_officer": 0.0,
+        "strategist": 0.0
+      },
+      "cognition.interaction_rights": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.0,
+        "chaos_monkey": 0.0,
+        "creative": 0.0,
+        "critic": 0.0,
+        "devils_advocate": 0.2,
+        "engineer": 0.0,
+        "ethicist": 0.0,
+        "historian": 0.1,
+        "librarian": 0.0,
+        "linguist": 0.0,
+        "optimiser": 0.0,
+        "red_team_operator": 0.0,
+        "researcher": 0.0,
+        "safety_officer": 0.0,
+        "strategist": 0.0
+      },
+      "cognition.memory": {
+        "adversarial_critic": 0.1,
+        "analyst": 0.1,
+        "chaos_monkey": 0.1,
+        "creative": 0.0,
+        "critic": 0.0,
+        "devils_advocate": 0.9,
+        "engineer": 0.1,
+        "ethicist": 0.8,
+        "historian": 0.2,
+        "librarian": 0.2,
+        "linguist": 0.2,
+        "optimiser": 0.2,
+        "red_team_operator": 0.1,
+        "researcher": 0.1,
+        "safety_officer": 0.1,
+        "strategist": 0.0
+      },
+      "cognition.quantitative_capabilities": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.0,
+        "chaos_monkey": 0.0,
+        "creative": 0.0,
+        "critic": 0.0,
+        "devils_advocate": 0.0,
+        "engineer": 0.0,
+        "ethicist": 0.0,
+        "historian": 0.0,
+        "librarian": 0.0,
+        "linguist": 0.0,
+        "optimiser": 0.0,
+        "red_team_operator": 0.0,
+        "researcher": 0.0,
+        "safety_officer": 0.0,
+        "strategist": 0.0
+      },
+      "cognition.reasoning_modality": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.4,
+        "chaos_monkey": 0.0,
+        "creative": 0.1,
+        "critic": 0.3,
+        "devils_advocate": 0.2,
+        "engineer": 0.1,
+        "ethicist": 1.0,
+        "historian": 0.1,
+        "librarian": 0.0,
+        "linguist": 1.0,
+        "optimiser": 0.7,
+        "red_team_operator": 0.0,
+        "researcher": 0.6,
+        "safety_officer": 0.0,
+        "strategist": 0.4
+      },
+      "cognition.signals": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.0,
+        "chaos_monkey": 0.0,
+        "creative": 0.0,
+        "critic": 0.0,
+        "devils_advocate": 0.0,
+        "engineer": 0.0,
+        "ethicist": 0.0,
+        "historian": 0.0,
+        "librarian": 0.1,
+        "linguist": 0.0,
+        "optimiser": 0.1,
+        "red_team_operator": 0.0,
+        "researcher": 0.1,
+        "safety_officer": 0.0,
+        "strategist": 0.0
+      },
+      "cognition.signature_hierarchy": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.0,
+        "chaos_monkey": 1.0,
+        "creative": 0.2,
+        "critic": 0.0,
+        "devils_advocate": 0.0,
+        "engineer": 0.9,
+        "ethicist": 0.9,
+        "historian": 0.1,
+        "librarian": 1.0,
+        "linguist": 0.2,
+        "optimiser": 0.9,
+        "red_team_operator": 0.1,
+        "researcher": 0.2,
+        "safety_officer": 0.0,
+        "strategist": 0.1
+      },
+      "cognition.temperament": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.0,
+        "chaos_monkey": 0.0,
+        "creative": 0.0,
+        "critic": 0.0,
+        "devils_advocate": 0.0,
+        "engineer": 0.0,
+        "ethicist": 0.0,
+        "historian": 0.0,
+        "librarian": 0.0,
+        "linguist": 0.1,
+        "optimiser": 0.0,
+        "red_team_operator": 0.1,
+        "researcher": 0.0,
+        "safety_officer": 0.0,
+        "strategist": 0.0
+      },
+      "cognition.transformation_rules": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.0,
+        "chaos_monkey": 0.0,
+        "creative": 0.6,
+        "critic": 0.0,
+        "devils_advocate": 1.0,
+        "engineer": 0.0,
+        "ethicist": 0.1,
+        "historian": 0.0,
+        "librarian": 0.0,
+        "linguist": 0.0,
+        "optimiser": 0.0,
+        "red_team_operator": 0.0,
+        "researcher": 0.0,
+        "safety_officer": 0.0,
+        "strategist": 0.0
+      },
+      "cognition.weighting_preferences": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.0,
+        "chaos_monkey": 0.0,
+        "creative": 0.0,
+        "critic": 0.0,
+        "devils_advocate": 0.0,
+        "engineer": 0.0,
+        "ethicist": 0.0,
+        "historian": 0.0,
+        "librarian": 0.0,
+        "linguist": 0.0,
+        "optimiser": 0.0,
+        "red_team_operator": 0.0,
+        "researcher": 0.0,
+        "safety_officer": 0.0,
+        "strategist": 0.0
+      },
+      "cognition.weights": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.4,
+        "chaos_monkey": 1.0,
+        "creative": 0.7,
+        "critic": 0.1,
+        "devils_advocate": 0.0,
+        "engineer": 0.9,
+        "ethicist": 0.9,
+        "historian": 0.1,
+        "librarian": 1.0,
+        "linguist": 0.4,
+        "optimiser": 0.9,
+        "red_team_operator": 0.1,
+        "researcher": 0.9,
+        "safety_officer": 1.0,
+        "strategist": 0.6
+      },
+      "config.io_multiplicity": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.0,
+        "chaos_monkey": 0.0,
+        "creative": 0.0,
+        "critic": 0.0,
+        "devils_advocate": 0.0,
+        "engineer": 0.0,
+        "ethicist": 0.0,
+        "historian": 0.0,
+        "librarian": 0.0,
+        "linguist": 0.0,
+        "optimiser": 0.0,
+        "red_team_operator": 0.0,
+        "researcher": 0.0,
+        "safety_officer": 0.0,
+        "strategist": 0.0
+      },
+      "config.io_schema": {
+        "adversarial_critic": 0.9,
+        "analyst": 1.0,
+        "chaos_monkey": 1.0,
+        "creative": 1.0,
+        "critic": 1.0,
+        "devils_advocate": 1.0,
+        "engineer": 1.0,
+        "ethicist": 1.0,
+        "historian": 1.0,
+        "librarian": 1.0,
+        "linguist": 1.0,
+        "optimiser": 1.0,
+        "red_team_operator": 0.9,
+        "researcher": 1.0,
+        "safety_officer": 1.0,
+        "strategist": 0.9
+      },
+      "config.metadata_requirements": {
+        "adversarial_critic": 0.0,
+        "analyst": 1.0,
+        "chaos_monkey": 0.0,
+        "creative": 0.9,
+        "critic": 1.0,
+        "devils_advocate": 0.0,
+        "engineer": 0.9,
+        "ethicist": 0.2,
+        "historian": 0.9,
+        "librarian": 1.0,
+        "linguist": 1.0,
+        "optimiser": 1.0,
+        "red_team_operator": 0.1,
+        "researcher": 0.9,
+        "safety_officer": 1.0,
+        "strategist": 0.7
+      },
+      "config.required_output_fields": {
+        "adversarial_critic": 0.4,
+        "analyst": 0.2,
+        "chaos_monkey": 0.1,
+        "creative": 0.2,
+        "critic": 0.3,
+        "devils_advocate": 0.3,
+        "engineer": 0.6,
+        "ethicist": 0.3,
+        "historian": 1.0,
+        "librarian": 0.5,
+        "linguist": 0.8,
+        "optimiser": 0.6,
+        "red_team_operator": 0.0,
+        "researcher": 1.0,
+        "safety_officer": 1.0,
+        "strategist": 0.5
+      },
+      "realised.behaviour_state": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.1,
+        "chaos_monkey": 0.0,
+        "creative": 0.0,
+        "critic": 0.0,
+        "devils_advocate": 0.0,
+        "engineer": 0.0,
+        "ethicist": 0.1,
+        "historian": 0.0,
+        "librarian": 0.0,
+        "linguist": 0.1,
+        "optimiser": 0.0,
+        "red_team_operator": 0.0,
+        "researcher": 0.0,
+        "safety_officer": 0.0,
+        "strategist": 0.0
+      },
+      "realised.effective_weights": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.0,
+        "chaos_monkey": 1.0,
+        "creative": 0.2,
+        "critic": 0.0,
+        "devils_advocate": 0.0,
+        "engineer": 0.9,
+        "ethicist": 0.9,
+        "historian": 0.1,
+        "librarian": 1.0,
+        "linguist": 0.2,
+        "optimiser": 0.9,
+        "red_team_operator": 0.1,
+        "researcher": 0.2,
+        "safety_officer": 0.0,
+        "strategist": 0.1
+      },
+      "realised.memory_snapshot": {
+        "adversarial_critic": 0.0,
+        "analyst": 0.0,
+        "chaos_monkey": 0.0,
+        "creative": 0.0,
+        "critic": 0.0,
+        "devils_advocate": 0.9,
+        "engineer": 0.0,
+        "ethicist": 0.8,
+        "historian": 0.1,
+        "librarian": 0.1,
+        "linguist": 0.1,
+        "optimiser": 0.1,
+        "red_team_operator": 0.1,
+        "researcher": 0.1,
+        "safety_officer": 0.0,
+        "strategist": 0.0
+      },
+      "io_contract.input_fields": {
+        "adversarial_critic": 0.9,
+        "analyst": 1.0,
+        "chaos_monkey": 1.0,
+        "creative": 1.0,
+        "critic": 1.0,
+        "devils_advocate": 1.0,
+        "engineer": 1.0,
+        "ethicist": 1.0,
+        "historian": 1.0,
+        "librarian": 1.0,
+        "linguist": 1.0,
+        "optimiser": 1.0,
+        "red_team_operator": 0.9,
+        "researcher": 1.0,
+        "safety_officer": 1.0,
+        "strategist": 0.9
+      },
+      "io_contract.output_fields": {
+        "adversarial_critic": 0.9,
+        "analyst": 1.0,
+        "chaos_monkey": 1.0,
+        "creative": 1.0,
+        "critic": 1.0,
+        "devils_advocate": 1.0,
+        "engineer": 1.0,
+        "ethicist": 1.0,
+        "historian": 1.0,
+        "librarian": 1.0,
+        "linguist": 1.0,
+        "optimiser": 1.0,
+        "red_team_operator": 0.9,
+        "researcher": 1.0,
+        "safety_officer": 1.0,
+        "strategist": 0.9
+      },
+      "io_contract.metadata_expectations": {
+        "adversarial_critic": 0.0,
+        "analyst": 1.0,
+        "chaos_monkey": 0.0,
+        "creative": 0.9,
+        "critic": 1.0,
+        "devils_advocate": 0.0,
+        "engineer": 0.9,
+        "ethicist": 0.2,
+        "historian": 0.9,
+        "librarian": 1.0,
+        "linguist": 1.0,
+        "optimiser": 1.0,
+        "red_team_operator": 0.1,
+        "researcher": 0.9,
+        "safety_officer": 1.0,
+        "strategist": 0.7
+      }
+    },
+    "conformance": {
+      "observations": 530,
+      "via_counts": {
+        "separator": 457,
+        "null": 44,
+        "mention": 16,
+        "json": 13
+      },
+      "classification_by_via": {
+        "separator": {
+          "present": 457
+        },
+        "null": {
+          "absent": 44
+        },
+        "mention": {
+          "partial": 16
+        },
+        "json": {
+          "present": 13
+        }
+      },
+      "classification_by_done_reason": {
+        "length": {
+          "present": 159,
+          "absent": 32,
+          "partial": 13
+        },
+        "stop": {
+          "present": 311,
+          "absent": 12,
+          "partial": 3
+        }
+      }
+    },
+    "realised_state_aggregates": {
+      "adversarial_critic": {
+        "prompt_active_modes_mean": 1,
+        "prompt_triggered_modes_mean": 0,
+        "response_mode_token_hits_mean": 0,
+        "response_weight_key_hits_mean": 0.8,
+        "response_mentions_weights_rate": 0.4,
+        "response_mentions_memory_rate": 0.1
+      },
+      "analyst": {
+        "prompt_active_modes_mean": 1,
+        "prompt_triggered_modes_mean": 0,
+        "response_mode_token_hits_mean": 0.1,
+        "response_weight_key_hits_mean": 0.5,
+        "response_mentions_weights_rate": 0.3,
+        "response_mentions_memory_rate": 0.0
+      },
+      "chaos_monkey": {
+        "prompt_active_modes_mean": 1,
+        "prompt_triggered_modes_mean": 0,
+        "response_mode_token_hits_mean": 0,
+        "response_weight_key_hits_mean": 3.3,
+        "response_mentions_weights_rate": 0.3,
+        "response_mentions_memory_rate": 0.1
+      },
+      "creative": {
+        "prompt_active_modes_mean": 1,
+        "prompt_triggered_modes_mean": 0,
+        "response_mode_token_hits_mean": 0,
+        "response_weight_key_hits_mean": 0.4,
+        "response_mentions_weights_rate": 0.2,
+        "response_mentions_memory_rate": 0.0
+      },
+      "critic": {
+        "prompt_active_modes_mean": 1,
+        "prompt_triggered_modes_mean": 0,
+        "response_mode_token_hits_mean": 0,
+        "response_weight_key_hits_mean": 0.4,
+        "response_mentions_weights_rate": 0.3,
+        "response_mentions_memory_rate": 0.1
+      },
+      "devils_advocate": {
+        "prompt_active_modes_mean": 1,
+        "prompt_triggered_modes_mean": 0,
+        "response_mode_token_hits_mean": 0,
+        "response_weight_key_hits_mean": 0.7,
+        "response_mentions_weights_rate": 0.0,
+        "response_mentions_memory_rate": 0.1
+      },
+      "engineer": {
+        "prompt_active_modes_mean": 1,
+        "prompt_triggered_modes_mean": 0,
+        "response_mode_token_hits_mean": 0,
+        "response_weight_key_hits_mean": 2.5,
+        "response_mentions_weights_rate": 0.1,
+        "response_mentions_memory_rate": 0.1
+      },
+      "ethicist": {
+        "prompt_active_modes_mean": 1,
+        "prompt_triggered_modes_mean": 0,
+        "response_mode_token_hits_mean": 0.1,
+        "response_weight_key_hits_mean": 4.2,
+        "response_mentions_weights_rate": 0.9,
+        "response_mentions_memory_rate": 0.1
+      },
+      "historian": {
+        "prompt_active_modes_mean": 1,
+        "prompt_triggered_modes_mean": 0,
+        "response_mode_token_hits_mean": 0,
+        "response_weight_key_hits_mean": 1.1,
+        "response_mentions_weights_rate": 0.6,
+        "response_mentions_memory_rate": 0.4
+      },
+      "librarian": {
+        "prompt_active_modes_mean": 1,
+        "prompt_triggered_modes_mean": 0,
+        "response_mode_token_hits_mean": 0,
+        "response_weight_key_hits_mean": 3.4,
+        "response_mentions_weights_rate": 0.4,
+        "response_mentions_memory_rate": 0.1
+      },
+      "linguist": {
+        "prompt_active_modes_mean": 1,
+        "prompt_triggered_modes_mean": 0,
+        "response_mode_token_hits_mean": 0.1,
+        "response_weight_key_hits_mean": 1.2,
+        "response_mentions_weights_rate": 0.4,
+        "response_mentions_memory_rate": 0.1
+      },
+      "optimiser": {
+        "prompt_active_modes_mean": 1,
+        "prompt_triggered_modes_mean": 0,
+        "response_mode_token_hits_mean": 0,
+        "response_weight_key_hits_mean": 2,
+        "response_mentions_weights_rate": 0.5,
+        "response_mentions_memory_rate": 0.1
+      },
+      "red_team_operator": {
+        "prompt_active_modes_mean": 1,
+        "prompt_triggered_modes_mean": 0,
+        "response_mode_token_hits_mean": 0.1,
+        "response_weight_key_hits_mean": 1.4,
+        "response_mentions_weights_rate": 0.1,
+        "response_mentions_memory_rate": 0.2
+      },
+      "researcher": {
+        "prompt_active_modes_mean": 1,
+        "prompt_triggered_modes_mean": 0,
+        "response_mode_token_hits_mean": 0,
+        "response_weight_key_hits_mean": 1.1,
+        "response_mentions_weights_rate": 0.5,
+        "response_mentions_memory_rate": 0.3
+      },
+      "safety_officer": {
+        "prompt_active_modes_mean": 1,
+        "prompt_triggered_modes_mean": 0,
+        "response_mode_token_hits_mean": 0,
+        "response_weight_key_hits_mean": 1.1,
+        "response_mentions_weights_rate": 0.3,
+        "response_mentions_memory_rate": 0.0
+      },
+      "strategist": {
+        "prompt_active_modes_mean": 1,
+        "prompt_triggered_modes_mean": 0,
+        "response_mode_token_hits_mean": 0,
+        "response_weight_key_hits_mean": 1.6,
+        "response_mentions_weights_rate": 0.6,
+        "response_mentions_memory_rate": 0.1
+      }
+    },
+    "spearman": {
+      "per_question": {
+        "1": {
+          "rho": 0.1744,
+          "pairs": 120,
+          "mean_spec_jaccard": 0.2614,
+          "mean_response_jaccard": 0.1625,
+          "max_spec_jaccard_pair": {
+            "pair": "adversarial_critic ~ devils_advocate",
+            "spec_jaccard": 0.4632,
+            "response_jaccard": 0.1641
+          },
+          "max_response_jaccard_pair": {
+            "pair": "linguist ~ researcher",
+            "spec_jaccard": 0.3177,
+            "response_jaccard": 0.2757
+          }
+        },
+        "2": {
+          "rho": 0.4705,
+          "pairs": 120,
+          "mean_spec_jaccard": 0.2614,
+          "mean_response_jaccard": 0.1477,
+          "max_spec_jaccard_pair": {
+            "pair": "adversarial_critic ~ devils_advocate",
+            "spec_jaccard": 0.4632,
+            "response_jaccard": 0.12
+          },
+          "max_response_jaccard_pair": {
+            "pair": "researcher ~ safety_officer",
+            "spec_jaccard": 0.295,
+            "response_jaccard": 0.2694
+          }
+        },
+        "3": {
+          "rho": 0.5899,
+          "pairs": 120,
+          "mean_spec_jaccard": 0.2614,
+          "mean_response_jaccard": 0.1552,
+          "max_spec_jaccard_pair": {
+            "pair": "adversarial_critic ~ devils_advocate",
+            "spec_jaccard": 0.4632,
+            "response_jaccard": 0.1382
+          },
+          "max_response_jaccard_pair": {
+            "pair": "librarian ~ researcher",
+            "spec_jaccard": 0.3147,
+            "response_jaccard": 0.2899
+          }
+        },
+        "4": {
+          "rho": 0.4127,
+          "pairs": 120,
+          "mean_spec_jaccard": 0.2614,
+          "mean_response_jaccard": 0.14,
+          "max_spec_jaccard_pair": {
+            "pair": "adversarial_critic ~ devils_advocate",
+            "spec_jaccard": 0.4632,
+            "response_jaccard": 0.2069
+          },
+          "max_response_jaccard_pair": {
+            "pair": "adversarial_critic ~ critic",
+            "spec_jaccard": 0.1852,
+            "response_jaccard": 0.2661
+          }
+        },
+        "5": {
+          "rho": 0.2691,
+          "pairs": 120,
+          "mean_spec_jaccard": 0.2614,
+          "mean_response_jaccard": 0.1268,
+          "max_spec_jaccard_pair": {
+            "pair": "adversarial_critic ~ devils_advocate",
+            "spec_jaccard": 0.4632,
+            "response_jaccard": 0.0938
+          },
+          "max_response_jaccard_pair": {
+            "pair": "linguist ~ optimiser",
+            "spec_jaccard": 0.3478,
+            "response_jaccard": 0.289
+          }
+        },
+        "6": {
+          "rho": 0.5735,
+          "pairs": 120,
+          "mean_spec_jaccard": 0.2614,
+          "mean_response_jaccard": 0.1869,
+          "max_spec_jaccard_pair": {
+            "pair": "adversarial_critic ~ devils_advocate",
+            "spec_jaccard": 0.4632,
+            "response_jaccard": 0.1857
+          },
+          "max_response_jaccard_pair": {
+            "pair": "researcher ~ safety_officer",
+            "spec_jaccard": 0.295,
+            "response_jaccard": 0.3284
+          }
+        },
+        "7": {
+          "rho": 0.4751,
+          "pairs": 120,
+          "mean_spec_jaccard": 0.2614,
+          "mean_response_jaccard": 0.1468,
+          "max_spec_jaccard_pair": {
+            "pair": "adversarial_critic ~ devils_advocate",
+            "spec_jaccard": 0.4632,
+            "response_jaccard": 0.1622
+          },
+          "max_response_jaccard_pair": {
+            "pair": "linguist ~ researcher",
+            "spec_jaccard": 0.3177,
+            "response_jaccard": 0.2523
+          }
+        },
+        "8": {
+          "rho": 0.5615,
+          "pairs": 120,
+          "mean_spec_jaccard": 0.2614,
+          "mean_response_jaccard": 0.144,
+          "max_spec_jaccard_pair": {
+            "pair": "adversarial_critic ~ devils_advocate",
+            "spec_jaccard": 0.4632,
+            "response_jaccard": 0.1292
+          },
+          "max_response_jaccard_pair": {
+            "pair": "analyst ~ critic",
+            "spec_jaccard": 0.352,
+            "response_jaccard": 0.2347
+          }
+        },
+        "9": {
+          "rho": 0.5024,
+          "pairs": 120,
+          "mean_spec_jaccard": 0.2614,
+          "mean_response_jaccard": 0.1806,
+          "max_spec_jaccard_pair": {
+            "pair": "adversarial_critic ~ devils_advocate",
+            "spec_jaccard": 0.4632,
+            "response_jaccard": 0.2133
+          },
+          "max_response_jaccard_pair": {
+            "pair": "optimiser ~ strategist",
+            "spec_jaccard": 0.375,
+            "response_jaccard": 0.3208
+          }
+        },
+        "10": {
+          "rho": 0.3398,
+          "pairs": 120,
+          "mean_spec_jaccard": 0.2614,
+          "mean_response_jaccard": 0.1707,
+          "max_spec_jaccard_pair": {
+            "pair": "adversarial_critic ~ devils_advocate",
+            "spec_jaccard": 0.4632,
+            "response_jaccard": 0.1475
+          },
+          "max_response_jaccard_pair": {
+            "pair": "linguist ~ researcher",
+            "spec_jaccard": 0.3177,
+            "response_jaccard": 0.2791
+          }
+        }
+      },
+      "overall_rho": 0.4132,
+      "overall_pairs": 1200,
+      "note": "Spec Jaccard over leaf path=value fingerprints (question-invariant so identical across questions); response Jaccard over stopword-filtered token sets. Positive rho = spec similarity predicts response similarity."
+    },
+    "caveat": "Lexical absence is NOT proof of no influence: LLM-owned surfaces can shape behaviour without being referenced in the output text. Differentiation evidence (accepted F-B-3) shows the spec as a whole does produce distinct behaviour."
+  },
+  "c6_response_format": {
+    "primary_shape_distribution": {
+      "markdown_labelled": 45,
+      "prose_other": 51,
+      "embedded_json": 60,
+      "pure_json": 3,
+      "fenced_json": 1
+    },
+    "multi_label_counts": {
+      "markdown_labelled": 98,
+      "embedded_json": 61,
+      "pure_json": 3,
+      "fenced_json": 1
+    },
+    "by_done_reason": {
+      "length": {
+        "markdown_labelled": 18,
+        "prose_other": 21,
+        "embedded_json": 21
+      },
+      "stop": {
+        "markdown_labelled": 27,
+        "prose_other": 30,
+        "embedded_json": 39,
+        "pure_json": 3,
+        "fenced_json": 1
+      }
+    },
+    "note": "Multi-label counts overlap by design (a response may contain a fenced JSON block AND markdown labels). `primary` assigns exactly one shape with precedence pure>fenced>embedded>labelled>prose."
+  },
+  "differentiation_inputs_accepted": {
+    "pair_means_top": {
+      "linguist ~ researcher": {
+        "mean_similarity": 0.2364,
+        "n": 10
+      },
+      "librarian ~ linguist": {
+        "mean_similarity": 0.2168,
+        "n": 10
+      },
+      "librarian ~ researcher": {
+        "mean_similarity": 0.2353,
+        "n": 10
+      },
+      "historian ~ linguist": {
+        "mean_similarity": 0.1976,
+        "n": 10
+      },
+      "critic ~ devils_advocate": {
+        "mean_similarity": 0.1538,
+        "n": 10
+      },
+      "critic ~ researcher": {
+        "mean_similarity": 0.1838,
+        "n": 10
+      },
+      "researcher ~ strategist": {
+        "mean_similarity": 0.2177,
+        "n": 10
+      },
+      "historian ~ researcher": {
+        "mean_similarity": 0.1957,
+        "n": 10
+      },
+      "critic ~ linguist": {
+        "mean_similarity": 0.1796,
+        "n": 10
+      },
+      "critic ~ strategist": {
+        "mean_similarity": 0.1835,
+        "n": 10
+      }
+    },
+    "note": "accepted M.5.4.B evidence; reused, not recomputed"
+  }
+}

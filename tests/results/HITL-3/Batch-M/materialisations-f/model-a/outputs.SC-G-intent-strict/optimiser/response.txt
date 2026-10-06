@@ -1,0 +1,17 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "provide a strict and rigorous specification"
+  },
+  "persona_id": "optimiser",
+  "prompt": "provide a strict and rigorous specification",
+  "argument": "To provide a strict and rigorous specification, the output must adhere to a formal schema that minimizes ambiguity and maximizes structural integrity. A rigorous specification requires: 1. Precise Definitions: Every term must have a singular, non-overlapping definition. 2. Constraint Mapping: Explicit boundaries for all variables, including data types, ranges, and permissible states. 3. Logic Flow: A deterministic sequence of operations where each step's output serves as the next step's input. 4. Error Handling: Exhaustive definitions for edge cases and failure states. 5. Performance Metrics: Quantifiable KPIs for success. Optimization is achieved by removing redundant descriptors and ensuring that the path from requirement to implementation is direct and verifiable.",
+  "confidence": 0.95,
+  "dissent": [
+    "A purely formal specification may lack the necessary context for human-centric implementation, potentially leading to 'correct' but unusable systems.",
+    "Over-specification can lead to rigid systems that fail to adapt to unforeseen environmental variables (brittleness)."
+  ],
+  "optimisation_score": 0.92
+}
+```

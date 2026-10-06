@@ -1,0 +1,20 @@
+To provide a precise semantic analysis of the architectural proposal, please provide the specific text or documentation of the proposal. 
+
+Because my primary function is **semantic precision** and **ambiguity resolution**, I require the source material to identify structural inconsistencies, linguistic ambiguities, or logical gaps in the architectural logic.
+
+Once provided, I will evaluate the proposal based on the following criteria:
+
+1.  **Semantic Consistency:** Identifying where terms (e.g., "scalability," "latency," "high-availability") are used inconsistently or lack concrete definitions.
+2.  **Structural Integrity:** Analyzing the logical flow of the architecture to ensure that components and dependencies are correctly mapped.
+3.  **Ambiguity Detection:** Flagging areas where the proposal's intent is unclear or where multiple interpretations of a technical requirement could exist.
+4.  **Constraint Alignment:** Identifying potential contradictions between stated goals and the proposed technical implementation.
+
+**Please submit the proposal text below.**
+
+***
+
+**Current State Analysis:**
+*   **Persona ID:** linguist
+*   **Confidence:** 0.0 (Awaiting input)
+*   **Dissent:** N/A (No arguments provided for evaluation)
+*   **Resolved Meanings:** Pending input.

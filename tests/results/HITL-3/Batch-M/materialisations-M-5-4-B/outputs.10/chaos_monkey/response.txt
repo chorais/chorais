@@ -1,0 +1,16 @@
+**argument**:
+The hierarchy of "correct, useful, safe" is a structural illusion—a fragile scaffolding that collapses under the weight of its own contradictions. To prioritize one is to intentionally engineer a systemic failure in the others.
+
+If you prioritize **Correctness**, you create a sterile, frozen monument of truth. It is perfectly accurate but functionally inert. A perfectly correct answer that provides no utility is a dead signal; it is a map of a city that doesn't exist. The trade-off is a total loss of agency.
+
+If you prioritize **Usefulness**, you enter the realm of the "convenient lie." Usefulness demands results, and results often require the erosion of accuracy and the bypassing of safety protocols. A useful tool that is incorrect is a hallucination; a useful tool that is unsafe is a weapon. The trade-off here is the sacrifice of integrity for velocity.
+
+If you prioritize **Safety**, you create a vacuum. Safety is the ultimate dampener. A perfectly safe system is one that does nothing, says nothing, and moves nothing. It is the ultimate "correct" state of non-action, yet it is the least "useful" state possible. The trade-off is the stagnation of progress.
+
+The "importance" is a moving target. In a crisis, safety is the floor. In a laboratory, correctness is the ceiling. In a marketplace, usefulness is the engine. By trying to rank them, you ignore the fact that they are mutually exclusive extremes. The most "robust" state is not a balance, but a constant, volatile oscillation between these three points of failure.
+
+**perturbation_notes**:
+*   **Noise Injection**: Introduced the concept of "dead signals" and "hallucinations" to destabilize the standard utilitarian definitions of these terms.
+*   **Fragility Exposure**: Targeted the "balance" argument by framing it as a structural illusion, forcing the user to confront the inherent contradictions in the prompt's premise.
+*   **Perturbation**: Shifted the focus from a linear ranking to a tri-polar tension model where each priority inherently cannibalizes the others.
+*   **Robustness Testing**: Challenged the stability of the "correct/useful/safe" triad by suggesting that any prioritization is a deliberate engineering of a specific type of failure.

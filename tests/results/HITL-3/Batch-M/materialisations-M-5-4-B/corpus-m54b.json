@@ -1,0 +1,670 @@
+{
+  "tranche": "M.5.4.B",
+  "generated_at": "2026-10-02T12:38:50.408062+00:00",
+  "provider": "ollama",
+  "model_env": "gemma4:12b",
+  "corpus_source": "materialisations-a2 (accepted M.5.4.A-2 baseline)",
+  "stats": {
+    "pairs_ok": 160,
+    "pairs_failed": 0,
+    "pairs_total": 160,
+    "prompt_byte_equal": 160,
+    "integrity_mismatches": 0,
+    "empty_outputs": 0,
+    "latency_ms": {
+      "n": 160,
+      "min": 1695.5,
+      "median": 3937.2,
+      "mean": 3806.3,
+      "max": 4522.1
+    },
+    "output_chars": {
+      "n": 160,
+      "min": 863,
+      "median": 2267.0,
+      "mean": 2201.3,
+      "max": 2679
+    },
+    "prompt_chars": {
+      "n": 160,
+      "min": 7854,
+      "median": 9423.0,
+      "mean": 9176.5,
+      "max": 10178
+    },
+    "eval_count": {
+      "n": 160,
+      "min": 169,
+      "median": 478.5,
+      "mean": 454.7,
+      "max": 512
+    },
+    "prompt_eval_count": {
+      "n": 160,
+      "min": 2259,
+      "median": 2657.0,
+      "mean": 2584.5,
+      "max": 2817
+    },
+    "done_reasons": {
+      "length": 60,
+      "stop": 100
+    },
+    "truncated_responses": 60,
+    "conformance_totals": {
+      "present": 470,
+      "partial": 16,
+      "absent": 44
+    },
+    "distinctiveness": {
+      "adversarial_critic": {
+        "mean_similarity": 0.1533,
+        "distinctiveness": 0.8467,
+        "n": 150
+      },
+      "analyst": {
+        "mean_similarity": 0.1762,
+        "distinctiveness": 0.8238,
+        "n": 150
+      },
+      "chaos_monkey": {
+        "mean_similarity": 0.112,
+        "distinctiveness": 0.888,
+        "n": 150
+      },
+      "creative": {
+        "mean_similarity": 0.1328,
+        "distinctiveness": 0.8672,
+        "n": 150
+      },
+      "critic": {
+        "mean_similarity": 0.163,
+        "distinctiveness": 0.837,
+        "n": 150
+      },
+      "devils_advocate": {
+        "mean_similarity": 0.1288,
+        "distinctiveness": 0.8712,
+        "n": 150
+      },
+      "engineer": {
+        "mean_similarity": 0.176,
+        "distinctiveness": 0.824,
+        "n": 150
+      },
+      "ethicist": {
+        "mean_similarity": 0.1398,
+        "distinctiveness": 0.8602,
+        "n": 150
+      },
+      "historian": {
+        "mean_similarity": 0.1597,
+        "distinctiveness": 0.8403,
+        "n": 150
+      },
+      "librarian": {
+        "mean_similarity": 0.1715,
+        "distinctiveness": 0.8285,
+        "n": 150
+      },
+      "linguist": {
+        "mean_similarity": 0.1835,
+        "distinctiveness": 0.8165,
+        "n": 150
+      },
+      "optimiser": {
+        "mean_similarity": 0.1705,
+        "distinctiveness": 0.8295,
+        "n": 150
+      },
+      "red_team_operator": {
+        "mean_similarity": 0.1457,
+        "distinctiveness": 0.8543,
+        "n": 150
+      },
+      "researcher": {
+        "mean_similarity": 0.1855,
+        "distinctiveness": 0.8145,
+        "n": 150
+      },
+      "safety_officer": {
+        "mean_similarity": 0.1805,
+        "distinctiveness": 0.8195,
+        "n": 150
+      },
+      "strategist": {
+        "mean_similarity": 0.176,
+        "distinctiveness": 0.824,
+        "n": 150
+      }
+    },
+    "pair_similarity_top10": [
+      {
+        "pair": "linguist ~ researcher",
+        "mean_similarity": 0.2364,
+        "n": 10
+      },
+      {
+        "pair": "researcher ~ safety_officer",
+        "mean_similarity": 0.2355,
+        "n": 10
+      },
+      {
+        "pair": "librarian ~ researcher",
+        "mean_similarity": 0.2353,
+        "n": 10
+      },
+      {
+        "pair": "optimiser ~ strategist",
+        "mean_similarity": 0.2239,
+        "n": 10
+      },
+      {
+        "pair": "engineer ~ optimiser",
+        "mean_similarity": 0.2208,
+        "n": 10
+      },
+      {
+        "pair": "librarian ~ safety_officer",
+        "mean_similarity": 0.2194,
+        "n": 10
+      },
+      {
+        "pair": "analyst ~ linguist",
+        "mean_similarity": 0.2186,
+        "n": 10
+      },
+      {
+        "pair": "linguist ~ safety_officer",
+        "mean_similarity": 0.2184,
+        "n": 10
+      },
+      {
+        "pair": "engineer ~ safety_officer",
+        "mean_similarity": 0.2179,
+        "n": 10
+      },
+      {
+        "pair": "analyst ~ researcher",
+        "mean_similarity": 0.2179,
+        "n": 10
+      }
+    ],
+    "pair_similarity_bottom10": [
+      {
+        "pair": "chaos_monkey ~ librarian",
+        "mean_similarity": 0.1003,
+        "n": 10
+      },
+      {
+        "pair": "chaos_monkey ~ safety_officer",
+        "mean_similarity": 0.1018,
+        "n": 10
+      },
+      {
+        "pair": "chaos_monkey ~ ethicist",
+        "mean_similarity": 0.1018,
+        "n": 10
+      },
+      {
+        "pair": "chaos_monkey ~ researcher",
+        "mean_similarity": 0.1049,
+        "n": 10
+      },
+      {
+        "pair": "chaos_monkey ~ engineer",
+        "mean_similarity": 0.1064,
+        "n": 10
+      },
+      {
+        "pair": "chaos_monkey ~ optimiser",
+        "mean_similarity": 0.1078,
+        "n": 10
+      },
+      {
+        "pair": "chaos_monkey ~ creative",
+        "mean_similarity": 0.1084,
+        "n": 10
+      },
+      {
+        "pair": "chaos_monkey ~ linguist",
+        "mean_similarity": 0.1109,
+        "n": 10
+      },
+      {
+        "pair": "chaos_monkey ~ strategist",
+        "mean_similarity": 0.1115,
+        "n": 10
+      },
+      {
+        "pair": "chaos_monkey ~ historian",
+        "mean_similarity": 0.1117,
+        "n": 10
+      }
+    ],
+    "collision_pairs_ge_0_5": []
+  },
+  "field_rates": {
+    "adversarial_critic.argument": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "adversarial_critic.structural_critique": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "analyst.argument": {
+      "present": 10,
+      "partial": 0,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 1.0
+    },
+    "analyst.confidence": {
+      "present": 10,
+      "partial": 0,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 1.0
+    },
+    "analyst.dissent": {
+      "present": 10,
+      "partial": 0,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 1.0
+    },
+    "chaos_monkey.argument": {
+      "present": 10,
+      "partial": 0,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 1.0
+    },
+    "chaos_monkey.perturbation_notes": {
+      "present": 10,
+      "partial": 0,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 1.0
+    },
+    "creative.argument": {
+      "present": 8,
+      "partial": 1,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.8
+    },
+    "creative.confidence": {
+      "present": 7,
+      "partial": 2,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.7
+    },
+    "creative.dissent": {
+      "present": 7,
+      "partial": 1,
+      "absent": 2,
+      "n": 10,
+      "present_rate": 0.7
+    },
+    "critic.argument": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "critic.confidence": {
+      "present": 10,
+      "partial": 0,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 1.0
+    },
+    "critic.contradictions": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "critic.dissent": {
+      "present": 10,
+      "partial": 0,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 1.0
+    },
+    "devils_advocate.adversarial_notes": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "devils_advocate.argument": {
+      "present": 9,
+      "partial": 1,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "engineer.argument": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "engineer.confidence": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "engineer.dissent": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "engineer.feasibility_score": {
+      "present": 8,
+      "partial": 0,
+      "absent": 2,
+      "n": 10,
+      "present_rate": 0.8
+    },
+    "ethicist.argument": {
+      "present": 9,
+      "partial": 1,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "ethicist.ethical_notes": {
+      "present": 8,
+      "partial": 1,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.8
+    },
+    "ethicist.ethical_score": {
+      "present": 8,
+      "partial": 1,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.8
+    },
+    "historian.argument": {
+      "present": 10,
+      "partial": 0,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 1.0
+    },
+    "historian.confidence": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "historian.dissent": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "historian.precedents_used": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "librarian.argument": {
+      "present": 10,
+      "partial": 0,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 1.0
+    },
+    "librarian.confidence": {
+      "present": 10,
+      "partial": 0,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 1.0
+    },
+    "librarian.dissent": {
+      "present": 10,
+      "partial": 0,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 1.0
+    },
+    "librarian.metadata": {
+      "present": 10,
+      "partial": 0,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 1.0
+    },
+    "linguist.argument": {
+      "present": 10,
+      "partial": 0,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 1.0
+    },
+    "linguist.confidence": {
+      "present": 10,
+      "partial": 0,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 1.0
+    },
+    "linguist.dissent": {
+      "present": 9,
+      "partial": 1,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "linguist.resolved_meanings": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "optimiser.argument": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "optimiser.confidence": {
+      "present": 9,
+      "partial": 1,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "optimiser.dissent": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "optimiser.optimisation_score": {
+      "present": 8,
+      "partial": 1,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.8
+    },
+    "red_team_operator.argument": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "red_team_operator.threat_analysis": {
+      "present": 8,
+      "partial": 0,
+      "absent": 2,
+      "n": 10,
+      "present_rate": 0.8
+    },
+    "researcher.argument": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "researcher.confidence": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "researcher.dissent": {
+      "present": 8,
+      "partial": 1,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.8
+    },
+    "researcher.evidence_used": {
+      "present": 7,
+      "partial": 0,
+      "absent": 3,
+      "n": 10,
+      "present_rate": 0.7
+    },
+    "safety_officer.argument": {
+      "present": 9,
+      "partial": 1,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "safety_officer.confidence": {
+      "present": 9,
+      "partial": 1,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "safety_officer.dissent": {
+      "present": 8,
+      "partial": 2,
+      "absent": 0,
+      "n": 10,
+      "present_rate": 0.8
+    },
+    "safety_officer.risk_score": {
+      "present": 9,
+      "partial": 0,
+      "absent": 1,
+      "n": 10,
+      "present_rate": 0.9
+    },
+    "strategist.argument": {
+      "present": 8,
+      "partial": 0,
+      "absent": 2,
+      "n": 10,
+      "present_rate": 0.8
+    },
+    "strategist.confidence": {
+      "present": 7,
+      "partial": 0,
+      "absent": 3,
+      "n": 10,
+      "present_rate": 0.7
+    },
+    "strategist.dissent": {
+      "present": 7,
+      "partial": 0,
+      "absent": 3,
+      "n": 10,
+      "present_rate": 0.7
+    },
+    "strategist.scenario_scores": {
+      "present": 7,
+      "partial": 0,
+      "absent": 3,
+      "n": 10,
+      "present_rate": 0.7
+    }
+  },
+  "failures": {
+    "failed_pairs": [],
+    "integrity_mismatches": [],
+    "empty_outputs": [],
+    "dark_tests": [
+      {
+        "scenario": "governance_rejection",
+        "endpoint": "http://192.168.68.86:11434/api/generate",
+        "model": "gemma4:12b",
+        "allowlist": [
+          "openai"
+        ],
+        "outcome": "LOUD_FAILURE",
+        "exception_chain": [
+          "PersonaProviderError: Persona provider error (ollama/gemma4:12b): X.9 enforcement blocked provider invocation: Persona not authorised for provider"
+        ],
+        "backend_calls": 0
+      },
+      {
+        "scenario": "provider_absence",
+        "endpoint": "http://192.168.68.86:9/api/generate",
+        "model": "gemma4:12b",
+        "allowlist": [
+          "ollama"
+        ],
+        "outcome": "LOUD_FAILURE",
+        "exception_chain": [
+          "PersonaExecutionError: Cognition delegation failed: Provider 'ollama' invocation failed: Provider execution failed after retries and fallback: Provider backend invoke failed: ollama provider failure: <urlopen error [Errno 60] Operation timed out> (provider='ollama', scena=None, metadata={'model_name': 'gemma4:12b', 'phase': 'invoke'}) (provider='ollama', scena='exec-m5s4b-corpus-persona', metadata={'model_name': 'gemma4:12b', 'error_type': 'backend_error', 'error': {'provider_name': 'ollama', 'model_name': 'gemma4:12b', 'error_type': 'backend_error', 'message': \"Provider backend invoke failed: ollama provider failure: <urlopen error [Errno 60] Operation timed out> (provider='ollama', scena=None, metadata={'model_name': 'gemma4:12b', 'phase': 'invoke'})\", 'metadata': {'attempt': 0, 'retry_limit': 0, 'scena_name': 'exec-m5s4b-corpus-persona'}, 'timestamp': '2026-10-02T12:26:10.434794+00:00'}, 'retry_attempts': [], 'fallbacks': []})",
+          "ProviderInvocationRuntimeError: Provider 'ollama' invocation failed: Provider execution failed after retries and fallback: Provider backend invoke failed: ollama provider failure: <urlopen error [Errno 60] Operation timed out> (provider='ollama', scena=None, metadata={'model_name': 'gemma4:12b', 'phase': 'invoke'}) (provider='ollama', scena='exec-m5s4b-corpus-persona', metadata={'model_name': 'gemma4:12b', 'error_type': 'backend_error', 'error': {'provider_name': 'ollama', 'model_name': 'gemma4:12b', 'error_type': 'backend_error', 'message': \"Provider backend invoke failed: ollama provider failure: <urlopen error [Errno 60] Operation timed out> (provider='ollama', scena=None, metadata={'model_name': 'gemma4:12b', 'phase': 'invoke'})\", 'metadata': {'attempt': 0, 'retry_limit': 0, 'scena_name': 'exec-m5s4b-corpus-persona'}, 'timestamp': '2026-10-02T12:26:10.434794+00:00'}, 'retry_attempts': [], 'fallbacks': []})",
+          "ProviderExecutionError: Provider execution failed after retries and fallback: Provider backend invoke failed: ollama provider failure: <urlopen error [Errno 60] Operation timed out> (provider='ollama', scena=None, metadata={'model_name': 'gemma4:12b', 'phase': 'invoke'}) (provider='ollama', scena='exec-m5s4b-corpus-persona', metadata={'model_name': 'gemma4:12b', 'error_type': 'backend_error', 'error': {'provider_name': 'ollama', 'model_name': 'gemma4:12b', 'error_type': 'backend_error', 'message': \"Provider backend invoke failed: ollama provider failure: <urlopen error [Errno 60] Operation timed out> (provider='ollama', scena=None, metadata={'model_name': 'gemma4:12b', 'phase': 'invoke'})\", 'metadata': {'attempt': 0, 'retry_limit': 0, 'scena_name': 'exec-m5s4b-corpus-persona'}, 'timestamp': '2026-10-02T12:26:10.434794+00:00'}, 'retry_attempts': [], 'fallbacks': []})"
+        ],
+        "backend_calls": 1
+      },
+      {
+        "scenario": "model_absence",
+        "endpoint": "http://192.168.68.86:11434/api/generate",
+        "model": "m54b-dark-nonexistent-model",
+        "allowlist": [
+          "ollama"
+        ],
+        "outcome": "LOUD_FAILURE",
+        "exception_chain": [
+          "PersonaExecutionError: Cognition delegation failed: Provider 'ollama' invocation failed: Provider execution failed after retries and fallback: Provider backend invoke failed: ollama provider failure: HTTP Error 404: Not Found (provider='ollama', scena=None, metadata={'model_name': 'm54b-dark-nonexistent-model', 'phase': 'invoke'}) (provider='ollama', scena='exec-m5s4b-corpus-persona', metadata={'model_name': 'm54b-dark-nonexistent-model', 'error_type': 'backend_error', 'error': {'provider_name': 'ollama', 'model_name': 'm54b-dark-nonexistent-model', 'error_type': 'backend_error', 'message': \"Provider backend invoke failed: ollama provider failure: HTTP Error 404: Not Found (provider='ollama', scena=None, metadata={'model_name': 'm54b-dark-nonexistent-model', 'phase': 'invoke'})\", 'metadata': {'attempt': 0, 'retry_limit': 0, 'scena_name': 'exec-m5s4b-corpus-persona'}, 'timestamp': '2026-10-02T12:26:10.739658+00:00'}, 'retry_attempts': [], 'fallbacks': []})",
+          "ProviderInvocationRuntimeError: Provider 'ollama' invocation failed: Provider execution failed after retries and fallback: Provider backend invoke failed: ollama provider failure: HTTP Error 404: Not Found (provider='ollama', scena=None, metadata={'model_name': 'm54b-dark-nonexistent-model', 'phase': 'invoke'}) (provider='ollama', scena='exec-m5s4b-corpus-persona', metadata={'model_name': 'm54b-dark-nonexistent-model', 'error_type': 'backend_error', 'error': {'provider_name': 'ollama', 'model_name': 'm54b-dark-nonexistent-model', 'error_type': 'backend_error', 'message': \"Provider backend invoke failed: ollama provider failure: HTTP Error 404: Not Found (provider='ollama', scena=None, metadata={'model_name': 'm54b-dark-nonexistent-model', 'phase': 'invoke'})\", 'metadata': {'attempt': 0, 'retry_limit': 0, 'scena_name': 'exec-m5s4b-corpus-persona'}, 'timestamp': '2026-10-02T12:26:10.739658+00:00'}, 'retry_attempts': [], 'fallbacks': []})",
+          "ProviderExecutionError: Provider execution failed after retries and fallback: Provider backend invoke failed: ollama provider failure: HTTP Error 404: Not Found (provider='ollama', scena=None, metadata={'model_name': 'm54b-dark-nonexistent-model', 'phase': 'invoke'}) (provider='ollama', scena='exec-m5s4b-corpus-persona', metadata={'model_name': 'm54b-dark-nonexistent-model', 'error_type': 'backend_error', 'error': {'provider_name': 'ollama', 'model_name': 'm54b-dark-nonexistent-model', 'error_type': 'backend_error', 'message': \"Provider backend invoke failed: ollama provider failure: HTTP Error 404: Not Found (provider='ollama', scena=None, metadata={'model_name': 'm54b-dark-nonexistent-model', 'phase': 'invoke'})\", 'metadata': {'attempt': 0, 'retry_limit': 0, 'scena_name': 'exec-m5s4b-corpus-persona'}, 'timestamp': '2026-10-02T12:26:10.739658+00:00'}, 'retry_attempts': [], 'fallbacks': []})"
+        ],
+        "backend_calls": 1
+      }
+    ]
+  }
+}

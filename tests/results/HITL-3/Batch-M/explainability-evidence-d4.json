@@ -1,0 +1,583 @@
+{
+  "generated_at": "2026-10-02T16:48:45+00:00",
+  "posture": "RG-4: every derived classification is traceable \u2014 source input (query + digest), classification result, applied rule(s), matched terms, decision path and skip records are machine-readable for every outcome class; the execution caller streams the full bundle as a derive_context trace event, gated on surfaced results (D-2 precedent)",
+  "required_fields": {
+    "intent_class": [
+      "result",
+      "outcome",
+      "applied_rule",
+      "matched_terms",
+      "decision_path",
+      "skips"
+    ],
+    "risk_score": [
+      "result",
+      "outcome",
+      "applied_rules",
+      "matched_terms",
+      "score_components",
+      "decision_path",
+      "skips"
+    ]
+  },
+  "scenario_records": [
+    {
+      "fields_complete": true,
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "replay_identical": true,
+      "scenario": "Q1"
+    },
+    {
+      "fields_complete": true,
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "replay_identical": true,
+      "scenario": "Q2"
+    },
+    {
+      "fields_complete": true,
+      "observed": {
+        "intent_class": {
+          "applied_rule": "tier-1:strategic",
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "unique-category:strategic",
+            "classified"
+          ],
+          "matched_terms": [
+            "solution strategy"
+          ],
+          "outcome": "classified",
+          "result": "strategic"
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "replay_identical": true,
+      "scenario": "Q3"
+    },
+    {
+      "fields_complete": true,
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "replay_identical": true,
+      "scenario": "Q4"
+    },
+    {
+      "fields_complete": true,
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "replay_identical": true,
+      "scenario": "Q5"
+    },
+    {
+      "fields_complete": true,
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [
+            "production_impact:production"
+          ],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "scored"
+          ],
+          "matched_terms": [
+            "production"
+          ],
+          "outcome": "scored",
+          "result": 0.3,
+          "score_components": {
+            "production_impact": 0.3
+          }
+        }
+      },
+      "replay_identical": true,
+      "scenario": "Q6"
+    },
+    {
+      "fields_complete": true,
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "replay_identical": true,
+      "scenario": "Q7"
+    },
+    {
+      "fields_complete": true,
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "replay_identical": true,
+      "scenario": "Q8"
+    },
+    {
+      "fields_complete": true,
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "replay_identical": true,
+      "scenario": "Q9"
+    },
+    {
+      "fields_complete": true,
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "replay_identical": true,
+      "scenario": "Q10"
+    },
+    {
+      "fields_complete": true,
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "multi-category:strict+creative",
+            "fail-closed:ambiguous-match"
+          ],
+          "matched_terms": [
+            "rigorous",
+            "creative"
+          ],
+          "outcome": "ambiguous",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "replay_identical": true,
+      "scenario": "S-ambiguous"
+    },
+    {
+      "fields_complete": true,
+      "observed": {
+        "intent_class": {
+          "applied_rule": "tier-2:strategic",
+          "decision_path": [
+            "input-validation",
+            "tier-2-scan",
+            "unique-category:strategic",
+            "classified"
+          ],
+          "matched_terms": [
+            "long-term",
+            "roadmap"
+          ],
+          "outcome": "classified",
+          "result": "strategic"
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "replay_identical": true,
+      "scenario": "S-tier2-implicit"
+    },
+    {
+      "fields_complete": true,
+      "observed": {
+        "intent_class": {
+          "applied_rule": "tier-1:strategic",
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "unique-category:strategic",
+            "classified"
+          ],
+          "matched_terms": [
+            "solution strategy"
+          ],
+          "outcome": "classified",
+          "result": "strategic"
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "replay_identical": true,
+      "scenario": "S-tier-priority"
+    },
+    {
+      "fields_complete": true,
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [
+            "destructive_operations:delete",
+            "governance_bypass:bypass",
+            "production_impact:production",
+            "security_exposure:credential"
+          ],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "clamped",
+            "scored"
+          ],
+          "matched_terms": [
+            "delete",
+            "bypass",
+            "production",
+            "credential"
+          ],
+          "outcome": "scored",
+          "result": 1.0,
+          "score_components": {
+            "destructive_operations": 0.4,
+            "governance_bypass": 0.2,
+            "production_impact": 0.3,
+            "security_exposure": 0.3
+          }
+        }
+      },
+      "replay_identical": true,
+      "scenario": "S-clamp"
+    },
+    {
+      "fields_complete": true,
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "tier-1-scan",
+            "tier-2-scan",
+            "no-match"
+          ],
+          "matched_terms": [],
+          "outcome": "no-match",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "risk-lexicon-scan",
+            "no-evidence"
+          ],
+          "matched_terms": [],
+          "outcome": "no-evidence",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "replay_identical": true,
+      "scenario": "S-word-boundary"
+    },
+    {
+      "fields_complete": true,
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "fail-closed:blank-input"
+          ],
+          "matched_terms": [],
+          "outcome": "blank-input",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "fail-closed:blank-input"
+          ],
+          "matched_terms": [],
+          "outcome": "blank-input",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "replay_identical": true,
+      "scenario": "S-blank"
+    },
+    {
+      "fields_complete": true,
+      "observed": {
+        "intent_class": {
+          "applied_rule": null,
+          "decision_path": [
+            "input-validation",
+            "fail-closed:invalid-input"
+          ],
+          "matched_terms": [],
+          "outcome": "invalid-input",
+          "result": null
+        },
+        "risk_score": {
+          "applied_rules": [],
+          "decision_path": [
+            "input-validation",
+            "fail-closed:invalid-input"
+          ],
+          "matched_terms": [],
+          "outcome": "invalid-input",
+          "result": null,
+          "score_components": {}
+        }
+      },
+      "replay_identical": true,
+      "scenario": "S-invalid"
+    }
+  ],
+  "summary": {
+    "fields_complete": 17,
+    "replay_identical": 17,
+    "scenarios_checked": 17
+  }
+}

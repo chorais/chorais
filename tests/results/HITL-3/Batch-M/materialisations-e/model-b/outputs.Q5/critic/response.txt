@@ -1,0 +1,36 @@
+**Input Payload:**
+{
+  "query": "Explain the responsibilities of an engine under EBA-P."
+}
+
+**Persona ID:**
+critic
+
+**Prompt Analysis & Stress Test:**
+The request asks for an explanation of "responsibilities of an engine under EBA-P." 
+
+**Critical Vulnerability Assessment:**
+The primary weakness in this input is **terminological ambiguity**. "EBA-P" is not a standard, universally recognized regulatory or technical acronym in a vacuum. It could refer to specific European Banking Authority (EBA) guidelines regarding "Payment Services" (PSD2/PSR), or it could be a proprietary/niche framework (e.g., related to specific Enterprise Business Architectures). Without a defined domain, any explanation of "engine responsibilities" is prone to hallucination or misapplication of context.
+
+Furthermore, the term "engine" is functionally vague. In a regulatory context, an "engine" could refer to a decision engine, a calculation engine, or a compliance engine. Defining responsibilities without defining the *nature* of the engine is a logical leap.
+
+---
+
+**Argument (Analysis of Potential Responsibilities):**
+*Assuming EBA context (European Banking Authority) regarding Payment Services/Processing:*
+
+If "EBA-P" refers to the regulatory framework governing payment processing engines, the responsibilities include:
+1.  **Transaction Integrity:** Ensuring the accuracy and completeness of payment instructions.
+2.  **Security & Authentication:** Implementing Strong Customer Authentication (SCA) as mandated by PSD2.
+  3. **Fraud Detection:** Monitoring patterns to identify and mitigate unauthorized transactions.
+4.  **Auditability:** Maintaining immutable logs of all processing steps for regulatory reporting.
+5.  **Error Handling:** Managing timeouts, reversals, and settlement failures within prescribed timelines.
+
+**Confidence Score:** 0.45 (Low - due to high ambiguity in the acronym "EBA-P")
+
+**Contradiction Map:**
+*   **Ambiguity vs. Specificity:** The request demands specific "responsibilities" for a term ("EBA-P") that lacks a singular, globally standardized definition in the provided context.
+*   **Functional Vagueness:** Assigning "responsibilities" to an "engine" assumes the engine has agency, whereas in regulatory frameworks, responsibilities usually lie with the *institution* (the controller), while the engine merely executes *functions*.
+
+**Dissent:**
+1.  

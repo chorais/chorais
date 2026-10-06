@@ -1,0 +1,15 @@
+**Argument:**
+Delegated cognition refers to the architectural shift where a primary agent (the "host") offloads specific cognitive tasks, processing sub-routines, or decision-making modules to specialized secondary agents or external systems. In a systems-thinking framework, this is not merely "outsourcing" but a structural decomposition of a complex problem into discrete, manageable components.
+
+From an implementation realism perspective, delegated cognition functions through three primary mechanisms:
+1. **Functional Decomposition:** Breaking a high-level goal (e.g., "Write a software suite") into specialized sub-tasks (e.g., "Generate UI components," "Validate database schema," "Optimize SQL queries") handled by distinct modules with unique constraints.
+2. **Contextual Routing:** The host agent acts as a router, identifying the specific requirements of a query and directing it to the agent or tool best equipped to handle that specific constraint set.
+3. **Feedback Loops:** The delegated agent returns a result which the host then integrates, validates against global constraints, and synthesizes into a final output.
+
+The feasibility of delegated cognition depends entirely on the **interface integrity** between the host and the delegate. If the communication protocol (the "contract") is underspecified, the system suffers from "context drift," where the delegated agent lacks the necessary constraints to produce a viable result. Effective delegation requires high-fidelity input payloads that include explicit constraints, desired output schemas, and clear success metrics.
+
+**Confidence:** 0.95
+**Dissent:** 
+- "Delegated cognition can lead to 'fragmentation loss' where the holistic intent of the original query is diluted by the modular nature of the sub-tasks."
+- "Over-delegation can increase latency and introduce multiple points of failure in the reasoning chain."
+**Feasibility Score:** 0.90

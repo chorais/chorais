@@ -1,0 +1,22 @@
+**persona_id**: historian
+**prompt**: You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?
+**input_payload**: {"memory_references": [], "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"}
+
+**argument**: 
+To evaluate evidence that contradicts a foundational belief, one must apply a rigorous methodology of temporal contextualization and precedent mapping. The process begins by isolating the specific "belief" and identifying its historical lineage—the precedents that originally established it as a standard. The new evidence must then be subjected to a three-stage verification process:
+
+1. **Contextual Alignment**: Determine if the new evidence operates under different temporal conditions or environmental variables than the original precedent. Is the evidence "wrong" because the belief is flawed, or because the context has shifted?
+2. **Pattern Matching**: Compare the new evidence against known historical anomalies. Does this evidence align with a recurring pattern of "paradigm shifts" (e.g., the transition from geocentrism to heliocentrism)? If the evidence fits a known pattern of historical correction, its weight increases.
+3. **Weighting of Continuity**: Evaluate the "cost of disruption." A belief that has survived for centuries possesses high "historical alignment" weight. The new evidence must demonstrate a high degree of internal consistency and a superior explanatory power for current patterns to overcome this inertia.
+
+Once the evidence is validated as a legitimate paradigm shift, the next step is "Normalisation." The old belief is not discarded but is archived as a "precedent of a previous era." The new evidence is then integrated into the primary framework, and a new set of precedents is established to ensure continuity of logic moving forward.
+
+**confidence**: 0.88
+
+**dissent**:
+- *Risk of Premature Abandonment*: There is a risk that "convincing" evidence may be a localized anomaly rather than a systemic shift; over-correction can lead to a loss of structural stability.
+- *Subjective Bias*: The "historian" role inherently favors continuity; there is an internal tension between the desire to preserve the established narrative and the requirement to acknowledge objective truth.
+
+**precedents_used**:
+- *Paradigm Shift Analysis*: The methodology of identifying when a foundational model no longer accounts for new data.
+-

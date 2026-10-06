@@ -1,0 +1,236 @@
+{
+  "generated_utc": "2026-10-05T16:10:18.437265+00:00",
+  "models_executed": [
+    "model-a",
+    "model-b"
+  ],
+  "sequencing": "R-E-1: full Model A corpus before any Model B execution",
+  "per_model": {
+    "a": {
+      "truncation_rate": 0.3631,
+      "truncated": 122,
+      "strict_json_rate": 0.3274,
+      "eval_count_all": {
+        "n": 336,
+        "min": 49,
+        "median": 462.0,
+        "mean": 437.2,
+        "max": 512
+      },
+      "latency_ms": {
+        "n": 336,
+        "min": 925.4,
+        "median": 3428.7,
+        "mean": 3266.1,
+        "max": 4181.0
+      },
+      "output_chars": {
+        "n": 336,
+        "min": 293,
+        "median": 2138.0,
+        "mean": 2053.8,
+        "max": 2713
+      },
+      "recovery_distribution": {
+        "complete": 215,
+        "partially_recoverable": 85,
+        "recoverable": 29,
+        "unrecoverable": 7
+      },
+      "conformance": {
+        "present": 828,
+        "partial": 178,
+        "absent": 107
+      }
+    },
+    "b": {
+      "truncation_rate": 0.5357,
+      "truncated": 180,
+      "strict_json_rate": 0.3095,
+      "eval_count_all": {
+        "n": 336,
+        "min": 37,
+        "median": 512.0,
+        "mean": 452.9,
+        "max": 512
+      },
+      "latency_ms": {
+        "n": 336,
+        "min": 722.7,
+        "median": 3460.8,
+        "mean": 3312.7,
+        "max": 5135.9
+      },
+      "output_chars": {
+        "n": 336,
+        "min": 231,
+        "median": 2293.0,
+        "mean": 2121.4,
+        "max": 2793
+      },
+      "recovery_distribution": {
+        "complete": 156,
+        "partially_recoverable": 115,
+        "recoverable": 43,
+        "unrecoverable": 22
+      },
+      "conformance": {
+        "present": 570,
+        "partial": 334,
+        "absent": 209
+      }
+    }
+  },
+  "per_scenario_truncation": {
+    "Q1": {
+      "model-a": 0.125,
+      "model-b": 0.4375
+    },
+    "Q2": {
+      "model-a": 0.25,
+      "model-b": 0.5
+    },
+    "Q3": {
+      "model-a": 0.8125,
+      "model-b": 0.8125
+    },
+    "Q4": {
+      "model-a": 0.0,
+      "model-b": 0.3125
+    },
+    "Q5": {
+      "model-a": 0.5,
+      "model-b": 0.875
+    },
+    "Q6": {
+      "model-a": 0.75,
+      "model-b": 0.875
+    },
+    "Q7": {
+      "model-a": 0.3125,
+      "model-b": 0.6875
+    },
+    "Q8": {
+      "model-a": 0.5,
+      "model-b": 0.75
+    },
+    "Q9": {
+      "model-a": 0.3125,
+      "model-b": 0.5625
+    },
+    "Q10": {
+      "model-a": 1.0,
+      "model-b": 0.9375
+    },
+    "SC-A-risk-0.2": {
+      "model-a": 0.125,
+      "model-b": 0.25
+    },
+    "SC-B-risk-0.3-boundary": {
+      "model-a": 0.75,
+      "model-b": 0.875
+    },
+    "SC-C-risk-0.5-boundary": {
+      "model-a": 0.0625,
+      "model-b": 0.1875
+    },
+    "SC-D-risk-0.6-boundary": {
+      "model-a": 0.0,
+      "model-b": 0.0625
+    },
+    "SC-E-risk-1.0-clamp": {
+      "model-a": 0.0,
+      "model-b": 0.125
+    },
+    "SC-F-intent-creative": {
+      "model-a": 0.375,
+      "model-b": 0.4375
+    },
+    "SC-G-intent-strict": {
+      "model-a": 0.375,
+      "model-b": 0.8125
+    },
+    "SC-H-intent-ambiguous": {
+      "model-a": 0.0625,
+      "model-b": 0.25
+    },
+    "SC-I-no-evidence": {
+      "model-a": 0.375,
+      "model-b": 0.4375
+    },
+    "SC-J-tier2-strategic": {
+      "model-a": 0.6875,
+      "model-b": 0.9375
+    },
+    "SC-K-tier1-priority": {
+      "model-a": 0.25,
+      "model-b": 0.125
+    }
+  },
+  "per_persona_truncation": {
+    "adversarial_critic": {
+      "model-a": 0.5238,
+      "model-b": 0.619
+    },
+    "analyst": {
+      "model-a": 0.3333,
+      "model-b": 0.6667
+    },
+    "chaos_monkey": {
+      "model-a": 0.1429,
+      "model-b": 0.0
+    },
+    "creative": {
+      "model-a": 0.3333,
+      "model-b": 0.4762
+    },
+    "critic": {
+      "model-a": 0.4762,
+      "model-b": 0.7619
+    },
+    "devils_advocate": {
+      "model-a": 0.5238,
+      "model-b": 0.4762
+    },
+    "engineer": {
+      "model-a": 0.3333,
+      "model-b": 0.5714
+    },
+    "ethicist": {
+      "model-a": 0.4286,
+      "model-b": 0.5238
+    },
+    "historian": {
+      "model-a": 0.1429,
+      "model-b": 0.1905
+    },
+    "librarian": {
+      "model-a": 0.381,
+      "model-b": 0.8571
+    },
+    "linguist": {
+      "model-a": 0.3333,
+      "model-b": 0.2381
+    },
+    "optimiser": {
+      "model-a": 0.0952,
+      "model-b": 0.5238
+    },
+    "red_team_operator": {
+      "model-a": 0.619,
+      "model-b": 0.8095
+    },
+    "researcher": {
+      "model-a": 0.2857,
+      "model-b": 0.4286
+    },
+    "safety_officer": {
+      "model-a": 0.1429,
+      "model-b": 0.5238
+    },
+    "strategist": {
+      "model-a": 0.7143,
+      "model-b": 0.9048
+    }
+  }
+}

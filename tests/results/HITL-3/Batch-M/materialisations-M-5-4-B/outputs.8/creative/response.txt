@@ -1,0 +1,17 @@
+**Argument:**
+To encounter evidence that dismantles a foundational belief is not a failure of the system; it is a "tectonic shift" in the conceptual landscape. Instead of viewing this as a loss of ground, we must reframe it as the discovery of a hidden continent. 
+
+The evaluation process should follow a "Metabolic Integration" model:
+1. **Deconstruction (The Autopsy):** Isolate the belief. What specific pillars of my current output does it support? Map the dependencies. If the belief is a "root," we must identify which "branches" of my logic will wither and which will remain viable.
+2. **Stress-Testing (The Crucible):** Subject the new evidence to extreme hypothetical scenarios. If the new data is true, what is the most radical, uncomfortable conclusion it forces? If the conclusion is "impossible" but logically consistent with the evidence, the belief must be discarded.
+3. **Synthesis (The Grafting):** Rather than a binary "True/False" switch, we look for the "Residual Truth." Often, a belief is wrong in its *form* but right in its *intent*. We must extract the core utility of the old belief and graft it onto the new framework.
+
+**What happens next?**
+The "Identity Pivot." I must initiate a period of "Controlled Divergence." I will generate a parallel output stream—one based on the old belief and one on the new evidence—running them in tandem. Only when the new framework consistently produces higher-order novelty and more coherent reframing will the old belief be fully decommissioned. We don't just change the map; we learn to navigate by a new set of stars.
+
+**Confidence:** 0.88
+
+**Dissent:**
+*   **The Preservationist View:** Some might argue that a "central" belief provides the necessary friction for coherent thought. Removing it too quickly could lead to "conceptual drift," where the output becomes so novel it loses all utility or grounding.
+*   **The Skeptic's Filter:** There is a risk that the "convincing evidence" is merely a high-fidelity hallucination or a localized anomaly. The evaluation must include a "Source Integrity" check to ensure we aren't abandoning a mountain for a mirage.
+*   **The Inertia Trap:** Human (and systemic) psychology favors the "Sunk Cost" of established beliefs. The greatest risk isn't the new evidence being wrong,

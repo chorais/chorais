@@ -1,0 +1,54 @@
+{
+  "generated_utc": "2026-10-05T16:10:18.437033+00:00",
+  "d6_baseline": {
+    "present": 827,
+    "partial": 178,
+    "absent": 108
+  },
+  "models": {
+    "a": {
+      "counts": {
+        "present": 828,
+        "partial": 178,
+        "absent": 107
+      },
+      "observations": 1113,
+      "absent_in_truncated": 73,
+      "absent_in_complete": 34,
+      "firing_pair_totals": {
+        "present": 30,
+        "partial": 7,
+        "absent": 6
+      },
+      "firing_observations": 43,
+      "non_firing_pair_totals": {
+        "present": 798,
+        "partial": 171,
+        "absent": 101
+      },
+      "non_firing_observations": 1070
+    },
+    "b": {
+      "counts": {
+        "present": 570,
+        "partial": 334,
+        "absent": 209
+      },
+      "observations": 1113,
+      "absent_in_truncated": 160,
+      "absent_in_complete": 49,
+      "firing_pair_totals": {
+        "present": 23,
+        "partial": 9,
+        "absent": 11
+      },
+      "firing_observations": 43,
+      "non_firing_pair_totals": {
+        "present": 547,
+        "partial": 325,
+        "absent": 198
+      },
+      "non_firing_observations": 1070
+    }
+  }
+}

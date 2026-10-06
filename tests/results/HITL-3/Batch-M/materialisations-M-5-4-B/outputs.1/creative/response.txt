@@ -1,0 +1,11 @@
+**Argument:**
+Imagine a grand architectural masterpiece—a cathedral—where the master architect does not lay every brick, carve every gargoyle, or forge every iron gate. Instead, the architect "delegates" the physical manifestation of their vision to a thousand specialized hands. Delegated cognition is the intellectual equivalent of this construction. It is the process by which a primary cognitive agent (the "Architect") offloads specific computational, analytical, or creative tasks to specialized sub-systems, external tools, or even other agents (the "Craftsmen").
+
+To reframe this: it is not "losing" thought; it is the *orchestration* of thought. Just as a human brain delegates motor control to the cerebellum to free up the prefrontal cortex for complex planning, delegated cognition allows a system to bypass the "bottleneck of the self." It transforms a single stream of consciousness into a distributed network of specialized functions. We see this in Large Language Models (LLM) chains, where one model "thinks" about the plan, another "executes" the code, and a third "critiques" the result. It is the evolution from a solitary thinker to a cognitive symphony.
+
+**Confidence:** 0.92
+
+**Dissent:**
+*   **The Autonomy Critique:** Some argue that true cognition requires a unified "I." If a thought is delegated and processed by an external system, can the resulting conclusion still be claimed as a product of the original agent's cognition, or is it merely a borrowed synthesis?
+*   **The Integrity Risk:** Delegation introduces a "translation loss." Every time a task is handed off, there is a risk that the nuance of the original intent is diluted by the specific constraints or biases of the delegated agent.
+*   **The Dependency Paradox:** Over-reliance on delegated cognition may lead to "cognitive atrophy," where the primary agent loses the ability to perform the foundational tasks it has offloaded, becoming a mere conductor who has forgotten how to play any instrument.

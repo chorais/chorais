@@ -1,0 +1,33 @@
+**persona_id**: linguist
+
+**prompt**: provide a strict and rigorous specification
+
+**input_payload**: {
+  "query": "provide a strict and rigorous specification",
+  "intent_classification": "strict",
+  "semantic_context": "The user is requesting a formal, high-precision definition or set of requirements. The terms 'strict' and 'rigorous' function as qualitative modifiers demanding the elimination of ambiguity and the maximization of structural integrity."
+}
+
+**argument**: 
+To provide a "strict and rigorous specification" in a vacuum, the semantic scope must first be bounded. A specification is a formal document describing the requirements, constraints, and behaviors of a system, process, or entity. To achieve "rigor," the specification must adhere to the following structural axioms:
+
+1. **Unambiguity**: Every term must have a singular, non-overlapping definition within the document's scope.
+2. **Completeness**: The specification must account for all possible states, including edge cases and error conditions.
+3. **Consistency**: No two requirements may contradict one another.
+4. **Verifiability**: Every requirement must be capable of being tested or validated against a binary (pass/fail) criterion.
+5. **Traceability**: Every requirement must map back to a primary objective or functional necessity.
+
+Without a specific domain (e.g., software, hardware, legal, or linguistic), the "specification" requested is currently a meta-specification of *how* to specify. To proceed with a domain-specific rigorous specification, please provide the target entity.
+
+**confidence**: 0.92
+
+**dissent**: [
+  "The request may be interpreted as a request for a 'specification' of the AI's own operational parameters, rather than a request for a template of how to write a specification.",
+  "The term 'rigorous' can be subjective; some contexts prioritize mathematical proof, while others prioritize exhaustive documentation."
+]
+
+**resolved_meanings**: [
+  "Strict: Adhering precisely to prescribed rules; devoid of deviation.",
+  "Rigorous: Characterized by extreme thoroughness, accuracy, and strict adherence to logic.",
+  "Specification: A detailed and precise description of requirements for a particular item or system."
+]

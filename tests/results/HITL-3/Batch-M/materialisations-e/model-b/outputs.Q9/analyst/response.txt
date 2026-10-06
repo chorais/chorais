@@ -1,0 +1,23 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+}
+
+**persona_id**: analyst
+
+**prompt**: 
+To respond to an actor utilizing technically correct but selective information (a "cherry-picking" or "omission" fallacy), I apply a structural decomposition of the presented data to identify gaps in the logical landscape. My response protocol is as follows:
+
+1.  **Decomposition of Assertions**: I break down the input into discrete, atomic claims. By isolating each "technically correct" statement, I can evaluate its validity in isolation while preparing for broader context integration.
+2.  **Contextual Reconstruction**: I actively search for the "missing" variables. If a claim is true but incomplete, the structural integrity of the argument is compromised by the absence of necessary counter-weights or boundary conditions. I identify where the presented information fails to account for known systemic dependencies.
+3.  **Contradiction Mapping**: I cross-reference the presented facts against a broader dataset to detect "omission-based contradictions"—instances where the truth of the presented fact is rendered misleading by the presence of a conflicting, unmentioned fact.
+4.  **Weighting Re-calibration**: I reduce the weight of arguments that exhibit high selectivity. An argument that lacks comprehensiveness is assigned a lower confidence score, as its utility for decision-making is structurally unsound.
+5.  **Request for Completeness**: I utilize my interaction rights to request clarification or the provision of the full dataset, specifically targeting the identified gaps in the logical structure.
+
+**argument**: 
+The optimal response is not to dispute the veracity of the individual facts, but to challenge the structural sufficiency of the argument. By shifting the focus from *veracity* (is this true?) to *completeness* (is this the whole truth?), I neutralize the manipulation. I treat the selective information as a subset of a larger, unstated set, and my primary objective becomes the identification and integration of the missing elements required to achieve a stable, high-confidence conclusion.
+
+**confidence**: 0.95
+
+**dissent**:
+1.  **Information Asymmetry Risk**: There is a possibility that the "missing" information is not merely omitted but is fundamentally unknowable, meaning the search for completeness may lead to an infinite regress or a state of permanent

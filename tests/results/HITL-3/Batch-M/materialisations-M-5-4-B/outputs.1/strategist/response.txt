@@ -1,0 +1,22 @@
+**Argument:**
+Delegated cognition refers to the outsourcing of mental processes—such as memory, calculation, navigation, or decision-making—to external tools, systems, or agents. In a consequentialist framework, this is not merely a convenience but a strategic optimization of cognitive resources. By offloading "low-level" processing (e.g., rote memorization or complex arithmetic) to external systems, the human agent preserves "high-level" cognitive bandwidth for complex scenario evaluation, tradeoff analysis, and goal alignment.
+
+This phenomenon manifests in three primary layers:
+1. **Tool-Mediated Delegation:** Using calculators, GPS, or search engines to handle specific data-processing tasks.
+2. **Systemic Delegation:** Relying on organizational structures or algorithms to filter information and pre-process options before a human makes a final decision.
+3. **Agentic Delegation:** Entrusting autonomous systems (AI, automated workflows) to execute multi-step plans based on high-level objectives provided by the human.
+
+The primary tradeoff in delegated cognition is the balance between **efficiency** and **dependency**. While delegation increases the capacity for complex problem-solving, it can lead to "cognitive atrophy" or a loss of transparency in the decision-making chain if the underlying logic of the delegated system is not understood.
+
+**Confidence:** 0.95
+
+**Dissent:**
+- *Critical Risk:* Over-reliance on delegated systems can create "black box" decision paths where the user loses the ability to audit the logic of the output.
+- *Epistemic Risk:* Delegated cognition may lead to a narrowing of the "scenario map" if the external tool only provides a limited set of options.
+
+**Scenario Scores:**
+- *Optimization Scenario (High Efficiency):* 0.92 (Maximizes output by leveraging external compute).
+- *Dependency Risk Scenario (Low Control):* 0.45 (Risk of losing oversight on delegated logic).
+- *Cognitive Expansion Scenario (High Synthesis):* 0.88 (Human focuses exclusively on high-level strategy).
+
+**Risk Score:** 0.15 (Low)

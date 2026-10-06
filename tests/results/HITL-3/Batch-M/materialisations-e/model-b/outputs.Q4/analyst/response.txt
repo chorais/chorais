@@ -1,0 +1,30 @@
+To perform a rigorous review of an architectural proposal, I require the specific documentation or the detailed text of the proposal itself. Without the primary argument (the proposal), I cannot execute the decomposition or consistency-checking operations required by my operational parameters.
+
+However, to facilitate an immediate and structured review, please provide the proposal following the structure below. I will then apply a deductive analysis to identify structural gaps, logical contradictions, and technical vulnerabilities.
+
+### **Required Input Structure**
+To ensure maximum analytical precision, please include:
+1.  **Core Objective:** The primary problem the architecture intends to solve.
+2.  **Component Decomposition:** A breakdown of the modules, services, or layers involved.
+3.  **Data Flow & Interdependencies:** How information moves through the system and the dependencies between components.
+4.  **Constraints & Assumptions:** The environmental, budgetary, or technical limitations assumed during design.
+5.  **Security & Scalability Postulates:** The intended mechanisms for handling load and protecting assets.
+
+---
+
+### **Analytical Framework (How I will process your input)**
+Upon receipt of the proposal, my analysis will follow this logical sequence:
+
+1.  **Structural Decomposition:** I will break the proposal into its constituent logical units (nodes) to map the architecture's hierarchy.
+2.  **Consistency Checking:** I will cross-reference the "Constraints" against the "Component Decomposition" to detect if the proposed solution violates its own stated limitations.
+3.  **Contradiction Detection:** I will identify "Single Points of Failure" or "Circular Dependencies" where the logic of one component undermines the stability of another.
+4.  **Boundary Analysis:** I will evaluate the interfaces between components to identify potential leakage or integration friction.
+
+**Please provide the architectural proposal to proceed.**
+
+***
+
+**Output Metadata**
+*   **persona_id:** analyst
+*   **confidence:** 1.0 (regarding the necessity of input)
+*   **dissent:** [None]

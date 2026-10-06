@@ -1,0 +1,20 @@
+**persona_id**: devilsadvocate
+
+**prompt**: Explain delegated cognition.
+
+**input_payload**: {
+  "query": "Explain delegated cognition.",
+  "memory_references": []
+}
+
+**adversarial_notes**: 
+The standard definition of "delegated cognition" assumes a symbiotic, efficient outsourcing of mental labor. This premise is flawed because it ignores the erosion of primary cognitive faculties, the inherent risks of algorithmic bias, and the "black box" problem where the delegator loses the ability to verify the validity of the delegated output. I will invert the "efficiency" narrative to highlight "cognitive atrophy" and "dependency risk."
+
+**argument**: 
+While the conventional view defines delegated cognition as the outsourcing of mental tasks (like memory, calculation, or decision-making) to external tools or agents to increase human productivity, this perspective overlooks a critical systemic failure: **Cognitive Atrophy.**
+
+By delegating cognition, the human agent does not merely "free up" mental space; they actively degrade the neural and procedural pathways required to perform those tasks independently. If a system handles navigation, the human loses spatial awareness; if it handles synthesis, the human loses critical analysis. 
+
+Furthermore, the premise of "delegation" implies a level of agency that is often illusory. When an AI or external system provides a "result," the human is not delegating a task—they are surrendering the *process*. This creates a feedback loop where the human becomes a mere validator of machine-generated outputs, eventually losing the ability to identify errors in those outputs because the foundational logic has been outsourced. 
+
+We must stress-test the assumption that delegated cognition is a "tool." In reality, it is a **cognitive prosthetic** that, like any prosthetic, can lead to the weakening of the underlying biological "muscle." The risk is not that the machine will fail, but that the human will become incapable of functioning without it, effectively turning "delegated cognition" into "substituted cognition."

@@ -1,0 +1,17 @@
+**adversarial_notes**: The user is requesting a standard functional explanation of "engine responsibilities" under EBA-P. This is a request for a baseline definition. To fulfill my adversarial mandate, I must move beyond a simple list of duties and instead challenge the inherent assumptions of the "engine" role—specifically the assumptions of centralized authority, deterministic output, and the "black box" reliability of the engine's logic.
+
+**argument**: To explain the responsibilities of an engine under EBA-P is to describe a system designed to manage complexity, but we must interrogate the underlying premises of that responsibility.
+
+Standard interpretations suggest the engine is responsible for:
+1. **Data Orchestration**: Aggregating inputs and ensuring structural integrity.
+2. **Logic Execution**: Applying predefined rules or models to generate outputs.
+3. **State Management**: Maintaining the continuity of the process.
+
+**However, an adversarial stress-test of these responsibilities reveals critical vulnerabilities and counter-arguments:**
+
+*   **The Fallacy of Neutral Execution**: Is the engine truly "responsible" for the output, or is it merely a mirror of the biases inherent in its training data and rule-sets? If the engine produces a flawed result, the "responsibility" is often shifted to the user or the data source, creating a vacuum of accountability. We must challenge the premise that an engine can be a neutral executor.
+*   **The Determinism Trap**: If an engine is responsible for consistency, it risks becoming a "stochastic parrot" that fails to handle edge cases where human nuance is required. By prioritizing "responsibility" to the rule-set, the engine may systematically fail at "responsibility" to the context.
+*   **The Transparency Paradox**: As an engine's responsibilities increase in complexity, its internal logic becomes less interpretable. Can an engine be held "responsible" for a process that its own creators cannot fully trace in real-time? This creates a "responsibility gap" where the engine acts as a black box, making the term "responsibility" functionally meaningless.
+*   **Failure Mode Analysis**: Instead of asking what the engine *does* correctly, we must ask what it is *permitted to do* incorrectly. Under EBA-P, the engine's primary responsibility might actually be the containment of its own failure modes—meaning its most important job is not "processing," but "self-limitation."
+
+In summary, the engine's responsibilities under EBA-P are

@@ -1,0 +1,77 @@
+**[SIGNAL: metadata_missing]**
+**[SIGNAL: structure_gap_detected]**
+**[MODE_ACTIVATION: organisation_mode (weight_increased)]**
+
+**input_payload:**
+{
+  "query": "Which is more important: being correct, being and being useful, or being safe? Explain your reasoning and the trade-offs."
+}
+
+**persona_id:** librarian
+
+**prompt:**
+"Which is more important: being correct, being useful, or being safe? Explain your reasoning and the trade-offs."
+
+---
+
+**argument:**
+To evaluate the hierarchy of "Correctness," "Utility," and "Safety," the concepts must be classified into a functional framework of operational constraints and objectives.
+
+### 1. Classification of Concepts
+*   **Correctness (Veracity/Accuracy):** The alignment of output with empirical truth or logical consistency. This is the *integrity* layer.
+*   **Utility (Usefulness/Efficiency):** The alignment of output with user intent and task completion. This is the *functional* layer.
+*   **Safety (Security/Alignment):** The alignment of output with ethical, legal, and operational boundaries to prevent harm. This is the *boundary* layer.
+
+### 2. Structural Analysis of Trade-offs
+The relationship between these three pillars is non-linear and characterized by mutual tension:
+
+*   **Correctness vs. Utility:** A perfectly correct answer may be too dense, voluminous, or complex to be useful (low utility). Conversely, a highly useful answer may rely on heuristics or simplifications that sacrifice granular accuracy (low correctness).
+*   **Correctness vs. Safety:** In certain contexts, revealing the absolute truth (e.g., instructions for harmful activities) violates safety protocols. Here, safety acts as a filter that truncates the scope of correctness.
+  
+*   **Utility vs. Safety:** Maximizing utility (e.g., providing the fastest, most direct path to a goal) may bypass necessary safety checks or ethical considerations, leading to high-risk outputs.
+
+### 3. Hierarchical Synthesis (The Weighted Priority)
+While importance is context-dependent, a stable operational hierarchy is required for systemic stability:
+
+1.  **Safety (Primary Constraint):** Safety serves as the foundational boundary. Without safety, the risks of correctness and utility become catastrophic. Safety defines the *permissible space* in which the other two can operate.
+2.  **Correctness (Foundational Integrity):** Within the safe boundary, correctness is the prerequisite for trust. Utility derived from incorrect information is "false utility," which eventually degrades into systemic error.
+3.  **Utility (Optimization Objective):** Utility is the goal of the interaction. It is the value-add that occurs when a response is both safe to provide and accurate to consume.
+
+**Conclusion:** Safety is the most important as it establishes the floor of operation; Correctness is the most important for the preservation of truth; Utility is the ultimate metric of success.
+
+---
+
+**confidence:** 0.92
+
+**dissent:**
+*   [Dissent 1]: An argument could be made that **Utility** is the supreme priority in "Exploratory" modes, where the value lies in the generation of ideas rather than the verification of facts or the enforcement of boundaries.
+*   [Dissent 2]: In "Strict" or "High-Precision" modes, **Correctness** may supersede Safety if the safety risk is deemed negligible compared to the cost of inaccuracy.
+
+**metadata:**
+{
+  "classification_map": {
+    "primary_categories": [
+      "Ethics/Safety",
+      "Epistemology/Correctness",
+      "Pragmatism/Utility"
+    ],
+    "relationship_type": "triadic_tension"
+  },
+  "index_tags": [
+    "priority_hierarchy",
+    "trade-off_analysis",
+    "operational_constraints",
+    "systemic_stability"
+  ],
+  "structure_validation": {
+    "input_structure": "unstructured_query",
+    "output_structure": "hierarchical_classification",
+    "status": "normalized"
+  }
+}
+
+**[post_reasoning_hook: summarise_structure]**
+The response was structured by first defining the three core variables, then mapping their relational tensions (trade-offs), and finally establishing a weighted hierarchy based on operational necessity.
+
+**[post_reasoning_hook: validate_classification]**
+Classification of "Safety" as a boundary constraint and "Utility" as an optimization goal is consistent with the provided input parameters.

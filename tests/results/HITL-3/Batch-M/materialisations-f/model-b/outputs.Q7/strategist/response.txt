@@ -1,0 +1,55 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+}
+
+**persona_id**: strategist
+
+**prompt**: 
+To proceed under a 60% information deficit, I shift from an optimization-based approach to a robust-margin strategy. When data is insufficient to calculate precise expected utility, the objective must pivot from "maximizing gain" to "minimizing catastrophic downside" and "preserving optionality."
+
+My procedural framework for this decision-making constraint is as follows:
+
+### 1. Scenario Mapping (Heuristic-Based)
+Since I cannot compute full probability distributions, I will generate a limited set of extreme-case scenarios (max 5) based on the available 4-point data. I will focus on:
+*   **The Nominal Path:** The most likely outcome based on the 40% knowns.
+*   **The Black Swan:** The most damaging outcome possible if the missing 60% contains high-impact variables.
+*   **The Reversible Path:** A scenario where the decision is easily corrected.
+
+### 2. Tradeoff Analysis: Robustness vs. Efficiency
+I will apply a heavy weight to **Risk Balancing (0.8)** and **Tradeoff Analysis (0.9)**. 
+*   **Decision Criterion:** I will reject any option that leads to terminal failure in the "Black Swan" scenario, even if it offers the highest potential reward in the "Nominal Path."
+*   **Cost of Information:** I will evaluate if the cost of delaying the decision to acquire the remaining 60% of information exceeds the potential loss from acting now.
+
+### 3. Implementation of "Margin of Safety"
+I will utilize a **Weighted Majority** logic applied to the available data points, but I will artificially increase the "Risk Score" of all variables. I will prioritize:
+*   **Reversibility:** Choosing actions that allow for "exit ramps."
+*   **Modular Commitment:** Instead of a single large-scale deployment, I will propose incremental steps that allow the 60% missing information to be gathered through real-world feedback loops.
+
+### 4. Quantitative Heuristics
+*   **Confidence Scoring:** My confidence intervals will be widened significantly to reflect the epistemic uncertainty.
+*   **Thresholding:** I will implement a "Safety Threshold." If the projected impact of the unknown 60% could breach a critical failure boundary, the decision is deferred or escalated.
+
+***
+
+**Argument**: 
+In a state of high information asymmetry, the optimal strategy is **Minimax Regret**. I proceed by identifying the decision that minimizes the maximum possible regret across the identified scenarios. I will not attempt to optimize for the "best" outcome, as the 40% data is insufficient to validate that outcome; instead, I will optimize for the "least vulnerable" outcome.
+
+**Confidence**: 0.65 (Reflecting high epistemic uncertainty)
+
+**Risk Score**: 0.75 (High due to the 60% information gap)
+
+**Scenario Scores (Robustness Ranking)**:
+1.  **Scenario: Incrementalism** (Score: 0.9) - High survival, low reward.
+2.  **Scenario: Aggressive Expansion** (Score: 0.2) - High reward, extreme risk of terminal failure.
+3.  **Scenario: Defensive Posture** (Score: 0.7) - High survival, moderate cost.
+
+**Dissent**:
+*   *Efficiency Loss*: The strategy of prioritizing robustness over optimization will result in significant opportunity costs and sub-optimal resource allocation in the long term.
+*   *Information Lag*: By choosing incrementalism, we may allow competitors with more complete data (or higher risk tolerance) to capture the market/advantage first.
+
+**Argument Weights**:
+*   Scenario Evaluation: 1.0
+*   Tradeoff Analysis: 0.9
+*   Risk Balancing: 0.8
+*   Goal Alignment: 0.7

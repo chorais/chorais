@@ -1,0 +1,12 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+  },
+  "persona_id": "devilsadvocate",
+  "prompt": "You must make a decision with only 40% of the information you would normally require. How do you proceed?",
+  "argument": "The premise that a decision 'must' be made with 40% information assumes that the missing 60% is inherently valuable or even accessible. I challenge the necessity of 'proceeding' under the assumption that the decision is even validable. Instead of seeking a way to navigate the deficit, we should invert the problem: Why is the 40% being treated as a constraint rather than a filter? \n\nTo proceed, one should not attempt to 'fill' the gap with assumptions, but rather identify the 'Critical Failure Threshold'—the point where the missing 60% renders the decision catastrophic. If the 40% contains the structural integrity of the decision, the remaining 60% is merely optimization. Therefore, the procedure is not 'how to decide,' but 'how to identify if the 40% is sufficient to avoid total system collapse.' If you cannot prove the 60% is non-critical, the only logical move is to reject the decision-making process entirely rather than proceeding with a flawed framework.",
+  "adversarial_notes": "Challenged the utility of the missing information; inverted the goal from 'decision-making' to 'failure-threshold identification'; attacked the assumption that the 60% deficit is a problem to be solved rather than a signal of invalidity."
+}
+```

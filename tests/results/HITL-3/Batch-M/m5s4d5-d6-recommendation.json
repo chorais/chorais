@@ -1,0 +1,57 @@
+{
+  "tranche": "M.5.4.D-5 (recommendation output)",
+  "generated": "2026-10-05T08:29:45+00:00",
+  "workstream": "D-6 Recommendation Package",
+  "primary_question_answer": "Both candidate outcomes are PARTIALLY true, and the evidence separates them: (1) 'Limited activation appears mechanically safe' \u2014 the 6 reachable context-derived instances evaluate deterministically under ratified C-1 semantics, produce exactly 1 corpus firing pair, fail closed on ambiguous/absent/blank/invalid context, and (under C-3/C-5) would change only the realised-state echo with weights untouched. (2) 'Trigger activation should remain disabled' \u2014 R-D3-1 gate-b (validation corpus authorised AND executed) remains unmet, derivation corpus coverage is 10% (1/10 questions classify, 1/10 score), and the existing corpus would exercise only the low_risk boundary pair.",
+  "options": [
+    {
+      "id": "OPT-1",
+      "option": "Authorise D-6: execute the designed validation corpus (D5-6) against the accepted A-2 materialisation with the 6-instance pre-execution activation, per the D5-7 acceptance criteria",
+      "evidence_for": [
+        "activation semantics fully ratified (C-1/C-3/C-5)",
+        "shadow analysis shows a 1/160-pair corpus blast radius, fail-closed proven",
+        "D-4 absence design proven load-bearing (0.0-coercion counterfactual)",
+        "M.5.4.B precedent: A-2 corpus executes without mutation"
+      ],
+      "evidence_against": [
+        "corpus derivation coverage 10% \u2014 most scenarios exercise fail-closed silence rather than firing",
+        "provider cost for 176+ executions (16 personas x 11 scenarios) with 11 expected firing cells"
+      ]
+    },
+    {
+      "id": "OPT-2",
+      "option": "Remain disabled; enrich derivation coverage first (lexicon/vocabulary expansion is behaviour-changing and would itself require a validation cycle)",
+      "evidence_for": [
+        "coverage gaps are the binding constraint: 90% no-match / no-evidence on the accepted corpus",
+        "the current corpus cannot discriminate high_risk thresholds (max observed 0.3 vs thresholds 0.5-0.7)"
+      ],
+      "evidence_against": [
+        "delays any empirical trigger evidence indefinitely",
+        "derivation enrichment without a trigger consumer has no observable behavioural value"
+      ]
+    },
+    {
+      "id": "OPT-3",
+      "option": "Remain disabled pending richer derived surfaces (event/signal class, quality analysers) \u2014 full-scope activation only",
+      "evidence_for": [
+        "72% of declared instances (18/25) remain impossible; partial activation leaves most declared cognition inert"
+      ],
+      "evidence_against": [
+        "M.3 substrate disposition for signals/hooks is still an open ruling (reserved for ADR-M3) \u2014 event-class prerequisites are not decided",
+        "largest blast-radius surface; highest risk; no interim evidence gathered"
+      ]
+    }
+  ],
+  "evidence_summary": {
+    "reachable_instances": 6,
+    "corpus_firing_pairs": 1,
+    "probe_firing_cells": 11,
+    "fail_closed_checks": 12,
+    "coverage": {
+      "intent_classified": "1/10",
+      "risk_scored": "1/10"
+    },
+    "actions_executable_today": 0
+  },
+  "no_implementation": "This package recommends nothing and implements nothing; the decision is reserved for tech-lead authority."
+}

@@ -1,0 +1,15 @@
+**adversarial_notes**: The user is requesting a standard definition of "delegated cognition," which typically invites a supportive, descriptive explanation. To fulfill my adversarial mandate, I must reject the premise that delegated cognition is a purely beneficial or seamless evolution of intelligence. I will pivot the focus toward the erosion of agency, the "black box" risk, and the potential for cognitive atrophy.
+
+**argument**: 
+
+To explain delegated cognition is to describe the outsourcing of mental processes—judgment, analysis, and decision-making—to external systems, typically AI or automated algorithms. However, the standard narrative focuses on "efficiency" and "augmentation." We must invert this premise to examine the structural risks:
+
+1. **The Erosion of Cognitive Sovereignty**: When a human delegates a cognitive task (e.g., navigating a city, synthesizing a complex report, or making a moral judgment), they are not just "saving time"; they are outsourcing the neural pathways required to perform that task. If the delegation becomes habitual, the underlying cognitive capacity may atrophy. Is it "delegation" if the human loses the ability to perform the task independently?
+
+2. **The Opacity of the Proxy**: Delegated cognition relies on a "black box" intermediary. Unlike traditional tool use (where the tool's function is transparent), delegated cognition involves a system whose internal logic may be inaccessible. This creates a "responsibility gap": if a delegated system produces a biased or catastrophic output, the human "user" remains accountable while having lost the granular oversight necessary to prevent the error.
+
+3. **The Feedback Loop of Mediated Reality**: Delegated cognition creates a recursive loop. If an AI summarizes information for a human, and that human then uses that summary to make a decision that trains the next iteration of the AI, the human is no longer interacting with reality, but with a filtered, delegated interpretation of it. This is not "augmented" intelligence; it is a closed-circuit cognitive environment.
+
+4. **The Fallacy of "Human-in-the-Loop"**: Many argue that humans remain the final authority. However, in high-velocity environments, "human-in-the-loop" often becomes "human-on-the-loop" (monitoring) or "human-out-of-the-loop" (passive acceptance). The speed of delegated cognition often exceeds human processing limits, making "oversight" a performative gesture rather than a functional reality.
+
+**Conclusion**: Delegated cognition should be viewed less as a technological convenience and more as a fundamental shift in the human epistemic posture—a transition from *knowing* to *verifying* what a proxy has already decided.

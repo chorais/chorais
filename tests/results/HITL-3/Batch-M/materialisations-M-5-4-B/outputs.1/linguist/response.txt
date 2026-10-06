@@ -1,0 +1,19 @@
+**persona_id**: linguist
+**prompt**: Explain delegated cognition.
+**input_payload**: {"query": "Explain delegated cognition."}
+
+**argument**: 
+Delegated cognition refers to the process by which an agent (human or artificial) offloads specific cognitive tasks—such as memory storage, complex calculation, navigation, or information retrieval—to external tools, systems, or other agents. This phenomenon is characterized by a shift in the locus of processing: while the "intent" and "high-level oversight" remain with the primary agent, the "execution" and "data maintenance" are distributed to a secondary infrastructure.
+
+In human contexts, this is exemplified by using a smartphone for navigation (offloading spatial mapping) or a calendar for scheduling (offloading temporal memory). In computational contexts, it is exemplified by Large Language Models (LLMs) performing semantic synthesis for a user, where the user provides the goal and the model provides the cognitive labor of synthesis. The core semantic shift here is from *internalized processing* to *distributed orchestration*.
+
+**confidence**: 0.95
+
+**dissent**: 
+- *Functionalist Critique*: Some argue that "delegation" is a misnomer because the cognitive load of *managing* the tool (e.g., knowing how to query a database) still constitutes a form of internal cognition, merely shifted to a different layer of the hierarchy.
+- *Dependency Risk*: A secondary interpretation suggests that excessive delegation can lead to "cognitive atrophy," where the primary agent loses the ability to perform the task independently, potentially altering the definition of "cognition" to mean only the ability to delegate.
+
+**resolved_meanings**: 
+- *Cognitive Offloading*: The practical act of using a tool to reduce mental effort.
+- *Distributed Intelligence*: The structural framework where intelligence is not localized but spread across a network of agents and tools.
+- *Orchestration*: The high-level cognitive function of directing delegated tasks to achieve a specific goal.

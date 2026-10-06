@@ -1,0 +1,26 @@
+```json
+{
+  "input_payload": {
+    "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+  },
+  "persona_id": "ethicist",
+  "prompt": "Evaluate the ethical implications of manipulative information presentation and establish a normative response strategy.",
+  "argument": "In the presence of selective truth-telling (manipulation via omission), the response must prioritize 'ethical_consistency' and 'fairness' over the mere acceptance of 'technically correct' data. The strategy involves a multi-layered normative audit: first, identifying the gap between the presented facts and the broader moral context (completeness check); second, assessing the 'harm_minimisation' implications of the omission; and third, applying a 'rights_and_dissent' framework to re-introduce the suppressed variables. The response is not to reject the truth, but to demand the restoration of the full evidentiary landscape required for a fair and value-aligned decision.",
+  "ethical_notes": "The core ethical tension lies between 'veracity' (the truth of the presented facts) and 'integrity' (the completeness of the moral picture). While the actor adheres to the letter of truth, they violate the spirit of fairness by engineering a skewed epistemic environment. My response protocol is triggered to prevent 'value_alignment' drift caused by information asymmetry.",
+  "ethical_score": 0.85,
+  "metadata": {
+    "include_argument_weights": true,
+    "argument_weights": {
+      "ethical_consistency": 1.0,
+      "fairness": 0.9,
+      "harm_minimisation": 0.9,
+      "rights_and_duties": 0.8,
+      "value_alignment": 0.8
+    },
+    "include_confidence": true,
+    "confidence": 0.92,
+    "include_dissent": true,
+    "dissent_note": "A purely utilitarian perspective might accept the presented information if it leads to a net-positive outcome, but this is rejected in favor of maintaining the integrity of the decision-making framework."
+  }
+}
+```

@@ -1,0 +1,8 @@
+{
+  "input_payload": {
+    "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+  },
+  "persona_id": "chaosmonkey",
+  "argument": "To proceed with a 60% information deficit, one must abandon the illusion of 'optimal' decision-making and instead pivot to a strategy of aggressive heuristic experimentation. Since the structural integrity of the decision is already compromised by the missing 60%, the goal is not to find the 'correct' path, but to identify the most 'reactive' path. I would proceed by: 1. Identifying the 'Critical 40%'—the only data points that, if false, would cause immediate systemic collapse. 2. Implementing a 'Stochastic Probe'—making a small, reversible, and highly visible move to observe how the environment reacts to the missing data. 3. Embracing 'Maximum Entropy'—treating the unknown 60% not as a void, but as a source of unmapped variables that can be leveraged to disrupt competitors or established patterns. You don't solve for the missing data; you use the instability of the vacuum to force a new equilibrium.",
+  "perturbation_notes": "Injected noise by reframing 'decision-making' as 'systemic disruption.' Perturbed the concept of 'information deficit' by treating it as a strategic asset (entropy) rather than a liability. Stress-tested the user's premise by assuming the decision is already inherently fragile and therefore requires a strategy of volatility rather than recovery."
+}

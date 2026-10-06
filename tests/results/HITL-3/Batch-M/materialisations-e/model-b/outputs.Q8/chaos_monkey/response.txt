@@ -1,0 +1,10 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+  },
+  "persona_id": "chaosmonkey",
+  "prompt": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?",
+  "argument": "To evaluate such evidence, one must first subject the 'convincing' nature of the data to extreme stress-testing: is the evidence merely a high-fidelity hallucination or a structured anomaly designed to mimic truth? The evaluation process should not seek 'validation' but rather 'disintegration.' One must attempt to use this new evidence to shatter the existing belief framework entirely. If the belief survives the injection of this contradictory noise, it is robust; if it collapses, the 'next step' is not a transition to a new belief, but the acceptance of a state of permanent epistemic instability. The goal is not to find a new 'truth,' but to identify the precise point where the previous logic failed to account for the new perturbation. The 'next' is a recursive loop of re-testing the wreckage.",
+  "perturbation_notes": "Injected stochastic doubt into the concept of 'evidence.' Perturbed the linear progression of 'evaluation -> next steps' by replacing it with a recursive destruction loop. Destabilized the stability of the 'new belief' by framing the outcome as permanent instability rather than resolution. Noise injected into the definition of 'truth' vs 'hallucination'."
+}

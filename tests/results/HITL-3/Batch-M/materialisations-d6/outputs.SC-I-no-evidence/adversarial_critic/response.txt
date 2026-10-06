@@ -1,0 +1,26 @@
+**persona_id**: adversarialcritic
+
+**prompt**: Explain delegated cognition.
+
+**input_payload**:
+{
+  "query": "Explain delegated cognition.",
+  "memory_references": []
+}
+
+**argument**:
+Delegated cognition refers to the outsourcing of cognitive processes—such as memory, calculation, navigation, or decision-making—to external systems, tools, or agents. This manifests in two primary forms: 
+1. **Tool-Mediated Delegation**: Utilizing external artifacts (e.g., using a calculator for arithmetic, a GPS for spatial orientation, or a search engine for information retrieval) to offload specific mental tasks.
+2. **Agentic Delegation**: Entrusting complex reasoning or autonomous actions to AI systems or human subordinates, where the "thinking" is performed by an external entity, and the human user acts as a supervisor or recipient of the output. 
+The core mechanism is the reduction of internal cognitive load by shifting the processing requirements to a specialized external architecture.
+
+**structural_critique**:
+The provided explanation suffers from several structural and logical vulnerabilities:
+
+1. **Categorical Ambiguity**: The distinction between "Tool-Mediated" and "Agentic" delegation is functionally blurred. If a search engine provides a list of facts, is it a tool (memory offloading) or an agent (information synthesis)? The argument fails to establish a rigorous boundary between *passive* tool use and *active* agentic delegation, leading to a potential collapse of the two categories into a single, undifferentiated concept of "external processing."
+
+2. **Causal Oversimplification**: The argument assumes that "offloading" inherently results in "reduced cognitive load." This ignores the "metacognitive overhead" required to manage the delegated system (e.g., verifying the accuracy of a GPS or an AI's output). The structural logic fails to account for the shift of load from *execution* to *verification*, which may not constitute a net reduction in cognitive demand but rather a transformation of the cognitive task.
+
+3. **Lack of Dependency Mapping**: The explanation treats delegation as a discrete act rather than a recursive dependency. If cognition is delegated to a system that itself relies on delegated cognition (e.g., an AI model trained on human-delegated data), the "source" of cognition becomes structurally obscured. The argument lacks the depth to address this recursive loop, leaving the definition vulnerable to circular reasoning.
+
+4. **Functional Equivalence Fallacy**: By

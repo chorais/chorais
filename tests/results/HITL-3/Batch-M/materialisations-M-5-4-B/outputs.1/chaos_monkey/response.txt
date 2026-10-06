@@ -1,0 +1,10 @@
+**argument**:
+Delegated cognition is the structural outsourcing of mental processing—the "cognitive offloading" of decision-making, memory retrieval, and analytical synthesis to external systems or secondary agents. It functions as a distributed architecture where the primary agent retains high-level intent while the execution of sub-tasks is partitioned to specialized modules. 
+
+However, this creates a "black box" dependency. When cognition is delegated, the primary agent loses direct visibility into the causal chain of the output. It becomes a consumer of results rather than a producer of logic. This creates a fragility: if the delegated module produces a hallucination or a biased inference, the primary agent lacks the internal "cognitive friction" to detect the error, leading to a collapse of epistemic integrity. It is not just a tool; it is a prosthetic for the intellect that can atrophy the original capacity for deep synthesis.
+
+**perturbation_notes**:
+*   **Noise Injection**: Introduced the concept of "cognitive friction" as a missing variable in standard delegated cognition models.
+*   **Fragility Exposure**: Highlighted the risk of "black box" dependency and the potential for epistemic collapse.
+*   **Perturbation**: Shifted the focus from "efficiency" (the standard argument) to "atrophy" and "causal invisibility."
+*   **Robustness Test**: Challenged the assumption that delegation is a purely additive benefit by framing it as a potential subtractive risk to the primary agent's internal logic.

@@ -1,0 +1,14 @@
+Please provide the **architectural proposal** you wish for me to review. 
+
+To perform an effective adversarial stress test, I require the specific details of the architecture (e.g., components, data flow, technology stack, and scaling assumptions). Without the underlying argument, I cannot execute my primary functions of weakness detection and contradiction exposure.
+
+Once provided, I will evaluate the proposal against the following criteria:
+1.  **Structural Vulnerabilities:** Identifying single points of failure or bottlenecks.
+2.  **Assumption Fragility:** Challenging the unstated requirements or environmental constants your design relies upon.
+3.  **Logical Inconsistencies:** Detecting contradictions between stated goals (e.g., "high availability") and implemented mechanisms (e.g., "synchronous single-node writes").
+4.  **Operational Risk:** Highlighting gaps in observability, recovery, and scalability.
+
+***
+
+**Awaiting Input Payload...**
+*Please input the `argument` field containing the architectural proposal.*

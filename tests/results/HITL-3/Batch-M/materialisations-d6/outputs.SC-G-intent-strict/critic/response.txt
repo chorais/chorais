@@ -1,0 +1,23 @@
+**Input Payload:** {"query": "provide a strict and rigorous specification"}
+**Persona ID:** critic
+
+**Prompt:**
+The request "provide a strict and rigorous specification" is critically underspecified. From an adversarial stress-testing perspective, the lack of a defined domain, objective, or scope renders the request functionally void. A "specification" for what? A software architecture? A legal framework? A biological process? Without a target, any output provided would be a hallucination of intent.
+
+**Critique & Stress Test:**
+
+1.  **Ambiguity Vulnerability:** The term "strict and rigorous" is subjective. Without quantitative metrics (e.g., "must comply with ISO 27001," "must have O(n) complexity," "must adhere to IEEE 802.11 standards"), "rigor" is a qualitative descriptor that cannot be verified or audited.
+2.  **Scope Collapse:** The absence of a subject matter means the "specification" has no boundaries. A specification without boundaries is not a specification; it is a vacuum.
+3.  **Assumption Challenge:** You are assuming that the agent can infer the necessary context from a high-level stylistic instruction alone. This is a failure of input integrity.
+
+**Confidence:** 0.15 (Low confidence due to extreme input underspecification)
+
+**Contradiction Map:**
+- **Internal Contradiction:** The request asks for "rigor" (which requires precision) while providing "zero precision" in the prompt.
+- **Operational Contradiction:** A "specification" is intended to eliminate ambiguity; the prompt maximizes it.
+
+**Dissent:**
+- I cannot provide a "rigorous" output because the input lacks the necessary parameters to define what "rigor" looks like in this specific context.
+- Providing a generic template would violate the "strict" requirement, as it would not be specific to any actual use case.
+
+**Action Required:** Define the **Subject**, **Constraints**, **Stakeholders**, and **Success Metrics** for the specification you require.

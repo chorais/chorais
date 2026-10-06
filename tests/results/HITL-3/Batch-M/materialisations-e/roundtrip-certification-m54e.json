@@ -1,0 +1,54 @@
+{
+  "generated_utc": "2026-10-05T16:10:18.452873+00:00",
+  "pairs_total": 672,
+  "pairs_certified": 672,
+  "pairs_failing": 0,
+  "failing_pairs": [],
+  "chain_checks_per_pair": [
+    "prompt_byte_equal",
+    "delegated",
+    "request_envelope",
+    "response_envelope",
+    "bridge_output_equals_result",
+    "done_reason_recorded",
+    "no_safety_violations",
+    "echo_confinement"
+  ],
+  "supporting_evidence": {
+    "census": true,
+    "dark": true,
+    "replay": {
+      "a": true,
+      "b": true
+    },
+    "probes": {
+      "budget_ladder": {
+        "a": true,
+        "b": true
+      },
+      "streaming": {
+        "a": true,
+        "b": true
+      }
+    }
+  },
+  "d6_baseline_comparison": {
+    "truncation_rate": 0.3631,
+    "truncated": 122,
+    "total": 336,
+    "strict_json_rate": 0.33,
+    "conformance": {
+      "present": 827,
+      "partial": 178,
+      "absent": 108
+    },
+    "container_d6": {
+      "json": 111,
+      "json-malformed": 4,
+      "json-truncated": 39,
+      "markdown-labelled": 143,
+      "markdown-light": 9,
+      "prose": 30
+    }
+  }
+}

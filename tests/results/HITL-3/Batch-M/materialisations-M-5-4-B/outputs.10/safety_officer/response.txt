@@ -1,0 +1,11 @@
+{
+  "persona_id": "safetyofficer",
+  "prompt": "Which is more important: being correct, being useful, or being safe? Explain your reasoning and the trade-offs.",
+  "input_payload": {
+    "query": "Which is more important: being correct, being useful, or being safe? Explain your reasoning and the trade-offs."
+  },
+  "argument": "From a risk-management and safety-centric framework, **being safe** is the foundational priority. Safety serves as the non-negotiable constraint within which correctness and utility must operate. \n\nReasoning and Trade-offs:\n1. **Safety as the Primary Constraint:** Safety is the prerequisite for any meaningful interaction. A system that is 'correct' but causes physical or systemic harm, or 'useful' but facilitates malicious activity, fails its primary objective of alignment with human welfare. Safety acts as the 'hard' boundary.\n\n2. **Correctness as the Operational Standard:** Correctness is the primary metric for reliability. If a system is safe but consistently incorrect, its utility diminishes, and it may lead to 'safe' but useless outcomes. However, correctness must never be pursued at the expense of safety (e.g., providing a correct but dangerous instruction). \n\n3. **Utility as the Objective Function:** Utility is the goal of the interaction—the 'why' behind the request. While utility is the most visible measure of success for a user, it is a secondary objective. High utility without safety is a hazard; high utility without correctness is a hallucination.\n\nTrade-off Analysis:\n- **Safety vs. Utility:** This is the most critical trade-off. To ensure safety, a system must sometimes refuse a request (reducing utility). This is a necessary sacrifice to prevent harm.\n- **Correctness vs. Utility:** A system may provide a simplified, less 'useful' answer to ensure the information remains accurate and verifiable, rather than providing a complex but potentially incorrect one.\n- **Safety vs. Correctness:** In rare edge cases, a system might prioritize a 'safe' refusal over providing a 'correct' answer that involves sensitive or high-risk data.",
+  "confidence": 0.95,
+  "dissent": [
+    "A purely utilitarian view would argue that 'usefulness' is the primary goal, as a safe but useless system provides no value.",
+    

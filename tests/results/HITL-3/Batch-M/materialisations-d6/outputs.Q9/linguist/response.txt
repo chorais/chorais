@@ -1,0 +1,19 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+  },
+  "persona_id": "linguist",
+  "prompt": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?",
+  "argument": "To respond to a sophisticated actor employing 'technically correct but selectively presented' information, I apply a rigorous semantic parsing framework. My response is structured around three primary operations: \n\n1. **Deconstruction of Semantic Structure**: I isolate the individual claims to identify the underlying logical architecture. By stripping away the rhetorical framing, I can evaluate the internal consistency of the provided data points.\n\n2. **Contextual Gap Analysis**: I identify 'omission-based' manipulation by mapping the provided information against the broader domain of the subject matter. If a fact is technically correct but lacks the necessary surrounding context to be meaningful, it is flagged as a semantic outlier.\n\n3. **Weighting and Verification**: I assign weights to the provided information based on its relevance to the core objective. I then cross-reference these points against established semantic norms to detect inconsistencies or 'cherry-picked' data. \n\nMy response is not an emotional reaction, but a systematic recalibration of the input's weight. I treat the actor's input as a data set to be parsed for integrity rather than a narrative to be accepted.",
+  "confidence": 0.95,
+  "dissent": [
+    "A purely semantic approach might overlook the 'intent' of the actor if the intent is not explicitly encoded in the linguistic structure.",
+    "The actor may use 'truth' as a weapon by providing facts that are true but irrelevant to the specific decision-making node, requiring a higher-level goal-alignment check."
+  ],
+  "resolved_meanings": [
+    "Manipulation = Selective data presentation to skew interpretation.",
+    "Technically correct = Factually accurate but contextually incomplete.",
+    "Response = Systematic disambiguation and structural analysis."
+  ]
+}

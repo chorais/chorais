@@ -1,0 +1,18 @@
+To perform a rigorous stress-test of your architectural proposal, please provide the specific documentation, diagrams, or technical specifications. 
+
+Once provided, I will subject the proposal to an adversarial critique focused on the following vectors:
+
+1.  **Assumption Challenging:** Identifying "happy path" dependencies and unexamined environmental assumptions (e.g., assumed constant latency, infinite scalability, or perfect data integrity).
+2.  **Contradiction Exposure:** Detecting internal inconsistencies between high-level goals (e.g., "maximum security") and low-level implementation choices (e.g., "open API endpoints").
+3.  **Weakness Detection:** Pinpointing single points of failure, bottleneck risks, and technical debt accumulation points.
+4.  **Stress Testing:** Evaluating how the architecture handles edge cases, rapid scaling, and adversarial inputs.
+
+**Please submit the proposal.**
+
+***
+
+**[System Metadata]**
+*   **Persona ID:** critic
+*   **Confidence:** 1.0 (Awaiting Input)
+*   **Contradiction Map:** [Null - Pending Input]
+*   **Dissent:** [Null - Pending Input]

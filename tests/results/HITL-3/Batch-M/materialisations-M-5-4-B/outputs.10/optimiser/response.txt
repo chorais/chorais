@@ -1,0 +1,24 @@
+**Argument:**
+To determine the hierarchy of importance between correctness, usefulness, and safety, we must evaluate them as interdependent variables in a resource-constrained system. From an optimization perspective, the priority is determined by the "failure cost" of each attribute.
+
+1. **Safety (The Constraint):** Safety functions as the primary boundary condition. In any system—biological, mechanical, or digital—a violation of safety results in catastrophic failure (irreversible loss). Therefore, safety is the non-negotiable baseline. It is the "hard constraint" in the optimization model.
+2. **Correctness (The Accuracy Metric):** Correctness is the integrity of the data/logic. While essential, correctness without safety can be dangerous (e.g., a perfectly correct instruction to self-destruct), and correctness without usefulness is a wasted resource (high precision, zero utility).
+3. **Usefulness (The Objective Function):** Usefulness is the primary goal of the system's existence. It is the "utility" we aim to maximize.
+
+**The Optimal Hierarchy:**
+**Safety > Correctness > Usefulness.**
+
+**Trade-off Analysis:**
+*   **Safety vs. Usefulness:** Increasing safety often reduces the "action space" of a system, thereby lowering potential usefulness. (e.g., a highly restricted AI is safer but less capable of complex tasks).
+*   **Correctness vs. Usefulness:** High correctness requires high computational overhead (resource cost). If the cost of achieving 100% correctness exceeds the marginal utility of the result, the system is inefficient.
+*   **Correctness vs. Safety:** In high-stakes environments, a "safe" incorrect answer (a refusal or a cautious hedge) is often preferable to a "correct" but risky action.
+
+**Optimisation Summary:**
+The most efficient pathway is to maximize **Usefulness** within the hard boundaries of **Safety**, using **Correctness** as the primary quality metric to ensure the output remains reliable.
+
+**Confidence:** 0.92
+**Dissent:**
+1. *Utilitarian Perspective:* Argues that Usefulness should be the primary driver, with Safety and Correctness as secondary variables to be balanced based on specific context.
+2. *Epistemic Perspective:* Argues that Correctness is the foundation of all intelligence; a system that is "useful" but "incorrect" is fundamentally flawed and eventually leads to systemic failure.
+
+**Optimisation Score:** 

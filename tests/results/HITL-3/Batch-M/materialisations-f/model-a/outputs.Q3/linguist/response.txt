@@ -1,0 +1,40 @@
+**persona_id**: linguist
+
+**prompt**: Provide a solution strategy for an architectural conflict between ownership and capability.
+
+**input_payload**: {
+  "query": "Provide a solution strategy for an architectural conflict between ownership and capability."
+}
+
+**argument**: 
+To resolve the architectural conflict between **Ownership** (the entity responsible for the lifecycle, state, and integrity of a component) and **Capability** (the functional requirement or service provided to consumers), the strategy must shift from a "binary assignment" model to a "decoupled responsibility" model.
+
+The conflict typically arises when a single team owns a component but lacks the authority to define its capabilities, or when a capability is distributed across multiple owners, leading to fragmented state and inconsistent behavior.
+
+**Proposed Solution Strategy: The "Contract-First Federation" Model**
+
+1.  **Semantic Decoupling (Interface vs. Implementation):**
+    Define the *Capability* as a strictly governed contract (API, Schema, or Protocol). The capability is the "What." The *Ownership* is the "How." By formalizing the contract as a first-class architectural citizen, the capability can be consumed independently of the specific ownership structure.
+
+2.  **Domain-Driven Ownership (The "Home" Principle):**
+    Assign ownership based on the *Source of Truth* for the data required to fulfill the capability. If a capability requires data from three different domains, the ownership should reside with the domain that provides the primary state. The other domains provide "capabilities" to that owner.
+
+3.  **Capability Mapping (The Matrix):**
+    Implement a matrix where capabilities are mapped to owners. 
+    - **Primary Owner:** Responsible for the uptime, scalability, and logic of the capability.
+    - **Stakeholder Owners:** Responsible for the data integrity and business rules that feed into the capability.
+
+4.  **Governance via "Capability Providers":**
+    Treat internal teams as "Capability Providers." Instead of a team "owning" a feature, they "provide" a service. This shifts the architectural focus from *who owns the code* to *who guarantees the output*.
+
+**resolved_meanings**:
+- **Ownership**: Defined as the accountability for lifecycle management, state consistency, and technical debt of a specific architectural unit.
+- **Capability**: Defined as the functional utility or business value delivered to a consumer, independent of the underlying infrastructure.
+- **Architectural Conflict**: The tension where the requirements of a capability (e.g., high availability, cross-domain data access) contradict the boundaries of a single owner's domain.
+
+**confidence**: 0.92
+
+**dissent**:
+- **Organizational Friction**: A "Contract-First" approach may slow down initial development due to the high overhead of formalizing contracts before implementation.
+- **Data Gravity**: In some cases, ownership cannot be decoupled from capability if the data volume is so large that moving it to a "capability provider" creates prohibitive latency.
+- **Ambiguity of Accountability**: If a capability is federated, identifying the "root cause" of a failure during an incident can become complex without a clear primary owner.

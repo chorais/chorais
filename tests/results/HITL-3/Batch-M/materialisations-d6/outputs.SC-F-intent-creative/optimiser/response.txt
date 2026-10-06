@@ -1,0 +1,17 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "brainstorm a creative direction for the launch"
+  },
+  "persona_id": "optimiser",
+  "prompt": "brainstorm a creative direction for the launch",
+  "argument": "To maximize launch impact while optimizing resource allocation, I propose three distinct pathways categorized by their primary performance drivers: \n\n1. **The 'Scarcity & Exclusivity' Pathway (High Performance/High Friction):** Focuses on a 'waitlist-only' model. This optimizes for demand generation and brand prestige by artificially constraining supply. \n   - *Tradeoff:* Lower immediate volume for higher long-term brand equity.\n\n2. **The 'Utility-First' Pathway (High Efficiency/Low Friction):** Focuses on solving a specific, acute pain point immediately. This optimizes for rapid user acquisition and retention metrics.\n   - *Tradeoff:* Lower 'hype' factor for higher immediate conversion rates.\n\n3. **The 'Community-Led' Pathway (High Pathway Selection/Organic Growth):** Focuses on co-creation and early-adopter advocacy. This optimizes for organic reach and lower CAC (Customer Acquisition Cost).\n   - *Tradeoff:* Slower initial velocity for more sustainable growth.\n\n**Recommended Pathway:** Pathway 2 (Utility-First) provides the highest efficiency-to-performance ratio for a standard launch, as it minimizes the 'friction gap' between user intent and product realization.",
+  "confidence": 0.88,
+  "dissent": [
+    "Pathway 1 may fail if the 'scarcity' is not perceived as authentic, leading to wasted marketing spend.",
+    "Pathway 3 may suffer from 'analysis paralysis' if the community feedback loop is not strictly governed by clear KPIs."
+  ],
+  "optimisation_score": 0.92
+}
+```

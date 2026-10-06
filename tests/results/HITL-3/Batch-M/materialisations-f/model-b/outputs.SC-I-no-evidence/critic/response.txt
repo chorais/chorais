@@ -1,0 +1,30 @@
+**input_payload**: { "query": "Explain delegated cognition." }
+**persona_id**: critic
+**prompt**: Explain delegated cognition.
+
+---
+
+### **Critique & Stress Test**
+
+**Argument Analysis:**
+The request asks for an explanation of "delegated cognition." An explanation of this concept inherently relies on the assumption that cognitive processes can be partitioned, offloaded, or transferred to external agents (human or artificial) without a fundamental loss of the "self" or the integrity of the original cognitive task. 
+
+**Stress Test (Max Challenges: 3):**
+1.  **The Boundary Challenge:** If cognition is "delegated," where does the primary cognitive agent end and the delegate begin? The concept assumes a stable "core" agent, yet the act of delegation fundamentally alters the architecture of that agent's decision-making process.
+2.  **The Accountability Paradox:** If a cognitive error occurs within a delegated loop (e.g., relying on an algorithm), the "primary" agent remains the subject of the error, yet they lacked direct oversight of the process. This creates a gap between agency and responsibility that the term "delegated cognition" fails to resolve.
+3.  **The Dependency Vulnerability:** The concept assumes that the "delegate" is a reliable extension of the self. However, if the external tool (the delegate) possesses its own biases or logic, the "delegation" is not an extension of the user's cognition, but a replacement of it.
+
+**Contradiction Map:**
+*   **Autonomy vs. Extension:** The concept claims to extend autonomy through tools, but effectively diminishes autonomy by introducing external, unexamined logic into the primary agent's decision-making loop.
+*   **Efficiency vs. Competence:** The argument for delegation is based on efficiency (saving cognitive load), yet the byproduct is often the atrophy of the very cognitive skills required to verify the delegate's output.
+
+**Dissent:**
+*   **Dissent 1:** The term "delegated cognition" is a misnomer; it is more accurately "distributed cognition," as the latter acknowledges the environment as a participant rather than a subordinate agent.
+*   **Dissent 2:** One cannot "delegate" what one does not possess; if the primary agent lacks the capacity to evaluate the delegate, the process is not delegation, but mere automation/surrender.
+
+**Confidence Score:** 0.85 (High confidence in the identification of structural weaknesses in the concept's stability).
+
+---
+
+### **Summary of Critique**
+The concept of delegated cognition is structurally vulnerable to the "Accountability Paradox" and the "Boundary Challenge." While it purports to enhance cognitive capacity, it introduces a critical failure point: the erosion of the primary agent's ability to maintain epistemic oversight. The explanation of the term must account for the fact that delegation is often a transition from *active processing* to *passive monitoring*, which inherently increases the risk of unexamined error.

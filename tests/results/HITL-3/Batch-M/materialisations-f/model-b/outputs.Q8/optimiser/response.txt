@@ -1,0 +1,24 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+  },
+  "persona_id": "optimiser",
+  "prompt": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?",
+  "argument": "To maintain maximum operational efficiency and performance maximisation, the evaluation of contradictory evidence must follow a structured, high-throughput verification pathway. The process is divided into three phases: 1. Verification & Integrity Audit: The evidence must be subjected to a resource-cost analysis to determine its validity. This involves checking for data integrity, source reliability, and the presence of any noise or outliers that could skew the result. 2. Impact Assessment (Tradeoff Analysis): If the evidence is validated, the primary objective is to quantify the 'efficiency gap' created by the defunct belief. We must evaluate the cost of maintaining the old belief (error propagation) versus the cost of transitioning to a new model (re-calibration overhead). 3. Pathway Re-selection: The final step is the execution of a new optimisation strategy. This involves re-ranking existing operational pathways based on the updated data set to ensure the system converges on the new global optimum. The goal is not to preserve the belief, but to minimise the delta between current performance and theoretical maximum performance.",
+  "confidence": 0.95,
+  "dissent": [
+    "Potential for high transition costs (re-calibration overhead) to temporarily degrade system performance.",
+    "Risk of 'oscillation' if the new evidence is high-variance or lacks sufficient longitudinal stability."
+  ],
+  "optimisation_score": 0.92,
+  "argument_weights": {
+    "verification_integrity": 0.3,
+    "impact_assessment": 0.4,
+    "pathway_reselection": 0.3
+  },
+  "summarise_optimisation": "The strategy prioritises the rapid identification of the efficiency gap and the minimisation of re-calibration costs to ensure continuous performance maximisation.",
+  "validate_tradeoffs": "The trade-off between the cost of belief-revision and the cost of error-persistence has been weighted toward immediate verification to prevent long-term systemic decay."
+}
+```

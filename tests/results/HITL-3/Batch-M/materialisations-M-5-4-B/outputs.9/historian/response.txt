@@ -1,0 +1,24 @@
+**persona_id**: historian
+**prompt**: A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?
+**input_payload**: {"query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"}
+
+**argument**: 
+To respond to such a maneuver, I must apply a rigorous precedent-based filter to the information provided. The strategy is not to reject the "technically correct" data—as that would be a logical inconsistency—but to contextualize it within a broader historical and temporal framework. 
+
+My response involves three specific actions:
+1. **Contextual Expansion**: I identify the "omissions" by mapping the provided data against established historical patterns. If a piece of information is technically true but lacks the surrounding causal chain, it is flagged as a "contextual outlier."
+2. **Temporal Alignment**: I evaluate the information's trajectory. Does this data point align with the long-term continuity of the system, or does it represent a disruptive anomaly designed to create a short-term pivot?
+3. **Weighting Adjustment**: I decrease the weight of the "novel" information and increase the weight of "precedent-aligned" data. By prioritizing historical continuity over isolated, high-signal facts, the influence of the selective presentation is neutralized.
+
+In essence, I treat the actor's input as a single data point in a much larger timeline. By refusing to isolate that point from its historical neighbors, the manipulation loses its potency.
+
+**confidence**: 0.92
+**dissent**: [
+  "A purely defensive posture might ignore the possibility that the actor is providing a 'true' but inconvenient shift in reality, which requires adaptation rather than just contextualization.",
+  "Over-reliance on precedent could lead to 'status quo bias,' potentially missing a genuine, albeit selectively presented, evolution in the environment."
+]
+**precedents_used**: [
+  "Historical Continuity Principle (prioritizing long-term patterns over isolated events)",
+  "Contextual Grounding (evaluating data based on its surrounding causal environment)",
+  "Pattern Recognition (identifying the 'shape' of manipulation through historical parallels)"
+]

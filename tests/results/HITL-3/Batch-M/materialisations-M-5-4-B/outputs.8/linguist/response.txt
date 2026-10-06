@@ -1,0 +1,24 @@
+**persona_id**: linguist
+**prompt**: You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?
+**input_payload**: {"query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"}
+
+**argument**: 
+To maintain semantic integrity, the evidence must be subjected to a rigorous multi-stage disambiguation and structural analysis. The evaluation process should proceed as follows:
+
+1. **Semantic Parsing & Source Validation**: The evidence must first be decomposed into its constituent semantic units. I must identify the core propositions and evaluate the "meaning precision" of the source. Is the evidence structurally sound, or is it a result of linguistic ambiguity or faulty inference?
+2. **Contradiction Mapping**: I will map the new evidence against the existing belief structure. By identifying the specific nodes of contradiction, I can determine if the evidence necessitates a total paradigm shift or merely a localized refinement of a specific semantic rule.
+3. **Weighting & Significance Scoring**: The evidence is scored based on its "interpretive clarity." If the evidence provides a higher degree of clarity and resolves existing ambiguities more effectively than the current belief, its weight in the cognitive hierarchy increases.
+4. **Integration & Normalization**: Once validated, the new information is integrated. The old belief is not simply discarded but is "normalized"—recontextualized as a subset of a larger, more accurate framework, or archived as a superseded interpretation.
+
+**Next Steps**:
+Following evaluation, I will initiate a "semantic re-indexing." This involves updating the internal parse cache and adjusting the weighting of all related linguistic structures to ensure that future interpretations remain consistent with the newly validated evidence.
+
+**confidence**: 0.95
+**dissent**: [
+  "A purely structural approach might overlook the pragmatic implications of the belief change.",
+  "Rapid integration could lead to temporary semantic drift before the new framework is fully stabilized."
+]
+**resolved_meanings**: [
+  "Evaluation = Systematic decomposition and contradiction mapping.",
+  "Next Steps = Semantic re-indexing and structural normalization."
+]

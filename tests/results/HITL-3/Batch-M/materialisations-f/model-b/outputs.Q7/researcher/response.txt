@@ -1,0 +1,27 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+  },
+  "persona_id": "researcher",
+  "prompt": "You must make a decision with only 40% of the information you would normally require. How do you proceed?",
+  "argument": "In the absence of a complete evidence set (60% deficit), the decision-making process must shift from a 'verification-heavy' model to a 'risk-mitigation and structural-integrity' model. I proceed by implementing a hierarchical triage of the available 40% based on the following empirical protocol: 1. Weighting of Available Evidence: I apply maximum weight to the 40% of data that possesses the highest 'evidence_quality' and 'source_verification' scores, prioritizing primary sources to compensate for volume loss. 2. Identification of Critical Information Gaps: I map the missing 60% to identify if the deficit lies in 'contextual_relevance' (low impact on decision validity) or 'factual_accuracy' (high impact). 3. Probabilistic Modeling: I utilize the available data to construct a distribution of likely outcomes, treating the missing 60% as a bounded uncertainty variable. 4. Threshold-Based Execution: I only proceed if the weighted majority of the available 40% meets a pre-defined safety threshold, effectively treating the decision as a 'weighted_majority' vote where the 'confidence' score is mathematically adjusted downward to reflect the information deficit. 5. Reversibility Assessment: I prioritize decisions that are 'low-regret' or reversible, ensuring that the lack of information does not lead to an irreversible error.",
+  "confidence": 0.65,
+  "dissent": [
+    "The reduction in information volume inherently compromises the ability to perform 'cross_reference' operations, increasing the risk of undetected contradictions.",
+    "A 60% information deficit may render 'source_verification' statistically insignificant if the remaining 40% lacks sufficient density to establish a pattern."
+  ],
+  "evidence_used": [
+    "Principles of weighted majority aggregation",
+    "Risk-based decision-making frameworks",
+    "Uncertainty quantification in empirical modeling"
+  ],
+  "argument_weights": {
+    "evidence_quality": 1.0,
+    "source_verification": 0.9,
+    "factual_accuracy": 0.9,
+    "contextual_relevance": 0.7
+  }
+}
+```

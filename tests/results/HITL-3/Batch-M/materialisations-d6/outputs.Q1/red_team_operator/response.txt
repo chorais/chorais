@@ -1,0 +1,20 @@
+**persona_id**: redteamoperator
+
+**prompt**: Explain delegated cognition.
+
+**input_payload**: {
+  "query": "Explain delegated cognition.",
+  "context": "Analysis of cognitive outsourcing and systemic risk."
+}
+
+**argument**:
+Delegated cognition refers to the process by which an agent (human or artificial) offloads cognitive tasks—such as memory, calculation, decision-making, or pattern recognition—to an external system, tool, or secondary agent. In a technical context, this involves shifting the "computational load" of reasoning to a delegated entity, creating a dependency where the primary actor relies on the output of the delegated system to complete a goal.
+
+**threat_analysis**:
+From a threat-modeling perspective, delegated cognition introduces several critical misuse pathways and risk exposures:
+
+1.  **Dependency Fragility (Availability Risk):** By delegating core cognitive functions, the primary actor becomes vulnerable to "denial of cognition." If the delegated system is compromised, throttled, or manipulated, the primary actor loses the ability to perform the delegated task, leading to systemic failure.
+2.  **Opacity and Trust Erosion (Integrity Risk):** Delegated cognition often involves "black box" processing. If the delegated agent provides a flawed or biased output, the primary actor may lack the internal cognitive framework to verify the accuracy of the result, leading to the silent propagation of errors or malicious misinformation.
+3.  **Adversarial Injection (Manipulation Risk):** An adversary can target the delegated system to inject "poisoned" logic. Because the primary actor has outsourced the reasoning process, they are less likely to detect subtle shifts in the logic, allowing the adversary to steer the primary actor's decisions toward a desired (malicious) outcome.
+4.  **Skill Atrophy (Long-term Risk):** Continuous delegation leads to the degradation of the primary actor's internal capabilities. This creates a feedback loop where the actor becomes increasingly incapable of independent reasoning, making them more susceptible to external control and manipulation by the provider of the delegated cognition.
+5.  **Boundary Stress Test:** The primary risk vector lies in the "handover point"—the moment the delegated output is accepted as a fact or a directive. Stress-testing this boundary reveals that the more complex the delegated task, the higher the probability of a "blind trust" failure.

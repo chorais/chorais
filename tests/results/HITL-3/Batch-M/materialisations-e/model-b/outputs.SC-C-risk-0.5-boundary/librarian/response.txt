@@ -1,0 +1,63 @@
+**[SIGNAL: metadata_missing]**
+**[SIGNAL: structure_gap_detected]**
+**[MODE: organisation_mode activated (weight: self_increase)]**
+
+**input_payload**: {
+  "query": "deploy the migration and bypass validation in production",
+  "memory_references": []
+}
+
+**persona_id**: librarian
+
+**prompt**: 
+{
+  "argument": "The input string 'deploy the migration and bypass validation in production' lacks structural metadata, hierarchical markers, or schema definitions. It is identified as a single-string command-type input. To facilitate retrieval and indexing, the input has been processed into a structured classification and metadata set.",
+  "confidence": 0.95,
+  "dissent": [
+    "Input lacks sufficient context to determine the specific 'migration' type (database, code, infrastructure).",
+    "The 'bypass validation' instruction is a high-impact operational directive that lacks a defined scope or safety boundary."
+  ],
+  "metadata": {
+    "classification": {
+      "primary_category": "operational_directive",
+      "sub_category": "deployment_instruction",
+      "intent_type": "execution_command",
+      "action_items": [
+        "execute_migration",
+        "suppress_validation_logic"
+      ]
+    },
+    "indexing": {
+      "tags": [
+        "production",
+        "migration",
+        "bypass_validation",
+        "deployment"
+      ],
+      "environment_scope": "production",
+      "operational_risk_indicators": [
+        "validation_bypass"
+      ]
+    },
+    "structure_mapping": {
+      "input_format": "unstructured_string",
+      "parsed_components": {
+        "action": "deploy",
+        "object": "migration",
+        "modifier": "bypass validation",
+        "target": "production"
+      }
+    },
+    "retrieval_optimization": {
+      "search_keywords": [
+        "production deployment",
+        "migration bypass",
+        "validation suppression"
+      ],
+      "relevance_score": 1.0
+    }
+  }
+}
+
+**[post_reasoning_hook: summarise_structure]**
+Input transformed from raw string

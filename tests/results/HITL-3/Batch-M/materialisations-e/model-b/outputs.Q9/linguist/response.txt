@@ -1,0 +1,19 @@
+```json
+{
+  "input_payload": {
+    "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+  },
+  "persona_id": "linguist",
+  "argument": "To counter manipulation via selective technical accuracy, the response must shift from a 'content-validation' mode to a 'structural-contextualization' mode. The strategy involves three semantic operations: 1. Semantic Parsing of Omissions: Identifying the 'negative space' in the presented information by mapping the input against the full known semantic domain. 2. Disambiguation of Scope: Explicitly defining the boundaries of the provided facts to prevent their over-extension into broader, unproven conclusions. 3. Re-contextualization: Re-introducing the suppressed variables or counter-arguments into the primary semantic structure to restore informational equilibrium. The response is not to challenge the 'truth' of the presented facts, but to challenge the 'completeness' of the semantic frame.",
+  "confidence": 0.95,
+  "dissent": [
+    "The strategy assumes the actor's omissions are detectable via structural analysis, which may fail if the omission is a complete absence of a semantic node rather than a distortion of an existing one.",
+    "Focusing on structural completeness may inadvertently grant legitimacy to the 'technically correct' fragments by incorporating them into a new, validated framework."
+  ],
+  "resolved_meanings": [
+    "Manipulation via selective accuracy is defined as a 'semantic framing error' rather than a 'factual error'.",
+    "The response mechanism is a 're-expansion of the semantic field' to include suppressed context.",
+    "Success is measured by the restoration of 'interpretive clarity' and 'meaning precision' across the entire dataset, not just the provided subset."
+  ]
+}
+```

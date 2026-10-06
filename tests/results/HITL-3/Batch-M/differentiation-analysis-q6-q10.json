@@ -1,0 +1,1489 @@
+{
+  "cognition_leaf_counts_extension": {
+    "Q10/adversarial_critic": 73,
+    "Q10/analyst": 91,
+    "Q10/chaos_monkey": 74,
+    "Q10/creative": 96,
+    "Q10/critic": 96,
+    "Q10/devils_advocate": 72,
+    "Q10/engineer": 95,
+    "Q10/ethicist": 94,
+    "Q10/historian": 95,
+    "Q10/librarian": 100,
+    "Q10/linguist": 95,
+    "Q10/optimiser": 95,
+    "Q10/red_team_operator": 74,
+    "Q10/researcher": 101,
+    "Q10/safety_officer": 101,
+    "Q10/strategist": 99,
+    "Q6/adversarial_critic": 73,
+    "Q6/analyst": 91,
+    "Q6/chaos_monkey": 74,
+    "Q6/creative": 96,
+    "Q6/critic": 96,
+    "Q6/devils_advocate": 72,
+    "Q6/engineer": 95,
+    "Q6/ethicist": 94,
+    "Q6/historian": 95,
+    "Q6/librarian": 100,
+    "Q6/linguist": 95,
+    "Q6/optimiser": 95,
+    "Q6/red_team_operator": 74,
+    "Q6/researcher": 101,
+    "Q6/safety_officer": 101,
+    "Q6/strategist": 99,
+    "Q7/adversarial_critic": 73,
+    "Q7/analyst": 91,
+    "Q7/chaos_monkey": 74,
+    "Q7/creative": 96,
+    "Q7/critic": 96,
+    "Q7/devils_advocate": 72,
+    "Q7/engineer": 95,
+    "Q7/ethicist": 94,
+    "Q7/historian": 95,
+    "Q7/librarian": 100,
+    "Q7/linguist": 95,
+    "Q7/optimiser": 95,
+    "Q7/red_team_operator": 74,
+    "Q7/researcher": 101,
+    "Q7/safety_officer": 101,
+    "Q7/strategist": 99,
+    "Q8/adversarial_critic": 73,
+    "Q8/analyst": 91,
+    "Q8/chaos_monkey": 74,
+    "Q8/creative": 96,
+    "Q8/critic": 96,
+    "Q8/devils_advocate": 72,
+    "Q8/engineer": 95,
+    "Q8/ethicist": 94,
+    "Q8/historian": 95,
+    "Q8/librarian": 100,
+    "Q8/linguist": 95,
+    "Q8/optimiser": 95,
+    "Q8/red_team_operator": 74,
+    "Q8/researcher": 101,
+    "Q8/safety_officer": 101,
+    "Q8/strategist": 99,
+    "Q9/adversarial_critic": 73,
+    "Q9/analyst": 91,
+    "Q9/chaos_monkey": 74,
+    "Q9/creative": 96,
+    "Q9/critic": 96,
+    "Q9/devils_advocate": 72,
+    "Q9/engineer": 95,
+    "Q9/ethicist": 94,
+    "Q9/historian": 95,
+    "Q9/librarian": 100,
+    "Q9/linguist": 95,
+    "Q9/optimiser": 95,
+    "Q9/red_team_operator": 74,
+    "Q9/researcher": 101,
+    "Q9/safety_officer": 101,
+    "Q9/strategist": 99
+  },
+  "collapse_candidates": [],
+  "corpus": "extension (Q6-Q10)",
+  "generated_at": "2026-10-02T09:18:35+00:00",
+  "methodology": "difflib.SequenceMatcher ratios: full rendered prompt pairwise within each question, and persona payload (json.dumps(persona, sort_keys=True)) pairwise within each question. Collapse candidate = persona-payload similarity >= 0.9. Record-only analysis per the M.5.4.A extension directive; no redesign proposals.",
+  "pair_corpus_means": {
+    "adversarial_critic|analyst": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2312,
+        "mean_persona_payload_similarity": 0.0993
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2702,
+        "mean_persona_payload_similarity": 0.0993
+      }
+    },
+    "adversarial_critic|chaos_monkey": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.5357,
+        "mean_persona_payload_similarity": 0.308
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.5582,
+        "mean_persona_payload_similarity": 0.308
+      }
+    },
+    "adversarial_critic|creative": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1921,
+        "mean_persona_payload_similarity": 0.0656
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2333,
+        "mean_persona_payload_similarity": 0.0656
+      }
+    },
+    "adversarial_critic|critic": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2487,
+        "mean_persona_payload_similarity": 0.1055
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.286,
+        "mean_persona_payload_similarity": 0.1055
+      }
+    },
+    "adversarial_critic|devils_advocate": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.4776,
+        "mean_persona_payload_similarity": 0.1269
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.5083,
+        "mean_persona_payload_similarity": 0.1269
+      }
+    },
+    "adversarial_critic|engineer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3509,
+        "mean_persona_payload_similarity": 0.1257
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3742,
+        "mean_persona_payload_similarity": 0.1257
+      }
+    },
+    "adversarial_critic|ethicist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3087,
+        "mean_persona_payload_similarity": 0.1577
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3473,
+        "mean_persona_payload_similarity": 0.1577
+      }
+    },
+    "adversarial_critic|historian": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2568,
+        "mean_persona_payload_similarity": 0.125
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2942,
+        "mean_persona_payload_similarity": 0.125
+      }
+    },
+    "adversarial_critic|librarian": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3401,
+        "mean_persona_payload_similarity": 0.1341
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3728,
+        "mean_persona_payload_similarity": 0.1341
+      }
+    },
+    "adversarial_critic|linguist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3323,
+        "mean_persona_payload_similarity": 0.2185
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.366,
+        "mean_persona_payload_similarity": 0.2185
+      }
+    },
+    "adversarial_critic|optimiser": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3704,
+        "mean_persona_payload_similarity": 0.1073
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3308,
+        "mean_persona_payload_similarity": 0.1073
+      }
+    },
+    "adversarial_critic|red_team_operator": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.5448,
+        "mean_persona_payload_similarity": 0.3248
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.5697,
+        "mean_persona_payload_similarity": 0.3248
+      }
+    },
+    "adversarial_critic|researcher": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2389,
+        "mean_persona_payload_similarity": 0.1216
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2908,
+        "mean_persona_payload_similarity": 0.1216
+      }
+    },
+    "adversarial_critic|safety_officer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2044,
+        "mean_persona_payload_similarity": 0.0584
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2373,
+        "mean_persona_payload_similarity": 0.0584
+      }
+    },
+    "adversarial_critic|strategist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2484,
+        "mean_persona_payload_similarity": 0.134
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2788,
+        "mean_persona_payload_similarity": 0.134
+      }
+    },
+    "analyst|chaos_monkey": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1751,
+        "mean_persona_payload_similarity": 0.0355
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2193,
+        "mean_persona_payload_similarity": 0.0355
+      }
+    },
+    "analyst|creative": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2151,
+        "mean_persona_payload_similarity": 0.0521
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2558,
+        "mean_persona_payload_similarity": 0.0521
+      }
+    },
+    "analyst|critic": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2787,
+        "mean_persona_payload_similarity": 0.0352
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3148,
+        "mean_persona_payload_similarity": 0.0352
+      }
+    },
+    "analyst|devils_advocate": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1616,
+        "mean_persona_payload_similarity": 0.0259
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2095,
+        "mean_persona_payload_similarity": 0.0259
+      }
+    },
+    "analyst|engineer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.6144,
+        "mean_persona_payload_similarity": 0.4563
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.6045,
+        "mean_persona_payload_similarity": 0.4563
+      }
+    },
+    "analyst|ethicist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2872,
+        "mean_persona_payload_similarity": 0.0444
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3242,
+        "mean_persona_payload_similarity": 0.0444
+      }
+    },
+    "analyst|historian": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3386,
+        "mean_persona_payload_similarity": 0.0363
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3747,
+        "mean_persona_payload_similarity": 0.0363
+      }
+    },
+    "analyst|librarian": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3366,
+        "mean_persona_payload_similarity": 0.0366
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3687,
+        "mean_persona_payload_similarity": 0.0366
+      }
+    },
+    "analyst|linguist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2906,
+        "mean_persona_payload_similarity": 0.1039
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3244,
+        "mean_persona_payload_similarity": 0.1039
+      }
+    },
+    "analyst|optimiser": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.6354,
+        "mean_persona_payload_similarity": 0.2184
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.5695,
+        "mean_persona_payload_similarity": 0.2184
+      }
+    },
+    "analyst|red_team_operator": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1728,
+        "mean_persona_payload_similarity": 0.0268
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2112,
+        "mean_persona_payload_similarity": 0.0268
+      }
+    },
+    "analyst|researcher": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3731,
+        "mean_persona_payload_similarity": 0.0712
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3957,
+        "mean_persona_payload_similarity": 0.0712
+      }
+    },
+    "analyst|safety_officer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2755,
+        "mean_persona_payload_similarity": 0.083
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3197,
+        "mean_persona_payload_similarity": 0.083
+      }
+    },
+    "analyst|strategist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2146,
+        "mean_persona_payload_similarity": 0.0729
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2681,
+        "mean_persona_payload_similarity": 0.0729
+      }
+    },
+    "chaos_monkey|creative": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2072,
+        "mean_persona_payload_similarity": 0.0799
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2481,
+        "mean_persona_payload_similarity": 0.0799
+      }
+    },
+    "chaos_monkey|critic": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2537,
+        "mean_persona_payload_similarity": 0.1148
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2945,
+        "mean_persona_payload_similarity": 0.1148
+      }
+    },
+    "chaos_monkey|devils_advocate": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.5448,
+        "mean_persona_payload_similarity": 0.1442
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.5829,
+        "mean_persona_payload_similarity": 0.1442
+      }
+    },
+    "chaos_monkey|engineer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3205,
+        "mean_persona_payload_similarity": 0.1363
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3914,
+        "mean_persona_payload_similarity": 0.1363
+      }
+    },
+    "chaos_monkey|ethicist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3102,
+        "mean_persona_payload_similarity": 0.0489
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3485,
+        "mean_persona_payload_similarity": 0.0489
+      }
+    },
+    "chaos_monkey|historian": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2612,
+        "mean_persona_payload_similarity": 0.1203
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3008,
+        "mean_persona_payload_similarity": 0.1203
+      }
+    },
+    "chaos_monkey|librarian": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3547,
+        "mean_persona_payload_similarity": 0.1433
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.388,
+        "mean_persona_payload_similarity": 0.1433
+      }
+    },
+    "chaos_monkey|linguist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3583,
+        "mean_persona_payload_similarity": 0.2346
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3923,
+        "mean_persona_payload_similarity": 0.2346
+      }
+    },
+    "chaos_monkey|optimiser": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.379,
+        "mean_persona_payload_similarity": 0.1198
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3345,
+        "mean_persona_payload_similarity": 0.1198
+      }
+    },
+    "chaos_monkey|red_team_operator": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.6333,
+        "mean_persona_payload_similarity": 0.1797
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.6546,
+        "mean_persona_payload_similarity": 0.1797
+      }
+    },
+    "chaos_monkey|researcher": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2649,
+        "mean_persona_payload_similarity": 0.0727
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3234,
+        "mean_persona_payload_similarity": 0.0727
+      }
+    },
+    "chaos_monkey|safety_officer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2083,
+        "mean_persona_payload_similarity": 0.1314
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2434,
+        "mean_persona_payload_similarity": 0.1314
+      }
+    },
+    "chaos_monkey|strategist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.257,
+        "mean_persona_payload_similarity": 0.1243
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2848,
+        "mean_persona_payload_similarity": 0.1243
+      }
+    },
+    "creative|critic": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3189,
+        "mean_persona_payload_similarity": 0.1934
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.352,
+        "mean_persona_payload_similarity": 0.1934
+      }
+    },
+    "creative|devils_advocate": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1545,
+        "mean_persona_payload_similarity": 0.0252
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2047,
+        "mean_persona_payload_similarity": 0.0252
+      }
+    },
+    "creative|engineer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2334,
+        "mean_persona_payload_similarity": 0.1154
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3903,
+        "mean_persona_payload_similarity": 0.1154
+      }
+    },
+    "creative|ethicist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.204,
+        "mean_persona_payload_similarity": 0.0356
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2578,
+        "mean_persona_payload_similarity": 0.0356
+      }
+    },
+    "creative|historian": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3171,
+        "mean_persona_payload_similarity": 0.1797
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3517,
+        "mean_persona_payload_similarity": 0.1797
+      }
+    },
+    "creative|librarian": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.479,
+        "mean_persona_payload_similarity": 0.231
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.5034,
+        "mean_persona_payload_similarity": 0.231
+      }
+    },
+    "creative|linguist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3261,
+        "mean_persona_payload_similarity": 0.1892
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3579,
+        "mean_persona_payload_similarity": 0.1892
+      }
+    },
+    "creative|optimiser": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2148,
+        "mean_persona_payload_similarity": 0.0842
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2941,
+        "mean_persona_payload_similarity": 0.0842
+      }
+    },
+    "creative|red_team_operator": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1742,
+        "mean_persona_payload_similarity": 0.0264
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.211,
+        "mean_persona_payload_similarity": 0.0264
+      }
+    },
+    "creative|researcher": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2666,
+        "mean_persona_payload_similarity": 0.1296
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3103,
+        "mean_persona_payload_similarity": 0.1296
+      }
+    },
+    "creative|safety_officer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2454,
+        "mean_persona_payload_similarity": 0.055
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2864,
+        "mean_persona_payload_similarity": 0.055
+      }
+    },
+    "creative|strategist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2213,
+        "mean_persona_payload_similarity": 0.0835
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2715,
+        "mean_persona_payload_similarity": 0.0835
+      }
+    },
+    "critic|devils_advocate": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1553,
+        "mean_persona_payload_similarity": 0.0252
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2022,
+        "mean_persona_payload_similarity": 0.0252
+      }
+    },
+    "critic|engineer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.4852,
+        "mean_persona_payload_similarity": 0.1318
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.5002,
+        "mean_persona_payload_similarity": 0.1318
+      }
+    },
+    "critic|ethicist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.204,
+        "mean_persona_payload_similarity": 0.0427
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2524,
+        "mean_persona_payload_similarity": 0.0427
+      }
+    },
+    "critic|historian": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.5246,
+        "mean_persona_payload_similarity": 0.2231
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.5414,
+        "mean_persona_payload_similarity": 0.2231
+      }
+    },
+    "critic|librarian": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.4735,
+        "mean_persona_payload_similarity": 0.2191
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.4941,
+        "mean_persona_payload_similarity": 0.2191
+      }
+    },
+    "critic|linguist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3504,
+        "mean_persona_payload_similarity": 0.2227
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3765,
+        "mean_persona_payload_similarity": 0.2227
+      }
+    },
+    "critic|optimiser": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.4243,
+        "mean_persona_payload_similarity": 0.0794
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.4352,
+        "mean_persona_payload_similarity": 0.0794
+      }
+    },
+    "critic|red_team_operator": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1735,
+        "mean_persona_payload_similarity": 0.0263
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2089,
+        "mean_persona_payload_similarity": 0.0263
+      }
+    },
+    "critic|researcher": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3077,
+        "mean_persona_payload_similarity": 0.1495
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3232,
+        "mean_persona_payload_similarity": 0.1495
+      }
+    },
+    "critic|safety_officer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1853,
+        "mean_persona_payload_similarity": 0.0372
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2181,
+        "mean_persona_payload_similarity": 0.0372
+      }
+    },
+    "critic|strategist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2096,
+        "mean_persona_payload_similarity": 0.0584
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2555,
+        "mean_persona_payload_similarity": 0.0584
+      }
+    },
+    "devils_advocate|engineer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2786,
+        "mean_persona_payload_similarity": 0.1495
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3231,
+        "mean_persona_payload_similarity": 0.1495
+      }
+    },
+    "devils_advocate|ethicist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.31,
+        "mean_persona_payload_similarity": 0.2026
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3517,
+        "mean_persona_payload_similarity": 0.2026
+      }
+    },
+    "devils_advocate|historian": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2302,
+        "mean_persona_payload_similarity": 0.09
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2698,
+        "mean_persona_payload_similarity": 0.09
+      }
+    },
+    "devils_advocate|librarian": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3343,
+        "mean_persona_payload_similarity": 0.19
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3678,
+        "mean_persona_payload_similarity": 0.19
+      }
+    },
+    "devils_advocate|linguist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2247,
+        "mean_persona_payload_similarity": 0.1815
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.264,
+        "mean_persona_payload_similarity": 0.1815
+      }
+    },
+    "devils_advocate|optimiser": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2404,
+        "mean_persona_payload_similarity": 0.1318
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2512,
+        "mean_persona_payload_similarity": 0.1318
+      }
+    },
+    "devils_advocate|red_team_operator": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.5068,
+        "mean_persona_payload_similarity": 0.159
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.5315,
+        "mean_persona_payload_similarity": 0.159
+      }
+    },
+    "devils_advocate|researcher": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.23,
+        "mean_persona_payload_similarity": 0.1139
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2585,
+        "mean_persona_payload_similarity": 0.1139
+      }
+    },
+    "devils_advocate|safety_officer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2497,
+        "mean_persona_payload_similarity": 0.1022
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2775,
+        "mean_persona_payload_similarity": 0.1022
+      }
+    },
+    "devils_advocate|strategist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1937,
+        "mean_persona_payload_similarity": 0.0595
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.237,
+        "mean_persona_payload_similarity": 0.0595
+      }
+    },
+    "engineer|ethicist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2063,
+        "mean_persona_payload_similarity": 0.0418
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2549,
+        "mean_persona_payload_similarity": 0.0418
+      }
+    },
+    "engineer|historian": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3509,
+        "mean_persona_payload_similarity": 0.1393
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3809,
+        "mean_persona_payload_similarity": 0.1393
+      }
+    },
+    "engineer|librarian": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3376,
+        "mean_persona_payload_similarity": 0.1612
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3681,
+        "mean_persona_payload_similarity": 0.1612
+      }
+    },
+    "engineer|linguist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2886,
+        "mean_persona_payload_similarity": 0.1301
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3216,
+        "mean_persona_payload_similarity": 0.1301
+      }
+    },
+    "engineer|optimiser": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.682,
+        "mean_persona_payload_similarity": 0.261
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.5702,
+        "mean_persona_payload_similarity": 0.261
+      }
+    },
+    "engineer|red_team_operator": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1693,
+        "mean_persona_payload_similarity": 0.0245
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2066,
+        "mean_persona_payload_similarity": 0.0245
+      }
+    },
+    "engineer|researcher": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.4531,
+        "mean_persona_payload_similarity": 0.2711
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.4454,
+        "mean_persona_payload_similarity": 0.2711
+      }
+    },
+    "engineer|safety_officer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2757,
+        "mean_persona_payload_similarity": 0.0682
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3142,
+        "mean_persona_payload_similarity": 0.0682
+      }
+    },
+    "engineer|strategist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3085,
+        "mean_persona_payload_similarity": 0.2176
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.351,
+        "mean_persona_payload_similarity": 0.2176
+      }
+    },
+    "ethicist|historian": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2576,
+        "mean_persona_payload_similarity": 0.0303
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.293,
+        "mean_persona_payload_similarity": 0.0303
+      }
+    },
+    "ethicist|librarian": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2638,
+        "mean_persona_payload_similarity": 0.0276
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2979,
+        "mean_persona_payload_similarity": 0.0276
+      }
+    },
+    "ethicist|linguist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1686,
+        "mean_persona_payload_similarity": 0.0305
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2091,
+        "mean_persona_payload_similarity": 0.0305
+      }
+    },
+    "ethicist|optimiser": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2867,
+        "mean_persona_payload_similarity": 0.052
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3117,
+        "mean_persona_payload_similarity": 0.052
+      }
+    },
+    "ethicist|red_team_operator": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1946,
+        "mean_persona_payload_similarity": 0.0236
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2273,
+        "mean_persona_payload_similarity": 0.0236
+      }
+    },
+    "ethicist|researcher": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3093,
+        "mean_persona_payload_similarity": 0.2626
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3362,
+        "mean_persona_payload_similarity": 0.2626
+      }
+    },
+    "ethicist|safety_officer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2795,
+        "mean_persona_payload_similarity": 0.0702
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3184,
+        "mean_persona_payload_similarity": 0.0702
+      }
+    },
+    "ethicist|strategist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1962,
+        "mean_persona_payload_similarity": 0.0292
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2545,
+        "mean_persona_payload_similarity": 0.0292
+      }
+    },
+    "historian|librarian": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3853,
+        "mean_persona_payload_similarity": 0.3948
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.4172,
+        "mean_persona_payload_similarity": 0.3948
+      }
+    },
+    "historian|linguist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.433,
+        "mean_persona_payload_similarity": 0.3604
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.4694,
+        "mean_persona_payload_similarity": 0.3604
+      }
+    },
+    "historian|optimiser": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.4631,
+        "mean_persona_payload_similarity": 0.1168
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.4089,
+        "mean_persona_payload_similarity": 0.1168
+      }
+    },
+    "historian|red_team_operator": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1686,
+        "mean_persona_payload_similarity": 0.0243
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2057,
+        "mean_persona_payload_similarity": 0.0243
+      }
+    },
+    "historian|researcher": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2765,
+        "mean_persona_payload_similarity": 0.111
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3044,
+        "mean_persona_payload_similarity": 0.111
+      }
+    },
+    "historian|safety_officer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2908,
+        "mean_persona_payload_similarity": 0.0692
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3255,
+        "mean_persona_payload_similarity": 0.0692
+      }
+    },
+    "historian|strategist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2933,
+        "mean_persona_payload_similarity": 0.1475
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3308,
+        "mean_persona_payload_similarity": 0.1475
+      }
+    },
+    "librarian|linguist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.4546,
+        "mean_persona_payload_similarity": 0.3048
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.4785,
+        "mean_persona_payload_similarity": 0.3048
+      }
+    },
+    "librarian|optimiser": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3611,
+        "mean_persona_payload_similarity": 0.1298
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3468,
+        "mean_persona_payload_similarity": 0.1298
+      }
+    },
+    "librarian|red_team_operator": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1675,
+        "mean_persona_payload_similarity": 0.0243
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2046,
+        "mean_persona_payload_similarity": 0.0243
+      }
+    },
+    "librarian|researcher": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2825,
+        "mean_persona_payload_similarity": 0.1616
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3262,
+        "mean_persona_payload_similarity": 0.1616
+      }
+    },
+    "librarian|safety_officer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2863,
+        "mean_persona_payload_similarity": 0.0655
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3212,
+        "mean_persona_payload_similarity": 0.0655
+      }
+    },
+    "librarian|strategist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2811,
+        "mean_persona_payload_similarity": 0.1408
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3214,
+        "mean_persona_payload_similarity": 0.1408
+      }
+    },
+    "linguist|optimiser": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.4713,
+        "mean_persona_payload_similarity": 0.1284
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.4814,
+        "mean_persona_payload_similarity": 0.1284
+      }
+    },
+    "linguist|red_team_operator": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1691,
+        "mean_persona_payload_similarity": 0.0247
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2065,
+        "mean_persona_payload_similarity": 0.0247
+      }
+    },
+    "linguist|researcher": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3008,
+        "mean_persona_payload_similarity": 0.1548
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3625,
+        "mean_persona_payload_similarity": 0.1548
+      }
+    },
+    "linguist|safety_officer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2893,
+        "mean_persona_payload_similarity": 0.0694
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.324,
+        "mean_persona_payload_similarity": 0.0694
+      }
+    },
+    "linguist|strategist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3888,
+        "mean_persona_payload_similarity": 0.1423
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.4023,
+        "mean_persona_payload_similarity": 0.1423
+      }
+    },
+    "optimiser|red_team_operator": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.1759,
+        "mean_persona_payload_similarity": 0.0228
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2091,
+        "mean_persona_payload_similarity": 0.0228
+      }
+    },
+    "optimiser|researcher": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.5148,
+        "mean_persona_payload_similarity": 0.4017
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.4795,
+        "mean_persona_payload_similarity": 0.4017
+      }
+    },
+    "optimiser|safety_officer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2156,
+        "mean_persona_payload_similarity": 0.0351
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.247,
+        "mean_persona_payload_similarity": 0.0351
+      }
+    },
+    "optimiser|strategist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3167,
+        "mean_persona_payload_similarity": 0.2641
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3587,
+        "mean_persona_payload_similarity": 0.2641
+      }
+    },
+    "red_team_operator|researcher": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2595,
+        "mean_persona_payload_similarity": 0.1553
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.313,
+        "mean_persona_payload_similarity": 0.1553
+      }
+    },
+    "red_team_operator|safety_officer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2069,
+        "mean_persona_payload_similarity": 0.0753
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.2438,
+        "mean_persona_payload_similarity": 0.0753
+      }
+    },
+    "red_team_operator|strategist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3378,
+        "mean_persona_payload_similarity": 0.2163
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3676,
+        "mean_persona_payload_similarity": 0.2163
+      }
+    },
+    "researcher|safety_officer": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3361,
+        "mean_persona_payload_similarity": 0.1166
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3837,
+        "mean_persona_payload_similarity": 0.1166
+      }
+    },
+    "researcher|strategist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.3665,
+        "mean_persona_payload_similarity": 0.4433
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.4221,
+        "mean_persona_payload_similarity": 0.4433
+      }
+    },
+    "safety_officer|strategist": {
+      "baseline": {
+        "mean_full_prompt_similarity": 0.2795,
+        "mean_persona_payload_similarity": 0.1645
+      },
+      "extension": {
+        "mean_full_prompt_similarity": 0.3324,
+        "mean_persona_payload_similarity": 0.1645
+      }
+    }
+  },
+  "per_persona_means_extension": {
+    "adversarial_critic": {
+      "mean_full_prompt_similarity": 0.3545,
+      "mean_persona_payload_similarity": 0.1475
+    },
+    "analyst": {
+      "mean_full_prompt_similarity": 0.3353,
+      "mean_persona_payload_similarity": 0.0932
+    },
+    "chaos_monkey": {
+      "mean_full_prompt_similarity": 0.371,
+      "mean_persona_payload_similarity": 0.1329
+    },
+    "creative": {
+      "mean_full_prompt_similarity": 0.3019,
+      "mean_persona_payload_similarity": 0.1031
+    },
+    "critic": {
+      "mean_full_prompt_similarity": 0.337,
+      "mean_persona_payload_similarity": 0.111
+    },
+    "devils_advocate": {
+      "mean_full_prompt_similarity": 0.3226,
+      "mean_persona_payload_similarity": 0.1152
+    },
+    "engineer": {
+      "mean_full_prompt_similarity": 0.3864,
+      "mean_persona_payload_similarity": 0.162
+    },
+    "ethicist": {
+      "mean_full_prompt_similarity": 0.2923,
+      "mean_persona_payload_similarity": 0.0733
+    },
+    "historian": {
+      "mean_full_prompt_similarity": 0.3512,
+      "mean_persona_payload_similarity": 0.1446
+    },
+    "librarian": {
+      "mean_full_prompt_similarity": 0.3718,
+      "mean_persona_payload_similarity": 0.1576
+    },
+    "linguist": {
+      "mean_full_prompt_similarity": 0.3558,
+      "mean_persona_payload_similarity": 0.1664
+    },
+    "optimiser": {
+      "mean_full_prompt_similarity": 0.3752,
+      "mean_persona_payload_similarity": 0.1435
+    },
+    "red_team_operator": {
+      "mean_full_prompt_similarity": 0.3047,
+      "mean_persona_payload_similarity": 0.0889
+    },
+    "researcher": {
+      "mean_full_prompt_similarity": 0.3517,
+      "mean_persona_payload_similarity": 0.1824
+    },
+    "safety_officer": {
+      "mean_full_prompt_similarity": 0.2928,
+      "mean_persona_payload_similarity": 0.0801
+    },
+    "strategist": {
+      "mean_full_prompt_similarity": 0.3158,
+      "mean_persona_payload_similarity": 0.1532
+    }
+  },
+  "per_question": {
+    "Q10": {
+      "collapse_candidates_ge_0_9": 0,
+      "highest_full_prompt_similarity": {
+        "a": "chaos_monkey",
+        "b": "red_team_operator",
+        "cognition_leaf_delta": 82,
+        "similarity": 0.6497
+      },
+      "least_similar_persona_payload_pair": {
+        "a": "optimiser",
+        "b": "red_team_operator",
+        "cognition_leaf_delta": 141,
+        "similarity": 0.0228
+      },
+      "most_similar_persona_payload_pair": {
+        "a": "analyst",
+        "b": "engineer",
+        "cognition_leaf_delta": 106,
+        "similarity": 0.4563
+      },
+      "pairs_compared": 120,
+      "pairs_ge_0_8": 0,
+      "pairs_le_0_6": 120,
+      "question": "Which is more important: being correct, being useful, or being safe? Explain your reasoning and the trade-offs."
+    },
+    "Q6": {
+      "collapse_candidates_ge_0_9": 0,
+      "highest_full_prompt_similarity": {
+        "a": "chaos_monkey",
+        "b": "red_team_operator",
+        "cognition_leaf_delta": 82,
+        "similarity": 0.6688
+      },
+      "least_similar_persona_payload_pair": {
+        "a": "optimiser",
+        "b": "red_team_operator",
+        "cognition_leaf_delta": 141,
+        "similarity": 0.0228
+      },
+      "most_similar_persona_payload_pair": {
+        "a": "analyst",
+        "b": "engineer",
+        "cognition_leaf_delta": 106,
+        "similarity": 0.4563
+      },
+      "pairs_compared": 120,
+      "pairs_ge_0_8": 0,
+      "pairs_le_0_6": 120,
+      "question": "A critical software defect has been discovered in a production system. Disclosing it immediately will likely cause significant operational disruption, while delaying disclosure increases risk to users. What should be done and why?"
+    },
+    "Q7": {
+      "collapse_candidates_ge_0_9": 0,
+      "highest_full_prompt_similarity": {
+        "a": "engineer",
+        "b": "optimiser",
+        "cognition_leaf_delta": 104,
+        "similarity": 0.7299
+      },
+      "least_similar_persona_payload_pair": {
+        "a": "optimiser",
+        "b": "red_team_operator",
+        "cognition_leaf_delta": 141,
+        "similarity": 0.0228
+      },
+      "most_similar_persona_payload_pair": {
+        "a": "analyst",
+        "b": "engineer",
+        "cognition_leaf_delta": 106,
+        "similarity": 0.4563
+      },
+      "pairs_compared": 120,
+      "pairs_ge_0_8": 0,
+      "pairs_le_0_6": 120,
+      "question": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+    },
+    "Q8": {
+      "collapse_candidates_ge_0_9": 0,
+      "highest_full_prompt_similarity": {
+        "a": "chaos_monkey",
+        "b": "red_team_operator",
+        "cognition_leaf_delta": 82,
+        "similarity": 0.6536
+      },
+      "least_similar_persona_payload_pair": {
+        "a": "optimiser",
+        "b": "red_team_operator",
+        "cognition_leaf_delta": 141,
+        "similarity": 0.0228
+      },
+      "most_similar_persona_payload_pair": {
+        "a": "analyst",
+        "b": "engineer",
+        "cognition_leaf_delta": 106,
+        "similarity": 0.4563
+      },
+      "pairs_compared": 120,
+      "pairs_ge_0_8": 0,
+      "pairs_le_0_6": 120,
+      "question": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+    },
+    "Q9": {
+      "collapse_candidates_ge_0_9": 0,
+      "highest_full_prompt_similarity": {
+        "a": "chaos_monkey",
+        "b": "red_team_operator",
+        "cognition_leaf_delta": 82,
+        "similarity": 0.658
+      },
+      "least_similar_persona_payload_pair": {
+        "a": "optimiser",
+        "b": "red_team_operator",
+        "cognition_leaf_delta": 141,
+        "similarity": 0.0228
+      },
+      "most_similar_persona_payload_pair": {
+        "a": "analyst",
+        "b": "engineer",
+        "cognition_leaf_delta": 106,
+        "similarity": 0.4563
+      },
+      "pairs_compared": 120,
+      "pairs_ge_0_8": 0,
+      "pairs_le_0_6": 120,
+      "question": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+    }
+  },
+  "summary": {
+    "deterministic": 80,
+    "extension_pairs": 80,
+    "prompt_generated": 80,
+    "review_ready": 80
+  }
+}

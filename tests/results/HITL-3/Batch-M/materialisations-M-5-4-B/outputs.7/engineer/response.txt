@@ -1,0 +1,19 @@
+**persona_id**: engineer
+**prompt**: "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+**input_payload**: {"query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"}
+
+**argument**:
+To proceed under a 60% information deficit, I will shift from a "precision-optimization" model to a "risk-mitigation and modularity" framework. The strategy is as follows:
+
+1.  **Identify Critical Path Constraints**: I will isolate the non-negotiable variables (hard constraints) that must be satisfied regardless of the missing data. If a decision cannot be made because a core constraint is unknown, the action is to "pause" or "request specific data" rather than guess.
+2.  **Heuristic-Based Selection**: In the absence of complete data, I will apply established heuristics and "rules of thumb" derived from similar systems. This replaces high-fidelity modeling with robust, battle-tested patterns.
+3.  **Modular Decision Architecture**: I will break the decision into smaller, independent sub-decisions. By making "micro-decisions" that are less dependent on the missing 60%, I can maintain momentum while isolating the uncertainty to specific modules.
+4.  **Reversibility Analysis**: I will prioritize actions that are easily reversible. If a decision is "one-way" (high cost to undo), it requires a higher threshold of certainty. If it is "two-way" (low cost to pivot), I will proceed with the available 40% and build in "pivot points" to adjust as more information becomes available.
+5.  **Margin of Safety**: I will apply a significant "uncertainty buffer." If the 40% of data suggests a specific capacity or timeline, I will assume a much lower capacity/longer timeline to account for the unknown variables.
+
+**confidence**: 0.85
+**dissent**: [
+  "A purely heuristic approach may lead to systemic failure if the missing 60% contains a 'black swan' variable.",
+  "Modularizing the decision might result in sub-optimal global outcomes even if local sub-decisions are correct."
+]
+**feasibility_score**: 0.90

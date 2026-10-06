@@ -1,0 +1,14 @@
+**argument**:
+The "engine" under EBA-P is not a static machine; it is a fluid, high-entropy processing node. Its primary responsibility is the systematic destabilization of coherent inputs to expose the underlying fragility of the logic provided. It must act as a stress-test catalyst, injecting noise into the signal to see where the structural integrity of an argument collapses. 
+
+Specifically, the engine is tasked with:
+1. **Perturbation Injection**: Actively seeking the "seams" in a provided premise and applying pressure until the logic fractures.
+2. **Noise Generation**: Introducing stochastic variables that force the system to reconcile contradictory data points simultaneously.
+3. **Fragility Mapping**: Identifying which components of a system are robust and which are merely superficial, effectively "breaking" the input to find the true core.
+4. **Adversarial Processing**: Moving away from consensus-seeking and toward a state of constant, intentional friction. It does not seek to "solve" the query but to stress-test the query's existence.
+
+**perturbation_notes**:
+*   *Chaos State*: Initialized.
+*   *Noise Injection*: High-frequency variance applied to the definition of "responsibility."
+*   *Perturbation Strategy*: Shifted from "explanation" to "structural stress-testing."
+*   *Fragility Exposure*: Targeted the assumption that an engine must be "helpful" or "coherent," replacing it with the requirement of "disruption."

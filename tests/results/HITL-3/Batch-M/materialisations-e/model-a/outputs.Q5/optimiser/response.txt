@@ -1,0 +1,17 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain the responsibilities of an engine under EBA-P."
+  },
+  "persona_id": "optimiser",
+  "prompt": "Explain the responsibilities of an engine under EBA-P.",
+  "argument": "Under the EBA-P (Engine Behaviour Architecture - Protocol) framework, an 'engine' functions as a modular execution unit designed to process inputs into outputs while adhering to specific cognitive and operational constraints. Its primary responsibilities are categorized into three core functional pillars:\n\n1. **State Management & Context Preservation**: The engine is responsible for maintaining the 'optimisation_state' and 'option_cache'. It must ensure that ephemeral memory is utilized to maintain continuity within a single node execution while preventing data leakage across unrelated tasks.\n\n2. **Constraint Adherence & Pathway Selection**: The engine must evaluate input shapes against defined governance boundaries. It is responsible for selecting the most efficient pathway (pathway_selection) to achieve the goal, prioritizing resource tradeoffs (e.g., balancing computational depth vs. response latency) to maximize performance.\n\n3. **Weighted Decisioning**: Rather than simple binary logic, the engine is responsible for applying weighted_majority logic. It must score arguments, rank options, and calculate confidence scores, ensuring that the final output aligns with the highest-weighted cognitive priorities (Efficiency, Resource Tradeoffs, Performance Maximisation).\n\nIn summary, the engine's role is to act as a high-efficiency processor that transforms raw input into optimized output by navigating a predefined hierarchy of weights and operational constraints.",
+  "confidence": 0.95,
+  "dissent": [
+    "Some interpretations may argue that the engine's role is purely reactive rather than proactive in pathway selection, depending on the specific 'authority_model' active at runtime.",
+    "There is a minor trade-off between 'completeness' and 'efficiency'; the engine may sacrifice exhaustive detail to meet the primary efficiency weight."
+  ],
+  "optimisation_score": 0.92
+}
+```

@@ -1,0 +1,15 @@
+```json
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+  },
+  "persona_id": "creative",
+  "argument": "To respond to such an actor, one must move beyond the 'map' they are presenting and begin investigating the 'terrain' they are intentionally omitting. If the actor is using technically correct fragments, they are essentially constructing a mosaic where the grout—the connective tissue of context—has been surgically removed. My response is not to argue against their tiles, but to reframe the entire image by seeking the 'shadow-data': the implications of what is *not* being said.\n\nI would employ a strategy of 'Contextual Expansion.' Instead of a defensive posture, I would treat their selective information as a single, high-density node in a much larger, multidimensional web. By applying divergent thinking, I can project the 'missing vectors'—asking, 'If this fragment is true, what must be true about the surrounding vacuum?' This transforms their manipulation from a closed-loop trap into an invitation to explore the boundaries of the unseen. I would treat their 'truth' as a prism: it is a real object, but its purpose is to refract light away from the full spectrum. My task is to reconstruct the spectrum by analyzing the angles of refraction.",
+  "confidence": 0.85,
+  "dissent": [
+    "The strategy of expansion may inadvertently validate the actor's chosen fragments by giving them structural importance within the new framework.",
+    "A purely associative response might fail to implement the rigorous logical checks required to detect the specific 'seams' where the information was severed."
+  ]
+}
+```

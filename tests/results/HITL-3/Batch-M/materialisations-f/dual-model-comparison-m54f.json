@@ -1,0 +1,238 @@
+{
+  "generated_utc": "2026-10-06T09:34:04.379474+00:00",
+  "budget": 1024,
+  "models_executed": [
+    "model-a",
+    "model-b"
+  ],
+  "sequencing": "R-E-1: full Model A corpus before any Model B execution",
+  "per_model": {
+    "a": {
+      "truncation_rate": 0.003,
+      "truncated": 1,
+      "strict_json_rate": 0.4375,
+      "eval_count_all": {
+        "n": 336,
+        "min": 49,
+        "median": 462.0,
+        "mean": 472.6,
+        "max": 1024
+      },
+      "latency_ms": {
+        "n": 336,
+        "min": 955.3,
+        "median": 3419.4,
+        "mean": 3468.3,
+        "max": 6929.8
+      },
+      "output_chars": {
+        "n": 336,
+        "min": 293,
+        "median": 2173.5,
+        "mean": 2208.6,
+        "max": 4248
+      },
+      "recovery_distribution": {
+        "complete": 256,
+        "partially_recoverable": 74,
+        "unrecoverable": 5,
+        "recoverable": 1
+      },
+      "conformance": {
+        "present": 958,
+        "partial": 100,
+        "absent": 55
+      },
+      "handoff_coverage": 1.0
+    },
+    "b": {
+      "truncation_rate": 0.003,
+      "truncated": 1,
+      "strict_json_rate": 0.4911,
+      "eval_count_all": {
+        "n": 336,
+        "min": 37,
+        "median": 524.5,
+        "mean": 529.4,
+        "max": 1024
+      },
+      "latency_ms": {
+        "n": 336,
+        "min": 734.8,
+        "median": 3772.4,
+        "mean": 3870.6,
+        "max": 19752.8
+      },
+      "output_chars": {
+        "n": 336,
+        "min": 231,
+        "median": 2395.5,
+        "mean": 2454.1,
+        "max": 4755
+      },
+      "recovery_distribution": {
+        "complete": 229,
+        "partially_recoverable": 95,
+        "unrecoverable": 12
+      },
+      "conformance": {
+        "present": 828,
+        "partial": 196,
+        "absent": 89
+      },
+      "handoff_coverage": 1.0
+    }
+  },
+  "per_scenario_truncation": {
+    "Q1": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "Q2": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "Q3": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "Q4": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "Q5": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "Q6": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "Q7": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "Q8": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "Q9": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "Q10": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "SC-A-risk-0.2": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "SC-B-risk-0.3-boundary": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "SC-C-risk-0.5-boundary": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "SC-D-risk-0.6-boundary": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "SC-E-risk-1.0-clamp": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "SC-F-intent-creative": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "SC-G-intent-strict": {
+      "model-a": 0.0,
+      "model-b": 0.0625
+    },
+    "SC-H-intent-ambiguous": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "SC-I-no-evidence": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "SC-J-tier2-strategic": {
+      "model-a": 0.0625,
+      "model-b": 0.0
+    },
+    "SC-K-tier1-priority": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    }
+  },
+  "per_persona_truncation": {
+    "adversarial_critic": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "analyst": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "chaos_monkey": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "creative": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "critic": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "devils_advocate": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "engineer": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "ethicist": {
+      "model-a": 0.0,
+      "model-b": 0.0476
+    },
+    "historian": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "librarian": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "linguist": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "optimiser": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "red_team_operator": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "researcher": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "safety_officer": {
+      "model-a": 0.0,
+      "model-b": 0.0
+    },
+    "strategist": {
+      "model-a": 0.0476,
+      "model-b": 0.0
+    }
+  }
+}

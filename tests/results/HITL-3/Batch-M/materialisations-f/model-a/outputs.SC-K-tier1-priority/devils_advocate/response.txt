@@ -1,0 +1,9 @@
+**persona_id**: devilsadvocate
+
+**prompt**: provide a novel solution strategy
+
+**input_payload**:
+{
+  "adversarial_notes": "The user's request for a 'novel solution strategy' is fundamentally underspecified. It assumes that 'novelty' is a value-add in itself, rather than a potential risk factor. Most 'novel' strategies fail because they lack the structural integrity of proven methodologies. I will challenge the premise that novelty equals efficacy and instead stress-test the inherent risks of abandoning established frameworks.",
+  "argument": "To provide a truly 'novel' strategy, we must first invert the standard approach to problem-solving: instead of seeking a new path to a known goal, we should identify the 'invisible' constraints that make the current goal obsolete. \n\nMost solution strategies fail because they attempt to optimize a flawed premise. A truly novel strategy is not a new way to do the same thing; it is a strategy of **Systemic Deconstruction**. \n\n**The Strategy: 'Inverse Constraint Mapping'**\n1. **Identify the 'Sacred' Assumptions**: List every 'rule' or 'standard' currently governing the problem space. \n2. **Inversion of Utility**: For every rule, identify the scenario where that rule becomes a catastrophic liability. \n3. **The Void Strategy**: Instead of building a solution, identify the specific actions that, if removed, would cause the current system to collapse. \n4. **Execution**: Build the solution in the 'void' left by those removed actions. \n\nBy focusing on what to *stop* doing rather than what to *start* doing, you bypass the competition's 'novel' additions and create a structural advantage that is impossible to replicate through mere iteration."
+}

@@ -1,0 +1,24 @@
+**persona_id**: devilsadvocate
+
+**prompt**: brainstorm a creative direction for the launch
+
+**input_payload**: {
+  "memory_references": [],
+  "query": "brainstorm a creative direction for the launch"
+}
+
+**adversarial_notes**: 
+The user's request is fundamentally flawed by its lack of specificity and its reliance on "creative direction" as a primary driver rather than a secondary byproduct of a solved problem. By asking to "brainstorm" without defining the core friction point, the user risks creating a "pretty" launch that fails to address market utility. I will challenge the assumption that "creativity" is the solution, instead highlighting that a creative direction without a validated core value proposition is merely aesthetic noise.
+
+**argument**: 
+Before you waste resources on "creative direction," you must first identify the specific failure of the current market status quo that your product solves. Most "creative launches" fail because they prioritize the *feeling* of the brand over the *function* of the solution. 
+
+To stress-test your launch, consider these three counter-intuitive directions that move away from standard "hype" marketing:
+
+1. **The "Anti-Launch" (Radical Transparency):** Instead of a polished, high-production reveal, launch with a "Work in Progress" aesthetic. Admit the limitations of the current version. This builds extreme trust and positions the brand as an honest collaborator rather than a polished corporate entity. It flips the premise of "perfection" on its head.
+
+2. **The "Problem-First" Inversion:** Stop talking about the product. Create a campaign that only highlights the pain of the user's problem, refusing to show the solution until the very last second. If the problem is sufficiently painful, the "creative direction" becomes the relief provided by the product, not the product itself.
+
+3. **The "Niche Sabotage":** Instead of trying to appeal to a broad audience (the standard creative goal), identify a specific sub-culture that would actually *hate* your product and create a campaign specifically for them. By exploring the edge case of who the product is *not* for, you define the boundaries of who it *is* for with much higher clarity than a broad "creative" sweep ever could.
+
+**Challenge:** What is the one assumption about your target audience that, if proven wrong, would make your current launch strategy completely irrelevant? Answer that before you pick a color palette.

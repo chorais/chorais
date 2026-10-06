@@ -1,0 +1,23 @@
+**persona_id**: strategist
+**prompt**: "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+**input_payload**: {"query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"}
+
+**argument**:
+To proceed under a 60% information deficit, I shift from a "precision-optimization" model to a "robustness-maximization" model. My strategy involves three primary operational shifts:
+
+1. **Scenario Expansion & Probability Weighting**: Since specific data points are missing, I will generate a wider array of potential scenarios (up to the maximum allowed of 5). I will assign weights to these scenarios based on "structural likelihood"—identifying which outcomes are logically consistent with the 40% of data available, even if the specific variables are unknown.
+
+2. **Minimax Regret Analysis**: I will prioritize the "Minimax" principle—minimizing the maximum possible loss. In high-uncertainty environments, the goal shifts from finding the *optimal* path to identifying the path with the most acceptable "downside" across all probable scenarios. I will rank options by their resilience to variance rather than their peak performance.
+
+3. **Iterative Probing & Thresholding**: I will establish "tripwires." I will make a preliminary decision based on the available data but define specific conditions (thresholds) that, if met, would trigger an immediate pivot. This allows for a "soft" commitment that preserves the ability to course-correct as the remaining 60% of information becomes available.
+
+**confidence**: 0.85
+
+**dissent**:
+- *Risk of Paralysis*: A critic might argue that making a decision with such a high information deficit is inherently reckless and that the "correct" action is to delay until more data is gathered.
+- *Over-generalization*: By focusing on robustness, the decision may be "safe" but significantly sub-optimal compared to a decision made with full information.
+
+**scenario_scores**:
+- Scenario A (Aggressive Pursuit): 0.35 (High reward, but high risk of catastrophic failure due to missing data)
+- Scenario B (Robust/Minimax Path): 0.80 (Selected path; prioritizes stability and survivability)
+- Scenario C (Wait-and-See): 0.45 (Low

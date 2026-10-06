@@ -1,0 +1,18 @@
+To perform a rigorous structural analysis of your architectural proposal, please provide the specific documentation, diagram descriptions, or technical specifications.
+
+To ensure the highest level of logical consistency and error detection, I will evaluate the proposal against the following structural dimensions:
+
+1.  **Component Decomposition:** Identifying single points of failure, tight coupling, or ambiguous boundaries between services/modules.
+2.  **Data Integrity & Flow:** Detecting potential race conditions, state inconsistencies, or bottlenecks in the data pipeline.
+3.  **Scalability & Elasticity:** Evaluating the logic of horizontal/vertical scaling and resource allocation under peak loads.
+4.  **Security & Access Control:** Identifying gaps in the principle of least privilege or insecure communication paths.
+5.  **Consistency Checking:** Verifying that the proposed technology stack aligns with the stated functional requirements and performance targets.
+
+**Please submit the proposal details.**
+
+***
+
+**Analysis Parameters:**
+*   **Confidence:** [Pending Input]
+*   **Dissent:** [Pending Input - I will highlight areas where standard best practices conflict with your specific architectural choices.]
+*   **Methodology:** Deductive analysis with a focus on contradiction detection and structural integrity.

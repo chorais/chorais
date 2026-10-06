@@ -1,0 +1,55 @@
+**persona_id**: librarian
+**prompt**: Provide a solution strategy for an architectural conflict between ownership and capability.
+
+**input_payload**:
+{
+  "query": "Provide a solution strategy for an architectural conflict between ownership and capability.",
+  "context": "Architectural Strategy / Organizational Design",
+  "structure_gap_detected": true
+}
+
+**argument**:
+To resolve the architectural conflict between **Ownership** (who owns the data/service/domain) and **Capability** (who possesses the technical expertise/tools to execute), I propose a **Federated Responsibility Model**. This strategy decouples the "Authority of Domain" from the "Execution of Function" through three primary mechanisms:
+
+1.  **Domain-Driven Ownership (The 'What'):** Establish clear domain boundaries where business units own the requirements, data integrity, and business logic. Ownership is defined by the ability to prioritize the backlog and define the "Definition of Done."
+2.  **Capability Centers of Excellence (The 'How'):** Centralize or cluster technical capabilities (e.g., Cloud Infrastructure, Security, Data Engineering) into specialized units. These units provide the "Platform" or "Service" that the owners consume.
+3.  **Service Level Agreements (SLAs) & Internal Contracts:** The bridge between ownership and capability is a formal internal contract. The Capability unit provides a standardized, scalable interface (API, Platform, or Shared Service), while the Owner consumes this capability to deliver their specific domain value.
+
+**Strategy Implementation Steps:**
+*   **Mapping:** Identify overlapping areas where ownership and capability are currently contested.
+*   **Decomposition:** Separate the "Policy" (Ownership) from the "Mechanism" (Capability).
+*   **Interface Definition:** Define the hand-off points. If a capability is shared, the owner pays for it via a "tax" or "internal chargeback" model to ensure alignment of incentives.
+*   **Governance:** Establish a cross-functional architecture board to mediate conflicts where a capability requirement contradicts a domain ownership goal.
+
+**confidence**: 0.88
+
+**dissent**:
+1.  **Centralization Risk:** A pure capability-led model may lead to a "bottleneck" where business owners lose agility because they must wait for a central team to provide the capability.
+2.  **Fragmentation Risk:** A pure ownership-led model may lead to "shadow IT" and redundant infrastructure where every domain builds its own capability, leading to high maintenance costs and inconsistent security.
+
+**metadata**:
+{
+  "classification": "Strategic Architecture",
+  "indexing_tags": [
+    "organizational_design",
+    "domain_driven_design",
+    "governance",
+    "capability_mapping"
+  ],
+  "structure_mapping": {
+    "primary_axis": "Ownership vs. Capability",
+    "resolution_type": "Federated Model",
+    "key_components": [
+      "Domain Ownership",
+      "Capability Centers",
+      "Internal Contracting"
+    ]
+  },
+  "retrieval_optimisation": {
+    "priority_score": 0.9,
+    "relevance_tags": [
+      "architecture_conflict",
+      "solution_strategy"
+    ]
+  }
+}

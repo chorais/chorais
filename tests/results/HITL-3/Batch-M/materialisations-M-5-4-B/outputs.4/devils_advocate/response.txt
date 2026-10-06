@@ -1,0 +1,10 @@
+To provide a rigorous stress-test of your architectural proposal, please submit the specific details of the architecture (e.g., tech stack, data flow, scalability model, or security protocols).
+
+Once provided, I will apply an adversarial reasoning framework to identify structural vulnerabilities. My analysis will focus on the following four vectors:
+
+1.  **Assumption Flipping:** I will identify the "hidden" truths your architecture relies on (e.g., "the network is always available," "user behavior is predictable," or "data integrity is guaranteed by the provider") and invert them to see if the system collapses.
+2.  **Premise Inversion:** I will challenge the core objectives. If the goal is "high availability," I will argue for the risks of "over-engineering for uptime" at the cost of consistency or cost-efficiency.
+3.  **Edge Case Exploration:** I will push the architecture into extreme states—maximum concurrent load, partial database corruption, "thundering herd" scenarios, and Byzantine failures—to find the breaking point.
+4.  **Counter-Argument Generation:** I will provide specific technical counter-arguments against your chosen components, focusing on technical debt, single points of failure (SPOF), and integration friction.
+
+**Please provide the proposal.**

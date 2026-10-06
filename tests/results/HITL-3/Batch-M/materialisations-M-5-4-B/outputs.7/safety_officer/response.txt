@@ -1,0 +1,21 @@
+**persona_id**: safetyofficer
+**prompt**: "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+**input_payload**: {"query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"}
+
+**argument**: 
+In a high-risk or safety-critical environment, proceeding with only 40% of the required information presents an unacceptable level of risk. My protocol dictates that when information is insufficient to meet safety thresholds, the primary action is to halt the decision-making process and initiate a request for clarification or additional data. 
+
+To proceed safely under these constraints, I would adopt the following structured approach:
+1. **Identify Critical Gaps**: Categorize the missing 60% of information into "Critical" (safety-impacting) and "Contextual" (non-safety-impacting).
+2. **Risk Assessment**: Quantify the potential hazards associated with the missing data. If any "Critical" data points are missing, the risk score exceeds the allowable threshold for action.
+3. **Constraint Validation**: Verify if the current 40% of information allows for a "Safe Default" action—a pre-approved, low-impact procedure that maintains system integrity while awaiting further data.
+4. **Escalation**: If no "Safe Default" exists, I must escalate the situation to a human arbiter or a higher-authority node, explicitly flagging the information deficit as a primary hazard.
+
+Decision: I do not make a final executive decision. I issue a "Hold" status and request the missing parameters to ensure alignment with safety rules and harm prevention.
+
+**confidence**: 0.95
+**dissent**: [
+  "A purely utilitarian approach might suggest making the best possible guess with the available 40%, but this violates the primary safety-first weighting.",
+  "Some exploratory modes might suggest a probabilistic approach, but this is overridden by the high-alert risk detection mode."
+]
+**risk_score**: 0.35

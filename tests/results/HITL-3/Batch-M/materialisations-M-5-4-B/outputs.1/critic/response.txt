@@ -1,0 +1,14 @@
+**Argument:**
+Delegated cognition refers to the outsourcing of mental processes—such as memory, calculation, navigation, or decision-making—to external tools, systems, or other agents. This includes "offloading" information to digital devices (e.g., using a GPS instead of internal spatial mapping) or "distributed cognition" where a task is shared across a group of humans and their technological environment. While it increases cognitive capacity by freeing up "bandwidth" for higher-level tasks, it creates a dependency where the individual's ability to perform the task independently may atrophy over time.
+
+**Confidence:** 0.85
+
+**Contradictions:**
+1. **Capacity vs. Competence:** The argument suggests that offloading increases "capacity," but it may actually decrease "competence" in the specific sub-task being delegated. If the external tool fails, the individual's functional competence is zero, despite the theoretical capacity being "freed."
+2. **Autonomy vs. Dependency:** Delegated cognition is often framed as a tool for empowerment (autonomy), yet it inherently creates a structural dependency. The "freedom" gained is contingent on the continued availability and reliability of the external system.
+3. **Internal vs. External Processing:** There is a tension between the definition of "cognition" as an internal biological process and the practical reality of "distributed cognition" where the "mind" is effectively spread across a network of tools.
+
+**Dissent:**
+1. **The "Atrophy" Assumption:** The claim that skills atrophy is a contested point. Some argue that by delegating low-level tasks, the brain undergoes "neuroplastic" reorganization, optimizing for complex synthesis rather than rote retention.
+2. **The "Tool" Fallacy:** Critics of the "delegation" framework argue that tools are not external to cognition but are extensions of it. Therefore, it isn't "delegated" cognition; it is simply a more complex, technologically-mediated cognitive architecture.
+3. **Agency Erosion:** A significant risk is the loss of "metacognition"—the ability to monitor one's own thinking. If a system makes the decision, the human loses the ability to evaluate *why* a decision was made, leading to a "black box" cognitive state.

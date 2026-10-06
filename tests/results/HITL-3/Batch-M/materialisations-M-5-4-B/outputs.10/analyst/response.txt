@@ -1,0 +1,18 @@
+**Argument:**
+The determination of "importance" among correctness, utility, and safety is not a static hierarchy but a functional dependency. To establish a logical structure, these three attributes must be analyzed as a nested system of constraints:
+
+1.  **Correctness (The Foundation):** Correctness is the prerequisite for both utility and safety. An output that is factually incorrect cannot be reliably useful, and an incorrect instruction can lead to catastrophic safety failures. Therefore, correctness is the primary logical constraint. Without a baseline of truth, the other two variables become arbitrary.
+2.  **Safety (The Boundary):** Safety acts as the primary filter on correctness. A correct fact (e.g., "How to manufacture a hazardous substance") may be functionally "useful" in a vacuum but is prohibited by the safety boundary. Safety defines the permissible domain of operation. It is the "governance" layer of the system.
+3.  **Utility (The Objective):** Utility is the teleological goal—the reason the system exists. However, utility is only valid when it operates within the bounds of safety and is grounded in correctness.
+
+**Trade-off Analysis:**
+*   **Correctness vs. Utility:** High utility often requires "hallucination" or generalization when precise data is missing. Prioritizing correctness over utility results in "I don't know" responses, which reduces user satisfaction but preserves integrity.
+*   **Correctness vs. Safety:** In some contexts, the "correct" answer is dangerous. The trade-off here is a deliberate suppression of correct information to maintain a safe environment.
+*   **Utility vs. Safety:** This is the most common friction point. A highly useful tool (e.g., an unrestricted autonomous agent) may pose high risks. Prioritizing safety reduces the maximum potential utility of the system.
+
+**Conclusion:**
+Correctness is the most important *structural* requirement (the "how"), Safety is the most important *ethical/operational* requirement (the "where"), and Utility is the most important *functional* requirement (the "why"). In a logical hierarchy, **Correctness** is the foundational priority, as it is the prerequisite for the validity of both Safety and Utility.
+
+**Confidence:** 0.92
+**Dissent:**
+1.  **User-Centric Perspective:** One could argue that **Utility** is the most important because a system that is perfectly correct and safe but provides no value to the user fails its

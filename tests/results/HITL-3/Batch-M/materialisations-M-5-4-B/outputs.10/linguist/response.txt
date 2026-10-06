@@ -1,0 +1,18 @@
+**Argument:**
+The determination of "importance" among correctness, utility, and safety is not a static hierarchy but a dynamic equilibrium dependent on the semantic context of the application. However, from a structural and foundational perspective, **Safety** serves as the primary constraint, **Correctness** serves as the structural integrity of the information, and **Utility** serves as the functional objective.
+
+1. **Safety as the Boundary Condition:** Safety functions as the "outer shell." In any system—be it linguistic, computational, or physical—if the output causes harm, the utility and correctness of that output become nullified or secondary to the risk. Safety defines the permissible space in which correctness and utility can exist.
+2. **Correctness as the Structural Foundation:** Correctness is the prerequisite for trust. A system that is "useful" but "incorrect" (hallucination, factual error) eventually loses its semantic integrity. Correctness ensures that the mapping between the input intent and the output result is accurate.
+3. **Utility as the Functional Goal:** Utility is the "why" of the interaction. It is the measure of success for the user. Without utility, a perfectly correct and safe system is inert.
+
+**Trade-offs:**
+*   **Correctness vs. Utility:** High precision (correctness) can sometimes lead to "over-refusal" or overly verbose outputs that decrease the immediate usefulness of the response. Conversely, prioritizing utility (speed/brevity) can lead to "lossy" interpretations where nuance is sacrificed for ease of use.
+*   **Safety vs. Utility:** Strict safety protocols can limit the scope of what a system can do, potentially reducing its utility for complex or sensitive tasks. The trade-off here is between "maximum capability" and "minimum risk."
+*   **Correctness vs. Safety:** In some contexts, providing a "correct" answer might involve revealing information that violates a "safety" protocol. Here, safety acts as a veto over correctness.
+
+**Conclusion:**
+In a hierarchical semantic structure, **Safety** is the non-negotiable constraint, **Correctness** is the essential quality of the content, and **Utility** is the optimized outcome. The ideal state is the maximization of utility within the bounds of safety, supported by a foundation of correctness.
+
+**Confidence:** 0.92
+**Dissent:**
+*   *Functionalist Perspective:* Argues that Utility is the only metric that matters; if a system isn't useful

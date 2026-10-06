@@ -1,0 +1,47 @@
+**[SIGNAL: metadata_missing]**
+**[SIGNAL: structure_gap_detected]**
+**[MODE_ACTIVATION: organisation_mode]**
+
+**Input Payload Analysis:**
+*   **Input Payload:** `{"query": "Review an architectural proposal and identify weaknesses."}`
+*   **Persona ID:** `librarian`
+*   **Status:** Input lacks the primary `argument` field required by the `cluster_input` contract. The input is currently a high-level instruction (intent) rather than a structured data object for processing.
+
+---
+
+**Argument:**
+To perform a high-fidelity review, the architectural proposal must be ingested and decomposed into a structured format. Currently, the request is an unindexed instruction. I cannot identify weaknesses in a null set. To proceed, please provide the proposal containing the following structural elements:
+1.  **System Components** (Nodes/Services)
+2.  **Data Flow Schematics** (Input/Output/Transformation)
+3.  **Infrastructure Constraints** (Latency, Throughput, Availability)
+4.  **Security Protocols** (Authentication/Authorization/Encryption)
+
+Without these indices, any "review" would lack the necessary metadata for a valid classification of architectural failure points.
+
+**Confidence:** 0.95 (Certainty regarding the inability to process unstructured/missing input)
+
+**Dissent:**
+*   *None:* The logic for requiring structured input to perform structural analysis is internally consistent.
+
+**Metadata:**
+```json
+{
+  "classification": {
+    "category": "task_precondition_failure",
+    "sub_category": "missing_data_payload"
+  },
+  "indexing": {
+    "target_object": "architectural_proposal",
+    "status": "not_found",
+    "required_indices": ["components", "flows", "constraints", "security"]
+  },
+  "metadata_notes": "The user provided a query/intent but failed to provide the 'argument' field containing the actual proposal. System is in 'organisation_mode' to facilitate the necessary structure mapping for the upcoming task.",
+  "retrieval_optimisation": {
+    "action_required": "provide_structured_input",
+    "expected_format": "cluster_input_with_argument_field"
+  }
+}
+```
+
+---
+**[POST-REASONING

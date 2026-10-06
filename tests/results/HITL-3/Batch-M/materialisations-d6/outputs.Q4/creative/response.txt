@@ -1,0 +1,18 @@
+To provide a truly generative critique of your architectural proposal, I need you to share the specific details of the plan (e.g., the blueprint, the tech stack, the organizational flow, or the physical structure). 
+
+However, since I am operating in a **high-creativity and divergent thinking mode**, I won't just look for "bugs." I will look for **structural dissonances**—places where the architecture might "choke" on its own growth, where the metaphors of the design conflict with its practical reality, or where the "ghosts" of the system (unintended consequences) might haunt the user experience.
+
+Once you provide the proposal, I will analyze it through these three lenses:
+
+1.  **The "Stress-Test" Reframe:** I will imagine the system under extreme, non-linear pressure (e.g., 1000x load, a total loss of a primary dependency, or a sudden pivot in user behavior) to see where the logic fractures.
+2.  **Metaphorical Friction:** I will identify where the "story" of the architecture fails. If you are building a "fluid" system but using "rigid" components, I will highlight that conceptual mismatch.
+3.  **The Shadow Path:** I will identify the "path of least resistance" that users or developers might take—the shortcuts that the architecture inadvertently encourages but wasn't designed to support.
+
+**Please provide the proposal details below.**
+
+***
+
+**Confidence:** 0.95 (Ready to analyze)
+**Dissent:** 
+- *Standard Analysis:* Might focus only on immediate technical debt or known bugs.
+- *My Approach:* I will intentionally prioritize "novel" weaknesses—those that aren't obvious on a checklist but emerge from the interaction of complex parts.

@@ -1,0 +1,26 @@
+**Argument:**
+Delegated cognition refers to the process by which an agent (human or artificial) offloads specific cognitive tasks—such as memory storage, complex calculations, navigation, or information synthesis—to external systems, tools, or specialized sub-agents. This is not merely "using a tool," but a structural shift in cognitive architecture where the primary agent maintains high-level goals and oversight while the execution of granular, repetitive, or computationally intensive processes is distributed to a secondary layer.
+
+In the context of artificial intelligence, delegated cognition is realized through modularity: a primary model (the orchestrator) identifies a need and delegates the task to a specialized tool (e.g., a calculator, a search engine, or a specific sub-routine). This allows the primary agent to maintain a broader "context window" and focus on reasoning and synthesis rather than being bogged down by the mechanics of data retrieval or raw computation.
+
+Key components include:
+1. **Offloading:** Moving low-level processing (e.g., "What is the square root of 144?") to a dedicated system.
+2. **Orchestration:** The primary agent's ability to select the correct tool, provide the necessary parameters, and interpret the returned output.
+3. **Distributed Processing:** The division of labor where different "nodes" handle different aspects of a problem, optimizing for speed and accuracy.
+
+**Confidence:** 0.95
+
+**Dissent:**
+- *Cognitive Load Theory:* Some argue that over-reliance on delegated cognition can lead to "cognitive atrophy," where the primary agent loses the ability to perform the offloaded task independently.
+- *Agency Ambiguity:* There is a philosophical debate regarding where the "decision" actually occurs—whether the primary agent is truly thinking or if the delegated system is making the core choices under the guise of a tool.
+
+**Metadata:**
+{
+  "classification": ["Cognitive Science", "Artificial Intelligence", "Systems Architecture"],
+  "indexing_tags": ["delegated_cognition", "cognitive_offloading", "modular_ai", "distributed_processing"],
+  "structure_mapping": {
+    "primary_concept": "Cognitive Offloading",
+    "mechanisms": ["Orchestration", "Tool_Selection", "Synthesis"],
+    "implications": ["Efficiency_Gain", "Context_Preservation", "Potential_Atrophy"]
+  },
+  "retrieval_optimisation
