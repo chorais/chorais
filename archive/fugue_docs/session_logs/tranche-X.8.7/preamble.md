@@ -34,7 +34,7 @@ metadata:
   identity-propagation: "v2.5"
 
   namespace:
-    preamble-path: "/home/calum/dev/chorus/fugue_docs/session_logs/tranche-X.8.7/preamble.md"
+    preamble-path: "$PROJECT_ROOT/fugue_docs/session_logs/tranche-X.8.7/preamble.md"
 ```
 
 ---
@@ -117,11 +117,11 @@ The mission does **not** cover:
 
 - All artefacts carry tranche identifier `X.8.7`
 - Initiator identity: `Curator`
-- Session logs: `/home/calum/dev/chorus/fugue_docs/session_logs/tranche-X.8.7/`
-- DECOR: `/home/calum/dev/chorus/fugue_docs/decors/tranche-X.8.7/`
-- Tickets: `/home/calum/dev/chorus/fugue_docs/tickets/tranche-X.8.7/`
-- Implementation source: `/home/calum/dev/chorus/chorais/execution/shim_lifecycle_bridge.py` et al.
-- Tests: `/home/calum/dev/chorus/tests/unit/` with suffix `_x87`
+- Session logs: `$PROJECT_ROOT/fugue_docs/session_logs/tranche-X.8.7/`
+- DECOR: `$PROJECT_ROOT/fugue_docs/decors/tranche-X.8.7/`
+- Tickets: `$PROJECT_ROOT/fugue_docs/tickets/tranche-X.8.7/`
+- Implementation source: `$PROJECT_ROOT/chorais/execution/shim_lifecycle_bridge.py` et al.
+- Tests: `$PROJECT_ROOT/tests/unit/` with suffix `_x87`
 
 ---
 
@@ -168,7 +168,7 @@ This preamble produces:
 - Scope and boundary definitions
 - Acceptance criteria for closure
 
-Stored at: `/home/calum/dev/chorus/fugue_docs/session_logs/tranche-X.8.7/preamble.md`
+Stored at: `$PROJECT_ROOT/fugue_docs/session_logs/tranche-X.8.7/preamble.md`
 
 ---
 

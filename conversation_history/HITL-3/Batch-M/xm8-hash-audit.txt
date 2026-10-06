@@ -1,0 +1,12 @@
+manifest version: X.M.8  status: locked
+locked_surfaces: {'documentation_version': 'X.M.8', 'ebnf_version': 'X.M.2', 'governance_metadata_version': 'X.M.3', 'grammar_version': 'X.M.2', 'ir_version': 'X.M.3', 'runtime_surface_version': 'X.M.4', 'scena_version': 'X.M.3', 'test_corpus_version': 'X.M.8'}
+pinned files: 405
+matching: 401
+stale (hash drift): 4
+missing: 0
+
+-- stale entries --
+  chord/parser/ast.py
+  chord/parser/generated/ChordLexer.py
+  chord/parser/generated/ChordParser.py
+  chord/parser/generated/ChordVisitor.py

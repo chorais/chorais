@@ -111,7 +111,7 @@ No executable code is present in any of these files.
 Full execution of all relocated tests after relocation completed:
 
 ```
-/home/calum/dev/chorus/.venv/bin/python -m pytest \
+$PROJECT_ROOT/.venv/bin/python -m pytest \
   tests/runtime/test_regression_x86.py \
   tests/runtime_validation/test_golden_x86.py \
   tests/runtime_failure/test_dark_x86.py \
@@ -127,7 +127,7 @@ Result: **12 passed, 0 failed**
 Confirmation that no executable code resides under `fugue_docs/`:
 
 ```
-find /home/calum/dev/chorus/fugue_docs -name "*.py"
+find $PROJECT_ROOT/fugue_docs -name "*.py"
 ```
 
 Result: **(no output — zero .py files found)**

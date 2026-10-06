@@ -140,7 +140,7 @@ diagnostic:    5
 
 ## 4. Full Tranche Test Suite Execution
 
-**Command:** `/home/calum/dev/chorus/.venv/bin/python -m pytest tests/unit/test_precedence_engine_x865.py tests/routing/test_precedence_x86.py tests/runtime_metadata/test_metadata_x86.py tests/runtime/test_regression_x86.py tests/runtime_validation/test_golden_x86.py tests/runtime_failure/test_dark_x86.py tests/runtime_behaviour/test_behavioural_x86.py tests/runtime_restart/test_restart_x86.py tests/compatibility/test_compat_x86.py`
+**Command:** `$PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_precedence_engine_x865.py tests/routing/test_precedence_x86.py tests/runtime_metadata/test_metadata_x86.py tests/runtime/test_regression_x86.py tests/runtime_validation/test_golden_x86.py tests/runtime_failure/test_dark_x86.py tests/runtime_behaviour/test_behavioural_x86.py tests/runtime_restart/test_restart_x86.py tests/compatibility/test_compat_x86.py`
 
 **Test Count:** 22 tests
 
@@ -168,7 +168,7 @@ diagnostic:    5
 
 ## 5. Namespace Hygiene Verification
 
-**Verification Command:** `find /home/calum/dev/chorus/fugue_docs -type f -name "*.py"`
+**Verification Command:** `find $PROJECT_ROOT/fugue_docs -type f -name "*.py"`
 
 **Result:** 0 Python files found under fugue_docs/
 

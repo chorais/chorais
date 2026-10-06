@@ -1169,7 +1169,7 @@ Extended existing suites:
 ### 2026-04-12 13:30 - Validation Delta - X.5.9.12
 
 Targeted validation command:
-- `/home/calum/dev/chorus/.venv/bin/python -m pytest -q tests/runtime_validation/test_replay_contract_x590.py tests/runtime_validation/test_replay_harness_x593.py tests/runtime_validation/test_canon_confidence_x591.py tests/runtime_validation/test_concurrency_governance_integration_x5912.py tests/runtime_validation/test_provider_fidelity_x5912.py tests/runtime_validation/test_provenance_lifecycle_x5912.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/runtime_validation/test_replay_contract_x590.py tests/runtime_validation/test_replay_harness_x593.py tests/runtime_validation/test_canon_confidence_x591.py tests/runtime_validation/test_concurrency_governance_integration_x5912.py tests/runtime_validation/test_provider_fidelity_x5912.py tests/runtime_validation/test_provenance_lifecycle_x5912.py`
 
 Result:
 - **27 passed**
@@ -1463,4 +1463,3 @@ Created `tests/runtime_validation/test_attestation_x5920.py`:
 ### 2026-04-12 15:20 - Closure Note
 - X.5.9.13 through X.5.9.20 is now fully implemented, reconciled, and regression-clean.
 - Session log now includes ticket-by-ticket intake, implementation, validation, and reconciliation records for the entire mini-tranche.
-

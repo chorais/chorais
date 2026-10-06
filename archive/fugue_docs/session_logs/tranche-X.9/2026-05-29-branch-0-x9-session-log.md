@@ -76,9 +76,9 @@ Locality: Persona-local
 - Test suite added: tests/x9/test_x9_enforcement_gate.py (golden, dark, determinism, no-drift).
 
 ## X.9.1 Test Delta
-- Targeted X.9 validation: `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/x9/test_x9_enforcement_gate.py`
+- Targeted X.9 validation: `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/x9/test_x9_enforcement_gate.py`
   - Result: 4 passed
-- Hub regression validation: `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_registry_hub_x4registries.py`
+- Hub regression validation: `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_registry_hub_x4registries.py`
   - Result: 50 passed
 - Compatibility remediation applied during tranche run:
   - X.9 governed-context detection narrowed to explicit governed markers so ungoverned metadata stubs remain admissible.
@@ -108,13 +108,13 @@ Locality: Persona-local
 
 ## X.9.2 Test Delta
 - X.9 suites:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/x9/test_x9_enforcement_pipeline.py tests/x9/test_x9_enforcement_gate.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/x9/test_x9_enforcement_pipeline.py tests/x9/test_x9_enforcement_gate.py`
   - Result: 11 passed
 - Discovery/hub regressions:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_loader_discovery_security_gate_authoritative_x841.py tests/unit/test_discovery_security_gate_x74.py tests/unit/test_registry_hub_x4registries.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_loader_discovery_security_gate_authoritative_x841.py tests/unit/test_discovery_security_gate_x74.py tests/unit/test_registry_hub_x4registries.py`
   - Result: 96 passed
 - Persona/provider runtime regressions:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_persona_executor.py tests/unit/test_provider_runtime_orchestration_x465.py tests/unit/test_provider_runtime_hub_integration_x464.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_persona_executor.py tests/unit/test_provider_runtime_orchestration_x465.py tests/unit/test_provider_runtime_hub_integration_x464.py`
   - Result: 18 passed
 - 2026-05-29T08:24:46.824074+00:00 | enforcement_code=X9.E001 | decision=allowed | reason=governance_schema_version enforcement not required for ungoverned metadata | call_site=loader | metadata_snapshot={"category":"providers","entry_name":"trusted_loader","metadata":{"governance_schema_version":"","has_governance_contract":false,"metadata_domains":["entry_point"],"provider_allowlist_count":0}}
 - 2026-05-29T08:24:46.824823+00:00 | enforcement_code=X9.E001 | decision=allowed | reason=governance_schema_version enforcement not required for ungoverned metadata | call_site=loader | metadata_snapshot={"category":"providers","entry_name":"guest_loader","metadata":{"governance_schema_version":"","has_governance_contract":false,"metadata_domains":["entry_point"],"provider_allowlist_count":0}}
@@ -231,10 +231,10 @@ Locality: Persona-local
 
 ## X.9.3 Test Delta
 - X.9 diagnostics + pipeline suites:
-  - /home/calum/dev/chorais/.venv/bin/python -m pytest tests/x9/test_x9_enforcement_diagnostics.py tests/x9/test_x9_enforcement_pipeline.py -q
+  - $PROJECT_ROOT/.venv/bin/python -m pytest tests/x9/test_x9_enforcement_diagnostics.py tests/x9/test_x9_enforcement_pipeline.py -q
   - Result: 12 passed
 - Focused regressions for impacted sinks:
-  - /home/calum/dev/chorais/.venv/bin/python -m pytest tests/unit/test_runtime_registry_hub_evaluator_integration_x82i.py tests/unit/test_scena_execution_envelope_x81n.py tests/unit/test_loader_discovery_security_gate_authoritative_x841.py tests/unit/test_provider_runtime_orchestration_x465.py tests/unit/test_persona_executor.py -q
+  - $PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_runtime_registry_hub_evaluator_integration_x82i.py tests/unit/test_scena_execution_envelope_x81n.py tests/unit/test_loader_discovery_security_gate_authoritative_x841.py tests/unit/test_provider_runtime_orchestration_x465.py tests/unit/test_persona_executor.py -q
   - Result: 57 passed
 - 2026-05-29T08:42:26.793090+00:00 | enforcement_code=X9.E001 | decision=allowed | reason=governance_schema_version accepted | diagnostic_code=NONE | message=none | call_site=envelope | trace_envelope_ref=trace:scena:run-x94-001 | replay_oracle_ref=x9.replay.oracle.v1 | metadata_snapshot={"category":"scenas","entry_name":"run-x94-001","metadata":{"governance_schema_version":"chorais-governance:1.0.0","has_governance_contract":true,"metadata_domains":["capabilities_contract","federation_contract","governance_contract","precedence_contract","provenance_contract","scena_lifecycle_contract","security_contract"],"provider_allowlist_count":0}}
 - 2026-05-29T08:42:26.810182+00:00 | enforcement_code=X9.E001 | decision=rejected | reason=Missing governance_schema_version | diagnostic_code=X9.E001 | message=Missing or incompatible governance_schema_version | call_site=hub | trace_envelope_ref=trace:test:hub:entry-e001 | replay_oracle_ref=x9.replay.oracle.v1 | metadata_snapshot={"category":"providers","entry_name":"entry-e001","metadata":{"governance_schema_version":"","has_governance_contract":true,"metadata_domains":["governance_contract"],"provider_allowlist_count":0}}
@@ -425,10 +425,10 @@ Locality: Persona-local
 
 ## X.9.4 Test Delta
 - X.9 replay/trace + diagnostics + pipeline suites:
-  - /home/calum/dev/chorais/.venv/bin/python -m pytest tests/x9/test_x9_enforcement_replay_trace.py tests/x9/test_x9_enforcement_diagnostics.py tests/x9/test_x9_enforcement_pipeline.py -q
+  - $PROJECT_ROOT/.venv/bin/python -m pytest tests/x9/test_x9_enforcement_replay_trace.py tests/x9/test_x9_enforcement_diagnostics.py tests/x9/test_x9_enforcement_pipeline.py -q
   - Result: 21 passed
 - Focused regressions for impacted envelope/replay surfaces:
-  - /home/calum/dev/chorais/.venv/bin/python -m pytest tests/unit/test_scena_execution_envelope_x81n.py tests/unit/test_runtime_registry_hub_evaluator_integration_x82i.py tests/unit/test_loader_discovery_security_gate_authoritative_x841.py tests/unit/test_provider_runtime_orchestration_x465.py tests/unit/test_persona_executor.py -q
+  - $PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_scena_execution_envelope_x81n.py tests/unit/test_runtime_registry_hub_evaluator_integration_x82i.py tests/unit/test_loader_discovery_security_gate_authoritative_x841.py tests/unit/test_provider_runtime_orchestration_x465.py tests/unit/test_persona_executor.py -q
   - Result: 57 passed
 - 2026-05-29T08:48:21.792318+00:00 | enforcement_code=X9.E001 | decision=allowed | reason=governance_schema_version accepted | diagnostic_code=NONE | message=none | call_site=envelope | trace_envelope_ref=trace:scena:run-x95-001 | replay_oracle_ref=x9.replay.oracle.v1 | metadata_snapshot={"category":"scenas","entry_name":"run-x95-001","metadata":{"governance_schema_version":"chorais-governance:1.0.0","has_governance_contract":true,"metadata_domains":["capabilities_contract","federation_contract","governance_contract","precedence_contract","provenance_contract","scena_lifecycle_contract","security_contract"],"provider_allowlist_count":0}}
 - 2026-05-29T08:48:21.809752+00:00 | enforcement_code=X9.E001 | decision=rejected | reason=Missing governance_schema_version | diagnostic_code=X9.E001 | message=Missing or incompatible governance_schema_version | call_site=hub | trace_envelope_ref=trace:test:hub:entry-e001 | replay_oracle_ref=x9.replay.oracle.v1 | metadata_snapshot={"category":"providers","entry_name":"entry-e001","metadata":{"governance_schema_version":"","has_governance_contract":true,"metadata_domains":["governance_contract"],"provider_allowlist_count":0}}
@@ -532,9 +532,9 @@ Locality: Persona-local
 - 2026-05-29T09:05:01Z | report=x9.enforcement.conformance.1 | allowed_rejected=allowed:0,rejected:1 (per dark case X9.E001..X9.E005) | diagnostics=total:1,by_code:{X9.E001/X9.E002/X9.E003/X9.E004/X9.E005:case-specific=1} | trace_alignment=decision_count_matches:true,diagnostic_count_matches:true,ordering_matches:true | replay_alignment=replay_matches_trace:true,replay_matches_enforcement:true | determinism=hash_matches:true,deterministic:true
 - 2026-05-29T09:05:02Z | report=x9.enforcement.conformance.1 | allowed_rejected=allowed:5,rejected:0 (coverage run) | diagnostics=total:0,by_code:{X9.E001:0,X9.E002:0,X9.E003:0,X9.E004:0,X9.E005:0} | trace_alignment=decision_count_matches:true,diagnostic_count_matches:true,ordering_matches:true | replay_alignment=replay_matches_trace:true,replay_matches_enforcement:true | determinism=hash_matches:true,deterministic:true
 - X.9.5 test delta:
-  - /home/calum/dev/chorais/.venv/bin/python -m pytest tests/x9/test_x9_enforcement_conformance_report.py tests/x9/test_x9_enforcement_replay_trace.py -q
+  - $PROJECT_ROOT/.venv/bin/python -m pytest tests/x9/test_x9_enforcement_conformance_report.py tests/x9/test_x9_enforcement_replay_trace.py -q
   - Result: 18 passed
-  - /home/calum/dev/chorais/.venv/bin/python -m pytest tests/unit/test_scena_execution_envelope_x81n.py tests/unit/test_runtime_registry_hub_evaluator_integration_x82i.py tests/unit/test_loader_discovery_security_gate_authoritative_x841.py tests/unit/test_provider_runtime_orchestration_x465.py tests/unit/test_persona_executor.py -q
+  - $PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_scena_execution_envelope_x81n.py tests/unit/test_runtime_registry_hub_evaluator_integration_x82i.py tests/unit/test_loader_discovery_security_gate_authoritative_x841.py tests/unit/test_provider_runtime_orchestration_x465.py tests/unit/test_persona_executor.py -q
   - Result: 57 passed
 - 2026-05-29T08:53:59.235449+00:00 | enforcement_code=X9.E001 | decision=allowed | reason=governance_schema_version enforcement not required for ungoverned metadata | diagnostic_code=NONE | message=none | call_site=persona | trace_envelope_ref=trace:unbound | replay_oracle_ref=x9.replay.oracle.v1 | metadata_snapshot={"category":"providers","entry_name":"openai","metadata":{"governance_schema_version":"","has_governance_contract":false,"metadata_domains":[],"provider_allowlist_count":0}}
 - 2026-05-29T08:53:59.239892+00:00 | enforcement_code=X9.E001 | decision=allowed | reason=governance_schema_version enforcement not required for ungoverned metadata | diagnostic_code=NONE | message=none | call_site=hub | trace_envelope_ref=trace:unbound | replay_oracle_ref=x9.replay.oracle.v1 | metadata_snapshot={"category":"providers","entry_name":"openai","metadata":{"governance_schema_version":"","has_governance_contract":false,"metadata_domains":[],"provider_allowlist_count":0}}
@@ -1132,10 +1132,10 @@ Locality: Persona-local
 
 ## X.9.6 Test Delta
 - X.9.6 authoritative suite:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/x9/suite -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/x9/suite -q`
   - Result: `49 passed in 0.42s`
 - X.9 fast lane (non-slow):
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/x9 -m "not slow" -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/x9 -m "not slow" -q`
   - Result: `83 passed in 0.48s`
   - Wall clock: `elapsed 0.71 s`
 - 2026-05-29T09:17:08.033369+00:00 | enforcement_code=X9.E001 | decision=allowed | reason=governance_schema_version accepted | diagnostic_code=NONE | message=none | call_site=envelope | trace_envelope_ref=trace:scena:run-x95-001 | replay_oracle_ref=x9.replay.oracle.v1 | metadata_snapshot={"category":"scenas","entry_name":"run-x95-001","metadata":{"governance_schema_version":"chorais-governance:1.0.0","has_governance_contract":true,"metadata_domains":["capabilities_contract","federation_contract","governance_contract","precedence_contract","provenance_contract","scena_lifecycle_contract","security_contract"],"provider_allowlist_count":0}}
@@ -4038,10 +4038,10 @@ Locality: Persona-local
 
 ## X.9.7 Test Delta
 - X.9.7 sweep suite:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/x9/test_x9_enforcement_stability_sweep.py -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/x9/test_x9_enforcement_stability_sweep.py -q`
   - Result: `8 passed in 0.52s`
 - X9 fast lane (non-slow):
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/x9 -m "not slow" -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/x9 -m "not slow" -q`
   - Result: `91 passed in 0.64s`
   - Wall clock: `elapsed 0.92 s`
 - 2026-05-29T09:25:58.831990+00:00 | enforcement_code=X9.E001 | decision=allowed | reason=governance_schema_version enforcement not required for ungoverned metadata | diagnostic_code=NONE | message=none | call_site=persona | trace_envelope_ref=trace:unbound | replay_oracle_ref=x9.replay.oracle.v1 | metadata_snapshot={"category":"providers","entry_name":"missing","metadata":{"governance_schema_version":"","has_governance_contract":false,"metadata_domains":[],"provider_allowlist_count":0}}
@@ -6645,10 +6645,10 @@ Locality: Persona-local
 
 ## Fast-Lane Regression Test Delta
 - fast-lane suite:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/fastlane -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/fastlane -q`
   - Result: `28 passed in 3.28s`
 - targeted non-slow regression:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/x9 tests/fastlane -m "not slow" -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/x9 tests/fastlane -m "not slow" -q`
   - Result: `119 passed in 3.39s`
   - Wall clock: `elapsed 3.80 s`
 - 2026-05-29T09:36:11.773597+00:00 | enforcement_code=X9.E001 | decision=allowed | reason=governance_schema_version enforcement not required for ungoverned metadata | diagnostic_code=NONE | message=none | call_site=loader | trace_envelope_ref=trace:unbound | replay_oracle_ref=x9.replay.oracle.v1 | metadata_snapshot={"category":"provider","entry_name":"openai","metadata":{"governance_schema_version":"","has_governance_contract":false,"metadata_domains":["adapter_type","entry_point","has_capabilities","metadata_extensions"],"provider_allowlist_count":0}}
@@ -37820,8 +37820,8 @@ Locality: Persona-local
 - issue: X.9 enforcement replay logging deep-copied nested `mappingproxy` values during provider lookup, triggering `cannot pickle 'mappingproxy' object`
 - fix: normalized enforcement replay metadata through the recursive stable serializer before logging
 - validation:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/unit/test_execution_persona.py::TestExecutionPersonaRegression::test_safe_execution -q`
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/unit/test_execution_persona.py -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_execution_persona.py::TestExecutionPersonaRegression::test_safe_execution -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_execution_persona.py -q`
 - 2026-05-29T11:04:50.099860+00:00 | enforcement_code=X9.E001 | decision=allowed | reason=governance_schema_version accepted | diagnostic_code=NONE | message=none | call_site=envelope | trace_envelope_ref=trace:scena:run-x95-001 | replay_oracle_ref=x9.replay.oracle.v1 | metadata_snapshot={"category":"scenas","entry_name":"run-x95-001","metadata":{"governance_schema_version":"chorais-governance:1.0.0","has_governance_contract":true,"metadata_domains":["capabilities_contract","federation_contract","governance_contract","precedence_contract","provenance_contract","scena_lifecycle_contract","security_contract"],"provider_allowlist_count":0}}
 - 2026-05-29T11:04:50.116465+00:00 | enforcement_code=X9.E001 | decision=rejected | reason=Missing governance_schema_version | diagnostic_code=X9.E001 | message=Missing or incompatible governance_schema_version | call_site=hub | trace_envelope_ref=trace:test:hub:entry-e001 | replay_oracle_ref=x9.replay.oracle.v1 | metadata_snapshot={"category":"providers","entry_name":"entry-e001","metadata":{"governance_schema_version":"","has_governance_contract":true,"metadata_domains":["governance_contract"],"provider_allowlist_count":0}}
 - 2026-05-29T11:04:50.117329+00:00 | enforcement_code=X9.E002 | decision=rejected | reason=Persona not authorised for provider | diagnostic_code=X9.E002 | message=Persona not authorised for provider | call_site=provider | trace_envelope_ref=trace:test:provider:blocked-provider | replay_oracle_ref=x9.replay.oracle.v1 | metadata_snapshot={"category":"providers","entry_name":"blocked-provider","metadata":{"governance_schema_version":"chorais-governance:1.0.0","has_governance_contract":true,"metadata_domains":["governance_contract"],"provider_allowlist_count":1}}

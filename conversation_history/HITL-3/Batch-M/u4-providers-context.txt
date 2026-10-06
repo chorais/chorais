@@ -1,0 +1,129 @@
+tests/fixtures/breakthrough/sky_blue.chord:54:      providers {
+tests/fixtures/breakthrough/sky_blue.chord-55-        primary: "ollama"
+tests/fixtures/breakthrough/sky_blue.chord-56-      }
+tests/fixtures/breakthrough/sky_blue.chord-57-      models {
+tests/fixtures/breakthrough/sky_blue.chord-58-        primary: "llama3"
+tests/fixtures/breakthrough/sky_blue.chord-59-      }
+tests/fixtures/breakthrough/sky_blue.chord-60-    }
+tests/fixtures/breakthrough/sky_blue.chord-61-  }
+tests/fixtures/breakthrough/sky_blue.chord-62-
+--
+tests/fixtures/breakthrough/sky_blue.chord:77:  providers {
+tests/fixtures/breakthrough/sky_blue.chord-78-    ollama {
+tests/fixtures/breakthrough/sky_blue.chord-79-      backend: "ollama"
+tests/fixtures/breakthrough/sky_blue.chord-80-      model: "llama3.1:8b"
+tests/fixtures/breakthrough/sky_blue.chord-81-    }
+tests/fixtures/breakthrough/sky_blue.chord-82-  }
+tests/fixtures/breakthrough/sky_blue.chord-83-}
+tests/fixtures/breakthrough/sky_blue.chord-84-
+tests/fixtures/breakthrough/sky_blue.chord-85-// ── Scena ─────────────────────────────────────────────────────────────────────
+--
+tests/fixtures/breakthrough/sky_blue.chord:101:  providers {
+tests/fixtures/breakthrough/sky_blue.chord-102-    ollama: {
+tests/fixtures/breakthrough/sky_blue.chord-103-      backend: "ollama"
+tests/fixtures/breakthrough/sky_blue.chord-104-      model: "llama3"
+tests/fixtures/breakthrough/sky_blue.chord-105-    }
+tests/fixtures/breakthrough/sky_blue.chord-106-  }
+tests/fixtures/breakthrough/sky_blue.chord-107-
+tests/fixtures/breakthrough/sky_blue.chord-108-  memory {
+tests/fixtures/breakthrough/sky_blue.chord-109-    sky_answer: {
+--
+tests/fixtures/scena/full.chord:27:  providers {
+tests/fixtures/scena/full.chord-28-    llm: {
+tests/fixtures/scena/full.chord-29-      vendor: "openai"
+tests/fixtures/scena/full.chord-30-      model: "gpt-4"
+tests/fixtures/scena/full.chord-31-    }
+tests/fixtures/scena/full.chord-32-  }
+tests/fixtures/scena/full.chord-33-  memory {
+tests/fixtures/scena/full.chord-34-    backend: {
+tests/fixtures/scena/full.chord-35-      kind: "redis"
+--
+tests/fixtures/scena/providers.chord:15:  providers {
+tests/fixtures/scena/providers.chord-16-    llm: {
+tests/fixtures/scena/providers.chord-17-      vendor: "openai"
+tests/fixtures/scena/providers.chord-18-      model: "gpt-4"
+tests/fixtures/scena/providers.chord-19-    }
+tests/fixtures/scena/providers.chord-20-  }
+tests/fixtures/scena/providers.chord-21-  run {
+tests/fixtures/scena/providers.chord-22-    chorus: MainSuite@1.0
+tests/fixtures/scena/providers.chord-23-  }
+--
+tests/fixtures/chorus/full_2part.chord:32:  providers {
+tests/fixtures/chorus/full_2part.chord-33-    llm: "openai"
+tests/fixtures/chorus/full_2part.chord-34-  }
+tests/fixtures/chorus/full_2part.chord-35-  memory {
+tests/fixtures/chorus/full_2part.chord-36-    enabled: true
+tests/fixtures/chorus/full_2part.chord-37-    scope: "session"
+tests/fixtures/chorus/full_2part.chord-38-  }
+tests/fixtures/chorus/full_2part.chord-39-  safety {
+tests/fixtures/chorus/full_2part.chord-40-    mode: "strict"
+--
+tests/fixtures/chorus/full.chord:32:  providers {
+tests/fixtures/chorus/full.chord-33-    llm: "ollama"
+tests/fixtures/chorus/full.chord-34-  }
+tests/fixtures/chorus/full.chord-35-  memory {
+tests/fixtures/chorus/full.chord-36-    enabled: true
+tests/fixtures/chorus/full.chord-37-    scope: "session"
+tests/fixtures/chorus/full.chord-38-  }
+tests/fixtures/chorus/full.chord-39-  safety {
+tests/fixtures/chorus/full.chord-40-    mode: "strict"
+--
+tests/fixtures/chorus/literals.chord:9:  providers {
+tests/fixtures/chorus/literals.chord-10-    enabled: true
+tests/fixtures/chorus/literals.chord-11-    retries: 3
+tests/fixtures/chorus/literals.chord-12-    threshold: 0.75
+tests/fixtures/chorus/literals.chord-13-    true_string: "true"
+tests/fixtures/chorus/literals.chord-14-    nullable: null
+tests/fixtures/chorus/literals.chord-15-    nested {
+tests/fixtures/chorus/literals.chord-16-      dry_run: false
+tests/fixtures/chorus/literals.chord-17-      mode: "strict"
+--
+tests/fixtures/persona/test_inheritance.chord:9:    providers {
+tests/fixtures/persona/test_inheritance.chord-10-        llm: "openai-gpt4"
+tests/fixtures/persona/test_inheritance.chord-11-    }
+tests/fixtures/persona/test_inheritance.chord-12-
+tests/fixtures/persona/test_inheritance.chord-13-    uses {
+tests/fixtures/persona/test_inheritance.chord-14-        persona SupportAgent@1.0 as agent
+tests/fixtures/persona/test_inheritance.chord-15-    }
+tests/fixtures/persona/test_inheritance.chord-16-
+tests/fixtures/persona/test_inheritance.chord-17-    stage Start {
+--
+tests/fixtures/persona/test_inheritance.chord:36:    providers {
+tests/fixtures/persona/test_inheritance.chord-37-        llm: "openai-gpt4o"
+tests/fixtures/persona/test_inheritance.chord-38-    }
+tests/fixtures/persona/test_inheritance.chord-39-
+tests/fixtures/persona/test_inheritance.chord-40-    // Override a stage from the parent
+tests/fixtures/persona/test_inheritance.chord-41-    stage Start {
+tests/fixtures/persona/test_inheritance.chord-42-        tool greet_user(text: "hi there", provider_id: "llm")
+tests/fixtures/persona/test_inheritance.chord-43-        goto End
+tests/fixtures/persona/test_inheritance.chord-44-    }
+--
+examples/chord/provider.chord:28:  providers {
+examples/chord/provider.chord-29-    default_provider: {
+examples/chord/provider.chord-30-      provider_id: "provider.default"
+examples/chord/provider.chord-31-      capability_primary: "llm.generate"
+examples/chord/provider.chord-32-    }
+examples/chord/provider.chord-33-    mismatch_provider: {
+examples/chord/provider.chord-34-      provider_id: "provider.embedding-only"
+examples/chord/provider.chord-35-      capability_primary: "embed"
+examples/chord/provider.chord-36-    }
+--
+examples/chord/mcp.chord:28:  providers {
+examples/chord/mcp.chord-29-    mcp_default: {
+examples/chord/mcp.chord-30-      provider_id: "mcp.default"
+examples/chord/mcp.chord-31-      transport: "mcp"
+examples/chord/mcp.chord-32-      capability_primary: "llm.generate"
+examples/chord/mcp.chord-33-    }
+examples/chord/mcp.chord-34-    mcp_mismatch: {
+examples/chord/mcp.chord-35-      provider_id: "mcp.mismatch"
+examples/chord/mcp.chord-36-      transport: "mcp"
+--
+examples/chord/replay_inspection.chord:28:  providers {
+examples/chord/replay_inspection.chord-29-    default_provider: {
+examples/chord/replay_inspection.chord-30-      provider_id: "provider.default"
+examples/chord/replay_inspection.chord-31-      capability_primary: "llm.generate"
+examples/chord/replay_inspection.chord-32-    }
+examples/chord/replay_inspection.chord-33-  }
+examples/chord/replay_inspection.chord-34-
+examples/chord/replay_inspection.chord-35-  stage GenerateReplay {
+examples/chord/replay_inspection.chord-36-    tool LlmGenerate(prompt: "inspect replay", provider_id: "provider.default")

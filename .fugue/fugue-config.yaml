@@ -1,0 +1,136 @@
+fugue:
+  version: 1
+  initialised: true
+
+startup:
+  guide: .fugue/codebase-guide.md
+  map: .fugue/repository-map.md
+  config: .fugue/fugue-config.yaml
+
+repository:
+  name: chorais
+  model: federated-platform
+  language: python
+  python_version: ">=3.10"
+  description: >-
+    Governance-first, deterministic execution engine for the Chord language.
+    Modelled as a federated platform: six peer implementation roots with no
+    single authoritative implementation directory.
+
+locations:
+  implementation:
+    - path: chorais/
+      role: core-runtime
+    - path: chord/
+      role: language-and-compiler
+    - path: cognition/
+      role: cognitive-services
+    - path: sutarti/
+      role: distributed-runtime
+    - path: ensemble/
+      role: orchestration
+    - path: presence/
+      role: operator-experience
+      note: SvelteKit/TypeScript toolchain within the Python monorepo
+
+  supporting_implementation:
+    - path: standard_library/
+      role: standard-clusters-and-personas
+    - path: ecosystem/
+      role: ecosystem-content-and-contract-suites
+    - path: examples/
+      role: examples
+
+  architecture:
+    - path: docs/architecture/
+      priority: 1
+      concern: structural-intent
+    - path: docs/design/
+      priority: 1
+      concern: structural-intent
+    - path: docs/adr/
+      priority: 1
+      concern: architecture-decision-records
+    - path: governance/
+      priority: 2
+      concern: operating-constraints
+    - path: spec/
+      priority: 3
+      concern: language-and-behavioural-requirements
+
+  documentation:
+    - path: docs/
+    - path: README.md
+    - path: CHANGELOG.md
+    - path: CONTRIBUTING.md
+
+  history:
+    - path: conversation_history/
+      tier: canonical
+    - path: docs/audit/
+      tier: secondary
+    - path: docs/design/
+      tier: secondary
+    - path: docs/deliverables/
+      tier: secondary
+    - path: docs/governance/
+      tier: secondary
+    - path: docs/spec/
+      tier: secondary
+    - path: archive/
+      tier: legacy
+
+  validation:
+    - path: tests/
+      tier: primary
+    - path: presence/tests/
+      tier: secondary
+    - path: scripts/
+      tier: execution
+      note: CI and regression runner scripts (run_ci_checks.sh and related)
+    - path: Makefile
+      tier: execution
+      note: test, test-fast, test-coverage, lint, format-check, canon-status, canon-check
+
+  generated:
+    - path: chord/parser/generated/
+    - path: graphify-out/
+    - path: cli_outputs/
+    - path: tests/results/
+    - path: chorus_runtime.egg-info/
+    - path: .generated-backup/
+    - path: .venv/
+    - path: .venv_py312/
+    - path: .pytest_cache/
+
+protected:
+  always:
+    - archive/
+  normally:
+    - path: conversation_history/
+      exception: >-
+        Items that are recorded outputs of an open tranche (session logs, DECOR
+        files, etc.) are mutable while that tranche is open. After tranche
+        closure they become nominally protected without explicit approval.
+    - .generated-backup/
+    - graphify-out/
+    - chord/parser/generated/
+    - .venv*
+  approval_required:
+    - docs/architecture/
+    - docs/design/
+    - docs/adr/
+
+conventions:
+  tranche_based_execution: true
+  session_logging: true
+  conversation_history_is_primary_record: true
+  read_architecture_before_implementation: true
+  fugue_artefacts_are_governance_overlays: true
+  contract_file_suffix: "-contract.md"
+  adr_directory: docs/adr
+  design_directory: docs/design
+  test_results_path: "tests/results/<BRANCH_NAME>/<TRANCHE_ID>"
+  test_fixtures_path: "tests/fixtures/<purpose>"
+  branch_name_scope: "Megatranche/branch names, e.g. CEIT, CIET, HITL, ECOS, GOV, RC"
+  tranche_id_scope: "Connected work units, e.g. Batch-K, 2.9"

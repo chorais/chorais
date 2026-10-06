@@ -1,0 +1,52 @@
+case                    result  note
+identity_str            FAIL    [chord.parse_error] mismatched input near '"foo"' expected '{', '}' at line 3:18 | kind=mismatched_input; offe
+identity_num            FAIL    [chord.parse_error] mismatched input near '123' expected '{', '}' at line 3:18 | kind=mismatched_input; offend
+identity_list           FAIL    [chord.parse_error] mismatched input near '[' expected '{', '}' at line 3:18 | kind=mismatched_input; offendin
+identity_map_nocolon    OK
+identity_map_colon      OK
+num_int                 OK
+num_neg                 OK
+num_plus                OK
+num_float               OK
+num_exp                 OK
+num_float_exp           OK
+providers_str           FAIL    [chord.parse_error] mismatched input near '"openai"' expected '{', '}' at line 3:9 | kind=mismatched_input; of
+providers_list          FAIL    [chord.parse_error] mismatched input near '[' expected '{', '}' at line 3:9 | kind=mismatched_input; offending
+providers_map           OK
+kwarg_timeout           OK
+kwarg_timeout_duration  FAIL    [chord.parse_error] no viable alternative near '30s' expected '>', '[', ']', 'aggregate', 'aggregation_modes',
+timeout_clause          OK
+timeout_clause_ms       OK
+kwarg_default_timeout   OK
+kwarg_plain             OK
+heredoc_std             OK
+heredoc_1char           FAIL    [chord.parse_error] no viable alternative near '<' expected '>', 'aggregate', 'aggregation_modes', 'all', 'all
+ident_underscore        FAIL    [chord.parse_error] syntax error near '<unknown>' at line 1:10 | kind=syntax_error; offending_token=<unknown>;
+version_latest          OK
+version_single          OK
+version_chain           OK
+version_negative        FAIL    [chord.parse_error] no viable alternative near '-1' expected 'latest', 'persona', DURATION_LITERAL, NUMBER_LIT
+version_exponent        FAIL    [chord.parse_error] no viable alternative near '1e3' expected 'latest', 'persona', DURATION_LITERAL, NUMBER_LI
+version_float_exp       FAIL    [chord.parse_error] no viable alternative near '1.5e2' expected 'latest', 'persona', DURATION_LITERAL, NUMBER_
+latest_as_name          FAIL    [chord.parse_error] no viable alternative near 'latest' expected 'assembly', 'chorus', 'cluster', 'cognition',
+latest_as_key           FAIL    [chord.parse_error] mismatched input near 'latest' expected '[', '}' at line 3:8 | kind=mismatched_input; offe
+inputs_colon            OK
+inputs_nocolon          OK
+outputs_colon           OK
+outputs_nocolon         OK
+override_colon          OK
+override_nocolon        OK
+node_models_colon       OK
+node_models_nocolon     OK
+edge_version            OK
+edge_noversion          OK
+
+--- version AST shapes ---
+version_latest:
+    {"name": "Main", "version": "1.0"}
+    {"name": "S", "version": "1.0"}
+    {"name": "Main", "version": "latest"}
+version_chain:
+    {"name": "Main", "version": "1.0"}
+    {"name": "S", "version": "1.0"}
+    {"name": "Main", "version": "1.2.3"}

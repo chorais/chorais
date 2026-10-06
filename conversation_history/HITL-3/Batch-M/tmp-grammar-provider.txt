@@ -1,0 +1,29 @@
+=== G4 scenaProviderEntry ===
+scenaProviderEntry
+    : mapKey COLON mapValue
+    ;
+=== G4 mapValue ===
+mapValue
+    : LBRACE (mapEntry (COMMA? mapEntry)*)? RBRACE
+    ;
+=== G4 providers rule names ===
+387:    | chorusProvidersBlock
+414:chorusProvidersBlock
+462:    | scenaProvidersBlock
+598:scenaProvidersBlock
+890:    | nodeProvidersField
+911:nodeProvidersField
+1126:PROVIDERS           : 'providers' ;
+=== EBNF Provider ===
+30:                   | "routing" | "providers" | "models"
+380:                   | ChorusProvidersBlock
+402:ChorusProvidersBlock
+403:                 ::= "providers" _ [ ":" _ ] Map ;
+435:                   | ScenaProvidersBlock
+532:ScenaProvidersBlock
+533:                 ::= "providers" _ "{" _ { ScenaProviderEntry _ } "}" ;
+535:ScenaProviderEntry
+592:ExpansionCategory ::= "providers"
+729:                   | NodeProvidersField
+742:NodeProvidersField
+743:                 ::= "providers" _ Map ;

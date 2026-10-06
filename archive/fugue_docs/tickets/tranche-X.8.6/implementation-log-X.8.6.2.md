@@ -931,9 +931,9 @@ Federated cross-workspace may:
 
 ## 8. Files Consulted
 
-- `/home/calum/dev/chorus/chorais/execution/evaluators/compatibility.py`  
-- `/home/calum/dev/chorus/chorais/execution/evaluators/security.py`  
-- `/home/calum/dev/chorus/chorais/execution/evaluators/federation.py`  
+- `$PROJECT_ROOT/chorais/execution/evaluators/compatibility.py`  
+- `$PROJECT_ROOT/chorais/execution/evaluators/security.py`  
+- `$PROJECT_ROOT/chorais/execution/evaluators/federation.py`  
 
 ---
 
@@ -948,4 +948,4 @@ All compatibility, security, and federation evaluator surfaces have been extract
 **Implementation completed by:** Implementer Persona  
 **Grounding:** Method B (Technical-First), DECOR-aligned  
 **Metadata:** Preserved across all extraction activities  
-**Determinism:** All findings are reproducible from source code  
+**Determinism:** All findings are reproducible from source code

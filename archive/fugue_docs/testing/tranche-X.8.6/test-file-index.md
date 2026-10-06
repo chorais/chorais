@@ -69,7 +69,7 @@ Domain conftest.py files created at each target:
 Full execution after relocation:
 
 ```
-/home/calum/dev/chorus/.venv/bin/python -m pytest \
+$PROJECT_ROOT/.venv/bin/python -m pytest \
   tests/runtime/test_regression_x86.py \
   tests/runtime_validation/test_golden_x86.py \
   tests/runtime_failure/test_dark_x86.py \

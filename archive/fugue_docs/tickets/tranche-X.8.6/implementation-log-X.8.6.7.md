@@ -104,7 +104,7 @@ Also retained and revalidated existing X.8.6.5/X.8.6.6 coverage.
 
 Executed:
 
-`/home/calum/dev/chorus/.venv/bin/python -m pytest tests/unit/test_precedence_engine_x865.py -q`
+`$PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_precedence_engine_x865.py -q`
 
 Result:
 - 10 passed

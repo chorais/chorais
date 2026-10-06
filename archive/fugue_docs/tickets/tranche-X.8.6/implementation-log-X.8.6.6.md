@@ -132,7 +132,7 @@ Updated `tests/unit/test_precedence_engine_x865.py` with focused X.8.6.6 coverag
 
 Executed:
 
-`/home/calum/dev/chorus/.venv/bin/python -m pytest tests/unit/test_precedence_engine_x865.py -q`
+`$PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_precedence_engine_x865.py -q`
 
 Result:
 - 8 passed

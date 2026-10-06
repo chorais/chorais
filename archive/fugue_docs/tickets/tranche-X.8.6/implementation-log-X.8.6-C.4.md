@@ -69,7 +69,7 @@ No implementation code changes were required.
 Executed full X.8.6 domain suite:
 
 ```
-/home/calum/dev/chorus/.venv/bin/python -m pytest \
+$PROJECT_ROOT/.venv/bin/python -m pytest \
   tests/unit/test_precedence_engine_x865.py \
   tests/routing/test_precedence_x86.py \
   tests/runtime_metadata/test_metadata_x86.py \

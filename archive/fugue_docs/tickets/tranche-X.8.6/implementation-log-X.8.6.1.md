@@ -700,17 +700,17 @@ From extracted surfaces, the precedence engine must:
 
 ## 12. Files Consulted
 
-- `/home/calum/dev/chorus/chorais/execution/evaluators/contract.py`  
-- `/home/calum/dev/chorus/chorais/execution/evaluators/governance.py`  
-- `/home/calum/dev/chorus/chorais/execution/evaluators/security.py`  
-- `/home/calum/dev/chorus/chorais/execution/evaluators/precedence.py`  
-- `/home/calum/dev/chorus/chorais/execution/evaluators/federation.py`  
-- `/home/calum/dev/chorus/chorais/execution/evaluators/compatibility.py`  
-- `/home/calum/dev/chorus/chorais/execution/evaluators/replay_sealing.py`  
-- `/home/calum/dev/chorus/chorais/execution/evaluators/pipeline.py`  
-- `/home/calum/dev/chorus/chorais/execution/runtime_evaluator_invocation.py`  
-- `/home/calum/dev/chorus/tests/unit/test_governance_evaluator_x82c.py`  
-- `/home/calum/dev/chorus/tests/unit/test_precedence_evaluator_x82e.py`  
+- `$PROJECT_ROOT/chorais/execution/evaluators/contract.py`  
+- `$PROJECT_ROOT/chorais/execution/evaluators/governance.py`  
+- `$PROJECT_ROOT/chorais/execution/evaluators/security.py`  
+- `$PROJECT_ROOT/chorais/execution/evaluators/precedence.py`  
+- `$PROJECT_ROOT/chorais/execution/evaluators/federation.py`  
+- `$PROJECT_ROOT/chorais/execution/evaluators/compatibility.py`  
+- `$PROJECT_ROOT/chorais/execution/evaluators/replay_sealing.py`  
+- `$PROJECT_ROOT/chorais/execution/evaluators/pipeline.py`  
+- `$PROJECT_ROOT/chorais/execution/runtime_evaluator_invocation.py`  
+- `$PROJECT_ROOT/tests/unit/test_governance_evaluator_x82c.py`  
+- `$PROJECT_ROOT/tests/unit/test_precedence_evaluator_x82e.py`  
 
 ---
 
@@ -725,4 +725,4 @@ All evaluator surfaces have been extracted and documented. Implementation is rea
 **Implementation completed by:** Implementer Persona  
 **Grounding:** Method B (Technical-First), DECOR-aligned  
 **Metadata:** Preserved across all extraction activities  
-**Determinism:** All findings are reproducible from source code  
+**Determinism:** All findings are reproducible from source code

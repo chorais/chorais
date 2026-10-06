@@ -92,7 +92,7 @@ Also retained and passed existing runtime invocation and precedence suites.
 
 Executed:
 
-`/home/calum/dev/chorus/.venv/bin/python -m pytest tests/unit/test_runtime_evaluator_invocation_x831.py tests/unit/test_precedence_engine_x865.py -q`
+`$PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_runtime_evaluator_invocation_x831.py tests/unit/test_precedence_engine_x865.py -q`
 
 Result:
 - 30 passed

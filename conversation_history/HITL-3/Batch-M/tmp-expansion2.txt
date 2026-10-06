@@ -1,0 +1,24 @@
+=== G4 expansionMapField/expansionField ===
+expansionField
+    : expansionUsesField
+    | expansionMapField
+    ;
+expansionMapField
+    : mapEntry
+    ;
+expansionUsesField
+    : USES (COLON)? expansionUsesBlock
+    ;
+=== EBNF ExpansionField ===
+590:ExpansionDecl    ::= "expansion" _ ">" _ ExpansionCategory _ NameWithVersion _ ExpansionBody ;
+602:ExpansionBody    ::= "{" _ ExpansionFieldList _ "}" ;
+604:ExpansionFieldList
+605:                 ::= { ExpansionField _ } ;
+607:ExpansionField   ::= ExpansionUsesField
+608:                   | ExpansionMapField ;
+610:ExpansionMapField
+613:ExpansionUsesField
+614:                 ::= "uses" _ [ ":" _ ] ExpansionUsesBlock ;
+616:ExpansionUsesBlock
+617:                 ::= "{" _ { ExpansionUseEntry _ } "}" ;
+619:ExpansionUseEntry

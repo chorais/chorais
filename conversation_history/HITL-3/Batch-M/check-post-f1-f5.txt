@@ -1,0 +1,31 @@
+================================================================================
+GRAMMAR RECONCILE-LINT — guards G1-G7
+================================================================================
+Source of truth : scripts/generate_chord_g4_from_spec.py (inline grammar_text)
+Specification   : spec/chord.ebnf
+G4 rules: 190 parser / 122 lexer    EBNF productions: 217
+
+[G1] keyword-surface — PASS
+  G4 word literals: 104   EBNF word keywords: 104
+  WARN: G4 punctuation/escape not found in EBNF (informational): '\\\\'
+
+[G2] persona-freeze — PASS
+  G4 persona family: 47   EBNF persona family: 47
+
+[G3] reserved-words — PASS
+  G4 word-literal reservation set: 104 words
+
+[G4] mapkey-reference — PASS
+  G4 mapKey words: 92   EBNF ReferencePart keyword words: 92 (via ['KeyWord'])
+
+[G5] colon-policy — PASS
+  compared 79 colon-bearing G4/EBNF pairs; G4 colon rules: 79, EBNF colon productions: 79
+
+[G6] orphan-rules — PASS
+  G4: 190 parser / 122 lexer rules; EBNF: 217 productions
+
+[G7] heredoc-parity — PASS
+  HEREDOC spans: 5; span/TagStart-TagChar parity checked; C-4 anchors checked
+
+================================================================================
+RESULT: PASS — all guards green (1 warnings)

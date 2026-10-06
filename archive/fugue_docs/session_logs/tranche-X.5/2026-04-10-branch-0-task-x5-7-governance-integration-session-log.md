@@ -387,7 +387,7 @@ Append new entries in chronological order using this template:
 - Determinism/backward-compatibility impact: Existing explicit profile refs remain authoritative; entities without refs now resolve a stable default profile where profile definitions are available.
 
 ### 2026-04-10 16:04 - Validation Delta - X.5.7.4
-- Focused tests run: `/home/calum/dev/chorus/.venv/bin/python -m pytest -q tests/unit/test_stdlib_default_profile_injection_x574.py tests/unit/test_stdlib_loader_integration.py tests/unit/test_effective_ir_governance_merge_x573.py`.
+- Focused tests run: `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_stdlib_default_profile_injection_x574.py tests/unit/test_stdlib_loader_integration.py tests/unit/test_effective_ir_governance_merge_x573.py`.
 - Results: 15 passed, 42 subtests passed.
 - Regression impact: No runtime/scena behavior changes introduced; changes limited to loader-level default injection and EffectiveIR profile fallback visibility.
 - Open issues: none.
@@ -412,7 +412,7 @@ Append new entries in chronological order using this template:
 - Determinism/backward-compatibility impact: Diagnostics are deterministic and stable; governance merge semantics unchanged except for stricter invalid-shape/unsupported-block reporting.
 
 ### 2026-04-10 16:16 - Validation Delta - X.5.7.5
-- Focused tests run: `/home/calum/dev/chorus/.venv/bin/python -m pytest -q tests/unit/test_ir_file_builder.py tests/unit/test_effective_ir_governance_merge_x573.py tests/unit/test_governance_diagnostics_x575.py tests/unit/test_stdlib_default_profile_injection_x574.py tests/unit/test_stdlib_loader_integration.py`.
+- Focused tests run: `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_ir_file_builder.py tests/unit/test_effective_ir_governance_merge_x573.py tests/unit/test_governance_diagnostics_x575.py tests/unit/test_stdlib_default_profile_injection_x574.py tests/unit/test_stdlib_loader_integration.py`.
 - Results: 29 passed, 42 subtests passed.
 - Regression impact: No runtime/scena execution behavior changes; diagnostics and test assertions updated for structured payload contract.
 - Open issues: none.
@@ -437,7 +437,7 @@ Append new entries in chronological order using this template:
 - Determinism/backward-compatibility impact: No runtime/scena behavior changes; existing governance envelopes unchanged, with additional read-only observability APIs.
 
 ### 2026-04-10 16:22 - Validation Delta - X.5.7.6
-- Focused tests run: `/home/calum/dev/chorus/.venv/bin/python -m pytest -q tests/unit/test_governance_introspection_x576.py tests/unit/test_effective_ir_governance_merge_x573.py tests/unit/test_governance_diagnostics_x575.py tests/unit/test_stdlib_loader_integration.py tests/unit/test_stdlib_default_profile_injection_x574.py`.
+- Focused tests run: `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_governance_introspection_x576.py tests/unit/test_effective_ir_governance_merge_x573.py tests/unit/test_governance_diagnostics_x575.py tests/unit/test_stdlib_loader_integration.py tests/unit/test_stdlib_default_profile_injection_x574.py`.
 - Results: 28 passed, 42 subtests passed.
 - Regression impact: Governance observability added without altering validation semantics or runtime execution paths.
 - Open issues: none.
@@ -462,7 +462,7 @@ Append new entries in chronological order using this template:
 - Determinism/backward-compatibility impact: Failure modes are deterministic and explicit; entities with missing/invalid governance defaults now fail early instead of producing governance-empty envelopes.
 
 ### 2026-04-10 16:32 - Validation Delta - X.5.7.7a
-- Focused tests run: `/home/calum/dev/chorus/.venv/bin/python -m pytest -q tests/unit/test_governance_failure_semantics_x577a.py tests/unit/test_stdlib_default_profile_injection_x574.py tests/unit/test_effective_ir_governance_merge_x573.py tests/unit/test_governance_diagnostics_x575.py`.
+- Focused tests run: `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_governance_failure_semantics_x577a.py tests/unit/test_stdlib_default_profile_injection_x574.py tests/unit/test_effective_ir_governance_merge_x573.py tests/unit/test_governance_diagnostics_x575.py`.
 - Results: 23 passed.
 - Regression impact: Governance load/build paths now hard-fail on invalid defaults and missing profile resolution; existing diagnostics and merge tests remain green.
 - Open issues: none.
@@ -487,7 +487,7 @@ Append new entries in chronological order using this template:
 - Determinism/backward-compatibility impact: No runtime behavior changes; test harness now locks deterministic governance semantics and failure contracts across runs/platforms.
 
 ### 2026-04-10 16:32 - Validation Delta - X.5.7.7
-- Focused tests run: `/home/calum/dev/chorus/.venv/bin/python -m pytest -q tests/unit/test_governance_fixture_semantics_x577.py tests/unit/test_governance_golden_examples_x577.py tests/unit/test_governance_failure_semantics_x577a.py tests/unit/test_governance_diagnostics_x575.py tests/unit/test_governance_introspection_x576.py tests/unit/test_stdlib_default_profile_injection_x574.py`.
+- Focused tests run: `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_governance_fixture_semantics_x577.py tests/unit/test_governance_golden_examples_x577.py tests/unit/test_governance_failure_semantics_x577a.py tests/unit/test_governance_diagnostics_x575.py tests/unit/test_governance_introspection_x576.py tests/unit/test_stdlib_default_profile_injection_x574.py`.
 - Results: 38 passed, 10 subtests passed.
 - Regression impact: Adjacent diagnostics/introspection/default-injection suites remain green while expanding fixture and golden coverage.
 - Open issues: none.

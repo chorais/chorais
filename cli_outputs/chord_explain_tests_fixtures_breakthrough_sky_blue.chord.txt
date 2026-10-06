@@ -417,7 +417,7 @@
     }
   },
   "command": "explain",
-  "file": "/home/calum/dev/chorais/tests/fixtures/breakthrough/sky_blue.chord",
+  "file": "$PROJECT_ROOT/tests/fixtures/breakthrough/sky_blue.chord",
   "stages": {
     "effective_ir_adapter": {
       "scena_key": "SkyRun@1.0.0",

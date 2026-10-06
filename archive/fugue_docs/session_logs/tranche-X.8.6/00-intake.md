@@ -42,8 +42,8 @@ Progress:
 
 Test Delta:
 - Added: tests/unit/test_precedence_engine_x865.py
-- Passed: /home/calum/dev/chorus/.venv/bin/python -m pytest tests/unit/test_precedence_engine_x865.py -q
-- Passed: /home/calum/dev/chorus/.venv/bin/python -m pytest tests/unit/test_precedence_evaluator_x82e.py -q
+- Passed: $PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_precedence_engine_x865.py -q
+- Passed: $PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_precedence_evaluator_x82e.py -q
 
 ## 2026-04-21 - Implementer Update (X.8.6.6)
 
@@ -66,7 +66,7 @@ Progress:
 
 Test Delta:
 - Updated: tests/unit/test_precedence_engine_x865.py
-- Passed: /home/calum/dev/chorus/.venv/bin/python -m pytest tests/unit/test_precedence_engine_x865.py -q
+- Passed: $PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_precedence_engine_x865.py -q
 
 ## 2026-04-21 - Implementer Update (X.8.6.8)
 
@@ -90,7 +90,7 @@ Progress:
 Test Delta:
 - Updated: tests/unit/test_runtime_evaluator_invocation_x831.py
 - Updated: tests/unit/test_precedence_engine_x865.py
-- Passed: /home/calum/dev/chorus/.venv/bin/python -m pytest tests/unit/test_runtime_evaluator_invocation_x831.py tests/unit/test_precedence_engine_x865.py -q
+- Passed: $PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_runtime_evaluator_invocation_x831.py tests/unit/test_precedence_engine_x865.py -q
 
 ## 2026-04-21 - Implementer Update (X.8.6.9)
 
@@ -120,7 +120,7 @@ Test Delta:
 - Added: fugue_docs/testing/tranche-X.8.6/test_precedence_x86.py
 - Added: fugue_docs/testing/tranche-X.8.6/test_restart_x86.py
 - Added: fugue_docs/testing/tranche-X.8.6/test_behavioural_x86.py
-- Passed: /home/calum/dev/chorus/.venv/bin/python -m pytest fugue_docs/testing/tranche-X.8.6 -q
+- Passed: $PROJECT_ROOT/.venv/bin/python -m pytest fugue_docs/testing/tranche-X.8.6 -q
 
 ## 2026-04-21 - Implementer Update (X.8.6.10)
 
@@ -165,7 +165,7 @@ Test Delta:
 - Added (docs): fugue_docs/testing/tranche-X.8.6/behavioural-coverage-summary.md
 - Added (docs): fugue_docs/testing/tranche-X.8.6/anomalies-or-deviations.md
 - Added (docs): fugue_docs/testing/tranche-X.8.6/execution-log.md
-- Passed: /home/calum/dev/chorus/.venv/bin/python -m pytest tests/runtime/test_regression_x86.py tests/runtime_validation/test_golden_x86.py tests/runtime_failure/test_dark_x86.py tests/compatibility/test_compat_x86.py tests/runtime_metadata/test_metadata_x86.py tests/routing/test_precedence_x86.py tests/runtime_restart/test_restart_x86.py tests/runtime_behaviour/test_behavioural_x86.py -q
+- Passed: $PROJECT_ROOT/.venv/bin/python -m pytest tests/runtime/test_regression_x86.py tests/runtime_validation/test_golden_x86.py tests/runtime_failure/test_dark_x86.py tests/compatibility/test_compat_x86.py tests/runtime_metadata/test_metadata_x86.py tests/routing/test_precedence_x86.py tests/runtime_restart/test_restart_x86.py tests/runtime_behaviour/test_behavioural_x86.py -q
 
 ## 2026-04-21 - Implementer Update (X.8.6.7)
 
@@ -189,7 +189,7 @@ Progress:
 
 Test Delta:
 - Updated: tests/unit/test_precedence_engine_x865.py
-- Passed: /home/calum/dev/chorus/.venv/bin/python -m pytest tests/unit/test_precedence_engine_x865.py -q
+- Passed: $PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_precedence_engine_x865.py -q
 
 ## 2026-04-22 - Implementer Update (X.8.6-C.1)
 
@@ -278,4 +278,3 @@ Progress:
 Test Delta:
 - Updated: tests/unit/test_precedence_engine_x865.py (determinism test strengthened)
 - Passed: 22 tests across all X.8.6 domains
-

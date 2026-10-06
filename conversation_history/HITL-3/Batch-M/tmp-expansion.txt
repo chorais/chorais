@@ -1,0 +1,43 @@
+=== G4 expansion rules ===
+54:    | expansionDecl
+372:// ---------- Expansions ----------
+683:// ---------- Expansions ----------
+685:expansionDecl
+686:    : EXPANSION GT expansionCategory nameWithVersion expansionBody
+689:expansionCategory
+701:expansionBody
+702:    : LBRACE expansionFieldList RBRACE
+705:expansionFieldList
+706:    : (expansionField)*
+709:expansionField
+710:    : expansionUsesField
+711:    | expansionMapField
+714:expansionMapField
+718:expansionUsesField
+719:    : USES (COLON)? expansionUsesBlock
+722:expansionUsesBlock
+723:    : LBRACE (expansionUseEntry)* RBRACE
+726:expansionUseEntry
+727:    : expansionCategory nameWithVersion (AS IDENTIFIER)?
+1115:EXPANSION           : 'expansion' ;
+=== G4 expansionProvider-ish bodies ===
+expansionBody
+    : LBRACE expansionFieldList RBRACE
+    ;
+=== EBNF Expansion (L585-600) ===
+ScenaCompatibilityBlock
+                 ::= "compatibility" _ [ ":" _ ] Map ;
+
+/* ---------- Expansions ---------- */
+
+ExpansionDecl    ::= "expansion" _ ">" _ ExpansionCategory _ NameWithVersion _ ExpansionBody ;
+
+ExpansionCategory ::= "providers"
+                    | "memory"
+                    | "safety"
+                    | "cognition"
+                    | "persona"
+                    | "cluster"
+                    | "assembly"
+                    | "composition"
+                    | "general" ;

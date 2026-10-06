@@ -1,0 +1,40 @@
+=== EBNF ScenaProvidersBlock/Entry (L525-545) ===
+
+ScenaResourceCategoryName
+                 ::= ReferencePart { _ "." _ ReferencePart } ;
+
+ScenaResourceEntry
+                 ::= ReferencePart _ ":" _ PrimitiveValue ;
+
+ScenaProvidersBlock
+                 ::= "providers" _ "{" _ { ScenaProviderEntry _ } "}" ;
+
+ScenaProviderEntry
+                 ::= ReferencePart _ ":" _ Map ;
+
+ScenaMemoryBlock ::= "memory" _ "{" _ { ScenaMemoryEntry _ } "}" ;
+
+ScenaMemoryEntry ::= ReferencePart _ ":" _ Map ;
+
+ScenaSafetyBlock ::= "safety" _ "{" _ { ScenaSafetyEntry _ } "}" ;
+
+ScenaSafetyEntry ::= ReferencePart _ ":" _ Map ;
+
+=== EBNF Map (search) ===
+113:Map              ::= "{" _ [ MapEntry { _ [ "," _ ] MapEntry } ] _ "}" ;
+=== G4 chorusProvidersBlock ===
+chorusProvidersBlock
+    : PROVIDERS (COLON)? mapValue
+    ;
+=== G4 mapEntry ===
+mapEntry
+    : mapKey (COLON)? value
+    | mapKey (DOT mapKey)+ (COLON)? value
+    | mapKey reference (COLON)? value
+    | mapKey ARROW mapKey
+    | mapKey mapKey ARROW mapKey
+    ;
+=== G4 nodeProvidersField ===
+nodeProvidersField
+    : PROVIDERS (COLON)? mapValue
+    ;

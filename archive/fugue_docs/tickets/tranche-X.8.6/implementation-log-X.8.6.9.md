@@ -66,7 +66,7 @@ Implemented required categories:
 
 Executed full tranche suite:
 
-`/home/calum/dev/chorus/.venv/bin/python -m pytest fugue_docs/testing/tranche-X.8.6 -q`
+`$PROJECT_ROOT/.venv/bin/python -m pytest fugue_docs/testing/tranche-X.8.6 -q`
 
 Result:
 - 12 passed

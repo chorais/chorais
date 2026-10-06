@@ -1,0 +1,16 @@
+tests/fixtures/breakthrough/sky_blue.chord:40:// maps to node-level providers{} and models{} maps.
+tests/fixtures/breakthrough/sky_blue.chord:54:      providers {
+tests/fixtures/breakthrough/sky_blue.chord:70:// The providers block here declares the ollama backend at chorus scope —
+tests/fixtures/breakthrough/sky_blue.chord:77:  providers {
+tests/fixtures/breakthrough/sky_blue.chord:101:  providers {
+tests/fixtures/scena/full.chord:27:  providers {
+tests/fixtures/scena/providers.chord:15:  providers {
+tests/fixtures/chorus/full_2part.chord:32:  providers {
+tests/fixtures/chorus/full.chord:32:  providers {
+tests/fixtures/chorus/literals.chord:9:  providers {
+tests/fixtures/persona/test_inheritance.chord:9:    providers {
+tests/fixtures/persona/test_inheritance.chord:36:    providers {
+tests/fixtures/expansions/valid/providers_defaults.chord:1:expansion > providers ProvidersDefaults@1.0 {
+examples/chord/provider.chord:28:  providers {
+examples/chord/mcp.chord:28:  providers {
+examples/chord/replay_inspection.chord:28:  providers {
