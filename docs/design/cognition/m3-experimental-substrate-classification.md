@@ -5,7 +5,7 @@
 | Tranche | HITL-3 / Batch M |
 | Phase | M.3.1a — Cognition Lineage Resolution & Architectural Ratification (evidence) |
 | Executor | Zed (GC) |
-| Authority | Calum (figurativelycthulhu, tech lead) |
+| Authority | fig (figurativelycthulhu, tech lead) |
 | Status | ADJUDICATION EVIDENCE COMPLETE — READ-ONLY — **M-S7 PAUSE** |
 | Mutations performed | **None** |
 | Date | 2026-09-29 |

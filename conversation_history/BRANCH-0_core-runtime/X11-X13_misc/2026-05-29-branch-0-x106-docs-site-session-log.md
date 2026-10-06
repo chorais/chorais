@@ -41,10 +41,10 @@ Mode: single-pass tranche
 
 ## Test Delta
 - Docs tranche tests:
-  - command: `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/docs/test_docs_site_golden_x106.py tests/mvp/docs/test_docs_site_dark_x106.py -q`
+  - command: `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/docs/test_docs_site_golden_x106.py tests/mvp/docs/test_docs_site_dark_x106.py -q`
   - result: `7 passed`
 - Lockdown smoke:
-  - command: `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/test_xm8_lockdown.py -q`
+  - command: `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/test_xm8_lockdown.py -q`
   - result: `3 passed, 462 subtests passed`
 
 ## Status

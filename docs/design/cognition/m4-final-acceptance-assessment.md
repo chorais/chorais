@@ -5,7 +5,7 @@
 |---|---|
 | Tranche | HITL-3 / Batch M / M.4 Final Acceptance Review |
 | Date | 2026-10-01 |
-| Authority | Tech Lead (Calum / figurativelycthulhu) |
+| Authority | Tech Lead (fig / figurativelycthulhu) |
 | Executor | Zed (GC) |
 | Status | REVIEW COMPLETE — awaiting tech-lead verdict |
 | Mutation rule | Evidence gathering and analysis only. No code, documentation, test, or retirement changes. The only write performed is this assessment file. |

@@ -31,7 +31,7 @@
 
 ## Test Delta
 - Focused tranche validation command:
-  - PYTHONPATH=. /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/chord/syntax/test_parser_diagnostics_xm2.py tests/unit/test_ingestion_error_normalisation_x5410a2.py tests/test_golden_errors.py tests/unit/test_cli_run_chord_x5410e.py tests/unit/test_run_chord_x5410c.py
+  - PYTHONPATH=. $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/chord/syntax/test_parser_diagnostics_xm2.py tests/unit/test_ingestion_error_normalisation_x5410a2.py tests/test_golden_errors.py tests/unit/test_cli_run_chord_x5410e.py tests/unit/test_run_chord_x5410c.py
 - Result:
   - 75 passed in 0.71s
 - Interpretation:

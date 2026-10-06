@@ -1427,5 +1427,5 @@ collisions resolved test-side; ECOS-B owns cluster grammar unification.
 ---
 
 **Prepared By:** GC (Governance Compiler)
-**For:** Calum (tech lead oversight)
+**For:** fig (tech lead oversight)
 **Scope:** HITL-3 Batch L — Domain Remediation & RC Stabilization Tranche

@@ -1,7 +1,7 @@
 # Batch M / M.2.0 — Semantic Ownership Map (Deliverable B)
 
 - **Phase:** M.2.0 — IR State-of-the-Union, Canonicality & Semantic Ownership Analysis
-- **Tech lead:** Calum (figurativelycthulhu) · **Executor:** Zed (GC)
+- **Tech lead:** fig (figurativelycthulhu) · **Executor:** Zed (GC)
 - **Date:** 2026-09-28
 - **Mutation policy:** READ-ONLY ANALYSIS (as written). **M.2.0 CLOSED — ratified 2026-09-28 (§0 Ratification Overlay); M.2.1 mutations EXECUTED 2026-09-28.** No ownership is *changed* by this map; M.2.1 ownership-relevant rulings are recorded in the overlay. **Name note (M.2.1 §14.11):** `EffectiveAssemblyIR` was renamed `AssemblyEffectiveIR` in code after this analysis — pre-execution references below retain the historical name.
 - **Companion documents:** `state-of-the-union.md` · `canonicality-matrix.md` · `round-trip-seams.md`.
@@ -282,4 +282,4 @@ For every proposed M.2.1 action in `state-of-the-union.md` §M.2.1, the five M-S
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead) — M.2.0 M-S7 review
+**For:** fig (figurativelycthulhu, tech lead) — M.2.0 M-S7 review

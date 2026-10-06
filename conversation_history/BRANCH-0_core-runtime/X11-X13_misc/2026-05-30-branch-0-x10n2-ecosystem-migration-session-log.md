@@ -76,7 +76,7 @@ Ticket: X.10.N-2 - Ecosystem Migration & Layer Consolidation
 ## Test Delta
 
 - Command:
-  - /home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/providers/test_provider_golden_x101.py tests/mvp/providers/test_provider_dark_x101.py tests/mvp/personas/test_persona_golden_x102.py tests/mvp/personas/test_persona_dark_x102.py tests/mvp/scena/test_scena_library_golden_x103.py tests/mvp/scena/test_scena_library_dark_x103.py tests/mvp/cli/test_cli_golden_x104.py tests/mvp/cli/test_cli_dark_x104.py tests/mvp/lsp/test_lsp_golden_x105.py tests/mvp/lsp/test_lsp_dark_x105.py tests/mvp/ensemble/test_ensemble_consolidation_golden_x10n.py tests/mvp/ensemble/test_ensemble_consolidation_dark_x10n.py tests/mvp/onboarding/test_onboarding_golden_x108.py tests/mvp/examples/test_examples_golden_x107.py tests/mvp/ensemble/test_x10n2_migration_integration.py -q
+  - $PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/providers/test_provider_golden_x101.py tests/mvp/providers/test_provider_dark_x101.py tests/mvp/personas/test_persona_golden_x102.py tests/mvp/personas/test_persona_dark_x102.py tests/mvp/scena/test_scena_library_golden_x103.py tests/mvp/scena/test_scena_library_dark_x103.py tests/mvp/cli/test_cli_golden_x104.py tests/mvp/cli/test_cli_dark_x104.py tests/mvp/lsp/test_lsp_golden_x105.py tests/mvp/lsp/test_lsp_dark_x105.py tests/mvp/ensemble/test_ensemble_consolidation_golden_x10n.py tests/mvp/ensemble/test_ensemble_consolidation_dark_x10n.py tests/mvp/onboarding/test_onboarding_golden_x108.py tests/mvp/examples/test_examples_golden_x107.py tests/mvp/ensemble/test_x10n2_migration_integration.py -q
 - Result:
   - 78 passed, 41 subtests passed
 - Runtime:

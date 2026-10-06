@@ -2,7 +2,7 @@
 
 **Status:** Active alignment baseline
 **Prepared by:** GC (Governance Compiler)
-**For:** Calum (tech lead oversight)
+**For:** fig (tech lead oversight)
 **Date established:** 2026‑09‑24 (upon Batch K closure, §18 of the Batch K session log)
 **Anchor lineage:** DECOR‑X.8.5 (Governance Provenance Model) and successor DECOR anchors as each tranche opens
 **Document class:** High‑level governance roadmap — authoritative alignment marker for the remainder of the HITL‑3 program and the transition into ECOS, HITL‑4, GOV, and RC.
@@ -416,5 +416,5 @@ authority to this document.
 ---
 
 **Prepared By:** GC (Governance Compiler)
-**For:** Calum (tech lead oversight)
+**For:** fig (tech lead oversight)
 **Scope:** HITL‑3 remainder → ECOS → HITL‑4 → GOV → RC alignment

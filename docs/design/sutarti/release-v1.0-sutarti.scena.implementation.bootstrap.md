@@ -222,7 +222,7 @@ Fastlane coverage:
 ## 14. Verification
 
 Validation performed:
-- `PYTHONPATH=/home/calum/dev/chorais pytest -q tests/golden/test_sutarti_scena_bootstrap_golden.py tests/unit/test_sutarti_scena_bootstrap_dark.py tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py`
+- `PYTHONPATH=$PROJECT_ROOT pytest -q tests/golden/test_sutarti_scena_bootstrap_golden.py tests/unit/test_sutarti_scena_bootstrap_dark.py tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py`
 - Result: 13 passed
 
 ## 15. Determinism and Safety Notes

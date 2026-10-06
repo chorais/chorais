@@ -262,7 +262,7 @@ chorais --envelope-version 2 run program.chord
 
 ### 1. Cognition CLI Binary Entry Point ✅
 
-**File:** `/home/calum/.local/bin/cognition`
+**File:** `$HOME/.local/bin/cognition`
 
 **Features:**
 - Standalone executable command (not `python -m cognition.cli`)

@@ -327,7 +327,7 @@ TESTING STATUS
 ================================================================================
 
 Golden File Tests: ✅ Ready to run
-Command: cd /home/calum/dev/chorais && python -m pytest tests/sdk/test_golden_files.py -v
+Command: cd $PROJECT_ROOT && python -m pytest tests/sdk/test_golden_files.py -v
 
 Expected Results:
 ├─ All 18+ test methods pass

@@ -1,7 +1,7 @@
 # Batch M / M.2.0 — Round-Trip Seam Analysis (Deliverable I)
 
 - **Phase:** M.2.0 — IR State-of-the-Union, Canonicality & Semantic Ownership Analysis
-- **Tech lead:** Calum (figurativelycthulhu) · **Executor:** Zed (GC)
+- **Tech lead:** fig (figurativelycthulhu) · **Executor:** Zed (GC)
 - **Date:** 2026-09-28
 - **Mutation policy:** READ-ONLY ANALYSIS (as written). **M.2.0 CLOSED — ratified 2026-09-28 (§0 Ratification Overlay); M.2.1 OPEN.** Per **C-Q6**: no round-trip contract changes yet — R-H authorises a **draft package** only, returned for C-Q6 review before enforcement.
 - **Companion documents:** `state-of-the-union.md` · `canonicality-matrix.md` · `semantic-ownership-map.md`.
@@ -116,7 +116,7 @@ graph TD
 
 ## 6. C-Q6 Boundary Note
 
-Round-trip **contract definition remains under tech-lead approval authority** (C-Q6: Zed proposes, Calum approves). This document records seams and defects only. The P8 item in the M.2.1 proposal (`state-of-the-union.md` §M.2.1) is the *proposal* vehicle; nothing here changes a contract.
+Round-trip **contract definition remains under tech-lead approval authority** (C-Q6: Zed proposes, fig approves). This document records seams and defects only. The P8 item in the M.2.1 proposal (`state-of-the-union.md` §M.2.1) is the *proposal* vehicle; nothing here changes a contract.
 
 **M.2.1 update (2026-09-28, §14.14):** the R-H draft package is now written —
 `docs/design/ir/round-trip-contract-draft.md` (DRAFT / NON-BINDING / C-Q6 return).
@@ -138,4 +138,4 @@ the draft's proposed J-row pin sequencing, not yet enforced.
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead) — M.2.0 M-S7 review
+**For:** fig (figurativelycthulhu, tech lead) — M.2.0 M-S7 review

@@ -330,8 +330,8 @@ conversation_history/CIET-2.10/
 ### Discovery Paths (Lexicographic Validation)
 
 **Discovered paths**:
-1. `/home/calum/dev/chorais/ensemble/personas/bundles/analyst_core/persona.json`
-2. `/home/calum/dev/chorais/ensemble/personas/bundles/operator_guard/persona.json`
+1. `$PROJECT_ROOT/ensemble/personas/bundles/analyst_core/persona.json`
+2. `$PROJECT_ROOT/ensemble/personas/bundles/operator_guard/persona.json`
 
 **Sorting validation**: PASS — Paths are sorted lexicographically via `sorted(..., key=lambda p: p.as_posix())`.
 

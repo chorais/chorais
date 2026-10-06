@@ -1,7 +1,7 @@
 # HITL-3 / Batch M — Phase M.1 Closure Report (Unified Grammar Model)
 
 **Session:** HITL-3 / Batch-M · **Phase:** M.1 · **Date:** 2026-09-28
-**Tech Lead:** Calum (figurativelycthulhu) · **Executor:** Zed (GC)
+**Tech Lead:** fig (figurativelycthulhu) · **Executor:** Zed (GC)
 **Status:** **M.1 CLOSED** (2026-09-28). All closure gates passed,
 including the user-run full suite (C-Q7, §7.4: 17,443 executed / 17,443
 passed, 100.0%). XM8 disposition ruled and executed (§7.3/§8.1).
@@ -266,4 +266,4 @@ verified green — execution record at §7.3, session log §13.11.
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead) — closure approval requested.
+**For:** fig (figurativelycthulhu, tech lead) — closure approval requested.

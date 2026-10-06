@@ -45,13 +45,13 @@
 [0;34mGenerating Compliance Report[0m
 [0;34m======================================================================[0m
 
-[0;32m[INFO][0m Compliance report: /home/calum/dev/chorais/PHASE-8B.6-CLI-NATOS-COMPLIANCE-REPORT.md
+[0;32m[INFO][0m Compliance report: $PROJECT_ROOT/PHASE-8B.6-CLI-NATOS-COMPLIANCE-REPORT.md
 
 [0;34m======================================================================[0m
 [0;34mGenerating Gap Analysis[0m
 [0;34m======================================================================[0m
 
-[0;32m[INFO][0m Gap analysis: /home/calum/dev/chorais/PHASE-8B.6-CLI-GAP-ANALYSIS.md
+[0;32m[INFO][0m Gap analysis: $PROJECT_ROOT/PHASE-8B.6-CLI-GAP-ANALYSIS.md
 
 [0;34m======================================================================[0m
 [0;34mAUDIT SUMMARY[0m
@@ -61,7 +61,7 @@ Category A (Compliant): 0
 Category B (Not Required): 7
 Category C (Gaps): 9
 
-Compliance Report: /home/calum/dev/chorais/PHASE-8B.6-CLI-NATOS-COMPLIANCE-REPORT.md
-Gap Analysis: /home/calum/dev/chorais/PHASE-8B.6-CLI-GAP-ANALYSIS.md
+Compliance Report: $PROJECT_ROOT/PHASE-8B.6-CLI-NATOS-COMPLIANCE-REPORT.md
+Gap Analysis: $PROJECT_ROOT/PHASE-8B.6-CLI-GAP-ANALYSIS.md
 
 [0;32m[INFO][0m ✅ CLI Audit Complete

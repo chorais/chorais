@@ -203,8 +203,8 @@ chorais --output-format yaml run file.chord
 done)  # Same output for all runs
 
 # Verify namespace propagation
-chorais --namespace user/calum/proj-1 run file.chord | jq .namespace
-# Output: "user/calum/proj-1"
+chorais --namespace user/bob/proj-1 run file.chord | jq .namespace
+# Output: "user/bob/proj-1"
 ```
 
 ### Test Results Summary

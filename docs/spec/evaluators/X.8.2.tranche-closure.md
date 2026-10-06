@@ -46,7 +46,7 @@ Formally close X.8.2 by validating:
 Command:
 
 ```bash
-/home/calum/dev/chorus/.venv/bin/python -m pytest -q \
+$PROJECT_ROOT/.venv/bin/python -m pytest -q \
   tests/unit/test_evaluator_harness_determinism_x82k.py \
   tests/scena/validation/test_determinism_validation_x5107.py \
   tests/full_pipeline/test_deterministic_replay_x499.py
@@ -59,7 +59,7 @@ Result:
 Command:
 
 ```bash
-/home/calum/dev/chorus/.venv/bin/python -m pytest -q \
+$PROJECT_ROOT/.venv/bin/python -m pytest -q \
   tests/unit/test_evaluator_pipeline_x82b.py \
   tests/unit/test_runtime_registry_hub_evaluator_integration_x82i.py \
   tests/unit/test_evaluator_*x82*.py
@@ -72,7 +72,7 @@ Result:
 Command:
 
 ```bash
-/home/calum/dev/chorus/.venv/bin/python -m pytest -q \
+$PROJECT_ROOT/.venv/bin/python -m pytest -q \
   tests/replay_golden/test_replay_goldens_x599.py \
   tests/full_pipeline/test_canonical_replay_assertions_x4111.py \
   tests/full_pipeline/test_canonical_replay_assertions_x4116.py \

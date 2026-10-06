@@ -2,7 +2,7 @@
 
 **Batch:** HITL-3 / Batch M · **Tranche:** M.4 (Delegation Boundary Design and
 Implementation) · **Phase:** M.4.3
-**Prepared:** 2026-09-29 · **Prepared by:** Zed (GC) · **For:** Calum
+**Prepared:** 2026-09-29 · **Prepared by:** Zed (GC) · **For:** fig
 (figurativelycthulhu, tech lead)
 **Mode:** DESIGN — M-S7 remains closed for code. This package requests
 implementation authority; nothing has been mutated.
@@ -457,5 +457,5 @@ precedent (Q-M2.1-4 Option 1, Batch M M.2 closure record).
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead)
+**For:** fig (figurativelycthulhu, tech lead)
 **Scope:** HITL-3 Batch M — M.4.3 Implementation Authorisation Preparation (DESIGN MODE — M-S7 pause)

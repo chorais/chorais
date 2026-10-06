@@ -3,7 +3,7 @@
 
 **Status:** Ready to Begin H.1  
 **Date:** 2026-09-17  
-**Team:** GC (Agent), Calum (Tech Lead Oversight)
+**Team:** GC (Agent), fig (Tech Lead Oversight)
 
 ---
 
@@ -132,7 +132,7 @@ Runtime-Ready Execution Context
 3. **Tomorrow:** Begin H.1 kickoff
 4. **Weekly:** Refer to `conversation_history/HITL-3-Batch-H/HITL-3-BATCH-H-SESSION-LOG.md` for decisions and progress
 
-### For Tech Lead (Calum)
+### For Tech Lead (fig)
 
 1. **Weekly reviews:** Check session log for blockers
 2. **Design checkpoints:** H.1, H.2, H.3 must be unblocked before H.4 (critical path)
@@ -197,7 +197,7 @@ Runtime-Ready Execution Context
 ## 🚀 Next Steps (Immediate)
 
 ### Before H.1 Begins
-- [ ] Calum: Answer 4 critical design questions (ARCHITECTURAL_UNDERSTANDING.md section 8)
+- [ ] fig: Answer 4 critical design questions (ARCHITECTURAL_UNDERSTANDING.md section 8)
 - [ ] GC: Review both documents and ask clarifying questions
 - [ ] Team: Prepare Chord test fixtures and sanity tool
 
@@ -264,7 +264,6 @@ Runtime-Ready Execution Context
 ---
 
 **Document Status:** Ready for Batch H.1 Kickoff  
-**Prepared By:** Tech Lead (Calum)  
+**Prepared By:** Tech Lead (fig)  
 **For:** GC Agent & Batch H Team  
 **Date:** 2026-09-17
-

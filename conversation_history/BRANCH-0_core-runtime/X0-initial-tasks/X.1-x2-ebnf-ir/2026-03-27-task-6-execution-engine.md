@@ -382,7 +382,7 @@ This list will be populated as you provide specific tickets to implement. Format
 
 **Validation:**
 ```
-cd /home/calum/dev/chorus && python -m unittest tests.unit.test_execution_engine -v
+cd $PROJECT_ROOT && python -m unittest tests.unit.test_execution_engine -v
 Output: Ran 11 tests in 0.000s OK
 ```
 
@@ -436,7 +436,7 @@ Output: Ran 11 tests in 0.000s OK
 
 **Combined Validation (Tasks 6.1 + 6.2):**
 ```
-cd /home/calum/dev/chorus && python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context -v
+cd $PROJECT_ROOT && python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context -v
 Output: Ran 30 tests in 0.001s OK
 ```
 
@@ -483,7 +483,7 @@ Output: Ran 30 tests in 0.001s OK
 
 **Combined Validation (Tasks 6.1 + 6.2 + 6.3):**
 ```
-cd /home/calum/dev/chorus && python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context tests.unit.test_provider_registry -v
+cd $PROJECT_ROOT && python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context tests.unit.test_provider_registry -v
 Output: Ran 52 tests in 0.001s OK
 ```
 
@@ -559,7 +559,7 @@ Output: Ran 52 tests in 0.001s OK
 
 **Combined Validation (Tasks 6.1-6.5):**
 ```
-cd /home/calum/dev/chorus && python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context tests.unit.test_provider_registry tests.unit.test_node_executor -v
+cd $PROJECT_ROOT && python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context tests.unit.test_provider_registry tests.unit.test_node_executor -v
 Output: Ran 68 tests in 0.002s OK
 ```
 
@@ -615,7 +615,7 @@ Output: Ran 68 tests in 0.002s OK
 
 **Combined Validation (Tasks 6.1-6.6):**
 ```
-cd /home/calum/dev/chorus && python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context tests.unit.test_provider_registry tests.unit.test_node_executor tests.unit.test_sync_execution_engine -v
+cd $PROJECT_ROOT && python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context tests.unit.test_provider_registry tests.unit.test_node_executor tests.unit.test_sync_execution_engine -v
 Output: Ran 84 tests in 0.003s OK
 ```
 
@@ -1338,4 +1338,3 @@ Output: Ran 174 tests ... OK
 ### Outcome
 
 The runtime/language split is in place and validated. Branch 0 work (Tasks 7-14) can proceed on top of the new package boundaries with `chorus.execution` as the canonical runtime namespace.
-

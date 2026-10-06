@@ -38,7 +38,7 @@
 
 ## Test Delta
 - Example validation command:
-  - `/home/calum/dev/chorais/.venv/bin/python examples/tools/run_intrinsic_tools.py && /home/calum/dev/chorais/.venv/bin/python examples/tools/run_provider_backed_tools.py && /home/calum/dev/chorais/.venv/bin/python examples/tools/run_tool_invoker_intrinsic.py && /home/calum/dev/chorais/.venv/bin/python examples/tools/run_tool_invoker_provider_backed.py && /home/calum/dev/chorais/.venv/bin/python examples/tools/run_provider_binding_v1.py && /home/calum/dev/chorais/.venv/bin/python examples/tools/run_replay_inspection.py`
+  - `$PROJECT_ROOT/.venv/bin/python examples/tools/run_intrinsic_tools.py && $PROJECT_ROOT/.venv/bin/python examples/tools/run_provider_backed_tools.py && $PROJECT_ROOT/.venv/bin/python examples/tools/run_tool_invoker_intrinsic.py && $PROJECT_ROOT/.venv/bin/python examples/tools/run_tool_invoker_provider_backed.py && $PROJECT_ROOT/.venv/bin/python examples/tools/run_provider_binding_v1.py && $PROJECT_ROOT/.venv/bin/python examples/tools/run_replay_inspection.py`
 - Result:
   - all example scripts executed successfully (`EXIT:0`).
 - Editor validation:
@@ -123,22 +123,22 @@
 
 ## Test Delta (Update)
 - Freeze suite + docs gate:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/unit/test_runtime_api_freeze_x141.py tests/unit/test_docs_presence_x143.py -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_runtime_api_freeze_x141.py tests/unit/test_docs_presence_x143.py -q`
   - `12 passed`
 - Fast-lane suite:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/fastlane -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/fastlane -q`
   - `80 passed`
 - Scena entrypoint suite:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/execution/test_x11_execution_engine_scena_entrypoint.py -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/execution/test_x11_execution_engine_scena_entrypoint.py -q`
   - `3 passed`
 - IR suite:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/unit/test_ir_builder_utils.py tests/unit/test_ir_assembly_builder.py tests/unit/test_ir_validator.py tests/unit/test_ir_normalizer_e2e.py tests/unit/test_ir_builder.py tests/unit/test_ir_persona_cluster_builder.py tests/unit/test_ir_graph_builder.py tests/unit/test_ir_node_builder.py tests/unit/test_ir_file_builder.py tests/unit/test_ir_normalizer.py -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_ir_builder_utils.py tests/unit/test_ir_assembly_builder.py tests/unit/test_ir_validator.py tests/unit/test_ir_normalizer_e2e.py tests/unit/test_ir_builder.py tests/unit/test_ir_persona_cluster_builder.py tests/unit/test_ir_graph_builder.py tests/unit/test_ir_node_builder.py tests/unit/test_ir_file_builder.py tests/unit/test_ir_normalizer.py -q`
   - `274 passed, 12 subtests passed`
 - EffectiveIR suite:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/unit/test_ir_effective_builder.py tests/unit/test_ir_effective_builder_e2e.py tests/unit/test_ir_effective_builder_x814_fix.py -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_ir_effective_builder.py tests/unit/test_ir_effective_builder_e2e.py tests/unit/test_ir_effective_builder_x814_fix.py -q`
   - `64 passed`
 - Example E2E suite:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/examples/test_basic_scena_x142.py tests/examples/test_provider_scena_x142.py tests/examples/test_mcp_scena_x142.py tests/examples/test_replay_inspection_x142.py -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/examples/test_basic_scena_x142.py tests/examples/test_provider_scena_x142.py tests/examples/test_mcp_scena_x142.py tests/examples/test_replay_inspection_x142.py -q`
   - `4 passed`
 
 ---

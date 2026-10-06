@@ -155,7 +155,7 @@ Fastlane coverage:
 ## 10. Verification
 
 Validation performed:
-- `PYTHONPATH=/home/calum/dev/chorais pytest -q tests/golden/test_sutarti_persona_memory_golden.py tests/unit/test_sutarti_persona_memory_dark.py tests/fastlane/test_sutarti_persona_memory_fastlane.py`
+- `PYTHONPATH=$PROJECT_ROOT pytest -q tests/golden/test_sutarti_persona_memory_golden.py tests/unit/test_sutarti_persona_memory_dark.py tests/fastlane/test_sutarti_persona_memory_fastlane.py`
 - Result: 10 passed
 
 ## 11. Determinism and Safety Notes

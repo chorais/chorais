@@ -31,7 +31,7 @@
 
 ## Test Delta
 - Command:
-  - /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_provider_binding_v1_x1355.py tests/unit/test_tool_invoker_x1355.py tests/unit/test_provider_backed_tools_x1355.py tests/unit/test_intrinsic_tools_x1355.py tests/unit/test_provider_adapter_x544b.py tests/unit/test_tool_invoker_x544a.py
+  - $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_provider_binding_v1_x1355.py tests/unit/test_tool_invoker_x1355.py tests/unit/test_provider_backed_tools_x1355.py tests/unit/test_intrinsic_tools_x1355.py tests/unit/test_provider_adapter_x544b.py tests/unit/test_tool_invoker_x544a.py
 - Result:
   - 61 passed, 0 failed.
 - Added dark coverage:

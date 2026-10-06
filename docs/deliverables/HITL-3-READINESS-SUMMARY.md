@@ -3,7 +3,7 @@
 
 **Date:** 2026-09-17  
 **Status:** ✅ **READY FOR BATCH H.1 KICKOFF**  
-**Prepared By:** Tech Lead (Calum)  
+**Prepared By:** Tech Lead (fig)  
 **For:** GC (Implementation Agent), Batch H Team
 
 ---
@@ -168,7 +168,7 @@
 
 ### Before H.1 Begins (This Week)
 1. **Review Documents** — GC reads all 3 strategic docs (2–3 hours)
-2. **Answer Design Questions** — Calum clarifies 4 critical questions (30 min)
+2. **Answer Design Questions** — fig clarifies 4 critical questions (30 min)
 3. **Kickoff Meeting** — Brief sync on assumptions (15 min)
 
 ### H.1 Kickoff (Tomorrow)
@@ -192,7 +192,7 @@
 3. **Reference:** `BRANCH_VISION_AND_DEPENDENCIES.md` (30 min)
 4. **Track progress:** `conversation_history/HITL-3-Batch-H/HITL-3-BATCH-H-SESSION-LOG.md` (weekly)
 
-### For Calum (Tech Lead)
+### For fig (Tech Lead)
 1. **Weekly reviews:** Check session log for blockers
 2. **Design gates:** Review H.1, H.2, H.3 designs before implementation
 3. **Critical path:** Review H.4 (governance envelope) and H.5 (round-trip) designs closely
@@ -316,8 +316,7 @@ All preconditions met. Architecture aligned. Risk mitigations in place. Document
 ---
 
 **Document Status:** Ready for Handoff  
-**Prepared By:** Tech Lead (Calum)  
+**Prepared By:** Tech Lead (fig)  
 **For:** GC (Implementation Agent), Batch H Team  
 **Date:** 2026-09-17  
 **Time Spent:** ~15 hours of analysis, design, and documentation
-

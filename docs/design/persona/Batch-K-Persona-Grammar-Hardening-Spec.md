@@ -675,5 +675,5 @@ fixtures — provenance is not grammar-visible.
 ---
 
 **Prepared By:** GC (Governance Compiler)
-**For:** Calum (tech lead oversight)
+**For:** fig (tech lead oversight)
 **Status:** K.1 IN PROGRESS — grammar applied & signed off; Addenda 6–7 recorded; K.1 lowering/raising fixes pending implementation

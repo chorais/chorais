@@ -6,7 +6,7 @@
 | **Date** | 2026-09-30 |
 | **Batch / Tranche** | HITL-3 / Batch M — Phase M.4.4 (Implementation Mode) |
 | **Stage** | S7 — Mode B CLI uplift (R6/R7/R8; M.4.3 authorisation package §2) |
-| **Authority** | Calum (figurativelycthulhu, tech lead) |
+| **Authority** | fig (figurativelycthulhu, tech lead) |
 | **Executor** | Zed (GC) |
 | **Authorisation** | M.4.4 implementation directive (S4-acceptance advancement ruling, 2026-09-30): S7 authorised under the binding S7 clarification; M-S7 lifted for authorised surfaces only; M.4.2 ownership review authoritative |
 
@@ -252,4 +252,4 @@ advancement per the approved sequencing (S1→S2→S3→S6→S4→S7→**S5**→
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead)
+**For:** fig (figurativelycthulhu, tech lead)

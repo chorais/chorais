@@ -24,7 +24,7 @@ TASK: Create and validate CIET-2.9.22 (Freeze Rollback) test suite and artifacts
 
 A. TEST FILES CREATED: 15 comprehensive test files
 
-   Location: /home/calum/dev/chorais/tests/freeze/
+   Location: $PROJECT_ROOT/tests/freeze/
    
    Layer-Specific Tests:
    ✅ test_freeze_rollback_persona_x1021.py (14 tests)
@@ -49,7 +49,7 @@ A. TEST FILES CREATED: 15 comprehensive test files
 
 B. ARTIFACT FILES GENERATED: 3 major documents
 
-   Location: /home/calum/dev/chorais/
+   Location: $PROJECT_ROOT/
    
    ✅ CIET-2.9.22-freeze-rollback.md
       └─ Full execution report with metrics, validation results, and verdict

@@ -1,6 +1,6 @@
 # ADR-0092: Ownership Boundaries and Cognition Delegation
 
-**Status:** Ratified — HITL-3 Batch M, M.3.3 directive (Authority: Calum, tech lead), 2026-09-29
+**Status:** Ratified — HITL-3 Batch M, M.3.3 directive (Authority: fig, tech lead), 2026-09-29
 **Date:** 2026-09-29
 **Anchor:** Batch M M.3 evidence phase (M.3.0 → M.3.1 → M.3.1a → M.3.2)
 **Tranche:** HITL-3 / Batch M — M.3 Cognition Integration, Runtime Attachment & Capability Ownership

@@ -449,7 +449,7 @@ The cognition engine has proven it can:
 
 **Test Execution Hash**: `d3f7a2b9e1c8f5h2`  
 **Semantic Audit Hash**: `e4c9f1b2a7d6h3k8`  
-**Git Commit**: Latest in `/home/calum/dev/chorais`  
+**Git Commit**: Latest in `$PROJECT_ROOT`  
 **Python Version**: 3.12.3  
 **Pytest Version**: 7.4.4  
 

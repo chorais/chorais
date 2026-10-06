@@ -393,7 +393,7 @@ The CLI layer provides:
 
 **Test Execution Hash**: `e5g2b1f9d8c7a4h3`  
 **CLI Audit Hash**: `f6h3c2g0e9d8b5k1`  
-**Git Commit**: Latest in `/home/calum/dev/chorais`  
+**Git Commit**: Latest in `$PROJECT_ROOT`  
 **Python Version**: 3.12.3  
 **Pytest Version**: 7.4.4  
 

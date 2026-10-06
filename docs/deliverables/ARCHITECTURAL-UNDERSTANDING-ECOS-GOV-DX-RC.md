@@ -400,7 +400,7 @@ This document is a **reference for planning and future implementation.**
 
 ---
 
-**Prepared by:** Calum (Tech Lead)  
+**Prepared by:** fig (Tech Lead)  
 **For:** GC (Agent) + Future ECOS/GOV/DX implementation teams  
 **Date:** 2026-09-17  
 **Status:** ✅ Reference document (ready for consultation)

@@ -5,7 +5,7 @@
 | **Status** | READY FOR TECH-LEAD REVIEW · IMPLEMENTATION NOT AUTHORISED · M.4 OPEN |
 | **Date** | 2026-09-29 |
 | **Tranche** | HITL-3 / Batch M — Phase M.4.1 (Design Consolidation, DESIGN MODE) |
-| **Authority** | Calum (figurativelycthulhu, tech lead) |
+| **Authority** | fig (figurativelycthulhu, tech lead) |
 | **Executor** | Zed (GC) |
 | **Governing** | `docs/adr/ADR-0092-ownership-boundaries-and-cognition-delegation.md` (Ratified); `docs/design/cognition/delegation-boundary-design.md` (ruled, 2026-09-29); M.4.0 ruling record (session log §16.5) |
 | **Mode constraints** | DESIGN MODE continues — M-S7 mutation gate CLOSED for code. This package contains **plans only**; nothing is mutated until the implementation-mode directive lands. |
@@ -485,5 +485,5 @@ pre-dispositions: authorisation package §7.
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead)
+**For:** fig (figurativelycthulhu, tech lead)
 **Scope:** HITL-3 Batch M — M.4.1 Implementation Readiness Package (DESIGN MODE)

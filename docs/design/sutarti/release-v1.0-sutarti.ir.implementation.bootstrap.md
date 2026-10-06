@@ -207,8 +207,8 @@ Fastlane coverage:
 ## 13. Verification
 
 Validation performed:
-- `PYTHONPATH=/home/calum/dev/chorais pytest -q tests/golden/test_sutarti_ir_bootstrap_golden.py tests/unit/test_sutarti_ir_bootstrap_dark.py tests/fastlane/test_sutarti_ir_bootstrap_fastlane.py`
-- `PYTHONPATH=/home/calum/dev/chorais pytest -q tests/golden/test_sutarti_ir_bootstrap_golden.py tests/unit/test_sutarti_ir_bootstrap_dark.py tests/fastlane/test_sutarti_ir_bootstrap_fastlane.py tests/golden/test_sutarti_scena_execution_graph_golden.py tests/unit/test_sutarti_scena_execution_graph_dark.py tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py tests/golden/test_sutarti_scena_bootstrap_golden.py tests/unit/test_sutarti_scena_bootstrap_dark.py tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py`
+- `PYTHONPATH=$PROJECT_ROOT pytest -q tests/golden/test_sutarti_ir_bootstrap_golden.py tests/unit/test_sutarti_ir_bootstrap_dark.py tests/fastlane/test_sutarti_ir_bootstrap_fastlane.py`
+- `PYTHONPATH=$PROJECT_ROOT pytest -q tests/golden/test_sutarti_ir_bootstrap_golden.py tests/unit/test_sutarti_ir_bootstrap_dark.py tests/fastlane/test_sutarti_ir_bootstrap_fastlane.py tests/golden/test_sutarti_scena_execution_graph_golden.py tests/unit/test_sutarti_scena_execution_graph_dark.py tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py tests/golden/test_sutarti_scena_bootstrap_golden.py tests/unit/test_sutarti_scena_bootstrap_dark.py tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py`
 - Result: 9 passed, then 34 passed combined with scena regressions
 
 ## 14. Determinism and Safety Notes

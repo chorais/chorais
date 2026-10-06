@@ -182,7 +182,7 @@ Fastlane coverage:
 ## 12. Verification
 
 Validation performed:
-- `PYTHONPATH=/home/calum/dev/chorais pytest -q tests/golden/test_sutarti_telemetry_governance_golden.py tests/unit/test_sutarti_telemetry_governance_dark.py tests/fastlane/test_sutarti_telemetry_governance_fastlane.py`
+- `PYTHONPATH=$PROJECT_ROOT pytest -q tests/golden/test_sutarti_telemetry_governance_golden.py tests/unit/test_sutarti_telemetry_governance_dark.py tests/fastlane/test_sutarti_telemetry_governance_fastlane.py`
 - Result: 13 passed
 
 ## 13. Determinism and Safety Notes

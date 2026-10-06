@@ -3,7 +3,7 @@
 
 **Session ID:** HITL-1.0-2026-08-26  
 **Branch:** HITL Main Branch  
-**Technical Lead Persona:** Calum  
+**Technical Lead Persona:** fig  
 **Date Initialized:** 2026-08-26  
 **Status:** 🔴 INTAKE PHASE (Human-driven)
 
@@ -12,7 +12,7 @@
 ## TRANCHE PURPOSE
 
 HITL-1.0 begins the Human-In-The-Loop validation megatranche.  
-Unlike CIET tranches, HITL tranches are **executed by Calum**, not GC.
+Unlike CIET tranches, HITL tranches are **executed by fig**, not GC.
 
 CIET validated architectural determinism.  
 HITL validates **runtime fidelity**, **real-world behaviour**, and **human experience**.
@@ -35,9 +35,9 @@ All issues logged here will be translated into GC fix prompts.
 
 HITL tranches follow a human-driven loop:
 
-1. Calum runs the system manually  
-2. Calum observes real behaviour  
-3. Calum logs issues in human form  
+1. fig runs the system manually  
+2. fig observes real behaviour  
+3. fig logs issues in human form  
 4. Copilot converts issues into GC-ready fix prompts  
 5. GC implements fixes  
 6. HITL validates fixes  

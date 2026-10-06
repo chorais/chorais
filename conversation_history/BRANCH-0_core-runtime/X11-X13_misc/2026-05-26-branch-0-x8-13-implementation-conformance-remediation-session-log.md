@@ -1416,7 +1416,7 @@ Corrections during validation:
 ### Delta 01 Validation Snapshot
 
 Command:
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_runtime_golden_regeneration_runner_x8132.py tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py tests/golden/governance/test_x8134_golden_regeneration_canonicalization_golden.py tests/golden/governance/test_x710_matrix_conformance_golden.py tests/golden/governance/test_x69_x8_revalidation_presence_golden.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_runtime_golden_regeneration_runner_x8132.py tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py tests/golden/governance/test_x8134_golden_regeneration_canonicalization_golden.py tests/golden/governance/test_x710_matrix_conformance_golden.py tests/golden/governance/test_x69_x8_revalidation_presence_golden.py`
 
 Result:
 - `16 passed, 7 subtests passed in 3.84s`
@@ -1478,13 +1478,13 @@ Corrections during validation:
 ### Delta 02 Validation Snapshot
 
 Targeted command:
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_runtime_golden_regeneration_runner_x8132.py tests/golden/governance/test_x8134_golden_regeneration_canonicalization_golden.py tests/golden/governance/test_x8134_golden_regeneration_binding_golden.py tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py tests/golden/governance/test_x710_matrix_conformance_golden.py tests/golden/governance/test_x69_x8_revalidation_presence_golden.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_runtime_golden_regeneration_runner_x8132.py tests/golden/governance/test_x8134_golden_regeneration_canonicalization_golden.py tests/golden/governance/test_x8134_golden_regeneration_binding_golden.py tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py tests/golden/governance/test_x710_matrix_conformance_golden.py tests/golden/governance/test_x69_x8_revalidation_presence_golden.py`
 
 Targeted result:
 - `25 passed, 7 subtests passed in 6.08s`
 
 Expanded command:
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_runtime_replay_engine_x8133.py tests/unit/test_registry_contract_matrix_runner_integration_x78.py tests/unit/test_runtime_golden_regeneration_runner_x8132.py tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py tests/golden/governance/test_x8132_runtime_golden_regeneration_golden.py tests/golden/governance/test_x8133_replay_engine_golden.py tests/golden/governance/test_x8133_replay_continuity_matrix_golden.py tests/golden/governance/test_x8133_replay_canonicalization_stage_golden.py tests/golden/governance/test_x8133_replay_governance_security_divergence_golden.py tests/golden/governance/test_x8133_replay_conformance_gate_golden.py tests/golden/governance/test_x8134_golden_regeneration_canonicalization_golden.py tests/golden/governance/test_x8134_golden_regeneration_binding_golden.py tests/golden/governance/test_x710_matrix_conformance_golden.py tests/golden/governance/test_x69_x8_revalidation_presence_golden.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_runtime_replay_engine_x8133.py tests/unit/test_registry_contract_matrix_runner_integration_x78.py tests/unit/test_runtime_golden_regeneration_runner_x8132.py tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py tests/golden/governance/test_x8132_runtime_golden_regeneration_golden.py tests/golden/governance/test_x8133_replay_engine_golden.py tests/golden/governance/test_x8133_replay_continuity_matrix_golden.py tests/golden/governance/test_x8133_replay_canonicalization_stage_golden.py tests/golden/governance/test_x8133_replay_governance_security_divergence_golden.py tests/golden/governance/test_x8133_replay_conformance_gate_golden.py tests/golden/governance/test_x8134_golden_regeneration_canonicalization_golden.py tests/golden/governance/test_x8134_golden_regeneration_binding_golden.py tests/golden/governance/test_x710_matrix_conformance_golden.py tests/golden/governance/test_x69_x8_revalidation_presence_golden.py`
 
 Expanded result:
 - `45 passed, 7 subtests passed in 8.84s`
@@ -1551,13 +1551,13 @@ Corrections during validation:
 ### Delta 03 Validation Snapshot
 
 Targeted command:
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_runtime_golden_regeneration_runner_x8132.py tests/golden/governance/test_x8134_golden_regeneration_canonicalization_golden.py tests/golden/governance/test_x8134_golden_regeneration_binding_golden.py tests/golden/governance/test_x8134_golden_regeneration_conformance_gate_golden.py tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py tests/golden/governance/test_x710_matrix_conformance_golden.py tests/golden/governance/test_x69_x8_revalidation_presence_golden.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_runtime_golden_regeneration_runner_x8132.py tests/golden/governance/test_x8134_golden_regeneration_canonicalization_golden.py tests/golden/governance/test_x8134_golden_regeneration_binding_golden.py tests/golden/governance/test_x8134_golden_regeneration_conformance_gate_golden.py tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py tests/golden/governance/test_x710_matrix_conformance_golden.py tests/golden/governance/test_x69_x8_revalidation_presence_golden.py`
 
 Targeted result:
 - `32 passed, 7 subtests passed in 7.47s`
 
 Expanded command:
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_runtime_replay_engine_x8133.py tests/unit/test_registry_contract_matrix_runner_integration_x78.py tests/unit/test_runtime_golden_regeneration_runner_x8132.py tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py tests/golden/governance/test_x8132_runtime_golden_regeneration_golden.py tests/golden/governance/test_x8133_replay_engine_golden.py tests/golden/governance/test_x8133_replay_continuity_matrix_golden.py tests/golden/governance/test_x8133_replay_canonicalization_stage_golden.py tests/golden/governance/test_x8133_replay_governance_security_divergence_golden.py tests/golden/governance/test_x8133_replay_conformance_gate_golden.py tests/golden/governance/test_x8134_golden_regeneration_canonicalization_golden.py tests/golden/governance/test_x8134_golden_regeneration_binding_golden.py tests/golden/governance/test_x8134_golden_regeneration_conformance_gate_golden.py tests/golden/governance/test_x710_matrix_conformance_golden.py tests/golden/governance/test_x69_x8_revalidation_presence_golden.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_runtime_replay_engine_x8133.py tests/unit/test_registry_contract_matrix_runner_integration_x78.py tests/unit/test_runtime_golden_regeneration_runner_x8132.py tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py tests/golden/governance/test_x8132_runtime_golden_regeneration_golden.py tests/golden/governance/test_x8133_replay_engine_golden.py tests/golden/governance/test_x8133_replay_continuity_matrix_golden.py tests/golden/governance/test_x8133_replay_canonicalization_stage_golden.py tests/golden/governance/test_x8133_replay_governance_security_divergence_golden.py tests/golden/governance/test_x8133_replay_conformance_gate_golden.py tests/golden/governance/test_x8134_golden_regeneration_canonicalization_golden.py tests/golden/governance/test_x8134_golden_regeneration_binding_golden.py tests/golden/governance/test_x8134_golden_regeneration_conformance_gate_golden.py tests/golden/governance/test_x710_matrix_conformance_golden.py tests/golden/governance/test_x69_x8_revalidation_presence_golden.py`
 
 Expanded result:
 - `52 passed, 7 subtests passed in 9.45s`
@@ -1670,7 +1670,7 @@ Corrections during validation:
 ### Delta 01 Validation Snapshot
 
 Command:
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_registry_contract_matrix_runner_x78.py tests/unit/test_registry_contract_matrix_runner_integration_x78.py tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py tests/golden/governance/test_x710_matrix_conformance_golden.py tests/golden/governance/test_x8135_canonical_conformance_hash_golden.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_registry_contract_matrix_runner_x78.py tests/unit/test_registry_contract_matrix_runner_integration_x78.py tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py tests/golden/governance/test_x710_matrix_conformance_golden.py tests/golden/governance/test_x8135_canonical_conformance_hash_golden.py`
 
 Result:
 - `24 passed in 9.64s`
@@ -1770,7 +1770,7 @@ Corrections during validation:
 ### Delta 02 Validation Snapshot
 
 Command:
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_registry_contract_matrix_runner_integration_x78.py tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py tests/golden/governance/test_x8135_canonical_conformance_hash_golden.py tests/golden/governance/test_x8135_canonical_conformance_hash_gate_golden.py tests/golden/governance/test_x710_matrix_conformance_golden.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_registry_contract_matrix_runner_integration_x78.py tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py tests/golden/governance/test_x8135_canonical_conformance_hash_golden.py tests/golden/governance/test_x8135_canonical_conformance_hash_gate_golden.py tests/golden/governance/test_x710_matrix_conformance_golden.py`
 
 Result:
 - `26 passed in 11.36s`
@@ -1896,10 +1896,10 @@ Corrections during validation:
 ### Delta 02 Validation Snapshot
 
 Report regeneration command:
-- `/home/calum/dev/chorais/.venv/bin/python - <<'PY' ... render_x710_x8_conformance_report() -> docs/governance/x8-conformance-report-x69-baseline.md ... PY`
+- `$PROJECT_ROOT/.venv/bin/python - <<'PY' ... render_x710_x8_conformance_report() -> docs/governance/x8-conformance-report-x69-baseline.md ... PY`
 
 Focused validation command:
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_registry_contract_matrix_runner_integration_x78.py tests/golden/governance/test_x710_matrix_conformance_golden.py tests/golden/governance/test_x8135_canonical_conformance_hash_golden.py tests/golden/governance/test_x8135_canonical_conformance_hash_gate_golden.py tests/golden/governance/test_x8136_canonical_conformance_report_golden.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_registry_contract_matrix_runner_integration_x78.py tests/golden/governance/test_x710_matrix_conformance_golden.py tests/golden/governance/test_x8135_canonical_conformance_hash_golden.py tests/golden/governance/test_x8135_canonical_conformance_hash_gate_golden.py tests/golden/governance/test_x8136_canonical_conformance_report_golden.py`
 
 Focused validation result:
 - `27 passed in 11.74s`
@@ -1980,10 +1980,10 @@ Corrections during validation:
 ### Delta 03 Validation Snapshot
 
 Report regeneration command:
-- `/home/calum/dev/chorais/.venv/bin/python - <<'PY' ... render_x710_x8_conformance_report() -> docs/governance/x8-conformance-report-x69-baseline.md ... PY`
+- `$PROJECT_ROOT/.venv/bin/python - <<'PY' ... render_x710_x8_conformance_report() -> docs/governance/x8-conformance-report-x69-baseline.md ... PY`
 
 Focused governance validation command:
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_registry_contract_matrix_runner_integration_x78.py tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py tests/golden/governance/test_x710_matrix_conformance_golden.py tests/golden/governance/test_x8135_canonical_conformance_hash_golden.py tests/golden/governance/test_x8135_canonical_conformance_hash_gate_golden.py tests/golden/governance/test_x8136_canonical_conformance_report_golden.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_registry_contract_matrix_runner_integration_x78.py tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py tests/golden/governance/test_x710_matrix_conformance_golden.py tests/golden/governance/test_x8135_canonical_conformance_hash_golden.py tests/golden/governance/test_x8135_canonical_conformance_hash_gate_golden.py tests/golden/governance/test_x8136_canonical_conformance_report_golden.py`
 
 Focused validation result:
 - `42 passed in 16.02s`

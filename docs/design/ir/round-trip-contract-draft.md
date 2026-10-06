@@ -1,7 +1,7 @@
 # Batch M / M.2.1 — Round-Trip Contract DRAFT (R-H Package)
 
 - **Phase:** M.2.1 — Unified IR Pipeline (R-H)
-- **Tech lead:** Calum (figurativelycthulhu) · **Executor:** Zed (GC)
+- **Tech lead:** fig (figurativelycthulhu) · **Executor:** Zed (GC)
 - **Date:** 2026-09-28
 - **Status: DRAFT — NON-BINDING — C-Q6 REVIEW REQUIRED**
 - **Authority note (C-Q6 / R-H):** round-trip contract definition remains under
@@ -265,5 +265,5 @@ recorded with its draft position and what resolution the tech lead must supply.
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead) — C-Q6 review
+**For:** fig (figurativelycthulhu, tech lead) — C-Q6 review
 **Scope:** HITL-3 Batch M — M.2.1 R-H draft package (non-binding)

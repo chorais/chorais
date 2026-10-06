@@ -1,6 +1,6 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0
-rootdir: /home/calum/dev/chorais
+rootdir: $PROJECT_ROOT
 configfile: pyproject.toml
 plugins: timeout-2.4.0
 timeout: 15.0s
@@ -579,40 +579,40 @@ _____________ test_replay_canonicalization_stage_is_deterministic ______________
     def test_replay_canonicalization_stage_is_deterministic() -> None:
         stage_a = run_replay_canonicalization_stage()
         stage_b = run_replay_canonicalization_stage()
-    
+
         assert isinstance(stage_a, ReplayCanonicalizationStageResult)
 >       assert stage_a.canonical_payload() == stage_b.canonical_payload()
 E       AssertionError: assert {'behavioral_...00d1664', ...} == {'behavioral_...a688f11', ...}
-E         
+E
 E         Omitting 9 identical items, use -vv to show
 E         Differing items:
 E         {'replay_result': {'behavioral_equivalence_match': True, 'continuity_status': 'pass', 'determinism_fingerprint': 'b5d5f1c1e39d0e7b52ca713b8a3ab755e14e12a6141ef941e8d8c974618f5918', 'diagnostics': [], ...}} != {'replay_result': {'behavioral_equivalence_match': True, 'continuity_status': 'pass', 'determinism_fingerprint': '9d13607bd6ca2a6cddd982c202c043754947fe25697cc3ec8c536ca103ff2a31', 'diagnostics': [], ...}}
 E         {'continuity_matrix': {'diagnostics': [], 'entries': [{'behavioral_equivalence_match': True, 'conforman...
-E         
+E
 E         ...Full output truncated (6 lines hidden), use '-vv' to show
 
 tests/unit/test_runtime_replay_engine_x8133.py:253: AssertionError
 =============================== warnings summary ===============================
 tests/unit/test_security_provenance_x846.py: 27 warnings
-  /home/calum/dev/chorais/tests/unit/test_security_provenance_x846.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $PROJECT_ROOT/tests/unit/test_security_provenance_x846.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     return datetime.utcnow().isoformat() + "Z"
 
 tests/unit/test_security_provenance_x846.py: 25 warnings
-  /home/calum/dev/chorais/tests/unit/test_security_provenance_x846.py:58: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $PROJECT_ROOT/tests/unit/test_security_provenance_x846.py:58: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     future = datetime.utcnow() + timedelta(hours=1)
 
 tests/unit/test_security_provenance_x846.py::TestSignatureValidation::test_signature_issued_in_future_fails
-  /home/calum/dev/chorais/tests/unit/test_security_provenance_x846.py:37: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $PROJECT_ROOT/tests/unit/test_security_provenance_x846.py:37: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     future = datetime.utcnow() + timedelta(hours=1)
 
 tests/unit/test_security_provenance_x846.py::TestSignatureValidation::test_signature_expired_fails
 tests/unit/test_security_provenance_x846.py::TestChainValidation::test_chain_expired_link_fails
-  /home/calum/dev/chorais/tests/unit/test_security_provenance_x846.py:44: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $PROJECT_ROOT/tests/unit/test_security_provenance_x846.py:44: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     past = datetime.utcnow() - timedelta(hours=1)
 
 tests/unit/test_security_provenance_x846.py::TestSignatureValidation::test_signature_expired_fails
 tests/unit/test_security_provenance_x846.py::TestChainValidation::test_chain_expired_link_fails
-  /home/calum/dev/chorais/tests/unit/test_security_provenance_x846.py:51: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $PROJECT_ROOT/tests/unit/test_security_provenance_x846.py:51: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     past = datetime.utcnow() - timedelta(hours=1)
 
 tests/unit/test_sutarti_execution_dark.py::test_dark_tampered_lineage_rejected_with_deterministic_envelope
@@ -623,7 +623,7 @@ tests/golden/test_sutarti_execution_golden.py::test_golden_deterministic_retry_a
 tests/golden/test_sutarti_execution_golden.py::test_golden_deterministic_envelope_and_lineage
 tests/golden/test_sutarti_execution_golden.py::test_golden_identical_execution_behavior_across_runtimes_and_instances
 tests/golden/test_sutarti_execution_golden.py::test_golden_execution_safety_and_verification_hooks
-  /home/calum/dev/chorais/sutarti/engine/execution/executor.py:300: RuntimeWarning: chorais runtime hub unavailable for dependency delegation; proceeding with local substrate fallback
+  $PROJECT_ROOT/sutarti/engine/execution/executor.py:300: RuntimeWarning: chorais runtime hub unavailable for dependency delegation; proceeding with local substrate fallback
     self._attempt_chorais_dependency(category="providers", entry_id=tool_id)
 
 tests/unit/test_sutarti_execution_dark.py::test_dark_tampered_lineage_rejected_with_deterministic_envelope
@@ -634,43 +634,43 @@ tests/golden/test_sutarti_execution_golden.py::test_golden_deterministic_retry_a
 tests/golden/test_sutarti_execution_golden.py::test_golden_deterministic_envelope_and_lineage
 tests/golden/test_sutarti_execution_golden.py::test_golden_identical_execution_behavior_across_runtimes_and_instances
 tests/golden/test_sutarti_execution_golden.py::test_golden_execution_safety_and_verification_hooks
-  /home/calum/dev/chorais/sutarti/engine/execution/executor.py:314: RuntimeWarning: chorais runtime hub unavailable for dependency delegation; proceeding with local substrate fallback
+  $PROJECT_ROOT/sutarti/engine/execution/executor.py:314: RuntimeWarning: chorais runtime hub unavailable for dependency delegation; proceeding with local substrate fallback
     self._attempt_chorais_dependency(category="memory", entry_id=memory_id)
 
 tests/unit/test_sutarti_persona_bootstrap_dark.py::test_dark_invalid_persona_execution_request_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_bootstrap_dark.py:68: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_persona_bootstrap_dark.py:68: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     adapter.execute(ExecutorRuntime(), persona_id="sutarti.bootstrap", steps=[], logical_time=0)
 
 tests/unit/test_sutarti_persona_bootstrap_dark.py::test_dark_missing_persona_id_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_bootstrap_dark.py:79: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_persona_bootstrap_dark.py:79: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     adapter.execute(ExecutorRuntime(), persona_id="", steps=_steps(), logical_time=0)
 
 tests/unit/test_sutarti_persona_memory_dark.py::test_dark_non_mapping_persona_memory_operation_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_memory_dark.py:76: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_persona_memory_dark.py:76: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     adapter.execute(
 
 tests/unit/test_sutarti_persona_scena_integration_dark.py::test_dark_invalid_persona_to_scena_invocation_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_scena_integration_dark.py:72: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_persona_scena_integration_dark.py:72: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     adapter.execute(
 
 tests/unit/test_sutarti_persona_scena_integration_dark.py::test_dark_unsafe_persona_scena_operation_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_scena_integration_dark.py:91: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_persona_scena_integration_dark.py:91: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     adapter.execute(
 
 tests/unit/test_sutarti_persona_scena_integration_dark.py::test_dark_invalid_scena_to_persona_invocation_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_scena_integration_dark.py:127: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_persona_scena_integration_dark.py:127: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     scena_adapter.execute(
 
 tests/unit/test_sutarti_scena_bootstrap_dark.py::test_dark_invalid_scena_decision_input_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_scena_bootstrap_dark.py:122: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_scena_bootstrap_dark.py:122: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     ScenaExecutionAdapter(registry=registry).execute(
 
 tests/unit/test_sutarti_scena_execution_graph_dark.py::test_dark_invalid_decision_branch_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_scena_execution_graph_dark.py:109: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_scena_execution_graph_dark.py:109: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     ScenaExecutionAdapter(registry=registry).execute(
 
 tests/unit/test_sutarti_scena_ir_integration_dark.py::test_dark_invalid_scena_to_ir_invocation_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_scena_ir_integration_dark.py:74: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_scena_ir_integration_dark.py:74: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     adapter.execute(
 
 tests/fastlane/test_sutarti_cluster_bootstrap_fastlane.py::test_fastlane_minimal_persona_cluster_invocation
@@ -678,37 +678,37 @@ tests/golden/test_sutarti_cluster_execution_golden.py::test_golden_cluster_execu
 tests/golden/test_sutarti_persona_bootstrap_golden.py::test_golden_deterministic_persona_execution_and_engine_integration
 tests/golden/test_sutarti_persona_memory_golden.py::test_golden_deterministic_persona_memory_engine_execution
 tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_engine_routes_cover_persona_scena_execution
-  /home/calum/dev/chorais/sutarti/engine/runtime/engine.py:1573: RuntimeWarning: chorais delegation failed; falling back to Sutarti local execution
+  $PROJECT_ROOT/sutarti/engine/runtime/engine.py:1573: RuntimeWarning: chorais delegation failed; falling back to Sutarti local execution
     return self._handle_delegation_failure(
 
 tests/fastlane/test_sutarti_distributed_fastlane.py::test_distributed_projection_sync_and_lookup_fastlane
-  /home/calum/dev/chorais/sutarti/engine/registry/registry_projection.py:433: RuntimeWarning: governance delegation failed for personas:persona.remote; falling back to distributed projection
+  $PROJECT_ROOT/sutarti/engine/registry/registry_projection.py:433: RuntimeWarning: governance delegation failed for personas:persona.remote; falling back to distributed projection
     self.governance_failure_handler(family=family, entry_id=entry_id, error=error)
 
 tests/fastlane/test_sutarti_ir_bootstrap_fastlane.py::test_fastlane_minimal_ir_load_and_mappings
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_ir_bootstrap_fastlane.py:38: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_ir_bootstrap_fastlane.py:38: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
     execution_projection = IRExecutionMapper().map_request(contract)
 
 tests/fastlane/test_sutarti_ir_transforms_fastlane.py::test_fastlane_transform_runtime_idempotent_and_mapper_ready
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_ir_transforms_fastlane.py:42: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_ir_transforms_fastlane.py:42: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
     mapped = IRExecutionMapper(transformer=runtime).map_request(transformed_twice)
 
 tests/fastlane/test_sutarti_persona_bootstrap_fastlane.py::test_fastlane_minimal_persona_execution
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_persona_bootstrap_fastlane.py:41: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_persona_bootstrap_fastlane.py:41: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     result = adapter.execute(ExecutorRuntime(), persona_id="sutarti.bootstrap", steps=_steps(), logical_time=1)
 
 tests/fastlane/test_sutarti_persona_memory_fastlane.py::test_fastlane_minimal_persona_execution_with_memory
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_persona_memory_fastlane.py:54: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_persona_memory_fastlane.py:54: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     result = adapter.execute(
 
 tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py::test_fastlane_minimal_persona_to_scena_invocation
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py:62: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py:62: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     result = adapter.execute(
 
 tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py::test_fastlane_minimal_persona_to_scena_invocation
 tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_persona_to_scena_invocation_and_envelope_identity
 tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_persona_integration
-  /home/calum/dev/chorais/sutarti/persona/execution_adapter.py:236: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/sutarti/persona/execution_adapter.py:236: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     scena_result = self.scena.execute(
 
 tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py::test_fastlane_minimal_persona_to_scena_invocation
@@ -719,42 +719,42 @@ tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_perso
 tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_scena_to_persona_invocation_and_telemetry
 tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_persona_integration
 tests/golden/test_sutarti_scena_execution_graph_golden.py::test_golden_deterministic_graph_persona_and_ir_integration
-  /home/calum/dev/chorais/sutarti/scena/execution_adapter.py:40: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/sutarti/scena/execution_adapter.py:40: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     result = self.adapter.execute(executor, **kwargs)
 
 tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py::test_fastlane_minimal_scena_to_persona_invocation
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py:78: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py:78: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     scena_result = ScenaExecutionAdapter(registry=scena_registry).execute(
 
 tests/fastlane/test_sutarti_registry_projection_fastlane.py::test_registry_projection_fastlane_sync_then_resolve
-  /home/calum/dev/chorais/sutarti/engine/registry/registry_projection.py:433: RuntimeWarning: governance delegation failed for personas:persona.fast; falling back to distributed projection
+  $PROJECT_ROOT/sutarti/engine/registry/registry_projection.py:433: RuntimeWarning: governance delegation failed for personas:persona.fast; falling back to distributed projection
     self.governance_failure_handler(family=family, entry_id=entry_id, error=error)
 
 tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py::test_fastlane_minimal_scena_execution
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py:89: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py:89: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     result = ScenaExecutionAdapter(registry=registry).execute(
 
 tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py::test_fastlane_minimal_scena_persona_invocation
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py:107: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py:107: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     result = scena_adapter.execute(
 
 tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py::test_fastlane_minimal_graph_execution
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py:88: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py:88: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     result = ScenaExecutionAdapter(registry=registry).execute(
 
 tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py::test_fastlane_minimal_graph_persona_invocation
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py:107: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py:107: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     result = scena_adapter.execute(
 
 tests/fastlane/test_sutarti_scena_ir_integration_fastlane.py::test_fastlane_minimal_scena_to_ir_invocation
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_scena_ir_integration_fastlane.py:71: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_scena_ir_integration_fastlane.py:71: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     result = adapter.execute(
 
 tests/fastlane/test_sutarti_scena_ir_integration_fastlane.py::test_fastlane_minimal_scena_to_ir_invocation
 tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
 tests/golden/test_sutarti_scena_ir_integration_golden.py::test_golden_scena_to_ir_invocation_and_envelope_identity
 tests/golden/test_sutarti_scena_ir_integration_golden.py::test_golden_engine_routes_cover_scena_ir_execution
-  /home/calum/dev/chorais/sutarti/scena/execution_adapter.py:209: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+  $PROJECT_ROOT/sutarti/scena/execution_adapter.py:209: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
     mapped_ir = self.ir_execution_mapper.map_request(
 
 tests/golden/test_sutarti_cluster_bootstrap_golden.py::test_golden_engine_cluster_route_scena_execution
@@ -763,92 +763,92 @@ tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_engin
 tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_engine_scena_execution
 tests/golden/test_sutarti_scena_execution_graph_golden.py::test_golden_deterministic_engine_graph_execution
 tests/golden/test_sutarti_scena_ir_integration_golden.py::test_golden_engine_routes_cover_scena_ir_execution
-  /home/calum/dev/chorais/sutarti/engine/runtime/engine.py:1589: RuntimeWarning: chorais delegation returned incompatible execution shape; falling back to Sutarti local execution
+  $PROJECT_ROOT/sutarti/engine/runtime/engine.py:1589: RuntimeWarning: chorais delegation returned incompatible execution shape; falling back to Sutarti local execution
     return self._handle_delegation_failure(
 
 tests/golden/test_sutarti_integration_golden.py::test_golden_deterministic_routing
 tests/golden/test_sutarti_integration_golden.py::test_golden_deterministic_safety_verification_orchestration
 tests/golden/test_sutarti_local_service_golden.py::test_golden_deterministic_local_api_behavior
-  /home/calum/dev/chorais/sutarti/engine/execution/executor.py:300: RuntimeWarning: chorais dependency delegation failed; proceeding with local substrate fallback
+  $PROJECT_ROOT/sutarti/engine/execution/executor.py:300: RuntimeWarning: chorais dependency delegation failed; proceeding with local substrate fallback
     self._attempt_chorais_dependency(category="providers", entry_id=tool_id)
 
 tests/golden/test_sutarti_integration_golden.py::test_golden_deterministic_routing
 tests/golden/test_sutarti_integration_golden.py::test_golden_deterministic_safety_verification_orchestration
 tests/golden/test_sutarti_local_service_golden.py::test_golden_deterministic_local_api_behavior
-  /home/calum/dev/chorais/sutarti/engine/execution/executor.py:314: RuntimeWarning: chorais dependency delegation failed; proceeding with local substrate fallback
+  $PROJECT_ROOT/sutarti/engine/execution/executor.py:314: RuntimeWarning: chorais dependency delegation failed; proceeding with local substrate fallback
     self._attempt_chorais_dependency(category="memory", entry_id=memory_id)
 
 tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
-  /home/calum/dev/chorais/tests/golden/test_sutarti_ir_bootstrap_golden.py:103: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+  $PROJECT_ROOT/tests/golden/test_sutarti_ir_bootstrap_golden.py:103: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
     execution_projection = execution_mapper.map_request(scena_contract)
 
 tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
-  /home/calum/dev/chorais/tests/golden/test_sutarti_ir_bootstrap_golden.py:116: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_ir_bootstrap_golden.py:116: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     ).execute(
 
 tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
-  /home/calum/dev/chorais/tests/golden/test_sutarti_ir_bootstrap_golden.py:130: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_ir_bootstrap_golden.py:130: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     ).execute(
 
 tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
-  /home/calum/dev/chorais/sutarti/persona/execution_adapter.py:167: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+  $PROJECT_ROOT/sutarti/persona/execution_adapter.py:167: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
     mapped_ir = self.ir_execution_mapper.map_request(
 
 tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
 tests/golden/test_sutarti_scena_ir_integration_golden.py::test_golden_engine_routes_cover_scena_ir_execution
-  /home/calum/dev/chorais/sutarti/engine/runtime/engine.py:1326: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+  $PROJECT_ROOT/sutarti/engine/runtime/engine.py:1326: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
     mapped = self.state.ir_execution_mapper.map_request(
 
 tests/golden/test_sutarti_ir_transforms_golden.py::test_golden_ir_transforms_engine_and_execution_mapper_integration
-  /home/calum/dev/chorais/tests/golden/test_sutarti_ir_transforms_golden.py:78: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+  $PROJECT_ROOT/tests/golden/test_sutarti_ir_transforms_golden.py:78: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
     mapped = mapper.map_request(contract)
 
 tests/golden/test_sutarti_local_service_golden.py::test_golden_deterministic_registry_tool_memory_calls
-  /home/calum/dev/chorais/sutarti/engine/registry/registry_projection.py:433: RuntimeWarning: governance delegation failed for workspace:ws-1; falling back to distributed projection
+  $PROJECT_ROOT/sutarti/engine/registry/registry_projection.py:433: RuntimeWarning: governance delegation failed for workspace:ws-1; falling back to distributed projection
     self.governance_failure_handler(family=family, entry_id=entry_id, error=error)
 
 tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_persona_to_scena_invocation_and_envelope_identity
-  /home/calum/dev/chorais/tests/golden/test_sutarti_persona_scena_integration_golden.py:67: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_persona_scena_integration_golden.py:67: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     result = adapter.execute(
 
 tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_scena_to_persona_invocation_and_telemetry
-  /home/calum/dev/chorais/tests/golden/test_sutarti_persona_scena_integration_golden.py:96: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_persona_scena_integration_golden.py:96: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     result = scena_adapter.execute(
 
 tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_execution_and_telemetry
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_bootstrap_golden.py:131: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_bootstrap_golden.py:131: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     left = ScenaExecutionAdapter(registry=left_registry, telemetry=left_telemetry).execute(
 
 tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_execution_and_telemetry
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_bootstrap_golden.py:137: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_bootstrap_golden.py:137: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     right = ScenaExecutionAdapter(registry=right_registry, telemetry=right_telemetry).execute(
 
 tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_persona_integration
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_bootstrap_golden.py:160: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_bootstrap_golden.py:160: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     result = persona_adapter.execute(
 
 tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_ir_integration_stubbed
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_bootstrap_golden.py:180: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_bootstrap_golden.py:180: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     result = ScenaExecutionAdapter(registry=registry).execute(
 
 tests/golden/test_sutarti_scena_execution_graph_golden.py::test_golden_deterministic_graph_execution_and_envelopes
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_execution_graph_golden.py:162: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_execution_graph_golden.py:162: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     left = ScenaExecutionAdapter(registry=left_registry, telemetry=telemetry_left).execute(
 
 tests/golden/test_sutarti_scena_execution_graph_golden.py::test_golden_deterministic_graph_execution_and_envelopes
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_execution_graph_golden.py:169: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_execution_graph_golden.py:169: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     right = ScenaExecutionAdapter(registry=right_registry, telemetry=telemetry_right).execute(
 
 tests/golden/test_sutarti_scena_execution_graph_golden.py::test_golden_deterministic_graph_persona_and_ir_integration
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_execution_graph_golden.py:196: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_execution_graph_golden.py:196: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     persona_result = scena_adapter.execute(
 
 tests/golden/test_sutarti_scena_execution_graph_golden.py::test_golden_deterministic_graph_persona_and_ir_integration
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_execution_graph_golden.py:204: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_execution_graph_golden.py:204: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     ir_result = scena_adapter.execute(
 
 tests/golden/test_sutarti_scena_ir_integration_golden.py::test_golden_scena_to_ir_invocation_and_envelope_identity
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_ir_integration_golden.py:76: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_ir_integration_golden.py:76: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     result = adapter.execute(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

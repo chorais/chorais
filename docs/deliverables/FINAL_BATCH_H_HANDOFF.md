@@ -41,7 +41,7 @@
 
 5. **HITL-3-BATCH-H-DOCUMENTS.md** (400 lines)
    - Complete document inventory
-   - Reading paths by role (GC, Calum, future teams)
+   - Reading paths by role (GC, fig, future teams)
    - Cross-document navigation
    - Statistics and status tracking
 
@@ -194,7 +194,7 @@ RC-0 Release (Q4 2026)
 - [x] DECOR analysis — Design checklist for H.1–H.4
 - [x] Session log template — Progress tracking
 
-**For Calum (Tech Lead):**
+**For fig (Tech Lead):**
 - [x] HITL-3-READINESS-SUMMARY.md — Readiness confirmation (20 min read)
 - [x] 4 design questions (need answers before H.1)
 - [x] Session log template — Weekly review structure
@@ -280,7 +280,7 @@ RC-0 Release (Q4 2026)
 ### Team Readiness ✅
 - [x] Batch H.1–H.6 scope clear
 - [x] Success criteria defined
-- [x] Team roles assigned (GC = impl, Calum = tech lead)
+- [x] Team roles assigned (GC = impl, fig = tech lead)
 - [x] Weekly checkpoint cadence established
 - [x] Critical path identified (H.4 → H.5)
 
@@ -289,7 +289,7 @@ RC-0 Release (Q4 2026)
 ## 🚀 Next Actions
 
 ### Before H.1 Begins (This Week)
-1. **Calum (30 min):** Answer 4 design questions
+1. **fig (30 min):** Answer 4 design questions
 2. **GC (90 min):** Read 3 key documents (README, ARCHITECTURAL_UNDERSTANDING, BRANCH_VISION sections 1–2)
 3. **Team (15 min):** Brief kickoff sync
 
@@ -353,9 +353,8 @@ conversation_history/HITL-3-Batch-H/
 ---
 
 **Handoff Status:** ✅ Complete  
-**Prepared By:** Tech Lead (Calum)  
+**Prepared By:** Tech Lead (fig)  
 **For:** GC (Implementation Agent), Batch H Team  
 **Date:** 2026-09-17
 
 **Ready for:** H.1 Kickoff Tomorrow
-

@@ -1,6 +1,6 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.12.3, pytest-9.0.2, pluggy-1.6.0
-rootdir: /home/calum/dev/chorais
+rootdir: $PROJECT_ROOT
 configfile: pyproject.toml
 plugins: timeout-2.4.0
 timeout: 30.0s
@@ -580,8 +580,8 @@ self = <tests.unit.test_chorus_error_propagation_semantics_x55c22.TestX55C22Dete
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:263: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:263:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:13713: in build_chorus_error_propagation_canonical
     validation = validate_chorus_error_propagation_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -634,7 +634,7 @@ chorais/runtime/orchestration/common.py:28: in to_jsonable
        ^^^^^^^^^^^^^^^^^^^^^^^^^^
 <frozen abc>:119: in __instancecheck__
     ???
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 cls = <class 'collections.abc.Mapping'>, subclass = <class 'mappingproxy'>
 
@@ -648,8 +648,8 @@ self = <tests.unit.test_chorus_error_propagation_semantics_x55c22.TestX55C22Dete
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:272: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:272:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:13666: in validate_chorus_error_propagation_semantics
     retry_semantics = build_chorus_retry_semantics(canonical, registries=registries, filename=filename)
                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -710,7 +710,7 @@ chorais/runtime/orchestration/common.py:28: in to_jsonable
     ???
 <frozen abc>:123: in __subclasscheck__
     ???
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 cls = <class 'collections.abc.Mapping'>, C = <class 'mappingproxy'>
 
@@ -724,8 +724,8 @@ self = <tests.unit.test_chorus_error_propagation_semantics_x55c22.TestX55C22Clas
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:285: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:285:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:13713: in build_chorus_error_propagation_canonical
     validation = validate_chorus_error_propagation_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -774,7 +774,7 @@ chorais/runtime/orchestration_legacy_surface.py:5548: in build_chorus_scena_lowe
 chorais/runtime/orchestration_legacy_surface.py:5524: in build_chorus_scena_lowering_canonical
     scena_graph_id=_derive_chorus_scena_id_from_canonical(canonical.canonical_hash),
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 canonical_hash = 'c98b9c71df677365129487a98791b4f65607397e867315648d7f5e520cbfc8b4'
 
@@ -788,8 +788,8 @@ self = <tests.unit.test_chorus_error_propagation_semantics_x55c22.TestX55C22Clas
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:307: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:307:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:13666: in validate_chorus_error_propagation_semantics
     retry_semantics = build_chorus_retry_semantics(canonical, registries=registries, filename=filename)
                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -853,7 +853,7 @@ chorais/runtime/orchestration/common.py:15: in freeze_mapping
 chorais/runtime/orchestration/common.py:23: in freeze_value
     return tuple(freeze_value(v) for v in value)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 .0 = <tuple_iterator object at 0x77cdeac47df0>
 
@@ -868,8 +868,8 @@ self = <tests.unit.test_chorus_error_propagation_semantics_x55c22.TestX55C22Retr
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:329: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:329:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:13713: in build_chorus_error_propagation_canonical
     validation = validate_chorus_error_propagation_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -945,7 +945,7 @@ chorais/runtime/orchestration/common.py:31: in to_jsonable
 chorais/runtime/orchestration/common.py:28: in to_jsonable
     if isinstance(value, Mapping):
        ^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 cls = <class 'collections.abc.Mapping'>, instance = 'draft'
 
@@ -959,8 +959,8 @@ self = <tests.unit.test_chorus_error_propagation_semantics_x55c22.TestX55C22Retr
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:338: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:338:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:13713: in build_chorus_error_propagation_canonical
     validation = validate_chorus_error_propagation_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1017,7 +1017,7 @@ chorais/runtime/orchestration_legacy_surface.py:4811: in build_chorus_annotation
 chorais/runtime/orchestration_legacy_surface.py:3984: in build_chorus_expansion_semantics
     projected_governance = _as_mapping(expansion_canonical.ir_resolution_projection.get("governance"))
                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = mappingproxy({'profile': 'strict', 'replay_allowed_terminations': ('success/terminal_stage_reached', 'error/provider_e... 'replay_required_capabilities': ('audit',), 'replay_user_interrupt_behavior': 'preserve', 'safety_posture': 'strict'})
 
@@ -1034,8 +1034,8 @@ self = <tests.unit.test_chorus_error_propagation_semantics_x55c22.TestX55C22Retr
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:318: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:318:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:13713: in build_chorus_error_propagation_canonical
     validation = validate_chorus_error_propagation_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1112,7 +1112,7 @@ chorais/runtime/orchestration/common.py:15: in freeze_mapping
 chorais/runtime/orchestration/common.py:23: in freeze_value
     return tuple(freeze_value(v) for v in value)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 .0 = <list_iterator object at 0x77cdee1b37f0>
 
@@ -1127,8 +1127,8 @@ self = <tests.unit.test_chorus_error_propagation_semantics_x55c22.TestX55C22Tran
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:386: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:386:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:13713: in build_chorus_error_propagation_canonical
     validation = validate_chorus_error_propagation_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1201,7 +1201,7 @@ chorais/runtime/orchestration/common.py:21: in freeze_value
 chorais/runtime/orchestration/common.py:15: in freeze_mapping
     frozen[str(key)] = freeze_value(value[key])
                        ^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = 'ask'
 
@@ -1215,8 +1215,8 @@ self = <tests.unit.test_chorus_error_propagation_semantics_x55c22.TestX55C22Tran
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:359: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:359:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:13713: in build_chorus_error_propagation_canonical
     validation = validate_chorus_error_propagation_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1268,7 +1268,7 @@ chorais/runtime/orchestration_legacy_surface.py:10406: in _merge_surface_layers
 chorais/runtime/orchestration/common.py:46: in merge_python_values
     merged[key_s] = merge_python_values(merged[key_s], value)
                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 base = {'profile': 'strict', 'replay_allowed_terminations': ['success/terminal_stage_reached', 'error/provider_error', 'error...', 'user_interrupt/user_cancelled_execution'], 'replay_cleanup_behavior': 'strict', 'replay_policy': 'restricted', ...}
 override = {'profile': 'strict', 'replay_allowed_terminations': ['success/terminal_stage_reached', 'error/provider_error', 'error...', 'user_interrupt/user_cancelled_execution'], 'replay_cleanup_behavior': 'strict', 'replay_policy': 'restricted', ...}
@@ -1286,8 +1286,8 @@ self = <tests.unit.test_chorus_error_propagation_semantics_x55c22.TestX55C22Prec
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:398: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:398:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:13713: in build_chorus_error_propagation_canonical
     validation = validate_chorus_error_propagation_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1340,7 +1340,7 @@ chorais/runtime/orchestration_legacy_surface.py:10406: in _merge_surface_layers
 chorais/runtime/orchestration/common.py:46: in merge_python_values
     merged[key_s] = merge_python_values(merged[key_s], value)
                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 base = {'owner': 'ops'}, override = {'owner': 'ops'}
 
@@ -1361,8 +1361,8 @@ self = <tests.unit.test_chorus_error_propagation_semantics_x55c22.TestX55C22Prec
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:418: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:418:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:13713: in build_chorus_error_propagation_canonical
     validation = validate_chorus_error_propagation_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1408,7 +1408,7 @@ chorais/runtime/orchestration_legacy_surface.py:1729: in __post_init__
 chorais/runtime/orchestration/common.py:15: in freeze_mapping
     frozen[str(key)] = freeze_value(value[key])
                        ^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = {'annotation_refs': ['error_propagation'], 'deterministic': True, 'edge_effects': {}, 'effects': {'context': {}, 'execution': {}, 'expansions': {}, 'governance': {}, ...}, ...}
 
@@ -1425,8 +1425,8 @@ self = <tests.unit.test_chorus_error_propagation_semantics_x55c22.TestX55C22Prec
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:408: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:408:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:13713: in build_chorus_error_propagation_canonical
     validation = validate_chorus_error_propagation_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1480,7 +1480,7 @@ chorais/runtime/orchestration/common.py:15: in freeze_mapping
 chorais/runtime/orchestration/common.py:21: in freeze_value
     return freeze_mapping({str(k): v for k, v in value.items()})
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = {'clusters': {'review': {'context': {}, 'persona_members': ['Analyst@1.0']}}, 'ephemeral_scopes': ['scratch'], 'personas': {'ask': {'memory_refs': []}}, 'redaction_rules': ['mask_secrets'], ...}
 
@@ -1499,8 +1499,8 @@ self = <tests.unit.test_chorus_error_propagation_semantics_x55c22.TestX55C22Repl
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:431: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:431:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:13713: in build_chorus_error_propagation_canonical
     validation = validate_chorus_error_propagation_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1559,7 +1559,7 @@ chorais/runtime/orchestration/common.py:36: in stable_hash
 /usr/lib/python3.12/json/encoder.py:200: in encode
     chunks = self.iterencode(o, _one_shot=True)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <json.encoder.JSONEncoder object at 0x77cdee94c9e0>
 o = {'annotation_semantics_hash': '5144606b4934c6c38930c075d419dbbf19931e087ea30dacc2f12816c5baa2b5', 'concerns': [], 'dc_...: {'max_transitions': 100, 'termination_reason': 'terminal_stage_reached', 'termination_state': 'success'}}, ...}, ...}
@@ -1568,12 +1568,12 @@ _one_shot = True
     def iterencode(self, o, _one_shot=False):
         """Encode the given object and yield each string
         representation as available.
-    
+
         For example::
-    
+
             for chunk in JSONEncoder().iterencode(bigobject):
                 mysocket.write(chunk)
-    
+
         """
         if self.check_circular:
             markers = {}
@@ -1583,13 +1583,13 @@ _one_shot = True
             _encoder = encode_basestring_ascii
         else:
             _encoder = encode_basestring
-    
+
         def floatstr(o, allow_nan=self.allow_nan,
                 _repr=float.__repr__, _inf=INFINITY, _neginf=-INFINITY):
             # Check for specials.  Note that this type of test is processor
             # and/or platform-specific, so do tests which don't depend on the
             # internals.
-    
+
             if o != o:
                 text = 'NaN'
             elif o == _inf:
@@ -1598,15 +1598,15 @@ _one_shot = True
                 text = '-Infinity'
             else:
                 return _repr(o)
-    
+
             if not allow_nan:
                 raise ValueError(
                     "Out of range float values are not JSON compliant: " +
                     repr(o))
-    
+
             return text
-    
-    
+
+
         if (_one_shot and c_make_encoder is not None
                 and self.indent is None):
             _iterencode = c_make_encoder(
@@ -1629,8 +1629,8 @@ self = <tests.unit.test_chorus_error_propagation_semantics_x55c22.TestX55C22Repl
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:442: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:442:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:13713: in build_chorus_error_propagation_canonical
     validation = validate_chorus_error_propagation_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1704,7 +1704,7 @@ chorais/runtime/orchestration/common.py:15: in freeze_mapping
 chorais/runtime/orchestration/common.py:21: in freeze_value
     return freeze_mapping({str(k): v for k, v in value.items()})
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = {}
 
@@ -1721,8 +1721,8 @@ self = <tests.unit.test_chorus_error_propagation_semantics_x55c22.TestX55C22Buil
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:459: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_error_propagation_semantics_x55c22.py:459:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:13713: in build_chorus_error_propagation_canonical
     validation = validate_chorus_error_propagation_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1774,7 +1774,7 @@ chorais/runtime/orchestration/common.py:29: in to_jsonable
     timeout_sigalrm(item, settings)
 .venv/lib/python3.12/site-packages/pytest_timeout.py:502: in timeout_sigalrm
     pytest.fail(PYTEST_FAILURE_MESSAGE % settings.timeout)
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
     def __call__(self, reason: str = "", pytrace: bool = True) -> NoReturn:
         __tracebackhide__ = True
@@ -1788,8 +1788,8 @@ self = <tests.unit.test_chorus_replay_governance_semantics_x55c201.TestX55C201Re
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:214: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:214:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12182: in build_chorus_replay_governance_canonical
     validation = validate_chorus_replay_governance_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1831,7 +1831,7 @@ chorais/runtime/orchestration_legacy_surface.py:3923: in build_chorus_expansion_
 chorais/runtime/orchestration_legacy_surface.py:3865: in validate_chorus_expansion_semantics
     "providers": _to_jsonable(canonical.providers_surface),
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = mappingproxy({'default': 'openai'})
 
@@ -1845,8 +1845,8 @@ self = <tests.unit.test_chorus_replay_governance_semantics_x55c201.TestX55C201Re
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:223: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:223:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12211: in build_chorus_replay_governance_semantics
     replay_governance_canonical = build_chorus_replay_governance_canonical(
 chorais/runtime/orchestration_legacy_surface.py:12182: in build_chorus_replay_governance_canonical
@@ -1901,7 +1901,7 @@ chorais/runtime/orchestration/common.py:21: in freeze_value
 chorais/runtime/orchestration/common.py:15: in freeze_mapping
     frozen[str(key)] = freeze_value(value[key])
                        ^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = mappingproxy({'initial_delay': '500ms', 'jitter': 'none', 'max_attempts': 3, 'max_delay': '30s', 'mode': 'fixed', 'multiplier': 2.0, 'non_retryable_errors': ('safety_violation',), 'retryable_errors': ('provider_timeout', 'network_error')})
 
@@ -1918,8 +1918,8 @@ self = <tests.unit.test_chorus_replay_governance_semantics_x55c201.TestX55C201Re
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:302: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:302:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12182: in build_chorus_replay_governance_canonical
     validation = validate_chorus_replay_governance_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1970,7 +1970,7 @@ chorais/runtime/orchestration_legacy_surface.py:21254: in _is_scena_lowerable
 chorais/runtime/orchestration_legacy_surface.py:21254: in <genexpr>
     return all(_is_scena_lowerable(k) and _is_scena_lowerable(v) for k, v in value.items())
                                           ^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = {'@replay': {'replay_allowed_terminations': ['success/terminal_stage_reached']}}
 
@@ -1984,8 +1984,8 @@ self = <tests.unit.test_chorus_replay_governance_semantics_x55c201.TestX55C201Re
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:311: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:311:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12182: in build_chorus_replay_governance_canonical
     validation = validate_chorus_replay_governance_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2026,7 +2026,7 @@ chorais/runtime/orchestration_legacy_surface.py:3875: in validate_chorus_expansi
 chorais/runtime/orchestration/common.py:66: in as_mapping
     if isinstance(value, Mapping):
        ^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 cls = <class 'collections.abc.Mapping'>
 instance = mappingproxy({'profile': 'strict', 'replay_allowed_terminations': ('success/terminal_stage_reached', 'error/provider_e... 'replay_required_capabilities': ('audit',), 'replay_user_interrupt_behavior': 'preserve', 'safety_posture': 'strict'})
@@ -2041,8 +2041,8 @@ self = <tests.unit.test_chorus_replay_governance_semantics_x55c201.TestX55C201Re
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:284: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:284:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12182: in build_chorus_replay_governance_canonical
     validation = validate_chorus_replay_governance_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2089,7 +2089,7 @@ chorais/runtime/orchestration_legacy_surface.py:21254: in _is_scena_lowerable
 chorais/runtime/orchestration_legacy_surface.py:21254: in <genexpr>
     return all(_is_scena_lowerable(k) and _is_scena_lowerable(v) for k, v in value.items())
                                           ^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = {'initial_delay': '500ms', 'jitter': 'none', 'max_attempts': 3, 'max_delay': '30s', ...}
 
@@ -2103,8 +2103,8 @@ self = <tests.unit.test_chorus_replay_governance_semantics_x55c201.TestX55C201Re
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:320: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:320:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12182: in build_chorus_replay_governance_canonical
     validation = validate_chorus_replay_governance_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2147,7 +2147,7 @@ chorais/runtime/orchestration/common.py:31: in to_jsonable
 chorais/runtime/orchestration/common.py:28: in to_jsonable
     if isinstance(value, Mapping):
        ^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 cls = <class 'collections.abc.Mapping'>, instance = 'alpha'
 
@@ -2161,8 +2161,8 @@ self = <tests.unit.test_chorus_replay_governance_semantics_x55c201.TestX55C201Re
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:417: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:417:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12182: in build_chorus_replay_governance_canonical
     validation = validate_chorus_replay_governance_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2195,7 +2195,7 @@ chorais/runtime/orchestration_legacy_surface.py:5509: in build_chorus_scena_lowe
     validation = validate_chorus_scena_lowering_semantics(
 chorais/runtime/orchestration_legacy_surface.py:5439: in validate_chorus_scena_lowering_semantics
     stages, stage_id_map = _build_chorus_scena_stages(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 canonical = ChorusCanonical(chorus_id='MainChorus@1.0', name='MainChorus', version='1.0', orchestration_graph=OrchestrationGraph(n...s'}), annotations=mappingproxy({})), canonical_hash='31053dcc1ea0292423cb90c3463256aec54a2bfd2995914cf8ff95a6b199bc86')
 base_scena_graph = {'chorus_id': 'MainChorus@1.0', 'stages': [{'config': {'chorus_id': 'MainChorus@1.0', 'context': {'topic': 'analysis'}... 'name': 'review', 'type': 'cluster'}], 'transitions': [{'from': 'chorus_persona_ask', 'to': 'chorus_cluster_review'}]}
@@ -2213,7 +2213,7 @@ base_scena_graph = {'chorus_id': 'MainChorus@1.0', 'stages': [{'config': {'choru
     ) -> tuple[tuple[Mapping[str, Any], ...], Mapping[str, str]]:
         stages_out: list[Mapping[str, Any]] = []
         stage_id_map: dict[str, str] = {}
-    
+
         expansion_projection = (
             _as_mapping(expansion_semantics.expansion_canonical.ir_resolution_projection)
             if expansion_semantics is not None
@@ -2234,7 +2234,7 @@ base_scena_graph = {'chorus_id': 'MainChorus@1.0', 'stages': [{'config': {'choru
             if expansion_semantics is not None
             else {}
         )
-    
+
 >       for stage in base_scena_graph.get("stages", ()):
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: Timeout (>30.0s) from pytest-timeout.
@@ -2246,8 +2246,8 @@ self = <tests.unit.test_chorus_replay_governance_semantics_x55c201.TestX55C201Re
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:408: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:408:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12182: in build_chorus_replay_governance_canonical
     validation = validate_chorus_replay_governance_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2285,7 +2285,7 @@ chorais/runtime/orchestration_legacy_surface.py:1437: in __post_init__
 chorais/runtime/orchestration/common.py:15: in freeze_mapping
     frozen[str(key)] = freeze_value(value[key])
                        ^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = {}
 
@@ -2299,8 +2299,8 @@ self = <tests.unit.test_chorus_replay_governance_semantics_x55c201.TestX55C201Re
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:427: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_replay_governance_semantics_x55c201.py:427:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12141: in validate_chorus_replay_governance_semantics
     memory_semantics = build_chorus_memory_isolation_propagation_semantics(canonical, registries=registries, filename=filename)
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2354,7 +2354,7 @@ chorais/runtime/orchestration/common.py:21: in freeze_value
 chorais/runtime/orchestration/common.py:15: in freeze_mapping
     frozen[str(key)] = freeze_value(value[key])
                        ^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = ['provider_timeout', 'network_error']
 
@@ -2373,13 +2373,13 @@ self = <tests.unit.test_chorus_retry_semantics_x55c202.TestX55C202RetryDetermini
 
     def test_retry_semantics_is_deterministic(self) -> None:
         canonical = _build_canonical(_chorus_effective())
-    
+
         first = build_chorus_retry_semantics(canonical, registries=_retry_registries())
 >       second = build_chorus_retry_semantics(canonical, registries=_retry_registries())
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/unit/test_chorus_retry_semantics_x55c202.py:221: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_chorus_retry_semantics_x55c202.py:221:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:11521: in build_chorus_retry_semantics
     retry_canonical = build_chorus_retry_canonical(canonical, registries=registries, filename=filename)
                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2423,7 +2423,7 @@ chorais/runtime/orchestration/common.py:29: in to_jsonable
 chorais/runtime/orchestration/common.py:31: in to_jsonable
     return [to_jsonable(v) for v in value]
             ^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = 'provider:invoke'
 
@@ -2437,8 +2437,8 @@ self = <tests.unit.test_chorus_termination_semantics_x55c21.TestX55C21Terminatio
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_termination_semantics_x55c21.py:251: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_termination_semantics_x55c21.py:251:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12953: in build_chorus_termination_canonical
     validation = validate_chorus_termination_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2484,7 +2484,7 @@ chorais/runtime/orchestration_legacy_surface.py:4787: in build_chorus_annotation
     return ChorusAnnotationCanonical(
 <string>:12: in __init__
     ???
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = ChorusAnnotationCanonical(chorus_id='MainChorus@1.0', annotation_refs=(), annotation_params=mappingproxy({}), resolved...proxy({'edges': (mappingproxy({'from': 'ask', 'to': 'review'}),)}), 'schedule': mappingproxy({})}), annotation_hash='')
 
@@ -2525,8 +2525,8 @@ self = <tests.unit.test_chorus_termination_semantics_x55c21.TestX55C21Terminatio
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_termination_semantics_x55c21.py:260: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_termination_semantics_x55c21.py:260:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12983: in build_chorus_termination_semantics
     termination_canonical = build_chorus_termination_canonical(canonical, registries=registries, filename=filename)
                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2589,7 +2589,7 @@ chorais/runtime/orchestration/common.py:36: in stable_hash
 /usr/lib/python3.12/json/encoder.py:200: in encode
     chunks = self.iterencode(o, _one_shot=True)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <json.encoder.JSONEncoder object at 0x77cdea608f80>
 o = {'assemblies_surface': {'alpha': {'name': 'AlphaPipeline', 'uses': {}, 'version': '1.0'}}, 'chorus_id': 'MainChorus@1....hemeral_scopes': ['scratch'], 'personas': {'ask': {'memory_refs': []}}, 'redaction_rules': ['mask_secrets'], ...}, ...}
@@ -2598,12 +2598,12 @@ _one_shot = True
     def iterencode(self, o, _one_shot=False):
         """Encode the given object and yield each string
         representation as available.
-    
+
         For example::
-    
+
             for chunk in JSONEncoder().iterencode(bigobject):
                 mysocket.write(chunk)
-    
+
         """
         if self.check_circular:
             markers = {}
@@ -2613,13 +2613,13 @@ _one_shot = True
             _encoder = encode_basestring_ascii
         else:
             _encoder = encode_basestring
-    
+
         def floatstr(o, allow_nan=self.allow_nan,
                 _repr=float.__repr__, _inf=INFINITY, _neginf=-INFINITY):
             # Check for specials.  Note that this type of test is processor
             # and/or platform-specific, so do tests which don't depend on the
             # internals.
-    
+
             if o != o:
                 text = 'NaN'
             elif o == _inf:
@@ -2628,15 +2628,15 @@ _one_shot = True
                 text = '-Infinity'
             else:
                 return _repr(o)
-    
+
             if not allow_nan:
                 raise ValueError(
                     "Out of range float values are not JSON compliant: " +
                     repr(o))
-    
+
             return text
-    
-    
+
+
         if (_one_shot and c_make_encoder is not None
                 and self.indent is None):
             _iterencode = c_make_encoder(
@@ -2659,8 +2659,8 @@ self = <tests.unit.test_chorus_termination_semantics_x55c21.TestX55C21Terminatio
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_termination_semantics_x55c21.py:271: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_termination_semantics_x55c21.py:271:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12953: in build_chorus_termination_canonical
     validation = validate_chorus_termination_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2720,7 +2720,7 @@ chorais/runtime/orchestration/common.py:31: in to_jsonable
 chorais/runtime/orchestration/common.py:28: in to_jsonable
     if isinstance(value, Mapping):
        ^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 cls = <class 'collections.abc.Mapping'>, instance = 'safety_violation'
 
@@ -2734,8 +2734,8 @@ self = <tests.unit.test_chorus_termination_semantics_x55c21.TestX55C21Terminatio
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_termination_semantics_x55c21.py:301: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_termination_semantics_x55c21.py:301:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12907: in validate_chorus_termination_semantics
     retry_semantics = build_chorus_retry_semantics(canonical, registries=registries, filename=filename)
                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2784,7 +2784,7 @@ chorais/runtime/orchestration_legacy_surface.py:2940: in build_chorus_governance
     governance_canonical = build_chorus_governance_canonical(
 chorais/runtime/orchestration_legacy_surface.py:2920: in build_chorus_governance_canonical
     return ChorusGovernanceCanonical(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <[AttributeError("'ChorusGovernanceCanonical' object has no attribute 'override_rules'") raised in repr()] ChorusGovernanceCanonical object at 0x77cdea9e4040>
 chorus_id = 'MainChorus@1.0', governance_profile = 'strict'
@@ -2805,8 +2805,8 @@ self = <tests.unit.test_chorus_termination_semantics_x55c21.TestX55C21InterruptA
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_termination_semantics_x55c21.py:328: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_termination_semantics_x55c21.py:328:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12953: in build_chorus_termination_canonical
     validation = validate_chorus_termination_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2856,7 +2856,7 @@ chorais/runtime/orchestration_legacy_surface.py:5618: in build_chorus_scena_lowe
 chorais/runtime/orchestration_legacy_surface.py:1737: in __post_init__
     "scena_graph": _to_jsonable(self.scena_graph),
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = mappingproxy({'allow': mappingproxy({}), 'annotation_surface': mappingproxy({'annotation_hash': '3e3dcbebe4c19fb33feb8..., mappingproxy({'from': 'chorus_persona_ask', 'kind': 'goto', 'source': 'hard-edge', 'to': 'chorus_cluster_review'}))})
 
@@ -2873,8 +2873,8 @@ self = <tests.unit.test_chorus_termination_semantics_x55c21.TestX55C21InterruptA
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_termination_semantics_x55c21.py:321: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_termination_semantics_x55c21.py:321:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12953: in build_chorus_termination_canonical
     validation = validate_chorus_termination_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2940,7 +2940,7 @@ chorais/runtime/orchestration/common.py:23: in <genexpr>
 chorais/runtime/orchestration/common.py:20: in freeze_value
     if isinstance(value, Mapping):
        ^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 cls = <class 'collections.abc.Mapping'>, instance = 'mask_secrets'
 
@@ -2954,8 +2954,8 @@ self = <tests.unit.test_chorus_termination_semantics_x55c21.TestX55C21LimitsRetr
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_termination_semantics_x55c21.py:353: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_termination_semantics_x55c21.py:353:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12907: in validate_chorus_termination_semantics
     retry_semantics = build_chorus_retry_semantics(canonical, registries=registries, filename=filename)
                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -3020,7 +3020,7 @@ chorais/runtime/orchestration/common.py:36: in stable_hash
 /usr/lib/python3.12/json/encoder.py:200: in encode
     chunks = self.iterencode(o, _one_shot=True)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <json.encoder.JSONEncoder object at 0x77cdeef114f0>
 o = {'concerns': [], 'dc_ticket_draft': '', 'metadata_hash': 'ab18472e84a5b6acdf274090806817c890d8623686063f47713447ff50d8...ers': {'review': {}}, 'context': {'ephemeral_keys': ['draft'], 'topic': 'analysis'}, 'expansions': {}, ...}, ...}, ...}
@@ -3029,12 +3029,12 @@ _one_shot = True
     def iterencode(self, o, _one_shot=False):
         """Encode the given object and yield each string
         representation as available.
-    
+
         For example::
-    
+
             for chunk in JSONEncoder().iterencode(bigobject):
                 mysocket.write(chunk)
-    
+
         """
         if self.check_circular:
             markers = {}
@@ -3044,13 +3044,13 @@ _one_shot = True
             _encoder = encode_basestring_ascii
         else:
             _encoder = encode_basestring
-    
+
         def floatstr(o, allow_nan=self.allow_nan,
                 _repr=float.__repr__, _inf=INFINITY, _neginf=-INFINITY):
             # Check for specials.  Note that this type of test is processor
             # and/or platform-specific, so do tests which don't depend on the
             # internals.
-    
+
             if o != o:
                 text = 'NaN'
             elif o == _inf:
@@ -3059,15 +3059,15 @@ _one_shot = True
                 text = '-Infinity'
             else:
                 return _repr(o)
-    
+
             if not allow_nan:
                 raise ValueError(
                     "Out of range float values are not JSON compliant: " +
                     repr(o))
-    
+
             return text
-    
-    
+
+
         if (_one_shot and c_make_encoder is not None
                 and self.indent is None):
             _iterencode = c_make_encoder(
@@ -3090,8 +3090,8 @@ self = <tests.unit.test_chorus_termination_semantics_x55c21.TestX55C21LimitsRetr
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_termination_semantics_x55c21.py:378: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_termination_semantics_x55c21.py:378:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12953: in build_chorus_termination_canonical
     validation = validate_chorus_termination_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -3172,7 +3172,7 @@ chorais/runtime/orchestration/common.py:31: in to_jsonable
 chorais/runtime/orchestration/common.py:28: in to_jsonable
     if isinstance(value, Mapping):
        ^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 cls = <class 'collections.abc.Mapping'>, instance = 'scratch'
 
@@ -3186,8 +3186,8 @@ self = <tests.unit.test_chorus_termination_semantics_x55c21.TestX55C21LimitsRetr
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_termination_semantics_x55c21.py:358: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_termination_semantics_x55c21.py:358:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12953: in build_chorus_termination_canonical
     validation = validate_chorus_termination_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -3256,7 +3256,7 @@ chorais/runtime/orchestration/common.py:28: in to_jsonable
     ???
 <frozen abc>:123: in __subclasscheck__
     ???
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 cls = <class 'collections.abc.Mapping'>, C = <class 'mappingproxy'>
 
@@ -3270,8 +3270,8 @@ self = <tests.unit.test_chorus_termination_semantics_x55c21.TestX55C21Terminatio
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_termination_semantics_x55c21.py:395: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_termination_semantics_x55c21.py:395:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12953: in build_chorus_termination_canonical
     validation = validate_chorus_termination_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -3334,7 +3334,7 @@ chorais/runtime/orchestration/common.py:29: in to_jsonable
 chorais/runtime/orchestration/common.py:29: in to_jsonable
     return {str(k): to_jsonable(v) for k, v in value.items()}
                     ^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = 'none'
 
@@ -3348,8 +3348,8 @@ self = <tests.unit.test_chorus_termination_semantics_x55c21.TestX55C21Terminatio
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_termination_semantics_x55c21.py:415: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_termination_semantics_x55c21.py:415:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12953: in build_chorus_termination_canonical
     validation = validate_chorus_termination_semantics(canonical, registries=registries, filename=filename)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -3430,7 +3430,7 @@ chorais/runtime/orchestration/common.py:19: in freeze_value
     timeout_sigalrm(item, settings)
 .venv/lib/python3.12/site-packages/pytest_timeout.py:502: in timeout_sigalrm
     pytest.fail(PYTEST_FAILURE_MESSAGE % settings.timeout)
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
     def __call__(self, reason: str = "", pytrace: bool = True) -> NoReturn:
         __tracebackhide__ = True
@@ -3444,8 +3444,8 @@ self = <tests.unit.test_chorus_termination_semantics_x55c21.TestX55C21Terminatio
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_termination_semantics_x55c21.py:387: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_termination_semantics_x55c21.py:387:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:12907: in validate_chorus_termination_semantics
     retry_semantics = build_chorus_retry_semantics(canonical, registries=registries, filename=filename)
                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -3517,7 +3517,7 @@ chorais/runtime/orchestration/common.py:29: in to_jsonable
 chorais/runtime/orchestration/common.py:31: in to_jsonable
     return [to_jsonable(v) for v in value]
             ^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = 'success/terminal_stage_reached'
 
@@ -3531,8 +3531,8 @@ self = <tests.unit.test_chorus_transition_semantics_x55c19.TestChorusTransitionS
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_chorus_transition_semantics_x55c19.py:211: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_chorus_transition_semantics_x55c19.py:211:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/runtime/orchestration_legacy_surface.py:9781: in build_chorus_transition_semantics
     provider_semantics = build_chorus_provider_invocation_semantics(canonical, registries=registries, filename=filename)
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -3594,7 +3594,7 @@ chorais/runtime/orchestration/common.py:15: in freeze_mapping
 chorais/runtime/orchestration/common.py:21: in freeze_value
     return freeze_mapping({str(k): v for k, v in value.items()})
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = {'restrictions': {}, 'safety_posture': None}
 
@@ -3615,37 +3615,37 @@ self = <tests.unit.test_cli_run_chord_x5410e.TestChordCliRunX5410E testMethod=te
     def test_cli_run_ingestion_error_returns_1(self) -> None:
 >       with patch("chord.cli.run_chord_file", side_effect=ChordParseError("bad parse", filename="x.chord")):
 
-tests/unit/test_cli_run_chord_x5410e.py:77: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_cli_run_chord_x5410e.py:77:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /usr/lib/python3.12/unittest/mock.py:1458: in __enter__
     original, local = self.get_original()
                       ^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <unittest.mock._patch object at 0x77cdeae53e60>
 
     def get_original(self):
         target = self.getter()
         name = self.attribute
-    
+
         original = DEFAULT
         local = False
-    
+
         try:
             original = target.__dict__[name]
         except (AttributeError, KeyError):
             original = getattr(target, name, DEFAULT)
         else:
             local = True
-    
+
         if name in _builtins and isinstance(target, ModuleType):
             self.create = True
-    
+
         if not self.create and original is DEFAULT:
 >           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: <module 'chord.cli' from '/home/calum/dev/chorais/chord/cli.py'> does not have the attribute 'run_chord_file'
+E           AttributeError: <module 'chord.cli' from '$PROJECT_ROOT/chord/cli.py'> does not have the attribute 'run_chord_file'
 
 /usr/lib/python3.12/unittest/mock.py:1431: AttributeError
 _____________ TestChordCliRunX5410E.test_cli_run_uses_encoding_arg _____________
@@ -3656,40 +3656,40 @@ self = <tests.unit.test_cli_run_chord_x5410e.TestChordCliRunX5410E testMethod=te
         with tempfile.TemporaryDirectory() as td:
             source_path = Path(td) / "sample.chord"
             source_path.write_text(_valid_source(), encoding="utf-8")
-    
+
 >           with patch("chord.cli.run_chord_file") as mocked:
 
-tests/unit/test_cli_run_chord_x5410e.py:65: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_cli_run_chord_x5410e.py:65:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /usr/lib/python3.12/unittest/mock.py:1458: in __enter__
     original, local = self.get_original()
                       ^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <unittest.mock._patch object at 0x77cdf0a77440>
 
     def get_original(self):
         target = self.getter()
         name = self.attribute
-    
+
         original = DEFAULT
         local = False
-    
+
         try:
             original = target.__dict__[name]
         except (AttributeError, KeyError):
             original = getattr(target, name, DEFAULT)
         else:
             local = True
-    
+
         if name in _builtins and isinstance(target, ModuleType):
             self.create = True
-    
+
         if not self.create and original is DEFAULT:
 >           raise AttributeError(
                 "%s does not have the attribute %r" % (target, name)
             )
-E           AttributeError: <module 'chord.cli' from '/home/calum/dev/chorais/chord/cli.py'> does not have the attribute 'run_chord_file'
+E           AttributeError: <module 'chord.cli' from '$PROJECT_ROOT/chord/cli.py'> does not have the attribute 'run_chord_file'
 
 /usr/lib/python3.12/unittest/mock.py:1431: AttributeError
 ____ test_scena_replay_hashes_stable_across_ingest_persist_retrieve_execute ____
@@ -3702,7 +3702,7 @@ ____ test_scena_replay_hashes_stable_across_ingest_persist_retrieve_execute ____
             .with_pipe("sanitize", lambda x, context=None: x)
             .build()
         )
-    
+
         run_id = "run-x82k-001"
         config = ScenaConfig(
             run_id=run_id,
@@ -3735,7 +3735,7 @@ ____ test_scena_replay_hashes_stable_across_ingest_persist_retrieve_execute ____
             },
             "scena_lifecycle_contract": {"state": "ACTIVE", "storage_tier": "HOT"},
         }
-    
+
         hub.scenas.register(
             run_id,
             config,
@@ -3747,7 +3747,7 @@ ____ test_scena_replay_hashes_stable_across_ingest_persist_retrieve_execute ____
             ),
             metadata_extensions=metadata,
         )
-    
+
         entry = hub.scenas.get_entry(run_id)
         scena_payload = {
             "config": {
@@ -3758,7 +3758,7 @@ ____ test_scena_replay_hashes_stable_across_ingest_persist_retrieve_execute ____
             "metadata_extensions": dict(entry.metadata_extensions),
         }
         ingest_hash = _h(scena_payload)
-    
+
         store = InMemoryScenaPersistenceStore()
         artifact = ScenaStoredArtifact(
             config=config,
@@ -3771,20 +3771,20 @@ ____ test_scena_replay_hashes_stable_across_ingest_persist_retrieve_execute ____
             posture="production",
             registry_hub=hub,
         )
-    
+
         record = persist_scena_artifact(artifact, store, run_id=run_id, governance_context=ctx)
         persist_hash = record.canonical_hash
-    
+
 >       loaded = load_scena(run_id, store, governance_context=ctx)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/unit/test_evaluator_harness_determinism_x82k.py:397: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_evaluator_harness_determinism_x82k.py:397:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/scena/persistence.py:444: in load_scena
     evaluate_retrieval(
 chorais/execution/hub.py:716: in evaluate_scena_persistence_retrieval
     self._run_canonical_evaluator_pipeline(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <chorais.execution.hub.RuntimeRegistryHub object at 0x77cdeebcb7f0>
 
@@ -3871,15 +3871,15 @@ self = <tests.unit.test_pipe_discovery_x81h.TestStdlibPipeManifestIngestion test
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_pipe_discovery_x81h.py:79: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_pipe_discovery_x81h.py:79:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/execution/discovery.py:2555: in build
     pipe_reg.register(
 chorais/pipes/registry.py:81: in register
     super().register(
 chorais/registry/base_registry.py:70: in register
     self._enforce_registration_guards(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <chorais.pipes.registry.PipeRegistry object at 0x77cdedbb5a90>
 
@@ -3894,7 +3894,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdedbb5a90>
     ) -> None:
         protection_contract = normalize_protection_contract(metadata_extensions.get("protection_contract"))
         protection_class = str(protection_contract.get("class") or "").strip().lower()
-    
+
         source_lower = str(source or "").strip().lower()
         namespace_lower = str(namespace or "").strip().lower()
         if namespace_lower == "stdlib" and source_lower not in {
@@ -3907,7 +3907,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdedbb5a90>
             raise ValueError(
                 f"Namespace impersonation blocked for {self.category_name}:{name} (namespace=stdlib, source={source})"
             )
-    
+
         existing_entry = self._entries.get(name)
         if existing_entry is not None:
             existing_contract = normalize_protection_contract(
@@ -3918,7 +3918,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdedbb5a90>
                 raise ValueError(
                     f"Protected core overwrite blocked for {self.category_name}:{name}"
                 )
-    
+
         base_name, version = split_name_and_version(name)
         for existing_name, entry in self._entries.items():
             existing_base, existing_version = split_name_and_version(existing_name)
@@ -3931,7 +3931,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdedbb5a90>
                     f"Protected core version gazumping blocked for {self.category_name}:{name}; "
                     f"existing protected core version is {existing_version}"
                 )
-    
+
         valid_identity, declared_hash, expected_hash = validate_declared_identity_hash(
             category=self.category_name,
             name=name,
@@ -3953,15 +3953,15 @@ self = <tests.unit.test_pipe_discovery_x81h.TestStdlibPipeManifestIngestion test
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_pipe_discovery_x81h.py:58: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_pipe_discovery_x81h.py:58:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/execution/discovery.py:2555: in build
     pipe_reg.register(
 chorais/pipes/registry.py:81: in register
     super().register(
 chorais/registry/base_registry.py:70: in register
     self._enforce_registration_guards(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <chorais.pipes.registry.PipeRegistry object at 0x77cdedbb7c20>
 
@@ -3976,7 +3976,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdedbb7c20>
     ) -> None:
         protection_contract = normalize_protection_contract(metadata_extensions.get("protection_contract"))
         protection_class = str(protection_contract.get("class") or "").strip().lower()
-    
+
         source_lower = str(source or "").strip().lower()
         namespace_lower = str(namespace or "").strip().lower()
         if namespace_lower == "stdlib" and source_lower not in {
@@ -3989,7 +3989,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdedbb7c20>
             raise ValueError(
                 f"Namespace impersonation blocked for {self.category_name}:{name} (namespace=stdlib, source={source})"
             )
-    
+
         existing_entry = self._entries.get(name)
         if existing_entry is not None:
             existing_contract = normalize_protection_contract(
@@ -4000,7 +4000,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdedbb7c20>
                 raise ValueError(
                     f"Protected core overwrite blocked for {self.category_name}:{name}"
                 )
-    
+
         base_name, version = split_name_and_version(name)
         for existing_name, entry in self._entries.items():
             existing_base, existing_version = split_name_and_version(existing_name)
@@ -4013,7 +4013,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdedbb7c20>
                     f"Protected core version gazumping blocked for {self.category_name}:{name}; "
                     f"existing protected core version is {existing_version}"
                 )
-    
+
         valid_identity, declared_hash, expected_hash = validate_declared_identity_hash(
             category=self.category_name,
             name=name,
@@ -4035,15 +4035,15 @@ self = <tests.unit.test_pipe_discovery_x81h.TestWorkspacePipeManifestIngestion t
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_pipe_discovery_x81h.py:145: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_pipe_discovery_x81h.py:145:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/execution/discovery.py:2555: in build
     pipe_reg.register(
 chorais/pipes/registry.py:81: in register
     super().register(
 chorais/registry/base_registry.py:70: in register
     self._enforce_registration_guards(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <chorais.pipes.registry.PipeRegistry object at 0x77cdeadb6e40>
 
@@ -4058,7 +4058,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdeadb6e40>
     ) -> None:
         protection_contract = normalize_protection_contract(metadata_extensions.get("protection_contract"))
         protection_class = str(protection_contract.get("class") or "").strip().lower()
-    
+
         source_lower = str(source or "").strip().lower()
         namespace_lower = str(namespace or "").strip().lower()
         if namespace_lower == "stdlib" and source_lower not in {
@@ -4071,7 +4071,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdeadb6e40>
             raise ValueError(
                 f"Namespace impersonation blocked for {self.category_name}:{name} (namespace=stdlib, source={source})"
             )
-    
+
         existing_entry = self._entries.get(name)
         if existing_entry is not None:
             existing_contract = normalize_protection_contract(
@@ -4082,7 +4082,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdeadb6e40>
                 raise ValueError(
                     f"Protected core overwrite blocked for {self.category_name}:{name}"
                 )
-    
+
         base_name, version = split_name_and_version(name)
         for existing_name, entry in self._entries.items():
             existing_base, existing_version = split_name_and_version(existing_name)
@@ -4095,7 +4095,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdeadb6e40>
                     f"Protected core version gazumping blocked for {self.category_name}:{name}; "
                     f"existing protected core version is {existing_version}"
                 )
-    
+
         valid_identity, declared_hash, expected_hash = validate_declared_identity_hash(
             category=self.category_name,
             name=name,
@@ -4121,8 +4121,8 @@ name = 'project.clean_markdown'
 >           return super().get_entry(name)
                    ^^^^^^^^^^^^^^^^^^^^^^^
 
-chorais/pipes/registry.py:103: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+chorais/pipes/registry.py:103:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <chorais.pipes.registry.PipeRegistry object at 0x77cdeadb4d40>
 name = 'project.clean_markdown'
@@ -4140,12 +4140,12 @@ self = <tests.unit.test_pipe_discovery_x81h.TestWorkspacePipeManifestIngestion t
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_pipe_discovery_x81h.py:115: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_pipe_discovery_x81h.py:115:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/execution/hub.py:382: in get_entry
     entry = getter(name)
             ^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <chorais.pipes.registry.PipeRegistry object at 0x77cdeadb4d40>
 name = 'project.clean_markdown'
@@ -4164,15 +4164,15 @@ self = <tests.unit.test_pipe_discovery_x81h.TestPluginPipeDiscovery testMethod=t
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_pipe_discovery_x81h.py:173: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_pipe_discovery_x81h.py:173:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/execution/discovery.py:2555: in build
     pipe_reg.register(
 chorais/pipes/registry.py:81: in register
     super().register(
 chorais/registry/base_registry.py:70: in register
     self._enforce_registration_guards(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <chorais.pipes.registry.PipeRegistry object at 0x77cdee0c9d60>
 
@@ -4187,7 +4187,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdee0c9d60>
     ) -> None:
         protection_contract = normalize_protection_contract(metadata_extensions.get("protection_contract"))
         protection_class = str(protection_contract.get("class") or "").strip().lower()
-    
+
         source_lower = str(source or "").strip().lower()
         namespace_lower = str(namespace or "").strip().lower()
         if namespace_lower == "stdlib" and source_lower not in {
@@ -4200,7 +4200,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdee0c9d60>
             raise ValueError(
                 f"Namespace impersonation blocked for {self.category_name}:{name} (namespace=stdlib, source={source})"
             )
-    
+
         existing_entry = self._entries.get(name)
         if existing_entry is not None:
             existing_contract = normalize_protection_contract(
@@ -4211,7 +4211,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdee0c9d60>
                 raise ValueError(
                     f"Protected core overwrite blocked for {self.category_name}:{name}"
                 )
-    
+
         base_name, version = split_name_and_version(name)
         for existing_name, entry in self._entries.items():
             existing_base, existing_version = split_name_and_version(existing_name)
@@ -4224,7 +4224,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdee0c9d60>
                     f"Protected core version gazumping blocked for {self.category_name}:{name}; "
                     f"existing protected core version is {existing_version}"
                 )
-    
+
         valid_identity, declared_hash, expected_hash = validate_declared_identity_hash(
             category=self.category_name,
             name=name,
@@ -4246,15 +4246,15 @@ self = <tests.unit.test_pipe_discovery_x81h.TestPipeVisibilityAndDiagnostics tes
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_pipe_discovery_x81h.py:227: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_pipe_discovery_x81h.py:227:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/execution/discovery.py:2555: in build
     pipe_reg.register(
 chorais/pipes/registry.py:81: in register
     super().register(
 chorais/registry/base_registry.py:70: in register
     self._enforce_registration_guards(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <chorais.pipes.registry.PipeRegistry object at 0x77cdeb41d970>
 
@@ -4269,7 +4269,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdeb41d970>
     ) -> None:
         protection_contract = normalize_protection_contract(metadata_extensions.get("protection_contract"))
         protection_class = str(protection_contract.get("class") or "").strip().lower()
-    
+
         source_lower = str(source or "").strip().lower()
         namespace_lower = str(namespace or "").strip().lower()
         if namespace_lower == "stdlib" and source_lower not in {
@@ -4282,7 +4282,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdeb41d970>
             raise ValueError(
                 f"Namespace impersonation blocked for {self.category_name}:{name} (namespace=stdlib, source={source})"
             )
-    
+
         existing_entry = self._entries.get(name)
         if existing_entry is not None:
             existing_contract = normalize_protection_contract(
@@ -4293,7 +4293,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdeb41d970>
                 raise ValueError(
                     f"Protected core overwrite blocked for {self.category_name}:{name}"
                 )
-    
+
         base_name, version = split_name_and_version(name)
         for existing_name, entry in self._entries.items():
             existing_base, existing_version = split_name_and_version(existing_name)
@@ -4306,7 +4306,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdeb41d970>
                     f"Protected core version gazumping blocked for {self.category_name}:{name}; "
                     f"existing protected core version is {existing_version}"
                 )
-    
+
         valid_identity, declared_hash, expected_hash = validate_declared_identity_hash(
             category=self.category_name,
             name=name,
@@ -4328,8 +4328,8 @@ self = <tests.unit.test_pipe_registry_x81g.TestPipeRegistryMetadataValidation te
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_pipe_registry_x81g.py:306: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_pipe_registry_x81g.py:306:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/pipes/registry.py:81: in register
     super().register(
 chorais/registry/base_registry.py:79: in register
@@ -4337,7 +4337,7 @@ chorais/registry/base_registry.py:79: in register
 chorais/core_identity.py:123: in build_identity_contract
     "metadata": _metadata_identity_snapshot(metadata_extensions),
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
     def _metadata_identity_snapshot(metadata_extensions: Mapping[str, Any]) -> dict[str, Any]:
         snapshot: dict[str, Any] = {}
@@ -4355,17 +4355,17 @@ self = <tests.unit.test_registry_entry_authoritative_storage_x81.TestX81Authorit
         safety = SafetyRegistry()
         persona = PersonaRegistry()
         cluster = ClusterRegistry()
-    
+
         memory_caps = MemoryCapabilities(supports_embedding=True)
         safety_caps = SafetyCapabilities(supports_streaming=True)
         persona_caps = PersonaCapabilities(supports_provider_mapping=True)
         cluster_caps = ClusterCapabilities(supports_persona_routing=True)
-    
+
         memory.register("vec", _MemoryAdapter(), capabilities=memory_caps)
         safety.register("safe", _SafetyAdapter(), capabilities=safety_caps)
         persona.register("Analyst@1.0", {"provider": "openai"}, capabilities=persona_caps)
         cluster.register("Review@1.0", {"personas": ["Analyst@1.0"]}, capabilities=cluster_caps)
-    
+
 >       self.assertIs(memory.get_capabilities("vec"), memory_caps)
 E       AssertionError: MemoryCapabilities(supports_embedding=True, supports_persistence=False, supports_retrieval=True, metadata={}) is not MemoryCapabilities(supports_embedding=True, supports_persistence=False, supports_retrieval=True, metadata={})
 
@@ -4381,12 +4381,12 @@ self = <tests.unit.test_registry_entry_authoritative_storage_x81.TestX81Authorit
 >           MemoryRegistry().register("vec", _MemoryAdapter(), capabilities="bad")  # type: ignore[arg-type]
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/unit/test_registry_entry_authoritative_storage_x81.py:212: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_registry_entry_authoritative_storage_x81.py:212:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/memory/registry.py:68: in register
     capabilities=self._with_backend_kind(capabilities, None),
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
     @staticmethod
     def _with_backend_kind(capabilities: MemoryCapabilities | None, backend_kind: str | None) -> MemoryCapabilities | None:
@@ -4418,15 +4418,15 @@ self = <tests.unit.test_runtime_api_freeze_x141.TestRuntimeAPIFreezeX141 testMet
     def test_runtime_symbols_exact_match_manifest(self) -> None:
 >       self.assertEqual(list(runtime.__all__), self.manifest["frozen_symbols"])
 E       AssertionError: Lists differ: ['API[1185 chars]eLoopV2', 'RuntimeLoopV2Error', 'RuntimeLoopV2[15476 chars]ics'] != ['API[1185 chars]eLoopConfig', 'RuntimeLoopProtocol', 'RuntimeR[613 chars]son']
-E       
+E
 E       First differing element 46:
 E       'RuntimeLoopV2'
 E       'RuntimeLoopConfig'
-E       
+E
 E       First list contains 435 additional elements.
 E       First extra element 76:
 E       'StateTransitionEngineV2'
-E       
+E
 E       Diff is 18324 characters long. Set self.maxDiff to None to see it.
 
 tests/unit/test_runtime_api_freeze_x141.py:102: AssertionError
@@ -4895,13 +4895,13 @@ __________ test_persistence_retrieval_calls_hub_evaluator_integration __________
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_runtime_registry_hub_evaluator_integration_x82i.py:224: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_runtime_registry_hub_evaluator_integration_x82i.py:224:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/scena/persistence.py:444: in load_scena
     evaluate_retrieval(
 chorais/execution/hub.py:716: in evaluate_scena_persistence_retrieval
     self._run_canonical_evaluator_pipeline(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <chorais.execution.hub.RuntimeRegistryHub object at 0x77cdeebc9640>
 
@@ -4987,16 +4987,16 @@ _____________ test_replay_canonicalization_stage_is_deterministic ______________
     def test_replay_canonicalization_stage_is_deterministic() -> None:
         stage_a = run_replay_canonicalization_stage()
         stage_b = run_replay_canonicalization_stage()
-    
+
         assert isinstance(stage_a, ReplayCanonicalizationStageResult)
 >       assert stage_a.canonical_payload() == stage_b.canonical_payload()
 E       AssertionError: assert {'behavioral_...9ee2b0d', ...} == {'behavioral_...f232f6b', ...}
-E         
+E
 E         Omitting 9 identical items, use -vv to show
 E         Differing items:
 E         {'replay_result': {'behavioral_equivalence_match': True, 'continuity_status': 'pass', 'determinism_fingerprint': '8c73b22e7f8b6323494efcd84cbc73b33db7c29770cf6bad3a4caf507fb187b9', 'diagnostics': [], ...}} != {'replay_result': {'behavioral_equivalence_match': True, 'continuity_status': 'pass', 'determinism_fingerprint': '8fc81091ea0c1530b08cf3f79f75647b0b877704c6102151dcf49e5a51f4f665', 'diagnostics': [], ...}}
 E         {'continuity_matrix': {'diagnostics': [], 'entries': [{'behavioral_equivalence_match': True, 'conforman...
-E         
+E
 E         ...Full output truncated (6 lines hidden), use '-vv' to show
 
 tests/unit/test_runtime_replay_engine_x8133.py:253: AssertionError
@@ -5006,8 +5006,8 @@ self = <tests.unit.test_scena_persistence_x81m.TestScenaRegistryPersistenceInteg
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_scena_persistence_x81m.py:708: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_scena_persistence_x81m.py:708:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/scena/registry.py:413: in load_from_store
     return promote_scena_from_store(run_id, store, self, governance_context=governance_context)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -5017,7 +5017,7 @@ chorais/scena/registry.py:187: in register
     super().register(
 chorais/registry/base_registry.py:70: in register
     self._enforce_registration_guards(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeaa989b0>
 
@@ -5032,7 +5032,7 @@ self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeaa989b0>
     ) -> None:
         protection_contract = normalize_protection_contract(metadata_extensions.get("protection_contract"))
         protection_class = str(protection_contract.get("class") or "").strip().lower()
-    
+
         source_lower = str(source or "").strip().lower()
         namespace_lower = str(namespace or "").strip().lower()
         if namespace_lower == "stdlib" and source_lower not in {
@@ -5045,7 +5045,7 @@ self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeaa989b0>
             raise ValueError(
                 f"Namespace impersonation blocked for {self.category_name}:{name} (namespace=stdlib, source={source})"
             )
-    
+
         existing_entry = self._entries.get(name)
         if existing_entry is not None:
             existing_contract = normalize_protection_contract(
@@ -5056,7 +5056,7 @@ self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeaa989b0>
                 raise ValueError(
                     f"Protected core overwrite blocked for {self.category_name}:{name}"
                 )
-    
+
         base_name, version = split_name_and_version(name)
         for existing_name, entry in self._entries.items():
             existing_base, existing_version = split_name_and_version(existing_name)
@@ -5069,7 +5069,7 @@ self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeaa989b0>
                     f"Protected core version gazumping blocked for {self.category_name}:{name}; "
                     f"existing protected core version is {existing_version}"
                 )
-    
+
         valid_identity, declared_hash, expected_hash = validate_declared_identity_hash(
             category=self.category_name,
             name=name,
@@ -5091,8 +5091,8 @@ self = <tests.unit.test_scena_persistence_x81m.TestScenaRegistryPersistenceInteg
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_scena_persistence_x81m.py:722: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_scena_persistence_x81m.py:722:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/scena/registry.py:413: in load_from_store
     return promote_scena_from_store(run_id, store, self, governance_context=governance_context)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -5102,7 +5102,7 @@ chorais/scena/registry.py:187: in register
     super().register(
 chorais/registry/base_registry.py:70: in register
     self._enforce_registration_guards(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeadb63f0>
 
@@ -5117,7 +5117,7 @@ self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeadb63f0>
     ) -> None:
         protection_contract = normalize_protection_contract(metadata_extensions.get("protection_contract"))
         protection_class = str(protection_contract.get("class") or "").strip().lower()
-    
+
         source_lower = str(source or "").strip().lower()
         namespace_lower = str(namespace or "").strip().lower()
         if namespace_lower == "stdlib" and source_lower not in {
@@ -5130,7 +5130,7 @@ self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeadb63f0>
             raise ValueError(
                 f"Namespace impersonation blocked for {self.category_name}:{name} (namespace=stdlib, source={source})"
             )
-    
+
         existing_entry = self._entries.get(name)
         if existing_entry is not None:
             existing_contract = normalize_protection_contract(
@@ -5141,7 +5141,7 @@ self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeadb63f0>
                 raise ValueError(
                     f"Protected core overwrite blocked for {self.category_name}:{name}"
                 )
-    
+
         base_name, version = split_name_and_version(name)
         for existing_name, entry in self._entries.items():
             existing_base, existing_version = split_name_and_version(existing_name)
@@ -5154,7 +5154,7 @@ self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeadb63f0>
                     f"Protected core version gazumping blocked for {self.category_name}:{name}; "
                     f"existing protected core version is {existing_version}"
                 )
-    
+
         valid_identity, declared_hash, expected_hash = validate_declared_identity_hash(
             category=self.category_name,
             name=name,
@@ -5176,8 +5176,8 @@ self = <tests.unit.test_scena_persistence_x81m.TestScenaRegistryPersistenceInteg
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_scena_persistence_x81m.py:743: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_scena_persistence_x81m.py:743:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/scena/registry.py:413: in load_from_store
     return promote_scena_from_store(run_id, store, self, governance_context=governance_context)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -5187,7 +5187,7 @@ chorais/scena/registry.py:187: in register
     super().register(
 chorais/registry/base_registry.py:70: in register
     self._enforce_registration_guards(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeadb50a0>
 
@@ -5202,7 +5202,7 @@ self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeadb50a0>
     ) -> None:
         protection_contract = normalize_protection_contract(metadata_extensions.get("protection_contract"))
         protection_class = str(protection_contract.get("class") or "").strip().lower()
-    
+
         source_lower = str(source or "").strip().lower()
         namespace_lower = str(namespace or "").strip().lower()
         if namespace_lower == "stdlib" and source_lower not in {
@@ -5215,7 +5215,7 @@ self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeadb50a0>
             raise ValueError(
                 f"Namespace impersonation blocked for {self.category_name}:{name} (namespace=stdlib, source={source})"
             )
-    
+
         existing_entry = self._entries.get(name)
         if existing_entry is not None:
             existing_contract = normalize_protection_contract(
@@ -5226,7 +5226,7 @@ self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeadb50a0>
                 raise ValueError(
                     f"Protected core overwrite blocked for {self.category_name}:{name}"
                 )
-    
+
         base_name, version = split_name_and_version(name)
         for existing_name, entry in self._entries.items():
             existing_base, existing_version = split_name_and_version(existing_name)
@@ -5239,7 +5239,7 @@ self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeadb50a0>
                     f"Protected core version gazumping blocked for {self.category_name}:{name}; "
                     f"existing protected core version is {existing_version}"
                 )
-    
+
         valid_identity, declared_hash, expected_hash = validate_declared_identity_hash(
             category=self.category_name,
             name=name,
@@ -5261,8 +5261,8 @@ self = <tests.unit.test_scena_persistence_x81m.TestScenaRegistryPersistenceInteg
 
 >   ???
 
-/home/calum/dev/chorus/tests/unit/test_scena_persistence_x81m.py:756: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+$PROJECT_ROOT/tests/unit/test_scena_persistence_x81m.py:756:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/scena/registry.py:413: in load_from_store
     return promote_scena_from_store(run_id, store, self, governance_context=governance_context)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -5272,7 +5272,7 @@ chorais/scena/registry.py:187: in register
     super().register(
 chorais/registry/base_registry.py:70: in register
     self._enforce_registration_guards(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeadb6d80>
 
@@ -5287,7 +5287,7 @@ self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeadb6d80>
     ) -> None:
         protection_contract = normalize_protection_contract(metadata_extensions.get("protection_contract"))
         protection_class = str(protection_contract.get("class") or "").strip().lower()
-    
+
         source_lower = str(source or "").strip().lower()
         namespace_lower = str(namespace or "").strip().lower()
         if namespace_lower == "stdlib" and source_lower not in {
@@ -5300,7 +5300,7 @@ self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeadb6d80>
             raise ValueError(
                 f"Namespace impersonation blocked for {self.category_name}:{name} (namespace=stdlib, source={source})"
             )
-    
+
         existing_entry = self._entries.get(name)
         if existing_entry is not None:
             existing_contract = normalize_protection_contract(
@@ -5311,7 +5311,7 @@ self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeadb6d80>
                 raise ValueError(
                     f"Protected core overwrite blocked for {self.category_name}:{name}"
                 )
-    
+
         base_name, version = split_name_and_version(name)
         for existing_name, entry in self._entries.items():
             existing_base, existing_version = split_name_and_version(existing_name)
@@ -5324,7 +5324,7 @@ self = <chorais.scena.registry.ScenaRegistry object at 0x77cdeadb6d80>
                     f"Protected core version gazumping blocked for {self.category_name}:{name}; "
                     f"existing protected core version is {existing_version}"
                 )
-    
+
         valid_identity, declared_hash, expected_hash = validate_declared_identity_hash(
             category=self.category_name,
             name=name,
@@ -5344,7 +5344,7 @@ ______________________ test_dark_private_leakage_rejected ______________________
 
     def test_dark_private_leakage_rejected() -> None:
         governance = DashboardGovernance()
-    
+
         with pytest.raises(DashboardGovernanceError) as exc:
 >           governance.canonicalize_log_template(
                 {
@@ -5355,8 +5355,8 @@ ______________________ test_dark_private_leakage_rejected ______________________
                 }
             )
 
-tests/unit/test_sutarti_telemetry_dashboards_dark.py:55: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_sutarti_telemetry_dashboards_dark.py:55:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 sutarti/engine/telemetry/dashboards/governance.py:138: in canonicalize_log_template
     return self._canonicalize_generic_template(template, required=("template_name", "filters", "fields"))
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -5368,7 +5368,7 @@ sutarti/engine/telemetry/governance/privacy.py:117: in _scan_for_private_tokens
     self._scan_for_private_tokens(item)
 sutarti/engine/telemetry/governance/privacy.py:121: in _scan_for_private_tokens
     self._scan_for_private_tokens(item)
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = TelemetryPrivacyGovernance(exportable_fields=frozenset({'correlation_ids', 'operation', 'parent_span_id', 'attributes'...ssage', 'metadata', 'attributes'}), dropped_fields=frozenset({'raw_payload', 'payload'}), redaction_token='[redacted]')
 value = 'secret_token'
@@ -5453,7 +5453,7 @@ self = <tests.unit.test_workspace_registry_x81j.TestWorkspaceRegistryIntegration
             "posture": "default",
         }
         meta["security_contract"]["allow_cross_workspace"] = False
-    
+
         hub = (
             RuntimeRegistryHubBuilder()
             .with_workspace_entry(
@@ -5469,15 +5469,15 @@ self = <tests.unit.test_workspace_registry_x81j.TestWorkspaceRegistryIntegration
              ^^^^^^^
         )
 
-tests/unit/test_workspace_registry_x81j.py:197: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_workspace_registry_x81j.py:197:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/execution/discovery.py:2620: in build
     pipe_reg.register(
 chorais/pipes/registry.py:81: in register
     super().register(
 chorais/registry/base_registry.py:70: in register
     self._enforce_registration_guards(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <chorais.pipes.registry.PipeRegistry object at 0x77cdee6e8350>
 
@@ -5492,7 +5492,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdee6e8350>
     ) -> None:
         protection_contract = normalize_protection_contract(metadata_extensions.get("protection_contract"))
         protection_class = str(protection_contract.get("class") or "").strip().lower()
-    
+
         source_lower = str(source or "").strip().lower()
         namespace_lower = str(namespace or "").strip().lower()
         if namespace_lower == "stdlib" and source_lower not in {
@@ -5505,7 +5505,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdee6e8350>
             raise ValueError(
                 f"Namespace impersonation blocked for {self.category_name}:{name} (namespace=stdlib, source={source})"
             )
-    
+
         existing_entry = self._entries.get(name)
         if existing_entry is not None:
             existing_contract = normalize_protection_contract(
@@ -5516,7 +5516,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdee6e8350>
                 raise ValueError(
                     f"Protected core overwrite blocked for {self.category_name}:{name}"
                 )
-    
+
         base_name, version = split_name_and_version(name)
         for existing_name, entry in self._entries.items():
             existing_base, existing_version = split_name_and_version(existing_name)
@@ -5529,7 +5529,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdee6e8350>
                     f"Protected core version gazumping blocked for {self.category_name}:{name}; "
                     f"existing protected core version is {existing_version}"
                 )
-    
+
         valid_identity, declared_hash, expected_hash = validate_declared_identity_hash(
             category=self.category_name,
             name=name,
@@ -5568,7 +5568,7 @@ self = <tests.unit.test_workspace_registry_x81j.TestWorkspaceRegistryIntegration
                 }
             ]
         }
-    
+
         hub = (
             RuntimeRegistryHubBuilder()
             .with_stdlib_pipe_manifest(std_manifest)
@@ -5577,15 +5577,15 @@ self = <tests.unit.test_workspace_registry_x81j.TestWorkspaceRegistryIntegration
              ^^^^^^^
         )
 
-tests/unit/test_workspace_registry_x81j.py:171: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_workspace_registry_x81j.py:171:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 chorais/execution/discovery.py:2555: in build
     pipe_reg.register(
 chorais/pipes/registry.py:81: in register
     super().register(
 chorais/registry/base_registry.py:70: in register
     self._enforce_registration_guards(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <chorais.pipes.registry.PipeRegistry object at 0x77cdf192daf0>
 
@@ -5600,7 +5600,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdf192daf0>
     ) -> None:
         protection_contract = normalize_protection_contract(metadata_extensions.get("protection_contract"))
         protection_class = str(protection_contract.get("class") or "").strip().lower()
-    
+
         source_lower = str(source or "").strip().lower()
         namespace_lower = str(namespace or "").strip().lower()
         if namespace_lower == "stdlib" and source_lower not in {
@@ -5613,7 +5613,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdf192daf0>
             raise ValueError(
                 f"Namespace impersonation blocked for {self.category_name}:{name} (namespace=stdlib, source={source})"
             )
-    
+
         existing_entry = self._entries.get(name)
         if existing_entry is not None:
             existing_contract = normalize_protection_contract(
@@ -5624,7 +5624,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdf192daf0>
                 raise ValueError(
                     f"Protected core overwrite blocked for {self.category_name}:{name}"
                 )
-    
+
         base_name, version = split_name_and_version(name)
         for existing_name, entry in self._entries.items():
             existing_base, existing_version = split_name_and_version(existing_name)
@@ -5637,7 +5637,7 @@ self = <chorais.pipes.registry.PipeRegistry object at 0x77cdf192daf0>
                     f"Protected core version gazumping blocked for {self.category_name}:{name}; "
                     f"existing protected core version is {existing_version}"
                 )
-    
+
         valid_identity, declared_hash, expected_hash = validate_declared_identity_hash(
             category=self.category_name,
             name=name,
@@ -5661,7 +5661,7 @@ self = <test_x69_governance_policies_golden.TestX69GovernancePoliciesGolden test
 E   AssertionError: '# X.[30 chars]y\n\nCategory: [Governance](README.md)\nRelate[1071 chars]on\n' != '# X.[30 chars]y\n\nVersion: X.6.9\nDate: 2026-04-13\nStatus:[961 chars]on\n'
 E   Diff is 1192 characters long. Set self.maxDiff to None to see it. : Governance policy drift detected for x6-federation-readiness-policy.md. Regenerate and commit policy docs.
 
-/home/calum/dev/chorus/tests/golden/governance/test_x69_governance_policies_golden.py:28: AssertionError
+$PROJECT_ROOT/tests/golden/governance/test_x69_governance_policies_golden.py:28: AssertionError
 _ TestX69GovernancePoliciesGolden.test_regenerated_governance_policies_match_committed (filename='x6-registry-governance-metadata-policy.md') _
 
 self = <test_x69_governance_policies_golden.TestX69GovernancePoliciesGolden testMethod=test_regenerated_governance_policies_match_committed>
@@ -5670,7 +5670,7 @@ self = <test_x69_governance_policies_golden.TestX69GovernancePoliciesGolden test
 E   AssertionError: '# X.[38 chars]y\n\nCategory: [Governance](README.md)\nRelate[923 chars]es\n' != '# X.[38 chars]y\n\nVersion: X.6.9\nDate: 2026-04-13\nStatus:[813 chars]es\n'
 E   Diff is 1048 characters long. Set self.maxDiff to None to see it. : Governance policy drift detected for x6-registry-governance-metadata-policy.md. Regenerate and commit policy docs.
 
-/home/calum/dev/chorus/tests/golden/governance/test_x69_governance_policies_golden.py:28: AssertionError
+$PROJECT_ROOT/tests/golden/governance/test_x69_governance_policies_golden.py:28: AssertionError
 _ TestX69GovernancePoliciesGolden.test_regenerated_governance_policies_match_committed (filename='x6-registry-precedence-policy.md') _
 
 self = <test_x69_governance_policies_golden.TestX69GovernancePoliciesGolden testMethod=test_regenerated_governance_policies_match_committed>
@@ -5679,7 +5679,7 @@ self = <test_x69_governance_policies_golden.TestX69GovernancePoliciesGolden test
 E   AssertionError: '# X.[29 chars]y\n\nCategory: [Governance](README.md)\nRelate[818 chars]ds\n' != '# X.[29 chars]y\n\nVersion: X.6.9\nDate: 2026-04-13\nStatus:[708 chars]ds\n'
 E   Diff is 933 characters long. Set self.maxDiff to None to see it. : Governance policy drift detected for x6-registry-precedence-policy.md. Regenerate and commit policy docs.
 
-/home/calum/dev/chorus/tests/golden/governance/test_x69_governance_policies_golden.py:28: AssertionError
+$PROJECT_ROOT/tests/golden/governance/test_x69_governance_policies_golden.py:28: AssertionError
 _ TestX69GovernancePoliciesGolden.test_regenerated_governance_policies_match_committed (filename='x6-registry-provenance-policy.md') _
 
 self = <test_x69_governance_policies_golden.TestX69GovernancePoliciesGolden testMethod=test_regenerated_governance_policies_match_committed>
@@ -5688,7 +5688,7 @@ self = <test_x69_governance_policies_golden.TestX69GovernancePoliciesGolden test
 E   AssertionError: '# X.[29 chars]y\n\nCategory: [Governance](README.md)\nRelate[797 chars]ks\n' != '# X.[29 chars]y\n\nVersion: X.6.9\nDate: 2026-04-13\nStatus:[687 chars]ks\n'
 E   Diff is 913 characters long. Set self.maxDiff to None to see it. : Governance policy drift detected for x6-registry-provenance-policy.md. Regenerate and commit policy docs.
 
-/home/calum/dev/chorus/tests/golden/governance/test_x69_governance_policies_golden.py:28: AssertionError
+$PROJECT_ROOT/tests/golden/governance/test_x69_governance_policies_golden.py:28: AssertionError
 _ TestX69GovernancePoliciesGolden.test_regenerated_governance_policies_match_committed (filename='x6-registry-security-policy.md') _
 
 self = <test_x69_governance_policies_golden.TestX69GovernancePoliciesGolden testMethod=test_regenerated_governance_policies_match_committed>
@@ -5697,7 +5697,7 @@ self = <test_x69_governance_policies_golden.TestX69GovernancePoliciesGolden test
 E   AssertionError: '# X.[27 chars]y\n\nCategory: [Governance](README.md)\nRelate[868 chars]ay\n' != '# X.[27 chars]y\n\nVersion: X.6.9\nDate: 2026-04-13\nStatus:[758 chars]ay\n'
 E   Diff is 982 characters long. Set self.maxDiff to None to see it. : Governance policy drift detected for x6-registry-security-policy.md. Regenerate and commit policy docs.
 
-/home/calum/dev/chorus/tests/golden/governance/test_x69_governance_policies_golden.py:28: AssertionError
+$PROJECT_ROOT/tests/golden/governance/test_x69_governance_policies_golden.py:28: AssertionError
 _ TestX69GovernancePoliciesGolden.test_regenerated_governance_policies_match_committed (filename='x6-registry-version-compatibility-policy.md') _
 
 self = <test_x69_governance_policies_golden.TestX69GovernancePoliciesGolden testMethod=test_regenerated_governance_policies_match_committed>
@@ -5706,7 +5706,7 @@ self = <test_x69_governance_policies_golden.TestX69GovernancePoliciesGolden test
 E   AssertionError: '# X.[40 chars]y\n\nCategory: [Governance](README.md)\nRelate[845 chars]ly\n' != '# X.[40 chars]y\n\nVersion: X.6.9\nDate: 2026-04-13\nStatus:[735 chars]ly\n'
 E   Diff is 972 characters long. Set self.maxDiff to None to see it. : Governance policy drift detected for x6-registry-version-compatibility-policy.md. Regenerate and commit policy docs.
 
-/home/calum/dev/chorus/tests/golden/governance/test_x69_governance_policies_golden.py:28: AssertionError
+$PROJECT_ROOT/tests/golden/governance/test_x69_governance_policies_golden.py:28: AssertionError
 _ TestX69GovernancePoliciesGolden.test_regenerated_governance_policies_match_committed (filename='x6-shim-migration-policy.md') _
 
 self = <test_x69_governance_policies_golden.TestX69GovernancePoliciesGolden testMethod=test_regenerated_governance_policies_match_committed>
@@ -5715,7 +5715,7 @@ self = <test_x69_governance_policies_golden.TestX69GovernancePoliciesGolden test
 E   AssertionError: '# X.[24 chars]y\n\nCategory: [Governance](README.md)\nRelate[923 chars]es\n' != '# X.[24 chars]y\n\nVersion: X.6.9\nDate: 2026-04-13\nStatus:[813 chars]es\n'
 E   Diff is 1034 characters long. Set self.maxDiff to None to see it. : Governance policy drift detected for x6-shim-migration-policy.md. Regenerate and commit policy docs.
 
-/home/calum/dev/chorus/tests/golden/governance/test_x69_governance_policies_golden.py:28: AssertionError
+$PROJECT_ROOT/tests/golden/governance/test_x69_governance_policies_golden.py:28: AssertionError
 _ TestX710ContractWiringGolden.test_contract_integration_summary_doc_matches_generator _
 
 self = <test_x710_contract_wiring_golden.TestX710ContractWiringGolden testMethod=test_contract_integration_summary_doc_matches_generator>
@@ -5763,7 +5763,7 @@ _______________ test_golden_engine_cluster_route_scena_execution _______________
     def test_golden_engine_cluster_route_scena_execution() -> None:
         engine = SutartiEngine()
         engine.bootstrap()
-    
+
 >       result = engine.route(
             "cluster_execution",
             {
@@ -5777,8 +5777,8 @@ _______________ test_golden_engine_cluster_route_scena_execution _______________
             source_instance="instance-a",
         )
 
-tests/golden/test_sutarti_cluster_bootstrap_golden.py:98: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/golden/test_sutarti_cluster_bootstrap_golden.py:98:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 sutarti/engine/runtime/engine.py:272: in route
     result = {
 sutarti/engine/runtime/engine.py:273: in <lambda>
@@ -5812,7 +5812,7 @@ sutarti/engine/communication/serializer.py:122: in _normalize
 sutarti/engine/communication/serializer.py:122: in _normalize
     return {str(k): self._normalize(value[k]) for k in sorted(value.keys(), key=lambda item: str(item))}
                     ^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <sutarti.engine.communication.serializer.CanonicalSerializer object at 0x77cdee649250>
 value = ScenaExecutionResult(run_id='sutarti.bootstrap.scena', status='blocked', outputs={}, node_results={}, provenance_summa...000002', 'diagnostic_summary': {'executed_nodes': 0, 'failed_nodes': 0, 'blocked_nodes': 0, 'total_duration_ms': 1}}}])
@@ -5850,19 +5850,19 @@ ________________ test_golden_ir_mapping_and_adapter_integration ________________
         mapping_contract = ir_registry.load_from_memory(_ir_definition("sutarti.execution.ir.map", "mapping"))
         persona_contract = ir_registry.load_from_memory(_ir_definition("sutarti.execution.ir.persona", "persona-call", {"persona_id": "sutarti.bootstrap"}))
         scena_contract = ir_registry.load_from_memory(_ir_definition("sutarti.execution.ir.scena", "scena-call", {"scena_id": "sutarti.execution.ir.scena"}))
-    
+
         scena_mapper = IRScenaMapper(telemetry=telemetry)
         persona_mapper = IRPersonaMapper(telemetry=telemetry)
         execution_mapper = IRExecutionMapper(telemetry=telemetry)
-    
+
         scena_projection = scena_mapper.map_contract(mapping_contract)
         persona_projection = persona_mapper.map_request(persona_contract)
         execution_projection = execution_mapper.map_request(scena_contract)
-    
+
         assert scena_projection["scena_id"] == "sutarti.execution.ir.map.scena"
         assert persona_projection["persona_id"] == "sutarti.bootstrap"
         assert execution_projection["scena_id"] == "sutarti.execution.ir.scena"
-    
+
         scena_registry = ScenaRegistry()
         scena_registry.load_from_memory(_scena_definition())
         scena_result = ScenaExecutionAdapter(
@@ -5877,7 +5877,7 @@ ________________ test_golden_ir_mapping_and_adapter_integration ________________
             metadata={"visibility": {"mode": "public", "exported": True}},
             ir_request={"ir_id": "sutarti.execution.ir.map"},
         )
-    
+
         persona_registry = PersonaRegistry()
         persona_registry.load_from_memory(_persona_definition())
         persona_result = PersonaExecutionAdapter(
@@ -5892,7 +5892,7 @@ ________________ test_golden_ir_mapping_and_adapter_integration ________________
             metadata={"visibility": {"mode": "public", "exported": True}},
             ir_request={"ir_id": "sutarti.execution.ir.persona"},
         )
-    
+
         engine = SutartiEngine()
         engine.bootstrap()
         engine.state.ir_registry.load_from_memory(_ir_definition("sutarti.execution.ir.engine", "scena-call", {"scena_id": "sutarti.bootstrap.scena"}))
@@ -5903,8 +5903,8 @@ ________________ test_golden_ir_mapping_and_adapter_integration ________________
             source_instance="instance-a",
         )
 
-tests/golden/test_sutarti_ir_bootstrap_golden.py:142: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/golden/test_sutarti_ir_bootstrap_golden.py:142:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 sutarti/engine/runtime/engine.py:272: in route
     result = {
 sutarti/engine/runtime/engine.py:274: in <lambda>
@@ -5938,7 +5938,7 @@ sutarti/engine/communication/serializer.py:122: in _normalize
 sutarti/engine/communication/serializer.py:122: in _normalize
     return {str(k): self._normalize(value[k]) for k in sorted(value.keys(), key=lambda item: str(item))}
                     ^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <sutarti.engine.communication.serializer.CanonicalSerializer object at 0x77cdee1c87d0>
 value = ScenaExecutionResult(run_id='sutarti.bootstrap.scena', status='blocked', outputs={}, node_results={}, provenance_summa...000002', 'diagnostic_summary': {'executed_nodes': 0, 'failed_nodes': 0, 'blocked_nodes': 0, 'total_duration_ms': 1}}}])
@@ -5990,7 +5990,7 @@ router = <bound method LocalEngineService._route_resolve_registry of LocalEngine
             "logical_time": int(envelope.timing_metadata.get("logical_time", 0)),
             "operation": operation,
         }
-    
+
         context = {
             "operation": operation,
             "request": envelope.to_dict(),
@@ -6010,8 +6010,8 @@ router = <bound method LocalEngineService._route_resolve_registry of LocalEngine
 >           result = router(payload, metadata)
                      ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-sutarti/engine/local_service/service.py:170: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sutarti/engine/local_service/service.py:170:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 sutarti/engine/local_service/service.py:337: in _route_resolve_registry
     return self.engine.route(
 sutarti/engine/runtime/engine.py:272: in route
@@ -6023,7 +6023,7 @@ sutarti/engine/runtime/engine.py:828: in _route_substrate_to_registry
     return self.state.registry_hub.lookup(
 sutarti/engine/registry/hub.py:87: in lookup
     resolved = self.projection_runtime.lookup(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = UnifiedRegistryProjection(local_instance_id='local', chorais_runtime_hub=<chorais.execution.hub.RuntimeRegistryHub obj...hooks={'pre': [], 'post': []})>, signer=<sutarti.engine.communication.signer.CanonicalSigner object at 0x77cdef4dfa10>)
 
@@ -6048,7 +6048,7 @@ self = UnifiedRegistryProjection(local_instance_id='local', chorais_runtime_hub=
                 message="registry projection family unsupported",
                 details={"family": canonical_family},
             )
-    
+
         claims: list[dict[str, Any]] = []
         claims.extend(self._project_local_family_claims(family=canonical_family, category=category, entry_id=entry_id))
         for claim in remote_projection.get(canonical_family, {}).get(entry_id, []):
@@ -6056,7 +6056,7 @@ self = UnifiedRegistryProjection(local_instance_id='local', chorais_runtime_hub=
                 self._verify_remote_claim_integrity(claim=claim, family=canonical_family, entry_id=entry_id)
                 self._verify_remote_projection_metadata(claim=claim, family=canonical_family, entry_id=entry_id)
                 claims.append(self._sanitize_remote_claim(claim))
-    
+
         candidates = [
             claim
             for claim in claims
@@ -6085,7 +6085,7 @@ The above exception was the direct cause of the following exception:
         service = LocalEngineService()
         service.start()
         _seed_substrate(service)
-    
+
         service.run_sync_cycle(
             _request(
                 service,
@@ -6093,7 +6093,7 @@ The above exception was the direct cause of the following exception:
                 logical_time=5,
             )
         )
-    
+
 >       registry_response = service.resolve_registry(
             _request(
                 service,
@@ -6102,12 +6102,12 @@ The above exception was the direct cause of the following exception:
             )
         )
 
-tests/golden/test_sutarti_local_service_golden.py:168: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/golden/test_sutarti_local_service_golden.py:168:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 sutarti/engine/local_service/service.py:106: in resolve_registry
     return self._handle_request("resolve_registry", request, self._route_resolve_registry)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = LocalEngineService(engine=SutartiEngine(config=EngineConfig(enable_safety=True, enable_verification=True, enable_sync=...ce._default_verification_hook of ...>], 'post': [<bound method LocalEngineService._default_verification_hook of ...>]})
 operation = 'resolve_registry'
@@ -6129,7 +6129,7 @@ router = <bound method LocalEngineService._route_resolve_registry of LocalEngine
             "logical_time": int(envelope.timing_metadata.get("logical_time", 0)),
             "operation": operation,
         }
-    
+
         context = {
             "operation": operation,
             "request": envelope.to_dict(),
@@ -6163,9 +6163,9 @@ ___________ test_golden_engine_routes_cover_persona_scena_execution ____________
     def test_golden_engine_routes_cover_persona_scena_execution() -> None:
         engine = SutartiEngine()
         engine.bootstrap()
-    
+
         engine.state.scena_registry.load_from_memory(_scena_definition("sutarti.engine.persona.scena"))
-    
+
         persona_to_scena = engine.route(
             "persona_to_scena_execution",
             {
@@ -6189,8 +6189,8 @@ ___________ test_golden_engine_routes_cover_persona_scena_execution ____________
             source_instance="instance-a",
         )
 
-tests/golden/test_sutarti_persona_scena_integration_golden.py:128: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/golden/test_sutarti_persona_scena_integration_golden.py:128:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 sutarti/engine/runtime/engine.py:272: in route
     result = {
 sutarti/engine/runtime/engine.py:279: in <lambda>
@@ -6224,7 +6224,7 @@ sutarti/engine/communication/serializer.py:122: in _normalize
 sutarti/engine/communication/serializer.py:122: in _normalize
     return {str(k): self._normalize(value[k]) for k in sorted(value.keys(), key=lambda item: str(item))}
                     ^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <sutarti.engine.communication.serializer.CanonicalSerializer object at 0x77cdedb72b10>
 value = ScenaExecutionResult(run_id='sutarti.engine.persona.scena', status='blocked', outputs={}, node_results={}, provenance_...000002', 'diagnostic_summary': {'executed_nodes': 0, 'failed_nodes': 0, 'blocked_nodes': 0, 'total_duration_ms': 0}}}])
@@ -6261,7 +6261,7 @@ _______________ test_golden_deterministic_engine_scena_execution _______________
         right_engine = SutartiEngine()
         left_engine.bootstrap()
         right_engine.bootstrap()
-    
+
 >       left = left_engine.route(
             "execution_to_substrate",
             {"scena_id": "sutarti.bootstrap.scena", "scena_metadata": {"visibility": {"mode": "public", "exported": True}}},
@@ -6269,8 +6269,8 @@ _______________ test_golden_deterministic_engine_scena_execution _______________
             source_instance="instance-a",
         )
 
-tests/golden/test_sutarti_scena_bootstrap_golden.py:198: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/golden/test_sutarti_scena_bootstrap_golden.py:198:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 sutarti/engine/runtime/engine.py:272: in route
     result = {
 sutarti/engine/runtime/engine.py:284: in <lambda>
@@ -6304,7 +6304,7 @@ sutarti/engine/communication/serializer.py:122: in _normalize
 sutarti/engine/communication/serializer.py:122: in _normalize
     return {str(k): self._normalize(value[k]) for k in sorted(value.keys(), key=lambda item: str(item))}
                     ^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <sutarti.engine.communication.serializer.CanonicalSerializer object at 0x77cdedb70260>
 value = ScenaExecutionResult(run_id='sutarti.bootstrap.scena', status='blocked', outputs={}, node_results={}, provenance_summa...000002', 'diagnostic_summary': {'executed_nodes': 0, 'failed_nodes': 0, 'blocked_nodes': 0, 'total_duration_ms': 1}}}])
@@ -6341,7 +6341,7 @@ _______________ test_golden_deterministic_engine_graph_execution _______________
         right_engine = SutartiEngine()
         left_engine.bootstrap()
         right_engine.bootstrap()
-    
+
 >       left = left_engine.route(
             "execution_to_substrate",
             {"scena_id": "sutarti.bootstrap.scena", "scena_metadata": {"visibility": {"mode": "public", "exported": True}}},
@@ -6349,8 +6349,8 @@ _______________ test_golden_deterministic_engine_graph_execution _______________
             source_instance="instance-a",
         )
 
-tests/golden/test_sutarti_scena_execution_graph_golden.py:222: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/golden/test_sutarti_scena_execution_graph_golden.py:222:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 sutarti/engine/runtime/engine.py:272: in route
     result = {
 sutarti/engine/runtime/engine.py:284: in <lambda>
@@ -6384,7 +6384,7 @@ sutarti/engine/communication/serializer.py:122: in _normalize
 sutarti/engine/communication/serializer.py:122: in _normalize
     return {str(k): self._normalize(value[k]) for k in sorted(value.keys(), key=lambda item: str(item))}
                     ^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <sutarti.engine.communication.serializer.CanonicalSerializer object at 0x77cdedb70860>
 value = ScenaExecutionResult(run_id='sutarti.bootstrap.scena', status='blocked', outputs={}, node_results={}, provenance_summa...000002', 'diagnostic_summary': {'executed_nodes': 0, 'failed_nodes': 0, 'blocked_nodes': 0, 'total_duration_ms': 0}}}])
@@ -6428,7 +6428,7 @@ ______________ test_golden_engine_routes_cover_scena_ir_execution ______________
                 payload={"scena_id": "sutarti.engine.scena.ir", "visibility": {"mode": "public", "exported": True}},
             )
         )
-    
+
 >       scena_to_ir = engine.route(
             "scena_to_ir_execution",
             {
@@ -6440,8 +6440,8 @@ ______________ test_golden_engine_routes_cover_scena_ir_execution ______________
             source_instance="instance-a",
         )
 
-tests/golden/test_sutarti_scena_ir_integration_golden.py:125: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/golden/test_sutarti_scena_ir_integration_golden.py:125:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 sutarti/engine/runtime/engine.py:272: in route
     result = {
 sutarti/engine/runtime/engine.py:276: in <lambda>
@@ -6475,7 +6475,7 @@ sutarti/engine/communication/serializer.py:122: in _normalize
 sutarti/engine/communication/serializer.py:122: in _normalize
     return {str(k): self._normalize(value[k]) for k in sorted(value.keys(), key=lambda item: str(item))}
                     ^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 self = <sutarti.engine.communication.serializer.CanonicalSerializer object at 0x77cdea538f50>
 value = ScenaExecutionResult(run_id='sutarti.engine.scena.ir', status='blocked', outputs={}, node_results={}, provenance_summa...000002', 'diagnostic_summary': {'executed_nodes': 0, 'failed_nodes': 0, 'blocked_nodes': 0, 'total_duration_ms': 1}}}])
@@ -6507,25 +6507,25 @@ E       sutarti.engine.communication.errors.CommunicationContractError: E-SUT-SA
 sutarti/engine/communication/serializer.py:137: CommunicationContractError
 =============================== warnings summary ===============================
 tests/unit/test_security_provenance_x846.py: 27 warnings
-  /home/calum/dev/chorais/tests/unit/test_security_provenance_x846.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $PROJECT_ROOT/tests/unit/test_security_provenance_x846.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     return datetime.utcnow().isoformat() + "Z"
 
 tests/unit/test_security_provenance_x846.py: 25 warnings
-  /home/calum/dev/chorais/tests/unit/test_security_provenance_x846.py:58: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $PROJECT_ROOT/tests/unit/test_security_provenance_x846.py:58: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     future = datetime.utcnow() + timedelta(hours=1)
 
 tests/unit/test_security_provenance_x846.py::TestSignatureValidation::test_signature_issued_in_future_fails
-  /home/calum/dev/chorais/tests/unit/test_security_provenance_x846.py:37: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $PROJECT_ROOT/tests/unit/test_security_provenance_x846.py:37: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     future = datetime.utcnow() + timedelta(hours=1)
 
 tests/unit/test_security_provenance_x846.py::TestSignatureValidation::test_signature_expired_fails
 tests/unit/test_security_provenance_x846.py::TestChainValidation::test_chain_expired_link_fails
-  /home/calum/dev/chorais/tests/unit/test_security_provenance_x846.py:44: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $PROJECT_ROOT/tests/unit/test_security_provenance_x846.py:44: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     past = datetime.utcnow() - timedelta(hours=1)
 
 tests/unit/test_security_provenance_x846.py::TestSignatureValidation::test_signature_expired_fails
 tests/unit/test_security_provenance_x846.py::TestChainValidation::test_chain_expired_link_fails
-  /home/calum/dev/chorais/tests/unit/test_security_provenance_x846.py:51: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $PROJECT_ROOT/tests/unit/test_security_provenance_x846.py:51: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     past = datetime.utcnow() - timedelta(hours=1)
 
 tests/unit/test_sutarti_execution_dark.py::test_dark_tampered_lineage_rejected_with_deterministic_envelope
@@ -6536,7 +6536,7 @@ tests/golden/test_sutarti_execution_golden.py::test_golden_deterministic_retry_a
 tests/golden/test_sutarti_execution_golden.py::test_golden_deterministic_envelope_and_lineage
 tests/golden/test_sutarti_execution_golden.py::test_golden_identical_execution_behavior_across_runtimes_and_instances
 tests/golden/test_sutarti_execution_golden.py::test_golden_execution_safety_and_verification_hooks
-  /home/calum/dev/chorais/sutarti/engine/execution/executor.py:300: RuntimeWarning: chorais runtime hub unavailable for dependency delegation; proceeding with local substrate fallback
+  $PROJECT_ROOT/sutarti/engine/execution/executor.py:300: RuntimeWarning: chorais runtime hub unavailable for dependency delegation; proceeding with local substrate fallback
     self._attempt_chorais_dependency(category="providers", entry_id=tool_id)
 
 tests/unit/test_sutarti_execution_dark.py::test_dark_tampered_lineage_rejected_with_deterministic_envelope
@@ -6547,43 +6547,43 @@ tests/golden/test_sutarti_execution_golden.py::test_golden_deterministic_retry_a
 tests/golden/test_sutarti_execution_golden.py::test_golden_deterministic_envelope_and_lineage
 tests/golden/test_sutarti_execution_golden.py::test_golden_identical_execution_behavior_across_runtimes_and_instances
 tests/golden/test_sutarti_execution_golden.py::test_golden_execution_safety_and_verification_hooks
-  /home/calum/dev/chorais/sutarti/engine/execution/executor.py:314: RuntimeWarning: chorais runtime hub unavailable for dependency delegation; proceeding with local substrate fallback
+  $PROJECT_ROOT/sutarti/engine/execution/executor.py:314: RuntimeWarning: chorais runtime hub unavailable for dependency delegation; proceeding with local substrate fallback
     self._attempt_chorais_dependency(category="memory", entry_id=memory_id)
 
 tests/unit/test_sutarti_persona_bootstrap_dark.py::test_dark_invalid_persona_execution_request_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_bootstrap_dark.py:68: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_persona_bootstrap_dark.py:68: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     adapter.execute(ExecutorRuntime(), persona_id="sutarti.bootstrap", steps=[], logical_time=0)
 
 tests/unit/test_sutarti_persona_bootstrap_dark.py::test_dark_missing_persona_id_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_bootstrap_dark.py:79: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_persona_bootstrap_dark.py:79: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     adapter.execute(ExecutorRuntime(), persona_id="", steps=_steps(), logical_time=0)
 
 tests/unit/test_sutarti_persona_memory_dark.py::test_dark_non_mapping_persona_memory_operation_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_memory_dark.py:76: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_persona_memory_dark.py:76: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     adapter.execute(
 
 tests/unit/test_sutarti_persona_scena_integration_dark.py::test_dark_invalid_persona_to_scena_invocation_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_scena_integration_dark.py:72: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_persona_scena_integration_dark.py:72: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     adapter.execute(
 
 tests/unit/test_sutarti_persona_scena_integration_dark.py::test_dark_unsafe_persona_scena_operation_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_scena_integration_dark.py:91: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_persona_scena_integration_dark.py:91: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     adapter.execute(
 
 tests/unit/test_sutarti_persona_scena_integration_dark.py::test_dark_invalid_scena_to_persona_invocation_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_persona_scena_integration_dark.py:127: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_persona_scena_integration_dark.py:127: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     scena_adapter.execute(
 
 tests/unit/test_sutarti_scena_bootstrap_dark.py::test_dark_invalid_scena_decision_input_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_scena_bootstrap_dark.py:122: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_scena_bootstrap_dark.py:122: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     ScenaExecutionAdapter(registry=registry).execute(
 
 tests/unit/test_sutarti_scena_execution_graph_dark.py::test_dark_invalid_decision_branch_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_scena_execution_graph_dark.py:109: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_scena_execution_graph_dark.py:109: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     ScenaExecutionAdapter(registry=registry).execute(
 
 tests/unit/test_sutarti_scena_ir_integration_dark.py::test_dark_invalid_scena_to_ir_invocation_rejected
-  /home/calum/dev/chorais/tests/unit/test_sutarti_scena_ir_integration_dark.py:74: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/unit/test_sutarti_scena_ir_integration_dark.py:74: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     adapter.execute(
 
 tests/fastlane/test_sutarti_cluster_bootstrap_fastlane.py::test_fastlane_minimal_persona_cluster_invocation
@@ -6591,37 +6591,37 @@ tests/golden/test_sutarti_cluster_execution_golden.py::test_golden_cluster_execu
 tests/golden/test_sutarti_persona_bootstrap_golden.py::test_golden_deterministic_persona_execution_and_engine_integration
 tests/golden/test_sutarti_persona_memory_golden.py::test_golden_deterministic_persona_memory_engine_execution
 tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_engine_routes_cover_persona_scena_execution
-  /home/calum/dev/chorais/sutarti/engine/runtime/engine.py:1563: RuntimeWarning: chorais delegation failed; falling back to Sutarti local execution
+  $PROJECT_ROOT/sutarti/engine/runtime/engine.py:1563: RuntimeWarning: chorais delegation failed; falling back to Sutarti local execution
     return self._handle_delegation_failure(
 
 tests/fastlane/test_sutarti_distributed_fastlane.py::test_distributed_projection_sync_and_lookup_fastlane
-  /home/calum/dev/chorais/sutarti/engine/registry/registry_projection.py:433: RuntimeWarning: governance delegation failed for personas:persona.remote; falling back to distributed projection
+  $PROJECT_ROOT/sutarti/engine/registry/registry_projection.py:433: RuntimeWarning: governance delegation failed for personas:persona.remote; falling back to distributed projection
     self.governance_failure_handler(family=family, entry_id=entry_id, error=error)
 
 tests/fastlane/test_sutarti_ir_bootstrap_fastlane.py::test_fastlane_minimal_ir_load_and_mappings
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_ir_bootstrap_fastlane.py:38: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_ir_bootstrap_fastlane.py:38: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
     execution_projection = IRExecutionMapper().map_request(contract)
 
 tests/fastlane/test_sutarti_ir_transforms_fastlane.py::test_fastlane_transform_runtime_idempotent_and_mapper_ready
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_ir_transforms_fastlane.py:42: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_ir_transforms_fastlane.py:42: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
     mapped = IRExecutionMapper(transformer=runtime).map_request(transformed_twice)
 
 tests/fastlane/test_sutarti_persona_bootstrap_fastlane.py::test_fastlane_minimal_persona_execution
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_persona_bootstrap_fastlane.py:41: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_persona_bootstrap_fastlane.py:41: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     result = adapter.execute(ExecutorRuntime(), persona_id="sutarti.bootstrap", steps=_steps(), logical_time=1)
 
 tests/fastlane/test_sutarti_persona_memory_fastlane.py::test_fastlane_minimal_persona_execution_with_memory
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_persona_memory_fastlane.py:54: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_persona_memory_fastlane.py:54: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     result = adapter.execute(
 
 tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py::test_fastlane_minimal_persona_to_scena_invocation
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py:62: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py:62: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     result = adapter.execute(
 
 tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py::test_fastlane_minimal_persona_to_scena_invocation
 tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_persona_to_scena_invocation_and_envelope_identity
 tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_persona_integration
-  /home/calum/dev/chorais/sutarti/persona/execution_adapter.py:236: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/sutarti/persona/execution_adapter.py:236: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     scena_result = self.scena.execute(
 
 tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py::test_fastlane_minimal_persona_to_scena_invocation
@@ -6632,126 +6632,126 @@ tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_perso
 tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_scena_to_persona_invocation_and_telemetry
 tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_persona_integration
 tests/golden/test_sutarti_scena_execution_graph_golden.py::test_golden_deterministic_graph_persona_and_ir_integration
-  /home/calum/dev/chorais/sutarti/scena/execution_adapter.py:40: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/sutarti/scena/execution_adapter.py:40: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     result = self.adapter.execute(executor, **kwargs)
 
 tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py::test_fastlane_minimal_scena_to_persona_invocation
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py:78: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_persona_scena_integration_fastlane.py:78: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     scena_result = ScenaExecutionAdapter(registry=scena_registry).execute(
 
 tests/fastlane/test_sutarti_registry_projection_fastlane.py::test_registry_projection_fastlane_sync_then_resolve
-  /home/calum/dev/chorais/sutarti/engine/registry/registry_projection.py:433: RuntimeWarning: governance delegation failed for personas:persona.fast; falling back to distributed projection
+  $PROJECT_ROOT/sutarti/engine/registry/registry_projection.py:433: RuntimeWarning: governance delegation failed for personas:persona.fast; falling back to distributed projection
     self.governance_failure_handler(family=family, entry_id=entry_id, error=error)
 
 tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py::test_fastlane_minimal_scena_execution
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py:89: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py:89: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     result = ScenaExecutionAdapter(registry=registry).execute(
 
 tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py::test_fastlane_minimal_scena_persona_invocation
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py:107: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_scena_bootstrap_fastlane.py:107: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     result = scena_adapter.execute(
 
 tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py::test_fastlane_minimal_graph_execution
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py:88: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py:88: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     result = ScenaExecutionAdapter(registry=registry).execute(
 
 tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py::test_fastlane_minimal_graph_persona_invocation
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py:107: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_scena_execution_graph_fastlane.py:107: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     result = scena_adapter.execute(
 
 tests/fastlane/test_sutarti_scena_ir_integration_fastlane.py::test_fastlane_minimal_scena_to_ir_invocation
-  /home/calum/dev/chorais/tests/fastlane/test_sutarti_scena_ir_integration_fastlane.py:71: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/fastlane/test_sutarti_scena_ir_integration_fastlane.py:71: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     result = adapter.execute(
 
 tests/fastlane/test_sutarti_scena_ir_integration_fastlane.py::test_fastlane_minimal_scena_to_ir_invocation
 tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
 tests/golden/test_sutarti_scena_ir_integration_golden.py::test_golden_scena_to_ir_invocation_and_envelope_identity
-  /home/calum/dev/chorais/sutarti/scena/execution_adapter.py:209: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+  $PROJECT_ROOT/sutarti/scena/execution_adapter.py:209: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
     mapped_ir = self.ir_execution_mapper.map_request(
 
 tests/golden/test_sutarti_integration_golden.py::test_golden_deterministic_routing
 tests/golden/test_sutarti_integration_golden.py::test_golden_deterministic_safety_verification_orchestration
 tests/golden/test_sutarti_local_service_golden.py::test_golden_deterministic_local_api_behavior
-  /home/calum/dev/chorais/sutarti/engine/execution/executor.py:300: RuntimeWarning: chorais dependency delegation failed; proceeding with local substrate fallback
+  $PROJECT_ROOT/sutarti/engine/execution/executor.py:300: RuntimeWarning: chorais dependency delegation failed; proceeding with local substrate fallback
     self._attempt_chorais_dependency(category="providers", entry_id=tool_id)
 
 tests/golden/test_sutarti_integration_golden.py::test_golden_deterministic_routing
 tests/golden/test_sutarti_integration_golden.py::test_golden_deterministic_safety_verification_orchestration
 tests/golden/test_sutarti_local_service_golden.py::test_golden_deterministic_local_api_behavior
-  /home/calum/dev/chorais/sutarti/engine/execution/executor.py:314: RuntimeWarning: chorais dependency delegation failed; proceeding with local substrate fallback
+  $PROJECT_ROOT/sutarti/engine/execution/executor.py:314: RuntimeWarning: chorais dependency delegation failed; proceeding with local substrate fallback
     self._attempt_chorais_dependency(category="memory", entry_id=memory_id)
 
 tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
-  /home/calum/dev/chorais/tests/golden/test_sutarti_ir_bootstrap_golden.py:103: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+  $PROJECT_ROOT/tests/golden/test_sutarti_ir_bootstrap_golden.py:103: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
     execution_projection = execution_mapper.map_request(scena_contract)
 
 tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
-  /home/calum/dev/chorais/tests/golden/test_sutarti_ir_bootstrap_golden.py:116: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_ir_bootstrap_golden.py:116: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     ).execute(
 
 tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
-  /home/calum/dev/chorais/tests/golden/test_sutarti_ir_bootstrap_golden.py:130: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_ir_bootstrap_golden.py:130: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     ).execute(
 
 tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
-  /home/calum/dev/chorais/sutarti/persona/execution_adapter.py:167: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+  $PROJECT_ROOT/sutarti/persona/execution_adapter.py:167: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
     mapped_ir = self.ir_execution_mapper.map_request(
 
 tests/golden/test_sutarti_ir_bootstrap_golden.py::test_golden_ir_mapping_and_adapter_integration
 tests/golden/test_sutarti_scena_ir_integration_golden.py::test_golden_engine_routes_cover_scena_ir_execution
-  /home/calum/dev/chorais/sutarti/engine/runtime/engine.py:1316: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+  $PROJECT_ROOT/sutarti/engine/runtime/engine.py:1316: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
     mapped = self.state.ir_execution_mapper.map_request(
 
 tests/golden/test_sutarti_ir_transforms_golden.py::test_golden_ir_transforms_engine_and_execution_mapper_integration
-  /home/calum/dev/chorais/tests/golden/test_sutarti_ir_transforms_golden.py:78: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
+  $PROJECT_ROOT/tests/golden/test_sutarti_ir_transforms_golden.py:78: RuntimeWarning: ir delegation surface unavailable; using mapped fallback until ir delegation tranche
     mapped = mapper.map_request(contract)
 
 tests/golden/test_sutarti_local_service_golden.py::test_golden_deterministic_registry_tool_memory_calls
-  /home/calum/dev/chorais/sutarti/engine/registry/registry_projection.py:433: RuntimeWarning: governance delegation failed for workspace:ws-1; falling back to distributed projection
+  $PROJECT_ROOT/sutarti/engine/registry/registry_projection.py:433: RuntimeWarning: governance delegation failed for workspace:ws-1; falling back to distributed projection
     self.governance_failure_handler(family=family, entry_id=entry_id, error=error)
 
 tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_persona_to_scena_invocation_and_envelope_identity
-  /home/calum/dev/chorais/tests/golden/test_sutarti_persona_scena_integration_golden.py:67: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_persona_scena_integration_golden.py:67: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     result = adapter.execute(
 
 tests/golden/test_sutarti_persona_scena_integration_golden.py::test_golden_scena_to_persona_invocation_and_telemetry
-  /home/calum/dev/chorais/tests/golden/test_sutarti_persona_scena_integration_golden.py:96: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_persona_scena_integration_golden.py:96: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     result = scena_adapter.execute(
 
 tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_execution_and_telemetry
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_bootstrap_golden.py:131: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_bootstrap_golden.py:131: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     left = ScenaExecutionAdapter(registry=left_registry, telemetry=left_telemetry).execute(
 
 tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_execution_and_telemetry
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_bootstrap_golden.py:137: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_bootstrap_golden.py:137: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     right = ScenaExecutionAdapter(registry=right_registry, telemetry=right_telemetry).execute(
 
 tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_persona_integration
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_bootstrap_golden.py:160: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_bootstrap_golden.py:160: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     result = persona_adapter.execute(
 
 tests/golden/test_sutarti_scena_bootstrap_golden.py::test_golden_deterministic_scena_ir_integration_stubbed
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_bootstrap_golden.py:180: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_bootstrap_golden.py:180: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     result = ScenaExecutionAdapter(registry=registry).execute(
 
 tests/golden/test_sutarti_scena_execution_graph_golden.py::test_golden_deterministic_graph_execution_and_envelopes
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_execution_graph_golden.py:162: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_execution_graph_golden.py:162: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     left = ScenaExecutionAdapter(registry=left_registry, telemetry=telemetry_left).execute(
 
 tests/golden/test_sutarti_scena_execution_graph_golden.py::test_golden_deterministic_graph_execution_and_envelopes
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_execution_graph_golden.py:169: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_execution_graph_golden.py:169: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     right = ScenaExecutionAdapter(registry=right_registry, telemetry=telemetry_right).execute(
 
 tests/golden/test_sutarti_scena_execution_graph_golden.py::test_golden_deterministic_graph_persona_and_ir_integration
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_execution_graph_golden.py:196: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_execution_graph_golden.py:196: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     persona_result = scena_adapter.execute(
 
 tests/golden/test_sutarti_scena_execution_graph_golden.py::test_golden_deterministic_graph_persona_and_ir_integration
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_execution_graph_golden.py:204: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_execution_graph_golden.py:204: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     ir_result = scena_adapter.execute(
 
 tests/golden/test_sutarti_scena_ir_integration_golden.py::test_golden_scena_to_ir_invocation_and_envelope_identity
-  /home/calum/dev/chorais/tests/golden/test_sutarti_scena_ir_integration_golden.py:76: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $PROJECT_ROOT/tests/golden/test_sutarti_scena_ir_integration_golden.py:76: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     result = adapter.execute(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

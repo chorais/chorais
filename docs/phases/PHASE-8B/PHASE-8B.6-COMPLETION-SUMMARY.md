@@ -131,8 +131,8 @@ $ chorais --output-format yaml run file.chord
 ✅ Valid YAML with all required fields
 
 # Namespace propagation
-$ chorais --namespace user/calum/proj-1 run file.chord | jq .namespace
-✅ "user/calum/proj-1"
+$ chorais --namespace user/bob/proj-1 run file.chord | jq .namespace
+✅ "user/bob/proj-1"
 ```
 
 ---
@@ -158,7 +158,7 @@ $ chorais --namespace user/calum/proj-1 run file.chord | jq .namespace
 - Correctly propagates through all layers
 - Supports multiple namespace patterns:
   - `team-ml/exp-001` ✅
-  - `user/calum/project-1` ✅
+  - `user/bob/project-1` ✅
   - `system/batch-job-42` ✅
 
 ### ✅ Real CLI Testing

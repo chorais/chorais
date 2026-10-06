@@ -30,7 +30,7 @@
 
 ## Test Delta
 - Focused ergonomics validation command:
-  - /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_chord_emitter.py tests/unit/test_chorus_emitter.py tests/unit/test_scena_emitter.py tests/unit/test_cli_run_chord_x5410e.py tests/unit/test_stdlib_loader.py tests/chord/ergonomics/test_ergonomics_xm5.py
+  - $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_chord_emitter.py tests/unit/test_chorus_emitter.py tests/unit/test_scena_emitter.py tests/unit/test_cli_run_chord_x5410e.py tests/unit/test_stdlib_loader.py tests/chord/ergonomics/test_ergonomics_xm5.py
 - Result:
   - 106 passed in 1.36s
 - Interpretation:

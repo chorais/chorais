@@ -1,6 +1,6 @@
 # ADR-0093: Engine Boundary Architecture and Protocol (EBA-P)
 
-**Status:** Ratified — HITL-3 / Batch M, ADR-0093 authoring directive (Authority: Calum, tech lead), 2026-10-01 — tech-lead ratification ruling 2026-10-01 (registry amendment accepted; full-ADR ratification confirmed)
+**Status:** Ratified — HITL-3 / Batch M, ADR-0093 authoring directive (Authority: fig, tech lead), 2026-10-01 — tech-lead ratification ruling 2026-10-01 (registry amendment accepted; full-ADR ratification confirmed)
 **Date:** 2026-10-01
 **Anchor:** M.4 Final Acceptance Assessment (reports 1–8) and the M.4.0 → M.4.4 evidence chain
 **Tranche:** HITL-3 / Batch M — post-M.4-closure architecture authoring (Batch M remains open)

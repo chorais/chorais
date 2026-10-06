@@ -2,7 +2,7 @@
 
 - **Phase:** M.2.0 — IR State-of-the-Union, Canonicality & Semantic Ownership Analysis
 - **Tranche:** HITL-3 / Batch M
-- **Tech lead:** Calum (figurativelycthulhu) · **Executor:** Zed (GC)
+- **Tech lead:** fig (figurativelycthulhu) · **Executor:** Zed (GC)
 - **Date:** 2026-09-28
 - **Mutation policy:** READ-ONLY ANALYSIS (as written). **M.2.0 CLOSED — ratified 2026-09-28 (§0 Ratification Overlay); M.2.1 mutations EXECUTED per §0.1 ledger (2026-09-28).**
 - **Standing rules:** M-S8 (no rename/merge/retire without ownership proof: semantic owner, active consumers, lifecycle position, round-trip impact, runtime impact) · C-Q1 (map-and-extend existing IR; new IR only on proven gap) · M-R3 (no duplication) · C-Q6 (round-trip contract: Zed proposes, tech lead approves).
@@ -421,4 +421,4 @@ Field-identical to authored twins except `SafetyEffectiveIR` (drops "Config" fro
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead) — M.2.0 M-S7 review
+**For:** fig (figurativelycthulhu, tech lead) — M.2.0 M-S7 review

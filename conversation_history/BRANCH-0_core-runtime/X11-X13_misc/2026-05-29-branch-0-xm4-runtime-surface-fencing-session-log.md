@@ -31,7 +31,7 @@
 
 ## Test Delta
 - Focused validation command:
-  - /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_execution_engine_factory.py tests/unit/test_runtime_surface_fencing_xm4.py
+  - $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_execution_engine_factory.py tests/unit/test_runtime_surface_fencing_xm4.py
 - Result:
   - 12 passed in 0.52s
 - Interpretation:

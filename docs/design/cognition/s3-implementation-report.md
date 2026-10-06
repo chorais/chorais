@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Authority** | Calum (Tech Lead) |
+| **Authority** | fig (Tech Lead) |
 | **Executor** | Zed (GC) |
 | **Batch / Tranche** | HITL-3 / Batch M — M.4.4 Implementation Mode |
 | **Stage** | S3 — Chorais ↔ Cognition Delegation Seam (persona-gated) |

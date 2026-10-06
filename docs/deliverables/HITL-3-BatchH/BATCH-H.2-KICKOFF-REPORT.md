@@ -3,7 +3,7 @@
 
 **Date:** 2026-09-17  
 **Status:** 🟢 READY FOR PHASE 1  
-**Owner:** Tech Lead (Calum) + Implementation Team (GC)  
+**Owner:** Tech Lead (fig) + Implementation Team (GC)  
 **Predecessor:** HITL-3 Batch H.1 (Complete — 23/23 tests, 350+ lines)  
 **Success Target:** 50+ wired tests, 3 design docs, 12/12 acceptance criteria
 
@@ -349,9 +349,8 @@ class PersonaIR:
 
 ---
 
-**Prepared by:** Calum Shaw-MacKay (Tech Lead)  
+**Prepared by:** fig Shaw-MacKay (Tech Lead)  
 **Date:** 2026-09-17  
 **Status:** 🟢 Ready for Phase 1  
 **Duration Estimate:** 8–10 hours (implementation + tests + docs)  
 **Definition of Done:** All 12 acceptance criteria met + full sanity integration
-

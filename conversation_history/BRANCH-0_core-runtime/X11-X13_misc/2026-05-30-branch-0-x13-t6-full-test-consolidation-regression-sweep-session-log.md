@@ -38,15 +38,15 @@
 
 ## Test Delta
 - Targeted consolidated X.13.5 command:
-  - /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_intrinsic_tools_x1355.py tests/unit/test_provider_backed_tools_x1355.py tests/unit/test_tool_invoker_x1355.py tests/unit/test_provider_binding_v1_x1355.py tests/unit/test_provider_adapter_x544b.py tests/unit/test_tool_invoker_x544a.py
+  - $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_intrinsic_tools_x1355.py tests/unit/test_provider_backed_tools_x1355.py tests/unit/test_tool_invoker_x1355.py tests/unit/test_provider_binding_v1_x1355.py tests/unit/test_provider_adapter_x544b.py tests/unit/test_tool_invoker_x544a.py
 - Result:
   - 61 passed, 0 failed.
 - Runtime suite command:
-  - /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/runtime
+  - $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/runtime
 - Result:
   - 1 passed, 0 failed.
 - Full capped repo sweep provided by user:
-  - /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit tests/runtime -p pytest_skip_after_seconds --max-test-seconds=2
+  - $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit tests/runtime -p pytest_skip_after_seconds --max-test-seconds=2
 - Result:
   - 4595 passed, 83 skipped, 21 failed in 335.93s.
 - Failure classification for capped full sweep:

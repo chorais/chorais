@@ -217,7 +217,7 @@ This manifest certifies that CIET-2.10.2.1 (Cross-Engine Audit Trail Pass 1) has
 ls tests/unit/test_cross_engine_audit_pass_1_x1021.py
 
 # 2. Run full test suite
-cd /home/calum/dev/chorais && python -m pytest tests/unit/test_cross_engine_audit_pass_1_x1021.py -v
+cd $PROJECT_ROOT && python -m pytest tests/unit/test_cross_engine_audit_pass_1_x1021.py -v
 
 # 3. Verify all tests pass (Expected: 57 passed in 0.09s)
 ```
@@ -247,7 +247,7 @@ cd /home/calum/dev/chorais && python -m pytest tests/unit/test_cross_engine_audi
 
 ```
 # Verify artifacts locked and hashes stable
-cd /home/calum/dev/chorais/conversation_history/CIET-2.10/manifests
+cd $PROJECT_ROOT/conversation_history/CIET-2.10/manifests
 sha256sum cross-engine-audit-pass-1-*.md
 
 # Run verification test (should pass)

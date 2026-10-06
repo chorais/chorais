@@ -6,7 +6,7 @@
 | **Date** | 2026-09-30 |
 | **Batch / Tranche** | HITL-3 / Batch M — Phase M.4.4 (Implementation Mode) |
 | **Stage** | S5 — Pseudo-envelope retirement (D-10; R6; R9; approved sequencing position 7) |
-| **Authority** | Calum (figurativelycthulhu, tech lead) |
+| **Authority** | fig (figurativelycthulhu, tech lead) |
 | **Executor** | Zed (GC) |
 | **Authorisation** | M.4.4 implementation directive (S7-acceptance advancement ruling, 2026-09-30): S5 authorised under the binding S5 conditions (extract-then-retire; replace-not-preserve); M-S7 lifted for authorised surfaces only; M.4.2 ownership review authoritative |
 
@@ -312,4 +312,4 @@ been started and is NOT self-authorised. Awaiting tech-lead review of:
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead)
+**For:** fig (figurativelycthulhu, tech lead)

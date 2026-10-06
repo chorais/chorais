@@ -93,22 +93,22 @@ Missing `freezegun` module for time-mocking tests:
 ## Files Modified
 
 ### Created
-1. `/home/calum/dev/chorais/ensemble/docs/__init__.py`
-2. `/home/calum/dev/chorais/ensemble/docs/site_builder.py`
-3. `/home/calum/dev/chorais/chorais/deployment/__init__.py`
-4. `/home/calum/dev/chorais/chorais/deployment/tls.py`
-5. `/home/calum/dev/chorais/chorais/web/security/__init__.py`
-6. `/home/calum/dev/chorais/chorais/web/security/csrf.py`
-7. `/home/calum/dev/chorais/chorais/web/security/session.py`
-8. `/home/calum/dev/chorais/chorais/distributed/__init__.py` (enhanced)
-9. `/home/calum/dev/chorais/chorais/distributed/stability_envelope.py`
-10. `/home/calum/dev/chorais/chorais/distributed/endpoints/__init__.py` (enhanced)
+1. `$PROJECT_ROOT/ensemble/docs/__init__.py`
+2. `$PROJECT_ROOT/ensemble/docs/site_builder.py`
+3. `$PROJECT_ROOT/chorais/deployment/__init__.py`
+4. `$PROJECT_ROOT/chorais/deployment/tls.py`
+5. `$PROJECT_ROOT/chorais/web/security/__init__.py`
+6. `$PROJECT_ROOT/chorais/web/security/csrf.py`
+7. `$PROJECT_ROOT/chorais/web/security/session.py`
+8. `$PROJECT_ROOT/chorais/distributed/__init__.py` (enhanced)
+9. `$PROJECT_ROOT/chorais/distributed/stability_envelope.py`
+10. `$PROJECT_ROOT/chorais/distributed/endpoints/__init__.py` (enhanced)
 
 ### Modified
-1. `/home/calum/dev/chorais/chorais/web/auth/sessions.py` - Added `get_session()` function
-2. `/home/calum/dev/chorais/chorais/chaos/chaos_endpoints.py` - Added endpoint factory functions
-3. `/home/calum/dev/chorais/tests/unit/routing/` - Renamed to `routing_unit/`
-4. `/home/calum/dev/chorais/tests/unit/web/` - Renamed test files to avoid conflicts
+1. `$PROJECT_ROOT/chorais/web/auth/sessions.py` - Added `get_session()` function
+2. `$PROJECT_ROOT/chorais/chaos/chaos_endpoints.py` - Added endpoint factory functions
+3. `$PROJECT_ROOT/tests/unit/routing/` - Renamed to `routing_unit/`
+4. `$PROJECT_ROOT/tests/unit/web/` - Renamed test files to avoid conflicts
 
 ## Recommendations for Remaining Errors
 

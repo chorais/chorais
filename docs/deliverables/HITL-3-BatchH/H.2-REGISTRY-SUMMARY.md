@@ -295,7 +295,7 @@ This is healthy architecture planning, not technical debt.
 
 ---
 
-**Prepared for:** Calum Shaw-Mackay (Tech Lead)  
+**Prepared for:** fig Shaw-Mackay (Tech Lead)  
 **By:** GC (Agent)  
 **Date:** 2026-09-17  
 **Status:** Ready for decision

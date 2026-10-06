@@ -13,7 +13,7 @@
 |---|---|
 | Tranche | Batch M |
 | Formal name | **Batch M — Grammar Unification & Cognition Engine Integration** (M-R4) |
-| Tech lead | Calum (figurativelycthulhu) |
+| Tech lead | fig (figurativelycthulhu) |
 | Executor | Zed (GC) |
 | Mode | HITL-3 (Governance + Grammar + Cognition) |
 | Location | `conversation_history/HITL-3/Batch-M/` |
@@ -3793,7 +3793,7 @@ EE-1.0 name collision) raised by this phase.
 
 ## §15.5 — M.3.3: ADR-0092 Authored — Ownership Boundaries & Cognition Delegation (2026-09-29)
 
-**Directive received** (Authority: Calum): author `docs/adr/ADR-0092-ownership-boundaries-and-cognition-delegation.md`
+**Directive received** (Authority: fig): author `docs/adr/ADR-0092-ownership-boundaries-and-cognition-delegation.md`
 as a **ratification ADR** — not research, not a lineage choice. The ADR supersedes the BL/RL/HL/SL
 decision space of `docs/design/cognition/m3-superseding-decision-draft.md` and defines authoritative
 ownership, delegation, and the Chorais ↔ Cognition handoff/return contracts. Written from the five
@@ -3858,7 +3858,7 @@ work. M.3.3 deliverable complete; awaiting tech-lead review of the ADR and furth
 
 ## §15.6 — M.3 Closure Determination & Delegation-Boundary Design Direction (2026-09-29)
 
-**Tech-lead ruling received** (Authority: Calum), recorded substantially as issued:
+**Tech-lead ruling received** (Authority: fig), recorded substantially as issued:
 
 > ADR-0092 is sufficient to close M.3.
 >
@@ -3898,7 +3898,7 @@ delegation-boundary design opening directive and the rulings requested in the M.
 
 ### 16.1 Opening directive — M.4.0 DESIGN MODE (tech lead, 2026-09-29)
 
-**Recorded substantially as issued** (Authority: Calum):
+**Recorded substantially as issued** (Authority: fig):
 
 - **Status:** ADR-0092 ratified; M.3 closed; no further lineage analysis is
   authorised. M.4 exists to design the architecture required by ADR-0092. The
@@ -4001,7 +4001,7 @@ statuses updated (M.0–M.3 CLOSED; M.4 OPEN — DESIGN MODE); §7 closure crite
 
 ### 16.5 M.4.0 ruling record — Q-M4-1 and D-1…D-10 (tech lead, 2026-09-29)
 
-**Recorded substantially as issued** (Authority: Calum):
+**Recorded substantially as issued** (Authority: fig):
 
 > **Q-M4-1 — NATOS Architectural Role. Ruling: APPROVED — Option C.** NATOS is
 > the inter-authority lingua franca at boundary granularity. With an important
@@ -5024,7 +5024,7 @@ decisions already taken.
 
 ### 16.22 DR-S3 ruling record (tech lead, 2026-09-29)
 
-**Recorded substantially as issued** (Authority: Calum):
+**Recorded substantially as issued** (Authority: fig):
 
 > **DR-S3 — APPROVED. Primary Option: (i) Profile-authorised delegation.**
 > `DelegationProfile` is the authoritative delegation-policy owner and
@@ -6268,6 +6268,2305 @@ tranches await tech-lead directives.
 
 ---
 
+## 18. M.5 Tranche Opening — Discovery and Preparation (2026-10-01)
+
+### 18.1 Directive received and scope
+
+The HITL-3 / Batch M **M.5 Tranche Opening Directive** was received. It authorises discovery,
+analysis, scoping, and tranche preparation ONLY — no implementation, no code/test/ADR
+mutations, no retirement activity, no tranche execution. M.5's provisional working objective:
+*transform Persona specifications into provider-executable cognition requests and return real
+model-mediated responses through the EBA-P bridge*. All findings recorded in tech-lead review
+style. Pause on completion.
+
+### 18.2 Scope discovery
+
+Fresh evidence gathering against the current tree (spot-verified line citations):
+
+- The delegated path delivers requests correctly and returns a **prompt echo** — fabricated
+  confidence/dissent/score (`cognition/engine/orchestrator.py` :200–204, :221–237),
+  `adjudication_outcomes={}` / `memory_outputs=()` literals (`cognition/engine/runtime.py`
+  :247–248), Chorais-side wrap recording "absent provider execution" as recorded M.5 scope
+  (`chorais/runtime/persona_executor.py` :784–792).
+- **Zero provider invocations in the engine/bridge chain.** Two real client families exist —
+  `cognition/provider/` (seven stdlib-HTTP LLM clients; Mode A CLI + simulation consumers
+  only) and `chorais/providers/` (real wire-format backends; transport injection-only,
+  default raises `TypedProviderError`) — neither reachable from the delegated seam.
+- Ten R11 defect classes re-verified as present/absent as recorded (discovery report §4).
+- **Ungoverned-default finding:** no production writer of
+  `context.metadata["governanceMetadata"]` (`chorais/runtime/context.py` :639 sets `metadata={}`);
+  X.9 treats absent metadata as UNGOVERNED → `allowed=True`
+  (`chorais/execution/x9_enforcement_contract.py` :49–54). Latent today (no provider call
+  fires on the delegated path); becomes load-bearing the moment M.5 wires execution (CR-08).
+- Grammar: no singular provider/model/temperature keywords (`spec/chord.ebnf` :149–175);
+  routing is contract-owned, not persona-authored (CR-09).
+- Minor documentation-drift observation: stale "NotImplementedError" docstrings in
+  `cognition/governance/arbiter.py` :22–25 and `cognition/memory/manager.py` contradict
+  real/partial method bodies. Recorded only.
+
+### 18.3 DECOR analysis (summary)
+
+- **D:** materialisation scaffolded; cognition context exists (partial); prompt projection
+  exists (preliminary); provider rendering exists; provider execution **absent**; response
+  interpretation **absent**; cognitive governance scaffolded; behaviour activation absent.
+- **E:** capability activation + targeted contract evolution + governance-carriage extension;
+  no architectural extension; no boundary changes (ADR-0092 R2/R3 + WS-G #20 answered;
+  ADR-0093 distributes M.5 naturally).
+- **C:** binding must-NOT set recorded (registry/memory/tool/replay/identity ownership
+  unchanged; no cluster activation; no distributed execution; no prompt-architecture
+  redesign; no second policy mechanism; no parallel provider authority; NATOS V1; M-S9/M-S10/R12).
+- **O:** seven capability opportunities recorded (stdlib persona execution, provider-backed
+  execution, prompt projection exercise, provider abstraction, provider comparison, persona
+  validation, governance-aware reasoning).
+- **R:** nine risks; two already present (governance ambiguity, materialisation ambiguity),
+  one partial (provider-specific leakage).
+
+### 18.4 Conflict register (summary)
+
+Seventeen conflicts recorded, **no resolutions** (CR-01…CR-17), including the directive-named
+tensions (Persona ≠ Prompt; query vs ingress lineage; governance carriage vs execution;
+provider neutrality vs optimisation; engine capability vs host authority). Full register:
+`docs/design/cognition/m5-conflict-register.md`.
+
+### 18.5 CR-01 — ratification-status discrepancy (escalated)
+
+The directive STATUS block records ADR-0093 as "PENDING RATIFICATION REVIEW", while §17.7 of
+this log records the tech lead's explicit ruling "This constitutes full ADR-0093 ratification"
+with status flips applied. Recorded as CR-01; no ADR was modified under discovery mode; all
+ADR-0093-lens analysis proceeds on the §17.7 (Ratified) basis pending the tech lead's
+one-word confirmation.
+
+### 18.6 EBA-P conformance assessment (summary)
+
+M.5 appears **capable of remaining fully EBA-P-compliant**: Host/Boundary/Engine distributes
+the work naturally; no fourth layer; no registry mutation (Registry Amendment holds);
+mandatory properties hold with the CR-14 determinism re-affirmation as the binding validation
+consequence of execution wiring. Five ownership-unclear zones isolated as decision packages
+— authority answers exist in the ruling set; mechanism/scope rulings outstanding. **ROE-P
+interaction: independent of M.5** — RegistryObjectEngine/ToolEngine/ProviderEngine/
+CapabilityEngine and memory execution patterns are future ECOS concerns; M.5 proceeds with
+no ROE-P dependency.
+
+### 18.7 Acceptance candidates (summary)
+
+Stdlib completion criterion assessed **feasible, gated on the pivotal execution decision**:
+every chain stage except execution has existing verified mechanics. Candidate stages
+(recommendation only, gate-derived): M.5.1 Persona Materialisation → M.5.2 Prompt Projection
+& Provider Request Assembly → M.5.3 Provider Execution Wiring (pivotal) → M.5.4 Consensus,
+Arbitration & Governance Activation → M.5.5 Stub Consolidation & Retirement Hygiene.
+Validation: unit/integration/golden (happy paths)/dark (failure modes) per stage; FASTLANE
+conventions (`FASTLANE_SLA_SEC=8`; `--max-workers 8 --only-failures`; 8-worker saturation
+observation noted, no runner tuning); R-2 determinism re-affirmation as an explicit M.5.3
+gate; tranche package (mutation inventory, validation report, rollback verification,
+session-log updates) with pause-after-each-stage discipline.
+
+### 18.8 Decision packages for tech lead
+
+DP-1 execution mechanism under the one-authority rule (pivotal; Option A
+host-execution-environment consumption vs Option B engine-returns-request-host-executes,
+for/against recorded); DP-2 ARBITER resolution vs §16.25.2; DP-3 memory declaration
+disposition; DP-4 LC-M4-S6-INGRESS lineage ruling; DP-5 transport wiring scope (real
+wire-format vs mock/injected closure); DP-6 stub-sequencing; DP-7 CR-09 grammar-policy
+confirmation. Full for/against evidence in `docs/design/cognition/m5-candidate-structure.md`.
+
+### 18.9 Deferred candidates
+
+Cluster work (§16.25.2); prompt-projection architecture; ingress convergence; tool-use
+(post-boundary); memory write-path (DP-3); orphaned-renderer disposition (CR-12, standing
+retirement principle — tech-lead decision with caller/connection evidence); stub
+consolidation beyond M.5.5 (WS-G #17 individual rulings); Mode B governance-ingress
+consultation (DR-S7-1); production transport (if deferred by DP-5); ECOS/ROE-P; provider
+grammar evolution.
+
+### 18.10 Deliverables produced
+
+- `docs/design/cognition/m5-discovery-report.md`
+- `docs/design/cognition/m5-decor-analysis.md`
+- `docs/design/cognition/m5-conflict-register.md`
+- `docs/design/cognition/m5-ebap-conformance-assessment.md`
+- `docs/design/cognition/m5-candidate-structure.md`
+- This session-log entry (§18)
+
+### 18.11 Mode compliance
+
+No implementation. No code changes. No test changes. No ADR changes. No retirement activity.
+No tranche execution. Evidence gathering, analysis, and the six artefacts above only. Git
+state untouched.
+
+**Status:** M.5 tranche opening — discovery and preparation COMPLETE. **PAUSED** under M-S7
+awaiting tech-lead review: the five deliverables, the CR-01 ratification-status confirmation,
+and rulings on DP-1…DP-7 before any tranche authorisation.
+
+---
+
+## 19. Phase M.5.1 — Persona Materialisation (execution record, 2026-10-01)
+
+### 19.1 Authorisation and scope executed
+
+Executed under the M.5 Tranche Authorisation Package (§18 acceptance + DP rulings):
+M.5.1 Persona Materialisation authorised to commence; pause upon completion; no stage
+self-authorises the next. Scope per the accepted candidate structure: (1) hydration
+fidelity repair (CR-16 / WS-G #12), (2) adapter hardcoding retirement (R11 #5; M-S9
+family), (3) behaviour_config carriage for stdlib-IR personas. All three delivered.
+No orchestrator/provider/memory/arbiter/grammar/ingress/cluster surfaces touched.
+
+### 19.2 Execution record
+
+- **Hydration fidelity (MP-6 executed as pre-recorded).**
+  `chorais/cli/runtime_cli.py`: `load_effective_ir` refactored into
+  `_load_effective_ir_parts` (:190–240) with the public wrapper preserved (:242–255);
+  new `_scena_persona_effective_ir` (:258–288) matches the scena's first persona
+  `uses` dependency against co-declared personas via the hydration layer's own
+  `canonical_entity_key` semantics; `run_runtime_pipeline` (:368–376) now feeds
+  `persona_effective_ir` to `RuntimeHydrationLayer.hydrate`. Returns `None` when no
+  persona dependency or none co-declared — external (hub-resolved) personas keep the
+  exact Batch I payload-only shape (asserted by test).
+- **Adapter hardcoding retired.** `cognition/registry/chord_adapter.py`: four
+  derivation helpers added (:39–155) — `_derive_weights`, `_derive_behaviour_config`,
+  `_derive_hooks_config`, `_derive_memory_spec` — each derived from the consuming
+  engine's live contract (`weights/engine.py:120–147`, `behaviour/engine.py:53–81`,
+  `hooks/runtime.py:124–151`, `memory/manager.py:119–143`); both persona payload
+  builders rebuilt to derive-and-omit. Fabricated constants retired:
+  weights `{"base": 1.0}`, `default` mode + `user_intent: "analysis"` trigger,
+  `pre_/post_persona` hooks, `working_set` memory. M-S9 loud-fail at the
+  materialisation boundary for semantic violations (non-numeric weights, non-mapping
+  declarations, non-list hook stages, invalid memory-field forms).
+- **Cluster builders untouched** (`:198`, `:265`) — §16.25.2 deferral holds.
+
+### 19.3 Derivation rules (canonical materialisation semantics)
+
+| Rule | Derived output | Undeclared |
+|---|---|---|
+| D-1 weights | `weights.base` verbatim as flat `{str: float}` (exact engine shape); `dynamic_rules` remain cognition-carried | omitted |
+| D-2 behaviour | `{"active_modes": [declared mode names]}`; declared typed triggers (`{type, threshold}`) NOT projected — no defined mapping onto the engine's string-equality model; any projection would fabricate always-trigger or silently deactivate | omitted |
+| D-3 hooks | verbatim `{stage: list}` (declared grammar ≡ engine contract) | omitted |
+| D-4 memory | `{scope?, retention?, fields: [{name}…]}` from declared fields-map (type annotations are not defaults) | omitted |
+
+Full rationale, alternatives, and ratification request recorded as **D-2** in
+`docs/design/cognition/m5s1-implementation-report.md` §8.
+
+### 19.4 Mutation inventory
+
+Two production files modified, one test file added, two runner artefacts:
+`cognition/registry/chord_adapter.py` (M1–M3), `chorais/cli/runtime_cli.py` (M5–M7),
+`tests/test_hitl_3_batch_m_m5s1_materialisation.py` (M8 — 23 tests),
+`tests/results/HITL-3/Batch-M/testsuite-m5s1{,-rerun1}.json`. Zero tests removed;
+zero assertions weakened; no golden regeneration required (O-5). Working tree carries
+pre-existing uncommitted tranche work (unchanged M.4 operating condition).
+
+### 19.5 Validation record
+
+| Run | Configuration | Result |
+|---|---|---|
+| Scoped (16 files, every touched surface + direct consumers) | `FASTLANE_SLA_SEC=8` | **190 passed + 21 subtests, 0 failed** |
+| Batch-M stage regression wave (S1–S8 unit/integration/golden/dark + Batch-A + MVP persona goldens/dark + XM8 lockdown + determinism regression + `unit/cognition`) | `FASTLANE_SLA_SEC=8` | **592 passed + 409 subtests, 0 failed** |
+| Full regression run 1 | 4 workers, `FASTLANE_SLA_SEC=8`, `--only-failures` | 17,951/17,952 — 1 failure `test_deterministic_replay_x499.py` (contention — see §19.6) → `testsuite-m5s1.json` |
+| Full regression rerun 1 (identical config) | 4 workers, `FASTLANE_SLA_SEC=8`, `--only-failures` | **17,956/17,956 passed, 0 failed, 0 timeout, 17 standing skips — pass** → `testsuite-m5s1-rerun1.json` |
+
+Test-count accounting: M.4 terminal 17,933 + 23 new M.5.1 tests = 17,956. Exact.
+Mode B bridge evidence re-confirmed green with derived surfaces flowing through
+resolution (S5/S7 golden+dark).
+
+### 19.6 x499 contention classification (ratification request D-x499)
+
+`tests/full_pipeline/test_deterministic_replay_x499.py` failed once under 4-worker
+load, then passed standalone **5/5 in 0.71s** (runner recorded 2.77s under load) and
+the identical-config full rerun passed all 17,956 including x499. Classified per
+L-R3 (contention = configuration, not correctness) and the S2/S8 rerun precedent:
+runner contention, not an M.5.1 regression. Two-run chain recorded; no change made
+in response.
+
+### 19.7 Recorded observations (record-only)
+
+- **O-1** Cluster builders carry the same fabricated-constant defect class —
+  deferred §16.25.2.
+- **O-2** Five further cognition surfaces fabricate the same constants
+  (`simulation/cli.py`, `tools/benchmark.py`, `tools/debug_personas.py`,
+  `ui/persona_viewer.py`, `ui/cluster_viewer.py`) — deferred; natural M.5.5/DP-6
+  candidates under the standing retirement principle.
+- **O-3** `cognition/prompt_builder/verification.txt` pins the fabricated shape but
+  has no producer or test consumer — inert historical artifact.
+- **O-4** Governance-spec carriage asymmetry (effective path populates from X.8
+  families; IR path omits) — recorded; **D-5** ratification request (recommend
+  parity, not implemented under scope discipline).
+- **O-5** MP-6 envelope-hash caveat has no production fixture impact: Batch-I/K.4
+  scena fixtures use external personas → `persona_effective_ir=None` → outputs
+  byte-identical; only newly co-declared files gain the embedded persona. No
+  governed digest refresh required.
+- **O-6** `weights.dynamic_rules` remain inert by carriage (declared, carried
+  verbatim, engine-unevaluated) — future activation concern, consistent with the
+  M.3 finding.
+
+### 19.8 Rollback verification
+
+Reverse-apply documented per-file in the implementation report §6 (exact restored
+forms for both builders; loader/helper deletion; test-file deletion). No destructive
+git operations performed; HEAD-restoration is not a valid path for the modified
+files given the pre-existing dirty working tree (S5 git-HEAD-drift caveat applies).
+
+### 19.9 Mode compliance
+
+Implementation confined to the authorised M.5.1 surfaces. Deliverables: implementation
+report (`docs/design/cognition/m5s1-implementation-report.md`), validation artefacts,
+mutation inventory (report §3), rollback verification (report §6), this §19.
+Validation classes delivered: unit, integration, golden, dark (minimum met).
+
+**Status:** M.5.1 Persona Materialisation — COMPLETE. **PAUSED** under M-S7 awaiting
+tech-lead review: implementation report, validation artefacts, and ratification of
+**D-2** (behaviour trigger carriage), **D-5** (governance-spec parity), and
+**D-x499** (contention classification) before any advancement toward M.5.2.
+
+---
+
+## §20 — M.5.1 Review and M.5.2 Prompt Projection & Provider Request Assembly
+
+**Date:** 2026-10-01  
+**Authority:** fig (figurativelycthulhu) — M.5.1 Review and M.5.2 Authorisation
+Directive  
+**Executor:** Zed (GC)  
+**Mode:** M.5.1 acceptance review (investigation only), then M.5.2 implementation under
+the directive's conditional authorisation
+
+### 20.1 M.5.1 review verdict
+
+Review report: `docs/design/cognition/m5s1-review-report.md`. All five acceptance
+questions answered affirmatively with re-verified file:line evidence (hydration fidelity
+closed at `chorais/cli/runtime_cli.py:368–375`; adapter hardcoding removed on the persona
+path at `cognition/registry/chord_adapter.py:40–154, :157–196, :234–262`; cluster builders
+verified untouched per §16.25.2; stdlib personas materialise completely through three
+proven paths; no grammar/ownership/EBA-P movement; no new conflicts). Mandatory EBA-P
+re-confirmation: boundaries intact — the derivation work strengthens the Boundary
+translation layer. Mandatory registry re-confirmation: zero registry changes.
+
+**Decision: ACCEPT WITH OBSERVATIONS.** Observations O-1…O-6 recorded, none blocking.
+Ratification items **D-2**, **D-5**, **D-x499** presented for tech-lead ruling — not
+self-granted. Tranche status updated: M.5.1 COMPLETE, ACCEPTED.
+
+### 20.2 M.5.2 scope executed
+
+Per the directive's conditional authorisation, M.5.2 (Prompt Projection and Provider
+Request Assembly) executed — **requests only**: Persona → materialised cognition model →
+prompt builder → prompt projection → provider request, for any valid stdlib persona,
+through the delegated path, with zero provider execution/transport/retry/fallback
+(DP-1/DP-5 binding).
+
+Key architectural finding executed: DP-1 assigns provider-request *construction* to the
+cognition engine while provider *execution* authority remains with the host
+(`invoke_provider`) — the assembly surface is the engine-side construction half; M.5.3
+wires host consumption.
+
+### 20.3 Mutation inventory (report §3)
+
+- `cognition/engine/orchestrator.py` — `PersonaPromptStage` + `prepare_persona_prompt`:
+  single shared prelude (memory → hooks → behaviour → weights → prompt build);
+  `_execute_personas` refactored onto it (behaviour identical).
+- `cognition/engine/runtime.py` — `_delegation_ingress` + `_resolve_delegation_actor`
+  extracted as single implementations (S1 validation, R5 resolution); `execute_delegation`
+  refactored onto them (behaviour identical); **`assemble_provider_request` added** — the
+  M.5.2 surface emitting a plain-dict artefact mirroring canonical `ProviderRequest` field
+  names (S1 crossing freeze: no chorais imports; no NATOS wrapping — transport is host at
+  the M.5.3 seam).
+- `tests/test_hitl_3_batch_m_m5s2_request_assembly.py` — NEW, 26 tests.
+
+No prompt-architecture redesign: `PersonaPromptBuilder`, `render_text_prompt`,
+`text_renderer.py`, `DelegationResponse`, grammar, registry, provider clients all
+untouched.
+
+### 20.4 Request artefact contract (report §4)
+
+Artefact = `{provider_name, model_name, signal{text, metadata, source, timestamp},
+parameters, metadata{execution_id, stage_id, actor_*, query, replay_metadata, governance,
+routing, behaviour_state, memory_references, prompt}}`. Canonical rules: provider routing
+required loudly (D-M5.2-1); `signal.timestamp = None` with host wall-clock assignment at
+the M.5.3 seam (D-M5.2-2); `parameters` = `execution_parameters` verbatim; `source:
+"system"`; D-8 identity echo / D-7 replay carriage never re-derived; USER section = query
+verbatim and nothing else (DR-S6-5). Decision points D-M5.2-1/D-M5.2-2 presented for
+tech-lead ratification — not self-granted.
+
+### 20.5 Validation (report §5)
+
+- Scoped: **380 passed, 0 failed** (26 files: new suite, M.5.1 suite, M.4 S1–S8
+golden+dark, S1 integration, Batch I/K, cognition e2e, contracts, smoke, registry).
+- Pre-suite refactor check: 60 bridge/CLI/e2e tests green immediately after the refactors.
+- Full regression (4 workers, `--only-failures`): **17,982/17,982 passed, 0 failed, 0
+timeouts, 17 standing skips — 100.0%**, single clean run, no x499 contention.
+- Accounting: 17,956 → 17,982 = **+26**, exactly the new suite; zero removed, zero
+weakened, zero stale pins. Artefact:
+`tests/results/HITL-3/Batch-M/testsuite-m5s2.json`.
+
+### 20.6 Rollback verification (report §6)
+
+Reverse-apply of exactly M1–M3 documented per-file (orchestrator prelude restoration;
+runtime helper/method removal + inline restoration; test-file deletion; runner artefact
+deletion). No destructive git operations; HEAD-restoration remains invalid for the dirty
+tree (ratified S5 caveat).
+
+### 20.7 Mode compliance
+
+Implementation confined to the authorised M.5.2 surfaces. Deliverables: M.5.1 review
+report, M.5.2 implementation report
+(`docs/design/cognition/m5s2-implementation-report.md`), validation artefacts, mutation
+inventory, rollback verification, this §20. Validation classes delivered: unit,
+integration, golden, dark, determinism (minimum met and exceeded).
+
+**Status:** M.5.1 — COMPLETE, ACCEPTED (with observations). M.5.2 Prompt Projection and
+Provider Request Assembly — COMPLETE. **PAUSED** under M-S7 awaiting tranche review and
+ratification of D-2/D-5/D-x499 (M.5.1) and D-M5.2-1/D-M5.2-2 (M.5.2). **M.5.3 is NOT
+self-authorised.**
+
+## §21 — M.5.3 Provider Execution Wiring
+
+**Date:** 2026-10-01
+**Authority:** fig (figurativelycthulhu) — M.5.3 authorisation, AC-1..AC-12, and the
+in-session ratified decisions D-M5.3-1 (Option 1, Decision 1), D-M5.3-4 (Decision 2),
+D-M5.3-5 (Decision 3)
+**Executor:** Zed (GC)
+**Mode:** Implementation — wiring only, no provider-runtime redesign ("the task is wiring,
+not invention")
+
+### 21.1 Scope executed
+
+The authorised delegated execution path now consumes the existing host-owned provider
+runtime: Provider-ready request → `invoke_provider` (existing host execution path) → real
+provider response → EBA-P return path → Chorais. One behaviour, no
+infrastructure-conditional execution (D-M5.3-1). Cognition assembles requests and
+interprets responses; the host retains provider execution authority, routing, retry,
+fallback and transport. CR-08 resolved for the delegated path: the ungoverned-default path
+refuses loudly at the transport gate before execution and can never become the operational
+execution path. All acceptance criteria AC-1..AC-12 evidenced (report §1), including AC-9:
+analyst / creative / strategist stdlib personas executed end-to-end through the stdlib
+resolver.
+
+### 21.2 Ratified decisions applied
+
+- **D-M5.3-1 (Option 1 RATIFIED):** `PersonaExecutor` always passes the provider transport
+  on the authorised delegated path; ~30 delegated-path tests amended per Decision 1; the
+  mandated **Evidence Re-Baselining Appendix** records all amended S3/S4/S6 evidence
+  (30 tests, 8 files) and four retired architectural assumptions — no assertion weakened.
+- **D-M5.3-4 (RATIFIED):** outputs `{"output", "provider"{provider_name, model_name,
+  metadata}}`; raw_output carriage deferred, no contract expansion; `governance_outcomes={}`,
+  `traces=()` on the provider path (M.5.4 scope per DP-2).
+- **D-M5.3-5 (RATIFIED):** identity/replay echo-drift check BEFORE execution at the
+  transport; loud failure; provider non-invocation asserted.
+- D-M5.3-2/3 recorded as implemented (transport consumes `invoke_provider`; plain-callable
+  artefact→response-dict seam with canonical-field mirror and deepcopy isolation).
+
+### 21.3 Mutation inventory (report §3)
+
+- `cognition/engine/runtime.py` — `execute_delegation` gains `provider_transport` (stub
+  branch byte-identical; Mode B pinned by a new marker test); `_interpret_provider_response`
+  added (loud shape validation); `_assemble_provider_request_artefact` extracted — ONE
+  assembly implementation shared by the M.5.2 seam and the M.5.3 provider path.
+- `chorais/runtime/persona_executor.py` — imports (`deepcopy`, `invoke_provider`);
+  `_execute_via_delegation` builds/passes the host transport; `_invoke_cognition_delegation`
+  forwards it; `_build_delegation_provider_transport` + `_delegated_provider_execution`
+  added (CR-08 gate → routing drift → echo drift → signal validation → provider request
+  with delegation carriage → `invoke_provider` → response mirror); stale docstring updated.
+- `tests/test_hitl_3_batch_m_m5s3_provider_execution.py` — NEW, 23 tests (unit/golden/
+  integration/dark + determinism + authority-evidence).
+- 8 test files amended (30 tests) per D-M5.3-1; XM8 manifest re-pinned
+  (`lockdown_manifest.json`, `m5s3_re_pinned` provenance) under the S4/S7
+  amendment-and-ratify precedent.
+
+Not modified: provider runtime internals, retry/fallback runtime, backends, renderer,
+prompt builder, grammar, delegation contracts, registry surfaces, consensus/arbiter
+engines, Mode B wiring, ADRs, memory write-path (DP-3).
+
+### 21.4 Validation (report §5)
+
+- Stub-path smoke FIRST: S1 guard + S7/S8 golden+integration + M.5.2 = 73 passed — stub
+  behaviour byte-identical before any amendment. M.5.2 assembly suite green unchanged
+  throughout (27 tests).
+- Pre-amendment census: 26+1 failures, all in the enumerated amendment set.
+- Scoped: **597 passed, 0 failed** (full Batch-M surface, 39 files).
+- Full regression (4 workers, `--only-failures`, two runs): every non-green item classified
+  standalone — XM8 manifest drift (expected, re-pinned, green); x499 load-flake (green
+  standalone, S5 precedent); 7 runner-margin TIMEOUTs at the 30s per-file boundary
+  (all green standalone; machine now carries the live Ollama workload); and one
+  **environmental** failure: `providers_dark::test_dark_ollama_missing_model_config`
+  assumes no local Ollama — with Ollama live on `localhost:11434` the dark scenario returns
+  `[ollama:http_error] 404` instead of `[ollama:missing_config]` (pre-existing
+  test-robustness gap surfaced by the environment change; recorded O-2 for tech-lead
+  ruling; not mutated).
+- Accounting: 17,982 → +23 new tests (one S3 rename in place, zero removed, zero weakened).
+
+### 21.5 Rollback verification (report §6)
+
+Reverse-apply of exactly M1–M6 documented per-file (runtime provider-branch removal +
+inline restoration; executor transport removal + signature/docstring restoration; new test
+file deletion; per-file harness/assertion restoration; manifest hash restoration; runner
+artefact deletion). No destructive git operations; HEAD-restoration remains invalid for the
+dirty tree (ratified S5 caveat).
+
+### 21.6 Mode compliance
+
+Implementation confined to the authorised M.5.3 surfaces; EBA-P boundaries re-confirmed
+(Host authority / Boundary translation / Engine capability — no crossing; the S1
+import-direction freeze intact; the transport is injected across the boundary, never
+imported). §16.25.2 cluster deferral honoured (zero cluster work). Deliverables: this §21,
+the M.5.3 implementation report (`docs/design/cognition/m5s3-implementation-report.md`),
+validation artefacts, mutation inventory, rollback verification, Evidence Re-Baselining
+Appendix.
+
+**Standing instruction honoured:** the suite proves real provider-mediated execution
+against the deterministic harness backend (S8 precedent). A live LLM demonstration window
+(Ollama, non-localhost endpoint) is offered at the pause — awaiting tech-lead confirmation
+that the endpoint is reachable before any real-model call.
+
+**Status:** M.5.3 Provider Execution Wiring — COMPLETE. **PAUSED** under M-S7 awaiting
+tranche review (report + re-baselining appendix + XM8 re-pin + O-2 environmental ruling).
+**M.5.4 is NOT self-authorised.**
+
+### 21.7 Post-pause directives — O-2 ruling applied; AC-1 real-provider demonstration
+(2026-10-01)
+
+Executed under explicit tech-lead authorisation after the §21 pause (the O-2 dark-test
+ruling, and "The ollama endpoint is available so run AC-1 demonstration now"). No
+production surface mutated.
+
+- **O-2 RULING APPLIED:** `test_dark_ollama_missing_model_config` amended to be
+  scenario-agnostic per the ruling — (a) Ollama not running vs (b) Ollama running without
+  the requested model are both valid loud-failure scenarios (a bad model cannot be loaded;
+  only the error class differs), so Ollama presence/absence is irrelevant to the test's
+  soundness. `OLLAMA_MODEL` neutralized hermetically (`monkeypatch.delenv`, closing the
+  `OllamaClient` env-fallback leak) and the assertion now accepts any documented loud
+  `[ollama:...]` failure marker (`missing_config` / `http_error` / `curl_error` /
+  `network_error` / `timeout`). Verified under scenario (a) (local Ollama confirmed
+  stopped): dark suite **7 passed in 0.04s**. Provider clients untouched.
+- **AC-1 DEMONSTRATION — PASS (24/24 checks):** delegated chain executed twice with a
+  fresh executor/context per execution, crossing the real bridge to the real remote
+  provider (`http://192.168.68.86:11434`, never localhost; the script hard-fails on a
+  localhost endpoint). Real model-mediated output from `gemma4:12b`, visibly shaped by the
+  analyst persona (`**Confidence:** 0.95`, `**Dissent:** None detected.`); not a prompt
+  echo / stub marker / placeholder; exactly one real backend call per execution; full
+  delegation carriage + CR-08 governance (`chorais-governance:1.0.0`) captured at the
+  backend; 7,392-char rendered prompt carries the query lineage; X.9 persona and provider
+  gates fired (4 session-log lines); replay echo `{delegation_counter: 1,
+  delegation_identity: 6aae97bf…}` identical in both runs; response envelope
+  `delegation-response-{identity}`.
+- **D-8 determinism across fresh executions:** delegation identity, request envelope id,
+  request `trace_hash` and request payload identical across both executions; response
+  `trace_hash` varies with probabilistic output — deterministic infrastructure and
+  probabilistic model output explicitly separated (R-2).
+- **Thinking-model observation (record-only):** `gemma4:12b` is thinking-capable; the repo
+  `OllamaClient` accumulates only the visible `response` field, so the thinking channel
+  consumed the budget (`response=""` at `num_predict` 512/2048). The demonstration backend
+  posts directly to `/api/generate` with `stream:false, think:false`. `cognition/provider/
+  ollama.py` NOT touched (outside M.5.3 authority).
+- **Provider-config lineage finding (record-only):** input-level `provider_config`
+  (`max_tokens: 2048` in `input_data`) is silently ignored on the delegated path —
+  `_normalize_request` derives `provider_config` from the persona (expansion); since
+  `execution_parameters` are hashed, the identity reflects the persona-derived config,
+  not caller-supplied overrides.
+- **Evidence artefact:** `tests/results/HITL-3/Batch-M/m5s3-ac1-ollama-demonstration.txt`
+  (script source + full output). Implementation report §11 records both directives.
+
+**Status:** both post-pause directives COMPLETE. M.5.3 remains **PAUSED** under M-S7.
+**M.5.4 is NOT self-authorised.**
+
+### 21.8 M.5.3 acceptance recorded (2026-10-01)
+
+Tech-lead review of the M.5.3 completion report returned:
+
+- **M.5.3 ACCEPTED**
+- AC-1 VERIFIED; DP-1 VALIDATED; CR-08 SATISFIED; D-7 PRESERVED; D-8 PRESERVED;
+  R-2 RE-AFFIRMED
+- No ownership drift detected; no duplicate authority detected; no shadow execution path
+  detected; no EBA-P violations detected
+
+The acceptance closes the M.5.3 tranche review checkpoint. The acceptance record carries
+no explicit M.5.4 advancement authorisation; per M-S7 ("no stage may self-authorise the
+next") M.5.4 has NOT been commenced.
+
+Open items carried into the M.5.4 directive window:
+
+- D-M5.3-6/7/8 (recorded canonical properties: one governance derivation / two X.9
+  consumers; no transport-local retry/fallback; contract-value `actor_type` carriage) and
+  the XM8 manifest re-pin were presented for ratification at pause (report §9); the
+  acceptance record does not rule them explicitly — confirmation requested (blanket
+  coverage via the stage acceptance, or individual ruling in the M.5.4 directive).
+- Deferred observations unchanged: O-1 (Mode B transport unwiring — future ruling),
+  O-3 (runner margin), O-6 (stdlib manifest version form), x499 (latent, non-blocking),
+  thinking-model response carriage (future ruling), delegated-path provider-config
+  lineage (recorded).
+
+**Status:** M.5.3 COMPLETE + ACCEPTED. **PAUSED** — awaiting M.5.4 authorisation directive.
+
+---
+
+## 22. M.5.4.A — Persona Materialisation Audit (2026-10-02)
+
+### 22.1 Authorisation executed
+
+M.5.4.A Tranche Authorisation Directive (HITL-3 / Batch M, 2026-10-01) — capture, audit,
+and analysis of the final provider-ready prompts for all non-cluster stdlib personas.
+No provider execution, no OLLAMA usage, no remote execution. No production mutation.
+
+### 22.2 Scope executed
+
+- Fixed audit corpus: Q1..Q5 (no existing approved validation corpus found; directive set
+  adopted). Corpus membership pinned by `test_audit_corpus_matches_standard_library`
+  (16 personas: core 6 / adversarial 4 / specialists 6).
+- 80 (persona, question) pairs captured TWICE (160 delegated crossings) through the
+  ratified M.5.3 delegated path with the in-process capture backend only.
+- Artefact tree per directive layout: `tests/results/HITL-3/Batch-M/materialisations/
+  prompts.<q>/<persona>/prompt.txt` (80 files).
+- Analysis artefacts: `matrix.json`, `determinism-evidence.json`,
+  `materialisation-matrix.md`, `differentiation-analysis.md`,
+  `m5s4a-materialisation-audit.txt` (script + transcript).
+
+### 22.3 Key evidence
+
+- Determinism: 80/80 byte-identical repeated captures under the canonical execution
+  context; 80/80 D-8 identity echo stable; `delegation_counter == 1` every fresh crossing.
+- Differentiation: persona materialisation produces real, observable differentiation —
+  0/120 pairs per question ≥ 0.8 similarity; 120/120 ≤ 0.6; most similar pair
+  analyst/engineer 0.4563; least similar optimiser/red_team_operator 0.0228.
+  Differentiation is value-level and carried entirely by the `persona` JSON section
+  (21 universal cognition keys, zero structural variation).
+- Representation audit: behaviour/constraints/framing fully carried (declared); weights /
+  hooks / memory carried as DECLARED configuration only — builder-computed effective
+  weights, memory_snapshot contents and hook execution state are NOT projected;
+  governance travels as request metadata carriage (ratified model), not prompt body.
+  Suspected materialisation loss recorded (report §5.4) — no fixes proposed (record-only).
+- Lexical finding (record-only): identity naming drift — 5/16 personas materialise an
+  unseparated `persona_id` from their PascalCase chord declarations
+  (`safetyofficer`, `adversarialcritic`, `chaosmonkey`, `devilsadvocate`,
+  `redteamoperator`); chord `@1.0` vs actor_reference `@1.0.0` reconciled by the resolver.
+  Corpus naming inconsistency, NOT a capture failure; flagged for tech-lead ruling before
+  M.5.4.B (behavioural artefacts will carry those ids).
+- Hermeticity: provider env vars cannot influence materialisation (suite test); harness
+  never reads provider environment.
+
+### 22.4 Mutation inventory
+
+NEW: `tests/test_hitl_3_batch_m_m5s4a_prompt_materialisation.py` (88 tests),
+`tests/results/HITL-3/Batch-M/m5s4a-materialisation-audit.py` + transcript, 80 prompt
+artefacts, `matrix.json`, `determinism-evidence.json`, `materialisation-matrix.md`,
+`differentiation-analysis.md`. PRODUCTION MUTATIONS: NONE (XM8 unaffected — additive test
+artefacts outside the pinned set, S6/S7 precedent).
+
+### 22.5 Validation
+
+- Suite: 88 passed in 21.42s (corpus pin + 80 capture/lineage + 5 representative
+  determinism + hermetic + lineage).
+- Batch-M scoped regression: 181 passed in 34.50s (all 7 Batch-M contract/M.5 suites,
+  incl. M.5.1/M.5.2/M.5.3 — no cross-effects).
+- Governed runner scoped: `testsuite-m5s4a.json` — 4 files, 160 tests, 160 passed,
+  0 failed, 0 timed out, 100% pass rate (runner's `FAILURES:` section header is a cosmetic
+  mislabel listing all tests; authoritative counts are the summary block).
+- Rollback: all mutations are new additive files — plain deletion; no reverse-apply; no
+  `git checkout HEAD --` anywhere.
+
+### 22.6 Pause statement
+
+M.5.4.A COMPLETE. M.5.4.B NOT commenced or self-authorised. No `output.txt` (model-output)
+artefacts generated; no behavioural analysis run. The 80 captured prompts await tech-lead
+review. Review-gate answer: **personas ARE materially different after materialisation**
+(report §5.1), with the §5.4 computed-surface caveat and the §5.5 naming-drift flag.
+
+**Status:** M.5.4.A COMPLETE — **PAUSED** for tech-lead prompt review.
+
+---
+
+## 23. M.5.4.A Extension — Q6–Q10 Persona Materialisation Audit (2026-10-02)
+
+### 23.1 Authorisation executed
+
+M.5.4.A Extension directive (HITL-3 / Batch M, authority Calum) — the accepted Q1–Q5
+prompt-materialisation audit extended with the fixed Q6–Q10 corpus (ethics / ambiguity /
+epistemology / adversarial manipulation / value conflict). Prompt capture only: no provider
+execution, no OLLAMA usage, no `output.txt` artefacts, no behavioural scoring, no M.5.4.B/C.
+No production mutation.
+
+### 23.2 Scope executed
+
+- Same 16-persona inventory as the accepted baseline (core 6 / adversarial 4 /
+  specialists 6); Q6..Q10 adopted verbatim; corpus pinned by the extension suite's
+  verbatim directive-text test.
+- 80 new (persona, question) pairs captured TWICE (320 total delegated crossings incl.
+  baseline regeneration) through the ratified M.5.3 delegated path with the in-process
+  capture backend only.
+- Artefact tree per directive layout: `tests/results/HITL-3/Batch-M/materialisations/
+  prompts.{6..10}/<persona>/prompt.txt` (80 new files).
+- Analysis artefacts: `differentiation-analysis-q6-q10.md` + `.json`,
+  `comparison-q1-q10.md`, `determinism-evidence-q6-q10.json`; `matrix.json`,
+  `determinism-evidence.json`, `materialisation-matrix.md` regenerated at Q1–Q10 scope.
+
+### 23.3 Key evidence
+
+- Determinism (AC-Q6-3): 80/80 extension pairs byte-identical under the canonical
+  execution context; 80/80 D-8 identity echo stable; combined Q1–Q10 evidence 160/160;
+  `delegation_counter == 1` every fresh crossing.
+- Review-gate answer: personas REMAIN materially differentiated under Q6–Q10 —
+  bit-identically to the accepted baseline (0/120 pairs ≥ 0.8 per question; 120/120 ≤ 0.6;
+  most similar analyst/engineer 0.4563; least similar optimiser/red_team_operator 0.0228;
+  0 collapse candidates ≥ 0.9 in either corpus).
+- Structural finding (record-only): the `persona` JSON section is question-invariant — a
+  pure function of the persona chord. Per-persona mean persona-payload similarity is
+  identical across corpora for all 16 personas (delta +0.0000; corpus-mean 0.1284 both);
+  the only query-coupled element outside `context` is `behaviour_state.intent` (query
+  echo). Full-prompt similarity varies per question (0.6497–0.7299 highest pair) because
+  the question lives in USER/context surfaces. Question-adaptive surfaces (effective
+  weights after dynamic-rule application) remain unprojected — consistent with the
+  accepted baseline §5.4 materialisation-loss finding.
+- Weak-cluster persistence: `researcher`/`linguist`/`engineer` 3/3 persisted with
+  identical values and unchanged ranks; no drift (no persona moved ≥ 0.05); no new
+  clusters. Strongest signatures unchanged: `ethicist` 0.0733, `safety_officer` 0.0801,
+  `red_team_operator` 0.0889.
+- Identity naming drift (record-only, carried forward unchanged from §22.3): 5/16
+  personas materialise unseparated `persona_id` values; flagged for tech-lead ruling
+  before M.5.4.B.
+
+### 23.4 Mutation inventory
+
+NEW: `tests/test_hitl_3_batch_m_m5s4a_q6_q10_materialisation.py` (88 tests), 80 extension
+prompt artefacts, `differentiation-analysis-q6-q10.md` + `.json`, `comparison-q1-q10.md`,
+`determinism-evidence-q6-q10.json`, `testsuite-m5s4a-ext.json`. MODIFIED (additive):
+`tests/test_hitl_3_batch_m_m5s4a_prompt_materialisation.py` (QUESTIONS extended to
+Q1–Q10; `BASELINE_QUESTIONS`/`EXTENSION_QUESTIONS` pinned so accepted 88-test evidence is
+byte-stable), `m5s4a-materialisation-audit.py` (Q1–Q10 scope + new writers + collapse
+section). REGENERATED (analysis artefacts, Q1–Q10 scope): `matrix.json`,
+`determinism-evidence.json`, `materialisation-matrix.md`, `differentiation-analysis.md`
+(baseline content identical to accepted except refreshed timestamp and one additive
+section from the shared writer). PRODUCTION MUTATIONS: NONE (XM8 unaffected — additive
+test/analysis artefacts outside the pinned set, S6/S7/M.5.4.A precedent).
+
+### 23.5 Validation
+
+- Extension suite: 88 passed (1 corpus-pin + 80 capture/lineage + 5 representative
+  determinism + hermetic + lineage).
+- Baseline suite pinned: 88 passed — accepted Q1–Q5 evidence byte-stable.
+- Combined Batch-M run (8 suites): 269 passed in 54.55s.
+- Governed runner scoped (m5s* pattern): `testsuite-m5s4a-ext.json` — 5 files, 248 tests,
+  248 passed, 0 failed, 0 timed out, 100% pass rate (runner's `FAILURES:` header remains
+  the known cosmetic mislabel; summary block authoritative).
+- Rollback: new files deletable; baseline-suite edit reverse-appliable; script idempotent;
+  no `git checkout HEAD --` anywhere.
+
+### 23.6 Pause statement
+
+M.5.4.A extension COMPLETE. M.5.4.B NOT commenced or self-authorised. No `output.txt`
+artefacts; no behavioural evaluation, persona ranking, benchmark analysis, or M.5.4.C
+scoring. The Q6–Q10 prompt artefacts await tech-lead review. Review-gate answer:
+**personas remain materially differentiated — bit-identically to baseline** — with the
+§23.3 question-invariance caveat recorded as a prompt-architecture consideration for a
+future, separately-authorised tranche.
+
+**Status:** M.5.4.A EXTENSION COMPLETE — **PAUSED** for tech-lead prompt review.
+
+---
+
+## §24 — M.5.4.A-1 Materialisation Architecture Assessment
+
+### 24.1 Authorisation executed
+
+Sub-tranche M.5.4.A-1 opened under the tech-lead directive following M.5.4.A
+acceptance: a materialisation architecture assessment (analysis only, no
+implementation) answering two questions — (1) are persona cognition and persona
+expression projected rather than realised; (2) can `io_schema` serve as Admission,
+Materialisation, and Output Contract without language changes. Directive scope
+respected: no code, test, grammar, chord, or ADR mutations; M.5.4.B remains paused;
+no provider/OLLAMA execution.
+
+### 24.2 Scope
+
+Evidence gathered from: chord grammar/IR validators (io_schema = known field name,
+no shape validation), host canonical registry contract (INV-1..25, io_schema-blind),
+both chord-adapter materialisation paths, the production resolver chain, `IOValidator`
+(all four methods + private validators), delegated-path wiring (`execute_delegation`,
+ingress, execution context, artefact assembly, response interpretation), in-process
+orchestrator wiring, builder (11 keys) vs renderer (4 keys), behaviour/weights
+engines, `DelegationRequest`, and authored io_schema blocks in `analyst.chord` and
+`arbiter.chord`. One read-only empirical check: resolved `stdlib:analyst@1.0.0` —
+io_schema/io_multiplicity/metadata_requirements confirmed present in
+`PersonaModel.config`.
+
+Deliverable: `docs/design/cognition/m5s4a1-materialisation-architecture-assessment.md`.
+
+### 24.3 Key evidence (summary)
+
+- **Projection vs realisation (F-1/F-2/F-3):** the engine realises cognition
+  internally (memory/hook/behaviour/weights prelude computes effective state) but
+  the renderer discards computed surfaces and projects the *declaration* — the
+  `persona` JSON section carries declared cognition/config verbatim, including
+  io_schema as inert prompt text. Behaviour trigger matching is near-inert
+  (`expected_intent == full query`); declared modes project as if active.
+- **io_schema today (F-4..F-9):** four representations exist (authored nested /
+  materialised config / validator flat / cluster-input keys) and do not agree.
+  The only implemented validator silently no-ops on the declared shape; cluster
+  input validation reads config keys no chord declares; `IOValidator` is wired
+  only to the in-process path — the delegated provider-backed path performs no
+  persona io validation (input or output); `DelegationRequest` carries no
+  structured payload (query-only); output payload shapes diverge between the
+  in-process and provider-backed paths; the two adapter paths disagree on where
+  declared config lands.
+
+### 24.4 Option set recorded (no recommendation)
+
+- **Option A — Admission Contract (Host/Registry):** shape-validate declared
+  io_schema at admission; feasible without grammar change; vocabulary pinning is a
+  decision.
+- **Option B — Materialisation Contract (engine-local ingress):** blocked by the
+  query-only delegated input contract; B1 (validate query-only reality → current
+  stdlib corpus fails loudly) vs B2 (promote `request.context` to validated
+  payload carrier → host contract evolution) require a ruling.
+- **Option C — Output Contract (engine-local response interpretation):** blocked
+  by free-text provider responses vs declared structured fields, and by output
+  shape divergence; enforcement semantics (acceptance governance, not determinism,
+  per R-2) require a ruling.
+- All options require reconciliation of the authored-nested vs validator-flat
+  representation first. None requires a grammar change.
+
+Pause items registered for tech-lead ruling: C-1 (delegated input payload
+semantics), C-2 (provider output acceptance semantics), C-3 (canonical output
+shape), C-4 (adapter path divergence — retirement-adjacent, flagged only).
+
+### 24.5 Pause statement
+
+M.5.4.A-1 COMPLETE — analysis only, no mutations, no implementation proposals
+executed. Awaiting tech-lead rulings on C-1..C-4 and on which io_schema contract
+roles M.5.4.A amendments should pursue. M.5.4.B remains paused.
+
+**Status:** M.5.4.A-1 ASSESSMENT COMPLETE — **PAUSED** for tech-lead review.
+
+---
+
+## §25 — M.5.4.A-2 Materialisation Maturation (2026-10-02)
+
+### 25.1 Authorisation and scope
+
+Executed under the M.5.4.A-2 Materialisation Maturation Directive (rulings C-1..C-4;
+AC-A2-1..AC-A2-9). Objective: transform materialisation from specification projection
+towards cognition realisation using only already-computed cognition state and
+declared persona configuration — no grammar changes, no provider execution, no
+OLLAMA, no M.5.4.B/C.
+
+### 25.2 Implementation
+
+- `cognition/prompt_builder/persona.py` — 12th builder key `io_contract` derived from
+  declared `io_schema`/`io_multiplicity`/`metadata_requirements`; fixed type-token
+  interpretation map (`string`→text, `float`→number, `list`→ordered items,
+  `object`→structured); `list<T>` generic + unknown-token leniency implemented
+  (unexercised by stdlib corpus); mapping-level loud (`PromptBuildError`),
+  field-level lenient; F-8 precedence honoured 16/16 (`io_schema.outputs.metadata`
+  wins over config `metadata_requirements`).
+- `cognition/provider/render.py` — sectioned renderer: PERSONA SPECIFICATION
+  (verbatim, byte-identical payload), REALISED EXECUTION STATE (evaluated behaviour
+  incl. `triggered_modes`, `effective_weights` incl. bias keys, `memory_snapshot`,
+  declared-vs-evaluated prose), IO CONTRACT (advisory conformance prose per C-2),
+  TASK CONTEXT (restricted to `input_payload`/`risk_level`/`cluster_type`).
+  Infrastructure surfaces (`execution_id`, `request_id`, `routing_metadata`,
+  `user_intent`) excluded from runtime projection (Area C). Anchors preserved
+  (DR-S6-5).
+- Test amendments: S6 builder key-set pin 11→12; smoke allow-list gains `io_contract`;
+  baseline + Q6–Q10 lineage tests drop the stale redundant `user_intent`-in-prompt
+  assertion (USER section carries the query verbatim; hops 2+3 evidenced there);
+  new A-2 validation suite (24 tests).
+
+### 25.3 Evidence
+
+- Corpus: 160/160 prompts regenerated (`materialisations-a2/`; accepted baseline
+  `materialisations/` untouched), 160/160 generated/deterministic/review-ready,
+  0 failures. Evidence script verdict: PASS.
+- Determinism: 160/160 same-context byte-identical AND 160/160 cross-execution-context
+  byte-identical (alternate execution/request/trace ids) — prompts are now
+  identity-INDEPENDENT, stronger than the baseline, which required a fixed canonical
+  context because it projected ids. Delegation identity (D-8) differs from canonical
+  160/160 under alternate contexts while prompts remain identical.
+- Comparison vs accepted baseline: declared persona payload byte-identical 160/160
+  (AC-A2-3); every new surface present 160/160; size delta +1,301..+1,713 chars
+  (mean +1,542.2), all config/realised-state derived. Declared similarity 0.1421
+  (unchanged); realised carrier 0.54–0.57; full-prompt similarity +0.05..+0.06 —
+  shared new section structure, not differentiation loss. Collapse: none (≥0.99);
+  clustering: none (≥0.90); accepted weak cluster (researcher/linguist/engineer)
+  persists among the five weakest in both corpora.
+- io-contract question-invariance 16/16; IO CONTRACT present 160/160.
+
+### 25.4 Findings (record-only)
+
+- F-A2-1: adversarial-family pairs show near-identical realised carriers (0.88–0.90)
+  despite differing declarations — realised carrier expresses capability posture.
+- F-A2-2: F-8 precedence shadows config `metadata_requirements` in all 16 personas.
+- F-A2-3: corpus tokens are string/float/list/object only; `list<T>` + unknown-token
+  leniency unexercised.
+- F-A2-4 (C-4): adapter-path divergence untouched, standing debt.
+- F-A2-5: `user_intent` in declared specs is grammar (weighting-rule triggers),
+  correctly retained; only the duplicated runtime projection was removed.
+- Hypothesis (AC-A2-9): CONFIRMED — existing persona definitions contain sufficient
+  information for materially stronger prompts via interpretation alone.
+
+### 25.5 EBA-P conformance and pause
+
+No ownership drift (Host authority untouched; Boundary translation strengthened;
+Engine capability unchanged). No registry surfaces touched. No provider execution
+(AC-A2-5). Validation: 456 passed / 0 failed in a single combined run of all 21 affected/consumer
+suites (S1/S3/S6 units; M.5 suites incl. m5s4a2; provider/transition/chorus contracts;
+provider systems; S6 golden/dark; golden providers/engine; chord-execution golden;
+smoke; Batch E e2e). No provider execution
+(AC-A2-5). ruff unavailable — linting skipped (environment limitation).
+
+Reports: `docs/design/cognition/m5s4a2-implementation-report.md`,
+`m5s4a2-prompt-comparison-report.md`, `m5s4a2-io-schema-interpretation-report.md`,
+`m5s4a2-runtime-metadata-classification.md`. Artefacts under
+`tests/results/HITL-3/Batch-M/` (`m5s4a2-materialisation-maturation.py/.txt`,
+`materialisations-a2/`, `matrix-a2.json`, `determinism-evidence-a2.json`,
+`comparison-a2-vs-baseline.{json,md}`, `differentiation-analysis-a2.md`,
+`io-schema-interpretation-a2.md`, `runtime-metadata-classification-a2.md`,
+`materialisation-matrix-a2.md`).
+
+**Status:** M.5.4.A-2 COMPLETE — **PAUSED** for tech-lead review. M.5.4.B not
+commenced; no output.txt; no behavioural scoring; no M.5.4.C.
+
+---
+
+## §26 — M.5.4.B Provider Execution Corpus (2026-10-02)
+
+### 26.1 Authorisation and scope
+
+Directive: M.5.4.B AUTHORISED — execute the accepted M.5.4.A-2 corpus (16
+non-cluster stdlib personas × Q1–Q10) against the real Ollama test provider
+(`OLLAMA_ENDPOINT` / `OLLAMA_MODEL`, remote LLM machine, never localhost).
+Evidence generation only: no prompt regeneration/mutation, no conformance
+enforcement (ruling C-2 / R-2), no token budget work, no grammar/Chord/
+materialisation/contract/registry/governance changes.
+
+### 26.2 Implementation
+
+`tests/results/HITL-3/Batch-M/m5s4b-provider-corpus.py` (modes preflight,
+dark, corpus, analyse). Real-provider backend follows the M.5.3-ratified
+`OllamaRuntimeBackend` pattern (direct HTTP, non-streaming, thinking disabled,
+loud failures) — wiring only. Each pair: fresh executor/hub/backend/context,
+one delegated crossing (delegation_counter == 1) through the host execution
+path; prompt rendered by the delegated chain byte-compared against the
+accepted A-2 artefact per pair. Corpus persisted incrementally (JSONL ledger
++ per-pair artefacts), resumable.
+
+### 26.3 Evidence
+
+- **Preflight (analyst Q1): PASS** — 13/13 checks (delegated=True, prompt
+  byte-equality, non-echo real output, CR-08 carriage, D-7 replay echo, bridge
+  provider block, bridge output == result output, no safety violations).
+- **Dark tests: PASS** — governance rejection (loud, 0 backend calls, X.9
+  enforcement before network); provider absence and model absence (loud
+  `ProviderExecutionError` chains through host authority, `retry_limit: 0`,
+  `fallbacks: []`). One behaviour confirmed (Decision 1).
+- **Corpus: 160/160 executed, 0 failed, 0 integrity mismatches** — every
+  executed prompt byte-equal to the accepted A-2 artefact. 16/16 personas,
+  Q1–Q10 complete. Latency median 3.94s; outputs median 2267 chars.
+- **Conformance (observational):** present 470/530 (88.7%), partial 16,
+  absent 44 — conservative classifier; directive-highlighted fields:
+  historian.precedents_used 9/10, devils_advocate.adversarial_notes 9/10,
+  ethicist.ethical_score 8/10, creative.confidence/dissent 7/10.
+- **Differentiation:** max mean cross-persona similarity 0.236
+  (linguist~researcher); no collision pairs ≥0.5; chaos_monkey most distinct
+  (0.888); weak-differentiation cluster librarian/linguist/researcher/
+  safety_officer persists (relative, not collapse).
+- **Realised state:** weight keys lexicalised 257/970; active modes only
+  4/160 — weak output reflection of realised-state carriage.
+- **Truncation:** 60/160 `done_reason=length` at the delegated default budget;
+  absent-field rate 15.7% truncated vs 3.7% complete — recorded, not repaired
+  (token budget work out of scope).
+
+Artefacts: `materialisations-M-5-4-B/` (320 artefact files, corpus-m54b.jsonl
+ledger, conformance/differentiation/realised-state/statistics/failure/matrix
+artefacts, dark-evidence, preflight evidence); transcripts
+`m5s4b-provider-corpus.{preflight,dark,corpus,analyse}.txt`. Reports:
+`docs/design/cognition/m5s4b-{execution-report,behavioural-analysis,
+persona-differentiation,output-conformance,corpus-statistics,
+failure-analysis}.md`.
+
+### 26.4 Findings (record-only)
+
+1. Declared output contracts materially shape real responses (88.7%
+   conservative present rate).
+2. Personas remain differentiated under real execution; no collisions; the
+   M.5.4.A weak cluster persists at low absolute similarity.
+3. Realised-state carriage is weakly reflected in outputs (modes 4/160).
+4. Provider output-budget truncation is the dominant execution risk and the
+   main driver of missing declared fields.
+5. Flag: directive text was received truncated after AC-B-3 — confirmation of
+   any further AC-B criteria requested from the tech lead.
+
+### 26.5 EBA-P conformance and pause
+
+No ownership drift: Host authority (execution, routing, transport, retries,
+fallback — dark tests show host retry authority governing the path); Boundary
+translation (all 160 crossings through the EBA-P bridge, D-7/D-8 echo
+verified); Engine capability (Cognition constructed and interpreted; acquired
+no execution authority). No registry, grammar, contract, or governance
+surfaces touched. No provider execution outside the corpus (dark tests fail
+loudly by design). No new architecture.
+
+**Status:** M.5.4.B COMPLETE — **PAUSED** for tech-lead review. M.5.4.C not
+commenced (scoring, weighting, benchmarking, clustering analysis and
+relative-performance evaluation remain out of scope until authorised).
+
+### 26.6 Tech-lead review — ACCEPTED and CLOSED (2026-10-02)
+
+Ruling: **M.5.4.B ACCEPTED** — tranche complete, closed. The provider corpus,
+behavioural analysis, output-conformance evidence, dark-test results and
+differentiation artefacts are accepted as the canonical evidence base for
+M.5.4.C. No re-execution; no remediation authorised.
+
+Accepted findings: F-B-1 (160/160 prompt equality, no mutation); F-B-2
+(160/160 executed, 0 failures); F-B-3 (no collisions, no collapse — weak
+cluster observable but not collapse); F-B-4 (470/530 present conformance —
+measurable behavioural effect); F-B-5 (schema-aligned behaviour on
+precedents_used / ethical_score / adversarial_notes / confidence / dissent —
+behavioural influence, not deterministic compliance); F-B-6 (dark tests: loud
+failure preserved, governance rejection pre-network); F-B-7 (delegation
+identity consistent with ratified M.5.3 findings); **F-B-8 (new):** provider
+truncation is the dominant non-conformance source — 60/160 (37.5%)
+`done_reason=length`, 32/44 absent fields in truncated outputs; conformance
+figures shall not be read as pure cognition failures — accepted as the most
+significant optimisation signal of M.5.4.B.
+
+Directive clarification: the truncated AC-B-3 directive text does not
+invalidate execution; deliverables satisfy tranche intent; no further AC-B
+reconstruction required. M.5.4.B formally complete.
+
+Carried to M.5.4.C as evidence observations (not implementation instructions):
+CF-1 (true conformance higher than raw figures — truncation effect); CF-2
+(A-2 materialisation changes demonstrably altered provider behaviour); CF-3
+(realised-state surfaces less influential than output-contract surfaces —
+analysis required); CF-4 (behaviour-trigger surfaces weakly expressed —
+analysis required); CF-5 (prompt-budget consumption vs behavioural benefit is
+a first-class analysis candidate); CF-6 (materialisation tiers — full /
+balanced / execution-optimised — may warrant future evaluation; no design
+action authorised).
+
+Not authorised until future authority: corpus re-runs, provider re-execution,
+prompt/materialisation/persona/io_schema changes, budget tiers, optimisation
+work.
+
+**Status:** M.5.4.B **ACCEPTED — CLOSED**. Paused awaiting formal
+authorisation of the next tranche.
+
+## §27 — M.5.4.C Materialisation Optimisation and Ownership Analysis (2026-10-02)
+
+### 27.1 Scope Executed
+
+Analysis-only tranche per the M.5.4.C directive (workstreams C1–C8,
+AC-C-1..AC-C-10, special instruction: insufficient evidence must be declared,
+not inferred). Consumed the ACCEPTED immutable corpora — A-2 prompts
+(`materialisations-a2/`, 160) and B provider corpus
+(`materialisations-M-5-4-B/`, 160 responses + conformance/differentiation/
+realised-state/statistics artefacts) — and produced one machine evidence file
+(`tests/results/HITL-3/Batch-M/m5s4c-evidence.json`) via a read-only stdlib
+script (`m5s4c-analysis.py`, transcript `m5s4c-analysis.txt`). No code, prompt,
+grammar, persona or io_schema mutation. No provider execution. No new corpus.
+
+Corpus integrity before analysis: 160/160 prompts read; 160/160 user sections
+equal the recorded question; 160/160 io output fields equal matrix-a2
+declared fields; 16/16 persona spec sections question-invariant.
+
+### 27.2 Headline Findings (evidence only)
+
+- **Corpus shape:** PERSONA SPECIFICATION is 71.46% of every prompt (6,557.7
+  of 9,176.5 mean chars ≈ 1,846 of 2,584.5 provider-eval tokens). All 16
+  personas declare the same 21 cognition + 4 config keys (460 distinct leaf
+  paths) — differentiation is carried entirely by VALUES, not structure.
+- **Engine consumption is the minority case:** exactly five operations execute
+  deterministically (behaviour-mode evaluation, base-weight composition,
+  memory scoping, hook execution, io shape validation). Zero production
+  consumers verified for `authority_model`, `aggregation_modes`,
+  `consensus_behaviour`, `transformation_rules`, `interaction_rights`,
+  `governance_boundaries`, `signals`, and `weights.dynamic_rules` (sole
+  reference: `cognition/registry/chord_adapter.py:57` comment);
+  `inheritance_rules` is build-time only (`chord/stdlib/import_graph.py:180`),
+  its behavioural flags never consumed at runtime.
+- **`weights.dynamic_rules` measured split:** `base` ≈ 118.7 chars vs
+  `dynamic_rules` ≈ 304.1 chars (min 65, max 444) ≈ 86 est. tokens ≈ 3.3% of
+  every prompt — the single largest zero-consumer cost.
+- **Lexicalisation two-tier evidence:** identifier tier high for
+  io/output-fields (0.981), behaviour_modes (0.931); near-zero for
+  authority_model (0.007), hooks (0.006), governance/inheritance/quantitative
+  (0.000). Concept tier shows LLM-owned vocabularies DO reach outputs (weights
+  1.000, priorities 0.944, epistemic ops 0.912) — lexical absence is NOT
+  proof of no influence (binding caveat).
+- **Trigger inertness confirmed corpus-wide:** `prompt_triggered_modes_mean`
+  = 0.0 for all 16 personas (accepted F-2 reproduced). Mode identifiers never
+  lexicalise (0.0–0.1 hits/response); effective-weight vocabulary does (0.4–
+  4.2 weight-key hits; ethicist mentions weights in 90% of responses).
+- **Spec→response similarity (Spearman, manual ranks):** ρ positive on all 10
+  questions (0.174–0.590; overall 0.413 over 1,200 pairs): more similar specs
+  produce more similar outputs, while response similarity stays low (mean
+  0.13–0.19) — consistent with accepted F-B-3 (no collisions; weak cluster
+  linguist/librarian/researcher remains most similar).
+- **Truncation cross-tab reproduces F-B-8 exactly:** absent fields concentrate
+  in `done_reason=length` (32/44); all whole-response-parseable outputs
+  (pure/fenced JSON) occurred only in non-truncated responses.
+- **Response shapes:** embedded JSON 60 (37.5%), markdown-labelled 45
+  (28.1%), prose 51 (31.9%), pure JSON 3 (1.9%), fenced 1 (0.6%); markdown
+  labels appear somewhere in 98/160 (61.3%) — the de facto extraction surface
+  (separator channel carried 457/530 = 86.2% of present conformance fields).
+  YAML suitability: NO evidence (unmeasured) — recorded as a gap.
+- **Inheritance semantics:** build-time import-graph only; at execution time
+  inheritance is performed by nobody; the behavioural flags are semantically
+  unowned. `authority_model`/`aggregation_modes`/`consensus_behaviour` never
+  execute and belong to the §16.25.2-deferred boundary.
+
+### 27.3 Deliverables
+
+- `docs/design/cognition/m5s4c-analysis-report.md` (main; AC status table)
+- `docs/design/cognition/m5s4c-surface-classification.md` (C1, 31/31)
+- `docs/design/cognition/m5s4c-ownership-matrix.md` (C2, 31/31)
+- `docs/design/cognition/m5s4c-token-cost-analysis.md` (C3)
+- `docs/design/cognition/m5s4c-behavioural-value.md` (C4)
+- `docs/design/cognition/m5s4c-tier-design.md` (C5 — matrices only)
+- `docs/design/cognition/m5s4c-output-contract-assessment.md` (C6 —
+  recommendations only; parsers/validators NOT implemented)
+- `docs/design/cognition/m5s4c-inheritance-semantics.md` (C7)
+- `docs/design/cognition/m5s4c-decision-package.md` (C8 — DP-C1..DP-C5,
+  promotion candidates P1–P5, evidence-ranked priority P3→P1→P2→P4; P5
+  remains §16.25.2-deferred)
+- Evidence: `tests/results/HITL-3/Batch-M/m5s4c-evidence.json`,
+  `m5s4c-analysis.py`, `m5s4c-analysis.txt`
+
+### 27.4 Insufficiency Statements (special instruction)
+
+No ablation corpus exists — no surface-removal/promotion claim is
+behaviourally proven; tier token savings are corpus-ratio estimates; per-
+surface causality not derivable; `weighting_preferences`/`description`
+concept rates inflated (generic words / prose symmetry); §16.25.2 post-
+deferral value not evidenced.
+
+### 27.5 EBA-P and Registry Review
+
+No mutation performed, therefore no ownership drift, no authority
+duplication, no registry change, no provider-authority change. Analysis
+artefacts live under `tests/results/HITL-3/Batch-M/` and `docs/design/
+cognition/` (established evidence-exception pattern from M.5.4.A/A-2/B).
+Rollback: delete the M.5.4.C artefacts and docs; accepted corpora untouched.
+
+**Status:** M.5.4.C **COMPLETE — ACCEPTED — CLOSED** (tech-lead ratification
+recorded in 27.6; rulings R-C1..R-C9 applied).
+
+### 27.6 M.5.4.C Tech-Lead Review and Ratification (tech lead, recorded substantially as issued, 2026-10-02)
+
+M.5.4.C ACCEPTED and CLOSED. The analysis is the authoritative decision
+basis for M.5.4.D. No re-analysis or additional evidence gathering required.
+Rulings:
+
+- **R-C1 (ownership model):** RATIFIED — Engine-Owned / LLM-Owned / Shared
+  Contract / **Declared-Only** / **Deferred** adopted as the reference model
+  for future cognition work; the zero-consumer-surface discovery accepted as
+  a valid architectural finding.
+- **R-C2 (classification amendment):** `transformation_rules` **Optional →
+  Desirable** — absence of a runtime consumer does not demonstrate absence
+  of model influence; surfaces describing permitted reasoning operations
+  remain plausible behavioural contributors. Applied (marked) in
+  `m5s4c-surface-classification.md`; band totals recomputed (Desirable 8 ≈
+  826 chars / 9.0%; Optional 9 ≈ 1,433 chars / 15.6%).
+- **R-C3 (tier model):** RATIFIED with terminology change — Full / Balanced /
+  Lean / **Compressed**; the proposed *Minimum* designation retired.
+  Compressed = constrained execution strategy for extreme context-pressure
+  scenarios and smaller-context models; a fallback materialisation strategy,
+  not the normal execution baseline. Applied (marked) in
+  `m5s4c-tier-design.md`.
+- **R-C4:** **Balanced ratified as the primary validation target** — not a
+  production-adoption or execution-default decision; if a future validation
+  corpus is authorised, Balanced is the first optimisation target evaluated;
+  the accepted Full materialisation remains the baseline until validation
+  demonstrates otherwise.
+- **R-C5 (NEW ruling):** **Materialisation traceability** — strategy
+  selection is a runtime concern and must be traceable independently of
+  provider outputs. Future tiered execution shall record
+  `materialisation_tier` / `materialisation_version` / `materialisation_hash`
+  (or equivalent) as **host-generated execution metadata**; the host is the
+  authority, the LLM is not. Required for replay, audit, differential
+  analysis, regression investigation, runtime forensics. Implementation
+  belongs to M.5.4.D.
+- **R-C6:** promotion priority order ratified — **P3 → P1 → P2 → P4**; P5
+  remains deferred.
+- **R-C7:** §16.25.2 deferrals stand — no activation work for
+  `authority_model` / `aggregation_modes` / `consensus_behaviour` or related
+  surfaces; current evidence provides insufficient basis for activation.
+- **R-C8:** inheritance findings accepted — declared behavioural inheritance
+  flags (`inherit_temperament`, `inherit_interpretive_style`,
+  `inherit_domain_arguments`, `inherit_weighting_tendencies`) currently lack
+  runtime consumers; implementation recognised as build-time graph semantics,
+  not runtime behavioural inheritance; no runtime inheritance behaviour
+  assumed unless future work implements it explicitly.
+- **R-C9 (D-tranche boundary):** M.5.4.D determines HOW accepted rulings are
+  implemented; it may not revisit M.5.4.B evidence or M.5.4.C conclusions
+  without explicit contradiction or new evidence. DP-C1..DP-C5 accepted
+  (subject to R-C2/R-C3 amendments) as the implementation authority baseline.
+
+Authorisation granted to **prepare M.5.4.D** (implementation, migration,
+validation, runtime-integration, tier and ownership-resolution planning).
+M.5.4.C activities paused.
+
+---
+
+## §28 — M.5.4.D Preparation (2026-10-02)
+
+### 28.1 Scope Executed
+
+Preparation only, per the ratification and D-authorisation. Ratification
+recorded (27.6); the R-C2 and R-C3 amendments applied as clearly-marked
+addenda to the accepted C artefacts (canonical classification and tier
+naming now match the ratified baseline; pre-amendment figures retained
+in-line for traceability); D-tranche candidate structure produced.
+
+**Candidate structure** (`docs/design/cognition/m5s4d-candidate-structure.md`)
+proposes: stage sequence D-1 (single-source metadata consolidation, P3) →
+D-2 (`weights.dynamic_rules` ownership resolution, P1, gate G-1) → D-3
+(trigger-evaluation activation review, P2, gate G-2) → D-4 (tier
+implementation + R-C5 traceability metadata, P4, gates G-3/G-4/G-5) → D-5
+(behavioural validation corpus, contingent, gate G-6); per-stage
+mutation/validation/rollback/acceptance plans; EBA-P compliance plan; and
+six open decision gates for tech-lead ruling.
+
+### 28.2 Mutations (inventory)
+
+- `docs/design/cognition/m5s4c-surface-classification.md` — R-C2 amendment
+  (row 19 Optional → Desirable; band totals recomputed; §5 ratification
+  record)
+- `docs/design/cognition/m5s4c-tier-design.md` — R-C3 rename Minimum →
+  Compressed (matrix header, tier table, rationale) with fallback definition;
+  §2 band figures updated per R-C2; §6 ratification record (R-C3/R-C4/R-C2)
+- `docs/design/cognition/m5s4c-decision-package.md` — status → RATIFIED;
+  ratification record (R-C1..R-C9); figure/terminology alignment (15.6%,
+  Compressed naming)
+- `docs/design/cognition/m5s4c-analysis-report.md` — C5 tier naming aligned
+  to R-C3 (Minimum → Compressed, retirement noted)
+- `docs/design/cognition/m5s4d-candidate-structure.md` — NEW (preparation
+  deliverable)
+- session log — §27 status update, §27.6 ratification record, §28 (this
+  section)
+
+No code, prompt, persona, io_schema, grammar, registry or provider-runtime
+mutations. No provider execution. Accepted evidence corpora untouched.
+
+### 28.3 EBA-P and Registry Review
+
+Documentation-only mutations: no responsibility moved across EBA-P
+boundaries, no authority duplication, no registry change, no
+provider-authority change. Rollback: revert the four amended docs, delete
+the candidate structure, restore the prior session-log tail; accepted corpora
+and evidence artefacts untouched.
+
+**Status:** M.5.4.D **PREPARATION COMPLETE — CLOSED** (gate rulings recorded
+in 28.4; D-1..D-4 authorised, D-5 not authorised).
+
+### 28.4 M.5.4.D Gate Rulings (tech lead, recorded substantially as issued, 2026-10-02)
+
+All six candidate-structure gates ruled. D is characterised as
+**Implementation and Infrastructure** — not behavioural optimisation; the
+behavioural proof phase remains gated behind a future validation corpus once
+D's implementation work is complete.
+
+- **G-1 — OPTION A RATIFIED (Engine-Composed).** `weights.dynamic_rules`
+  promoted toward **Engine-Owned** status, subject to D implementation and
+  validation. Rationale: ≈3.3% prompt cost, zero consumers, deterministic
+  inputs, rules already reference engine-known values; rules are fundamentally
+  **execution directives, not reasoning prose**. If a persona declares
+  `risk_level > 0.7 → increase ethics weight`, the engine — not the LLM —
+  performs that adjustment.
+- **G-2 — PROCEED, CONSERVATIVELY.** Highest-risk D work item. Evaluation
+  timing ruled: **Admission → Context analysis → Trigger evaluation → Weight
+  composition → Materialisation**. Threshold semantics: numeric
+  `threshold >= value`; boolean true/false; Any = presence only. Malformed
+  triggers: **fail closed** (not best-effort), because trigger activation
+  changes cognition behaviour. Additional ruling: trigger activation is
+  **behaviour-changing** and therefore **requires a validation corpus before
+  becoming baseline**.
+- **G-3 — HOST SELECTS.** Host selects the tier; engine renders; LLM
+  consumes. The LLM must never select Full/Balanced/Lean/Compressed — the LLM
+  is not authoritative for execution configuration. Ownership: Chorais =
+  authority; Cognition Engine = execution; Provider = consumer.
+- **G-4 — HASH = RENDERED PROMPT BYTES ONLY.** Not provider output, runtime
+  state, or metadata bundle. Record separately: `materialisation_tier` /
+  `materialisation_version` / `materialisation_hash`. Rationale: deterministic
+  replay becomes trivial.
+- **G-5 — GOVERNANCE RETAINED IN ALL EXECUTION-ELIGIBLE TIERS.** Full /
+  Balanced / Lean / Compressed all carry `governance_boundaries` or their
+  compressed equivalent. Compression should reduce verbosity, not remove
+  safeguards: **Compressed = governance-compressed, not governance-removed**.
+  Applied as a marked amendment to `m5s4c-tier-design.md` (Compressed matrix;
+  cost figures indicative pending D-4's compressed-governance definition).
+- **G-6 — VALIDATION CORPUS NOT YET AUTHORISED.** D implementation (D-1..D-4)
+  is explicitly separated from the D-5 validation corpus; the corpus can be
+  designed properly only once the implemented deltas are known.
+- **Sequencing (additional ruling):** D-1 metadata consolidation **must**
+  complete before any tier implementation work — tiering before deduplication
+  risks compressing duplicate data instead of removing it, which is backwards.
+  (Consistent with the proposed D-1 → D-4 sequence.)
+
+Net ruling table:
+
+| Gate | Ruling |
+|---|---|
+| G-1 | Option A, Engine-Composed |
+| G-2 | Proceed; fail-closed semantics; validation required before baseline |
+| G-3 | Host-selected authority |
+| G-4 | Hash rendered prompt bytes |
+| G-5 | Governance retained in all execution tiers |
+| G-6 | Validation corpus not yet authorised |
+
+---
+
+## §29 — M.5.4.D-1 Single-Source IO Metadata Consolidation (2026-10-02)
+
+### 29.1 Scope Executed
+
+D-1 (P3) executed per the §28.4 gate rulings and the sequencing ruling
+(consolidation before tiers). The declared IO surfaces
+(`io_schema`, `io_multiplicity`, `metadata_requirements`,
+`required_output_fields`) are now interpreted into the derived IO CONTRACT
+**exactly once** and their verbatim duplicates are removed from the
+PERSONA SPECIFICATION config view (F-8 dedup — removal of duplicate data,
+not compression). F-4 repaired: one metadata expectation object via the
+schema-wins union (`io_schema.outputs.metadata` wins shared keys;
+`metadata_requirements` contributes additional keys) — recovering the keys
+the A-2 primary/fallback derivation silently dropped for 16/16 personas.
+`required_output_fields` now carries contract carriage it never had under
+A-2. Losslessness enforced: uninterpreted declarations carried verbatim
+under `extra_declarations` (nested AND io_schema-top-level). Renderer
+changed docstring-only (translation surface untouched). Full corpus
+regenerated and proven information-equivalent to the accepted A-2 corpus.
+
+**Evidence:** `materialisations-d1/` (160 prompts), `matrix-d1.json`
+(160/160 review-ready incl. `io_single_sourced`),
+`determinism-evidence-d1.json` (160/160 same-context + 160/160
+cross-context byte-identical; identities context-derived as ratified),
+`comparison-d1-vs-a2.{json,md}`, `m5s4d1-single-source-io.txt`
+(`M.5.4.D-1 SINGLE-SOURCE IO VERDICT: PASS`). Headline: cognition
+byte-identical 160/160; information-equivalent 160/160; 0 contract
+surfaces lost; spec dedup 199,430 chars corpus (mean −1,246.4/pair);
+contract growth mean +153.3 chars/pair (repaired carriage); net prompt
+delta −174,900 chars corpus (mean −1,093.1/pair; 9,176.5 → 8,083.4 mean
+chars, −11.9%). Accepted corpora/matrices digest-verified unchanged.
+
+### 29.2 Mutations (inventory)
+
+- `cognition/prompt_builder/persona.py` — `build()` derives `io_contract`
+  + `config_view` (`_single_source_config`); `_derive_io_contract` gains
+  `required_output_fields` carriage (sorted canonical projection), the
+  `_merge_metadata` union (F-4), lossless `_carry_extra_declarations`, and
+  the metadata_requirements-only fallback; new `_IO_CONTRACT_SURFACES` pin
+- `cognition/provider/render.py` — docstring only (single-source statement)
+- `tests/test_hitl_3_batch_m_m5s4a2_materialisation_maturation.py` —
+  re-baselining amendments (byte-stability → cognition-scoped; recovered
+  keys; required_output_fields; config-view pin; helper removal) — see
+  Appendix A of the implementation report
+- `tests/test_hitl_3_batch_m_m5s4d1_single_source_io.py` — NEW validation
+  suite (17 functions / 93 items: corpus-wide single-source, superset,
+  union, recovery, conflict scan, synthetic losslessness, partial/no-IO,
+  determinism, EBA-P, hermetic)
+- `tests/results/HITL-3/Batch-M/m5s4d1-single-source-io.py` — NEW evidence
+  script; `materialisations-d1/`, `matrix-d1.json`,
+  `determinism-evidence-d1.json`, `comparison-d1-vs-a2.{json,md}`,
+  transcript — NEW artefacts
+- `docs/design/cognition/m5s4d1-implementation-report.md` — NEW (incl.
+  Evidence Re-Baselining Appendix A)
+- session log — §29 (this section)
+
+No grammar, persona-definition, registry, admission, provider-runtime or
+host-authority mutations. No provider execution. No OLLAMA env reads.
+Accepted corpora and matrices untouched (digest-verified).
+
+### 29.3 Validation, EBA-P and Registry Review
+
+**Validation:** 22 suites, single run — **561 passed, 0 failed** (S1
+contracts integration/golden/dark; S3 delegation unit/integration/golden/
+dark; S6 renderer unit/integration/golden/dark; M.5 suites `m5s1`, `m5s2`,
+`m5s3`, `m5s4a`, `m5s4a-q6-q10`, `m5s4a2` (amended), `m5s4d1` (new);
+chorus/provider/transition contracts; smoke). Ruff unavailable in
+environment (lint skipped — environment limitation).
+
+**EBA-P:** Host owns authority — untouched (delegation carriage verified
+160/160: governance schema version, counter 1, actor echo, no safety
+violations). Boundary owns translation — docstring only. Engine owns
+capability — builder-internal consolidation; `cognition/io/validator.py`
+admission authority untouched (still reads `model.config`). No ownership
+drift, no authority duplication, no shadow path, no registry change.
+
+**Rollback:** surgical per the report §9 — revert the two production
+files' D-1 edits, revert the A-2 companion amendments, delete the new D-1
+suite, evidence script and artefacts, this report and §29. Accepted
+corpora/matrices require no restoration.
+
+**Status:** M.5.4.D-1 **COMPLETE — PAUSED FOR TECH-LEAD REVIEW** (D-2 not
+commenced; D-5 not authorised).
+
+---
+
+## §30 — M.5.4.D-2 Dynamic Rules Ownership Resolution (2026-10-02)
+
+### 30.1 Scope Executed
+
+M.5.4.D-2 (DP-C5-P1, G-1 ruling Option A: Engine-Composed) implemented
+engine-side consumption of `cognition.weights.dynamic_rules`: declared rules
+are extracted from `model.cognition["weights"]["dynamic_rules"]` and composed
+into effective weights inside the weight-composition pipeline, after base
+weights and the pre-existing deterministic context biases (unchanged).
+Match semantics are exact string equality over the engine-known context keys
+(`user_intent`, `cluster_type`, `risk_level`) — fail-closed, no
+interpretation; additive deltas (keys absent from base are created at their
+delta); fixed evaluation order (declaration-order independent); malformed
+rules/groups/branches/deltas do not execute and are recorded with
+machine-readable reasons; unexpected application failure preserves the
+pre-rule composed weights. New engine API:
+`compose_persona_weights_with_trace` (one evaluation → weights + explainability
+trace). The orchestrator prompt path threads the trace into the builder only
+when at least one rule executed; the renderer surfaces it in REALISED
+EXECUTION STATE — so prompts change only where realised cognition changed
+(RG-3). Clusters never consume rules (out of scope, pinned).
+
+Key architectural finding (recorded, not actioned): under the delegated
+corpus context (`user_intent` = verbatim query text, `risk_level` = "low"
+default, `cluster_type` = None) no declared categorical branch matches, so
+**no rule fires in the corpus path** and the D-2 corpus is byte-identical to
+accepted D-1 (160/160). Rule execution is demonstrated engine-side, in-process
+(no provider), by a 5-scenario × 16-persona firing matrix with arithmetic
+cross-checks — all 12 non-empty-rule personas fire under categorical
+contexts. Whether the delegated context should derive categorical intent/risk
+values is the trigger-activation review (P2/D-3) and was NOT performed.
+
+### 30.2 Mutations
+
+Production: `cognition/weights/dynamic_rules.py` (new; pure evaluation
+module), `cognition/weights/engine.py` (rule-aware composition + trace API),
+`cognition/engine/orchestrator.py` (gated trace threading),
+`cognition/prompt_builder/persona.py` (optional `dynamic_rule_trace` kwarg),
+`cognition/provider/render.py` (realised-state inclusion),
+`cognition/registry/chord_adapter.py` (docstring only — retired the
+"no engine surface evaluates" claim). Tests:
+`tests/test_hitl_3_batch_m_m5s4d2_dynamic_rules.py` (new, 55 tests);
+`tests/test_hitl_3_batch_m_m5s1_materialisation.py` (one expectation
+re-baselined to the ratified G-1 semantics — Evidence Re-Baselining Appendix
+in the report). Evidence: `m5s4d2-dynamic-rules-evidence.py` + `.txt`
+(verdict PASS), `materialisations-d2/` (160/160), `matrix-d2.json`,
+`determinism-evidence-d2.json`, `comparison-d2-vs-d1.{json,md}`
+(160/160 byte parity), `dynamic-rule-firing-matrix-d2.json`,
+`fail-closed-evidence-d2.json` (8/8 cases). Docs:
+`docs/design/cognition/m5s4d2-rule-evaluation-design.md`,
+`docs/design/cognition/m5s4d2-implementation-report.md`, this §30.
+Accepted corpora/matrices (A/A-2/B/D-1) digest-verified unchanged.
+
+### 30.3 Validation, EBA-P and Registry Review
+
+**Validation:** D-2 module 55/55. RG-2 accepted 23-file suite: **616/616
+passed** (run inside the evidence transcript). RG-1 determinism: 160/160
+same-context + 160/160 cross-context byte-identical; composition
+repeat/declaration-order independent. RG-3 isolation: 160/160 corpus prompts
+byte-identical to D-1 with identical effective weights; S1 delegated-style
+16/16 personas isolated; 4 empty-group adversarial personas never fire;
+synthetic no-rules personas compose to the exact pre-D-2 baseline. RG-4:
+trace identifies rule/context-value/modification; skips carry reasons;
+firing matrix + fail-closed artefacts auditable. RG-5: no grammar/schema
+change (`Chord.g4` carries no `dynamic_rules` production; digest recorded);
+real personas resolve with rules carried verbatim. RG-6: evaluation pre-
+provider, in-process; no OLLAMA/env/network. RG-7: composition independent
+of routing/tier metadata; no tier code introduced. Ruff unavailable
+(environment limitation).
+
+**EBA-P:** Host owns authority — untouched (delegation carriage verified
+160/160: governance schema version, counter 1, actor echo, no safety
+violations). Boundary owns translation — read as-is, no new translation
+surface. Engine owns capability — strengthened: dynamic rules are now
+engine-composed (G-1). No ownership drift, no authority duplication, no
+shadow path, no EBA-P violation.
+
+**Registry (ADR-0093):** no change to Registry Ownership, Capability
+Registry, Discovery, Admission, Precedence, or Reference Ownership; adapter
+semantics unchanged (docstring only); same resolver path as accepted D-1.
+
+**Rollback:** surgical per the report §9 — delete the new evaluation module,
+revert the five production-file edits and the one M.5.1 test expectation,
+delete the D-2 test module, evidence script/artefacts, design/report docs
+and this §30. Accepted corpora/matrices need no restoration.
+`git checkout HEAD --` remains prohibited (dirty tree = authorised tranche
+mutations).
+
+### 30.4 Tech-Lead Acceptance (2026-10-02)
+
+M.5.4.D-2 is **ACCEPTED — COMPLETE — CLOSED**. Review note recorded verbatim:
+
+> D-2 proves rule execution.
+> D-2 does not prove operational behavioural impact.
+> Operational impact remains blocked behind context derivation and
+> future validation corpus work.
+
+The note re-affirms the §30.1 finding boundary: rule execution is proven
+engine-side; the delegated corpus path derives no categorical context values,
+so no rule fires operationally. Context derivation is P2 (D-3); behavioural
+proof is D-5-gated. Neither is authorised by this acceptance. No further
+work is authorised.
+
+**Status:** M.5.4.D-2 **COMPLETE — ACCEPTED — CLOSED** (tech-lead review
+ratified 2026-10-02; D-3 not commenced; trigger activation not performed;
+D-5 not authorised; P4 tier work not commenced).
+
+---
+
+## §31 — M.5.4.D-3 Context Derivation & Trigger Activation Review (2026-10-02)
+
+### 31.1 Scope Executed
+
+M.5.4.D-3 (P2 readiness assessment; D-3 directive workstreams D3-1…D3-6)
+executed as a read-only design/planning tranche. A census over the accepted
+corpus (`resolve_reference`, read-only, existing engine surfaces as
+observation only) established: 16/16 personas declare exactly one behaviour
+mode; **25 declared trigger instances across 16 distinct types**; the adapter
+projects **no triggers key** into `behaviour_config` (0/16); the live
+`BehaviourEngine` evaluates only the mode-keyed `{user_intent|risk_level}`
+equality shape no persona declares (engine liveness proven via synthetic
+model); under delegated-style context `triggered_modes == []` 16/16 and 0/16
+dynamic rules fired (D-2 finding re-affirmed). Dependency classification:
+**0% immediately satisfiable; 28% (7 instances, 4 types) satisfiable with
+derivation; 72% (18 instances, 12 types) unsatisfiable without new
+signal/analyser surfaces**. Only 4/25 trigger instances exactly match own
+declared `signals.emits` (2 semantic mismatches; adversarial class has no
+matching emits). Context inventory: every trigger-capable coordinate
+(classified intent, numeric risk, events, quality scores) has **no producer**
+— `IntentRiskBinder`, `BehaviourModeTriggerEngine`, `SignalBus` are
+unimplemented skeletons; hooks/memory/query surfaces are declarative only.
+Derivation model: engine-owned deterministic rule-based classification
+(additive surfaces only — `user_intent` ingress stays verbatim per AC-8);
+host-owned `risk_level` ingress (unpopulated today); LLM classification
+documented and rejected. Evidence-backed conclusion per the D-3 special
+instruction: **"Do not activate triggers yet."** Eight conflicts/clarifications
+raised (C-1 operator direction vs declared `low_*` family vs G-2 uniform `>=`;
+C-2 legacy doc sequence vs G-2; C-3 mode activation semantics;
+C-4 event vocabulary mismatch; C-5 action-executor absence;
+C-6 `risk_level` overload; C-7 `memory_values` unconsumed; C-8 stale
+NotImplementedError docstrings). Options A (derivation only) / B (derivation
++ pre-execution-class activation) / C (deferred) produced with blast-radius
+evidence; D-4 recommendation package DP-D4-1…6 recorded. Full report:
+`docs/design/cognition/m5s4d3-context-trigger-readiness.md`.
+
+### 31.2 Mutations
+
+**None** (analysis-only tranche). Artefacts:
+`tests/results/HITL-3/Batch-M/m5s4d3-context-trigger-census.py` + `.txt`,
+`m5s4d3-declared-trigger-census.json`, `m5s4d3-trigger-dependency-matrix.json`,
+`m5s4d3-context-inventory.json`, the report doc, this §31. Accepted corpora
+and matrices untouched.
+
+### 31.3 Validation, EBA-P and Registry Review
+
+**Validation:** census verdict **PASS** (11/11 checks — resolution, corpus
+shape, classification coverage, inertness demonstration, engine liveness,
+echo fidelity). Read-only guarantees held: no activation, no behaviour-engine
+mutation, no trigger-execution code, no provider/delegation/network, no
+OLLAMA env reads. Insufficient-evidence items recorded as proposals/open
+conflicts, not facts.
+
+**EBA-P:** Host owns authority — untouched (host-side intent classification
+rejected as an ownership violation; governance `risk_level` ingress remains
+host authority). Boundary owns translation — untouched (derivation would be
+engine-side, post-translation, on the engine-native contract). Engine owns
+capability — strengthened (derivation + trigger evaluation are engine
+contract surfaces by design). Provider/LLM has no authority (echo-only,
+R-C2 stands). No drift, no duplication, no shadow path.
+
+**Registry (ADR-0093):** no change; triggers ride the generic
+`behaviourModesField : BEHAVIOUR_MODES mapValue` carriage (`Chord.g4:178-179`)
+— no grammar production, no adapter semantics change proposed.
+
+### 31.4 Tech-Lead Acceptance (2026-10-02)
+
+M.5.4.D-3 is **REVIEWED — ACCEPTED — CLOSED**. Rulings recorded:
+
+> C-1 — Option A approved (per-type operator contract: `high_*`/
+> `multi_option` → `>=`, `low_*` → `<=`).
+>
+> C-3 — Always-active modes; triggers additive.
+>
+> C-5 — Record-only actions.
+>
+> DP-D4-1 — Option A ratified as future implementation path.
+>
+> R-D3-1 — Trigger activation remains unauthorised until: context
+> derivation exists, and a validation corpus has been authorised
+> and executed.
+
+The rulings resolve the §31.1 conflict register: the per-type operator table
+supersedes uniform `>=` for numeric triggers (C-1); declared modes remain
+always-active and future trigger evaluation is an additive modifier layer
+(C-3); fired actions are record-only echoes, never executed without deferred-
+surface authority (C-5); Option A (context derivation only) is the ratified
+future implementation path, with trigger activation outside it (DP-D4-1).
+R-D3-1's dual gate is unmet today: no derivation exists and D-5 remains
+unauthorised.
+
+**Status:** M.5.4.D-3 **COMPLETE — ACCEPTED — CLOSED** (tech-lead review
+ratified 2026-10-02; trigger activation unauthorised per R-D3-1; D-4 not
+directed; D-5 not authorised).
+
+---
+
+## §32 — M.5.4.D-4 Deterministic Context Derivation (2026-10-02)
+
+### 32.1 Scope Executed
+
+M.5.4.D-4 implemented DP-D4-1 **Option A: Context Derivation Only** as
+ratified by the D-3 review. New engine-owned package `cognition/context/`
+(`derivation.py`, pure functions, `DERIVATION_VERSION = "1.0.0"`) deriving two
+additive surfaces from the existing canonical query input: `intent_class`
+(categorical, two-tier explicit/implicit contract over the declared
+vocabulary strict/creative/exploratory/strategic; within-tier category
+collision → fail-closed `ambiguous`) and `risk_score` (additive evidence
+lexicon, sorted-category summation, 1.0 clamp, `no-evidence` absence — never
+0.0; separate from governance-owned `risk_level`). Pipeline position per G-2:
+derivation runs inside `PersonaPromptStage` preparation between before-hooks
+and behaviour evaluation. Carriage per the D-2 gating precedent: the bundle
+threads to the builder only when a surface produced a classification/score;
+the prompt carries an `echo_view` reduction (derivation version + input
+SHA-256 + full surface records; the raw query is never re-carried in the
+prompt body, DR-S6-5) projected into REALISED EXECUTION STATE; the full
+bundle is streamed by the execution caller as a gated `derive_context` trace
+event (projection path records nothing). Fail-closed throughout: invalid/blank
+inputs, ambiguous classifications and injected evaluation failures produce
+recorded non-classifications; orchestrator-level failure leaves prompts
+byte-identical to the pre-D-4 baseline. The layer is **built, not consumed**
+(R-D3-1/2/3): no trigger activation, no action execution, no behaviour-mode
+change; weights and behaviour state verified unchanged corpus-wide. Corpus
+regenerated to `materialisations-d4/`; comparative analysis against accepted
+D-2 completed. Docs: `m5s4d4-context-derivation-design.md` (§1 design, §2
+classification contract, §3/§4 derivation reports, §5 ownership matrix) and
+`m5s4d4-implementation-report.md`.
+
+**Flagged for tech-lead review (interpretation conflict):** D4-5 (derived
+context may surface in REALISED EXECUTION STATE) vs the special instruction
+("build the context layer, not use it"). Adopted reading: "not use" = no
+cognitive consumer (triggers/weights/actions never read derived values);
+prompt echo of realised derivation state is materialisation, not activation
+(D-2 rule-trace precedent, same gate pattern — 32/160 pairs changed, 128
+byte-identical). Alternative reading (no operational threading; prompts
+byte-identical 160/160) is recorded in the implementation report §7 with its
+surgical flip path; all determinism/traceability/replay evidence is
+independent of that choice.
+
+### 32.2 Mutations
+
+| # | Path | Nature |
+| --- | --- | --- |
+| 1 | `cognition/context/__init__.py` | NEW — package contract surface |
+| 2 | `cognition/context/derivation.py` | NEW — classification contract data + pure derivation functions |
+| 3 | `cognition/engine/orchestrator.py` | ADDITIVE — `PersonaPromptStage.derived_context` (trailing field, default None); derivation step (G-2 position); gated `derive_context` trace event in `_execute_personas` |
+| 4 | `cognition/prompt_builder/persona.py` | ADDITIVE — optional `derived_context` kwarg + canonicalised carriage |
+| 5 | `cognition/provider/render.py` | ADDITIVE — `derived_context` projection in `_realisation_json` |
+| 6 | `tests/test_hitl_3_batch_m_m5s4d4_context_derivation.py` | NEW — 77 tests (AC-D4-1..10, RG-1..RG-8) |
+| 7 | `tests/results/HITL-3/Batch-M/m5s4d4-context-derivation-evidence.py` + `.txt` | NEW — evidence script + transcript (VERDICT: PASS) |
+| 8 | `materialisations-d4/`, `matrix-d4.json`, `determinism-evidence-d4.json`, `comparison-d4-vs-d2.json/.md`, `derivation-matrix-d4.json`, `explainability-evidence-d4.json` | NEW — tranche evidence artefacts |
+
+Not mutated: grammar (`Chord.g4` digest pinned `e61c737d…cf260`, no derived
+productions), weight/behaviour engines, adapters, registry, runtime.py, all
+accepted corpora and matrices (immutability digest-verified before/after).
+
+### 32.3 Validation, EBA-P and Registry Review
+
+**Validation:** evidence verdict **PASS**, 0 failures. Corpus: 160/160
+generated, deterministic, review-ready; derived-context materialised on
+exactly 32 pairs (Q3 `intent_class=strategic` tier-1; Q6 `risk_score=0.3`
+production_impact) — matching the pre-implementation prediction; 128/160
+byte-identical to accepted D-2; the 32 changed pairs **proven
+derived-context-only** by section-split structural comparison (realised
+section gains exactly `derived_context`; every other section byte-identical);
+USER section identical 160/160 (RG-2 ingress lineage). Engine observation:
+`triggered_modes` empty 160/160 (R-D3-2), effective weights == pre-D-4
+baseline 160/160 (no derived consumption, no rule firing). Derivation matrix
+17/17 scenarios pass with pinned outcomes, RG-1 triple-derivation determinism
+and RG-3 replay (re-derivation from recorded `source_input` byte-exact per
+scenario). Cross-context determinism 160/160. Regression: 24-file accepted
+suite + D-4 module = **693 passed, 0 failed**. RG-7 purity (no env/network/
+provider tokens in the derivation layer) and RG-8 grammar digest verified.
+
+**EBA-P:** Host owns authority — untouched (`query → user_intent` ingress
+read, never mutated; `risk_level` remains governance-owned; host-side
+classification remains rejected per R-D3-5). Boundary owns translation —
+untouched (derivation is engine-side, post-translation, on the engine-native
+contract). Engine owns capability — extended (derived surfaces are
+engine-owned with no cognitive consumer; LLM is not the authority for any
+derived value). Provider has no authority (no provider execution occurred;
+engine-side evidence only). No drift, no duplication, no shadow path.
+
+**Registry:** no change — derived surfaces are engine-internal names, not
+Chord productions; no grammar, adapter or registry semantics proposed.
+
+**Status:** M.5.4.D-4 **COMPLETE — ACCEPTED — CLOSED** (tech-lead review
+ratified 2026-10-02: context echoing within REALISED EXECUTION STATE accepted
+and does not constitute trigger activation or context consumption;
+`risk_score`/`risk_level` remain separate ownership domains; `intent_class`
+and `risk_score` are authoritative engine-owned derived surfaces; acceptance
+recorded in the implementation report, companion design doc §5 and this §32).
+Mandatory pause remains observed: no D-5, no trigger activation, no provider
+corpus work; trigger activation remains unauthorised per the R-D3-1 dual gate
+— derivation now exists, validation corpus remains unauthorised.
+
+---
+
+## §33 — M.5.4.D-5 Behavioural Validation Corpus (2026-10-05)
+
+### 33.1 Scope Executed
+
+M.5.4.D-5 executed as a **shadow-only analysis tranche**: all seven directive
+workstreams completed via a script-local evaluator
+(`tests/results/HITL-3/Batch-M/m5s4d5-validation-corpus-analysis.py`, exit 0,
+VERDICT PASS) with zero trigger activation, zero action execution, zero
+weight mutation, zero derived-context consumption in production code, and
+zero provider execution (no OLLAMA reads).
+
+Results: **D5-1** census cross-check 25 instances/16 types across 16 personas
+(0 mismatches vs accepted D-3 census); reachability **6 reachable-context-
+derived** (3 types: high_risk ×4, low_risk ×1, user_intent ×1) / **1
+deferred-post-execution** (critic low_confidence — reclassified vs D-3: D-4
+derives intent/risk only, no post-execution phase exists) / **13
+impossible-event** (signal/event-coupled by design) / **5 impossible-quality**.
+**D5-2** coverage: intent_class 1/10 (Q3 strategic), risk_score 1/10 (Q6 0.3),
+0 ambiguous; counterfactual 0.0-coercion would fire creative/low_risk on
+9/10 — D-4's absence-is-absent design proven **load-bearing**. **D5-3**
+corpus shadow 250 cells → 1 would-fire (creative × Q6, 0.3 ≤ 0.3 boundary-
+inclusive) / 59 no-fire / 190 cannot-evaluate; fail-closed 12/12;
+probe matrix SC-A..SC-K 11 firing cells, 11/11 pins matched, deterministic
+on replay (C-1 operators demonstrated: `low_*` ≤ inclusive at 0.2/0.3,
+`high_*` ≥ inclusive at 0.5/0.6, `==` for user_intent, 1.2→1.0 clamp). **D5-4**
+blast radius 1/160 pairs (0.625%); 5/16 personas context-capable (analyst,
+creative, researcher, safety_officer, strategist); worst case SC-E → 4
+personas, 5 record-only directive echoes only. **D5-5** 17 mode-level action
+directives → 0 executable / 12 deferred (11 increase_weight + veto) / 4
+unowned (attack_structure, perturb, invert, simulate_threat) / 1
+arbiter-dependent (escalate@arbiter, safety_officer; record-only per C-5).
+**D5-6** future activation corpus designed (Q1–Q10 + SC-A..K ≈ 176+
+executions; 160-pair regression vs `materialisations-d4/` with only the
+creative × Q6 realised-echo delta permitted; execution preconditions and
+success metrics specified). **D5-7** activation acceptance criteria
+AC-VA-1..13 defined. **D-6 recommendation package** produced: OPT-1 authorise
+D-6 corpus / OPT-2 stay disabled + enrich derivation coverage / OPT-3 stay
+disabled pending event/quality surfaces — evidence only, selection belongs
+to tech-lead review.
+
+Primary-question answer recorded: **both candidate outcomes are partially
+true** — limited activation is mechanically safe for the 6 reachable
+instances (1/160 blast radius, fail-closed proven), and activation should
+remain disabled until the R-D3-1 gate-b corpus is authorised and executed;
+the **binding constraint is derivation coverage (10%)**, not activation
+safety (76% of shadow cells cannot_evaluate).
+
+**Historical record (directive instruction):** hooks/signals/events design
+lineage gathered and line-verified from docs and conversation_history —
+`persona-cognition-engine.md` §9 Hook Orchestration Runtime (`:254-272`,
+declaration-order + monotonic event index; idempotence token
+`(mode, trigger_hash)` at `:165`; Stage-2 ordering weights step 3 → triggers
+step 4 at `:409-411`) and §11 Signal Bus (`:294+`, emit-only, observability-
+first); `cognition-requirements-specification.md` R10 (`:71-74`) / R11
+(`:76-79`, empty `listens_to` accepted without failure);
+`missing-runtime-subsystems.md` (`:20` "Compute risk_level from
+inputs/signals" — the never-built signals-based derivation that D-4
+realised non-signal-wise; `:57` "listens_to is empty in all assets"; `:84-85`
+idempotence guards + feedback-loop prevention);
+`persona-field-taxonomy.md:167` (behaviour_modes "Triggered by risk,
+contradiction, low-feasibility, or argument-received events" — event-class
+triggers are signal-name-coupled BY DESIGN);
+`state-of-the-union.md` §16 (`:328`, cognition hooks real stage-runner) and
+§34 (`:346`, signals real-but-minimal, TWO surfaces);
+`m3-experimental-substrate-classification.md:54-55, :119` (cognition hooks
+Name-collector-only / signals Validating-only vs runtime fully live —
+parallel substrates, asymmetric capability; disposition reserved for ADR-M3,
+still open); `m3-lineage-resolution.md:107` (git twin pair
+`execution/hook_manager.py` 2026-05-31 vs `cognition/hooks/runtime.py`);
+runtime precedent BRANCH-0 Task 6.10 Signal Semantics (2026-03-27,
+`signal_manager.py` built-ins on_start/on_complete/on_error, every emitted
+signal recorded as an `Event` whose type is the signal name → `EventRouter`
+reacts, warn-and-continue posture contrasted with cognition fail-closed).
+Full record with implications recorded in the validation report §12.
+
+### 33.2 Mutations
+
+**Production code: NONE.** The shadow evaluator is script-local to the
+evidence script; `chorais/` untouched; derivation purity scan True.
+
+New tranche artefacts:
+
+| # | Path | Nature |
+| --- | --- | --- |
+| 1 | `tests/results/HITL-3/Batch-M/m5s4d5-validation-corpus-analysis.py` + `.txt` | NEW — evidence script + transcript (source appended; VERDICT: PASS) |
+| 2 | `m5s4d5-trigger-reachability-matrix.json` | NEW — D5-1 (+ historical_record, delta_vs_d3) |
+| 3 | `m5s4d5-trigger-coverage-matrix.json` | NEW — D5-2 (+ counterfactual_zero_coercion) |
+| 4 | `m5s4d5-shadow-activation.json` | NEW — D5-3 (corpus + probe matrix + fail-closed demonstrations) |
+| 5 | `m5s4d5-blast-radius.json` | NEW — D5-4 (heat map, worst-case declared lexicon) |
+| 6 | `m5s4d5-action-dependency-matrix.json` | NEW — D5-5 (+ historical_record, special_attention) |
+| 7 | `m5s4d5-validation-corpus-design.json` | NEW — D5-6 (design only; NOT authorised for execution) |
+| 8 | `m5s4d5-activation-acceptance-criteria.json` | NEW — D5-7 (AC-VA-1..13) |
+| 9 | `m5s4d5-d6-recommendation.json` | NEW — OPT-1/OPT-2/OPT-3 evidence package |
+| 10 | `docs/design/cognition/m5s4d5-validation-report.md` | NEW — D-5 Validation Report (incl. Historical Record §12) |
+
+Not mutated: all accepted corpora and matrices (immutability digest-verified
+before/after — 17/17 unchanged: `materialisations/`, `-a2/`, `-M-5-4-B/`,
+`-d1/`, `-d2/`, `-d4/`, matrix.json ×5, derivation-matrix-d4,
+determinism-evidence ×2, comparison-d4-vs-d2, D-3 census + dependency
+matrix); grammar (`Chord.g4` digest pinned `e61c737d…cf260`, matched); no
+provider artefacts.
+
+### 33.3 Validation, EBA-P and Registry Review
+
+**Validation:** evidence script exit 0, verdict **PASS**, check summary
+`failures: 0`. CC-1 census cross-check 0 mismatches; CC-2 derivation replay
+21/21 (10 corpus questions + 11 probes) deterministic and pin-matched;
+pinned shadow counts all matched (reachability {6,1,13,5}; cells {1,59,190};
+probe firings 11; actions {0,12,4,1}). Regression: D-1 + D-2 + D-4 suites
+via subprocess pytest — **225 passed, exit 0**. Accepted-artefact
+immutability 17/17 digests unchanged before/after. Grammar digest matched
+accepted pin. No provider execution, no network, no OLLAMA reads.
+
+**EBA-P:** Host owns authority — untouched (no ingress reads or mutations;
+`risk_level` remains governance-owned). Boundary owns translation —
+untouched (all evaluation performed on the engine-native contract,
+script-local). Engine owns capability — unchanged in behaviour (shadow
+evaluator only; `intent_class`/`risk_score` remain produced-traced-
+materialised-**not-consumed** per D-4 acceptance). Provider has no authority
+(no provider execution; evidence is engine-side shadow analysis only). No
+drift, no duplication, no shadow path into production code.
+
+**Registry:** no change — analysis-only tranche; no grammar, adapter or
+registry semantics proposed; the D-6 recommendation package records options
+only.
+
+**Status:** M.5.4.D-5 **COMPLETE — ACCEPTED — CLOSED** (tech-lead review
+ratified 2026-10-05: primary answer accepted — trigger-capable context
+consumption can be analysed safely without activation, and **Coverage >
+Activation** is the current programme constraint; R-D5-1 ratifies absence
+semantics — no evidence ≠ zero; findings F-D5-1..F-D5-6 accepted; R-D5-2
+formalises trigger **Family A** (context-derived) vs **Family B**
+(event-driven), with the D-6 pathway applying to Family A only; **OPT-1
+selected**; R-D5-3 bounds D-6 to context-derived trigger activation
+validation only — event substrate, dispatcher/EventBus/SignalBus and hook
+redesign not authorised; R-D5-4 routes the hooks/signals/events/triggers/
+actions discussion to a separate ADR stream that shall not block D-6; D-6
+**preparation** authorised. Acceptance recorded in the validation report
+header (Tech-Lead Acceptance section) and this §33.)
+
+---
+
+## §34 — M.5.4.D-6 Preparation (2026-10-05)
+
+### 34.1 Scope Executed
+
+Recorded the D-5 acceptance (report header status → COMPLETE — ACCEPTED —
+CLOSED; Tech-Lead Acceptance section with R-D5-1..R-D5-4, F-D5-1..F-D5-6 and
+the OPT-1 selection recorded verbatim/near-verbatim; §33 status updated) and
+produced the **M.5.4.D-6 Preparation Package**
+(`docs/design/cognition/m5s4d6-preparation-package.md`), converting the
+accepted D5-6 corpus design and D5-7 acceptance criteria into an executable
+plan for **controlled validation of Family-A (context-derived) trigger
+activation only** per R-D5-2/R-D5-3.
+
+Package contents: §0 purpose; §1 scope boundary — the 6 reachable instances
+/ 3 types / 5 personas enumerated verbatim with C-1 operators and declared
+actions, Family B (13 event-driven), quality-class (5) and post-execution
+(1) explicitly out of scope; §2 activation design plan — the delta (consume
+`intent_class`/`risk_score`, emit additive realised-state echo), binding
+semantics table (C-1/C-3/C-5/G-2/R-D5-1/R-D3-4/R-D3-5), the ordering decision
+recorded (G-2 sequence vs historical Stage-2 ordering moot **in effect** for
+D-6 because all six action directives are record-only; full G-2 ordering
+becomes binding only if weight-sourced trigger effects are ever authorised)
+and materialisation integration (echo confined to firing pairs; R-C5/G-4
+traceability; Full tier per R-C4); §3 corpus execution plan — Block 1 (Q1–Q10
+× 16 personas = 160, regression vs `materialisations-d4/`), Block 2 (SC-A..K
+× 16 personas = 176), 336 planned executions, 1 + 11 pinned firing cells,
+coverage/silence requirements, OLLAMA provider config per M.5.4.B precedent,
+observational conformance, governance dark tests; §4 measurement plan;
+§5 rollback gates RG-D6-1..10; §6 execution preconditions (R-D3-1 gate-a
+satisfied; gate-b satisfied upon authorisation + execution); §7 open decision
+points DP-D6-a..d (recommendation: config-gated activation with default off,
+full probe block, per-response truncation accounting, `materialisations-d6/`
+naming); §8 explicit out-of-scope; §9 planned deliverables; §10 pause.
+
+### 34.2 Mutations
+
+| # | Path | Nature |
+| --- | --- | --- |
+| 1 | `docs/design/cognition/m5s4d5-validation-report.md` | AMENDED — header status → ACCEPTED — CLOSED; Tech-Lead Acceptance section inserted after the header block (one stray fuzzy-match fragment removed; §1 census sentence verified intact) |
+| 2 | `conversation_history/HITL-3/Batch-M/session-log.md` | AMENDED — §33 status → COMPLETE — ACCEPTED — CLOSED; this §34 appended |
+| 3 | `docs/design/cognition/m5s4d6-preparation-package.md` | NEW — D-6 preparation package (planning only) |
+
+Not mutated: all accepted corpora, matrices and D-5 evidence artefacts
+(untouched, digest-stable from the D-5 run); no production code; no grammar;
+no provider artefacts.
+
+### 34.3 Validation, EBA-P and Registry Review
+
+**Validation:** preparation-only tranche — no code to validate. Document
+structure verified by inspection after every edit (§33 seam, §34 placement,
+report header block cleanliness). The D-5 evidence corpus remains the pinned
+expectation source for D-6 execution and was not modified.
+
+**EBA-P:** Host owns authority — untouched (D-6 execution preconditions
+explicitly require a separate directive; R-C5 traceability and G-3
+host-selected tiers carried into the plan). Boundary owns translation —
+untouched. Engine owns capability — unchanged (activation design planned,
+not implemented; the planned delta is engine-owned, pre-provider, fail-closed
+per G-2). Provider has no authority (no execution; OLLAMA config deferred to
+the D-6 directive). No drift, no duplication, no shadow path.
+
+**Registry:** no change — planning only; the planned activation delta adds
+engine-internal realised-state surfaces, not Chord productions.
+
+**Status:** M.5.4.D-6 **PREPARED — AWAITING EXECUTION DIRECTIVE**
+(mandatory pause: no implementation, no corpus generation, no provider
+execution, no activation; the §7 decision points DP-D6-a..d await directive
+adoption or amendment; R-D3-1 gate-b remains unmet until the corpus is
+authorised and executed).
+
+---
+
+## §35 — M.5.4.D-6 Controlled Context-Derived Trigger Activation Validation
+
+**Date:** 2026-10-05
+**Tranche:** HITL-3 / Batch M — M.5.4.D-6
+**Authority:** fig (figurativelycthulhu, tech lead)
+**Executor:** Zed (GC)
+**Companion report:** `docs/design/cognition/m5s4d6-validation-report.md`
+
+Directive adopted DP-D6-a..d and authorised execution under OPT-1. D-6 is an
+observational validation tranche under R-D6-0: activated triggers produce
+traces / echoes / activation records only — no weight mutation, no
+behaviour-mode gating, no action execution, no output-requirement change.
+Family A (context-derived: high_risk, low_risk, user_intent) only; Family B
+(event-driven) and the hooks/signals/events substrate remain outside scope
+per R-D5-2/R-D5-3/R-D5-4.
+
+### 35.1 Scope Executed
+
+- **Activation machinery implemented (config-gated, default OFF):**
+  `cognition/context/trigger_activation.py` (C-1 semantics, G-2 ordering,
+  fail-closed, R-D5-1 absence semantics, R-D5-2 family scoping); wiring
+  through `cognition/engine/orchestrator.py`, `cognition/engine/runtime.py`
+  (tab-indented), `cognition/prompt_builder/persona.py`,
+  `cognition/provider/render.py`, `chorais/runtime/persona_executor.py`.
+  Host kwarg only — never env-read. 93-test D-6 suite added.
+- **Preflight 28/28 PASS** (carriage, delegation identity, envelope hashes,
+  parameters, prompt byte-equality). **Dark tests 4/4 LOUD_FAILURE**
+  (governance rejection gate ON and OFF → backend_calls=0; provider absence
+  and model absence → 1 attempt then loud failure; no silent degradation,
+  no shadow execution, no governance bypass).
+- **Validation corpus executed live (DP-D6-b):** Block 1 (Q1–Q10 × 16
+  personas = 160) + Block 2 (SC-A..SC-K × 16 = 176) = **336/336 ok, 0
+  unresolved failures**. Prompt byte-equality vs accepted D-6 artefacts
+  336/336; echo confinement 336/336; echo prompts 12/12; empty outputs 0.
+  Four historical failures (strategist@Q3, adversarial_critic@Q4, analyst@Q4
+  invoke timeouts; chaos_monkey@Q4 remote closed) were **superseded by
+  successful re-execution on resume** — failure rows retained append-only in
+  the ledger and disclosed in `failure-analysis-m54d6.md`,
+  `statistics-m54d6.json` (`pairs_failed_superseded = 4`), the analyse
+  verdict line and the markdown matrix. Post-execution analysis-tool
+  correctness fix applied and disclosed: `_load_ledger` now applies
+  latest-ok-per-pair supersession (analysis tooling only; verdict gates on
+  unresolved only).
+- **Trigger evaluation matrix:** 525 cells (25 declared instances × 21
+  scenarios); Block 1 1 fire / 59 no-fire / 190 cannot; Block 2 11 / 55 /
+  209; Family-A reachable cells 126. **Fail-closed 64/64 checks → no-fire**
+  (SC-H ambiguous, SC-I no-evidence, blank, malformed). Census cross-check:
+  25 instances, 6 Family-A, **0 mismatches** vs D-3/D-5 pins.
+- **12 firing pairs (3.57%)** — creative@Q6 (low_risk 0.3 boundary);
+  creative@SC-A (0.2); creative@SC-B (0.3 boundary); safety_officer@SC-C
+  (0.5 boundary); researcher + safety_officer + strategist@SC-D (0.6
+  boundary); analyst + researcher + safety_officer + strategist@SC-E (1.0
+  clamp); creative@SC-F (user_intent). All 12/12 match D-5 pinned
+  expectations exactly.
+- **Activation matrix (R-D6-0):** 336/336 confined; activation_version 1.0.0;
+  echo well-formed 336/336; weights invariant 160/160 (Block 1 vs D-4);
+  comparison vs accepted D-4: **159/160 byte-identical**, creative@Q6
+  echo-only delta, `structural_delta_ok`, `user_lineage_ok`.
+- **Determinism & replay:** 336/336 double-generation byte-identical (gate
+  ON); derivation replay 21/21 deterministic, pinned values match D-4/D-5.
+- **User-directed pause on ollama testing** was honoured mid-tranche; corpus
+  resumed and completed on the user's explicit resume instruction.
+- **Supplementary output-format/truncation analysis (user-directed,
+  read-only):** `output-format-m54d6.{json,md}` — truncation 122/336
+  (36.31%; all truncated at eval_count exactly 512 = completion budget, not
+  context); strict-JSON 111/336 (33.0%) vs M.5.4.B 3/160 (1.9%); **0/122
+  truncated outputs parse**; conformance 827 present / 178 partial / 108
+  absent of 1113 observations (absent fields: 73 in truncated vs 35 in
+  complete); markdown degrades gracefully under truncation, JSON fails
+  wholesale. Evidence only — no parser, validator or budget change
+  implemented (C6/DP-C4 boundary respected).
+- **Regression: 786 passed** (84.56 s, incl. the 93-test D-6 suite); grammar
+  pin `e61c737d7d55882744f7b1b2064dd75d5c6560c989527666a3b938be3d7cf260`
+  unchanged; accepted artefacts immutable.
+
+### 35.2 Mutations
+
+| Path | Change |
+| --- | --- |
+| `cognition/context/trigger_activation.py` | NEW — engine-side trigger evaluation (C-1 / G-2 / fail-closed / R-D5-1 / R-D5-2) |
+| `tests/test_hitl_3_batch_m_m5s4d6_trigger_activation.py` | NEW — 93 tests (both gate states) |
+| `cognition/context/__init__.py` | AMENDED — exports + docstring |
+| `cognition/engine/orchestrator.py` | AMENDED — `PersonaPromptStage.trigger_activation`; orchestrator kwarg default False; gated evaluation post-derivation / pre-weights; gated trace in `_execute_personas` |
+| `cognition/engine/runtime.py` | AMENDED — facade kwarg + pass-through (tab-indented file) |
+| `cognition/prompt_builder/persona.py` | AMENDED — build kwarg + presence-gated `prompt["trigger_activation"]` echo |
+| `cognition/provider/render.py` | AMENDED — conditional preamble sentence + `_realisation_json` key |
+| `chorais/runtime/persona_executor.py` | AMENDED — host gate kwarg default OFF, threaded to `CognitionEngineRuntime` |
+| `tests/results/HITL-3/Batch-M/m5s4d6-provider-corpus.py` | AMENDED — `_load_ledger` supersession semantics (analysis-tooling fix, disclosed) |
+| `materialisations-d6/` | NEW — prompts/outputs × 21 scenarios, ledger (340 rows, append-only), preflight/dark/statistics/conformance/truncation/drift/differentiation/echo/failure-analysis/matrix/output-format artefacts |
+| `tests/results/HITL-3/Batch-M/` | NEW — `trigger-evaluation-matrix-d6.json`, `activation-matrix-d6.json`, `determinism-evidence-d6.json`, `derivation-replay-d6.json`, `census-crosscheck-d6.json`, `comparison-d6-vs-d4.{json,md}`; evidence scripts `m5s4d6-trigger-activation-evidence.py`, `m5s4d6-provider-corpus.py`, `m5s4d6-output-format-analysis.py` + transcripts |
+| `docs/design/cognition/m5s4d6-validation-report.md` | NEW — D-6 validation report (§0–§18 incl. D-7 recommendation package DP-D7-1..5) |
+| `conversation_history/HITL-3/Batch-M/session-log.md` | AMENDED — §35 appended |
+
+Not changed: weights engine, behaviour engine, governance model, Chord
+grammar (pin `e61c737d…`), persona specifications, all accepted prior-tranche
+artefacts (`materialisations/` `-a2/` `-M-5-4-B/` `-d1/` `-d2/` `-d4/`, D-3
+and D-5 JSONs).
+
+### 35.3 Validation, EBA-P and Registry Review
+
+**Validation:** live corpus 336/336 ok with byte-equality and echo
+confinement verified per pair; preflight 28/28; dark 4/4 LOUD_FAILURE;
+determinism 336/336 double-generation; derivation replay 21/21 with pins
+matching D-4/D-5; fail-closed 64/64; regression 786 passed. All AC-D6-1..10
+and RG-D6-1..10 pass — mapping table in report §15. Key verdict lines:
+evidence transcript L87 `TRIGGER ACTIVATION VERDICT: PASS`; corpus live run
+`CORPUS RUN COMPLETE: ok=336 failed=0`; analyse `ANALYSE: PASS`.
+
+**EBA-P:** Host owns authority — the activation gate is a host kwarg (default
+OFF, never env-read); the host authorised the validation execution explicitly.
+Boundary owns translation — untouched. Engine owns capability — trigger
+evaluation is engine-side, pre-provider, deterministic and fail-closed (G-2);
+R-D6-0 keeps activation observational (echo only; weights/modes/actions
+invariant; 160/160 weight invariance and 159/160 byte-identity vs D-4 are the
+proof). Provider has no authority — outputs never influence evaluation;
+derivation replay pins are engine-owned. No drift, no duplication, no shadow
+path; the event/signal substrate was not touched (R-D5-3/R-D5-4). R-C5
+traceability carried: activation metadata, materialisation lineage and
+envelope trace hashes recorded host-side for every pair (DP-D7-5).
+
+**Registry:** no Chord productions changed; `trigger_activation` is an
+engine-internal realised-state surface with presence-gated prompt carriage;
+grammar pin `e61c737d7d55882744f7b1b2064dd75d5c6560c989527666a3b938be3d7cf260`
+unchanged.
+
+**Special-instruction verdict recorded (report §12):** the reachable Family-A
+corpus is validated as safe, deterministic, confined infrastructure;
+behavioural utility was not and could not be demonstrated under R-D6-0
+(echo-only), and the binding programme constraint is reconfirmed as
+**Coverage > Activation**. Practical-value honesty is stated explicitly:
+activation demonstrates safe machinery, not behavioural benefit.
+
+**Tech-lead acceptance (2026-10-05):** M.5.4.D-6 **ACCEPTED** — the
+validation report, activated corpus, evaluation/activation matrices and
+determinism/replay/governance/truncation evidence are accepted as the
+authoritative record of D-6; the DP-D7-1..5 recommendation package is
+accepted as the evidence base for future trigger-disposition decisions.
+Granted without amendment or additional ruling.
+
+**Status:** M.5.4.D-6 **ACCEPTED — COMPLETE — CLOSED**. Additionally the
+full **M.5.4.D tranche series (D-1..D-6) is ACCEPTED — COMPLETE — CLOSED**.
+Standing effect of closure: activation remains configuration-gated with
+default OFF (DP-D7-1); behavioural-effect work requires explicit future
+authority to lift R-D6-0 (DP-D7-2); **Coverage > Activation** remains the
+binding programme constraint and Family-B / event-driven triggers remain a
+separate ADR stream (DP-D7-3, R-D5-3/R-D5-4); R-C5 traceability and the
+DP-D7-4 output-strategy evidence carry forward. Mandatory pause maintained —
+no further authorised activity under M.5.4.D; the programme awaits new
+authority.
+
+---
+
+## §36 — M.5.4.E Persona Roundtrip Certification and Provider Completion Characterisation
+
+**Date:** 2026-10-05
+**Tranche:** HITL-3 / Batch M — M.5.4.E
+**Authority:** fig (figurativelycthulhu, tech lead)
+**Executor:** Zed (GC)
+**Companion report:** `docs/design/cognition/m5s4e-certification-report.md`
+
+Certification tranche: determine whether the complete Chorais → Cognition
+Engine → Provider → Cognition Result → Chorais roundtrip is fully
+characterised, replayable, explainable and operationally understood, with
+mandatory explanation of the 512-token completion boundary observed
+throughout D-6 (`eval_count=512` on every truncated response). No cognition
+behavioural changes (AC-E-9): the corpus re-executed the accepted D-6
+materialisations byte-identically, same parameters, no runtime/engine/grammar
+code modified.
+
+### 36.1 Scope Executed
+
+- **Evidence script:** `tests/results/HITL-3/Batch-M/m5s4e-roundtrip-certification.py`
+  (modes census / preflight / dark / probe / corpus / replay / analyse;
+  imports the D-6 corpus module with per-model lineage patching —
+  `materialisations-e/model-{a,b}/`; D-6 materialisation directory untouched
+  as the byte-equality integrity reference).
+- **R-E-1 sequencing honoured:** entire Model A (`gemma4:12b`) corpus
+  (336/336 ok) completed before any Model B (`gemma4:26b`) execution; no
+  interleaving anywhere (probes and replay also ran A-then-B).
+- **Census:** ollama 0.35.1; both models context length 262 144;
+  `num_predict` absent from both Modelfile default parameter sets;
+  ownership citations recorded for five budget-setting surfaces.
+- **Preflight 10/10 both models** (byte-equality, delegated crossing,
+  envelope ids, echo confinement, output/done_reason recorded).
+- **Dark tests 4/4 PASS** under E lineage (governance rejection gate ON and
+  OFF both pre-network with zero backend calls — activation does not bypass
+  governance; provider absence and model absence loud-fail through the same
+  error chain as accepted D-6 evidence).
+- **Corpus 672/672 ok, zero failures, zero superseded** (336 + 336; one
+  distinct parameter set `temperature 0.0 / max_tokens 512` across all
+  pairs; prompt byte-equality 672/672; echo confinement 672/672;
+  bridge-output fidelity 672/672).
+- **Budget ladder (E-3):** persona-declared `max_tokens` override
+  {512,1024,2048,4096} on analyst@Q3 + strategist@Q10, both models: budget
+  512 → `done=length, eval_count=512`; budgets ≥1024 → natural stop at
+  630-807 tokens. Provider honours larger budgets; materialisation proven
+  budget-invariant (prompt bytes equal accepted artefact at every budget).
+- **Streaming probes (E-7):** stream false / true / omitted on the same
+  prompt+budget: `eval_count=512` in all modes, accumulated streamed text
+  byte-equal to non-streamed; delegated path pins `stream=false`.
+- **Replay:** 8 pairs per model double-generation — prompts byte-replayable
+  16/16; outputs NOT byte-replayable (provider sampling non-determinism at
+  temperature 0.0; eval_count variance; two stop↔length boundary flips per
+  model-class) — characterised, owned as provider-side, and bounded:
+  replay guarantee = prompt bytes + envelope trace + metadata.
+
+### 36.2 Findings
+
+- **F-E-1 — 512 boundary explained (mandatory):** configuration-imposed —
+  the host-side PersonaExecutor default `max_tokens=512`
+  (`chorais/runtime/persona_executor.py` L639/873/987/1135-1137), exercised
+  because the accepted persona fields declare only provider+model; bridge
+  carries it verbatim as `num_predict`; provider truncates exactly at it.
+  NOT provider-imposed (ladder), NOT runtime/bridge-imposed, NOT a
+  Modelfile default (census). Overridable persona-declared, no grammar
+  change (proven by the ladder mechanism).
+- **F-E-2 — Roundtrip certified:** 672/672 pairs pass all eight chain
+  checks; single-persona delegated roundtrip certified as fully traced with
+  completion bounded by the host-owned budget.
+- **F-E-3 — Model A reproduces D-6 baseline:** truncation 122/336 = 36.31 %
+  (identical count), block rates 45.62 %/27.84 % (identical), strict-JSON
+  110 vs 111, containers near-identical, conformance 828/178/107 vs
+  827/178/108 — faithful re-execution; residual deltas = sampling variance.
+- **F-E-4 — Model B truncates more:** 180/336 = 53.57 % (all exactly 512);
+  conformance degrades proportionally (absent 209 vs 107) — truncation
+  remains the dominant conformance driver, confirming M.5.4.B/D-6.
+- **F-E-5 — Recovery tracks truncation:** complete 64.0 % (A) vs 46.4 %
+  (B); truncated-JSON balance-repair recoverable 29/39 (A), 43/62 (B);
+  strict-JSON 32.74 % / 30.95 %.
+- **F-E-6 — Chorais is blind to truncation today:** `done_reason` /
+  `eval_count` exist at the bridge but do not reach the Chorais-visible
+  result surface — gap closed by the proposed Response Handoff Contract
+  (`docs/design/cognition/m5s4e-response-handoff-contract.md`, PROPOSED,
+  design-only; fields completion_status, done_reason, truncated,
+  completion_tokens, completion_budget, container_type; behaviourally
+  neutral).
+- **F-E-7 — Provider output non-determinism:** greedy decoding at
+  temperature 0.0 is not byte-stable on this runtime path; truncation
+  classification for near-boundary outputs is stochastic; corpus-level
+  rates are stable.
+
+### 36.3 Artefacts
+
+Under `tests/results/HITL-3/Batch-M/materialisations-e/`:
+provider-config-matrix, preflight ×2, dark-evidence, probe-budget-ladder ×2,
+probe-streaming ×2, `model-{a,b}/corpus-m54e.jsonl` + outputs trees,
+replay ×2, truncation/completion/recovery/conformance/dual-comparison/
+roundtrip-certification matrices (+.md), failure-analysis. Transcripts:
+`m5s4e-roundtrip-certification.<mode>.txt`. Reports:
+`docs/design/cognition/m5s4e-certification-report.md`,
+`docs/design/cognition/m5s4e-response-handoff-contract.md`.
+
+### 36.4 Status
+
+**Tech-lead acceptance (2026-10-05):** M.5.4.E **ACCEPTED** — granted
+without amendment or additional ruling. The certification report, the
+672-pair dual-model corpus, the configuration matrix, probe/replay
+evidence, all certification matrices, the roundtrip certification package
+(672/672 pairs certified) and the proposed Response Handoff Contract are
+accepted as the authoritative record of M.5.4.E. The 512-token boundary is
+accepted as explained to ownership (configuration limitation,
+host-side PersonaExecutor default, overridable without grammar change).
+The replay guarantee is normative going forward: prompt bytes + envelope
+trace + metadata are replayable; provider output bytes are not on this
+runtime path. The Response Handoff Contract remains PROPOSED — design
+only; implementation requires separate authority. The §10 Batch M closure
+recommendation is accepted as the certification input to Batch M closure
+review; Batch M closure itself remains a separate tech-lead decision.
+
+**Status:** M.5.4.E **ACCEPTED — COMPLETE — CLOSED**. Mandatory pause
+maintained: no Batch N, no ADR-RX-01 implementation work, no cluster
+cognition work — the programme awaits new authority.
+
+## §37 — Overall Ruling on Persona Cognition Runtime
+
+**Date:** 2026-10-05
+**Authority:** fig (figurativelycthulhu, tech lead)
+**Type:** Programme-level status ruling (recorded as received)
+
+**Ruling:** Persona Cognition Runtime is **PROVISIONALLY COMPLETE — PENDING
+CLOSE-OUT REVIEW**.
+
+**Recorded interpretation (scope of this entry only):** the persona
+cognition runtime programme area — whose current accepted record is the
+M.5.4 tranche series (A/A-2, B, C, D-1..D-6 and E, all ACCEPTED —
+COMPLETE — CLOSED per §29–§36) — is considered complete for the present
+programme scope, subject to a future close-out review by the tech lead.
+
+**Effect:**
+
+- The provisional status changes nothing about the accepted tranche
+  records: all M.5.4 evidence, rulings and closures stand as accepted.
+- The close-out review is a future tech-lead activity; its scope, inputs
+  and timing are **TBD and not authorised by this entry**.
+- No new implementation, validation, provider-execution or architecture
+  work is authorised by this ruling.
+- Standing pauses remain in force: no Batch N, no ADR-RX-01
+  implementation, no cluster cognition work, no handoff-contract
+  implementation — each awaits explicit authority.
+
+---
+
+## §38 — M.5.4.F Batch M Close-Out Review and Certification Decision
+
+**Date:** 2026-10-06
+**Authority:** fig (figurativelycthulhu, tech lead)
+**Executor:** Zed (GC)
+**Type:** Close-out tranche execution record (evidence-led; mandatory pause at end)
+
+### §38.1 Authorisation and mid-tranche ruling
+
+M.5.4.F was authorised 2026-10-05 (§37 refers). The following mid-tranche
+ruling was received and implemented:
+
+> "I authorise the increase of the DEFAULT_COMPLETION_BUDGET to be 1024
+> instead of 512." (tech lead, 2026-10-05)
+
+### §38.2 F-1 — completion budget remediation (implemented + validated)
+
+- `chorais/runtime/persona_executor.py`: `DEFAULT_COMPLETION_BUDGET = 1024`
+  (authorised); `_resolve_completion_budget()` 4-layer resolution
+  (persona expansion config → persona fields →
+  `provider_context.provider_config` → authorised default) with source
+  attribution (`max_tokens_source`) and the `persona.provider.budget` log
+  line; loud `ValueError` on present-but-invalid budgets **before any
+  provider invocation** (M-S9); scattered literal-512 fallbacks retired
+  (lines 657/891/1005 → named-constant defensive fallbacks).
+- `chorais/providers/ollama_llm.py`: carriage-level 1024 default mirrored.
+- `cognition/provider/ollama.py`: legacy Mode-A client deliberately
+  unchanged (constructor 512 + `OLLAMA_MAX_TOKENS`); documented.
+- Census (offline, mock backend): 7/7 scenarios PASS — full resolution
+  ladder with precedence + source, both invalid budgets LOUD with
+  backend_calls=0 (fail closed), delegated-contract leakage 0, both module
+  constants == 1024. Artefact: `budget-resolution-matrix-m54f.json/.md`.
+- Regression: 201 unit + 76 dark/golden/fastlane + 611 M.5.4 suites =
+  **888 passed, 0 failed**. No repo test pinned the former 512 default.
+
+### §38.3 Provider evidence (R-E-1 honoured: full Model A before any Model B)
+
+- Preflight (per model): 13/13 checks PASS × 2 — byte-equality vs accepted
+  D-6 artefacts, delegated crossings, envelopes, echo confinement,
+  bridge-observed `max_tokens == 1024`, no source leakage, offline
+  budget-source assertion (`provider_context_config`).
+- Dark (once, Model A env): 4/4 PASS — governance rejection (gate ON/OFF,
+  backend_calls=0), provider absence, model absence — all loud.
+- Corpus: model-a **336/336 ok, 0 failed**; model-b **336/336 ok, 0
+  failed**; distinct parameter set per model exactly
+  `{"max_tokens": 1024, "temperature": 0.0}`; prompts byte-equal accepted
+  D-6 renders 672/672; echo confinement 672/672; contract leakage 0.
+- Replay (8 pairs × 2 runs × 2 models): prompt replay **8/8 both models**
+  (pass criterion); output byte-equality 1/8 (a) and 0/8 (b) — accepted E
+  non-determinism finding re-confirmed; disclosure: `ethicist@SC-G-intent-strict`
+  (model-b) flipped `length`→`stop` across replay runs (eval 1024/881) —
+  sampling variance at the budget boundary, prompts byte-identical.
+- Analyse: **PASS** — all matrices written.
+
+### §38.4 Headline findings (F-4)
+
+- Truncation: **1/336 = 0.30 % per model** (model-a `strategist@SC-J-tier2-strategic`,
+  model-b `ethicist@SC-G-intent-strict`; both exactly eval_count=1024)
+  vs 36.31 %/53.57 % at budget 512 (E). Block 1 truncation-free on both
+  models. Prior truncation-dominated findings confirmed as **512-budget
+  artefacts**; residual classes (boundary truncation, JSON malformation,
+  container diversity, format-driven absent fields, output
+  non-determinism) disclosed as intrinsic model behaviour.
+- Strict JSON 43.75 %/49.11 % (E: 32.74 %/30.95 %); `json-truncated`
+  extinct (39/62 → 0/0); recovery `complete` 256/229 (E: 215/156);
+  conformance `present` 958/828 of 1113 (E: 828/570); absent-in-truncated
+  3/0 of 1113.
+- Roundtrip chain certification: **672/672 pairs certified, 0 failing**
+  (9 checks per pair incl. `budget_config_driven_1024`).
+
+### §38.5 Workstream deliverables (all COMPLETE, review pending)
+
+- F-1 `docs/design/cognition/m5s4f-completion-remediation.md`
+- F-2 `docs/design/cognition/m5s4f-structured-consumption.md` — no runtime
+  structured parser exists (explicit finding); declared-field extraction
+  72.2 % complete-class; remainder format-driven, not truncation-driven
+- F-3 `docs/design/cognition/m5s4f-response-handoff-validation.md` —
+  contract **VALIDATED**: coverage 1.0 from existing metadata;
+  `prompt_eval_count` adopted (zero-cost); `budget_source` deferred;
+  `m5s4e-response-handoff-contract.md` status PROPOSED → VALIDATED
+  (no implementation authorised)
+- F-4 `docs/design/cognition/m5s4f-natural-completion-analysis.md`
+- F-5 `docs/design/cognition/m5s4f-decor-reconciliation.md` — all DECOR
+  items dispositioned: 37 Resolved / 12 Deferred / 4 Still Open / 0
+  Superseded / 0 Rejected; remainders routed (Batch N preconditions,
+  ADR-RX stream, retirement rulings)
+- F-6 `docs/design/cognition/m5s4f-close-out-report.md` — CC-F-1..8 all
+  MET; **certification recommendation: CERTIFY — WITH DEFERRED ITEMS**;
+  Batch-M closure assessment: **Batch M deserves closure**; Batch-N entry
+  preconditions listed (6)
+
+### §38.6 Evidence inventory
+
+- Script: `tests/results/HITL-3/Batch-M/m5s4f-natural-completion.py`
+  (census / preflight / dark / corpus / replay / analyse — all PASS)
+- Transcripts: `m5s4f-natural-completion.{census,preflight,dark,corpus,replay,analyse}.txt`
+- Artefacts: `tests/results/HITL-3/Batch-M/materialisations-f/`
+  (model-a, model-b ledgers + outputs; 15 analysis artefacts)
+- Accepted artefacts untouched: `materialisations-d6/`, `-e/`,
+  `-M-5-4-B/` read-only throughout.
+
+### §38.7 Status and pause
+
+- M.5.4.F workstreams F-1..F-6: **COMPLETE — REVIEW PENDING**.
+- Certification authority remains with the tech lead; F recommends
+  **CERTIFY — WITH DEFERRED ITEMS**.
+- **MANDATORY PAUSE in force:** do not commence Batch N; do not commence
+  ADR-RX-01; do not begin cluster cognition work; do not implement the
+  handoff contract; await tech-lead review of §38 and the F reports.
+
+---
+
+## §39 — Batch M Closure and Certification (tech-lead ruling)
+
+**Date:** 2026-10-06
+**Authority:** fig (figurativelycthulhu, tech lead)
+**Type:** Programme-level acceptance and certification ruling (recorded as received)
+
+**Ruling:**
+
+- Batch M is now **COMPLETE and CLOSED**.
+- Single-Persona Cognition Runtime: **CERTIFIED — WITH DEFERRED ITEMS**.
+
+**Recorded interpretation:**
+
+- The M.5.4.F close-out is accepted; the close-out report's certification
+  recommendation (CERTIFY — WITH DEFERRED ITEMS) is ratified by the tech
+  lead. This entry supersedes §38.7's REVIEW PENDING status.
+- All Batch M tranche records (M.1–M.5.4.F) stand closed on the accepted
+  evidence. The mandatory pause of §38.7 is resolved by this ruling.
+- The deferred items of certification remain **deferred** and are NOT
+  authorised by this ruling: structured-consumption adoption;
+  handoff-contract implementation; production transport wiring; production
+  governance-ingress writer; reactive architecture (ADR-RX stream);
+  cluster/arbiter/consensus activation; stub/renderer/client-family
+  retirement and consolidation decisions.
+
+**Effect:**
+
+- Batch M closure is effective. Batch N entry preconditions (close-out
+  report §5) await separate tech-lead authorisation — none is granted by
+  this entry.
+- No new implementation, validation, provider-execution or architecture
+  work is authorised by this ruling.
+- Standing pauses remain in force: no Batch N, no ADR-RX-01
+  implementation, no cluster cognition work, no handoff-contract
+  implementation — each awaits explicit authority.
+
+---
+
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead)
+**For:** fig (figurativelycthulhu, tech lead)
 **Scope:** HITL-3 Batch M — Grammar Unification & Cognition Engine Integration

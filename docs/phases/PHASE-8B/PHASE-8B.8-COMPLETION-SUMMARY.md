@@ -8,7 +8,7 @@
 ## Deliverables
 
 ### 1. Cognition CLI Binary ✅
-- **Location:** `/home/calum/.local/bin/cognition`
+- **Location:** `$HOME/.local/bin/cognition`
 - **Status:** Working (verified with `cognition --help`)
 - **Features:** All versioning flags, real binary entry point
 
@@ -73,16 +73,16 @@ Results: 6/6 PASS (100% pass rate)
 ## Key Files Modified/Created
 
 ### Modified
-- `/home/calum/dev/chorais/chorais/cli/main.py` - Added abyss + governance commands
-- `/home/calum/dev/chorais/chorais/cli/argparse_utils.py` - Already complete from Phase 8B.7
+- `$PROJECT_ROOT/chorais/cli/main.py` - Added abyss + governance commands
+- `$PROJECT_ROOT/chorais/cli/argparse_utils.py` - Already complete from Phase 8B.7
 
 ### Created
-- `/home/calum/.local/bin/cognition` - Cognition CLI entry point
-- `/home/calum/dev/chorais/scripts/run_cli_phase8b8_versioning_real.sh` - Comprehensive testing
-- `/home/calum/dev/chorais/scripts/run_cli_phase8b8_quick_validation.sh` - Quick smoke tests
-- `/home/calum/dev/chorais/PHASE-8B.8-COMPLIANCE-REPORT.md` - Compliance documentation
-- `/home/calum/dev/chorais/PHASE-8B.8-PRODUCTION-READINESS.md` - Production readiness
-- `/home/calum/dev/chorais/PHASE-8B.8-CLI-VALIDATION-RESULTS.md` - Test results
+- `$HOME/.local/bin/cognition` - Cognition CLI entry point
+- `$PROJECT_ROOT/scripts/run_cli_phase8b8_versioning_real.sh` - Comprehensive testing
+- `$PROJECT_ROOT/scripts/run_cli_phase8b8_quick_validation.sh` - Quick smoke tests
+- `$PROJECT_ROOT/PHASE-8B.8-COMPLIANCE-REPORT.md` - Compliance documentation
+- `$PROJECT_ROOT/PHASE-8B.8-PRODUCTION-READINESS.md` - Production readiness
+- `$PROJECT_ROOT/PHASE-8B.8-CLI-VALIDATION-RESULTS.md` - Test results
 
 ## Phase 8B.6 → 8B.8 Gap Closure Status
 

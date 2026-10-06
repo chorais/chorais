@@ -546,8 +546,7 @@ If proceeding with ECOS, GOV, or RC planning:
 
 ---
 
-**Document Owner:** Calum Shaw-MacKay (Tech Lead)  
+**Document Owner:** fig Shaw-MacKay (Tech Lead)  
 **Status:** Ready for architecture review  
 **Next Step:** Clarify remaining questions, proceed with ECOS/GOV/DX planning  
 **Last Updated:** 2026-09-17
-

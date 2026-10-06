@@ -164,7 +164,7 @@ Implementation delta:
 
 Test delta:
 - Command:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_stdlib_default_profile_injection_x574.py tests/unit/test_governance_fixture_semantics_x577.py tests/golden/governance/test_x710_contract_wiring_golden.py tests/golden/governance/test_x79_federation_metadata_golden.py tests/unit/test_stdlib_loader.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_stdlib_default_profile_injection_x574.py tests/unit/test_governance_fixture_semantics_x577.py tests/golden/governance/test_x710_contract_wiring_golden.py tests/golden/governance/test_x79_federation_metadata_golden.py tests/unit/test_stdlib_loader.py`
 - Result:
   - `70 passed, 5 subtests passed`.
   - 61 passed, 1 failed.
@@ -324,7 +324,7 @@ Implementation:
 
 Test delta:
 - Command:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/unit/test_chorus_retry_semantics_x55c202.py -m "not slow" -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/unit/test_chorus_retry_semantics_x55c202.py -m "not slow" -q`
 - Result:
   - `20 deselected in 0.44s`
 
@@ -828,7 +828,7 @@ Test and golden alignment:
 
 Test delta:
 - Command:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_shim_lifecycle_bridge_x77.py tests/golden/governance/test_x710_contract_wiring_golden.py tests/unit/test_runtime_evaluator_invocation_x831.py tests/unit/test_bootstrap_governance_x881.py tests/unit/test_governance_authoritative_x883.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_shim_lifecycle_bridge_x77.py tests/golden/governance/test_x710_contract_wiring_golden.py tests/unit/test_runtime_evaluator_invocation_x831.py tests/unit/test_bootstrap_governance_x881.py tests/unit/test_governance_authoritative_x883.py`
 - Result:
   - `52 passed in 0.67s`
 
@@ -873,7 +873,7 @@ Cluster-collapse mapping:
 
 Test delta:
 - Command:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_runtime_evaluator_invocation_x831.py tests/unit/test_runtime_loop_x546a.py tests/unit/test_runtime_loop_observability_x546b.py tests/unit/test_runtime_loop_debug_x546c.py tests/unit/test_transition_router_x543a.py tests/unit/test_runtime_context.py tests/unit/test_runtime_context_builder_x5410b.py tests/unit/test_persona_runtime_context_x541a.py tests/unit/test_persona_cluster_registry_runtime.py tests/unit/test_memory_runtime_hub_x434.py tests/unit/test_determinism_contract_x549a.py tests/unit/test_assembly_executor.py tests/unit/test_run_chord_x5410c.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_runtime_evaluator_invocation_x831.py tests/unit/test_runtime_loop_x546a.py tests/unit/test_runtime_loop_observability_x546b.py tests/unit/test_runtime_loop_debug_x546c.py tests/unit/test_transition_router_x543a.py tests/unit/test_runtime_context.py tests/unit/test_runtime_context_builder_x5410b.py tests/unit/test_persona_runtime_context_x541a.py tests/unit/test_persona_cluster_registry_runtime.py tests/unit/test_memory_runtime_hub_x434.py tests/unit/test_determinism_contract_x549a.py tests/unit/test_assembly_executor.py tests/unit/test_run_chord_x5410c.py`
 - Result:
   - `237 passed in 1.29s`
 
@@ -924,7 +924,7 @@ Failure-cluster collapse:
 
 Test delta:
 - Command:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_runtime_evaluator_invocation_x831.py tests/unit/test_runtime_loop_x546a.py tests/unit/test_runtime_loop_observability_x546b.py tests/unit/test_runtime_loop_debug_x546c.py tests/unit/test_transition_router_x543a.py tests/unit/test_runtime_context.py tests/unit/test_runtime_context_builder_x5410b.py tests/unit/test_persona_runtime_context_x541a.py tests/unit/test_persona_cluster_registry_runtime.py tests/unit/test_memory_runtime_hub_x434.py tests/unit/test_determinism_contract_x549a.py tests/unit/test_assembly_executor.py tests/unit/test_run_chord_x5410c.py tests/unit/test_governance_metadata_bridge_x76.py tests/unit/test_federation_metadata_bridge_x79.py tests/unit/test_federation_metadata_bridge_integration_x79.py tests/unit/test_registry_contract_matrix_runner_integration_x78.py tests/golden/governance/test_x79_federation_metadata_golden.py tests/golden/governance/test_x8136_canonical_conformance_report_golden.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_runtime_evaluator_invocation_x831.py tests/unit/test_runtime_loop_x546a.py tests/unit/test_runtime_loop_observability_x546b.py tests/unit/test_runtime_loop_debug_x546c.py tests/unit/test_transition_router_x543a.py tests/unit/test_runtime_context.py tests/unit/test_runtime_context_builder_x5410b.py tests/unit/test_persona_runtime_context_x541a.py tests/unit/test_persona_cluster_registry_runtime.py tests/unit/test_memory_runtime_hub_x434.py tests/unit/test_determinism_contract_x549a.py tests/unit/test_assembly_executor.py tests/unit/test_run_chord_x5410c.py tests/unit/test_governance_metadata_bridge_x76.py tests/unit/test_federation_metadata_bridge_x79.py tests/unit/test_federation_metadata_bridge_integration_x79.py tests/unit/test_registry_contract_matrix_runner_integration_x78.py tests/golden/governance/test_x79_federation_metadata_golden.py tests/golden/governance/test_x8136_canonical_conformance_report_golden.py`
 - Result:
   - `283 passed in 7.08s`
 
@@ -1003,7 +1003,7 @@ Runtime conformance:
 
 Test delta:
 - Command:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_bootstrap_governance_x881.py tests/unit/test_registry_entry_authoritative_storage_x81.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_bootstrap_governance_x881.py tests/unit/test_registry_entry_authoritative_storage_x81.py`
 - Result:
   - `39 passed in 0.57s`
 
@@ -1034,7 +1034,7 @@ Implementation delta:
 
 Validation delta:
 - Command:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_loader_discovery_security_gate_authoritative_x841.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_loader_discovery_security_gate_authoritative_x841.py`
 - Result:
   - `8 passed in 0.42s`
 
@@ -1069,7 +1069,7 @@ Rewrite delta:
 
 Validation delta:
 - Command:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/full_pipeline/test_error_storm_x4912.py tests/full_pipeline/test_governor_blocked_pipeline_x494.py tests/full_pipeline/test_metadata_volume_stress_x4913.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/full_pipeline/test_error_storm_x4912.py tests/full_pipeline/test_governor_blocked_pipeline_x494.py tests/full_pipeline/test_metadata_volume_stress_x4913.py`
 - Result:
   - `13 passed in 0.75s`
 
@@ -1096,15 +1096,15 @@ Root-cause rationale:
 - Manual registration payload emitted adapter/capability metadata but omitted `entry_point`, causing fail-closed rejection and cascading failures across x78/x81/golden governance paths.
 
 Validation delta:
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_registry_autodiscovery.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_registry_autodiscovery.py`
   - `34 passed`
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_registry_contract_matrix_runner_x78.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_registry_contract_matrix_runner_x78.py`
   - `5 passed`
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_boundary_diagnostics_x81f.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_boundary_diagnostics_x81f.py`
   - `36 passed`
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_registry_contract_matrix_runner_integration_x78.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_registry_contract_matrix_runner_integration_x78.py`
   - `16 passed`
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/golden/governance/test_x78_registry_contract_matrix_runner_golden.py`
   - `9 passed`
 
 Scope note:
@@ -1128,15 +1128,15 @@ Implementation delta:
     - `_run_loader_gate_shadow_compat(...)`
 
 Validation delta:
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_discovery_security_gate_x74.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_discovery_security_gate_x74.py`
   - `38 passed`
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_loader_discovery_security_gate_authoritative_x841.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_loader_discovery_security_gate_authoritative_x841.py`
   - `8 passed`
 
 Downstream spot-check after Phase 2:
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_pipe_discovery_x81h.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_pipe_discovery_x81h.py`
   - `3 failed, 5 passed` (plugin pipe registration/diagnostic code drift remains)
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_runtime_replay_engine_x8133.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_runtime_replay_engine_x8133.py`
   - `1 failed, 10 passed` (canonicalization-stage determinism mismatch remains)
 
 Scope note:
@@ -1157,14 +1157,14 @@ Implementation delta:
   - Outcome: plugin pipe discovery no longer pre-rejects at gate with `X8419` before load; loader now reaches plugin load path and emits canonical pipe-discovery diagnostics (`X7B98`) on load failures.
 
 Validation delta:
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_pipe_discovery_x81h.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_pipe_discovery_x81h.py`
   - `8 passed`
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_loader_discovery_security_gate_authoritative_x841.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_loader_discovery_security_gate_authoritative_x841.py`
   - `8 passed`
 - Adjacent cluster spot-checks:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_pipe_registry_x81g.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_pipe_registry_x81g.py`
     - `49 passed`
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_pipe_enforcement_x81i.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_pipe_enforcement_x81i.py`
     - `8 passed`
 
 Scope note:
@@ -1180,7 +1180,7 @@ Intake:
 
 Verification delta:
 - Re-ran targeted suite:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_runtime_replay_engine_x8133.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_runtime_replay_engine_x8133.py`
   - Result: `11 passed`
 
 Observations:
@@ -1197,7 +1197,7 @@ Intake:
 
 Execution:
 - Command:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest -m "not slow" -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -m "not slow" -q`
 - Duration:
   - `547.73s (0:09:07)`
 
@@ -1239,7 +1239,7 @@ Implementation delta:
 - This prevents the discovery loader from emitting the extra `X8419` rejection diagnostic in the x710 snapshot path.
 
 Validation delta:
-- `/home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/golden/governance/test_x710_contract_wiring_golden.py`
+- `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/golden/governance/test_x710_contract_wiring_golden.py`
   - `2 passed`
 
 Outcome:

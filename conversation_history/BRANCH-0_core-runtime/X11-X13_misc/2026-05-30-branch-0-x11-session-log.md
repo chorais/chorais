@@ -4,7 +4,7 @@ Date: 2026-05-30
 Branch: branch-0
 Tranche: X.11
 Lane: Real Execution
-Curator: Calum
+Curator: fig
 Intent Type: Runtime Activation
 Governance Level: Strict (runtime surfaces), Permissive (ensemble surfaces)
 Mode: Single-pass tranche intake
@@ -14,7 +14,7 @@ Status: Intake complete, implementation planning baseline locked
 
 - Tranche: X.11
 - Lane: Real Execution
-- Curator: Calum
+- Curator: fig
 - Mission: activate the real runtime execution engine by wiring bootstrap to runtime and delivering the first real invocation path under preserved governance, precedence, provenance, compatibility, security, and lifecycle boundaries.
 
 ## Mission Statement
@@ -310,7 +310,7 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Validation run (targeted X.11.1 + X.11.2):
   - Command:
-    - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/runtime/test_x11_scena_invocation_runtime.py tests/mvp/execution/test_x11_execution_engine_scena_entrypoint.py tests/mvp/scena/test_scena_graph_normalization_golden_x112.py tests/mvp/scena/test_scena_graph_normalization_dark_x112.py tests/mvp/scena/test_scena_variable_binding_golden_x112.py tests/mvp/scena/test_scena_variable_binding_dark_x112.py -q`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/runtime/test_x11_scena_invocation_runtime.py tests/mvp/execution/test_x11_execution_engine_scena_entrypoint.py tests/mvp/scena/test_scena_graph_normalization_golden_x112.py tests/mvp/scena/test_scena_graph_normalization_dark_x112.py tests/mvp/scena/test_scena_variable_binding_golden_x112.py tests/mvp/scena/test_scena_variable_binding_dark_x112.py -q`
   - Result: `23 passed`
 
 - Governance-boundary confirmation:
@@ -358,7 +358,7 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Validation run (targeted X.11.1 + X.11.2 + X.11.3):
   - Command:
-    - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/runtime/test_x11_scena_invocation_runtime.py tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/scena/test_scena_graph_normalization_golden_x112.py tests/mvp/scena/test_scena_graph_normalization_dark_x112.py tests/mvp/scena/test_scena_variable_binding_golden_x112.py tests/mvp/scena/test_scena_variable_binding_dark_x112.py tests/mvp/scena/test_scena_provider_policy_golden_x113.py tests/mvp/scena/test_scena_provider_policy_dark_x113.py tests/mvp/scena/test_scena_memory_policy_golden_x113.py tests/mvp/scena/test_scena_memory_policy_dark_x113.py tests/mvp/execution/test_x11_execution_engine_scena_entrypoint.py -q`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/runtime/test_x11_scena_invocation_runtime.py tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/scena/test_scena_graph_normalization_golden_x112.py tests/mvp/scena/test_scena_graph_normalization_dark_x112.py tests/mvp/scena/test_scena_variable_binding_golden_x112.py tests/mvp/scena/test_scena_variable_binding_dark_x112.py tests/mvp/scena/test_scena_provider_policy_golden_x113.py tests/mvp/scena/test_scena_provider_policy_dark_x113.py tests/mvp/scena/test_scena_memory_policy_golden_x113.py tests/mvp/scena/test_scena_memory_policy_dark_x113.py tests/mvp/execution/test_x11_execution_engine_scena_entrypoint.py -q`
   - Result: `38 passed`
 
 - Governance-boundary confirmation:
@@ -411,7 +411,7 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Validation run (targeted X.11.1 + X.11.2 + X.11.3 + X.11.4):
   - Command:
-    - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/runtime/test_x11_scena_invocation_runtime.py tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/scena/test_scena_graph_normalization_golden_x112.py tests/mvp/scena/test_scena_graph_normalization_dark_x112.py tests/mvp/scena/test_scena_variable_binding_golden_x112.py tests/mvp/scena/test_scena_variable_binding_dark_x112.py tests/mvp/scena/test_scena_provider_policy_golden_x113.py tests/mvp/scena/test_scena_provider_policy_dark_x113.py tests/mvp/scena/test_scena_memory_policy_golden_x113.py tests/mvp/scena/test_scena_memory_policy_dark_x113.py tests/mvp/scena/test_scena_pipe_engine_golden_x114.py tests/mvp/scena/test_scena_pipe_engine_dark_x114.py tests/mvp/scena/test_scena_pipe_integration_golden_x114.py tests/mvp/scena/test_scena_pipe_integration_dark_x114.py tests/mvp/execution/test_x11_execution_engine_scena_entrypoint.py -q`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/runtime/test_x11_scena_invocation_runtime.py tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/scena/test_scena_graph_normalization_golden_x112.py tests/mvp/scena/test_scena_graph_normalization_dark_x112.py tests/mvp/scena/test_scena_variable_binding_golden_x112.py tests/mvp/scena/test_scena_variable_binding_dark_x112.py tests/mvp/scena/test_scena_provider_policy_golden_x113.py tests/mvp/scena/test_scena_provider_policy_dark_x113.py tests/mvp/scena/test_scena_memory_policy_golden_x113.py tests/mvp/scena/test_scena_memory_policy_dark_x113.py tests/mvp/scena/test_scena_pipe_engine_golden_x114.py tests/mvp/scena/test_scena_pipe_engine_dark_x114.py tests/mvp/scena/test_scena_pipe_integration_golden_x114.py tests/mvp/scena/test_scena_pipe_integration_dark_x114.py tests/mvp/execution/test_x11_execution_engine_scena_entrypoint.py -q`
   - Result: `51 passed`
 
 - Governance-boundary confirmation:
@@ -467,7 +467,7 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Validation run (targeted X.11.1 + X.11.2 + X.11.3 + X.11.4 + X.11.5):
   - Command:
-    - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/runtime/test_x11_scena_invocation_runtime.py tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/scena/test_scena_graph_normalization_golden_x112.py tests/mvp/scena/test_scena_graph_normalization_dark_x112.py tests/mvp/scena/test_scena_variable_binding_golden_x112.py tests/mvp/scena/test_scena_variable_binding_dark_x112.py tests/mvp/scena/test_scena_provider_policy_golden_x113.py tests/mvp/scena/test_scena_provider_policy_dark_x113.py tests/mvp/scena/test_scena_memory_policy_golden_x113.py tests/mvp/scena/test_scena_memory_policy_dark_x113.py tests/mvp/scena/test_scena_pipe_engine_golden_x114.py tests/mvp/scena/test_scena_pipe_engine_dark_x114.py tests/mvp/scena/test_scena_pipe_integration_golden_x114.py tests/mvp/scena/test_scena_pipe_integration_dark_x114.py tests/mvp/scena/test_scena_output_binding_golden_x115.py tests/mvp/scena/test_scena_output_binding_dark_x115.py tests/mvp/scena/test_scena_output_binding_integration_golden_x115.py tests/mvp/scena/test_scena_output_binding_integration_dark_x115.py tests/mvp/execution/test_x11_execution_engine_scena_entrypoint.py -q`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/runtime/test_x11_scena_invocation_runtime.py tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/scena/test_scena_graph_normalization_golden_x112.py tests/mvp/scena/test_scena_graph_normalization_dark_x112.py tests/mvp/scena/test_scena_variable_binding_golden_x112.py tests/mvp/scena/test_scena_variable_binding_dark_x112.py tests/mvp/scena/test_scena_provider_policy_golden_x113.py tests/mvp/scena/test_scena_provider_policy_dark_x113.py tests/mvp/scena/test_scena_memory_policy_golden_x113.py tests/mvp/scena/test_scena_memory_policy_dark_x113.py tests/mvp/scena/test_scena_pipe_engine_golden_x114.py tests/mvp/scena/test_scena_pipe_engine_dark_x114.py tests/mvp/scena/test_scena_pipe_integration_golden_x114.py tests/mvp/scena/test_scena_pipe_integration_dark_x114.py tests/mvp/scena/test_scena_output_binding_golden_x115.py tests/mvp/scena/test_scena_output_binding_dark_x115.py tests/mvp/scena/test_scena_output_binding_integration_golden_x115.py tests/mvp/scena/test_scena_output_binding_integration_dark_x115.py tests/mvp/execution/test_x11_execution_engine_scena_entrypoint.py -q`
   - Result: `65 passed`
 
 - Governance-boundary confirmation:
@@ -529,10 +529,10 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Validation runs:
   - Hardening-focused subset:
-    - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/scena/test_scena_graph_normalization_dark_x112.py tests/mvp/scena/test_scena_provider_policy_dark_x113.py tests/mvp/scena/test_scena_memory_policy_dark_x113.py tests/mvp/scena/test_scena_pipe_engine_dark_x114.py tests/mvp/scena/test_scena_output_binding_dark_x115.py tests/mvp/scena/test_x11_scena_execution_initial_activation.py -q`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/scena/test_scena_graph_normalization_dark_x112.py tests/mvp/scena/test_scena_provider_policy_dark_x113.py tests/mvp/scena/test_scena_memory_policy_dark_x113.py tests/mvp/scena/test_scena_pipe_engine_dark_x114.py tests/mvp/scena/test_scena_output_binding_dark_x115.py tests/mvp/scena/test_x11_scena_execution_initial_activation.py -q`
     - Result: `34 passed`
   - Consolidated X.11 targeted pack:
-    - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/scena tests/mvp/runtime/test_x11_scena_invocation_runtime.py -q`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/scena tests/mvp/runtime/test_x11_scena_invocation_runtime.py -q`
     - Result: `82 passed`
 
 - Governance-boundary confirmation:
@@ -592,10 +592,10 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Validation runs:
   - Targeted provenance and cross-check suites:
-    - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/scena/test_scena_provenance_golden_x116.py tests/mvp/scena/test_scena_provenance_dark_x116.py tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/scena/test_scena_output_binding_golden_x115.py tests/mvp/runtime/test_x11_scena_invocation_runtime.py -q`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/scena/test_scena_provenance_golden_x116.py tests/mvp/scena/test_scena_provenance_dark_x116.py tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/scena/test_scena_output_binding_golden_x115.py tests/mvp/runtime/test_x11_scena_invocation_runtime.py -q`
     - Result: `17 passed`
   - Consolidated X.11 targeted suite:
-    - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/scena tests/mvp/runtime/test_x11_scena_invocation_runtime.py -q`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/scena tests/mvp/runtime/test_x11_scena_invocation_runtime.py -q`
     - Result: `86 passed`
 
 - Constraint confirmation:
@@ -654,10 +654,10 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Validation runs:
   - Targeted X.11.7 + cross-tranche checks:
-    - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/hub/test_hub_snapshot_golden_x117.py tests/mvp/hub/test_hub_snapshot_dark_x117.py tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/scena/test_scena_provenance_golden_x116.py tests/mvp/scena/test_scena_provenance_dark_x116.py -q`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/hub/test_hub_snapshot_golden_x117.py tests/mvp/hub/test_hub_snapshot_dark_x117.py tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/scena/test_scena_provenance_golden_x116.py tests/mvp/scena/test_scena_provenance_dark_x116.py -q`
     - Result: `15 passed`
   - Consolidated X.11 targeted pack including X.11.7:
-    - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/hub/test_hub_snapshot_golden_x117.py tests/mvp/hub/test_hub_snapshot_dark_x117.py tests/mvp/scena tests/mvp/runtime/test_x11_scena_invocation_runtime.py -q`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/hub/test_hub_snapshot_golden_x117.py tests/mvp/hub/test_hub_snapshot_dark_x117.py tests/mvp/scena tests/mvp/runtime/test_x11_scena_invocation_runtime.py -q`
     - Result: `92 passed`
 
 - Constraint confirmation:
@@ -725,7 +725,7 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Validation runs:
   - Targeted X.11.8 + cross-tranche and invocation/hub regression pack:
-    - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/scena/test_scena_provenance_golden_x116.py tests/mvp/scena/test_scena_provenance_dark_x116.py tests/mvp/scena/test_scena_provenance_chain_golden_x118.py tests/mvp/scena/test_scena_provenance_chain_dark_x118.py tests/mvp/hub/test_hub_snapshot_golden_x117.py tests/mvp/hub/test_hub_snapshot_dark_x117.py tests/mvp/runtime/test_x11_scena_invocation_runtime.py -q`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/scena/test_scena_provenance_golden_x116.py tests/mvp/scena/test_scena_provenance_dark_x116.py tests/mvp/scena/test_scena_provenance_chain_golden_x118.py tests/mvp/scena/test_scena_provenance_chain_dark_x118.py tests/mvp/hub/test_hub_snapshot_golden_x117.py tests/mvp/hub/test_hub_snapshot_dark_x117.py tests/mvp/runtime/test_x11_scena_invocation_runtime.py -q`
     - Result: `24 passed`
 
 - Constraint confirmation:
@@ -789,7 +789,7 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Validation runs:
   - X.11.1-X.11.9 targeted diagnostics + cross-tranche + invocation + hub pack:
-    - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/scena/test_scena_provenance_golden_x116.py tests/mvp/scena/test_scena_provenance_dark_x116.py tests/mvp/scena/test_scena_provenance_chain_golden_x118.py tests/mvp/scena/test_scena_provenance_chain_dark_x118.py tests/mvp/scena/test_scena_diagnostics_golden_x119.py tests/mvp/scena/test_scena_diagnostics_dark_x119.py tests/mvp/hub/test_hub_snapshot_golden_x117.py tests/mvp/hub/test_hub_snapshot_dark_x117.py tests/mvp/runtime/test_x11_scena_invocation_runtime.py -q`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/scena/test_scena_provenance_golden_x116.py tests/mvp/scena/test_scena_provenance_dark_x116.py tests/mvp/scena/test_scena_provenance_chain_golden_x118.py tests/mvp/scena/test_scena_provenance_chain_dark_x118.py tests/mvp/scena/test_scena_diagnostics_golden_x119.py tests/mvp/scena/test_scena_diagnostics_dark_x119.py tests/mvp/hub/test_hub_snapshot_golden_x117.py tests/mvp/hub/test_hub_snapshot_dark_x117.py tests/mvp/runtime/test_x11_scena_invocation_runtime.py -q`
     - Result: `28 passed`
 
 - Constraint confirmation:
@@ -853,7 +853,7 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Validation runs:
   - X.11.10 integration + X.11.1-X.11.9 targeted regression pack:
-    - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/integration/test_scena_cli_golden_x1110.py tests/mvp/integration/test_scena_cli_dark_x1110.py tests/mvp/integration/test_scena_lsp_golden_x1110.py tests/mvp/integration/test_scena_lsp_dark_x1110.py tests/mvp/integration/test_chord_validation_golden_x1110.py tests/mvp/integration/test_chord_validation_dark_x1110.py tests/mvp/scena/test_scena_provenance_chain_golden_x118.py tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/scena/test_scena_provenance_golden_x116.py tests/mvp/scena/test_scena_provenance_dark_x116.py tests/mvp/scena/test_scena_diagnostics_golden_x119.py tests/mvp/scena/test_scena_diagnostics_dark_x119.py tests/mvp/hub/test_hub_snapshot_golden_x117.py tests/mvp/hub/test_hub_snapshot_dark_x117.py tests/mvp/runtime/test_x11_scena_invocation_runtime.py -q`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/integration/test_scena_cli_golden_x1110.py tests/mvp/integration/test_scena_cli_dark_x1110.py tests/mvp/integration/test_scena_lsp_golden_x1110.py tests/mvp/integration/test_scena_lsp_dark_x1110.py tests/mvp/integration/test_chord_validation_golden_x1110.py tests/mvp/integration/test_chord_validation_dark_x1110.py tests/mvp/scena/test_scena_provenance_chain_golden_x118.py tests/mvp/scena/test_x11_scena_execution_initial_activation.py tests/mvp/scena/test_scena_provenance_golden_x116.py tests/mvp/scena/test_scena_provenance_dark_x116.py tests/mvp/scena/test_scena_diagnostics_golden_x119.py tests/mvp/scena/test_scena_diagnostics_dark_x119.py tests/mvp/hub/test_hub_snapshot_golden_x117.py tests/mvp/hub/test_hub_snapshot_dark_x117.py tests/mvp/runtime/test_x11_scena_invocation_runtime.py -q`
     - Result: `40 passed`
 
 - Constraint confirmation:
@@ -886,7 +886,7 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
   - `tests/fastlane/x1011/_helpers.py`
 
 - Validation run:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/fastlane/x1011 -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/fastlane/x1011 -q`
   - Result: `8 passed in 0.54s` (elapsed wall clock: `0.87s`)
 
 - Constraint confirmation:
@@ -922,7 +922,7 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
   - `tests/mvp/integration/test_scena_lsp_golden_x1110.py`
 
 - Validation run:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/scena/test_scena_e2e_golden_x1111.py tests/mvp/scena/test_scena_e2e_dark_x1111.py tests/mvp/integration/test_scena_cli_golden_x1110.py tests/mvp/integration/test_scena_lsp_golden_x1110.py -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/scena/test_scena_e2e_golden_x1111.py tests/mvp/scena/test_scena_e2e_dark_x1111.py tests/mvp/integration/test_scena_cli_golden_x1110.py tests/mvp/integration/test_scena_lsp_golden_x1110.py -q`
   - Result: `14 passed`
 
 - Constraint confirmation:
@@ -969,7 +969,7 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Validation run summary:
   - Command:
-    - `PYTHONPATH=/home/calum/dev/chorais /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/mvp/scena/test_scena_large_graph_golden_x1233.py tests/mvp/scena/test_scena_failure_cascade_dark_x1233.py tests/fastlane/x1011/test_fastlane_x12_stress_representative.py`
+    - `PYTHONPATH=$PROJECT_ROOT $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/mvp/scena/test_scena_large_graph_golden_x1233.py tests/mvp/scena/test_scena_failure_cascade_dark_x1233.py tests/fastlane/x1011/test_fastlane_x12_stress_representative.py`
   - Result: `3 passed in 0.37s`
   - Timing posture:
     - Large stress golden + dark + fast-lane representative all completed well under required tranche timing constraints.
@@ -1018,7 +1018,7 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Validation run summary:
   - Command:
-    - `PYTHONPATH=/home/calum/dev/chorais /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/mvp/hub/test_snapshot_authority_golden_x1222.py tests/mvp/hub/test_snapshot_authority_dark_x1222.py tests/fastlane/x1011/test_fastlane_x12_snapshot_authority.py tests/mvp/hub/test_hub_snapshot_golden_x117.py tests/mvp/hub/test_hub_snapshot_dark_x117.py tests/fastlane/x1011/test_fastlane_x11_execution.py`
+    - `PYTHONPATH=$PROJECT_ROOT $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/mvp/hub/test_snapshot_authority_golden_x1222.py tests/mvp/hub/test_snapshot_authority_dark_x1222.py tests/fastlane/x1011/test_fastlane_x12_snapshot_authority.py tests/mvp/hub/test_hub_snapshot_golden_x117.py tests/mvp/hub/test_hub_snapshot_dark_x117.py tests/fastlane/x1011/test_fastlane_x11_execution.py`
   - Result: `14 passed in 0.57s`
 
 - Constraint compliance confirmation:
@@ -1072,7 +1072,7 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Validation run summary:
   - Command:
-    - `PYTHONPATH=/home/calum/dev/chorais /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/mvp/scena/test_scena_governance_typed_errors_golden_x1211.py tests/mvp/scena/test_scena_governance_typed_errors_dark_x1211.py tests/fastlane/x1011/test_fastlane_x12_typed_errors.py`
+    - `PYTHONPATH=$PROJECT_ROOT $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/mvp/scena/test_scena_governance_typed_errors_golden_x1211.py tests/mvp/scena/test_scena_governance_typed_errors_dark_x1211.py tests/fastlane/x1011/test_fastlane_x12_typed_errors.py`
   - Result: `7 passed in 0.48s`
 
 ## X.13.1 Implementation Slice - Provider Pack v1 (OpenAI + Ollama + vLLM + LM Studio + Embeddings)
@@ -1130,7 +1130,7 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Validation run summary:
   - Command:
-    - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/providers/test_provider_llm_golden_x1311.py tests/mvp/providers/test_provider_embeddings_golden_x1311.py tests/mvp/providers/test_provider_llm_dark_x1311.py tests/mvp/providers/test_provider_embeddings_dark_x1311.py tests/fastlane/x1011/test_fastlane_x13_provider_minimal.py tests/unit/test_runtime_provider_x42.py tests/unit/test_provider_runtime_hub_integration_x464.py -q`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/providers/test_provider_llm_golden_x1311.py tests/mvp/providers/test_provider_embeddings_golden_x1311.py tests/mvp/providers/test_provider_llm_dark_x1311.py tests/mvp/providers/test_provider_embeddings_dark_x1311.py tests/fastlane/x1011/test_fastlane_x13_provider_minimal.py tests/unit/test_runtime_provider_x42.py tests/unit/test_provider_runtime_hub_integration_x464.py -q`
   - Result: `27 passed in 0.83s`
 
 - Compliance confirmation (X.13.1 constraints):
@@ -1324,12 +1324,12 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Validation run summary:
   - Command:
-    - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/memory/test_memory_read_write_golden_x1322.py tests/mvp/memory/test_memory_vector_search_golden_x1322.py tests/mvp/memory/test_memory_failure_modes_dark_x1322.py tests/fastlane/x1011/test_fastlane_x13_memory_minimal.py tests/mvp/runtime/test_x11_scena_invocation_runtime.py tests/unit/test_registry_hub_x4registries.py tests/unit/test_memory_runtime_orchestration_x435.py -q`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/memory/test_memory_read_write_golden_x1322.py tests/mvp/memory/test_memory_vector_search_golden_x1322.py tests/mvp/memory/test_memory_failure_modes_dark_x1322.py tests/fastlane/x1011/test_fastlane_x13_memory_minimal.py tests/mvp/runtime/test_x11_scena_invocation_runtime.py tests/unit/test_registry_hub_x4registries.py tests/unit/test_memory_runtime_orchestration_x435.py -q`
   - Result: `83 passed in 0.72s`
 
 - Cross-surface sanity run:
   - Command:
-    - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/providers/test_provider_llm_golden_x1311.py tests/mvp/providers/test_provider_embeddings_golden_x1311.py tests/mvp/providers/test_provider_llm_dark_x1311.py tests/mvp/providers/test_provider_embeddings_dark_x1311.py tests/fastlane/x1011/test_fastlane_x13_provider_minimal.py tests/unit/test_runtime_provider_x42.py tests/unit/test_provider_runtime_hub_integration_x464.py -q`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/providers/test_provider_llm_golden_x1311.py tests/mvp/providers/test_provider_embeddings_golden_x1311.py tests/mvp/providers/test_provider_llm_dark_x1311.py tests/mvp/providers/test_provider_embeddings_dark_x1311.py tests/fastlane/x1011/test_fastlane_x13_provider_minimal.py tests/unit/test_runtime_provider_x42.py tests/unit/test_provider_runtime_hub_integration_x464.py -q`
   - Result: `27 passed in 0.60s`
 
 - Compliance confirmation (X.13.2 constraints):
@@ -1383,7 +1383,7 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Test Delta:
   - Command:
-    - `PYTHONPATH=. /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_x13_core_impl_enforcement.py tests/unit/test_replay_sealing_evaluator_x82h.py`
+    - `PYTHONPATH=. $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_x13_core_impl_enforcement.py tests/unit/test_replay_sealing_evaluator_x82h.py`
   - Result:
     - `20 passed`
 
@@ -1397,7 +1397,7 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Test Delta:
   - Command:
-    - `PYTHONPATH=. /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_x13_core_impl_enforcement.py tests/unit/test_replay_sealing_evaluator_x82h.py tests/mvp/providers/test_provider_embeddings_golden_x1311.py tests/mvp/providers/test_provider_llm_golden_x1311.py tests/mvp/providers/test_provider_embeddings_dark_x1311.py tests/mvp/providers/test_provider_llm_dark_x1311.py tests/fastlane/x1011/test_fastlane_x13_provider_minimal.py tests/mvp/memory/test_memory_read_write_golden_x1322.py tests/mvp/memory/test_memory_vector_search_golden_x1322.py tests/mvp/memory/test_memory_failure_modes_dark_x1322.py tests/fastlane/x1011/test_fastlane_x13_memory_minimal.py tests/unit/test_runtime_provider_x42.py tests/unit/test_provider_runtime_hub_integration_x464.py tests/unit/test_memory_runtime_orchestration_x435.py tests/unit/test_registry_hub_x4registries.py`
+    - `PYTHONPATH=. $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_x13_core_impl_enforcement.py tests/unit/test_replay_sealing_evaluator_x82h.py tests/mvp/providers/test_provider_embeddings_golden_x1311.py tests/mvp/providers/test_provider_llm_golden_x1311.py tests/mvp/providers/test_provider_embeddings_dark_x1311.py tests/mvp/providers/test_provider_llm_dark_x1311.py tests/fastlane/x1011/test_fastlane_x13_provider_minimal.py tests/mvp/memory/test_memory_read_write_golden_x1322.py tests/mvp/memory/test_memory_vector_search_golden_x1322.py tests/mvp/memory/test_memory_failure_modes_dark_x1322.py tests/fastlane/x1011/test_fastlane_x13_memory_minimal.py tests/unit/test_runtime_provider_x42.py tests/unit/test_provider_runtime_hub_integration_x464.py tests/unit/test_memory_runtime_orchestration_x435.py tests/unit/test_registry_hub_x4registries.py`
   - Result:
     - `125 passed in 0.97s`
 
@@ -1426,11 +1426,11 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Test/validation delta:
   - Command:
-    - `PYTHONPATH=. /home/calum/dev/chorais/.venv/bin/python scripts/regenerate_core_hashes.py`
+    - `PYTHONPATH=. $PROJECT_ROOT/.venv/bin/python scripts/regenerate_core_hashes.py`
   - First stabilized run result:
     - `artefacts: 8`, `validation: ok`
   - Determinism re-run command:
-    - `PYTHONPATH=. /home/calum/dev/chorais/.venv/bin/python scripts/regenerate_core_hashes.py`
+    - `PYTHONPATH=. $PROJECT_ROOT/.venv/bin/python scripts/regenerate_core_hashes.py`
   - Determinism re-run result:
     - `added: 0`, `removed: 0`, `modified: 0`, `validation: ok`
 
@@ -1457,7 +1457,7 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Test/validation delta:
   - Command:
-    - `PYTHONPATH=. /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/fastlane/test_x13_core_fastlane.py`
+    - `PYTHONPATH=. $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/fastlane/test_x13_core_fastlane.py`
   - Final result:
     - `6 passed in 0.39s`
 
@@ -1493,17 +1493,17 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Test/validation delta:
   - Fastlane command:
-    - `PYTHONPATH=. /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/fastlane/test_x13_core_fastlane.py`
+    - `PYTHONPATH=. $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/fastlane/test_x13_core_fastlane.py`
   - Fastlane result:
     - `6 passed`
   - Targeted command:
-    - `PYTHONPATH=. /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_x13_core_impl_enforcement.py tests/unit/test_replay_sealing_evaluator_x82h.py`
+    - `PYTHONPATH=. $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_x13_core_impl_enforcement.py tests/unit/test_replay_sealing_evaluator_x82h.py`
   - Targeted result:
     - `1 failed, 19 passed`
     - failing test: `test_generated_core_hash_spec_matches_runtime_catalog`
     - failure reason: test expects legacy top-level `schema` field in `spec/core/core-artefact-hashes-v1.json`, but current canonical spec shape is artefact-map based (`version` + `generated_at` + `artefacts`).
   - Regeneration command:
-    - `/home/calum/dev/chorais/.venv/bin/python scripts/generate_core_artefact_hashes.py`
+    - `$PROJECT_ROOT/.venv/bin/python scripts/generate_core_artefact_hashes.py`
   - Regeneration result:
     - `validation: ok`
     - no-diff check via `cmp`: unchanged (`exit code 0`).
@@ -1581,11 +1581,11 @@ Alignment update (2026-05-30): Updated X.11 design authority to append a reconci
 
 - Test/validation delta:
   - Regeneration command:
-    - `/home/calum/dev/chorais/.venv/bin/python scripts/generate_core_artefact_hashes.py`
+    - `$PROJECT_ROOT/.venv/bin/python scripts/generate_core_artefact_hashes.py`
   - Regeneration result:
     - `artefacts: 9`, `added: 1` (`pipes/extract@1.0`), `modified: 0`, `validation: ok`
   - Consolidated targeted test command:
-    - `PYTHONPATH=. /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_x13_core_impl_enforcement.py tests/unit/test_replay_sealing_evaluator_x82h.py tests/unit/test_x13_3_pipes_pack.py tests/fastlane/test_x13_3_pipes_fastlane.py tests/fastlane/test_x13_core_fastlane.py`
+    - `PYTHONPATH=. $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_x13_core_impl_enforcement.py tests/unit/test_replay_sealing_evaluator_x82h.py tests/unit/test_x13_3_pipes_pack.py tests/fastlane/test_x13_3_pipes_fastlane.py tests/fastlane/test_x13_core_fastlane.py`
   - Final result:
     - `38 passed`
 

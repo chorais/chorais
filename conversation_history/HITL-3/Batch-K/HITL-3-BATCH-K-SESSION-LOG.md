@@ -2227,5 +2227,5 @@ Evidence anchors:
 ---
 
 **Prepared By:** GC (Governance Compiler)
-**For:** Calum (tech lead oversight)
+**For:** fig (tech lead oversight)
 **Scope:** HITL-3 Batch K Persona Grammar Hardening & Persona Lowering Tranche

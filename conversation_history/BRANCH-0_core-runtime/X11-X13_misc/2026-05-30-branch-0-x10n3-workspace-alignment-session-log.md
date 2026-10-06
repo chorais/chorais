@@ -64,7 +64,7 @@ Not modified:
 ## Test Delta
 
 Focused regression run:
-- /home/calum/dev/chorais/.venv/bin/python -m pytest
+- $PROJECT_ROOT/.venv/bin/python -m pytest
   - tests/mvp/ensemble/test_workspace_loader_golden_x10n3.py
   - tests/mvp/ensemble/test_workspace_loader_dark_x10n3.py
   - tests/mvp/ensemble/test_workspace_lsp_integration_x10n3.py

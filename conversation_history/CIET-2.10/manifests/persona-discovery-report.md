@@ -22,8 +22,8 @@
 
 ### Discovery Paths (Lexicographic Order)
 
-1. `/home/calum/dev/chorais/ensemble/personas/bundles/analyst_core/persona.json`
-2. `/home/calum/dev/chorais/ensemble/personas/bundles/operator_guard/persona.json`
+1. `$PROJECT_ROOT/ensemble/personas/bundles/analyst_core/persona.json`
+2. `$PROJECT_ROOT/ensemble/personas/bundles/operator_guard/persona.json`
 
 **Path Sorting Validation**: PASS (paths are discovered in sorted order)
 

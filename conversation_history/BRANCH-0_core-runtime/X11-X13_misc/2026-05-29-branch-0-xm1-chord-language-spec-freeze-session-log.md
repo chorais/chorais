@@ -29,7 +29,7 @@
 
 ## Test Delta
 - Command:
-  - `PYTHONPATH=. /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/test_golden_ingestion.py tests/test_golden_runtime.py`
+  - `PYTHONPATH=. $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/test_golden_ingestion.py tests/test_golden_runtime.py`
 - Result:
   - `6 passed, 42 subtests passed in 1.01s`
 - Interpretation:

@@ -661,8 +661,8 @@ def test_result_type():
 
 ### Audit Configuration
 ```
-Test Directory: /home/calum/dev/chorais/tests/
-Real Modules Directory: /home/calum/dev/chorais/chorais/
+Test Directory: $PROJECT_ROOT/tests/
+Real Modules Directory: $PROJECT_ROOT/chorais/
 Files Analyzed: 100 (of 1,201)
 Tests Analyzed: 2,547 (of ~14,808)
 Analysis Depth: 5 layers

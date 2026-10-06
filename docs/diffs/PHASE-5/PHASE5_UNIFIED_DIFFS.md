@@ -159,7 +159,7 @@ class AbyssPayloadRouting:
 
 ### New File: chorais/natos/streaming.py
 
-See `/home/calum/dev/chorais/chorais/natos/streaming.py` (150 lines)
+See `$PROJECT_ROOT/chorais/natos/streaming.py` (150 lines)
 
 **Key Classes:**
 - `StreamingEvent`: Dataclass with sequence_number, event_type, event_data, timestamp, execution_id
@@ -175,7 +175,7 @@ See `/home/calum/dev/chorais/chorais/natos/streaming.py` (150 lines)
 
 ### New File: chorais/natos/payload_routing.py
 
-See `/home/calum/dev/chorais/chorais/natos/payload_routing.py` (120 lines)
+See `$PROJECT_ROOT/chorais/natos/payload_routing.py` (120 lines)
 
 **Key Classes:**
 - `ContentRef`: Dataclass with abyss_ref, content_hash, content_size, content_kind
@@ -199,7 +199,7 @@ See `/home/calum/dev/chorais/chorais/natos/payload_routing.py` (120 lines)
 
 ### New File: chorais/natos/abyss_store.py
 
-See `/home/calum/dev/chorais/chorais/natos/abyss_store.py` (180 lines)
+See `$PROJECT_ROOT/chorais/natos/abyss_store.py` (180 lines)
 
 **Key Classes:**
 - `AbyssStoreMock(Abyss)`: In-memory Abyss implementation for Phase 5 testing
@@ -222,7 +222,7 @@ See `/home/calum/dev/chorais/chorais/natos/abyss_store.py` (180 lines)
 
 ### New File: chorais/natos/envelope_converters_abyss.py
 
-See `/home/calum/dev/chorais/chorais/natos/envelope_converters_abyss.py` (280 lines)
+See `$PROJECT_ROOT/chorais/natos/envelope_converters_abyss.py` (280 lines)
 
 **Key Classes:**
 - `AbyssAwareConverters(EnvelopeConverters)`: Extended converters with Abyss routing
@@ -252,7 +252,7 @@ See `/home/calum/dev/chorais/chorais/natos/envelope_converters_abyss.py` (280 li
 
 ### New File: tests/unit/test_phase5_abyss_streaming.py
 
-See `/home/calum/dev/chorais/tests/unit/test_phase5_abyss_streaming.py` (400+ lines)
+See `$PROJECT_ROOT/tests/unit/test_phase5_abyss_streaming.py` (400+ lines)
 
 **Test Classes (9 total, 31 tests):**
 1. `TestAbyssObjectKind` (2 tests): DIAGRAM kind exists, all kinds defined
@@ -274,7 +274,7 @@ See `/home/calum/dev/chorais/tests/unit/test_phase5_abyss_streaming.py` (400+ li
 
 ### New File: tests/unit/test_converters_abyss_x55.py
 
-See `/home/calum/dev/chorais/tests/unit/test_converters_abyss_x55.py` (350+ lines)
+See `$PROJECT_ROOT/tests/unit/test_converters_abyss_x55.py` (350+ lines)
 
 **Test Classes (2 total, 13 tests):**
 1. `TestAbyssAwareConverters` (10 tests):

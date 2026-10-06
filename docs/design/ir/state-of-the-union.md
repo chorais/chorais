@@ -2,7 +2,7 @@
 
 - **Phase:** M.2.0 — IR State-of-the-Union, Canonicality & Semantic Ownership Analysis
 - **Tranche:** HITL-3 / Batch M
-- **Tech lead:** Calum (figurativelycthulhu) · **Executor:** Zed (GC)
+- **Tech lead:** fig (figurativelycthulhu) · **Executor:** Zed (GC)
 - **Date:** 2026-09-28
 - **Status:** **M.2.0 CLOSED (ratified 2026-09-28, §0)** — M.2.1 mutations EXECUTED 2026-09-28 (execution ledger: `canonicality-matrix.md` §0.1; session log §14.5–14.14). Authorisation was: P1, P3, P4, P5 (scoped subset), P6, P7, R-A option (c). **M-S9 now in force.** Historical references to `EffectiveAssemblyIR` denote the type renamed `AssemblyEffectiveIR` at M.2.1 (§14.11).
 - **Standing rules:** M-S8 · C-Q1 · C-Q6 · M-R3 · M-S1 (user-run full suite) · M-S4 (no commits).
@@ -360,4 +360,4 @@ Draft contract for tech-lead review (no changes enacted in M.2.0):
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead) — ratification recorded 2026-09-28 (§0); **M.2.1 in execution**
+**For:** fig (figurativelycthulhu, tech lead) — ratification recorded 2026-09-28 (§0); **M.2.1 in execution**

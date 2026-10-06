@@ -294,13 +294,13 @@ Summary:
 - Tightened parser-facing scena tests to the new grammar and preserved end-to-end parse-to-IR behavior.
 
 Implementation notes:
-- Updated [spec/chord.ebnf](/home/calum/dev/chorus/spec/chord.ebnf) with explicit scena sub-block productions:
+- Updated [spec/chord.ebnf]($PROJECT_ROOT/spec/chord.ebnf) with explicit scena sub-block productions:
 	- `ScenaResourceCategoryName` now accepts reserved and dotted category names via `ReferencePart` composition.
 	- `providers`, `memory`, and `safety` entries now require object values (`Map`).
 	- `ingress`, `allow`, `deny`, `registry`, and `run` now have dedicated block/entry productions instead of open-map placeholders.
-- Updated [scripts/generate_chord_g4_from_spec.py](/home/calum/dev/chorus/scripts/generate_chord_g4_from_spec.py) to emit the matching ANTLR rules and regenerated [chord/grammar/Chord.g4](/home/calum/dev/chorus/chord/grammar/Chord.g4) plus parser bindings.
-- Updated [chord/parser/ast.py](/home/calum/dev/chorus/chord/parser/ast.py) visitors to consume the new structured scena grammar, including keyword-aware resource category names and explicit pattern parsing.
-- Updated parser-facing regression coverage in [tests/unit/test_ast.py](/home/calum/dev/chorus/tests/unit/test_ast.py) and [tests/unit/test_ir_builder.py](/home/calum/dev/chorus/tests/unit/test_ir_builder.py).
+- Updated [scripts/generate_chord_g4_from_spec.py]($PROJECT_ROOT/scripts/generate_chord_g4_from_spec.py) to emit the matching ANTLR rules and regenerated [chord/grammar/Chord.g4]($PROJECT_ROOT/chord/grammar/Chord.g4) plus parser bindings.
+- Updated [chord/parser/ast.py]($PROJECT_ROOT/chord/parser/ast.py) visitors to consume the new structured scena grammar, including keyword-aware resource category names and explicit pattern parsing.
+- Updated parser-facing regression coverage in [tests/unit/test_ast.py]($PROJECT_ROOT/tests/unit/test_ast.py) and [tests/unit/test_ir_builder.py]($PROJECT_ROOT/tests/unit/test_ir_builder.py).
 
 Validation results:
 - Focused scena parser/builder tests passed (`tests.unit.test_ast.TestChordAstParser.test_minimal_scena_declaration_parses`, `tests.unit.test_ir_builder.TestScenaIRBuilder.test_build_file_ir_collects_scena`).
@@ -316,7 +316,7 @@ Summary:
 - Added focused AST coverage for the new typed scena node classes and their serialization behavior.
 
 Implementation notes:
-- Added typed scena AST classes in [chord/parser/ast.py](/home/calum/dev/chorus/chord/parser/ast.py):
+- Added typed scena AST classes in [chord/parser/ast.py]($PROJECT_ROOT/chord/parser/ast.py):
 	- `ScalarAST`
 	- `ResourceCategoryAST`
 	- `ResourcesAST.categories`
@@ -327,9 +327,9 @@ Implementation notes:
 	- `DenyAST.patterns`
 	- `RegistryOverlayAST.entries`
 	- `RunChorusAST(name, version)`
-- Updated scena visitors in [chord/parser/ast.py](/home/calum/dev/chorus/chord/parser/ast.py) to construct those typed nodes directly from the parse tree.
+- Updated scena visitors in [chord/parser/ast.py]($PROJECT_ROOT/chord/parser/ast.py) to construct those typed nodes directly from the parse tree.
 - Preserved downstream compatibility by keeping each typed scena node’s `to_dict()` output aligned with the existing builder-facing AST contract.
-- Added focused AST serialization coverage in [tests/unit/test_ast.py](/home/calum/dev/chorus/tests/unit/test_ast.py).
+- Added focused AST serialization coverage in [tests/unit/test_ast.py]($PROJECT_ROOT/tests/unit/test_ast.py).
 
 Validation results:
 - Focused AST and IR builder suites passed (`Ran 50 tests`, `OK`).
@@ -345,7 +345,7 @@ Summary:
 - Updated both builder and validator layers to operate on the new typed scena IR model directly.
 
 Implementation notes:
-- Added typed scena IR classes in [chord/ir/types.py](/home/calum/dev/chorus/chord/ir/types.py):
+- Added typed scena IR classes in [chord/ir/types.py]($PROJECT_ROOT/chord/ir/types.py):
 	- `ScalarIR`
 	- `ResourceCategoryIR`
 	- `ResourcesIR.categories`
@@ -356,9 +356,9 @@ Implementation notes:
 	- `DenyIR.patterns`
 	- `RegistryOverlayIR.entries`
 	- `RunChorusIR(name, version)`
-- Updated [chord/ir/builder.py](/home/calum/dev/chorus/chord/ir/builder.py) to construct typed scena IR blocks from the current serialized AST shape, including scalar conversion guards for resources, ingress, and registry.
-- Updated [chord/ir/validator.py](/home/calum/dev/chorus/chord/ir/validator.py) to validate typed scena IR structures directly instead of relying on `.values` maps for every block.
-- Updated focused scena IR coverage in [tests/unit/test_ir_builder.py](/home/calum/dev/chorus/tests/unit/test_ir_builder.py) and [tests/unit/test_ir_validator.py](/home/calum/dev/chorus/tests/unit/test_ir_validator.py).
+- Updated [chord/ir/builder.py]($PROJECT_ROOT/chord/ir/builder.py) to construct typed scena IR blocks from the current serialized AST shape, including scalar conversion guards for resources, ingress, and registry.
+- Updated [chord/ir/validator.py]($PROJECT_ROOT/chord/ir/validator.py) to validate typed scena IR structures directly instead of relying on `.values` maps for every block.
+- Updated focused scena IR coverage in [tests/unit/test_ir_builder.py]($PROJECT_ROOT/tests/unit/test_ir_builder.py) and [tests/unit/test_ir_validator.py]($PROJECT_ROOT/tests/unit/test_ir_validator.py).
 
 Validation results:
 - Focused IR builder and validator suites passed (`Ran 109 tests`, `OK`).
@@ -374,7 +374,7 @@ Summary:
 - Extended expansion merge support to `ScenaEffectiveIR` with block-aware merging for applicable fields.
 
 Implementation notes:
-- Added effective scena dataclasses in [chord/ir/types.py](/home/calum/dev/chorus/chord/ir/types.py):
+- Added effective scena dataclasses in [chord/ir/types.py]($PROJECT_ROOT/chord/ir/types.py):
 	- `ResourceCategoryEffectiveIR`
 	- `ResourcesEffectiveIR`
 	- `ProviderConfigEffectiveIR`
@@ -387,16 +387,16 @@ Implementation notes:
 	- `RegistryOverlayEffectiveIR`
 	- `RunChorusEffectiveIR`
 	- `ScenaEffectiveIR`
-- Updated [chord/ir/effective_builder.py](/home/calum/dev/chorus/chord/ir/effective_builder.py):
+- Updated [chord/ir/effective_builder.py]($PROJECT_ROOT/chord/ir/effective_builder.py):
 	- Added `build_scena_effective_ir(...)`.
 	- Added scalar/pattern copy helpers for typed scena effective construction.
-- Updated [chord/expansion/engine.py](/home/calum/dev/chorus/chord/expansion/engine.py):
+- Updated [chord/expansion/engine.py]($PROJECT_ROOT/chord/expansion/engine.py):
 	- Included `ScenaEffectiveIR` in expansion base/expanded unions and category applicability.
 	- Added block-aware scena merge logic for `providers`, `memory`, `safety`, `resources`, `ingress`, `allow`, `deny`, `registry`, `run`, and `metadata`.
 	- Added typed conversion guards for scalar-only scena fields.
 - Added focused regression coverage:
-	- [tests/unit/test_ir_effective_builder.py](/home/calum/dev/chorus/tests/unit/test_ir_effective_builder.py)
-	- [tests/unit/test_expansion_engine.py](/home/calum/dev/chorus/tests/unit/test_expansion_engine.py)
+	- [tests/unit/test_ir_effective_builder.py]($PROJECT_ROOT/tests/unit/test_ir_effective_builder.py)
+	- [tests/unit/test_expansion_engine.py]($PROJECT_ROOT/tests/unit/test_expansion_engine.py)
 
 Validation results:
 - Focused suites passed (`tests.unit.test_ir_effective_builder`, `tests.unit.test_expansion_engine`: `Ran 70 tests`, `OK`).
@@ -412,7 +412,7 @@ Summary:
 - Added focused validator coverage for typed resource constraints, ingress required fields, allow/deny contradictions, registry path guardrails, and run chorus version validation.
 
 Implementation notes:
-- Updated [chord/ir/validator.py](/home/calum/dev/chorus/chord/ir/validator.py):
+- Updated [chord/ir/validator.py]($PROJECT_ROOT/chord/ir/validator.py):
 	- Added typed scena error classes:
 		- `ScenaValidationError`
 		- `ScenaResourceError`
@@ -441,7 +441,7 @@ Implementation notes:
 	- Tightened run validation:
 		- `name` must be a valid identifier
 		- `version` must be a valid version string
-- Updated [tests/unit/test_ir_validator.py](/home/calum/dev/chorus/tests/unit/test_ir_validator.py) with focused schema.5 regression cases and updated scena baseline fixtures to satisfy required ingress and resource semantics.
+- Updated [tests/unit/test_ir_validator.py]($PROJECT_ROOT/tests/unit/test_ir_validator.py) with focused schema.5 regression cases and updated scena baseline fixtures to satisfy required ingress and resource semantics.
 
 Validation results:
 - Focused validator suite passed (`tests.unit.test_ir_validator`: `Ran 77 tests`, `OK`).
@@ -457,7 +457,7 @@ Summary:
 - Added focused scena emitter coverage including canonical ordering, scaffolded developer output, and round-trip parsing.
 
 Implementation notes:
-- Updated [chord/emitter/common.py](/home/calum/dev/chorus/chord/emitter/common.py):
+- Updated [chord/emitter/common.py]($PROJECT_ROOT/chord/emitter/common.py):
 	- Added `ScenaIR` support to `BaseIR` and emitter dispatch.
 	- Added deterministic scena block emission order:
 		- `resources`, `providers`, `memory`, `safety`, `ingress`, `allow`, `deny`, `registry`, `run`, `uses`, `metadata`.
@@ -466,13 +466,13 @@ Implementation notes:
 	- Added scena-specific block emit helpers for resources, ingress, artifact patterns, registry, run, and map-value blocks.
 	- Added developer scaffolding comments for missing scena sections.
 	- Included scena declarations in file-level canonical/developer emission.
-- Updated [chord/emitter/canonical.py](/home/calum/dev/chorus/chord/emitter/canonical.py):
+- Updated [chord/emitter/canonical.py]($PROJECT_ROOT/chord/emitter/canonical.py):
 	- Added `emit_scena(ir: ScenaIR) -> str`.
-- Updated [chord/emitter/developer.py](/home/calum/dev/chorus/chord/emitter/developer.py):
+- Updated [chord/emitter/developer.py]($PROJECT_ROOT/chord/emitter/developer.py):
 	- Added `emit_scena_developer(ir: ScenaIR) -> str`.
-- Updated [chord/emitter/__init__.py](/home/calum/dev/chorus/chord/emitter/__init__.py):
+- Updated [chord/emitter/__init__.py]($PROJECT_ROOT/chord/emitter/__init__.py):
 	- Exported `emit_scena` and `emit_scena_developer`.
-- Added [tests/unit/test_scena_emitter.py](/home/calum/dev/chorus/tests/unit/test_scena_emitter.py) with canonical/developer/file-dispatch and round-trip checks.
+- Added [tests/unit/test_scena_emitter.py]($PROJECT_ROOT/tests/unit/test_scena_emitter.py) with canonical/developer/file-dispatch and round-trip checks.
 
 Validation results:
 - Focused emitter suite passed.
@@ -487,15 +487,15 @@ Summary:
 - Confirmed scena schema pipeline remains stable with no regressions across the full project suite.
 
 Implementation notes:
-- Added fixture corpus under [tests/fixtures/scena](/home/calum/dev/chorus/tests/fixtures/scena):
+- Added fixture corpus under [tests/fixtures/scena]($PROJECT_ROOT/tests/fixtures/scena):
 	- Valid fixtures: `resources.chord`, `providers.chord`, `memory.chord`, `safety.chord`, `ingress.chord`, `allow_deny.chord`, `registry.chord`, `run.chord`, `full.chord`, `minimal.chord`.
 	- Invalid fixtures under `invalid/`: resource, ingress, allow/deny, registry, and run reference failures.
 - Added dedicated fixture-driven test modules:
-	- [tests/unit/test_scena_parser.py](/home/calum/dev/chorus/tests/unit/test_scena_parser.py)
-	- [tests/unit/test_scena_ir.py](/home/calum/dev/chorus/tests/unit/test_scena_ir.py)
-	- [tests/unit/test_scena_effective_ir.py](/home/calum/dev/chorus/tests/unit/test_scena_effective_ir.py)
-	- [tests/unit/test_scena_validator.py](/home/calum/dev/chorus/tests/unit/test_scena_validator.py)
-	- [tests/unit/test_scena_emitter.py](/home/calum/dev/chorus/tests/unit/test_scena_emitter.py)
+	- [tests/unit/test_scena_parser.py]($PROJECT_ROOT/tests/unit/test_scena_parser.py)
+	- [tests/unit/test_scena_ir.py]($PROJECT_ROOT/tests/unit/test_scena_ir.py)
+	- [tests/unit/test_scena_effective_ir.py]($PROJECT_ROOT/tests/unit/test_scena_effective_ir.py)
+	- [tests/unit/test_scena_validator.py]($PROJECT_ROOT/tests/unit/test_scena_validator.py)
+	- [tests/unit/test_scena_emitter.py]($PROJECT_ROOT/tests/unit/test_scena_emitter.py)
 - Added effective IR regression checks for scena expansion application and registry overlay merge behavior.
 - Tightened scena emitter regression checks for canonical round-trip stability.
 
@@ -568,7 +568,7 @@ Summary:
 - Added focused regression coverage for deterministic ordering and unknown-chorus failures.
 
 Implementation notes:
-- Updated [chord/ir/effective_builder.py](/home/calum/dev/chorus/chord/ir/effective_builder.py):
+- Updated [chord/ir/effective_builder.py]($PROJECT_ROOT/chord/ir/effective_builder.py):
 	- Extended `build_scena_effective_ir(...)` signature to `build_scena_effective_ir(scena_ir, registry)`.
 	- Added `ScenaRegistry` protocol contract for chorus resolution.
 	- Added registry-backed run-chorus resolution check (`name@version`) with structured `EffectiveIRBuilderError` on missing targets.
@@ -579,12 +579,12 @@ Implementation notes:
 		- registry entries sorted by key
 		- resource entry keys sorted
 	- Kept typed block transformation coverage for all scena effective blocks (`resources`, `providers`, `memory`, `safety`, `ingress`, `allow`, `deny`, `registry`, `run`, `uses`, `metadata`).
-- Updated [tests/unit/test_ir_effective_builder.py](/home/calum/dev/chorus/tests/unit/test_ir_effective_builder.py):
+- Updated [tests/unit/test_ir_effective_builder.py]($PROJECT_ROOT/tests/unit/test_ir_effective_builder.py):
 	- Added registry test helper for chorus lookup.
 	- Updated scena effective builder callsites to pass registry.
 	- Added deterministic ordering assertions.
 	- Added unknown-chorus failure assertion.
-- Updated [tests/unit/test_scena_effective_ir.py](/home/calum/dev/chorus/tests/unit/test_scena_effective_ir.py):
+- Updated [tests/unit/test_scena_effective_ir.py]($PROJECT_ROOT/tests/unit/test_scena_effective_ir.py):
 	- Updated all scena effective builder callsites to pass registry.
 	- Added unknown run-chorus failure test.
 
@@ -601,7 +601,7 @@ Summary:
 - Applied registry overlay precedence so scena-local registry entries are layered after expansion-derived registry values.
 
 Implementation notes:
-- Updated [chord/expansion/engine.py](/home/calum/dev/chorus/chord/expansion/engine.py):
+- Updated [chord/expansion/engine.py]($PROJECT_ROOT/chord/expansion/engine.py):
 	- Extended source precedence ranking with scena-local expansion sources (`/scena/`) as highest layer.
 	- Preserved scena participation in top-level expansion application path via `ScenaEffectiveIR` in `BaseIR`/`ExpandedIR` and scena-specific merge logic.
 	- Enforced registry-overlay-after-expansion semantics for scena by restoring base scena registry entries after expansion merge passes.
@@ -609,11 +609,11 @@ Implementation notes:
 		- maps: deep merge with override semantics
 		- lists: append-then-dedupe
 		- scalars: override
-- Updated [tests/unit/test_expansion_engine.py](/home/calum/dev/chorus/tests/unit/test_expansion_engine.py):
+- Updated [tests/unit/test_expansion_engine.py]($PROJECT_ROOT/tests/unit/test_expansion_engine.py):
 	- Extended scena merge test to validate list append + dedupe for allow patterns.
 	- Added precedence test for `standard_library -> plugins -> workspace -> scena-local`.
 	- Added explicit test proving scena registry overlays are applied after expansions.
-- Updated [tests/unit/test_scena_effective_ir.py](/home/calum/dev/chorus/tests/unit/test_scena_effective_ir.py):
+- Updated [tests/unit/test_scena_effective_ir.py]($PROJECT_ROOT/tests/unit/test_scena_effective_ir.py):
 	- Updated registry overlay expectation to align with scena-local-after-expansion precedence.
 
 Validation results:
@@ -629,7 +629,7 @@ Summary:
 - Exposed merged registry overlays to scena effective IR construction before downstream expansion/filter stages.
 
 Implementation notes:
-- Updated [chord/stdlib/loader.py](/home/calum/dev/chorus/chord/stdlib/loader.py):
+- Updated [chord/stdlib/loader.py]($PROJECT_ROOT/chord/stdlib/loader.py):
 	- Added registry overlay layer model to `StdlibRegistry`:
 		- `registry_overlays` storage by layer
 		- `replace_registry_overlay(...)`
@@ -641,16 +641,16 @@ Implementation notes:
 	- Enabled scena in `StandardLibrary.resolution_layers(...)`.
 	- Added `StandardLibrary.load_scena_registry(...)` to discover scena files, validate registry entries, and populate the scena overlay layer.
 	- Ensured lower registry layers are initialized in `load_all`, `load_plugins`, and `load_workspace`.
-- Updated [chord/ir/effective_builder.py](/home/calum/dev/chorus/chord/ir/effective_builder.py):
+- Updated [chord/ir/effective_builder.py]($PROJECT_ROOT/chord/ir/effective_builder.py):
 	- Extended scena registry protocol support with optional `merged_registry_entries()` lookup.
 	- Added merged-registry integration in `build_scena_effective_ir(...)` so registry layer overlays are visible during effective IR construction.
 	- Enforced scena-local registry entries overriding lower merged layers deterministically.
 - Updated tests:
-	- [tests/unit/test_stdlib_loader.py](/home/calum/dev/chorus/tests/unit/test_stdlib_loader.py)
+	- [tests/unit/test_stdlib_loader.py]($PROJECT_ROOT/tests/unit/test_stdlib_loader.py)
 		- scena resolution layer now enabled
 		- added scena registry layer precedence/override test
 		- added invalid scena registry path rejection test
-	- [tests/unit/test_scena_effective_ir.py](/home/calum/dev/chorus/tests/unit/test_scena_effective_ir.py)
+	- [tests/unit/test_scena_effective_ir.py]($PROJECT_ROOT/tests/unit/test_scena_effective_ir.py)
 		- added effective-builder visibility test for merged registry layers with scena-local override precedence
 
 Validation results:
@@ -902,4 +902,3 @@ Status: Not started
   - X.3.8.3: 10 tests for block presence/structure (run required non-empty, optional blocks individually tested, full block test)
 - Full validator test suite passed (`tests.unit.test_ir_validator`: `Ran 116 tests`, `OK`).
 - Full unit regression remained green (`Ran 988 tests`, `OK`).
-

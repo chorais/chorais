@@ -5,7 +5,7 @@
 | Tranche | HITL-3 / Batch M |
 | Phase | M.3.1a — Cognition Lineage Resolution & Architectural Ratification (evidence) |
 | Executor | Zed (GC) |
-| Authority | Calum (figurativelycthulhu, tech lead) |
+| Authority | fig (figurativelycthulhu, tech lead) |
 | Status | ADJUDICATION EVIDENCE COMPLETE — READ-ONLY — **M-S7 PAUSE — ADR-M3 REQUESTED** |
 | Mutations performed | **None** |
 | Date | 2026-09-29 |
@@ -132,7 +132,7 @@ Substrate, CLI, NATOS findings: §2 classifications and `m3-cognition-cli-reasse
 ADR-M3 — Cognition Architectural Ratification
 Status:        Proposed → (decision)
 Date:          <issued>
-Authority:     Calum (figurativelycthulhu, tech lead)
+Authority:     fig (figurativelycthulhu, tech lead)
 
 Decision:
     <one of BL / RL / HL / SL, stated as the canonical lineage>

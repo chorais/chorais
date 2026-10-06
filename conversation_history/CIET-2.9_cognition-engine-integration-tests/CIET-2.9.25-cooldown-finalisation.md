@@ -252,8 +252,8 @@ All core systems are operational. All observability hooks are in place. The dist
 
 - **Date:** 2026-08-21
 - **Python:** 3.12.3
-- **Environment:** /home/calum/dev/chorais
-- **venv:** /home/calum/dev/chorais/.venv/
+- **Environment:** $PROJECT_ROOT
+- **venv:** $PROJECT_ROOT/.venv/
 - **Packages:** pytest, fastapi, starlette, pydantic, uvicorn
 - **Test Coverage:** All core engines validated, single-instance and distributed registry tested
 - **Errors Encountered:** None that blocked validation

@@ -3,7 +3,7 @@
 
 **Date:** 2026-09-17  
 **Status:** 🟢 READY TO BEGIN PHASE 1  
-**Caller:** Tech Lead (Calum Shaw-MacKay)  
+**Caller:** Tech Lead (fig Shaw-MacKay)  
 **Implementer:** Next Agent (GC)  
 **Session:** HITL-3-Batch-H.2
 
@@ -449,8 +449,7 @@ Begin with PersonaMetadataValidator class. You have everything you need.
 
 ---
 
-**Prepared by:** Calum Shaw-MacKay (Tech Lead)  
+**Prepared by:** fig Shaw-MacKay (Tech Lead)  
 **Date:** 2026-09-17  
 **Session:** HITL-3-Batch-H.2-Kickoff  
 **Next Checkpoint:** After Phase 1 (PersonaMetadataValidator complete + 8 tests pass)
-

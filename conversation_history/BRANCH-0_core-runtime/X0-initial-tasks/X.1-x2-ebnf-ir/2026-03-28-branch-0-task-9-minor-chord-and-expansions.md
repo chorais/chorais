@@ -514,7 +514,7 @@ Implementation summary:
 
 Validation:
 - Focused suite passed:
-  - `/home/calum/dev/chorus/.venv/bin/python -m unittest tests.unit.test_expansion_regression_suite -v`
+  - `$PROJECT_ROOT/.venv/bin/python -m unittest tests.unit.test_expansion_regression_suite -v`
   - Result: `11` tests passing.
 - CI-style regression script passed:
   - `scripts/run_expansion_regression_suite.sh`

@@ -217,7 +217,7 @@ Validation:
 		- memory failure typed error
 		- deterministic output across repeated runs
 - Focused suite passed:
-	- `/home/calum/dev/chorus/.venv/bin/python -m unittest tests.unit.test_persona_executor -v`
+	- `$PROJECT_ROOT/.venv/bin/python -m unittest tests.unit.test_persona_executor -v`
 	- Result: `7` tests passing.
 
 Notes:
@@ -265,10 +265,10 @@ Validation:
 		- deterministic output
 		- typed routing failure
 - Focused cluster suite passed:
-	- `/home/calum/dev/chorus/.venv/bin/python -m unittest tests.unit.test_cluster_executor -v`
+	- `$PROJECT_ROOT/.venv/bin/python -m unittest tests.unit.test_cluster_executor -v`
 	- Result: `6` tests passing.
 - Focused persona+cluster compatibility suite passed:
-	- `/home/calum/dev/chorus/.venv/bin/python -m unittest tests.unit.test_persona_executor tests.unit.test_cluster_executor -v`
+	- `$PROJECT_ROOT/.venv/bin/python -m unittest tests.unit.test_persona_executor tests.unit.test_cluster_executor -v`
 	- Result: `13` tests passing.
 
 Notes:

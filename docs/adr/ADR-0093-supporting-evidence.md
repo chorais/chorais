@@ -5,7 +5,7 @@
 | **Status** | Supporting evidence for ADR-0093 (EBA-P) — **Ratified** (tech-lead ruling, 2026-10-01) |
 | **Date** | 2026-10-01 |
 | **Tranche** | HITL-3 / Batch M — post-M.4-closure architecture authoring |
-| **Authority** | Calum (figurativelycthulhu, tech lead) — authoring directive 2026-10-01 |
+| **Authority** | fig (figurativelycthulhu, tech lead) — authoring directive 2026-10-01 |
 | **Executor** | Zed (GC) |
 | **Companion ADR** | `docs/adr/ADR-0093-engine-boundary-architecture-and-protocol.md` |
 | **Mode constraints** | Architecture authoring only. No production code changes, no test changes, no behavioural changes, no implementation work. The only writes performed are this report, the ADR, the amendment review (plus the session-log record) — including the surgical amendment recorded below. |

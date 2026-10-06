@@ -507,7 +507,7 @@ python -m pytest \
 ## 🧾 Provenance Record
 
 **Test Execution Hash**: `f2b9e4d7a1c6f3e8`  
-**Git Commit**: Latest in `/home/calum/dev/chorais`  
+**Git Commit**: Latest in `$PROJECT_ROOT`  
 **Python Version**: 3.12.3  
 **Pytest Version**: 7.4.4  
 **Test Database**: In-memory, deterministic seed  

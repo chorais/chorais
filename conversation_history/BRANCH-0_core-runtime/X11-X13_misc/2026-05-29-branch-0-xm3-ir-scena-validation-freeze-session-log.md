@@ -38,7 +38,7 @@
 
 ## Test Delta
 - Focused semantic validation command:
-  - /home/calum/dev/chorais/.venv/bin/python -m pytest -q tests/unit/test_chord_to_scena_x5410a.py tests/unit/test_runtime_context_builder_x5410b.py tests/unit/test_scena_end_to_end_parser_ir.py tests/unit/test_scena_end_to_end_effective_ir.py tests/unit/test_effective_ir_to_scena_ast_x5410a1.py tests/unit/test_effective_ir_governance_merge_x573.py tests/test_golden_ingestion.py tests/test_golden_runtime.py
+  - $PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_chord_to_scena_x5410a.py tests/unit/test_runtime_context_builder_x5410b.py tests/unit/test_scena_end_to_end_parser_ir.py tests/unit/test_scena_end_to_end_effective_ir.py tests/unit/test_effective_ir_to_scena_ast_x5410a1.py tests/unit/test_effective_ir_governance_merge_x573.py tests/test_golden_ingestion.py tests/test_golden_runtime.py
 - Result:
   - 135 passed, 42 subtests passed in 1.34s
 - Interpretation:

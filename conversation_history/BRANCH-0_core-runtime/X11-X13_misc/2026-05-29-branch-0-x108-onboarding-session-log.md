@@ -40,7 +40,7 @@ Mode: single-pass tranche
 
 ## Test Delta
 - Command:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/cli/test_cli_golden_x104.py tests/mvp/docs/test_docs_site_golden_x106.py tests/mvp/docs/test_docs_site_dark_x106.py tests/mvp/examples/test_examples_golden_x107.py tests/mvp/onboarding/test_onboarding_golden_x108.py tests/mvp/test_xm8_lockdown.py -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/cli/test_cli_golden_x104.py tests/mvp/docs/test_docs_site_golden_x106.py tests/mvp/docs/test_docs_site_dark_x106.py tests/mvp/examples/test_examples_golden_x107.py tests/mvp/onboarding/test_onboarding_golden_x108.py tests/mvp/test_xm8_lockdown.py -q`
 - Result:
   - `25 passed, 489 subtests passed`
 

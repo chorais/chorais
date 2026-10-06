@@ -319,7 +319,7 @@ All cross-references are consistent and follow the project's documentation conve
 
 All documentation files are located in:
 ```
-/Users/calum.shaw-mackay/dev/chorais/docs/cli/
+$PROJECT_ROOT/docs/cli/
 ```
 
 Main index: `docs/cli/README.md`  

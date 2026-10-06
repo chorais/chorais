@@ -43,7 +43,7 @@
 - Critical dependencies (what Batch H depends on, what depends on Batch H)
 - Success criteria (4 categories)
 - Known issues to address in H.5
-- How to use this directory (for GC, Calum, ECOS/GOV/DX teams)
+- How to use this directory (for GC, fig, ECOS/GOV/DX teams)
 - DECOR analysis summary
 - Next steps and related documentation
 
@@ -89,7 +89,7 @@
 8. 8 open questions & decisions needed
 
 **Read time:** 45 minutes (full), 15 minutes (parts 1–2)  
-**For whom:** Calum (must clarify questions), future ECOS/GOV/DX planners
+**For whom:** fig (must clarify questions), future ECOS/GOV/DX planners
 
 ---
 
@@ -130,7 +130,7 @@
 - Session log maintenance policy
 
 **Read time:** 15 minutes  
-**For whom:** GC (tracks progress), Calum (weekly reviews)
+**For whom:** GC (tracks progress), fig (weekly reviews)
 
 **Update pattern:** Add new section after each H.1–H.6 phase completion documenting:
 - Decisions made
@@ -161,7 +161,7 @@
 
 ---
 
-### For Calum (Tech Lead)
+### For fig (Tech Lead)
 **Weekly & milestone-based:**
 
 1. **This week (60 min total):**
@@ -229,9 +229,9 @@
 |----------|---------|----------|---------------|---------------|
 | **README.md** | Navigation | 7 | Everyone | Quick reference, links |
 | **ARCHITECTURAL_UNDERSTANDING.md** | Full context | 13 | GC, tech leads, future teams | Complete Batch H design |
-| **BRANCH_VISION_AND_DEPENDENCIES.md** | Strategic overview | 8 | Calum, future planners | ECOS/GOV/RC vision |
+| **BRANCH_VISION_AND_DEPENDENCIES.md** | Strategic overview | 8 | fig, future planners | ECOS/GOV/RC vision |
 | **HITL-3-READINESS-SUMMARY.md** | Go/no-go decision | 11 | Decision makers | ✅ Readiness confirmation |
-| **HITL-3-BATCH-H-SESSION-LOG.md** | Progress tracking | 9 | GC, Calum | Weekly updates |
+| **HITL-3-BATCH-H-SESSION-LOG.md** | Progress tracking | 9 | GC, fig | Weekly updates |
 
 ---
 
@@ -245,7 +245,7 @@
 ### From ARCHITECTURAL_UNDERSTANDING.md
 - → Section 4: How ECOS/GOV/DX use Batch H output
 - → Section 5: DECOR analysis (use as design checklist)
-- → Section 8: Open questions (need answers from Calum)
+- → Section 8: Open questions (need answers from fig)
 - → Appendix: Glossary (term definitions)
 
 ### From BRANCH_VISION_AND_DEPENDENCIES.md
@@ -310,14 +310,13 @@
 ## 🚀 Next Steps
 
 1. **GC:** Read README.md → ARCHITECTURAL_UNDERSTANDING.md → BRANCH_VISION_AND_DEPENDENCIES.md (1.5 hours)
-2. **Calum:** Answer 4 design questions from ARCHITECTURAL_UNDERSTANDING.md section 8 (30 min)
+2. **fig:** Answer 4 design questions from ARCHITECTURAL_UNDERSTANDING.md section 8 (30 min)
 3. **Team:** Brief kickoff sync (15 min)
 4. **GC:** Begin H.1 design tomorrow
 
 ---
 
 **Document Inventory Status:** ✅ Complete  
-**Prepared By:** Tech Lead (Calum)  
+**Prepared By:** Tech Lead (fig)  
 **For:** Batch H Team, Future Reviewers  
 **Date:** 2026-09-17
-

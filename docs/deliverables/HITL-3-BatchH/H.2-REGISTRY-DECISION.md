@@ -274,5 +274,5 @@ Post-RC: Polish, complete unification
 ---
 
 **Created by:** GC (Agent)  
-**For:** Calum Shaw-Mackay (Tech Lead)  
+**For:** fig Shaw-Mackay (Tech Lead)  
 **Date:** 2026-09-17

@@ -284,8 +284,7 @@ H.4 Decisions (TBD)
 
 ---
 
-**Document Owner:** Calum Shaw-MacKay (Tech Lead)  
+**Document Owner:** fig Shaw-MacKay (Tech Lead)  
 **Last Updated:** 2026-09-17  
 **Next Review:** Before H.3 begins  
 **Status:** Active
-

@@ -4,7 +4,7 @@ Read
 
 Now let me systematically validate **Phase 1: Core Engine Cooldown Validation**. 
 
-Ran terminal command:  cd /home/calum/dev/chorais && python << 'EOF'
+Ran terminal command:  cd $PROJECT_ROOT && python << 'EOF'
 import sys
 print("=" * 90)
 print("PHASE 1: CORE ENGINE COOLDOWN VALIDATION")
@@ -125,10 +125,10 @@ Read
 
 Now let me run the corrected Phase 1 validation: 
 
-Ran terminal command:  cd /home/calum/dev/chorais && python << 'EOF'
+Ran terminal command:  cd $PROJECT_ROOT && python << 'EOF'
 import sys
 import os
-os.environ['PYTHONPATH'] = '/home/calum/dev/chorais'
+os.environ['PYTHONPATH'] = '$PROJECT_ROOT'
 
 print("=" * 100)
 print("PHASE 1: CORE ENGINE COOLDOWN VALIDATION")
@@ -239,10 +239,10 @@ Searched codebase for "PersonaBundleLoader class definition and methods", 17 res
 
 Excellent! Now I have the correct API. Let me run a comprehensive Phase 1 validation using the correct methods: 
 
-Ran terminal command:  cd /home/calum/dev/chorais && python << 'EOF'
+Ran terminal command:  cd $PROJECT_ROOT && python << 'EOF'
 import sys
 import os
-os.environ['PYTHONPATH'] = '/home/calum/dev/chorais'
+os.environ['PYTHONPATH'] = '$PROJECT_ROOT'
 
 print("=" * 100)
 print("PHASE 1: CORE ENGINE COOLDOWN VALIDATION")
@@ -360,7 +360,7 @@ Read , lines 1 to 60
 
 Let me now run a comprehensive Phase 2-4 validation and then generate the reports. I'll create a complete cooldown validation script: 
 
-Ran terminal command:  cd /home/calum/dev/chorais && python << 'EOF'
+Ran terminal command:  cd $PROJECT_ROOT && python << 'EOF'
 print("=" * 100)
 print("CIET-2.9.25: COMPREHENSIVE COOLDOWN VALIDATION")
 print("=" * 100)

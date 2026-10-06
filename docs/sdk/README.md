@@ -353,7 +353,7 @@ class TypedEnvelope(ABC):
 Run golden file tests:
 
 ```bash
-cd /home/calum/dev/chorais
+cd $PROJECT_ROOT
 python -m pytest tests/sdk/test_golden_files.py -v
 
 # Run only determinism tests

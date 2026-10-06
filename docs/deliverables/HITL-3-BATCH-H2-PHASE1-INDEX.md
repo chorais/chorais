@@ -133,7 +133,7 @@ conversation_history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/
 
 ### 1. Verify Everything Works
 ```bash
-cd /Users/calum.shaw-mackay/dev/chorais
+cd $PROJECT_ROOT
 
 # Run all tests
 python -m pytest tests/test_assembly_h2_persona_semantics.py tests/test_assembly_h1_lowering.py tests/test_defaults_registry_h2_integration.py -v

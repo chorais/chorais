@@ -539,7 +539,7 @@ behaviour_modes {
 
 **Test Execution Hash**: `c4a8f1e2d9b6g3h7`  
 **Trait Audit Hash**: `b7e9a2f1c8d5h4k6`  
-**Git Commit**: Latest in `/home/calum/dev/chorais`  
+**Git Commit**: Latest in `$PROJECT_ROOT`  
 **Python Version**: 3.12.3  
 **Pytest Version**: 7.4.4  
 

@@ -2,7 +2,7 @@
 
 - **Tranche:** HITL-3 / Batch M
 - **Phases:** M.2.0 (IR State-of-the-Union — CLOSED, ratified) → M.2.1 (IR unification implementation — COMPLETE)
-- **Tech lead:** Calum (figurativelycthulhu) · **Executor:** Zed (GC)
+- **Tech lead:** fig (figurativelycthulhu) · **Executor:** Zed (GC)
 - **Date:** 2026-09-28
 - **Status: M.2 CLOSED — C-Q7 rerun received GREEN (17,443/17,443, 269.40s, §8.1); reconciliation clean vs recorded baseline (zero unexplained delta, §8.1); XM8 403/403 (epoch HITL-3-BATCH-M); x8133 fix + regression guard verified (§14.17.5). M.3 AUTHORISED TO COMMENCE — awaiting opening directive**
 - **Standing rules in force:** M-S1 · M-S4 · M-S7 · M-S8 · M-S9 · C-Q1 · C-Q4 · C-Q6 · C-Q7
@@ -365,4 +365,4 @@ Known / Pre-existing / Out-of-scope / Deferred).
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead) — closure approval + C-Q7 run requested.
+**For:** fig (figurativelycthulhu, tech lead) — closure approval + C-Q7 run requested.

@@ -54,7 +54,7 @@ Mode: single-pass tranche
 
 ## Test Delta
 - Regression slice command:
-  - `/home/calum/dev/chorais/.venv/bin/python -m pytest tests/mvp/scena/test_scena_library_golden_x103.py tests/mvp/cli/test_cli_golden_x104.py tests/mvp/lsp/test_lsp_golden_x105.py tests/mvp/docs/test_docs_site_golden_x106.py tests/mvp/docs/test_docs_site_dark_x106.py tests/mvp/examples/test_examples_golden_x107.py tests/mvp/test_xm8_lockdown.py -q`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest tests/mvp/scena/test_scena_library_golden_x103.py tests/mvp/cli/test_cli_golden_x104.py tests/mvp/lsp/test_lsp_golden_x105.py tests/mvp/docs/test_docs_site_golden_x106.py tests/mvp/docs/test_docs_site_dark_x106.py tests/mvp/examples/test_examples_golden_x107.py tests/mvp/test_xm8_lockdown.py -q`
 - Result:
   - `34 passed, 486 subtests passed`
 

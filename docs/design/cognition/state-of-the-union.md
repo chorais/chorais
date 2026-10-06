@@ -4,7 +4,7 @@
 **Phase:** M.0 (read-only analysis; no grammar/IR/envelope mutations performed)
 **Session:** HITL-3 / Batch-M · `conversation_history/HITL-3/Batch-M/`
 **Authoritative session log:** `conversation_history/HITL-3/Batch-M/session-log.md` (§8 = grounding register, §12 = M.0 record)
-**Date:** 2026-09-25 · **Author:** Zed (GC) · **Tech lead:** Calum (figurativelycthulhu)
+**Date:** 2026-09-25 · **Author:** Zed (GC) · **Tech lead:** fig (figurativelycthulhu)
 **Status:** COMPLETE — awaiting tech-lead approval to proceed to M.1
 **Evidence appendices (kept intact, do not delete):**
 `conversation_history/HITL-3/Batch-M/m0-drafts/A-cognition-inventory.md` (M.0.A),
@@ -1507,5 +1507,5 @@ M.0 is approved and M.1 steps are individually chartered.
 
 ---
 
-**Prepared by:** Zed (GC) · **For:** Calum (figurativelycthulhu, tech lead)
+**Prepared by:** Zed (GC) · **For:** fig (figurativelycthulhu, tech lead)
 **Session:** HITL-3 / Batch-M · Evidence appendices: `conversation_history/HITL-3/Batch-M/m0-drafts/{A-cognition-inventory,B-grammar-drift,C-ir-surface-map}.md`

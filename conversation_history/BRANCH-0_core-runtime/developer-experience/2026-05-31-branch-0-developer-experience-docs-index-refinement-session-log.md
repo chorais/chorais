@@ -51,7 +51,7 @@ Mode: fast-lane semantic tranche, Prompt B
 
 ## Test Delta
 - Focused markdown link check:
-  - command: `/home/calum/dev/chorais/.venv/bin/python` script validating relative markdown links across the new index, audience guides, landing pages, and tranche/ADR artefacts
+  - command: `$PROJECT_ROOT/.venv/bin/python` script validating relative markdown links across the new index, audience guides, landing pages, and tranche/ADR artefacts
   - result: `link-check=ok`
 - Diagnostics pass:
   - command: `get_errors` on the new and updated navigation files

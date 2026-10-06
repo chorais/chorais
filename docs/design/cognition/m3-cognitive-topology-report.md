@@ -5,7 +5,7 @@
 | Tranche | HITL-3 / Batch M |
 | Phase | M.3.2 — Hybrid Lineage Feasibility & Execution-Boundary Validation (WS F) |
 | Executor | Zed (GC) |
-| Authority | Calum (figurativelycthulhu, tech lead) |
+| Authority | fig (figurativelycthulhu, tech lead) |
 | Status | EVIDENCE COMPLETE — READ-ONLY — M-S7 PAUSE |
 | Mutations performed | None |
 | Date | 2026-09-29 |

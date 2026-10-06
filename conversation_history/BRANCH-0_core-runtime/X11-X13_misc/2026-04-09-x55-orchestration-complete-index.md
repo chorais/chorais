@@ -2,7 +2,7 @@
 
 **Date**: April 9, 2026  
 **Status**: C.1-C.29 complete; C.30+ planned  
-**Authoritative Records Location**: `/home/calum/dev/chorus/conversation_history/`
+**Authoritative Records Location**: `$PROJECT_ROOT/conversation_history/`
 
 ## Quick Reference: Completed Tickets
 

@@ -1,7 +1,7 @@
 # Batch M / M.3.0 — Cognition Runtime Attachment Map
 
 - **Phase:** M.3.0-C (Runtime Attachment) + M.3.0-E (Runtime Orchestration Investigation) + governance constraint extraction — read-only analysis; no mutations
-- **Tranche:** HITL-3 / Batch M · **Tech lead:** Calum (figurativelycthulhu) · **Executor:** Zed (GC)
+- **Tranche:** HITL-3 / Batch M · **Tech lead:** fig (figurativelycthulhu) · **Executor:** Zed (GC)
 - **Date:** 2026-09-28
 - **Status:** COMPLETE — input to M-S7 pause review · HEAD `63593db` (M.1/M.2.1 work uncommitted in working tree)
 - **Standing rules:** M-S8 · M-S9 · M-S10 · C-Q1 · C-Q6
@@ -274,4 +274,4 @@ Constraint list binding any future cognition attachment — cognition execution 
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead) — M-S7 review requested on `m3-mutation-proposals.md`
+**For:** fig (figurativelycthulhu, tech lead) — M-S7 review requested on `m3-mutation-proposals.md`

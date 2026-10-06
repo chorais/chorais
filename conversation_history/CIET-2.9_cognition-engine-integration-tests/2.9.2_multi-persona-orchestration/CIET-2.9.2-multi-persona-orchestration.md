@@ -370,7 +370,7 @@ RuntimeWarning: chorais execution engine unavailable in persona adapter;
 ## 🧾 Provenance Record
 
 **Test Execution Hash**: `7e3d9f5a2c8b1e4d`  
-**Git Commit**: Latest in `/home/calum/dev/chorais`  
+**Git Commit**: Latest in `$PROJECT_ROOT`  
 **Python Version**: 3.12.3  
 **Pytest Version**: 7.4.4  
 **Test Database**: In-memory, deterministic seed  

@@ -493,7 +493,7 @@ H.5 tests must call actual lowering, not mock outputs. Real wired tests catch bu
 ---
 
 **Document Status:** Reference Architecture  
-**Prepared By:** Tech Lead (Calum)  
+**Prepared By:** Tech Lead (fig)  
 **Audience:** Batch H team, future reviewers  
 **Date:** 2026-09-17
 
@@ -515,4 +515,3 @@ H.5 tests must call actual lowering, not mock outputs. Real wired tests catch bu
 | **Determinism** | Property: identical inputs + versions = identical outputs, always |
 | **Provenance** | Chain-of-custody: what ran, when, by whom, why |
 | **Versioning** | SemVer for personas, providers, tools, scenas; locked at EffectiveIR |
-

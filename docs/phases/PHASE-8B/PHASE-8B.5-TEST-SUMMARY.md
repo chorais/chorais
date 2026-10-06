@@ -135,10 +135,10 @@ Phase 8B.5 implements comprehensive testing for the Phase 8B envelope/versioning
 
 ## Test Logs
 
-- Unit tests: `/home/calum/dev/chorais/reports/phase8b_tests/unit_tests.log`
-- Integration tests: `/home/calum/dev/chorais/reports/phase8b_tests/integration_tests.log`
-- E2E tests: `/home/calum/dev/chorais/reports/phase8b_tests/e2e_tests.log`
-- CLI tests: `/home/calum/dev/chorais/reports/phase8b_tests/cli_tests.log`
+- Unit tests: `$PROJECT_ROOT/reports/phase8b_tests/unit_tests.log`
+- Integration tests: `$PROJECT_ROOT/reports/phase8b_tests/integration_tests.log`
+- E2E tests: `$PROJECT_ROOT/reports/phase8b_tests/e2e_tests.log`
+- CLI tests: `$PROJECT_ROOT/reports/phase8b_tests/cli_tests.log`
 
 ## Compliance Summary
 

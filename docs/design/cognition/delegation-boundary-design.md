@@ -5,7 +5,7 @@
 | **Status** | RULED — all M.4.0 decisions ruled 2026-09-29 (Q-M4-1 → Option C; D-1…D-7, D-9, D-10 APPROVED; D-8 APPROVED IN DESIGN, final ratification during implementation review) · consolidated under M.4.1 Design Consolidation |
 | **Date** | 2026-09-29 |
 | **Tranche** | HITL-3 / Batch M — Phase M.4.0 (DESIGN MODE) |
-| **Authority** | Calum (figurativelycthulhu, tech lead) — rulings required |
+| **Authority** | fig (figurativelycthulhu, tech lead) — rulings required |
 | **Executor** | Zed (GC) |
 | **Governing ADR** | `docs/adr/ADR-0092-ownership-boundaries-and-cognition-delegation.md` (Ratified, 2026-09-29) |
 | **Related** | ADR-0092; `docs/design/cognition/m3-hybrid-lineage-feasibility.md`; `m3-execution-boundary-map.md`; `m3-arbitration-capability-analysis.md`; `m3-cognitive-topology-report.md`; `m3-cognition-cli-alignment.md`; `docs/design/ir/state-of-the-union.md`; `docs/design/ir/round-trip-seams.md`; session log §16 (`conversation_history/HITL-3/Batch-M/session-log.md`) |
@@ -1180,5 +1180,5 @@ Recorded substantially as issued (full record: session log §16.13).
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead)
+**For:** fig (figurativelycthulhu, tech lead)
 **Scope:** HITL-3 Batch M — M.4.0/M.4.1 Delegation Boundary Design & Implementation Readiness (DESIGN MODE)

@@ -2,7 +2,7 @@
 
 **Batch:** HITL-3 / Batch M
 **Phase:** M.4.2 — Implementation Surface Ownership Review
-**Authority:** Calum (Tech Lead) — directive issued 2026-09-29
+**Authority:** fig (Tech Lead) — directive issued 2026-09-29
 **Executor:** Zed (GC)
 **Status:** COMPLETE — PAUSED UNDER M-S7 (analysis only; no code mutations performed)
 **Governing rulings in force:** ADR-0092 · M-S7 · M-S8 · M-S9 · M-S10 · C-Q1/AF-6 · C-Q6 · Q-M4-1 (NATOS Option C — not re-litigated) · D-1..D-10

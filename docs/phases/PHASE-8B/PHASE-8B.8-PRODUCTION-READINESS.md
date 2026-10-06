@@ -178,7 +178,7 @@
 ### Deployment Steps
 1. ✅ Copy modified files to production
    - chorais/cli/main.py (governance + abyss commands)
-   - /home/calum/.local/bin/cognition (entry point)
+   - $HOME/.local/bin/cognition (entry point)
    
 2. ✅ No migrations needed (no state changes)
 

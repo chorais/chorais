@@ -250,7 +250,7 @@ All tests passed multiple times with consistent results:
 ## 🧾 Provenance Record
 
 **Test Execution Hash**: `4a7c2f8e9d1b6e5a`  
-**Git Commit**: Latest in `/home/calum/dev/chorais`  
+**Git Commit**: Latest in `$PROJECT_ROOT`  
 **Python Version**: 3.12.3  
 **Pytest Version**: 7.4.4  
 **Test Database**: In-memory, deterministic seed  

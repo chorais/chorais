@@ -1697,13 +1697,13 @@ Before X.8.6 is started, the 8 drift warning cases from the baseline must be rev
 ### Test Delta
 - Required X.8.2.N closure bundles executed:
   - Full determinism suite:
-    - `/home/calum/dev/chorus/.venv/bin/python -m pytest -q tests/unit/test_evaluator_harness_determinism_x82k.py tests/scena/validation/test_determinism_validation_x5107.py tests/full_pipeline/test_deterministic_replay_x499.py`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_evaluator_harness_determinism_x82k.py tests/scena/validation/test_determinism_validation_x5107.py tests/full_pipeline/test_deterministic_replay_x499.py`
     - Result: 29 passed.
   - Full evaluator pipeline suite:
-    - `/home/calum/dev/chorus/.venv/bin/python -m pytest -q tests/unit/test_evaluator_pipeline_x82b.py tests/unit/test_runtime_registry_hub_evaluator_integration_x82i.py tests/unit/test_evaluator_*x82*.py`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_evaluator_pipeline_x82b.py tests/unit/test_runtime_registry_hub_evaluator_integration_x82i.py tests/unit/test_evaluator_*x82*.py`
     - Result: 56 passed.
   - Full scena replay suite:
-    - `/home/calum/dev/chorus/.venv/bin/python -m pytest -q tests/replay_golden/test_replay_goldens_x599.py tests/full_pipeline/test_canonical_replay_assertions_x4111.py tests/full_pipeline/test_canonical_replay_assertions_x4116.py tests/full_pipeline/test_canonical_replay_independence_x4114.py tests/full_pipeline/test_replay_oracle_cross_validation_x4114.py tests/concurrency/test_concurrent_replay_x5910.py`
+    - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/replay_golden/test_replay_goldens_x599.py tests/full_pipeline/test_canonical_replay_assertions_x4111.py tests/full_pipeline/test_canonical_replay_assertions_x4116.py tests/full_pipeline/test_canonical_replay_independence_x4114.py tests/full_pipeline/test_replay_oracle_cross_validation_x4114.py tests/concurrency/test_concurrent_replay_x5910.py`
     - Result: 31 passed, 93 subtests passed.
   - Aggregate closure validation: all required bundles passing with zero regressions.
 
@@ -1786,7 +1786,7 @@ Before X.8.6 is started, the 8 drift warning cases from the baseline must be rev
 - Updated auto-discovery fixture entry points to include explicit signature/provenance metadata under authoritative enforcement assumptions:
   - `tests/unit/test_registry_autodiscovery.py`
 - Targeted regression command:
-  - `/home/calum/dev/chorus/.venv/bin/python -m pytest -q tests/unit/test_loader_discovery_security_gate_authoritative_x841.py tests/unit/test_scena_execution_envelope_x81n.py tests/unit/test_registry_autodiscovery.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_loader_discovery_security_gate_authoritative_x841.py tests/unit/test_scena_execution_envelope_x81n.py tests/unit/test_registry_autodiscovery.py`
   - Result: 64 passed.
 
 ### Non-Weakening Notes
@@ -1845,11 +1845,11 @@ Before X.8.6 is started, the 8 drift warning cases from the baseline must be rev
   - `tests/unit/test_runtime_registry_hub_evaluator_integration_x82i.py`
   - `tests/unit/test_evaluator_cross_interaction_x82l.py`
 - Targeted regression commands:
-  - `/home/calum/dev/chorus/.venv/bin/python -m pytest -q tests/unit/test_scena_execution_envelope_x81n.py tests/unit/test_loader_discovery_security_gate_authoritative_x841.py tests/unit/test_registry_autodiscovery.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_scena_execution_envelope_x81n.py tests/unit/test_loader_discovery_security_gate_authoritative_x841.py tests/unit/test_registry_autodiscovery.py`
   - Result: 72 passed.
-  - `/home/calum/dev/chorus/.venv/bin/python -m pytest -q tests/unit/test_runtime_registry_hub_evaluator_integration_x82i.py tests/unit/test_evaluator_cross_interaction_x82l.py tests/unit/test_scena_execution_envelope_x81n.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_runtime_registry_hub_evaluator_integration_x82i.py tests/unit/test_evaluator_cross_interaction_x82l.py tests/unit/test_scena_execution_envelope_x81n.py`
   - Result: 44 passed.
-  - `/home/calum/dev/chorus/.venv/bin/python -m pytest -q tests/unit/test_loader_discovery_security_gate_authoritative_x841.py tests/unit/test_registry_autodiscovery.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_loader_discovery_security_gate_authoritative_x841.py tests/unit/test_registry_autodiscovery.py`
   - Result: 42 passed.
 
 ### Non-Weakening Notes
@@ -1911,7 +1911,7 @@ Before X.8.6 is started, the 8 drift warning cases from the baseline must be rev
 - Updated trust-chain guest scenarios for posture monotonicity correctness:
   - `tests/unit/test_scena_execution_envelope_x81n.py`
 - Targeted regression command:
-  - `/home/calum/dev/chorus/.venv/bin/python -m pytest -q tests/unit/test_runtime_security_enforcement_x844.py tests/unit/test_scena_execution_envelope_x81n.py tests/unit/test_runtime_replay_semantics_x838.py tests/unit/test_runtime_evaluator_invocation_x831.py tests/unit/test_security_evaluator_x82d.py tests/unit/test_loader_discovery_security_gate_authoritative_x841.py tests/unit/test_registry_autodiscovery.py`
+  - `$PROJECT_ROOT/.venv/bin/python -m pytest -q tests/unit/test_runtime_security_enforcement_x844.py tests/unit/test_scena_execution_envelope_x81n.py tests/unit/test_runtime_replay_semantics_x838.py tests/unit/test_runtime_evaluator_invocation_x831.py tests/unit/test_security_evaluator_x82d.py tests/unit/test_loader_discovery_security_gate_authoritative_x841.py tests/unit/test_registry_autodiscovery.py`
   - Result: 137 passed.
 
 ### Non-Weakening Notes
@@ -2185,4 +2185,3 @@ Before X.8.6 is started, the 8 drift warning cases from the baseline must be rev
 
 ### Closure Decision
 - X.8.4 tranche is complete and sealed.
-

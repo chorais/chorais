@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Authority** | Calum (Tech Lead) |
+| **Authority** | fig (Tech Lead) |
 | **Executor** | Zed (GC) |
 | **Batch / Tranche** | HITL-3 / Batch M — M.4.4 Implementation Mode |
 | **Stage** | S4 — Determinism Identity Lifecycle (sequencing: S1 → S2 → S3 → S6 → **S4**) |
@@ -306,4 +306,4 @@ approved sequencing (S1→S2→S3→S6→S4→**S7**→S5→S8).**
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead)
+**For:** fig (figurativelycthulhu, tech lead)

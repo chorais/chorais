@@ -6,7 +6,7 @@
 | **Date** | 2026-09-30 |
 | **Batch / Tranche** | HITL-3 / Batch M — Phase M.4.4 (Implementation Mode) |
 | **Stage** | S8 — Provider-invoker authority retirement (R2; R3; approved sequencing position 8 — FINAL stage) |
-| **Authority** | Calum (figurativelycthulhu, tech lead) |
+| **Authority** | fig (figurativelycthulhu, tech lead) |
 | **Executor** | Zed (GC) |
 | **Authorisation** | M.4.4 implementation directive (S5-acceptance advancement ruling, 2026-09-30): S8 authorised under the binding S8 conditions (one runtime / one bridge / one provider authority / one execution authority; retire only after ownership verified; friction → extend authoritative ownership); M-S7 lifted for authorised surfaces only; M.4.2 ownership review authoritative |
 
@@ -342,4 +342,4 @@ Awaiting tech-lead review of:
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead)
+**For:** fig (figurativelycthulhu, tech lead)

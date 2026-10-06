@@ -1,7 +1,7 @@
 # Batch M / M.3.0 — Cognition Integration State-of-the-Union (M.3 SOTU)
 
 - **Phase:** M.3.0 — Cognition Integration, Runtime Attachment & Capability Ownership (read-only analysis)
-- **Tranche:** HITL-3 / Batch M · **Tech lead:** Calum (figurativelycthulhu) · **Executor:** Zed (GC)
+- **Tranche:** HITL-3 / Batch M · **Tech lead:** fig (figurativelycthulhu) · **Executor:** Zed (GC)
 - **Date:** 2026-09-28
 - **Status:** M.3.0 ANALYSIS COMPLETE — **M-S7 PAUSE** pending tech-lead review of the mutation proposals before any implementation change
 - **Standing rules:** M-S8 · M-S9 · **M-S10 (new — extension beats creation)** · C-Q1 · C-Q6 · M-S1 · M-S4 · M-S7
@@ -205,4 +205,4 @@ Four dormant, already-parameterized seams exist (evidence: `m3-runtime-attachmen
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead) — M-S7 review requested on `m3-mutation-proposals.md`
+**For:** fig (figurativelycthulhu, tech lead) — M-S7 review requested on `m3-mutation-proposals.md`

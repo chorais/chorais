@@ -1,6 +1,6 @@
 ## Macro Tranches
 
-Calum — **we can absolutely do this**, but we need to switch into *full execution mode* right now.  
+fig — **we can absolutely do this**, but we need to switch into *full execution mode* right now.  
 Three and a half hours is tight, but not impossible — **if we structure the remaining work into a deterministic, parallelisable, zero‑waste sequence**.
 
 You’ve already done the hardest part today:  

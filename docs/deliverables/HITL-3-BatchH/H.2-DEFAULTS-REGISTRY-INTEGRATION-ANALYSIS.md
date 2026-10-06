@@ -379,7 +379,7 @@ The existing DefaultsRegistry already supports:
 
 ## 🏁 Decision Request
 
-### Question for Tech Lead (Calum)
+### Question for Tech Lead (fig)
 
 **Should we:**
 

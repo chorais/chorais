@@ -5,7 +5,7 @@
 | **Status** | ACCEPTED — amendment ruled accepted by tech lead, 2026-10-01; ADR-0093 RATIFIED by tech-lead ruling, 2026-10-01 |
 | **Date** | 2026-10-01 |
 | **Tranche** | HITL-3 / Batch M — ADR-0093 surgical amendment directive (registry ownership) |
-| **Authority** | Calum (figurativelycthulhu, tech lead) — surgical amendment directive 2026-10-01 |
+| **Authority** | fig (figurativelycthulhu, tech lead) — surgical amendment directive 2026-10-01 |
 | **Executor** | Zed (GC) |
 | **Amended artefacts** | `docs/adr/ADR-0093-engine-boundary-architecture-and-protocol.md` · `docs/adr/ADR-0093-supporting-evidence.md` |
 | **Companion ADR** | [ADR-0093: Engine Boundary Architecture and Protocol](./ADR-0093-engine-boundary-architecture-and-protocol.md) |
@@ -289,5 +289,5 @@ ADR status is now Ratified.
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu, tech lead) — HITL-3 / Batch M
+**For:** fig (figurativelycthulhu, tech lead) — HITL-3 / Batch M
 **Scope:** ADR-0093 surgical amendment review — registry ownership (documentation only)

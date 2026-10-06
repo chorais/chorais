@@ -351,11 +351,10 @@ This is the most thoroughly planned tranche in Chorais history:
 
 ---
 
-**Prepared by:** Calum Shaw-MacKay (Tech Lead)  
+**Prepared by:** fig Shaw-MacKay (Tech Lead)  
 **Date:** 2026-09-17  
 **Status:** Complete & Ready  
 **Duration Estimate:** 8–10 hours (Phase 1 → 6)  
 **Next Checkpoint:** Phase 1 complete (8 tests passing)
 
 **🚀 Ready to begin Phase 1!**
-

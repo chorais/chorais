@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Authority** | Calum (Tech Lead) |
+| **Authority** | fig (Tech Lead) |
 | **Executor** | Zed (GC) |
 | **Batch / Tranche** | HITL-3 / Batch M — M.4.4 Implementation Mode |
 | **Stage** | S6 — Renderer Query Wiring (pulled forward by R10, ahead of S4) |

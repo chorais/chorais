@@ -842,7 +842,6 @@ def test_persona_inheritance():
 
 ---
 
-**Document Owner:** Calum Shaw-MacKay (Tech Lead)  
+**Document Owner:** fig Shaw-MacKay (Tech Lead)  
 **Status:** Architecture complete; ready for implementation  
 **Next Action:** Begin Phase 1 (PersonaMetadataValidator)
-

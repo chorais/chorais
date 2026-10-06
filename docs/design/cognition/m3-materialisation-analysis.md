@@ -5,7 +5,7 @@
 | Tranche | HITL-3 / Batch M |
 | Phase | M.3.0 — Architectural Reframing Investigation |
 | Executor | Zed (GC) |
-| Authority | Calum (figurativelycthulhu, tech lead) |
+| Authority | fig (figurativelycthulhu, tech lead) |
 | Status | ANALYSIS COMPLETE — READ-ONLY — **M-S7 PAUSE** |
 | Mutations performed | **None** (analysis phase; mutation gate CLOSED) |
 | Date | 2026-09-29 |
