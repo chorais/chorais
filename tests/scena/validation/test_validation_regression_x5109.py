@@ -252,7 +252,7 @@ class TestX5109StructuralRegression(unittest.TestCase):
         )
         self.assertEqual(
             tuple(field.name for field in dataclasses.fields(ValidatedTransition)),
-            ("from_", "to", "index", "condition", "metadata", "is_valid", "error"),
+            ("from_", "to", "index", "condition", "kind", "metadata", "is_valid", "error"),
         )
         self.assertEqual(
             tuple(field.name for field in dataclasses.fields(ValidatedMetadata)),

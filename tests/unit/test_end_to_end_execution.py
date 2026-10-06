@@ -18,7 +18,7 @@ from typing import Any
 from chorais.execution.mock_engine import MockProviderBackend, MockProviderRegistry
 from chorais.execution.sync_engine import SyncExecutionEngine
 from chord.ir.types import (
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     ErrorRouteIR,
     EventRouteIR,
     InterpolatedStringIR,
@@ -27,7 +27,7 @@ from chord.ir.types import (
     NodeIR,
     NumberIR,
     NormalizedGraph,
-    PipeCallIR,
+    FilterCallIR,
     ReferenceIR,
     SignalIR,
     StringIR,
@@ -64,7 +64,7 @@ def _ir(
     event_routes: list[EventRouteIR] | None = None,
     error_routes: list[ErrorRouteIR] | None = None,
     assembly_signals: dict[str, SignalIR] | None = None,
-) -> EffectiveAssemblyIR:
+) -> AssemblyEffectiveIR:
     graph = NormalizedGraph(
         nodes=graph_nodes,
         edges=[],
@@ -73,7 +73,7 @@ def _ir(
         adjacency={node_id: [] for node_id in graph_nodes},
         reverse_adjacency={node_id: [] for node_id in graph_nodes},
     )
-    return EffectiveAssemblyIR(
+    return AssemblyEffectiveIR(
         name="e2e_execution",
         version="1.0.0",
         description="End-to-end execution test",
@@ -273,7 +273,7 @@ class TestEndToEndExecution(unittest.TestCase):
                 parts=[
                     InterpolationIR(
                         reference=ReferenceIR(path=["source", "echo"]),
-                        pipes=[PipeCallIR(name="upper", args=[])],
+                        pipes=[FilterCallIR(name="upper", args=[])],
                     )
                 ]
             )

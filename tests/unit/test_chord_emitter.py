@@ -19,7 +19,7 @@ from chord.ir.types import (
     ClusterEffectiveIR,
     DependencyIR,
     EdgeIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     ExpansionDependencyIR,
     ExpansionIR,
     GraphIR,
@@ -109,7 +109,7 @@ class TestChordEmitter(unittest.TestCase):
             hooks={"on_start": HookIR(name="on_start", body={"command": StringIR("notify")})},
             signals={"ready": SignalIR(name="ready", description="Ready")},
         )
-        ir = EffectiveAssemblyIR(
+        ir = AssemblyEffectiveIR(
             name="Main",
             version="1.0",
             description="demo",

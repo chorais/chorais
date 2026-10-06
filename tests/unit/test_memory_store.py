@@ -25,7 +25,7 @@ from chorais.execution.sync_engine import SyncExecutionEngine
 from chorais.execution.types import ExecutionContext
 from chord.ir.types import (
     BooleanIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     NodeIR,
     NormalizedGraph,
     NumberIR,
@@ -64,8 +64,8 @@ def _make_ir(
     nodes: list[str],
     node_memory: dict[str, dict] | None = None,
     name: str = "test",
-) -> EffectiveAssemblyIR:
-    """Build a minimal EffectiveAssemblyIR for integration tests."""
+) -> AssemblyEffectiveIR:
+    """Build a minimal AssemblyEffectiveIR for integration tests."""
     node_memory = node_memory or {}
     node_irs = {
         nid: NodeIR(
@@ -91,7 +91,7 @@ def _make_ir(
         adjacency={n: [] for n in nodes},
         reverse_adjacency={n: [] for n in nodes},
     )
-    return EffectiveAssemblyIR(
+    return AssemblyEffectiveIR(
         name=name,
         version="1.0.0",
         description="Test",
@@ -352,7 +352,7 @@ class TestMemoryStoreIntegration(unittest.TestCase):
             # We need to pre-seed the engine's context — but the engine
             # creates its own context in run().  We test pre-seeding by
             # passing a custom assembly IR whose effective memory seeds the
-            # store.  Since EffectiveAssemblyIR.memory is just metadata,
+            # store.  Since AssemblyEffectiveIR.memory is just metadata,
             # instead we verify via a "clear" on a slot that was pre-seeded
             # through a previous write.
             pass

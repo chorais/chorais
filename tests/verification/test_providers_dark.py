@@ -33,10 +33,32 @@ class _MockResponse:
         return False
 
 
-def test_dark_ollama_missing_model_config() -> None:
+def test_dark_ollama_missing_model_config(monkeypatch) -> None:
+    # O-2 ruling (tech-lead, M.5.3 review): this dark test must be sound
+    # regardless of Ollama's presence — (a) server not running, or (b) server
+    # running but the requested model cannot be loaded. In every scenario the
+    # acceptance criterion is identical: generate() returns a LOUD,
+    # distinguished Ollama failure marker, never fabricated output. Only the
+    # error differs by scenario:
+    #   (a) [ollama:curl_error] / [ollama:network_error] / [ollama:timeout]
+    #   (b) [ollama:http_error] (e.g. 404 model-not-found)
+    #   (c) clean env + unset model -> pre-flight [ollama:missing_config]
+    # The client falls back to OLLAMA_MODEL when model="", so the env var is
+    # neutralised to keep the requested state deterministic and the test
+    # hermetic (pre-flight fires before any network I/O). The marker-set
+    # assertion documents that ANY loud failure marker satisfies the
+    # criterion — presence or absence of a live server is irrelevant.
+    monkeypatch.delenv("OLLAMA_MODEL", raising=False)
     client = OllamaClient(model="", endpoint="http://localhost:11434/api/generate")
     output = client.generate({"prompt": "x"})
-    assert output.startswith("[ollama:missing_config]")
+    allowed = (
+        "[ollama:missing_config]",
+        "[ollama:http_error]",
+        "[ollama:curl_error]",
+        "[ollama:network_error]",
+        "[ollama:timeout]",
+    )
+    assert output.startswith(allowed), f"expected a loud ollama failure marker, got: {output!r}"
 
 
 def test_dark_vllm_missing_model_config() -> None:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from datetime import datetime, timezone
 
 import pytest
@@ -260,6 +261,29 @@ def test_replay_canonicalization_stage_is_deterministic() -> None:
     assert stage_a.security_divergence_aspects == ()
     assert stage_a.replay_conformance_gate is not None
     assert stage_a.replay_conformance_gate.gate_status == "pass"
+
+
+def test_replay_identity_hash_is_stable_across_fresh_hub_constructions() -> None:
+    """Q-M2.1-4 x8133 regression guard: determinism-hygiene pin.
+
+    Wall-clock lifecycle metadata stamped at hub construction must never
+    influence replay identity. Two fresh hubs built from identical logical
+    inputs must produce identical scena_hash and registry_hash even when
+    their constructions straddle a wall-clock second boundary (the ~1.1 s
+    pause guarantees that straddle, so this test fails deterministically
+    against the pre-fix behaviour).
+    """
+    request_a = build_default_replay_engine_request()
+    time.sleep(1.1)
+    request_b = build_default_replay_engine_request()
+
+    envelope_a = RuntimeReplayEngine().reconstruct_envelope(request_a)
+    envelope_b = RuntimeReplayEngine().reconstruct_envelope(request_b)
+
+    assert envelope_a.provenance.scena_hash == envelope_b.provenance.scena_hash
+    assert (
+        envelope_a.provenance.registry_hash == envelope_b.provenance.registry_hash
+    )
 
 
 def test_replay_canonicalization_stage_captures_divergence_classification() -> None:

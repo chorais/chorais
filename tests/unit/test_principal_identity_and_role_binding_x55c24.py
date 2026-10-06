@@ -7,7 +7,7 @@ from chord.errors import ChordIRError
 from chord.ir.types import (
     ChorusEffectiveIR,
     ClusterEffectiveIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     ListIR,
     MapIR,
     NormalizedGraph,

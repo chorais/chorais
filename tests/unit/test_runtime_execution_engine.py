@@ -7,7 +7,7 @@ from chord.ir.types import (
     AssemblyIR,
     ClusterIR,
     EdgeIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     GraphIR,
     ListIR,
     NodeIR,
@@ -46,7 +46,7 @@ def _cluster() -> ClusterIR:
     )
 
 
-def _assembly() -> EffectiveAssemblyIR:
+def _assembly() -> AssemblyEffectiveIR:
     node = NodeIR(
         id="n1",
         using="Analyst@1.0",
@@ -60,7 +60,7 @@ def _assembly() -> EffectiveAssemblyIR:
         hooks={},
         signals={},
     )
-    return EffectiveAssemblyIR(
+    return AssemblyEffectiveIR(
         name="A",
         version="1.0",
         description=None,

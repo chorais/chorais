@@ -5,7 +5,7 @@ from pathlib import Path
 
 from chord.ir.builder import IRBuilder
 from chord.ir.effective_builder import EffectiveIRBuilder
-from chord.ir.types import BooleanIR, ChorusEffectiveIR, EffectiveAssemblyIR, StringIR
+from chord.ir.types import BooleanIR, ChorusEffectiveIR, AssemblyEffectiveIR, StringIR
 from chord.ir.validator import IRValidator
 from chord.parser.ast import parse_chord_file
 
@@ -27,7 +27,7 @@ class TestChorusEffectiveIRFromFixtures(unittest.TestCase):
 
         self.assertIsInstance(effective, ChorusEffectiveIR)
         self.assertEqual(list(effective.assemblies.keys()), ["main"])
-        self.assertIsInstance(effective.assemblies["main"], EffectiveAssemblyIR)
+        self.assertIsInstance(effective.assemblies["main"], AssemblyEffectiveIR)
         self.assertEqual(effective.assemblies["main"].name, "Main")
         self.assertEqual(effective.routing, {})
 

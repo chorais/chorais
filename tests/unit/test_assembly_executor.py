@@ -7,7 +7,7 @@ from chorais.execution.mock_engine import MockProviderBackend, MockProviderRegis
 from chorais.execution.types import ExecutionContext
 from chord.ir.types import (
     EdgeIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     GraphIR,
     NameVersionRef,
     NodeIR,
@@ -59,8 +59,8 @@ def _make_assembly(
     edges: list[EdgeIR] | None = None,
     name: str = "TestAssembly",
     version: str = "1.0",
-) -> EffectiveAssemblyIR:
-    """Build an EffectiveAssemblyIR backed by a NormalizedGraph."""
+) -> AssemblyEffectiveIR:
+    """Build an AssemblyEffectiveIR backed by a NormalizedGraph."""
     all_edges = edges or []
     node_ids = list(nodes.keys())
 
@@ -82,7 +82,7 @@ def _make_assembly(
         reverse_adjacency=reverse_adjacency,
     )
 
-    return EffectiveAssemblyIR(
+    return AssemblyEffectiveIR(
         name=name,
         version=version,
         description=None,
@@ -329,7 +329,7 @@ class TestAssemblyExecutorInvalidGraphs(unittest.TestCase):
             adjacency={"n1": ["n2"], "n2": ["n1"]},
             reverse_adjacency={"n1": ["n2"], "n2": ["n1"]},
         )
-        assembly = EffectiveAssemblyIR(
+        assembly = AssemblyEffectiveIR(
             name="CyclicAssembly",
             version="1.0",
             description=None,
@@ -361,7 +361,7 @@ class TestAssemblyExecutorInvalidGraphs(unittest.TestCase):
             adjacency={"n1": [], "n2": []},
             reverse_adjacency={"n1": [], "n2": []},
         )
-        assembly = EffectiveAssemblyIR(
+        assembly = AssemblyEffectiveIR(
             name="BadAssembly",
             version="1.0",
             description=None,
@@ -417,7 +417,7 @@ class TestAssemblyExecutorGraphIR(unittest.TestCase):
             error_routes=[],
         )
 
-        assembly = EffectiveAssemblyIR(
+        assembly = AssemblyEffectiveIR(
             name="GraphIRAssembly",
             version="1.0",
             description=None,

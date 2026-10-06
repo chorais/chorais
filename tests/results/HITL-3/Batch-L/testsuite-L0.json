@@ -24,7 +24,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -68,7 +68,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -82,7 +82,7 @@ tests/integration/test_mesh_chaos_dashboard_x35.py:245: in test_cascade_metrics_
     assert dashboard_data['severity'] == "warning"  # 22.5% error rate
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E   AssertionError: assert 'critical' == 'warning'
-E     
+E
 E     - warning
 E     + critical
 ________ TestChaosAggregationForDashboard.test_chaos_stats_calculation _________
@@ -104,7 +104,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -140,7 +140,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -176,7 +176,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -219,7 +219,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -260,7 +260,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -295,7 +295,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -329,7 +329,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -361,7 +361,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -398,7 +398,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -438,7 +438,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -467,7 +467,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -495,7 +495,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -509,19 +509,19 @@ ___ TestDistributedRequestEnvelope.test_envelope_integrity_hash_determinism ____
 tests/unit/distributed/endpoints/test_distributed_base_x27.py:165: in test_envelope_integrity_hash_determinism
     assert envelope1.integrity_hash() == envelope2.integrity_hash()
 E   AssertionError: assert '014840a5cd44...ecd392c319b3f' == 'ab7cabd2a7af...b749832375007'
-E     
+E
 E     - ab7cabd2a7af018f81b3e2cdaa50342d92a576c807ab58817e8b749832375007
 E     + 014840a5cd44daebd8126f4374e784395ac95cccba655c086f7ecd392c319b3f
 ___ TestDistributedResponseEnvelope.test_response_integrity_hash_determinism ___
 tests/unit/distributed/endpoints/test_distributed_base_x27.py:327: in test_response_integrity_hash_determinism
     assert response1.integrity_hash() == response2.integrity_hash()
 E   AssertionError: assert '13c882ba6ba2...5988768c1cc24' == '78c4ff505fdf...1e469cf96232e'
-E     
+E
 E     - 78c4ff505fdf0b2fb45c1326334b4aae41e66e84aeda753fe021e469cf96232e
 E     + 13c882ba6ba23de0b056cc176ff1c62ae0fe1544bcfd43f72625988768c1cc24
 =============================== warnings summary ===============================
 chorais/distributed/endpoints/contracts.py:23
-  /Users/calum.shaw-mackay/dev/chorais/chorais/distributed/endpoints/contracts.py:23: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed
+  $HOME/dev/chorais/chorais/distributed/endpoints/contracts.py:23: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed
 
 Test: tests/unit/distributed/endpoints/test_distributed_provenance_x27.py::<multiple>
 Status: FAILED
@@ -532,7 +532,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -574,7 +574,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -616,7 +616,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -648,7 +648,7 @@ tests/unit/distributed/endpoints/test_distributed_governance_x27.py:39: in test_
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .venv/lib/python3.12/site-packages/httpx/_client.py:1014: in _send_single_request
     response = transport.handle_request(request)
- 
+
 
 Test: tests/unit/distributed/endpoints/test_distributed_safety_x27.py::<multiple>
 Status: FAILED
@@ -659,7 +659,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -695,7 +695,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -712,7 +712,7 @@ E   assert False
 E    +  where False = any(<generator object TestCompatibilityChecker.test_check_multi_schema_compatibility_partial_incompatible.<locals>.<genexpr> at 0x109058e10>)
 =============================== warnings summary ===============================
 tests/unit/distributed/schema/test_schema_compatibility_x27.py: 17 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/distributed/schema/compatibility.py:217: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/distributed/schema/compatibility.py:217: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp_utc=datetime.utcnow().isoformat() + "Z",
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
@@ -730,7 +730,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -755,7 +755,7 @@ chorais/distributed/schema/versioning.py:44: in to_dict
 E   NameError: name 'component_a' is not defined
 =============================== warnings summary ===============================
 tests/unit/distributed/schema/test_schema_versioning_x27.py: 14 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/distributed/schema/base.py:161: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/distributed/schema/base.py:161: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp_utc=datetime.utcnow().isoformat() + "Z",
 
 tests/unit/distributed/schema/test_schema_versioning_x27.py::TestSchemaVersionMa
@@ -769,7 +769,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -804,7 +804,7 @@ tests/unit/distributed/endpoints/test_distributed_execution_x27.py:47: in test_e
     return self.send(request, auth=auth, follow_redirects=follow_redirects)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .venv/lib/python3.12/site-packages/httpx/_client.py:914: in send
- 
+
 
 Test: tests/test_golden_runtime.py::<multiple>
 Status: FAILED
@@ -815,7 +815,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -850,7 +850,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -880,7 +880,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -918,7 +918,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -953,7 +953,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -993,7 +993,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1026,7 +1026,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1040,14 +1040,14 @@ _____________ TestDriftObservation.test_observation_canonical_hash _____________
 tests/unit/test_drift_detection_framework_x28.py:120: in test_observation_canonical_hash
     assert obs1.canonical_hash() == obs2.canonical_hash()
 E   AssertionError: assert 'f6c4b0cc89cf...1ea545d809b01' == '7a41778c619b...afaef3de36c11'
-E     
+E
 E     - 7a41778c619b755a6434e212c8827ce89014d5abd5939d7caf3afaef3de36c11
 E     + f6c4b0cc89cf2c1ea258ca93f030aa45500129727e103c49c601ea545d809b01
 _________________ TestDriftContext.test_context_canonical_hash _________________
 tests/unit/test_drift_detection_framework_x28.py:170: in test_context_canonical_hash
     assert context1.canonical_hash() == context2.canonical_hash()
 E   AssertionError: assert 'eda81d118495...46c64d5766392' == 'dc444b28cec5...c91013f0cb258'
-E     
+E
 E     - dc444b28cec5863805229ff137a86e95e60d3072a96c36d740ac91013f0cb258
 E     + eda81d118495c5e9b7c0144faabff5ff1f93aecf08d1fd980dc46c64d5766392
 __________ TestSchemaVersionDriftDetector.test_version_skew_two_nodes __________
@@ -1065,7 +1065,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1096,7 +1096,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1109,12 +1109,12 @@ _____________ test_replay_canonicalization_stage_is_deterministic ______________
 tests/unit/test_runtime_replay_engine_x8133.py:253: in test_replay_canonicalization_stage_is_deterministic
     assert stage_a.canonical_payload() == stage_b.canonical_payload()
 E   AssertionError: assert {'replay_resu...: 'pass', ...} == {'replay_resu...: 'pass', ...}
-E     
+E
 E     Omitting 9 identical items, use -vv to show
 E     Differing items:
 E     {'behavioral_equivalence_class': '810e9c0703e0876aa1e34563ffc8fa2e8ef40f765c6f36f02b0cc5147e0da3d1'} != {'behavioral_equivalence_class': '2926a0ff6fba806a0e371b59fccd9c644ef0246b1836073f2ebf1d7527e83517'}
 E     {'continuity_matrix': {'entries': [{'scenario_id': 'baseline_primary', 'continuity_status': 'pass', 'diagnostic_count'...verged': 0, 'diagnostic_count': 0}, 'matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a'}} != {'continuity_matrix': {'entries': [{'scenario_id': 'baseline_primary'...
-E     
+E
 E     ...Full output truncated (6 lines hidden), use '-vv' to show
 =========================== short test summary info ============================
 FAILED tests/unit/test_runtime_replay_engine_x8133.py::test_replay_canonicalization_stage_is_deterministic
@@ -1130,7 +1130,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1149,7 +1149,7 @@ E    +  where 5 = len({'25e9d23f084e6f930446ae5f7704fabaf4d1802ce9246cda1d847fa0
 E    +    where {'25e9d23f084e6f930446ae5f7704fabaf4d1802ce9246cda1d847fa03fd281d3', '45967ce6515fb4c3a085d0c577e9d480d1158fefcb872f43...4f7b4c4643fec708f71678a865bebcaca4b020a3338b369cc', 'c1dc0d568bbf43c7635743bd4ed44cf08f7c46de4b8a518de4c4b9a18e2065f0'} = set(['7ec535cf321dca74f7b4c4643fec708f71678a865bebcaca4b020a3338b369cc', '45967ce6515fb4c3a085d0c577e9d480d1158fefcb872f43...7635743bd4ed44cf08f7c46de4b8a518de4c4b9a18e2065f0', '25e9d23f084e6f930446ae5f7704fabaf4d1802ce9246cda1d847fa03fd281d3'])
 _ TestHighConcurrencyMetadataAlignment.test_high_concurrency_metadata_zero_drift _
 tests/unit/test_stress_test_alignment_pass_3_x1023.py:311: in test_high_concurrency_metadata_zero_drift
-    assert len(set(hashes)) == 1, "Zero-drift tolerance violated in 
+    assert len(set(hashes)) == 1, "Zero-drift tolerance violated in
 
 Test: tests/unit/web/live/test_live_events_x27.py::<multiple>
 Status: FAILED
@@ -1160,7 +1160,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1200,7 +1200,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1239,7 +1239,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1281,7 +1281,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1321,7 +1321,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1363,7 +1363,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1406,7 +1406,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1448,7 +1448,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1480,7 +1480,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1503,11 +1503,11 @@ tests/unit/web/mesh/test_mesh_live_ws_x33.py:87: in test_send_error
 E   TypeError: SecurityEnvelopeRequest.__init__() got an unexpected keyword argument 'roles'
 =============================== warnings summary ===============================
 .venv/lib/python3.12/site-packages/fastapi/testclient.py:1
-  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  $HOME/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
 .venv/lib/python3.12/site-packages/starlette/testclient.py:53
-  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWar
+  $HOME/dev/chorais/.venv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWar
 
 Test: tests/unit/web/plugins/test_plugin_metadata_endpoint_x27.py::<multiple>
 Status: FAILED
@@ -1518,7 +1518,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1543,7 +1543,7 @@ E   AssertionError: assert 3 == 2
 E    +  where 3 = len([{'name': 'p1', 'version': '1.0.0', 'description': 'P1', 'roles': ['viewer'], ...}, {'name': 'p2', 'version': '1.0.0',...erator', 'admin'], ...}, {'name': 'p3', 'version': '1.0.0', 'description': 'P3', 'roles': ['viewer', 'operator'], ...}])
 =============================== warnings summary ===============================
 .venv/lib/python3.12/site-packages/fastapi/testclient.py:1
-  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is depreca
+  $HOME/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is depreca
 
 Test: tests/unit/web/security/test_deployment_tls_x27.py::<multiple>
 Status: FAILED
@@ -1554,7 +1554,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1595,7 +1595,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1625,7 +1625,7 @@ tests/unit/web/security/test_security_csrf_x27.py:81: in test_validate_token_suc
 E   AttributeError: 'CSRFTokenManager' object has no attribute 'issue_token'
 ________ TestCSRFTokenManager.test_validate_token_failure_wrong_session ________
 tests/unit/web/security/test_security_csrf_x27.py:88: in test_validate_token_failure_wrong_session
- 
+
 
 Test: tests/unit/web/security/test_security_rate_limit_x27.py::<multiple>
 Status: FAILED
@@ -1636,7 +1636,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1675,7 +1675,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1715,7 +1715,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1745,7 +1745,7 @@ tests/unit/web/test_plugin_web_rbac_x27.py:221: in test_returns_dicts
     result = service.get_plugins_for_user(['viewer'])
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 chorais/web/plugin_ui_service.py:83: in get_plugins_for_user
-  
+
 
 Test: tests/unit/web/test_plugin_web_yaml_schema_x27.py::<multiple>
 Status: FAILED
@@ -1756,7 +1756,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -1795,7 +1795,7 @@ Suggestion: Check assertion errors and test logic
 STDOUT:
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function

@@ -13,7 +13,7 @@ from chord.ir.normalizer import (
 )
 from chord.ir.types import (
     EdgeIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     ErrorRouteIR,
     EventRouteIR,
     GraphIR,
@@ -38,7 +38,7 @@ def _node(node_id: str) -> NodeIR:
     )
 
 
-def _effective_assembly() -> EffectiveAssemblyIR:
+def _effective_assembly() -> AssemblyEffectiveIR:
     nodes = {
         "n1": _node("n1"),
         "n2": _node("n2"),
@@ -51,7 +51,7 @@ def _effective_assembly() -> EffectiveAssemblyIR:
         event_routes=[EventRouteIR(event="start", target="n1")],
         error_routes=[ErrorRouteIR(source="any", target="n3")],
     )
-    return EffectiveAssemblyIR(
+    return AssemblyEffectiveIR(
         name="Main",
         version="1.0",
         description=None,

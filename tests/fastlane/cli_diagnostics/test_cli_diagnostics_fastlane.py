@@ -105,6 +105,6 @@ def test_snapshot_scena_ir_and_effective_ir_dumps_are_stable() -> None:
     ir_payload = _extract_json_payload(ir_output)
     eff_payload = _extract_json_payload(eff_output)
 
-    assert _digest(scena_payload) == "8a09acb641d801f758fcd09a685220e06740dbeea974dbdc4a127da3f1e1f4c9"
+    assert _digest(scena_payload) == "a661e297f5608c701d7ee83d46fed54fcb5fef79455cb2becb78406b833b0b69"
     assert _digest(ir_payload) == "4d87a0c38483d7b5fa81775cc237ed2bba783c0c07c8e929cca92079e564953c"
     assert _digest(eff_payload) == "97b47cb28f8b627013202e6d4193e1f7df76f89dba201c8db9aac87b74556a40"

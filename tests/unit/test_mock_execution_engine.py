@@ -11,7 +11,7 @@ from chorais.execution.mock_engine import (
     MockProviderRegistry,
 )
 from chord.ir.types import (
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     NodeIR,
     NormalizedGraph,
     StringIR,
@@ -34,7 +34,7 @@ def _create_test_node(node_id: str, provider: str = "openai", model: str = "gpt-
     )
 
 
-def _create_test_effective_ir(node_ids: list[str]) -> EffectiveAssemblyIR:
+def _create_test_effective_ir(node_ids: list[str]) -> AssemblyEffectiveIR:
     nodes = {node_id: _create_test_node(node_id) for node_id in node_ids}
     graph = NormalizedGraph(
         nodes=node_ids,
@@ -44,7 +44,7 @@ def _create_test_effective_ir(node_ids: list[str]) -> EffectiveAssemblyIR:
         adjacency={node_id: [] for node_id in node_ids},
         reverse_adjacency={node_id: [] for node_id in node_ids},
     )
-    return EffectiveAssemblyIR(
+    return AssemblyEffectiveIR(
         name="test_assembly",
         version="v1",
         description="mock test",

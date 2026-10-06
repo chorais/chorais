@@ -1271,6 +1271,7 @@
         "condition": "ok",
         "from_": "ingest",
         "index": 0,
+        "kind": "default",
         "metadata": {
           "origin": {
             "ast_path": "metadata",
@@ -1296,6 +1297,7 @@
         "condition": null,
         "from_": "ingest",
         "index": 1,
+        "kind": "default",
         "metadata": {
           "origin": {
             "ast_path": "stages[0].uses.macro_a[0].body.transitions[0]",
@@ -1327,6 +1329,7 @@
         "condition": null,
         "from_": "ingest__macro_a__1__a",
         "index": 2,
+        "kind": "default",
         "metadata": {
           "origin": {
             "ast_path": "stages[0].uses.macro_a[0].body.stages[0].uses.macro_b[0].body.transitions[0]",

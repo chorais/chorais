@@ -1,11 +1,14 @@
 """Phase 8B.9 Integration Tests — Comprehensive Coverage.
 
-Tests all 5 Phase 8B.9 components:
+Tests the 4 live Phase 8B.9 components:
 1. Abyss backend storage
 2. Governance analytics engine
-3. Cognition engine integration
-4. Mesh propagation with version tracking
-5. Provider integration with version negotiation
+3. Mesh propagation with version tracking
+4. Provider integration with version negotiation
+
+The fifth Phase 8B.9 component (cognition engine integration) was retired in
+M.4.4/S5 under D-10/R6/R9: the pseudo-envelope pipeline is replaced by the
+ADR-0092 delegation bridge (see docs/design/cognition/delegation-boundary-design.md).
 """
 
 import pytest
@@ -20,16 +23,13 @@ from chorais.governance.analytics_engine import (
     ComplianceAuditor, DriftDetector, SLOMonitor, GovernanceInspector,
     ComplianceLevel, SLOMetric,
 )
-from cognition.execution_integration import (
-    CognitionSemanticPipeline, CognitionTraceHandler, get_cognition_registry,
-)
 from chorais.execution.mesh_propagation import (
     MeshPropagationTracker, DistributedExecutionCoordinator,
     MeshNode, VersionRequirement, PropagationMode,
 )
 from chorais.providers.version_negotiation import (
-    ProviderRegistry, ProviderCapabilities, ProviderVersion, ProviderType,
-    VersionNegotiator, ProviderInvoker,
+    ProviderCapabilities, ProviderVersion, ProviderType,
+    VersionNegotiator,
 )
 
 
@@ -227,59 +227,6 @@ class TestGovernanceAnalytics:
 
 
 # ============================================================================
-# COGNITION ENGINE INTEGRATION TESTS
-# ============================================================================
-
-class TestCognitionIntegration:
-    """Test cognition engine integration."""
-    
-    def test_semantic_pipeline_execution(self):
-        """Test full semantic pipeline."""
-        pipeline = CognitionSemanticPipeline()
-        
-        pipeline.initialize(
-            envelope_version=2,
-            execution_id="exec_123",
-            namespace="test",
-            cli_source="chorais.trace",
-        )
-        
-        data = {
-            "execution_id": "exec_123",
-            "trace": [{"timestamp": "2026-09-10T00:00:00Z", "event": "start"}],
-        }
-        
-        result = pipeline.execute(data)
-        
-        assert result["envelope_version"] == 2
-        assert result["execution_id"] == "exec_123"
-        assert result["namespace"] == "test"
-        assert "runtime_result" in result
-    
-    def test_cognition_trace_handler(self):
-        """Test cognition-enhanced trace handler."""
-        handler = CognitionTraceHandler()
-        
-        result = handler.handle(
-            trace_data={"events": []},
-            envelope_version=1,
-            namespace="default",
-            execution_id="exec_123",
-        )
-        
-        assert result["envelope_version"] == 1
-        assert result["cli_source"] == "chorais.trace"
-    
-    def test_cognition_registry(self):
-        """Test cognition integration registry."""
-        registry = get_cognition_registry()
-        
-        handler = registry.get_handler("trace")
-        assert handler is not None
-        assert hasattr(handler, "handle")
-
-
-# ============================================================================
 # MESH PROPAGATION TESTS
 # ============================================================================
 
@@ -389,57 +336,6 @@ class TestProviderIntegration:
             CompatibilityStatus.COMPATIBLE.value,
             CompatibilityStatus.DEGRADED.value,
         ]
-    
-    def test_provider_registry(self):
-        """Test provider registry."""
-        registry = ProviderRegistry()
-        
-        caps = ProviderCapabilities(
-            provider_id="provider_1",
-            provider_type=ProviderType.INFERENCE,
-            version=ProviderVersion(major=1, minor=0, patch=0),
-            features=["feature_1", "feature_2"],
-        )
-        
-        registry.register_provider(caps)
-        
-        retrieved = registry.get_provider("provider_1")
-        assert retrieved == caps
-    
-    def test_provider_invoker(self):
-        """Test provider invoker with version negotiation."""
-        registry = ProviderRegistry()
-        
-        # Register providers
-        producer = ProviderCapabilities(
-            provider_id="producer_1",
-            provider_type=ProviderType.INFERENCE,
-            version=ProviderVersion(major=1, minor=0, patch=0),
-            envelope_versions_supported=[1, 2],
-        )
-        
-        consumer = ProviderCapabilities(
-            provider_id="consumer_1",
-            provider_type=ProviderType.ANALYTICS,
-            version=ProviderVersion(major=1, minor=0, patch=0),
-            envelope_versions_supported=[1, 2],
-        )
-        
-        registry.register_provider(producer)
-        registry.register_provider(consumer)
-        
-        invoker = ProviderInvoker(registry)
-        
-        result = invoker.invoke(
-            producer_id="producer_1",
-            consumer_id="consumer_1",
-            operation="test_op",
-            data={"test": "data"},
-            envelope_version=1,
-        )
-        
-        assert result["status"] == "success"
-        assert "invocation" in result
 
 
 # ============================================================================
@@ -470,12 +366,7 @@ class TestPhase8B9Integration:
         context = {"cli_info": {"flags": ["envelope_version", "namespace", "output_format", "no_color"]}}
         report = auditor.audit(context)
         
-        # 3. Run cognition pipeline
-        pipeline = CognitionSemanticPipeline()
-        pipeline.initialize(1, "exec_123", "integration_test", "chorais.trace")
-        inference = pipeline.execute({"data": "test"})
-        
-        # 4. Create mesh nodes
+        # 3. Create mesh nodes
         tracker = MeshPropagationTracker()
         node = MeshNode(
             node_id="integration_node",
@@ -486,20 +377,9 @@ class TestPhase8B9Integration:
         )
         tracker.register_node(node)
         
-        # 5. Register providers
-        registry = ProviderRegistry()
-        provider = ProviderCapabilities(
-            provider_id="integration_provider",
-            provider_type=ProviderType.INFERENCE,
-            version=ProviderVersion(major=1, minor=0, patch=0),
-        )
-        registry.register_provider(provider)
-        
         # Verify all components worked
         assert report["overall_level"] == ComplianceLevel.COMPLIANT.value
-        assert inference["envelope_version"] == 1
         assert tracker.nodes["integration_node"] is not None
-        assert registry.get_provider("integration_provider") is not None
 
 
 if __name__ == "__main__":

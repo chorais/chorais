@@ -9,7 +9,7 @@ from chorais.execution.mock_engine import (
 )
 from chorais.execution.sync_engine import SyncExecutionEngine
 from chorais.execution.types import ExecutionContext
-from chord.ir.types import EffectiveAssemblyIR, NodeIR, NormalizedGraph, StringIR
+from chord.ir.types import AssemblyEffectiveIR, NodeIR, NormalizedGraph, StringIR
 
 
 def _make_node(node_id: str) -> NodeIR:
@@ -28,7 +28,7 @@ def _make_node(node_id: str) -> NodeIR:
     )
 
 
-def _make_ir(nodes: dict[str, NodeIR]) -> EffectiveAssemblyIR:
+def _make_ir(nodes: dict[str, NodeIR]) -> AssemblyEffectiveIR:
     graph = NormalizedGraph(
         nodes=list(nodes.keys()),
         edges=[],
@@ -37,7 +37,7 @@ def _make_ir(nodes: dict[str, NodeIR]) -> EffectiveAssemblyIR:
         adjacency={node_id: [] for node_id in nodes},
         reverse_adjacency={node_id: [] for node_id in nodes},
     )
-    return EffectiveAssemblyIR(
+    return AssemblyEffectiveIR(
         name="trace_test",
         version="1.0.0",
         description="Trace context test",

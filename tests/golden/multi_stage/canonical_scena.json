@@ -81,7 +81,7 @@
       "severity": "error"
     }
   ],
-  "hash": "2d72af4ea5cdc63542f45e0442468c048c400d81b2fa32ee30eed4dc727339af",
+  "hash": "46ac4e42bb9354d699ccaaba894424395e4299e1c716612e38117ba3e125ca87",
   "metadata": {
     "errors": [],
     "schema": null,
@@ -487,7 +487,7 @@
         "source_type": "ast"
       },
       "to": "Process",
-      "type": "default"
+      "type": "goto"
     },
     {
       "condition": "is_done",
@@ -507,7 +507,7 @@
         "source_type": "ast"
       },
       "to": "Done",
-      "type": "default"
+      "type": "conditional"
     },
     {
       "condition": null,
@@ -527,7 +527,7 @@
         "source_type": "ast"
       },
       "to": "Recover",
-      "type": "default"
+      "type": "error"
     }
   ],
   "version": {

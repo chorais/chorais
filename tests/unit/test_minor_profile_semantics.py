@@ -15,7 +15,7 @@ from chord.ir.types import (
     NameVersionRef,
     NodeIR,
     PersonaIR,
-    PipeCallIR,
+    FilterCallIR,
     ReferenceIR,
     StringIR,
     UseIR,
@@ -202,7 +202,7 @@ class TestMinorProfileSemantics(unittest.TestCase):
         persona = _minor_persona({"description": StringIR("base")})
         interpolation = InterpolationIR(
             reference=ReferenceIR(path=["user"]),
-            pipes=[PipeCallIR(name="trim", args=[])],
+            pipes=[FilterCallIR(name="trim", args=[])],
         )
         node = _base_node(args={"prompt": InterpolatedStringIR(parts=["Hello ", interpolation])})
         assembly = _assembly_with_node(profile="minor", node=node)

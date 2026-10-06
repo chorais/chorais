@@ -83,7 +83,6 @@ def _builder(
     resolved = governance if governance is not None else _DEFAULT_GOVERNANCE
     return ExecutablePlanBuilder(
         governance_resolver=lambda _profile_id: resolved,
-        provider_registry={},
         tool_registry=tool_registry or {},
     )
 
@@ -294,7 +293,6 @@ class TestToolPolicies(unittest.TestCase):
     def _tool_builder(self, tools: dict) -> ExecutablePlanBuilder:
         return ExecutablePlanBuilder(
             governance_resolver=lambda _: _DEFAULT_GOVERNANCE,
-            provider_registry={},
             tool_registry=tools,
         )
 
@@ -383,7 +381,6 @@ class TestErrorCases(unittest.TestCase):
     def test_governance_resolver_returns_none_raises(self) -> None:
         builder = ExecutablePlanBuilder(
             governance_resolver=lambda _: None,
-            provider_registry={},
             tool_registry={},
         )
         scena = _scena([_stage("s1")])

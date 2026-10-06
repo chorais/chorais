@@ -16,7 +16,6 @@ authorised delegation path end-to-end through the real seam:
 
 from __future__ import annotations
 
-import json
 from datetime import datetime, timezone
 from typing import Any
 from unittest.mock import patch
@@ -33,7 +32,7 @@ from chord.ir.types import (
 )
 from cognition.engine.contracts import PersonaModel as EnginePersonaModel
 from chorais.runtime.cluster_executor import ClusterExecutor
-from chorais.runtime.context import ExecutionContext
+from chorais.runtime.context import ExecutionContext, ProviderContext
 from chorais.runtime.persona_executor import PersonaExecutor
 
 ACTOR = "DelegatedAnalyst@1.0.0"
@@ -61,12 +60,78 @@ class _PersonasRegistryStub:
         return self._entries.get(key)
 
 
+class _RuntimeProviderBackend:
+    """New-protocol deterministic backend for the delegated provider path.
+
+    Conforms to the runtime ``ProviderBackend`` protocol so the delegated
+    path's host-owned provider execution (``invoke_provider``) resolves it
+    through the hub providers registry. Output is a distinguishable
+    deterministic transformation of the request — not a prompt echo
+    (M.5.3 AC-1; D-M5.3-1 harness amendment, Option 1 RATIFIED).
+    """
+
+    def __init__(self) -> None:
+        self.calls: list[dict[str, Any]] = []
+
+    @property
+    def call_count(self) -> int:
+        return len(self.calls)
+
+    def capabilities(self) -> Any:
+        from chorais.providers.models import ProviderBackendCapabilities
+
+        return ProviderBackendCapabilities()
+
+    def invoke(self, request: Any) -> Any:
+        from chorais.providers.models import ProviderResponse
+
+        text = request.signal.text
+        self.calls.append(
+            {
+                "prompt": text,
+                "provider_name": request.provider_name,
+                "model_name": request.model_name,
+                "parameters": dict(request.parameters),
+                "metadata": dict(request.metadata),
+            }
+        )
+        return ProviderResponse(
+            provider_name=request.provider_name,
+            model_name=request.model_name,
+            output_text=(
+                f"PROVIDER_EXECUTED::{request.model_name}::{len(text)}::{text[:24]}"
+            ),
+            raw_output={"usage": {"prompt_tokens": len(text), "completion_tokens": 13}},
+            metadata={"deterministic": True},
+        )
+
+
+class _ProvidersRegistryStub:
+    """Duck-typed runtime providers registry resolved by ``invoke_provider``."""
+
+    def __init__(self, backend: Any) -> None:
+        self._backend = backend
+
+    def get(self, name: str) -> Any:
+        if name != "openai":
+            raise KeyError(name)
+        return self._backend
+
+    def get_capabilities(self, name: str) -> Any:
+        raise KeyError(name)
+
+
 class _DelegationHub:
     """Duck-typed hub: in-process provider lookup + R5 persona resolution."""
 
-    def __init__(self, provider_backend: Any = None) -> None:
+    def __init__(self, provider_backend: Any = None, providers_backend: Any = None) -> None:
         self._provider_backend = provider_backend
         self.personas = _PersonasRegistryStub()
+        # M.5.3 amendment (D-M5.3-1): the delegated path now exercises the
+        # host-owned provider runtime, so the hub exposes the runtime
+        # providers registry surface that ``invoke_provider`` resolves through.
+        self.runtime_backend = providers_backend or _RuntimeProviderBackend()
+        self.providers = _ProvidersRegistryStub(self.runtime_backend)
 
     def get_provider(self, name: str) -> Any:
         if self._provider_backend is None:
@@ -125,6 +190,11 @@ def _runtime_context(**overrides: Any) -> ExecutionContext:
         "assembly_id": None,
         "execution_id": "exec-s3-1",
         "trace_id": "trace-s3-1",
+        # M.5.3 amendment (D-M5.3-1): the delegated path exercises the host
+        # provider runtime, which requires the production provider-context
+        # infrastructure (retired S3/S4 harness assumption; see the M.5.3
+        # Evidence Re-Baselining Appendix).
+        "provider_context": ProviderContext(),
         "metadata": {
             "governanceMetadata": {
                 "governanceId": "gov-s3",
@@ -181,29 +251,41 @@ class TestPersonaExecutionDelegates:
 
         result = executor.execute(_persona_ir(), {"query": QUERY}, _runtime_context())
 
-        # The delegated outputs are the cognition persona-only payload; the
-        # query reached cognition and the actor identity echoed back.
-        payload = json.loads(result.output)
-        assert payload["selected_persona_id"] == ACTOR
-        selected = payload["selected_output"]
-        assert selected["persona_id"] == ACTOR
-        assert selected["input_payload"]["query"] == QUERY
-        assert selected["prompt"]["context"]["user_intent"] == QUERY
+        # M.5.3 (D-M5.3-1 amendment): the delegated result is the
+        # provider-mediated output — a distinguishable deterministic
+        # transformation, not a prompt echo. The canonical query lineage
+        # reached the provider prompt and the actor identity echoed back.
+        assert result.output.startswith("PROVIDER_EXECUTED::gpt-4::")
+        assert result.provider_metadata["actor_reference"] == ACTOR
+        assert result.provider_metadata["delegation_execution_id"] == "exec-s3-1"
+        assert hub.runtime_backend.call_count == 1
+        # Canonical query lineage (DR-S6-2): query -> ... -> provider prompt.
+        assert QUERY in hub.runtime_backend.calls[0]["prompt"]
+        # D-8 identity carriage into provider execution (AC-6).
+        call_metadata = hub.runtime_backend.calls[0]["metadata"]
+        assert call_metadata["delegation_counter"] == 1
+        assert call_metadata["delegation_identity"]
+        assert call_metadata["delegation_execution_id"] == "exec-s3-1"
+        # CR-08 governance carriage into provider execution (AC-5).
+        assert call_metadata["governance_contract"]["governance_schema_version"] == (
+            "chorais-governance:1.0.0"
+        )
 
-    def test_delegated_path_invokes_no_provider_backend(
-        self, _x9_log: None, tmp_path: Any
+    def test_delegated_path_invokes_provider_backend_once(
+        self, _x9_log: None
     ) -> None:
-        from chorais.execution.mock_engine import MockProviderBackend
-
-        backend = MockProviderBackend(response={"text": "in-process"})
-        hub = _DelegationHub(provider_backend=backend)
+        hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
         executor = _executor(hub)
 
         result = executor.execute(_persona_ir(), {"query": QUERY}, _runtime_context())
 
+        # M.5.3 (D-M5.3-1, Option 1 RATIFIED): the authorised delegated path
+        # has ONE behaviour — it invokes the host-owned provider runtime
+        # exactly once. Supersedes the S3 "invokes no provider backend"
+        # premise (see the M.5.3 Evidence Re-Baselining Appendix).
         assert result.provider_metadata["delegated"] is True
-        assert backend.call_count == 0
+        assert hub.runtime_backend.call_count == 1
 
     def test_delegation_output_is_deterministic_for_fixed_inputs(
         self, _x9_log: None
@@ -301,8 +383,9 @@ class TestClusterRoundTrip:
         assert result.arbitration_metadata["selected_persona"] == "p1"
         for persona_result in result.persona_results.values():
             assert persona_result.provider_metadata["delegated"] is True
-        payload = json.loads(result.output)
-        assert payload["selected_persona_id"] == ACTOR
+        # M.5.3 (D-M5.3-1 amendment): the provider-mediated output wins
+        # first-success arbitration.
+        assert result.output.startswith("PROVIDER_EXECUTED::gpt-4::")
 
     def test_mixed_cluster_delegates_only_authorised_persona(
         self, _x9_log: None, tmp_path: Any

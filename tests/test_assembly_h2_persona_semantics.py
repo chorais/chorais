@@ -25,7 +25,7 @@ from tempfile import TemporaryDirectory
 
 from chord.pipeline_v2.assembly_lowering import (
     PersonaMetadataValidator,
-    PersonaIR,
+    PersonaResolutionRecord,
     VALID_METADATA_KEYS,
     DEFAULT_METADATA,
     resolve_personas,
@@ -543,10 +543,10 @@ class TestConflictDetection:
 # ============================================================================
 
 class TestRoundTrip:
-    """Test round-trip: Dict → PersonaIR → Dict → PersonaIR"""
+    """Test round-trip: Dict → PersonaResolutionRecord → Dict → PersonaResolutionRecord"""
     
     def test_roundtrip_simple_persona(self, simple_persona_dict):
-        """Dict → PersonaIR → Dict should be equivalent."""
+        """Dict → PersonaResolutionRecord → Dict should be equivalent."""
         personas_ir = resolve_personas(simple_persona_dict)
         
         result_dict = {k: v.to_dict() for k, v in personas_ir.items()}

@@ -132,20 +132,20 @@
 ..........................                                               [100%]
 =============================== warnings summary ===============================
 chorais/distributed/endpoints/contracts.py:23
-  /Users/calum.shaw-mackay/dev/chorais/chorais/distributed/endpoints/contracts.py:23: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+  $HOME/dev/chorais/chorais/distributed/endpoints/contracts.py:23: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
     class DistributedBaseRequest(BaseModel):
 
 .venv/lib/python3.12/site-packages/fastapi/testclient.py:1
-  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  $HOME/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
 .venv/lib/python3.12/site-packages/starlette/testclient.py:53
-  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  $HOME/dev/chorais/.venv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
     _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
 
 scripts/analysis/freeze_violation_detection_harness.py:69: 1 warning
 tests/unit/test_freeze_violation_detection_x2121.py: 71 warnings
-  /Users/calum.shaw-mackay/dev/chorais/scripts/analysis/freeze_violation_detection_harness.py:69: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/scripts/analysis/freeze_violation_detection_harness.py:69: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     self.detection_timestamp = datetime.utcnow().isoformat()
 
 tests/unit/chaos/test_chaos_adapter_x34.py: 14 warnings
@@ -166,7 +166,7 @@ tests/unit/chaos/test_chaos_models_x34.py::TestChaosModels::test_chaos_test_resu
 
 tests/unit/chaos/test_chaos_adapter_x34.py: 2 warnings
 tests/unit/chaos/test_chaos_engine_x34.py: 9 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/chaos/chaos_adapter.py:236: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/chaos/chaos_adapter.py:236: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     end_time = scenario.completed_at_utc or datetime.utcnow()
 
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_run_node_chaos_scenario
@@ -178,7 +178,7 @@ tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_sequential_scen
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_sequential_scenario_execution
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_chaos_result_has_metrics
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_node_chaos_status_transitions
-  /Users/calum.shaw-mackay/dev/chorais/chorais/chaos/mesh_chaos_engine.py:42: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/chaos/mesh_chaos_engine.py:42: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     **{**scenario.__dict__, 'status': ChaosStatus.RUNNING, 'started_at_utc': datetime.utcnow()}
 
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_run_node_chaos_scenario
@@ -186,11 +186,11 @@ tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_sequential_scen
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_sequential_scenario_execution
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_chaos_result_has_metrics
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_node_chaos_status_transitions
-  /Users/calum.shaw-mackay/dev/chorais/chorais/chaos/mesh_chaos_engine.py:78: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/chaos/mesh_chaos_engine.py:78: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     start_time = datetime.utcnow()
 
 tests/unit/chaos/test_chaos_engine_x34.py: 55 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/chaos/mesh_chaos_engine.py:82: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/chaos/mesh_chaos_engine.py:82: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     while datetime.utcnow() < end_time:
 
 tests/unit/chaos/test_chaos_engine_x34.py: 101 warnings
@@ -205,67 +205,67 @@ tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_sequential_scen
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_sequential_scenario_execution
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_chaos_result_has_metrics
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_node_chaos_status_transitions
-  /Users/calum.shaw-mackay/dev/chorais/chorais/chaos/mesh_chaos_engine.py:111: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/chaos/mesh_chaos_engine.py:111: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     'completed_at_utc': datetime.utcnow(),
 
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_run_routing_chaos_scenario
-  /Users/calum.shaw-mackay/dev/chorais/chorais/chaos/mesh_chaos_engine.py:132: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/chaos/mesh_chaos_engine.py:132: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     start_time = datetime.utcnow()
 
 tests/unit/chaos/test_chaos_engine_x34.py: 11 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/chaos/mesh_chaos_engine.py:138: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/chaos/mesh_chaos_engine.py:138: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     while datetime.utcnow() < end_time:
 
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_run_routing_chaos_scenario
-  /Users/calum.shaw-mackay/dev/chorais/chorais/chaos/mesh_chaos_engine.py:165: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/chaos/mesh_chaos_engine.py:165: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     'completed_at_utc': datetime.utcnow(),
 
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_run_provenance_chaos_scenario
-  /Users/calum.shaw-mackay/dev/chorais/chorais/chaos/mesh_chaos_engine.py:186: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/chaos/mesh_chaos_engine.py:186: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     start_time = datetime.utcnow()
 
 tests/unit/chaos/test_chaos_engine_x34.py: 11 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/chaos/mesh_chaos_engine.py:192: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/chaos/mesh_chaos_engine.py:192: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     while datetime.utcnow() < end_time:
 
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_run_provenance_chaos_scenario
-  /Users/calum.shaw-mackay/dev/chorais/chorais/chaos/mesh_chaos_engine.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/chaos/mesh_chaos_engine.py:230: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     'completed_at_utc': datetime.utcnow(),
 
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_run_certification_chaos_scenario
-  /Users/calum.shaw-mackay/dev/chorais/chorais/chaos/mesh_chaos_engine.py:251: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/chaos/mesh_chaos_engine.py:251: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     start_time = datetime.utcnow()
 
 tests/unit/chaos/test_chaos_engine_x34.py: 11 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/chaos/mesh_chaos_engine.py:257: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/chaos/mesh_chaos_engine.py:257: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     while datetime.utcnow() < end_time:
 
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_run_certification_chaos_scenario
-  /Users/calum.shaw-mackay/dev/chorais/chorais/chaos/mesh_chaos_engine.py:284: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/chaos/mesh_chaos_engine.py:284: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     'completed_at_utc': datetime.utcnow(),
 
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_run_fastlane_chaos_scenario
-  /Users/calum.shaw-mackay/dev/chorais/chorais/chaos/mesh_chaos_engine.py:305: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/chaos/mesh_chaos_engine.py:305: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     start_time = datetime.utcnow()
 
 tests/unit/chaos/test_chaos_engine_x34.py: 11 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/chaos/mesh_chaos_engine.py:310: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/chaos/mesh_chaos_engine.py:310: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     while datetime.utcnow() < end_time:
 
 tests/unit/chaos/test_chaos_engine_x34.py::TestChaosEngine::test_run_fastlane_chaos_scenario
-  /Users/calum.shaw-mackay/dev/chorais/chorais/chaos/mesh_chaos_engine.py:335: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/chaos/mesh_chaos_engine.py:335: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     'completed_at_utc': datetime.utcnow(),
 
 tests/unit/cognition/memory/test_memory_compliance_tags.py::TestComplianceEnforcer::test_check_retention_compliance_expired
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/cognition/memory/test_memory_compliance_tags.py:285: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/tests/unit/cognition/memory/test_memory_compliance_tags.py:285: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     mem.timestamp = (datetime.utcnow() - timedelta(days=400)).isoformat()
 
 tests/unit/cognition/memory/test_memory_item_schema.py::TestMemoryItemExpiration::test_is_expired_expired
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/cognition/memory/test_memory_item_schema.py:272: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/tests/unit/cognition/memory/test_memory_item_schema.py:272: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     past_time = datetime.utcnow() - timedelta(hours=2)
 
 tests/unit/cognition/memory/test_memory_visibility_enforcer.py::TestMemoryVisibilityEnforcer::test_query_memories_filters_expired
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/cognition/memory/test_memory_visibility_enforcer.py:209: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/tests/unit/cognition/memory/test_memory_visibility_enforcer.py:209: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     expired_mem.timestamp = (datetime.utcnow() - timedelta(hours=2)).isoformat()
 
 tests/unit/distributed/endpoints/test_distributed_audit_x27.py: 4 warnings
@@ -277,17 +277,17 @@ tests/unit/distributed/endpoints/test_distributed_rbac_x27.py: 19 warnings
 tests/unit/distributed/endpoints/test_distributed_registry_x27.py: 6 warnings
 tests/unit/distributed/endpoints/test_distributed_routing_x27.py: 6 warnings
 tests/unit/distributed/endpoints/test_distributed_safety_x27.py: 19 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/distributed/endpoints/base.py:107: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/distributed/endpoints/base.py:107: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp_utc: str = field(default_factory=lambda: datetime.utcnow().isoformat())
 
 tests/unit/distributed/endpoints/test_distributed_audit_x27.py: 4 warnings
 tests/unit/distributed/endpoints/test_distributed_execution_x27.py: 8 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/distributed/endpoints/audit.py:33: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/distributed/endpoints/audit.py:33: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp_utc": datetime.utcnow().isoformat(),
 
 tests/unit/distributed/endpoints/test_distributed_audit_x27.py: 4 warnings
 tests/unit/distributed/endpoints/test_distributed_base_x27.py: 15 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/distributed/endpoints/base.py:179: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/distributed/endpoints/base.py:179: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp_utc: str = field(default_factory=lambda: datetime.utcnow().isoformat())
 
 tests/unit/distributed/endpoints/test_distributed_audit_x27.py: 4 warnings
@@ -297,7 +297,7 @@ tests/unit/distributed/endpoints/test_distributed_provenance_x27.py: 14 warnings
 tests/unit/distributed/endpoints/test_distributed_registry_x27.py: 4 warnings
 tests/unit/distributed/endpoints/test_distributed_routing_x27.py: 4 warnings
 tests/unit/distributed/endpoints/test_distributed_safety_x27.py: 19 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/distributed/endpoints/audit.py:65: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/distributed/endpoints/audit.py:65: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp_utc": datetime.utcnow().isoformat(),
 
 tests/unit/distributed/endpoints/test_distributed_audit_x27.py: 5 warnings
@@ -305,13 +305,13 @@ tests/unit/distributed/endpoints/test_distributed_governance_x27.py: 2 warnings
 tests/unit/distributed/endpoints/test_distributed_provenance_x27.py: 7 warnings
 tests/unit/distributed/endpoints/test_distributed_registry_x27.py: 2 warnings
 tests/unit/distributed/endpoints/test_distributed_routing_x27.py: 2 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/distributed/endpoints/audit.py:94: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/distributed/endpoints/audit.py:94: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp_utc": datetime.utcnow().isoformat(),
 
 tests/unit/distributed/endpoints/test_distributed_audit_x27.py::TestLogAuditEvent::test_log_audit_event_basic
 tests/unit/distributed/endpoints/test_distributed_audit_x27.py::TestLogAuditEvent::test_log_audit_event_contains_type
 tests/unit/distributed/endpoints/test_distributed_audit_x27.py::TestLogAuditEvent::test_log_audit_event_complex_details
-  /Users/calum.shaw-mackay/dev/chorais/chorais/distributed/endpoints/audit.py:127: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/distributed/endpoints/audit.py:127: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp_utc": datetime.utcnow().isoformat(),
 
 tests/unit/distributed/endpoints/test_distributed_execution_x27.py: 17 warnings
@@ -319,42 +319,42 @@ tests/unit/distributed/endpoints/test_distributed_governance_x27.py: 2 warnings
 tests/unit/distributed/endpoints/test_distributed_registry_x27.py: 2 warnings
 tests/unit/distributed/endpoints/test_distributed_routing_x27.py: 2 warnings
 tests/unit/distributed/endpoints/test_distributed_safety_x27.py: 9 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/distributed/endpoints/contracts.py:29: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/distributed/endpoints/contracts.py:29: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp_utc: str = Field(default_factory=lambda: datetime.utcnow().isoformat(), description="Request timestamp")
 
 tests/unit/distributed/endpoints/test_distributed_execution_x27.py: 8 warnings
 tests/unit/distributed/schema/test_routing_schema_integration_x27.py: 7 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/routing/distributed_planner.py:53: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/routing/distributed_planner.py:53: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp_utc: str = field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
 
 tests/unit/distributed/endpoints/test_distributed_execution_x27.py: 8 warnings
 tests/unit/distributed/schema/test_routing_schema_integration_x27.py: 6 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/routing/distributed_planner.py:146: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/routing/distributed_planner.py:146: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     start_time = datetime.utcnow()
 
 tests/unit/distributed/endpoints/test_distributed_execution_x27.py: 8 warnings
 tests/unit/distributed/schema/test_routing_schema_integration_x27.py: 9 warnings
 tests/unit/distributed/schema/test_schema_endpoints_x27.py: 11 warnings
 tests/unit/distributed/schema/test_schema_validator_x27.py: 15 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/distributed/schema/validator.py:219: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/distributed/schema/validator.py:219: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp_utc=datetime.utcnow().isoformat() + "Z",
 
 tests/unit/distributed/endpoints/test_distributed_execution_x27.py: 8 warnings
 tests/unit/distributed/schema/test_routing_schema_integration_x27.py: 6 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/routing/distributed_planner.py:219: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/routing/distributed_planner.py:219: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     elapsed = (datetime.utcnow() - start_time).total_seconds() * 1000
 
 tests/unit/distributed/schema/test_routing_schema_integration_x27.py::TestPlannerSchemaIntegration::test_schema_validation_provenance_logged
-  /Users/calum.shaw-mackay/dev/chorais/chorais/routing/distributed_planner.py:355: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/routing/distributed_planner.py:355: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp": datetime.utcnow().isoformat() + "Z",
 
 tests/unit/distributed/schema/test_schema_base_x27.py: 6 warnings
 tests/unit/distributed/schema/test_schema_versioning_x27.py: 14 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/distributed/schema/base.py:190: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/distributed/schema/base.py:190: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp_utc=datetime.utcnow().isoformat() + "Z",
 
 tests/unit/distributed/schema/test_schema_compatibility_x27.py: 17 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/distributed/schema/compatibility.py:217: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/distributed/schema/compatibility.py:217: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp_utc=datetime.utcnow().isoformat() + "Z",
 
 tests/unit/distributed/schema/test_schema_endpoints_x27.py::TestProvenanceEndpoint::test_get_provenance_returns_200
@@ -363,7 +363,7 @@ tests/unit/distributed/schema/test_schema_endpoints_x27.py::TestProvenanceEndpoi
 tests/unit/distributed/schema/test_schema_endpoints_x27.py::TestProvenanceEndpoint::test_get_provenance_with_schema_type_filter
 tests/unit/distributed/schema/test_schema_endpoints_x27.py::TestEndpointIntegration::test_provenance_tracks_validation
 tests/unit/distributed/schema/test_schema_endpoints_x27.py::TestResponseContentTypes::test_provenance_json_content_type
-  /Users/calum.shaw-mackay/dev/chorais/chorais/distributed/schema/endpoints.py:359: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/distributed/schema/endpoints.py:359: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     request_id=f"provenance_{int(datetime.utcnow().timestamp() * 1000)}",
 
 tests/unit/distributed/schema/test_schema_endpoints_x27.py::TestProvenanceEndpoint::test_get_provenance_returns_200
@@ -372,11 +372,11 @@ tests/unit/distributed/schema/test_schema_endpoints_x27.py::TestProvenanceEndpoi
 tests/unit/distributed/schema/test_schema_endpoints_x27.py::TestProvenanceEndpoint::test_get_provenance_with_schema_type_filter
 tests/unit/distributed/schema/test_schema_endpoints_x27.py::TestEndpointIntegration::test_provenance_tracks_validation
 tests/unit/distributed/schema/test_schema_endpoints_x27.py::TestResponseContentTypes::test_provenance_json_content_type
-  /Users/calum.shaw-mackay/dev/chorais/chorais/distributed/schema/endpoints.py:360: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/distributed/schema/endpoints.py:360: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp_utc=datetime.utcnow().isoformat() + "Z",
 
 tests/unit/distributed/schema/test_schema_endpoints_x27.py::TestErrorHandling::test_invalid_json_returns_422
-  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/httpx/_models.py:408: DeprecationWarning: Use 'content=<...>' to upload raw bytes/text content.
+  $HOME/dev/chorais/.venv/lib/python3.12/site-packages/httpx/_models.py:408: DeprecationWarning: Use 'content=<...>' to upload raw bytes/text content.
     headers, stream = encode_request(
 
 tests/unit/distributed/schema/test_schema_versioning_x27.py::TestSchemaVersionManager::test_negotiate_versions_compatible
@@ -385,16 +385,16 @@ tests/unit/distributed/schema/test_schema_versioning_x27.py::TestSchemaVersionMa
 tests/unit/distributed/schema/test_schema_versioning_x27.py::TestSchemaVersionManager::test_negotiation_history
 tests/unit/distributed/schema/test_schema_versioning_x27.py::TestSchemaVersionManager::test_negotiation_history_filtered
 tests/unit/distributed/schema/test_schema_versioning_x27.py::TestSchemaVersionManager::test_negotiation_history_filtered
-  /Users/calum.shaw-mackay/dev/chorais/chorais/distributed/schema/versioning.py:166: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/distributed/schema/versioning.py:166: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp_utc=datetime.utcnow().isoformat() + "Z",
 
 tests/unit/runtime/test_routing_model_x27.py::TestRoutePlan::test_route_plan_expiry
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/runtime/test_routing_model_x27.py:299: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/tests/unit/runtime/test_routing_model_x27.py:299: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     now = datetime.utcnow()
 
 tests/unit/runtime/test_routing_model_x27.py::TestRoutePlan::test_route_plan_expiry
 tests/unit/runtime/test_routing_model_x27.py::TestRoutePlan::test_route_plan_expiry
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/distributed_routing.py:376: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/distributed_routing.py:376: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     return datetime.utcnow() > expires
 
 tests/unit/runtime/test_routing_planner_x27.py::TestDistributedPlanner::test_plan_creation
@@ -404,25 +404,25 @@ tests/unit/runtime/test_routing_planner_x27.py::TestDistributedPlanner::test_fal
 tests/unit/runtime/test_routing_planner_x27.py::TestDistributedPlanner::test_plan_timestamp
 tests/unit/runtime/test_routing_planner_x27.py::TestDistributedPlanner::test_plan_determinism
 tests/unit/runtime/test_routing_planner_x27.py::TestDistributedPlanner::test_plan_determinism
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/distributed_planner.py:145: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/distributed_planner.py:145: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     now = datetime.utcnow()
 
 tests/unit/runtime/test_routing_scheduler_x27.py: 17 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/distributed_scheduler.py:208: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/distributed_scheduler.py:208: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     start_time=datetime.utcnow(),
 
 tests/unit/runtime/test_routing_scheduler_x27.py: 17 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/distributed_scheduler.py:227: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/distributed_scheduler.py:227: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     trace.end_time = datetime.utcnow()
 
 tests/unit/stress/test_stress_adapter_x34.py: 9 warnings
 tests/unit/stress/test_stress_endpoints_x34.py: 4 warnings
 tests/unit/stress/test_stress_engine_x34.py: 16 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/stress/stress_adapter.py:208: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/stress/stress_adapter.py:208: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     end_time = scenario.completed_at_utc or datetime.utcnow()
 
 tests/unit/stress/test_stress_engine_x34.py: 16 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/stress/mesh_stress_engine.py:40: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/stress/mesh_stress_engine.py:40: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     **{**scenario.__dict__, 'status': StressStatus.RUNNING, 'started_at_utc': datetime.utcnow()}
 
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_run_load_stress_scenario
@@ -434,11 +434,11 @@ tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_load_str
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_load_stress_with_multiple_subsystems
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_load_stress_with_multiple_subsystems
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_load_stress_with_multiple_subsystems
-  /Users/calum.shaw-mackay/dev/chorais/chorais/stress/mesh_stress_engine.py:72: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/stress/mesh_stress_engine.py:72: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     start_time = datetime.utcnow()
 
 tests/unit/stress/test_stress_engine_x34.py: 107 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/stress/mesh_stress_engine.py:76: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/stress/mesh_stress_engine.py:76: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     while datetime.utcnow() < end_time:
 
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_run_load_stress_scenario
@@ -450,57 +450,57 @@ tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_load_str
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_load_stress_with_multiple_subsystems
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_load_stress_with_multiple_subsystems
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_load_stress_with_multiple_subsystems
-  /Users/calum.shaw-mackay/dev/chorais/chorais/stress/mesh_stress_engine.py:122: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/stress/mesh_stress_engine.py:122: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     'completed_at_utc': datetime.utcnow(),
 
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_run_latency_stress_scenario
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_multiple_sequential_scenarios
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_latency_stress_tracks_spikes
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_latency_stress_with_affected_nodes
-  /Users/calum.shaw-mackay/dev/chorais/chorais/stress/mesh_stress_engine.py:143: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/stress/mesh_stress_engine.py:143: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     start_time = datetime.utcnow()
 
 tests/unit/stress/test_stress_engine_x34.py: 39 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/stress/mesh_stress_engine.py:150: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/stress/mesh_stress_engine.py:150: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     while datetime.utcnow() < end_time:
 
 tests/unit/stress/test_stress_engine_x34.py: 35 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/stress/mesh_stress_engine.py:151: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/stress/mesh_stress_engine.py:151: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     now = datetime.utcnow()
 
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_run_latency_stress_scenario
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_multiple_sequential_scenarios
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_latency_stress_tracks_spikes
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_latency_stress_with_affected_nodes
-  /Users/calum.shaw-mackay/dev/chorais/chorais/stress/mesh_stress_engine.py:199: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/stress/mesh_stress_engine.py:199: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     'completed_at_utc': datetime.utcnow(),
 
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_run_resource_stress_scenario
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_resource_stress_tracks_saturation
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_scenario_with_high_saturation_may_fail
-  /Users/calum.shaw-mackay/dev/chorais/chorais/stress/mesh_stress_engine.py:221: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/stress/mesh_stress_engine.py:221: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     start_time = datetime.utcnow()
 
 tests/unit/stress/test_stress_engine_x34.py: 49 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/stress/mesh_stress_engine.py:227: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/stress/mesh_stress_engine.py:227: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     while datetime.utcnow() < end_time and iteration < max_iterations:
 
 tests/unit/stress/test_stress_engine_x34.py: 46 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/stress/mesh_stress_engine.py:228: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/stress/mesh_stress_engine.py:228: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     now = datetime.utcnow()
 
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_run_resource_stress_scenario
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_resource_stress_tracks_saturation
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_scenario_with_high_saturation_may_fail
-  /Users/calum.shaw-mackay/dev/chorais/chorais/stress/mesh_stress_engine.py:278: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/stress/mesh_stress_engine.py:278: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     'completed_at_utc': datetime.utcnow(),
 
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_scenario_has_start_and_end_times
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/stress/test_stress_engine_x34.py:125: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/tests/unit/stress/test_stress_engine_x34.py:125: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     start_before = datetime.utcnow()
 
 tests/unit/stress/test_stress_engine_x34.py::TestMeshStressEngine::test_scenario_has_start_and_end_times
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/stress/test_stress_engine_x34.py:127: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/tests/unit/stress/test_stress_engine_x34.py:127: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     end_after = datetime.utcnow()
 
 tests/unit/stress/test_stress_models_x34.py::TestStressModels::test_stress_test_result_creation
@@ -512,31 +512,31 @@ tests/unit/test_route_combined_x27.py: 9 warnings
 tests/unit/test_route_governance_x27.py: 5 warnings
 tests/unit/test_route_planner_x27.py: 28 warnings
 tests/unit/test_route_scorer_x27.py: 13 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/routing/route_planner.py:88: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/routing/route_planner.py:88: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     created_at_utc: str = field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
 
 tests/unit/test_chord_execution_x27.py: 1 warning
 tests/unit/test_distributed_router_x27.py: 16 warnings
 tests/unit/test_route_combined_x27.py: 12 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/routing/route_execution_plan.py:101: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/routing/route_execution_plan.py:101: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     created_at_utc: str = field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
 
 tests/unit/test_chord_execution_x27.py: 1 warning
 tests/unit/test_distributed_router_x27.py: 16 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/routing/distributed_router.py:48: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/routing/distributed_router.py:48: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     routing_timestamp_utc: str = field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
 
 tests/unit/test_distributed_router_x27.py::TestDistributedRouter::test_routing_with_governance_constraints
-  /Users/calum.shaw-mackay/dev/chorais/chorais/routing/distributed_router.py:262: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/routing/distributed_router.py:262: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp_utc=datetime.utcnow().isoformat() + "Z",
 
 tests/unit/test_end_to_end_pipeline_x27.py: 24 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/execution_engine.py:481: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/execution_engine.py:481: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp_utc": datetime.utcnow().isoformat() + "Z",
 
 tests/unit/test_hitl_1_batch_d.py::TestRuntimeLifecycle::test_runtime_startup
 tests/unit/test_hitl_1_batch_d.py::TestRuntimeLifecycle::test_runtime_health_check
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:169: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/sutarti/runtime/core.py:169: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     self.startup_time = datetime.utcnow().isoformat()
 
 tests/unit/test_hitl_1_batch_d.py::TestRuntimeLifecycle::test_runtime_startup
@@ -545,46 +545,46 @@ tests/unit/test_hitl_1_batch_d.py::TestRuntimeLifecycle::test_runtime_health_che
 tests/unit/test_hitl_1_batch_d.py::TestRuntimeLifecycle::test_runtime_health_check
 tests/unit/test_hitl_1_batch_d.py::TestRuntimeLifecycle::test_runtime_execute
 tests/unit/test_hitl_1_batch_d.py::TestRuntimeLifecycle::test_runtime_observability_logging
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:443: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/sutarti/runtime/core.py:443: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp=datetime.utcnow().isoformat(),
 
 tests/unit/test_hitl_1_batch_d.py::TestRuntimeLifecycle::test_runtime_health_check
 tests/unit/test_hitl_1_batch_d.py::TestIntegration::test_runtime_with_distributed_registry
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/registry/distributed.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/sutarti/registry/distributed.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     snapshot_timestamp=datetime.utcnow().isoformat(),
 
 tests/unit/test_hitl_1_batch_d.py::TestRuntimeLifecycle::test_runtime_health_check
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:319: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/sutarti/runtime/core.py:319: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp": datetime.utcnow().isoformat(),
 
 tests/unit/test_hitl_1_batch_d.py::TestRuntimeLifecycle::test_runtime_execute
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:282: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/sutarti/runtime/core.py:282: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "started_at": datetime.utcnow().isoformat(),
 
 tests/unit/test_hitl_1_batch_d.py::TestRuntimeLifecycle::test_runtime_execute
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:298: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/sutarti/runtime/core.py:298: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     execution_context["completed_at"] = datetime.utcnow().isoformat()
 
 tests/unit/test_hitl_1_batch_d.py::TestMeshMembership::test_membership_add_member
 tests/unit/test_hitl_1_batch_d.py::TestMeshMembership::test_membership_remove_member
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/mesh/clustering.py:92: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/sutarti/mesh/clustering.py:92: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     self.last_heartbeat[presence.node_id] = datetime.utcnow().isoformat()
 
 tests/unit/test_hitl_1_batch_d.py::TestMeshMembership::test_membership_add_member
 tests/unit/test_hitl_1_batch_d.py::TestMeshMembership::test_membership_remove_member
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/mesh/clustering.py:96: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/sutarti/mesh/clustering.py:96: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp=datetime.utcnow().isoformat(),
 
 tests/unit/test_hitl_1_batch_d.py::TestMeshMembership::test_membership_remove_member
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/mesh/clustering.py:122: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/sutarti/mesh/clustering.py:122: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp=datetime.utcnow().isoformat(),
 
 tests/unit/test_hitl_1_batch_d.py::TestMeshMembership::test_membership_view_sorted
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/mesh/clustering.py:146: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/sutarti/mesh/clustering.py:146: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp": datetime.utcnow().isoformat(),
 
 tests/unit/test_hitl_1_batch_d.py::TestMeshPropagation::test_propagation_convergence_check
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/mesh/clustering.py:341: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/sutarti/mesh/clustering.py:341: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp = datetime.utcnow().isoformat()
 
 tests/unit/test_phase8b_cli_versioning.py::TestVersionedOutputFormatting::test_format_json_output
@@ -594,79 +594,79 @@ tests/unit/test_phase8b_cli_versioning.py::TestVersionedOutputFormatting::test_f
 tests/unit/test_phase8b_cli_versioning.py::TestCLIVersioningIntegration::test_create_context_format_output
 tests/unit/test_phase8b_cli_versioning.py::TestCLIVersioningIntegration::test_full_cli_workflow
 tests/unit/test_phase8b_cli_versioning.py::TestCLIVersioningIntegration::test_backward_compatible_v1_cli
-  /Users/calum.shaw-mackay/dev/chorais/chorais/cli/versioning.py:105: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/cli/versioning.py:105: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp": datetime.utcnow().isoformat() + "Z",
 
 tests/unit/test_release_manifest_x31.py::TestReleaseMetadata::test_create_metadata
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_release_manifest_x31.py:57: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/tests/unit/test_release_manifest_x31.py:57: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     build_timestamp=datetime.utcnow().isoformat(),
 
 tests/unit/test_release_manifest_x31.py::TestReleaseComponentEntry::test_create_component
 tests/unit/test_release_manifest_x31.py::TestReleaseComponentEntry::test_component_canonical_hash
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/release_manifest.py:109: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/release_manifest.py:109: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     created_at: str = field(default_factory=lambda: datetime.utcnow().isoformat())
 
 tests/unit/test_release_manifest_x31.py: 129 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/release_manifest.py:150: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/release_manifest.py:150: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     created_at: str = field(default_factory=lambda: datetime.utcnow().isoformat())
 
 tests/unit/test_release_manifest_x31.py: 129 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/release_manifest.py:191: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/release_manifest.py:191: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     created_at: str = field(default_factory=lambda: datetime.utcnow().isoformat())
 
 tests/unit/test_release_manifest_x31.py: 126 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/release_manifest.py:622: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/release_manifest.py:622: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     build_timestamp=datetime.utcnow().isoformat(),
 
 tests/unit/test_release_manifest_x31.py: 126 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/release_manifest.py:643: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/release_manifest.py:643: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     creation_event={"timestamp": datetime.utcnow().isoformat(), "creator": "chorais"},
 
 tests/unit/test_release_manifest_x31.py: 126 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/release_manifest.py:645: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/release_manifest.py:645: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     signature_chain=[{"signer": "root", "timestamp": datetime.utcnow().isoformat()}],
 
 tests/unit/test_release_manifest_x31.py: 127 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/release_manifest.py:456: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/release_manifest.py:456: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     created_at: str = field(default_factory=lambda: datetime.utcnow().isoformat())
 
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestAssembler::test_assembler_build_complete_manifest
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_release_manifest_x31.py:460: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/tests/unit/test_release_manifest_x31.py:460: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     build_timestamp=datetime.utcnow().isoformat(),
 
 tests/unit/test_release_manifest_x31.py::TestManifestEnvelopeIntegration::test_validate_envelope_compliance
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_process_manifest_with_all_frameworks
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_get_unified_manifest_state
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_export_combined_report
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/release_manifest_integration.py:87: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/release_manifest_integration.py:87: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp": datetime.utcnow().isoformat(),
 
 tests/unit/test_release_manifest_x31.py::TestManifestDriftIntegration::test_validate_drift_compliance
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_process_manifest_with_all_frameworks
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_get_unified_manifest_state
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_export_combined_report
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/release_manifest_integration.py:158: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/release_manifest_integration.py:158: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp": datetime.utcnow().isoformat(),
 
 tests/unit/test_release_manifest_x31.py::TestManifestConsistencyIntegration::test_validate_consistency_compliance
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_process_manifest_with_all_frameworks
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_get_unified_manifest_state
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_export_combined_report
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/release_manifest_integration.py:227: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/release_manifest_integration.py:227: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp": datetime.utcnow().isoformat(),
 
 tests/unit/test_release_manifest_x31.py::TestManifestSLOIntegration::test_validate_slo_compliance
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_process_manifest_with_all_frameworks
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_get_unified_manifest_state
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_export_combined_report
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/release_manifest_integration.py:294: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/release_manifest_integration.py:294: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp": datetime.utcnow().isoformat(),
 
 tests/unit/test_release_manifest_x31.py::TestManifestGovernanceIntegration::test_validate_governance_compliance
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_process_manifest_with_all_frameworks
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_get_unified_manifest_state
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_export_combined_report
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/release_manifest_integration.py:382: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/release_manifest_integration.py:382: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp": datetime.utcnow().isoformat(),
 
 tests/unit/test_release_manifest_x31.py::TestManifestRCFreezeIntegration::test_seal_manifest_for_freeze
@@ -674,194 +674,194 @@ tests/unit/test_release_manifest_x31.py::TestManifestRCFreezeIntegration::test_v
 tests/unit/test_release_manifest_x31.py::TestManifestRCFreezeIntegration::test_get_frozen_state
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_freeze_manifest_across_frameworks
 tests/unit/test_release_manifest_x31.py::TestRealWorldScenarios::test_frozen_manifest_remains_immutable
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/release_manifest_integration.py:401: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/release_manifest_integration.py:401: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "sealed_at": datetime.utcnow().isoformat(),
 
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_process_manifest_with_all_frameworks
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_get_unified_manifest_state
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_export_combined_report
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/release_manifest_integration.py:337: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/release_manifest_integration.py:337: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp": datetime.utcnow().isoformat(),
 
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_get_unified_manifest_state
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/release_manifest_integration.py:525: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/release_manifest_integration.py:525: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp": datetime.utcnow().isoformat(),
 
 tests/unit/test_release_manifest_x31.py::TestReleaseManifestEcosystemIntegrator::test_export_combined_report
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/release_manifest_integration.py:562: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/release_manifest_integration.py:562: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp": datetime.utcnow().isoformat(),
 
 tests/unit/test_security_provenance_x846.py: 27 warnings
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_security_provenance_x846.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/tests/unit/test_security_provenance_x846.py:31: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     return datetime.utcnow().isoformat() + "Z"
 
 tests/unit/test_security_provenance_x846.py: 25 warnings
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_security_provenance_x846.py:58: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/tests/unit/test_security_provenance_x846.py:58: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     future = datetime.utcnow() + timedelta(hours=1)
 
 tests/unit/test_security_provenance_x846.py::TestSignatureValidation::test_signature_issued_in_future_fails
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_security_provenance_x846.py:37: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/tests/unit/test_security_provenance_x846.py:37: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     future = datetime.utcnow() + timedelta(hours=1)
 
 tests/unit/test_security_provenance_x846.py::TestSignatureValidation::test_signature_expired_fails
 tests/unit/test_security_provenance_x846.py::TestChainValidation::test_chain_expired_link_fails
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_security_provenance_x846.py:44: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/tests/unit/test_security_provenance_x846.py:44: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     past = datetime.utcnow() - timedelta(hours=1)
 
 tests/unit/test_security_provenance_x846.py::TestSignatureValidation::test_signature_expired_fails
 tests/unit/test_security_provenance_x846.py::TestChainValidation::test_chain_expired_link_fails
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_security_provenance_x846.py:51: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/tests/unit/test_security_provenance_x846.py:51: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     past = datetime.utcnow() - timedelta(hours=1)
 
 tests/unit/test_slo_enforcement_x30.py: 277 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/slo_enforcement.py:99: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/slo_enforcement.py:99: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     created_at: str = field(default_factory=lambda: datetime.utcnow().isoformat())
 
 tests/unit/test_slo_enforcement_x30.py: 127 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/slo_enforcement.py:135: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/slo_enforcement.py:135: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     start_time: str = field(default_factory=lambda: datetime.utcnow().isoformat())
 
 tests/unit/test_slo_enforcement_x30.py: 132 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/slo_enforcement.py:197: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/slo_enforcement.py:197: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     violation_time: str = field(default_factory=lambda: datetime.utcnow().isoformat())
 
 tests/unit/test_slo_enforcement_x30.py::TestSLOComplianceReport::test_report_creation
 tests/unit/test_slo_enforcement_x30.py::TestSLOComplianceReport::test_report_to_dict
 tests/unit/test_slo_enforcement_x30.py::TestSLOComplianceReport::test_report_compliance_rate
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/slo_enforcement.py:239: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/slo_enforcement.py:239: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     reporting_period_start: str = field(default_factory=lambda: datetime.utcnow().isoformat())
 
 tests/unit/test_slo_enforcement_x30.py: 1133 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/slo_enforcement.py:335: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/slo_enforcement.py:335: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     window_key = f"{slo_id}_{datetime.utcnow().minute}"
 
 tests/unit/test_slo_enforcement_x30.py: 122 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/slo_enforcement.py:363: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/slo_enforcement.py:363: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     window_key = f"{slo_id}_{datetime.utcnow().minute}"
 
 tests/unit/test_slo_enforcement_x30.py::TestSLOEnforcer::test_export_compliance_report
 tests/unit/test_slo_enforcement_x30.py::TestRealWorldScenariosX30::test_compliance_report_for_period
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/slo_enforcement.py:530: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/slo_enforcement.py:530: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     start = start_time or (datetime.utcnow() - timedelta(hours=1))
 
 tests/unit/test_slo_enforcement_x30.py::TestSLOEnforcer::test_export_compliance_report
 tests/unit/test_slo_enforcement_x30.py::TestRealWorldScenariosX30::test_compliance_report_for_period
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/slo_enforcement.py:531: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/slo_enforcement.py:531: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     end = end_time or datetime.utcnow()
 
 tests/unit/test_slo_enforcement_x30.py::TestSLOEnforcer::test_freeze_slos
 tests/unit/test_slo_enforcement_x30.py::TestSLOEnforcer::test_is_slo_frozen
 tests/unit/test_slo_enforcement_x30.py::TestSLOEnforcer::test_get_frozen_slo_state
 tests/unit/test_slo_enforcement_x30.py::TestSLOEcosystemIntegrator::test_freeze_all_frameworks
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/slo_enforcement.py:601: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/slo_enforcement.py:601: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     'frozen_at': datetime.utcnow().isoformat()
 
 tests/unit/test_slo_enforcement_x30.py::TestSLOEcosystemIntegrator::test_get_unified_state
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/slo_integration.py:340: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/slo_integration.py:340: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     'timestamp': datetime.utcnow().isoformat(),
 
 tests/unit/test_slo_enforcement_x30.py::TestSLOEcosystemIntegrator::test_freeze_all_frameworks
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/slo_integration.py:384: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/slo_integration.py:384: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     'frozen_at': datetime.utcnow().isoformat(),
 
 tests/unit/test_slo_enforcement_x30.py::TestSLOGovernanceBridge::test_create_governance_incident
-  /Users/calum.shaw-mackay/dev/chorais/chorais/runtime/slo_integration.py:433: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/runtime/slo_integration.py:433: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     'created_at': datetime.utcnow().isoformat(),
 
 tests/unit/test_sutarti_execution_dark.py::test_dark_tampered_lineage_rejected_with_deterministic_envelope
 tests/unit/test_sutarti_execution_dark.py::test_dark_tampered_hash_rejected_with_deterministic_envelope
 tests/unit/test_sutarti_execution_dark.py::test_dark_cross_instance_mismatch_rejected
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/engine/execution/executor.py:300: RuntimeWarning: chorais runtime hub unavailable for dependency delegation; proceeding with local substrate fallback
+  $HOME/dev/chorais/sutarti/engine/execution/executor.py:300: RuntimeWarning: chorais runtime hub unavailable for dependency delegation; proceeding with local substrate fallback
     self._attempt_chorais_dependency(category="providers", entry_id=tool_id)
 
 tests/unit/test_sutarti_execution_dark.py::test_dark_tampered_lineage_rejected_with_deterministic_envelope
 tests/unit/test_sutarti_execution_dark.py::test_dark_tampered_hash_rejected_with_deterministic_envelope
 tests/unit/test_sutarti_execution_dark.py::test_dark_cross_instance_mismatch_rejected
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/engine/execution/executor.py:314: RuntimeWarning: chorais runtime hub unavailable for dependency delegation; proceeding with local substrate fallback
+  $HOME/dev/chorais/sutarti/engine/execution/executor.py:314: RuntimeWarning: chorais runtime hub unavailable for dependency delegation; proceeding with local substrate fallback
     self._attempt_chorais_dependency(category="memory", entry_id=memory_id)
 
 tests/unit/test_sutarti_persona_bootstrap_dark.py::test_dark_invalid_persona_execution_request_rejected
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_sutarti_persona_bootstrap_dark.py:68: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $HOME/dev/chorais/tests/unit/test_sutarti_persona_bootstrap_dark.py:68: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     adapter.execute(ExecutorRuntime(), persona_id="sutarti.bootstrap", steps=[], logical_time=0)
 
 tests/unit/test_sutarti_persona_bootstrap_dark.py::test_dark_missing_persona_id_rejected
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_sutarti_persona_bootstrap_dark.py:79: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $HOME/dev/chorais/tests/unit/test_sutarti_persona_bootstrap_dark.py:79: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     adapter.execute(ExecutorRuntime(), persona_id="", steps=_steps(), logical_time=0)
 
 tests/unit/test_sutarti_persona_memory_dark.py::test_dark_non_mapping_persona_memory_operation_rejected
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_sutarti_persona_memory_dark.py:76: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $HOME/dev/chorais/tests/unit/test_sutarti_persona_memory_dark.py:76: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     adapter.execute(
 
 tests/unit/test_sutarti_persona_scena_integration_dark.py::test_dark_invalid_persona_to_scena_invocation_rejected
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_sutarti_persona_scena_integration_dark.py:72: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $HOME/dev/chorais/tests/unit/test_sutarti_persona_scena_integration_dark.py:72: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     adapter.execute(
 
 tests/unit/test_sutarti_persona_scena_integration_dark.py::test_dark_unsafe_persona_scena_operation_rejected
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_sutarti_persona_scena_integration_dark.py:91: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
+  $HOME/dev/chorais/tests/unit/test_sutarti_persona_scena_integration_dark.py:91: RuntimeWarning: chorais execution engine unavailable in persona adapter; falling back to local persona execution
     adapter.execute(
 
 tests/unit/test_sutarti_persona_scena_integration_dark.py::test_dark_invalid_scena_to_persona_invocation_rejected
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_sutarti_persona_scena_integration_dark.py:127: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $HOME/dev/chorais/tests/unit/test_sutarti_persona_scena_integration_dark.py:127: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     scena_adapter.execute(
 
 tests/unit/test_sutarti_scena_bootstrap_dark.py::test_dark_invalid_scena_decision_input_rejected
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_sutarti_scena_bootstrap_dark.py:122: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $HOME/dev/chorais/tests/unit/test_sutarti_scena_bootstrap_dark.py:122: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     ScenaExecutionAdapter(registry=registry).execute(
 
 tests/unit/test_sutarti_scena_execution_graph_dark.py::test_dark_invalid_decision_branch_rejected
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_sutarti_scena_execution_graph_dark.py:109: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $HOME/dev/chorais/tests/unit/test_sutarti_scena_execution_graph_dark.py:109: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     ScenaExecutionAdapter(registry=registry).execute(
 
 tests/unit/test_sutarti_scena_ir_integration_dark.py::test_dark_invalid_scena_to_ir_invocation_rejected
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_sutarti_scena_ir_integration_dark.py:74: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
+  $HOME/dev/chorais/tests/unit/test_sutarti_scena_ir_integration_dark.py:74: RuntimeWarning: chorais execution engine unavailable in scena adapter; falling back to local scena execution
     adapter.execute(
 
 tests/unit/web/live/test_live_dark_golden_x27.py: 11028 warnings
 tests/unit/web/live/test_live_events_x27.py: 18 warnings
 tests/unit/web/live/test_live_manager_x27.py: 62 warnings
 tests/unit/web/live/test_live_polling_x27.py: 15 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/web/live/events.py:159: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/web/live/events.py:159: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     return datetime.utcnow().isoformat() + 'Z'
 
 tests/unit/web/security/test_security_audit_x27.py: 12 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/web/security/audit.py:113: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/web/security/audit.py:113: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     now_ns = int(datetime.utcnow().timestamp() * 1e9)
 
 tests/unit/web/security/test_security_audit_x27.py: 12 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/web/security/audit.py:121: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  $HOME/dev/chorais/chorais/web/security/audit.py:121: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
     dt = datetime.utcfromtimestamp(now_ns / 1e9)
 
 tests/unit/web/security/test_security_audit_x27.py: 12 warnings
-  /Users/calum.shaw-mackay/dev/chorais/chorais/web/security/audit.py:145: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/web/security/audit.py:145: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp_ns": int(datetime.utcnow().timestamp() * 1e9)
 
 tests/unit/web/security/test_security_audit_x27.py::TestAuditLogger::test_audit_logger_login_attempt
 tests/unit/web/security/test_security_audit_x27.py::TestAuditIntegration::test_complete_login_audit_trail
-  /Users/calum.shaw-mackay/dev/chorais/chorais/web/security/audit.py:189: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/web/security/audit.py:189: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp=datetime.utcnow().isoformat(),
 
 tests/unit/web/security/test_security_audit_x27.py::TestAuditLogger::test_audit_logger_rbac_denial
 tests/unit/web/security/test_security_audit_x27.py::TestAuditIntegration::test_security_violation_audit_trail
-  /Users/calum.shaw-mackay/dev/chorais/chorais/web/security/audit.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/web/security/audit.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp=datetime.utcnow().isoformat(),
 
 tests/unit/web/security/test_security_audit_x27.py::TestAuditLogger::test_audit_logger_plugin_access
 tests/unit/web/security/test_security_audit_x27.py::TestAuditIntegration::test_complete_login_audit_trail
-  /Users/calum.shaw-mackay/dev/chorais/chorais/web/security/audit.py:291: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/web/security/audit.py:291: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp=datetime.utcnow().isoformat(),
 
 tests/unit/web/security/test_security_audit_x27.py::TestAuditLogger::test_audit_logger_rate_limit_exceeded
 tests/unit/web/security/test_security_audit_x27.py::TestAuditIntegration::test_security_violation_audit_trail
-  /Users/calum.shaw-mackay/dev/chorais/chorais/web/security/audit.py:339: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/web/security/audit.py:339: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp=datetime.utcnow().isoformat(),
 
 tests/unit/web/security/test_security_audit_x27.py::TestAuditLogger::test_audit_logger_csrf_violation
 tests/unit/web/security/test_security_audit_x27.py::TestAuditIntegration::test_security_violation_audit_trail
-  /Users/calum.shaw-mackay/dev/chorais/chorais/web/security/audit.py:362: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/web/security/audit.py:362: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp=datetime.utcnow().isoformat(),
 
 tests/unit/web/security/test_security_audit_x27.py::TestAuditIntegration::test_complete_login_audit_trail
-  /Users/calum.shaw-mackay/dev/chorais/chorais/web/security/audit.py:211: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  $HOME/dev/chorais/chorais/web/security/audit.py:211: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp=datetime.utcnow().isoformat(),
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

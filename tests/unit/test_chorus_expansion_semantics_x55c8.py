@@ -6,7 +6,7 @@ from chord.errors import ChordIRError
 from chord.ir.types import (
     ChorusEffectiveIR,
     ClusterEffectiveIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     ListIR,
     MapIR,
     NormalizedGraph,
@@ -25,11 +25,11 @@ from chorais.runtime.orchestration import (
 )
 
 
-def _assembly(name: str, version: str, *, expansions: MapIR | None = None) -> EffectiveAssemblyIR:
+def _assembly(name: str, version: str, *, expansions: MapIR | None = None) -> AssemblyEffectiveIR:
     metadata: dict[str, object] = {}
     if expansions is not None:
         metadata["expansions"] = expansions
-    return EffectiveAssemblyIR(
+    return AssemblyEffectiveIR(
         name=name,
         version=version,
         description=None,
@@ -78,7 +78,7 @@ def _chorus_effective(
     *,
     metadata_expansions: MapIR | None = None,
     metadata_annotations: MapIR | None = None,
-    assemblies: dict[str, EffectiveAssemblyIR] | None = None,
+    assemblies: dict[str, AssemblyEffectiveIR] | None = None,
 ) -> ChorusEffectiveIR:
     return ChorusEffectiveIR(
         name="MainChorus",

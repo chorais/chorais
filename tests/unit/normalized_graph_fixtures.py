@@ -1,6 +1,6 @@
 from chord.ir.types import (
     EdgeIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     ErrorRouteIR,
     EventRouteIR,
     GraphIR,
@@ -26,7 +26,7 @@ def _node(node_id: str) -> NodeIR:
     )
 
 
-def build_normalizer_happy_fixture() -> EffectiveAssemblyIR:
+def build_normalizer_happy_fixture() -> AssemblyEffectiveIR:
     nodes = {
         "n1": _node("n1"),
         "n2": _node("n2"),
@@ -45,7 +45,7 @@ def build_normalizer_happy_fixture() -> EffectiveAssemblyIR:
             ErrorRouteIR(source="any", target="n2"),
         ],
     )
-    return EffectiveAssemblyIR(
+    return AssemblyEffectiveIR(
         name="Main",
         version="1.0",
         description=None,
@@ -62,7 +62,7 @@ def build_normalizer_happy_fixture() -> EffectiveAssemblyIR:
     )
 
 
-def build_unready_node_fixture() -> EffectiveAssemblyIR:
+def build_unready_node_fixture() -> AssemblyEffectiveIR:
     effective = build_normalizer_happy_fixture()
     # Deliberately break readiness to ensure validation surfaces node issues.
     effective.nodes["n2"].providers = None  # type: ignore[assignment]

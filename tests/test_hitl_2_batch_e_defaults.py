@@ -17,8 +17,8 @@ import pytest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from chorais.chord.defaults import DefaultProfiles, DefaultsRegistry, get_defaults, reset_defaults
-from chorais.chord.expander import MinorChordExpander, MinorChordParser
+from chord.defaults import DefaultProfiles, DefaultsRegistry, get_defaults, reset_defaults
+from chord.expander import MinorChordExpander, MinorChordParser
 from chorais.execution.defaults_registry import (
     DefaultsRegistryEntry,
     DefaultsRegistryLoader,

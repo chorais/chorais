@@ -4,7 +4,7 @@ import unittest
 
 from chord.ir.types import (
     ChorusEffectiveIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     ListIR,
     MapIR,
     NameVersionRef,
@@ -22,8 +22,8 @@ from chorais.runtime.orchestration import (
 from chord.ir.types import PersonaEffectiveIR
 
 
-def _assembly(name: str, version: str) -> EffectiveAssemblyIR:
-    return EffectiveAssemblyIR(
+def _assembly(name: str, version: str) -> AssemblyEffectiveIR:
+    return AssemblyEffectiveIR(
         name=name,
         version=version,
         description=None,

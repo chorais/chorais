@@ -10,7 +10,7 @@ from chorais.execution.mock_engine import (
 )
 from chorais.execution.sync_engine import SyncExecutionEngine
 from chorais.execution.types import ExecutionContext
-from chord.ir.types import EffectiveAssemblyIR, HookIR, MapIR, NodeIR, NormalizedGraph, SignalIR, StringIR
+from chord.ir.types import AssemblyEffectiveIR, HookIR, MapIR, NodeIR, NormalizedGraph, SignalIR, StringIR
 
 
 class MockEventRoute:
@@ -48,7 +48,7 @@ def _make_ir(
     assembly_signals: dict[str, SignalIR] | None = None,
     event_routes: list[Any] | None = None,
     name: str = "assembly_under_test",
-) -> EffectiveAssemblyIR:
+) -> AssemblyEffectiveIR:
     node_hooks = node_hooks or {}
     node_signals = node_signals or {}
     nodes = {
@@ -63,7 +63,7 @@ def _make_ir(
         adjacency={node_id: [] for node_id in node_ids},
         reverse_adjacency={node_id: [] for node_id in node_ids},
     )
-    return EffectiveAssemblyIR(
+    return AssemblyEffectiveIR(
         name=name,
         version="1.0.0",
         description="Test assembly",

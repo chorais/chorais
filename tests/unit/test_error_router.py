@@ -25,7 +25,7 @@ from chorais.execution.registry import ProviderBackend
 from chorais.execution.sync_engine import SyncExecutionEngine
 from chorais.execution.types import ExecutionContext
 from chord.ir.types import (
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     ErrorRouteIR,
     NormalizedGraph,
     NodeIR,
@@ -48,8 +48,8 @@ def _make_ir(
     nodes: list[str],
     error_routes: list[Any] | None = None,
     name: str = "test",
-) -> EffectiveAssemblyIR:
-    """Build a minimal EffectiveAssemblyIR for testing."""
+) -> AssemblyEffectiveIR:
+    """Build a minimal AssemblyEffectiveIR for testing."""
     node_irs = {
         nid: NodeIR(
             id=nid,
@@ -74,7 +74,7 @@ def _make_ir(
         adjacency={n: [] for n in nodes},
         reverse_adjacency={n: [] for n in nodes},
     )
-    return EffectiveAssemblyIR(
+    return AssemblyEffectiveIR(
         name=name,
         version="1.0.0",
         description="Test",

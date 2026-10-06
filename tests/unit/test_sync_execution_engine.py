@@ -25,7 +25,7 @@ from chorais.execution.registry import ProviderBackend
 from chorais.execution.sync_engine import SyncExecutionEngine
 from chorais.execution.types import ExecutionContext
 from chord.ir.types import (
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     NodeIR,
     StringIR,
     NormalizedGraph,
@@ -59,8 +59,8 @@ def _create_test_effective_ir(
     node_ids: list[str],
     assembly_name: str = "test_assembly",
     assembly_version: str = "v1",
-) -> EffectiveAssemblyIR:
-    """Helper to create a test EffectiveAssemblyIR with NormalizedGraph."""
+) -> AssemblyEffectiveIR:
+    """Helper to create a test AssemblyEffectiveIR with NormalizedGraph."""
     nodes = {node_id: _create_test_node(node_id) for node_id in node_ids}
 
     # Create a simple NormalizedGraph with nodes in the given order
@@ -73,7 +73,7 @@ def _create_test_effective_ir(
         reverse_adjacency={node_id: [] for node_id in node_ids},
     )
 
-    return EffectiveAssemblyIR(
+    return AssemblyEffectiveIR(
         name=assembly_name,
         version=assembly_version,
         description="Test assembly",
@@ -329,7 +329,7 @@ class TestSyncExecutionEngine(unittest.TestCase):
             reverse_adjacency={"n1": [], "n2": []},
         )
 
-        effective_ir = EffectiveAssemblyIR(
+        effective_ir = AssemblyEffectiveIR(
             name="test",
             version="v1",
             description="",

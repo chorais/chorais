@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from chorais.execution.mock_engine import MockProviderBackend, MockProviderRegistry
-from chord.ir.types import EdgeIR, EffectiveAssemblyIR, NodeIR, NormalizedGraph, StringIR
+from chord.ir.types import EdgeIR, AssemblyEffectiveIR, NodeIR, NormalizedGraph, StringIR
 from chorais.runtime.assembly_executor import AssemblyExecutor
 from chorais.runtime.cluster_executor import ClusterExecutor
 from chorais.runtime.context import ExecutionContextBuilder
@@ -42,7 +42,7 @@ class TestExecutionAssemblyRegression(unittest.TestCase):
             signals={},
         )
 
-    def _assembly(self, edge_key: str) -> EffectiveAssemblyIR:
+    def _assembly(self, edge_key: str) -> AssemblyEffectiveIR:
         edges = [EdgeIR(source=e["source"], target=e["target"]) for e in self.assembly_fixture[edge_key]]
         included_ids: set[str] = set()
         for edge in edges:
@@ -60,7 +60,7 @@ class TestExecutionAssemblyRegression(unittest.TestCase):
             adjacency[edge.source].append(edge.target)
             reverse_adjacency[edge.target].append(edge.source)
 
-        return EffectiveAssemblyIR(
+        return AssemblyEffectiveIR(
             name=self.assembly_fixture["name"],
             version=self.assembly_fixture["version"],
             description=None,

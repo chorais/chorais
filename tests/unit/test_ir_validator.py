@@ -34,7 +34,7 @@ from chord.ir.types import (
     NodeIR,
     NumberIR,
     OverrideIR,
-    PipeCallIR,
+    FilterCallIR,
     PersonaIR,
     ProviderConfigIR,
     ReferenceIR,
@@ -1970,7 +1970,7 @@ class TestIRValidatorSkeleton(unittest.TestCase):
         # type: ignore[list-item]
         bad_interp = InterpolationIR(
             reference=ReferenceIR(path=["ok"]),
-            pipes=[PipeCallIR(name="replace", args=["a", 2])],
+            pipes=[FilterCallIR(name="replace", args=["a", 2])],
         )
         assembly.outputs = {"x": InterpolatedStringIR(parts=["prefix", bad_interp])}
 
@@ -1996,7 +1996,7 @@ class TestIRValidatorSkeleton(unittest.TestCase):
         assembly.inputs = {"q": StringIR("hello")}
         interp = InterpolationIR(
             reference=ReferenceIR(path=["inputs", "q"]),
-            pipes=[PipeCallIR(name="upper", args=[])],
+            pipes=[FilterCallIR(name="upper", args=[])],
         )
         assembly.metadata = {"x": InterpolatedStringIR(parts=["prefix", interp])}
 
@@ -2009,7 +2009,7 @@ class TestIRValidatorSkeleton(unittest.TestCase):
         interp = InterpolationIR(
             reference=ReferenceIR(path=["inputs", "q"]),
             format="json",
-            pipes=[PipeCallIR(name="upper", args=[])],
+            pipes=[FilterCallIR(name="upper", args=[])],
         )
         assembly.metadata = {"x": InterpolatedStringIR(parts=["prefix", interp])}
 

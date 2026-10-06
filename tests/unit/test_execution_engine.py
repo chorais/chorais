@@ -20,7 +20,7 @@ from chorais.execution.types import ExecutionResult
 from chord.ir.types import (
     ClusterIR,
     EdgeIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     ListIR,
     NodeIR,
     NormalizedGraph,
@@ -63,7 +63,7 @@ class TestExecutionEngineInterface(unittest.TestCase):
         """Concrete implementation with run() can be instantiated."""
 
         class ConcreteEngine(ExecutionEngine):
-            def run(self, effective_ir: EffectiveAssemblyIR) -> ExecutionResult:
+            def run(self, effective_ir: AssemblyEffectiveIR) -> ExecutionResult:
                 return ExecutionResult(
                     outputs={},
                     status="success",
@@ -73,7 +73,7 @@ class TestExecutionEngineInterface(unittest.TestCase):
         self.assertIsInstance(engine, ExecutionEngine)
 
     def test_run_signature_matches_contract(self):
-        """run() should accept EffectiveAssemblyIR and return ExecutionResult."""
+        """run() should accept AssemblyEffectiveIR and return ExecutionResult."""
         sig = signature(ExecutionEngine.run)
         # Check parameters (skip 'self')
         params = list(sig.parameters.items())
@@ -224,7 +224,7 @@ class TestRuntimeExecutionEngineRegression(unittest.TestCase):
         for e in edges:
             adjacency[e.source].append(e.target)
             reverse[e.target].append(e.source)
-        return EffectiveAssemblyIR(
+        return AssemblyEffectiveIR(
             name=self.assembly_fixture["name"],
             version=self.assembly_fixture["version"],
             description=None,

@@ -9,7 +9,7 @@ from chord.ir.types import (
     BooleanIR,
     ClusterEffectiveIR,
     ClusterIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     GraphIR,
     MapIR,
     NodeIR,
@@ -79,8 +79,8 @@ def _effective_assembly_ir(
     name: str = "Pipeline",
     version: str = "1.0",
     metadata: dict | None = None,
-) -> EffectiveAssemblyIR:
-    return EffectiveAssemblyIR(
+) -> AssemblyEffectiveIR:
+    return AssemblyEffectiveIR(
         name=name,
         version=version,
         description=None,
@@ -459,7 +459,7 @@ class TestContextIntegration(unittest.TestCase):
             hooks={},
             signals={},
         )
-        asm_ir = EffectiveAssemblyIR(
+        asm_ir = AssemblyEffectiveIR(
             name="TestAssembly",
             version="1.0",
             description=None,

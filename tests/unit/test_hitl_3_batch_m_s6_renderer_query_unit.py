@@ -177,6 +177,10 @@ class TestPromptShapePreserved:
     def test_pre_s6_keys_retained_and_only_query_added(self) -> None:
         prompt = _build(_engine_context())
 
+        # M.5.4.A-2 (authorised materialisation maturation): the builder's
+        # declared-IO expression contract is an additive extension (M-S8:
+        # extend, never remove) — key set grows from 11 to 12 with
+        # "io_contract", derived from model.config by the builder itself.
         assert set(prompt) == {
             "prompt_type",
             "query",
@@ -189,4 +193,5 @@ class TestPromptShapePreserved:
             "persona",
             "context",
             "cognition",
+            "io_contract",
         }

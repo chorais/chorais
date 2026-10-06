@@ -7,7 +7,7 @@ from chord.errors import ChordIRError
 from chord.ir.types import (
     ChorusEffectiveIR,
     ClusterEffectiveIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     ListIR,
     MapIR,
     NormalizedGraph,
@@ -48,8 +48,8 @@ from chorais.runtime import (
 # ===== Builders =====
 
 
-def _assembly(name: str, version: str) -> EffectiveAssemblyIR:
-    return EffectiveAssemblyIR(
+def _assembly(name: str, version: str) -> AssemblyEffectiveIR:
+    return AssemblyEffectiveIR(
         name=name,
         version=version,
         description=None,

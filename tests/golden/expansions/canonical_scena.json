@@ -41,7 +41,7 @@
       "severity": "error"
     }
   ],
-  "hash": "76e36fa06c01315cb895ccb0e1f09bdb8536bf3519554db6211ac3a1f45439f3",
+  "hash": "8e36a9822d76621dd06818f2c43ec19db85698ed3ffcdd93b711d36bdf33c038",
   "metadata": {
     "errors": [],
     "schema": null,
@@ -251,7 +251,7 @@
         "source_type": "ast"
       },
       "to": "Sink",
-      "type": "default"
+      "type": "goto"
     }
   ],
   "version": {

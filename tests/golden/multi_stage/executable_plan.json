@@ -167,7 +167,7 @@
         "from_stage_id": "stage_Process",
         "predicate_ir": {
           "expression": null,
-          "kind": "always",
+          "kind": "error",
           "raw": null
         },
         "priority": 2,

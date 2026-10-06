@@ -8,15 +8,16 @@ lineage (DR-S6-2) end-to-end through the REAL ADR-0092 seam (S3):
         → PersonaPromptBuilder `query` key (DR-S6-1/2 producer repair)
         → renderer USER section        (terminal projection)
 
-The prompt dict observed here is the one the engine actually built during
-delegated execution (carried in the delegated persona result payload — the
-real data path, no test doubles). Also proves the Chorais in-process default
-path is untouched by the repair (default-green preservation, S3 carriage).
+M.5.3 amendment (D-M5.3-1, Option 1 RATIFIED): delegated execution is
+provider-backed, so the lineage evidence here is the rendered prompt the
+provider actually received (egress projection, captured by the deterministic
+harness backend). The builder-prompt carriage is pinned by the M.5.2
+assembly golden tests. Also proves the Chorais in-process default path is
+untouched by the repair (default-green preservation, S3 carriage).
 """
 
 from __future__ import annotations
 
-import json
 from datetime import datetime, timezone
 from typing import Any
 from unittest.mock import patch
@@ -31,7 +32,6 @@ from chord.ir.types import (
     StringIR,
 )
 from cognition.engine.contracts import PersonaModel as EnginePersonaModel
-from cognition.provider.render import render_text_prompt
 from chorais.execution.mock_engine import (
     MockProviderBackend,
     MockProviderRegistry,
@@ -63,12 +63,77 @@ class _PersonasRegistryStub:
         return self._entries.get(key)
 
 
+class _RuntimeProviderBackend:
+    """New-protocol deterministic backend for the delegated provider path.
+
+    Conforms to the runtime ``ProviderBackend`` protocol so the delegated
+    path's host-owned provider execution (``invoke_provider``) resolves it
+    through the hub providers registry. Captures the rendered prompt it
+    receives — the egress lineage-evidence surface (M.5.3 amendment).
+    """
+
+    def __init__(self) -> None:
+        self.calls: list[dict[str, Any]] = []
+
+    @property
+    def call_count(self) -> int:
+        return len(self.calls)
+
+    def capabilities(self) -> Any:
+        from chorais.providers.models import ProviderBackendCapabilities
+
+        return ProviderBackendCapabilities()
+
+    def invoke(self, request: Any) -> Any:
+        from chorais.providers.models import ProviderResponse
+
+        text = request.signal.text
+        self.calls.append(
+            {
+                "prompt": text,
+                "provider_name": request.provider_name,
+                "model_name": request.model_name,
+                "parameters": dict(request.parameters),
+                "metadata": dict(request.metadata),
+            }
+        )
+        return ProviderResponse(
+            provider_name=request.provider_name,
+            model_name=request.model_name,
+            output_text=(
+                f"PROVIDER_EXECUTED::{request.model_name}::{len(text)}::{text[:24]}"
+            ),
+            raw_output={"usage": {"prompt_tokens": len(text), "completion_tokens": 13}},
+            metadata={"deterministic": True},
+        )
+
+
+class _ProvidersRegistryStub:
+    """Duck-typed runtime providers registry resolved by ``invoke_provider``."""
+
+    def __init__(self, backend: Any) -> None:
+        self._backend = backend
+
+    def get(self, name: str) -> Any:
+        if name != "openai":
+            raise KeyError(name)
+        return self._backend
+
+    def get_capabilities(self, name: str) -> Any:
+        raise KeyError(name)
+
+
 class _DelegationHub:
     """Duck-typed hub standing in for the RuntimeRegistryHub."""
 
-    def __init__(self, provider_backend: Any = None) -> None:
+    def __init__(self, provider_backend: Any = None, providers_backend: Any = None) -> None:
         self._provider_backend = provider_backend
         self.personas = _PersonasRegistryStub()
+        # M.5.3 amendment (D-M5.3-1): the delegated path now exercises the
+        # host-owned provider runtime, so the hub exposes the runtime
+        # providers registry surface that ``invoke_provider`` resolves through.
+        self.runtime_backend = providers_backend or _RuntimeProviderBackend()
+        self.providers = _ProvidersRegistryStub(self.runtime_backend)
 
     def get_provider(self, name: str) -> Any:
         if self._provider_backend is None:
@@ -119,7 +184,7 @@ def _engine_persona_model() -> EnginePersonaModel:
 
 
 def _runtime_context(**overrides: Any) -> Any:
-    from chorais.runtime.context import ExecutionContext
+    from chorais.runtime.context import ExecutionContext, ProviderContext
 
     fields: dict[str, Any] = {
         "request_id": "req-s3",
@@ -129,6 +194,11 @@ def _runtime_context(**overrides: Any) -> Any:
         "assembly_id": None,
         "execution_id": "exec-s3-1",
         "trace_id": "trace-s3-1",
+        # M.5.3 amendment (D-M5.3-1): the delegated path exercises the host
+        # provider runtime, which requires the production provider-context
+        # infrastructure (retired S3/S4 harness assumption; see the M.5.3
+        # Evidence Re-Baselining Appendix).
+        "provider_context": ProviderContext(),
         "metadata": {
             "governanceMetadata": {
                 "governanceId": "gov-s3",
@@ -159,10 +229,9 @@ def _user_section(rendered: str) -> str:
     return rendered.split("USER:\n", 1)[1].split("\n\nASSISTANT:", 1)[0]
 
 
-def _delegated_persona_prompt(result: Any) -> dict[str, Any]:
-    """Extract the persona prompt the engine built during delegation."""
-    payload = json.loads(result.output)
-    return dict(payload["selected_output"]["prompt"])
+def _delegated_provider_prompt(hub: Any) -> str:
+    """The rendered prompt the delegated provider actually received."""
+    return hub.runtime_backend.calls[0]["prompt"]
 
 
 # ---------------------------------------------------------------------------
@@ -181,9 +250,9 @@ class TestDelegationQueryLineage:
         result = executor.execute(_persona_ir(), {"query": QUERY}, _runtime_context())
 
         assert result.provider_metadata["delegated"] is True
-        prompt = _delegated_persona_prompt(result)
-        assert prompt["query"] == QUERY
-        rendered = render_text_prompt(prompt)
+        # M.5.3 amendment: the lineage evidence is the rendered prompt the
+        # provider received — the terminal projection of the canonical query.
+        rendered = _delegated_provider_prompt(hub)
         assert _user_section(rendered) == QUERY
 
     def test_lineage_is_verbatim_never_stripped(self, _x9_log: None) -> None:
@@ -196,9 +265,7 @@ class TestDelegationQueryLineage:
 
         result = executor.execute(_persona_ir(), {"query": padded}, _runtime_context())
 
-        prompt = _delegated_persona_prompt(result)
-        assert prompt["query"] == padded
-        assert _user_section(render_text_prompt(prompt)) == padded
+        assert _user_section(_delegated_provider_prompt(hub)) == padded
 
     def test_lineage_holds_for_every_prompt_the_engine_builds(
         self, _x9_log: None
@@ -209,10 +276,15 @@ class TestDelegationQueryLineage:
 
         result = executor.execute(_persona_ir(), {"query": QUERY}, _runtime_context())
 
-        payload = json.loads(result.output)
-        prompts = [payload["selected_output"]["prompt"]]
-        assert all(p["query"] == QUERY for p in prompts)
-        assert all(_user_section(render_text_prompt(p)) == QUERY for p in prompts)
+        # One delegated crossing → the provider received exactly one prompt;
+        # every prompt the engine builds for the crossing projects the query
+        # into the USER section (DR-S6-2).
+        prompts = [
+            hub.runtime_backend.calls[i]["prompt"]
+            for i in range(hub.runtime_backend.call_count)
+        ]
+        assert prompts
+        assert all(_user_section(p) == QUERY for p in prompts)
 
 
 # ---------------------------------------------------------------------------

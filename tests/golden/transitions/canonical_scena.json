@@ -61,7 +61,7 @@
       "severity": "error"
     }
   ],
-  "hash": "fb22e1e57d9f0d09242e7d6295bcab281c963b115785155d72bbcd3743997d7d",
+  "hash": "0c53de206950e805286b0536983908bb3cd18c480a1fa64037d523845f0dd59b",
   "metadata": {
     "errors": [],
     "schema": null,
@@ -370,7 +370,7 @@
         "source_type": "ast"
       },
       "to": "B",
-      "type": "default"
+      "type": "goto"
     },
     {
       "condition": "should_finish",
@@ -390,7 +390,7 @@
         "source_type": "ast"
       },
       "to": "C",
-      "type": "default"
+      "type": "conditional"
     }
   ],
   "version": {

@@ -33,7 +33,7 @@ from chord.ir.types import (
     ClusterIR,
     DependencyIR,
     DenyIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     ExpansionIR,
     GraphDirectiveIR,
     HeredocIR,
@@ -49,7 +49,7 @@ from chord.ir.types import (
     NodeIR,
     NumberIR,
     OverrideIR,
-    PipeCallIR,
+    FilterCallIR,
     PersonaIR,
     ProviderConfigIR,
     ReferenceIR,
@@ -415,7 +415,7 @@ class TestEffectiveIRBuilderSkeleton(unittest.TestCase):
 
         effective = builder.build_effective_assembly(assembly_ir)
 
-        self.assertIsInstance(effective, EffectiveAssemblyIR)
+        self.assertIsInstance(effective, AssemblyEffectiveIR)
         self.assertEqual(effective.name, "Main")
         self.assertIn("analyst", effective.uses)
         self.assertIsInstance(effective.uses["analyst"], NameVersionRef)
@@ -741,7 +741,7 @@ class TestEffectiveIRBuilderSkeleton(unittest.TestCase):
             parts=[
                 InterpolationIR(
                     reference=ReferenceIR(path=["n1", "out"]),
-                    pipes=[PipeCallIR(name="upper", args=[])],
+                    pipes=[FilterCallIR(name="upper", args=[])],
                 )
             ]
         )
@@ -1105,7 +1105,7 @@ class TestBuildChorusEffectiveIR(unittest.TestCase):
         )
 
     def test_builds_chorus_effective_ir_minimal(self):
-        from chord.ir.types import ChorusEffectiveIR, EffectiveAssemblyIR
+        from chord.ir.types import ChorusEffectiveIR, AssemblyEffectiveIR
         file_ir = self._make_file_ir()
         builder = _builder(file_ir)
         chorus_ir = self._make_chorus_ir()
@@ -1114,7 +1114,7 @@ class TestBuildChorusEffectiveIR(unittest.TestCase):
         self.assertEqual(result.name, "MyChorus")
         self.assertEqual(result.version, "1.0")
         self.assertIn("primary", result.assemblies)
-        self.assertIsInstance(result.assemblies["primary"], EffectiveAssemblyIR)
+        self.assertIsInstance(result.assemblies["primary"], AssemblyEffectiveIR)
         self.assertEqual(result.assemblies["primary"].name, "CoreAssembly")
 
     def test_builds_chorus_effective_ir_empty_config_blocks(self):
@@ -1152,7 +1152,7 @@ class TestBuildChorusEffectiveIR(unittest.TestCase):
         self.assertIn("CoreAssembly", str(ctx.exception))
 
     def test_chorus_effective_ir_resolves_multiple_assemblies(self):
-        from chord.ir.types import AssemblyRefIR, ChorusIR, EffectiveAssemblyIR
+        from chord.ir.types import AssemblyRefIR, ChorusIR, AssemblyEffectiveIR
         assemblies_ir = {
             "CoreAssembly@1.0": self._make_assembly("CoreAssembly", "1.0"),
             "AuxAssembly@2.0": self._make_assembly("AuxAssembly", "2.0"),
@@ -1169,8 +1169,8 @@ class TestBuildChorusEffectiveIR(unittest.TestCase):
         )
         result = builder.build_chorus_effective_ir(chorus_ir)
         self.assertEqual(len(result.assemblies), 2)
-        self.assertIsInstance(result.assemblies["core"], EffectiveAssemblyIR)
-        self.assertIsInstance(result.assemblies["aux"], EffectiveAssemblyIR)
+        self.assertIsInstance(result.assemblies["core"], AssemblyEffectiveIR)
+        self.assertIsInstance(result.assemblies["aux"], AssemblyEffectiveIR)
         self.assertEqual(result.assemblies["aux"].name, "AuxAssembly")
 
 

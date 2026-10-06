@@ -5,9 +5,9 @@ Comprehensive wired tests (not synthetic/mocked)
 
 import pytest
 from chord.pipeline_v2.assembly_lowering import (
-    AssemblyIR,
+    AssemblyLoweringBundle,
     AssemblyLoweringError,
-    PersonaIR,
+    PersonaResolutionRecord,
     PersonaResolutionError,
     ScenaNormalizationError,
     ScenaIRWithPersonaMetadata,
@@ -332,7 +332,7 @@ class TestAssemblyLowering:
             scenas_dict=scenas,
         )
         
-        assert isinstance(result, AssemblyIR)
+        assert isinstance(result, AssemblyLoweringBundle)
         assert result.name == "TestAssembly"
         assert result.version == "1.0"
         assert len(result.personas) == 2
@@ -425,7 +425,7 @@ class TestSerializationRoundTrip:
     """Test serialization and round-trip equivalence."""
     
     def test_persona_ir_to_dict(self, simple_personas):
-        """PersonaIR should serialize to dict correctly."""
+        """PersonaResolutionRecord should serialize to dict correctly."""
         personas_ir = resolve_personas(simple_personas)
         
         for persona in personas_ir.values():
@@ -436,7 +436,7 @@ class TestSerializationRoundTrip:
             assert "extends" in d
     
     def test_assembly_ir_to_dict(self, simple_personas):
-        """AssemblyIR should serialize to dict correctly."""
+        """AssemblyLoweringBundle should serialize to dict correctly."""
         scenas = {
             "MainFlow": {
                 "name": "MainFlow",

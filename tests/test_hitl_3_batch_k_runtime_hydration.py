@@ -208,8 +208,8 @@ scena > Flow@1.0 {
     persona Analyst@1.0 as analyst
   }
   providers {
-    llm: "openai-gpt4"
-    search: "google"
+    llm: { provider: "openai-gpt4" }
+    search: { provider: "google" }
   }
   safety {
     guard: {

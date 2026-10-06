@@ -41,7 +41,7 @@
       "severity": "error"
     }
   ],
-  "hash": "b2aec57a0b6ca6e3d40c136ca2cac6a6ec94ac1de0b7a78c3c6a71e9371f4b91",
+  "hash": "461f611fd820cf356bd3e65fc1f77acdd28418e23b0c5f70fa17f89895a15a27",
   "metadata": {
     "errors": [],
     "schema": null,
@@ -261,7 +261,7 @@
         "source_type": "ast"
       },
       "to": "End",
-      "type": "default"
+      "type": "goto"
     }
   ],
   "version": {

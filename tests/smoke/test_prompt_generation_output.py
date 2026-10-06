@@ -82,6 +82,9 @@ def test_persona_prompt_generation_output(capsys) -> None:
 
     allowed_keys = {
         "prompt_type",
+        # Canonical task-input key (S6 query-lineage repair, DR-S6-1/2:
+        # producer emits context.user_intent as the renderer's query source).
+        "query",
         "system",
         "instructions",
         "input_payload",
@@ -91,5 +94,10 @@ def test_persona_prompt_generation_output(capsys) -> None:
         "persona",
         "context",
         "cognition",
+        # M.5.4.A-2 (authorised): builder-derived expression contract from
+        # the persona's declared io_schema surfaces; advisory conformance
+        # framing only (ruling C-2). Value is None when no io surfaces
+        # are declared.
+        "io_contract",
     }
     assert set(prompt.keys()).issubset(allowed_keys)

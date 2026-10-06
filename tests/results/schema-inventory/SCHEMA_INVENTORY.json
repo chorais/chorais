@@ -1,7 +1,7 @@
 {
   "schema_inventory": {
     "generated_at": "2026-07-15",
-    "workspace": "/home/calum/dev/chorais",
+    "workspace": "$PROJECT_ROOT",
     "scena_ir_schemas": [
       {
         "file": "chorais/scena/validation/schemas.py",

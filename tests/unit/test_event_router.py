@@ -9,7 +9,7 @@ from datetime import datetime
 
 from chorais.execution.event_router import EventRouter
 from chorais.execution.types import Event, ExecutionContext
-from chord.ir.types import EffectiveAssemblyIR, NormalizedGraph
+from chord.ir.types import AssemblyEffectiveIR, NormalizedGraph
 
 
 class MockEventRoute:
@@ -118,7 +118,7 @@ class TestEventRouter(unittest.TestCase):
         )
 
         # Create mock effective IR
-        mock_ir = EffectiveAssemblyIR(
+        mock_ir = AssemblyEffectiveIR(
             name="test_assembly",
             version="1.0.0",
             description="Test assembly",
@@ -172,7 +172,7 @@ class TestEventRouter(unittest.TestCase):
             reverse_adjacency={"nodeA": [], "nodeB": [], "nodeC": [], "nodeD": []},
         )
 
-        mock_ir = EffectiveAssemblyIR(
+        mock_ir = AssemblyEffectiveIR(
             name="test_assembly",
             version="1.0.0",
             description="Test assembly",
@@ -217,7 +217,7 @@ class TestEventRouter(unittest.TestCase):
             reverse_adjacency={"nodeA": [], "nodeB": []},
         )
 
-        mock_ir = EffectiveAssemblyIR(
+        mock_ir = AssemblyEffectiveIR(
             name="test_assembly",
             version="1.0.0",
             description="Test assembly",
@@ -257,7 +257,7 @@ class TestEventRouter(unittest.TestCase):
             reverse_adjacency={"nodeA": [], "nodeB": []},
         )
 
-        mock_ir = EffectiveAssemblyIR(
+        mock_ir = AssemblyEffectiveIR(
             name="test_assembly",
             version="1.0.0",
             description="Test assembly",
@@ -302,7 +302,7 @@ class TestEventRouter(unittest.TestCase):
             reverse_adjacency={"nodeA": [], "nodeB": [], "nodeC": []},
         )
 
-        mock_ir = EffectiveAssemblyIR(
+        mock_ir = AssemblyEffectiveIR(
             name="test_assembly",
             version="1.0.0",
             description="Test assembly",
@@ -430,7 +430,7 @@ class TestEventRouter(unittest.TestCase):
             reverse_adjacency={"nodeA": [], "nodeB": []},
         )
 
-        mock_ir = EffectiveAssemblyIR(
+        mock_ir = AssemblyEffectiveIR(
             name="test_assembly",
             version="1.0.0",
             description="Test assembly",
@@ -472,7 +472,7 @@ class TestEventRoutingIntegration(unittest.TestCase):
             reverse_adjacency={},
         )
 
-        mock_ir = EffectiveAssemblyIR(
+        mock_ir = AssemblyEffectiveIR(
             name="test",
             version="1.0.0",
             description="Test assembly",
@@ -515,7 +515,7 @@ class TestEventRoutingIntegration(unittest.TestCase):
             reverse_adjacency={"nodeA": [], "nodeB": []},
         )
 
-        mock_ir = EffectiveAssemblyIR(
+        mock_ir = AssemblyEffectiveIR(
             name="test",
             version="1.0.0",
             description="Test assembly",
@@ -554,7 +554,7 @@ class TestEventRoutingIntegration(unittest.TestCase):
             adjacency={},
             reverse_adjacency={},
         )
-        mock_ir1 = EffectiveAssemblyIR(
+        mock_ir1 = AssemblyEffectiveIR(
             name="test1",
             version="1.0.0",
             description="Test assembly",
@@ -585,7 +585,7 @@ class TestEventRoutingIntegration(unittest.TestCase):
             adjacency={},
             reverse_adjacency={},
         )
-        mock_ir2 = EffectiveAssemblyIR(
+        mock_ir2 = AssemblyEffectiveIR(
             name="test2",
             version="1.0.0",
             description="Test assembly",

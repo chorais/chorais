@@ -7,7 +7,7 @@ scena > BaseFlow@1.0 {
     }
 
     providers {
-        llm: "openai-gpt4"
+        llm: { provider: "openai-gpt4" }
     }
 
     uses {
@@ -34,7 +34,7 @@ scena > ChildFlow@1.0 extends BaseFlow@1.0 {
 
     // Override provider binding
     providers {
-        llm: "openai-gpt4o"
+        llm: { provider: "openai-gpt4o" }
     }
 
     // Override a stage from the parent

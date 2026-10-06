@@ -5,6 +5,7 @@
     "from_": "alpha",
     "index": 0,
     "is_valid": true,
+    "kind": "default",
     "metadata": {
       "errors": [
         {
@@ -58,6 +59,7 @@
     "from_": "beta",
     "index": 1,
     "is_valid": true,
+    "kind": "default",
     "metadata": {
       "errors": [
         {
