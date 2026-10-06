@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-SPEC_SHA256 = "794f82655a7d384782d4e8ab4a8162724bdfab20e9b63b26f130b0524924cc03"
+SPEC_SHA256 = "c764579865e5eef259ae85ad18d83e2d3c33a85794fe4fbc56efb5f73d67029a"
 
 @dataclass(frozen=True, slots=True)
 class ProductionNode:
@@ -53,8 +53,8 @@ class NameWithVersionAstNode(ProductionNode):
     value: Any = None
 
 @dataclass(frozen=True, slots=True)
-class ReservedKeywordAstNode(ProductionNode):
-    production: str = "ReservedKeyword"
+class KeyWordAstNode(ProductionNode):
+    production: str = "KeyWord"
     value: Any = None
 
 @dataclass(frozen=True, slots=True)
@@ -88,16 +88,6 @@ class SignAstNode(ProductionNode):
     value: Any = None
 
 @dataclass(frozen=True, slots=True)
-class IntegerLiteralAstNode(ProductionNode):
-    production: str = "IntegerLiteral"
-    value: Any = None
-
-@dataclass(frozen=True, slots=True)
-class FloatLiteralAstNode(ProductionNode):
-    production: str = "FloatLiteral"
-    value: Any = None
-
-@dataclass(frozen=True, slots=True)
 class ExponentAstNode(ProductionNode):
     production: str = "Exponent"
     value: Any = None
@@ -123,6 +113,16 @@ class WhitespaceAstNode(ProductionNode):
     value: Any = None
 
 @dataclass(frozen=True, slots=True)
+class NewlineAstNode(ProductionNode):
+    production: str = "Newline"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class ANY_CHARAstNode(ProductionNode):
+    production: str = "ANY_CHAR"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
 class ValueAstNode(ProductionNode):
     production: str = "Value"
     value: Any = None
@@ -140,16 +140,6 @@ class ReferenceValueAstNode(ProductionNode):
 @dataclass(frozen=True, slots=True)
 class StringValueAstNode(ProductionNode):
     production: str = "StringValue"
-    value: Any = None
-
-@dataclass(frozen=True, slots=True)
-class InterpolationAstNode(ProductionNode):
-    production: str = "Interpolation"
-    value: Any = None
-
-@dataclass(frozen=True, slots=True)
-class FormatSpecAstNode(ProductionNode):
-    production: str = "FormatSpec"
     value: Any = None
 
 @dataclass(frozen=True, slots=True)
@@ -178,18 +168,18 @@ class HeredocHeaderAstNode(ProductionNode):
     value: Any = None
 
 @dataclass(frozen=True, slots=True)
-class RawPrefixAstNode(ProductionNode):
-    production: str = "RawPrefix"
-    value: Any = None
-
-@dataclass(frozen=True, slots=True)
-class TagAstNode(ProductionNode):
-    production: str = "Tag"
-    value: Any = None
-
-@dataclass(frozen=True, slots=True)
 class TerminatorIdAstNode(ProductionNode):
     production: str = "TerminatorId"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class TagStartAstNode(ProductionNode):
+    production: str = "TagStart"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
+class TagCharAstNode(ProductionNode):
+    production: str = "TagChar"
     value: Any = None
 
 @dataclass(frozen=True, slots=True)
@@ -523,6 +513,11 @@ class GraphBlockAstNode(ProductionNode):
     value: Any = None
 
 @dataclass(frozen=True, slots=True)
+class EdgeEndpointAstNode(ProductionNode):
+    production: str = "EdgeEndpoint"
+    value: Any = None
+
+@dataclass(frozen=True, slots=True)
 class GraphEdgeAstNode(ProductionNode):
     production: str = "GraphEdge"
     value: Any = None
@@ -596,34 +591,32 @@ PRODUCTION_INDEX = {
     "Name": NameAstNode,
     "Version": VersionAstNode,
     "NameWithVersion": NameWithVersionAstNode,
-    "ReservedKeyword": ReservedKeywordAstNode,
+    "KeyWord": KeyWordAstNode,
     "ReferencePart": ReferencePartAstNode,
     "Reference": ReferenceAstNode,
     "StringLiteral": StringLiteralAstNode,
     "StringChar": StringCharAstNode,
     "NumberLiteral": NumberLiteralAstNode,
     "Sign": SignAstNode,
-    "IntegerLiteral": IntegerLiteralAstNode,
-    "FloatLiteral": FloatLiteralAstNode,
     "Exponent": ExponentAstNode,
     "BooleanLiteral": BooleanLiteralAstNode,
     "NullLiteral": NullLiteralAstNode,
     "Comment": CommentAstNode,
     "Whitespace": WhitespaceAstNode,
+    "Newline": NewlineAstNode,
+    "ANY_CHAR": ANY_CHARAstNode,
     "Value": ValueAstNode,
     "PrimitiveValue": PrimitiveValueAstNode,
     "ReferenceValue": ReferenceValueAstNode,
     "StringValue": StringValueAstNode,
-    "Interpolation": InterpolationAstNode,
-    "FormatSpec": FormatSpecAstNode,
     "List": ListAstNode,
     "Map": MapAstNode,
     "MapEntry": MapEntryAstNode,
     "Heredoc": HeredocAstNode,
     "HeredocHeader": HeredocHeaderAstNode,
-    "RawPrefix": RawPrefixAstNode,
-    "Tag": TagAstNode,
     "TerminatorId": TerminatorIdAstNode,
+    "TagStart": TagStartAstNode,
+    "TagChar": TagCharAstNode,
     "UpperLetter": UpperLetterAstNode,
     "HeredocBody": HeredocBodyAstNode,
     "HeredocLine": HeredocLineAstNode,
@@ -690,6 +683,7 @@ PRODUCTION_INDEX = {
     "UsesBlock": UsesBlockAstNode,
     "UsesEntry": UsesEntryAstNode,
     "GraphBlock": GraphBlockAstNode,
+    "EdgeEndpoint": EdgeEndpointAstNode,
     "GraphEdge": GraphEdgeAstNode,
     "GraphDirective": GraphDirectiveAstNode,
     "NodesBlock": NodesBlockAstNode,

@@ -64,7 +64,7 @@ from chord.ir.types import (
     ChorusIR,
     ClusterEffectiveIR,
     ClusterIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     ExpansionIR,
     GraphDirectiveIR,
     GraphIR,
@@ -87,6 +87,7 @@ from chord.ir.types import (
     PostureDefinitionIR,
     PersonaEffectiveIR,
     PersonaIR,
+    PROVENANCE_DERIVED,
     ProfileDefinitionIR,
     ProviderConfigEffectiveIR,
     ReferenceIR,
@@ -1290,7 +1291,12 @@ class EffectiveIRBuilder:
         return self._is_known_persona_ref(ref) or self._is_known_cluster_ref(ref)
 
     def _merge_value(self, base: ValueIR, override: ValueIR) -> ValueIR:
-        """Recursively merge ValueIR values; override wins for non-map values."""
+        """Recursively merge ValueIR values; override wins for non-map values.
+
+        R-G (M.2.1): the product is a deterministic composition of authored
+        sources, tagged ``derived`` per the Addendum 6 provenance model
+        ("computed deterministically during ... merge").
+        """
         if isinstance(base, MapIR) and isinstance(override, MapIR):
             merged_entries = copy.deepcopy(base.entries)
             for key, value in override.entries.items():
@@ -1298,9 +1304,13 @@ class EffectiveIRBuilder:
                     merged_entries[key] = self._merge_value(merged_entries[key], value)
                 else:
                     merged_entries[key] = copy.deepcopy(value)
-            return MapIR(entries=merged_entries)
+            product = MapIR(entries=merged_entries)
+            product.provenance = PROVENANCE_DERIVED
+            return product
 
-        return copy.deepcopy(override)
+        product = copy.deepcopy(override)
+        product.provenance = PROVENANCE_DERIVED
+        return product
 
     def merge_cognition_and_config(
         self,
@@ -1313,13 +1323,17 @@ class EffectiveIRBuilder:
         - Missing cognition/config is allowed.
         - Config overrides cognition on collisions.
         - MapIR payloads are merged recursively to preserve nested fields.
+        - R-G (M.2.1): entries written by the merge are tagged ``derived``
+          (collision products via ``_merge_value``; config-only insertions
+          via ``tag_derived``). Untouched cognition originals keep their
+          source provenance.
         """
         merged: dict[str, ValueIR] = copy.deepcopy(cognition or {})
         for key, config_value in (config or {}).items():
             if key in merged:
                 merged[key] = self._merge_value(merged[key], config_value)
             else:
-                merged[key] = copy.deepcopy(config_value)
+                merged[key] = tag_derived(config_value)
         return merged
 
     def resolve_uses(self, assembly_ir: AssemblyIR) -> dict[str, NameVersionRef]:
@@ -2327,7 +2341,7 @@ class EffectiveIRBuilder:
             governance_envelope=governance_envelope,
         )
 
-    def build_effective_assembly(self, assembly_ir: AssemblyIR) -> EffectiveAssemblyIR:
+    def build_effective_assembly(self, assembly_ir: AssemblyIR) -> AssemblyEffectiveIR:
         uses = self.resolve_uses(assembly_ir)
         resolved_nodes = self._resolve_assembly_nodes(assembly_ir, uses)
         graph_metadata: dict[str, ValueIR] = {}
@@ -2411,7 +2425,7 @@ class EffectiveIRBuilder:
             inline_blocks=inline_blocks,
         )
 
-        effective = EffectiveAssemblyIR(
+        effective = AssemblyEffectiveIR(
             name=assembly_ir.name,
             version=assembly_ir.version,
             extends=assembly_ir.extends,
@@ -2444,34 +2458,23 @@ class EffectiveIRBuilder:
         """
         Convert a validated ChorusIR into ChorusEffectiveIR.
 
-        Resolves each assembly reference to a concrete EffectiveAssemblyIR by
+        Resolves each assembly reference to a concrete AssemblyEffectiveIR by
         looking it up in file_ir.assemblies and calling build_effective_assembly.
         Config blocks (routing, providers, memory, safety, execution) are carried
         through as-is; their ValueIR values were already resolved during IR build.
+
+        Note (R-D.1, Batch M): the bootstrap path (``build_scena_effective_ir``)
+        validates chorus semantics via ``_validate_chorus_semantics`` and does
+        not consume this builder's result; this method remains the full-build
+        surface (exercised by tests).
         """
-        effective_assemblies: dict[str, EffectiveAssemblyIR] = {}
+        effective_assemblies: dict[str, AssemblyEffectiveIR] = {}
 
         for alias, ref in chorus_ir.assemblies.items():
-            assembly_key = f"{ref.name}@{ref.version}"
-            assembly_ir = self.file_ir.assemblies.get(assembly_key)
-            if assembly_ir is None:
-                raise EffectiveIRBuilderError(
-                    f"Chorus '{chorus_ir.name}@{chorus_ir.version}' references assembly "
-                    f"'{ref.name}@{ref.version}' (alias '{alias}') which is not present "
-                    f"in the file's assembly declarations."
-                )
+            assembly_ir = self._resolve_chorus_assembly_ref(chorus_ir, alias, ref)
             effective_assemblies[alias] = self.build_effective_assembly(assembly_ir)
 
-        metadata_values = copy.deepcopy(chorus_ir.metadata.values) if chorus_ir.metadata is not None else {}
-        inline_blocks = self._empty_governance_blocks()
-        inline_blocks["identity"] = copy.deepcopy(chorus_ir.identity)
-        inline_blocks["governance"] = copy.deepcopy(chorus_ir.governance)
-        inline_blocks["compatibility"] = copy.deepcopy(chorus_ir.compatibility)
-        inline_blocks["behavioral"] = self._extract_behavioral_metadata(metadata_values)
-        inline_blocks["lifecycle"] = self._extract_lifecycle_metadata(metadata_values)
-        inline_blocks["forensics"] = self._extract_forensics_metadata(metadata_values)
-        inline_blocks["ethics"] = self._extract_ethical_metadata(metadata_values)
-        inline_blocks["metadata"] = self._extract_metadata_from_fields(metadata_values)
+        inline_blocks, metadata_values = self._chorus_governance_inputs(chorus_ir)
         profile_refs = self._explicit_profile_refs(chorus_ir)
         governed = self._is_governed_entity(profile_refs=profile_refs, inline_blocks=inline_blocks)
         governance_envelope = self._resolve_governance_envelope(
@@ -2508,6 +2511,81 @@ class EffectiveIRBuilder:
             ethical_metadata=copy.deepcopy(governance_envelope.ethics),
             compatibility_metadata=copy.deepcopy(governance_envelope.compatibility),
             governance_envelope=governance_envelope,
+        )
+
+    def _resolve_chorus_assembly_ref(
+        self,
+        chorus_ir: ChorusIR,
+        alias: str,
+        ref: NameVersionRef,
+    ) -> AssemblyIR:
+        """Resolve a chorus→assembly reference, or raise with the canonical message.
+
+        Shared by ``build_chorus_effective_ir`` and the validation-only path
+        (``_validate_chorus_semantics``) so the raise semantics cannot drift
+        between the two surfaces (M-R3).
+        """
+        assembly_key = f"{ref.name}@{ref.version}"
+        assembly_ir = self.file_ir.assemblies.get(assembly_key)
+        if assembly_ir is None:
+            raise EffectiveIRBuilderError(
+                f"Chorus '{chorus_ir.name}@{chorus_ir.version}' references assembly "
+                f"'{ref.name}@{ref.version}' (alias '{alias}') which is not present "
+                f"in the file's assembly declarations."
+            )
+        return assembly_ir
+
+    def _chorus_governance_inputs(
+        self,
+        chorus_ir: ChorusIR,
+    ) -> tuple[dict[str, dict[str, ValueIR]], dict[str, ValueIR]]:
+        """Build the chorus governance inline blocks and raw metadata values.
+
+        Shared by ``build_chorus_effective_ir`` and the validation-only path.
+        Uses the chorus's raw metadata values (deep-copied) — not merged member
+        fields — matching the historical chorus builder semantics.
+        """
+        metadata_values = copy.deepcopy(chorus_ir.metadata.values) if chorus_ir.metadata is not None else {}
+        inline_blocks = self._empty_governance_blocks()
+        inline_blocks["identity"] = copy.deepcopy(chorus_ir.identity)
+        inline_blocks["governance"] = copy.deepcopy(chorus_ir.governance)
+        inline_blocks["compatibility"] = copy.deepcopy(chorus_ir.compatibility)
+        inline_blocks["behavioral"] = self._extract_behavioral_metadata(metadata_values)
+        inline_blocks["lifecycle"] = self._extract_lifecycle_metadata(metadata_values)
+        inline_blocks["forensics"] = self._extract_forensics_metadata(metadata_values)
+        inline_blocks["ethics"] = self._extract_ethical_metadata(metadata_values)
+        inline_blocks["metadata"] = self._extract_metadata_from_fields(metadata_values)
+        return inline_blocks, metadata_values
+
+    def _validate_chorus_semantics(self, chorus_ir: ChorusIR) -> None:
+        """Validation-only execution of chorus semantics (R-D.1 Amendment 2).
+
+        Replaces the formerly-discarded ``build_chorus_effective_ir`` call on
+        the bootstrap path (Q-M2.1-1 Option C as refined by Q-M2.1-2 Option A).
+        Preserves every exception-producing check that call carried — chorus
+        assembly references, uses/node resolution, member persona/cluster
+        governance propagation, metadata propagation, value resolution, and
+        GraphNormalizer validation (edge/route node existence, event-route
+        names, cycles, node readiness) — without constructing or returning the
+        ``ChorusEffectiveIR`` aggregate and without creating
+        ``governor:<chorus>`` bridge metadata.
+
+        The per-assembly ``AssemblyEffectiveIR`` construction inside
+        ``build_effective_assembly`` is the validation carrier for member
+        graph correctness (no alternate production backstop exists) and is
+        intentionally retained until a cheaper validation surface exists.
+        """
+        for alias, ref in chorus_ir.assemblies.items():
+            assembly_ir = self._resolve_chorus_assembly_ref(chorus_ir, alias, ref)
+            # Result discarded: the build's raise behaviour is the validation.
+            self.build_effective_assembly(assembly_ir)
+
+        inline_blocks, _ = self._chorus_governance_inputs(chorus_ir)
+        self._resolve_governance_envelope(
+            entity_kind="chorus",
+            entity_ref=f"{chorus_ir.name}@{chorus_ir.version}",
+            profile_refs=self._explicit_profile_refs(chorus_ir),
+            inline_blocks=inline_blocks,
         )
 
     def _extract_identity_metadata(self, values: dict[str, ValueIR]) -> dict[str, ValueIR]:
@@ -3082,7 +3160,7 @@ class EffectiveIRBuilder:
         run_key = f"{scena_ir.run.name}@{scena_ir.run.version}"
         run_chorus_ir = self.file_ir.choruses.get(run_key)
         if run_chorus_ir is not None:
-            self.build_chorus_effective_ir(run_chorus_ir)
+            self._validate_chorus_semantics(run_chorus_ir)
         artifact_graph = self._apply_scena_artifact_filters(scena_ir)
 
         resources: dict[str, ResourceCategoryEffectiveIR] = {}

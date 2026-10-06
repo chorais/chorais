@@ -15,7 +15,7 @@ import json
 import sys
 from typing import Dict, List, Any, Optional
 from chord.lowering.inheritance_inspector import InheritanceInspectionResult, GovernanceInspector
-from chord.ir.types import ScenaEffectiveIR, EffectiveAssemblyIR
+from chord.ir.types import ScenaEffectiveIR, AssemblyEffectiveIR
 
 
 class InheritanceFormatterError(Exception):
@@ -31,7 +31,7 @@ class InheritanceOutputFormatter:
     
     # ===== Text Output (Default) =====
     
-    def format_origins_text(self, effective_ir: ScenaEffectiveIR | EffectiveAssemblyIR) -> str:
+    def format_origins_text(self, effective_ir: ScenaEffectiveIR | AssemblyEffectiveIR) -> str:
         """Format origins as human-readable text."""
         inspector = GovernanceInspector()
         origins = inspector.inspect_scena_origins(effective_ir) if hasattr(effective_ir, 'name') else {}
@@ -60,7 +60,7 @@ class InheritanceOutputFormatter:
         
         return "\n".join(lines)
     
-    def format_inheritance_text(self, effective_ir: ScenaEffectiveIR | EffectiveAssemblyIR) -> str:
+    def format_inheritance_text(self, effective_ir: ScenaEffectiveIR | AssemblyEffectiveIR) -> str:
         """Format inheritance chain + merge report as text."""
         inspector = GovernanceInspector()
         inspection = inspector.inspect_scena_inheritance(effective_ir)
@@ -97,7 +97,7 @@ class InheritanceOutputFormatter:
         
         return "\n".join(lines)
     
-    def format_conflicts_text(self, effective_ir: ScenaEffectiveIR | EffectiveAssemblyIR) -> str:
+    def format_conflicts_text(self, effective_ir: ScenaEffectiveIR | AssemblyEffectiveIR) -> str:
         """Format conflicts as text."""
         inspector = GovernanceInspector()
         conflicts = inspector.inspect_scena_conflicts(effective_ir)
@@ -127,7 +127,7 @@ class InheritanceOutputFormatter:
         
         return "\n".join(lines)
     
-    def format_traces_text(self, effective_ir: ScenaEffectiveIR | EffectiveAssemblyIR) -> str:
+    def format_traces_text(self, effective_ir: ScenaEffectiveIR | AssemblyEffectiveIR) -> str:
         """Format inheritance traces as text."""
         inspector = GovernanceInspector()
         traces = inspector.inspect_scena_traces(effective_ir)
@@ -188,7 +188,7 @@ class InheritanceOutputFormatter:
     
     # ===== JSON Output =====
     
-    def format_origins_json(self, effective_ir: ScenaEffectiveIR | EffectiveAssemblyIR) -> str:
+    def format_origins_json(self, effective_ir: ScenaEffectiveIR | AssemblyEffectiveIR) -> str:
         """Format origins as JSON."""
         inspector = GovernanceInspector()
         origins = inspector.inspect_scena_origins(effective_ir)
@@ -201,7 +201,7 @@ class InheritanceOutputFormatter:
         
         return json.dumps(result, indent=2, sort_keys=True)
     
-    def format_inheritance_json(self, effective_ir: ScenaEffectiveIR | EffectiveAssemblyIR) -> str:
+    def format_inheritance_json(self, effective_ir: ScenaEffectiveIR | AssemblyEffectiveIR) -> str:
         """Format inheritance as JSON."""
         inspector = GovernanceInspector()
         inspection = inspector.inspect_scena_inheritance(effective_ir)
@@ -209,7 +209,7 @@ class InheritanceOutputFormatter:
         result = inspection.to_json()
         return json.dumps(result, indent=2, sort_keys=True)
     
-    def format_conflicts_json(self, effective_ir: ScenaEffectiveIR | EffectiveAssemblyIR) -> str:
+    def format_conflicts_json(self, effective_ir: ScenaEffectiveIR | AssemblyEffectiveIR) -> str:
         """Format conflicts as JSON."""
         inspector = GovernanceInspector()
         conflicts = inspector.inspect_scena_conflicts(effective_ir)
@@ -222,7 +222,7 @@ class InheritanceOutputFormatter:
         
         return json.dumps(result, indent=2, sort_keys=True)
     
-    def format_traces_json(self, effective_ir: ScenaEffectiveIR | EffectiveAssemblyIR) -> str:
+    def format_traces_json(self, effective_ir: ScenaEffectiveIR | AssemblyEffectiveIR) -> str:
         """Format traces as JSON."""
         inspector = GovernanceInspector()
         traces = inspector.inspect_scena_traces(effective_ir)
@@ -257,7 +257,7 @@ class InheritanceOutputFormatter:
     
     # ===== YAML Output (Simple) =====
     
-    def format_origins_yaml(self, effective_ir: ScenaEffectiveIR | EffectiveAssemblyIR) -> str:
+    def format_origins_yaml(self, effective_ir: ScenaEffectiveIR | AssemblyEffectiveIR) -> str:
         """Format origins as YAML."""
         # Simple YAML format (no external dependency)
         inspector = GovernanceInspector()
@@ -273,7 +273,7 @@ class InheritanceOutputFormatter:
         
         return "\n".join(lines)
     
-    def format_inheritance_yaml(self, effective_ir: ScenaEffectiveIR | EffectiveAssemblyIR) -> str:
+    def format_inheritance_yaml(self, effective_ir: ScenaEffectiveIR | AssemblyEffectiveIR) -> str:
         """Format inheritance as YAML."""
         inspector = GovernanceInspector()
         inspection = inspector.inspect_scena_inheritance(effective_ir)

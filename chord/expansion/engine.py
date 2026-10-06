@@ -10,7 +10,7 @@ from chord.ir.types import (
     BooleanIR,
     ClusterEffectiveIR,
     DenyEffectiveIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     ExpansionDependencyIR,
     ExpansionIR,
     IngressEffectiveIR,
@@ -39,8 +39,8 @@ class Registry(Protocol):
     _expansion_sources: dict[str, Path]
 
 
-BaseIR: TypeAlias = PersonaEffectiveIR | ClusterEffectiveIR | EffectiveAssemblyIR | ScenaEffectiveIR
-ExpandedIR: TypeAlias = PersonaEffectiveIR | ClusterEffectiveIR | EffectiveAssemblyIR | ScenaEffectiveIR
+BaseIR: TypeAlias = PersonaEffectiveIR | ClusterEffectiveIR | AssemblyEffectiveIR | ScenaEffectiveIR
+ExpandedIR: TypeAlias = PersonaEffectiveIR | ClusterEffectiveIR | AssemblyEffectiveIR | ScenaEffectiveIR
 
 
 _EXPANSION_CATEGORIES = {
@@ -355,7 +355,7 @@ def _apply_expansion_to_cluster(ir: ClusterEffectiveIR, exp: ExpansionIR) -> Non
     ir.fields = _merge_mapping(ir.fields, exp.fields)
 
 
-def _apply_expansion_to_assembly(ir: EffectiveAssemblyIR, exp: ExpansionIR) -> None:
+def _apply_expansion_to_assembly(ir: AssemblyEffectiveIR, exp: ExpansionIR) -> None:
     for key, value in exp.fields.items():
         if key == "metadata":
             if not isinstance(value, MapIR):
@@ -495,7 +495,7 @@ def apply_expansions(ir: BaseIR, registry: Registry) -> ExpandedIR:
             _apply_expansion_to_persona(expanded, exp)
         elif isinstance(expanded, ClusterEffectiveIR):
             _apply_expansion_to_cluster(expanded, exp)
-        elif isinstance(expanded, EffectiveAssemblyIR):
+        elif isinstance(expanded, AssemblyEffectiveIR):
             _apply_expansion_to_assembly(expanded, exp)
         elif isinstance(expanded, ScenaEffectiveIR):
             _apply_expansion_to_scena(expanded, exp)

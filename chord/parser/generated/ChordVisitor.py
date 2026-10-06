@@ -1,4 +1,4 @@
-# Generated from /Users/calum.shaw-mackay/dev/chorais/chord/grammar/Chord.g4 by ANTLR 4.13.2
+# Generated from $PROJECT_ROOT/chord/grammar/Chord.g4 by ANTLR 4.13.2
 from antlr4 import *
 if "." in __name__:
     from .ChordParser import ChordParser
@@ -911,26 +911,6 @@ class ChordVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by ChordParser#stringValue.
     def visitStringValue(self, ctx:ChordParser.StringValueContext):
-        return self.visitChildren(ctx)
-
-
-    # Visit a parse tree produced by ChordParser#interpolatedString.
-    def visitInterpolatedString(self, ctx:ChordParser.InterpolatedStringContext):
-        return self.visitChildren(ctx)
-
-
-    # Visit a parse tree produced by ChordParser#interpolationContent.
-    def visitInterpolationContent(self, ctx:ChordParser.InterpolationContentContext):
-        return self.visitChildren(ctx)
-
-
-    # Visit a parse tree produced by ChordParser#interpolation.
-    def visitInterpolation(self, ctx:ChordParser.InterpolationContext):
-        return self.visitChildren(ctx)
-
-
-    # Visit a parse tree produced by ChordParser#formatSpec.
-    def visitFormatSpec(self, ctx:ChordParser.FormatSpecContext):
         return self.visitChildren(ctx)
 
 

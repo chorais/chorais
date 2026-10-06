@@ -1,4 +1,4 @@
-"""Graph normalization for EffectiveAssemblyIR (Task 5)."""
+"""Graph normalization for AssemblyEffectiveIR (Task 5)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import re
 
 from chord.ir.types import (
     EdgeIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     ErrorRouteIR,
     EventRouteIR,
     NormalizedGraph,
@@ -65,7 +65,7 @@ class NodeReadinessError(GraphNormalizationError):
 
 
 class GraphNormalizer:
-    """Top-level normalizer for EffectiveAssemblyIR graph structures.
+    """Top-level normalizer for AssemblyEffectiveIR graph structures.
 
     Task 5.1 skeleton responsibilities:
     - hold effective IR input
@@ -73,7 +73,7 @@ class GraphNormalizer:
     - produce deterministic normalized graph structure
     """
 
-    def __init__(self, effective_ir: EffectiveAssemblyIR):
+    def __init__(self, effective_ir: AssemblyEffectiveIR):
         self.effective_ir = effective_ir
 
     def _validate_graph_node_existence(

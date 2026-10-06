@@ -9,6 +9,12 @@ from chorais.runtime.errors import TypedProviderError
 
 Transport = Callable[[dict[str, Any]], dict[str, Any]]
 
+# M.5.4.F (F-1): mirrors the host's DEFAULT_COMPLETION_BUDGET (1024,
+# chorais.runtime.persona_executor) as a carriage-level fallback only — the
+# PersonaExecutor always supplies a resolved budget on the delegated and
+# in-process paths, so this value is exercised solely by direct adapter use.
+DEFAULT_COMPLETION_BUDGET = 1024
+
 
 def _missing_transport(_: dict[str, Any]) -> dict[str, Any]:
     raise TypedProviderError(
@@ -38,7 +44,7 @@ class OllamaLLMProviderBackend(ProviderBackend):
             "stream": bool(request.metadata.get("stream", False)),
             "options": {
                 "temperature": float(request.parameters.get("temperature", 0.0)),
-                "num_predict": int(request.parameters.get("max_tokens", 512)),
+                "num_predict": int(request.parameters.get("max_tokens", DEFAULT_COMPLETION_BUDGET)),
             },
         }
         try:

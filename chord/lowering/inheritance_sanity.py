@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Any, Set, Tuple
-from chord.ir.types import ScenaIR, StageIR, TransitionIR, ScenaEffectiveIR, EffectiveAssemblyIR
+from chord.ir.types import ScenaIR, StageIR, TransitionIR, ScenaEffectiveIR, AssemblyEffectiveIR
 
 
 @dataclass

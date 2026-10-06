@@ -14,6 +14,7 @@ from chord.ir.types import (
     ScenaIR,
     StringIR,
     ValueIR,
+    value_ir_to_primitive,
 )
 from chord.pipeline_v2.errors import CompilerPipelineV2Error, make_canonical_error_envelope
 from chord.pipeline_v2.ordering import canonicalize_map
@@ -36,26 +37,8 @@ def _slugify(value: str) -> str:
     return slug.lower() or "stage"
 
 
-def _value_ir_to_primitive(value: ValueIR) -> object:
-    if isinstance(value, StringIR):
-        return value.value
-    if isinstance(value, NumberIR):
-        return value.value
-    if isinstance(value, BooleanIR):
-        return value.value
-    if isinstance(value, NullIR):
-        return None
-    if isinstance(value, ListIR):
-        return [_value_ir_to_primitive(item) for item in value.items]
-    if isinstance(value, MapIR):
-        return {k: _value_ir_to_primitive(value.entries[k]) for k in sorted(value.entries)}
-    if isinstance(value, ReferenceIR):
-        return ".".join(value.path)
-    return repr(value)
-
-
 def _extract_metadata_sections(metadata_values: dict[str, ValueIR]) -> dict[str, Any]:
-    primitive = {key: _value_ir_to_primitive(metadata_values[key]) for key in sorted(metadata_values)}
+    primitive = {key: value_ir_to_primitive(metadata_values[key]) for key in sorted(metadata_values)}
     return {
         "persona": primitive.get("persona", {}),
         "capability": primitive.get("capability", {}),
@@ -78,7 +61,7 @@ def _resource_categories_to_primitive(scena_ir: ScenaIR) -> dict[str, dict[str, 
     for name in sorted(scena_ir.resources.categories):
         category = scena_ir.resources.categories[name]
         categories[name] = {
-            entry: _value_ir_to_primitive(category.entries[entry])
+            entry: value_ir_to_primitive(category.entries[entry])
             for entry in sorted(category.entries)
         }
     return categories
@@ -89,7 +72,7 @@ def _ingress_to_primitive(scena_ir: ScenaIR) -> dict[str, dict[str, object]]:
     for name in sorted(scena_ir.ingress.entries):
         ingress_entry = scena_ir.ingress.entries[name]
         entries[name] = {
-            field: _value_ir_to_primitive(ingress_entry.fields[field])
+            field: value_ir_to_primitive(ingress_entry.fields[field])
             for field in sorted(ingress_entry.fields)
         }
     return entries
@@ -118,13 +101,13 @@ def _uses_surfaces(scena_ir: ScenaIR) -> dict[str, list[str]]:
 
 
 def _scena_surfaces(scena_ir: ScenaIR) -> dict[str, object]:
-    providers = {k: _value_ir_to_primitive(scena_ir.providers.values[k]) for k in sorted(scena_ir.providers.values)}
-    memory = {k: _value_ir_to_primitive(scena_ir.memory.values[k]) for k in sorted(scena_ir.memory.values)}
-    safety = {k: _value_ir_to_primitive(scena_ir.safety.values[k]) for k in sorted(scena_ir.safety.values)}
-    registry = {k: _value_ir_to_primitive(scena_ir.registry.entries[k]) for k in sorted(scena_ir.registry.entries)}
-    identity = {k: _value_ir_to_primitive(scena_ir.identity[k]) for k in sorted(scena_ir.identity)}
-    governance = {k: _value_ir_to_primitive(scena_ir.governance[k]) for k in sorted(scena_ir.governance)}
-    compatibility = {k: _value_ir_to_primitive(scena_ir.compatibility[k]) for k in sorted(scena_ir.compatibility)}
+    providers = {k: value_ir_to_primitive(scena_ir.providers.values[k]) for k in sorted(scena_ir.providers.values)}
+    memory = {k: value_ir_to_primitive(scena_ir.memory.values[k]) for k in sorted(scena_ir.memory.values)}
+    safety = {k: value_ir_to_primitive(scena_ir.safety.values[k]) for k in sorted(scena_ir.safety.values)}
+    registry = {k: value_ir_to_primitive(scena_ir.registry.entries[k]) for k in sorted(scena_ir.registry.entries)}
+    identity = {k: value_ir_to_primitive(scena_ir.identity[k]) for k in sorted(scena_ir.identity)}
+    governance = {k: value_ir_to_primitive(scena_ir.governance[k]) for k in sorted(scena_ir.governance)}
+    compatibility = {k: value_ir_to_primitive(scena_ir.compatibility[k]) for k in sorted(scena_ir.compatibility)}
 
     return {
         "resources": _resource_categories_to_primitive(scena_ir),
@@ -244,7 +227,7 @@ def lower_scena_ir_to_ir_v2(scena_ir: ScenaIR) -> ScenaIRv2:
             InvocationIRv2(
                 kind=inv.kind,
                 target=inv.target,
-                arguments={k: _value_ir_to_primitive(inv.arguments[k]) for k in sorted(inv.arguments)},
+                arguments={k: value_ir_to_primitive(inv.arguments[k]) for k in sorted(inv.arguments)},
                 source_order=inv.source_order,
             )
             for inv in sorted(stage.invocations, key=lambda item: (item.source_order, item.kind, item.target))
@@ -278,7 +261,7 @@ def lower_scena_ir_to_ir_v2(scena_ir: ScenaIR) -> ScenaIRv2:
 
         governance = {}
         if stage.governance is not None:
-            governance = {k: _value_ir_to_primitive(stage.governance.metadata[k]) for k in sorted(stage.governance.metadata)}
+            governance = {k: value_ir_to_primitive(stage.governance.metadata[k]) for k in sorted(stage.governance.metadata)}
 
         stages.append(
             StageIRv2(

@@ -73,7 +73,10 @@ PROVENANCE_INJECTED = "injected"
 
 @dataclass(slots=True)
 class ValueIR:
-    provenance: str = field(
+    # R-G (M.2.1): provenance is a closed three-value set — the ratified
+    # Persona Metadata Provenance Model tags below. Literal typing pins the
+    # boundary; the constants remain the authoritative values.
+    provenance: Literal["authored", "derived", "injected"] = field(
         default=PROVENANCE_AUTHORED, kw_only=True, compare=False, repr=False
     )
 
@@ -117,16 +120,45 @@ class ReferenceIR(ValueIR):
     path: list[str]
 
 
+def value_ir_to_primitive(value: ValueIR) -> object:
+    """Reduce a ``ValueIR`` tree to plain Python primitives.
+
+    Ownership: canonical ValueIR → primitive codec (Batch M R-G re-home from
+    the private ``chord.pipeline_v2.lowering`` helper; consumers include the
+    pipeline_v2 lowering and the Cognition Engine adapter).
+
+    Cognition-engine boundary contract (ratified Batch M R-G): the
+    Cognition Engine receives Chord semantics across this codec as
+    ``Mapping[str, Any]`` primitive payloads only — it never receives
+    ``ValueIR`` instances or other IR objects. This mapping type is the
+    ratified boundary surface; changes to it require governance review.
+
+    Deterministic: map keys are emitted in sorted order; reference paths are
+    dotted-joined; unknown ValueIR kinds fall back to ``repr``.
+    """
+    if isinstance(value, StringIR):
+        return value.value
+    if isinstance(value, NumberIR):
+        return value.value
+    if isinstance(value, BooleanIR):
+        return value.value
+    if isinstance(value, NullIR):
+        return None
+    if isinstance(value, ListIR):
+        return [value_ir_to_primitive(item) for item in value.items]
+    if isinstance(value, MapIR):
+        return {k: value_ir_to_primitive(value.entries[k]) for k in sorted(value.entries)}
+    if isinstance(value, ReferenceIR):
+        return ".".join(value.path)
+    return repr(value)
+
+
 @dataclass(slots=True)
 class FilterCallIR:
     """Represents one interpolation filter invocation (name + argument expressions)."""
 
     name: str
     args: list[ValueIR] = field(default_factory=list)
-
-
-# Backward-compatible alias for legacy IR callers.
-PipeCallIR = FilterCallIR
 
 
 @dataclass(slots=True, init=False)
@@ -534,7 +566,7 @@ class ClusterEffectiveIR:
 
 
 @dataclass(slots=True)
-class EffectiveAssemblyIR:
+class AssemblyEffectiveIR:
     name: str
     version: str
     description: str | None
@@ -694,20 +726,6 @@ class WithBlockIR:
 
 
 @dataclass(slots=True)
-class AsBlockIR:
-    """J.3 (4A/4B): block-level typing anchor `as tool { ... }`.
-
-    Invocations inside the block inherit ``type`` unless they carry an explicit
-    invocation-level prefix. Flattened into the parent stage's invocation list
-    during lowering; retained here for raising fidelity.
-    """
-
-    type: str  # tool | persona | cluster | memory | custom
-    invocations: list[InvocationIR] = field(default_factory=list)
-    source_order: int = 0
-
-
-@dataclass(slots=True)
 class StageGovernanceIR:
     metadata: dict[str, ValueIR] = field(default_factory=dict)
 
@@ -841,7 +859,7 @@ class ChorusEffectiveIR:
 
     name: str
     version: str
-    assemblies: dict[str, EffectiveAssemblyIR]
+    assemblies: dict[str, AssemblyEffectiveIR]
     routing: dict[str, ValueIR] = field(default_factory=dict)
     providers: dict[str, ValueIR] = field(default_factory=dict)
     memory: dict[str, ValueIR] = field(default_factory=dict)
@@ -862,62 +880,24 @@ class ChorusEffectiveIR:
         return self.governance_envelope.pretty(entity_label=f"Chorus: {self.name}@{self.version}")
 
 
-@dataclass(slots=True)
-class ResourceCategoryEffectiveIR:
-    name: str
-    entries: dict[str, ScalarIR]
-
-
-@dataclass(slots=True)
-class ResourcesEffectiveIR:
-    categories: dict[str, ResourceCategoryEffectiveIR]
-
-
-@dataclass(slots=True)
-class ProviderConfigEffectiveIR:
-    values: dict[str, ValueIR]
-
-
-@dataclass(slots=True)
-class MemoryConfigEffectiveIR:
-    values: dict[str, ValueIR]
-
-
-@dataclass(slots=True)
-class SafetyEffectiveIR:
-    values: dict[str, ValueIR]
-
-
-@dataclass(slots=True)
-class IngressEntryEffectiveIR:
-    name: str
-    fields: dict[str, ScalarIR]
-
-
-@dataclass(slots=True)
-class IngressEffectiveIR:
-    entries: dict[str, IngressEntryEffectiveIR]
-
-
-@dataclass(slots=True)
-class AllowEffectiveIR:
-    patterns: dict[str, ArtifactPatternIR | list[ArtifactPatternIR]]
-
-
-@dataclass(slots=True)
-class DenyEffectiveIR:
-    patterns: dict[str, ArtifactPatternIR | list[ArtifactPatternIR]]
-
-
-@dataclass(slots=True)
-class RegistryOverlayEffectiveIR:
-    entries: dict[str, ScalarIR]
-
-
-@dataclass(slots=True)
-class RunChorusEffectiveIR:
-    name: str
-    version: str
+# ── Effective mirrors — consolidated re-typings (R-D P4.2, Batch M) ─────────
+# These names are field-identical re-typings of the authored config/value twins
+# declared above (canonicality-matrix §2.11: pure adapter classes). They are
+# retained as explicit aliases so every construction site, isinstance check and
+# ``__all__`` export keeps working while a single declaration owns the shape
+# (M-R3: one implementation, one authority). Runtime reads these surfaces
+# value-level through ``ScenaEffectiveIR`` fields, so no behavioural change.
+ResourceCategoryEffectiveIR = ResourceCategoryIR
+ResourcesEffectiveIR = ResourcesIR
+ProviderConfigEffectiveIR = ProviderConfigIR
+MemoryConfigEffectiveIR = MemoryConfigIR
+SafetyEffectiveIR = SafetyConfigIR
+IngressEntryEffectiveIR = IngressEntryIR
+IngressEffectiveIR = IngressIR
+AllowEffectiveIR = AllowIR
+DenyEffectiveIR = DenyIR
+RegistryOverlayEffectiveIR = RegistryOverlayIR
+RunChorusEffectiveIR = RunChorusIR
 
 
 @dataclass(slots=True)
@@ -1032,12 +1012,14 @@ __all__ = [
     "ChorusIR",
     "ClusterEffectiveIR",
     "ClusterIR",
+    "ConcurrencyDeterminismIR",
+    "DependencyEdgeIR",
     "DependencyIR",
     "EdgeIR",
     "ExecutionFlagsIR",
     "ExpansionDependencyIR",
     "ExpansionIR",
-    "EffectiveAssemblyIR",
+    "AssemblyEffectiveIR",
     "ErrorRouteIR",
     "EventRouteIR",
     "GraphDirectiveIR",
@@ -1059,7 +1041,6 @@ __all__ = [
     "NumberIR",
     "OverrideIR",
     "FilterCallIR",
-    "PipeCallIR",
     "PostureDefinitionIR",
     "PersonaEffectiveIR",
     "PersonaIR",
@@ -1098,4 +1079,5 @@ __all__ = [
     "DenyIR",
     "IngressIR",
     "ValueIR",
+    "WithBlockIR",
 ]

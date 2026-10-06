@@ -22,51 +22,68 @@ Name             ::= Identifier ;
 Version          ::= Digit { Digit | "." Digit } | "latest" ;
 NameWithVersion  ::= Name "@" Version ;
 
-ReservedKeyword  ::= "persona" | "cluster" | "assembly" | "chorus" | "scena"
-                   | "stage" | "tool" | "goto" | "when" | "on_error"
-                   | "cognition" | "config"
-                   | "node" | "using" | "args"
-                   | "assemblies"
-                   | "routing" | "providers" | "models"
-                   | "execution" | "memory" | "phases"
-                   | "resources" | "ingress"
-                   | "allow" | "deny"
-                   | "registry" | "run"
-                   | "output" | "return"
-                   | "true" | "false" | "null"
-                   | "metadata"
-                   | "profile" | "posture"
-                   | "use" | "uses"
-                   | "identity" | "governance" | "behavioral"
+/* Reservation convention (F-1, Runtime Wins). The language reserves 104
+   words. KeyWord below lists the 92 key/reference-capable words: valid in
+   ReferencePart and as MapEntry keys. Seven words — extends, entry_stage,
+   custom, strategy, barrier, deterministic, all — are reserved in field
+   positions only and are quoted at their field productions. true/false/null
+   are literal tokens (BooleanLiteral / NullLiteral), never reference
+   segments or map keys (C-5). "latest" is a Version literal (row 2/U1). */
+KeyWord          ::= "persona" | "cluster" | "assembly" | "chorus"
+                   | "scena" | "expansion" | "cognition" | "config"
+                   | "safety" | "composition" | "general" | "node"
+                   | "using" | "args" | "assemblies" | "routing"
+                   | "providers" | "models" | "execution" | "memory"
+                   | "phases" | "resources" | "ingress" | "allow"
+                   | "deny" | "registry" | "run" | "stage"
+                   | "tool" | "goto" | "when" | "on_error"
+                   | "output" | "outputs" | "return" | "inputs"
+                   | "uses" | "graph" | "nodes" | "overrides"
+                   | "as" | "description" | "profile" | "posture"
+                   | "use" | "identity" | "governance" | "behavioral"
                    | "lifecycle" | "forensics" | "ethics" | "compatibility"
                    | "requires" | "forbids" | "defaults"
-                   | "parallel" | "wait" | "aggregate" | "with"
-                   | "timeout" | "continue" | "partial" | "freeze"
-                   | "inheritance" | "visibility" | "imports" | "capabilities"
-                   | "override" ;
-
+                   | "reasoning_modality" | "cognitive_priorities"
+                   | "weighting_preferences" | "temperament"
+                   | "signature_hierarchy" | "composability" | "weights"
+                   | "inheritance_rules" | "governance_boundaries"
+                   | "interaction_rights" | "epistemic_operations"
+                   | "consensus_behaviour" | "aggregation_modes"
+                   | "quantitative_capabilities" | "transformation_rules"
+                   | "authority_model" | "behaviour_modes" | "signals"
+                   | "hooks" | "metadata_requirements"
+                   | "metadata_propagation" | "metadata" | "io_schema"
+                   | "io_multiplicity" | "timeout" | "with"
+                   | "parallel" | "wait" | "aggregate" | "continue"
+                   | "partial" | "freeze" | "inheritance" | "visibility"
+                   | "imports" | "capabilities" | "override" ;
 ReferencePart    ::= Identifier
-                   | ReservedKeyword ;
+                   | KeyWord ;
 Reference        ::= ReferencePart { "." ReferencePart } ;
 
 StringLiteral    ::= '"' StringChar* '"' ;
 StringChar       ::= /* any char except " or newline, with escapes */ ;
 
-NumberLiteral    ::= [ Sign ] ( IntegerLiteral | FloatLiteral ) ;
+/* Unified numeric literal (row 6, C-3 Option A): 5, +5, -5, 5.0, 5e3, 5.0e3.
+   Matches the runtime WIDE_NUMBER value literal; unsigned version chains are
+   covered by Version. */
+NumberLiteral    ::= [ Sign ] Digit { Digit } [ "." Digit { Digit } ] [ Exponent ] ;
 Sign             ::= "+" | "-" ;
-IntegerLiteral   ::= Digit { Digit } ;
-FloatLiteral     ::= Digit { Digit } "." Digit { Digit } [ Exponent ] ;
 Exponent         ::= ("e" | "E") [ "+" | "-" ] Digit { Digit } ;
 
 BooleanLiteral   ::= "true" | "false" ;
 NullLiteral      ::= "null" ;
 
+/* Block comments terminate at the FIRST close marker (non-greedy), matching
+   the runtime BLOCK_COMMENT lexer rule (row 23). */
 Comment          ::= "//" { ANY_CHAR - Newline } Newline
                    | "#" { ANY_CHAR - Newline } Newline
                    | "/*" { ANY_CHAR } "*/" ;
 
 Whitespace       ::= " " | "\t" | "\r" | "\n" ;
 _                 ::= { Whitespace | Comment } ;
+Newline          ::= "\r"? "\n" ;
+ANY_CHAR         ::= /* any character, including newline */ ;
 
 /* ---------- Values ---------- */
 
@@ -83,38 +100,37 @@ PrimitiveValue   ::= StringLiteral
 
 ReferenceValue   ::= Reference ;
 
+/* Interpolation is lexical (C-2, Runtime Wins): strings are plain literals;
+   the runtime lexically absorbs {{...}} / $ ref forms and processes them after
+   lexing. No interpolation grammar constructs exist. */
 StringValue      ::= StringLiteral
-                   | InterpolatedString
                    | Heredoc ;
-
-InterpolatedString
-                 ::= '"' { StringChar | Interpolation } '"' ;
-
-Interpolation    ::= "${" _ Reference _ [ ":" FormatSpec ] "}"
-                   | "{{" _ Reference _ "}}" ;
-FormatSpec       ::= /* any non-} chars */ ;
 
 List             ::= "[" _ [ Value { _ "," _ Value } ] _ "]" ;
 
 Map              ::= "{" _ [ MapEntry { _ [ "," _ ] MapEntry } ] _ "}" ;
-MapEntry         ::= Identifier _ [ ":" _ ] Value
-                   | Identifier { _ "." _ Identifier } _ [ ":" _ ] Value
-                   | Identifier _ Reference _ [ ":" _ ] Value
-                   | Identifier _ "->" _ Identifier
-                   | Identifier _ Identifier _ "->" _ Identifier ;
+MapEntry         ::= KeyWord _ [ ":" _ ] Value
+                   | KeyWord { _ "." _ KeyWord } _ [ ":" _ ] Value
+                   | KeyWord _ Reference _ [ ":" _ ] Value
+                   | KeyWord _ "->" _ KeyWord
+                   | KeyWord _ KeyWord _ "->" _ KeyWord ;
 
 /* ---------- HEREDOCs ---------- */
 
 Heredoc          ::= HeredocHeader Newline HeredocBody HeredocTerminator ;
 
 HeredocHeader    ::= "<<" TerminatorId ;
-RawPrefix        ::= "RAW:" ;
-Tag              ::= Identifier ;
-TerminatorId     ::= UpperLetter { UpperLetter | Digit | "_" } ;
+TerminatorId     ::= TagStart TagChar { TagChar } ;
+TagStart         ::= UpperLetter | "_" ;
+TagChar          ::= UpperLetter | Digit | "_" ;
 UpperLetter      ::= "A".."Z" ;
 
+/* Runtime semantics (C-4, Runtime Wins): the body ends at the first line
+   whose trimmed content equals TerminatorId alone; the terminator line
+   tolerates leading [ tab/space ] indent. TerminatorId is >= 2 chars with an
+   upper/underscore lead, matching the runtime HEREDOC lexer rule. */
 HeredocBody      ::= { HeredocLine } ;
-HeredocLine      ::= /* any line not equal to TerminatorId alone */ ;
+HeredocLine      ::= /* any line whose trimmed content != TerminatorId */ ;
 
 HeredocTerminator
                  ::= TerminatorId Newline ;
@@ -675,10 +691,10 @@ PostureCompatibilityField
                  ::= "compatibility" _ [ ":" _ ] Map ;
 
 AssemblyInputsField
-                 ::= "inputs" _ Map ;
+                 ::= "inputs" _ [ ":" _ ] Map ;
 
 AssemblyOutputsField
-                 ::= ("output" | "outputs") _ Map ;
+                 ::= ("output" | "outputs") _ [ ":" _ ] Map ;
 
 AssemblyUsesField
                  ::= "uses" _ [ ":" _ ] UsesBlock ;
@@ -688,14 +704,15 @@ UsesBlock        ::= "{" _ { UsesEntry _ } "}" ;
 UsesEntry        ::= ("persona" | "cluster") _ NameWithVersion _ "as" _ Identifier ;
 
 AssemblyGraphField
-                 ::= "graph" _ GraphBlock ;
+                 ::= "graph" _ [ ":" _ ] GraphBlock ;
 
 GraphBlock       ::= "{" _ { (NodeDecl | GraphEdge | GraphDirective) _ } "}" ;
-GraphEdge        ::= ReferencePart _ "->" _ ReferencePart ;
+EdgeEndpoint     ::= ReferencePart | NameWithVersion ;
+GraphEdge        ::= EdgeEndpoint _ "->" _ EdgeEndpoint ;
 GraphDirective   ::= ReferencePart _ [ Reference _ ] Map ;
 
 AssemblyNodesField
-                 ::= "nodes" _ NodesBlock ;
+                 ::= "nodes" _ [ ":" _ ] NodesBlock ;
 
 NodesBlock       ::= "{" _ { NodeDecl _ } "}" ;
 
@@ -718,19 +735,19 @@ NodeField        ::= NodeArgsField
 GenericBlockField
                  ::= ReferencePart _ Map ;
 
-NodeArgsField    ::= "args" _ Map ;
-NodeRoutingField ::= "routing" _ Map ;
+NodeArgsField    ::= "args" _ [ ":" _ ] Map ;
+NodeRoutingField ::= "routing" _ [ ":" _ ] Map ;
 NodeProvidersField
-                 ::= "providers" _ Map ;
-NodeModelsField  ::= "models" _ Map ;
+                 ::= "providers" _ [ ":" _ ] Map ;
+NodeModelsField  ::= "models" _ [ ":" _ ] Map ;
 NodeExecutionField
-                 ::= "execution" _ Map ;
-NodeMemoryField  ::= "memory" _ Map ;
+                 ::= "execution" _ [ ":" _ ] Map ;
+NodeMemoryField  ::= "memory" _ [ ":" _ ] Map ;
 
 AssemblyOverridesField
-                 ::= "overrides" _ OverridesBlock ;
+                 ::= "overrides" _ [ ":" _ ] OverridesBlock ;
 
 OverridesBlock   ::= "{" _ { OverrideEntry _ } "}" ;
 
-OverrideEntry    ::= NameWithVersion _ Map
+OverrideEntry    ::= NameWithVersion _ [ ":" _ ] Map
                  | ( "persona" | "cluster" ) _ Identifier _ Map ;

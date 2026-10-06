@@ -50,7 +50,7 @@ from chorais.runtime.drift_detection_framework import (
     DriftSeverity,
 )
 from chorais.runtime.envelope import ExecutionEnvelope, ExecutionEnvelopeHydrationLayer
-from chorais.runtime.hydration import RuntimeHydrationLayer
+from chorais.runtime.hydration import RuntimeHydrationLayer, canonical_entity_key
 from chorais.runtime.replay_contract import (
     REPLAY_SCHEMA_VERSION,
     BackoffSchedule,
@@ -187,15 +187,19 @@ class _CliScenaRegistry:
         return {}
 
 
-def load_effective_ir(path: str, scena_key: str | None = None) -> Any:
-    """Parse a chord file and build the EffectiveIR for a scena.
+def _load_effective_ir_parts(path: str, scena_key: str | None = None) -> tuple[Any, Any]:
+    """Parse a chord file and build both the scena EffectiveIR and the file IR.
+
+    Internal helper behind ``load_effective_ir``; the retained ``ChordFileIR``
+    lets the runtime pipeline resolve the scena's co-declared persona through
+    the effective builder (MP-6, m3-mutation-proposals).
 
     Args:
         path: Path to the ``.chord`` source file.
         scena_key: Optional ``name@version`` key. Defaults to the first scena.
 
     Returns:
-        A ``ScenaEffectiveIR`` object.
+        ``(ScenaEffectiveIR, ChordFileIR)``.
 
     Raises:
         RuntimeCliError: If the file cannot be parsed or no scena is found.
@@ -227,9 +231,53 @@ def load_effective_ir(path: str, scena_key: str | None = None) -> Any:
     chorus_keys = [key for key in file_ir.choruses.keys()]
     registry = _CliScenaRegistry(chorus_keys)
     try:
-        return EffectiveIRBuilder(file_ir).build_scena_effective_ir(scena_ir, registry)
+        scena_effective = EffectiveIRBuilder(file_ir).build_scena_effective_ir(
+            scena_ir, registry
+        )
     except Exception as exc:
         raise RuntimeCliError(f"unable to build EffectiveIR: {exc}") from exc
+    return scena_effective, file_ir
+
+
+def load_effective_ir(path: str, scena_key: str | None = None) -> Any:
+    """Parse a chord file and build the EffectiveIR for a scena.
+
+    Args:
+        path: Path to the ``.chord`` source file.
+        scena_key: Optional ``name@version`` key. Defaults to the first scena.
+
+    Returns:
+        A ``ScenaEffectiveIR`` object.
+
+    Raises:
+        RuntimeCliError: If the file cannot be parsed or no scena is found.
+    """
+    return _load_effective_ir_parts(path, scena_key)[0]
+
+
+def _scena_persona_effective_ir(effective_ir: Any, file_ir: Any) -> Any:
+    """Build the scena's co-declared persona effective IR (K.4 feed, MP-6).
+
+    Matches the scena's first persona ``uses`` dependency against personas
+    declared in the same source file using the hydration layer's canonical
+    entity-key semantics (hydration.py:900-941). Returns ``None`` when the
+    scena has no persona dependency or none is co-declared, preserving the
+    Batch I hub-resolved payload-only shape for external persona references.
+    """
+    if file_ir is None or not file_ir.personas:
+        return None
+    persona_dep = None
+    for dep in effective_ir.uses:
+        if dep.dependency_type == "persona":
+            persona_dep = dep
+            break
+    if persona_dep is None:
+        return None
+    dep_key = canonical_entity_key(persona_dep.name, persona_dep.version)
+    for persona_ir in file_ir.personas.values():
+        if canonical_entity_key(persona_ir.name, persona_ir.version) == dep_key:
+            return EffectiveIRBuilder(file_ir).build_effective_persona(persona_ir)
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -316,8 +364,15 @@ def run_runtime_pipeline(
         RuntimeCliError: On pipeline failure.
     """
     hub = hub or build_runtime_hub()
-    effective_ir = load_effective_ir(source_path)
-    runtime_scena = RuntimeHydrationLayer(timestamp=timestamp).hydrate(effective_ir, hub)
+    effective_ir, file_ir = _load_effective_ir_parts(source_path)
+    # K.4 fidelity (CR-16 / MP-6): feed the scena's co-declared persona through
+    # the effective builder so authored cognition reaches the RuntimePersona
+    # envelope instead of dying at the hydration seam.
+    runtime_scena = RuntimeHydrationLayer(timestamp=timestamp).hydrate(
+        effective_ir,
+        hub,
+        persona_effective_ir=_scena_persona_effective_ir(effective_ir, file_ir),
+    )
 
     if mode == "replay":
         if not envelope_in:

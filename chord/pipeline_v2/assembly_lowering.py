@@ -1,8 +1,8 @@
 """
-Assembly → Scena → AssemblyIR Lowering Pipeline (H.1)
+Assembly → Scena → AssemblyLoweringBundle Lowering Pipeline (H.1)
 
 This module implements deterministic lowering from high-level Assembly declarations
-to runtime-ready AssemblyIR, including:
+to runtime-ready AssemblyLoweringBundle, including:
 - Persona resolution (inheritance, metadata merging)
 - Scena normalization (metadata attachment, reference validation)
 - Default injection point (for registry-based defaults)
@@ -29,7 +29,7 @@ from chord.errors import ChordParseError
 # ============================================================================
 
 @dataclass(frozen=True, slots=True)
-class PersonaIR:
+class PersonaResolutionRecord:
     """Normalized persona metadata after inheritance resolution (H.1 + H.2).
     
     Fields:
@@ -62,13 +62,13 @@ class ScenaIRWithPersonaMetadata:
     - version: Scena version
     - stages: Existing StageIR structure
     - persona_metadata: {persona_name: metadata_dict} for H.3 merging
-    - personas: {persona_name: PersonaIR} with normalized persona objects [H.2]
+    - personas: {persona_name: PersonaResolutionRecord} with normalized persona objects [H.2]
     """
     name: str
     version: str
     stages: Dict[str, Any] = field(default_factory=dict)  # existing StageIR structure
     persona_metadata: Dict[str, Dict[str, Any]] = field(default_factory=dict)
-    personas: Dict[str, PersonaIR] = field(default_factory=dict)  # H.2: normalized objects
+    personas: Dict[str, PersonaResolutionRecord] = field(default_factory=dict)  # H.2: normalized objects
     
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dict for serialization."""
@@ -82,11 +82,11 @@ class ScenaIRWithPersonaMetadata:
 
 
 @dataclass(frozen=True, slots=True)
-class AssemblyIR:
+class AssemblyLoweringBundle:
     """Lowered Assembly → IR (deterministic, ready for H.2 merging)."""
     name: str
     version: str
-    personas: Dict[str, PersonaIR] = field(default_factory=dict)
+    personas: Dict[str, PersonaResolutionRecord] = field(default_factory=dict)
     scenas: Dict[str, ScenaIRWithPersonaMetadata] = field(default_factory=dict)
     # Defaults injection point: registry-based defaults (org policies, default postures, etc.)
     defaults_applied: Dict[str, Any] = field(default_factory=dict)
@@ -299,7 +299,7 @@ def _detect_circular_inheritance(
 
 def resolve_personas(
     personas_dict: Dict[str, Dict[str, Any]],
-) -> Dict[str, PersonaIR]:
+) -> Dict[str, PersonaResolutionRecord]:
     """
     Resolve persona inheritance + H.2 metadata semantics.
     
@@ -318,15 +318,15 @@ def resolve_personas(
         personas_dict: {persona_name: {extends, metadata, ...}}
     
     Returns:
-        {persona_name: PersonaIR}
+        {persona_name: PersonaResolutionRecord}
     
     Raises:
         PersonaResolutionError: If inheritance, validation, or conflict detection fails
     """
-    resolved: Dict[str, PersonaIR] = {}
+    resolved: Dict[str, PersonaResolutionRecord] = {}
     in_progress: Set[str] = set()
     
-    def _resolve_recursive(name: str) -> PersonaIR:
+    def _resolve_recursive(name: str) -> PersonaResolutionRecord:
         if name in resolved:
             return resolved[name]
         
@@ -373,7 +373,7 @@ def resolve_personas(
         # H.2: Track injected keys (defaults added by validator)
         injected_keys = set(normalized_metadata.keys()) - set(merged_metadata.keys())
         
-        persona_ir = PersonaIR(
+        persona_ir = PersonaResolutionRecord(
             name=name,
             extends=parent_name,
             metadata=normalized_metadata,
@@ -398,7 +398,7 @@ def resolve_personas(
 
 def normalize_scenas(
     scenas_dict: Dict[str, Dict[str, Any]],
-    personas_ir: Dict[str, PersonaIR],
+    personas_ir: Dict[str, PersonaResolutionRecord],
 ) -> Dict[str, ScenaIRWithPersonaMetadata]:
     """
     Normalize scenas: attach persona metadata, validate references.
@@ -411,7 +411,7 @@ def normalize_scenas(
     
     Args:
         scenas_dict: {scena_name: {name, version, stages, personas_used, ...}}
-        personas_ir: {persona_name: PersonaIR}
+        personas_ir: {persona_name: PersonaResolutionRecord}
     
     Returns:
         {scena_name: ScenaIRWithPersonaMetadata}
@@ -468,9 +468,9 @@ def normalize_scenas(
 # ============================================================================
 
 def inject_defaults(
-    assembly_ir: AssemblyIR,
+    assembly_ir: AssemblyLoweringBundle,
     defaults_registry: Optional[Dict[str, Any]] = None,
-) -> AssemblyIR:
+) -> AssemblyLoweringBundle:
     """
     Inject defaults from registry (for Minor Chord support, org policies, etc.).
     
@@ -482,17 +482,17 @@ def inject_defaults(
     Algorithm:
     1. If defaults_registry provided, merge defaults into personas/scenas
     2. Track what defaults were applied (for audit trail)
-    3. Return updated AssemblyIR with defaults_applied metadata
+    3. Return updated AssemblyLoweringBundle with defaults_applied metadata
     
     This function is designed to be called by H.4 (EffectiveIR envelope)
     or by Minor Chord expansion logic.
     
     Args:
-        assembly_ir: Input AssemblyIR (from resolve_personas + normalize_scenas)
+        assembly_ir: Input AssemblyLoweringBundle (from resolve_personas + normalize_scenas)
         defaults_registry: Registry of defaults (org policies, default postures, etc.)
     
     Returns:
-        AssemblyIR with defaults injected
+        AssemblyLoweringBundle with defaults injected
     """
     if not defaults_registry:
         # No defaults to apply
@@ -510,7 +510,7 @@ def inject_defaults(
     if "provider_defaults" in defaults_registry:
         defaults_applied["provider_defaults"] = True
     
-    return AssemblyIR(
+    return AssemblyLoweringBundle(
         name=assembly_ir.name,
         version=assembly_ir.version,
         personas=assembly_ir.personas,
@@ -529,15 +529,15 @@ def lower_assembly(
     personas_dict: Dict[str, Dict[str, Any]],
     scenas_dict: Dict[str, Dict[str, Any]],
     defaults_registry: Optional[Dict[str, Any]] = None,
-) -> AssemblyIR:
+) -> AssemblyLoweringBundle:
     """
-    Main entry point: Lower Assembly → AssemblyIR (deterministic).
+    Main entry point: Lower Assembly → AssemblyLoweringBundle (deterministic).
     
     Full lowering pipeline:
     1. Resolve persona inheritance (detect circular, merge metadata)
     2. Normalize scenas (validate references, attach metadata)
     3. Inject defaults (from registry, for minor chord support)
-    4. Return deterministic AssemblyIR
+    4. Return deterministic AssemblyLoweringBundle
     
     Args:
         assembly_name: Assembly name (e.g., "Main")
@@ -547,7 +547,7 @@ def lower_assembly(
         defaults_registry: Optional registry of defaults to inject
     
     Returns:
-        AssemblyIR (deterministic, can be serialized/hashed)
+        AssemblyLoweringBundle (deterministic, can be serialized/hashed)
     
     Raises:
         PersonaResolutionError: If persona inheritance is invalid
@@ -559,8 +559,8 @@ def lower_assembly(
     # Step 2: Normalize scenas
     scenas_ir = normalize_scenas(scenas_dict, personas_ir)
     
-    # Step 3: Create AssemblyIR
-    assembly_ir = AssemblyIR(
+    # Step 3: Create AssemblyLoweringBundle
+    assembly_ir = AssemblyLoweringBundle(
         name=assembly_name,
         version=assembly_version,
         personas=personas_ir,

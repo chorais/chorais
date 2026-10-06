@@ -12,7 +12,7 @@ from chord.ir.types import (
     ClusterIR,
     DependencyIR,
     EdgeIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     ErrorRouteIR,
     EventRouteIR,
     ExpansionDependencyIR,
@@ -64,7 +64,7 @@ BaseIR: TypeAlias = (
     | ExpansionIR
     | PersonaEffectiveIR
     | ClusterEffectiveIR
-    | EffectiveAssemblyIR
+    | AssemblyEffectiveIR
     | ScenaIR
 )
 
@@ -121,7 +121,7 @@ class _Emitter:
             return self._emit_effective_persona(ir)
         if isinstance(ir, ClusterEffectiveIR):
             return self._emit_effective_cluster(ir)
-        if isinstance(ir, EffectiveAssemblyIR):
+        if isinstance(ir, AssemblyEffectiveIR):
             return self._emit_effective_assembly(ir)
         if isinstance(ir, ScenaIR):
             return self._emit_scena_ir(ir)
@@ -330,7 +330,7 @@ class _Emitter:
             extends=getattr(ir, "extends", None),
         )
 
-    def _emit_effective_assembly(self, ir: EffectiveAssemblyIR) -> list[str]:
+    def _emit_effective_assembly(self, ir: AssemblyEffectiveIR) -> list[str]:
         metadata = {key: value for key, value in ir.metadata.items() if key != "graph_metadata"}
         return self._emit_assembly_common(
             name=ir.name,

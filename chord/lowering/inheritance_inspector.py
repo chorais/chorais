@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, asdict
 from typing import Dict, List, Optional, Any
-from chord.ir.types import ScenaEffectiveIR, EffectiveAssemblyIR
+from chord.ir.types import ScenaEffectiveIR, AssemblyEffectiveIR
 
 
 @dataclass
@@ -152,7 +152,7 @@ class GovernanceInspector:
         return report
     
     @staticmethod
-    def inspect_assembly_inheritance(effective_ir: EffectiveAssemblyIR) -> InheritanceInspectionResult:
+    def inspect_assembly_inheritance(effective_ir: AssemblyEffectiveIR) -> InheritanceInspectionResult:
         """Inspect assembly inheritance (same interface as scena)."""
         extends = getattr(effective_ir, 'extends', None)
         parent_chain = getattr(effective_ir, 'parent_chain', [])

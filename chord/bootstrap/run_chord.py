@@ -520,7 +520,6 @@ def _build_executable_plan(runtime_context: RuntimeContext, canonical_scena: Any
 
     builder = ExecutablePlanBuilder(
         governance_resolver=_governance_resolver,
-        provider_registry=dict(runtime_context.provider_registry),
         tool_registry=dict(runtime_context.tool_registry),
     )
     persona_context = _to_persona_runtime_context(runtime_context)

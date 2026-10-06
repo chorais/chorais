@@ -7,7 +7,7 @@ Authoritative contracts:
 """
 
 from dataclasses import replace
-from typing import Mapping, Sequence
+from typing import Any, Mapping, Sequence
 
 from cognition.engine.contracts import (
     ClusterModel,
@@ -16,6 +16,10 @@ from cognition.engine.contracts import (
     PersonaModel,
 )
 from cognition.engine.exceptions import WeightCompositionError
+from cognition.weights.dynamic_rules import (
+    apply_rule_modifications,
+    evaluate_dynamic_rules,
+)
 
 
 class WeightCompositionEngine:
@@ -37,6 +41,12 @@ class WeightCompositionEngine:
         """
         Compute effective persona weights.
 
+        M.5.4.D-2 (DP-C5-P1, G-1 Option A Engine-Composed): declared
+        ``cognition.weights.dynamic_rules`` are evaluated by the engine and
+        contribute additively to the effective-weight composition. Rule
+        evaluation is fail-closed and deterministic; failures are absorbed
+        into the evaluation trace and never alter base composition.
+
         Args:
             model: PersonaModel being executed.
             context: ExecutionContext for this run.
@@ -48,7 +58,34 @@ class WeightCompositionEngine:
             WeightCompositionError: If weight composition fails.
         """
         try:
-            return self._compose_weights(model.weights, context)
+            effective, _ = self._compose_weights(
+                model.weights, context, self._extract_dynamic_rules(model)
+            )
+            return effective
+        except Exception as exc:  # pragma: no cover - defensive boundary
+            raise WeightCompositionError("Failed composing persona weights") from exc
+
+    def compose_persona_weights_with_trace(
+        self,
+        model: PersonaModel,
+        context: ExecutionContext,
+    ) -> tuple[Mapping[str, float], Mapping[str, Any]]:
+        """
+        Compute effective persona weights together with the dynamic-rule
+        evaluation trace (M.5.4.D-2, RG-4 explainability).
+
+        One evaluation, two products: the effective weights and the
+        JSON-able rule trace ({"declared", "executed", "skipped"}) consumed
+        by the orchestrator prompt path for materialisation of realised
+        rule state.
+
+        Raises:
+            WeightCompositionError: If weight composition fails.
+        """
+        try:
+            return self._compose_weights(
+                model.weights, context, self._extract_dynamic_rules(model)
+            )
         except Exception as exc:  # pragma: no cover - defensive boundary
             raise WeightCompositionError("Failed composing persona weights") from exc
 
@@ -71,7 +108,8 @@ class WeightCompositionEngine:
             WeightCompositionError: If weight composition fails.
         """
         try:
-            return self._compose_weights(model.weights, context)
+            effective, _ = self._compose_weights(model.weights, context)
+            return effective
         except Exception as exc:  # pragma: no cover - defensive boundary
             raise WeightCompositionError("Failed composing cluster weights") from exc
 
@@ -121,18 +159,27 @@ class WeightCompositionEngine:
         self,
         raw_weights: Mapping[str, float] | None,
         context: ExecutionContext,
-    ) -> Mapping[str, float]:
-        if raw_weights is None:
-            return {}
-        if not isinstance(raw_weights, Mapping):
-            raise WeightCompositionError("weights must be a mapping")
+        dynamic_rules: Mapping[str, Any] | None = None,
+    ) -> tuple[dict[str, float], dict[str, Any]]:
+        """Compose weights and (optionally) evaluate declared dynamic rules.
 
-        composed: dict[str, float] = {}
-        for key, value in sorted(raw_weights.items(), key=lambda item: str(item[0])):
-            try:
-                composed[str(key)] = float(value)
-            except (TypeError, ValueError) as exc:
-                raise WeightCompositionError(f"Invalid numeric weight for key '{key}'") from exc
+        Returns ``(effective_weights, dynamic_rule_trace)``. Composition
+        order is fixed: base weights, existing deterministic context biases,
+        then declared dynamic rules (M.5.4.D-2). Clusters pass no rules
+        (cluster surfaces are out of D-2 scope).
+        """
+        if raw_weights is None:
+            composed: dict[str, float] = {}
+        else:
+            if not isinstance(raw_weights, Mapping):
+                raise WeightCompositionError("weights must be a mapping")
+
+            composed = {}
+            for key, value in sorted(raw_weights.items(), key=lambda item: str(item[0])):
+                try:
+                    composed[str(key)] = float(value)
+                except (TypeError, ValueError) as exc:
+                    raise WeightCompositionError(f"Invalid numeric weight for key '{key}'") from exc
 
         # Deterministic dynamic adjustments ordered as: user_intent, cluster_type, risk_level.
         if context.user_intent:
@@ -144,7 +191,33 @@ class WeightCompositionEngine:
         if context.risk_level:
             composed.setdefault("risk_bias", 0.0)
             composed["risk_bias"] += 0.1
-        return composed
+
+        # M.5.4.D-2: declared dynamic rules are engine-evaluated (G-1 Option
+        # A). Fail-closed evaluation never raises; application preserves the
+        # pre-rule composed weights on unexpected failure.
+        modifications, rule_trace = evaluate_dynamic_rules(dynamic_rules, context)
+        composed = apply_rule_modifications(composed, modifications, rule_trace)
+        return composed, rule_trace
+
+    @staticmethod
+    def _extract_dynamic_rules(model: PersonaModel) -> Mapping[str, Any] | None:
+        """Extract the declared dynamic rules from the persona cognition.
+
+        The declared rules are carried verbatim in
+        ``model.cognition["weights"]["dynamic_rules"]``; ``model.weights``
+        remains the flat base-weight map. A present-but-malformed value is
+        returned as-is — the evaluator records it as a fail-closed skip.
+        """
+        cognition = getattr(model, "cognition", None)
+        if not isinstance(cognition, Mapping):
+            return None
+        weights = cognition.get("weights")
+        if not isinstance(weights, Mapping):
+            return None
+        rules = weights.get("dynamic_rules")
+        if rules is None:
+            return None
+        return rules
 
     def _average_weight(self, weights: Mapping[str, float]) -> float:
         if not weights:

@@ -1,8 +1,8 @@
 Running this validation tranche as analysis/execution only: I’ll gather structural signals, execute lint/import/smoke/manual runs, then produce a complete report with exact persona and cluster prompt payloads.
 
-Ran terminal command:  cd /home/calum/dev/chorais && .venv/bin/python -m ruff check cognition tests/smoke
+Ran terminal command:  cd $PROJECT_ROOT && .venv/bin/python -m ruff check cognition tests/smoke
 
-Ran terminal command:  cd /home/calum/dev/chorais && .venv/bin/python - <<'PY'
+Ran terminal command:  cd $PROJECT_ROOT && .venv/bin/python - <<'PY'
 import importlib
 mods = [
 'cognition.engine.orchestrator','cognition.engine.runtime','cognition.behaviour.engine','cognition.epistemic_ops.engine','cognition.weights.engine','cognition.consensus.engine','cognition.metadata.engine','cognition.io.validator','cognition.hooks.runtime','cognition.memory.manager','cognition.governance.arbiter','cognition.trace.engine','cognition.trace.model','cognition.prompt_builder.persona','cognition.prompt_builder.cluster','cognition.signals','cognition.persona.model','cognition.cluster.model'
@@ -12,13 +12,13 @@ for m in mods:
 print('IMPORT_OK', len(mods))
 PY
 
-Ran terminal command:  cd /home/calum/dev/chorais && .venv/bin/python -m pytest -q tests/smoke/test_cognition_engine_smoke.py tests/smoke/test_persona_cluster_integration.py tests/smoke/test_prompt_generation_output.py
+Ran terminal command:  cd $PROJECT_ROOT && .venv/bin/python -m pytest -q tests/smoke/test_cognition_engine_smoke.py tests/smoke/test_persona_cluster_integration.py tests/smoke/test_prompt_generation_output.py
 
 Searched for regex `raise NotImplementedError|NotImplementedError\(` (`**/cognition/**/*.py`), 49 results
 
 Initial validation looks good: lint/import/tests pass, and the only `NotImplementedError` matches are docstrings plus legacy stubs in __init__.py; next I’ll run a manual orchestrator execution and capture exact persona/cluster prompt payloads for the report.
 
-Ran terminal command:  cd /home/calum/dev/chorais && .venv/bin/python - <<'PY'
+Ran terminal command:  cd $PROJECT_ROOT && .venv/bin/python - <<'PY'
 import json
 from pathlib import Path
 
@@ -42,7 +42,7 @@ from cognition.prompt_builder.persona import PersonaPromptBuilder
 from cognition.trace.engine import TraceEngine
 from cognition.weights.engine import WeightCompositionEngine
 
-ROOT = Path('/home/calum/dev/chorais')
+ROOT = Path('$PROJECT_ROOT')
 
 
 def load_json(path: Path) -> dict:
@@ -178,7 +178,7 @@ payload = {
 print(json.dumps(payload, indent=2, sort_keys=True))
 PY
 
-Ran terminal command:  cd /home/calum/dev/chorais && .venv/bin/python - <<'PY'
+Ran terminal command:  cd $PROJECT_ROOT && .venv/bin/python - <<'PY'
 import inspect
 import json
 

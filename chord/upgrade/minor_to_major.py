@@ -12,7 +12,7 @@ from chord.ir.types import (
     ChordFileIR,
     ClusterEffectiveIR,
     ClusterIR,
-    EffectiveAssemblyIR,
+    AssemblyEffectiveIR,
     ExpansionIR,
     PersonaEffectiveIR,
     PersonaIR,
@@ -33,9 +33,9 @@ BaseIR: TypeAlias = (
     | ChordFileIR
     | PersonaEffectiveIR
     | ClusterEffectiveIR
-    | EffectiveAssemblyIR
+    | AssemblyEffectiveIR
 )
-UpgradedIR: TypeAlias = PersonaEffectiveIR | ClusterEffectiveIR | EffectiveAssemblyIR
+UpgradedIR: TypeAlias = PersonaEffectiveIR | ClusterEffectiveIR | AssemblyEffectiveIR
 
 
 class MinorChordUpgradeError(Exception):
@@ -167,7 +167,7 @@ def emit_major_chord_canonical(ir: UpgradedIR) -> str:
 
 
 def upgrade_minor_to_major(ir: BaseIR, registry: Registry) -> BaseIR:
-    if isinstance(ir, (PersonaEffectiveIR, ClusterEffectiveIR, EffectiveAssemblyIR)):
+    if isinstance(ir, (PersonaEffectiveIR, ClusterEffectiveIR, AssemblyEffectiveIR)):
         raise MinorChordUpgradeProfileError(
             "upgrade_minor_to_major expects source IR (minor PersonaIR/ClusterIR/AssemblyIR or ChordFileIR), not Effective IR"
         )

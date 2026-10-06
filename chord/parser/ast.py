@@ -1261,7 +1261,7 @@ class ASTBuilder(ChordVisitor):
         providers_dict = {}
         for entry_ctx in ctx.scenaProviderEntry():
             provider_name = self.visit(entry_ctx.mapKey())
-            provider_value = self.visit(entry_ctx.value())
+            provider_value = self.visit(entry_ctx.mapValue())
             providers_dict[provider_name] = provider_value
         return ('providers', ProviderConfigAST(providers_dict))
 
@@ -1795,7 +1795,7 @@ class ASTBuilder(ChordVisitor):
         return UseProfileFieldNode(profile=_unquote_string(ctx.STRING_LITERAL().getText())).to_dict()
 
     def visitIdentityField(self, ctx: ChordParser.IdentityFieldContext):
-        return {'identity': IdentityBlockNode(self.visit(ctx.value())).to_dict()}
+        return {'identity': IdentityBlockNode(self.visit(ctx.mapValue())).to_dict()}
 
     def visitGovernanceField(self, ctx: ChordParser.GovernanceFieldContext):
         return {'governance': GovernanceBlockNode(self.visit(ctx.mapValue())).to_dict()}
@@ -1938,6 +1938,8 @@ class ASTBuilder(ChordVisitor):
             return _unquote_string(ctx.STRING_LITERAL().getText())
         if ctx.NUMBER_LITERAL():
             return _parse_number(ctx.NUMBER_LITERAL().getText())
+        if ctx.WIDE_NUMBER():
+            return _parse_number(ctx.WIDE_NUMBER().getText())
         if ctx.BOOLEAN_LITERAL():
             return ctx.BOOLEAN_LITERAL().getText() == 'true'
         if ctx.NULL_LITERAL():

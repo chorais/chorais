@@ -1,5 +1,5 @@
 {
-  "production_count": 115,
+  "production_count": 114,
   "productions": [
     {
       "ast_node": "ChordFileAstNode",
@@ -427,7 +427,7 @@
       "rhs": "Name \"@\" Version"
     },
     {
-      "ast_node": "ReservedKeywordAstNode",
+      "ast_node": "KeyWordAstNode",
       "expression": {
         "kind": "choice",
         "options": [
@@ -453,23 +453,7 @@
           },
           {
             "kind": "literal",
-            "value": "\"stage\""
-          },
-          {
-            "kind": "literal",
-            "value": "\"tool\""
-          },
-          {
-            "kind": "literal",
-            "value": "\"goto\""
-          },
-          {
-            "kind": "literal",
-            "value": "\"when\""
-          },
-          {
-            "kind": "literal",
-            "value": "\"on_error\""
+            "value": "\"expansion\""
           },
           {
             "kind": "literal",
@@ -478,6 +462,18 @@
           {
             "kind": "literal",
             "value": "\"config\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"safety\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"composition\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"general\""
           },
           {
             "kind": "literal",
@@ -545,7 +541,31 @@
           },
           {
             "kind": "literal",
+            "value": "\"stage\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"tool\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"goto\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"when\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"on_error\""
+          },
+          {
+            "kind": "literal",
             "value": "\"output\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"outputs\""
           },
           {
             "kind": "literal",
@@ -553,19 +573,31 @@
           },
           {
             "kind": "literal",
-            "value": "\"true\""
+            "value": "\"inputs\""
           },
           {
             "kind": "literal",
-            "value": "\"false\""
+            "value": "\"uses\""
           },
           {
             "kind": "literal",
-            "value": "\"null\""
+            "value": "\"graph\""
           },
           {
             "kind": "literal",
-            "value": "\"metadata\""
+            "value": "\"nodes\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"overrides\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"as\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"description\""
           },
           {
             "kind": "literal",
@@ -578,10 +610,6 @@
           {
             "kind": "literal",
             "value": "\"use\""
-          },
-          {
-            "kind": "literal",
-            "value": "\"uses\""
           },
           {
             "kind": "literal",
@@ -625,6 +653,110 @@
           },
           {
             "kind": "literal",
+            "value": "\"reasoning_modality\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"cognitive_priorities\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"weighting_preferences\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"temperament\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"signature_hierarchy\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"composability\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"weights\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"inheritance_rules\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"governance_boundaries\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"interaction_rights\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"epistemic_operations\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"consensus_behaviour\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"aggregation_modes\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"quantitative_capabilities\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"transformation_rules\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"authority_model\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"behaviour_modes\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"signals\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"hooks\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"metadata_requirements\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"metadata_propagation\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"metadata\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"io_schema\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"io_multiplicity\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"timeout\""
+          },
+          {
+            "kind": "literal",
+            "value": "\"with\""
+          },
+          {
+            "kind": "literal",
             "value": "\"parallel\""
           },
           {
@@ -634,14 +766,6 @@
           {
             "kind": "literal",
             "value": "\"aggregate\""
-          },
-          {
-            "kind": "literal",
-            "value": "\"with\""
-          },
-          {
-            "kind": "literal",
-            "value": "\"timeout\""
           },
           {
             "kind": "literal",
@@ -678,8 +802,8 @@
         ]
       },
       "fields": [],
-      "name": "ReservedKeyword",
-      "rhs": "\"persona\" | \"cluster\" | \"assembly\" | \"chorus\" | \"scena\" | \"stage\" | \"tool\" | \"goto\" | \"when\" | \"on_error\" | \"cognition\" | \"config\" | \"node\" | \"using\" | \"args\" | \"assemblies\" | \"routing\" | \"providers\" | \"models\" | \"execution\" | \"memory\" | \"phases\" | \"resources\" | \"ingress\" | \"allow\" | \"deny\" | \"registry\" | \"run\" | \"output\" | \"return\" | \"true\" | \"false\" | \"null\" | \"metadata\" | \"profile\" | \"posture\" | \"use\" | \"uses\" | \"identity\" | \"governance\" | \"behavioral\" | \"lifecycle\" | \"forensics\" | \"ethics\" | \"compatibility\" | \"requires\" | \"forbids\" | \"defaults\" | \"parallel\" | \"wait\" | \"aggregate\" | \"with\" | \"timeout\" | \"continue\" | \"partial\" | \"freeze\" | \"inheritance\" | \"visibility\" | \"imports\" | \"capabilities\" | \"override\""
+      "name": "KeyWord",
+      "rhs": "\"persona\" | \"cluster\" | \"assembly\" | \"chorus\" | \"scena\" | \"expansion\" | \"cognition\" | \"config\" | \"safety\" | \"composition\" | \"general\" | \"node\" | \"using\" | \"args\" | \"assemblies\" | \"routing\" | \"providers\" | \"models\" | \"execution\" | \"memory\" | \"phases\" | \"resources\" | \"ingress\" | \"allow\" | \"deny\" | \"registry\" | \"run\" | \"stage\" | \"tool\" | \"goto\" | \"when\" | \"on_error\" | \"output\" | \"outputs\" | \"return\" | \"inputs\" | \"uses\" | \"graph\" | \"nodes\" | \"overrides\" | \"as\" | \"description\" | \"profile\" | \"posture\" | \"use\" | \"identity\" | \"governance\" | \"behavioral\" | \"lifecycle\" | \"forensics\" | \"ethics\" | \"compatibility\" | \"requires\" | \"forbids\" | \"defaults\" | \"reasoning_modality\" | \"cognitive_priorities\" | \"weighting_preferences\" | \"temperament\" | \"signature_hierarchy\" | \"composability\" | \"weights\" | \"inheritance_rules\" | \"governance_boundaries\" | \"interaction_rights\" | \"epistemic_operations\" | \"consensus_behaviour\" | \"aggregation_modes\" | \"quantitative_capabilities\" | \"transformation_rules\" | \"authority_model\" | \"behaviour_modes\" | \"signals\" | \"hooks\" | \"metadata_requirements\" | \"metadata_propagation\" | \"metadata\" | \"io_schema\" | \"io_multiplicity\" | \"timeout\" | \"with\" | \"parallel\" | \"wait\" | \"aggregate\" | \"continue\" | \"partial\" | \"freeze\" | \"inheritance\" | \"visibility\" | \"imports\" | \"capabilities\" | \"override\""
     },
     {
       "ast_node": "ReferencePartAstNode",
@@ -692,7 +816,7 @@
           },
           {
             "kind": "ref",
-            "name": "ReservedKeyword"
+            "name": "KeyWord"
           }
         ]
       },
@@ -704,14 +828,14 @@
           "source": "Identifier"
         },
         {
-          "name": "reserved_keyword",
+          "name": "key_word",
           "repeated": false,
           "required": false,
-          "source": "ReservedKeyword"
+          "source": "KeyWord"
         }
       ],
       "name": "ReferencePart",
-      "rhs": "Identifier | ReservedKeyword"
+      "rhs": "Identifier | KeyWord"
     },
     {
       "ast_node": "ReferenceAstNode",
@@ -801,19 +925,44 @@
             }
           },
           {
-            "kind": "group",
+            "kind": "ref",
+            "name": "Digit"
+          },
+          {
+            "kind": "repeat",
             "value": {
-              "kind": "choice",
-              "options": [
+              "kind": "ref",
+              "name": "Digit"
+            }
+          },
+          {
+            "kind": "optional",
+            "value": {
+              "items": [
                 {
-                  "kind": "ref",
-                  "name": "IntegerLiteral"
+                  "kind": "literal",
+                  "value": "\".\""
                 },
                 {
                   "kind": "ref",
-                  "name": "FloatLiteral"
+                  "name": "Digit"
+                },
+                {
+                  "kind": "repeat",
+                  "value": {
+                    "kind": "ref",
+                    "name": "Digit"
+                  }
                 }
-              ]
+              ],
+              "kind": "sequence"
+            }
+          },
+          {
+            "kind": "optional",
+            "value": {
+              "kind": "ref",
+              "name": "Exponent"
             }
           }
         ],
@@ -827,20 +976,32 @@
           "source": "Sign"
         },
         {
-          "name": "integer_literal",
+          "name": "digit",
           "repeated": false,
-          "required": false,
-          "source": "IntegerLiteral"
+          "required": true,
+          "source": "Digit"
         },
         {
-          "name": "float_literal",
+          "name": "digit",
+          "repeated": true,
+          "required": false,
+          "source": "Digit"
+        },
+        {
+          "name": "digit",
           "repeated": false,
           "required": false,
-          "source": "FloatLiteral"
+          "source": "Digit"
+        },
+        {
+          "name": "exponent",
+          "repeated": false,
+          "required": false,
+          "source": "Exponent"
         }
       ],
       "name": "NumberLiteral",
-      "rhs": "[ Sign ] ( IntegerLiteral | FloatLiteral )"
+      "rhs": "[ Sign ] Digit { Digit } [ \".\" Digit { Digit } ] [ Exponent ]"
     },
     {
       "ast_node": "SignAstNode",
@@ -860,104 +1021,6 @@
       "fields": [],
       "name": "Sign",
       "rhs": "\"+\" | \"-\""
-    },
-    {
-      "ast_node": "IntegerLiteralAstNode",
-      "expression": {
-        "items": [
-          {
-            "kind": "ref",
-            "name": "Digit"
-          },
-          {
-            "kind": "repeat",
-            "value": {
-              "kind": "ref",
-              "name": "Digit"
-            }
-          }
-        ],
-        "kind": "sequence"
-      },
-      "fields": [
-        {
-          "name": "digit",
-          "repeated": false,
-          "required": true,
-          "source": "Digit"
-        },
-        {
-          "name": "digit",
-          "repeated": true,
-          "required": false,
-          "source": "Digit"
-        }
-      ],
-      "name": "IntegerLiteral",
-      "rhs": "Digit { Digit }"
-    },
-    {
-      "ast_node": "FloatLiteralAstNode",
-      "expression": {
-        "items": [
-          {
-            "kind": "ref",
-            "name": "Digit"
-          },
-          {
-            "kind": "repeat",
-            "value": {
-              "kind": "ref",
-              "name": "Digit"
-            }
-          },
-          {
-            "kind": "literal",
-            "value": "\".\""
-          },
-          {
-            "kind": "ref",
-            "name": "Digit"
-          },
-          {
-            "kind": "repeat",
-            "value": {
-              "kind": "ref",
-              "name": "Digit"
-            }
-          },
-          {
-            "kind": "optional",
-            "value": {
-              "kind": "ref",
-              "name": "Exponent"
-            }
-          }
-        ],
-        "kind": "sequence"
-      },
-      "fields": [
-        {
-          "name": "digit",
-          "repeated": false,
-          "required": true,
-          "source": "Digit"
-        },
-        {
-          "name": "digit",
-          "repeated": true,
-          "required": false,
-          "source": "Digit"
-        },
-        {
-          "name": "exponent",
-          "repeated": false,
-          "required": false,
-          "source": "Exponent"
-        }
-      ],
-      "name": "FloatLiteral",
-      "rhs": "Digit { Digit } \".\" Digit { Digit } [ Exponent ]"
     },
     {
       "ast_node": "ExponentAstNode",
@@ -1102,6 +1165,38 @@
       "rhs": "\" \" | \"\\t\" | \"\\r\" | \"\\n\""
     },
     {
+      "ast_node": "NewlineAstNode",
+      "expression": {
+        "items": [
+          {
+            "kind": "literal",
+            "value": "\"\\r\""
+          },
+          {
+            "kind": "literal",
+            "value": "?"
+          },
+          {
+            "kind": "literal",
+            "value": "\"\\n\""
+          }
+        ],
+        "kind": "sequence"
+      },
+      "fields": [],
+      "name": "Newline",
+      "rhs": "\"\\r\"? \"\\n\""
+    },
+    {
+      "ast_node": "ANY_CHARAstNode",
+      "expression": {
+        "kind": "empty"
+      },
+      "fields": [],
+      "name": "ANY_CHAR",
+      "rhs": ""
+    },
+    {
       "ast_node": "ValueAstNode",
       "expression": {
         "kind": "choice",
@@ -1243,10 +1338,6 @@
           },
           {
             "kind": "ref",
-            "name": "InterpolatedString"
-          },
-          {
-            "kind": "ref",
             "name": "Heredoc"
           }
         ]
@@ -1259,12 +1350,6 @@
           "source": "StringLiteral"
         },
         {
-          "name": "interpolated_string",
-          "repeated": false,
-          "required": false,
-          "source": "InterpolatedString"
-        },
-        {
           "name": "heredoc",
           "repeated": false,
           "required": false,
@@ -1272,112 +1357,7 @@
         }
       ],
       "name": "StringValue",
-      "rhs": "StringLiteral | InterpolatedString | Heredoc"
-    },
-    {
-      "ast_node": "InterpolationAstNode",
-      "expression": {
-        "kind": "choice",
-        "options": [
-          {
-            "items": [
-              {
-                "kind": "literal",
-                "value": "\"${\""
-              },
-              {
-                "kind": "ref",
-                "name": "_"
-              },
-              {
-                "kind": "ref",
-                "name": "Reference"
-              },
-              {
-                "kind": "ref",
-                "name": "_"
-              },
-              {
-                "kind": "optional",
-                "value": {
-                  "items": [
-                    {
-                      "kind": "literal",
-                      "value": "\":\""
-                    },
-                    {
-                      "kind": "ref",
-                      "name": "FormatSpec"
-                    }
-                  ],
-                  "kind": "sequence"
-                }
-              },
-              {
-                "kind": "literal",
-                "value": "\"}\""
-              }
-            ],
-            "kind": "sequence"
-          },
-          {
-            "items": [
-              {
-                "kind": "literal",
-                "value": "\"{{\""
-              },
-              {
-                "kind": "ref",
-                "name": "_"
-              },
-              {
-                "kind": "ref",
-                "name": "Reference"
-              },
-              {
-                "kind": "ref",
-                "name": "_"
-              },
-              {
-                "kind": "literal",
-                "value": "\"}}\""
-              }
-            ],
-            "kind": "sequence"
-          }
-        ]
-      },
-      "fields": [
-        {
-          "name": "_",
-          "repeated": false,
-          "required": false,
-          "source": "_"
-        },
-        {
-          "name": "reference",
-          "repeated": false,
-          "required": false,
-          "source": "Reference"
-        },
-        {
-          "name": "format_spec",
-          "repeated": false,
-          "required": false,
-          "source": "FormatSpec"
-        }
-      ],
-      "name": "Interpolation",
-      "rhs": "\"${\" _ Reference _ [ \":\" FormatSpec ] \"}\" | \"{{\" _ Reference _ \"}}\""
-    },
-    {
-      "ast_node": "FormatSpecAstNode",
-      "expression": {
-        "kind": "empty"
-      },
-      "fields": [],
-      "name": "FormatSpec",
-      "rhs": ""
+      "rhs": "StringLiteral | Heredoc"
     },
     {
       "ast_node": "ListAstNode",
@@ -1572,7 +1552,7 @@
             "items": [
               {
                 "kind": "ref",
-                "name": "Identifier"
+                "name": "KeyWord"
               },
               {
                 "kind": "ref",
@@ -1605,7 +1585,7 @@
             "items": [
               {
                 "kind": "ref",
-                "name": "Identifier"
+                "name": "KeyWord"
               },
               {
                 "kind": "repeat",
@@ -1625,7 +1605,7 @@
                     },
                     {
                       "kind": "ref",
-                      "name": "Identifier"
+                      "name": "KeyWord"
                     }
                   ],
                   "kind": "sequence"
@@ -1662,7 +1642,7 @@
             "items": [
               {
                 "kind": "ref",
-                "name": "Identifier"
+                "name": "KeyWord"
               },
               {
                 "kind": "ref",
@@ -1703,7 +1683,7 @@
             "items": [
               {
                 "kind": "ref",
-                "name": "Identifier"
+                "name": "KeyWord"
               },
               {
                 "kind": "ref",
@@ -1719,7 +1699,7 @@
               },
               {
                 "kind": "ref",
-                "name": "Identifier"
+                "name": "KeyWord"
               }
             ],
             "kind": "sequence"
@@ -1728,7 +1708,7 @@
             "items": [
               {
                 "kind": "ref",
-                "name": "Identifier"
+                "name": "KeyWord"
               },
               {
                 "kind": "ref",
@@ -1736,7 +1716,7 @@
               },
               {
                 "kind": "ref",
-                "name": "Identifier"
+                "name": "KeyWord"
               },
               {
                 "kind": "ref",
@@ -1752,7 +1732,7 @@
               },
               {
                 "kind": "ref",
-                "name": "Identifier"
+                "name": "KeyWord"
               }
             ],
             "kind": "sequence"
@@ -1761,10 +1741,10 @@
       },
       "fields": [
         {
-          "name": "identifier",
+          "name": "key_word",
           "repeated": false,
           "required": false,
-          "source": "Identifier"
+          "source": "KeyWord"
         },
         {
           "name": "_",
@@ -1785,10 +1765,10 @@
           "source": "_"
         },
         {
-          "name": "identifier",
+          "name": "key_word",
           "repeated": true,
           "required": false,
-          "source": "Identifier"
+          "source": "KeyWord"
         },
         {
           "name": "reference",
@@ -1798,7 +1778,7 @@
         }
       ],
       "name": "MapEntry",
-      "rhs": "Identifier _ [ \":\" _ ] Value | Identifier { _ \".\" _ Identifier } _ [ \":\" _ ] Value | Identifier _ Reference _ [ \":\" _ ] Value | Identifier _ \"->\" _ Identifier | Identifier _ Identifier _ \"->\" _ Identifier"
+      "rhs": "KeyWord _ [ \":\" _ ] Value | KeyWord { _ \".\" _ KeyWord } _ [ \":\" _ ] Value | KeyWord _ Reference _ [ \":\" _ ] Value | KeyWord _ \"->\" _ KeyWord | KeyWord _ KeyWord _ \"->\" _ KeyWord"
     },
     {
       "ast_node": "HeredocAstNode",
@@ -1879,58 +1859,22 @@
       "rhs": "\"<<\" TerminatorId"
     },
     {
-      "ast_node": "RawPrefixAstNode",
-      "expression": {
-        "kind": "literal",
-        "value": "\"RAW:\""
-      },
-      "fields": [],
-      "name": "RawPrefix",
-      "rhs": "\"RAW:\""
-    },
-    {
-      "ast_node": "TagAstNode",
-      "expression": {
-        "kind": "ref",
-        "name": "Identifier"
-      },
-      "fields": [
-        {
-          "name": "identifier",
-          "repeated": false,
-          "required": true,
-          "source": "Identifier"
-        }
-      ],
-      "name": "Tag",
-      "rhs": "Identifier"
-    },
-    {
       "ast_node": "TerminatorIdAstNode",
       "expression": {
         "items": [
           {
             "kind": "ref",
-            "name": "UpperLetter"
+            "name": "TagStart"
+          },
+          {
+            "kind": "ref",
+            "name": "TagChar"
           },
           {
             "kind": "repeat",
             "value": {
-              "kind": "choice",
-              "options": [
-                {
-                  "kind": "ref",
-                  "name": "UpperLetter"
-                },
-                {
-                  "kind": "ref",
-                  "name": "Digit"
-                },
-                {
-                  "kind": "literal",
-                  "value": "\"_\""
-                }
-              ]
+              "kind": "ref",
+              "name": "TagChar"
             }
           }
         ],
@@ -1938,26 +1882,88 @@
       },
       "fields": [
         {
-          "name": "upper_letter",
+          "name": "tag_start",
           "repeated": false,
           "required": true,
-          "source": "UpperLetter"
+          "source": "TagStart"
         },
         {
-          "name": "upper_letter",
+          "name": "tag_char",
+          "repeated": false,
+          "required": true,
+          "source": "TagChar"
+        },
+        {
+          "name": "tag_char",
           "repeated": true,
+          "required": false,
+          "source": "TagChar"
+        }
+      ],
+      "name": "TerminatorId",
+      "rhs": "TagStart TagChar { TagChar }"
+    },
+    {
+      "ast_node": "TagStartAstNode",
+      "expression": {
+        "kind": "choice",
+        "options": [
+          {
+            "kind": "ref",
+            "name": "UpperLetter"
+          },
+          {
+            "kind": "literal",
+            "value": "\"_\""
+          }
+        ]
+      },
+      "fields": [
+        {
+          "name": "upper_letter",
+          "repeated": false,
+          "required": false,
+          "source": "UpperLetter"
+        }
+      ],
+      "name": "TagStart",
+      "rhs": "UpperLetter | \"_\""
+    },
+    {
+      "ast_node": "TagCharAstNode",
+      "expression": {
+        "kind": "choice",
+        "options": [
+          {
+            "kind": "ref",
+            "name": "UpperLetter"
+          },
+          {
+            "kind": "ref",
+            "name": "Digit"
+          },
+          {
+            "kind": "literal",
+            "value": "\"_\""
+          }
+        ]
+      },
+      "fields": [
+        {
+          "name": "upper_letter",
+          "repeated": false,
           "required": false,
           "source": "UpperLetter"
         },
         {
           "name": "digit",
-          "repeated": true,
+          "repeated": false,
           "required": false,
           "source": "Digit"
         }
       ],
-      "name": "TerminatorId",
-      "rhs": "UpperLetter { UpperLetter | Digit | \"_\" }"
+      "name": "TagChar",
+      "rhs": "UpperLetter | Digit | \"_\""
     },
     {
       "ast_node": "UpperLetterAstNode",
@@ -6117,12 +6123,44 @@
       "rhs": "\"{\" _ { (NodeDecl | GraphEdge | GraphDirective) _ } \"}\""
     },
     {
+      "ast_node": "EdgeEndpointAstNode",
+      "expression": {
+        "kind": "choice",
+        "options": [
+          {
+            "kind": "ref",
+            "name": "ReferencePart"
+          },
+          {
+            "kind": "ref",
+            "name": "NameWithVersion"
+          }
+        ]
+      },
+      "fields": [
+        {
+          "name": "reference_part",
+          "repeated": false,
+          "required": false,
+          "source": "ReferencePart"
+        },
+        {
+          "name": "name_with_version",
+          "repeated": false,
+          "required": false,
+          "source": "NameWithVersion"
+        }
+      ],
+      "name": "EdgeEndpoint",
+      "rhs": "ReferencePart | NameWithVersion"
+    },
+    {
       "ast_node": "GraphEdgeAstNode",
       "expression": {
         "items": [
           {
             "kind": "ref",
-            "name": "ReferencePart"
+            "name": "EdgeEndpoint"
           },
           {
             "kind": "ref",
@@ -6138,17 +6176,17 @@
           },
           {
             "kind": "ref",
-            "name": "ReferencePart"
+            "name": "EdgeEndpoint"
           }
         ],
         "kind": "sequence"
       },
       "fields": [
         {
-          "name": "reference_part",
+          "name": "edge_endpoint",
           "repeated": false,
           "required": true,
-          "source": "ReferencePart"
+          "source": "EdgeEndpoint"
         },
         {
           "name": "_",
@@ -6158,7 +6196,7 @@
         }
       ],
       "name": "GraphEdge",
-      "rhs": "ReferencePart _ \"->\" _ ReferencePart"
+      "rhs": "EdgeEndpoint _ \"->\" _ EdgeEndpoint"
     },
     {
       "ast_node": "GraphDirectiveAstNode",
@@ -6572,6 +6610,22 @@
             "name": "_"
           },
           {
+            "kind": "optional",
+            "value": {
+              "items": [
+                {
+                  "kind": "literal",
+                  "value": "\":\""
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                }
+              ],
+              "kind": "sequence"
+            }
+          },
+          {
             "kind": "ref",
             "name": "Map"
           }
@@ -6586,6 +6640,12 @@
           "source": "_"
         },
         {
+          "name": "_",
+          "repeated": false,
+          "required": false,
+          "source": "_"
+        },
+        {
           "name": "map",
           "repeated": false,
           "required": true,
@@ -6593,7 +6653,7 @@
         }
       ],
       "name": "NodeArgsField",
-      "rhs": "\"args\" _ Map"
+      "rhs": "\"args\" _ [ \":\" _ ] Map"
     },
     {
       "ast_node": "NodeRoutingFieldAstNode",
@@ -6608,6 +6668,22 @@
             "name": "_"
           },
           {
+            "kind": "optional",
+            "value": {
+              "items": [
+                {
+                  "kind": "literal",
+                  "value": "\":\""
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                }
+              ],
+              "kind": "sequence"
+            }
+          },
+          {
             "kind": "ref",
             "name": "Map"
           }
@@ -6622,6 +6698,12 @@
           "source": "_"
         },
         {
+          "name": "_",
+          "repeated": false,
+          "required": false,
+          "source": "_"
+        },
+        {
           "name": "map",
           "repeated": false,
           "required": true,
@@ -6629,7 +6711,7 @@
         }
       ],
       "name": "NodeRoutingField",
-      "rhs": "\"routing\" _ Map"
+      "rhs": "\"routing\" _ [ \":\" _ ] Map"
     },
     {
       "ast_node": "NodeModelsFieldAstNode",
@@ -6644,6 +6726,22 @@
             "name": "_"
           },
           {
+            "kind": "optional",
+            "value": {
+              "items": [
+                {
+                  "kind": "literal",
+                  "value": "\":\""
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                }
+              ],
+              "kind": "sequence"
+            }
+          },
+          {
             "kind": "ref",
             "name": "Map"
           }
@@ -6658,6 +6756,12 @@
           "source": "_"
         },
         {
+          "name": "_",
+          "repeated": false,
+          "required": false,
+          "source": "_"
+        },
+        {
           "name": "map",
           "repeated": false,
           "required": true,
@@ -6665,7 +6769,7 @@
         }
       ],
       "name": "NodeModelsField",
-      "rhs": "\"models\" _ Map"
+      "rhs": "\"models\" _ [ \":\" _ ] Map"
     },
     {
       "ast_node": "NodeMemoryFieldAstNode",
@@ -6680,6 +6784,22 @@
             "name": "_"
           },
           {
+            "kind": "optional",
+            "value": {
+              "items": [
+                {
+                  "kind": "literal",
+                  "value": "\":\""
+                },
+                {
+                  "kind": "ref",
+                  "name": "_"
+                }
+              ],
+              "kind": "sequence"
+            }
+          },
+          {
             "kind": "ref",
             "name": "Map"
           }
@@ -6694,6 +6814,12 @@
           "source": "_"
         },
         {
+          "name": "_",
+          "repeated": false,
+          "required": false,
+          "source": "_"
+        },
+        {
           "name": "map",
           "repeated": false,
           "required": true,
@@ -6701,7 +6827,7 @@
         }
       ],
       "name": "NodeMemoryField",
-      "rhs": "\"memory\" _ Map"
+      "rhs": "\"memory\" _ [ \":\" _ ] Map"
     },
     {
       "ast_node": "OverridesBlockAstNode",
@@ -6777,6 +6903,22 @@
                 "name": "_"
               },
               {
+                "kind": "optional",
+                "value": {
+                  "items": [
+                    {
+                      "kind": "literal",
+                      "value": "\":\""
+                    },
+                    {
+                      "kind": "ref",
+                      "name": "_"
+                    }
+                  ],
+                  "kind": "sequence"
+                }
+              },
+              {
                 "kind": "ref",
                 "name": "Map"
               }
@@ -6849,10 +6991,10 @@
         }
       ],
       "name": "OverrideEntry",
-      "rhs": "NameWithVersion _ Map | ( \"persona\" | \"cluster\" ) _ Identifier _ Map"
+      "rhs": "NameWithVersion _ [ \":\" _ ] Map | ( \"persona\" | \"cluster\" ) _ Identifier _ Map"
     }
   ],
   "schema_version": "ast-model-v2/1.0",
   "source": "spec/chord.ebnf",
-  "spec_sha256": "794f82655a7d384782d4e8ab4a8162724bdfab20e9b63b26f130b0524924cc03"
+  "spec_sha256": "c764579865e5eef259ae85ad18d83e2d3c33a85794fe4fbc56efb5f73d67029a"
 }

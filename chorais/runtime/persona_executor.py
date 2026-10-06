@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from copy import deepcopy
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,6 +20,7 @@ from chorais.compatibility_gate import (
     record_compatibility_diagnostics,
 )
 from chorais.provider.backend.interface import invoke_provider_backend
+from chorais.runtime.provider_runtime import invoke_provider
 from chorais.memory.runtime import (
     MemoryRetrievalError,
     MemoryWritebackError,
@@ -56,6 +58,15 @@ from chord.ir.types import (
     StringIR,
     ValueIR,
 )
+
+# M.5.4.F (F-1 remediation, tech-lead ruling 2026-10-05): the host completion
+# budget is configuration-driven. Resolution order lives in
+# _resolve_completion_budget: persona expansion provider_config, then persona
+# fields, then host provider configuration
+# (provider_context.provider_config['max_tokens']), then this authorised
+# last-resort default. The former scattered literal-512 execution default is
+# retired; 1024 is the tech-lead-authorised unconfigured baseline.
+DEFAULT_COMPLETION_BUDGET = 1024
 
 
 @dataclass(slots=True)
@@ -98,10 +109,18 @@ class PersonaExecutor:
         *,
         safety_hook: SafetyRuntimeHook | None = None,
         memory_hook: MemoryRuntimeHook | None = None,
+        trigger_activation: bool = False,
     ) -> None:
         self._registry_hub = coerce_runtime_registry_hub(registry_hub)
         self._safety_hook = safety_hook
         self._memory_hook = memory_hook
+        # M.5.4.D-6 (DP-D6-a): config-gated Family-A trigger activation,
+        # threaded to the cognition runtime across the delegated crossing.
+        # Default OFF — the delegated path is byte-identical to the pre-D-6
+        # behaviour unless the authorised validation run explicitly enables
+        # the gate. Host-authored configuration only; never an environment
+        # read (no env reads in cognition; deterministic replay).
+        self._trigger_activation = trigger_activation
         self.compatibility_diagnostics: list[dict[str, Any]] = []
 
     @property
@@ -136,6 +155,15 @@ class PersonaExecutor:
         self._emit_log(context, logs, f"persona.memory.retrieve.ok count={len(memory_entries)}")
 
         request_payload = self._normalize_request(persona_ir, input_data, memory_entries, context)
+        budget_cfg = request_payload.get("provider_config")
+        budget_cfg = budget_cfg if isinstance(budget_cfg, dict) else {}
+        self._emit_log(
+            context,
+            logs,
+            "persona.provider.budget "
+            f"max_tokens={budget_cfg.get('max_tokens')} "
+            f"source={budget_cfg.get('max_tokens_source')}",
+        )
         self._emit_log(context, logs, "persona.provider.invoke.start")
         response = self._invoke_provider(
             provider_name, model_name, request_payload, context, persona_ir=persona_ir
@@ -497,7 +525,19 @@ class PersonaExecutor:
                 context=context,
             )
             envelope = self._materialise_delegation_request(request)
-            response_envelope = self._invoke_cognition_delegation(envelope)
+            # M.5.3 (D-M5.3-1): one behaviour — the authorised delegated path
+            # always carries the host-owned provider transport. Provider
+            # execution authority remains ``invoke_provider`` (DP-1); the
+            # engine constructs requests and interprets responses only.
+            transport = self._build_delegation_provider_transport(
+                provider_name=provider_name,
+                model_name=model_name,
+                request=request,
+                context=context,
+            )
+            response_envelope = self._invoke_cognition_delegation(
+                envelope, provider_transport=transport
+            )
             response = self._dematerialise_delegation_response(response_envelope, request)
         except Exception as exc:
             raise PersonaExecutionError(
@@ -614,7 +654,7 @@ class PersonaExecutor:
         }
         execution_parameters = {
             "temperature": provider_cfg.get("temperature", 0.0),
-            "max_tokens": provider_cfg.get("max_tokens", 512),
+            "max_tokens": provider_cfg.get("max_tokens", DEFAULT_COMPLETION_BUDGET),
             "requested_provider": provider_name,
             "requested_model": model_name,
         }
@@ -719,20 +759,160 @@ class PersonaExecutor:
             payload=payload,
         )
 
-    def _invoke_cognition_delegation(self, envelope: NatosEnvelope) -> dict[str, Any]:
+    def _invoke_cognition_delegation(
+        self, envelope: NatosEnvelope, *, provider_transport: Any = None
+    ) -> dict[str, Any]:
         """Cross the bridge: hand the request envelope to the Cognition facade.
 
         R5: the runtime-hub resolution path is activated by passing the hub;
-        no parallel registry-resolution path exists.
+        no parallel registry-resolution path exists. M.5.3 (DP-1): the
+        host-owned provider transport is injected across the boundary —
+        cognition never imports chorais (S1 freeze) and the transport keeps
+        provider execution on the single ``invoke_provider`` authority.
         """
         from cognition.engine.runtime import CognitionEngineRuntime
 
-        runtime = CognitionEngineRuntime()
+        runtime = CognitionEngineRuntime(trigger_activation=self._trigger_activation)
         return runtime.execute_delegation(
             envelope.to_dict(),
             repo_root=Path(__file__).resolve().parents[2],
             runtime_hub=self._registry_hub,
+            provider_transport=provider_transport,
         )
+
+    def _build_delegation_provider_transport(
+        self,
+        *,
+        provider_name: str,
+        model_name: str,
+        request: Any,
+        context: Any,
+    ) -> Any:
+        """Build the host-side provider transport injected across the bridge.
+
+        M.5.3 (DP-1, D-M5.3-1/2/3): the delegated path consumes the existing
+        runtime execution environment — ``invoke_provider`` remains the single
+        provider execution authority (no second pipeline, no second provider
+        protocol, no shadow path, no engine-managed transport). The transport
+        is a plain callable over the cognition artefact (runtime-hub injection
+        precedent, R5) and returns a dict mirroring the canonical
+        ProviderResponse fields (D-M5.3-3).
+
+        Transport gates fire loudly BEFORE execution (D-M5.3-5): governance
+        carriage (CR-08), routing drift, and identity/replay echo drift.
+        """
+
+        def transport(artefact: Any) -> dict[str, Any]:
+            return self._delegated_provider_execution(
+                artefact,
+                provider_name=provider_name,
+                model_name=model_name,
+                request=request,
+                context=context,
+            )
+
+        return transport
+
+    def _delegated_provider_execution(
+        self,
+        artefact: Any,
+        *,
+        provider_name: str,
+        model_name: str,
+        request: Any,
+        context: Any,
+    ) -> dict[str, Any]:
+        """Execute one delegated provider request under host authority."""
+        if not isinstance(artefact, Mapping):
+            raise TypeError("delegated provider artefact must be a mapping")
+        artefact_metadata = artefact.get("metadata")
+        if not isinstance(artefact_metadata, Mapping):
+            raise TypeError("delegated provider artefact must carry mapping metadata")
+
+        # CR-08 (tranche-critical): governance carriage is required. The
+        # ungoverned-default path must never become the operational execution
+        # path — a delegated artefact without an authored governance contract
+        # fails loudly instead of executing.
+        governance = artefact_metadata.get("governance")
+        governance_contract = (
+            governance.get("governance_contract") if isinstance(governance, Mapping) else None
+        )
+        if not isinstance(governance_contract, Mapping) or not str(
+            governance_contract.get("governance_schema_version") or ""
+        ).strip():
+            raise ValueError(
+                "delegated provider execution requires governance carriage "
+                "(artefact metadata governance_contract with governance_schema_version); "
+                "refusing to execute ungoverned (CR-08)"
+            )
+
+        # Routing drift (DP-7): the artefact's routing must match the provider
+        # the host authorised for this delegation. Routing stays host-owned.
+        artefact_provider = artefact.get("provider_name")
+        if artefact_provider != provider_name:
+            raise ValueError(
+                "delegation routing drift: artefact provider_name "
+                f"{artefact_provider!r} != requested provider {provider_name!r}"
+            )
+
+        # D-M5.3-5: identity/replay echo drift check BEFORE execution. The
+        # artefact must echo the counter/identity Chorais assigned at
+        # delegation time (D-8); drift fails loudly before any provider call.
+        replay = artefact_metadata.get("replay_metadata")
+        counter = request.runtime_metadata.get("delegation_counter")
+        identity = request.runtime_metadata.get("delegation_identity")
+        if counter is not None or identity is not None:
+            if (
+                not isinstance(replay, Mapping)
+                or replay.get("delegation_counter") != counter
+                or replay.get("delegation_identity") != identity
+            ):
+                raise ValueError(
+                    "delegation artefact replay drift: replay_metadata does not "
+                    "echo request delegation_counter/delegation_identity"
+                )
+
+        signal = artefact.get("signal")
+        if not isinstance(signal, Mapping) or not isinstance(signal.get("text"), str):
+            raise TypeError("delegated provider artefact signal must carry a string text")
+
+        parameters = artefact.get("parameters")
+        parameters = parameters if isinstance(parameters, Mapping) else {}
+        artefact_model = artefact.get("model_name")
+        resolved_model = (
+            artefact_model if isinstance(artefact_model, str) and artefact_model else model_name
+        )
+
+        provider_request = {
+            "prompt": signal["text"],
+            "model": resolved_model,
+            "provider_config": {
+                "temperature": parameters.get("temperature", 0.0),
+                "max_tokens": parameters.get("max_tokens", DEFAULT_COMPLETION_BUDGET),
+            },
+            # Delegation carriage into the provider runtime (AC-5/AC-6/AC-8
+            # evidence): governance, identity and query lineage travel with
+            # the request. No provider_allowlist override is set — the
+            # context governance gate remains authoritative.
+            "metadata": {
+                "delegation_execution_id": request.execution_id,
+                "delegation_stage_id": request.stage_id,
+                "actor_reference": request.actor_reference,
+                "actor_type": request.actor_type.value,
+                "delegation_counter": counter,
+                "delegation_identity": identity,
+                "query": artefact_metadata.get("query"),
+                "governance_contract": dict(governance_contract),
+            },
+        }
+        response = invoke_provider(context, provider_name, provider_request)
+        return {
+            "provider_name": response.provider_name,
+            "model_name": response.model_name,
+            "output_text": response.output_text,
+            "raw_output": deepcopy(dict(response.raw_output)),
+            "metadata": deepcopy(dict(response.metadata)),
+        }
 
     @staticmethod
     def _dematerialise_delegation_response(envelope_dict: Any, request: Any) -> Any:
@@ -786,9 +966,10 @@ class PersonaExecutor:
         """Wrap the DelegationResponse for the executor's post-provider flow.
 
         Output convention (pinned in S3 tests): ``outputs['output']`` string
-        when present, else canonical JSON of the outputs mapping. No provider
-        adapter is invoked on this path — provider execution wiring into the
-        delegated path is recorded M.5 scope (absent provider execution).
+        when present, else canonical JSON of the outputs mapping. M.5.3 (AC-1):
+        on the provider-backed delegated path ``outputs['output']`` is the
+        provider-mediated response text interpreted by the cognition engine;
+        the transport-less stub path is retained for Mode B.
         """
         outputs = response.outputs
         rendered = outputs.get("output")
@@ -821,7 +1002,7 @@ class PersonaExecutor:
             provider_cfg = {}
 
         temperature = provider_cfg.get("temperature", 0.0)
-        max_tokens = provider_cfg.get("max_tokens", 512)
+        max_tokens = provider_cfg.get("max_tokens", DEFAULT_COMPLETION_BUDGET)
 
         try:
             temperature_float = float(temperature)
@@ -964,15 +1145,23 @@ class PersonaExecutor:
     ) -> dict[str, Any]:
         fields = self._persona_fields(persona_ir)
         expansion_config = self._expansion_provider_config(context)
+        # M.5.4.F (F-1): the completion budget is configuration-driven —
+        # persona expansion config, persona fields, host provider
+        # configuration, then the authorised last-resort default. The
+        # resolved value and its source travel with the request payload for
+        # explainability; the source key is executor-internal and never
+        # enters the delegated contract (execution_parameters carry the
+        # resolved integer only).
+        budget, budget_source = self._resolve_completion_budget(
+            fields, expansion_config, context
+        )
         provider_config = {
             "temperature": expansion_config.get(
                 "temperature",
                 self._extract_numeric_value(fields, "temperature", default=0.0),
             ),
-            "max_tokens": expansion_config.get(
-                "max_tokens",
-                int(self._extract_numeric_value(fields, "max_tokens", default=512)),
-            ),
+            "max_tokens": budget,
+            "max_tokens_source": budget_source,
         }
 
         return {
@@ -1061,6 +1250,57 @@ class PersonaExecutor:
         if model:
             return model
         return "default"
+
+    def _resolve_completion_budget(
+        self,
+        fields: dict[str, ValueIR],
+        expansion_config: dict[str, Any],
+        context: Any,
+    ) -> tuple[int, str]:
+        """Resolve the host completion budget deterministically (M.5.4.F F-1).
+
+        Resolution order: persona expansion provider_config, persona fields,
+        host provider configuration
+        (``provider_context.provider_config['max_tokens']``), then the
+        authorised last-resort ``DEFAULT_COMPLETION_BUDGET``. No environment
+        reads and no LLM involvement. A present-but-invalid budget fails
+        loudly (M-S9) instead of silently degrading.
+        """
+        raw: Any = expansion_config.get("max_tokens")
+        source = "persona_expansion_config"
+        if raw is None:
+            direct = fields.get("max_tokens")
+            if isinstance(direct, NumberIR):
+                raw = direct.value
+                source = "persona_field"
+            elif isinstance(direct, StringIR):
+                raw = direct.value
+                source = "persona_field"
+        if raw is None:
+            provider_context = getattr(context, "provider_context", None)
+            provider_cfg = (
+                getattr(provider_context, "provider_config", None)
+                if provider_context is not None
+                else None
+            )
+            if isinstance(provider_cfg, Mapping) and "max_tokens" in provider_cfg:
+                raw = provider_cfg.get("max_tokens")
+                source = "provider_context_config"
+        if raw is None:
+            return DEFAULT_COMPLETION_BUDGET, "default"
+        try:
+            budget = int(raw)
+        except (TypeError, ValueError):
+            raise ValueError(
+                "invalid completion budget "
+                f"{raw!r} (source: {source}); max_tokens must be an integer"
+            )
+        if budget <= 0:
+            raise ValueError(
+                f"invalid completion budget {budget} (source: {source}); "
+                "max_tokens must be a positive integer"
+            )
+        return budget, source
 
     def _extract_numeric_value(self, fields: dict[str, ValueIR], name: str, default: float) -> float:
         direct = fields.get(name)
