@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- /Users/calum.shaw-mackay/dev/chorais/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 18 items / 1 deselected / 17 selected
+
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestTransportContract::test_ratified_pattern_carriage_applied_at_transport PASSED [  5%]
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestTransportContract::test_num_predict_default_carried_when_unspecified PASSED [ 11%]
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestTransportContract::test_missing_endpoint_refuses_loudly PASSED [ 17%]
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestTransportContract::test_backend_error_payload_is_loud PASSED [ 23%]
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestTransportContract::test_backend_non_mapping_payload_is_loud PASSED [ 29%]
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestTransportContract::test_backend_poster_failure_is_wrapped_loud PASSED [ 35%]
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestTransportContract::test_transport_default_poster_network_failure_is_loud PASSED [ 41%]
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestFactoryAndRegistration::test_factory_binds_production_transport_and_conformance PASSED [ 47%]
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestFactoryAndRegistration::test_registration_helper_registers_resolvable_conformant_backend PASSED [ 52%]
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestFactoryAndRegistration::test_registered_backend_resolves_through_execution_runtime PASSED [ 58%]
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestFactoryAndRegistration::test_unwired_default_backend_refuses_loudly PASSED [ 64%]
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestDelegatedChainGolden::test_governed_delegated_crossing_through_production_transport PASSED [ 70%]
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestDelegatedChainGolden::test_persona_field_budget_reaches_wire_as_num_predict PASSED [ 76%]
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestDarkProductionTransport::test_ungoverned_delegated_execution_refuses_with_zero_transport_calls PASSED [ 82%]
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestDarkProductionTransport::test_allowlist_blocks_provider_before_any_transport_call PASSED [ 88%]
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestDarkProductionTransport::test_missing_backend_registration_fails_loudly PASSED [ 94%]
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestDarkProductionTransport::test_transport_failure_is_loud_never_fabricated PASSED [100%]
+
+======================= 17 passed, 1 deselected in 1.85s =======================

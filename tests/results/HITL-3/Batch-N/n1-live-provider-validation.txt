@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- /Users/calum.shaw-mackay/dev/chorais/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 18 items / 17 deselected / 1 selected
+
+tests/test_hitl_3_batch_n_n1_production_transport.py::TestLiveProviderValidation::test_live_delegated_crossing_real_ollama PASSED [100%]
+
+====================== 1 passed, 17 deselected in 51.27s =======================

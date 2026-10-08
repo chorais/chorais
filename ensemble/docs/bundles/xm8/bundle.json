@@ -1,0 +1,41 @@
+{
+  "version": "xm8",
+  "label": "X.M.8 Frozen",
+  "docs": [
+    {
+      "slug": "chord-language-spec",
+      "title": "Chord Language Specification (Frozen)",
+      "source_path": "docs/spec/chord/chord-language-spec.md"
+    },
+    {
+      "slug": "chord-ebnf-frozen",
+      "title": "Chord EBNF (Frozen)",
+      "source_path": "docs/spec/chord/chord-ebnf-frozen.md"
+    },
+    {
+      "slug": "chord-effective-ir",
+      "title": "Effective IR",
+      "source_path": "docs/spec/chord/chord-effective-ir.md"
+    },
+    {
+      "slug": "chord-governance-blocks",
+      "title": "Governance Blocks",
+      "source_path": "docs/spec/chord/chord-governance-blocks.md"
+    },
+    {
+      "slug": "chord-profiles-and-postures",
+      "title": "Profiles and Postures",
+      "source_path": "docs/spec/chord/chord-profiles-and-postures.md"
+    },
+    {
+      "slug": "chord-cli",
+      "title": "Chord CLI",
+      "source_path": "docs/spec/chord/chord-cli.md"
+    },
+    {
+      "slug": "chord-documentation-publication-bundle-xm6",
+      "title": "Documentation Publication Bundle (X.M.6)",
+      "source_path": "docs/spec/chord/chord-documentation-publication-bundle-xm6.md"
+    }
+  ]
+}

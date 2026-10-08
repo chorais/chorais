@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- /Users/calum.shaw-mackay/dev/chorais/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 32 items
+
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_container_taxonomy[{"answer": "42", "confidence": 0.9, "reasoning_summary": "derived by careful analysis", "metadata": {"source": "validation"}}-None-json] PASSED [  3%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_container_taxonomy[{"answer": "42", "confidence": 0.9, "reasoning_summary": "derived by careful analysis", "metadata": {"source": "validation"}}\n\nHope this helps.-None-json] PASSED [  6%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_container_taxonomy[{"answer": "42", "confidence": 0.9-length-json-truncated] PASSED [  9%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_container_taxonomy[{"answer": "42", "confidence": 0.9-None-json-malformed] PASSED [ 12%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_container_taxonomy[{"answer": 42, "confidence": }-stop-json-malformed] PASSED [ 15%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_container_taxonomy[```json\n{"answer": "42", "confidence": 0.9}\n```-None-json] PASSED [ 18%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_container_taxonomy[**Answer**: 42\n\n**Confidence**: high\n\n**Reasoning Summary**: careful analysis\n-None-markdown-labelled] PASSED [ 21%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_container_taxonomy[**Answer**: 42\n-None-markdown-light] PASSED [ 25%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_container_taxonomy[The answer is forty-two, arrived at by careful reasoning.-None-prose] PASSED [ 28%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_container_taxonomy[-None-prose] PASSED [ 31%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_strict_vs_trailing PASSED [ 34%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_fenced_flag_and_parse PASSED [ 37%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_repair_probe_reported_not_applied PASSED [ 40%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_declared_fields_all_present_via_json PASSED [ 43%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_declared_field_partial_via_json_empty_value PASSED [ 46%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_declared_fields_via_separator_and_absent PASSED [ 50%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_declared_field_partial_via_mention PASSED [ 53%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_declared_fields_mapping_with_declared_type PASSED [ 56%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_field_agnostic_without_declared_fields PASSED [ 59%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_json_doc_and_keys_exposed PASSED [ 62%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_determinism PASSED [ 65%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_totality_never_raises_never_gates[] PASSED [ 68%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_totality_never_raises_never_gates[\x00\x01 binary-ish garbage] PASSED [ 71%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_totality_never_raises_never_gates[{] PASSED [ 75%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_totality_never_raises_never_gates[```] PASSED [ 78%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_totality_never_raises_never_gates[* ] PASSED [ 81%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_totality_never_raises_never_gates[}] PASSED [ 84%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_totality_never_raises_never_gates[```json\n{] PASSED [ 87%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_projection_is_frozen PASSED [ 90%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_pipeline_from_persona_result PASSED [ 93%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_f2_corpus_replay_matches_recorded_analysis[a] PASSED [ 96%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py::test_f2_corpus_replay_matches_recorded_analysis[b] PASSED [100%]
+
+============================== 32 passed in 0.21s ==============================

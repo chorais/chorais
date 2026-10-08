@@ -15,10 +15,28 @@ Key conversions from EBNF to ANTLR4:
 from __future__ import annotations
 
 import hashlib
+import os
 import re
+import sys
 from pathlib import Path
 from typing import Optional
 
+
+# DEPRECATED / RETIRED emitter (Batch M step 2 — session log §13.2, step 1).
+# This dynamic converter diverges materially from the shipped G4 (no
+# keyword-token lexer section, different IDENTIFIER/NUMBER_LITERAL) and would
+# clobber the hash-pinned chord/grammar/Chord.g4 if run. The authoritative
+# path is scripts/rebuild_chord_parser.sh ->
+# scripts/generate_chord_g4_from_spec.py (static grammar_text). Override is
+# for archaeology only.
+if os.environ.get("CHORD_ALLOW_LEGACY_EMITTER") != "1":
+    sys.stderr.write(
+        "DEPRECATED emitter (Batch M step 2): would clobber the hash-pinned "
+        "chord/grammar/Chord.g4. Authoritative path: scripts/rebuild_chord_parser.sh "
+        "-> scripts/generate_chord_g4_from_spec.py. Archaeology override: "
+        "CHORD_ALLOW_LEGACY_EMITTER=1.\n"
+    )
+    raise SystemExit(2)
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "spec" / "chord.ebnf"

@@ -1,0 +1,61 @@
+{
+  "unit": "N3 — Structured Consumption Adoption",
+  "tranche": "HITL-3 Batch N",
+  "generated_session": "N.4 (2026-10-06)",
+  "module": "chorais/runtime/structured_consumption.py",
+  "test_suite": "tests/test_hitl_3_batch_n_n3_structured_consumption.py",
+  "pytest_summary": "32 passed in 0.21s (see n3-structured-consumption-pytest.txt)",
+  "posture": {
+    "extraction": "observational-only; never gates, blocks, or alters execution (ruling C-2, tests/results/HITL-3/Batch-M/m5s4d6-provider-corpus.py L896-899)",
+    "certified_surface_mutations": "none — consumer-side adoption module; nothing on the execution path imports it",
+    "repair_probe": "reported observationally only; never used to extract (N5 scope)",
+    "declared_field_conformance": "N4 scope; N3 reports extraction mechanics only"
+  },
+  "f2_corpus_replay": {
+    "source": "tests/results/HITL-3/Batch-M/materialisations-f/structured-consumption-m54f.md L18-26 (recorded analysis)",
+    "ledgers": {
+      "a": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/corpus-m54f.jsonl",
+      "b": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/corpus-m54f.jsonl"
+    },
+    "models": {
+      "a": {
+        "rows": 336,
+        "distribution": {
+          "markdown-labelled": 146,
+          "prose": 26,
+          "json": 147,
+          "markdown-light": 10,
+          "json-malformed": 7
+        },
+        "strict_json_count": 147,
+        "matches_recorded_rows": true,
+        "matches_recorded_distribution": true,
+        "matches_recorded_strict": true
+      },
+      "b": {
+        "rows": 336,
+        "distribution": {
+          "markdown-labelled": 131,
+          "json": 165,
+          "prose": 37,
+          "json-malformed": 2,
+          "markdown-light": 1
+        },
+        "strict_json_count": 165,
+        "matches_recorded_rows": true,
+        "matches_recorded_distribution": true,
+        "matches_recorded_strict": true
+      }
+    },
+    "verdict": "ADOPTION FIDELITY CONFIRMED — module reproduces the recorded F-2 analysis exactly on both models (672 rows)"
+  },
+  "authority_chain": [
+    "session-log.md §4 L97 (charter N3 deliverables)",
+    "session-log.md §5 L212-213 (A3: Structured consumption APPROVED)",
+    "session-log.md §3 L72 (entry precondition 5 resolved by decision)",
+    "conversation_history/HITL-3/Batch-N/DECOR.md L62 (routed item F-2 → N3, Adopted)"
+  ],
+  "open_decisions": [
+    "runtime carriage posture (N3-work-unit.md §8) — tech-lead authority; does not block completion (work-model §5/§11)"
+  ]
+}

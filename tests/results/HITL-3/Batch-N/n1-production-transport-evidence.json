@@ -1,0 +1,94 @@
+{
+  "artefact": "n1-production-transport-evidence.json",
+  "work_unit": "N1 — Production Transport Materialisation (HITL-3 Batch N)",
+  "work_session": "N.6",
+  "date": "2026-10-07 (per system clock)",
+  "authority_chain": {
+    "charter": "session-log.md §4 L93; DECOR.md L32 (N1 deliverables verbatim)",
+    "a3_grant": "Production transport wiring APPROVED (session-log.md §5 L206–207, verbatim)",
+    "a2_context": "session-log.md §5 L194–201 (binding context, verbatim)",
+    "decor_routed_item": "DECOR.md L59 — 'Production transport wiring (CR-07 / O-1) → N1 | Adopted' (source: docs/design/cognition/m5s4f-decor-reconciliation.md §9 L172; CR-07 row L142)",
+    "execution_direction": "Tech lead, session N.6 opening (2026-10-07): open N.6, select N1, execute under the frozen baseline, no methodology modifications",
+    "charter_provenance": "TIER-2"
+  },
+  "posture": {
+    "implementation_posture": "additive-only — production instantiation of the M.5.3-ratified real-Ollama pattern; no existing surface modified (N1-work-unit.md §4/§5)",
+    "activation_default": "opt-in configuration (Activation Default OFF preserved): default hub construction untouched; real provider path exists only when explicitly built and registered",
+    "provider_execution_authority": "unchanged — invoke_provider remains the single authority (DP-1); transport is the ratified plain-callable injection (D-M5.3-1/2/3)",
+    "blast_radius": "one new production module + one new test file; zero certified-surface mutations"
+  },
+  "implementation": {
+    "new_module": "chorais/chorais/providers/ollama_runtime_transport.py",
+    "components": [
+      "OllamaHTTPTransport — ratified pattern at transport level: direct HTTP POST <endpoint>/api/generate; stream:false; think:false carriage (transport-level; backend payload shape unchanged); num_predict budget carriage (default DEFAULT_COMPLETION_BUDGET=1024); loud TypedProviderError failures; injectable poster for deterministic tests",
+      "build_ollama_provider_backend — factory binding OllamaLLMProviderBackend(transport=production transport) (retrofit>rewrite: reuses the existing protocol-family backend)",
+      "register_ollama_production_provider — opt-in configuration seam registering through the conformance-checked ProviderRegistry.register_backend API"
+    ],
+    "pattern_provenance": "M.5.3-ratified OllamaRuntimeBackend (m5s3-ac1-ollama-demo.py L60–70) and OllamaCorpusBackend (m5s4b-provider-corpus.py L150–157) — script-local until this unit; Batch M session-log.md §21.7 L6751–6755 (stream:false, think:false); CR-07 row (m5s4f-decor-reconciliation.md L142: 'real responses achieved via evidence-script bridges; production transport wiring not performed')"
+  },
+  "validation": {
+    "gates_declared": ["deterministic/unit", "golden (delegated chain)", "dark (governance + failure paths)", "provider (live)", "regression (declared scope)"],
+    "deterministic_and_dark": {
+      "result": "17 passed, 0 failed",
+      "transcript": "tests/results/HITL-3/Batch-N/n1-production-transport-pytest.txt",
+      "coverage": [
+        "transport contract: ratified-pattern carriage (stream:false, think:false, num_predict default and override), endpoint preservation, loud refusals (missing endpoint, error payload, non-mapping payload, poster failure, default-poster network failure)",
+        "backend loudness semantics (ratified): Ollama LLM transport error / non-mapping payload / invocation-failure wrapping",
+        "factory + registration: conformant backend, resolvable through the REAL ProviderRegistry and ProviderExecutionRuntime._resolve_backend (production resolution seam)",
+        "Activation Default OFF: unwired default backend refuses loudly (missing transport)",
+        "delegated golden: governed crossing through the production transport — governance carriage captured at the backend request (schema version, governanceId, actor_type 'persona' per D-M5.3-8, delegation_counter 1); ratified pattern at the wire (stream:false, think:false, model, prompt carries query, num_predict 1024); X.9 provider gate governed/accepted; provider_info recorded",
+        "budget carriage: persona-field max_tokens (F-1 resolution, persona_executor.py L1316–1322) reaches the wire as num_predict verbatim (128)",
+        "dark: CR-08 ungoverned refusal with zero transport calls; X.9 allowlist block (X9.E002 class) before any transport call; missing backend registration loud; transport failure loud, never fabricated"
+      ]
+    },
+    "live_provider": {
+      "result": "1 passed in 51.27s",
+      "transcript": "tests/results/HITL-3/Batch-N/n1-live-provider-validation.txt",
+      "endpoint_class": "remote (AC-1 posture: http://192.168.68.86:11434 — never localhost; localhost verified connection-refused 2026-10-07)",
+      "model": "gemma4:12b (Batch M certification model, present in /api/tags inventory verified 2026-10-07)",
+      "asserted": [
+        "exactly one real backend call (recording wrapper, Batch M corpus-evidence precedent)",
+        "wire body carries the ratified pattern: stream:false, think:false, num_predict:128, model gemma4:12b, prompt carries the query",
+        "governance carriage captured at the backend request: governance_schema_version (canonical), governanceId, actor_type 'persona'",
+        "real model-mediated output: non-empty, not a stub/simulation marker (no OLLAMA_RUNTIME/PROVIDER_EXECUTED/cli: markers)",
+        "Ollama done_reason present in raw_output (fidelity evidence)",
+        "X.9 provider gate governed and accepted",
+        "host authority recorded the execution (provider_info provider/model; delegated flag)"
+      ],
+      "limitation_disclosed": "the live response TEXT itself is asserted-property evidence only (not persisted as an artefact); improvement candidate recorded as FM (live-evidence artefact persistence)"
+    },
+    "regression": {
+      "result": "55 passed, 0 failed in 10.55s",
+      "transcript": "tests/results/HITL-3/Batch-N/n1-regression-pytest.txt",
+      "declared_scope": [
+        "tests/test_hitl_3_batch_m_m5s3_provider_execution.py (23 tests — M.5.3 provider-execution wiring)",
+        "tests/test_hitl_3_batch_n_n2_governance_ingress.py (6 tests — N2 governance ingress)",
+        "tests/test_hitl_3_batch_m_m5s2_request_assembly.py (26 tests — M.5.2 request assembly)"
+      ],
+      "justification": "the additive posture must not perturb the certified delegated-provider surfaces, the governance-ingress seam, or the artefact assembly seam"
+    }
+  },
+  "behavioural_effect": {
+    "declared_expectation": "none on certified surfaces (additive posture)",
+    "observed": "none — regression scope 55/55 green; default hub builders untouched; CLI Mode B ingress byte-identical (transport-less, TestModeBStubPath semantics preserved)",
+    "new_capability": "a production deployment gains a real governed provider path by explicit configuration (previously achievable only via script-local evidence backends)"
+  },
+  "open_decisions": [
+    {
+      "id": "N1 §8 Decision 1",
+      "question": "CLI Mode B transport wiring (O-1 sub-case) — requires governance carriage on a previously ungoverned execution path",
+      "status": "OPEN (non-gating; execution-model §7)",
+      "decision_authority": "Tech Lead",
+      "flag": "surfaced for reconciliation review alongside the §4 scope determination"
+    }
+  ],
+  "risks_disposition": {
+    "R1_scope_interpretation": "OPEN — declared interpretation recorded for reconciliation (production transport instantiation = core; CLI wiring = authority-gated slice)",
+    "R2_behavioural_effect": "RESOLVED — regression 55/55; additive posture held",
+    "R3_live_provider": "RESOLVED — live crossing executed 2026-10-07 (51.27s)",
+    "R4_identifier_collision": "RESOLVED — O-1 namespaces disambiguated by citation (M.5.1: Batch-M session-log §19.7 L6481–6482 ≠ M.5.3: m5s3 report §8 L319–327)",
+    "R5_think_false_carriage": "RESOLVED — validated at the wire in the live crossing (thinking-capable model returned non-empty response with done_reason)"
+  },
+  "work_unit_state": "ACTIVE → COMPLETE (2026-10-07, session N.6; reconciliation pending — assigned by fugue-reconcile at tranche close-out). RECONCILED not attempted (execution-model §8).",
+  "verdict": "PRODUCTION TRANSPORT MATERIALISED — the certified cognition runtime crosses into real provider paths through production code, governed end-to-end (CR-08 carriage, X.9 gates, ratified transport pattern), with the script-local bridge pattern superseded."
+}

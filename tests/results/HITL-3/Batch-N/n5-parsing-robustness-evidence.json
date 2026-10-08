@@ -1,0 +1,282 @@
+{
+  "date": "2026-10-07",
+  "derivation": {
+    "d6": {
+      "container": {
+        "derived": {
+          "json": 111,
+          "json-malformed": 4,
+          "json-truncated": 39,
+          "markdown-labelled": 143,
+          "markdown-light": 9,
+          "prose": 30
+        },
+        "match": true,
+        "oracle": {
+          "json": 111,
+          "json-malformed": 4,
+          "json-truncated": 39,
+          "markdown-labelled": 143,
+          "markdown-light": 9,
+          "prose": 30
+        }
+      },
+      "container_x_done_reason": {
+        "derived": {
+          "json-malformed|stop": 4,
+          "json-truncated|length": 39,
+          "json|stop": 111,
+          "markdown-labelled|length": 69,
+          "markdown-labelled|stop": 74,
+          "markdown-light|length": 5,
+          "markdown-light|stop": 4,
+          "prose|length": 9,
+          "prose|stop": 21
+        },
+        "match": true,
+        "oracle": {
+          "json-malformed|stop": 4,
+          "json-truncated|length": 39,
+          "json|stop": 111,
+          "markdown-labelled|length": 69,
+          "markdown-labelled|stop": 74,
+          "markdown-light|length": 5,
+          "markdown-light|stop": 4,
+          "prose|length": 9,
+          "prose|stop": 21
+        }
+      },
+      "done_reason_all_rows": {
+        "length": 122,
+        "none": 4,
+        "stop": 214
+      },
+      "failed_rows_edge_inputs": [
+        {
+          "combo": [
+            "Q3",
+            "strategist"
+          ],
+          "container": "prose",
+          "edge_flags": {
+            "empty": true
+          }
+        },
+        {
+          "combo": [
+            "Q4",
+            "adversarial_critic"
+          ],
+          "container": "prose",
+          "edge_flags": {
+            "empty": true
+          }
+        },
+        {
+          "combo": [
+            "Q4",
+            "analyst"
+          ],
+          "container": "prose",
+          "edge_flags": {
+            "empty": true
+          }
+        },
+        {
+          "combo": [
+            "Q4",
+            "chaos_monkey"
+          ],
+          "container": "prose",
+          "edge_flags": {
+            "empty": true
+          }
+        }
+      ],
+      "failure_classes": {
+        "invalid-syntax": 1,
+        "unbalanced-delimiters": 15,
+        "unterminated-string": 27
+      },
+      "machine_readability": {
+        "derived": {
+          "json_truncated": 39,
+          "json_truncated_repair_probe_ok": 29,
+          "prefix_parseable": 111,
+          "prefix_parseable_complete": 111,
+          "prefix_parseable_truncated": 0,
+          "prefix_with_trailing_prose": 0,
+          "strict_whole_body": 111
+        },
+        "match": true,
+        "oracle": {
+          "json_truncated": 39,
+          "json_truncated_repair_probe_ok": 29,
+          "prefix_parseable": 111,
+          "prefix_parseable_complete": 111,
+          "prefix_parseable_truncated": 0,
+          "prefix_with_trailing_prose": 0,
+          "strict_whole_body": 111
+        }
+      },
+      "ok_rows": 336,
+      "probe_recovery_parity_mismatches": 0,
+      "total_rows": 340
+    },
+    "f": {
+      "a": {
+        "all_malformed_done_reason_stop": true,
+        "container": {
+          "derived": {
+            "json": 147,
+            "json-malformed": 7,
+            "markdown-labelled": 146,
+            "markdown-light": 10,
+            "prose": 26
+          },
+          "match": true,
+          "oracle": {
+            "json": 147,
+            "json-malformed": 7,
+            "markdown-labelled": 146,
+            "markdown-light": 10,
+            "prose": 26
+          }
+        },
+        "failure_classes": {
+          "invalid-syntax": 2,
+          "unbalanced-delimiters": 1,
+          "unterminated-string": 4
+        },
+        "json_truncated_rows": 0,
+        "probe_match": true,
+        "probe_ok": 1,
+        "probe_oracle": 1,
+        "rows": 336
+      },
+      "b": {
+        "all_malformed_done_reason_stop": true,
+        "container": {
+          "derived": {
+            "json": 165,
+            "json-malformed": 2,
+            "markdown-labelled": 131,
+            "markdown-light": 1,
+            "prose": 37
+          },
+          "match": true,
+          "oracle": {
+            "json": 165,
+            "json-malformed": 2,
+            "markdown-labelled": 131,
+            "markdown-light": 1,
+            "prose": 37
+          }
+        },
+        "failure_classes": {
+          "invalid-syntax": 2
+        },
+        "json_truncated_rows": 0,
+        "probe_match": true,
+        "probe_ok": 0,
+        "probe_oracle": 0,
+        "rows": 336
+      }
+    },
+    "full_summary": {
+      "containers": {
+        "json": 423,
+        "json-malformed": 13,
+        "json-truncated": 39,
+        "markdown-labelled": 420,
+        "markdown-light": 20,
+        "prose": 97
+      },
+      "failures": {
+        "invalid-syntax": 5,
+        "unbalanced-delimiters": 16,
+        "unterminated-string": 31
+      },
+      "malformed": 52,
+      "recovery_probe_ok": 30,
+      "recovery_recovered": 30,
+      "reports": 1012,
+      "truncated": 39
+    },
+    "full_summary_match": {
+      "failures_sum_equals_malformed": true,
+      "malformed": true,
+      "recovery": true,
+      "reports": true,
+      "truncated": true
+    },
+    "materialised_cells": {
+      "a": {
+        "byte_identical": 336,
+        "cells": 336,
+        "normalisation_identity": 336,
+        "ok_rows_keyed": 336
+      },
+      "b": {
+        "byte_identical": 336,
+        "cells": 336,
+        "normalisation_identity": 336,
+        "ok_rows_keyed": 336
+      },
+      "d6": {
+        "byte_identical": 336,
+        "cells": 336,
+        "normalisation_identity": 336,
+        "ok_rows_keyed": 336
+      }
+    }
+  },
+  "derivation_output": "tests/results/HITL-3/Batch-N/n5-recovery-derivation-output.txt",
+  "derivation_script": "tests/results/HITL-3/Batch-N/n5-recovery-derivation.py",
+  "derived_first_time": {
+    "d6_failure_classes": {
+      "invalid-syntax": 1,
+      "unbalanced-delimiters": 15,
+      "unterminated-string": 27
+    },
+    "f_a_failure_classes": {
+      "invalid-syntax": 2,
+      "unbalanced-delimiters": 1,
+      "unterminated-string": 4
+    },
+    "f_b_failure_classes": {
+      "invalid-syntax": 2
+    },
+    "note": "Failure-class taxonomy distributions: first derivation, session N.8. Recorded as suite constants (test file) and re-derived below; no prior recorded oracle existed for these."
+  },
+  "module": "chorais/chorais/runtime/parsing_robustness.py",
+  "oracle_replay_outcome": {
+    "all_matches": true,
+    "d6_container_match": true,
+    "d6_container_x_done_reason_match": true,
+    "d6_machine_readability_match": true,
+    "f_container_match_a": true,
+    "f_container_match_b": true,
+    "f_probe_match_a": true,
+    "f_probe_match_b": true,
+    "materialised_cells_byte_identical": {
+      "a": 336,
+      "b": 336,
+      "d6": 336
+    },
+    "probe_recovery_parity_mismatches": 0
+  },
+  "oracles": {
+    "d6": "tests/results/HITL-3/Batch-M/materialisations-d6/output-format-m54d6.json (container_d6 L194-201; container_x_done_reason L209-219; machine_readability L220-228)",
+    "f_container": "conversation_history/HITL-3/Batch-N/structured-consumption-contract.md \u00a75 L86-99 (label-style caveat L97; done_reason caveat L99)",
+    "f_probe": "tests/results/HITL-3/Batch-M/materialisations-f/recovery-matrix-m54f.md (json-malformed: partially_recoverable 6a/2b, recoverable 1a \u2014 probe total 1/9)",
+    "test_basis": "Batch M materialised per-cell response.txt files \u2014 user direction recorded in N5 work unit \u00a72 (session N.8); byte-identity verified 1008/1008 at point of use"
+  },
+  "posture": "consumer-side observational layer; recovery is syntactic viability only (semantic_guarantee always False); failure-mode governance is deterministic reporting; nothing on the Batch-M-certified execution path imports this module",
+  "pytest_outcome": "51 passed in 0.56s",
+  "session": "N.8",
+  "validation_results": "tests/results/HITL-3/Batch-N/n5-parsing-robustness-pytest.txt",
+  "validation_suite": "tests/test_hitl_3_batch_n_n5_parsing_robustness.py",
+  "work_unit": "conversation_history/HITL-3/Batch-N/N5-work-unit.md",
+  "work_unit_status": "COMPLETE (reconciliation not attempted \u2014 tranche-level activity)"
+}

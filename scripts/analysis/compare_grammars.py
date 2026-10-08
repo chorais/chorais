@@ -6,10 +6,10 @@ Compare spec/chord.ebnf with the hardcoded grammar in generate_chord_g4_from_spe
 import re
 from pathlib import Path
 
-spec_path = Path("/home/calum/dev/chorais/spec/chord.ebnf")
+spec_path = Path("$PROJECT_ROOT/spec/chord.ebnf")
 spec_content = spec_path.read_text()
 
-gen_path = Path("/home/calum/dev/chorais/scripts/generate_chord_g4_from_spec.py")
+gen_path = Path("$PROJECT_ROOT/scripts/generate_chord_g4_from_spec.py")
 gen_content = gen_path.read_text()
 
 # Extract hardcoded grammar from generator

@@ -1,0 +1,65 @@
+======================================================================
+CHORD TEST RUNNER REPORT
+======================================================================
+
+Tests discovered:  1240 files
+Tests executed:    18538
+Tests passed:      18535 ✓
+Tests failed:      1 ✗
+Tests timed out:   2 ⏱
+Tests skipped:     17 ○
+Tests with errors: 0 ⚠
+Pass rate:         100.0%
+Total duration:    147.65s
+
+FAILURES:
+----------------------------------------------------------------------
+
+Test: tests/mvp/test_xm8_lockdown.py::<multiple>
+Status: FAILED
+Duration: 6.58s
+Error: 5 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+STDOUT:
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 3 items
+
+tests/mvp/test_xm8_lockdown.py ...                                  [100%]
+
+=================================== FAILURES ===================================
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/governance_metadata_family.py') _
+tests/mvp/test_xm8_lockdown.py:72: in test_manifest_matches_frozen_hashes_and_versions
+    self.assertEqual(_sha256(path), expected_hash)
+E   AssertionError: 'b0083a2a3d69078a763a5bfed09ee42def08060414fc8253387fa746864ace7f' != '8f72dedfa1852c9defb834b39c7216b9064851fcb6e6d0af90e3cc0044935ec5'
+E   - b0083a2a3d69078a763a5bfed09ee42def08060414fc8253387fa746864ace7f
+E   + 8f72dedfa1852c9defb834b39c7216b9064851fcb6e6d0af90e3cc0044935ec5
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/persona_executor.py') _
+tests/mvp/test_xm8_lockdown.py:72: in test_manifest_matches_frozen_hashes_and_versions
+    self.assertEqual(_sha256(path), expected_hash)
+E   AssertionError: '973eb2d8ef1943c6ac292193650f81880dbc32f3500fb13632f5169802c0d9bd' != '67857e455f93a9914b323a2362544f879a521df30498b874c23e80be5321962a'
+E   - 973eb2d8ef1943c6ac292193650f81880dbc32f3500fb13632f5169802c0d9bd
+E   + 67857e455f93a9914b323a2362544f879a521df30498b874c23e80be5321962a
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chord/parser/generated/ChordLexer.py') _
+tests/mvp/test_xm8_lockdown.py:72: in test_manifest_matches_frozen_hashes_and_versions
+    self.assertEqual(_sha256(path), expected_hash)
+E   AssertionError: '90c6a0114d781f248241c6948d0e0e621c75a35ad1833adffad26dc350ce6279' != 'c
+
+Test: tests/test_hitl_3_batch_m_m5s4a_prompt_materialisation.py::<all>
+Status: TIMEOUT
+Duration: 30.01s
+Error: Test file exceeded 30s timeout
+Suggestion: Check for infinite loops or excessive computation in tests
+
+Test: tests/test_hitl_3_batch_m_m5s4a_q6_q10_materialisation.py::<all>
+Status: TIMEOUT
+Duration: 30.01s
+Error: Test file exceeded 30s timeout
+Suggestion: Check for infinite loops or excessive computation in tests
+
+======================================================================

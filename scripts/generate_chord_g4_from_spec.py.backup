@@ -9,8 +9,23 @@ so rebuilds are traceable to the canonical spec file.
 from __future__ import annotations
 
 import hashlib
+import os
+import sys
 from pathlib import Path
 
+
+# DEPRECATED / RETIRED backup (Batch M step 2 — session log §13.2, step 1).
+# Stale snapshot of the static emitter; untested against the current tree.
+# The authoritative path is scripts/rebuild_chord_parser.sh ->
+# scripts/generate_chord_g4_from_spec.py. Override is for archaeology only.
+if os.environ.get("CHORD_ALLOW_LEGACY_EMITTER") != "1":
+    sys.stderr.write(
+        "RETIRED backup (Batch M step 2): untested stale snapshot; would clobber "
+        "the hash-pinned chord/grammar/Chord.g4. Authoritative path: "
+        "scripts/rebuild_chord_parser.sh -> scripts/generate_chord_g4_from_spec.py. "
+        "Archaeology override: CHORD_ALLOW_LEGACY_EMITTER=1.\n"
+    )
+    raise SystemExit(2)
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "spec" / "chord.ebnf"

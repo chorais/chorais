@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- /Users/calum.shaw-mackay/dev/chorais/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 25 items
+
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestDerivationContract::test_complete_payload_emits_full_family_in_contract_order PASSED [  4%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestDerivationContract::test_truncated_payload_classifies_truncation PASSED [  8%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestDerivationContract::test_truncated_json_body_carries_container_distinction PASSED [ 12%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestDerivationContract::test_provider_verbatim_fields_are_never_rewritten PASSED [ 16%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestDerivationContract::test_absent_sources_emit_no_fields_never_fabricated PASSED [ 20%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestDerivationContract::test_failed_status_is_never_emitted PASSED [ 24%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestDerivationContract::test_thinking_channel_does_not_pollute_the_family PASSED [ 28%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestDerivationContract::test_derivation_is_pure_and_deterministic PASSED [ 32%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestDerivationContract::test_family_tuple_is_the_single_source_of_truth PASSED [ 36%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestBridgeCarriage::test_backend_authors_family_alongside_identity_metadata PASSED [ 40%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestBridgeCarriage::test_wire_budget_and_completion_budget_share_one_source PASSED [ 44%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestBridgeCarriage::test_backend_default_budget_is_the_authorised_baseline PASSED [ 48%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestBridgeCarriage::test_source_less_payload_carries_no_completion_fields PASSED [ 52%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestBridgeCarriage::test_transport_failure_is_loud_never_fabricated PASSED [ 56%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestBridgeCarriage::test_error_body_payload_is_loud_no_partial_metadata PASSED [ 60%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestDelegatedChainGolden::test_governed_delegated_crossing_carries_full_family PASSED [ 64%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestDelegatedChainGolden::test_complete_crossing_carries_complete_status PASSED [ 68%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestAbsenceSemantics::test_source_less_crossing_carries_no_completion_fields PASSED [ 72%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestAbsenceSemantics::test_s4_integration_exact_shape_is_preserved_for_stub_backends PASSED [ 76%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestConsumerProducerContract::test_carried_done_reason_reproduces_carried_container_type PASSED [ 80%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestConsumerProducerContract::test_json_truncated_distinction_now_available_consumer_side PASSED [ 84%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestConsumerProducerContract::test_consumer_pipeline_consumes_carried_done_reason PASSED [ 88%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestConsumerProducerContract::test_truncation_state_is_readable_from_metadata_alone PASSED [ 92%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestDarkHandoff::test_transport_failure_is_loud_never_fabricated PASSED [ 96%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py::TestLiveProviderValidation::test_live_delegated_crossing_carries_real_completion_state PASSED [100%]
+
+============================== 25 passed in 3.26s ==============================

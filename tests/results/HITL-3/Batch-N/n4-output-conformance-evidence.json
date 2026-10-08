@@ -1,0 +1,80 @@
+{
+  "unit": "N4 — Output Conformance",
+  "tranche": "HITL-3 Batch N",
+  "generated_session": "N.7 (2026-10-07, per system clock)",
+  "module": "chorais/runtime/output_conformance.py",
+  "test_suite": "tests/test_hitl_3_batch_n_n4_output_conformance.py",
+  "pytest_summary": "61 passed in 1.02s (see n4-output-conformance-pytest.txt)",
+  "posture": {
+    "layer": "consumer-side observational; composes the N3 structured-consumption module; never gates, blocks, or alters execution (N3 ruling C-2 posture inherited)",
+    "certified_surface_mutations": "none — new consumer-side module; nothing on the execution path imports it",
+    "normalisation": "pinned as-observed (reference mirrors PersonaExecutor._normalize_response verbatim); no runtime normalisation rewrite (work unit §8 fork OPEN, non-gating)",
+    "scope_note": "governance enforcement/authoring tests are NOT duplicated from N2; only the malformed-backend dark precedent is replicated"
+  },
+  "normalisation_equivalence": {
+    "real_site": "chorais/runtime/persona_executor.py PersonaExecutor._normalize_response (L1226-1239)",
+    "matrix_cases": 15,
+    "includes_typeerror_parity": true,
+    "asymmetry": "no default=str at the persona_executor site (delegation-output convention L1004-1036 does use default=str); recorded, not aligned — in-runtime pass and default=str alignment are authority-gated §8 options",
+    "corpus_identity_rows": { "a": 336, "b": 336 },
+    "verdict": "REFERENCE EQUIVALENCE CONFIRMED — site and reference agree across the semantics matrix incl. TypeError parity, and the reference is the identity over the full corpus (provider output consumed as opaque str)"
+  },
+  "f2_corpus_replay": {
+    "oracle": "tests/results/HITL-3/Batch-M/materialisations-f/conformance-m54f.json models counts (+ observations)",
+    "derivation": "D6 _d6_io_contract -> fields_meta -> classify_declared_fields (verbatim transpose of m5s4f-natural-completion.py L1155-1169; no str() coercion of declared_type)",
+    "derivation_provenance": "tests/results/HITL-3/Batch-N/n4-replay-derivation.py (read-only; D-6 script imported read-only via importlib)",
+    "scope": "counts + observations vs models (firing/non-firing and absent_in_truncated/complete splits NOT attempted — derivation not established; not invented)",
+    "models": {
+      "a": {
+        "rows": 336,
+        "derived_counts": { "present": 958, "partial": 100, "absent": 55 },
+        "derived_observations": 1113,
+        "oracle_counts": { "present": 958, "partial": 100, "absent": 55 },
+        "oracle_observations": 1113,
+        "counts_match": true,
+        "observations_match": true
+      },
+      "b": {
+        "rows": 336,
+        "derived_counts": { "present": 828, "partial": 196, "absent": 89 },
+        "derived_observations": 1113,
+        "oracle_counts": { "present": 828, "partial": 196, "absent": 89 },
+        "oracle_observations": 1113,
+        "counts_match": true,
+        "observations_match": true
+      }
+    },
+    "verdict": "ORACLE FIDELITY CONFIRMED — counts and observations reproduce exactly on both models (672 rows); work-unit risk R3 resolved as validated"
+  },
+  "governance_carriage_conformance": {
+    "check": "check_governance_envelope (canonical X.9 context family; ok = governed ∧ non-legacy ∧ schema present)",
+    "corpus": {
+      "a": { "rows_checked": 336, "ok": 336, "canonical_schema_version": 336, "legacy_free": 336 },
+      "b": { "rows_checked": 336, "ok": 336, "canonical_schema_version": 336, "legacy_free": 336 }
+    },
+    "corpus_fields_present_distribution": {
+      "a": { "governance_schema_version": 336 },
+      "b": { "governance_schema_version": 336 }
+    },
+    "delegated_harness": "authored context envelope and backend-received governance_contract both conform end-to-end (TestGovernanceCarriageConformance.test_delegated_carriage_conforms_end_to_end)",
+    "note": "corpus carriage carries only governance_schema_version — conformant, since presence of an authoritative schema is the conformance requirement and optional canonical fields (posture_ref, governance_profile_id, governanceId) may legitimately be absent on this projection; non-canonical versions are reported separately, never silently accepted"
+  },
+  "dark_malformed_response_handling": {
+    "precedent": "tests/test_hitl_3_batch_m_m5s3_provider_execution.py TestDarkProviderExecution L722-742",
+    "replay": "dict backend violating the typed contract -> PersonaExecutionError 'Cognition delegation failed' with __cause__ preserved; backend invoked exactly once (no silent retry/absorption)",
+    "verdict": "LOUD FAILURE HOLDS on the current post-N1/N2 production path"
+  },
+  "certified_surface_crosscheck": {
+    "suite": "tests/test_hitl_3_batch_n_n2_governance_ingress.py",
+    "pytest_summary": "6 passed in 1.68s (see n4-session-n2-crosscheck-pytest.txt)",
+    "verdict": "N2 certified governance-ingress behaviour unchanged by N4 work"
+  },
+  "authority_chain": [
+    "session-log.md §4 L99 (charter N4 deliverables)",
+    "conversation_history/HITL-3/Batch-N/DECOR.md L68 (charter addition -> N4, no predecessor routing; no A3 grant applies)",
+    "N4-work-unit.md §5 (A2 binding context) and §2 (charter-authority reasoning)"
+  ],
+  "open_decisions": [
+    "runtime-normalisation fork (N4-work-unit.md §8) — consumer-side pinning delivered as the baseline; in-runtime pass and default=str alignment are authority-gated options; does not block completion (work-model §5/§11)"
+  ]
+}

@@ -56,3 +56,47 @@ def ensure_canonical_governance_metadata(payload: Mapping[str, Any], *, context:
         "namespace": str(payload["namespace"]).strip(),
         "policySet": str(payload["policySet"]).strip(),
     }
+
+
+# Fields the X.9 execution-context governance envelope consumes on the runtime
+# provider seams — both derivation sites mirror this tuple
+# (runtime/persona_executor.py::_build_x9_persona_provider_metadata and
+# runtime/provider_runtime.py::_build_x9_provider_metadata).
+X9_CONTEXT_ENVELOPE_FIELDS: tuple[str, ...] = (
+    "governance_schema_version",
+    "governanceId",
+    "governance_profile_id",
+    "posture_ref",
+)
+
+
+def build_context_governance_envelope(
+    governance_decoration: Mapping[str, Any],
+) -> dict[str, Any] | None:
+    """N2 production governance ingress: project an authored governance
+    decoration onto the X.9 execution-context envelope shape.
+
+    Batch N ruling (2026-10-06): authoring is opt-in at the
+    production-decorated seam — the delegated execution path, which already
+    requires governance carriage (CR-08). Emits only canonical envelope field
+    names (never legacy governance fields) and requires an authoritative
+    ``governance_schema_version``; without one it returns None (no authoring)
+    so the CR-08 refusal for ungoverned artefacts stays loud. Enforcement
+    itself remains with the X.9 gate (single enforcement authority) — this
+    builder never upgrades or invents governance content.
+    """
+    envelope: dict[str, Any] = {}
+    for field in X9_CONTEXT_ENVELOPE_FIELDS:
+        value = governance_decoration.get(field)
+        if value is not None and str(value).strip():
+            envelope[field] = str(value).strip()
+    allowlist = governance_decoration.get("provider_allowlist")
+    if isinstance(allowlist, (list, tuple, set, frozenset)):
+        envelope["provider_allowlist"] = [
+            str(item).strip() for item in allowlist if str(item).strip()
+        ]
+    elif isinstance(allowlist, str) and allowlist.strip():
+        envelope["provider_allowlist"] = [allowlist.strip()]
+    if not str(envelope.get("governance_schema_version") or "").strip():
+        return None
+    return envelope

@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 316 items
+
+tests/golden/test_hitl_3_batch_m_s3_delegation_golden.py ........        [  2%]
+tests/integration/test_hitl_3_batch_m_s3_delegation_integration.py ..... [  4%]
+...                                                                      [  5%]
+tests/dark/test_hitl_3_batch_m_s3_delegation_dark.py ................... [ 11%]
+.                                                                        [ 11%]
+tests/golden/test_hitl_3_batch_m_s4_determinism_identity_golden.py ..... [ 12%]
+...                                                                      [ 13%]
+tests/integration/test_hitl_3_batch_m_s4_determinism_identity_integration.py . [ 14%]
+.......                                                                  [ 16%]
+tests/dark/test_hitl_3_batch_m_s4_determinism_identity_dark.py ......... [ 19%]
+.....                                                                    [ 20%]
+tests/test_hitl_3_batch_m_m5s2_request_assembly.py ..................... [ 27%]
+.....                                                                    [ 29%]
+tests/test_hitl_3_batch_m_m5s3_provider_execution.py ................... [ 35%]
+....                                                                     [ 36%]
+tests/unit/test_hitl_3_batch_m_s6_renderer_query_unit.py ........        [ 38%]
+tests/test_hitl_3_batch_n_n1_production_transport.py ..................  [ 44%]
+tests/test_hitl_3_batch_n_n2_governance_ingress.py ......                [ 46%]
+tests/test_hitl_3_batch_n_n3_structured_consumption.py ................. [ 51%]
+...............                                                          [ 56%]
+tests/test_hitl_3_batch_n_n4_output_conformance.py ..................... [ 63%]
+........................................                                 [ 75%]
+tests/test_hitl_3_batch_n_n5_parsing_robustness.py ..................... [ 82%]
+..............................                                           [ 92%]
+tests/test_hitl_3_batch_n_n6_handoff_contract.py ....................... [ 99%]
+..                                                                       [100%]
+
+============================= 316 passed in 26.26s =============================

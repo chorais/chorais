@@ -1,0 +1,65 @@
+{
+  "generated_utc": "2026-10-07T15:52:56.603143+00:00",
+  "unit": "N6 — Handoff Contract Materialisation",
+  "purpose": "O5 verification against Batch M design outputs: runtime derivation replayed over the F-3 corpus basis",
+  "inputs": {
+    "oracle": {
+      "path": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/handoff-contract-validation-m54f.json",
+      "sha256": "da978e91e7beb2b8064b64d2bb5ee77faf53c7866f69fddb8894afdae5079328",
+      "rows_shape": "dict keyed by model tag (a/b); 336 rows each"
+    },
+    "ledgers": {
+      "a": {
+        "path": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/corpus-m54f.jsonl",
+        "sha256": "fa4d987b035ef48477df292dafd8e404a92a20793923970ff4c119dac1a67dbe",
+        "rows": 336
+      },
+      "b": {
+        "path": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-b/corpus-m54f.jsonl",
+        "sha256": "e869230936b861afe31448865a6edf14ab39a6cda39f87644da4bfd826200457",
+        "rows": 336
+      }
+    },
+    "raw_output_stand_in": "ledger raw_summary (bridge-recorded provider summary at the same crossing; carries done_reason/eval_count/prompt_eval_count — the payload keys the derivation reads; full raw payload not persisted per-row)"
+  },
+  "derivation": {
+    "module": "chorais/providers/completion_handoff.py",
+    "function": "derive_completion_metadata",
+    "field_family": [
+      "completion_status",
+      "done_reason",
+      "truncated",
+      "completion_tokens",
+      "completion_budget",
+      "prompt_eval_count",
+      "container_type"
+    ],
+    "budget_source": "ledger parameters.max_tokens (resolved budget, F-3 §4 L62–66)"
+  },
+  "replay": {
+    "a": {
+      "validated_rows": 336,
+      "ledger_rows": 336,
+      "rows_all_fields_match": 336,
+      "field_checks": 2352,
+      "field_mismatches": 0,
+      "mismatches": []
+    },
+    "b": {
+      "validated_rows": 336,
+      "ledger_rows": 336,
+      "rows_all_fields_match": 336,
+      "field_checks": 2352,
+      "field_mismatches": 0,
+      "mismatches": []
+    }
+  },
+  "totals": {
+    "rows": 672,
+    "rows_all_fields_match": 672,
+    "field_checks": 4704,
+    "field_mismatches": 0,
+    "coverage_rate": 1.0
+  },
+  "verdict": "PASS — every field of the seven-field family matches the validated oracle on all rows of both models"
+}

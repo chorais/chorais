@@ -1,0 +1,51 @@
+{
+  "artefact": "N2 governance ingress writer — validation evidence (work session N.3)",
+  "tranche": "HITL-3 / Batch N",
+  "work_unit": "N2 — Governance Metadata Materialisation",
+  "date": "2026-10-06",
+  "authority": {
+    "ruling": "Opt-in at the production-decorated seam",
+    "source": "session-log.md §6 N.2 (A3 Implementation Posture Decision, verbatim); work-units/N2-work-unit.md §2/§8"
+  },
+  "implementation": [
+    {
+      "file": "chorais/chorais/governance_metadata_family.py",
+      "change": "Added X9_CONTEXT_ENVELOPE_FIELDS + build_context_governance_envelope (decoration → X.9 execution-context envelope projection; canonical fields only; requires authoritative governance_schema_version, else None)",
+      "locators": "X9_CONTEXT_ENVELOPE_FIELDS L60-67; build_context_governance_envelope L70-106"
+    },
+    {
+      "file": "chorais/chorais/runtime/persona_executor.py",
+      "change": "N2 ingress integration: import; PersonaExecutor._authored_governance_decoration (ValueIR-coerced persona decoration); writer block in _execute_via_delegation after delegation authorisation, authoring metadata[\"governanceMetadata\"] only when absent",
+      "locators": "import L12; _authored_governance_decoration L605-624; writer block L518-540 (after _delegation_authorised gate L515-516, before _build_delegation_request)"
+    },
+    {
+      "file": "chorais/tests/test_hitl_3_batch_n_n2_governance_ingress.py",
+      "change": "New real-wired validation suite (6 tests) mirroring the Batch M S3 golden harness"
+    }
+  ],
+  "validation": {
+    "command": ".venv/bin/python -m pytest tests/test_hitl_3_batch_n_n2_governance_ingress.py <9 Batch M certified-surface files> -q",
+    "result": "125 passed (6 N2 + 119 Batch M regression), 0 failed",
+    "transcript": "tests/results/HITL-3/Batch-N/n2-governance-ingress-pytest.txt",
+    "invocation_note": "python -m pytest required for tests/golden|integration|dark (non-package dirs; CWD supplies the cognition/chorais/chord import roots)"
+  },
+  "behavioural_effect_before_after": {
+    "before": "Production contexts (metadata={}) + delegation-authorised persona: persona X.9 gate ungoverned-allow; delegated envelope ungoverned; CR-08 refuses ungoverned artefact loudly; no governed provider crossing possible without caller-authored governanceMetadata",
+    "after": "Delegation-authorised persona whose authored governance decoration carries governance_schema_version: context governanceMetadata authored at the delegated seam; envelope carries carriage; CR-08 passes; provider X.9 gate governed (schema + allowlist enforced); governance persists on the shared context (next persona gate governed)",
+    "unchanged": "Undecorated personas (in-process default-green); decorations without authoritative schema (CR-08 loud refusal); pre-existing context governanceMetadata (preserved untouched); all non-delegated paths (no authoring)"
+  },
+  "outputs": {
+    "O1_writer": {"status": "delivered", "evidence": "TestIngressAuthoring.test_decorated_persona_authors_context_governance_envelope"},
+    "O2_propagation": {"status": "delivered", "evidence": "backend call metadata governance_contract (governanceId + schema) round-tripped; provider-gate decision governed; TestIngressEnforcement allowlist block"},
+    "O3_persistence": {"status": "delivered", "evidence": "TestIngressPersistence: second crossing persona gate governed on shared context"},
+    "O4_trace_continuity": {"status": "delivered", "evidence": "X.9 trace decisions captured (persona ungoverned first crossing → provider governed; persona governed second crossing); ingress log line in context.logs; legacy-field absence asserted"},
+    "O5_validation_evidence": {"status": "delivered", "evidence": "this file + n2-governance-ingress-pytest.txt under tests/results/HITL-3/Batch-N/; no fixture files required (harness self-contained)"}
+  },
+  "design_decisions": [
+    "Writer content source is the persona IR's authored governance decoration (persona_ir.governance_metadata) — the only non-circular authoritative source at the delegated seam; the artefact carriage is a round-trip of the context envelope, so authoring from it would be a no-op",
+    "Emitted shape is the X.9 execution-context envelope family (governance_schema_version/governanceId/governance_profile_id/posture_ref/provider_allowlist) — the field set both derivation sites consume and Batch M tests author; the 4-field canonical TypedDict family (namespace/policySet) has no evidenced source on this path and was not invented",
+    "Authoring only when the context lacks the governanceMetadata key (preservation; present-but-garbage stays untouched and fails loudly downstream)",
+    "Enforcement stays with the X.9 gate (single enforcement authority); the writer never validates/upgrades schema versions",
+    "Authoring is scoped to _execute_via_delegation after _delegation_authorised — non-authorised and undecorated personas never author (in-process default-green preserved)"
+  ]
+}

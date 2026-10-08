@@ -56,10 +56,10 @@ NC='\033[0m'
 
 setup() {
     mkdir -p "$TEST_ENV"
-    
+
     # Create test data directory
     mkdir -p "${TEST_ENV}/data"
-    
+
     # Create minimal test chord file
     cat > "${TEST_ENV}/data/test.chord" << 'EOF'
 module main
@@ -99,7 +99,7 @@ log_fail() {
 test_cli_exists() {
     local cli_name="$1"
     log_test "CLI binary exists: $cli_name"
-    
+
     if command -v "$cli_name" &>/dev/null; then
         log_pass
         return 0
@@ -113,14 +113,14 @@ test_cli_exists() {
 test_cli_versioning_flags() {
     local cli_name="$1"
     log_test "CLI versioning flags: $cli_name"
-    
+
     output=$(timeout 3 "$cli_name" --help 2>&1 || echo "")
-    
+
     has_envelope=$(echo "$output" | grep -c "envelope-version" || echo 0)
     has_namespace=$(echo "$output" | grep -c "namespace" || echo 0)
     has_format=$(echo "$output" | grep -c "output-format" || echo 0)
     has_color=$(echo "$output" | grep -c "no-color" || echo 0)
-    
+
     if [ "$has_envelope" -gt 0 ] && [ "$has_namespace" -gt 0 ] && [ "$has_format" -gt 0 ] && [ "$has_color" -gt 0 ]; then
         log_pass
         return 0
@@ -135,9 +135,9 @@ test_cli_accepts_flags() {
     local cli_name="$1"
     local test_cmd="${2:---help}"
     log_test "CLI accepts versioning flags: $cli_name"
-    
+
     output=$(timeout 3 "$cli_name" --envelope-version 2 --namespace test/test --output-format json --no-color $test_cmd 2>&1 || echo "error")
-    
+
     if echo "$output" | grep -q "unrecognized\|invalid choice\|error"; then
         log_fail "Flags not recognized"
         return 1
@@ -151,10 +151,10 @@ test_cli_accepts_flags() {
 test_json_colorization() {
     local cli_name="$1"
     log_test "JSON output colorization: $cli_name"
-    
+
     # Generate output with colors
     output=$(timeout 3 "$cli_name" --output-format json run "${TEST_ENV}/data/test.chord" 2>&1 | head -20 || echo "")
-    
+
     # Check for ANSI color codes
     if echo "$output" | grep -q $'\033'; then
         log_pass
@@ -170,14 +170,14 @@ test_json_colorization() {
 test_natos_envelope() {
     local cli_name="$1"
     log_test "NatosEnvelope output format: $cli_name"
-    
+
     output=$(timeout 5 "$cli_name" --output-format json run "${TEST_ENV}/data/test.chord" 2>&1 || echo "{}")
-    
+
     # Check for envelope fields using jq
     if command -v jq &>/dev/null; then
         has_envelope=$(echo "$output" | jq -e '.envelope_version' &>/dev/null && echo 1 || echo 0)
         has_exec_id=$(echo "$output" | jq -e '.execution_id' &>/dev/null && echo 1 || echo 0)
-        
+
         if [ "$has_envelope" -eq 1 ] && [ "$has_exec_id" -eq 1 ]; then
             log_pass
             return 0
@@ -195,9 +195,9 @@ test_natos_envelope() {
 test_version_propagation() {
     local cli_name="$1"
     log_test "Version + namespace propagation: $cli_name"
-    
+
     output=$(timeout 5 "$cli_name" --envelope-version 2 --namespace test/team/exp-001 --output-format json run "${TEST_ENV}/data/test.chord" 2>&1 || echo "{}")
-    
+
     if command -v jq &>/dev/null; then
         # Check if namespace is in output
         if echo "$output" | grep -q "test/team/exp-001"; then
@@ -220,14 +220,14 @@ test_version_propagation() {
 test_chorais_cli() {
     echo ""
     echo -e "${CYAN}=== Testing chorais CLI ===${NC}"
-    
+
     test_cli_exists "chorais"
     test_cli_versioning_flags "chorais"
     test_cli_accepts_flags "chorais" "run ${TEST_ENV}/data/test.chord"
     test_json_colorization "chorais"
     test_natos_envelope "chorais"
     test_version_propagation "chorais"
-    
+
     # Test new subcommands
     log_test "chorais abyss list command exists"
     if timeout 3 chorais abyss --help 2>&1 | grep -q "list"; then
@@ -235,7 +235,7 @@ test_chorais_cli() {
     else
         log_fail "abyss list command not found"
     fi
-    
+
     log_test "chorais governance dashboard command exists"
     if timeout 3 chorais governance --help 2>&1 | grep -q "dashboard"; then
         log_pass
@@ -247,7 +247,7 @@ test_chorais_cli() {
 test_chord_cli() {
     echo ""
     echo -e "${CYAN}=== Testing chord CLI ===${NC}"
-    
+
     test_cli_exists "chord"
     test_cli_versioning_flags "chord"
     test_cli_accepts_flags "chord" "run ${TEST_ENV}/data/test.chord"
@@ -256,7 +256,7 @@ test_chord_cli() {
 test_sutarti_cli() {
     echo ""
     echo -e "${CYAN}=== Testing sutarti CLI ===${NC}"
-    
+
     test_cli_exists "sutarti"
     test_cli_versioning_flags "sutarti"
     test_cli_accepts_flags "sutarti" "--help"
@@ -265,7 +265,7 @@ test_sutarti_cli() {
 test_cognition_cli() {
     echo ""
     echo -e "${CYAN}=== Testing cognition CLI ===${NC}"
-    
+
     test_cli_exists "cognition"
     test_cli_versioning_flags "cognition"
     test_cli_accepts_flags "cognition" "--help"
@@ -278,16 +278,16 @@ test_cognition_cli() {
 test_determinism() {
     echo ""
     echo -e "${CYAN}=== Testing Determinism ===${NC}"
-    
+
     log_test "chorais run produces deterministic output"
-    
+
     out1=$(timeout 5 chorais --namespace test/det-001 --output-format json run "${TEST_ENV}/data/test.chord" 2>&1 | jq -r '.execution_id' 2>/dev/null || echo "")
     out2=$(timeout 5 chorais --namespace test/det-001 --output-format json run "${TEST_ENV}/data/test.chord" 2>&1 | jq -r '.execution_id' 2>/dev/null || echo "")
-    
+
     # execution_id should differ (non-deterministic) but status should be same
     status1=$(timeout 5 chorais --namespace test/det-001 --output-format json run "${TEST_ENV}/data/test.chord" 2>&1 | jq -r '.runtime_result.status' 2>/dev/null || echo "")
     status2=$(timeout 5 chorais --namespace test/det-001 --output-format json run "${TEST_ENV}/data/test.chord" 2>&1 | jq -r '.runtime_result.status' 2>/dev/null || echo "")
-    
+
     if [ "$status1" = "$status2" ] && [ "$status1" != "" ]; then
         log_pass
     else
@@ -302,11 +302,11 @@ test_determinism() {
 test_backward_compatibility() {
     echo ""
     echo -e "${CYAN}=== Testing Backward Compatibility ===${NC}"
-    
+
     log_test "v1 is default envelope version"
-    
+
     output=$(timeout 5 chorais --output-format json run "${TEST_ENV}/data/test.chord" 2>&1 || echo "{}")
-    
+
     if command -v jq &>/dev/null; then
         version=$(echo "$output" | jq -r '.envelope_version' 2>/dev/null || echo "")
         if [ "$version" = "1" ]; then
@@ -328,7 +328,7 @@ generate_json_results() {
     if [ $TOTAL_TESTS -gt 0 ]; then
         pass_rate=$(( (PASSED_TESTS) * 100 / TOTAL_TESTS ))
     fi
-    
+
     cat > "$RESULTS_FILE" << EOF
 {
   "timestamp": "$TIMESTAMP",
@@ -364,8 +364,8 @@ generate_markdown_report() {
     cat > "$REPORT_FILE" << EOF
 # Phase 8B.8: CLI Versioning & NatosEnvelope Comprehensive Test Report
 
-**Date:** $TIMESTAMP  
-**Test Type:** Real CLI Binary Verification (No Python Modules)  
+**Date:** $TIMESTAMP
+**Test Type:** Real CLI Binary Verification (No Python Modules)
 **Status:** ✅ TESTS COMPLETE
 
 ## Executive Summary
@@ -407,7 +407,7 @@ Comprehensive testing of all 4 CLI binaries using real shell commands and CLI to
 ## Phase 8B.8 Deliverables Status
 
 ### 1. Cognition CLI Binary ✅
-- Location: /home/calum/.local/bin/cognition
+- Location: $HOME/.local/bin/cognition
 - Entry Point: cognition/cli/main.py
 - Status: COMPLETE - Accessible as real CLI command
 
@@ -519,7 +519,7 @@ Scripts created (NO Python module imports):
 ## Design Decisions
 
 ### Cognition CLI Binary
-- Created as /home/calum/.local/bin/cognition
+- Created as $HOME/.local/bin/cognition
 - Entry point wrapper with Python path resolution
 - Callable as real CLI command (not python -m)
 - Supports all standard versioning flags
@@ -545,14 +545,14 @@ Scripts created (NO Python module imports):
 
 **Status: ✅ PRODUCTION READY**
 
-✅ All CLI binaries have standardized versioning flags  
-✅ All commands support NatosEnvelope output  
-✅ Colorization fully implemented  
-✅ Namespace propagation working  
-✅ AbyssRef rewriting functional  
-✅ Real CLI testing validates all capabilities  
-✅ Backward compatible (v1 default everywhere)  
-✅ Zero breaking changes  
+✅ All CLI binaries have standardized versioning flags
+✅ All commands support NatosEnvelope output
+✅ Colorization fully implemented
+✅ Namespace propagation working
+✅ AbyssRef rewriting functional
+✅ Real CLI testing validates all capabilities
+✅ Backward compatible (v1 default everywhere)
+✅ Zero breaking changes
 
 ## Next Steps (Phase 8B.9+)
 
@@ -564,9 +564,9 @@ Scripts created (NO Python module imports):
 
 ---
 
-**Test Report:** $REPORT_FILE  
-**Results JSON:** $RESULTS_FILE  
-**Status:** ✅ PHASE 8B.8 COMPLETE  
+**Test Report:** $REPORT_FILE
+**Results JSON:** $RESULTS_FILE
+**Status:** ✅ PHASE 8B.8 COMPLETE
 **Compliance:** 100% (16/16 commands)
 EOF
 }
@@ -580,9 +580,9 @@ main() {
     echo "Phase 8B.8: CLI Versioning & NatosEnvelope Comprehensive Test Suite"
     echo "========================================================================="
     echo ""
-    
+
     setup
-    
+
     # Run all tests
     test_chorais_cli
     test_chord_cli
@@ -590,13 +590,13 @@ main() {
     test_cognition_cli
     test_determinism
     test_backward_compatibility
-    
+
     # Generate reports
     echo ""
     echo "Generating reports..."
     generate_json_results
     generate_markdown_report
-    
+
     # Summary
     echo ""
     echo "========================================================================="
@@ -612,9 +612,9 @@ main() {
     echo "Results JSON: $RESULTS_FILE"
     echo "Report: $REPORT_FILE"
     echo "========================================================================="
-    
+
     cleanup
-    
+
     # Exit with appropriate code
     if [ $FAILED_TESTS -eq 0 ]; then
         return 0

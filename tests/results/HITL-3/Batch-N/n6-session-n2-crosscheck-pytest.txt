@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- /Users/calum.shaw-mackay/dev/chorais/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/test_hitl_3_batch_n_n2_governance_ingress.py::TestIngressAuthoring::test_decorated_persona_authors_context_governance_envelope PASSED [ 16%]
+tests/test_hitl_3_batch_n_n2_governance_ingress.py::TestIngressPreservation::test_pre_existing_governance_metadata_is_preserved PASSED [ 33%]
+tests/test_hitl_3_batch_n_n2_governance_ingress.py::TestIngressFidelity::test_schemaless_decoration_authors_nothing_and_cr08_stays_loud PASSED [ 50%]
+tests/test_hitl_3_batch_n_n2_governance_ingress.py::TestIngressFidelity::test_undecorated_persona_stays_in_process_and_authors_nothing PASSED [ 66%]
+tests/test_hitl_3_batch_n_n2_governance_ingress.py::TestIngressEnforcement::test_allowlist_blocks_unauthorised_provider_at_provider_gate PASSED [ 83%]
+tests/test_hitl_3_batch_n_n2_governance_ingress.py::TestIngressPersistence::test_governance_persists_and_next_persona_gate_is_governed PASSED [100%]
+
+============================== 6 passed in 1.64s ===============================

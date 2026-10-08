@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 55 items
+
+tests/test_hitl_3_batch_m_m5s3_provider_execution.py ................... [ 34%]
+....                                                                     [ 41%]
+tests/test_hitl_3_batch_n_n2_governance_ingress.py ......                [ 52%]
+tests/test_hitl_3_batch_m_m5s2_request_assembly.py ..................... [ 90%]
+.....                                                                    [100%]
+
+============================= 55 passed in 10.55s ==============================

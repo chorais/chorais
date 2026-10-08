@@ -5,7 +5,7 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-INPUT = Path('/home/calum/dev/chorais/test-all-output.json')
+INPUT = Path('$PROJECT_ROOT/test-all-output.json')
 
 
 def walk(obj):

@@ -53,16 +53,16 @@ log_section() {
 
 setup_clean_room() {
     log_info "Setting up clean-room test environment..."
-    
+
     # Remove and recreate test env
     if [ -d "$TEST_ENV" ]; then
         rm -rf "$TEST_ENV"
     fi
     mkdir -p "$TEST_ENV"
-    
+
     # Create log file first
     touch "$TEST_LOG"
-    
+
     echo "Phase 8B.6 Real CLI Testing Log - $TIMESTAMP" > "$TEST_LOG"
     log_info "Clean-room environment: $TEST_ENV"
 }
@@ -85,10 +85,10 @@ extract_json_field() {
 run_test() {
     local test_name="$1"
     local command="$2"
-    
+
     ((TESTS_RUN++))
     log_info "Running test: $test_name"
-    
+
     if output=$(eval "$command" 2>&1); then
         if validate_json "$output"; then
             log_info "✓ $test_name PASSED"
@@ -115,10 +115,10 @@ run_test() {
 
 test_chorais_run_v1_default() {
     log_section "Test: chorais run (v1 default, backward compat)"
-    
+
     local output
     output=$(cd "$PROJECT_ROOT" && chorais run tests/fixtures/chorus/minimal.chord 2>&1)
-    
+
     if validate_json "$output"; then
         local version=$(extract_json_field "$output" '.envelope_version')
         if [ "$version" = "1" ]; then
@@ -127,7 +127,7 @@ test_chorais_run_v1_default() {
             return 0
         fi
     fi
-    
+
     log_error "✗ v1 default failed"
     ((TESTS_FAILED++))
     return 1
@@ -135,22 +135,22 @@ test_chorais_run_v1_default() {
 
 test_chorais_run_v2_explicit() {
     log_section "Test: chorais run --envelope-version 2 --namespace team-ml"
-    
+
     local output
     output=$(cd "$PROJECT_ROOT" && chorais --envelope-version 2 --namespace team-ml/exp-001 \
         run tests/fixtures/chorus/minimal.chord 2>&1)
-    
+
     if validate_json "$output"; then
         local version=$(extract_json_field "$output" '.envelope_version')
         local namespace=$(extract_json_field "$output" '.namespace')
-        
+
         if [ "$version" = "2" ] && [ "$namespace" = "team-ml/exp-001" ]; then
             log_info "✓ v2 explicit works (version=$version, namespace=$namespace)"
             ((TESTS_PASSED++))
             return 0
         fi
     fi
-    
+
     log_error "✗ v2 explicit failed"
     ((TESTS_FAILED++))
     return 1
@@ -158,17 +158,17 @@ test_chorais_run_v2_explicit() {
 
 test_chorais_run_envelope_fields() {
     log_section "Test: chorais run produces all required envelope fields"
-    
+
     local output
     output=$(cd "$PROJECT_ROOT" && chorais --envelope-version 2 --namespace test \
         run tests/fixtures/chorus/minimal.chord 2>&1)
-    
+
     if validate_json "$output"; then
         local has_version=$(extract_json_field "$output" '.envelope_version')
         local has_type=$(extract_json_field "$output" '.envelope_type')
         local has_exec_id=$(extract_json_field "$output" '.execution_id')
         local has_result=$(extract_json_field "$output" '.runtime_result')
-        
+
         if [ "$has_version" != "null" ] && [ "$has_type" != "null" ] && \
            [ "$has_exec_id" != "null" ] && [ "$has_result" != "null" ]; then
             log_info "✓ All required envelope fields present"
@@ -176,7 +176,7 @@ test_chorais_run_envelope_fields() {
             return 0
         fi
     fi
-    
+
     log_error "✗ Missing required envelope fields"
     ((TESTS_FAILED++))
     return 1
@@ -184,17 +184,17 @@ test_chorais_run_envelope_fields() {
 
 test_chorais_output_format_json() {
     log_section "Test: chorais run --output-format json"
-    
+
     local output
     output=$(cd "$PROJECT_ROOT" && chorais --envelope-version 2 --namespace test \
         --output-format json run tests/fixtures/chorus/minimal.chord 2>&1)
-    
+
     if validate_json "$output"; then
         log_info "✓ JSON output format works"
         ((TESTS_PASSED++))
         return 0
     fi
-    
+
     log_error "✗ JSON output format failed"
     ((TESTS_FAILED++))
     return 1
@@ -202,17 +202,17 @@ test_chorais_output_format_json() {
 
 test_chorais_output_format_yaml() {
     log_section "Test: chorais run --output-format yaml"
-    
+
     local output
     output=$(cd "$PROJECT_ROOT" && chorais --envelope-version 2 --namespace test \
         --output-format yaml run tests/fixtures/chorus/minimal.chord 2>&1)
-    
+
     if echo "$output" | grep -q "envelope_version"; then
         log_info "✓ YAML output format works"
         ((TESTS_PASSED++))
         return 0
     fi
-    
+
     log_error "✗ YAML output format failed"
     ((TESTS_FAILED++))
     return 1
@@ -220,27 +220,27 @@ test_chorais_output_format_yaml() {
 
 test_chorais_determinism() {
     log_section "Test: chorais run determinism (same input = same execution_id in replay)"
-    
+
     local output1
     output1=$(cd "$PROJECT_ROOT" && chorais --envelope-version 2 --namespace test \
         run tests/fixtures/chorus/minimal.chord 2>&1)
-    
+
     local output2
     output2=$(cd "$PROJECT_ROOT" && chorais --envelope-version 2 --namespace test \
         run tests/fixtures/chorus/minimal.chord 2>&1)
-    
+
     if validate_json "$output1" && validate_json "$output2"; then
         # Both should have runtime_result with same status
         local status1=$(extract_json_field "$output1" '.runtime_result.status')
         local status2=$(extract_json_field "$output2" '.runtime_result.status')
-        
+
         if [ "$status1" = "$status2" ]; then
             log_info "✓ Determinism verified (status=$status1)"
             ((TESTS_PASSED++))
             return 0
         fi
     fi
-    
+
     log_error "✗ Determinism check failed"
     ((TESTS_FAILED++))
     return 1
@@ -248,16 +248,16 @@ test_chorais_determinism() {
 
 test_chord_help() {
     log_section "Test: chord --help shows versioning flags"
-    
+
     local output
     output=$(which chord > /dev/null 2>&1 && chord --help 2>&1 || echo "chord not in PATH")
-    
+
     if echo "$output" | grep -q "envelope-version"; then
         log_info "✓ chord CLI has versioning flags"
         ((TESTS_PASSED++))
         return 0
     fi
-    
+
     # chord might not be installed, which is OK for now
     log_info "⊘ chord CLI not available (skipping)"
     return 0
@@ -265,16 +265,16 @@ test_chord_help() {
 
 test_sutarti_help() {
     log_section "Test: sutarti --help shows versioning flags"
-    
+
     local output
     output=$(which sutarti > /dev/null 2>&1 && sutarti --help 2>&1 || echo "sutarti not in PATH")
-    
+
     if echo "$output" | grep -q "envelope-version"; then
         log_info "✓ sutarti CLI has versioning flags"
         ((TESTS_PASSED++))
         return 0
     fi
-    
+
     # sutarti might not be installed, which is OK for now
     log_info "⊘ sutarti CLI not available (skipping)"
     return 0
@@ -286,21 +286,21 @@ test_sutarti_help() {
 
 test_envelope_schema_compliance() {
     log_section "Test: NatosEnvelope schema compliance"
-    
+
     local output
     output=$(cd "$PROJECT_ROOT" && chorais --envelope-version 2 --namespace test \
         run tests/fixtures/chorus/minimal.chord 2>&1)
-    
+
     if ! validate_json "$output"; then
         log_error "✗ Output is not valid JSON"
         ((TESTS_FAILED++))
         return 1
     fi
-    
+
     # Check required fields
     local required_fields=("envelope_version" "envelope_type" "execution_id" "namespace" "runtime_result")
     local all_present=true
-    
+
     for field in "${required_fields[@]}"; do
         local value=$(extract_json_field "$output" ".$field")
         if [ "$value" = "null" ]; then
@@ -308,13 +308,13 @@ test_envelope_schema_compliance() {
             all_present=false
         fi
     done
-    
+
     if $all_present; then
         log_info "✓ Envelope schema compliant (all required fields present)"
         ((TESTS_PASSED++))
         return 0
     fi
-    
+
     log_error "✗ Envelope schema missing fields"
     ((TESTS_FAILED++))
     return 1
@@ -322,14 +322,14 @@ test_envelope_schema_compliance() {
 
 test_namespace_propagation() {
     log_section "Test: Namespace propagation through CLI"
-    
-    local namespaces=("team-ml/exp-001" "user/calum/project-1" "system/batch-job-42")
-    
+
+    local namespaces=("team-ml/exp-001" "user/bob/project-1" "system/batch-job-42")
+
     for ns in "${namespaces[@]}"; do
         local output
         output=$(cd "$PROJECT_ROOT" && chorais --envelope-version 2 --namespace "$ns" \
             run tests/fixtures/chorus/minimal.chord 2>&1)
-        
+
         if validate_json "$output"; then
             local extracted_ns=$(extract_json_field "$output" '.namespace')
             if [ "$extracted_ns" = "$ns" ]; then
@@ -341,7 +341,7 @@ test_namespace_propagation() {
             fi
         fi
     done
-    
+
     log_info "✓ Namespace propagation verified"
     ((TESTS_PASSED++))
     return 0
@@ -353,12 +353,12 @@ test_namespace_propagation() {
 
 generate_json_report() {
     log_section "Generating JSON compliance report..."
-    
+
     local pass_rate=0
     if [ $TESTS_RUN -gt 0 ]; then
         pass_rate=$(( TESTS_PASSED * 100 / TESTS_RUN ))
     fi
-    
+
     cat > "$TEST_REPORT" << EOF
 {
   "timestamp": "$TIMESTAMP",
@@ -388,7 +388,7 @@ generate_json_report() {
   }
 }
 EOF
-    
+
     log_info "JSON report: $TEST_REPORT"
 }
 
@@ -401,23 +401,23 @@ main() {
     mkdir -p "$TEST_ENV"
     touch "$TEST_LOG"
     echo "Phase 8B.6 Real CLI Testing Log - $TIMESTAMP" > "$TEST_LOG"
-    
+
     log_section "Phase 8B.6 Real CLI Versioning Tests"
-    
+
     # Prerequisites
     if ! command -v chorais &> /dev/null; then
         log_error "chorais CLI not found in PATH"
         exit 1
     fi
-    
+
     if ! command -v jq &> /dev/null; then
         log_error "jq not found in PATH (required for JSON validation)"
         exit 1
     fi
-    
+
     # Setup
     setup_clean_room
-    
+
     # Run tests
     test_chorais_run_v1_default || true
     test_chorais_run_v2_explicit || true
@@ -429,10 +429,10 @@ main() {
     test_sutarti_help || true
     test_envelope_schema_compliance || true
     test_namespace_propagation || true
-    
+
     # Generate report
     generate_json_report
-    
+
     # Summary
     log_section "TEST SUMMARY"
     echo "Total tests: $TESTS_RUN"
@@ -442,7 +442,7 @@ main() {
     echo "Report: $TEST_REPORT"
     echo "Log: $TEST_LOG"
     echo ""
-    
+
     if [ $TESTS_FAILED -eq 0 ]; then
         log_info "✅ ALL TESTS PASSED!"
         return 0

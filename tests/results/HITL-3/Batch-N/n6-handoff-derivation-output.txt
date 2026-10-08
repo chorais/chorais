@@ -1,0 +1,7 @@
+N6 HANDOFF-CONTRACT DERIVATION REPLAY
+oracle: /Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/handoff-contract-validation-m54f.json (sha256 da978e91e7beb2b8...)
+model-a: rows 336 (ledger 336) | rows_all_fields_match 336 | field_checks 2352 | field_mismatches 0
+model-b: rows 336 (ledger 336) | rows_all_fields_match 336 | field_checks 2352 | field_mismatches 0
+totals: rows 672 | rows_all_fields_match 672 | field_checks 4704 | field_mismatches 0 | coverage 1.0
+verdict: PASS — every field of the seven-field family matches the validated oracle on all rows of both models
+evidence: /Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-N/n6-handoff-derivation-evidence.json

@@ -10,6 +10,7 @@ from typing import Any, Mapping, Protocol
 from chorais.execution.compat import coerce_runtime_registry_hub
 from chorais.execution.hub import RuntimeRegistryHub
 from chorais.natos.execution_identity import compute_delegation_identity
+from chorais.governance_metadata_family import build_context_governance_envelope
 from chorais.registry_entry_boundary_adapter import (
     BoundaryContext,
     construct_registry_entry,
@@ -34,6 +35,7 @@ from chorais.providers.adapter import (
     ProviderRequest,
     ProviderResponse,
 )
+from chorais.providers.completion_handoff import COMPLETION_METADATA_FIELDS
 from chorais.providers.models import ProviderSignal
 from chorais.execution.x9_enforcement_runtime import run_x9_gate_with_session_log
 from chorais.runtime.errors import (
@@ -515,6 +517,29 @@ class PersonaExecutor:
         if not self._delegation_authorised(profile, actor_reference, context):
             return None
 
+        # N2 production governance ingress writer (Batch N, ruling
+        # 2026-10-06: opt-in at the production-decorated seam). The delegated
+        # execution path already requires governance carriage (CR-08), so a
+        # delegation-authorised persona whose authored governance decoration
+        # carries an authoritative schema authors the execution-context
+        # governance envelope here — and only here. Pre-existing context
+        # governanceMetadata is preserved untouched (governance metadata
+        # preservation); decorations without an authoritative schema author
+        # nothing and the CR-08 refusal below stays loud.
+        metadata = self._ensure_metadata(context)
+        if "governanceMetadata" not in metadata:
+            envelope = build_context_governance_envelope(
+                self._authored_governance_decoration(persona_ir)
+            )
+            if envelope is not None:
+                metadata["governanceMetadata"] = envelope
+                self._emit_log(
+                    context,
+                    [],
+                    "persona.governance_ingress.authored "
+                    f"fields={','.join(sorted(envelope))}",
+                )
+
         try:
             request = self._build_delegation_request(
                 persona_ir=persona_ir,
@@ -601,6 +626,26 @@ class PersonaExecutor:
         if profile.require_explicit and not PersonaExecutor._delegation_explicit(context):
             return False
         return True
+
+    @staticmethod
+    def _authored_governance_decoration(persona_ir: Any) -> dict[str, Any]:
+        """Authored persona governance decoration, value-coerced (N2).
+
+        Same authored surface ``_delegation_policy`` reads
+        (``persona_ir.governance_metadata``); top-level values are coerced
+        from ValueIR to Python primitives so the ingress builder receives
+        plain mappings/lists (the runtime coercion precedent:
+        ``value_ir_to_python``).
+        """
+        raw = getattr(persona_ir, "governance_metadata", None)
+        if not isinstance(raw, dict):
+            return {}
+        coerced: dict[str, Any] = {}
+        for key, value in raw.items():
+            coerced[str(key)] = (
+                value_ir_to_python(value) if isinstance(value, ValueIR) else value
+            )
+        return coerced
 
     def _build_delegation_request(
         self,
@@ -970,6 +1015,16 @@ class PersonaExecutor:
         on the provider-backed delegated path ``outputs['output']`` is the
         provider-mediated response text interpreted by the cognition engine;
         the transport-less stub path is retained for Mode B.
+
+        N6 response handoff (validated contract; charter N6 + A1 N6-scope +
+        A3): completion-metadata fields authored at the bridge arrive in the
+        envelope provider block (``outputs['provider']['metadata']``, mirrored
+        wholesale by the cognition engine) and are copied into the executor-
+        facing metadata so they reach ``PersonaResult.provider_metadata``
+        (attachment point 3). Fields are copied only when present (absence
+        semantics — a source-less bridge authors none); Chorais-assigned
+        identity fields win on collision. Observational carriage only:
+        ``raw_output`` carriage remains deferred (D-M5.3-4).
         """
         outputs = response.outputs
         rendered = outputs.get("output")
@@ -977,12 +1032,24 @@ class PersonaExecutor:
             rendered = json.dumps(
                 _delegation_jsonable(dict(outputs)), sort_keys=True, default=str
             )
+        provider_block = outputs.get("provider")
+        bridge_metadata = (
+            provider_block.get("metadata")
+            if isinstance(provider_block, Mapping)
+            else None
+        )
+        completion_carriage = {
+            key: bridge_metadata[key]
+            for key in COMPLETION_METADATA_FIELDS
+            if isinstance(bridge_metadata, Mapping) and key in bridge_metadata
+        }
         return ProviderResponse(
             provider_name=provider_name,
             model_name=model_name,
             output_text=rendered,
             raw_output={"delegation_response": response.to_dict()},
             metadata={
+                **completion_carriage,
                 "delegated": True,
                 "delegation_execution_id": response.execution_id,
                 "actor_reference": response.actor_reference,

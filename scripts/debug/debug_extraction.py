@@ -4,7 +4,7 @@
 import re
 from pathlib import Path
 
-SPEC = Path("/home/calum/dev/chorais/spec/chord.ebnf")
+SPEC = Path("$PROJECT_ROOT/spec/chord.ebnf")
 
 def remove_comments(text: str) -> str:
     """Remove /* */ and // comments from EBNF text."""
@@ -15,10 +15,10 @@ def remove_comments(text: str) -> str:
 def extract_rules_debug(text: str) -> dict[str, str]:
     """Extract all EBNF rules - debug version."""
     rules = {}
-    
+
     lines = text.split('\n')
     current_rule_lines = []
-    
+
     for line_num, line in enumerate(lines, 1):
         if '::=' in line:
             if current_rule_lines:
@@ -29,25 +29,25 @@ def extract_rules_debug(text: str) -> dict[str, str]:
         else:
             if current_rule_lines or line.strip():
                 current_rule_lines.append(line)
-        
+
         if ';' in line:
             if current_rule_lines:
                 rule_text = ' '.join(current_rule_lines).strip()
                 if rule_text:
                     _save_rule_debug(rules, rule_text, line_num)
                 current_rule_lines = []
-    
+
     if current_rule_lines:
         rule_text = ' '.join(current_rule_lines).strip()
         if rule_text:
             _save_rule_debug(rules, rule_text, len(lines))
-    
+
     return rules
 
 def _save_rule_debug(rules: dict[str, str], rule_text: str, line_num: int) -> None:
     """Parse and save a single rule - debug version."""
     rule_text = rule_text.rstrip(';').strip()
-    
+
     match = re.match(r'^(\w+)\s+::=\s+(.*)', rule_text, re.DOTALL)
     if match:
         rule_name = match.group(1)

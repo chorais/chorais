@@ -19,7 +19,7 @@ scena > BaseFlow@1.0 {
     }
 
     providers {
-        llm: "openai-gpt4"
+        llm: { provider: "openai-gpt4" }
     }
 
     stage Start {
@@ -36,8 +36,8 @@ scena > ChildFlow@1.0 extends BaseFlow@1.0 {
     }
 
     providers {
-        llm: "openai-gpt4o"
-        search: "google"
+        llm: { provider: "openai-gpt4o" }
+        search: { provider: "google" }
     }
 
     stage Start {

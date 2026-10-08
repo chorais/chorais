@@ -1,0 +1,231 @@
+{
+  "d6": {
+    "container": {
+      "derived": {
+        "json": 111,
+        "json-malformed": 4,
+        "json-truncated": 39,
+        "markdown-labelled": 143,
+        "markdown-light": 9,
+        "prose": 30
+      },
+      "match": true,
+      "oracle": {
+        "json": 111,
+        "json-malformed": 4,
+        "json-truncated": 39,
+        "markdown-labelled": 143,
+        "markdown-light": 9,
+        "prose": 30
+      }
+    },
+    "container_x_done_reason": {
+      "derived": {
+        "json-malformed|stop": 4,
+        "json-truncated|length": 39,
+        "json|stop": 111,
+        "markdown-labelled|length": 69,
+        "markdown-labelled|stop": 74,
+        "markdown-light|length": 5,
+        "markdown-light|stop": 4,
+        "prose|length": 9,
+        "prose|stop": 21
+      },
+      "match": true,
+      "oracle": {
+        "json-malformed|stop": 4,
+        "json-truncated|length": 39,
+        "json|stop": 111,
+        "markdown-labelled|length": 69,
+        "markdown-labelled|stop": 74,
+        "markdown-light|length": 5,
+        "markdown-light|stop": 4,
+        "prose|length": 9,
+        "prose|stop": 21
+      }
+    },
+    "done_reason_all_rows": {
+      "length": 122,
+      "none": 4,
+      "stop": 214
+    },
+    "failed_rows_edge_inputs": [
+      {
+        "combo": [
+          "Q3",
+          "strategist"
+        ],
+        "container": "prose",
+        "edge_flags": {
+          "empty": true
+        }
+      },
+      {
+        "combo": [
+          "Q4",
+          "adversarial_critic"
+        ],
+        "container": "prose",
+        "edge_flags": {
+          "empty": true
+        }
+      },
+      {
+        "combo": [
+          "Q4",
+          "analyst"
+        ],
+        "container": "prose",
+        "edge_flags": {
+          "empty": true
+        }
+      },
+      {
+        "combo": [
+          "Q4",
+          "chaos_monkey"
+        ],
+        "container": "prose",
+        "edge_flags": {
+          "empty": true
+        }
+      }
+    ],
+    "failure_classes": {
+      "invalid-syntax": 1,
+      "unbalanced-delimiters": 15,
+      "unterminated-string": 27
+    },
+    "machine_readability": {
+      "derived": {
+        "json_truncated": 39,
+        "json_truncated_repair_probe_ok": 29,
+        "prefix_parseable": 111,
+        "prefix_parseable_complete": 111,
+        "prefix_parseable_truncated": 0,
+        "prefix_with_trailing_prose": 0,
+        "strict_whole_body": 111
+      },
+      "match": true,
+      "oracle": {
+        "json_truncated": 39,
+        "json_truncated_repair_probe_ok": 29,
+        "prefix_parseable": 111,
+        "prefix_parseable_complete": 111,
+        "prefix_parseable_truncated": 0,
+        "prefix_with_trailing_prose": 0,
+        "strict_whole_body": 111
+      }
+    },
+    "ok_rows": 336,
+    "probe_recovery_parity_mismatches": 0,
+    "total_rows": 340
+  },
+  "f": {
+    "a": {
+      "all_malformed_done_reason_stop": true,
+      "container": {
+        "derived": {
+          "json": 147,
+          "json-malformed": 7,
+          "markdown-labelled": 146,
+          "markdown-light": 10,
+          "prose": 26
+        },
+        "match": true,
+        "oracle": {
+          "json": 147,
+          "json-malformed": 7,
+          "markdown-labelled": 146,
+          "markdown-light": 10,
+          "prose": 26
+        }
+      },
+      "failure_classes": {
+        "invalid-syntax": 2,
+        "unbalanced-delimiters": 1,
+        "unterminated-string": 4
+      },
+      "json_truncated_rows": 0,
+      "probe_match": true,
+      "probe_ok": 1,
+      "probe_oracle": 1,
+      "rows": 336
+    },
+    "b": {
+      "all_malformed_done_reason_stop": true,
+      "container": {
+        "derived": {
+          "json": 165,
+          "json-malformed": 2,
+          "markdown-labelled": 131,
+          "markdown-light": 1,
+          "prose": 37
+        },
+        "match": true,
+        "oracle": {
+          "json": 165,
+          "json-malformed": 2,
+          "markdown-labelled": 131,
+          "markdown-light": 1,
+          "prose": 37
+        }
+      },
+      "failure_classes": {
+        "invalid-syntax": 2
+      },
+      "json_truncated_rows": 0,
+      "probe_match": true,
+      "probe_ok": 0,
+      "probe_oracle": 0,
+      "rows": 336
+    }
+  },
+  "full_summary": {
+    "containers": {
+      "json": 423,
+      "json-malformed": 13,
+      "json-truncated": 39,
+      "markdown-labelled": 420,
+      "markdown-light": 20,
+      "prose": 97
+    },
+    "failures": {
+      "invalid-syntax": 5,
+      "unbalanced-delimiters": 16,
+      "unterminated-string": 31
+    },
+    "malformed": 52,
+    "recovery_probe_ok": 30,
+    "recovery_recovered": 30,
+    "reports": 1012,
+    "truncated": 39
+  },
+  "full_summary_match": {
+    "failures_sum_equals_malformed": true,
+    "malformed": true,
+    "recovery": true,
+    "reports": true,
+    "truncated": true
+  },
+  "materialised_cells": {
+    "a": {
+      "byte_identical": 336,
+      "cells": 336,
+      "normalisation_identity": 336,
+      "ok_rows_keyed": 336
+    },
+    "b": {
+      "byte_identical": 336,
+      "cells": 336,
+      "normalisation_identity": 336,
+      "ok_rows_keyed": 336
+    },
+    "d6": {
+      "byte_identical": 336,
+      "cells": 336,
+      "normalisation_identity": 336,
+      "ok_rows_keyed": 336
+    }
+  }
+}

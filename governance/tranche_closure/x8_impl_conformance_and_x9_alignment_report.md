@@ -2,7 +2,7 @@
 
 Ticket: X.8-IMPL-CONF-REQ  
 Category: Governance to Implementation Alignment  
-Requester: Calum  
+Requester: fig  
 Status: Accepted (Governance Conductor)  
 Date: 2026-05-25
 

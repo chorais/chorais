@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any, Callable
 
 from chorais.provider.backend.interface import ProviderBackend
+from chorais.providers.completion_handoff import derive_completion_metadata
 from chorais.providers.models import ProviderBackendCapabilities, ProviderRequest, ProviderResponse
 from chorais.runtime.errors import TypedProviderError
 
@@ -38,13 +39,16 @@ class OllamaLLMProviderBackend(ProviderBackend):
         )
 
     def invoke(self, request: ProviderRequest) -> ProviderResponse:
+        # N6 completion_budget: the value actually sent is extracted once —
+        # single source for the wire payload and the handoff metadata.
+        budget_sent = int(request.parameters.get("max_tokens", DEFAULT_COMPLETION_BUDGET))
         payload = {
             "model": request.model_name or "llama3.2",
             "prompt": request.signal.text,
             "stream": bool(request.metadata.get("stream", False)),
             "options": {
                 "temperature": float(request.parameters.get("temperature", 0.0)),
-                "num_predict": int(request.parameters.get("max_tokens", DEFAULT_COMPLETION_BUDGET)),
+                "num_predict": budget_sent,
             },
         }
         try:
@@ -76,12 +80,26 @@ class OllamaLLMProviderBackend(ProviderBackend):
                 details={"provider_backend": "ollama_llm", "model": payload["model"]},
             )
 
+        # N6 response handoff (validated contract; charter N6 + A1 N6-scope +
+        # A3): author the observational completion-metadata family into the
+        # carriage metadata at the bridge (attachment point 1). Fields appear
+        # only when the payload carries their sources (absence semantics —
+        # never fabricated). Observational carriage only: no field feeds
+        # behaviour; raw_output carriage remains deferred (D-M5.3-4).
+        metadata = {"vendor": "ollama", "backend_kind": "llm"}
+        metadata.update(
+            derive_completion_metadata(
+                raw_output=raw,
+                output_text=output,
+                budget_sent=budget_sent,
+            )
+        )
         return ProviderResponse(
             provider_name=request.provider_name,
             model_name=request.model_name,
             output_text=output,
             raw_output=raw,
-            metadata={"vendor": "ollama", "backend_kind": "llm"},
+            metadata=metadata,
         )
 
 

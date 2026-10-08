@@ -7,7 +7,7 @@
 ##############################################################################
 
 TIMESTAMP=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-REPORT="/home/calum/dev/chorais/PHASE-8B.8-CLI-VALIDATION-RESULTS.md"
+REPORT="$PROJECT_ROOT/PHASE-8B.8-CLI-VALIDATION-RESULTS.md"
 
 echo "========================================================================="
 echo "Phase 8B.8: CLI Versioning & Subcommand Validation"
@@ -105,7 +105,7 @@ fi
 cat > "$REPORT" << EOF
 # Phase 8B.8: CLI Versioning & Subcommand Validation Report
 
-**Date:** $TIMESTAMP  
+**Date:** $TIMESTAMP
 **Status:** $STATUS
 
 ## Test Results
@@ -135,7 +135,7 @@ cat > "$REPORT" << EOF
 
 ### Compliance
 - **Category A (Versioning-Aware):** 16/16 commands
-- **Category B (NatosEnvelope-Wrapped):** 16/16 commands  
+- **Category B (NatosEnvelope-Wrapped):** 16/16 commands
 - **Category C (Backward Compatible):** 100% (v1 default)
 
 ---

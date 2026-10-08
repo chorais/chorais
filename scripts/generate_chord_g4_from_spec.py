@@ -113,7 +113,7 @@ useProfileField
     ;
 
 identityField
-    : IDENTITY (COLON)? value
+    : IDENTITY (COLON)? mapValue
     ;
 
 governanceField
@@ -600,7 +600,7 @@ scenaProvidersBlock
     ;
 
 scenaProviderEntry
-    : mapKey COLON value
+    : mapKey COLON mapValue
     ;
 
 scenaMemoryBlock
@@ -829,11 +829,11 @@ postureCompatibilityField
     ;
 
 assemblyInputsField
-    : INPUTS COLON mapValue
+    : INPUTS (COLON)? mapValue
     ;
 
 assemblyOutputsField
-    : (OUTPUT | OUTPUTS) COLON mapValue
+    : (OUTPUT | OUTPUTS) (COLON)? mapValue
     ;
 
 assemblyUsesField
@@ -913,15 +913,15 @@ nodeProvidersField
     ;
 
 nodeModelsField
-    : MODELS COLON mapValue
+    : MODELS (COLON)? mapValue
     ;
 
 nodeExecutionField
-    : EXECUTION COLON mapValue
+    : EXECUTION (COLON)? mapValue
     ;
 
 nodeMemoryField
-    : MEMORY COLON mapValue
+    : MEMORY (COLON)? mapValue
     ;
 
 assemblyOverridesField
@@ -933,7 +933,7 @@ overridesBlock
     ;
 
 overrideEntry
-    : nameWithVersion COLON mapValue
+    : nameWithVersion (COLON)? mapValue
     | (PERSONA | CLUSTER) IDENTIFIER mapValue
     ;
 
@@ -950,6 +950,7 @@ value
 primitiveValue
     : STRING_LITERAL
     | NUMBER_LITERAL
+    | WIDE_NUMBER
     | BOOLEAN_LITERAL
     | NULL_LITERAL
     ;
@@ -961,22 +962,6 @@ referenceValue
 stringValue
     : STRING_LITERAL
     | heredoc
-    ;
-
-interpolatedString
-    : STRING_LITERAL
-    ;
-
-interpolationContent
-    : STRING_LITERAL
-    ;
-
-interpolation
-    : IDENTIFIER COLON IDENTIFIER
-    ;
-
-formatSpec
-    : IDENTIFIER
     ;
 
 valueList
@@ -1068,6 +1053,19 @@ mapKey
     | METADATA
     | IO_SCHEMA
     | IO_MULTIPLICITY
+    | TIMEOUT
+    | WITH
+    | PARALLEL
+    | WAIT
+    | AGGREGATE
+    | CONTINUE
+    | PARTIAL
+    | FREEZE
+    | INHERITANCE
+    | VISIBILITY
+    | IMPORTS
+    | CAPABILITIES
+    | OVERRIDE
     ;
 
 mapEntry
@@ -1210,12 +1208,13 @@ IO_MULTIPLICITY         : 'io_multiplicity' ;
 
 BOOLEAN_LITERAL     : 'true' | 'false' ;
 NULL_LITERAL        : 'null' ;
-IDENTIFIER          : [a-zA-Z_] [a-zA-Z0-9_-]* ;
+// Row 1 (Spec Wins): identifiers cannot lead with '_' (M.0: no fixture relies
+// on underscore-lead). mapKey covers the EBNF ReferencePart word set (the
+// Table-B 13 words are widened in above); true/false/null stay literal-typed (C-5).
+IDENTIFIER          : [a-zA-Z] [a-zA-Z0-9_-]* ;
 
 GT                  : '>' ;
-LT                  : '<' ;
 COLON               : ':' ;
-SEMICOLON           : ';' ;
 COMMA               : ',' ;
 DOT                 : '.' ;
 AT                  : '@' ;
@@ -1228,8 +1227,13 @@ LPAREN              : '(' ;
 RPAREN              : ')' ;
 
 STRING_LITERAL      : '"' (~["\n\\] | '\\' .)* '"' ;
-NUMBER_LITERAL      : '-'? INT ('.' INT)? ([eE] [+-]? INT)? ;
+// Row 2 (Spec Wins): NUMBER_LITERAL is the version-shaped unsigned literal
+// (INT ('.' INT)? — the version rule's DOT chain handles multi-part chains,
+// so '-'/'e' forms fail as versions). Row 6 / C-3 Option A: WIDE_NUMBER
+// carries the signed/exponent value literal set (+5, -5, 5, 5.0, 5e3, 5.0e3).
+NUMBER_LITERAL      : INT ('.' INT)? ;
 DURATION_LITERAL    : INT ('ms' | 's' | 'm' | 'h') ;
+WIDE_NUMBER         : ('+' | '-')? INT ('.' INT)? ([eE] [+-]? INT)? ;
 
 WS                  : [ \t\r\n]+ -> skip ;
 LINE_COMMENT        : ('//' | '#') ~[\r\n]* -> skip ;

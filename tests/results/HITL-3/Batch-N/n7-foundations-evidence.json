@@ -1,0 +1,538 @@
+{
+  "record": "N7 grounding-matrix evidence (cluster-materialisation-foundations.md)",
+  "work_unit": "N7 — Cluster Materialisation Foundations",
+  "tranche": "HITL-3 Batch N (ACTIVE)",
+  "session": "N.9",
+  "generated": "2026-10-07",
+  "derivation": "tests/results/HITL-3/Batch-N/n7-foundations-derivation.py (read-only; this JSON is its generated output — FM-16 anti-transcription)",
+  "verification_rule": "verified = marker present in the 1-based inclusive locator slice, or path/directory membership as noted; any verified=false is a contradiction to surface (N-S6), never absorb",
+  "counts": {
+    "total": 52,
+    "verified": 52,
+    "failed": 0
+  },
+  "failed_claim_ids": [],
+  "all_verified": true,
+  "claims": [
+    {
+      "id": "charter-n7",
+      "claim": "Charter unit N7 verbatim (Batch N session-log §4 L105)",
+      "file": "conversation_history/HITL-3/Batch-N/session-log.md",
+      "locator": "105-105",
+      "kind": "slice",
+      "marker": "N7 — Cluster Materialisation Foundations",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "decor-routed-row",
+      "claim": "DECOR routed row: cluster stream → N7, planning-only disposition",
+      "file": "conversation_history/HITL-3/Batch-N/DECOR.md",
+      "locator": "63-63",
+      "kind": "slice",
+      "marker": "Cluster cognition stream preparation",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "decor-nr3",
+      "claim": "Ruling N-R3: activation NOT APPROVED; N7 planning only",
+      "file": "conversation_history/HITL-3/Batch-N/DECOR.md",
+      "locator": "14-14",
+      "kind": "slice",
+      "marker": "N7 covers preparation and materialisation planning only",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "a1-lift-verbatim",
+      "claim": "A1 lift of 'no cluster cognition work' scoped to N7 planning; activation excluded",
+      "file": "conversation_history/HITL-3/Batch-N/session-log.md",
+      "locator": "176-183",
+      "kind": "slice",
+      "marker": "Lift: \"no cluster cognition work\"",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "a3-grant-verbatim",
+      "claim": "A3: cluster materialisation APPROVED for planning only; activation NOT APPROVED",
+      "file": "conversation_history/HITL-3/Batch-N/session-log.md",
+      "locator": "218-224",
+      "kind": "slice",
+      "marker": "APPROVED for preparation and materialisation",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "origin-cr05",
+      "claim": "CR-05: ARBITER resolution vs §16.25.2 — Deferred → Batch N cluster stream",
+      "file": "docs/design/cognition/m5s4f-decor-reconciliation.md",
+      "locator": "140-140",
+      "kind": "slice",
+      "marker": "ARBITER resolution vs §16.25.2",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "origin-cr11",
+      "claim": "CR-11: consensus/arbitration activation order — Deferred; gate-ordering question open",
+      "file": "docs/design/cognition/m5s4f-decor-reconciliation.md",
+      "locator": "146-146",
+      "kind": "slice",
+      "marker": "Consensus/arbitration activation order",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "origin-o7",
+      "claim": "O7: governance-aware reasoning — Deferred (partial); consensus/arbitration real-meaning future",
+      "file": "docs/design/cognition/m5s4f-decor-reconciliation.md",
+      "locator": "116-116",
+      "kind": "slice",
+      "marker": "real-meaning remains future",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "origin-routing",
+      "claim": "§9 remainder routing: CR-05/CR-11/O7 → Batch N cluster cognition stream",
+      "file": "docs/design/cognition/m5s4f-decor-reconciliation.md",
+      "locator": "177-177",
+      "kind": "slice",
+      "marker": "Batch N cluster cognition stream",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "pause-origin",
+      "claim": "Standing-pause origin: 'no cluster cognition work' awaits explicit authority (Batch M §39)",
+      "file": "conversation_history/HITL-3/Batch-M/session-log.md",
+      "locator": "8564-8566",
+      "kind": "slice",
+      "marker": "no cluster cognition work",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "ruling-16-25-2",
+      "claim": "§16.25.2 cluster-deferral ruling: clusters are a deferred item (Batch M M.4)",
+      "file": "conversation_history/HITL-3/Batch-M/session-log.md",
+      "locator": "5317-5330",
+      "kind": "slice",
+      "marker": "Anything to do with clusters is a",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "chorus-executor-fence",
+      "claim": "ChorusExecutor placeholder fenced off the MVP runtime surface",
+      "file": "chorais/chorais/runtime/chorus_executor.py",
+      "locator": "1-18",
+      "kind": "slice",
+      "marker": "not supported for the MVP runtime surface",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "surface-fence-error",
+      "claim": "UnsupportedRuntimeSurfaceError semantics (NotImplementedError subclass)",
+      "file": "chorais/chorais/runtime/surface_fence.py",
+      "locator": "6-25",
+      "kind": "slice",
+      "marker": "class UnsupportedRuntimeSurfaceError(NotImplementedError)",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "orchestration-family",
+      "claim": "Chorus canonical family module map incl. ChorusRuntime (chorus_core)",
+      "file": "chorais/chorais/runtime/orchestration/__init__.py",
+      "locator": "208-262",
+      "kind": "slice",
+      "marker": "\"ChorusRuntime\": (\"chorus_core\", \"ChorusRuntime\")",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "build-cluster-runtime",
+      "claim": "build_cluster_runtime mapped to the orchestration cluster module",
+      "file": "chorais/chorais/runtime/orchestration/__init__.py",
+      "locator": "208-262",
+      "kind": "slice",
+      "marker": "\"build_cluster_runtime\": (\"cluster\", \"build_cluster_runtime\")",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "chorus-effective-ir",
+      "claim": "chorus_core imports ChorusEffectiveIR from chord.ir.types",
+      "file": "chorais/chorais/runtime/orchestration/chorus_core.py",
+      "locator": "1-16",
+      "kind": "slice",
+      "marker": "from chord.ir.types import ChorusEffectiveIR",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "admissibility-entities",
+      "claim": "RAE governs persona/cluster/assembly/chorus/scena execution under an RGE",
+      "file": "chorais/chorais/runtime/admissibility.py",
+      "locator": "1-9",
+      "kind": "slice",
+      "marker": "a persona, cluster, assembly, chorus, or scena may execute",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "runtime-ceilings",
+      "claim": "RuntimeCeilings carry max_cluster_fanout = 50 (chorus fan-out dimension exists)",
+      "file": "chorais/chorais/runtime/admissibility.py",
+      "locator": "54-58",
+      "kind": "slice",
+      "marker": "max_cluster_fanout: int = 50",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "identity-envelope",
+      "claim": "RuntimeIdentityEnvelope carries cluster_id (cluster execution identity dimension)",
+      "file": "chorais/chorais/runtime/admissibility.py",
+      "locator": "190-200",
+      "kind": "slice",
+      "marker": "cluster_id: str | None",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "actor-model",
+      "claim": "ActorType: personas, clusters, arbiters are cognitive actor types (M.3 capability finding)",
+      "file": "cognition/delegation/contracts.py",
+      "locator": "108-117",
+      "kind": "slice",
+      "marker": "arbiters are specialised adjudicative actors",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "non-persona-loud",
+      "claim": "Delegation resolver fails loudly on non-persona actors (cluster/arbiter deferred)",
+      "file": "cognition/engine/runtime.py",
+      "locator": "350-355",
+      "kind": "slice",
+      "marker": "Non-persona actors fail loudly",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "cli-cluster-deferral",
+      "claim": "Integrated CLI does not offer --cluster; deferral cited to §16.25.2",
+      "file": "chorais/chorais/cli/cognition_integration.py",
+      "locator": "26-30",
+      "kind": "slice",
+      "marker": "cluster actor execution is deferred",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "arbiter-skeleton-contract",
+      "claim": "GovernanceAuthorityArbiter declares the MVP skeleton contract",
+      "file": "cognition/governance/arbiter.py",
+      "locator": "18-26",
+      "kind": "slice",
+      "marker": "No logic is implemented.",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "arbiter-policy-implemented",
+      "claim": "Arbiter bodies implement governance policy (drift observation surface)",
+      "file": "cognition/governance/arbiter.py",
+      "locator": "98-128",
+      "kind": "slice",
+      "marker": "redacted_fields",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "precedence-engine",
+      "claim": "PrecedenceArbitrationEngine: deterministic arbitration (X.8.6.5) — in-runtime precedent",
+      "file": "chorais/chorais/execution/precedence_engine.py",
+      "locator": "159-169",
+      "kind": "slice",
+      "marker": "Deterministic precedence arbitration engine (X.8.6.5)",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "escalation-metadata",
+      "claim": "Structured escalation metadata for unresolved arbitration (ESCALATE state)",
+      "file": "chorais/chorais/execution/precedence_engine.py",
+      "locator": "85-96",
+      "kind": "slice",
+      "marker": "Structured escalation metadata for unresolved arbitration",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "arbiter-golden-contract",
+      "claim": "Delegation-boundary golden contracts exercise ARBITER actor (adjudication_outcomes)",
+      "file": "tests/golden/test_hitl_3_batch_m_s1_contracts_golden.py",
+      "locator": "52-62",
+      "kind": "slice",
+      "marker": "adjudication_outcomes",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "chord-compilation-arbiter",
+      "claim": "std-lib arbiter cluster chord compiles to a ClusterModel (integration-tested)",
+      "file": "tests/integration/test_chord_compilation.py",
+      "locator": "29-37",
+      "kind": "slice",
+      "marker": "reference=\"path:standard_library/clusters/arbiter/1.0.0/arbiter.chord\"",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "cli-default-cluster",
+      "claim": "Cognition CLI default cluster reference is arbiter@1.0",
+      "file": "cognition/cli/main.py",
+      "locator": "47-48",
+      "kind": "slice",
+      "marker": "return \"arbiter@1.0\"",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "reactive-c5-boundary",
+      "claim": "Reactive boundary C-5: record-only activation; no arbiter invoked",
+      "file": "cognition/context/trigger_activation.py",
+      "locator": "27-31",
+      "kind": "slice",
+      "marker": "no arbiter is invoked",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "consensus-strategy",
+      "claim": "ConflictResolutionStrategy.CONSENSUS: require consensus; fail if not achievable",
+      "file": "chorais/chorais/execution/distributed_registry_conflict_resolver.py",
+      "locator": "34-53",
+      "kind": "slice",
+      "marker": "CONSENSUS = \"consensus\"",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "quorum-state",
+      "claim": "ConflictResolutionResult.REQUIRES_QUORUM exists (quorum semantics present)",
+      "file": "chorais/chorais/execution/distributed_registry_conflict_resolver.py",
+      "locator": "44-53",
+      "kind": "slice",
+      "marker": "REQUIRES_QUORUM = \"requires_quorum\"",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "consensus-hash",
+      "claim": "compute_registry_consensus_hash: canonical cross-node consensus hash",
+      "file": "chorais/chorais/execution/distributed_registry_consistency_contract.py",
+      "locator": "180-190",
+      "kind": "slice",
+      "marker": "def compute_registry_consensus_hash",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "federation-posture",
+      "claim": "validate_distributed_federation: require_consensus_posture (mixed postures violate)",
+      "file": "chorais/chorais/execution/evaluators/federation.py",
+      "locator": "643-659",
+      "kind": "slice",
+      "marker": "require_consensus_posture: bool = True",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "routing-consensus-default",
+      "claim": "DistributedRouter default registry_conflict_strategy is consensus-required",
+      "file": "chorais/chorais/routing/distributed_router.py",
+      "locator": "77-83",
+      "kind": "slice",
+      "marker": "\"consensus-required\"",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "consensus-token",
+      "claim": "RouteRegistryBridge computes a sha256 consensus token on registry consistency",
+      "file": "chorais/chorais/routing/route_registry_bridge.py",
+      "locator": "159-179",
+      "kind": "slice",
+      "marker": "consensus_token",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "cluster-ir",
+      "claim": "ClusterIR language IR: cognition/config/identity/governance/inheritance surfaces",
+      "file": "chord/ir/types.py",
+      "locator": "502-512",
+      "kind": "slice",
+      "marker": "class ClusterIR:",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "persona-effective-ir",
+      "claim": "PersonaEffectiveIR effective surface (certified materialisation target)",
+      "file": "chord/ir/types.py",
+      "locator": "520-530",
+      "kind": "slice",
+      "marker": "class PersonaEffectiveIR:",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "cluster-model-persona-ids",
+      "claim": "ClusterModel declares persona_ids + weights — the persona-distribution hook",
+      "file": "cognition/engine/contracts.py",
+      "locator": "38-48",
+      "kind": "slice",
+      "marker": "persona_ids: Sequence[str] | None = None",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "cluster-definition-loader",
+      "claim": "ClusterDefinition wrapper loads/validates ClusterModel definitions",
+      "file": "cognition/cluster/model.py",
+      "locator": "14-26",
+      "kind": "slice",
+      "marker": "Wrapper for ClusterModel",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "loader-drift-marker",
+      "claim": "Skeleton docstring drift marker present in cluster/model.py (observed, surfaced)",
+      "file": "cognition/cluster/model.py",
+      "locator": "18-21",
+      "kind": "slice",
+      "marker": "All method bodies must raise NotImplementedError()",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "ebnf-cluster-decls",
+      "claim": "ClusterCognitionDecl/ClusterConfigDecl in canonical EBNF (unified grammar)",
+      "file": "spec/chord.ebnf",
+      "locator": "323-327",
+      "kind": "slice",
+      "marker": "ClusterCognitionDecl",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "g4-cluster-decls",
+      "claim": "clusterCognitionDecl/clusterConfigDecl in ANTLR4 grammar (EBNF ≡ G4)",
+      "file": "chord/grammar/Chord.g4",
+      "locator": "288-296",
+      "kind": "slice",
+      "marker": "clusterCognitionDecl",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "stdlib-loader-namespaces",
+      "claim": "Standard-library loader documents clusters/arbiter namespace resolution",
+      "file": "chord/stdlib/loader.py",
+      "locator": "14-18",
+      "kind": "slice",
+      "marker": "clusters/arbiter/1.0.0/arbiter.chord",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "stdlib-arbiter-chord",
+      "claim": "Standard-library arbiter cluster chord exists",
+      "file": "standard_library/clusters/arbiter/1.0.0/arbiter.chord",
+      "locator": "existence",
+      "kind": "existence",
+      "marker": "",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "stdlib-cluster-census",
+      "claim": "Standard-library cluster set is exactly the five known clusters (1.0.0)",
+      "file": "standard_library/clusters/",
+      "locator": "directory census",
+      "kind": "existence",
+      "marker": "arbiter,divergent_explorer,mediator,outcome_reviewer,synthesiser",
+      "verified": true,
+      "note": "census=['arbiter', 'divergent_explorer', 'mediator', 'outcome_reviewer', 'synthesiser']"
+    },
+    {
+      "id": "materialisation-precedent",
+      "claim": "Batch M materialisation precedent cell (model-b/outputs.<scenario>/<persona>/response.txt)",
+      "file": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-K-tier1-priority/librarian/response.txt",
+      "locator": "existence",
+      "kind": "existence",
+      "marker": "",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "activation-criteria-precedent",
+      "claim": "Batch M activation-acceptance-criteria artefact exists (m5s4d5, trigger-activation D-5)",
+      "file": "tests/results/HITL-3/Batch-M/m5s4d5-activation-acceptance-criteria.json",
+      "locator": "existence",
+      "kind": "existence",
+      "marker": "",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "design-contract:cognition-engine-api.md",
+      "claim": "Arbiter/cluster skeleton authoritative design contract exists",
+      "file": "docs/design/chorais/cognition-engine-api.md",
+      "locator": "existence",
+      "kind": "existence",
+      "marker": "",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "design-contract:persona-cognition-engine.md",
+      "claim": "Arbiter/cluster skeleton authoritative design contract exists",
+      "file": "docs/design/chorais/persona-cognition-engine.md",
+      "locator": "existence",
+      "kind": "existence",
+      "marker": "",
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "sutarti-cluster-census",
+      "claim": "Distributed-runtime cluster module family present in sutarti/cluster (17 modules)",
+      "file": "sutarti/cluster/",
+      "locator": "module census",
+      "kind": "existence",
+      "marker": "adapter.py,dispatch.py,execution_envelopes.py,execution_runtime.py,envelopes.py,errors.py,failover.py,load_balancing.py,metadata.py,node_schema.py,registry.py,retry.py,routing.py,safety.py,scheduling.py,topology.py,verification.py",
+      "verified": true,
+      "note": "count=18"
+    },
+    {
+      "id": "ensemble-freeze-manifest",
+      "claim": "Orchestration root maintains frozen persona bundles (freeze manifest present)",
+      "file": "ensemble/freeze_manifest_x10.json",
+      "locator": "existence",
+      "kind": "existence",
+      "marker": "",
+      "verified": true,
+      "note": "top-level keys=['compatibility', 'files', 'namespace', 'provenance', 'schema_version', 'version']"
+    }
+  ]
+}
