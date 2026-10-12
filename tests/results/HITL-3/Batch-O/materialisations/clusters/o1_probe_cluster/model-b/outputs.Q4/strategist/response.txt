@@ -1,0 +1,32 @@
+To perform a rigorous review of your architectural proposal, I require the specific technical details of the architecture in question. However, to ensure the review is actionable and aligned with long-range decision pathways, I will apply a consequentialist framework to the evaluation.
+
+Please provide the proposal. Upon receipt, I will execute the following analytical pipeline:
+
+### 1. Scenario Evaluation
+I will project the architecture across up to five distinct operational scenarios, including:
+*   **Baseline Scaling:** Performance under expected load.
+*   **Stress/Edge Case:** Behavior during unexpected traffic spikes or resource exhaustion.
+*   **Degraded State:** System resilience during partial component failure or network latency.
+*   **Evolutionary Pressure:** The ease of integrating new technologies or shifting requirements over a 24-36 month horizon.
+
+### 2. Tradeoff Analysis
+I will identify and score the fundamental tensions within your design, specifically focusing on:
+*   **Latency vs. Consistency:** (e.g., CAP theorem implications).
+*   **Complexity vs. Maintainability:** The long-term operational cost of sophisticated abstractions.
+*   **Cost vs. Redundancy:** The economic efficiency of your high-availability strategies.
+*   **Development Velocity vs. Robustness:** How the architecture impacts the speed of future deployments.
+
+### 3. Risk Assessment
+I will identify structural vulnerabilities, specifically:
+*   **Single Points of Failure (SPOF):** Critical nodes that lack redundancy.
+*   **Bottleneck Identification:** Components likely to throttle throughput as the system scales.
+*   **Security Surface Area:** Unnecessary exposure or lack of compartmentalization.
+
+---
+
+**To initiate the review, please provide the following (if available):**
+1.  **The Architectural Diagram/Description:** Components, data flows, and communication protocols.
+2.  **Primary Goals:** What is the "North Star" metric for this system (e.g., ultra-low latency, 99.999% availability, or minimal operational cost)?
+3.  **Constraints:** Budgetary, time-to-market, or legacy integration requirements.
+
+**Awaiting input for processing.**

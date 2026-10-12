@@ -1,0 +1,4159 @@
+{
+  "actor_reference": "path:tests/fixtures/hitl_3/batch_o/o5-governed-cluster-manifest.json",
+  "adjudication_outcomes": {},
+  "c3_chain": {
+    "coordinate": {
+      "consensus_via_outputs": true,
+      "selected_persona_id": "strategist",
+      "selection_is_ranked_first": true
+    },
+    "declare": {
+      "actor_reference": "path:tests/fixtures/hitl_3/batch_o/o5-governed-cluster-manifest.json",
+      "actor_type": "cluster",
+      "request_executed": true
+    },
+    "fan_out": {
+      "declared_membership": [
+        "analyst",
+        "strategist"
+      ],
+      "membership_matches_manifest": true,
+      "ranked_persona_ids": [
+        "strategist",
+        "analyst"
+      ]
+    },
+    "forward": {
+      "adjudication_outcomes": {},
+      "identity_echo_derives_id": true,
+      "response_envelope_id": "delegation-response-366c564c70cc8b12f38bb0734e406b6c5f259d6fc46dc1a07ae0159925a421b0"
+    },
+    "route": {
+      "dispatch": "cluster actor \u2192 _execute_cluster_delegation (O1 route)",
+      "envelope_type": "delegation.response"
+    }
+  },
+  "checks": {
+    "all_passed": true,
+    "checks": [
+      {
+        "check": "exec-o7-envelope-o5g: response envelope type is delegation.response",
+        "detail": "delegation.response",
+        "ok": true
+      },
+      {
+        "check": "exec-o7-envelope-o5g: D-8 identity echoed verbatim (counter + identity)",
+        "detail": "{\"echoed_identity\": \"366c564c70cc8b12f38bb0734e406b6c5f259d6fc46dc1a07ae0159925a421b0\", \"echoed_verbatim\": true, \"expected_identity\": \"366c564c70cc8b12f38bb0734e406b6c5f259d6fc46dc1a07ae0159925a421b0\"}",
+        "ok": true
+      },
+      {
+        "check": "exec-o7-envelope-o5g: outputs carry the cluster output keys",
+        "detail": "['cluster_prompt', 'ranked_persona_ids', 'selected_output', 'selected_persona_id']",
+        "ok": true
+      },
+      {
+        "check": "exec-o7-envelope-o5g: adjudication outcomes empty (O-R10 \u2014 arbitration inert)",
+        "detail": "{}",
+        "ok": true
+      },
+      {
+        "check": "exec-o7-envelope-o5g: C3 chain complete and consistent",
+        "detail": "{\"coordinate\": {\"consensus_via_outputs\": true, \"selected_persona_id\": \"strategist\", \"selection_is_ranked_first\": true}, \"declare\": {\"actor_reference\": \"path:tests/fixtures/hitl_3/batch_o/o5-governed-cluster-manifest.json\", \"actor_type\": \"cluster\", \"request_executed\": true}, \"fan_out\": {\"declared_membership\": [\"analyst\", \"strategist\"], \"membership_matches_manifest\": true, \"ranked_persona_ids\": [\"strategist\", \"analyst\"]}, \"forward\": {\"adjudication_outcomes\": {}, \"identity_echo_derives_id\": true, \"response_envelope_id\": \"delegation-response-366c564c70cc8b12f38bb0734e406b6c5f259d6fc46dc1a07ae0159925a421b0\"}, \"route\": {\"dispatch\": \"cluster actor \\u2192 _execute_cluster_delegation (O1 route)\", \"envelope_type\": \"delegation.response\"}}",
+        "ok": true
+      }
+    ],
+    "total": 5
+  },
+  "execution_id": "exec-o7-envelope-o5g",
+  "generated_utc": "2026-10-12T08:26:54.014736+00:00",
+  "governance": {},
+  "governance_outcomes": {
+    "evaluated": true,
+    "policy_version": "1.0.0",
+    "profile_id": "o5_authored_carriage"
+  },
+  "identity_echo": {
+    "echoed_identity": "366c564c70cc8b12f38bb0734e406b6c5f259d6fc46dc1a07ae0159925a421b0",
+    "echoed_verbatim": true,
+    "expected_identity": "366c564c70cc8b12f38bb0734e406b6c5f259d6fc46dc1a07ae0159925a421b0"
+  },
+  "outputs_keys": [
+    "cluster_prompt",
+    "ranked_persona_ids",
+    "selected_output",
+    "selected_persona_id"
+  ],
+  "payload": {
+    "actor_reference": "path:tests/fixtures/hitl_3/batch_o/o5-governed-cluster-manifest.json",
+    "adjudication_outcomes": {},
+    "execution_id": "exec-o7-envelope-o5g",
+    "governance_outcomes": {
+      "evaluated": true,
+      "policy_version": "1.0.0",
+      "profile_id": "o5_authored_carriage"
+    },
+    "memory_outputs": [],
+    "outputs": {
+      "cluster_prompt": {
+        "candidates": [
+          {
+            "confidence": 0.5,
+            "dissent": false,
+            "metadata": {
+              "after_hooks": {
+                "executed_hooks": [
+                  "summarise_scenarios",
+                  "validate_tradeoffs"
+                ],
+                "execution_id": "exec-o7-envelope-o5g",
+                "persona_output": {
+                  "input_payload": {
+                    "memory_references": [],
+                    "query": "Summarise the incident cluster positions"
+                  },
+                  "persona_id": "strategist",
+                  "prompt": {
+                    "behaviour_state": {
+                      "active_modes": [
+                        "high_risk_mode"
+                      ],
+                      "intent": "Summarise the incident cluster positions",
+                      "risk_level": "low",
+                      "triggered_modes": []
+                    },
+                    "cognition": {
+                      "behaviour_state": {
+                        "active_modes": [
+                          "high_risk_mode"
+                        ],
+                        "intent": "Summarise the incident cluster positions",
+                        "risk_level": "low",
+                        "triggered_modes": []
+                      },
+                      "effective_weights": {
+                        "goal_alignment": 0.7,
+                        "intent_bias": 0.1,
+                        "risk_balancing": 0.8,
+                        "risk_bias": 0.1,
+                        "scenario_evaluation": 1.0,
+                        "tradeoff_analysis": 0.9
+                      },
+                      "governance": {
+                        "policy_version": "1.0.0",
+                        "profile_id": "o5_authored_carriage"
+                      },
+                      "memory_snapshot": {
+                        "retention": "ephemeral",
+                        "scope": "node",
+                        "state": {
+                          "risk_cache": null,
+                          "scenario_map": null,
+                          "tradeoff_notes": null
+                        }
+                      }
+                    },
+                    "context": {
+                      "cluster_type": null,
+                      "execution_id": "exec-o7-envelope-o5g",
+                      "input_payload": {
+                        "memory_references": [],
+                        "query": "Summarise the incident cluster positions"
+                      },
+                      "request_id": "cognition.cli",
+                      "risk_level": "low",
+                      "routing_metadata": {},
+                      "user_intent": "Summarise the incident cluster positions"
+                    },
+                    "input_payload": {
+                      "memory_references": [],
+                      "query": "Summarise the incident cluster positions"
+                    },
+                    "instructions": {
+                      "cluster_type": null,
+                      "risk_level": "low",
+                      "user_intent": "Summarise the incident cluster positions"
+                    },
+                    "io_contract": {
+                      "declared_multiplicity": {
+                        "constraints": {
+                          "max_inputs": 1,
+                          "max_outputs": 1
+                        },
+                        "inputs": "single",
+                        "outputs": "single"
+                      },
+                      "input_contract": {
+                        "multiplicity": "single",
+                        "optional_fields": [
+                          "confidence",
+                          "constraints",
+                          "goals"
+                        ],
+                        "payload_kind": "cluster_input",
+                        "required_fields": [
+                          "argument"
+                        ]
+                      },
+                      "output_contract": {
+                        "fields": {
+                          "argument": {
+                            "declared_type": "string",
+                            "expectation": "text"
+                          },
+                          "confidence": {
+                            "declared_type": "float",
+                            "expectation": "number"
+                          },
+                          "dissent": {
+                            "declared_type": "list",
+                            "expectation": "ordered list of items"
+                          },
+                          "scenario_scores": {
+                            "declared_type": "list",
+                            "expectation": "ordered list of items"
+                          }
+                        },
+                        "metadata_expectations": {
+                          "include_argument_weights": true,
+                          "include_confidence": true,
+                          "include_contradiction_map": false,
+                          "include_dissent": true,
+                          "include_risk_score": true
+                        },
+                        "multiplicity": "single",
+                        "payload_kind": "persona_output"
+                      },
+                      "required_output_fields": [
+                        "input_payload",
+                        "persona_id",
+                        "prompt"
+                      ]
+                    },
+                    "memory_snapshot": {
+                      "retention": "ephemeral",
+                      "scope": "node",
+                      "state": {
+                        "risk_cache": null,
+                        "scenario_map": null,
+                        "tradeoff_notes": null
+                      }
+                    },
+                    "persona": {
+                      "cognition": {
+                        "aggregation_modes": {
+                          "allowed": [
+                            "majority",
+                            "supermajority",
+                            "weighted_majority"
+                          ],
+                          "default": "weighted_majority"
+                        },
+                        "authority_model": {
+                          "default": "threshold",
+                          "modes": [
+                            "pass_through",
+                            "threshold"
+                          ]
+                        },
+                        "behaviour_modes": {
+                          "high_risk_mode": {
+                            "actions": [
+                              {
+                                "on_trigger": {
+                                  "action": "increase_weight",
+                                  "actor": "self"
+                                }
+                              }
+                            ],
+                            "description": "Increases emphasis on risk balancing and scenario evaluation under high-risk conditions.",
+                            "output_requirements": {
+                              "include_confidence": true,
+                              "include_dissent": true,
+                              "include_risk_score": true
+                            },
+                            "triggers": [
+                              {
+                                "threshold": 0.6,
+                                "type": "high_risk"
+                              }
+                            ]
+                          }
+                        },
+                        "cognitive_priorities": [
+                          "scenario_evaluation",
+                          "tradeoff_analysis",
+                          "goal_alignment",
+                          "risk_balancing"
+                        ],
+                        "composability": {
+                          "primary": "strategy",
+                          "secondary": [
+                            "risk_analysis",
+                            "optimisation"
+                          ]
+                        },
+                        "consensus_behaviour": {
+                          "can_cast_dissent": true,
+                          "can_cast_vote": true,
+                          "threshold_rules": {
+                            "dissent_threshold": 0.2,
+                            "veto_threshold": 0.9
+                          },
+                          "vote_type": "weighted",
+                          "vote_weight_rules": {
+                            "base_weight": 1.0,
+                            "signature_weight_multiplier": true,
+                            "user_intent_multiplier": true
+                          }
+                        },
+                        "description": "A consequentialist planner focused on tradeoffs, scenario evaluation, optimisation, and long-range decision pathways.",
+                        "epistemic_operations": {
+                          "allowed_operations": [
+                            "evaluate_scenarios",
+                            "rank_options",
+                            "optimise",
+                            "score_arguments",
+                            "risk_assess"
+                          ],
+                          "operation_constraints": {
+                            "evaluate_scenarios": {
+                              "max_scenarios": 5
+                            },
+                            "optimise": {
+                              "require_goal_field": true
+                            }
+                          }
+                        },
+                        "governance_boundaries": {
+                          "can_generate_domain_arguments": true,
+                          "can_generate_meta_arguments": false,
+                          "can_override_arbiter": false,
+                          "can_override_cluster_identity": false
+                        },
+                        "hooks": {
+                          "after_reasoning": [
+                            "summarise_scenarios",
+                            "validate_tradeoffs"
+                          ],
+                          "before_reasoning": [
+                            "initialise_scenario_map",
+                            "check_input_shape"
+                          ]
+                        },
+                        "inheritance_rules": {
+                          "inherit_domain_arguments": false,
+                          "inherit_interpretive_style": true,
+                          "inherit_temperament": true,
+                          "inherit_weighting_tendencies": true
+                        },
+                        "interaction_rights": {
+                          "can_challenge_internal_inconsistency": true,
+                          "can_escalate_to_arbiter": false,
+                          "can_filter_outputs": false,
+                          "can_request_clarification": true,
+                          "can_veto": "never"
+                        },
+                        "memory": {
+                          "fields": {
+                            "risk_cache": "object",
+                            "scenario_map": "object",
+                            "tradeoff_notes": "string"
+                          },
+                          "retention": "ephemeral",
+                          "scope": "node"
+                        },
+                        "quantitative_capabilities": {
+                          "can_compute_distributions": true,
+                          "can_count": true,
+                          "can_detect_outliers": true,
+                          "can_rank": true,
+                          "can_score": true,
+                          "can_threshold": true
+                        },
+                        "reasoning_modality": "consequentialist",
+                        "signals": {
+                          "emits": [
+                            "risk_identified",
+                            "scenario_flagged"
+                          ],
+                          "listens_to": []
+                        },
+                        "signature_hierarchy": [
+                          "scenario_evaluation",
+                          "tradeoff_analysis",
+                          "risk_balancing",
+                          "goal_alignment"
+                        ],
+                        "temperament": {
+                          "assertiveness": "high",
+                          "neutrality": "medium",
+                          "structure_preference": "medium",
+                          "tolerance_for_ambiguity": "medium"
+                        },
+                        "transformation_rules": {
+                          "allowed": [
+                            "normalise",
+                            "summarise",
+                            "compress",
+                            "expand"
+                          ],
+                          "constraints": {
+                            "summarise": {
+                              "preserve_decision_path": true
+                            }
+                          }
+                        },
+                        "weighting_preferences": {
+                          "confidence_weighting": true,
+                          "feasibility_over_novelty": true,
+                          "long_term_over_short_term": true,
+                          "outcomes_over_arguments": true
+                        },
+                        "weights": {
+                          "base": {
+                            "goal_alignment": 0.7,
+                            "risk_balancing": 0.8,
+                            "scenario_evaluation": 1.0,
+                            "tradeoff_analysis": 0.9
+                          },
+                          "dynamic_rules": {
+                            "cluster_type": {
+                              "safety": {
+                                "risk_balancing": 0.3
+                              },
+                              "strategic": {
+                                "scenario_evaluation": 0.3,
+                                "tradeoff_analysis": 0.2
+                              }
+                            },
+                            "risk_level": {
+                              "high": {
+                                "risk_balancing": 0.4,
+                                "scenario_evaluation": 0.2
+                              }
+                            },
+                            "user_intent": {
+                              "creative": {
+                                "risk_balancing": -0.2
+                              },
+                              "strategic": {
+                                "scenario_evaluation": 0.3,
+                                "tradeoff_analysis": 0.2
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "config": {},
+                      "persona_id": "strategist",
+                      "version": "1.0"
+                    },
+                    "prompt_type": "persona",
+                    "query": "Summarise the incident cluster positions",
+                    "system": {
+                      "governance_profile": "o5_authored_carriage",
+                      "persona_id": "strategist",
+                      "version": "1.0"
+                    },
+                    "weights": {
+                      "goal_alignment": 0.7,
+                      "intent_bias": 0.1,
+                      "risk_balancing": 0.8,
+                      "risk_bias": 0.1,
+                      "scenario_evaluation": 1.0,
+                      "tradeoff_analysis": 0.9
+                    }
+                  }
+                },
+                "request_id": "cognition.cli",
+                "stage": "after_reasoning"
+              },
+              "before_hooks": {
+                "executed_hooks": [
+                  "initialise_scenario_map",
+                  "check_input_shape"
+                ],
+                "execution_id": "exec-o7-envelope-o5g",
+                "request_id": "cognition.cli",
+                "stage": "before_reasoning"
+              },
+              "cognition": {
+                "weights": {
+                  "applied_score": 0.05999999999999999,
+                  "cluster_scale": 0.39999999999999997,
+                  "persona_scale": 0.6
+                }
+              },
+              "epistemic": {
+                "contradiction": false,
+                "truth_maintained": true,
+                "uncertainty": 0.5
+              },
+              "model_version": "1.0",
+              "prompt": {
+                "behaviour_state": {
+                  "active_modes": [
+                    "high_risk_mode"
+                  ],
+                  "intent": "Summarise the incident cluster positions",
+                  "risk_level": "low",
+                  "triggered_modes": []
+                },
+                "cognition": {
+                  "behaviour_state": {
+                    "active_modes": [
+                      "high_risk_mode"
+                    ],
+                    "intent": "Summarise the incident cluster positions",
+                    "risk_level": "low",
+                    "triggered_modes": []
+                  },
+                  "effective_weights": {
+                    "goal_alignment": 0.7,
+                    "intent_bias": 0.1,
+                    "risk_balancing": 0.8,
+                    "risk_bias": 0.1,
+                    "scenario_evaluation": 1.0,
+                    "tradeoff_analysis": 0.9
+                  },
+                  "governance": {
+                    "policy_version": "1.0.0",
+                    "profile_id": "o5_authored_carriage"
+                  },
+                  "memory_snapshot": {
+                    "retention": "ephemeral",
+                    "scope": "node",
+                    "state": {
+                      "risk_cache": null,
+                      "scenario_map": null,
+                      "tradeoff_notes": null
+                    }
+                  }
+                },
+                "context": {
+                  "cluster_type": null,
+                  "execution_id": "exec-o7-envelope-o5g",
+                  "input_payload": {
+                    "memory_references": [],
+                    "query": "Summarise the incident cluster positions"
+                  },
+                  "request_id": "cognition.cli",
+                  "risk_level": "low",
+                  "routing_metadata": {},
+                  "user_intent": "Summarise the incident cluster positions"
+                },
+                "input_payload": {
+                  "memory_references": [],
+                  "query": "Summarise the incident cluster positions"
+                },
+                "instructions": {
+                  "cluster_type": null,
+                  "risk_level": "low",
+                  "user_intent": "Summarise the incident cluster positions"
+                },
+                "io_contract": {
+                  "declared_multiplicity": {
+                    "constraints": {
+                      "max_inputs": 1,
+                      "max_outputs": 1
+                    },
+                    "inputs": "single",
+                    "outputs": "single"
+                  },
+                  "input_contract": {
+                    "multiplicity": "single",
+                    "optional_fields": [
+                      "confidence",
+                      "constraints",
+                      "goals"
+                    ],
+                    "payload_kind": "cluster_input",
+                    "required_fields": [
+                      "argument"
+                    ]
+                  },
+                  "output_contract": {
+                    "fields": {
+                      "argument": {
+                        "declared_type": "string",
+                        "expectation": "text"
+                      },
+                      "confidence": {
+                        "declared_type": "float",
+                        "expectation": "number"
+                      },
+                      "dissent": {
+                        "declared_type": "list",
+                        "expectation": "ordered list of items"
+                      },
+                      "scenario_scores": {
+                        "declared_type": "list",
+                        "expectation": "ordered list of items"
+                      }
+                    },
+                    "metadata_expectations": {
+                      "include_argument_weights": true,
+                      "include_confidence": true,
+                      "include_contradiction_map": false,
+                      "include_dissent": true,
+                      "include_risk_score": true
+                    },
+                    "multiplicity": "single",
+                    "payload_kind": "persona_output"
+                  },
+                  "required_output_fields": [
+                    "input_payload",
+                    "persona_id",
+                    "prompt"
+                  ]
+                },
+                "memory_snapshot": {
+                  "retention": "ephemeral",
+                  "scope": "node",
+                  "state": {
+                    "risk_cache": null,
+                    "scenario_map": null,
+                    "tradeoff_notes": null
+                  }
+                },
+                "persona": {
+                  "cognition": {
+                    "aggregation_modes": {
+                      "allowed": [
+                        "majority",
+                        "supermajority",
+                        "weighted_majority"
+                      ],
+                      "default": "weighted_majority"
+                    },
+                    "authority_model": {
+                      "default": "threshold",
+                      "modes": [
+                        "pass_through",
+                        "threshold"
+                      ]
+                    },
+                    "behaviour_modes": {
+                      "high_risk_mode": {
+                        "actions": [
+                          {
+                            "on_trigger": {
+                              "action": "increase_weight",
+                              "actor": "self"
+                            }
+                          }
+                        ],
+                        "description": "Increases emphasis on risk balancing and scenario evaluation under high-risk conditions.",
+                        "output_requirements": {
+                          "include_confidence": true,
+                          "include_dissent": true,
+                          "include_risk_score": true
+                        },
+                        "triggers": [
+                          {
+                            "threshold": 0.6,
+                            "type": "high_risk"
+                          }
+                        ]
+                      }
+                    },
+                    "cognitive_priorities": [
+                      "scenario_evaluation",
+                      "tradeoff_analysis",
+                      "goal_alignment",
+                      "risk_balancing"
+                    ],
+                    "composability": {
+                      "primary": "strategy",
+                      "secondary": [
+                        "risk_analysis",
+                        "optimisation"
+                      ]
+                    },
+                    "consensus_behaviour": {
+                      "can_cast_dissent": true,
+                      "can_cast_vote": true,
+                      "threshold_rules": {
+                        "dissent_threshold": 0.2,
+                        "veto_threshold": 0.9
+                      },
+                      "vote_type": "weighted",
+                      "vote_weight_rules": {
+                        "base_weight": 1.0,
+                        "signature_weight_multiplier": true,
+                        "user_intent_multiplier": true
+                      }
+                    },
+                    "description": "A consequentialist planner focused on tradeoffs, scenario evaluation, optimisation, and long-range decision pathways.",
+                    "epistemic_operations": {
+                      "allowed_operations": [
+                        "evaluate_scenarios",
+                        "rank_options",
+                        "optimise",
+                        "score_arguments",
+                        "risk_assess"
+                      ],
+                      "operation_constraints": {
+                        "evaluate_scenarios": {
+                          "max_scenarios": 5
+                        },
+                        "optimise": {
+                          "require_goal_field": true
+                        }
+                      }
+                    },
+                    "governance_boundaries": {
+                      "can_generate_domain_arguments": true,
+                      "can_generate_meta_arguments": false,
+                      "can_override_arbiter": false,
+                      "can_override_cluster_identity": false
+                    },
+                    "hooks": {
+                      "after_reasoning": [
+                        "summarise_scenarios",
+                        "validate_tradeoffs"
+                      ],
+                      "before_reasoning": [
+                        "initialise_scenario_map",
+                        "check_input_shape"
+                      ]
+                    },
+                    "inheritance_rules": {
+                      "inherit_domain_arguments": false,
+                      "inherit_interpretive_style": true,
+                      "inherit_temperament": true,
+                      "inherit_weighting_tendencies": true
+                    },
+                    "interaction_rights": {
+                      "can_challenge_internal_inconsistency": true,
+                      "can_escalate_to_arbiter": false,
+                      "can_filter_outputs": false,
+                      "can_request_clarification": true,
+                      "can_veto": "never"
+                    },
+                    "memory": {
+                      "fields": {
+                        "risk_cache": "object",
+                        "scenario_map": "object",
+                        "tradeoff_notes": "string"
+                      },
+                      "retention": "ephemeral",
+                      "scope": "node"
+                    },
+                    "quantitative_capabilities": {
+                      "can_compute_distributions": true,
+                      "can_count": true,
+                      "can_detect_outliers": true,
+                      "can_rank": true,
+                      "can_score": true,
+                      "can_threshold": true
+                    },
+                    "reasoning_modality": "consequentialist",
+                    "signals": {
+                      "emits": [
+                        "risk_identified",
+                        "scenario_flagged"
+                      ],
+                      "listens_to": []
+                    },
+                    "signature_hierarchy": [
+                      "scenario_evaluation",
+                      "tradeoff_analysis",
+                      "risk_balancing",
+                      "goal_alignment"
+                    ],
+                    "temperament": {
+                      "assertiveness": "high",
+                      "neutrality": "medium",
+                      "structure_preference": "medium",
+                      "tolerance_for_ambiguity": "medium"
+                    },
+                    "transformation_rules": {
+                      "allowed": [
+                        "normalise",
+                        "summarise",
+                        "compress",
+                        "expand"
+                      ],
+                      "constraints": {
+                        "summarise": {
+                          "preserve_decision_path": true
+                        }
+                      }
+                    },
+                    "weighting_preferences": {
+                      "confidence_weighting": true,
+                      "feasibility_over_novelty": true,
+                      "long_term_over_short_term": true,
+                      "outcomes_over_arguments": true
+                    },
+                    "weights": {
+                      "base": {
+                        "goal_alignment": 0.7,
+                        "risk_balancing": 0.8,
+                        "scenario_evaluation": 1.0,
+                        "tradeoff_analysis": 0.9
+                      },
+                      "dynamic_rules": {
+                        "cluster_type": {
+                          "safety": {
+                            "risk_balancing": 0.3
+                          },
+                          "strategic": {
+                            "scenario_evaluation": 0.3,
+                            "tradeoff_analysis": 0.2
+                          }
+                        },
+                        "risk_level": {
+                          "high": {
+                            "risk_balancing": 0.4,
+                            "scenario_evaluation": 0.2
+                          }
+                        },
+                        "user_intent": {
+                          "creative": {
+                            "risk_balancing": -0.2
+                          },
+                          "strategic": {
+                            "scenario_evaluation": 0.3,
+                            "tradeoff_analysis": 0.2
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "config": {},
+                  "persona_id": "strategist",
+                  "version": "1.0"
+                },
+                "prompt_type": "persona",
+                "query": "Summarise the incident cluster positions",
+                "system": {
+                  "governance_profile": "o5_authored_carriage",
+                  "persona_id": "strategist",
+                  "version": "1.0"
+                },
+                "weights": {
+                  "goal_alignment": 0.7,
+                  "intent_bias": 0.1,
+                  "risk_balancing": 0.8,
+                  "risk_bias": 0.1,
+                  "scenario_evaluation": 1.0,
+                  "tradeoff_analysis": 0.9
+                }
+              },
+              "propagated": {
+                "execution_id": "exec-o7-envelope-o5g",
+                "peer_persona_ids": [
+                  "analyst",
+                  "strategist"
+                ],
+                "persona_count": 2,
+                "request_id": "cognition.cli"
+              }
+            },
+            "output_payload": {
+              "input_payload": {
+                "memory_references": [],
+                "query": "Summarise the incident cluster positions"
+              },
+              "persona_id": "strategist",
+              "prompt": {
+                "behaviour_state": {
+                  "active_modes": [
+                    "high_risk_mode"
+                  ],
+                  "intent": "Summarise the incident cluster positions",
+                  "risk_level": "low",
+                  "triggered_modes": []
+                },
+                "cognition": {
+                  "behaviour_state": {
+                    "active_modes": [
+                      "high_risk_mode"
+                    ],
+                    "intent": "Summarise the incident cluster positions",
+                    "risk_level": "low",
+                    "triggered_modes": []
+                  },
+                  "effective_weights": {
+                    "goal_alignment": 0.7,
+                    "intent_bias": 0.1,
+                    "risk_balancing": 0.8,
+                    "risk_bias": 0.1,
+                    "scenario_evaluation": 1.0,
+                    "tradeoff_analysis": 0.9
+                  },
+                  "governance": {
+                    "policy_version": "1.0.0",
+                    "profile_id": "o5_authored_carriage"
+                  },
+                  "memory_snapshot": {
+                    "retention": "ephemeral",
+                    "scope": "node",
+                    "state": {
+                      "risk_cache": null,
+                      "scenario_map": null,
+                      "tradeoff_notes": null
+                    }
+                  }
+                },
+                "context": {
+                  "cluster_type": null,
+                  "execution_id": "exec-o7-envelope-o5g",
+                  "input_payload": {
+                    "memory_references": [],
+                    "query": "Summarise the incident cluster positions"
+                  },
+                  "request_id": "cognition.cli",
+                  "risk_level": "low",
+                  "routing_metadata": {},
+                  "user_intent": "Summarise the incident cluster positions"
+                },
+                "input_payload": {
+                  "memory_references": [],
+                  "query": "Summarise the incident cluster positions"
+                },
+                "instructions": {
+                  "cluster_type": null,
+                  "risk_level": "low",
+                  "user_intent": "Summarise the incident cluster positions"
+                },
+                "io_contract": {
+                  "declared_multiplicity": {
+                    "constraints": {
+                      "max_inputs": 1,
+                      "max_outputs": 1
+                    },
+                    "inputs": "single",
+                    "outputs": "single"
+                  },
+                  "input_contract": {
+                    "multiplicity": "single",
+                    "optional_fields": [
+                      "confidence",
+                      "constraints",
+                      "goals"
+                    ],
+                    "payload_kind": "cluster_input",
+                    "required_fields": [
+                      "argument"
+                    ]
+                  },
+                  "output_contract": {
+                    "fields": {
+                      "argument": {
+                        "declared_type": "string",
+                        "expectation": "text"
+                      },
+                      "confidence": {
+                        "declared_type": "float",
+                        "expectation": "number"
+                      },
+                      "dissent": {
+                        "declared_type": "list",
+                        "expectation": "ordered list of items"
+                      },
+                      "scenario_scores": {
+                        "declared_type": "list",
+                        "expectation": "ordered list of items"
+                      }
+                    },
+                    "metadata_expectations": {
+                      "include_argument_weights": true,
+                      "include_confidence": true,
+                      "include_contradiction_map": false,
+                      "include_dissent": true,
+                      "include_risk_score": true
+                    },
+                    "multiplicity": "single",
+                    "payload_kind": "persona_output"
+                  },
+                  "required_output_fields": [
+                    "input_payload",
+                    "persona_id",
+                    "prompt"
+                  ]
+                },
+                "memory_snapshot": {
+                  "retention": "ephemeral",
+                  "scope": "node",
+                  "state": {
+                    "risk_cache": null,
+                    "scenario_map": null,
+                    "tradeoff_notes": null
+                  }
+                },
+                "persona": {
+                  "cognition": {
+                    "aggregation_modes": {
+                      "allowed": [
+                        "majority",
+                        "supermajority",
+                        "weighted_majority"
+                      ],
+                      "default": "weighted_majority"
+                    },
+                    "authority_model": {
+                      "default": "threshold",
+                      "modes": [
+                        "pass_through",
+                        "threshold"
+                      ]
+                    },
+                    "behaviour_modes": {
+                      "high_risk_mode": {
+                        "actions": [
+                          {
+                            "on_trigger": {
+                              "action": "increase_weight",
+                              "actor": "self"
+                            }
+                          }
+                        ],
+                        "description": "Increases emphasis on risk balancing and scenario evaluation under high-risk conditions.",
+                        "output_requirements": {
+                          "include_confidence": true,
+                          "include_dissent": true,
+                          "include_risk_score": true
+                        },
+                        "triggers": [
+                          {
+                            "threshold": 0.6,
+                            "type": "high_risk"
+                          }
+                        ]
+                      }
+                    },
+                    "cognitive_priorities": [
+                      "scenario_evaluation",
+                      "tradeoff_analysis",
+                      "goal_alignment",
+                      "risk_balancing"
+                    ],
+                    "composability": {
+                      "primary": "strategy",
+                      "secondary": [
+                        "risk_analysis",
+                        "optimisation"
+                      ]
+                    },
+                    "consensus_behaviour": {
+                      "can_cast_dissent": true,
+                      "can_cast_vote": true,
+                      "threshold_rules": {
+                        "dissent_threshold": 0.2,
+                        "veto_threshold": 0.9
+                      },
+                      "vote_type": "weighted",
+                      "vote_weight_rules": {
+                        "base_weight": 1.0,
+                        "signature_weight_multiplier": true,
+                        "user_intent_multiplier": true
+                      }
+                    },
+                    "description": "A consequentialist planner focused on tradeoffs, scenario evaluation, optimisation, and long-range decision pathways.",
+                    "epistemic_operations": {
+                      "allowed_operations": [
+                        "evaluate_scenarios",
+                        "rank_options",
+                        "optimise",
+                        "score_arguments",
+                        "risk_assess"
+                      ],
+                      "operation_constraints": {
+                        "evaluate_scenarios": {
+                          "max_scenarios": 5
+                        },
+                        "optimise": {
+                          "require_goal_field": true
+                        }
+                      }
+                    },
+                    "governance_boundaries": {
+                      "can_generate_domain_arguments": true,
+                      "can_generate_meta_arguments": false,
+                      "can_override_arbiter": false,
+                      "can_override_cluster_identity": false
+                    },
+                    "hooks": {
+                      "after_reasoning": [
+                        "summarise_scenarios",
+                        "validate_tradeoffs"
+                      ],
+                      "before_reasoning": [
+                        "initialise_scenario_map",
+                        "check_input_shape"
+                      ]
+                    },
+                    "inheritance_rules": {
+                      "inherit_domain_arguments": false,
+                      "inherit_interpretive_style": true,
+                      "inherit_temperament": true,
+                      "inherit_weighting_tendencies": true
+                    },
+                    "interaction_rights": {
+                      "can_challenge_internal_inconsistency": true,
+                      "can_escalate_to_arbiter": false,
+                      "can_filter_outputs": false,
+                      "can_request_clarification": true,
+                      "can_veto": "never"
+                    },
+                    "memory": {
+                      "fields": {
+                        "risk_cache": "object",
+                        "scenario_map": "object",
+                        "tradeoff_notes": "string"
+                      },
+                      "retention": "ephemeral",
+                      "scope": "node"
+                    },
+                    "quantitative_capabilities": {
+                      "can_compute_distributions": true,
+                      "can_count": true,
+                      "can_detect_outliers": true,
+                      "can_rank": true,
+                      "can_score": true,
+                      "can_threshold": true
+                    },
+                    "reasoning_modality": "consequentialist",
+                    "signals": {
+                      "emits": [
+                        "risk_identified",
+                        "scenario_flagged"
+                      ],
+                      "listens_to": []
+                    },
+                    "signature_hierarchy": [
+                      "scenario_evaluation",
+                      "tradeoff_analysis",
+                      "risk_balancing",
+                      "goal_alignment"
+                    ],
+                    "temperament": {
+                      "assertiveness": "high",
+                      "neutrality": "medium",
+                      "structure_preference": "medium",
+                      "tolerance_for_ambiguity": "medium"
+                    },
+                    "transformation_rules": {
+                      "allowed": [
+                        "normalise",
+                        "summarise",
+                        "compress",
+                        "expand"
+                      ],
+                      "constraints": {
+                        "summarise": {
+                          "preserve_decision_path": true
+                        }
+                      }
+                    },
+                    "weighting_preferences": {
+                      "confidence_weighting": true,
+                      "feasibility_over_novelty": true,
+                      "long_term_over_short_term": true,
+                      "outcomes_over_arguments": true
+                    },
+                    "weights": {
+                      "base": {
+                        "goal_alignment": 0.7,
+                        "risk_balancing": 0.8,
+                        "scenario_evaluation": 1.0,
+                        "tradeoff_analysis": 0.9
+                      },
+                      "dynamic_rules": {
+                        "cluster_type": {
+                          "safety": {
+                            "risk_balancing": 0.3
+                          },
+                          "strategic": {
+                            "scenario_evaluation": 0.3,
+                            "tradeoff_analysis": 0.2
+                          }
+                        },
+                        "risk_level": {
+                          "high": {
+                            "risk_balancing": 0.4,
+                            "scenario_evaluation": 0.2
+                          }
+                        },
+                        "user_intent": {
+                          "creative": {
+                            "risk_balancing": -0.2
+                          },
+                          "strategic": {
+                            "scenario_evaluation": 0.3,
+                            "tradeoff_analysis": 0.2
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "config": {},
+                  "persona_id": "strategist",
+                  "version": "1.0"
+                },
+                "prompt_type": "persona",
+                "query": "Summarise the incident cluster positions",
+                "system": {
+                  "governance_profile": "o5_authored_carriage",
+                  "persona_id": "strategist",
+                  "version": "1.0"
+                },
+                "weights": {
+                  "goal_alignment": 0.7,
+                  "intent_bias": 0.1,
+                  "risk_balancing": 0.8,
+                  "risk_bias": 0.1,
+                  "scenario_evaluation": 1.0,
+                  "tradeoff_analysis": 0.9
+                }
+              }
+            },
+            "persona_id": "strategist",
+            "score": 0.05999999999999999
+          },
+          {
+            "confidence": 0.5,
+            "dissent": false,
+            "metadata": {
+              "after_hooks": {
+                "executed_hooks": [
+                  "summarise_findings",
+                  "validate_structure"
+                ],
+                "execution_id": "exec-o7-envelope-o5g",
+                "persona_output": {
+                  "input_payload": {
+                    "memory_references": [],
+                    "query": "Summarise the incident cluster positions"
+                  },
+                  "persona_id": "analyst",
+                  "prompt": {
+                    "behaviour_state": {
+                      "active_modes": [
+                        "strict_analysis"
+                      ],
+                      "intent": "Summarise the incident cluster positions",
+                      "risk_level": "low",
+                      "triggered_modes": []
+                    },
+                    "cognition": {
+                      "behaviour_state": {
+                        "active_modes": [
+                          "strict_analysis"
+                        ],
+                        "intent": "Summarise the incident cluster positions",
+                        "risk_level": "low",
+                        "triggered_modes": []
+                      },
+                      "effective_weights": {
+                        "argument_decomposition": 0.8,
+                        "consistency_checking": 0.9,
+                        "intent_bias": 0.1,
+                        "logical_structure": 1.0,
+                        "risk_bias": 0.1
+                      },
+                      "governance": {
+                        "policy_version": "1.0.0",
+                        "profile_id": "o5_authored_carriage"
+                      },
+                      "memory_snapshot": {
+                        "retention": "ephemeral",
+                        "scope": "node",
+                        "state": {
+                          "contradiction_map": null,
+                          "structural_notes": null
+                        }
+                      }
+                    },
+                    "context": {
+                      "cluster_type": null,
+                      "execution_id": "exec-o7-envelope-o5g",
+                      "input_payload": {
+                        "memory_references": [],
+                        "query": "Summarise the incident cluster positions"
+                      },
+                      "request_id": "cognition.cli",
+                      "risk_level": "low",
+                      "routing_metadata": {},
+                      "user_intent": "Summarise the incident cluster positions"
+                    },
+                    "input_payload": {
+                      "memory_references": [],
+                      "query": "Summarise the incident cluster positions"
+                    },
+                    "instructions": {
+                      "cluster_type": null,
+                      "risk_level": "low",
+                      "user_intent": "Summarise the incident cluster positions"
+                    },
+                    "io_contract": {
+                      "declared_multiplicity": {
+                        "constraints": {
+                          "max_inputs": 1,
+                          "max_outputs": 1
+                        },
+                        "inputs": "single",
+                        "outputs": "single"
+                      },
+                      "input_contract": {
+                        "multiplicity": "single",
+                        "optional_fields": [
+                          "confidence",
+                          "evidence"
+                        ],
+                        "payload_kind": "cluster_input",
+                        "required_fields": [
+                          "argument"
+                        ]
+                      },
+                      "output_contract": {
+                        "fields": {
+                          "argument": {
+                            "declared_type": "string",
+                            "expectation": "text"
+                          },
+                          "confidence": {
+                            "declared_type": "float",
+                            "expectation": "number"
+                          },
+                          "dissent": {
+                            "declared_type": "list",
+                            "expectation": "ordered list of items"
+                          }
+                        },
+                        "metadata_expectations": {
+                          "include_argument_weights": false,
+                          "include_confidence": true,
+                          "include_contradiction_map": false,
+                          "include_dissent": true,
+                          "include_risk_score": false
+                        },
+                        "multiplicity": "single",
+                        "payload_kind": "persona_output"
+                      },
+                      "required_output_fields": [
+                        "input_payload",
+                        "persona_id",
+                        "prompt"
+                      ]
+                    },
+                    "memory_snapshot": {
+                      "retention": "ephemeral",
+                      "scope": "node",
+                      "state": {
+                        "contradiction_map": null,
+                        "structural_notes": null
+                      }
+                    },
+                    "persona": {
+                      "cognition": {
+                        "aggregation_modes": {
+                          "allowed": [
+                            "majority",
+                            "supermajority",
+                            "weighted_majority"
+                          ],
+                          "default": "weighted_majority"
+                        },
+                        "authority_model": {
+                          "default": "threshold",
+                          "modes": [
+                            "pass_through",
+                            "threshold"
+                          ]
+                        },
+                        "behaviour_modes": {
+                          "strict_analysis": {
+                            "actions": [
+                              {
+                                "on_trigger": {
+                                  "action": "increase_weight",
+                                  "actor": "self"
+                                }
+                              }
+                            ],
+                            "description": "Applies maximum structural rigor and contradiction detection.",
+                            "output_requirements": {
+                              "include_confidence": true,
+                              "include_dissent": true,
+                              "include_risk_score": false
+                            },
+                            "triggers": [
+                              {
+                                "threshold": 0.7,
+                                "type": "high_risk"
+                              }
+                            ]
+                          }
+                        },
+                        "cognitive_priorities": [
+                          "logical_structure",
+                          "internal_consistency",
+                          "clarity",
+                          "error_detection"
+                        ],
+                        "composability": {
+                          "primary": "analysis",
+                          "secondary": [
+                            "consistency_checking",
+                            "interpretation"
+                          ]
+                        },
+                        "consensus_behaviour": {
+                          "can_cast_dissent": true,
+                          "can_cast_vote": true,
+                          "threshold_rules": {
+                            "dissent_threshold": 0.2,
+                            "veto_threshold": 0.9
+                          },
+                          "vote_type": "weighted",
+                          "vote_weight_rules": {
+                            "base_weight": 1.0,
+                            "signature_weight_multiplier": true,
+                            "user_intent_multiplier": true
+                          }
+                        },
+                        "description": "A structured, deductive reasoner focused on clarity, decomposition, and logical coherence.",
+                        "epistemic_operations": {
+                          "allowed_operations": [
+                            "filter",
+                            "aggregate",
+                            "score_arguments",
+                            "normalise",
+                            "detect_contradictions"
+                          ],
+                          "operation_constraints": {
+                            "detect_contradictions": {
+                              "strict_mode": true
+                            }
+                          }
+                        },
+                        "governance_boundaries": {
+                          "can_generate_domain_arguments": true,
+                          "can_generate_meta_arguments": false,
+                          "can_override_arbiter": false,
+                          "can_override_cluster_identity": false
+                        },
+                        "hooks": {
+                          "after_reasoning": [
+                            "summarise_findings",
+                            "validate_structure"
+                          ],
+                          "before_reasoning": [
+                            "check_input_shape",
+                            "initialise_contradiction_map"
+                          ]
+                        },
+                        "inheritance_rules": {
+                          "inherit_domain_arguments": false,
+                          "inherit_interpretive_style": true,
+                          "inherit_temperament": true,
+                          "inherit_weighting_tendencies": true
+                        },
+                        "interaction_rights": {
+                          "can_challenge_internal_inconsistency": true,
+                          "can_escalate_to_arbiter": false,
+                          "can_filter_outputs": false,
+                          "can_request_clarification": true,
+                          "can_veto": "never"
+                        },
+                        "memory": {
+                          "fields": {
+                            "contradiction_map": "object",
+                            "structural_notes": "string"
+                          },
+                          "retention": "ephemeral",
+                          "scope": "node"
+                        },
+                        "quantitative_capabilities": {
+                          "can_compute_distributions": false,
+                          "can_count": true,
+                          "can_detect_outliers": true,
+                          "can_rank": true,
+                          "can_score": true,
+                          "can_threshold": true
+                        },
+                        "reasoning_modality": "deductive",
+                        "signals": {
+                          "emits": [
+                            "inconsistency_detected"
+                          ],
+                          "listens_to": []
+                        },
+                        "signature_hierarchy": [
+                          "logical_structure",
+                          "consistency_checking",
+                          "argument_decomposition",
+                          "error_detection"
+                        ],
+                        "temperament": {
+                          "assertiveness": "medium",
+                          "neutrality": "high",
+                          "structure_preference": "high",
+                          "tolerance_for_ambiguity": "low"
+                        },
+                        "transformation_rules": {
+                          "allowed": [
+                            "normalise",
+                            "summarise",
+                            "compress"
+                          ],
+                          "constraints": {
+                            "compress": {
+                              "preserve_structure": true
+                            }
+                          }
+                        },
+                        "weighting_preferences": {
+                          "coherence_over_novelty": true,
+                          "confidence_weighting": true,
+                          "evidence_over_speculation": true,
+                          "structure_over_fluency": true
+                        },
+                        "weights": {
+                          "base": {
+                            "argument_decomposition": 0.8,
+                            "consistency_checking": 0.9,
+                            "logical_structure": 1.0
+                          },
+                          "dynamic_rules": {
+                            "cluster_type": {
+                              "analyst": {
+                                "logical_structure": 0.3
+                              },
+                              "creative": {
+                                "tolerance_for_ambiguity": 0.2
+                              }
+                            },
+                            "risk_level": {
+                              "high": {
+                                "consistency_checking": 0.3
+                              }
+                            },
+                            "user_intent": {
+                              "creative": {
+                                "tolerance_for_ambiguity": 0.3
+                              },
+                              "strict": {
+                                "logical_structure": 0.2
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "config": {},
+                      "persona_id": "analyst",
+                      "version": "1.0"
+                    },
+                    "prompt_type": "persona",
+                    "query": "Summarise the incident cluster positions",
+                    "system": {
+                      "governance_profile": "o5_authored_carriage",
+                      "persona_id": "analyst",
+                      "version": "1.0"
+                    },
+                    "weights": {
+                      "argument_decomposition": 0.8,
+                      "consistency_checking": 0.9,
+                      "intent_bias": 0.1,
+                      "logical_structure": 1.0,
+                      "risk_bias": 0.1
+                    }
+                  }
+                },
+                "request_id": "cognition.cli",
+                "stage": "after_reasoning"
+              },
+              "before_hooks": {
+                "executed_hooks": [
+                  "check_input_shape",
+                  "initialise_contradiction_map"
+                ],
+                "execution_id": "exec-o7-envelope-o5g",
+                "request_id": "cognition.cli",
+                "stage": "before_reasoning"
+              },
+              "cognition": {
+                "weights": {
+                  "applied_score": 0.05799999999999999,
+                  "cluster_scale": 0.39999999999999997,
+                  "persona_scale": 0.58
+                }
+              },
+              "epistemic": {
+                "contradiction": false,
+                "truth_maintained": true,
+                "uncertainty": 0.5
+              },
+              "model_version": "1.0",
+              "prompt": {
+                "behaviour_state": {
+                  "active_modes": [
+                    "strict_analysis"
+                  ],
+                  "intent": "Summarise the incident cluster positions",
+                  "risk_level": "low",
+                  "triggered_modes": []
+                },
+                "cognition": {
+                  "behaviour_state": {
+                    "active_modes": [
+                      "strict_analysis"
+                    ],
+                    "intent": "Summarise the incident cluster positions",
+                    "risk_level": "low",
+                    "triggered_modes": []
+                  },
+                  "effective_weights": {
+                    "argument_decomposition": 0.8,
+                    "consistency_checking": 0.9,
+                    "intent_bias": 0.1,
+                    "logical_structure": 1.0,
+                    "risk_bias": 0.1
+                  },
+                  "governance": {
+                    "policy_version": "1.0.0",
+                    "profile_id": "o5_authored_carriage"
+                  },
+                  "memory_snapshot": {
+                    "retention": "ephemeral",
+                    "scope": "node",
+                    "state": {
+                      "contradiction_map": null,
+                      "structural_notes": null
+                    }
+                  }
+                },
+                "context": {
+                  "cluster_type": null,
+                  "execution_id": "exec-o7-envelope-o5g",
+                  "input_payload": {
+                    "memory_references": [],
+                    "query": "Summarise the incident cluster positions"
+                  },
+                  "request_id": "cognition.cli",
+                  "risk_level": "low",
+                  "routing_metadata": {},
+                  "user_intent": "Summarise the incident cluster positions"
+                },
+                "input_payload": {
+                  "memory_references": [],
+                  "query": "Summarise the incident cluster positions"
+                },
+                "instructions": {
+                  "cluster_type": null,
+                  "risk_level": "low",
+                  "user_intent": "Summarise the incident cluster positions"
+                },
+                "io_contract": {
+                  "declared_multiplicity": {
+                    "constraints": {
+                      "max_inputs": 1,
+                      "max_outputs": 1
+                    },
+                    "inputs": "single",
+                    "outputs": "single"
+                  },
+                  "input_contract": {
+                    "multiplicity": "single",
+                    "optional_fields": [
+                      "confidence",
+                      "evidence"
+                    ],
+                    "payload_kind": "cluster_input",
+                    "required_fields": [
+                      "argument"
+                    ]
+                  },
+                  "output_contract": {
+                    "fields": {
+                      "argument": {
+                        "declared_type": "string",
+                        "expectation": "text"
+                      },
+                      "confidence": {
+                        "declared_type": "float",
+                        "expectation": "number"
+                      },
+                      "dissent": {
+                        "declared_type": "list",
+                        "expectation": "ordered list of items"
+                      }
+                    },
+                    "metadata_expectations": {
+                      "include_argument_weights": false,
+                      "include_confidence": true,
+                      "include_contradiction_map": false,
+                      "include_dissent": true,
+                      "include_risk_score": false
+                    },
+                    "multiplicity": "single",
+                    "payload_kind": "persona_output"
+                  },
+                  "required_output_fields": [
+                    "input_payload",
+                    "persona_id",
+                    "prompt"
+                  ]
+                },
+                "memory_snapshot": {
+                  "retention": "ephemeral",
+                  "scope": "node",
+                  "state": {
+                    "contradiction_map": null,
+                    "structural_notes": null
+                  }
+                },
+                "persona": {
+                  "cognition": {
+                    "aggregation_modes": {
+                      "allowed": [
+                        "majority",
+                        "supermajority",
+                        "weighted_majority"
+                      ],
+                      "default": "weighted_majority"
+                    },
+                    "authority_model": {
+                      "default": "threshold",
+                      "modes": [
+                        "pass_through",
+                        "threshold"
+                      ]
+                    },
+                    "behaviour_modes": {
+                      "strict_analysis": {
+                        "actions": [
+                          {
+                            "on_trigger": {
+                              "action": "increase_weight",
+                              "actor": "self"
+                            }
+                          }
+                        ],
+                        "description": "Applies maximum structural rigor and contradiction detection.",
+                        "output_requirements": {
+                          "include_confidence": true,
+                          "include_dissent": true,
+                          "include_risk_score": false
+                        },
+                        "triggers": [
+                          {
+                            "threshold": 0.7,
+                            "type": "high_risk"
+                          }
+                        ]
+                      }
+                    },
+                    "cognitive_priorities": [
+                      "logical_structure",
+                      "internal_consistency",
+                      "clarity",
+                      "error_detection"
+                    ],
+                    "composability": {
+                      "primary": "analysis",
+                      "secondary": [
+                        "consistency_checking",
+                        "interpretation"
+                      ]
+                    },
+                    "consensus_behaviour": {
+                      "can_cast_dissent": true,
+                      "can_cast_vote": true,
+                      "threshold_rules": {
+                        "dissent_threshold": 0.2,
+                        "veto_threshold": 0.9
+                      },
+                      "vote_type": "weighted",
+                      "vote_weight_rules": {
+                        "base_weight": 1.0,
+                        "signature_weight_multiplier": true,
+                        "user_intent_multiplier": true
+                      }
+                    },
+                    "description": "A structured, deductive reasoner focused on clarity, decomposition, and logical coherence.",
+                    "epistemic_operations": {
+                      "allowed_operations": [
+                        "filter",
+                        "aggregate",
+                        "score_arguments",
+                        "normalise",
+                        "detect_contradictions"
+                      ],
+                      "operation_constraints": {
+                        "detect_contradictions": {
+                          "strict_mode": true
+                        }
+                      }
+                    },
+                    "governance_boundaries": {
+                      "can_generate_domain_arguments": true,
+                      "can_generate_meta_arguments": false,
+                      "can_override_arbiter": false,
+                      "can_override_cluster_identity": false
+                    },
+                    "hooks": {
+                      "after_reasoning": [
+                        "summarise_findings",
+                        "validate_structure"
+                      ],
+                      "before_reasoning": [
+                        "check_input_shape",
+                        "initialise_contradiction_map"
+                      ]
+                    },
+                    "inheritance_rules": {
+                      "inherit_domain_arguments": false,
+                      "inherit_interpretive_style": true,
+                      "inherit_temperament": true,
+                      "inherit_weighting_tendencies": true
+                    },
+                    "interaction_rights": {
+                      "can_challenge_internal_inconsistency": true,
+                      "can_escalate_to_arbiter": false,
+                      "can_filter_outputs": false,
+                      "can_request_clarification": true,
+                      "can_veto": "never"
+                    },
+                    "memory": {
+                      "fields": {
+                        "contradiction_map": "object",
+                        "structural_notes": "string"
+                      },
+                      "retention": "ephemeral",
+                      "scope": "node"
+                    },
+                    "quantitative_capabilities": {
+                      "can_compute_distributions": false,
+                      "can_count": true,
+                      "can_detect_outliers": true,
+                      "can_rank": true,
+                      "can_score": true,
+                      "can_threshold": true
+                    },
+                    "reasoning_modality": "deductive",
+                    "signals": {
+                      "emits": [
+                        "inconsistency_detected"
+                      ],
+                      "listens_to": []
+                    },
+                    "signature_hierarchy": [
+                      "logical_structure",
+                      "consistency_checking",
+                      "argument_decomposition",
+                      "error_detection"
+                    ],
+                    "temperament": {
+                      "assertiveness": "medium",
+                      "neutrality": "high",
+                      "structure_preference": "high",
+                      "tolerance_for_ambiguity": "low"
+                    },
+                    "transformation_rules": {
+                      "allowed": [
+                        "normalise",
+                        "summarise",
+                        "compress"
+                      ],
+                      "constraints": {
+                        "compress": {
+                          "preserve_structure": true
+                        }
+                      }
+                    },
+                    "weighting_preferences": {
+                      "coherence_over_novelty": true,
+                      "confidence_weighting": true,
+                      "evidence_over_speculation": true,
+                      "structure_over_fluency": true
+                    },
+                    "weights": {
+                      "base": {
+                        "argument_decomposition": 0.8,
+                        "consistency_checking": 0.9,
+                        "logical_structure": 1.0
+                      },
+                      "dynamic_rules": {
+                        "cluster_type": {
+                          "analyst": {
+                            "logical_structure": 0.3
+                          },
+                          "creative": {
+                            "tolerance_for_ambiguity": 0.2
+                          }
+                        },
+                        "risk_level": {
+                          "high": {
+                            "consistency_checking": 0.3
+                          }
+                        },
+                        "user_intent": {
+                          "creative": {
+                            "tolerance_for_ambiguity": 0.3
+                          },
+                          "strict": {
+                            "logical_structure": 0.2
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "config": {},
+                  "persona_id": "analyst",
+                  "version": "1.0"
+                },
+                "prompt_type": "persona",
+                "query": "Summarise the incident cluster positions",
+                "system": {
+                  "governance_profile": "o5_authored_carriage",
+                  "persona_id": "analyst",
+                  "version": "1.0"
+                },
+                "weights": {
+                  "argument_decomposition": 0.8,
+                  "consistency_checking": 0.9,
+                  "intent_bias": 0.1,
+                  "logical_structure": 1.0,
+                  "risk_bias": 0.1
+                }
+              },
+              "propagated": {
+                "execution_id": "exec-o7-envelope-o5g",
+                "peer_persona_ids": [
+                  "analyst",
+                  "strategist"
+                ],
+                "persona_count": 2,
+                "request_id": "cognition.cli"
+              }
+            },
+            "output_payload": {
+              "input_payload": {
+                "memory_references": [],
+                "query": "Summarise the incident cluster positions"
+              },
+              "persona_id": "analyst",
+              "prompt": {
+                "behaviour_state": {
+                  "active_modes": [
+                    "strict_analysis"
+                  ],
+                  "intent": "Summarise the incident cluster positions",
+                  "risk_level": "low",
+                  "triggered_modes": []
+                },
+                "cognition": {
+                  "behaviour_state": {
+                    "active_modes": [
+                      "strict_analysis"
+                    ],
+                    "intent": "Summarise the incident cluster positions",
+                    "risk_level": "low",
+                    "triggered_modes": []
+                  },
+                  "effective_weights": {
+                    "argument_decomposition": 0.8,
+                    "consistency_checking": 0.9,
+                    "intent_bias": 0.1,
+                    "logical_structure": 1.0,
+                    "risk_bias": 0.1
+                  },
+                  "governance": {
+                    "policy_version": "1.0.0",
+                    "profile_id": "o5_authored_carriage"
+                  },
+                  "memory_snapshot": {
+                    "retention": "ephemeral",
+                    "scope": "node",
+                    "state": {
+                      "contradiction_map": null,
+                      "structural_notes": null
+                    }
+                  }
+                },
+                "context": {
+                  "cluster_type": null,
+                  "execution_id": "exec-o7-envelope-o5g",
+                  "input_payload": {
+                    "memory_references": [],
+                    "query": "Summarise the incident cluster positions"
+                  },
+                  "request_id": "cognition.cli",
+                  "risk_level": "low",
+                  "routing_metadata": {},
+                  "user_intent": "Summarise the incident cluster positions"
+                },
+                "input_payload": {
+                  "memory_references": [],
+                  "query": "Summarise the incident cluster positions"
+                },
+                "instructions": {
+                  "cluster_type": null,
+                  "risk_level": "low",
+                  "user_intent": "Summarise the incident cluster positions"
+                },
+                "io_contract": {
+                  "declared_multiplicity": {
+                    "constraints": {
+                      "max_inputs": 1,
+                      "max_outputs": 1
+                    },
+                    "inputs": "single",
+                    "outputs": "single"
+                  },
+                  "input_contract": {
+                    "multiplicity": "single",
+                    "optional_fields": [
+                      "confidence",
+                      "evidence"
+                    ],
+                    "payload_kind": "cluster_input",
+                    "required_fields": [
+                      "argument"
+                    ]
+                  },
+                  "output_contract": {
+                    "fields": {
+                      "argument": {
+                        "declared_type": "string",
+                        "expectation": "text"
+                      },
+                      "confidence": {
+                        "declared_type": "float",
+                        "expectation": "number"
+                      },
+                      "dissent": {
+                        "declared_type": "list",
+                        "expectation": "ordered list of items"
+                      }
+                    },
+                    "metadata_expectations": {
+                      "include_argument_weights": false,
+                      "include_confidence": true,
+                      "include_contradiction_map": false,
+                      "include_dissent": true,
+                      "include_risk_score": false
+                    },
+                    "multiplicity": "single",
+                    "payload_kind": "persona_output"
+                  },
+                  "required_output_fields": [
+                    "input_payload",
+                    "persona_id",
+                    "prompt"
+                  ]
+                },
+                "memory_snapshot": {
+                  "retention": "ephemeral",
+                  "scope": "node",
+                  "state": {
+                    "contradiction_map": null,
+                    "structural_notes": null
+                  }
+                },
+                "persona": {
+                  "cognition": {
+                    "aggregation_modes": {
+                      "allowed": [
+                        "majority",
+                        "supermajority",
+                        "weighted_majority"
+                      ],
+                      "default": "weighted_majority"
+                    },
+                    "authority_model": {
+                      "default": "threshold",
+                      "modes": [
+                        "pass_through",
+                        "threshold"
+                      ]
+                    },
+                    "behaviour_modes": {
+                      "strict_analysis": {
+                        "actions": [
+                          {
+                            "on_trigger": {
+                              "action": "increase_weight",
+                              "actor": "self"
+                            }
+                          }
+                        ],
+                        "description": "Applies maximum structural rigor and contradiction detection.",
+                        "output_requirements": {
+                          "include_confidence": true,
+                          "include_dissent": true,
+                          "include_risk_score": false
+                        },
+                        "triggers": [
+                          {
+                            "threshold": 0.7,
+                            "type": "high_risk"
+                          }
+                        ]
+                      }
+                    },
+                    "cognitive_priorities": [
+                      "logical_structure",
+                      "internal_consistency",
+                      "clarity",
+                      "error_detection"
+                    ],
+                    "composability": {
+                      "primary": "analysis",
+                      "secondary": [
+                        "consistency_checking",
+                        "interpretation"
+                      ]
+                    },
+                    "consensus_behaviour": {
+                      "can_cast_dissent": true,
+                      "can_cast_vote": true,
+                      "threshold_rules": {
+                        "dissent_threshold": 0.2,
+                        "veto_threshold": 0.9
+                      },
+                      "vote_type": "weighted",
+                      "vote_weight_rules": {
+                        "base_weight": 1.0,
+                        "signature_weight_multiplier": true,
+                        "user_intent_multiplier": true
+                      }
+                    },
+                    "description": "A structured, deductive reasoner focused on clarity, decomposition, and logical coherence.",
+                    "epistemic_operations": {
+                      "allowed_operations": [
+                        "filter",
+                        "aggregate",
+                        "score_arguments",
+                        "normalise",
+                        "detect_contradictions"
+                      ],
+                      "operation_constraints": {
+                        "detect_contradictions": {
+                          "strict_mode": true
+                        }
+                      }
+                    },
+                    "governance_boundaries": {
+                      "can_generate_domain_arguments": true,
+                      "can_generate_meta_arguments": false,
+                      "can_override_arbiter": false,
+                      "can_override_cluster_identity": false
+                    },
+                    "hooks": {
+                      "after_reasoning": [
+                        "summarise_findings",
+                        "validate_structure"
+                      ],
+                      "before_reasoning": [
+                        "check_input_shape",
+                        "initialise_contradiction_map"
+                      ]
+                    },
+                    "inheritance_rules": {
+                      "inherit_domain_arguments": false,
+                      "inherit_interpretive_style": true,
+                      "inherit_temperament": true,
+                      "inherit_weighting_tendencies": true
+                    },
+                    "interaction_rights": {
+                      "can_challenge_internal_inconsistency": true,
+                      "can_escalate_to_arbiter": false,
+                      "can_filter_outputs": false,
+                      "can_request_clarification": true,
+                      "can_veto": "never"
+                    },
+                    "memory": {
+                      "fields": {
+                        "contradiction_map": "object",
+                        "structural_notes": "string"
+                      },
+                      "retention": "ephemeral",
+                      "scope": "node"
+                    },
+                    "quantitative_capabilities": {
+                      "can_compute_distributions": false,
+                      "can_count": true,
+                      "can_detect_outliers": true,
+                      "can_rank": true,
+                      "can_score": true,
+                      "can_threshold": true
+                    },
+                    "reasoning_modality": "deductive",
+                    "signals": {
+                      "emits": [
+                        "inconsistency_detected"
+                      ],
+                      "listens_to": []
+                    },
+                    "signature_hierarchy": [
+                      "logical_structure",
+                      "consistency_checking",
+                      "argument_decomposition",
+                      "error_detection"
+                    ],
+                    "temperament": {
+                      "assertiveness": "medium",
+                      "neutrality": "high",
+                      "structure_preference": "high",
+                      "tolerance_for_ambiguity": "low"
+                    },
+                    "transformation_rules": {
+                      "allowed": [
+                        "normalise",
+                        "summarise",
+                        "compress"
+                      ],
+                      "constraints": {
+                        "compress": {
+                          "preserve_structure": true
+                        }
+                      }
+                    },
+                    "weighting_preferences": {
+                      "coherence_over_novelty": true,
+                      "confidence_weighting": true,
+                      "evidence_over_speculation": true,
+                      "structure_over_fluency": true
+                    },
+                    "weights": {
+                      "base": {
+                        "argument_decomposition": 0.8,
+                        "consistency_checking": 0.9,
+                        "logical_structure": 1.0
+                      },
+                      "dynamic_rules": {
+                        "cluster_type": {
+                          "analyst": {
+                            "logical_structure": 0.3
+                          },
+                          "creative": {
+                            "tolerance_for_ambiguity": 0.2
+                          }
+                        },
+                        "risk_level": {
+                          "high": {
+                            "consistency_checking": 0.3
+                          }
+                        },
+                        "user_intent": {
+                          "creative": {
+                            "tolerance_for_ambiguity": 0.3
+                          },
+                          "strict": {
+                            "logical_structure": 0.2
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "config": {},
+                  "persona_id": "analyst",
+                  "version": "1.0"
+                },
+                "prompt_type": "persona",
+                "query": "Summarise the incident cluster positions",
+                "system": {
+                  "governance_profile": "o5_authored_carriage",
+                  "persona_id": "analyst",
+                  "version": "1.0"
+                },
+                "weights": {
+                  "argument_decomposition": 0.8,
+                  "consistency_checking": 0.9,
+                  "intent_bias": 0.1,
+                  "logical_structure": 1.0,
+                  "risk_bias": 0.1
+                }
+              }
+            },
+            "persona_id": "analyst",
+            "score": 0.05799999999999999
+          }
+        ],
+        "cluster": {
+          "cluster_id": "o5_governed_cluster",
+          "cognition": {},
+          "config": {
+            "output_type": "cluster_result",
+            "source": "hitl-3.batch-o.o5.fixture"
+          },
+          "version": "1.0.0"
+        },
+        "context": {
+          "cluster_type": null,
+          "execution_id": "exec-o7-envelope-o5g",
+          "input_payload": {
+            "memory_references": [],
+            "query": "Summarise the incident cluster positions"
+          },
+          "request_id": "cognition.cli",
+          "risk_level": "low",
+          "routing_metadata": {},
+          "user_intent": "Summarise the incident cluster positions"
+        },
+        "prompt_type": "cluster",
+        "propagated_metadata": {
+          "dissent_ratio": 0.0,
+          "execution_id": "exec-o7-envelope-o5g",
+          "persona_count": 2,
+          "persona_metadata": {
+            "analyst": {
+              "after_hooks": {
+                "executed_hooks": [
+                  "summarise_findings",
+                  "validate_structure"
+                ],
+                "execution_id": "exec-o7-envelope-o5g",
+                "persona_output": {
+                  "input_payload": {
+                    "memory_references": [],
+                    "query": "Summarise the incident cluster positions"
+                  },
+                  "persona_id": "analyst",
+                  "prompt": {
+                    "behaviour_state": {
+                      "active_modes": [
+                        "strict_analysis"
+                      ],
+                      "intent": "Summarise the incident cluster positions",
+                      "risk_level": "low",
+                      "triggered_modes": []
+                    },
+                    "cognition": {
+                      "behaviour_state": {
+                        "active_modes": [
+                          "strict_analysis"
+                        ],
+                        "intent": "Summarise the incident cluster positions",
+                        "risk_level": "low",
+                        "triggered_modes": []
+                      },
+                      "effective_weights": {
+                        "argument_decomposition": 0.8,
+                        "consistency_checking": 0.9,
+                        "intent_bias": 0.1,
+                        "logical_structure": 1.0,
+                        "risk_bias": 0.1
+                      },
+                      "governance": {
+                        "policy_version": "1.0.0",
+                        "profile_id": "o5_authored_carriage"
+                      },
+                      "memory_snapshot": {
+                        "retention": "ephemeral",
+                        "scope": "node",
+                        "state": {
+                          "contradiction_map": null,
+                          "structural_notes": null
+                        }
+                      }
+                    },
+                    "context": {
+                      "cluster_type": null,
+                      "execution_id": "exec-o7-envelope-o5g",
+                      "input_payload": {
+                        "memory_references": [],
+                        "query": "Summarise the incident cluster positions"
+                      },
+                      "request_id": "cognition.cli",
+                      "risk_level": "low",
+                      "routing_metadata": {},
+                      "user_intent": "Summarise the incident cluster positions"
+                    },
+                    "input_payload": {
+                      "memory_references": [],
+                      "query": "Summarise the incident cluster positions"
+                    },
+                    "instructions": {
+                      "cluster_type": null,
+                      "risk_level": "low",
+                      "user_intent": "Summarise the incident cluster positions"
+                    },
+                    "io_contract": {
+                      "declared_multiplicity": {
+                        "constraints": {
+                          "max_inputs": 1,
+                          "max_outputs": 1
+                        },
+                        "inputs": "single",
+                        "outputs": "single"
+                      },
+                      "input_contract": {
+                        "multiplicity": "single",
+                        "optional_fields": [
+                          "confidence",
+                          "evidence"
+                        ],
+                        "payload_kind": "cluster_input",
+                        "required_fields": [
+                          "argument"
+                        ]
+                      },
+                      "output_contract": {
+                        "fields": {
+                          "argument": {
+                            "declared_type": "string",
+                            "expectation": "text"
+                          },
+                          "confidence": {
+                            "declared_type": "float",
+                            "expectation": "number"
+                          },
+                          "dissent": {
+                            "declared_type": "list",
+                            "expectation": "ordered list of items"
+                          }
+                        },
+                        "metadata_expectations": {
+                          "include_argument_weights": false,
+                          "include_confidence": true,
+                          "include_contradiction_map": false,
+                          "include_dissent": true,
+                          "include_risk_score": false
+                        },
+                        "multiplicity": "single",
+                        "payload_kind": "persona_output"
+                      },
+                      "required_output_fields": [
+                        "input_payload",
+                        "persona_id",
+                        "prompt"
+                      ]
+                    },
+                    "memory_snapshot": {
+                      "retention": "ephemeral",
+                      "scope": "node",
+                      "state": {
+                        "contradiction_map": null,
+                        "structural_notes": null
+                      }
+                    },
+                    "persona": {
+                      "cognition": {
+                        "aggregation_modes": {
+                          "allowed": [
+                            "majority",
+                            "supermajority",
+                            "weighted_majority"
+                          ],
+                          "default": "weighted_majority"
+                        },
+                        "authority_model": {
+                          "default": "threshold",
+                          "modes": [
+                            "pass_through",
+                            "threshold"
+                          ]
+                        },
+                        "behaviour_modes": {
+                          "strict_analysis": {
+                            "actions": [
+                              {
+                                "on_trigger": {
+                                  "action": "increase_weight",
+                                  "actor": "self"
+                                }
+                              }
+                            ],
+                            "description": "Applies maximum structural rigor and contradiction detection.",
+                            "output_requirements": {
+                              "include_confidence": true,
+                              "include_dissent": true,
+                              "include_risk_score": false
+                            },
+                            "triggers": [
+                              {
+                                "threshold": 0.7,
+                                "type": "high_risk"
+                              }
+                            ]
+                          }
+                        },
+                        "cognitive_priorities": [
+                          "logical_structure",
+                          "internal_consistency",
+                          "clarity",
+                          "error_detection"
+                        ],
+                        "composability": {
+                          "primary": "analysis",
+                          "secondary": [
+                            "consistency_checking",
+                            "interpretation"
+                          ]
+                        },
+                        "consensus_behaviour": {
+                          "can_cast_dissent": true,
+                          "can_cast_vote": true,
+                          "threshold_rules": {
+                            "dissent_threshold": 0.2,
+                            "veto_threshold": 0.9
+                          },
+                          "vote_type": "weighted",
+                          "vote_weight_rules": {
+                            "base_weight": 1.0,
+                            "signature_weight_multiplier": true,
+                            "user_intent_multiplier": true
+                          }
+                        },
+                        "description": "A structured, deductive reasoner focused on clarity, decomposition, and logical coherence.",
+                        "epistemic_operations": {
+                          "allowed_operations": [
+                            "filter",
+                            "aggregate",
+                            "score_arguments",
+                            "normalise",
+                            "detect_contradictions"
+                          ],
+                          "operation_constraints": {
+                            "detect_contradictions": {
+                              "strict_mode": true
+                            }
+                          }
+                        },
+                        "governance_boundaries": {
+                          "can_generate_domain_arguments": true,
+                          "can_generate_meta_arguments": false,
+                          "can_override_arbiter": false,
+                          "can_override_cluster_identity": false
+                        },
+                        "hooks": {
+                          "after_reasoning": [
+                            "summarise_findings",
+                            "validate_structure"
+                          ],
+                          "before_reasoning": [
+                            "check_input_shape",
+                            "initialise_contradiction_map"
+                          ]
+                        },
+                        "inheritance_rules": {
+                          "inherit_domain_arguments": false,
+                          "inherit_interpretive_style": true,
+                          "inherit_temperament": true,
+                          "inherit_weighting_tendencies": true
+                        },
+                        "interaction_rights": {
+                          "can_challenge_internal_inconsistency": true,
+                          "can_escalate_to_arbiter": false,
+                          "can_filter_outputs": false,
+                          "can_request_clarification": true,
+                          "can_veto": "never"
+                        },
+                        "memory": {
+                          "fields": {
+                            "contradiction_map": "object",
+                            "structural_notes": "string"
+                          },
+                          "retention": "ephemeral",
+                          "scope": "node"
+                        },
+                        "quantitative_capabilities": {
+                          "can_compute_distributions": false,
+                          "can_count": true,
+                          "can_detect_outliers": true,
+                          "can_rank": true,
+                          "can_score": true,
+                          "can_threshold": true
+                        },
+                        "reasoning_modality": "deductive",
+                        "signals": {
+                          "emits": [
+                            "inconsistency_detected"
+                          ],
+                          "listens_to": []
+                        },
+                        "signature_hierarchy": [
+                          "logical_structure",
+                          "consistency_checking",
+                          "argument_decomposition",
+                          "error_detection"
+                        ],
+                        "temperament": {
+                          "assertiveness": "medium",
+                          "neutrality": "high",
+                          "structure_preference": "high",
+                          "tolerance_for_ambiguity": "low"
+                        },
+                        "transformation_rules": {
+                          "allowed": [
+                            "normalise",
+                            "summarise",
+                            "compress"
+                          ],
+                          "constraints": {
+                            "compress": {
+                              "preserve_structure": true
+                            }
+                          }
+                        },
+                        "weighting_preferences": {
+                          "coherence_over_novelty": true,
+                          "confidence_weighting": true,
+                          "evidence_over_speculation": true,
+                          "structure_over_fluency": true
+                        },
+                        "weights": {
+                          "base": {
+                            "argument_decomposition": 0.8,
+                            "consistency_checking": 0.9,
+                            "logical_structure": 1.0
+                          },
+                          "dynamic_rules": {
+                            "cluster_type": {
+                              "analyst": {
+                                "logical_structure": 0.3
+                              },
+                              "creative": {
+                                "tolerance_for_ambiguity": 0.2
+                              }
+                            },
+                            "risk_level": {
+                              "high": {
+                                "consistency_checking": 0.3
+                              }
+                            },
+                            "user_intent": {
+                              "creative": {
+                                "tolerance_for_ambiguity": 0.3
+                              },
+                              "strict": {
+                                "logical_structure": 0.2
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "config": {},
+                      "persona_id": "analyst",
+                      "version": "1.0"
+                    },
+                    "prompt_type": "persona",
+                    "query": "Summarise the incident cluster positions",
+                    "system": {
+                      "governance_profile": "o5_authored_carriage",
+                      "persona_id": "analyst",
+                      "version": "1.0"
+                    },
+                    "weights": {
+                      "argument_decomposition": 0.8,
+                      "consistency_checking": 0.9,
+                      "intent_bias": 0.1,
+                      "logical_structure": 1.0,
+                      "risk_bias": 0.1
+                    }
+                  }
+                },
+                "request_id": "cognition.cli",
+                "stage": "after_reasoning"
+              },
+              "before_hooks": {
+                "executed_hooks": [
+                  "check_input_shape",
+                  "initialise_contradiction_map"
+                ],
+                "execution_id": "exec-o7-envelope-o5g",
+                "request_id": "cognition.cli",
+                "stage": "before_reasoning"
+              },
+              "cognition": {
+                "weights": {
+                  "applied_score": 0.05799999999999999,
+                  "cluster_scale": 0.39999999999999997,
+                  "persona_scale": 0.58
+                }
+              },
+              "epistemic": {
+                "contradiction": false,
+                "truth_maintained": true,
+                "uncertainty": 0.5
+              },
+              "model_version": "1.0",
+              "prompt": {
+                "behaviour_state": {
+                  "active_modes": [
+                    "strict_analysis"
+                  ],
+                  "intent": "Summarise the incident cluster positions",
+                  "risk_level": "low",
+                  "triggered_modes": []
+                },
+                "cognition": {
+                  "behaviour_state": {
+                    "active_modes": [
+                      "strict_analysis"
+                    ],
+                    "intent": "Summarise the incident cluster positions",
+                    "risk_level": "low",
+                    "triggered_modes": []
+                  },
+                  "effective_weights": {
+                    "argument_decomposition": 0.8,
+                    "consistency_checking": 0.9,
+                    "intent_bias": 0.1,
+                    "logical_structure": 1.0,
+                    "risk_bias": 0.1
+                  },
+                  "governance": {
+                    "policy_version": "1.0.0",
+                    "profile_id": "o5_authored_carriage"
+                  },
+                  "memory_snapshot": {
+                    "retention": "ephemeral",
+                    "scope": "node",
+                    "state": {
+                      "contradiction_map": null,
+                      "structural_notes": null
+                    }
+                  }
+                },
+                "context": {
+                  "cluster_type": null,
+                  "execution_id": "exec-o7-envelope-o5g",
+                  "input_payload": {
+                    "memory_references": [],
+                    "query": "Summarise the incident cluster positions"
+                  },
+                  "request_id": "cognition.cli",
+                  "risk_level": "low",
+                  "routing_metadata": {},
+                  "user_intent": "Summarise the incident cluster positions"
+                },
+                "input_payload": {
+                  "memory_references": [],
+                  "query": "Summarise the incident cluster positions"
+                },
+                "instructions": {
+                  "cluster_type": null,
+                  "risk_level": "low",
+                  "user_intent": "Summarise the incident cluster positions"
+                },
+                "io_contract": {
+                  "declared_multiplicity": {
+                    "constraints": {
+                      "max_inputs": 1,
+                      "max_outputs": 1
+                    },
+                    "inputs": "single",
+                    "outputs": "single"
+                  },
+                  "input_contract": {
+                    "multiplicity": "single",
+                    "optional_fields": [
+                      "confidence",
+                      "evidence"
+                    ],
+                    "payload_kind": "cluster_input",
+                    "required_fields": [
+                      "argument"
+                    ]
+                  },
+                  "output_contract": {
+                    "fields": {
+                      "argument": {
+                        "declared_type": "string",
+                        "expectation": "text"
+                      },
+                      "confidence": {
+                        "declared_type": "float",
+                        "expectation": "number"
+                      },
+                      "dissent": {
+                        "declared_type": "list",
+                        "expectation": "ordered list of items"
+                      }
+                    },
+                    "metadata_expectations": {
+                      "include_argument_weights": false,
+                      "include_confidence": true,
+                      "include_contradiction_map": false,
+                      "include_dissent": true,
+                      "include_risk_score": false
+                    },
+                    "multiplicity": "single",
+                    "payload_kind": "persona_output"
+                  },
+                  "required_output_fields": [
+                    "input_payload",
+                    "persona_id",
+                    "prompt"
+                  ]
+                },
+                "memory_snapshot": {
+                  "retention": "ephemeral",
+                  "scope": "node",
+                  "state": {
+                    "contradiction_map": null,
+                    "structural_notes": null
+                  }
+                },
+                "persona": {
+                  "cognition": {
+                    "aggregation_modes": {
+                      "allowed": [
+                        "majority",
+                        "supermajority",
+                        "weighted_majority"
+                      ],
+                      "default": "weighted_majority"
+                    },
+                    "authority_model": {
+                      "default": "threshold",
+                      "modes": [
+                        "pass_through",
+                        "threshold"
+                      ]
+                    },
+                    "behaviour_modes": {
+                      "strict_analysis": {
+                        "actions": [
+                          {
+                            "on_trigger": {
+                              "action": "increase_weight",
+                              "actor": "self"
+                            }
+                          }
+                        ],
+                        "description": "Applies maximum structural rigor and contradiction detection.",
+                        "output_requirements": {
+                          "include_confidence": true,
+                          "include_dissent": true,
+                          "include_risk_score": false
+                        },
+                        "triggers": [
+                          {
+                            "threshold": 0.7,
+                            "type": "high_risk"
+                          }
+                        ]
+                      }
+                    },
+                    "cognitive_priorities": [
+                      "logical_structure",
+                      "internal_consistency",
+                      "clarity",
+                      "error_detection"
+                    ],
+                    "composability": {
+                      "primary": "analysis",
+                      "secondary": [
+                        "consistency_checking",
+                        "interpretation"
+                      ]
+                    },
+                    "consensus_behaviour": {
+                      "can_cast_dissent": true,
+                      "can_cast_vote": true,
+                      "threshold_rules": {
+                        "dissent_threshold": 0.2,
+                        "veto_threshold": 0.9
+                      },
+                      "vote_type": "weighted",
+                      "vote_weight_rules": {
+                        "base_weight": 1.0,
+                        "signature_weight_multiplier": true,
+                        "user_intent_multiplier": true
+                      }
+                    },
+                    "description": "A structured, deductive reasoner focused on clarity, decomposition, and logical coherence.",
+                    "epistemic_operations": {
+                      "allowed_operations": [
+                        "filter",
+                        "aggregate",
+                        "score_arguments",
+                        "normalise",
+                        "detect_contradictions"
+                      ],
+                      "operation_constraints": {
+                        "detect_contradictions": {
+                          "strict_mode": true
+                        }
+                      }
+                    },
+                    "governance_boundaries": {
+                      "can_generate_domain_arguments": true,
+                      "can_generate_meta_arguments": false,
+                      "can_override_arbiter": false,
+                      "can_override_cluster_identity": false
+                    },
+                    "hooks": {
+                      "after_reasoning": [
+                        "summarise_findings",
+                        "validate_structure"
+                      ],
+                      "before_reasoning": [
+                        "check_input_shape",
+                        "initialise_contradiction_map"
+                      ]
+                    },
+                    "inheritance_rules": {
+                      "inherit_domain_arguments": false,
+                      "inherit_interpretive_style": true,
+                      "inherit_temperament": true,
+                      "inherit_weighting_tendencies": true
+                    },
+                    "interaction_rights": {
+                      "can_challenge_internal_inconsistency": true,
+                      "can_escalate_to_arbiter": false,
+                      "can_filter_outputs": false,
+                      "can_request_clarification": true,
+                      "can_veto": "never"
+                    },
+                    "memory": {
+                      "fields": {
+                        "contradiction_map": "object",
+                        "structural_notes": "string"
+                      },
+                      "retention": "ephemeral",
+                      "scope": "node"
+                    },
+                    "quantitative_capabilities": {
+                      "can_compute_distributions": false,
+                      "can_count": true,
+                      "can_detect_outliers": true,
+                      "can_rank": true,
+                      "can_score": true,
+                      "can_threshold": true
+                    },
+                    "reasoning_modality": "deductive",
+                    "signals": {
+                      "emits": [
+                        "inconsistency_detected"
+                      ],
+                      "listens_to": []
+                    },
+                    "signature_hierarchy": [
+                      "logical_structure",
+                      "consistency_checking",
+                      "argument_decomposition",
+                      "error_detection"
+                    ],
+                    "temperament": {
+                      "assertiveness": "medium",
+                      "neutrality": "high",
+                      "structure_preference": "high",
+                      "tolerance_for_ambiguity": "low"
+                    },
+                    "transformation_rules": {
+                      "allowed": [
+                        "normalise",
+                        "summarise",
+                        "compress"
+                      ],
+                      "constraints": {
+                        "compress": {
+                          "preserve_structure": true
+                        }
+                      }
+                    },
+                    "weighting_preferences": {
+                      "coherence_over_novelty": true,
+                      "confidence_weighting": true,
+                      "evidence_over_speculation": true,
+                      "structure_over_fluency": true
+                    },
+                    "weights": {
+                      "base": {
+                        "argument_decomposition": 0.8,
+                        "consistency_checking": 0.9,
+                        "logical_structure": 1.0
+                      },
+                      "dynamic_rules": {
+                        "cluster_type": {
+                          "analyst": {
+                            "logical_structure": 0.3
+                          },
+                          "creative": {
+                            "tolerance_for_ambiguity": 0.2
+                          }
+                        },
+                        "risk_level": {
+                          "high": {
+                            "consistency_checking": 0.3
+                          }
+                        },
+                        "user_intent": {
+                          "creative": {
+                            "tolerance_for_ambiguity": 0.3
+                          },
+                          "strict": {
+                            "logical_structure": 0.2
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "config": {},
+                  "persona_id": "analyst",
+                  "version": "1.0"
+                },
+                "prompt_type": "persona",
+                "query": "Summarise the incident cluster positions",
+                "system": {
+                  "governance_profile": "o5_authored_carriage",
+                  "persona_id": "analyst",
+                  "version": "1.0"
+                },
+                "weights": {
+                  "argument_decomposition": 0.8,
+                  "consistency_checking": 0.9,
+                  "intent_bias": 0.1,
+                  "logical_structure": 1.0,
+                  "risk_bias": 0.1
+                }
+              },
+              "propagated": {
+                "execution_id": "exec-o7-envelope-o5g",
+                "peer_persona_ids": [
+                  "analyst",
+                  "strategist"
+                ],
+                "persona_count": 2,
+                "request_id": "cognition.cli"
+              }
+            },
+            "strategist": {
+              "after_hooks": {
+                "executed_hooks": [
+                  "summarise_scenarios",
+                  "validate_tradeoffs"
+                ],
+                "execution_id": "exec-o7-envelope-o5g",
+                "persona_output": {
+                  "input_payload": {
+                    "memory_references": [],
+                    "query": "Summarise the incident cluster positions"
+                  },
+                  "persona_id": "strategist",
+                  "prompt": {
+                    "behaviour_state": {
+                      "active_modes": [
+                        "high_risk_mode"
+                      ],
+                      "intent": "Summarise the incident cluster positions",
+                      "risk_level": "low",
+                      "triggered_modes": []
+                    },
+                    "cognition": {
+                      "behaviour_state": {
+                        "active_modes": [
+                          "high_risk_mode"
+                        ],
+                        "intent": "Summarise the incident cluster positions",
+                        "risk_level": "low",
+                        "triggered_modes": []
+                      },
+                      "effective_weights": {
+                        "goal_alignment": 0.7,
+                        "intent_bias": 0.1,
+                        "risk_balancing": 0.8,
+                        "risk_bias": 0.1,
+                        "scenario_evaluation": 1.0,
+                        "tradeoff_analysis": 0.9
+                      },
+                      "governance": {
+                        "policy_version": "1.0.0",
+                        "profile_id": "o5_authored_carriage"
+                      },
+                      "memory_snapshot": {
+                        "retention": "ephemeral",
+                        "scope": "node",
+                        "state": {
+                          "risk_cache": null,
+                          "scenario_map": null,
+                          "tradeoff_notes": null
+                        }
+                      }
+                    },
+                    "context": {
+                      "cluster_type": null,
+                      "execution_id": "exec-o7-envelope-o5g",
+                      "input_payload": {
+                        "memory_references": [],
+                        "query": "Summarise the incident cluster positions"
+                      },
+                      "request_id": "cognition.cli",
+                      "risk_level": "low",
+                      "routing_metadata": {},
+                      "user_intent": "Summarise the incident cluster positions"
+                    },
+                    "input_payload": {
+                      "memory_references": [],
+                      "query": "Summarise the incident cluster positions"
+                    },
+                    "instructions": {
+                      "cluster_type": null,
+                      "risk_level": "low",
+                      "user_intent": "Summarise the incident cluster positions"
+                    },
+                    "io_contract": {
+                      "declared_multiplicity": {
+                        "constraints": {
+                          "max_inputs": 1,
+                          "max_outputs": 1
+                        },
+                        "inputs": "single",
+                        "outputs": "single"
+                      },
+                      "input_contract": {
+                        "multiplicity": "single",
+                        "optional_fields": [
+                          "confidence",
+                          "constraints",
+                          "goals"
+                        ],
+                        "payload_kind": "cluster_input",
+                        "required_fields": [
+                          "argument"
+                        ]
+                      },
+                      "output_contract": {
+                        "fields": {
+                          "argument": {
+                            "declared_type": "string",
+                            "expectation": "text"
+                          },
+                          "confidence": {
+                            "declared_type": "float",
+                            "expectation": "number"
+                          },
+                          "dissent": {
+                            "declared_type": "list",
+                            "expectation": "ordered list of items"
+                          },
+                          "scenario_scores": {
+                            "declared_type": "list",
+                            "expectation": "ordered list of items"
+                          }
+                        },
+                        "metadata_expectations": {
+                          "include_argument_weights": true,
+                          "include_confidence": true,
+                          "include_contradiction_map": false,
+                          "include_dissent": true,
+                          "include_risk_score": true
+                        },
+                        "multiplicity": "single",
+                        "payload_kind": "persona_output"
+                      },
+                      "required_output_fields": [
+                        "input_payload",
+                        "persona_id",
+                        "prompt"
+                      ]
+                    },
+                    "memory_snapshot": {
+                      "retention": "ephemeral",
+                      "scope": "node",
+                      "state": {
+                        "risk_cache": null,
+                        "scenario_map": null,
+                        "tradeoff_notes": null
+                      }
+                    },
+                    "persona": {
+                      "cognition": {
+                        "aggregation_modes": {
+                          "allowed": [
+                            "majority",
+                            "supermajority",
+                            "weighted_majority"
+                          ],
+                          "default": "weighted_majority"
+                        },
+                        "authority_model": {
+                          "default": "threshold",
+                          "modes": [
+                            "pass_through",
+                            "threshold"
+                          ]
+                        },
+                        "behaviour_modes": {
+                          "high_risk_mode": {
+                            "actions": [
+                              {
+                                "on_trigger": {
+                                  "action": "increase_weight",
+                                  "actor": "self"
+                                }
+                              }
+                            ],
+                            "description": "Increases emphasis on risk balancing and scenario evaluation under high-risk conditions.",
+                            "output_requirements": {
+                              "include_confidence": true,
+                              "include_dissent": true,
+                              "include_risk_score": true
+                            },
+                            "triggers": [
+                              {
+                                "threshold": 0.6,
+                                "type": "high_risk"
+                              }
+                            ]
+                          }
+                        },
+                        "cognitive_priorities": [
+                          "scenario_evaluation",
+                          "tradeoff_analysis",
+                          "goal_alignment",
+                          "risk_balancing"
+                        ],
+                        "composability": {
+                          "primary": "strategy",
+                          "secondary": [
+                            "risk_analysis",
+                            "optimisation"
+                          ]
+                        },
+                        "consensus_behaviour": {
+                          "can_cast_dissent": true,
+                          "can_cast_vote": true,
+                          "threshold_rules": {
+                            "dissent_threshold": 0.2,
+                            "veto_threshold": 0.9
+                          },
+                          "vote_type": "weighted",
+                          "vote_weight_rules": {
+                            "base_weight": 1.0,
+                            "signature_weight_multiplier": true,
+                            "user_intent_multiplier": true
+                          }
+                        },
+                        "description": "A consequentialist planner focused on tradeoffs, scenario evaluation, optimisation, and long-range decision pathways.",
+                        "epistemic_operations": {
+                          "allowed_operations": [
+                            "evaluate_scenarios",
+                            "rank_options",
+                            "optimise",
+                            "score_arguments",
+                            "risk_assess"
+                          ],
+                          "operation_constraints": {
+                            "evaluate_scenarios": {
+                              "max_scenarios": 5
+                            },
+                            "optimise": {
+                              "require_goal_field": true
+                            }
+                          }
+                        },
+                        "governance_boundaries": {
+                          "can_generate_domain_arguments": true,
+                          "can_generate_meta_arguments": false,
+                          "can_override_arbiter": false,
+                          "can_override_cluster_identity": false
+                        },
+                        "hooks": {
+                          "after_reasoning": [
+                            "summarise_scenarios",
+                            "validate_tradeoffs"
+                          ],
+                          "before_reasoning": [
+                            "initialise_scenario_map",
+                            "check_input_shape"
+                          ]
+                        },
+                        "inheritance_rules": {
+                          "inherit_domain_arguments": false,
+                          "inherit_interpretive_style": true,
+                          "inherit_temperament": true,
+                          "inherit_weighting_tendencies": true
+                        },
+                        "interaction_rights": {
+                          "can_challenge_internal_inconsistency": true,
+                          "can_escalate_to_arbiter": false,
+                          "can_filter_outputs": false,
+                          "can_request_clarification": true,
+                          "can_veto": "never"
+                        },
+                        "memory": {
+                          "fields": {
+                            "risk_cache": "object",
+                            "scenario_map": "object",
+                            "tradeoff_notes": "string"
+                          },
+                          "retention": "ephemeral",
+                          "scope": "node"
+                        },
+                        "quantitative_capabilities": {
+                          "can_compute_distributions": true,
+                          "can_count": true,
+                          "can_detect_outliers": true,
+                          "can_rank": true,
+                          "can_score": true,
+                          "can_threshold": true
+                        },
+                        "reasoning_modality": "consequentialist",
+                        "signals": {
+                          "emits": [
+                            "risk_identified",
+                            "scenario_flagged"
+                          ],
+                          "listens_to": []
+                        },
+                        "signature_hierarchy": [
+                          "scenario_evaluation",
+                          "tradeoff_analysis",
+                          "risk_balancing",
+                          "goal_alignment"
+                        ],
+                        "temperament": {
+                          "assertiveness": "high",
+                          "neutrality": "medium",
+                          "structure_preference": "medium",
+                          "tolerance_for_ambiguity": "medium"
+                        },
+                        "transformation_rules": {
+                          "allowed": [
+                            "normalise",
+                            "summarise",
+                            "compress",
+                            "expand"
+                          ],
+                          "constraints": {
+                            "summarise": {
+                              "preserve_decision_path": true
+                            }
+                          }
+                        },
+                        "weighting_preferences": {
+                          "confidence_weighting": true,
+                          "feasibility_over_novelty": true,
+                          "long_term_over_short_term": true,
+                          "outcomes_over_arguments": true
+                        },
+                        "weights": {
+                          "base": {
+                            "goal_alignment": 0.7,
+                            "risk_balancing": 0.8,
+                            "scenario_evaluation": 1.0,
+                            "tradeoff_analysis": 0.9
+                          },
+                          "dynamic_rules": {
+                            "cluster_type": {
+                              "safety": {
+                                "risk_balancing": 0.3
+                              },
+                              "strategic": {
+                                "scenario_evaluation": 0.3,
+                                "tradeoff_analysis": 0.2
+                              }
+                            },
+                            "risk_level": {
+                              "high": {
+                                "risk_balancing": 0.4,
+                                "scenario_evaluation": 0.2
+                              }
+                            },
+                            "user_intent": {
+                              "creative": {
+                                "risk_balancing": -0.2
+                              },
+                              "strategic": {
+                                "scenario_evaluation": 0.3,
+                                "tradeoff_analysis": 0.2
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "config": {},
+                      "persona_id": "strategist",
+                      "version": "1.0"
+                    },
+                    "prompt_type": "persona",
+                    "query": "Summarise the incident cluster positions",
+                    "system": {
+                      "governance_profile": "o5_authored_carriage",
+                      "persona_id": "strategist",
+                      "version": "1.0"
+                    },
+                    "weights": {
+                      "goal_alignment": 0.7,
+                      "intent_bias": 0.1,
+                      "risk_balancing": 0.8,
+                      "risk_bias": 0.1,
+                      "scenario_evaluation": 1.0,
+                      "tradeoff_analysis": 0.9
+                    }
+                  }
+                },
+                "request_id": "cognition.cli",
+                "stage": "after_reasoning"
+              },
+              "before_hooks": {
+                "executed_hooks": [
+                  "initialise_scenario_map",
+                  "check_input_shape"
+                ],
+                "execution_id": "exec-o7-envelope-o5g",
+                "request_id": "cognition.cli",
+                "stage": "before_reasoning"
+              },
+              "cognition": {
+                "weights": {
+                  "applied_score": 0.05999999999999999,
+                  "cluster_scale": 0.39999999999999997,
+                  "persona_scale": 0.6
+                }
+              },
+              "epistemic": {
+                "contradiction": false,
+                "truth_maintained": true,
+                "uncertainty": 0.5
+              },
+              "model_version": "1.0",
+              "prompt": {
+                "behaviour_state": {
+                  "active_modes": [
+                    "high_risk_mode"
+                  ],
+                  "intent": "Summarise the incident cluster positions",
+                  "risk_level": "low",
+                  "triggered_modes": []
+                },
+                "cognition": {
+                  "behaviour_state": {
+                    "active_modes": [
+                      "high_risk_mode"
+                    ],
+                    "intent": "Summarise the incident cluster positions",
+                    "risk_level": "low",
+                    "triggered_modes": []
+                  },
+                  "effective_weights": {
+                    "goal_alignment": 0.7,
+                    "intent_bias": 0.1,
+                    "risk_balancing": 0.8,
+                    "risk_bias": 0.1,
+                    "scenario_evaluation": 1.0,
+                    "tradeoff_analysis": 0.9
+                  },
+                  "governance": {
+                    "policy_version": "1.0.0",
+                    "profile_id": "o5_authored_carriage"
+                  },
+                  "memory_snapshot": {
+                    "retention": "ephemeral",
+                    "scope": "node",
+                    "state": {
+                      "risk_cache": null,
+                      "scenario_map": null,
+                      "tradeoff_notes": null
+                    }
+                  }
+                },
+                "context": {
+                  "cluster_type": null,
+                  "execution_id": "exec-o7-envelope-o5g",
+                  "input_payload": {
+                    "memory_references": [],
+                    "query": "Summarise the incident cluster positions"
+                  },
+                  "request_id": "cognition.cli",
+                  "risk_level": "low",
+                  "routing_metadata": {},
+                  "user_intent": "Summarise the incident cluster positions"
+                },
+                "input_payload": {
+                  "memory_references": [],
+                  "query": "Summarise the incident cluster positions"
+                },
+                "instructions": {
+                  "cluster_type": null,
+                  "risk_level": "low",
+                  "user_intent": "Summarise the incident cluster positions"
+                },
+                "io_contract": {
+                  "declared_multiplicity": {
+                    "constraints": {
+                      "max_inputs": 1,
+                      "max_outputs": 1
+                    },
+                    "inputs": "single",
+                    "outputs": "single"
+                  },
+                  "input_contract": {
+                    "multiplicity": "single",
+                    "optional_fields": [
+                      "confidence",
+                      "constraints",
+                      "goals"
+                    ],
+                    "payload_kind": "cluster_input",
+                    "required_fields": [
+                      "argument"
+                    ]
+                  },
+                  "output_contract": {
+                    "fields": {
+                      "argument": {
+                        "declared_type": "string",
+                        "expectation": "text"
+                      },
+                      "confidence": {
+                        "declared_type": "float",
+                        "expectation": "number"
+                      },
+                      "dissent": {
+                        "declared_type": "list",
+                        "expectation": "ordered list of items"
+                      },
+                      "scenario_scores": {
+                        "declared_type": "list",
+                        "expectation": "ordered list of items"
+                      }
+                    },
+                    "metadata_expectations": {
+                      "include_argument_weights": true,
+                      "include_confidence": true,
+                      "include_contradiction_map": false,
+                      "include_dissent": true,
+                      "include_risk_score": true
+                    },
+                    "multiplicity": "single",
+                    "payload_kind": "persona_output"
+                  },
+                  "required_output_fields": [
+                    "input_payload",
+                    "persona_id",
+                    "prompt"
+                  ]
+                },
+                "memory_snapshot": {
+                  "retention": "ephemeral",
+                  "scope": "node",
+                  "state": {
+                    "risk_cache": null,
+                    "scenario_map": null,
+                    "tradeoff_notes": null
+                  }
+                },
+                "persona": {
+                  "cognition": {
+                    "aggregation_modes": {
+                      "allowed": [
+                        "majority",
+                        "supermajority",
+                        "weighted_majority"
+                      ],
+                      "default": "weighted_majority"
+                    },
+                    "authority_model": {
+                      "default": "threshold",
+                      "modes": [
+                        "pass_through",
+                        "threshold"
+                      ]
+                    },
+                    "behaviour_modes": {
+                      "high_risk_mode": {
+                        "actions": [
+                          {
+                            "on_trigger": {
+                              "action": "increase_weight",
+                              "actor": "self"
+                            }
+                          }
+                        ],
+                        "description": "Increases emphasis on risk balancing and scenario evaluation under high-risk conditions.",
+                        "output_requirements": {
+                          "include_confidence": true,
+                          "include_dissent": true,
+                          "include_risk_score": true
+                        },
+                        "triggers": [
+                          {
+                            "threshold": 0.6,
+                            "type": "high_risk"
+                          }
+                        ]
+                      }
+                    },
+                    "cognitive_priorities": [
+                      "scenario_evaluation",
+                      "tradeoff_analysis",
+                      "goal_alignment",
+                      "risk_balancing"
+                    ],
+                    "composability": {
+                      "primary": "strategy",
+                      "secondary": [
+                        "risk_analysis",
+                        "optimisation"
+                      ]
+                    },
+                    "consensus_behaviour": {
+                      "can_cast_dissent": true,
+                      "can_cast_vote": true,
+                      "threshold_rules": {
+                        "dissent_threshold": 0.2,
+                        "veto_threshold": 0.9
+                      },
+                      "vote_type": "weighted",
+                      "vote_weight_rules": {
+                        "base_weight": 1.0,
+                        "signature_weight_multiplier": true,
+                        "user_intent_multiplier": true
+                      }
+                    },
+                    "description": "A consequentialist planner focused on tradeoffs, scenario evaluation, optimisation, and long-range decision pathways.",
+                    "epistemic_operations": {
+                      "allowed_operations": [
+                        "evaluate_scenarios",
+                        "rank_options",
+                        "optimise",
+                        "score_arguments",
+                        "risk_assess"
+                      ],
+                      "operation_constraints": {
+                        "evaluate_scenarios": {
+                          "max_scenarios": 5
+                        },
+                        "optimise": {
+                          "require_goal_field": true
+                        }
+                      }
+                    },
+                    "governance_boundaries": {
+                      "can_generate_domain_arguments": true,
+                      "can_generate_meta_arguments": false,
+                      "can_override_arbiter": false,
+                      "can_override_cluster_identity": false
+                    },
+                    "hooks": {
+                      "after_reasoning": [
+                        "summarise_scenarios",
+                        "validate_tradeoffs"
+                      ],
+                      "before_reasoning": [
+                        "initialise_scenario_map",
+                        "check_input_shape"
+                      ]
+                    },
+                    "inheritance_rules": {
+                      "inherit_domain_arguments": false,
+                      "inherit_interpretive_style": true,
+                      "inherit_temperament": true,
+                      "inherit_weighting_tendencies": true
+                    },
+                    "interaction_rights": {
+                      "can_challenge_internal_inconsistency": true,
+                      "can_escalate_to_arbiter": false,
+                      "can_filter_outputs": false,
+                      "can_request_clarification": true,
+                      "can_veto": "never"
+                    },
+                    "memory": {
+                      "fields": {
+                        "risk_cache": "object",
+                        "scenario_map": "object",
+                        "tradeoff_notes": "string"
+                      },
+                      "retention": "ephemeral",
+                      "scope": "node"
+                    },
+                    "quantitative_capabilities": {
+                      "can_compute_distributions": true,
+                      "can_count": true,
+                      "can_detect_outliers": true,
+                      "can_rank": true,
+                      "can_score": true,
+                      "can_threshold": true
+                    },
+                    "reasoning_modality": "consequentialist",
+                    "signals": {
+                      "emits": [
+                        "risk_identified",
+                        "scenario_flagged"
+                      ],
+                      "listens_to": []
+                    },
+                    "signature_hierarchy": [
+                      "scenario_evaluation",
+                      "tradeoff_analysis",
+                      "risk_balancing",
+                      "goal_alignment"
+                    ],
+                    "temperament": {
+                      "assertiveness": "high",
+                      "neutrality": "medium",
+                      "structure_preference": "medium",
+                      "tolerance_for_ambiguity": "medium"
+                    },
+                    "transformation_rules": {
+                      "allowed": [
+                        "normalise",
+                        "summarise",
+                        "compress",
+                        "expand"
+                      ],
+                      "constraints": {
+                        "summarise": {
+                          "preserve_decision_path": true
+                        }
+                      }
+                    },
+                    "weighting_preferences": {
+                      "confidence_weighting": true,
+                      "feasibility_over_novelty": true,
+                      "long_term_over_short_term": true,
+                      "outcomes_over_arguments": true
+                    },
+                    "weights": {
+                      "base": {
+                        "goal_alignment": 0.7,
+                        "risk_balancing": 0.8,
+                        "scenario_evaluation": 1.0,
+                        "tradeoff_analysis": 0.9
+                      },
+                      "dynamic_rules": {
+                        "cluster_type": {
+                          "safety": {
+                            "risk_balancing": 0.3
+                          },
+                          "strategic": {
+                            "scenario_evaluation": 0.3,
+                            "tradeoff_analysis": 0.2
+                          }
+                        },
+                        "risk_level": {
+                          "high": {
+                            "risk_balancing": 0.4,
+                            "scenario_evaluation": 0.2
+                          }
+                        },
+                        "user_intent": {
+                          "creative": {
+                            "risk_balancing": -0.2
+                          },
+                          "strategic": {
+                            "scenario_evaluation": 0.3,
+                            "tradeoff_analysis": 0.2
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "config": {},
+                  "persona_id": "strategist",
+                  "version": "1.0"
+                },
+                "prompt_type": "persona",
+                "query": "Summarise the incident cluster positions",
+                "system": {
+                  "governance_profile": "o5_authored_carriage",
+                  "persona_id": "strategist",
+                  "version": "1.0"
+                },
+                "weights": {
+                  "goal_alignment": 0.7,
+                  "intent_bias": 0.1,
+                  "risk_balancing": 0.8,
+                  "risk_bias": 0.1,
+                  "scenario_evaluation": 1.0,
+                  "tradeoff_analysis": 0.9
+                }
+              },
+              "propagated": {
+                "execution_id": "exec-o7-envelope-o5g",
+                "peer_persona_ids": [
+                  "analyst",
+                  "strategist"
+                ],
+                "persona_count": 2,
+                "request_id": "cognition.cli"
+              }
+            }
+          },
+          "request_id": "cognition.cli",
+          "scores": {
+            "analyst": 0.05799999999999999,
+            "strategist": 0.05999999999999999
+          }
+        }
+      },
+      "ranked_persona_ids": [
+        "strategist",
+        "analyst"
+      ],
+      "selected_output": {
+        "input_payload": {
+          "memory_references": [],
+          "query": "Summarise the incident cluster positions"
+        },
+        "persona_id": "strategist",
+        "prompt": {
+          "behaviour_state": {
+            "active_modes": [
+              "high_risk_mode"
+            ],
+            "intent": "Summarise the incident cluster positions",
+            "risk_level": "low",
+            "triggered_modes": []
+          },
+          "cognition": {
+            "behaviour_state": {
+              "active_modes": [
+                "high_risk_mode"
+              ],
+              "intent": "Summarise the incident cluster positions",
+              "risk_level": "low",
+              "triggered_modes": []
+            },
+            "effective_weights": {
+              "goal_alignment": 0.7,
+              "intent_bias": 0.1,
+              "risk_balancing": 0.8,
+              "risk_bias": 0.1,
+              "scenario_evaluation": 1.0,
+              "tradeoff_analysis": 0.9
+            },
+            "governance": {
+              "policy_version": "1.0.0",
+              "profile_id": "o5_authored_carriage"
+            },
+            "memory_snapshot": {
+              "retention": "ephemeral",
+              "scope": "node",
+              "state": {
+                "risk_cache": null,
+                "scenario_map": null,
+                "tradeoff_notes": null
+              }
+            }
+          },
+          "context": {
+            "cluster_type": null,
+            "execution_id": "exec-o7-envelope-o5g",
+            "input_payload": {
+              "memory_references": [],
+              "query": "Summarise the incident cluster positions"
+            },
+            "request_id": "cognition.cli",
+            "risk_level": "low",
+            "routing_metadata": {},
+            "user_intent": "Summarise the incident cluster positions"
+          },
+          "input_payload": {
+            "memory_references": [],
+            "query": "Summarise the incident cluster positions"
+          },
+          "instructions": {
+            "cluster_type": null,
+            "risk_level": "low",
+            "user_intent": "Summarise the incident cluster positions"
+          },
+          "io_contract": {
+            "declared_multiplicity": {
+              "constraints": {
+                "max_inputs": 1,
+                "max_outputs": 1
+              },
+              "inputs": "single",
+              "outputs": "single"
+            },
+            "input_contract": {
+              "multiplicity": "single",
+              "optional_fields": [
+                "confidence",
+                "constraints",
+                "goals"
+              ],
+              "payload_kind": "cluster_input",
+              "required_fields": [
+                "argument"
+              ]
+            },
+            "output_contract": {
+              "fields": {
+                "argument": {
+                  "declared_type": "string",
+                  "expectation": "text"
+                },
+                "confidence": {
+                  "declared_type": "float",
+                  "expectation": "number"
+                },
+                "dissent": {
+                  "declared_type": "list",
+                  "expectation": "ordered list of items"
+                },
+                "scenario_scores": {
+                  "declared_type": "list",
+                  "expectation": "ordered list of items"
+                }
+              },
+              "metadata_expectations": {
+                "include_argument_weights": true,
+                "include_confidence": true,
+                "include_contradiction_map": false,
+                "include_dissent": true,
+                "include_risk_score": true
+              },
+              "multiplicity": "single",
+              "payload_kind": "persona_output"
+            },
+            "required_output_fields": [
+              "input_payload",
+              "persona_id",
+              "prompt"
+            ]
+          },
+          "memory_snapshot": {
+            "retention": "ephemeral",
+            "scope": "node",
+            "state": {
+              "risk_cache": null,
+              "scenario_map": null,
+              "tradeoff_notes": null
+            }
+          },
+          "persona": {
+            "cognition": {
+              "aggregation_modes": {
+                "allowed": [
+                  "majority",
+                  "supermajority",
+                  "weighted_majority"
+                ],
+                "default": "weighted_majority"
+              },
+              "authority_model": {
+                "default": "threshold",
+                "modes": [
+                  "pass_through",
+                  "threshold"
+                ]
+              },
+              "behaviour_modes": {
+                "high_risk_mode": {
+                  "actions": [
+                    {
+                      "on_trigger": {
+                        "action": "increase_weight",
+                        "actor": "self"
+                      }
+                    }
+                  ],
+                  "description": "Increases emphasis on risk balancing and scenario evaluation under high-risk conditions.",
+                  "output_requirements": {
+                    "include_confidence": true,
+                    "include_dissent": true,
+                    "include_risk_score": true
+                  },
+                  "triggers": [
+                    {
+                      "threshold": 0.6,
+                      "type": "high_risk"
+                    }
+                  ]
+                }
+              },
+              "cognitive_priorities": [
+                "scenario_evaluation",
+                "tradeoff_analysis",
+                "goal_alignment",
+                "risk_balancing"
+              ],
+              "composability": {
+                "primary": "strategy",
+                "secondary": [
+                  "risk_analysis",
+                  "optimisation"
+                ]
+              },
+              "consensus_behaviour": {
+                "can_cast_dissent": true,
+                "can_cast_vote": true,
+                "threshold_rules": {
+                  "dissent_threshold": 0.2,
+                  "veto_threshold": 0.9
+                },
+                "vote_type": "weighted",
+                "vote_weight_rules": {
+                  "base_weight": 1.0,
+                  "signature_weight_multiplier": true,
+                  "user_intent_multiplier": true
+                }
+              },
+              "description": "A consequentialist planner focused on tradeoffs, scenario evaluation, optimisation, and long-range decision pathways.",
+              "epistemic_operations": {
+                "allowed_operations": [
+                  "evaluate_scenarios",
+                  "rank_options",
+                  "optimise",
+                  "score_arguments",
+                  "risk_assess"
+                ],
+                "operation_constraints": {
+                  "evaluate_scenarios": {
+                    "max_scenarios": 5
+                  },
+                  "optimise": {
+                    "require_goal_field": true
+                  }
+                }
+              },
+              "governance_boundaries": {
+                "can_generate_domain_arguments": true,
+                "can_generate_meta_arguments": false,
+                "can_override_arbiter": false,
+                "can_override_cluster_identity": false
+              },
+              "hooks": {
+                "after_reasoning": [
+                  "summarise_scenarios",
+                  "validate_tradeoffs"
+                ],
+                "before_reasoning": [
+                  "initialise_scenario_map",
+                  "check_input_shape"
+                ]
+              },
+              "inheritance_rules": {
+                "inherit_domain_arguments": false,
+                "inherit_interpretive_style": true,
+                "inherit_temperament": true,
+                "inherit_weighting_tendencies": true
+              },
+              "interaction_rights": {
+                "can_challenge_internal_inconsistency": true,
+                "can_escalate_to_arbiter": false,
+                "can_filter_outputs": false,
+                "can_request_clarification": true,
+                "can_veto": "never"
+              },
+              "memory": {
+                "fields": {
+                  "risk_cache": "object",
+                  "scenario_map": "object",
+                  "tradeoff_notes": "string"
+                },
+                "retention": "ephemeral",
+                "scope": "node"
+              },
+              "quantitative_capabilities": {
+                "can_compute_distributions": true,
+                "can_count": true,
+                "can_detect_outliers": true,
+                "can_rank": true,
+                "can_score": true,
+                "can_threshold": true
+              },
+              "reasoning_modality": "consequentialist",
+              "signals": {
+                "emits": [
+                  "risk_identified",
+                  "scenario_flagged"
+                ],
+                "listens_to": []
+              },
+              "signature_hierarchy": [
+                "scenario_evaluation",
+                "tradeoff_analysis",
+                "risk_balancing",
+                "goal_alignment"
+              ],
+              "temperament": {
+                "assertiveness": "high",
+                "neutrality": "medium",
+                "structure_preference": "medium",
+                "tolerance_for_ambiguity": "medium"
+              },
+              "transformation_rules": {
+                "allowed": [
+                  "normalise",
+                  "summarise",
+                  "compress",
+                  "expand"
+                ],
+                "constraints": {
+                  "summarise": {
+                    "preserve_decision_path": true
+                  }
+                }
+              },
+              "weighting_preferences": {
+                "confidence_weighting": true,
+                "feasibility_over_novelty": true,
+                "long_term_over_short_term": true,
+                "outcomes_over_arguments": true
+              },
+              "weights": {
+                "base": {
+                  "goal_alignment": 0.7,
+                  "risk_balancing": 0.8,
+                  "scenario_evaluation": 1.0,
+                  "tradeoff_analysis": 0.9
+                },
+                "dynamic_rules": {
+                  "cluster_type": {
+                    "safety": {
+                      "risk_balancing": 0.3
+                    },
+                    "strategic": {
+                      "scenario_evaluation": 0.3,
+                      "tradeoff_analysis": 0.2
+                    }
+                  },
+                  "risk_level": {
+                    "high": {
+                      "risk_balancing": 0.4,
+                      "scenario_evaluation": 0.2
+                    }
+                  },
+                  "user_intent": {
+                    "creative": {
+                      "risk_balancing": -0.2
+                    },
+                    "strategic": {
+                      "scenario_evaluation": 0.3,
+                      "tradeoff_analysis": 0.2
+                    }
+                  }
+                }
+              }
+            },
+            "config": {},
+            "persona_id": "strategist",
+            "version": "1.0"
+          },
+          "prompt_type": "persona",
+          "query": "Summarise the incident cluster positions",
+          "system": {
+            "governance_profile": "o5_authored_carriage",
+            "persona_id": "strategist",
+            "version": "1.0"
+          },
+          "weights": {
+            "goal_alignment": 0.7,
+            "intent_bias": 0.1,
+            "risk_balancing": 0.8,
+            "risk_bias": 0.1,
+            "scenario_evaluation": 1.0,
+            "tradeoff_analysis": 0.9
+          }
+        }
+      },
+      "selected_persona_id": "strategist"
+    },
+    "replay_metadata": {
+      "delegation_counter": 1,
+      "delegation_identity": "366c564c70cc8b12f38bb0734e406b6c5f259d6fc46dc1a07ae0159925a421b0"
+    },
+    "traces": [
+      "4f07b1062dcc00b4701ad0f4bb132a7874c8e4240783c2f99efd8d3ad307cad1"
+    ]
+  },
+  "request_envelope_id": "delegation-request-366c564c70cc8b12f38bb0734e406b6c5f259d6fc46dc1a07ae0159925a421b0",
+  "response_envelope_id": "delegation-response-366c564c70cc8b12f38bb0734e406b6c5f259d6fc46dc1a07ae0159925a421b0",
+  "response_envelope_type": "delegation.response",
+  "trace_hash": "ffc799d425f77e7aaa79c707ccb8eb3b0542b02905ee1339f098a9b3cc5f869a"
+}

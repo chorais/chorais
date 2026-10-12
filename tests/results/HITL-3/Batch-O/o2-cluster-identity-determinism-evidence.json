@@ -1,0 +1,80 @@
+{
+  "artefact": "o2-cluster-identity-determinism-evidence.json",
+  "work_unit": "O2 — Cluster Actor Identity & Determinism (HITL-3 Batch O)",
+  "work_session": "O.5",
+  "date": "2026-10-09 (per system clock)",
+  "authority_chain": {
+    "commencement": "O2 Execution Continuation (figurativelycthulhu, Tech Lead, 2026-10-08, verbatim in session-log.md §O.5): 'O1 is accepted as complete. ... Proceed to: O2 Cluster Actor Identity & Determinism under the approved work-stream ordering. O-R9 remains available but unexercised. O-R10 remains binding: Consensus precedes arbitration.'",
+    "order": "O-R11 — approved work-stream ordering O4 → O1 → O2 → O5 → O3, O6 the execution-testing gate (session-log.md §O.2, verbatim; DECOR.md governance-ruling registry)",
+    "a1_lift": "Cluster-authorisation lift for Batch O only (implementation, validation, execution, governance validation, multi-persona execution testing, capability assessment) — .fugue/state/active-tranche.md L25–52 (A1, verbatim); session-log.md §5 opening record. The 'no ADR-RX-01 implementation' pause remains in force.",
+    "o_r9_standby": "O-R9 ChorusExecutor unfencing authority remains available but UNEXERCISED in O2 (continuation, verbatim); the surface fence is INTACT — O2 performed zero certified-surface changes",
+    "o_r10_context": "O-R10 — consensus activation precedes arbitration activation (session-log.md §O.2, verbatim; DECOR.md registry): identity/determinism work touches no aggregation mechanism; the cluster route keeps consensus active and arbitration inert exactly as materialised in O1",
+    "routed_items": "Batch N SUCCESSOR_INPUTS §4 capability gap item 11 (cluster-actor identity/determinism semantics) → O2 (CHARTER_EVALUATION.md §7 row 11 ADOPT; §8 — 'O2 — Cluster Actor Identity & Determinism | APPROVED'); cluster-materialisation-foundations.md §6 step 5 L160 (extend the Batch M §16.25.3 delegation-identity lifecycle to cluster actors) and §7 D6-E L175; closure criterion C2"
+  },
+  "posture": {
+    "implementation_posture": "ZERO production mutation — declared. The D-8 lifecycle mechanics were already materialised for cluster actors by O4/O1: the ratified §9.1 identity register is actor-type-parameterised (compute_delegation_identity), the cluster route echoes the Chorais-assigned counter and identity verbatim (never re-derived — S1 crossing freeze), the envelope ids derive from the identity on both sides of the bridge (delegation-request-{identity} / delegation-response-{identity}), and the authoritative dematerialisation validation rejects replay drift loudly. What Batch M §16.25.2 deferred ('no cluster-specific identity work, no cluster-specific test scenarios') and O2 delivers is the cluster-specific SEMANTICS work: define the semantics, state the replay guarantees, record their exclusion, and pin all of it deterministically.",
+    "fence_state": "ChorusExecutor surface fence INTACT — O-R9 unfencing authority NOT exercised in O2 (continuation records it 'available but unexercised'); no O2 authority-controlled event arose",
+    "consensus_arbitration": "unchanged from O1 — consensus active on the cluster route; the arbiter evaluation path inert (adjudication_outcomes {}); O2 pins identity/determinism only and touches no aggregation mechanism",
+    "persona_path": "unchanged — the persona identity guarantees (Batch M S4 suite) pass unmodified in the gate; no persona-path surface was touched",
+    "blast_radius": "one new test file (14 tests in 5 classes) + one new fixture manifest + evidence/results records + session-log §O.5; zero production modules changed; no new dependencies"
+  },
+  "semantics_record": {
+    "register": "The ratified D-8 §9.1 stable-field register applies to cluster actors UNCHANGED — DELEGATION_IDENTITY_INPUTS == (actor_reference, actor_type, context_values, delegation_counter, execution_id, execution_parameters, stage_id) — pinned mechanically (TestO2IdentitySemantics.test_identity_register_is_the_ratified_input_list). Batch O does not amend the ratified register.",
+    "discrimination": "actor_type separates cluster identities from persona identities (same reference ⇒ different identities); actor_reference and the delegation counter discriminate repeats; identical logical inputs yield identical identities (pure-function stability).",
+    "counter": "One cluster delegation carries ONE Chorais-assigned delegation identity (DR-1: per scena execution, monotonic ordinal; CLI ingress = one invocation, one delegation, counter 1). The orchestrator fan-out is internal to the single delegated execution and mints NO per-member delegation identities — pinned: the identity occurs exactly once in the serialised response payload; the bridge echoes a second counter verbatim without re-derivation.",
+    "determinism_seed": "Carriage-only semantics recorded: the seed is read from runtime_metadata (determinism_seed) and defaults to the execution_id in _delegation_execution_context; it is carried on the engine context with NO engine consumer today — the cluster pipeline is prompt-level deterministic by construction (deterministic member sorting, no provider execution, no randomness). The seed is not an identity input (runtime_metadata is deliberately outside the §9.1 register): supplying different seeds mints the SAME identity and produces IDENTICAL response payloads. A future seed consumer would supersede this pin under recorded authority.",
+    "fresh_hub": "§9.5 fresh-hub guard extended to cluster delegations and pinned integrated: two run_cognition_delegation calls each over a freshly built runtime hub, identical logical inputs ⇒ identical identity, identical request-side identity, identical response envelope id (delegation-response-{identity}), identical payloads and trace hashes; created_at remains the only wall-clock field (envelope level, outside the payload).",
+    "replay_guarantees_stated": [
+      "G1 — identity-stable artefact lookup: the identity recomputed from a recorded cluster request payload equals the recorded identity; the recorded request/response envelope ids derive from it (design §10 lineage).",
+      "G2 — replay without re-delegation: a recorded cluster delegation artefact is re-materialised (DelegationRequest.from_dict) and consumed through the AUTHORITATIVE dematerialisation validation with the bridge booby-trapped shut — no re-delegation, no orchestrator re-execution; the D-8 pair survives intact.",
+      "G3 — loud drift rejection: a tampered cluster replay_metadata fails loudly through the same actor-agnostic validation ('replay drift') — the echo is never re-derived (S1 crossing freeze)."
+    ],
+    "replay_exclusion_recorded": "Identity is REFERENCE-scoped, not definition-content-scoped: content drift under a constant reference (e.g. an edited path: manifest, or a chord re-versioned in place) is NOT discriminated by the delegation identity — the ratified §9.1 register admits no definition-content input (mechanical evidence: the register pin). The relocated-reference fixture (same cluster_id, different path/membership) demonstrates the positive side: relocating a definition mints a NEW identity, and the identity follows the reference — not the cluster_id, not the membership. Replay guarantees are therefore stated for identical logical inputs and explicitly EXCLUDED for definition-content drift under a constant reference. Surfaced per O-S6 (never silently resolved); amending the ratified register to bind definition content is a ratified-surface mutation (persona identities included) outside Batch O authority — a future tech-lead decision, recorded here as the C2 exclusion.",
+    "supersession": "Batch M §16.25.2 ('no cluster-specific identity work, no cluster-specific test scenarios', Batch M session-log.md §16.25.2/§16.25.3 L5317–5356) is superseded FOR CLUSTER ACTORS by the recorded Batch O authority chain (A1 lift + O-R11 ordering + O2 continuation), as recorded in the O4 module-record supersession lineage. No Batch M record is modified: the S4 persona suite passes unmodified in the O2 gate."
+  },
+  "implementation": {
+    "modules_changed": [],
+    "declaration": "Zero production mutation — the work unit is semantics definition, guarantee statements, and deterministic pins over the surfaces materialised by O4/O1. No production module, contract, message, or governance statement was changed.",
+    "not_touched": [
+      "chorais/runtime/chorus_executor.py and the surface fence (intact — O-R9 not exercised)",
+      "cognition/engine/runtime.py, cognition/delegation/, chorais/natos/execution_identity.py, chorais/cli/cognition_integration.py — all identity/determinism mechanics unchanged (pinned, not mutated)",
+      "cognition/governance/arbiter.py and cognition/cluster/model.py (skeleton-docstring drift — explicit tech-lead grant still required at first contact, CHARTER_EVALUATION.md §6 item 3)",
+      "all Batch M records and pins (protected; S4/S3/M.5.2/S7 suites pass unmodified in the gate)",
+      "all Batch N records (protected post-ratification); .fugue/state/ working-state markers; every other tranche's records"
+    ]
+  },
+  "fixtures": [
+    "tests/fixtures/hitl_3/batch_o/o2-relocated-manifest.json — the SAME cluster_id (o1_probe_cluster) as the O1 membership manifest at a DIFFERENT path with DIFFERENT membership (analyst only): pins that the delegation identity follows the actor REFERENCE (relocating a definition mints a new identity) and evidences the recorded replay exclusion (identity admits no definition-content input)"
+  ],
+  "validation": {
+    "gates_declared": ["deterministic/unit", "regression (declared scope)"],
+    "work_unit_gate": {
+      "result": "191 passed, 0 failed in 20.80s (2026-10-09)",
+      "transcript": "tests/results/HITL-3/Batch-O/o2-cluster-identity-determinism-pytest.txt",
+      "declared_scope": [
+        "tests/test_hitl_3_batch_o_o2_cluster_identity_determinism.py (14 new tests: TestO2IdentitySemantics ×5, TestO2FreshHubStability ×1, TestO2ReplayGuarantee ×3, TestO2FanoutIdentitySemantics ×2, TestO2DeterminismSeedSemantics ×3)",
+        "tests/test_hitl_3_batch_o_o1_cluster_executor.py (22)",
+        "tests/test_hitl_3_batch_o_o4_cluster_entry_wiring.py (11)",
+        "Batch M S3 delegation unit + integration (the direct route regression)",
+        "Batch M S4 determinism/identity unit + integration (the D-8 lifecycle regression — persona guarantees pass unmodified)",
+        "Batch M M.5.2 request assembly (the envelope-materialisation seam the harness and the bridge use)",
+        "Batch M S7 CLI mode-B unit (the CLI ingress the fresh-hub guard exercises)"
+      ],
+      "coverage": [
+        "identity semantics: ratified register pinned unchanged; cluster vs persona identity discrimination; reference + counter discrimination; pure-function stability; relocated reference (same cluster_id, different path/membership) mints a new identity with resolution-level membership verification",
+        "fresh-hub stability (§9.5, integrated): two fresh hubs over the REAL CLI core + resolver + orchestrator — identical identity, envelope id, payload, trace hash; created_at excluded from the payload (wall-clock at envelope level only)",
+        "replay guarantees (D-7, stated + pinned): recorded cluster artefact locatable by recomputed identity; consumable without re-delegation (bridge booby-trapped); tampered replay_metadata fails loudly",
+        "fan-out identity semantics: one cluster delegation = exactly one identity in the payload (no per-member identity minting); the bridge echoes a second counter verbatim",
+        "determinism-seed semantics: defaults to execution_id; supplied seed carried into the engine context; seed variation mints no new identity and produces identical payloads (carriage, no engine consumer today)",
+        "regression: Batch O O1/O4 surfaces, Batch M S3/S4/M.5.2/S7 — all green, no Batch M pin modified"
+      ]
+    },
+    "not_executed": [
+      "full-suite run — prohibited by standing rule O-S1 (scoped validation only, per Batch N practice)",
+      "live provider validation — not applicable (the cluster route is prompt-level deterministic; no provider execution on any cluster path)",
+      "multi-persona execution testing beyond the deterministic fan-out already materialised — gated by O6 (charter evaluation §8)",
+      "scena-level sequential cluster delegations (counter advance across nodes) — the CLI ingress is one-delegation-per-invocation; sequential-delegation counter mechanics remain PersonaExecutor/scena scope (DR-1) and the workflow seam is persona-on-path (DR-S3); recorded as out of O2 scope, not skipped work"
+    ]
+  },
+  "next_stream_guidance": "O5 — Cluster Governance Carriage, next in the approved ordering (O4 → O1 → O2 → O5 → O3, O6 the execution-testing gate). O-R10 keeps consensus ahead of arbitration everywhere in Batch O."
+}

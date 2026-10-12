@@ -1,0 +1,22 @@
+{
+  "envelope_o1_probe": {
+    "envelope_id_equal": true,
+    "payload_equal": true,
+    "trace_hash_equal": true
+  },
+  "envelope_o5_governed": {
+    "envelope_id_equal": true,
+    "payload_equal": true,
+    "trace_hash_equal": true
+  },
+  "orchestrator_o1_probe": {
+    "consensus_equal": true,
+    "output_equal": true,
+    "trace_hash_equal": true
+  },
+  "orchestrator_o5_governed": {
+    "consensus_equal": true,
+    "output_equal": true,
+    "trace_hash_equal": true
+  }
+}

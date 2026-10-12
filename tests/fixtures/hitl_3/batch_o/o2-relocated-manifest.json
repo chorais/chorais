@@ -1,0 +1,20 @@
+{
+  "cluster_id": "o1_probe_cluster",
+  "version": "1.0.0",
+  "cognition": {},
+  "config": {
+    "output_type": "cluster_result",
+    "source": "hitl-3.batch-o.o2.fixture"
+  },
+  "persona_ids": ["analyst@1.0.0"],
+  "weights": {"base": 1.0},
+  "memory_spec": {
+    "scope": "cluster",
+    "retention": "ephemeral",
+    "fields": ["cluster_state"]
+  },
+  "metadata": {
+    "source": "hitl-3.batch-o.o2.fixture",
+    "purpose": "O2 identity-scoping fixture: the SAME cluster_id (o1_probe_cluster) as the O1 membership manifest at a DIFFERENT path with DIFFERENT membership (analyst only). Pins that the delegation identity follows the actor REFERENCE (the path: target), not the cluster_id and not the definition content: relocating a cluster definition mints a new delegation identity, and the ratified D-8 identity register admits no definition-content input (identity is reference-scoped; content drift under a constant reference is the recorded replay exclusion)."
+  }
+}

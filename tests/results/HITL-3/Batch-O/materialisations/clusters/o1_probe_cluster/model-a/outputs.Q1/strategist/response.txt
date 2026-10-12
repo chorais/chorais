@@ -1,0 +1,32 @@
+{
+  "input_payload": {
+    "memory_references": [],
+    "query": "Explain delegated cognition."
+  },
+  "persona_id": "strategist",
+  "prompt": "Explain delegated cognition.",
+  "argument": "Delegated cognition refers to the architectural distribution of cognitive tasks across multiple agents, systems, or specialized modules. In a consequentialist framework, this is not merely a division of labor but a strategic optimization of processing power. By offloading specific sub-tasks—such as data retrieval, pattern recognition, or risk assessment—to specialized 'delegates,' a primary controller can maintain a higher-level focus on goal alignment and long-range strategy. \n\nKey components include:\n1. **Functional Specialization**: Assigning tasks to entities with higher proficiency or lower overhead for that specific domain.\n2. **Feedback Loops**: The primary agent must possess mechanisms to validate and integrate the outputs of the delegated tasks, ensuring the integrity of the final decision path.\n3. **Risk Distribution**: Delegated cognition allows for parallel scenario evaluation, where different 'nodes' can explore divergent outcomes simultaneously, reducing the risk of tunnel vision.\n4. **Optimization**: It minimizes the 'cognitive load' on the central decision-maker, allowing for faster iteration and more complex tradeoff analysis.",
+  "confidence": 0.95,
+  "dissent": [
+    "Critique: Delegated cognition can introduce 'black box' risks where the primary agent loses visibility into the intermediate logic of a sub-task, potentially leading to cascading errors.",
+    "Critique: Over-delegation may lead to a degradation of the primary agent's core competencies through lack of active engagement with foundational data."
+  ],
+  "scenario_scores": [
+    {
+      "scenario": "Centralized Processing",
+      "score": 0.4,
+      "reason": "High latency and risk of cognitive bottlenecking."
+    },
+    {
+      "scenario": "Fully Distributed Autonomy",
+      "score": 0.6,
+      "reason": "High risk of goal misalignment and lack of cohesive strategy."
+    },
+    {
+      "scenario": "Optimized Delegated Cognition",
+      "score": 0.9,
+      "reason": "Balances specialized efficiency with centralized strategic oversight."
+    }
+  ],
+  "risk_score": 0.15
+}

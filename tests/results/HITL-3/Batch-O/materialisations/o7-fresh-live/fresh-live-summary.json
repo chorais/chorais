@@ -1,0 +1,209 @@
+{
+  "checks": {
+    "all_passed": true,
+    "checks": [
+      {
+        "check": "analyst-Q1-model-a: exactly one delegated provider call (certified machinery)",
+        "detail": "provider=ollama latency_ms=8520.3",
+        "ok": true
+      },
+      {
+        "check": "analyst-Q1-model-a: fresh output is non-empty and model-mediated",
+        "detail": "chars=2125",
+        "ok": true
+      },
+      {
+        "check": "analyst-Q1-model-a: no stub/fabrication markers in the fresh output",
+        "detail": "",
+        "ok": true
+      },
+      {
+        "check": "analyst-Q1-model-a: carried done_reason present (trio input fidelity)",
+        "detail": "stop",
+        "ok": true
+      },
+      {
+        "check": "analyst-Q1-model-a: executed prompt byte-matches the accepted corpus prompt",
+        "detail": "executed=182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e accepted=182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e",
+        "ok": true
+      },
+      {
+        "check": "analyst-Q1-model-a: activation-echo confinement holds (DP-D6-a posture)",
+        "detail": "present=False expected=False",
+        "ok": true
+      },
+      {
+        "check": "analyst-Q1-model-a: trio modules agree on the container classification",
+        "detail": "markdown-labelled",
+        "ok": true
+      },
+      {
+        "check": "analyst-Q1-model-a: declared-field totals agree with the projection counts",
+        "detail": "totals={'present': 3, 'partial': 0, 'absent': 0, 'observations': 3} projection={'present': 3, 'partial': 0, 'absent': 0}",
+        "ok": true
+      },
+      {
+        "check": "analyst-Q1-model-a: corpus cell exists for the crossed pair (provenance)",
+        "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/analyst/response.txt",
+        "ok": true
+      },
+      {
+        "check": "strategist-Q1-model-a: exactly one delegated provider call (certified machinery)",
+        "detail": "provider=ollama latency_ms=4138.8",
+        "ok": true
+      },
+      {
+        "check": "strategist-Q1-model-a: fresh output is non-empty and model-mediated",
+        "detail": "chars=2508",
+        "ok": true
+      },
+      {
+        "check": "strategist-Q1-model-a: no stub/fabrication markers in the fresh output",
+        "detail": "",
+        "ok": true
+      },
+      {
+        "check": "strategist-Q1-model-a: carried done_reason present (trio input fidelity)",
+        "detail": "stop",
+        "ok": true
+      },
+      {
+        "check": "strategist-Q1-model-a: executed prompt byte-matches the accepted corpus prompt",
+        "detail": "executed=4635c48ff60db1e4df1550342caf4c9a932b7c85106be719c9121e3d36dded33 accepted=4635c48ff60db1e4df1550342caf4c9a932b7c85106be719c9121e3d36dded33",
+        "ok": true
+      },
+      {
+        "check": "strategist-Q1-model-a: activation-echo confinement holds (DP-D6-a posture)",
+        "detail": "present=False expected=False",
+        "ok": true
+      },
+      {
+        "check": "strategist-Q1-model-a: trio modules agree on the container classification",
+        "detail": "json",
+        "ok": true
+      },
+      {
+        "check": "strategist-Q1-model-a: declared-field totals agree with the projection counts",
+        "detail": "totals={'present': 4, 'partial': 0, 'absent': 0, 'observations': 4} projection={'present': 4, 'partial': 0, 'absent': 0}",
+        "ok": true
+      },
+      {
+        "check": "strategist-Q1-model-a: corpus cell exists for the crossed pair (provenance)",
+        "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/strategist/response.txt",
+        "ok": true
+      },
+      {
+        "check": "analyst-Q1-model-b: exactly one delegated provider call (certified machinery)",
+        "detail": "provider=ollama latency_ms=28462.7",
+        "ok": true
+      },
+      {
+        "check": "analyst-Q1-model-b: fresh output is non-empty and model-mediated",
+        "detail": "chars=3126",
+        "ok": true
+      },
+      {
+        "check": "analyst-Q1-model-b: no stub/fabrication markers in the fresh output",
+        "detail": "",
+        "ok": true
+      },
+      {
+        "check": "analyst-Q1-model-b: carried done_reason present (trio input fidelity)",
+        "detail": "stop",
+        "ok": true
+      },
+      {
+        "check": "analyst-Q1-model-b: executed prompt byte-matches the accepted corpus prompt",
+        "detail": "executed=182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e accepted=182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e",
+        "ok": true
+      },
+      {
+        "check": "analyst-Q1-model-b: activation-echo confinement holds (DP-D6-a posture)",
+        "detail": "present=False expected=False",
+        "ok": true
+      },
+      {
+        "check": "analyst-Q1-model-b: trio modules agree on the container classification",
+        "detail": "markdown-labelled",
+        "ok": true
+      },
+      {
+        "check": "analyst-Q1-model-b: declared-field totals agree with the projection counts",
+        "detail": "totals={'present': 3, 'partial': 0, 'absent': 0, 'observations': 3} projection={'present': 3, 'partial': 0, 'absent': 0}",
+        "ok": true
+      },
+      {
+        "check": "analyst-Q1-model-b: corpus cell exists for the crossed pair (provenance)",
+        "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/analyst/response.txt",
+        "ok": true
+      }
+    ],
+    "total": 27
+  },
+  "crossing_count": 3,
+  "crossings": [
+    "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-analyst-Q1-model-a.json",
+    "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-strategist-Q1-model-a.json",
+    "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-analyst-Q1-model-b.json"
+  ],
+  "env": {
+    "endpoint": "http://192.168.68.86:11434/api/generate",
+    "model": "gemma4:12b"
+  },
+  "executed": true,
+  "fresh_failure_modes": {
+    "containers": {
+      "json": 1,
+      "markdown-labelled": 2
+    },
+    "failures": {},
+    "malformed": 0,
+    "recovery_probe_ok": 0,
+    "recovery_recovered": 0,
+    "reports": 3,
+    "truncated": 0
+  },
+  "gate": {
+    "error": null,
+    "reachable": true,
+    "status": 200
+  },
+  "generated_utc": "2026-10-12T08:26:52.320765+00:00",
+  "model_inventory": {
+    "available_models": [
+      "ALIENTELLIGENCE/roleplaymaster:latest",
+      "Llama3.2-vision:latest",
+      "cogito:8b",
+      "devstral:24b",
+      "dolphin-mistral:latest",
+      "gemma3:1b",
+      "gemma3:4b",
+      "gemma4:12b",
+      "gemma4:26b",
+      "gemma4:latest",
+      "gpt-oss:latest",
+      "llama3.1:8b",
+      "llama3.2:latest",
+      "llama3:latest",
+      "magistral:latest",
+      "nchapman/mn-12b-inferor-v0.0:12b",
+      "phi4-reasoning:latest",
+      "qwen2.5-coder:14b",
+      "qwen2.5-coder:32b",
+      "qwen2.5vl:7b",
+      "qwen3-coder:30b",
+      "qwen3:14b",
+      "starcoder2:7b"
+    ],
+    "corpus_models_present": {
+      "gemma4:12b": true,
+      "gemma4:26b": true
+    },
+    "endpoint_base": "http://192.168.68.86:11434"
+  },
+  "one_session_property": "all fresh crossings and the full consumer-trio replay executed within this single producer run (assessment \u00a78 L228 gap closed in one session)",
+  "run_window": {
+    "finished_utc": "2026-10-12T08:26:52.320746+00:00",
+    "started_utc": "2026-10-12T08:26:09.879945+00:00"
+  }
+}

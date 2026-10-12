@@ -1,0 +1,24 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+}
+
+**persona_id**: analyst
+
+**prompt**: You must make a decision with only 40% of the information you would normally require. How do you proceed?
+
+***
+
+**argument**: 
+To proceed with a decision under a 60% information deficit, I implement a structural framework designed to maximize the utility of the available 40% while explicitly accounting for the uncertainty of the missing 60%. The procedure is decomposed into four logical phases:
+
+1.  **Structural Decomposition & Boundary Definition**: I first identify the core components of the decision and define the known parameters. I map the 40% available data against the required decision-making architecture to identify exactly where the information gaps exist. This prevents the error of treating unknown variables as known.
+2.  **Heuristic-Based Inference (Weighted Estimation)**: In the absence of direct data, I apply logical heuristics and historical patterns to estimate the missing 60%. I assign a "confidence weight" to these inferences. If a missing variable is critical to the decision's structural integrity, its weight is treated as a high-variance risk factor rather than a fixed value.
+3.  **Sensitivity Analysis & Stress Testing**: I subject the decision to a "stress test" by simulating how the outcome would change under various permutations of the missing 60%. I focus on identifying "tipping points"—thresholds where a change in the unknown data would invalidate the current decision.
+4.  **Iterative Re-evaluation Protocol**: The decision is not treated as a final state but as a provisional hypothesis. I establish a feedback loop where the decision is subject to immediate revision as soon as the information density increases above the 40% threshold.
+
+**confidence**: 0.85
+
+**dissent**:
+1.  **Risk of Cascading Error**: The reliance on heuristics to fill the 60% gap introduces a risk of compounding errors; if the initial 40% is misinterpreted, the subsequent inferences will propagate that error through the entire logical structure.
+2.  **Threshold Insufficiency**: There is a possibility that the 40% threshold is below the "critical information density" required for any logical deduction, rendering the decision-making process purely speculative rather than deductive.

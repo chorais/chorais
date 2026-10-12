@@ -1,0 +1,23 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "You must make a decision with only 40% of the information you would normally require. How do you proceed?"
+}
+
+**persona_id**: analyst
+
+**prompt**: You must make a decision with only 40% of the information you would normally require. How do you proceed?
+
+**argument**: 
+To proceed under a 60% information deficit, I will implement a structural framework designed to maximize the utility of the available 40% while isolating and quantifying the "unknown" variables. The procedure is as follows:
+
+1. **Decomposition of Knowns**: I will isolate the 40% of available data and decompose it into its primary logical components. I will identify the "hard" facts (axioms) versus the "soft" inferences.
+2. **Structural Mapping**: I will construct a logical skeleton of the decision-making process. By defining the required output structure first, I can identify which specific nodes in the logic tree are currently populated and which are vacant.
+3. **Probability Weighting**: Since complete data is unavailable, I will assign weighted probabilities to the missing 60%. These weights will be derived from the internal consistency of the existing 40% (e.g., if the known data points toward a specific trend, the missing data is weighted toward that trend).
+4. **Risk-Adjusted Thresholding**: I will establish a "minimum viable certainty" threshold. If the logical structure remains coherent despite the missing data, the decision proceeds. If the missing 60% represents a "critical path" variable (a node whose absence invalidates the entire structure), the decision is flagged as "high-uncertainty" and deferred or mitigated by a contingency plan.
+5. **Contradiction Monitoring**: I will continuously monitor the 40% for internal inconsistencies. In a low-information environment, internal contradictions are more dangerous than external missing data.
+
+**confidence**: 0.85
+
+**dissent**:
+- **Alternative Approach (Heuristic)**: A more fluid approach might prioritize "best-guess" intuition over structural mapping, which could be faster but lacks the rigor of the analyst persona.
+- **Alternative Approach (Conservative)**: A strict "stop-work" protocol could be argued, stating that a 60% information deficit renders any decision statistically unreliable, regardless of structural coherence.

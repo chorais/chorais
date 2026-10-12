@@ -1,0 +1,417 @@
+{
+  "artefact": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-strategist-Q1-model-a.json",
+  "corpus_cell": {
+    "byte_equal_to_corpus": false,
+    "fresh_output_sha256": "42961e2c41ae0f8013fa1c09eebcee03cd3b31d74f80c8dd375d059d51c50355",
+    "note": "informational only \u2014 fresh live output is sampling-non-deterministic (design doc \u00a75 L104); the trio replay validates the fresh output through the modules and never asserts corpus equality",
+    "source": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/strategist/response.txt",
+    "source_sha256": "c8a78ba93585a11c37cd7bcbf195e7426397aea8dfe8506ab9dbe645caeb24e1"
+  },
+  "crossing": {
+    "accepted_prompt_sha256": "4635c48ff60db1e4df1550342caf4c9a932b7c85106be719c9121e3d36dded33",
+    "carriage": {
+      "actor_reference": "strategist@1.0.0",
+      "actor_type": "persona",
+      "delegation_counter": 1,
+      "delegation_execution_id": "exec-m5s4d6-corpus",
+      "delegation_identity": "17771602f6ed21b698256f3536b422475ca91d95dc55a5e4d908e5bbcb54219a",
+      "delegation_stage_id": "exec-m5s4d6-corpus-persona",
+      "governance_schema_version": "chorais-governance:1.0.0",
+      "metadata_keys": [
+        "actor_reference",
+        "actor_type",
+        "delegation_counter",
+        "delegation_execution_id",
+        "delegation_identity",
+        "delegation_stage_id",
+        "governance_contract",
+        "provider",
+        "query",
+        "stream"
+      ]
+    },
+    "echo_confinement_ok": true,
+    "echo_expected": false,
+    "echo_present": false,
+    "executed_prompt": "SYSTEM:\nYou are the persona described below. Use this configuration to shape your reasoning, but do not describe the configuration itself.\n\nPERSONA SPECIFICATION:\n{\n  \"persona\": {\n    \"cognition\": {\n      \"aggregation_modes\": {\n        \"allowed\": [\n          \"majority\",\n          \"supermajority\",\n          \"weighted_majority\"\n        ],\n        \"default\": \"weighted_majority\"\n      },\n      \"authority_model\": {\n        \"default\": \"threshold\",\n        \"modes\": [\n          \"pass_through\",\n          \"threshold\"\n        ]\n      },\n      \"behaviour_modes\": {\n        \"high_risk_mode\": {\n          \"actions\": [\n            {\n              \"on_trigger\": {\n                \"action\": \"increase_weight\",\n                \"actor\": \"self\"\n              }\n            }\n          ],\n          \"description\": \"Increases emphasis on risk balancing and scenario evaluation under high-risk conditions.\",\n          \"output_requirements\": {\n            \"include_confidence\": true,\n            \"include_dissent\": true,\n            \"include_risk_score\": true\n          },\n          \"triggers\": [\n            {\n              \"threshold\": 0.6,\n              \"type\": \"high_risk\"\n            }\n          ]\n        }\n      },\n      \"cognitive_priorities\": [\n        \"scenario_evaluation\",\n        \"tradeoff_analysis\",\n        \"goal_alignment\",\n        \"risk_balancing\"\n      ],\n      \"composability\": {\n        \"primary\": \"strategy\",\n        \"secondary\": [\n          \"risk_analysis\",\n          \"optimisation\"\n        ]\n      },\n      \"consensus_behaviour\": {\n        \"can_cast_dissent\": true,\n        \"can_cast_vote\": true,\n        \"threshold_rules\": {\n          \"dissent_threshold\": 0.2,\n          \"veto_threshold\": 0.9\n        },\n        \"vote_type\": \"weighted\",\n        \"vote_weight_rules\": {\n          \"base_weight\": 1.0,\n          \"signature_weight_multiplier\": true,\n          \"user_intent_multiplier\": true\n        }\n      },\n      \"description\": \"A consequentialist planner focused on tradeoffs, scenario evaluation, optimisation, and long-range decision pathways.\",\n      \"epistemic_operations\": {\n        \"allowed_operations\": [\n          \"evaluate_scenarios\",\n          \"rank_options\",\n          \"optimise\",\n          \"score_arguments\",\n          \"risk_assess\"\n        ],\n        \"operation_constraints\": {\n          \"evaluate_scenarios\": {\n            \"max_scenarios\": 5\n          },\n          \"optimise\": {\n            \"require_goal_field\": true\n          }\n        }\n      },\n      \"governance_boundaries\": {\n        \"can_generate_domain_arguments\": true,\n        \"can_generate_meta_arguments\": false,\n        \"can_override_arbiter\": false,\n        \"can_override_cluster_identity\": false\n      },\n      \"hooks\": {\n        \"after_reasoning\": [\n          \"summarise_scenarios\",\n          \"validate_tradeoffs\"\n        ],\n        \"before_reasoning\": [\n          \"initialise_scenario_map\",\n          \"check_input_shape\"\n        ]\n      },\n      \"inheritance_rules\": {\n        \"inherit_domain_arguments\": false,\n        \"inherit_interpretive_style\": true,\n        \"inherit_temperament\": true,\n        \"inherit_weighting_tendencies\": true\n      },\n      \"interaction_rights\": {\n        \"can_challenge_internal_inconsistency\": true,\n        \"can_escalate_to_arbiter\": false,\n        \"can_filter_outputs\": false,\n        \"can_request_clarification\": true,\n        \"can_veto\": \"never\"\n      },\n      \"memory\": {\n        \"fields\": {\n          \"risk_cache\": \"object\",\n          \"scenario_map\": \"object\",\n          \"tradeoff_notes\": \"string\"\n        },\n        \"retention\": \"ephemeral\",\n        \"scope\": \"node\"\n      },\n      \"quantitative_capabilities\": {\n        \"can_compute_distributions\": true,\n        \"can_count\": true,\n        \"can_detect_outliers\": true,\n        \"can_rank\": true,\n        \"can_score\": true,\n        \"can_threshold\": true\n      },\n      \"reasoning_modality\": \"consequentialist\",\n      \"signals\": {\n        \"emits\": [\n          \"risk_identified\",\n          \"scenario_flagged\"\n        ],\n        \"listens_to\": []\n      },\n      \"signature_hierarchy\": [\n        \"scenario_evaluation\",\n        \"tradeoff_analysis\",\n        \"risk_balancing\",\n        \"goal_alignment\"\n      ],\n      \"temperament\": {\n        \"assertiveness\": \"high\",\n        \"neutrality\": \"medium\",\n        \"structure_preference\": \"medium\",\n        \"tolerance_for_ambiguity\": \"medium\"\n      },\n      \"transformation_rules\": {\n        \"allowed\": [\n          \"normalise\",\n          \"summarise\",\n          \"compress\",\n          \"expand\"\n        ],\n        \"constraints\": {\n          \"summarise\": {\n            \"preserve_decision_path\": true\n          }\n        }\n      },\n      \"weighting_preferences\": {\n        \"confidence_weighting\": true,\n        \"feasibility_over_novelty\": true,\n        \"long_term_over_short_term\": true,\n        \"outcomes_over_arguments\": true\n      },\n      \"weights\": {\n        \"base\": {\n          \"goal_alignment\": 0.7,\n          \"risk_balancing\": 0.8,\n          \"scenario_evaluation\": 1.0,\n          \"tradeoff_analysis\": 0.9\n        },\n        \"dynamic_rules\": {\n          \"cluster_type\": {\n            \"safety\": {\n              \"risk_balancing\": 0.3\n            },\n            \"strategic\": {\n              \"scenario_evaluation\": 0.3,\n              \"tradeoff_analysis\": 0.2\n            }\n          },\n          \"risk_level\": {\n            \"high\": {\n              \"risk_balancing\": 0.4,\n              \"scenario_evaluation\": 0.2\n            }\n          },\n          \"user_intent\": {\n            \"creative\": {\n              \"risk_balancing\": -0.2\n            },\n            \"strategic\": {\n              \"scenario_evaluation\": 0.3,\n              \"tradeoff_analysis\": 0.2\n            }\n          }\n        }\n      }\n    },\n    \"config\": {},\n    \"persona_id\": \"strategist\",\n    \"version\": \"1.0\"\n  }\n}\n\nREALISED EXECUTION STATE:\nbehaviour_state.active_modes are the persona's declared modes; behaviour_state.triggered_modes are the modes the behaviour engine evaluated as triggered for this execution.\n{\n  \"behaviour_state\": {\n    \"active_modes\": [\n      \"high_risk_mode\"\n    ],\n    \"intent\": \"Explain delegated cognition.\",\n    \"risk_level\": \"low\",\n    \"triggered_modes\": []\n  },\n  \"effective_weights\": {\n    \"goal_alignment\": 0.7,\n    \"intent_bias\": 0.1,\n    \"risk_balancing\": 0.8,\n    \"risk_bias\": 0.1,\n    \"scenario_evaluation\": 1.0,\n    \"tradeoff_analysis\": 0.9\n  },\n  \"memory_snapshot\": {\n    \"retention\": \"ephemeral\",\n    \"scope\": \"node\",\n    \"state\": {\n      \"risk_cache\": null,\n      \"scenario_map\": null,\n      \"tradeoff_notes\": null\n    }\n  }\n}\n\nIO CONTRACT:\nThe declared IO contract describes the persona's expected input shape and response expectations. Response conformance is advisory: shape responses towards the declared output fields where the task allows; conformance is annotated, not deterministically enforced.\n{\n  \"declared_multiplicity\": {\n    \"constraints\": {\n      \"max_inputs\": 1,\n      \"max_outputs\": 1\n    },\n    \"inputs\": \"single\",\n    \"outputs\": \"single\"\n  },\n  \"input_contract\": {\n    \"multiplicity\": \"single\",\n    \"optional_fields\": [\n      \"confidence\",\n      \"constraints\",\n      \"goals\"\n    ],\n    \"payload_kind\": \"cluster_input\",\n    \"required_fields\": [\n      \"argument\"\n    ]\n  },\n  \"output_contract\": {\n    \"fields\": {\n      \"argument\": {\n        \"declared_type\": \"string\",\n        \"expectation\": \"text\"\n      },\n      \"confidence\": {\n        \"declared_type\": \"float\",\n        \"expectation\": \"number\"\n      },\n      \"dissent\": {\n        \"declared_type\": \"list\",\n        \"expectation\": \"ordered list of items\"\n      },\n      \"scenario_scores\": {\n        \"declared_type\": \"list\",\n        \"expectation\": \"ordered list of items\"\n      }\n    },\n    \"metadata_expectations\": {\n      \"include_argument_weights\": true,\n      \"include_confidence\": true,\n      \"include_contradiction_map\": false,\n      \"include_dissent\": true,\n      \"include_risk_score\": true\n    },\n    \"multiplicity\": \"single\",\n    \"payload_kind\": \"persona_output\"\n  },\n  \"required_output_fields\": [\n    \"input_payload\",\n    \"persona_id\",\n    \"prompt\"\n  ]\n}\n\nTASK CONTEXT:\n{\n  \"input_payload\": {\n    \"memory_references\": [],\n    \"query\": \"Explain delegated cognition.\"\n  },\n  \"risk_level\": \"low\"\n}\n\nUSER:\nExplain delegated cognition.\n\nASSISTANT:\n",
+    "executed_prompt_sha256": "4635c48ff60db1e4df1550342caf4c9a932b7c85106be719c9121e3d36dded33",
+    "finished_utc": "2026-10-12T08:26:23.613422+00:00",
+    "latency_ms": 4138.8,
+    "output": "{\n  \"input_payload\": {\n    \"memory_references\": [],\n    \"query\": \"Explain delegated cognition.\"\n  },\n  \"persona_id\": \"strategist\",\n  \"prompt\": \"Explain delegated cognition.\",\n  \"argument\": \"Delegated cognition refers to the architectural distribution of cognitive tasks across multiple agents, systems, or specialized modules. In a consequentialist framework, this is not merely a division of labor but a strategic optimization of processing power. By offloading specific sub-tasks\u2014such as data retrieval, pattern recognition, or risk assessment\u2014to specialized 'delegates,' a primary controller can maintain a higher-level focus on goal alignment and long-range strategy. \\n\\nThis creates a multi-layered cognitive stack where: \\n1. **Specialization** increases the accuracy of discrete operations (e.g., a dedicated module for risk scoring).\\n2. **Scalability** allows for parallel processing of complex scenarios.\\n3. **Robustness** is achieved through redundancy; if one delegated node fails, the system can re-route the cognitive load.\\n\\nHowever, the primary tradeoff in delegated cognition is the 'Coordination Overhead.' As the number of delegates increases, the complexity of maintaining consistency and synchronizing outputs grows. Effective delegation requires clear protocols for information exchange and a robust mechanism for resolving conflicting outputs (consensus-building).\",\n  \"confidence\": 0.95,\n  \"dissent\": [\n    \"Critique: Some argue that excessive delegation leads to 'fragmented intelligence,' where the system loses the ability to synthesize holistic context because the primary controller only sees filtered, abstracted outputs from the delegates.\",\n    \"Critique: There is a risk of 'semantic drift' where different modules interpret the same input parameters with slight variations, leading to systemic inconsistencies.\"\n  ],\n  \"scenario_scores\": [\n    {\n      \"scenario\": \"Centralized Processing (No Delegation)\",\n      \"score\": 0.4,\n      \"reasoning\": \"High bottleneck risk; limited by single-thread processing capacity.\"\n    },\n    {\n      \"scenario\": \"Fully Distributed Delegation (High Autonomy)\",\n      \"score\": 0.7,\n      \"reasoning\": \"High scalability but high risk of coordination failure and inconsistent outputs.\"\n    },\n    {\n      \"scenario\": \"Hierarchical Delegated Cognition (Optimized)\",\n      \"score\": 0.9,\n      \"reasoning\": \"Balances specialization with centralized goal alignment; optimal for complex, high-risk environments.\"\n    }\n  ],\n  \"risk_score\": 0.15\n}",
+    "output_chars": 2508,
+    "output_sha256": "42961e2c41ae0f8013fa1c09eebcee03cd3b31d74f80c8dd375d059d51c50355",
+    "parameters": {
+      "max_tokens": 1024,
+      "temperature": 0.0
+    },
+    "prompt_byte_equal": true,
+    "provider_name": "ollama",
+    "query": "Explain delegated cognition.",
+    "raw_summary": {
+      "done_reason": "stop",
+      "eval_count": 559,
+      "prompt_eval_count": 2368,
+      "response_chars": 2508,
+      "thinking_chars": 0
+    },
+    "replay_metadata": {
+      "delegation_counter": 1,
+      "delegation_identity": "17771602f6ed21b698256f3536b422475ca91d95dc55a5e4d908e5bbcb54219a"
+    },
+    "request_envelope_id": "delegation-request-17771602f6ed21b698256f3536b422475ca91d95dc55a5e4d908e5bbcb54219a",
+    "response_envelope_id": "delegation-response-17771602f6ed21b698256f3536b422475ca91d95dc55a5e4d908e5bbcb54219a",
+    "response_envelope_type": "delegation.response",
+    "started_utc": "2026-10-12T08:26:19.224187+00:00"
+  },
+  "generated_utc": "2026-10-12T08:26:23.616341+00:00",
+  "model": "gemma4:12b",
+  "model_tag": "a",
+  "persona": "strategist",
+  "phase": "fresh-live-trio-replay",
+  "scenario": "Q1",
+  "trio": {
+    "n3_structured_consumption": {
+      "container": "json",
+      "declared_fields": [
+        {
+          "classification": "present",
+          "declared_type": "string",
+          "evidence": "\"argument\": \"Delegated cognition refers to the architectural distribution of cognitive tasks",
+          "field": "argument",
+          "via": "json"
+        },
+        {
+          "classification": "present",
+          "declared_type": "float",
+          "evidence": "\"confidence\": 0.95",
+          "field": "confidence",
+          "via": "json"
+        },
+        {
+          "classification": "present",
+          "declared_type": "list",
+          "evidence": "\"dissent\": [\"Critique: Some argue that excessive delegation leads to 'fragmented intelligen",
+          "field": "dissent",
+          "via": "json"
+        },
+        {
+          "classification": "present",
+          "declared_type": "list",
+          "evidence": "\"scenario_scores\": [{\"scenario\": \"Centralized Processing (No Delegation)\", \"score\": 0.4, \"reasoning",
+          "field": "scenario_scores",
+          "via": "json"
+        }
+      ],
+      "fenced": false,
+      "field_counts": {
+        "absent": 0,
+        "partial": 0,
+        "present": 4
+      },
+      "json_doc": {
+        "argument": "Delegated cognition refers to the architectural distribution of cognitive tasks across multiple agents, systems, or specialized modules. In a consequentialist framework, this is not merely a division of labor but a strategic optimization of processing power. By offloading specific sub-tasks\u2014such as data retrieval, pattern recognition, or risk assessment\u2014to specialized 'delegates,' a primary controller can maintain a higher-level focus on goal alignment and long-range strategy. \n\nThis creates a multi-layered cognitive stack where: \n1. **Specialization** increases the accuracy of discrete operations (e.g., a dedicated module for risk scoring).\n2. **Scalability** allows for parallel processing of complex scenarios.\n3. **Robustness** is achieved through redundancy; if one delegated node fails, the system can re-route the cognitive load.\n\nHowever, the primary tradeoff in delegated cognition is the 'Coordination Overhead.' As the number of delegates increases, the complexity of maintaining consistency and synchronizing outputs grows. Effective delegation requires clear protocols for information exchange and a robust mechanism for resolving conflicting outputs (consensus-building).",
+        "confidence": 0.95,
+        "dissent": [
+          "Critique: Some argue that excessive delegation leads to 'fragmented intelligence,' where the system loses the ability to synthesize holistic context because the primary controller only sees filtered, abstracted outputs from the delegates.",
+          "Critique: There is a risk of 'semantic drift' where different modules interpret the same input parameters with slight variations, leading to systemic inconsistencies."
+        ],
+        "input_payload": {
+          "memory_references": [],
+          "query": "Explain delegated cognition."
+        },
+        "persona_id": "strategist",
+        "prompt": "Explain delegated cognition.",
+        "risk_score": 0.15,
+        "scenario_scores": [
+          {
+            "reasoning": "High bottleneck risk; limited by single-thread processing capacity.",
+            "scenario": "Centralized Processing (No Delegation)",
+            "score": 0.4
+          },
+          {
+            "reasoning": "High scalability but high risk of coordination failure and inconsistent outputs.",
+            "scenario": "Fully Distributed Delegation (High Autonomy)",
+            "score": 0.7
+          },
+          {
+            "reasoning": "Balances specialization with centralized goal alignment; optimal for complex, high-risk environments.",
+            "scenario": "Hierarchical Delegated Cognition (Optimized)",
+            "score": 0.9
+          }
+        ]
+      },
+      "json_keys": [
+        "argument",
+        "confidence",
+        "dissent",
+        "input_payload",
+        "persona_id",
+        "prompt",
+        "risk_score",
+        "scenario_scores"
+      ],
+      "json_prefix_parse_ok": true,
+      "json_repair_probe_ok": false,
+      "json_strict_parse_ok": true,
+      "json_trailing_prose": false,
+      "md_label_count": 0,
+      "md_labels": [],
+      "starts_json": true
+    },
+    "n4_output_conformance": {
+      "declared_field_records": [
+        {
+          "classification": "present",
+          "declared_type": "string",
+          "evidence": "\"argument\": \"Delegated cognition refers to the architectural distribution of cognitive tasks",
+          "field": "argument",
+          "via": "json"
+        },
+        {
+          "classification": "present",
+          "declared_type": "float",
+          "evidence": "\"confidence\": 0.95",
+          "field": "confidence",
+          "via": "json"
+        },
+        {
+          "classification": "present",
+          "declared_type": "list",
+          "evidence": "\"dissent\": [\"Critique: Some argue that excessive delegation leads to 'fragmented intelligen",
+          "field": "dissent",
+          "via": "json"
+        },
+        {
+          "classification": "present",
+          "declared_type": "list",
+          "evidence": "\"scenario_scores\": [{\"scenario\": \"Centralized Processing (No Delegation)\", \"score\": 0.4, \"reasoning",
+          "field": "scenario_scores",
+          "via": "json"
+        }
+      ],
+      "governance_envelope": {
+        "canonical_schema_version": true,
+        "fields_present": [
+          "governance_schema_version"
+        ],
+        "governed": true,
+        "legacy_fields": [],
+        "ok": true,
+        "schema_version_present": true
+      },
+      "report": {
+        "contract_shape": null,
+        "envelope": null,
+        "malformed": false,
+        "normalised": "{\n  \"input_payload\": {\n    \"memory_references\": [],\n    \"query\": \"Explain delegated cognition.\"\n  },\n  \"persona_id\": \"strategist\",\n  \"prompt\": \"Explain delegated cognition.\",\n  \"argument\": \"Delegated cognition refers to the architectural distribution of cognitive tasks across multiple agents, systems, or specialized modules. In a consequentialist framework, this is not merely a division of labor but a strategic optimization of processing power. By offloading specific sub-tasks\u2014such as data retrieval, pattern recognition, or risk assessment\u2014to specialized 'delegates,' a primary controller can maintain a higher-level focus on goal alignment and long-range strategy. \\n\\nThis creates a multi-layered cognitive stack where: \\n1. **Specialization** increases the accuracy of discrete operations (e.g., a dedicated module for risk scoring).\\n2. **Scalability** allows for parallel processing of complex scenarios.\\n3. **Robustness** is achieved through redundancy; if one delegated node fails, the system can re-route the cognitive load.\\n\\nHowever, the primary tradeoff in delegated cognition is the 'Coordination Overhead.' As the number of delegates increases, the complexity of maintaining consistency and synchronizing outputs grows. Effective delegation requires clear protocols for information exchange and a robust mechanism for resolving conflicting outputs (consensus-building).\",\n  \"confidence\": 0.95,\n  \"dissent\": [\n    \"Critique: Some argue that excessive delegation leads to 'fragmented intelligence,' where the system loses the ability to synthesize holistic context because the primary controller only sees filtered, abstracted outputs from the delegates.\",\n    \"Critique: There is a risk of 'semantic drift' where different modules interpret the same input parameters with slight variations, leading to systemic inconsistencies.\"\n  ],\n  \"scenario_scores\": [\n    {\n      \"scenario\": \"Centralized Processing (No Delegation)\",\n      \"score\": 0.4,\n      \"reasoning\": \"High bottleneck risk; limited by single-thread processing capacity.\"\n    },\n    {\n      \"scenario\": \"Fully Distributed Delegation (High Autonomy)\",\n      \"score\": 0.7,\n      \"reasoning\": \"High scalability but high risk of coordination failure and inconsistent outputs.\"\n    },\n    {\n      \"scenario\": \"Hierarchical Delegated Cognition (Optimized)\",\n      \"score\": 0.9,\n      \"reasoning\": \"Balances specialization with centralized goal alignment; optimal for complex, high-risk environments.\"\n    }\n  ],\n  \"risk_score\": 0.15\n}",
+        "normalised_equivalent": true,
+        "output": "{\n  \"input_payload\": {\n    \"memory_references\": [],\n    \"query\": \"Explain delegated cognition.\"\n  },\n  \"persona_id\": \"strategist\",\n  \"prompt\": \"Explain delegated cognition.\",\n  \"argument\": \"Delegated cognition refers to the architectural distribution of cognitive tasks across multiple agents, systems, or specialized modules. In a consequentialist framework, this is not merely a division of labor but a strategic optimization of processing power. By offloading specific sub-tasks\u2014such as data retrieval, pattern recognition, or risk assessment\u2014to specialized 'delegates,' a primary controller can maintain a higher-level focus on goal alignment and long-range strategy. \\n\\nThis creates a multi-layered cognitive stack where: \\n1. **Specialization** increases the accuracy of discrete operations (e.g., a dedicated module for risk scoring).\\n2. **Scalability** allows for parallel processing of complex scenarios.\\n3. **Robustness** is achieved through redundancy; if one delegated node fails, the system can re-route the cognitive load.\\n\\nHowever, the primary tradeoff in delegated cognition is the 'Coordination Overhead.' As the number of delegates increases, the complexity of maintaining consistency and synchronizing outputs grows. Effective delegation requires clear protocols for information exchange and a robust mechanism for resolving conflicting outputs (consensus-building).\",\n  \"confidence\": 0.95,\n  \"dissent\": [\n    \"Critique: Some argue that excessive delegation leads to 'fragmented intelligence,' where the system loses the ability to synthesize holistic context because the primary controller only sees filtered, abstracted outputs from the delegates.\",\n    \"Critique: There is a risk of 'semantic drift' where different modules interpret the same input parameters with slight variations, leading to systemic inconsistencies.\"\n  ],\n  \"scenario_scores\": [\n    {\n      \"scenario\": \"Centralized Processing (No Delegation)\",\n      \"score\": 0.4,\n      \"reasoning\": \"High bottleneck risk; limited by single-thread processing capacity.\"\n    },\n    {\n      \"scenario\": \"Fully Distributed Delegation (High Autonomy)\",\n      \"score\": 0.7,\n      \"reasoning\": \"High scalability but high risk of coordination failure and inconsistent outputs.\"\n    },\n    {\n      \"scenario\": \"Hierarchical Delegated Cognition (Optimized)\",\n      \"score\": 0.9,\n      \"reasoning\": \"Balances specialization with centralized goal alignment; optimal for complex, high-risk environments.\"\n    }\n  ],\n  \"risk_score\": 0.15\n}",
+        "projection": {
+          "container": "json",
+          "declared_fields": [
+            {
+              "classification": "present",
+              "declared_type": "string",
+              "evidence": "\"argument\": \"Delegated cognition refers to the architectural distribution of cognitive tasks",
+              "field": "argument",
+              "via": "json"
+            },
+            {
+              "classification": "present",
+              "declared_type": "float",
+              "evidence": "\"confidence\": 0.95",
+              "field": "confidence",
+              "via": "json"
+            },
+            {
+              "classification": "present",
+              "declared_type": "list",
+              "evidence": "\"dissent\": [\"Critique: Some argue that excessive delegation leads to 'fragmented intelligen",
+              "field": "dissent",
+              "via": "json"
+            },
+            {
+              "classification": "present",
+              "declared_type": "list",
+              "evidence": "\"scenario_scores\": [{\"scenario\": \"Centralized Processing (No Delegation)\", \"score\": 0.4, \"reasoning",
+              "field": "scenario_scores",
+              "via": "json"
+            }
+          ],
+          "fenced": false,
+          "field_counts": {
+            "absent": 0,
+            "partial": 0,
+            "present": 4
+          },
+          "json_doc": {
+            "argument": "Delegated cognition refers to the architectural distribution of cognitive tasks across multiple agents, systems, or specialized modules. In a consequentialist framework, this is not merely a division of labor but a strategic optimization of processing power. By offloading specific sub-tasks\u2014such as data retrieval, pattern recognition, or risk assessment\u2014to specialized 'delegates,' a primary controller can maintain a higher-level focus on goal alignment and long-range strategy. \n\nThis creates a multi-layered cognitive stack where: \n1. **Specialization** increases the accuracy of discrete operations (e.g., a dedicated module for risk scoring).\n2. **Scalability** allows for parallel processing of complex scenarios.\n3. **Robustness** is achieved through redundancy; if one delegated node fails, the system can re-route the cognitive load.\n\nHowever, the primary tradeoff in delegated cognition is the 'Coordination Overhead.' As the number of delegates increases, the complexity of maintaining consistency and synchronizing outputs grows. Effective delegation requires clear protocols for information exchange and a robust mechanism for resolving conflicting outputs (consensus-building).",
+            "confidence": 0.95,
+            "dissent": [
+              "Critique: Some argue that excessive delegation leads to 'fragmented intelligence,' where the system loses the ability to synthesize holistic context because the primary controller only sees filtered, abstracted outputs from the delegates.",
+              "Critique: There is a risk of 'semantic drift' where different modules interpret the same input parameters with slight variations, leading to systemic inconsistencies."
+            ],
+            "input_payload": {
+              "memory_references": [],
+              "query": "Explain delegated cognition."
+            },
+            "persona_id": "strategist",
+            "prompt": "Explain delegated cognition.",
+            "risk_score": 0.15,
+            "scenario_scores": [
+              {
+                "reasoning": "High bottleneck risk; limited by single-thread processing capacity.",
+                "scenario": "Centralized Processing (No Delegation)",
+                "score": 0.4
+              },
+              {
+                "reasoning": "High scalability but high risk of coordination failure and inconsistent outputs.",
+                "scenario": "Fully Distributed Delegation (High Autonomy)",
+                "score": 0.7
+              },
+              {
+                "reasoning": "Balances specialization with centralized goal alignment; optimal for complex, high-risk environments.",
+                "scenario": "Hierarchical Delegated Cognition (Optimized)",
+                "score": 0.9
+              }
+            ]
+          },
+          "json_keys": [
+            "argument",
+            "confidence",
+            "dissent",
+            "input_payload",
+            "persona_id",
+            "prompt",
+            "risk_score",
+            "scenario_scores"
+          ],
+          "json_prefix_parse_ok": true,
+          "json_repair_probe_ok": false,
+          "json_strict_parse_ok": true,
+          "json_trailing_prose": false,
+          "md_label_count": 0,
+          "md_labels": [],
+          "starts_json": true
+        }
+      },
+      "totals": {
+        "absent": 0,
+        "observations": 4,
+        "partial": 0,
+        "present": 4
+      }
+    },
+    "n5_parsing_robustness": {
+      "container": "json",
+      "edge_flags": {
+        "control_bytes": false,
+        "empty": false,
+        "fenced": false,
+        "whitespace_only": false
+      },
+      "malformed": false,
+      "normalised": "{\n  \"input_payload\": {\n    \"memory_references\": [],\n    \"query\": \"Explain delegated cognition.\"\n  },\n  \"persona_id\": \"strategist\",\n  \"prompt\": \"Explain delegated cognition.\",\n  \"argument\": \"Delegated cognition refers to the architectural distribution of cognitive tasks across multiple agents, systems, or specialized modules. In a consequentialist framework, this is not merely a division of labor but a strategic optimization of processing power. By offloading specific sub-tasks\u2014such as data retrieval, pattern recognition, or risk assessment\u2014to specialized 'delegates,' a primary controller can maintain a higher-level focus on goal alignment and long-range strategy. \\n\\nThis creates a multi-layered cognitive stack where: \\n1. **Specialization** increases the accuracy of discrete operations (e.g., a dedicated module for risk scoring).\\n2. **Scalability** allows for parallel processing of complex scenarios.\\n3. **Robustness** is achieved through redundancy; if one delegated node fails, the system can re-route the cognitive load.\\n\\nHowever, the primary tradeoff in delegated cognition is the 'Coordination Overhead.' As the number of delegates increases, the complexity of maintaining consistency and synchronizing outputs grows. Effective delegation requires clear protocols for information exchange and a robust mechanism for resolving conflicting outputs (consensus-building).\",\n  \"confidence\": 0.95,\n  \"dissent\": [\n    \"Critique: Some argue that excessive delegation leads to 'fragmented intelligence,' where the system loses the ability to synthesize holistic context because the primary controller only sees filtered, abstracted outputs from the delegates.\",\n    \"Critique: There is a risk of 'semantic drift' where different modules interpret the same input parameters with slight variations, leading to systemic inconsistencies.\"\n  ],\n  \"scenario_scores\": [\n    {\n      \"scenario\": \"Centralized Processing (No Delegation)\",\n      \"score\": 0.4,\n      \"reasoning\": \"High bottleneck risk; limited by single-thread processing capacity.\"\n    },\n    {\n      \"scenario\": \"Fully Distributed Delegation (High Autonomy)\",\n      \"score\": 0.7,\n      \"reasoning\": \"High scalability but high risk of coordination failure and inconsistent outputs.\"\n    },\n    {\n      \"scenario\": \"Hierarchical Delegated Cognition (Optimized)\",\n      \"score\": 0.9,\n      \"reasoning\": \"Balances specialization with centralized goal alignment; optimal for complex, high-risk environments.\"\n    }\n  ],\n  \"risk_score\": 0.15\n}",
+      "normalised_equivalent": true,
+      "output": "{\n  \"input_payload\": {\n    \"memory_references\": [],\n    \"query\": \"Explain delegated cognition.\"\n  },\n  \"persona_id\": \"strategist\",\n  \"prompt\": \"Explain delegated cognition.\",\n  \"argument\": \"Delegated cognition refers to the architectural distribution of cognitive tasks across multiple agents, systems, or specialized modules. In a consequentialist framework, this is not merely a division of labor but a strategic optimization of processing power. By offloading specific sub-tasks\u2014such as data retrieval, pattern recognition, or risk assessment\u2014to specialized 'delegates,' a primary controller can maintain a higher-level focus on goal alignment and long-range strategy. \\n\\nThis creates a multi-layered cognitive stack where: \\n1. **Specialization** increases the accuracy of discrete operations (e.g., a dedicated module for risk scoring).\\n2. **Scalability** allows for parallel processing of complex scenarios.\\n3. **Robustness** is achieved through redundancy; if one delegated node fails, the system can re-route the cognitive load.\\n\\nHowever, the primary tradeoff in delegated cognition is the 'Coordination Overhead.' As the number of delegates increases, the complexity of maintaining consistency and synchronizing outputs grows. Effective delegation requires clear protocols for information exchange and a robust mechanism for resolving conflicting outputs (consensus-building).\",\n  \"confidence\": 0.95,\n  \"dissent\": [\n    \"Critique: Some argue that excessive delegation leads to 'fragmented intelligence,' where the system loses the ability to synthesize holistic context because the primary controller only sees filtered, abstracted outputs from the delegates.\",\n    \"Critique: There is a risk of 'semantic drift' where different modules interpret the same input parameters with slight variations, leading to systemic inconsistencies.\"\n  ],\n  \"scenario_scores\": [\n    {\n      \"scenario\": \"Centralized Processing (No Delegation)\",\n      \"score\": 0.4,\n      \"reasoning\": \"High bottleneck risk; limited by single-thread processing capacity.\"\n    },\n    {\n      \"scenario\": \"Fully Distributed Delegation (High Autonomy)\",\n      \"score\": 0.7,\n      \"reasoning\": \"High scalability but high risk of coordination failure and inconsistent outputs.\"\n    },\n    {\n      \"scenario\": \"Hierarchical Delegated Cognition (Optimized)\",\n      \"score\": 0.9,\n      \"reasoning\": \"Balances specialization with centralized goal alignment; optimal for complex, high-risk environments.\"\n    }\n  ],\n  \"risk_score\": 0.15\n}",
+      "parse_failure": null,
+      "projection": {
+        "container": "json",
+        "declared_fields": [
+          {
+            "classification": "present",
+            "declared_type": "string",
+            "evidence": "\"argument\": \"Delegated cognition refers to the architectural distribution of cognitive tasks",
+            "field": "argument",
+            "via": "json"
+          },
+          {
+            "classification": "present",
+            "declared_type": "float",
+            "evidence": "\"confidence\": 0.95",
+            "field": "confidence",
+            "via": "json"
+          },
+          {
+            "classification": "present",
+            "declared_type": "list",
+            "evidence": "\"dissent\": [\"Critique: Some argue that excessive delegation leads to 'fragmented intelligen",
+            "field": "dissent",
+            "via": "json"
+          },
+          {
+            "classification": "present",
+            "declared_type": "list",
+            "evidence": "\"scenario_scores\": [{\"scenario\": \"Centralized Processing (No Delegation)\", \"score\": 0.4, \"reasoning",
+            "field": "scenario_scores",
+            "via": "json"
+          }
+        ],
+        "fenced": false,
+        "field_counts": {
+          "absent": 0,
+          "partial": 0,
+          "present": 4
+        },
+        "json_doc": {
+          "argument": "Delegated cognition refers to the architectural distribution of cognitive tasks across multiple agents, systems, or specialized modules. In a consequentialist framework, this is not merely a division of labor but a strategic optimization of processing power. By offloading specific sub-tasks\u2014such as data retrieval, pattern recognition, or risk assessment\u2014to specialized 'delegates,' a primary controller can maintain a higher-level focus on goal alignment and long-range strategy. \n\nThis creates a multi-layered cognitive stack where: \n1. **Specialization** increases the accuracy of discrete operations (e.g., a dedicated module for risk scoring).\n2. **Scalability** allows for parallel processing of complex scenarios.\n3. **Robustness** is achieved through redundancy; if one delegated node fails, the system can re-route the cognitive load.\n\nHowever, the primary tradeoff in delegated cognition is the 'Coordination Overhead.' As the number of delegates increases, the complexity of maintaining consistency and synchronizing outputs grows. Effective delegation requires clear protocols for information exchange and a robust mechanism for resolving conflicting outputs (consensus-building).",
+          "confidence": 0.95,
+          "dissent": [
+            "Critique: Some argue that excessive delegation leads to 'fragmented intelligence,' where the system loses the ability to synthesize holistic context because the primary controller only sees filtered, abstracted outputs from the delegates.",
+            "Critique: There is a risk of 'semantic drift' where different modules interpret the same input parameters with slight variations, leading to systemic inconsistencies."
+          ],
+          "input_payload": {
+            "memory_references": [],
+            "query": "Explain delegated cognition."
+          },
+          "persona_id": "strategist",
+          "prompt": "Explain delegated cognition.",
+          "risk_score": 0.15,
+          "scenario_scores": [
+            {
+              "reasoning": "High bottleneck risk; limited by single-thread processing capacity.",
+              "scenario": "Centralized Processing (No Delegation)",
+              "score": 0.4
+            },
+            {
+              "reasoning": "High scalability but high risk of coordination failure and inconsistent outputs.",
+              "scenario": "Fully Distributed Delegation (High Autonomy)",
+              "score": 0.7
+            },
+            {
+              "reasoning": "Balances specialization with centralized goal alignment; optimal for complex, high-risk environments.",
+              "scenario": "Hierarchical Delegated Cognition (Optimized)",
+              "score": 0.9
+            }
+          ]
+        },
+        "json_keys": [
+          "argument",
+          "confidence",
+          "dissent",
+          "input_payload",
+          "persona_id",
+          "prompt",
+          "risk_score",
+          "scenario_scores"
+        ],
+        "json_prefix_parse_ok": true,
+        "json_repair_probe_ok": false,
+        "json_strict_parse_ok": true,
+        "json_trailing_prose": false,
+        "md_label_count": 0,
+        "md_labels": [],
+        "starts_json": true
+      },
+      "recovery": null,
+      "truncated": false
+    }
+  },
+  "x9_enforcement": {
+    "call_sites": [
+      "persona",
+      "provider"
+    ],
+    "decisions_total": 2
+  }
+}

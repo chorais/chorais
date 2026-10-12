@@ -1,0 +1,313 @@
+{
+  "artefact": "tests/results/HITL-3/Batch-O/o6-coverage-corpus-evidence.json",
+  "work_unit": "O6 \u2014 Coverage-before-activation Corpus",
+  "work_session": "session-log.md \u00a7O.10 (authority record \u2014 O6 Execution Continuation, received 2026-10-09, verbatim); \u00a7O.11 (work session)",
+  "date": "2026-10-09",
+  "authority_chain": {
+    "commencement": "O6 Execution Continuation (tech lead figurativelycthulhu, received 2026-10-09): O3 accepted as complete; O-R10 recorded as evidenced and satisfied; O6 \u2014 Coverage-before-activation Corpus \u2014 commenced. Verbatim in session-log.md \u00a7O.10; the O-R10 satisfaction note is carried in DECOR.md.",
+    "order": "O-R11 (Execution Authority Addendum 2026-10-08, session-log.md \u00a7O.2): approved ordering O4 \u2192 O1 \u2192 O2 \u2192 O5 \u2192 O3 \u2192 O6 (the execution-testing gate), O7 \u2192 O8 following. O4, O1, O2, O5 and O3 are accepted-complete (\u00a7O.3\u2013\u00a7O.9); O6 is the sixth stream.",
+    "a1_lift": "Batch O opening authority (session-log.md \u00a75, A1 verbatim 2026-10-08): 'cluster activation NOT APPROVED' lifted for Batch O only, scope: implementation, validation, execution, governance validation, multi-persona execution testing, capability assessment. O6 exercises the validation area on the coverage corpus (charter-eval item 16 ADOPT) \u2014 the recorded activation precondition. The pause 'no ADR-RX-01 implementation' remains in force.",
+    "o_r9_standby": "O-R9 ChorusExecutor unfencing authority remains available but UNEXERCISED in O6 (the directive reconfirms 'O-R9 remains available and unexercised'). No O6 authority-controlled event arose: corpus production is engine-side single-persona validation plus certified-corpus derivation; the fence is untouched.",
+    "o_r10_status": "O-R10 recorded as evidenced and satisfied by the O6 directive (session-log.md \u00a7O.10; DECOR.md status note): the consensus-before-arbitration ordering gate is cleared by the accepted O3 record. Satisfaction is not an activation authority: no directive authorises arbitration implementation or activation, and the O6 directive restricts O6 to 'no arbitration work'.",
+    "routed_items": "Charter-eval \u00a77 row 16 (ADOPT \u2192 O6): 'Coverage-before-activation persona materialisation corpus' (Batch N SUCCESSOR_INPUTS \u00a74.4 item 16; foundations \u00a76 step 2 L157; \u00a77 L176 criteria B/F). Charter-eval \u00a78 O6 APPROVED: 'the corpus does not exist and coverage-before-activation is an inherited binding constraint... Independent of the cluster implementation arc \u2014 it uses the certified single-persona path.' Closure criterion C5."
+  },
+  "posture": {
+    "scope_posture": "'Every declared persona' scoped per foundations D6-B ('in the target cluster') to the declared membership of the Batch O target clusters: analyst@1.0.0 and strategist@1.0.0. The repo-wide reading is carried by the certified source corpus (all 16 stdlib personas). o1_ghost_cluster (ghost@9.9.9) excluded with rationale (negative-case fixture; unresolvable by design).",
+    "materialisation_posture": "Two strata: (D) cluster-scoped partitions derived byte-faithfully from the certified Batch M per-cell corpus (672 ok rows, 16\u00d721\u00d72 verified at source) \u2014 the materialisation corpus exists in the per-cell response.txt convention per foundations \u00a76 step 3; (V) fresh deterministic validation of every declared persona through the certified single-persona path \u2014 'validated under the certified single-persona path' in its operative engine sense. Batch M certification assumptions carried (D6-F); no re-execution of the certified delegated chain was required or performed.",
+    "certified_path_posture": "The certified single-persona path is exercised as the persona actor route through the delegation ingress and execute_persona_only ('the certified MVP surface is single-persona', cognition/engine/runtime.py L236-239): real engine runtime, real resolver, deterministic prompt-level outputs, no provider execution. Validation double-run checked at production time and re-checked by the O6 suite.",
+    "restriction_posture": "No multi-persona execution testing performed (single-persona path only); no activation bypass; no arbitration work (adjudication_outcomes == {} pinned on every validation record); O-R9 unexercised; execution-testing authority remains gated behind O6 completion.",
+    "drift_posture": "Two drifts surfaced per O-S6 (recorded in the corpus definition, neither blocking): the charter's 'DECOR.md L103' locator is unresolvable as cited (constraint evidenced at Batch N DECOR.md L75); the '22 scenarios' wording versus the verified 21-scenario census."
+  },
+  "corpus_record": {
+    "location": "tests/results/HITL-3/Batch-O/materialisations",
+    "definition": "tests/results/HITL-3/Batch-O/materialisations/o6-corpus-definition.json",
+    "derivation_ledger": "tests/results/HITL-3/Batch-O/materialisations/o6-derivation-ledger.json",
+    "stratum_d_cells": 252,
+    "stratum_d_total_bytes": 685842,
+    "stratum_v_cells": 2,
+    "certified_source_census": {
+      "model-a": {
+        "ledger": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/corpus-m54f.jsonl",
+        "rows": 336,
+        "ok_rows": 336,
+        "personas": 16,
+        "scenarios": 21
+      },
+      "model-b": {
+        "ledger": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/corpus-m54f.jsonl",
+        "rows": 336,
+        "ok_rows": 336,
+        "personas": 16,
+        "scenarios": 21
+      }
+    }
+  },
+  "coverage": {
+    "criterion": "Per target cluster: every declared persona is covered by BOTH strata (certified materialisation cells for all 21 scenarios \u00d7 2 models, and a deterministic certified-single-persona-path validation record). Corpus coverage is complete when every target cluster's criterion is green.",
+    "per_cluster": [
+      {
+        "cluster_id": "o1_probe_cluster",
+        "manifest": "tests/fixtures/hitl_3/batch_o/o1-cluster-manifest.json",
+        "declared_personas": [
+          "analyst@1.0.0",
+          "strategist@1.0.0"
+        ],
+        "per_persona": [
+          {
+            "persona_reference": "analyst@1.0.0",
+            "materialisation": {
+              "stratum": "derived certified materialisation",
+              "cells": 42,
+              "expected_cells": 42,
+              "complete": true,
+              "scenarios": 21,
+              "models": 2,
+              "source_corpus": "tests/results/HITL-3/Batch-M/materialisations-f"
+            },
+            "validation": {
+              "stratum": "single-persona-path validation",
+              "cell": "tests/results/HITL-3/Batch-O/materialisations/single-persona/analyst.response.txt",
+              "payload_sha256": "6a85403d6c557e470f655dfd79f628fca17c738e3fab1fd99070b7620a4396c7",
+              "deterministic": true,
+              "route": "delegation ingress -> single resolver path -> execute_persona_only (pseudo-cluster orchestrator pipeline) -> response mapping"
+            },
+            "covered": true
+          },
+          {
+            "persona_reference": "strategist@1.0.0",
+            "materialisation": {
+              "stratum": "derived certified materialisation",
+              "cells": 42,
+              "expected_cells": 42,
+              "complete": true,
+              "scenarios": 21,
+              "models": 2,
+              "source_corpus": "tests/results/HITL-3/Batch-M/materialisations-f"
+            },
+            "validation": {
+              "stratum": "single-persona-path validation",
+              "cell": "tests/results/HITL-3/Batch-O/materialisations/single-persona/strategist.response.txt",
+              "payload_sha256": "82c860649e7df9bc07c540fb09b1a327979172e03d56b98636293638e6ef88bf",
+              "deterministic": true,
+              "route": "delegation ingress -> single resolver path -> execute_persona_only (pseudo-cluster orchestrator pipeline) -> response mapping"
+            },
+            "covered": true
+          }
+        ],
+        "coverage_complete": true
+      },
+      {
+        "cluster_id": "o5_fenced_cluster",
+        "manifest": "tests/fixtures/hitl_3/batch_o/o5-fenced-cluster-manifest.json",
+        "declared_personas": [
+          "analyst@1.0.0",
+          "strategist@1.0.0"
+        ],
+        "per_persona": [
+          {
+            "persona_reference": "analyst@1.0.0",
+            "materialisation": {
+              "stratum": "derived certified materialisation",
+              "cells": 42,
+              "expected_cells": 42,
+              "complete": true,
+              "scenarios": 21,
+              "models": 2,
+              "source_corpus": "tests/results/HITL-3/Batch-M/materialisations-f"
+            },
+            "validation": {
+              "stratum": "single-persona-path validation",
+              "cell": "tests/results/HITL-3/Batch-O/materialisations/single-persona/analyst.response.txt",
+              "payload_sha256": "6a85403d6c557e470f655dfd79f628fca17c738e3fab1fd99070b7620a4396c7",
+              "deterministic": true,
+              "route": "delegation ingress -> single resolver path -> execute_persona_only (pseudo-cluster orchestrator pipeline) -> response mapping"
+            },
+            "covered": true
+          },
+          {
+            "persona_reference": "strategist@1.0.0",
+            "materialisation": {
+              "stratum": "derived certified materialisation",
+              "cells": 42,
+              "expected_cells": 42,
+              "complete": true,
+              "scenarios": 21,
+              "models": 2,
+              "source_corpus": "tests/results/HITL-3/Batch-M/materialisations-f"
+            },
+            "validation": {
+              "stratum": "single-persona-path validation",
+              "cell": "tests/results/HITL-3/Batch-O/materialisations/single-persona/strategist.response.txt",
+              "payload_sha256": "82c860649e7df9bc07c540fb09b1a327979172e03d56b98636293638e6ef88bf",
+              "deterministic": true,
+              "route": "delegation ingress -> single resolver path -> execute_persona_only (pseudo-cluster orchestrator pipeline) -> response mapping"
+            },
+            "covered": true
+          }
+        ],
+        "coverage_complete": true
+      },
+      {
+        "cluster_id": "o5_governed_cluster",
+        "manifest": "tests/fixtures/hitl_3/batch_o/o5-governed-cluster-manifest.json",
+        "declared_personas": [
+          "analyst@1.0.0",
+          "strategist@1.0.0"
+        ],
+        "per_persona": [
+          {
+            "persona_reference": "analyst@1.0.0",
+            "materialisation": {
+              "stratum": "derived certified materialisation",
+              "cells": 42,
+              "expected_cells": 42,
+              "complete": true,
+              "scenarios": 21,
+              "models": 2,
+              "source_corpus": "tests/results/HITL-3/Batch-M/materialisations-f"
+            },
+            "validation": {
+              "stratum": "single-persona-path validation",
+              "cell": "tests/results/HITL-3/Batch-O/materialisations/single-persona/analyst.response.txt",
+              "payload_sha256": "6a85403d6c557e470f655dfd79f628fca17c738e3fab1fd99070b7620a4396c7",
+              "deterministic": true,
+              "route": "delegation ingress -> single resolver path -> execute_persona_only (pseudo-cluster orchestrator pipeline) -> response mapping"
+            },
+            "covered": true
+          },
+          {
+            "persona_reference": "strategist@1.0.0",
+            "materialisation": {
+              "stratum": "derived certified materialisation",
+              "cells": 42,
+              "expected_cells": 42,
+              "complete": true,
+              "scenarios": 21,
+              "models": 2,
+              "source_corpus": "tests/results/HITL-3/Batch-M/materialisations-f"
+            },
+            "validation": {
+              "stratum": "single-persona-path validation",
+              "cell": "tests/results/HITL-3/Batch-O/materialisations/single-persona/strategist.response.txt",
+              "payload_sha256": "82c860649e7df9bc07c540fb09b1a327979172e03d56b98636293638e6ef88bf",
+              "deterministic": true,
+              "route": "delegation ingress -> single resolver path -> execute_persona_only (pseudo-cluster orchestrator pipeline) -> response mapping"
+            },
+            "covered": true
+          }
+        ],
+        "coverage_complete": true
+      }
+    ],
+    "per_persona_validation": [
+      {
+        "persona_reference": "analyst@1.0.0",
+        "stratum": "single-persona-path validation",
+        "route": "delegation ingress -> single resolver path -> execute_persona_only (pseudo-cluster orchestrator pipeline) -> response mapping",
+        "query": "Explain delegated cognition.",
+        "query_provenance": "mirrors the certified corpus Q1 query (materialisations-f/model-b/outputs.Q1/analyst/response.txt input_payload.query) for comparability",
+        "execution_id": "exec-o6-corpus-analyst-at-1-0-0",
+        "actor_reference_echo": "analyst@1.0.0",
+        "identity_echo": "980bd40076152c873e53967238e2f3c799a2417ec00fe86c64f6572ca3b50a57",
+        "outputs_keys": [
+          "cluster_prompt",
+          "ranked_persona_ids",
+          "selected_output",
+          "selected_persona_id"
+        ],
+        "selected_persona_id": "analyst",
+        "adjudication_outcomes": {},
+        "memory_outputs": [],
+        "traces": [],
+        "cell": "tests/results/HITL-3/Batch-O/materialisations/single-persona/analyst.response.txt",
+        "payload_sha256": "6a85403d6c557e470f655dfd79f628fca17c738e3fab1fd99070b7620a4396c7",
+        "double_run_sha256": "6a85403d6c557e470f655dfd79f628fca17c738e3fab1fd99070b7620a4396c7",
+        "deterministic": true
+      },
+      {
+        "persona_reference": "strategist@1.0.0",
+        "stratum": "single-persona-path validation",
+        "route": "delegation ingress -> single resolver path -> execute_persona_only (pseudo-cluster orchestrator pipeline) -> response mapping",
+        "query": "Explain delegated cognition.",
+        "query_provenance": "mirrors the certified corpus Q1 query (materialisations-f/model-b/outputs.Q1/analyst/response.txt input_payload.query) for comparability",
+        "execution_id": "exec-o6-corpus-strategist-at-1-0-0",
+        "actor_reference_echo": "strategist@1.0.0",
+        "identity_echo": "6b6c78b02a896c7b1cfb243409a9ca308b37e67978c4160e565c0b489f720b6c",
+        "outputs_keys": [
+          "cluster_prompt",
+          "ranked_persona_ids",
+          "selected_output",
+          "selected_persona_id"
+        ],
+        "selected_persona_id": "strategist",
+        "adjudication_outcomes": {},
+        "memory_outputs": [],
+        "traces": [],
+        "cell": "tests/results/HITL-3/Batch-O/materialisations/single-persona/strategist.response.txt",
+        "payload_sha256": "82c860649e7df9bc07c540fb09b1a327979172e03d56b98636293638e6ef88bf",
+        "double_run_sha256": "82c860649e7df9bc07c540fb09b1a327979172e03d56b98636293638e6ef88bf",
+        "deterministic": true
+      }
+    ],
+    "coverage_complete": true,
+    "declared_personas_covered": [
+      "analyst@1.0.0",
+      "strategist@1.0.0"
+    ]
+  },
+  "implementation": {
+    "modules_changed": [
+      "None \u2014 O6 is a governance/validation work stream: corpus definition, corpus materialisation, corpus validation, coverage evidence. No engine, runtime, delegation, or surface module is modified."
+    ],
+    "artefacts_generated": [
+      "tests/results/HITL-3/Batch-O/o6-coverage-corpus.py (this producer)",
+      "tests/results/HITL-3/Batch-O/materialisations/o6-corpus-definition.json",
+      "tests/results/HITL-3/Batch-O/materialisations/o6-derivation-ledger.json",
+      "tests/results/HITL-3/Batch-O/materialisations/clusters/... (252 derived cells)",
+      "tests/results/HITL-3/Batch-O/materialisations/single-persona/... (2 validation cells)",
+      "tests/results/HITL-3/Batch-O/o6-coverage-corpus-evidence.json",
+      "tests/test_hitl_3_batch_o_o6_coverage_corpus.py (validation suite)"
+    ],
+    "not_touched": [
+      "cognition/ \u2014 no engine or runtime module modified (the certified single-persona path is exercised as-is)",
+      "chorais/ \u2014 no host module modified (S1 freeze respected)",
+      "tests/results/HITL-3/Batch-M/materialisations-f/ \u2014 certified source corpus read-only",
+      "ChorusExecutor / surface fence (O-R9 unexercised \u2014 INTACT)",
+      "tests/fixtures/ \u2014 no fixture writes at production time (corpus artefacts are generated results, not fixtures)",
+      "Batch M / Batch N records and all other tranches' records (protected)",
+      "docs/architecture/, docs/design/, docs/adr/ (approval-gated)",
+      ".fugue/state/ working-state markers"
+    ]
+  },
+  "fixtures": [
+    "No new fixtures. The corpus is generated evidence under tests/results/HITL-3/Batch-O/materialisations/ (O-R7 results placement; FM-16 generated artefacts). The Batch O fixture manifests are consumed read-only for the declared-persona inventory; the certified source corpus is consumed read-only for stratum D."
+  ],
+  "validation": {
+    "gates_declared": [
+      "O6 work-unit gate (declared scope, O-S1 honoured \u2014 no full-suite run): O6 suite + the O3 gate composition (O3 + O5 + O1 + O2 + O4 suites + Batch M S3 unit AND integration + S4 unit AND integration + M.5.2 + S7 unit)"
+    ],
+    "work_unit_gate": {
+      "result": "247 passed / 0 failed (34.22s) — reconciles exactly with the O3 gate (231) + the 16 O6 tests",
+      "transcript": "tests/results/HITL-3/Batch-O/o6-coverage-corpus-pytest.txt",
+      "sequencing_note": "the corpus was materialised by the producer BEFORE the gate ran (producer → corpus exists → gate): the O6 restriction 'no multi-persona execution testing before corpus completion' was honoured in sequence; the gate's cluster-executing suites are the accepted implementation-arc regression suites (O1–O5), not new execution testing",
+      "declared_scope": [
+        "tests/test_hitl_3_batch_o_o6_coverage_corpus.py (16 tests: TestO6CorpusDefinition 4, TestO6DerivedCertifiedMaterialisation 4, TestO6SinglePersonaPathValidation 4, TestO6CoverageEvidence 4)",
+        "tests/test_hitl_3_batch_o_o3_cluster_consensus_surface.py (16 — unchanged)",
+        "tests/test_hitl_3_batch_o_o5_governance_carriage.py (O5 carriage/ceiling/posture pins — unchanged)",
+        "tests/test_hitl_3_batch_o_o1_cluster_executor.py (O1 route/consensus/governance/arbiter pins — unchanged)",
+        "tests/test_hitl_3_batch_o_o2_cluster_identity_determinism.py (O2 identity/determinism pins — unchanged)",
+        "tests/test_hitl_3_batch_o_o4_cluster_entry_wiring.py (O4 entry pins — unchanged)",
+        "tests/unit/test_hitl_3_batch_m_s3_delegation_unit.py + tests/integration/test_hitl_3_batch_m_s3_delegation_integration.py",
+        "tests/unit/test_hitl_3_batch_m_s4_determinism_identity_unit.py + tests/integration/test_hitl_3_batch_m_s4_determinism_identity_integration.py",
+        "tests/test_hitl_3_batch_m_m5s2_request_assembly.py",
+        "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py"
+      ]
+    },
+    "production_time_checks": [
+      "Certified source census verified at source: 336 ok rows per model, 16 personas \u00d7 21 scenarios \u00d7 2 models = 672 ok rows, zero non-ok rows",
+      "Every derived cell byte-read from its certified source cell; empty sources are fatal; sha256 recorded per cell in the derivation ledger",
+      "Single-persona-path validation double-run determinism per declared persona (digest equality at production time; non-equality is fatal)"
+    ]
+  },
+  "next_stream_guidance": "O6 closes with the coverage corpus existing and validated: every declared persona of every Batch O target cluster is materialised (certified per-cell partitions) and validated (certified single-persona-path records) \u2014 charter-eval item 16 delivered; closure criterion C5 evidenced; the inherited coverage-before-activation constraint is honoured. The execution-testing gate is thereby satisfied: multi-persona execution testing (O7/O8 arc) may proceed only after the tech lead accepts O6 and issues the next continuation. Next per the O-R11 ordering: O7 \u2014 Validation Practices (fresh-live full-pipeline replay of the consumer trio; live-skip branch validation), then O8 \u2014 Cluster Capability Assessment. No implementation work begins until the tech lead accepts O6 and issues the next continuation."
+}

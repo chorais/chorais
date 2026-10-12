@@ -1,0 +1,22 @@
+{
+  "actor_reference": "path:tests/fixtures/hitl_3/batch_o/o1-cluster-manifest.json",
+  "cause": null,
+  "checks": {
+    "all_passed": true,
+    "checks": [
+      {
+        "check": "exec-o7-refusal-transport: refusal is loud (non-empty message)",
+        "detail": "provider-backed cluster delegated execution is not wired: the cluster execution route is prompt-level deterministic (M.5.3 provider-backed delegated execution remains persona-only)",
+        "ok": true
+      }
+    ],
+    "total": 1
+  },
+  "exception": "ValueError",
+  "execution_id": "exec-o7-refusal-transport",
+  "generated_utc": "2026-10-12T08:26:56.036140+00:00",
+  "governance": {},
+  "label": "provider-transport refusal (cluster actor + host transport \u2014 M.5.3)",
+  "message": "provider-backed cluster delegated execution is not wired: the cluster execution route is prompt-level deterministic (M.5.3 provider-backed delegated execution remains persona-only)",
+  "refused": true
+}

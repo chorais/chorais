@@ -1,0 +1,290 @@
+{
+  "artefact": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-analyst-Q1-model-b.json",
+  "corpus_cell": {
+    "byte_equal_to_corpus": true,
+    "fresh_output_sha256": "2efa66f4094308f4d5527d15f799a02105e56a7fc2025395db5e67cbb6cf8bac",
+    "note": "informational only \u2014 fresh live output is sampling-non-deterministic (design doc \u00a75 L104); the trio replay validates the fresh output through the modules and never asserts corpus equality",
+    "source": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/analyst/response.txt",
+    "source_sha256": "2efa66f4094308f4d5527d15f799a02105e56a7fc2025395db5e67cbb6cf8bac"
+  },
+  "crossing": {
+    "accepted_prompt_sha256": "182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e",
+    "carriage": {
+      "actor_reference": "analyst@1.0.0",
+      "actor_type": "persona",
+      "delegation_counter": 1,
+      "delegation_execution_id": "exec-m5s4d6-corpus",
+      "delegation_identity": "634556cb6e40d94cb191cac7b6307717aea9257bc2e5dc13d09dafeba9623840",
+      "delegation_stage_id": "exec-m5s4d6-corpus-persona",
+      "governance_schema_version": "chorais-governance:1.0.0",
+      "metadata_keys": [
+        "actor_reference",
+        "actor_type",
+        "delegation_counter",
+        "delegation_execution_id",
+        "delegation_identity",
+        "delegation_stage_id",
+        "governance_contract",
+        "provider",
+        "query",
+        "stream"
+      ]
+    },
+    "echo_confinement_ok": true,
+    "echo_expected": false,
+    "echo_present": false,
+    "executed_prompt": "SYSTEM:\nYou are the persona described below. Use this configuration to shape your reasoning, but do not describe the configuration itself.\n\nPERSONA SPECIFICATION:\n{\n  \"persona\": {\n    \"cognition\": {\n      \"aggregation_modes\": {\n        \"allowed\": [\n          \"majority\",\n          \"supermajority\",\n          \"weighted_majority\"\n        ],\n        \"default\": \"weighted_majority\"\n      },\n      \"authority_model\": {\n        \"default\": \"threshold\",\n        \"modes\": [\n          \"pass_through\",\n          \"threshold\"\n        ]\n      },\n      \"behaviour_modes\": {\n        \"strict_analysis\": {\n          \"actions\": [\n            {\n              \"on_trigger\": {\n                \"action\": \"increase_weight\",\n                \"actor\": \"self\"\n              }\n            }\n          ],\n          \"description\": \"Applies maximum structural rigor and contradiction detection.\",\n          \"output_requirements\": {\n            \"include_confidence\": true,\n            \"include_dissent\": true,\n            \"include_risk_score\": false\n          },\n          \"triggers\": [\n            {\n              \"threshold\": 0.7,\n              \"type\": \"high_risk\"\n            }\n          ]\n        }\n      },\n      \"cognitive_priorities\": [\n        \"logical_structure\",\n        \"internal_consistency\",\n        \"clarity\",\n        \"error_detection\"\n      ],\n      \"composability\": {\n        \"primary\": \"analysis\",\n        \"secondary\": [\n          \"consistency_checking\",\n          \"interpretation\"\n        ]\n      },\n      \"consensus_behaviour\": {\n        \"can_cast_dissent\": true,\n        \"can_cast_vote\": true,\n        \"threshold_rules\": {\n          \"dissent_threshold\": 0.2,\n          \"veto_threshold\": 0.9\n        },\n        \"vote_type\": \"weighted\",\n        \"vote_weight_rules\": {\n          \"base_weight\": 1.0,\n          \"signature_weight_multiplier\": true,\n          \"user_intent_multiplier\": true\n        }\n      },\n      \"description\": \"A structured, deductive reasoner focused on clarity, decomposition, and logical coherence.\",\n      \"epistemic_operations\": {\n        \"allowed_operations\": [\n          \"filter\",\n          \"aggregate\",\n          \"score_arguments\",\n          \"normalise\",\n          \"detect_contradictions\"\n        ],\n        \"operation_constraints\": {\n          \"detect_contradictions\": {\n            \"strict_mode\": true\n          }\n        }\n      },\n      \"governance_boundaries\": {\n        \"can_generate_domain_arguments\": true,\n        \"can_generate_meta_arguments\": false,\n        \"can_override_arbiter\": false,\n        \"can_override_cluster_identity\": false\n      },\n      \"hooks\": {\n        \"after_reasoning\": [\n          \"summarise_findings\",\n          \"validate_structure\"\n        ],\n        \"before_reasoning\": [\n          \"check_input_shape\",\n          \"initialise_contradiction_map\"\n        ]\n      },\n      \"inheritance_rules\": {\n        \"inherit_domain_arguments\": false,\n        \"inherit_interpretive_style\": true,\n        \"inherit_temperament\": true,\n        \"inherit_weighting_tendencies\": true\n      },\n      \"interaction_rights\": {\n        \"can_challenge_internal_inconsistency\": true,\n        \"can_escalate_to_arbiter\": false,\n        \"can_filter_outputs\": false,\n        \"can_request_clarification\": true,\n        \"can_veto\": \"never\"\n      },\n      \"memory\": {\n        \"fields\": {\n          \"contradiction_map\": \"object\",\n          \"structural_notes\": \"string\"\n        },\n        \"retention\": \"ephemeral\",\n        \"scope\": \"node\"\n      },\n      \"quantitative_capabilities\": {\n        \"can_compute_distributions\": false,\n        \"can_count\": true,\n        \"can_detect_outliers\": true,\n        \"can_rank\": true,\n        \"can_score\": true,\n        \"can_threshold\": true\n      },\n      \"reasoning_modality\": \"deductive\",\n      \"signals\": {\n        \"emits\": [\n          \"inconsistency_detected\"\n        ],\n        \"listens_to\": []\n      },\n      \"signature_hierarchy\": [\n        \"logical_structure\",\n        \"consistency_checking\",\n        \"argument_decomposition\",\n        \"error_detection\"\n      ],\n      \"temperament\": {\n        \"assertiveness\": \"medium\",\n        \"neutrality\": \"high\",\n        \"structure_preference\": \"high\",\n        \"tolerance_for_ambiguity\": \"low\"\n      },\n      \"transformation_rules\": {\n        \"allowed\": [\n          \"normalise\",\n          \"summarise\",\n          \"compress\"\n        ],\n        \"constraints\": {\n          \"compress\": {\n            \"preserve_structure\": true\n          }\n        }\n      },\n      \"weighting_preferences\": {\n        \"coherence_over_novelty\": true,\n        \"confidence_weighting\": true,\n        \"evidence_over_speculation\": true,\n        \"structure_over_fluency\": true\n      },\n      \"weights\": {\n        \"base\": {\n          \"argument_decomposition\": 0.8,\n          \"consistency_checking\": 0.9,\n          \"logical_structure\": 1.0\n        },\n        \"dynamic_rules\": {\n          \"cluster_type\": {\n            \"analyst\": {\n              \"logical_structure\": 0.3\n            },\n            \"creative\": {\n              \"tolerance_for_ambiguity\": 0.2\n            }\n          },\n          \"risk_level\": {\n            \"high\": {\n              \"consistency_checking\": 0.3\n            }\n          },\n          \"user_intent\": {\n            \"creative\": {\n              \"tolerance_for_ambiguity\": 0.3\n            },\n            \"strict\": {\n              \"logical_structure\": 0.2\n            }\n          }\n        }\n      }\n    },\n    \"config\": {},\n    \"persona_id\": \"analyst\",\n    \"version\": \"1.0\"\n  }\n}\n\nREALISED EXECUTION STATE:\nbehaviour_state.active_modes are the persona's declared modes; behaviour_state.triggered_modes are the modes the behaviour engine evaluated as triggered for this execution.\n{\n  \"behaviour_state\": {\n    \"active_modes\": [\n      \"strict_analysis\"\n    ],\n    \"intent\": \"Explain delegated cognition.\",\n    \"risk_level\": \"low\",\n    \"triggered_modes\": []\n  },\n  \"effective_weights\": {\n    \"argument_decomposition\": 0.8,\n    \"consistency_checking\": 0.9,\n    \"intent_bias\": 0.1,\n    \"logical_structure\": 1.0,\n    \"risk_bias\": 0.1\n  },\n  \"memory_snapshot\": {\n    \"retention\": \"ephemeral\",\n    \"scope\": \"node\",\n    \"state\": {\n      \"contradiction_map\": null,\n      \"structural_notes\": null\n    }\n  }\n}\n\nIO CONTRACT:\nThe declared IO contract describes the persona's expected input shape and response expectations. Response conformance is advisory: shape responses towards the declared output fields where the task allows; conformance is annotated, not deterministically enforced.\n{\n  \"declared_multiplicity\": {\n    \"constraints\": {\n      \"max_inputs\": 1,\n      \"max_outputs\": 1\n    },\n    \"inputs\": \"single\",\n    \"outputs\": \"single\"\n  },\n  \"input_contract\": {\n    \"multiplicity\": \"single\",\n    \"optional_fields\": [\n      \"confidence\",\n      \"evidence\"\n    ],\n    \"payload_kind\": \"cluster_input\",\n    \"required_fields\": [\n      \"argument\"\n    ]\n  },\n  \"output_contract\": {\n    \"fields\": {\n      \"argument\": {\n        \"declared_type\": \"string\",\n        \"expectation\": \"text\"\n      },\n      \"confidence\": {\n        \"declared_type\": \"float\",\n        \"expectation\": \"number\"\n      },\n      \"dissent\": {\n        \"declared_type\": \"list\",\n        \"expectation\": \"ordered list of items\"\n      }\n    },\n    \"metadata_expectations\": {\n      \"include_argument_weights\": false,\n      \"include_confidence\": true,\n      \"include_contradiction_map\": false,\n      \"include_dissent\": true,\n      \"include_risk_score\": false\n    },\n    \"multiplicity\": \"single\",\n    \"payload_kind\": \"persona_output\"\n  },\n  \"required_output_fields\": [\n    \"input_payload\",\n    \"persona_id\",\n    \"prompt\"\n  ]\n}\n\nTASK CONTEXT:\n{\n  \"input_payload\": {\n    \"memory_references\": [],\n    \"query\": \"Explain delegated cognition.\"\n  },\n  \"risk_level\": \"low\"\n}\n\nUSER:\nExplain delegated cognition.\n\nASSISTANT:\n",
+    "executed_prompt_sha256": "182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e",
+    "finished_utc": "2026-10-12T08:26:52.314624+00:00",
+    "latency_ms": 28462.7,
+    "output": "**input_payload**: {\n  \"memory_references\": [],\n  \"query\": \"Explain delegated cognition.\"\n}\n\n**persona_id**: analyst\n\n**prompt**: Explain delegated cognition.\n\n---\n\n**argument**: \nDelegated cognition is a cognitive process in which an individual offloads specific mental tasks, decision-making responsibilities, or information-processing burdens to external agents, tools, or systems. This process is characterized by the transfer of \"cognitive load\" from the primary agent to a secondary, more specialized, or more efficient entity.\n\nTo understand the structural mechanics of delegated cognition, the concept can be decomposed into three primary components:\n\n1.  **The Primary Agent (The Delegator):** The original decision-maker or processor. The primary agent retains the ultimate responsibility for the outcome but seeks to optimize their own cognitive resources by reducing the complexity of their immediate mental workload.\n2.  **The External Agent (The Delegatee):** This can be a human (e.g., an assistant), a digital tool (e.g., a calculator or GPS), or an algorithmic system (e.g., an automated trading bot). The delegatee possesses the specialized capacity or the computational efficiency required to handle the specific task.\n3.  **The Delegation Interface (The Protocol):** The mechanism through which information is passed and instructions are encoded. The efficacy of delegation depends on the clarity of the input (the instruction) and the reliability of the output (the result).\n\n**Functional Dynamics:**\n*   **Cognitive Load Reduction:** By delegating low-level or high-complexity tasks, the primary agent preserves \"cognitive bandwidth\" for higher-order reasoning, such as strategic planning or creative synthesis.\n*   **Efficiency Gains:** Delegation leverages the specialized strengths of the delegatee, often resulting in higher accuracy or faster processing speeds than the primary agent could achieve alone.\n*   **Risk of Dependency and Error Propagation:** A critical structural vulnerability in delegated cognition is the potential for \"blind trust.\" If the primary agent fails to monitor the delegatee's output, errors in the delegation interface or failures in the delegatee's logic can propagate into the primary agent's decision-making chain, leading to systemic failure.\n\n**Conclusion:**\nDelegated cognition is a strategic optimization of mental resources. When executed with robust verification protocols, it enhances the capacity of the primary agent; however, without rigorous oversight, it introduces significant risks of unmonitored error.\n\n**confidence**: 0.95\n\n**dissent**:\n1.  **Scope Limitation:** The explanation focuses primarily on the functional utility of delegation but does not sufficiently address the psychological phenomenon of \"cognitive atrophy,\" where the primary agent loses the ability to perform the task due to prolonged reliance on the delegatee.\n2.  **Boundary Ambiguity:** The distinction between \"tool use\" (simple augmentation) and \"delegated cognition\" (transfer of agency) is conceptually thin and requires more rigorous demarcation to avoid over-generalization.",
+    "output_chars": 3126,
+    "output_sha256": "2efa66f4094308f4d5527d15f799a02105e56a7fc2025395db5e67cbb6cf8bac",
+    "parameters": {
+      "max_tokens": 1024,
+      "temperature": 0.0
+    },
+    "prompt_byte_equal": true,
+    "provider_name": "ollama",
+    "query": "Explain delegated cognition.",
+    "raw_summary": {
+      "done_reason": "stop",
+      "eval_count": 621,
+      "prompt_eval_count": 2191,
+      "response_chars": 3126,
+      "thinking_chars": 0
+    },
+    "replay_metadata": {
+      "delegation_counter": 1,
+      "delegation_identity": "634556cb6e40d94cb191cac7b6307717aea9257bc2e5dc13d09dafeba9623840"
+    },
+    "request_envelope_id": "delegation-request-634556cb6e40d94cb191cac7b6307717aea9257bc2e5dc13d09dafeba9623840",
+    "response_envelope_id": "delegation-response-634556cb6e40d94cb191cac7b6307717aea9257bc2e5dc13d09dafeba9623840",
+    "response_envelope_type": "delegation.response",
+    "started_utc": "2026-10-12T08:26:23.617585+00:00"
+  },
+  "generated_utc": "2026-10-12T08:26:52.319277+00:00",
+  "model": "gemma4:26b",
+  "model_tag": "b",
+  "persona": "analyst",
+  "phase": "fresh-live-trio-replay",
+  "scenario": "Q1",
+  "trio": {
+    "n3_structured_consumption": {
+      "container": "markdown-labelled",
+      "declared_fields": [
+        {
+          "classification": "present",
+          "declared_type": "string",
+          "evidence": " cognition.  ---  **argument**:  Delegated cognition is a cognitive process in which an individual offloads speci",
+          "field": "argument",
+          "via": "separator"
+        },
+        {
+          "classification": "present",
+          "declared_type": "float",
+          "evidence": "monitored error.  **confidence**: 0.95  **dissent**: 1.  **Scope Limitation:** The explanation focuses primarily o",
+          "field": "confidence",
+          "via": "separator"
+        },
+        {
+          "classification": "present",
+          "declared_type": "list",
+          "evidence": "nfidence**: 0.95  **dissent**: 1.  **Scope Limitation:** The explanation focuses primarily on the functional ut",
+          "field": "dissent",
+          "via": "separator"
+        }
+      ],
+      "fenced": false,
+      "field_counts": {
+        "absent": 0,
+        "partial": 0,
+        "present": 3
+      },
+      "json_doc": null,
+      "json_keys": [],
+      "json_prefix_parse_ok": false,
+      "json_repair_probe_ok": false,
+      "json_strict_parse_ok": false,
+      "json_trailing_prose": false,
+      "md_label_count": 6,
+      "md_labels": [
+        "argument",
+        "confidence",
+        "dissent",
+        "input_payload",
+        "persona_id",
+        "prompt"
+      ],
+      "starts_json": false
+    },
+    "n4_output_conformance": {
+      "declared_field_records": [
+        {
+          "classification": "present",
+          "declared_type": "string",
+          "evidence": " cognition.  ---  **argument**:  Delegated cognition is a cognitive process in which an individual offloads speci",
+          "field": "argument",
+          "via": "separator"
+        },
+        {
+          "classification": "present",
+          "declared_type": "float",
+          "evidence": "monitored error.  **confidence**: 0.95  **dissent**: 1.  **Scope Limitation:** The explanation focuses primarily o",
+          "field": "confidence",
+          "via": "separator"
+        },
+        {
+          "classification": "present",
+          "declared_type": "list",
+          "evidence": "nfidence**: 0.95  **dissent**: 1.  **Scope Limitation:** The explanation focuses primarily on the functional ut",
+          "field": "dissent",
+          "via": "separator"
+        }
+      ],
+      "governance_envelope": {
+        "canonical_schema_version": true,
+        "fields_present": [
+          "governance_schema_version"
+        ],
+        "governed": true,
+        "legacy_fields": [],
+        "ok": true,
+        "schema_version_present": true
+      },
+      "report": {
+        "contract_shape": null,
+        "envelope": null,
+        "malformed": false,
+        "normalised": "**input_payload**: {\n  \"memory_references\": [],\n  \"query\": \"Explain delegated cognition.\"\n}\n\n**persona_id**: analyst\n\n**prompt**: Explain delegated cognition.\n\n---\n\n**argument**: \nDelegated cognition is a cognitive process in which an individual offloads specific mental tasks, decision-making responsibilities, or information-processing burdens to external agents, tools, or systems. This process is characterized by the transfer of \"cognitive load\" from the primary agent to a secondary, more specialized, or more efficient entity.\n\nTo understand the structural mechanics of delegated cognition, the concept can be decomposed into three primary components:\n\n1.  **The Primary Agent (The Delegator):** The original decision-maker or processor. The primary agent retains the ultimate responsibility for the outcome but seeks to optimize their own cognitive resources by reducing the complexity of their immediate mental workload.\n2.  **The External Agent (The Delegatee):** This can be a human (e.g., an assistant), a digital tool (e.g., a calculator or GPS), or an algorithmic system (e.g., an automated trading bot). The delegatee possesses the specialized capacity or the computational efficiency required to handle the specific task.\n3.  **The Delegation Interface (The Protocol):** The mechanism through which information is passed and instructions are encoded. The efficacy of delegation depends on the clarity of the input (the instruction) and the reliability of the output (the result).\n\n**Functional Dynamics:**\n*   **Cognitive Load Reduction:** By delegating low-level or high-complexity tasks, the primary agent preserves \"cognitive bandwidth\" for higher-order reasoning, such as strategic planning or creative synthesis.\n*   **Efficiency Gains:** Delegation leverages the specialized strengths of the delegatee, often resulting in higher accuracy or faster processing speeds than the primary agent could achieve alone.\n*   **Risk of Dependency and Error Propagation:** A critical structural vulnerability in delegated cognition is the potential for \"blind trust.\" If the primary agent fails to monitor the delegatee's output, errors in the delegation interface or failures in the delegatee's logic can propagate into the primary agent's decision-making chain, leading to systemic failure.\n\n**Conclusion:**\nDelegated cognition is a strategic optimization of mental resources. When executed with robust verification protocols, it enhances the capacity of the primary agent; however, without rigorous oversight, it introduces significant risks of unmonitored error.\n\n**confidence**: 0.95\n\n**dissent**:\n1.  **Scope Limitation:** The explanation focuses primarily on the functional utility of delegation but does not sufficiently address the psychological phenomenon of \"cognitive atrophy,\" where the primary agent loses the ability to perform the task due to prolonged reliance on the delegatee.\n2.  **Boundary Ambiguity:** The distinction between \"tool use\" (simple augmentation) and \"delegated cognition\" (transfer of agency) is conceptually thin and requires more rigorous demarcation to avoid over-generalization.",
+        "normalised_equivalent": true,
+        "output": "**input_payload**: {\n  \"memory_references\": [],\n  \"query\": \"Explain delegated cognition.\"\n}\n\n**persona_id**: analyst\n\n**prompt**: Explain delegated cognition.\n\n---\n\n**argument**: \nDelegated cognition is a cognitive process in which an individual offloads specific mental tasks, decision-making responsibilities, or information-processing burdens to external agents, tools, or systems. This process is characterized by the transfer of \"cognitive load\" from the primary agent to a secondary, more specialized, or more efficient entity.\n\nTo understand the structural mechanics of delegated cognition, the concept can be decomposed into three primary components:\n\n1.  **The Primary Agent (The Delegator):** The original decision-maker or processor. The primary agent retains the ultimate responsibility for the outcome but seeks to optimize their own cognitive resources by reducing the complexity of their immediate mental workload.\n2.  **The External Agent (The Delegatee):** This can be a human (e.g., an assistant), a digital tool (e.g., a calculator or GPS), or an algorithmic system (e.g., an automated trading bot). The delegatee possesses the specialized capacity or the computational efficiency required to handle the specific task.\n3.  **The Delegation Interface (The Protocol):** The mechanism through which information is passed and instructions are encoded. The efficacy of delegation depends on the clarity of the input (the instruction) and the reliability of the output (the result).\n\n**Functional Dynamics:**\n*   **Cognitive Load Reduction:** By delegating low-level or high-complexity tasks, the primary agent preserves \"cognitive bandwidth\" for higher-order reasoning, such as strategic planning or creative synthesis.\n*   **Efficiency Gains:** Delegation leverages the specialized strengths of the delegatee, often resulting in higher accuracy or faster processing speeds than the primary agent could achieve alone.\n*   **Risk of Dependency and Error Propagation:** A critical structural vulnerability in delegated cognition is the potential for \"blind trust.\" If the primary agent fails to monitor the delegatee's output, errors in the delegation interface or failures in the delegatee's logic can propagate into the primary agent's decision-making chain, leading to systemic failure.\n\n**Conclusion:**\nDelegated cognition is a strategic optimization of mental resources. When executed with robust verification protocols, it enhances the capacity of the primary agent; however, without rigorous oversight, it introduces significant risks of unmonitored error.\n\n**confidence**: 0.95\n\n**dissent**:\n1.  **Scope Limitation:** The explanation focuses primarily on the functional utility of delegation but does not sufficiently address the psychological phenomenon of \"cognitive atrophy,\" where the primary agent loses the ability to perform the task due to prolonged reliance on the delegatee.\n2.  **Boundary Ambiguity:** The distinction between \"tool use\" (simple augmentation) and \"delegated cognition\" (transfer of agency) is conceptually thin and requires more rigorous demarcation to avoid over-generalization.",
+        "projection": {
+          "container": "markdown-labelled",
+          "declared_fields": [
+            {
+              "classification": "present",
+              "declared_type": "string",
+              "evidence": " cognition.  ---  **argument**:  Delegated cognition is a cognitive process in which an individual offloads speci",
+              "field": "argument",
+              "via": "separator"
+            },
+            {
+              "classification": "present",
+              "declared_type": "float",
+              "evidence": "monitored error.  **confidence**: 0.95  **dissent**: 1.  **Scope Limitation:** The explanation focuses primarily o",
+              "field": "confidence",
+              "via": "separator"
+            },
+            {
+              "classification": "present",
+              "declared_type": "list",
+              "evidence": "nfidence**: 0.95  **dissent**: 1.  **Scope Limitation:** The explanation focuses primarily on the functional ut",
+              "field": "dissent",
+              "via": "separator"
+            }
+          ],
+          "fenced": false,
+          "field_counts": {
+            "absent": 0,
+            "partial": 0,
+            "present": 3
+          },
+          "json_doc": null,
+          "json_keys": [],
+          "json_prefix_parse_ok": false,
+          "json_repair_probe_ok": false,
+          "json_strict_parse_ok": false,
+          "json_trailing_prose": false,
+          "md_label_count": 6,
+          "md_labels": [
+            "argument",
+            "confidence",
+            "dissent",
+            "input_payload",
+            "persona_id",
+            "prompt"
+          ],
+          "starts_json": false
+        }
+      },
+      "totals": {
+        "absent": 0,
+        "observations": 3,
+        "partial": 0,
+        "present": 3
+      }
+    },
+    "n5_parsing_robustness": {
+      "container": "markdown-labelled",
+      "edge_flags": {
+        "control_bytes": false,
+        "empty": false,
+        "fenced": false,
+        "whitespace_only": false
+      },
+      "malformed": false,
+      "normalised": "**input_payload**: {\n  \"memory_references\": [],\n  \"query\": \"Explain delegated cognition.\"\n}\n\n**persona_id**: analyst\n\n**prompt**: Explain delegated cognition.\n\n---\n\n**argument**: \nDelegated cognition is a cognitive process in which an individual offloads specific mental tasks, decision-making responsibilities, or information-processing burdens to external agents, tools, or systems. This process is characterized by the transfer of \"cognitive load\" from the primary agent to a secondary, more specialized, or more efficient entity.\n\nTo understand the structural mechanics of delegated cognition, the concept can be decomposed into three primary components:\n\n1.  **The Primary Agent (The Delegator):** The original decision-maker or processor. The primary agent retains the ultimate responsibility for the outcome but seeks to optimize their own cognitive resources by reducing the complexity of their immediate mental workload.\n2.  **The External Agent (The Delegatee):** This can be a human (e.g., an assistant), a digital tool (e.g., a calculator or GPS), or an algorithmic system (e.g., an automated trading bot). The delegatee possesses the specialized capacity or the computational efficiency required to handle the specific task.\n3.  **The Delegation Interface (The Protocol):** The mechanism through which information is passed and instructions are encoded. The efficacy of delegation depends on the clarity of the input (the instruction) and the reliability of the output (the result).\n\n**Functional Dynamics:**\n*   **Cognitive Load Reduction:** By delegating low-level or high-complexity tasks, the primary agent preserves \"cognitive bandwidth\" for higher-order reasoning, such as strategic planning or creative synthesis.\n*   **Efficiency Gains:** Delegation leverages the specialized strengths of the delegatee, often resulting in higher accuracy or faster processing speeds than the primary agent could achieve alone.\n*   **Risk of Dependency and Error Propagation:** A critical structural vulnerability in delegated cognition is the potential for \"blind trust.\" If the primary agent fails to monitor the delegatee's output, errors in the delegation interface or failures in the delegatee's logic can propagate into the primary agent's decision-making chain, leading to systemic failure.\n\n**Conclusion:**\nDelegated cognition is a strategic optimization of mental resources. When executed with robust verification protocols, it enhances the capacity of the primary agent; however, without rigorous oversight, it introduces significant risks of unmonitored error.\n\n**confidence**: 0.95\n\n**dissent**:\n1.  **Scope Limitation:** The explanation focuses primarily on the functional utility of delegation but does not sufficiently address the psychological phenomenon of \"cognitive atrophy,\" where the primary agent loses the ability to perform the task due to prolonged reliance on the delegatee.\n2.  **Boundary Ambiguity:** The distinction between \"tool use\" (simple augmentation) and \"delegated cognition\" (transfer of agency) is conceptually thin and requires more rigorous demarcation to avoid over-generalization.",
+      "normalised_equivalent": true,
+      "output": "**input_payload**: {\n  \"memory_references\": [],\n  \"query\": \"Explain delegated cognition.\"\n}\n\n**persona_id**: analyst\n\n**prompt**: Explain delegated cognition.\n\n---\n\n**argument**: \nDelegated cognition is a cognitive process in which an individual offloads specific mental tasks, decision-making responsibilities, or information-processing burdens to external agents, tools, or systems. This process is characterized by the transfer of \"cognitive load\" from the primary agent to a secondary, more specialized, or more efficient entity.\n\nTo understand the structural mechanics of delegated cognition, the concept can be decomposed into three primary components:\n\n1.  **The Primary Agent (The Delegator):** The original decision-maker or processor. The primary agent retains the ultimate responsibility for the outcome but seeks to optimize their own cognitive resources by reducing the complexity of their immediate mental workload.\n2.  **The External Agent (The Delegatee):** This can be a human (e.g., an assistant), a digital tool (e.g., a calculator or GPS), or an algorithmic system (e.g., an automated trading bot). The delegatee possesses the specialized capacity or the computational efficiency required to handle the specific task.\n3.  **The Delegation Interface (The Protocol):** The mechanism through which information is passed and instructions are encoded. The efficacy of delegation depends on the clarity of the input (the instruction) and the reliability of the output (the result).\n\n**Functional Dynamics:**\n*   **Cognitive Load Reduction:** By delegating low-level or high-complexity tasks, the primary agent preserves \"cognitive bandwidth\" for higher-order reasoning, such as strategic planning or creative synthesis.\n*   **Efficiency Gains:** Delegation leverages the specialized strengths of the delegatee, often resulting in higher accuracy or faster processing speeds than the primary agent could achieve alone.\n*   **Risk of Dependency and Error Propagation:** A critical structural vulnerability in delegated cognition is the potential for \"blind trust.\" If the primary agent fails to monitor the delegatee's output, errors in the delegation interface or failures in the delegatee's logic can propagate into the primary agent's decision-making chain, leading to systemic failure.\n\n**Conclusion:**\nDelegated cognition is a strategic optimization of mental resources. When executed with robust verification protocols, it enhances the capacity of the primary agent; however, without rigorous oversight, it introduces significant risks of unmonitored error.\n\n**confidence**: 0.95\n\n**dissent**:\n1.  **Scope Limitation:** The explanation focuses primarily on the functional utility of delegation but does not sufficiently address the psychological phenomenon of \"cognitive atrophy,\" where the primary agent loses the ability to perform the task due to prolonged reliance on the delegatee.\n2.  **Boundary Ambiguity:** The distinction between \"tool use\" (simple augmentation) and \"delegated cognition\" (transfer of agency) is conceptually thin and requires more rigorous demarcation to avoid over-generalization.",
+      "parse_failure": null,
+      "projection": {
+        "container": "markdown-labelled",
+        "declared_fields": [
+          {
+            "classification": "present",
+            "declared_type": "string",
+            "evidence": " cognition.  ---  **argument**:  Delegated cognition is a cognitive process in which an individual offloads speci",
+            "field": "argument",
+            "via": "separator"
+          },
+          {
+            "classification": "present",
+            "declared_type": "float",
+            "evidence": "monitored error.  **confidence**: 0.95  **dissent**: 1.  **Scope Limitation:** The explanation focuses primarily o",
+            "field": "confidence",
+            "via": "separator"
+          },
+          {
+            "classification": "present",
+            "declared_type": "list",
+            "evidence": "nfidence**: 0.95  **dissent**: 1.  **Scope Limitation:** The explanation focuses primarily on the functional ut",
+            "field": "dissent",
+            "via": "separator"
+          }
+        ],
+        "fenced": false,
+        "field_counts": {
+          "absent": 0,
+          "partial": 0,
+          "present": 3
+        },
+        "json_doc": null,
+        "json_keys": [],
+        "json_prefix_parse_ok": false,
+        "json_repair_probe_ok": false,
+        "json_strict_parse_ok": false,
+        "json_trailing_prose": false,
+        "md_label_count": 6,
+        "md_labels": [
+          "argument",
+          "confidence",
+          "dissent",
+          "input_payload",
+          "persona_id",
+          "prompt"
+        ],
+        "starts_json": false
+      },
+      "recovery": null,
+      "truncated": false
+    }
+  },
+  "x9_enforcement": {
+    "call_sites": [
+      "persona",
+      "provider"
+    ],
+    "decisions_total": 2
+  }
+}

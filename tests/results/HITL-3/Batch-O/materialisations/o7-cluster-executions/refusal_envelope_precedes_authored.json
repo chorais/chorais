@@ -1,0 +1,26 @@
+{
+  "actor_reference": "path:tests/fixtures/hitl_3/batch_o/o5-governed-cluster-manifest.json",
+  "cause": "cluster 'o5_governed_cluster@1.0.0' fan-out 2 exceeds the admissibility ceiling 1 (source: context.governance.rights); reduce the declared membership or raise the ceiling under recorded authority",
+  "checks": {
+    "all_passed": true,
+    "checks": [
+      {
+        "check": "exec-o7-refusal-envelope-wins: refusal is loud (non-empty message)",
+        "detail": "Cognition runtime execute failed",
+        "ok": true
+      }
+    ],
+    "total": 1
+  },
+  "exception": "OrchestrationError",
+  "execution_id": "exec-o7-refusal-envelope-wins",
+  "generated_utc": "2026-10-12T08:26:55.636068+00:00",
+  "governance": {
+    "governance_contract": {
+      "max_cluster_fanout": 1
+    }
+  },
+  "label": "envelope ceiling precedes authored spec (governed manifest + ceiling 1)",
+  "message": "Cognition runtime execute failed",
+  "refused": true
+}

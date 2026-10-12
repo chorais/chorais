@@ -1,0 +1,89 @@
+{
+  "cells_sha256_verified": 252,
+  "checks": {
+    "all_passed": true,
+    "checks": [
+      {
+        "check": "cluster evidence: every derived corpus cell re-verifies sha256-against-ledger",
+        "detail": "252/252",
+        "ok": true
+      },
+      {
+        "check": "cluster evidence: every derived corpus cell is byte-faithful to the certified source cell",
+        "detail": "252/252",
+        "ok": true
+      },
+      {
+        "check": "cluster evidence: derived stratum complete for every target cluster (2 personas \u00d7 21 scenarios \u00d7 2 models)",
+        "detail": "{\"o1_probe_cluster\": {\"derived_cells\": 84, \"derived_stratum_complete\": true, \"models\": [\"model-a\", \"model-b\"], \"personas\": [\"analyst\", \"strategist\"], \"scenarios\": 21}, \"o5_fenced_cluster\": {\"derived_cells\": 84, \"derived_stratum_complete\": true, \"models\": [\"model-a\", \"model-b\"], \"personas\": [\"analyst\", \"strategist\"], \"scenarios\": 21}, \"o5_governed_cluster\": {\"derived_cells\": 84, \"derived_stratum_complete\": true, \"models\": [\"model-a\", \"model-b\"], \"personas\": [\"analyst\", \"strategist\"], \"scenarios\": 21}}",
+        "ok": true
+      },
+      {
+        "check": "cluster evidence: certified single-persona-path stratum present (declared personas)",
+        "detail": "['analyst.response.txt', 'strategist.response.txt']",
+        "ok": true
+      },
+      {
+        "check": "cluster evidence: executed clusters' declared membership is corpus-covered (both strata; o5_fenced_cluster refused before execution, its membership covered by the same corpus)",
+        "detail": "{\"o1_probe_cluster\": [\"analyst\", \"strategist\"], \"o5_governed_cluster\": [\"analyst\", \"strategist\"]}",
+        "ok": true
+      }
+    ],
+    "total": 5
+  },
+  "corpus_definition": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o6-corpus-definition.json",
+  "derivation_ledger": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o6-derivation-ledger.json",
+  "executed_clusters": [
+    "o1_probe_cluster",
+    "o5_governed_cluster"
+  ],
+  "executed_membership_corpus_covered": true,
+  "generated_utc": "2026-10-12T08:26:58.506056+00:00",
+  "ledger_entries": 252,
+  "per_cluster_strata": {
+    "o1_probe_cluster": {
+      "derived_cells": 84,
+      "derived_stratum_complete": true,
+      "models": [
+        "model-a",
+        "model-b"
+      ],
+      "personas": [
+        "analyst",
+        "strategist"
+      ],
+      "scenarios": 21
+    },
+    "o5_fenced_cluster": {
+      "derived_cells": 84,
+      "derived_stratum_complete": true,
+      "models": [
+        "model-a",
+        "model-b"
+      ],
+      "personas": [
+        "analyst",
+        "strategist"
+      ],
+      "scenarios": 21
+    },
+    "o5_governed_cluster": {
+      "derived_cells": 84,
+      "derived_stratum_complete": true,
+      "models": [
+        "model-a",
+        "model-b"
+      ],
+      "personas": [
+        "analyst",
+        "strategist"
+      ],
+      "scenarios": 21
+    }
+  },
+  "single_persona_cells": [
+    "analyst.response.txt",
+    "strategist.response.txt"
+  ],
+  "source_byte_faithful_verified": 252
+}

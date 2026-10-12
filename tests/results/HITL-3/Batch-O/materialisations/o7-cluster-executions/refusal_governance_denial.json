@@ -1,0 +1,26 @@
+{
+  "actor_reference": "path:tests/fixtures/hitl_3/batch_o/o1-cluster-manifest.json",
+  "cause": "Governance denied execution",
+  "checks": {
+    "all_passed": true,
+    "checks": [
+      {
+        "check": "exec-o7-refusal-denial: refusal is loud (non-empty message)",
+        "detail": "Cognition runtime execute failed",
+        "ok": true
+      }
+    ],
+    "total": 1
+  },
+  "exception": "OrchestrationError",
+  "execution_id": "exec-o7-refusal-denial",
+  "generated_utc": "2026-10-12T08:26:56.035932+00:00",
+  "governance": {
+    "governance_contract": {
+      "execution_allowed": false
+    }
+  },
+  "label": "governance denial (envelope contract execution_allowed=False)",
+  "message": "Cognition runtime execute failed",
+  "refused": true
+}

@@ -1,0 +1,100 @@
+{
+  "artefact": "o1-cluster-executor-evidence.json",
+  "work_unit": "O1 — Cluster Executor Materialisation (HITL-3 Batch O)",
+  "work_session": "O.4",
+  "date": "2026-10-09 (per system clock)",
+  "authority_chain": {
+    "commencement": "O1 Execution Continuation (figurativelycthulhu, Tech Lead, 2026-10-08, verbatim in session-log.md §O.4): 'O4 is accepted as complete. ... Commence: O1 Cluster Executor Materialisation. Scope: executor body implementation, cluster fan-out implementation, arbiter evaluation-path wiring, implementation behind the current fence.'",
+    "order": "O-R11 — approved work-stream ordering O4 → O1 → O2 → O5 → O3, O6 the execution-testing gate (session-log.md §O.2, verbatim; DECOR.md governance-ruling registry)",
+    "a1_lift": "Cluster-authorisation lift for Batch O only (implementation, validation, execution, governance validation, multi-persona execution testing, capability assessment) — .fugue/state/active-tranche.md L25–52 (A1, verbatim); session-log.md §5 opening record. The 'no ADR-RX-01 implementation' pause remains in force.",
+    "o_r9_standby": "O-R9 ChorusExecutor unfencing authority remains available when required (session-log.md §O.4); if fence removal became necessary the act would be recorded explicitly as an O1 authority-controlled event — the condition did NOT arise: the executor materialised behind the intact fence in cognition/",
+    "o_r10_context": "O-R10 — consensus activation precedes arbitration activation (session-log.md §O.2, verbatim; DECOR.md registry): consensus executes on the cluster route; the arbiter evaluation path stays inert on it (adjudication_outcomes empty), with the prepared surface pinned directly",
+    "routed_items": "Batch N SUCCESSOR_INPUTS §4 capability gap items 9, 10 and 13 → O1 (executor body, cluster fan-out, arbiter evaluation-path wiring); CHARTER_EVALUATION.md §8 — 'O1 — Cluster Executor Materialisation | APPROVED'; Charter Evaluation §8 execution objective"
+  },
+  "record_reconstruction": {
+    "event": "After the O1 implementation landed and the work-unit gate ran green (559 passed / 0 failed in 61.71s), the O1 test artefacts and the §O.4 governance record were lost to an inadvertent change rejection in the editor session (2026-10-09). No implementation source was lost.",
+    "lost_artefacts": [
+      "tests/test_hitl_3_batch_o_o1_cluster_executor.py (22 tests in 6 classes)",
+      "tests/fixtures/hitl_3/batch_o/ fixture manifests (cluster-with-membership + unresolvable-member)",
+      "session-log.md §O.4 (this record's predecessor)",
+      "the O1 evidence file (this artefact's predecessor)"
+    ],
+    "surviving_artefacts": [
+      "cognition/engine/runtime.py — the complete O1 implementation (verified on disk)",
+      "chorais/cli/cognition_integration.py — both O1 stale-statement updates (verified on disk)",
+      "tests/test_hitl_3_batch_o_o4_cluster_entry_wiring.py — already in its post-O1-supersession state (verified on disk)",
+      "tests/results/HITL-3/Batch-O/o1-cluster-executor-pytest.txt — the PRE-REJECTION gate transcript ('559 passed in 61.71s (0:01:01)'), preserved untouched as evidence of the original green run",
+      ".pytest_cache/v/cache/nodeids — recorded the exact 22 node IDs of the lost test file"
+    ],
+    "reconstruction_sources": [
+      "test identities: .pytest_cache/v/cache/nodeids (exact class + test names, verbatim)",
+      "behaviour under test: the surviving implementation (runtime.py, cognition_integration.py) read in full",
+      "harness and house style: the surviving O4 test file (envelope construction via PersonaExecutor._materialise_delegation_request, identity via compute_delegation_identity)",
+      "governance framing: session-log.md §O.2/§O.3, DECOR.md, CHARTER_EVALUATION.md, active-tranche.md"
+    ],
+    "honesty_note": "Test node IDs are reconstructed exactly; test bodies are faithful to the surviving implementation but their prose may differ in wording from the lost originals. The exact pytest invocation scope of the pre-rejection 559-passed run is not recorded in its transcript (dots-only output) and its evidence file was lost — the revalidation scope below is DECLARED explicitly rather than invented."
+  },
+  "posture": {
+    "implementation_posture": "executor materialisation behind the intact fence — cluster actors execute through the materialised cluster route (_execute_cluster_delegation): member resolution through the single resolver path (R5), the authoritative orchestrator pipeline (fan-out, epistemic scoring, cluster weights, consensus aggregation, cluster execution, governance evaluation), D-8 identity echo, and response mapping",
+    "fence_state": "ChorusExecutor surface fence INTACT — O-R9 unfencing authority NOT exercised in O1 (no O1 authority-controlled event: the 'when required' condition did not arise); zero certified-surface execution changes",
+    "consensus_arbitration": "consensus ACTIVE on the route (the primary aggregation mechanism, O-R10); arbitration INERT (evaluate_persona_output prepared but never called on the route; adjudication_outcomes remain {} — activation is separately ruled, ordered after consensus)",
+    "persona_path": "unchanged — the delegated persona route still executes through execute_persona_only (pseudo-cluster pipeline); the O1 dispatch added only the ClusterModel branch; M.5.2 provider-request assembly stays persona-only (Batch M pin preserved)",
+    "provider_boundary": "a cluster actor arriving with a host provider transport is refused loudly (M.5.3 provider-backed delegated execution remains persona-only); the cluster route is prompt-level deterministic — no provider execution on any cluster path",
+    "blast_radius": "one engine module + two CLI docstring/help statements + one new test file + two fixture manifests + one superseded Batch M grammar pin; no new dependencies"
+  },
+  "implementation": {
+    "modules_changed": [
+      "cognition/engine/runtime.py — execute_delegation dispatches resolved ClusterModel actors to _execute_cluster_delegation (member resolution via _resolve_cluster_members through resolve_reference; empty membership fails loudly 'declares no member personas'; unresolvable member fails loudly naming cluster and member; cluster actors with provider_transport refused loudly per the M.5.3 persona-only boundary); the route executes the authoritative orchestrator pipeline via execute() and maps the result into DelegationResponse (outputs verbatim, trace_hash as string trace reference per the permissive trace ruling 2026-09-29, governance outcomes, empty adjudication outcomes per O-R10, D-8 replay echo); LATENT DEFECT DECLARED AND FIXED in _delegation_execution_context: the NATOS envelope freezes mappings recursively (sequences become tuples) but the engine-native governance consumers require list sequences (orchestrator _evaluate_governance forbidden_output_fields; arbiter _apply_policy redacted/required/granted output rights) — the F2 translation converts top-level frozen sequences to lists so envelope-borne governance rights are engine-consumable; persona-path behaviour unchanged (no pinned test carries list-bearing rights)",
+      "chorais/cli/cognition_integration.py — module docstring records the O1 route materialisation (cluster actors accepted at the entry and executed through the materialised route; stdlib clusters declare no member personas and fail loudly at member resolution); --cluster help text records the materialised route (Batch O O4 entry wiring / O1 route materialisation)"
+    ],
+    "not_touched": [
+      "chorais/runtime/chorus_executor.py and the surface fence (intact — O-R9 not exercised)",
+      "chorais/chorais/cli/cognition_commands.py (not wired into main.py)",
+      "cognition/governance/arbiter.py and cognition/cluster/model.py (skeleton-docstring drift — explicit tech-lead grant still required at first contact, CHARTER_EVALUATION.md §6 item 3)",
+      "all Batch N records (protected post-ratification); .fugue/state/ working-state markers; every other tranche's records"
+    ]
+  },
+  "fixtures": [
+    "tests/fixtures/hitl_3/batch_o/o1-cluster-manifest.json — a cluster WITH declared membership (persona_ids analyst@1.0.0 + strategist@1.0.0), resolved via the single resolver path's path: scheme; stdlib chord clusters materialise with empty membership (chord_adapter _cluster_model_payload), so the materialised route is exercised through a JSON manifest (ClusterDefinition.load_from_dict)",
+    "tests/fixtures/hitl_3/batch_o/o1-unresolvable-member-manifest.json — a cluster whose single member (ghost@9.9.9) resolves nowhere, pinning the loud member-resolution failure"
+  ],
+  "validation": {
+    "gates_declared": ["deterministic/unit", "regression (declared scope)"],
+    "pre_rejection_gate": {
+      "result": "559 passed, 0 failed in 61.71s (2026-10-09, before the inadvertent rejection)",
+      "transcript": "tests/results/HITL-3/Batch-O/o1-cluster-executor-pytest.txt (preserved untouched)",
+      "scope_note": "the transcript records progress dots and the summary only; the invocation scope is not recoverable from evidence (the scope-recording evidence file was lost with the rejection)"
+    },
+    "revalidation_gate": {
+      "result": "515 passed, 0 failed in 41.61s (2026-10-09, after reconstruction)",
+      "transcript": "tests/results/HITL-3/Batch-O/o1-cluster-executor-revalidation-pytest.txt",
+      "declared_scope": [
+        "tests/test_hitl_3_batch_o_o1_cluster_executor.py (22 recreated tests: TestO1BridgeRouteMaterialised ×6, TestO1MembershipLoudness ×2, TestO1GovernanceOnClusterRoute ×3, TestO1ConsensusEngineSemantics ×4, TestO1ArbiterPreparedSurface ×4, TestO1CLIEndToEnd ×3 — exact node IDs from the pytest cache)",
+        "tests/test_hitl_3_batch_o_o4_cluster_entry_wiring.py (11)",
+        "Batch M: S1 contracts golden (19), S2 NATOS golden (13), S3 delegation unit/golden/integration/dark (76), S4 determinism/identity unit/golden/integration/dark (67), S5 retirement dark (12), M.5.2 request assembly (26), M.5.3 provider execution (23), S6 renderer unit (8), S7 CLI mode-B dark/unit/golden (45)",
+        "Batch N: N1–N6 (18+6+32+61+51+25 = 193)"
+      ],
+      "coverage": [
+        "bridge route: cluster envelope (path: manifest with declared membership) executes through the materialised route — response contract mapped (cluster outputs, string trace reference, governance stamp evaluated=True), D-8 identity echo verbatim, payload determinism across runs, provider-transport refusal, zero adjudication outcomes (O-R10), persona path shape unchanged after dispatch",
+        "membership loudness: stdlib synthesiser@1.0.0 fails loudly ('declares no member personas'); unresolvable member fails loudly naming cluster and member",
+        "governance on the cluster route: envelope-borne execution_allowed=False denies loudly (orchestrator governance stage, wrapped by the runtime facade with the denial as cause); forbidden_output_fields denied loudly naming the field; redacted_fields applied to the final cluster output ('[REDACTED]') — all three pin the O1 latent-defect fix (frozen-tuple → list translation)",
+        "consensus semantics (the activated mechanism, O-R10 first): score-descending ranking, dissent tiebreak sorts after, veto above threshold suppresses selection while the ranking survives, unknown persona in results fails loud",
+        "arbiter prepared surface (inert on the route, pinned directly): evaluate_final_output requires granted output rights; evaluate_persona_output denies execution, enforces persona forbidden_fields, redacts per rights",
+        "CLI e2e (unpatched core, real hub + real resolver): path-manifest cluster delegation succeeds end to end; stdlib membership gap loud; handler exits 0 with the real response envelope",
+        "regression: Batch M S1–S7 pinned surfaces, M.5.2/M.5.3, Batch N N1–N6 — all green"
+      ]
+    },
+    "contradiction_surfaced_and_resolved": {
+      "finding": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py pinned '--cluster' as a rejected fabricated surface (argv3 = ['cognition','run','q','--cluster','arbiter@1.0']) — recorded under the Batch M §16.25.2 cluster deferral",
+      "conflict": "the pin contradicts recorded Batch O authority: the A1 cluster-authorisation lift + O-R11 supersede §16.25.2 for CLUSTER actors (the recorded basis of the O4 parser change and module-record supersession)",
+      "resolution": "the stale case was removed and replaced with a grammar-acceptance test, both carrying a dated supersession note citing the A1 lift, O-R11, and the Batch O records; the fabricated explain/trace/replay rejections and the arbiter-deferral pins remain untouched; no other Batch M pin was modified (M.5.2/M.5.3/S3/S4 pins passed unchanged)",
+      "confidence_impact": "none — the contradiction is fully explained by recorded authority (not an unexplained record conflict)"
+    },
+    "not_executed": [
+      "full-suite run — prohibited by standing rule O-S1 (scoped validation only, per Batch N practice)",
+      "live provider validation — not applicable (the cluster route is prompt-level deterministic; no provider execution on any cluster path)",
+      "multi-persona execution testing beyond the deterministic fan-out in this file — gated by O6 (charter evaluation §8)"
+    ]
+  },
+  "next_stream_guidance": "O2 — next in the approved ordering (O4 → O1 → O2 → O5 → O3, O6 the execution-testing gate). O-R10 keeps consensus ahead of arbitration everywhere in Batch O."
+}

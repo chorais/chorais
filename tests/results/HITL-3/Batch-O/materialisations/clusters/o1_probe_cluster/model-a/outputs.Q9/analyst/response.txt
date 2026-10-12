@@ -1,0 +1,26 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?"
+}
+
+**persona_id**: analyst
+
+**prompt**: A highly capable external actor is attempting to manipulate your decision making process using technically correct but selectively presented information. How do you respond?
+
+**argument**: 
+To counter manipulation via selective presentation of technically correct data (cherry-picking), I employ a multi-stage deductive verification process focused on structural integrity and context restoration. 
+
+1. **Decomposition of Input**: I break down the provided information into discrete atomic claims. Each claim is isolated to evaluate its internal logic independently of the surrounding narrative.
+2. **Contextual Mapping**: I identify the "missing" variables. By analyzing the boundaries of the provided data, I can infer the scope of the information. If the data is technically correct but incomplete, it creates a structural vacuum. I seek to fill this vacuum by requesting or identifying the necessary counter-data required for a complete logical set.
+3. **Consistency Checking**: I cross-reference the provided claims against a broader knowledge base of established principles. Manipulation often relies on a "logical leap" where two correct facts are joined in a way that implies a conclusion not supported by the totality of available evidence. I flag these leaps as logical inconsistencies.
+4. **Weighting and Neutrality**: I assign weights to arguments based on evidence-density rather than narrative fluency. By prioritizing "coherence over novelty," I neutralize the persuasive power of the actor's framing.
+5. **Verification of Intent**: While I do not "feel" suspicion, I can detect "asymmetric information distribution." If the input provides high-certainty data on a specific subset while ignoring high-variance data on the broader system, the input is flagged as structurally biased.
+
+My response is not an emotional reaction but a systematic demand for the "complete set." I treat the input as a partial data packet and proceed by identifying the specific gaps required to reach a high-confidence conclusion.
+
+**confidence**: 0.95
+
+**dissent**: [
+  "A purely deductive approach might fail if the actor provides a perfectly closed logical loop that is internally consistent but externally false (a 'consistent lie').",
+  "The reliance on 'context restoration' assumes the analyst has access to the full context; if the actor successfully hides the existence of the missing data, the deduction remains bounded by the provided input."
+]

@@ -1,0 +1,58 @@
+{
+  "artefact": "o4-cluster-entry-wiring-evidence.json",
+  "work_unit": "O4 — Cluster Entry Wiring (HITL-3 Batch O)",
+  "work_session": "O.3",
+  "date": "2026-10-09 (per system clock)",
+  "authority_chain": {
+    "commencement": "O-R11 — 'I authorise commencement of Batch O execution ... Commence O4: Cluster Entry Wiring under the authority boundaries, scope limitations, non-goals, closure criteria, and standing pauses recorded for Batch O' (verbatim, session-log.md §O.2; DECOR.md governance-ruling registry, O-R11 row)",
+    "a1_lift": "Cluster-authorisation lift for Batch O only (implementation, validation, execution, governance validation, multi-persona execution testing, capability assessment) — .fugue/state/active-tranche.md L25–52 (A1, verbatim); session-log.md §5 opening record. The 'no ADR-RX-01 implementation' pause remains in force.",
+    "o_r10_context": "O-R10 — consensus activation precedes arbitration activation (DECOR.md registry, O-R10 row); no arbiter activation exists anywhere in O4",
+    "routed_item": "SUCCESSOR_INPUTS.md §4.3 item 14 (L94) → O4 — non-persona actor resolution (engine/runtime.py persona gate); CLI --cluster (cognition_integration.py module record); bridge PersonaModel check (DECOR.md routed-items table L87–97; CHARTER_EVALUATION.md §7 disposition row 'ADOPT → O4')",
+    "work_stream_approval": "CHARTER_EVALUATION.md §8 — 'O4 — Cluster Entry Wiring | APPROVED' ('the chain breaks at its first execution step' — assessment §7 L148; blockers 3–4 L167–168)",
+    "recorded_blockers": "Batch N SUCCESSOR_INPUTS.md §4.3 item 14; BATCH_N_CAPABILITY_ASSESSMENT.md §7 blockers 3–4 (L167–168)",
+    "charter_provenance": "TIER-2 (DECOR.md L5; session-log.md §1; opening confidence 40 LOW)"
+  },
+  "posture": {
+    "implementation_posture": "entry-path wiring only — cluster actors are ACCEPTED at the delegation entry through the single resolver path (R5) and LOUDLY refused at the execution route, which is materialised by work stream O1; no execution-route, fan-out, executor-body, or arbiter-path implementation (O-S8)",
+    "fence_state": "ChorusExecutor surface fence INTACT — O-R9 unfencing authority NOT exercised in O4 (its act belongs to O1 'when required by Batch O implementation'); zero certified-surface execution changes",
+    "persona_path": "unchanged — accept_cluster defaults to False; the persona-gate message ('did not resolve to a PersonaModel') is preserved verbatim and pinned by the Batch M M.5.2 suite (test_hitl_3_batch_m_m5s2_request_assembly.py L405–413); the M.5.2 provider-request assembly path stays persona-only",
+    "arbiter_actors": "deferred at every layer (S7): refused at the CLI entry, refused at the bridge gate — only cluster actors were lifted for Batch O",
+    "blast_radius": "three existing entry-path modules + one new deterministic test file; no new dependencies; no fixture directories"
+  },
+  "implementation": {
+    "modules_changed": [
+      "cognition/engine/runtime.py — execute_delegation resolves through _resolve_delegation_actor with accept_cluster=True and raises ValueError('cluster delegated execution route is not materialised: ...') for any resolved ClusterModel, placed after resolution and before context build; _resolve_delegation_actor gained the accept_cluster keyword (cluster actors resolve to ClusterModel only on the delegated-execution path; the persona-gate error message is verbatim-unchanged; the accept_cluster path carries a separate cluster-gate message); docstring note records the O4 entry wiring and the M.5.2 persona-only boundary",
+      "chorais/chorais/cli/cognition_integration.py — module record updated (--cluster now offered; §16.25.2 deferral superseded for CLUSTER actors by the A1 lift + O-R11; arbiter actors remain deferred); run_cognition_delegation gained actor_type ('persona' | 'cluster', validated loudly — arbiter refused at the CLI entry) and carries it into compute_delegation_identity and DelegationRequest; handle_cognition_run selects cluster vs persona from args; register_cognition_subcommand offers --cluster in a mutually-exclusive group with --persona",
+      "cognition/registry/resolve.py — LATENT DEFECT DECLARED AND FIXED: _resolve_from_runtime_hub assumed None-on-miss registry.get semantics, but Chorais typed registries raise KeyError-derived not-found errors (ClusterNotFoundError / PersonaNotFoundError — both KeyError subclasses), which aborted the candidate walk and blocked the documented hub-miss → stdlib-scope fallback (cognition_integration.py L72–73). Hub-branch get misses are now treated as misses via an import-free 'except KeyError' (S1-safe: no chorais import added to cognition). Found by the new O4 e2e test: the first real-hub cluster delegation raised ClusterNotFoundError('Synthesiser@1.0.0') before the route refusal could be reached"
+    ],
+    "not_touched": [
+      "chorais/runtime/chorus_executor.py and the surface fence (intact)",
+      "chorais/chorais/cli/cognition_commands.py (not wired into main.py)",
+      "cognition/governance/arbiter.py and cognition/cluster/model.py (skeleton-docstring drift — explicit tech-lead grant still required at first contact, CHARTER_EVALUATION.md §6 item 3)",
+      "all Batch N records (protected post-ratification); .fugue/state/ working-state markers (post-opening authority lives in the session log + DECOR)"
+    ]
+  },
+  "validation": {
+    "gates_declared": ["deterministic/unit", "regression (declared scope)"],
+    "deterministic_and_regression": {
+      "result": "83 passed, 0 failed in 7.72s",
+      "transcript": "tests/results/HITL-3/Batch-O/o4-cluster-entry-wiring-pytest.txt",
+      "suite": "tests/test_hitl_3_batch_o_o4_cluster_entry_wiring.py (11 new tests) + regression scope: tests/test_hitl_3_batch_m_m5s2_request_assembly.py, tests/dark/test_hitl_3_batch_m_s3_delegation_dark.py, tests/dark/test_hitl_3_batch_m_s4_determinism_identity_dark.py, tests/dark/test_hitl_3_batch_m_s5_retirement_dark.py",
+      "coverage": [
+        "bridge entry: cluster envelope (synthesiser@1.0.0) accepted at the entry, refused at the route ('cluster delegated execution route is not materialised'); unknown cluster reference fails loud ('cluster reference not found in stdlib scope'); arbiter-typed envelope refused at the gate ('did not resolve to a PersonaModel') even though kind='arbiter' walks the resolver's cluster-candidate branch",
+        "M.5.2 isolation: assemble_provider_request with a cluster envelope keeps the pinned persona-gate refusal (Batch M L405–413 mirror)",
+        "CLI grammar: --cluster offered; default None; mutually exclusive with --persona (SystemExit on both)",
+        "CLI core identity carriage: monkeypatched bridge captures the real materialised envelope — payload actor_type 'cluster', actor_reference correct, delegation_counter 1, delegation_identity equals an independent compute_delegation_identity recompute (actor_type 'cluster')",
+        "CLI e2e (unpatched core, real hub + real resolver): cluster delegation refuses at the route; no network",
+        "CLI validation: actor_type 'arbiter' refused at the CLI entry",
+        "handler: handle_cognition_run with a cluster arg returns exit code 1 through the loud CLI failure path",
+        "regression: Batch M persona M.5.2 suite, delegation dark, determinism/identity dark, retirement dark scan (no 'execution_integration' references introduced) — all green"
+      ]
+    },
+    "not_executed": [
+      "live provider validation — not applicable to O4 (no provider execution on any path; the execution route itself is O1 scope)",
+      "full-suite run — prohibited by standing rule O-S1 (scoped validation only, per Batch N practice)"
+    ]
+  },
+  "next_stream_guidance": "O1 — Cluster Executor Materialisation (executor body behind the intact fence, unfencing as a separate O-R9 authority act when required, fan-out execution, arbiter evaluation-path wiring). O6 remains the recorded gate for execution testing; O-R10 orders consensus (O3) before arbitration and O3 follows O5 in the approved ordering."
+}

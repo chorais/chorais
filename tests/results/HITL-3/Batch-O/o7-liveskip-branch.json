@@ -1,0 +1,57 @@
+{
+  "checks": {
+    "all_passed": true,
+    "checks": [
+      {
+        "check": "live-skip: the LIVE endpoint's gate evaluates reachable (proceed branch)",
+        "detail": "{\"error\": null, \"reachable\": true, \"status\": 200}",
+        "ok": true
+      },
+      {
+        "check": "live-skip: the unroutable fixture's gate evaluates unreachable (skip branch)",
+        "detail": "{\"error\": \"URLError: <urlopen error [Errno 61] Connection refused>\", \"reachable\": false, \"status\": null}",
+        "ok": true
+      },
+      {
+        "check": "live-skip: the probe run exits green (pytest exit 0 \u2014 a skipped-only run never fails)",
+        "detail": "exit=0",
+        "ok": true
+      },
+      {
+        "check": "live-skip: the declared skip branch executed through pytest \u2014 1 skipped",
+        "detail": "1 skipped in 0.03s",
+        "ok": true
+      },
+      {
+        "check": "live-skip: no live body execution error surfaced",
+        "detail": "",
+        "ok": true
+      }
+    ],
+    "total": 5
+  },
+  "declared_branch": "host unreachability silently skips live branches (charter evaluation R7; declared N1 \u00a79 R3 L224, N6) \u2014 the branch is skip-with-disclosure, never failure, never fabrication",
+  "gate_mechanism": "urlopen <base>/api/tags (N1 _remote_reachable shape, L305\u2013310)",
+  "generated_utc": "2026-10-12T08:26:52.763427+00:00",
+  "live_branch": {
+    "endpoint_base": "http://192.168.68.86:11434",
+    "gate": {
+      "error": null,
+      "reachable": true,
+      "status": 200
+    }
+  },
+  "probe_exit_code": 0,
+  "probe_invocation": ".venv/bin/python -m pytest -q <probe> (cwd repository root)",
+  "probe_module": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/o7-liveskip-probe.py",
+  "probe_transcript": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/o7-liveskip-probe-pytest.txt",
+  "skip_branch": {
+    "ac1_posture_note": "the unroutable endpoint is a deterministic negative-gate fixture ONLY; no live crossing targets it \u2014 live crossings use the remote endpoint exclusively (AC-1: remote, never localhost, Batch M \u00a721.7)",
+    "fixture_endpoint": "http://127.0.0.1:1",
+    "gate": {
+      "error": "URLError: <urlopen error [Errno 61] Connection refused>",
+      "reachable": false,
+      "status": null
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "artefact": "tests/results/HITL-3/Batch-O/materialisations/o6-corpus-definition.json",
+  "work_unit": "O6 \u2014 Coverage-before-activation Corpus",
+  "date": "2026-10-09",
+  "generated_by": "tests/results/HITL-3/Batch-O/o6-coverage-corpus.py (FM-16: generated artefacts, never hand-typed)",
+  "generated_utc": "2026-10-09T13:57:39.482345+00:00",
+  "authority": {
+    "directive": "O6 Execution Continuation (tech lead figurativelycthulhu, received 2026-10-09; verbatim in conversation_history/HITL-3/Batch-O/session-log.md \u00a7O.10)",
+    "basis": [
+      "Charter Evaluation C5 (coverage-before-activation honoured; the materialisation corpus exists)",
+      "Charter Evaluation R2 (O6 = the recorded execution-testing gate)",
+      "Foundations D6-F (materialisation corpus per the \u00a76 strategy; Batch M certification assumptions carried)",
+      "Approved Batch O ordering (O-R11): O6 gates execution testing"
+    ]
+  },
+  "constraint_basis": [
+    "conversation_history/HITL-3/Batch-N/DECOR.md L75 \u2014 inherited governance constraint 'coverage before activation' (verbatim line verified this session)",
+    "conversation_history/HITL-3/Batch-N/cluster-materialisation-foundations.md \u00a76 step 2 L157 \u2014 'every declared persona is materialised and validated under the certified single-persona path before any cluster activation is even considered'",
+    "cluster-materialisation-foundations.md \u00a77 D6-B L172 \u2014 'Every declared persona in the target cluster materialised and validated under the certified path'",
+    "cluster-materialisation-foundations.md \u00a77 D6-F L176 \u2014 'A materialisation corpus per the \u00a76 strategy; Batch M certification assumptions carried; dark/loud failure semantics preserved'",
+    "conversation_history/HITL-3/Batch-O/CHARTER_EVALUATION.md \u00a79 C5; \u00a710 R2; \u00a77 row 16; \u00a78 O6"
+  ],
+  "declared_persona_scope": {
+    "decision": "Foundations D6-B wording ('in the target cluster') scopes 'every declared persona' to the declared membership of the Batch O target clusters.",
+    "declared_personas": [
+      "analyst@1.0.0",
+      "strategist@1.0.0"
+    ],
+    "provenance": {
+      "o1_probe_cluster": [
+        "analyst@1.0.0",
+        "strategist@1.0.0"
+      ],
+      "o5_fenced_cluster": [
+        "analyst@1.0.0",
+        "strategist@1.0.0"
+      ],
+      "o5_governed_cluster": [
+        "analyst@1.0.0",
+        "strategist@1.0.0"
+      ]
+    },
+    "repo_wide_reading": "The 'every registry persona' reading is carried by the certified source corpus itself: the Batch M certified corpus materialised all 16 stdlib personas (census below) \u2014 cited as the certified coverage base, not re-partitioned into cluster scopes that no Batch O cluster declares."
+  },
+  "cluster_inventory": {
+    "target_clusters": [
+      {
+        "cluster_id": "o1_probe_cluster",
+        "manifest": "tests/fixtures/hitl_3/batch_o/o1-cluster-manifest.json",
+        "declared_personas": [
+          "analyst@1.0.0",
+          "strategist@1.0.0"
+        ]
+      },
+      {
+        "cluster_id": "o5_fenced_cluster",
+        "manifest": "tests/fixtures/hitl_3/batch_o/o5-fenced-cluster-manifest.json",
+        "declared_personas": [
+          "analyst@1.0.0",
+          "strategist@1.0.0"
+        ]
+      },
+      {
+        "cluster_id": "o5_governed_cluster",
+        "manifest": "tests/fixtures/hitl_3/batch_o/o5-governed-cluster-manifest.json",
+        "declared_personas": [
+          "analyst@1.0.0",
+          "strategist@1.0.0"
+        ]
+      }
+    ],
+    "shared_identity_note": "o2-relocated-manifest.json declares cluster_id 'o1_probe_cluster' with persona_ids ['analyst@1.0.0'] \u2014 the O2 relocation fixture exercises the resolution-source relocation of the same cluster identity; its declared membership is a subset of the o1_probe_cluster partition and is covered by it.",
+    "excluded_clusters": [
+      {
+        "cluster_id": "o1_ghost_cluster",
+        "manifest": "tests/fixtures/hitl_3/batch_o/o1-unresolvable-member-manifest.json",
+        "rationale": "Recorded negative-case fixture (O1 loud unresolvable-member refusal): ghost@9.9.9 cannot resolve through the single resolver path, so no certified-path materialisation can exist; the cluster is excluded from the corpus with this rationale."
+      }
+    ]
+  },
+  "certified_source_corpus": {
+    "location": "tests/results/HITL-3/Batch-M/materialisations-f",
+    "per_cell_layout": "model-<id>/outputs.<scenario>/<persona>/response.txt",
+    "certification": "Batch M executed and certified 16 personas \u00d7 21 scenarios \u00d7 2 models (docs/design/cognition/m5s4f-decor-reconciliation.md \u00a75 O1 row L110; foundations \u00a75.1 L142\u2013143)",
+    "census_verified_this_session": {
+      "model-a": {
+        "ledger": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/corpus-m54f.jsonl",
+        "rows": 336,
+        "ok_rows": 336,
+        "personas": 16,
+        "scenarios": 21
+      },
+      "model-b": {
+        "ledger": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/corpus-m54f.jsonl",
+        "rows": 336,
+        "ok_rows": 336,
+        "personas": 16,
+        "scenarios": 21
+      }
+    },
+    "census_total_ok_rows": 672
+  },
+  "strata": {
+    "derived_certified_materialisation": {
+      "layout": "clusters/<cluster_id>/model-<id>/outputs.<scenario>/<persona>/response.txt",
+      "convention": "per-cell response.txt, byte-faithful to the certified source cell (sha256-ledgered)",
+      "cells": 252,
+      "derivation_ledger": "tests/results/HITL-3/Batch-O/materialisations/o6-derivation-ledger.json"
+    },
+    "single_persona_path_validation": {
+      "layout": "single-persona/<persona>.response.txt",
+      "convention": "per-persona deterministic response payload (the eight-field response contract projection) from the certified single-persona path",
+      "path": "delegation ingress -> single resolver path -> execute_persona_only (certified MVP single-persona surface, cognition/engine/runtime.py L236-239; O1 persona-path pins)",
+      "cells": 2
+    }
+  },
+  "coverage_criterion": "Per target cluster: every declared persona is covered by BOTH strata (certified materialisation cells for all 21 scenarios \u00d7 2 models, and a deterministic certified-single-persona-path validation record). Corpus coverage is complete when every target cluster's criterion is green.",
+  "drift_surfaces": [
+    {
+      "drift": "Charter locator 'DECOR.md L103' (CHARTER_EVALUATION.md \u00a78 O6 row and \u00a79 C5 derivation) is unresolvable as cited: Batch N DECOR.md ends at L95, and Batch O DECOR.md L103 is the routed-item row for O2.",
+      "resolution": "The coverage constraint is evidenced verbatim at conversation_history/HITL-3/Batch-N/DECOR.md L75 (the locator foundations \u00a76 step 2 L157 cites); recorded as drift per O-S6, mandate unchanged."
+    },
+    {
+      "drift": "'22 scenarios' wording (docs/design/cognition/m5s4f-decor-reconciliation.md \u00a75 O1 row L110; foundations \u00a75.1 L142\u2013143).",
+      "resolution": "The certified census is 21 scenarios (Q1\u2013Q10 + SC-A\u2013SC-K; 336 ok rows per model = 16 \u00d7 21; verified by direct count at source this session). Recorded as drift per O-S6; the census cited here is the verified one."
+    }
+  ],
+  "restrictions_posture": {
+    "no_multi_persona_execution_testing": "Corpus production uses the certified single-persona path only (persona actor envelopes through execute_persona_only). No multi-persona cluster execution is performed by this producer; no multi-persona execution testing occurs before corpus completion.",
+    "no_activation_bypass": "No cluster execution, no fan-out, no surface-fence interaction (O-R9 unexercised).",
+    "no_arbitration_work": "adjudication_outcomes remain {} on every validation record (pinned); no arbitration capability is touched (O-R10 ordering evidenced; O6 restriction binding).",
+    "no_provider_execution": "The route is prompt-level deterministic; no network, no live provider, no fixture writes."
+  }
+}

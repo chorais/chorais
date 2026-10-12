@@ -26,7 +26,11 @@ from cognition.engine.contracts import (
 	PersonaExecutionResult,
 	PersonaModel,
 )
-from cognition.delegation.contracts import DelegationRequest, DelegationResponse
+from cognition.delegation.contracts import (
+	ActorType,
+	DelegationRequest,
+	DelegationResponse,
+)
 from cognition.engine.exceptions import GovernanceViolation, OrchestrationError
 from cognition.engine.orchestrator import CognitionOrchestrator
 from cognition.epistemic_ops.engine import EpistemicOpsEngine
@@ -200,8 +204,17 @@ class CognitionEngineRuntime:
 		Contract shape is validated loudly (unknown/missing fields fail per the
 		S1 contract family). Actor resolution uses the existing resolver with
 		the runtime hub passed through (R5 activation) — no parallel
-		resolution path. Engine execution uses the authoritative orchestrator
-		via ``execute_persona_only``; the response echoes request identity.
+		resolution path. Engine execution uses the authoritative orchestrator:
+		persona actors via ``execute_persona_only``; cluster actors (Batch O
+		O1 route materialisation) via ``_execute_cluster_delegation`` — member
+		resolution through the single resolver path, the full orchestrator
+		pipeline (fan-out, epistemic scoring, cluster weights, consensus
+		aggregation, cluster execution, governance evaluation), and response
+		mapping. The response echoes request identity.
+
+		Batch O O4/O1: cluster actors are accepted at the entry through the
+		single resolver path and execute through the materialised cluster
+		route; the M.5.2 provider-request assembly path remains persona-only.
 
 		M.5.3 (DP-1, D-M5.3-1): when the host passes ``provider_transport``,
 		the delegated path is provider-backed — the engine assembles the M.5.2
@@ -214,8 +227,28 @@ class CognitionEngineRuntime:
 			raise TypeError("delegation envelope must be a mapping")
 		request = self._delegation_ingress(envelope)
 		resolved = self._resolve_delegation_actor(
-			request, repo_root=repo_root, runtime_hub=runtime_hub
+			request, repo_root=repo_root, runtime_hub=runtime_hub, accept_cluster=True
 		)
+		if isinstance(resolved, ClusterModel):
+			# Batch O O1 (route materialisation): cluster actors — accepted at
+			# the delegation entry by O4 (A1 cluster-authorisation lift +
+			# O-R11; supersedes the S7 §16.25.2 deferral for cluster actors) —
+			# now take the materialised cluster execution route. They never
+			# enter the persona machinery (the certified MVP surface is
+			# single-persona; a cluster executed through the persona path would
+			# be fabricated execution). The route is prompt-level deterministic:
+			# no provider execution occurs on any cluster path, so a cluster
+			# actor arriving with a host transport is refused loudly (the
+			# M.5.3 provider-backed delegated path remains persona-only).
+			if provider_transport is not None:
+				raise ValueError(
+					"provider-backed cluster delegated execution is not wired: "
+					"the cluster execution route is prompt-level deterministic "
+					"(M.5.3 provider-backed delegated execution remains persona-only)"
+				)
+			return self._execute_cluster_delegation(
+				request, resolved, repo_root=repo_root, runtime_hub=runtime_hub
+			)
 
 		context = self._delegation_execution_context(request)
 
@@ -275,6 +308,116 @@ class CognitionEngineRuntime:
 			replay_metadata=replay_metadata,
 		)
 		return self._delegation_response_envelope(response)
+
+	def _execute_cluster_delegation(
+		self,
+		request: DelegationRequest,
+		cluster_model: ClusterModel,
+		*,
+		repo_root: Path | str,
+		runtime_hub: Any = None,
+	) -> dict[str, Any]:
+		"""Execute one delegated cluster actor through the orchestrator pipeline.
+
+		Batch O O1 (executor materialisation): resolve the cluster's member
+		personas through the single resolver path (R5), execute the
+		authoritative orchestrator pipeline via ``execute`` (fan-out, epistemic
+		scoring, cluster weights, consensus aggregation, cluster execution,
+		governance evaluation — O-R10: consensus precedes arbitration, which
+		stays inert), and map the result into the response contract. The route
+		is prompt-level deterministic: no provider execution occurs on any
+		cluster path.
+		"""
+		members = self._resolve_cluster_members(
+			cluster_model, repo_root=repo_root, runtime_hub=runtime_hub
+		)
+		context = self._delegation_execution_context(request)
+		# Batch O O5 (governance carriage): author governance from the cluster
+		# contract's governance_spec when the path carries no envelope-borne
+		# contract (N2 posture — envelope-borne carriage always wins).
+		context = self._apply_authored_governance_carriage(
+			cluster_model, request, context
+		)
+		result = self.execute(cluster_model, members, context)
+		# D-8 (readiness §9.3/§9.4): echo the Chorais-assigned delegation
+		# counter and identity verbatim from the request. The facade never
+		# re-derives identity (S1 crossing freeze: no chorais imports).
+		replay_metadata = {
+			key: request.runtime_metadata[key]
+			for key in ("delegation_counter", "delegation_identity")
+			if key in request.runtime_metadata
+		}
+		response = DelegationResponse(
+			execution_id=request.execution_id,
+			actor_reference=request.actor_reference,
+			# Prompt-level cluster output (output_payload verbatim) — the
+			# recorded M.5 boundary applies to the cluster route: fabricated
+			# execution / absent provider execution are engine deficiencies,
+			# not bridge concerns.
+			outputs=dict(result.output_payload),
+			# The cluster route finalises a real deterministic trace; its
+			# canonical hash is carried as a string trace reference (permissive
+			# trace ruling, tech lead 2026-09-29 — delegation contracts).
+			traces=(result.trace_hash,),
+			governance_outcomes=dict(result.metadata.get("governance", {})),
+			# No arbitration occurred (O-R10: consensus precedes arbitration;
+			# the arbiter evaluation path stays inert in O1).
+			adjudication_outcomes={},
+			memory_outputs=(),
+			replay_metadata=replay_metadata,
+		)
+		return self._delegation_response_envelope(response)
+
+	@staticmethod
+	def _resolve_cluster_members(
+		cluster_model: ClusterModel,
+		*,
+		repo_root: Path | str,
+		runtime_hub: Any = None,
+	) -> list[PersonaModel]:
+		"""Resolve a cluster's member personas through the single resolver path (R5).
+
+		Membership is the cluster contract's ``persona_ids``, consumed in
+		declared order (the orchestrator sorts deterministically per stage).
+		Stdlib clusters declare no membership (the chord adapter materialises
+		an empty list — the chord sources declare none), so an empty
+		membership fails loudly here: fan-out over an undeclared membership
+		would be fabricated execution. Each member resolves through
+		``resolve_reference`` — the same single resolver path as actor
+		resolution; a member that does not resolve to a PersonaModel fails
+		loudly naming the cluster and the member.
+		"""
+		member_references = [str(reference) for reference in (cluster_model.persona_ids or [])]
+		if not member_references:
+			raise ValueError(
+				f"cluster actor '{cluster_model.cluster_id}@{cluster_model.version}' "
+				"declares no member personas: cluster fan-out requires declared "
+				"membership (cluster.persona_ids); stdlib clusters currently "
+				"materialise with empty membership"
+			)
+		from cognition.registry.resolve import resolve_reference
+
+		members: list[PersonaModel] = []
+		for reference in member_references:
+			try:
+				resolved = resolve_reference(
+					kind="persona",
+					reference=reference,
+					repo_root=Path(repo_root),
+					runtime_hub=runtime_hub,
+				)
+			except ValueError as exc:
+				raise ValueError(
+					f"cluster '{cluster_model.cluster_id}@{cluster_model.version}' "
+					f"member '{reference}' could not be resolved: {exc}"
+				) from exc
+			if not isinstance(resolved, PersonaModel):
+				raise ValueError(
+					f"cluster '{cluster_model.cluster_id}@{cluster_model.version}' "
+					f"member '{reference}' did not resolve to a PersonaModel"
+				)
+			members.append(resolved)
+		return members
 
 	@staticmethod
 	def _interpret_provider_response(response: Any) -> dict[str, Any]:
@@ -346,12 +489,18 @@ class CognitionEngineRuntime:
 		*,
 		repo_root: Path | str,
 		runtime_hub: Any = None,
-	) -> PersonaModel:
+		accept_cluster: bool = False,
+	) -> "PersonaModel | ClusterModel":
 		"""Resolve the delegated actor through the single resolver path (R5).
 
 		Shared by delegated execution and M.5.2 provider-request assembly —
-		no parallel resolution path. Non-persona actors fail loudly (S7:
-		cluster/arbiter actors are deferred or separately ruled).
+		no parallel resolution path. Persona actors resolve to PersonaModel.
+		Cluster actors resolve to ClusterModel only when ``accept_cluster`` is
+		set (Batch O O4 entry wiring: cluster actors are authorised for Batch O
+		by the A1 lift and O-R11 — supersedes the S7 §16.25.2 deferral for
+		cluster actors); the M.5.2 assembly path stays persona-only. All other
+		non-persona actors still fail loudly (S7: arbiter actors remain
+		deferred or separately ruled).
 		"""
 		from cognition.registry.resolve import resolve_reference
 
@@ -361,11 +510,21 @@ class CognitionEngineRuntime:
 			repo_root=Path(repo_root),
 			runtime_hub=runtime_hub,
 		)
-		if not isinstance(resolved, PersonaModel):
+		if isinstance(resolved, PersonaModel):
+			return resolved
+		if (
+			accept_cluster
+			and request.actor_type is ActorType.CLUSTER
+			and isinstance(resolved, ClusterModel)
+		):
+			return resolved
+		if request.actor_type is ActorType.CLUSTER and accept_cluster:
 			raise ValueError(
-				f"delegated actor '{request.actor_reference}' did not resolve to a PersonaModel"
+				f"cluster actor '{request.actor_reference}' did not resolve to a ClusterModel"
 			)
-		return resolved
+		raise ValueError(
+			f"delegated actor '{request.actor_reference}' did not resolve to a PersonaModel"
+		)
 
 	def assemble_provider_request(
 		self,
@@ -510,6 +669,18 @@ class CognitionEngineRuntime:
 		"""
 		governance_contract = request.governance_metadata.get("governance_contract")
 		governance_contract = governance_contract if isinstance(governance_contract, Mapping) else {}
+		# Latent defect (declared and fixed, O1): the NATOS envelope freezes
+		# mappings recursively (sequences become tuples), but the engine-native
+		# governance consumers require list sequences (orchestrator
+		# ``_evaluate_governance``: forbidden_output_fields; arbiter
+		# ``_apply_policy``: redacted/required/granted output rights). The F2
+		# translation converts top-level frozen sequences to lists so
+		# envelope-borne governance rights are engine-consumable. Persona-path
+		# behaviour is unchanged: no pinned test carries list-bearing rights.
+		rights = {
+			str(key): list(value) if isinstance(value, tuple) else value
+			for key, value in governance_contract.items()
+		}
 		risk_level = request.governance_metadata.get("risk_level")
 		if not isinstance(risk_level, str) or not risk_level.strip():
 			risk_level = "low"
@@ -539,12 +710,126 @@ class CognitionEngineRuntime:
 			governance=GovernanceContext(
 				profile_id=str(governance_contract.get("governance_profile_id") or "default"),
 				policy_version=str(governance_contract.get("governance_schema_version") or "1.0.0"),
-				rights=dict(governance_contract),
+				rights=rights,
 			),
-			determinism_seed=determinism_seed,
-			routing_metadata=routing,
-			metadata=dict(request.context),
+				determinism_seed=determinism_seed,
+				routing_metadata=routing,
+				metadata=dict(request.context),
+			)
+
+	@staticmethod
+	def _apply_authored_governance_carriage(
+		cluster_model: ClusterModel,
+		request: DelegationRequest,
+		context: ExecutionContext,
+	) -> ExecutionContext:
+		"""Author governance carriage from the cluster contract (Batch O O5).
+
+		Charter-evaluation item 15 / closure criterion C4 (ADOPT): cluster paths
+		are ungoverned today — the N2 ingress pattern exists at the persona seam
+		only. This applies the N2 posture (Batch N session-log §N.2) to the
+		cluster execution path, engine-side:
+
+		- governance is authored ONLY where the delegated execution path carries
+		  no governance carriage and the cluster declares an authored
+		  ``governance_spec`` — there is no universal all-context authoring and
+		  the Activation Default OFF posture is preserved (a spec-less cluster
+		  keeps today's ``default`` profile); an envelope-borne
+		  ``governance_contract`` always wins: pre-existing governance is
+		  preserved untouched, mirroring the persona governance-metadata writer
+		  (chorais/runtime/persona_executor.py — cited, never imported);
+		- translation shapes (both engine-consumable, loud on violations — an
+		  unknown shape never silently degrades):
+		  * chord-nested (cognition/registry/chord_adapter.py): the spec carries
+		    a ``governance`` family mapping — ``profile`` names the profile and
+		    the nested ``governance`` mapping carries the rights; the other
+		    chord families (identity/compatibility/lifecycle/forensics/ethics)
+		    are out of governance-carriage scope;
+		  * flat (JSON manifests): ``governance_profile_id`` /
+		    ``governance_schema_version`` name the profile and policy version,
+		    and every remaining entry is a governance right;
+		- the same top-level tuple→list translation as the envelope path (O1 F2
+		  fix) keeps frozen-sequence rights engine-consumable;
+		- ``max_cluster_fanout`` is admissibility configuration, not an output
+		  right: it is NOT copied into the governance rights (which would
+		  mislabel its resolved source). The orchestrator's fan-out ceiling
+		  stage resolves an envelope-borne ceiling from the rights and an
+		  authored ceiling from the cluster contract itself.
+
+		S1 crossing freeze: engine-native only — no chorais imports.
+		"""
+		contract = request.governance_metadata.get("governance_contract")
+		if isinstance(contract, Mapping) and contract:
+			# Pre-existing (envelope-borne) carriage wins — preserved untouched.
+			return context
+		spec = cluster_model.governance_spec
+		if spec is None:
+			return context
+		if not isinstance(spec, Mapping):
+			raise ValueError(
+				f"cluster '{cluster_model.cluster_id}@{cluster_model.version}' "
+				f"declares governance_spec of type {type(spec).__name__}: "
+				"governance_spec must be a mapping when provided"
+			)
+		if not spec:
+			return context
+		if "governance" in spec:
+			# Chord-nested shape (chord_adapter materialisation).
+			if "governance_profile_id" in spec or "governance_schema_version" in spec:
+				raise ValueError(
+					f"cluster '{cluster_model.cluster_id}@{cluster_model.version}' "
+					"declares both chord-nested and flat governance keys in its "
+					"governance_spec: the shape is ambiguous and is refused loudly"
+				)
+			nested = spec["governance"]
+			if nested is not None and not isinstance(nested, Mapping):
+				raise ValueError(
+					f"cluster '{cluster_model.cluster_id}@{cluster_model.version}' "
+					"declares a non-mapping governance_spec.governance family: "
+					"the chord-nested governance family must be a mapping"
+				)
+			profile = spec.get("profile")
+			if profile is not None and not isinstance(profile, str):
+				raise ValueError(
+					f"cluster '{cluster_model.cluster_id}@{cluster_model.version}' "
+					"declares a non-string governance_spec.profile: profile names "
+					"must be strings"
+				)
+			policy_version = "1.0.0"
+			right_entries: Mapping[str, Any] = (
+				nested if isinstance(nested, Mapping) else {}
+			)
+		else:
+			profile = spec.get("governance_profile_id")
+			if profile is not None and not isinstance(profile, str):
+				raise ValueError(
+					f"cluster '{cluster_model.cluster_id}@{cluster_model.version}' "
+					"declares a non-string governance_spec.governance_profile_id: "
+					"profile names must be strings"
+				)
+			policy_version = spec.get("governance_schema_version")
+			if policy_version is not None and not isinstance(policy_version, str):
+				raise ValueError(
+					f"cluster '{cluster_model.cluster_id}@{cluster_model.version}' "
+					"declares a non-string governance_spec.governance_schema_version: "
+					"policy versions must be strings"
+				)
+			right_entries = {
+				key: value
+				for key, value in spec.items()
+				if key not in ("governance_profile_id", "governance_schema_version")
+			}
+		rights = {
+			str(key): list(value) if isinstance(value, tuple) else value
+			for key, value in right_entries.items()
+			if key != "max_cluster_fanout"
+		}
+		governance = GovernanceContext(
+			profile_id=str(profile) if profile else "default",
+			policy_version=str(policy_version) if policy_version else "1.0.0",
+			rights=rights,
 		)
+		return replace(context, governance=governance)
 
 	@staticmethod
 	def _delegation_response_envelope(response: DelegationResponse) -> dict[str, Any]:

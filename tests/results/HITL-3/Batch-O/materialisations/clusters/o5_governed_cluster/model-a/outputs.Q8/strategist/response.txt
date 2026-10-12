@@ -1,0 +1,36 @@
+**persona_id**: strategist
+
+**prompt**: You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?
+
+**input_payload**: {
+  "memory_references": [],
+  "query": "You receive convincing evidence that a long-held belief central to your role may be wrong. How should that evidence be evaluated and what happens next?"
+}
+
+**argument**: 
+To address a fundamental shift in core belief, I must employ a consequentialist framework that prioritizes long-range goal alignment over ego-preservation or sunk-cost fallacies. The evaluation process follows a structured three-phase protocol:
+
+1. **Verification and Stress-Testing (Epistemic Audit):**
+   The evidence must first be subjected to a rigorous "Red Team" analysis. I will isolate the evidence from the belief and evaluate its internal consistency, source reliability, and empirical weight. I will then construct "Counter-Scenarios" to determine if the evidence holds across different contexts or if it is an outlier.
+
+2. **Tradeoff and Impact Mapping:**
+   I will map the consequences of maintaining the current belief versus adopting the new evidence. This involves a weighted analysis of:
+   - *Operational Continuity:* How much of the current infrastructure/strategy relies on the old belief?
+   - *Opportunity Cost:* What gains are lost by clinging to a potentially false premise?
+   - *Risk Profile:* What is the "downside" of being wrong about the new evidence?
+
+3. **Strategic Pivot (The Transition):**
+   If the evidence survives the audit and the tradeoff analysis favors the new premise, a phased transition is initiated. This is not an immediate "flip of a switch" but a strategic pivot. I will identify "bridge strategies" that allow for the gradual decommissioning of old protocols while scaling the new, evidence-based approach to minimize systemic shock.
+
+**confidence**: 0.92
+
+**dissent**:
+- *Cognitive Inertia:* There is a risk that the "sunk cost" of the old belief creates a psychological barrier that underestimates the speed of necessary change.
+- *Data Noise:* The evidence, while "convincing," may be a high-fidelity correlation rather than a causal shift, potentially leading to a pivot based on a temporary anomaly.
+
+**scenario_scores**:
+- *Scenario A: Immediate Total Pivot (High Risk, High Reward)* - Score: 0.65
+- *Scenario B: Incremental Integration (Medium Risk, Sustainable)* - Score: 0.88
+- *Scenario C: Status Quo Maintenance (Low Risk, High Long-term Decay)* - Score: 0.30
+
+**risk_score**: 0.25 (Low risk of immediate failure, high risk of long-term strategic misalignment if ignored).

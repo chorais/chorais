@@ -1,0 +1,25 @@
+{
+  "cluster_id": "o5_fenced_cluster",
+  "version": "1.0.0",
+  "cognition": {},
+  "config": {
+    "output_type": "cluster_result",
+    "source": "hitl-3.batch-o.o5.fixture"
+  },
+  "persona_ids": ["analyst@1.0.0", "strategist@1.0.0"],
+  "weights": {"base": 1.0},
+  "memory_spec": {
+    "scope": "cluster",
+    "retention": "ephemeral",
+    "fields": ["cluster_state"]
+  },
+  "governance_spec": {
+    "governance_profile_id": "o5_fenced",
+    "governance_schema_version": "1.0.0",
+    "max_cluster_fanout": 1
+  },
+  "metadata": {
+    "source": "hitl-3.batch-o.o5.fixture",
+    "purpose": "O5 fan-out ceiling fixture: an authored ceiling (1) below the declared membership (2) - the admissibility stage must refuse the fan-out loudly BEFORE execution, naming the cluster, the fan-out, the ceiling and its source."
+  }
+}

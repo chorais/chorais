@@ -135,17 +135,37 @@ class TestRegisteredCommandSurface:
         assert args.cognition_command == "inspect"
         assert args.artifact == "personas"
 
+    # Batch O supersession (2026-10-09, O4 entry wiring + O1 route
+    # materialisation; recorded in Batch O session-log.md §O.4): the
+    # "--cluster is rejected" case below was recorded under the §16.25.2
+    # cluster deferral (Batch M S7). The Batch O A1 cluster-authorisation
+    # lift (.fugue/state/active-tranche.md L25–52) and O-R11 commencement
+    # (Batch O DECOR.md governance-ruling registry; session-log.md §O.2)
+    # supersede that deferral for CLUSTER actors: --cluster is offered and
+    # parses (pinned by tests/test_hitl_3_batch_o_o4_cluster_entry_wiring.py
+    # TestO4CLIParser). The fabricated explain/trace/replay surfaces remain
+    # rejected. Arbiter actors remain deferred at the CLI entry (S7) — pinned
+    # by the Batch O validation tests through run_cognition_delegation.
     @pytest.mark.parametrize("argv", [
         ["cognition", "explain", "q"],
         ["cognition", "trace", "q"],
         ["cognition", "replay", "exec-1"],
-        ["cognition", "run", "q", "--cluster", "arbiter@1.0"],
     ])
     def test_fabricated_surfaces_are_rejected(self, argv: list[str]) -> None:
         parser = _build_parser()
         with pytest.raises(SystemExit) as excinfo:
             parser.parse_args(argv)
         assert excinfo.value.code == 2
+
+    def test_cluster_grammar_offered_per_batch_o_authority(self) -> None:
+        # Superseded pin (Batch M S7 §16.25.2 → Batch O A1 lift + O-R11):
+        # --cluster parses as first-class grammar; mutually exclusive with
+        # --persona (SystemExit pin preserved in the Batch O CLI tests).
+        parser = _build_parser()
+        args = parser.parse_args(
+            ["cognition", "run", "q", "--cluster", "synthesiser@1.0.0"]
+        )
+        assert args.cluster == "synthesiser@1.0.0"
 
     def test_cognition_subcommand_is_required(self) -> None:
         parser = _build_parser()

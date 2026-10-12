@@ -1,0 +1,22 @@
+{
+  "actor_reference": "path:tests/fixtures/hitl_3/batch_o/o5-fenced-cluster-manifest.json",
+  "cause": "cluster 'o5_fenced_cluster@1.0.0' fan-out 2 exceeds the admissibility ceiling 1 (source: cluster.governance_spec); reduce the declared membership or raise the ceiling under recorded authority",
+  "checks": {
+    "all_passed": true,
+    "checks": [
+      {
+        "check": "exec-o7-refusal-fenced: refusal is loud (non-empty message)",
+        "detail": "Cognition runtime execute failed",
+        "ok": true
+      }
+    ],
+    "total": 1
+  },
+  "exception": "OrchestrationError",
+  "execution_id": "exec-o7-refusal-fenced",
+  "generated_utc": "2026-10-12T08:26:54.830585+00:00",
+  "governance": {},
+  "label": "authored fan-out ceiling refusal (o5_fenced_cluster: ceiling 1 < fan-out 2)",
+  "message": "Cognition runtime execute failed",
+  "refused": true
+}

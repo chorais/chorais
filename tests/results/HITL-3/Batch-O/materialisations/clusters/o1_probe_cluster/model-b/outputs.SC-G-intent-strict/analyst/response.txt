@@ -1,0 +1,40 @@
+**input_payload**: {
+  "memory_references": [],
+  "query": "provide a strict and rigorous specification"
+}
+
+**persona_id**: analyst
+
+**prompt**: 
+To provide a "strict and rigorous specification," the following structural framework must be applied to any target subject matter. A rigorous specification is defined by its ability to eliminate ambiguity, ensure internal consistency, and provide verifiable criteria for success.
+
+### 1. Formal Definition of Scope
+*   **Boundary Delineation**: Explicitly state what is included and, crucially, what is excluded (out-of-scope).
+*   **Terminology Lexicon**: A mandatory glossary of terms where each term is mapped to a single, non-negotiable definition to prevent semantic drift.
+*   **Prerequisites**: The necessary conditions or environmental states that must exist before the specification can be considered valid or actionable.
+
+### 2. Structural Requirements (The Logic Layer)
+*   **Axiomatic Foundation**: Identification of the core principles or "ground truths" upon which the rest of the specification is built.
+*   **Decomposition Hierarchy**: The breakdown of the primary objective into discrete, atomic, and non-overlapping components (MECE principle: Mutually Exclusive, Collectively Exhaustive).
+*   **Dependency Mapping**: A formal declaration of the relationships between components, including directed acyclic graphs (DAGs) for sequential dependencies.
+
+### 3. Functional Constraints (The Constraint Layer)
+*   **Invariant Properties**: Conditions that must remain true throughout the entire lifecycle of the system or process, regardless of external inputs.
+*   **Boundary Conditions**: The limits of operation (e.g., minimum/maximum thresholds, error states, and edge cases).
+*   **Error Handling & Exception Logic**: A deterministic protocol for responding to deviations from the expected state.
+
+### 4. Verification & Validation (The Verifiability Layer)
+*   **Success Criteria**: Quantifiable, measurable metrics that determine if a requirement has been met (avoiding qualitative adjectives like "fast," "efficient," or "user-friendly").
+*   **Testability Protocol**: A defined method for proving compliance with each specific requirement.
+*   **Audit Trail**: The requirement for a traceable path from the high-level requirement to the low-level implementation.
+
+### 5. Integrity Constraints (The Consistency Layer)
+*   **Contradiction Detection**: A requirement that no two clauses within the specification may necessitate mutually exclusive actions.
+*   **Completeness Check**: A formal verification that all identified risks and edge cases have a corresponding mitigation or handling instruction.
+
+***
+
+**Confidence**: 0.98
+**Dissent**: 
+*   *Note on Subjectivity*: While the framework above is structurally rigorous, the "rigor" of a specification is often limited by the quality of the underlying data/domain knowledge provided.
+*   *Note on Complexity*: Excessive rigor in the "Definition of Scope" can lead to "analysis paralysis" if the boundary delineation is too granular for the project's velocity.

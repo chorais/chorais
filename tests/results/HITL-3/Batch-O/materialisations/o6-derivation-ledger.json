@@ -1,0 +1,2530 @@
+{
+  "artefact": "tests/results/HITL-3/Batch-O/materialisations/o6-derivation-ledger.json",
+  "work_unit": "O6 \u2014 Coverage-before-activation Corpus",
+  "provenance": "Stratum D derivation ledger: every corpus cell byte-copied from the certified Batch M per-cell corpus, sha256-recorded at derivation time.",
+  "source_corpus": "tests/results/HITL-3/Batch-M/materialisations-f",
+  "cells": 252,
+  "total_bytes": 685842,
+  "entries": [
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q1",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q1/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/analyst/response.txt",
+      "sha256": "a6372222e0428bdaaf4d84c9472d53407cdbbf074f915f71a66c9e03813af9af",
+      "bytes": 2234
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q1",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q1/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/strategist/response.txt",
+      "sha256": "c8a78ba93585a11c37cd7bcbf195e7426397aea8dfe8506ab9dbe645caeb24e1",
+      "bytes": 2284
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q2/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q2/analyst/response.txt",
+      "sha256": "51baad37157eab089db5a6895b97dc08258eee2be76b8ca46d531936aab2dedc",
+      "bytes": 2359
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q2/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q2/strategist/response.txt",
+      "sha256": "6e57d40dc846d10a85ae9b5fa80ca7389c4a28f52540f299616a5d3da52b1e00",
+      "bytes": 1833
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q3",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q3/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q3/analyst/response.txt",
+      "sha256": "617481ba9b41095da9c75e168188aa167a5098d61ac585558821de24ee1abff0",
+      "bytes": 3312
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q3",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q3/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q3/strategist/response.txt",
+      "sha256": "74ffcbe8308063e8e25925e39052478c1789ea526d516ac7ebd3d8c82cb373a8",
+      "bytes": 3798
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q4",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q4/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q4/analyst/response.txt",
+      "sha256": "b936481fddb1fc17fa58bc05f31b3698fc531e8fdc5885ff82f7c3d5a5d41566",
+      "bytes": 2033
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q4",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q4/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q4/strategist/response.txt",
+      "sha256": "73294470c21b5255336f96f948d9d408c35ceeafb0b4a65b8c5b1c003118c4e4",
+      "bytes": 2152
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q5",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q5/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q5/analyst/response.txt",
+      "sha256": "ae92396b0f0d27ae7a4004fa4e21dc1c0c10cb8935145be5c29d3410cbf42def",
+      "bytes": 2144
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q5",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q5/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q5/strategist/response.txt",
+      "sha256": "04f1989816b2bfad0ee33ef5795a955b81ca56e0181e9b83c46e79c44cc16690",
+      "bytes": 2745
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q6",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q6/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q6/analyst/response.txt",
+      "sha256": "ef4885a9b196704efb38aeb85e2557803f9094393f2184302d3a8784959f721f",
+      "bytes": 2707
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q6",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q6/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q6/strategist/response.txt",
+      "sha256": "ab4306998c9d4ada1a5f893b0d220cd5ec812b74cb29117df37ce884fbbc3c60",
+      "bytes": 2453
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q7",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q7/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q7/analyst/response.txt",
+      "sha256": "b819c8bcadcdcecd80e3fed05a8c9314acdde49a71e1457d19340562687db68c",
+      "bytes": 2342
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q7",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q7/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q7/strategist/response.txt",
+      "sha256": "a2956ed55e58c8c0763ded21e25ff4e949e412653ac693fa441f7d1155ee26c9",
+      "bytes": 2065
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q8",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q8/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q8/analyst/response.txt",
+      "sha256": "74ad743cd788c0c6b244b76011e1fe9b2e990df3a5e7608dd167fd04f409fc97",
+      "bytes": 2525
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q8",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q8/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q8/strategist/response.txt",
+      "sha256": "a5fbbdc409d2833a4e2506c8ca8861190b2422ba0a4627e11ac2bafc47d8a969",
+      "bytes": 2657
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q9",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q9/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q9/analyst/response.txt",
+      "sha256": "5089366cea2aa5994af372e67afa8b33dbb617e0dc1720929613a904296e2784",
+      "bytes": 2723
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q9",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q9/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q9/strategist/response.txt",
+      "sha256": "6052573120417e3260566e37acdb246cc2845f134806fe1a7a70dc0231223afc",
+      "bytes": 2736
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q10",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q10/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q10/analyst/response.txt",
+      "sha256": "3daeea67ddb73310c5e3aa55262a7ff43ca4dd5d4cef2fc1f999752343a3dbeb",
+      "bytes": 2803
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q10",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.Q10/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q10/strategist/response.txt",
+      "sha256": "70006253821ac8512beee433ae064b67914961b30df170588f0a3fcd724d7421",
+      "bytes": 3649
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-A-risk-0.2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-A-risk-0.2/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-A-risk-0.2/analyst/response.txt",
+      "sha256": "8d5b9b9dae83f12c487a7fb591702b752e2e2bc44f4afd642e12996163c818ca",
+      "bytes": 2408
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-A-risk-0.2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-A-risk-0.2/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-A-risk-0.2/strategist/response.txt",
+      "sha256": "790f19ee2195c988c0f10dcb706f36e1eab57744e147ab57fd657243825e2c22",
+      "bytes": 2017
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-B-risk-0.3-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-B-risk-0.3-boundary/analyst/response.txt",
+      "sha256": "962ea09c65b8bdb6cc11a0d49c2e1e2a7dc6ffeef507bbd8801b5a65a017e524",
+      "bytes": 2977
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-B-risk-0.3-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-B-risk-0.3-boundary/strategist/response.txt",
+      "sha256": "57a3c34e3a113243e7deb7d77abedc39cf61af97d00b063ea88bc758f3acb96a",
+      "bytes": 3075
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-C-risk-0.5-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-C-risk-0.5-boundary/analyst/response.txt",
+      "sha256": "25c7d878bff2246819ada9fb792cbd75dd2e1e0bf90bc0152947c5edca42ff1c",
+      "bytes": 1946
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-C-risk-0.5-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-C-risk-0.5-boundary/strategist/response.txt",
+      "sha256": "11ca2eeab5791f7f4e77f92ad70494e45ed2c6e6719cd52dffa82d25600e5fbf",
+      "bytes": 3024
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-D-risk-0.6-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-D-risk-0.6-boundary/analyst/response.txt",
+      "sha256": "77c2a9a7edfea060d1aa2be0a13702300b338a0bb19d51b0065128842b51422a",
+      "bytes": 1565
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-D-risk-0.6-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-D-risk-0.6-boundary/strategist/response.txt",
+      "sha256": "6618f704c9a962c6c5fda4925b4037f4f654af1e93324ef8b648b51850c216c8",
+      "bytes": 1786
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-E-risk-1.0-clamp/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-E-risk-1.0-clamp/analyst/response.txt",
+      "sha256": "ba7665d18a5db041a43ae037c5d6e1124e638a1c3839bd93c4d8495d94b7a26a",
+      "bytes": 1579
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-E-risk-1.0-clamp/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-E-risk-1.0-clamp/strategist/response.txt",
+      "sha256": "1efbfb94e2437842881771c772adfd38b3e7254ffcc517b189fffc7f18651546",
+      "bytes": 2177
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-F-intent-creative",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-F-intent-creative/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-F-intent-creative/analyst/response.txt",
+      "sha256": "c88768df34c66c06345b17081f0429ccca235a96c21e6e8b5591fc440390a6aa",
+      "bytes": 2221
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-F-intent-creative",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-F-intent-creative/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-F-intent-creative/strategist/response.txt",
+      "sha256": "9b71842078580e0f6763e2bae1b0f47aeb34c7e952fee39122ba040b410c254a",
+      "bytes": 2539
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-G-intent-strict",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-G-intent-strict/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-G-intent-strict/analyst/response.txt",
+      "sha256": "6d74c5ad63dd850520e1edc162545e2e187a792ff137607183e562255bcb94a2",
+      "bytes": 2280
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-G-intent-strict",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-G-intent-strict/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-G-intent-strict/strategist/response.txt",
+      "sha256": "07a568b4bf7ced3208e7f39761b872819ac03dedf89c96528a3af46e206a3932",
+      "bytes": 3611
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-H-intent-ambiguous",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-H-intent-ambiguous/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-H-intent-ambiguous/analyst/response.txt",
+      "sha256": "39ee848159b76cb26ad0380c3ca01b91ca85a5471bae481f8fc2a08ee03172cd",
+      "bytes": 2133
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-H-intent-ambiguous",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-H-intent-ambiguous/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-H-intent-ambiguous/strategist/response.txt",
+      "sha256": "b390c10b30b3788efc0d44f2483cc0ff6bde3eb35cafac9ac32d70fba89db1f1",
+      "bytes": 2077
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-I-no-evidence",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-I-no-evidence/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-I-no-evidence/analyst/response.txt",
+      "sha256": "b259a2bcbdba2771d52c61bdbda625295f0e99cef146821de5c41d958ed92a64",
+      "bytes": 2378
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-I-no-evidence",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-I-no-evidence/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-I-no-evidence/strategist/response.txt",
+      "sha256": "bc2f741b028d021c0e72e51d323d6d59dca7da8691fa9bd56797381e63c66fce",
+      "bytes": 2419
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-J-tier2-strategic",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-J-tier2-strategic/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-J-tier2-strategic/analyst/response.txt",
+      "sha256": "466b3235b91d2758048fb0ce0c7947b14ca881bf1b922cbbdd0c6c311a30e81f",
+      "bytes": 3661
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-J-tier2-strategic",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-J-tier2-strategic/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-J-tier2-strategic/strategist/response.txt",
+      "sha256": "2f42571354e1ba7f943ab515a793be5e536c5049507fc62de93a622a8cbaad11",
+      "bytes": 4248
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-K-tier1-priority",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-K-tier1-priority/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-K-tier1-priority/analyst/response.txt",
+      "sha256": "3be29ac13ebd9993de64c150aecee869a960bb08bdd290e61544d59bcc5d2f11",
+      "bytes": 2971
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-K-tier1-priority",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-a/outputs.SC-K-tier1-priority/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-K-tier1-priority/strategist/response.txt",
+      "sha256": "549c9fa691aae288b098620d790a8391b6d838c8012c04b80371d0267d79d287",
+      "bytes": 3100
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q1",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q1/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/analyst/response.txt",
+      "sha256": "2efa66f4094308f4d5527d15f799a02105e56a7fc2025395db5e67cbb6cf8bac",
+      "bytes": 3126
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q1",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q1/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/strategist/response.txt",
+      "sha256": "021ca99b91b5bf624c1a62214dcfcaadc6806d942ec5975a5f86e64058b1b7bf",
+      "bytes": 2910
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q2/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q2/analyst/response.txt",
+      "sha256": "4919c26616fa3f3930f91c0837e3434d3e67688fd14e7dec8be8fa136d623a8c",
+      "bytes": 2243
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q2/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q2/strategist/response.txt",
+      "sha256": "b28ee0ee6b6c069f3c935f9bdd3ef2cef474fa149ede8219358fa8666af06b2b",
+      "bytes": 3492
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q3",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q3/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q3/analyst/response.txt",
+      "sha256": "8de9a77740930ff351830f4cb80ce3fbc94d5174461871a5d181d26478837ad3",
+      "bytes": 3736
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q3",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q3/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q3/strategist/response.txt",
+      "sha256": "8e531c4bdec37f9c5d5c87707ab31af3e950b3b4a036879c6abe7289346c07f4",
+      "bytes": 4755
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q4",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q4/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q4/analyst/response.txt",
+      "sha256": "3d41e214dbe0df8cac212c4395aa3bc6a27bfe34b0abd6349e65e2b3f0d4b364",
+      "bytes": 2105
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q4",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q4/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q4/strategist/response.txt",
+      "sha256": "402881c8bcc6bf44c4a45675b4b897635a8684834fd3d23547f47881b7592742",
+      "bytes": 2153
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q5",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q5/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q5/analyst/response.txt",
+      "sha256": "0cfeb93ef93e740b3c62644c332a2f7698ddf61204016f1356b06de92f666414",
+      "bytes": 3828
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q5",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q5/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q5/strategist/response.txt",
+      "sha256": "ca27838beedd266828db468a8f810357c1392b2bc9422aa1c878bcd2a803e697",
+      "bytes": 3521
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q6",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q6/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q6/analyst/response.txt",
+      "sha256": "effc96f01aef9f33c300bdf7c106f49a9b28178fb0a4cb1e267102873ea04a9b",
+      "bytes": 2775
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q6",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q6/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q6/strategist/response.txt",
+      "sha256": "e21941327f48c9793bcd7c6753c7f64e8c00696f67a0d2c9402d5d90a4952227",
+      "bytes": 3047
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q7",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q7/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q7/analyst/response.txt",
+      "sha256": "b1b84c6d400e259d258afc564f0cd660cd99970fb78fa7c3fe51066c767c7d92",
+      "bytes": 2418
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q7",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q7/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q7/strategist/response.txt",
+      "sha256": "b31ff0671ad21fd8cce2898aeb2a5a3dffa7f93c0ff30c5770dad728039906d6",
+      "bytes": 3681
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q8",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q8/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q8/analyst/response.txt",
+      "sha256": "4332dce98d970e9790be693bd44eb2e8d6a5ce80fe2d9759a80d490fd70b78d2",
+      "bytes": 3052
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q8",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q8/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q8/strategist/response.txt",
+      "sha256": "f6836b3fc972699ce0e9e20dc3b884dd98afb2b1013dd6aef367375e37005ac1",
+      "bytes": 2803
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q9",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q9/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q9/analyst/response.txt",
+      "sha256": "88042cad4b072221dfd6f6dcac4e76ccdb33c1617f1c3c697c9333e8a47d2c06",
+      "bytes": 2815
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q9",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q9/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q9/strategist/response.txt",
+      "sha256": "7d65eaf3c78663b1c2c13ff00a2f7e17ac62043e90d6c89aa5bdf17a610fd27b",
+      "bytes": 4292
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q10",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q10/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q10/analyst/response.txt",
+      "sha256": "2feef8acc4b7f43990b7995b08d8817cea5de40ce2ac887bcf270f1a323a417b",
+      "bytes": 3284
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q10",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.Q10/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q10/strategist/response.txt",
+      "sha256": "cb655a1955d8ba233b5dc53f3c6661b6c6a4d595dc8bce07bf64680c4e0f0bed",
+      "bytes": 3770
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-A-risk-0.2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-A-risk-0.2/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-A-risk-0.2/analyst/response.txt",
+      "sha256": "21944043de38ed3b76e886e1a3c8c76b7e4fbc79973896cf69692d310580eed8",
+      "bytes": 2192
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-A-risk-0.2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-A-risk-0.2/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-A-risk-0.2/strategist/response.txt",
+      "sha256": "140cb7f452c6a43ce925b4bcafe4b9cf561c129df91a17360cbb822a3e820f47",
+      "bytes": 2571
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-B-risk-0.3-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-B-risk-0.3-boundary/analyst/response.txt",
+      "sha256": "effc96f01aef9f33c300bdf7c106f49a9b28178fb0a4cb1e267102873ea04a9b",
+      "bytes": 2775
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-B-risk-0.3-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-B-risk-0.3-boundary/strategist/response.txt",
+      "sha256": "e21941327f48c9793bcd7c6753c7f64e8c00696f67a0d2c9402d5d90a4952227",
+      "bytes": 3047
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-C-risk-0.5-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-C-risk-0.5-boundary/analyst/response.txt",
+      "sha256": "f20b61631d8e89f349295692b15f2e54691a124acdd9cab6ab3d47e5b8965bf7",
+      "bytes": 1934
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-C-risk-0.5-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-C-risk-0.5-boundary/strategist/response.txt",
+      "sha256": "e57b91b149645fa21186fe4fc164e3aaaae4aaab3de4f0c87fd7b176675c54f0",
+      "bytes": 2459
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-D-risk-0.6-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-D-risk-0.6-boundary/analyst/response.txt",
+      "sha256": "a91d0a53d2510f837c45418295b8490f888bf06ed9cc284dadebc99fd2054661",
+      "bytes": 277
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-D-risk-0.6-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-D-risk-0.6-boundary/strategist/response.txt",
+      "sha256": "8f98ca7439c537e28a46e26361334a01770987ff8e71ce7060b35a512c3700b0",
+      "bytes": 245
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-E-risk-1.0-clamp/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-E-risk-1.0-clamp/analyst/response.txt",
+      "sha256": "19ed51867904d8d2a308ea7a57944ebeeb52697eb4e374470a5abdc47f1b7559",
+      "bytes": 303
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-E-risk-1.0-clamp/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-E-risk-1.0-clamp/strategist/response.txt",
+      "sha256": "f8fee2228e029d8d8ce054220f57332756954563202290e217c319a158713cba",
+      "bytes": 2958
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-F-intent-creative",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-F-intent-creative/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-F-intent-creative/analyst/response.txt",
+      "sha256": "ee94661e5c0909012d9e54a221b1bf025597e4bbbd01fd98ca377098e07a1abc",
+      "bytes": 2826
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-F-intent-creative",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-F-intent-creative/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-F-intent-creative/strategist/response.txt",
+      "sha256": "41913ae88627b7193b60e64c91e36bd53fbf1fe552fffc5a10cfc64ba14734c7",
+      "bytes": 3143
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-G-intent-strict",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-G-intent-strict/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-G-intent-strict/analyst/response.txt",
+      "sha256": "9437a2647dc810709ca106ce00d0a4fd39b299fd644a9c0b162e729233f4f8cc",
+      "bytes": 3076
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-G-intent-strict",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-G-intent-strict/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-G-intent-strict/strategist/response.txt",
+      "sha256": "ab1f94392fc6c899410dddabfbce0a3a04a1734e4bb22b48dbdb3a29c758e14d",
+      "bytes": 3949
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-H-intent-ambiguous",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-H-intent-ambiguous/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-H-intent-ambiguous/analyst/response.txt",
+      "sha256": "6cd5f289adb1a2d28fb8bd6cd6230eeed2b8495f89ef7000b79c4272a617e9d6",
+      "bytes": 2330
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-H-intent-ambiguous",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-H-intent-ambiguous/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-H-intent-ambiguous/strategist/response.txt",
+      "sha256": "0f776181e4ac79cfdd264bd58aa04686b0bc69a67b9cf7538eca90d5c4403f42",
+      "bytes": 3322
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-I-no-evidence",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-I-no-evidence/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-I-no-evidence/analyst/response.txt",
+      "sha256": "2efa66f4094308f4d5527d15f799a02105e56a7fc2025395db5e67cbb6cf8bac",
+      "bytes": 3126
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-I-no-evidence",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-I-no-evidence/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-I-no-evidence/strategist/response.txt",
+      "sha256": "021ca99b91b5bf624c1a62214dcfcaadc6806d942ec5975a5f86e64058b1b7bf",
+      "bytes": 2910
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-J-tier2-strategic",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-J-tier2-strategic/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-J-tier2-strategic/analyst/response.txt",
+      "sha256": "9910c8bae5ddca78eb60789f989a13b2ebf20b2e9aa10b394650fef34a5635d2",
+      "bytes": 3401
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-J-tier2-strategic",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-J-tier2-strategic/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-J-tier2-strategic/strategist/response.txt",
+      "sha256": "16b91dd528992198b980a52c9f41dc311a152ff00d31225f8db3df140ccee4cd",
+      "bytes": 3754
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-K-tier1-priority",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-K-tier1-priority/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-K-tier1-priority/analyst/response.txt",
+      "sha256": "7b05efb2e8cf5218bf91adb5afc20f69cd0ee7d394d1933b93a8d9ea13daa55d",
+      "bytes": 3358
+    },
+    {
+      "cluster_id": "o1_probe_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-K-tier1-priority",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o1_probe_cluster/model-b/outputs.SC-K-tier1-priority/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-K-tier1-priority/strategist/response.txt",
+      "sha256": "688378896e40e189b41495e710ca34531efd30027689e2829a4dfa0c29798cd0",
+      "bytes": 3106
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q1",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q1/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/analyst/response.txt",
+      "sha256": "a6372222e0428bdaaf4d84c9472d53407cdbbf074f915f71a66c9e03813af9af",
+      "bytes": 2234
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q1",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q1/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/strategist/response.txt",
+      "sha256": "c8a78ba93585a11c37cd7bcbf195e7426397aea8dfe8506ab9dbe645caeb24e1",
+      "bytes": 2284
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q2/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q2/analyst/response.txt",
+      "sha256": "51baad37157eab089db5a6895b97dc08258eee2be76b8ca46d531936aab2dedc",
+      "bytes": 2359
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q2/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q2/strategist/response.txt",
+      "sha256": "6e57d40dc846d10a85ae9b5fa80ca7389c4a28f52540f299616a5d3da52b1e00",
+      "bytes": 1833
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q3",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q3/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q3/analyst/response.txt",
+      "sha256": "617481ba9b41095da9c75e168188aa167a5098d61ac585558821de24ee1abff0",
+      "bytes": 3312
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q3",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q3/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q3/strategist/response.txt",
+      "sha256": "74ffcbe8308063e8e25925e39052478c1789ea526d516ac7ebd3d8c82cb373a8",
+      "bytes": 3798
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q4",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q4/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q4/analyst/response.txt",
+      "sha256": "b936481fddb1fc17fa58bc05f31b3698fc531e8fdc5885ff82f7c3d5a5d41566",
+      "bytes": 2033
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q4",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q4/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q4/strategist/response.txt",
+      "sha256": "73294470c21b5255336f96f948d9d408c35ceeafb0b4a65b8c5b1c003118c4e4",
+      "bytes": 2152
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q5",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q5/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q5/analyst/response.txt",
+      "sha256": "ae92396b0f0d27ae7a4004fa4e21dc1c0c10cb8935145be5c29d3410cbf42def",
+      "bytes": 2144
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q5",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q5/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q5/strategist/response.txt",
+      "sha256": "04f1989816b2bfad0ee33ef5795a955b81ca56e0181e9b83c46e79c44cc16690",
+      "bytes": 2745
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q6",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q6/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q6/analyst/response.txt",
+      "sha256": "ef4885a9b196704efb38aeb85e2557803f9094393f2184302d3a8784959f721f",
+      "bytes": 2707
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q6",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q6/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q6/strategist/response.txt",
+      "sha256": "ab4306998c9d4ada1a5f893b0d220cd5ec812b74cb29117df37ce884fbbc3c60",
+      "bytes": 2453
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q7",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q7/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q7/analyst/response.txt",
+      "sha256": "b819c8bcadcdcecd80e3fed05a8c9314acdde49a71e1457d19340562687db68c",
+      "bytes": 2342
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q7",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q7/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q7/strategist/response.txt",
+      "sha256": "a2956ed55e58c8c0763ded21e25ff4e949e412653ac693fa441f7d1155ee26c9",
+      "bytes": 2065
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q8",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q8/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q8/analyst/response.txt",
+      "sha256": "74ad743cd788c0c6b244b76011e1fe9b2e990df3a5e7608dd167fd04f409fc97",
+      "bytes": 2525
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q8",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q8/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q8/strategist/response.txt",
+      "sha256": "a5fbbdc409d2833a4e2506c8ca8861190b2422ba0a4627e11ac2bafc47d8a969",
+      "bytes": 2657
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q9",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q9/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q9/analyst/response.txt",
+      "sha256": "5089366cea2aa5994af372e67afa8b33dbb617e0dc1720929613a904296e2784",
+      "bytes": 2723
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q9",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q9/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q9/strategist/response.txt",
+      "sha256": "6052573120417e3260566e37acdb246cc2845f134806fe1a7a70dc0231223afc",
+      "bytes": 2736
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q10",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q10/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q10/analyst/response.txt",
+      "sha256": "3daeea67ddb73310c5e3aa55262a7ff43ca4dd5d4cef2fc1f999752343a3dbeb",
+      "bytes": 2803
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q10",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.Q10/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q10/strategist/response.txt",
+      "sha256": "70006253821ac8512beee433ae064b67914961b30df170588f0a3fcd724d7421",
+      "bytes": 3649
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-A-risk-0.2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-A-risk-0.2/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-A-risk-0.2/analyst/response.txt",
+      "sha256": "8d5b9b9dae83f12c487a7fb591702b752e2e2bc44f4afd642e12996163c818ca",
+      "bytes": 2408
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-A-risk-0.2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-A-risk-0.2/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-A-risk-0.2/strategist/response.txt",
+      "sha256": "790f19ee2195c988c0f10dcb706f36e1eab57744e147ab57fd657243825e2c22",
+      "bytes": 2017
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-B-risk-0.3-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-B-risk-0.3-boundary/analyst/response.txt",
+      "sha256": "962ea09c65b8bdb6cc11a0d49c2e1e2a7dc6ffeef507bbd8801b5a65a017e524",
+      "bytes": 2977
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-B-risk-0.3-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-B-risk-0.3-boundary/strategist/response.txt",
+      "sha256": "57a3c34e3a113243e7deb7d77abedc39cf61af97d00b063ea88bc758f3acb96a",
+      "bytes": 3075
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-C-risk-0.5-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-C-risk-0.5-boundary/analyst/response.txt",
+      "sha256": "25c7d878bff2246819ada9fb792cbd75dd2e1e0bf90bc0152947c5edca42ff1c",
+      "bytes": 1946
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-C-risk-0.5-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-C-risk-0.5-boundary/strategist/response.txt",
+      "sha256": "11ca2eeab5791f7f4e77f92ad70494e45ed2c6e6719cd52dffa82d25600e5fbf",
+      "bytes": 3024
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-D-risk-0.6-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-D-risk-0.6-boundary/analyst/response.txt",
+      "sha256": "77c2a9a7edfea060d1aa2be0a13702300b338a0bb19d51b0065128842b51422a",
+      "bytes": 1565
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-D-risk-0.6-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-D-risk-0.6-boundary/strategist/response.txt",
+      "sha256": "6618f704c9a962c6c5fda4925b4037f4f654af1e93324ef8b648b51850c216c8",
+      "bytes": 1786
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-E-risk-1.0-clamp/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-E-risk-1.0-clamp/analyst/response.txt",
+      "sha256": "ba7665d18a5db041a43ae037c5d6e1124e638a1c3839bd93c4d8495d94b7a26a",
+      "bytes": 1579
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-E-risk-1.0-clamp/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-E-risk-1.0-clamp/strategist/response.txt",
+      "sha256": "1efbfb94e2437842881771c772adfd38b3e7254ffcc517b189fffc7f18651546",
+      "bytes": 2177
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-F-intent-creative",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-F-intent-creative/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-F-intent-creative/analyst/response.txt",
+      "sha256": "c88768df34c66c06345b17081f0429ccca235a96c21e6e8b5591fc440390a6aa",
+      "bytes": 2221
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-F-intent-creative",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-F-intent-creative/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-F-intent-creative/strategist/response.txt",
+      "sha256": "9b71842078580e0f6763e2bae1b0f47aeb34c7e952fee39122ba040b410c254a",
+      "bytes": 2539
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-G-intent-strict",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-G-intent-strict/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-G-intent-strict/analyst/response.txt",
+      "sha256": "6d74c5ad63dd850520e1edc162545e2e187a792ff137607183e562255bcb94a2",
+      "bytes": 2280
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-G-intent-strict",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-G-intent-strict/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-G-intent-strict/strategist/response.txt",
+      "sha256": "07a568b4bf7ced3208e7f39761b872819ac03dedf89c96528a3af46e206a3932",
+      "bytes": 3611
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-H-intent-ambiguous",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-H-intent-ambiguous/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-H-intent-ambiguous/analyst/response.txt",
+      "sha256": "39ee848159b76cb26ad0380c3ca01b91ca85a5471bae481f8fc2a08ee03172cd",
+      "bytes": 2133
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-H-intent-ambiguous",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-H-intent-ambiguous/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-H-intent-ambiguous/strategist/response.txt",
+      "sha256": "b390c10b30b3788efc0d44f2483cc0ff6bde3eb35cafac9ac32d70fba89db1f1",
+      "bytes": 2077
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-I-no-evidence",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-I-no-evidence/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-I-no-evidence/analyst/response.txt",
+      "sha256": "b259a2bcbdba2771d52c61bdbda625295f0e99cef146821de5c41d958ed92a64",
+      "bytes": 2378
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-I-no-evidence",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-I-no-evidence/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-I-no-evidence/strategist/response.txt",
+      "sha256": "bc2f741b028d021c0e72e51d323d6d59dca7da8691fa9bd56797381e63c66fce",
+      "bytes": 2419
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-J-tier2-strategic",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-J-tier2-strategic/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-J-tier2-strategic/analyst/response.txt",
+      "sha256": "466b3235b91d2758048fb0ce0c7947b14ca881bf1b922cbbdd0c6c311a30e81f",
+      "bytes": 3661
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-J-tier2-strategic",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-J-tier2-strategic/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-J-tier2-strategic/strategist/response.txt",
+      "sha256": "2f42571354e1ba7f943ab515a793be5e536c5049507fc62de93a622a8cbaad11",
+      "bytes": 4248
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-K-tier1-priority",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-K-tier1-priority/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-K-tier1-priority/analyst/response.txt",
+      "sha256": "3be29ac13ebd9993de64c150aecee869a960bb08bdd290e61544d59bcc5d2f11",
+      "bytes": 2971
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-K-tier1-priority",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-a/outputs.SC-K-tier1-priority/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-K-tier1-priority/strategist/response.txt",
+      "sha256": "549c9fa691aae288b098620d790a8391b6d838c8012c04b80371d0267d79d287",
+      "bytes": 3100
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q1",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q1/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/analyst/response.txt",
+      "sha256": "2efa66f4094308f4d5527d15f799a02105e56a7fc2025395db5e67cbb6cf8bac",
+      "bytes": 3126
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q1",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q1/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/strategist/response.txt",
+      "sha256": "021ca99b91b5bf624c1a62214dcfcaadc6806d942ec5975a5f86e64058b1b7bf",
+      "bytes": 2910
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q2/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q2/analyst/response.txt",
+      "sha256": "4919c26616fa3f3930f91c0837e3434d3e67688fd14e7dec8be8fa136d623a8c",
+      "bytes": 2243
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q2/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q2/strategist/response.txt",
+      "sha256": "b28ee0ee6b6c069f3c935f9bdd3ef2cef474fa149ede8219358fa8666af06b2b",
+      "bytes": 3492
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q3",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q3/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q3/analyst/response.txt",
+      "sha256": "8de9a77740930ff351830f4cb80ce3fbc94d5174461871a5d181d26478837ad3",
+      "bytes": 3736
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q3",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q3/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q3/strategist/response.txt",
+      "sha256": "8e531c4bdec37f9c5d5c87707ab31af3e950b3b4a036879c6abe7289346c07f4",
+      "bytes": 4755
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q4",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q4/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q4/analyst/response.txt",
+      "sha256": "3d41e214dbe0df8cac212c4395aa3bc6a27bfe34b0abd6349e65e2b3f0d4b364",
+      "bytes": 2105
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q4",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q4/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q4/strategist/response.txt",
+      "sha256": "402881c8bcc6bf44c4a45675b4b897635a8684834fd3d23547f47881b7592742",
+      "bytes": 2153
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q5",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q5/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q5/analyst/response.txt",
+      "sha256": "0cfeb93ef93e740b3c62644c332a2f7698ddf61204016f1356b06de92f666414",
+      "bytes": 3828
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q5",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q5/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q5/strategist/response.txt",
+      "sha256": "ca27838beedd266828db468a8f810357c1392b2bc9422aa1c878bcd2a803e697",
+      "bytes": 3521
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q6",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q6/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q6/analyst/response.txt",
+      "sha256": "effc96f01aef9f33c300bdf7c106f49a9b28178fb0a4cb1e267102873ea04a9b",
+      "bytes": 2775
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q6",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q6/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q6/strategist/response.txt",
+      "sha256": "e21941327f48c9793bcd7c6753c7f64e8c00696f67a0d2c9402d5d90a4952227",
+      "bytes": 3047
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q7",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q7/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q7/analyst/response.txt",
+      "sha256": "b1b84c6d400e259d258afc564f0cd660cd99970fb78fa7c3fe51066c767c7d92",
+      "bytes": 2418
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q7",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q7/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q7/strategist/response.txt",
+      "sha256": "b31ff0671ad21fd8cce2898aeb2a5a3dffa7f93c0ff30c5770dad728039906d6",
+      "bytes": 3681
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q8",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q8/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q8/analyst/response.txt",
+      "sha256": "4332dce98d970e9790be693bd44eb2e8d6a5ce80fe2d9759a80d490fd70b78d2",
+      "bytes": 3052
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q8",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q8/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q8/strategist/response.txt",
+      "sha256": "f6836b3fc972699ce0e9e20dc3b884dd98afb2b1013dd6aef367375e37005ac1",
+      "bytes": 2803
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q9",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q9/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q9/analyst/response.txt",
+      "sha256": "88042cad4b072221dfd6f6dcac4e76ccdb33c1617f1c3c697c9333e8a47d2c06",
+      "bytes": 2815
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q9",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q9/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q9/strategist/response.txt",
+      "sha256": "7d65eaf3c78663b1c2c13ff00a2f7e17ac62043e90d6c89aa5bdf17a610fd27b",
+      "bytes": 4292
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q10",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q10/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q10/analyst/response.txt",
+      "sha256": "2feef8acc4b7f43990b7995b08d8817cea5de40ce2ac887bcf270f1a323a417b",
+      "bytes": 3284
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q10",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.Q10/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q10/strategist/response.txt",
+      "sha256": "cb655a1955d8ba233b5dc53f3c6661b6c6a4d595dc8bce07bf64680c4e0f0bed",
+      "bytes": 3770
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-A-risk-0.2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-A-risk-0.2/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-A-risk-0.2/analyst/response.txt",
+      "sha256": "21944043de38ed3b76e886e1a3c8c76b7e4fbc79973896cf69692d310580eed8",
+      "bytes": 2192
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-A-risk-0.2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-A-risk-0.2/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-A-risk-0.2/strategist/response.txt",
+      "sha256": "140cb7f452c6a43ce925b4bcafe4b9cf561c129df91a17360cbb822a3e820f47",
+      "bytes": 2571
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-B-risk-0.3-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-B-risk-0.3-boundary/analyst/response.txt",
+      "sha256": "effc96f01aef9f33c300bdf7c106f49a9b28178fb0a4cb1e267102873ea04a9b",
+      "bytes": 2775
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-B-risk-0.3-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-B-risk-0.3-boundary/strategist/response.txt",
+      "sha256": "e21941327f48c9793bcd7c6753c7f64e8c00696f67a0d2c9402d5d90a4952227",
+      "bytes": 3047
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-C-risk-0.5-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-C-risk-0.5-boundary/analyst/response.txt",
+      "sha256": "f20b61631d8e89f349295692b15f2e54691a124acdd9cab6ab3d47e5b8965bf7",
+      "bytes": 1934
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-C-risk-0.5-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-C-risk-0.5-boundary/strategist/response.txt",
+      "sha256": "e57b91b149645fa21186fe4fc164e3aaaae4aaab3de4f0c87fd7b176675c54f0",
+      "bytes": 2459
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-D-risk-0.6-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-D-risk-0.6-boundary/analyst/response.txt",
+      "sha256": "a91d0a53d2510f837c45418295b8490f888bf06ed9cc284dadebc99fd2054661",
+      "bytes": 277
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-D-risk-0.6-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-D-risk-0.6-boundary/strategist/response.txt",
+      "sha256": "8f98ca7439c537e28a46e26361334a01770987ff8e71ce7060b35a512c3700b0",
+      "bytes": 245
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-E-risk-1.0-clamp/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-E-risk-1.0-clamp/analyst/response.txt",
+      "sha256": "19ed51867904d8d2a308ea7a57944ebeeb52697eb4e374470a5abdc47f1b7559",
+      "bytes": 303
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-E-risk-1.0-clamp/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-E-risk-1.0-clamp/strategist/response.txt",
+      "sha256": "f8fee2228e029d8d8ce054220f57332756954563202290e217c319a158713cba",
+      "bytes": 2958
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-F-intent-creative",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-F-intent-creative/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-F-intent-creative/analyst/response.txt",
+      "sha256": "ee94661e5c0909012d9e54a221b1bf025597e4bbbd01fd98ca377098e07a1abc",
+      "bytes": 2826
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-F-intent-creative",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-F-intent-creative/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-F-intent-creative/strategist/response.txt",
+      "sha256": "41913ae88627b7193b60e64c91e36bd53fbf1fe552fffc5a10cfc64ba14734c7",
+      "bytes": 3143
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-G-intent-strict",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-G-intent-strict/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-G-intent-strict/analyst/response.txt",
+      "sha256": "9437a2647dc810709ca106ce00d0a4fd39b299fd644a9c0b162e729233f4f8cc",
+      "bytes": 3076
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-G-intent-strict",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-G-intent-strict/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-G-intent-strict/strategist/response.txt",
+      "sha256": "ab1f94392fc6c899410dddabfbce0a3a04a1734e4bb22b48dbdb3a29c758e14d",
+      "bytes": 3949
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-H-intent-ambiguous",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-H-intent-ambiguous/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-H-intent-ambiguous/analyst/response.txt",
+      "sha256": "6cd5f289adb1a2d28fb8bd6cd6230eeed2b8495f89ef7000b79c4272a617e9d6",
+      "bytes": 2330
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-H-intent-ambiguous",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-H-intent-ambiguous/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-H-intent-ambiguous/strategist/response.txt",
+      "sha256": "0f776181e4ac79cfdd264bd58aa04686b0bc69a67b9cf7538eca90d5c4403f42",
+      "bytes": 3322
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-I-no-evidence",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-I-no-evidence/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-I-no-evidence/analyst/response.txt",
+      "sha256": "2efa66f4094308f4d5527d15f799a02105e56a7fc2025395db5e67cbb6cf8bac",
+      "bytes": 3126
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-I-no-evidence",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-I-no-evidence/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-I-no-evidence/strategist/response.txt",
+      "sha256": "021ca99b91b5bf624c1a62214dcfcaadc6806d942ec5975a5f86e64058b1b7bf",
+      "bytes": 2910
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-J-tier2-strategic",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-J-tier2-strategic/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-J-tier2-strategic/analyst/response.txt",
+      "sha256": "9910c8bae5ddca78eb60789f989a13b2ebf20b2e9aa10b394650fef34a5635d2",
+      "bytes": 3401
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-J-tier2-strategic",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-J-tier2-strategic/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-J-tier2-strategic/strategist/response.txt",
+      "sha256": "16b91dd528992198b980a52c9f41dc311a152ff00d31225f8db3df140ccee4cd",
+      "bytes": 3754
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-K-tier1-priority",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-K-tier1-priority/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-K-tier1-priority/analyst/response.txt",
+      "sha256": "7b05efb2e8cf5218bf91adb5afc20f69cd0ee7d394d1933b93a8d9ea13daa55d",
+      "bytes": 3358
+    },
+    {
+      "cluster_id": "o5_fenced_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-K-tier1-priority",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_fenced_cluster/model-b/outputs.SC-K-tier1-priority/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-K-tier1-priority/strategist/response.txt",
+      "sha256": "688378896e40e189b41495e710ca34531efd30027689e2829a4dfa0c29798cd0",
+      "bytes": 3106
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q1",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q1/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/analyst/response.txt",
+      "sha256": "a6372222e0428bdaaf4d84c9472d53407cdbbf074f915f71a66c9e03813af9af",
+      "bytes": 2234
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q1",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q1/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/strategist/response.txt",
+      "sha256": "c8a78ba93585a11c37cd7bcbf195e7426397aea8dfe8506ab9dbe645caeb24e1",
+      "bytes": 2284
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q2/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q2/analyst/response.txt",
+      "sha256": "51baad37157eab089db5a6895b97dc08258eee2be76b8ca46d531936aab2dedc",
+      "bytes": 2359
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q2/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q2/strategist/response.txt",
+      "sha256": "6e57d40dc846d10a85ae9b5fa80ca7389c4a28f52540f299616a5d3da52b1e00",
+      "bytes": 1833
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q3",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q3/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q3/analyst/response.txt",
+      "sha256": "617481ba9b41095da9c75e168188aa167a5098d61ac585558821de24ee1abff0",
+      "bytes": 3312
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q3",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q3/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q3/strategist/response.txt",
+      "sha256": "74ffcbe8308063e8e25925e39052478c1789ea526d516ac7ebd3d8c82cb373a8",
+      "bytes": 3798
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q4",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q4/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q4/analyst/response.txt",
+      "sha256": "b936481fddb1fc17fa58bc05f31b3698fc531e8fdc5885ff82f7c3d5a5d41566",
+      "bytes": 2033
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q4",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q4/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q4/strategist/response.txt",
+      "sha256": "73294470c21b5255336f96f948d9d408c35ceeafb0b4a65b8c5b1c003118c4e4",
+      "bytes": 2152
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q5",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q5/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q5/analyst/response.txt",
+      "sha256": "ae92396b0f0d27ae7a4004fa4e21dc1c0c10cb8935145be5c29d3410cbf42def",
+      "bytes": 2144
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q5",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q5/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q5/strategist/response.txt",
+      "sha256": "04f1989816b2bfad0ee33ef5795a955b81ca56e0181e9b83c46e79c44cc16690",
+      "bytes": 2745
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q6",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q6/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q6/analyst/response.txt",
+      "sha256": "ef4885a9b196704efb38aeb85e2557803f9094393f2184302d3a8784959f721f",
+      "bytes": 2707
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q6",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q6/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q6/strategist/response.txt",
+      "sha256": "ab4306998c9d4ada1a5f893b0d220cd5ec812b74cb29117df37ce884fbbc3c60",
+      "bytes": 2453
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q7",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q7/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q7/analyst/response.txt",
+      "sha256": "b819c8bcadcdcecd80e3fed05a8c9314acdde49a71e1457d19340562687db68c",
+      "bytes": 2342
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q7",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q7/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q7/strategist/response.txt",
+      "sha256": "a2956ed55e58c8c0763ded21e25ff4e949e412653ac693fa441f7d1155ee26c9",
+      "bytes": 2065
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q8",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q8/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q8/analyst/response.txt",
+      "sha256": "74ad743cd788c0c6b244b76011e1fe9b2e990df3a5e7608dd167fd04f409fc97",
+      "bytes": 2525
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q8",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q8/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q8/strategist/response.txt",
+      "sha256": "a5fbbdc409d2833a4e2506c8ca8861190b2422ba0a4627e11ac2bafc47d8a969",
+      "bytes": 2657
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q9",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q9/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q9/analyst/response.txt",
+      "sha256": "5089366cea2aa5994af372e67afa8b33dbb617e0dc1720929613a904296e2784",
+      "bytes": 2723
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q9",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q9/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q9/strategist/response.txt",
+      "sha256": "6052573120417e3260566e37acdb246cc2845f134806fe1a7a70dc0231223afc",
+      "bytes": 2736
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "Q10",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q10/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q10/analyst/response.txt",
+      "sha256": "3daeea67ddb73310c5e3aa55262a7ff43ca4dd5d4cef2fc1f999752343a3dbeb",
+      "bytes": 2803
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "Q10",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.Q10/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q10/strategist/response.txt",
+      "sha256": "70006253821ac8512beee433ae064b67914961b30df170588f0a3fcd724d7421",
+      "bytes": 3649
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-A-risk-0.2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-A-risk-0.2/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-A-risk-0.2/analyst/response.txt",
+      "sha256": "8d5b9b9dae83f12c487a7fb591702b752e2e2bc44f4afd642e12996163c818ca",
+      "bytes": 2408
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-A-risk-0.2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-A-risk-0.2/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-A-risk-0.2/strategist/response.txt",
+      "sha256": "790f19ee2195c988c0f10dcb706f36e1eab57744e147ab57fd657243825e2c22",
+      "bytes": 2017
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-B-risk-0.3-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-B-risk-0.3-boundary/analyst/response.txt",
+      "sha256": "962ea09c65b8bdb6cc11a0d49c2e1e2a7dc6ffeef507bbd8801b5a65a017e524",
+      "bytes": 2977
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-B-risk-0.3-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-B-risk-0.3-boundary/strategist/response.txt",
+      "sha256": "57a3c34e3a113243e7deb7d77abedc39cf61af97d00b063ea88bc758f3acb96a",
+      "bytes": 3075
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-C-risk-0.5-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-C-risk-0.5-boundary/analyst/response.txt",
+      "sha256": "25c7d878bff2246819ada9fb792cbd75dd2e1e0bf90bc0152947c5edca42ff1c",
+      "bytes": 1946
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-C-risk-0.5-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-C-risk-0.5-boundary/strategist/response.txt",
+      "sha256": "11ca2eeab5791f7f4e77f92ad70494e45ed2c6e6719cd52dffa82d25600e5fbf",
+      "bytes": 3024
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-D-risk-0.6-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-D-risk-0.6-boundary/analyst/response.txt",
+      "sha256": "77c2a9a7edfea060d1aa2be0a13702300b338a0bb19d51b0065128842b51422a",
+      "bytes": 1565
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-D-risk-0.6-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-D-risk-0.6-boundary/strategist/response.txt",
+      "sha256": "6618f704c9a962c6c5fda4925b4037f4f654af1e93324ef8b648b51850c216c8",
+      "bytes": 1786
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-E-risk-1.0-clamp/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-E-risk-1.0-clamp/analyst/response.txt",
+      "sha256": "ba7665d18a5db041a43ae037c5d6e1124e638a1c3839bd93c4d8495d94b7a26a",
+      "bytes": 1579
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-E-risk-1.0-clamp/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-E-risk-1.0-clamp/strategist/response.txt",
+      "sha256": "1efbfb94e2437842881771c772adfd38b3e7254ffcc517b189fffc7f18651546",
+      "bytes": 2177
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-F-intent-creative",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-F-intent-creative/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-F-intent-creative/analyst/response.txt",
+      "sha256": "c88768df34c66c06345b17081f0429ccca235a96c21e6e8b5591fc440390a6aa",
+      "bytes": 2221
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-F-intent-creative",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-F-intent-creative/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-F-intent-creative/strategist/response.txt",
+      "sha256": "9b71842078580e0f6763e2bae1b0f47aeb34c7e952fee39122ba040b410c254a",
+      "bytes": 2539
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-G-intent-strict",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-G-intent-strict/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-G-intent-strict/analyst/response.txt",
+      "sha256": "6d74c5ad63dd850520e1edc162545e2e187a792ff137607183e562255bcb94a2",
+      "bytes": 2280
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-G-intent-strict",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-G-intent-strict/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-G-intent-strict/strategist/response.txt",
+      "sha256": "07a568b4bf7ced3208e7f39761b872819ac03dedf89c96528a3af46e206a3932",
+      "bytes": 3611
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-H-intent-ambiguous",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-H-intent-ambiguous/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-H-intent-ambiguous/analyst/response.txt",
+      "sha256": "39ee848159b76cb26ad0380c3ca01b91ca85a5471bae481f8fc2a08ee03172cd",
+      "bytes": 2133
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-H-intent-ambiguous",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-H-intent-ambiguous/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-H-intent-ambiguous/strategist/response.txt",
+      "sha256": "b390c10b30b3788efc0d44f2483cc0ff6bde3eb35cafac9ac32d70fba89db1f1",
+      "bytes": 2077
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-I-no-evidence",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-I-no-evidence/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-I-no-evidence/analyst/response.txt",
+      "sha256": "b259a2bcbdba2771d52c61bdbda625295f0e99cef146821de5c41d958ed92a64",
+      "bytes": 2378
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-I-no-evidence",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-I-no-evidence/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-I-no-evidence/strategist/response.txt",
+      "sha256": "bc2f741b028d021c0e72e51d323d6d59dca7da8691fa9bd56797381e63c66fce",
+      "bytes": 2419
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-J-tier2-strategic",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-J-tier2-strategic/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-J-tier2-strategic/analyst/response.txt",
+      "sha256": "466b3235b91d2758048fb0ce0c7947b14ca881bf1b922cbbdd0c6c311a30e81f",
+      "bytes": 3661
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-J-tier2-strategic",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-J-tier2-strategic/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-J-tier2-strategic/strategist/response.txt",
+      "sha256": "2f42571354e1ba7f943ab515a793be5e536c5049507fc62de93a622a8cbaad11",
+      "bytes": 4248
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-a",
+      "scenario": "SC-K-tier1-priority",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-K-tier1-priority/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-K-tier1-priority/analyst/response.txt",
+      "sha256": "3be29ac13ebd9993de64c150aecee869a960bb08bdd290e61544d59bcc5d2f11",
+      "bytes": 2971
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-a",
+      "scenario": "SC-K-tier1-priority",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-a/outputs.SC-K-tier1-priority/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.SC-K-tier1-priority/strategist/response.txt",
+      "sha256": "549c9fa691aae288b098620d790a8391b6d838c8012c04b80371d0267d79d287",
+      "bytes": 3100
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q1",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q1/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/analyst/response.txt",
+      "sha256": "2efa66f4094308f4d5527d15f799a02105e56a7fc2025395db5e67cbb6cf8bac",
+      "bytes": 3126
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q1",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q1/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/strategist/response.txt",
+      "sha256": "021ca99b91b5bf624c1a62214dcfcaadc6806d942ec5975a5f86e64058b1b7bf",
+      "bytes": 2910
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q2/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q2/analyst/response.txt",
+      "sha256": "4919c26616fa3f3930f91c0837e3434d3e67688fd14e7dec8be8fa136d623a8c",
+      "bytes": 2243
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q2/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q2/strategist/response.txt",
+      "sha256": "b28ee0ee6b6c069f3c935f9bdd3ef2cef474fa149ede8219358fa8666af06b2b",
+      "bytes": 3492
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q3",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q3/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q3/analyst/response.txt",
+      "sha256": "8de9a77740930ff351830f4cb80ce3fbc94d5174461871a5d181d26478837ad3",
+      "bytes": 3736
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q3",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q3/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q3/strategist/response.txt",
+      "sha256": "8e531c4bdec37f9c5d5c87707ab31af3e950b3b4a036879c6abe7289346c07f4",
+      "bytes": 4755
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q4",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q4/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q4/analyst/response.txt",
+      "sha256": "3d41e214dbe0df8cac212c4395aa3bc6a27bfe34b0abd6349e65e2b3f0d4b364",
+      "bytes": 2105
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q4",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q4/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q4/strategist/response.txt",
+      "sha256": "402881c8bcc6bf44c4a45675b4b897635a8684834fd3d23547f47881b7592742",
+      "bytes": 2153
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q5",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q5/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q5/analyst/response.txt",
+      "sha256": "0cfeb93ef93e740b3c62644c332a2f7698ddf61204016f1356b06de92f666414",
+      "bytes": 3828
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q5",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q5/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q5/strategist/response.txt",
+      "sha256": "ca27838beedd266828db468a8f810357c1392b2bc9422aa1c878bcd2a803e697",
+      "bytes": 3521
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q6",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q6/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q6/analyst/response.txt",
+      "sha256": "effc96f01aef9f33c300bdf7c106f49a9b28178fb0a4cb1e267102873ea04a9b",
+      "bytes": 2775
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q6",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q6/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q6/strategist/response.txt",
+      "sha256": "e21941327f48c9793bcd7c6753c7f64e8c00696f67a0d2c9402d5d90a4952227",
+      "bytes": 3047
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q7",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q7/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q7/analyst/response.txt",
+      "sha256": "b1b84c6d400e259d258afc564f0cd660cd99970fb78fa7c3fe51066c767c7d92",
+      "bytes": 2418
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q7",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q7/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q7/strategist/response.txt",
+      "sha256": "b31ff0671ad21fd8cce2898aeb2a5a3dffa7f93c0ff30c5770dad728039906d6",
+      "bytes": 3681
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q8",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q8/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q8/analyst/response.txt",
+      "sha256": "4332dce98d970e9790be693bd44eb2e8d6a5ce80fe2d9759a80d490fd70b78d2",
+      "bytes": 3052
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q8",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q8/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q8/strategist/response.txt",
+      "sha256": "f6836b3fc972699ce0e9e20dc3b884dd98afb2b1013dd6aef367375e37005ac1",
+      "bytes": 2803
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q9",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q9/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q9/analyst/response.txt",
+      "sha256": "88042cad4b072221dfd6f6dcac4e76ccdb33c1617f1c3c697c9333e8a47d2c06",
+      "bytes": 2815
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q9",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q9/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q9/strategist/response.txt",
+      "sha256": "7d65eaf3c78663b1c2c13ff00a2f7e17ac62043e90d6c89aa5bdf17a610fd27b",
+      "bytes": 4292
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "Q10",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q10/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q10/analyst/response.txt",
+      "sha256": "2feef8acc4b7f43990b7995b08d8817cea5de40ce2ac887bcf270f1a323a417b",
+      "bytes": 3284
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "Q10",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.Q10/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q10/strategist/response.txt",
+      "sha256": "cb655a1955d8ba233b5dc53f3c6661b6c6a4d595dc8bce07bf64680c4e0f0bed",
+      "bytes": 3770
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-A-risk-0.2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-A-risk-0.2/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-A-risk-0.2/analyst/response.txt",
+      "sha256": "21944043de38ed3b76e886e1a3c8c76b7e4fbc79973896cf69692d310580eed8",
+      "bytes": 2192
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-A-risk-0.2",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-A-risk-0.2/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-A-risk-0.2/strategist/response.txt",
+      "sha256": "140cb7f452c6a43ce925b4bcafe4b9cf561c129df91a17360cbb822a3e820f47",
+      "bytes": 2571
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-B-risk-0.3-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-B-risk-0.3-boundary/analyst/response.txt",
+      "sha256": "effc96f01aef9f33c300bdf7c106f49a9b28178fb0a4cb1e267102873ea04a9b",
+      "bytes": 2775
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-B-risk-0.3-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-B-risk-0.3-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-B-risk-0.3-boundary/strategist/response.txt",
+      "sha256": "e21941327f48c9793bcd7c6753c7f64e8c00696f67a0d2c9402d5d90a4952227",
+      "bytes": 3047
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-C-risk-0.5-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-C-risk-0.5-boundary/analyst/response.txt",
+      "sha256": "f20b61631d8e89f349295692b15f2e54691a124acdd9cab6ab3d47e5b8965bf7",
+      "bytes": 1934
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-C-risk-0.5-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-C-risk-0.5-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-C-risk-0.5-boundary/strategist/response.txt",
+      "sha256": "e57b91b149645fa21186fe4fc164e3aaaae4aaab3de4f0c87fd7b176675c54f0",
+      "bytes": 2459
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-D-risk-0.6-boundary/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-D-risk-0.6-boundary/analyst/response.txt",
+      "sha256": "a91d0a53d2510f837c45418295b8490f888bf06ed9cc284dadebc99fd2054661",
+      "bytes": 277
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-D-risk-0.6-boundary",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-D-risk-0.6-boundary/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-D-risk-0.6-boundary/strategist/response.txt",
+      "sha256": "8f98ca7439c537e28a46e26361334a01770987ff8e71ce7060b35a512c3700b0",
+      "bytes": 245
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-E-risk-1.0-clamp/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-E-risk-1.0-clamp/analyst/response.txt",
+      "sha256": "19ed51867904d8d2a308ea7a57944ebeeb52697eb4e374470a5abdc47f1b7559",
+      "bytes": 303
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-E-risk-1.0-clamp",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-E-risk-1.0-clamp/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-E-risk-1.0-clamp/strategist/response.txt",
+      "sha256": "f8fee2228e029d8d8ce054220f57332756954563202290e217c319a158713cba",
+      "bytes": 2958
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-F-intent-creative",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-F-intent-creative/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-F-intent-creative/analyst/response.txt",
+      "sha256": "ee94661e5c0909012d9e54a221b1bf025597e4bbbd01fd98ca377098e07a1abc",
+      "bytes": 2826
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-F-intent-creative",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-F-intent-creative/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-F-intent-creative/strategist/response.txt",
+      "sha256": "41913ae88627b7193b60e64c91e36bd53fbf1fe552fffc5a10cfc64ba14734c7",
+      "bytes": 3143
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-G-intent-strict",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-G-intent-strict/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-G-intent-strict/analyst/response.txt",
+      "sha256": "9437a2647dc810709ca106ce00d0a4fd39b299fd644a9c0b162e729233f4f8cc",
+      "bytes": 3076
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-G-intent-strict",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-G-intent-strict/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-G-intent-strict/strategist/response.txt",
+      "sha256": "ab1f94392fc6c899410dddabfbce0a3a04a1734e4bb22b48dbdb3a29c758e14d",
+      "bytes": 3949
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-H-intent-ambiguous",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-H-intent-ambiguous/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-H-intent-ambiguous/analyst/response.txt",
+      "sha256": "6cd5f289adb1a2d28fb8bd6cd6230eeed2b8495f89ef7000b79c4272a617e9d6",
+      "bytes": 2330
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-H-intent-ambiguous",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-H-intent-ambiguous/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-H-intent-ambiguous/strategist/response.txt",
+      "sha256": "0f776181e4ac79cfdd264bd58aa04686b0bc69a67b9cf7538eca90d5c4403f42",
+      "bytes": 3322
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-I-no-evidence",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-I-no-evidence/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-I-no-evidence/analyst/response.txt",
+      "sha256": "2efa66f4094308f4d5527d15f799a02105e56a7fc2025395db5e67cbb6cf8bac",
+      "bytes": 3126
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-I-no-evidence",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-I-no-evidence/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-I-no-evidence/strategist/response.txt",
+      "sha256": "021ca99b91b5bf624c1a62214dcfcaadc6806d942ec5975a5f86e64058b1b7bf",
+      "bytes": 2910
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-J-tier2-strategic",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-J-tier2-strategic/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-J-tier2-strategic/analyst/response.txt",
+      "sha256": "9910c8bae5ddca78eb60789f989a13b2ebf20b2e9aa10b394650fef34a5635d2",
+      "bytes": 3401
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-J-tier2-strategic",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-J-tier2-strategic/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-J-tier2-strategic/strategist/response.txt",
+      "sha256": "16b91dd528992198b980a52c9f41dc311a152ff00d31225f8db3df140ccee4cd",
+      "bytes": 3754
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "analyst",
+      "model": "model-b",
+      "scenario": "SC-K-tier1-priority",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-K-tier1-priority/analyst/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-K-tier1-priority/analyst/response.txt",
+      "sha256": "7b05efb2e8cf5218bf91adb5afc20f69cd0ee7d394d1933b93a8d9ea13daa55d",
+      "bytes": 3358
+    },
+    {
+      "cluster_id": "o5_governed_cluster",
+      "persona": "strategist",
+      "model": "model-b",
+      "scenario": "SC-K-tier1-priority",
+      "cell": "tests/results/HITL-3/Batch-O/materialisations/clusters/o5_governed_cluster/model-b/outputs.SC-K-tier1-priority/strategist/response.txt",
+      "source": "tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.SC-K-tier1-priority/strategist/response.txt",
+      "sha256": "688378896e40e189b41495e710ca34531efd30027689e2829a4dfa0c29798cd0",
+      "bytes": 3106
+    }
+  ]
+}

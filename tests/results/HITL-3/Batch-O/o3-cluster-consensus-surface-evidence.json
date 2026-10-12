@@ -1,0 +1,94 @@
+{
+  "artefact": "tests/results/HITL-3/Batch-O/o3-cluster-consensus-surface-evidence.json",
+  "work_unit": "O3 — Cluster Consensus Surface",
+  "work_session": "session-log.md §O.9 (work session); §O.8 (authority record — O3 Execution Continuation, received 2026-10-09, verbatim)",
+  "date": "2026-10-09",
+  "authority_chain": {
+    "commencement": "O3 Execution Continuation (tech lead figurativelycthulhu, received 2026-10-09; directive undated): O5 accepted as complete; the five governance-position principles recorded as binding (no ruling ID cited by the directive — none minted); O3 — Cluster Consensus Surface — commenced. Verbatim in session-log.md §O.8; the principles are carried in DECOR.md as the recorded Batch O governance position.",
+    "order": "O-R11 (Execution Authority Addendum 2026-10-08, session-log.md §O.2): approved work-stream ordering O4 → O1 → O2 → O5 → O3, O6 the execution-testing gate, O7 → O8 following. O4, O1, O2 and O5 are accepted-complete (§O.3–§O.7); O3 is the fifth implementation stream.",
+    "a1_lift": "Batch O opening authority (session-log.md §5, A1 verbatim 2026-10-08): the standing pause 'cluster activation NOT APPROVED' is lifted for Batch O only, scope: implementation, validation, execution, governance validation, multi-persona execution testing, capability assessment. O3 exercises the implementation and validation areas on the consensus capability (charter-eval item 12 ADOPT). The pause 'no ADR-RX-01 implementation' remains in force.",
+    "o_r9_standby": "O-R9 ChorusExecutor unfencing authority remains available but UNEXERCISED in O3 (continuation posture: the fence remains unexercised unless explicitly required by implementation). No O3 authority-controlled event arose: all consensus-surface work is engine-side (cognition/engine/orchestrator.py), behind the fence.",
+    "o_r10_context": "O-R10 (binding, session-log.md §O.2): consensus activation precedes arbitration activation. O3 implements and validates the consensus capability — satisfying O-R10's ordering requirement (consensus before arbitration) with evidence. No arbitration capability is introduced in O3 (adjudication_outcomes == {} — pinned on the surface); the arbiter's final-output policy evaluation (redaction/denial, activated in Batch M) remains governance carriage, not arbitration. No arbitration activation authority beyond O-R10's ordering has been recorded; any future arbitration work remains governed by the tranche's recorded rulings.",
+    "routed_items": "Charter-eval §7 row 12 (ADOPT → O3): 'Consensus surface over cognition outputs' (Batch N SUCCESSOR_INPUTS §4.2 item 12; foundations §4.3 L123 — 'Absent: any consensus surface over cognition outputs (multi-actor response agreement)'). Charter-eval §8 O3 APPROVED: 'mechanism activation inside O3 is gated by the recorded CR-11 decision (§6 item 2)' — the CR-11 decision IS recorded (O-R10, §O.2, before any O3 activation work). Closure criterion C7's consensus half: the CR-11 gate-ordering decision recorded before consensus activation (O-R10) and consensus now implemented and validated. CR-11 origin: docs/design/cognition/m5s4f-decor-reconciliation.md §7 L146 ('Consensus/arbitration activation order — Deferred — Neither activated; gate-ordering question remains for a future governance tranche') — resolved for Batch O by O-R10."
+  },
+  "posture": {
+    "implementation_posture": "Engine-side, additive-only (S1 crossing freeze: cognition cannot import chorais). The consensus surface is delivered at the ENGINE BOUNDARY: the first-class deterministic consensus record on ClusterExecutionResult.metadata['consensus'] (cognition/engine/orchestrator.py _execute_cluster) and the consensus trace event (consensus_aggregated, _aggregate_consensus). Every record field derives from the ConsensusResult (single source — ranked/selected/veto/dissent/mode from the engine result, risk_level from the engine rationale's governance context) — no re-derivation, no wall-clock fields, no rights, no output content.",
+    "response_contract_posture": "The delegation response contract is NOT expanded: DelegationResponse is the ratified eight-field model (cognition/delegation/contracts.py; delegation-implementation-readiness.md §3.3; delegation-boundary-design.md §4.1) — expanding it is an approval-gated design-contract mutation outside Batch O authority (docs/design/ writes are approval-gated; O-S8). The response already surfaces the consensus decision through outputs (ranked_persona_ids / selected_persona_id — O1 pins). The O3 surface therefore lives at the engine boundary (result metadata + trace), with route↔record coherence pinned (TestO3ConsensusSurfaceRecord.test_route_and_record_agree_on_the_consensus_decision). Surfaced per O-S6; if the tech lead wants the consensus record on the response contract, that is a separate design-contract authority event.",
+    "dissent_sourcing_posture": "Surfaced (O-S6), not implemented speculatively (O-S8): the materialised route executes personas with dissent=False today (orchestrator _execute_personas hardcodes dissent=False; no recorded dissent-sourcing mandate exists), so the veto branch is unreachable at route level. Veto semantics live at the engine aggregation layer (O1 pins: dissent tiebreak, veto at dissent_ratio > 0.66 suppresses selection while the ranking survives) and the veto-shaped consensus RECORD is pinned deterministically by driving the real cluster stage (_execute_cluster) with an engine-produced veto consensus (real ConsensusEngine, real resolved members, real trace engine) — TestO3ConsensusSurfaceRecord.test_veto_record_preserves_ranking_and_suppresses_selection. Route-level dissent sourcing would require its own recorded mandate.",
+    "fence_state": "ChorusExecutor surface fence INTACT (O-R9 not exercised). Zero surface change outside cognition/engine/orchestrator.py (additive record fields + one additive trace-payload field).",
+    "consensus_arbitration": "Consensus is the only active aggregation mechanism (aggregation_mode 'weighted_persona' — pinned); arbitration stays inert (adjudication_outcomes == {} — re-pinned on the surface). Consensus-before-arbitration ordering now evidenced end-to-end.",
+    "persona_path": "Unchanged: persona actors execute through execute_persona_only; the pseudo-cluster pipeline carries no consensus-bearing membership change (fan-out 1); the persona response payload is untouched (the eight-field contract is unmodified). The full declared-scope gate (231 passed) includes all O1/O2/O5 persona-path and S3/S4 integration pins — green unmodified.",
+    "blast_radius": "Two additive edits in one engine module: (1) _aggregate_consensus trace payload gains selected_persona_id; (2) _execute_cluster metadata['consensus'] gains selected_persona_id/aggregation_mode/risk_level (three keys; none removed). No pinned test asserts the pre-O3 three-key record shape or the four-key trace payload (verified by grep across the Batch O and Batch M suites before the edit); no test or consumer reads metadata['consensus'] except the O3 suite. The response payload shape is unchanged, so trace_hash changes only through the additive trace field (within-run comparisons unaffected — fresh-hub stability re-pinned green)."
+  },
+  "consensus_record": {
+    "surface": "ClusterExecutionResult.metadata['consensus'] (engine boundary; carried through CognitionExecutionResult.metadata by runtime.execute alongside the governance stamp)",
+    "keys": {
+      "ranked_persona_ids": "list[str] — the deterministic consensus ranking (score desc, dissent tiebreak, persona_id tiebreak)",
+      "selected_persona_id": "str | None — the selected candidate; None when the veto suppresses selection",
+      "dissent_ratio": "float — dissenting candidates / total candidates",
+      "veto_triggered": "bool — dissent_ratio > 0.66 (engine threshold, O1-pinned)",
+      "aggregation_mode": "str — 'weighted_persona' (the sole active mechanism, O-R10)",
+      "risk_level": "str — the governance risk level the aggregation ran under (from the engine rationale; envelope-borne via governance_metadata.risk_level, engine default 'low')"
+    },
+    "trace_event": "consensus_aggregated (stage 'aggregate_consensus', subsystem 'consensus') payload: execution_id, ranked_persona_ids, selected_persona_id (new), veto_triggered, dissent_ratio — exact key set pinned",
+    "not_on_the_record": "output content (selected_output lives only in the governed output payload), governance rights (max_cluster_fanout stays admissibility configuration — O5), delegation identity (D-8 echo lives in replay_metadata)"
+  },
+  "implementation": {
+    "modules_changed": [
+      "cognition/engine/orchestrator.py — _aggregate_consensus: consensus_aggregated trace payload gains 'selected_persona_id' (additive).",
+      "cognition/engine/orchestrator.py — _execute_cluster: metadata['consensus'] gains 'selected_persona_id', 'aggregation_mode', 'risk_level' (additive; comment records the O3 surface decision and the non-expansion of the eight-field response contract). No signature changes; no keys removed; pipeline order untouched (admissibility → validate → hooks → memory → behaviour → personas → epistemic → weights → CONSENSUS → metadata propagation → cluster execution → governance evaluation)."
+    ],
+    "declaration": "One engine module touched; it is a non-drift file (drift files cognition/governance/arbiter.py and cognition/cluster/model.py untouched — first-contact tech-lead grant still pending, §O.1/charter-eval §6 item 3; O3 does not need it). No drift, no archive, no protected-record mutation.",
+    "not_touched": [
+      "cognition/delegation/ — the ratified eight-field response contract is unmodified (design-contract posture, see above)",
+      "cognition/governance/arbiter.py and cognition/cluster/model.py (drift files — read-only)",
+      "cognition/consensus/engine.py — engine semantics untouched (O1 pins stand; O3 completes their behavioural coverage without mutation)",
+      "ChorusExecutor / surface fence (O-R9 unexercised — INTACT)",
+      "Persona execution path and chorais/ modules (S1 freeze: no chorais imports added to cognition)",
+      "cognition/engine/runtime.py (O5 carriage and O1 route materialisation untouched — direct-call pins preserved)",
+      "Batch M / Batch N records and all other tranches' records (protected; the M suites in the gate pass unmodified)",
+      "docs/architecture/, docs/design/, docs/adr/ (approval-gated; not touched)",
+      ".fugue/state/ working-state markers"
+    ]
+  },
+  "fixtures": [
+    "No new fixtures. O3 reuses the O1/O5 fixtures through the resolver: tests/fixtures/hitl_3/batch_o/o1-cluster-manifest.json (route fixtures — ungoverned, declared membership) and the o5 governed/fenced manifests remain the O5 fixtures; the O3 governed/fenced unit clusters are authored in-code (O5 harness precedent, _unit_cluster) mirroring the governed fixture's flat spec shape."
+  ],
+  "validation": {
+    "gates_declared": [
+      "O3 work-unit gate (declared scope, O-S1 honoured — no full-suite run): O3 suite + O5 suite + O1 suite + O2 suite + O4 suite + Batch M S3 delegation unit AND integration + S4 determinism/identity unit AND integration + M.5.2 request assembly + S7 CLI mode-B unit"
+    ],
+    "work_unit_gate": {
+      "result": "231 passed / 0 failed (35.89s) — reconciles exactly with the O5 gate (215) + the 16 O3 tests; includes the 16 S3/S4 integration tests",
+      "transcript": "tests/results/HITL-3/Batch-O/o3-cluster-consensus-surface-pytest.txt",
+      "declared_scope": [
+        "tests/test_hitl_3_batch_o_o3_cluster_consensus_surface.py (16 tests: TestO3ConsensusSurfaceRecord 4, TestO3CognitionOutputConsensusBehaviour 5, TestO3GovernanceCompatibleAggregation 3, TestO3DeterministicConsensusPaths 4)",
+        "tests/test_hitl_3_batch_o_o5_governance_carriage.py (O5 carriage/ceiling/posture pins — unchanged)",
+        "tests/test_hitl_3_batch_o_o1_cluster_executor.py (O1 route/consensus/governance/arbiter pins — unchanged)",
+        "tests/test_hitl_3_batch_o_o2_cluster_identity_determinism.py (O2 identity/determinism pins — unchanged)",
+        "tests/test_hitl_3_batch_o_o4_cluster_entry_wiring.py (O4 entry pins — unchanged)",
+        "tests/unit/test_hitl_3_batch_m_s3_delegation_unit.py + tests/integration/test_hitl_3_batch_m_s3_delegation_integration.py",
+        "tests/unit/test_hitl_3_batch_m_s4_determinism_identity_unit.py + tests/integration/test_hitl_3_batch_m_s4_determinism_identity_integration.py",
+        "tests/test_hitl_3_batch_m_m5s2_request_assembly.py",
+        "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py"
+      ],
+      "coverage": [
+        "First-class consensus record: exact six-key record at the engine boundary; ranked/selected agreeing with the executed output; dissent_ratio 0.0, veto False, mode 'weighted_persona', risk 'low' on the default posture",
+        "Governance-context carriage: envelope-borne risk_level ('elevated') flows into the record (aggregation is governance-context-aware; no rights expansion)",
+        "Veto-shaped record: engine-produced veto consensus driven through the real cluster stage — ranking survives, selection suppressed (record + output + cluster_executed trace event all carry the suppression)",
+        "Route↔record coherence: delegation route outputs and the engine-boundary record agree on the same consensus decision",
+        "Cognition-output behaviour completion: empty results fail loud; score→confidence fallback; score+confidence→0.0 fallback; alphabetical tiebreaks (equal score+equal dissent; all-zero); scores map covers every candidate; rationale carries total_candidates/dissent_count",
+        "Governance-compatible aggregation: record coexists with the authored governance stamp; redacted selected_output leaves the record intact (redaction changes content, not the decision); the record carries no output content and no rights (max_cluster_fanout stays admissibility configuration)",
+        "Deterministic paths: record stable across fresh pipeline runs; consensus_aggregated trace event pinned (exact five-key payload, selection carried, agreeing with the record); fresh-hub end-to-end stability (identical ranked/selected/trace_hash/envelope id); O-R10 posture (weighted_persona sole mechanism; adjudication_outcomes == {})"
+      ]
+    },
+    "not_executed": [
+      "Full test suite (O-S1 — scoped validation only)",
+      "Any provider/LLM execution (the route is prompt-level deterministic; no live provider)",
+      "ChorusExecutor unfencing / any surface change (O-R9 unexercised)",
+      "Route-level dissent sourcing / veto triggering (no recorded mandate — posture recorded, O-S8)",
+      "Arbitration capability introduction (O-R10 ordering requirement now evidenced; no arbitration activation authority recorded beyond the ordering)"
+    ]
+  },
+  "next_stream_guidance": "O3 closes with the consensus capability implemented and validated (O-R10 ordering requirement evidenced; charter-eval item 12 ADOPT delivered; C7's consensus half evidenced — the CR-11 decision was recorded before activation and consensus is now implemented and validated). Next per the O-R11 ordering: O6 — Coverage-before-activation Corpus (the execution-testing GATE: no multi-persona execution testing before the corpus exists; closure criterion C5), then O7 → O8. No implementation work begins until the tech lead accepts O3 and issues the next continuation. Open posture items for tech-lead awareness (no action required for O3 closure): (a) the consensus surface lives at the engine boundary — placing it on the eight-field response contract is a separate design-contract authority event; (b) route-level dissent sourcing (hence route-level veto triggering) has no recorded mandate; (c) O-R9 remains available but unexercised."
+}

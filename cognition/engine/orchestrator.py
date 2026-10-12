@@ -147,6 +147,7 @@ class CognitionOrchestrator:
         """
         try:
             self._validate_input(cluster_model, context)
+            self._evaluate_cluster_admissibility(cluster_model, persona_models, context)
             self._run_pre_hooks(cluster_model, context)
             self._initialise_memory(cluster_model, context)
             self._evaluate_pre_behaviour(persona_models, context)
@@ -266,6 +267,94 @@ class CognitionOrchestrator:
             event_type="validated",
             payload={"execution_id": context.execution_id, "cluster_id": cluster_model.cluster_id},
         )
+
+    def _evaluate_cluster_admissibility(
+        self,
+        cluster_model: ClusterModel,
+        persona_models: Sequence[PersonaModel],
+        context: ExecutionContext,
+    ) -> None:
+        """Cluster fan-out admissibility ceiling (Batch O O5; closure criterion C4).
+
+        The cluster execution path enforces an admissibility ceiling on the
+        intended fan-out (foundations D6-C; the ``RuntimeCeilings.
+        max_cluster_fanout`` precedent — chorais/runtime/admissibility.py,
+        engine-native literal under the S1 crossing freeze: no chorais
+        imports). This stage is the single enforcement point for every route
+        into the authoritative cluster pipeline (delegation route and CLI
+        route alike) and runs BEFORE any fan-out: a ceiling is an
+        admissibility gate, not a post-hoc observation.
+
+        Ceiling source precedence: governance rights
+        (``max_cluster_fanout`` in ``context.governance.rights`` — whether
+        envelope-borne or authored into the context by the O5 carriage) >
+        the cluster contract's authored ``governance_spec`` (flat or
+        chord-nested) > the engine default (50). A fan-out above the ceiling
+        fails loudly naming the cluster, the fan-out, the ceiling and its
+        source.
+        """
+        ceiling, ceiling_source = self._resolve_cluster_fanout_ceiling(
+            cluster_model, context
+        )
+        fan_out = len(persona_models)
+        if fan_out > ceiling:
+            raise OrchestrationError(
+                f"cluster '{cluster_model.cluster_id}@{cluster_model.version}' "
+                f"fan-out {fan_out} exceeds the admissibility ceiling {ceiling} "
+                f"(source: {ceiling_source}); reduce the declared membership "
+                "or raise the ceiling under recorded authority"
+            )
+        self.trace.record(
+            stage="evaluate_cluster_admissibility",
+            subsystem="governance",
+            event_type="cluster_admissibility_validated",
+            payload={
+                "execution_id": context.execution_id,
+                "cluster_id": cluster_model.cluster_id,
+                "fan_out": fan_out,
+                "ceiling": ceiling,
+                "ceiling_source": ceiling_source,
+            },
+        )
+
+    @staticmethod
+    def _resolve_cluster_fanout_ceiling(
+        cluster_model: ClusterModel,
+        context: ExecutionContext,
+    ) -> tuple[int, str]:
+        """Resolve the fan-out ceiling and its source (precedence: rights > spec > default)."""
+        rights = context.governance.rights
+        if isinstance(rights, Mapping) and rights.get("max_cluster_fanout") is not None:
+            return CognitionOrchestrator._validated_fanout_ceiling(
+                rights["max_cluster_fanout"], "context.governance.rights"
+            )
+        spec = cluster_model.governance_spec
+        if isinstance(spec, Mapping) and spec:
+            spec_ceiling = spec.get("max_cluster_fanout")
+            if spec_ceiling is None:
+                nested = spec.get("governance")
+                if isinstance(nested, Mapping):
+                    spec_ceiling = nested.get("max_cluster_fanout")
+            if spec_ceiling is not None:
+                return CognitionOrchestrator._validated_fanout_ceiling(
+                    spec_ceiling, "cluster.governance_spec"
+                )
+        return 50, "engine default"
+
+    @staticmethod
+    def _validated_fanout_ceiling(value: Any, source: str) -> tuple[int, str]:
+        """Validate one declared fan-out ceiling loudly (type and positivity)."""
+        if isinstance(value, bool) or not isinstance(value, int):
+            raise OrchestrationError(
+                "cluster fan-out ceiling must be an integer, got "
+                f"{type(value).__name__} (source: {source})"
+            )
+        if value <= 0:
+            raise OrchestrationError(
+                f"cluster fan-out ceiling must be positive, got {value} "
+                f"(source: {source})"
+            )
+        return value, source
 
     def _run_pre_hooks(self, cluster_model: ClusterModel, context: ExecutionContext) -> None:
         hook_result = self.hooks.run_cluster_before(cluster_model, context)
@@ -456,6 +545,7 @@ class CognitionOrchestrator:
             payload={
                 "execution_id": context.execution_id,
                 "ranked_persona_ids": list(consensus.ranked_persona_ids),
+                "selected_persona_id": consensus.selected_persona_id,
                 "veto_triggered": consensus.veto_triggered,
                 "dissent_ratio": consensus.dissent_ratio,
             },
@@ -518,11 +608,19 @@ class CognitionOrchestrator:
             cluster_id=cluster_model.cluster_id,
             output_type=str(cluster_model.config.get("output_type", "cluster_result")),
             output_payload=output_payload,
+            # Batch O O3 (consensus surface): the first-class deterministic
+            # consensus record — every field derives from the ConsensusResult
+            # (single source, no re-derivation); the delegation response
+            # contract (eight-field model, delegation-implementation-readiness.md
+            # §3.3) is not expanded by Batch O.
             metadata={
                 "consensus": {
                     "ranked_persona_ids": list(consensus.ranked_persona_ids),
+                    "selected_persona_id": consensus.selected_persona_id,
                     "dissent_ratio": consensus.dissent_ratio,
                     "veto_triggered": consensus.veto_triggered,
+                    "aggregation_mode": consensus.aggregation_mode,
+                    "risk_level": consensus.rationale.get("risk_level"),
                 },
                 "propagated": aggregated_metadata,
             },

@@ -1,0 +1,14 @@
+{
+  "cluster_id": "o1_ghost_cluster",
+  "version": "1.0.0",
+  "cognition": {},
+  "config": {
+    "output_type": "cluster_result",
+    "source": "hitl-3.batch-o.o1.fixture"
+  },
+  "persona_ids": ["ghost@9.9.9"],
+  "metadata": {
+    "source": "hitl-3.batch-o.o1.fixture",
+    "purpose": "O1 membership-loudness fixture: a cluster whose single member resolves nowhere, pinning the loud member-resolution failure that names the cluster and the member."
+  }
+}

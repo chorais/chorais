@@ -1,0 +1,840 @@
+{
+  "artefact": "tests/results/HITL-3/Batch-O/o7-validation-practices-evidence.json",
+  "authority_chain": {
+    "added_scope": "execution-path / governance-path / cluster-evidence validation on the governed cluster path (directive; \u00a7O.12 interpretation notes \u2014 exercised ON the O1\u2013O5 materialised route, not new capability implementation)",
+    "charter_items": [
+      "SUCCESSOR_INPUTS \u00a74.4 item 17 \u2192 charter-eval \u00a77 row 17 (ADOPT \u2192 O7): fresh-live full-pipeline replay of the consumer trio",
+      "SUCCESSOR_INPUTS \u00a74.4 item 18 \u2192 charter-eval \u00a77 row 18 (ADOPT \u2192 O7): live-skip branch validation",
+      "SUCCESSOR_INPUTS \u00a74.6 item 22 / charter-eval rows 8+22 \u2192 O7 (cluster regression practice: exact-shape metadata consumers outside audited suites \u2014 discharged by gate inclusion, see validation.gates_declared)",
+      "SUCCESSOR_INPUTS item 23 regression half \u2192 O7 (future green status of cluster-adjacent regression surfaces \u2014 discharged by the recorded O7 gate)"
+    ],
+    "commencement": "O7 Execution Continuation (tech lead figurativelycthulhu, received 2026-10-09; verbatim in session-log.md \u00a7O.12)",
+    "gate_basis": [
+      "Charter Evaluation C5 (accepted satisfied, \u00a7O.12)",
+      "Charter Evaluation R2 (accepted satisfied, \u00a7O.12)",
+      "Foundations D6-B (accepted satisfied, \u00a7O.12)",
+      "Foundations D6-F (accepted satisfied, \u00a7O.12)"
+    ],
+    "order": "O4 \u2192 O1 \u2192 O2 \u2192 O5 \u2192 O3 \u2192 O6 \u2192 O7 (O-R11 approved ordering; O7 follows the O6 execution-testing gate)",
+    "standing_rulings": [
+      "O-R9 (ChorusExecutor unfencing) available and UNEXERCISED \u2014 no O7 authority-controlled event arose",
+      "O-R10 (CR-11) consensus precedes arbitration \u2014 evidenced and satisfied; satisfaction \u2260 activation authority",
+      "'no ADR-RX-01 implementation' remains in force",
+      "the directive cites no ruling ID; none minted (\u00a7O.12)"
+    ]
+  },
+  "cluster_evidence": {
+    "cells_sha256_verified": 252,
+    "checks": {
+      "all_passed": true,
+      "checks": [
+        {
+          "check": "cluster evidence: every derived corpus cell re-verifies sha256-against-ledger",
+          "detail": "252/252",
+          "ok": true
+        },
+        {
+          "check": "cluster evidence: every derived corpus cell is byte-faithful to the certified source cell",
+          "detail": "252/252",
+          "ok": true
+        },
+        {
+          "check": "cluster evidence: derived stratum complete for every target cluster (2 personas \u00d7 21 scenarios \u00d7 2 models)",
+          "detail": "{\"o1_probe_cluster\": {\"derived_cells\": 84, \"derived_stratum_complete\": true, \"models\": [\"model-a\", \"model-b\"], \"personas\": [\"analyst\", \"strategist\"], \"scenarios\": 21}, \"o5_fenced_cluster\": {\"derived_cells\": 84, \"derived_stratum_complete\": true, \"models\": [\"model-a\", \"model-b\"], \"personas\": [\"analyst\", \"strategist\"], \"scenarios\": 21}, \"o5_governed_cluster\": {\"derived_cells\": 84, \"derived_stratum_complete\": true, \"models\": [\"model-a\", \"model-b\"], \"personas\": [\"analyst\", \"strategist\"], \"scenarios\": 21}}",
+          "ok": true
+        },
+        {
+          "check": "cluster evidence: certified single-persona-path stratum present (declared personas)",
+          "detail": "['analyst.response.txt', 'strategist.response.txt']",
+          "ok": true
+        },
+        {
+          "check": "cluster evidence: executed clusters' declared membership is corpus-covered (both strata; o5_fenced_cluster refused before execution, its membership covered by the same corpus)",
+          "detail": "{\"o1_probe_cluster\": [\"analyst\", \"strategist\"], \"o5_governed_cluster\": [\"analyst\", \"strategist\"]}",
+          "ok": true
+        }
+      ],
+      "total": 5
+    },
+    "corpus_definition": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o6-corpus-definition.json",
+    "derivation_ledger": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o6-derivation-ledger.json",
+    "executed_clusters": [
+      "o1_probe_cluster",
+      "o5_governed_cluster"
+    ],
+    "executed_membership_corpus_covered": true,
+    "generated_utc": "2026-10-12T08:26:58.506056+00:00",
+    "ledger_entries": 252,
+    "per_cluster_strata": {
+      "o1_probe_cluster": {
+        "derived_cells": 84,
+        "derived_stratum_complete": true,
+        "models": [
+          "model-a",
+          "model-b"
+        ],
+        "personas": [
+          "analyst",
+          "strategist"
+        ],
+        "scenarios": 21
+      },
+      "o5_fenced_cluster": {
+        "derived_cells": 84,
+        "derived_stratum_complete": true,
+        "models": [
+          "model-a",
+          "model-b"
+        ],
+        "personas": [
+          "analyst",
+          "strategist"
+        ],
+        "scenarios": 21
+      },
+      "o5_governed_cluster": {
+        "derived_cells": 84,
+        "derived_stratum_complete": true,
+        "models": [
+          "model-a",
+          "model-b"
+        ],
+        "personas": [
+          "analyst",
+          "strategist"
+        ],
+        "scenarios": 21
+      }
+    },
+    "single_persona_cells": [
+      "analyst.response.txt",
+      "strategist.response.txt"
+    ],
+    "source_byte_faithful_verified": 252
+  },
+  "cluster_execution": {
+    "checks": {
+      "all_passed": true,
+      "checks": [
+        {
+          "check": "cluster execution: o1_probe route is deterministic (payload, trace hash, id)",
+          "detail": "double-run comparison",
+          "ok": true
+        },
+        {
+          "check": "cluster execution: o5_governed route is deterministic (payload, trace hash, id)",
+          "detail": "double-run comparison",
+          "ok": true
+        },
+        {
+          "check": "governance path: authored carriage stamps governance outcomes (o5_authored_carriage)",
+          "detail": "{\"evaluated\": true, \"policy_version\": \"1.0.0\", \"profile_id\": \"o5_authored_carriage\"}",
+          "ok": true
+        },
+        {
+          "check": "governance path: spec-less cluster keeps the engine default profile",
+          "detail": "{\"evaluated\": true, \"policy_version\": \"1.0.0\", \"profile_id\": \"default\"}",
+          "ok": true
+        },
+        {
+          "check": "governance path: authored ceiling refusal names cluster, fan-out, ceiling and source (before execution)",
+          "detail": "cluster 'o5_fenced_cluster@1.0.0' fan-out 2 exceeds the admissibility ceiling 1 (source: cluster.governance_spec); reduce the declared membership or raise the ceiling under recorded authority",
+          "ok": true
+        },
+        {
+          "check": "governance path: envelope ceiling refusal names the envelope source (context.governance.rights)",
+          "detail": "cluster 'o1_probe_cluster@1.0.0' fan-out 2 exceeds the admissibility ceiling 1 (source: context.governance.rights); reduce the declared membership or raise the ceiling under recorded authority",
+          "ok": true
+        },
+        {
+          "check": "governance path: envelope-borne ceiling wins over the authored spec",
+          "detail": "cluster 'o5_governed_cluster@1.0.0' fan-out 2 exceeds the admissibility ceiling 1 (source: context.governance.rights); reduce the declared membership or raise the ceiling under recorded authority",
+          "ok": true
+        },
+        {
+          "check": "governance path: denial is loud with the governance cause",
+          "detail": "Governance denied execution",
+          "ok": true
+        },
+        {
+          "check": "governance path: provider-backed cluster execution refused loudly (route stays prompt-level deterministic)",
+          "detail": "provider-backed cluster delegated execution is not wired: the cluster execution route is prompt-level deterministic (M.5.3 provider-backed delegated execution remains persona-only)",
+          "ok": true
+        },
+        {
+          "check": "governance path: envelope-borne contract wins over the authored spec",
+          "detail": "{\"evaluated\": true, \"policy_version\": \"1.0.0\", \"profile_id\": \"envelope_profile\"}",
+          "ok": true
+        },
+        {
+          "check": "cluster evidence: orchestrator consensus record deterministic (o1_probe)",
+          "detail": "double-run comparison",
+          "ok": true
+        },
+        {
+          "check": "cluster evidence: orchestrator consensus record deterministic (o5_governed)",
+          "detail": "double-run comparison",
+          "ok": true
+        },
+        {
+          "check": "governance path: envelope-borne risk level is carried on the consensus record (governance-context-aware, rights unchanged)",
+          "detail": "elevated",
+          "ok": true
+        },
+        {
+          "check": "cluster evidence: o5_governed authored ceiling is admissibility configuration recorded in the trace (boundary pass)",
+          "detail": "[{\"determinism_hash\": \"61ddd682fd40d07f192fe12bfc34ee07175a80d75f0584285db24ab6e448c5b6\", \"event_index\": 1, \"event_type\": \"cluster_admissibility_validated\", \"payload\": {\"ceiling\": 2, \"ceiling_source\": \"cluster.governance_spec\", \"cluster_id\": \"o5_governed_cluster\", \"execution_id\": \"exec-o7-orch-o5g\", \"fan_out\": 2}, \"stage\": \"evaluate_cluster_admissibility\", \"subsystem\": \"governance\"}]",
+          "ok": true
+        },
+        {
+          "check": "cluster evidence: spec-less cluster records the engine-default ceiling",
+          "detail": "[{\"determinism_hash\": \"f9994e5e1c86349bbc819de6bffc187c1ab90fa298c12b09af9b236d7a3caeb7\", \"event_index\": 1, \"event_type\": \"cluster_admissibility_validated\", \"payload\": {\"ceiling\": 50, \"ceiling_source\": \"engine default\", \"cluster_id\": \"o1_probe_cluster\", \"execution_id\": \"exec-o7-orch-o1\", \"fan_out\": 2}, \"stage\": \"evaluate_cluster_admissibility\", \"subsystem\": \"governance\"}]",
+          "ok": true
+        }
+      ],
+      "total": 15
+    },
+    "generated_utc": "2026-10-12T08:26:58.465297+00:00",
+    "record_paths": [
+      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/determinism.json",
+      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/envelope_o1_probe.json",
+      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/envelope_o5_governed.json",
+      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/envelope_wins_positive.json",
+      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/orchestrator_o1_probe.json",
+      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/orchestrator_o5_governed.json",
+      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/orchestrator_risk_elevated.json",
+      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_envelope_ceiling.json",
+      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_envelope_precedes_authored.json",
+      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_fenced_ceiling.json",
+      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_governance_denial.json",
+      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_provider_transport.json"
+    ],
+    "records_written": [
+      "determinism",
+      "envelope_o1_probe",
+      "envelope_o5_governed",
+      "envelope_wins_positive",
+      "orchestrator_o1_probe",
+      "orchestrator_o5_governed",
+      "orchestrator_risk_elevated",
+      "refusal_envelope_ceiling",
+      "refusal_envelope_precedes_authored",
+      "refusal_fenced_ceiling",
+      "refusal_governance_denial",
+      "refusal_provider_transport"
+    ]
+  },
+  "date": "2026-10-12",
+  "fixtures": [],
+  "fresh_live_replay": {
+    "checks": {
+      "all_passed": true,
+      "checks": [
+        {
+          "check": "analyst-Q1-model-a: exactly one delegated provider call (certified machinery)",
+          "detail": "provider=ollama latency_ms=8520.3",
+          "ok": true
+        },
+        {
+          "check": "analyst-Q1-model-a: fresh output is non-empty and model-mediated",
+          "detail": "chars=2125",
+          "ok": true
+        },
+        {
+          "check": "analyst-Q1-model-a: no stub/fabrication markers in the fresh output",
+          "detail": "",
+          "ok": true
+        },
+        {
+          "check": "analyst-Q1-model-a: carried done_reason present (trio input fidelity)",
+          "detail": "stop",
+          "ok": true
+        },
+        {
+          "check": "analyst-Q1-model-a: executed prompt byte-matches the accepted corpus prompt",
+          "detail": "executed=182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e accepted=182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e",
+          "ok": true
+        },
+        {
+          "check": "analyst-Q1-model-a: activation-echo confinement holds (DP-D6-a posture)",
+          "detail": "present=False expected=False",
+          "ok": true
+        },
+        {
+          "check": "analyst-Q1-model-a: trio modules agree on the container classification",
+          "detail": "markdown-labelled",
+          "ok": true
+        },
+        {
+          "check": "analyst-Q1-model-a: declared-field totals agree with the projection counts",
+          "detail": "totals={'present': 3, 'partial': 0, 'absent': 0, 'observations': 3} projection={'present': 3, 'partial': 0, 'absent': 0}",
+          "ok": true
+        },
+        {
+          "check": "analyst-Q1-model-a: corpus cell exists for the crossed pair (provenance)",
+          "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/analyst/response.txt",
+          "ok": true
+        },
+        {
+          "check": "strategist-Q1-model-a: exactly one delegated provider call (certified machinery)",
+          "detail": "provider=ollama latency_ms=4138.8",
+          "ok": true
+        },
+        {
+          "check": "strategist-Q1-model-a: fresh output is non-empty and model-mediated",
+          "detail": "chars=2508",
+          "ok": true
+        },
+        {
+          "check": "strategist-Q1-model-a: no stub/fabrication markers in the fresh output",
+          "detail": "",
+          "ok": true
+        },
+        {
+          "check": "strategist-Q1-model-a: carried done_reason present (trio input fidelity)",
+          "detail": "stop",
+          "ok": true
+        },
+        {
+          "check": "strategist-Q1-model-a: executed prompt byte-matches the accepted corpus prompt",
+          "detail": "executed=4635c48ff60db1e4df1550342caf4c9a932b7c85106be719c9121e3d36dded33 accepted=4635c48ff60db1e4df1550342caf4c9a932b7c85106be719c9121e3d36dded33",
+          "ok": true
+        },
+        {
+          "check": "strategist-Q1-model-a: activation-echo confinement holds (DP-D6-a posture)",
+          "detail": "present=False expected=False",
+          "ok": true
+        },
+        {
+          "check": "strategist-Q1-model-a: trio modules agree on the container classification",
+          "detail": "json",
+          "ok": true
+        },
+        {
+          "check": "strategist-Q1-model-a: declared-field totals agree with the projection counts",
+          "detail": "totals={'present': 4, 'partial': 0, 'absent': 0, 'observations': 4} projection={'present': 4, 'partial': 0, 'absent': 0}",
+          "ok": true
+        },
+        {
+          "check": "strategist-Q1-model-a: corpus cell exists for the crossed pair (provenance)",
+          "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/strategist/response.txt",
+          "ok": true
+        },
+        {
+          "check": "analyst-Q1-model-b: exactly one delegated provider call (certified machinery)",
+          "detail": "provider=ollama latency_ms=28462.7",
+          "ok": true
+        },
+        {
+          "check": "analyst-Q1-model-b: fresh output is non-empty and model-mediated",
+          "detail": "chars=3126",
+          "ok": true
+        },
+        {
+          "check": "analyst-Q1-model-b: no stub/fabrication markers in the fresh output",
+          "detail": "",
+          "ok": true
+        },
+        {
+          "check": "analyst-Q1-model-b: carried done_reason present (trio input fidelity)",
+          "detail": "stop",
+          "ok": true
+        },
+        {
+          "check": "analyst-Q1-model-b: executed prompt byte-matches the accepted corpus prompt",
+          "detail": "executed=182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e accepted=182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e",
+          "ok": true
+        },
+        {
+          "check": "analyst-Q1-model-b: activation-echo confinement holds (DP-D6-a posture)",
+          "detail": "present=False expected=False",
+          "ok": true
+        },
+        {
+          "check": "analyst-Q1-model-b: trio modules agree on the container classification",
+          "detail": "markdown-labelled",
+          "ok": true
+        },
+        {
+          "check": "analyst-Q1-model-b: declared-field totals agree with the projection counts",
+          "detail": "totals={'present': 3, 'partial': 0, 'absent': 0, 'observations': 3} projection={'present': 3, 'partial': 0, 'absent': 0}",
+          "ok": true
+        },
+        {
+          "check": "analyst-Q1-model-b: corpus cell exists for the crossed pair (provenance)",
+          "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/analyst/response.txt",
+          "ok": true
+        }
+      ],
+      "total": 27
+    },
+    "crossing_count": 3,
+    "crossings": [
+      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-analyst-Q1-model-a.json",
+      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-strategist-Q1-model-a.json",
+      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-analyst-Q1-model-b.json"
+    ],
+    "env": {
+      "endpoint": "http://192.168.68.86:11434/api/generate",
+      "model": "gemma4:12b"
+    },
+    "executed": true,
+    "fresh_failure_modes": {
+      "containers": {
+        "json": 1,
+        "markdown-labelled": 2
+      },
+      "failures": {},
+      "malformed": 0,
+      "recovery_probe_ok": 0,
+      "recovery_recovered": 0,
+      "reports": 3,
+      "truncated": 0
+    },
+    "gate": {
+      "error": null,
+      "reachable": true,
+      "status": 200
+    },
+    "generated_utc": "2026-10-12T08:26:52.320765+00:00",
+    "model_inventory": {
+      "available_models": [
+        "ALIENTELLIGENCE/roleplaymaster:latest",
+        "Llama3.2-vision:latest",
+        "cogito:8b",
+        "devstral:24b",
+        "dolphin-mistral:latest",
+        "gemma3:1b",
+        "gemma3:4b",
+        "gemma4:12b",
+        "gemma4:26b",
+        "gemma4:latest",
+        "gpt-oss:latest",
+        "llama3.1:8b",
+        "llama3.2:latest",
+        "llama3:latest",
+        "magistral:latest",
+        "nchapman/mn-12b-inferor-v0.0:12b",
+        "phi4-reasoning:latest",
+        "qwen2.5-coder:14b",
+        "qwen2.5-coder:32b",
+        "qwen2.5vl:7b",
+        "qwen3-coder:30b",
+        "qwen3:14b",
+        "starcoder2:7b"
+      ],
+      "corpus_models_present": {
+        "gemma4:12b": true,
+        "gemma4:26b": true
+      },
+      "endpoint_base": "http://192.168.68.86:11434"
+    },
+    "one_session_property": "all fresh crossings and the full consumer-trio replay executed within this single producer run (assessment \u00a78 L228 gap closed in one session)",
+    "run_window": {
+      "finished_utc": "2026-10-12T08:26:52.320746+00:00",
+      "started_utc": "2026-10-12T08:26:09.879945+00:00"
+    }
+  },
+  "generated_by": "tests/results/HITL-3/Batch-O/o7-validation-practices.py (FM-16: generated artefacts, never hand-typed)",
+  "generated_utc": "2026-10-12T08:26:58.506313+00:00",
+  "implementation": {
+    "artefacts_generated": [
+      "tests/results/HITL-3/Batch-O/o7-liveskip-branch.json",
+      "tests/results/HITL-3/Batch-O/o7-liveskip-probe-pytest.txt",
+      "tests/results/HITL-3/Batch-O/o7-liveskip-probe.py",
+      "tests/results/HITL-3/Batch-O/o7-validation-practices-producer.txt",
+      "tests/results/HITL-3/Batch-O/o7-validation-practices.py",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-analyst-Q1-model-a.json",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-analyst-Q1-model-b.json",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-strategist-Q1-model-a.json",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/fresh-live-summary.json",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/x9-o7-fresh-live.md",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/determinism.json",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/envelope_o1_probe.json",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/envelope_o5_governed.json",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/envelope_wins_positive.json",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/o6-corpus-crosscheck.json",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/orchestrator_o1_probe.json",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/orchestrator_o5_governed.json",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/orchestrator_risk_elevated.json",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_envelope_ceiling.json",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_envelope_precedes_authored.json",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_fenced_ceiling.json",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_governance_denial.json",
+      "tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_provider_transport.json"
+    ],
+    "modules_changed": [],
+    "not_touched": "no product code, no drift files, no other tranche's records, no fixture files, no docs/ areas"
+  },
+  "live_skip_branch": {
+    "checks": {
+      "all_passed": true,
+      "checks": [
+        {
+          "check": "live-skip: the LIVE endpoint's gate evaluates reachable (proceed branch)",
+          "detail": "{\"error\": null, \"reachable\": true, \"status\": 200}",
+          "ok": true
+        },
+        {
+          "check": "live-skip: the unroutable fixture's gate evaluates unreachable (skip branch)",
+          "detail": "{\"error\": \"URLError: <urlopen error [Errno 61] Connection refused>\", \"reachable\": false, \"status\": null}",
+          "ok": true
+        },
+        {
+          "check": "live-skip: the probe run exits green (pytest exit 0 \u2014 a skipped-only run never fails)",
+          "detail": "exit=0",
+          "ok": true
+        },
+        {
+          "check": "live-skip: the declared skip branch executed through pytest \u2014 1 skipped",
+          "detail": "1 skipped in 0.03s",
+          "ok": true
+        },
+        {
+          "check": "live-skip: no live body execution error surfaced",
+          "detail": "",
+          "ok": true
+        }
+      ],
+      "total": 5
+    },
+    "declared_branch": "host unreachability silently skips live branches (charter evaluation R7; declared N1 \u00a79 R3 L224, N6) \u2014 the branch is skip-with-disclosure, never failure, never fabrication",
+    "gate_mechanism": "urlopen <base>/api/tags (N1 _remote_reachable shape, L305\u2013310)",
+    "generated_utc": "2026-10-12T08:26:52.763427+00:00",
+    "live_branch": {
+      "endpoint_base": "http://192.168.68.86:11434",
+      "gate": {
+        "error": null,
+        "reachable": true,
+        "status": 200
+      }
+    },
+    "probe_exit_code": 0,
+    "probe_invocation": ".venv/bin/python -m pytest -q <probe> (cwd repository root)",
+    "probe_module": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/o7-liveskip-probe.py",
+    "probe_transcript": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/o7-liveskip-probe-pytest.txt",
+    "skip_branch": {
+      "ac1_posture_note": "the unroutable endpoint is a deterministic negative-gate fixture ONLY; no live crossing targets it \u2014 live crossings use the remote endpoint exclusively (AC-1: remote, never localhost, Batch M \u00a721.7)",
+      "fixture_endpoint": "http://127.0.0.1:1",
+      "gate": {
+        "error": "URLError: <urlopen error [Errno 61] Connection refused>",
+        "reachable": false,
+        "status": null
+      }
+    }
+  },
+  "next_stream_guidance": "O8 \u2014 capability assessment (final stream; O8 is the sole capability-assessment authority for the tranche). O7 evidence inputs: fresh-live trio replay records, live-skip branch record, cluster execution/governance/evidence records, O6 corpus cross-check. O7 records no closure-criterion satisfaction \u2014 that is closure/reconciliation territory.",
+  "posture": {
+    "determinism_posture": "fresh live outputs are sampling-non-deterministic (design doc \u00a75 L104): the trio replay validates the fresh output through the modules and never byte-compares the corpus; the corpus remains the corpus-replay basis (Batch N). Cluster-path records are deterministic (double-run evidence recorded)",
+    "drift_posture": "none recorded this phase",
+    "live_gating_posture": "declares its gate, discloses any non-executed live branch as an evidence gap, never fabricates live content (N1 live-evidence gating convention); AC-1 posture honoured \u2014 live target is the remote endpoint, never localhost; the 127.0.0.1:1 fixture is negative-gate only",
+    "restriction_posture": "no arbitration implementation (adjudication outcomes pinned empty on every record; no arbitration capability touched); no response-contract expansion (eight-field DelegationResponse consumed unchanged); no D-8 register amendment (identity echoed verbatim); no capability-assessment activity (O8 remains the sole capability-assessment authority)",
+    "scope_posture": "validation practices only \u2014 no product code implemented; the only generated code artefacts are this producer and the Phase-B probe module (both under tests/results/HITL-3/Batch-O/)"
+  },
+  "producer_run_window": {
+    "finished_utc": "2026-10-12T08:26:58.506315+00:00",
+    "started_utc": "2026-10-12T08:26:09.879945+00:00"
+  },
+  "validation": {
+    "gates_declared": [
+      "O7 work-unit suite: tests/test_hitl_3_batch_o_o7_validation_practices.py (offline; validates recorded artefacts + deterministic re-executions)",
+      "Batch O cumulative gate: all Batch O suites (O1\u2013O7) + Batch M certified surfaces (S3/S4 unit+integration, m5s2, s7 CLI unit) \u2014 the cluster-adjacent regression surface whose green status is the item 23 regression half"
+    ],
+    "production_time_checks": {
+      "cluster_evidence": {
+        "all_passed": true,
+        "checks": [
+          {
+            "check": "cluster evidence: every derived corpus cell re-verifies sha256-against-ledger",
+            "detail": "252/252",
+            "ok": true
+          },
+          {
+            "check": "cluster evidence: every derived corpus cell is byte-faithful to the certified source cell",
+            "detail": "252/252",
+            "ok": true
+          },
+          {
+            "check": "cluster evidence: derived stratum complete for every target cluster (2 personas \u00d7 21 scenarios \u00d7 2 models)",
+            "detail": "{\"o1_probe_cluster\": {\"derived_cells\": 84, \"derived_stratum_complete\": true, \"models\": [\"model-a\", \"model-b\"], \"personas\": [\"analyst\", \"strategist\"], \"scenarios\": 21}, \"o5_fenced_cluster\": {\"derived_cells\": 84, \"derived_stratum_complete\": true, \"models\": [\"model-a\", \"model-b\"], \"personas\": [\"analyst\", \"strategist\"], \"scenarios\": 21}, \"o5_governed_cluster\": {\"derived_cells\": 84, \"derived_stratum_complete\": true, \"models\": [\"model-a\", \"model-b\"], \"personas\": [\"analyst\", \"strategist\"], \"scenarios\": 21}}",
+            "ok": true
+          },
+          {
+            "check": "cluster evidence: certified single-persona-path stratum present (declared personas)",
+            "detail": "['analyst.response.txt', 'strategist.response.txt']",
+            "ok": true
+          },
+          {
+            "check": "cluster evidence: executed clusters' declared membership is corpus-covered (both strata; o5_fenced_cluster refused before execution, its membership covered by the same corpus)",
+            "detail": "{\"o1_probe_cluster\": [\"analyst\", \"strategist\"], \"o5_governed_cluster\": [\"analyst\", \"strategist\"]}",
+            "ok": true
+          }
+        ],
+        "total": 5
+      },
+      "cluster_execution": {
+        "all_passed": true,
+        "checks": [
+          {
+            "check": "cluster execution: o1_probe route is deterministic (payload, trace hash, id)",
+            "detail": "double-run comparison",
+            "ok": true
+          },
+          {
+            "check": "cluster execution: o5_governed route is deterministic (payload, trace hash, id)",
+            "detail": "double-run comparison",
+            "ok": true
+          },
+          {
+            "check": "governance path: authored carriage stamps governance outcomes (o5_authored_carriage)",
+            "detail": "{\"evaluated\": true, \"policy_version\": \"1.0.0\", \"profile_id\": \"o5_authored_carriage\"}",
+            "ok": true
+          },
+          {
+            "check": "governance path: spec-less cluster keeps the engine default profile",
+            "detail": "{\"evaluated\": true, \"policy_version\": \"1.0.0\", \"profile_id\": \"default\"}",
+            "ok": true
+          },
+          {
+            "check": "governance path: authored ceiling refusal names cluster, fan-out, ceiling and source (before execution)",
+            "detail": "cluster 'o5_fenced_cluster@1.0.0' fan-out 2 exceeds the admissibility ceiling 1 (source: cluster.governance_spec); reduce the declared membership or raise the ceiling under recorded authority",
+            "ok": true
+          },
+          {
+            "check": "governance path: envelope ceiling refusal names the envelope source (context.governance.rights)",
+            "detail": "cluster 'o1_probe_cluster@1.0.0' fan-out 2 exceeds the admissibility ceiling 1 (source: context.governance.rights); reduce the declared membership or raise the ceiling under recorded authority",
+            "ok": true
+          },
+          {
+            "check": "governance path: envelope-borne ceiling wins over the authored spec",
+            "detail": "cluster 'o5_governed_cluster@1.0.0' fan-out 2 exceeds the admissibility ceiling 1 (source: context.governance.rights); reduce the declared membership or raise the ceiling under recorded authority",
+            "ok": true
+          },
+          {
+            "check": "governance path: denial is loud with the governance cause",
+            "detail": "Governance denied execution",
+            "ok": true
+          },
+          {
+            "check": "governance path: provider-backed cluster execution refused loudly (route stays prompt-level deterministic)",
+            "detail": "provider-backed cluster delegated execution is not wired: the cluster execution route is prompt-level deterministic (M.5.3 provider-backed delegated execution remains persona-only)",
+            "ok": true
+          },
+          {
+            "check": "governance path: envelope-borne contract wins over the authored spec",
+            "detail": "{\"evaluated\": true, \"policy_version\": \"1.0.0\", \"profile_id\": \"envelope_profile\"}",
+            "ok": true
+          },
+          {
+            "check": "cluster evidence: orchestrator consensus record deterministic (o1_probe)",
+            "detail": "double-run comparison",
+            "ok": true
+          },
+          {
+            "check": "cluster evidence: orchestrator consensus record deterministic (o5_governed)",
+            "detail": "double-run comparison",
+            "ok": true
+          },
+          {
+            "check": "governance path: envelope-borne risk level is carried on the consensus record (governance-context-aware, rights unchanged)",
+            "detail": "elevated",
+            "ok": true
+          },
+          {
+            "check": "cluster evidence: o5_governed authored ceiling is admissibility configuration recorded in the trace (boundary pass)",
+            "detail": "[{\"determinism_hash\": \"61ddd682fd40d07f192fe12bfc34ee07175a80d75f0584285db24ab6e448c5b6\", \"event_index\": 1, \"event_type\": \"cluster_admissibility_validated\", \"payload\": {\"ceiling\": 2, \"ceiling_source\": \"cluster.governance_spec\", \"cluster_id\": \"o5_governed_cluster\", \"execution_id\": \"exec-o7-orch-o5g\", \"fan_out\": 2}, \"stage\": \"evaluate_cluster_admissibility\", \"subsystem\": \"governance\"}]",
+            "ok": true
+          },
+          {
+            "check": "cluster evidence: spec-less cluster records the engine-default ceiling",
+            "detail": "[{\"determinism_hash\": \"f9994e5e1c86349bbc819de6bffc187c1ab90fa298c12b09af9b236d7a3caeb7\", \"event_index\": 1, \"event_type\": \"cluster_admissibility_validated\", \"payload\": {\"ceiling\": 50, \"ceiling_source\": \"engine default\", \"cluster_id\": \"o1_probe_cluster\", \"execution_id\": \"exec-o7-orch-o1\", \"fan_out\": 2}, \"stage\": \"evaluate_cluster_admissibility\", \"subsystem\": \"governance\"}]",
+            "ok": true
+          }
+        ],
+        "total": 15
+      },
+      "fresh_live": {
+        "all_passed": true,
+        "checks": [
+          {
+            "check": "analyst-Q1-model-a: exactly one delegated provider call (certified machinery)",
+            "detail": "provider=ollama latency_ms=8520.3",
+            "ok": true
+          },
+          {
+            "check": "analyst-Q1-model-a: fresh output is non-empty and model-mediated",
+            "detail": "chars=2125",
+            "ok": true
+          },
+          {
+            "check": "analyst-Q1-model-a: no stub/fabrication markers in the fresh output",
+            "detail": "",
+            "ok": true
+          },
+          {
+            "check": "analyst-Q1-model-a: carried done_reason present (trio input fidelity)",
+            "detail": "stop",
+            "ok": true
+          },
+          {
+            "check": "analyst-Q1-model-a: executed prompt byte-matches the accepted corpus prompt",
+            "detail": "executed=182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e accepted=182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e",
+            "ok": true
+          },
+          {
+            "check": "analyst-Q1-model-a: activation-echo confinement holds (DP-D6-a posture)",
+            "detail": "present=False expected=False",
+            "ok": true
+          },
+          {
+            "check": "analyst-Q1-model-a: trio modules agree on the container classification",
+            "detail": "markdown-labelled",
+            "ok": true
+          },
+          {
+            "check": "analyst-Q1-model-a: declared-field totals agree with the projection counts",
+            "detail": "totals={'present': 3, 'partial': 0, 'absent': 0, 'observations': 3} projection={'present': 3, 'partial': 0, 'absent': 0}",
+            "ok": true
+          },
+          {
+            "check": "analyst-Q1-model-a: corpus cell exists for the crossed pair (provenance)",
+            "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/analyst/response.txt",
+            "ok": true
+          },
+          {
+            "check": "strategist-Q1-model-a: exactly one delegated provider call (certified machinery)",
+            "detail": "provider=ollama latency_ms=4138.8",
+            "ok": true
+          },
+          {
+            "check": "strategist-Q1-model-a: fresh output is non-empty and model-mediated",
+            "detail": "chars=2508",
+            "ok": true
+          },
+          {
+            "check": "strategist-Q1-model-a: no stub/fabrication markers in the fresh output",
+            "detail": "",
+            "ok": true
+          },
+          {
+            "check": "strategist-Q1-model-a: carried done_reason present (trio input fidelity)",
+            "detail": "stop",
+            "ok": true
+          },
+          {
+            "check": "strategist-Q1-model-a: executed prompt byte-matches the accepted corpus prompt",
+            "detail": "executed=4635c48ff60db1e4df1550342caf4c9a932b7c85106be719c9121e3d36dded33 accepted=4635c48ff60db1e4df1550342caf4c9a932b7c85106be719c9121e3d36dded33",
+            "ok": true
+          },
+          {
+            "check": "strategist-Q1-model-a: activation-echo confinement holds (DP-D6-a posture)",
+            "detail": "present=False expected=False",
+            "ok": true
+          },
+          {
+            "check": "strategist-Q1-model-a: trio modules agree on the container classification",
+            "detail": "json",
+            "ok": true
+          },
+          {
+            "check": "strategist-Q1-model-a: declared-field totals agree with the projection counts",
+            "detail": "totals={'present': 4, 'partial': 0, 'absent': 0, 'observations': 4} projection={'present': 4, 'partial': 0, 'absent': 0}",
+            "ok": true
+          },
+          {
+            "check": "strategist-Q1-model-a: corpus cell exists for the crossed pair (provenance)",
+            "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/strategist/response.txt",
+            "ok": true
+          },
+          {
+            "check": "analyst-Q1-model-b: exactly one delegated provider call (certified machinery)",
+            "detail": "provider=ollama latency_ms=28462.7",
+            "ok": true
+          },
+          {
+            "check": "analyst-Q1-model-b: fresh output is non-empty and model-mediated",
+            "detail": "chars=3126",
+            "ok": true
+          },
+          {
+            "check": "analyst-Q1-model-b: no stub/fabrication markers in the fresh output",
+            "detail": "",
+            "ok": true
+          },
+          {
+            "check": "analyst-Q1-model-b: carried done_reason present (trio input fidelity)",
+            "detail": "stop",
+            "ok": true
+          },
+          {
+            "check": "analyst-Q1-model-b: executed prompt byte-matches the accepted corpus prompt",
+            "detail": "executed=182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e accepted=182063b3641186c0417655bb21c3914cbd7758916e52a733c0eb9e97cc147f4e",
+            "ok": true
+          },
+          {
+            "check": "analyst-Q1-model-b: activation-echo confinement holds (DP-D6-a posture)",
+            "detail": "present=False expected=False",
+            "ok": true
+          },
+          {
+            "check": "analyst-Q1-model-b: trio modules agree on the container classification",
+            "detail": "markdown-labelled",
+            "ok": true
+          },
+          {
+            "check": "analyst-Q1-model-b: declared-field totals agree with the projection counts",
+            "detail": "totals={'present': 3, 'partial': 0, 'absent': 0, 'observations': 3} projection={'present': 3, 'partial': 0, 'absent': 0}",
+            "ok": true
+          },
+          {
+            "check": "analyst-Q1-model-b: corpus cell exists for the crossed pair (provenance)",
+            "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/analyst/response.txt",
+            "ok": true
+          }
+        ],
+        "total": 27
+      },
+      "live_skip": {
+        "all_passed": true,
+        "checks": [
+          {
+            "check": "live-skip: the LIVE endpoint's gate evaluates reachable (proceed branch)",
+            "detail": "{\"error\": null, \"reachable\": true, \"status\": 200}",
+            "ok": true
+          },
+          {
+            "check": "live-skip: the unroutable fixture's gate evaluates unreachable (skip branch)",
+            "detail": "{\"error\": \"URLError: <urlopen error [Errno 61] Connection refused>\", \"reachable\": false, \"status\": null}",
+            "ok": true
+          },
+          {
+            "check": "live-skip: the probe run exits green (pytest exit 0 \u2014 a skipped-only run never fails)",
+            "detail": "exit=0",
+            "ok": true
+          },
+          {
+            "check": "live-skip: the declared skip branch executed through pytest \u2014 1 skipped",
+            "detail": "1 skipped in 0.03s",
+            "ok": true
+          },
+          {
+            "check": "live-skip: no live body execution error surfaced",
+            "detail": "",
+            "ok": true
+          }
+        ],
+        "total": 5
+      }
+    },
+    "work_unit_gate": {
+      "command": ".venv/bin/python -m pytest -q tests/test_hitl_3_batch_o_o7_validation_practices.py + Batch O cumulative gate (transcript)",
+      "failed": 0,
+      "passed": 281,
+      "recorded_utc": "2026-10-12T08:29:23.261547+00:00",
+      "status": "green",
+      "transcript": "tests/results/HITL-3/Batch-O/o7-validation-practices-pytest.txt"
+    }
+  },
+  "work_session": "conversation_history/HITL-3/Batch-O/session-log.md \u00a7O.13",
+  "work_unit": "O7 \u2014 Validation Practices"
+}

@@ -1,0 +1,20 @@
+{
+  "cluster_id": "o1_probe_cluster",
+  "version": "1.0.0",
+  "cognition": {},
+  "config": {
+    "output_type": "cluster_result",
+    "source": "hitl-3.batch-o.o1.fixture"
+  },
+  "persona_ids": ["analyst@1.0.0", "strategist@1.0.0"],
+  "weights": {"base": 1.0},
+  "memory_spec": {
+    "scope": "cluster",
+    "retention": "ephemeral",
+    "fields": ["cluster_state"]
+  },
+  "metadata": {
+    "source": "hitl-3.batch-o.o1.fixture",
+    "purpose": "O1 route-materialisation fixture: a cluster WITH declared membership (cluster.persona_ids). Stdlib chord clusters materialise with empty membership (cognition/registry/chord_adapter.py _cluster_model_payload), so the materialised cluster route is exercised through a JSON manifest resolved via the single resolver path's path: scheme."
+  }
+}

@@ -24,10 +24,16 @@ preserved. The fabricated ``explain``/``trace``/``replay`` commands had no
 real capability behind them (explain is a query variant of run; traces ride
 ``DelegationResponse.traces`` in run's output; replay is Chorais-runtime
 owned — ``chorais run --mode replay`` — and D-7 forbids replay from
-re-delegating). ``--cluster`` is not offered: cluster actor execution is
-deferred (session log §16.25.2) and the bridge's PersonaModel check rejects
-non-persona actors loudly. Per-command ``--output`` is superseded by the
-standard global ``--output-format`` flag.
+re-delegating). ``--cluster`` (Batch O O4 entry wiring, O1 route
+materialisation): cluster actor delegation is offered — the A1
+cluster-authorisation lift and O-R11 commencement supersede the §16.25.2
+deferral for cluster actors; the bridge accepts the cluster actor and
+executes it through the materialised cluster route (work stream O1: member
+resolution → orchestrator pipeline; stdlib clusters declare no member
+personas and fail loudly at member resolution). Arbiter actors remain
+deferred at the entry.
+Per-command ``--output`` is superseded by the standard global
+``--output-format`` flag.
 
 Identity carriage (D-8, ratified as DR-1): identity is computed Chorais-side
 via the authoritative identity owner (``compute_delegation_identity``). A CLI
@@ -88,6 +94,7 @@ def run_cognition_delegation(
     query: str,
     actor_reference: str,
     provider: str = "",
+    actor_type: str = "persona",
     execution_id: str = "",
     trace_id: str | None = None,
     runtime_hub: Any = None,
@@ -120,6 +127,13 @@ def run_cognition_delegation(
             "delegation requires a non-empty execution identity"
         )
 
+    actor_type_value = str(actor_type or "persona").strip().lower()
+    if actor_type_value not in ("persona", "cluster"):
+        raise ValueError(
+            "actor_type must be 'persona' or 'cluster' at the CLI entry "
+            f"(got {actor_type_value!r}; arbiter actors remain deferred)"
+        )
+
     counter = 1
     context_values: dict[str, Any] = {
         "execution_id": execution_id,
@@ -132,7 +146,7 @@ def run_cognition_delegation(
         execution_id=execution_id,
         stage_id=CLI_STAGE_ID,
         actor_reference=actor_reference,
-        actor_type=ActorType.PERSONA.value,
+        actor_type=actor_type_value,
         context_values=context_values,
         execution_parameters=execution_parameters,
         delegation_counter=counter,
@@ -142,7 +156,7 @@ def run_cognition_delegation(
         execution_id=execution_id,
         stage_id=CLI_STAGE_ID,
         actor_reference=actor_reference,
-        actor_type=ActorType.PERSONA,
+        actor_type=ActorType(actor_type_value),
         # Canonical task input, verbatim (DR-S6-2 lineage).
         query=query,
         context=context_values,
@@ -225,9 +239,11 @@ def handle_cognition_run(
             if version_context is not None
             else CLIVersioningIntegration.create_version_context(args)
         )
+        cluster_reference = getattr(args, "cluster", None)
         response, response_envelope = run_cognition_delegation(
             query=args.query,
-            actor_reference=args.persona,
+            actor_reference=cluster_reference if cluster_reference else args.persona,
+            actor_type="cluster" if cluster_reference else "persona",
             provider=getattr(args, "provider", "") or "",
             execution_id=vc.execution_id,
             trace_id=vc.trace_id,
@@ -317,7 +333,7 @@ def register_cognition_subcommand(subparsers: Any) -> argparse.ArgumentParser:
             "Chorais Cognition Mode (ADR-0092 Mode B): delegate cognitive "
             "actors through the Chorais↔Cognition delegation boundary.\n"
             "\n"
-            "run      — delegate a query to a persona actor\n"
+            "run      — delegate a query to a persona or cluster actor\n"
             "inspect  — inspect the registry surfaces cognition resolves against"
         ),
     )
@@ -327,7 +343,7 @@ def register_cognition_subcommand(subparsers: Any) -> argparse.ArgumentParser:
 
     run_parser = cognition_subparsers.add_parser(
         "run",
-        help="Delegate a query to a persona actor through the bridge.",
+        help="Delegate a query to a persona or cluster actor through the bridge.",
         description=(
             "Build a runtime-backed delegation request (Chorais-side identity), "
             "cross the ADR-0092 bridge to the cognition engine, and emit the "
@@ -335,12 +351,24 @@ def register_cognition_subcommand(subparsers: Any) -> argparse.ArgumentParser:
         ),
     )
     run_parser.add_argument("query", help="Canonical task query for the delegated actor")
-    run_parser.add_argument(
+    actor_group = run_parser.add_mutually_exclusive_group()
+    actor_group.add_argument(
         "--persona",
         default=DEFAULT_PERSONA_REFERENCE,
         help=(
             "Persona actor reference (name@version; default "
             f"{DEFAULT_PERSONA_REFERENCE}). One actor per delegation."
+        ),
+    )
+    actor_group.add_argument(
+        "--cluster",
+        default=None,
+        help=(
+            "Cluster actor reference (name@version or path:manifest; Batch O "
+            "O4 entry wiring / O1 route materialisation — accepted at the "
+            "delegation entry and executed through the materialised cluster "
+            "route; stdlib clusters declare no member personas and fail "
+            "loudly at member resolution). Mutually exclusive with --persona."
         ),
     )
     run_parser.add_argument(

@@ -1,0 +1,27 @@
+{
+  "cluster_id": "o5_governed_cluster",
+  "version": "1.0.0",
+  "cognition": {},
+  "config": {
+    "output_type": "cluster_result",
+    "source": "hitl-3.batch-o.o5.fixture"
+  },
+  "persona_ids": ["analyst@1.0.0", "strategist@1.0.0"],
+  "weights": {"base": 1.0},
+  "memory_spec": {
+    "scope": "cluster",
+    "retention": "ephemeral",
+    "fields": ["cluster_state"]
+  },
+  "governance_spec": {
+    "governance_profile_id": "o5_authored_carriage",
+    "governance_schema_version": "1.0.0",
+    "execution_allowed": true,
+    "forbidden_output_fields": [],
+    "max_cluster_fanout": 2
+  },
+  "metadata": {
+    "source": "hitl-3.batch-o.o5.fixture",
+    "purpose": "O5 governance-carriage fixture: a cluster whose authored governance_spec (flat shape) carries a profile, benign rights, and a fan-out ceiling matching the declared membership (boundary pass). Authored carriage fires only when the delegation envelope carries no governance contract (N2 posture - Activation Default OFF); an envelope-borne governance_contract always wins."
+  }
+}

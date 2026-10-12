@@ -1,0 +1,19 @@
+**Input Payload:** {"query": "Explain delegated cognition."}
+**Persona ID:** analyst
+
+**Argument:**
+Delegated cognition refers to a structural framework in which a primary agent (the "host") offloads specific cognitive tasks, processing requirements, or decision-making sub-routines to a secondary agent or specialized system (the "delegate"). This is not merely a transfer of information, but a functional distribution of cognitive load.
+
+The mechanism operates through three primary structural layers:
+
+1.  **Task Decomposition:** The host identifies a complex objective and decomposes it into discrete, manageable sub-tasks. This reduces the computational or mental overhead required for the host to maintain the entire state of the problem simultaneously.
+2.  **Specialization and Execution:** The delegate—which may be a specialized software module, a human expert, or a sub-process—executes the specific sub-task using optimized logic or domain-specific knowledge. This allows for higher precision in the specific domain of the delegate.
+3.  **Integration and Synthesis:** The host receives the output of the delegate and integrates it back into the primary cognitive model. The host remains responsible for the final synthesis and the overarching goal, while the delegate handles the "how" of the specific sub-component.
+
+In computational systems, this is analogous to modular programming or microservices, where a central controller manages the flow of data while specialized nodes perform the heavy lifting. In biological or social systems, it manifests as the division of labor, where individuals or organs specialize in specific functions to optimize the survival or output of the collective entity.
+
+**Confidence:** 0.95
+
+**Dissent:**
+1.  **Agency Ambiguity:** Critics may argue that "delegation" implies a clear hierarchy of agency. In some systems, the boundary between host and delegate becomes blurred (e.g., recursive delegation), making it difficult to identify the primary "host" of the cognition.
+2.  **Loss of Context:** A potential structural risk is the "context gap," where the delegate lacks the holistic context of the host's objective, leading to technically correct but contextually irrelevant outputs.

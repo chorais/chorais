@@ -1,0 +1,82 @@
+{
+  "artefact": "tests/results/HITL-3/Batch-O/o5-cluster-governance-carriage-evidence.json",
+  "work_unit": "O5 — Cluster Governance Carriage",
+  "work_session": "session-log.md §O.7 (work session); §O.6 (authority record — O5 Execution Continuation, received 2026-10-09, verbatim)",
+  "date": "2026-10-09",
+  "authority_chain": {
+    "commencement": "O5 Execution Continuation (tech lead figurativelycthulhu, received 2026-10-09; directive undated): O2 accepted as complete (reference-scoping exclusion accepted without amendment; no D-8 register modification authorised; no capability promotion implied); O5 — Cluster Governance Carriage — commenced. Verbatim in session-log.md §O.6; registered as ruling O-R12 in DECOR.md (mapping provenance recorded there).",
+    "order": "O-R11 (Execution Authority Addendum 2026-10-08, session-log.md §O.2): approved work-stream ordering O4 → O1 → O2 → O5 → O3, O6 the execution-testing gate, O7 → O8 following. O4, O1 and O2 are accepted-complete (§O.3, §O.4, §O.5); O5 is next.",
+    "a1_lift": "Batch O opening authority (session-log.md §5, A1 verbatim 2026-10-08): the standing pause 'cluster activation NOT APPROVED' is lifted for Batch O only, scope: implementation, validation, execution, governance validation, multi-persona execution testing, capability assessment. O5 exercises the governance-validation and implementation areas on the cluster execution path (charter-eval item 15 ADOPT; closure criterion C4). The pause 'no ADR-RX-01 implementation' remains in force.",
+    "o_r9_standby": "O-R9 ChorusExecutor unfencing authority remains available but UNEXERCISED in O5 (continuation verbatim: 'The ChorusExecutor fence remains unexercised unless explicitly required by later implementation'). No O5 authority-controlled event arose: all carriage work is engine-side (cognition/), behind the fence.",
+    "o_r10_context": "O-R10 (binding): consensus activation precedes arbitration activation. O5 adds no arbitration behaviour: the cluster route's adjudication_outcomes remain {} (pinned by TestO5PosturePreservation.test_arbitration_stays_inert_on_governed_route); the arbiter's final-output policy evaluation (redaction/denial) is the governance carriage itself, not the deferred arbitration capability.",
+    "routed_items": "Charter-eval §7 row 15 (ADOPT) / §8 O5: 'cluster paths are ungoverned today; the N2 ingress pattern exists at the persona seam only'. Closure criterion C4: governance carriage operational on the cluster execution path per the N2 ingress posture, with admissibility ceilings configured for the intended fan-out. Foundations D6-C: governance-metadata carriage operational on the cluster execution path (N2 posture lineage); R-C5 traceability requirements intact; admissibility ceilings configured for the intended fan-out (RuntimeCeilings precedent)."
+  },
+  "posture": {
+    "implementation_posture": "Engine-side only (S1 crossing freeze: cognition cannot import chorais — all carriage is engine-native; the RuntimeCeilings default is a cited engine-native literal, never an import). N2 posture applied to the cluster path: governance is authored ONLY where the delegated execution path carries no envelope-borne governance_contract and the cluster declares an authored governance_spec; an envelope-borne contract always wins (pre-existing carriage preserved untouched, mirroring the persona governance-metadata writer chorais/runtime/persona_executor.py L520–539); a spec-less cluster keeps today's default profile (Activation Default OFF — no universal all-context authoring).",
+    "fence_state": "ChorusExecutor surface fence INTACT (O-R9 not exercised). Zero surface change outside cognition/engine/.",
+    "consensus_arbitration": "Consensus path untouched (O-R10 first); arbitration stays inert (adjudication_outcomes == {}); the arbiter's existing final-output evaluation (activated in M) consumes the carriage-authored rights on the cluster path — governance carriage, not arbitration activation.",
+    "persona_path": "Unchanged: persona actors execute through execute_persona_only (pseudo-cluster pipeline, no governance_spec) — default profile, default ceiling (50), fan-out 1; pinned by TestO5PosturePreservation.test_persona_path_unchanged.",
+    "blast_radius": "The admissibility stage sits at the single authoritative pipeline point (orchestrator execute, after _validate_input, before any fan-out), covering both the delegation route and the CLI route. Engine default ceiling 50 (RuntimeCeilings.max_cluster_fanout precedent, chorais/runtime/admissibility.py L54–58) keeps every pre-existing fan-out admissible; only declared ceilings constrain. Full declared-scope gate green (215 passed) including the O1 governance pins (envelope-contract behaviour unchanged)."
+  },
+  "carriage_record": {
+    "authored_carriage": "cognition/engine/runtime.py _apply_authored_governance_carriage (called from _execute_cluster_delegation after _delegation_execution_context — its signature is unchanged; Batch M S3 and O2 pins on that method are untouched). Trigger: envelope governance_metadata carries no non-empty governance_contract Mapping AND cluster_model.governance_spec is a non-empty Mapping. Translation shapes (both engine-consumable; unknown/ambiguous shapes fail LOUDLY — never silently ignored): (1) chord-nested (cognition/registry/chord_adapter.py L173–181/L224 shape): spec['profile'] names the profile, spec['governance'] mapping carries the rights; the other chord families (identity/compatibility/lifecycle/forensics/ethics) are out of governance-carriage scope; mixed chord+flat keys are refused loudly. (2) flat (JSON manifests via ClusterDefinition.load_from_dict): governance_profile_id / governance_schema_version name profile and policy; every remaining entry is a governance right. Top-level tuple→list translation (O1 F2 parity) keeps frozen-sequence rights engine-consumable. Profile/policy default to the unchanged 'default'/'1.0.0' when the spec omits them.",
+    "admissibility_ceiling": "cognition/engine/orchestrator.py _evaluate_cluster_admissibility (new pipeline stage after _validate_input; a ceiling is an admissibility gate, not a post-hoc observation, so it runs BEFORE any fan-out) + _resolve_cluster_fanout_ceiling + _validated_fanout_ceiling. Ceiling source precedence: context.governance.rights['max_cluster_fanout'] (envelope-borne — envelope carriage wins) > cluster_model.governance_spec (flat 'max_cluster_fanout' or chord-nested spec['governance']['max_cluster_fanout'] — authored) > engine default 50 (RuntimeCeilings.max_cluster_fanout precedent — cited literal, S1 freeze). max_cluster_fanout is admissibility configuration, NOT an output right: authored carriage does not copy it into the governance rights (which would mislabel its resolved source across routes). Validation: integer (bool refused), positive — violations loud. A fan-out above the ceiling fails loudly BEFORE execution naming cluster@version, fan-out, ceiling and source; a pass records trace stage 'evaluate_cluster_admissibility' (payload: execution_id, cluster_id, fan_out, ceiling, ceiling_source — fully deterministic).",
+    "rc5_disposition": "DISPOSITIONED, NOT IMPLEMENTED (O-S8). R-C5 (foundations §7; docs/design/cognition/m5s4d-candidate-structure.md L40) requires host-generated materialisation-tier execution metadata (materialisation_tier/version/hash or equivalent). Verified: no materialisation_* fields exist in chorais/ or cognition/ production code; the m5s4d design doc records 'GATES RULED 2026-10-02 (session log §28.4) — D-1..D-4 authorised, D-5 not authorised; D = Implementation and Infrastructure'; Batch M results hold the m5s4d1–d6 audit/evidence corpus and materialisations/ artefacts. Disposition: R-C5 'intact' is read as the route's traceability-first conventions being preserved — trace_ref/trace_hash (permissive trace ruling, tech lead 2026-09-29) and the D-7/D-8 replay echo (O1/O2 pins) remain the cluster path's audit surface. Materialisation-tier metadata remains recorded Batch M scope (D-tranche implementation); Batch O does not implement it speculatively. No Batch M record is modified.",
+    "x9_note": "X.9 enforcement (chorais/runtime/persona_executor.py _build_x9_persona_provider_metadata) is the persona-PROVIDER seam, upstream of the delegation seam (ADR-0092 binding order: X.9 gate → DelegationProfile consult → authorised? → in-process path). The cluster governance carriage is engine-side post-bridge: X.9 requires no extension for O5, and none is made. X.9 carriage remains persona-scoped per the N2 ruling.",
+    "n2_lineage": "N2 ruling verbatim source: Batch N session-log §N.2 L294–351 (protected, read-only — cited, never modified): governance metadata authored only where the delegated execution path already requires governance carriage; no universal all-context authoring; pre-existing governance preserved untouched; Activation Default OFF preserved; expansion beyond governance-decorated seams requires separate authority. O5's expansion to the cluster path is that separately recorded authority: the A1 lift's 'cluster governance validation' area + charter-eval item 15 ADOPT + O-R12 O5 commencement."
+  },
+  "implementation": {
+    "modules_changed": [
+      "cognition/engine/runtime.py — _apply_authored_governance_carriage (new static method) + its call in _execute_cluster_delegation (after _delegation_execution_context, before self.execute). _delegation_execution_context signature UNCHANGED (Batch M S3 L606 and O2 L383/L388 direct-call pins preserved).",
+      "cognition/engine/orchestrator.py — _evaluate_cluster_admissibility (new stage, wired into execute() after _validate_input) + _resolve_cluster_fanout_ceiling + _validated_fanout_ceiling (new static helpers). execute() signature unchanged."
+    ],
+    "declaration": "Two engine modules touched; both are non-drift files (drift files cognition/governance/arbiter.py and cognition/cluster/model.py untouched — first-contact tech-lead grant still pending, §O.1/charter-eval §6 item 3; O5 does not need it). No drift, no archive, no protected-record mutation.",
+    "not_touched": [
+      "cognition/governance/arbiter.py and cognition/cluster/model.py (drift files — read-only)",
+      "ChorusExecutor / surface fence (O-R9 unexercised — INTACT)",
+      "Persona execution path and chorais/ modules (S1 freeze: no chorais imports added to cognition; RuntimeCeilings cited as a literal)",
+      "Batch M / Batch N records and all other tranches' records (protected; the M suites in the gate pass unmodified)",
+      "docs/architecture/, docs/design/, docs/adr/ (approval-gated; not touched)",
+      "cognition/cli/main.py (the CLI's explicit GovernanceContext(profile_id='baseline') is pre-existing governance — preserved untouched; ceiling coverage reached via the orchestrator stage, pinned by TestO5PosturePreservation)"
+    ]
+  },
+  "fixtures": [
+    "tests/fixtures/hitl_3/batch_o/o5-governed-cluster-manifest.json — flat governance_spec (profile o5_authored_carriage, policy 1.0.0, execution_allowed true, forbidden_output_fields [], max_cluster_fanout 2 == declared membership: boundary pass)",
+    "tests/fixtures/hitl_3/batch_o/o5-fenced-cluster-manifest.json — authored ceiling 1 below declared membership 2: the loud pre-execution refusal fixture"
+  ],
+  "validation": {
+    "gates_declared": [
+      "O5 work-unit gate (declared scope, O-S1 honoured — no full-suite run): O5 suite + O1 suite + O2 suite + O4 suite + Batch M S3 delegation unit AND integration + S4 determinism/identity unit AND integration + M.5.2 request assembly + S7 CLI mode-B unit"
+    ],
+    "work_unit_gate": {
+      "result": "215 passed / 0 failed (28.26s) — reconciles exactly with the O2 gate (191) + the 24 O5 tests; includes the 16 S3/S4 integration tests the O2 gate covered",
+      "transcript": "tests/results/HITL-3/Batch-O/o5-cluster-governance-carriage-pytest.txt",
+      "declared_scope": [
+        "tests/test_hitl_3_batch_o_o5_governance_carriage.py (24 tests: TestO5AuthoredCarriage 6, TestO5CarriageShapes 9, TestO5FanoutCeiling 5, TestO5PosturePreservation 4)",
+        "tests/test_hitl_3_batch_o_o1_cluster_executor.py (O1 governance pins — envelope-contract behaviour unchanged)",
+        "tests/test_hitl_3_batch_o_o2_cluster_identity_determinism.py (O2 identity/determinism pins — unchanged)",
+        "tests/test_hitl_3_batch_o_o4_cluster_entry_wiring.py (O4 entry pins — unchanged)",
+        "tests/unit/test_hitl_3_batch_m_s3_delegation_unit.py + tests/integration/test_hitl_3_batch_m_s3_delegation_integration.py",
+        "tests/unit/test_hitl_3_batch_m_s4_determinism_identity_unit.py + tests/integration/test_hitl_3_batch_m_s4_determinism_identity_integration.py",
+        "tests/test_hitl_3_batch_m_m5s2_request_assembly.py",
+        "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py"
+      ],
+      "coverage": [
+        "Authored carriage opt-in: governed manifest routes stamp governance_outcomes with the authored profile/policy; spec-less clusters keep the default profile (Activation Default OFF)",
+        "Envelope contract wins: pre-existing carriage preserved untouched over authored spec (N2 posture)",
+        "Authored rights consumed: execution denial loud; forbidden_output_field loud; redaction applied ([REDACTED]) via the arbiter's final-output evaluation",
+        "Shape translation: chord-nested (profile + governance family; other families out of scope), flat, tuple→list parity; mixed/non-mapping/non-string shapes refused loudly",
+        "Ceiling: authored ceiling loud pre-execution refusal (cluster@version, fan-out, ceiling, source); envelope-borne ceiling enforced; envelope > spec precedence; type/positivity violations loud; boundary (ceiling == fan-out) passes; default 50 for spec-less clusters; trace record with deterministic payload",
+        "max_cluster_fanout is admissibility configuration, not an output right — carriage does not copy it (source labels stay route-consistent)",
+        "Posture: persona path unchanged (default profile, adjudication_outcomes {}); CLI-route explicit governance preserved (authored carriage is delegation-route-only) with the ceiling still enforced there (orchestrator single point); O-R10 arbitration inert on the governed route"
+      ]
+    },
+    "not_executed": [
+      "Full test suite (O-S1 — scoped validation only)",
+      "Any provider/LLM execution (the route is prompt-level deterministic; no live provider)",
+      "ChorusExecutor unfencing / any surface change (O-R9 unexercised)",
+      "Materialisation-tier metadata implementation (R-C5 dispositioned to Batch M scope — O-S8)"
+    ]
+  },
+  "next_stream_guidance": "O5 closes with governance carriage operational on the cluster execution path (C4 evidence: this record + the trace-pinned admissibility stage + the route's preserved traceability conventions for R-C5). Next per the O-R11 ordering: O3 — Cluster Consensus Surface (the consensus capability record/validation; O-R10 already satisfies the CR-11 ordering — consensus before arbitration, arbitration stays inert). Then O6 (execution-testing gate), then O7 → O8. No implementation work begins until the tech lead accepts O5 and issues the O3 continuation."
+}

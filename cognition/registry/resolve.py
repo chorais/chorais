@@ -174,7 +174,15 @@ def _resolve_from_runtime_hub(
     registry = runtime_hub.get_registry(registry_name)
 
     for key in key_candidates:
-        entry = registry.get(key)
+        try:
+            entry = registry.get(key)
+        except KeyError:
+            # Chorais typed hub registries signal a miss by raising a
+            # KeyError-derived not-found error (e.g. ClusterNotFoundError);
+            # treat it as a miss and keep walking candidates and the stdlib
+            # fallback (single resolver path, R5 — cognition_integration.py
+            # documents the hub-miss → stdlib-scope fallback contract).
+            entry = None
         if entry is not None:
             return _coerce_runtime_model(kind=kind, artifact=entry.adapter)
 
