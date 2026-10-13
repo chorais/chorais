@@ -1,0 +1,20 @@
+{
+  "cluster_id": "p1_unfence_cluster",
+  "version": "1.0.0",
+  "cognition": {},
+  "config": {
+    "output_type": "cluster_result",
+    "source": "hitl-3.batch-p.p1.fixture"
+  },
+  "persona_ids": ["analyst@1.0.0", "strategist@1.0.0"],
+  "weights": {"base": 1.0},
+  "memory_spec": {
+    "scope": "cluster",
+    "retention": "ephemeral",
+    "fields": ["cluster_state"]
+  },
+  "metadata": {
+    "source": "hitl-3.batch-p.p1.fixture",
+    "purpose": "P1 unfencing-act fixture: a cluster WITH declared membership (cluster.persona_ids), executed end-to-end through the unfenced ChorusExecutor surface. Mirrors the O1 route-materialisation fixture structure; member ids are shared with the O1 fixture so member resolution follows the proven stdlib resolver path."
+  }
+}

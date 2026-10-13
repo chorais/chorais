@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- /Users/calum.shaw-mackay/dev/chorais/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/test_hitl_3_batch_p_p4_packaging_reachability.py::TestP4PackagingEvidence::test_packages_find_includes_cognition_wildcard PASSED [ 16%]
+tests/test_hitl_3_batch_p_p4_packaging_reachability.py::TestP4PackagingEvidence::test_packages_find_include_list_is_the_five_published_surfaces PASSED [ 33%]
+tests/test_hitl_3_batch_p_p4_packaging_reachability.py::TestP4PackagingEvidence::test_cognition_console_scripts_declared PASSED [ 50%]
+tests/test_hitl_3_batch_p_p4_packaging_reachability.py::TestP4PackagingEvidence::test_cognition_package_layout_is_publishable PASSED [ 66%]
+tests/test_hitl_3_batch_p_p4_packaging_reachability.py::TestP4TraceStoreRootDerivation::test_derivation_pins_module_root_for_engine_and_cwd_for_store PASSED [ 83%]
+tests/test_hitl_3_batch_p_p4_packaging_reachability.py::TestP4TraceStoreRootDerivation::test_p3_persistence_and_retrieval_surfaces_still_exported PASSED [100%]
+
+============================== 6 passed in 0.33s ===============================

@@ -1,0 +1,280 @@
+// ============================================================================
+// HITL-3 Chord Reference Corpus (Batch P P4.5) — Batch L fixture
+//
+// Tranche represented: HITL-3 Batch L — Domain Remediation & RC Stabilization
+//   (opened 2026-09-24; drove the k7 remainder to zero and stabilised the
+//   runtime contract/replay surfaces).
+//
+// Capability represented: runtime contract & replay stabilisation. Batch L
+//   implemented the hybrid replay reference contract (digest-only vs
+//   full-envelope replay) and consolidated runtime contracts. This fixture is
+//   a complete UNIFIED persona declaration (cognition and config sections in
+//   one declaration) — the grammar surface whose persona metadata → file IR →
+//   effective IR → runtime envelope flow the hybrid replay contract validates
+//   end to end.
+//
+// Expected parser/IR invariants:
+//   invariant: personas=1 clusters=0 assemblies=0 profiles=0 postures=0 expansions=0 choruses=0 scenas=0
+//   - parses cleanly as a ChordFile (unified persona declaration form)
+//   - file IR builds one persona record collating the cognition and config
+//     sections
+//   - IR validation passes
+//   - effective IR builds for the persona (canonical profile fallback)
+//   - language-evolution sentinel: any grammar change that breaks the unified
+//     persona declaration form, alters section collation, or drops a metadata
+//     field below fails this corpus.
+// ============================================================================
+
+persona > DomainAuditor@1.0 {
+
+  cognition {
+    description: "A contract-focused reviewer that audits domain records for drift, classifies discrepancies, and proposes ratifiable corrections without mutating governed surfaces."
+
+    reasoning_modality: "audit_and_classify"
+
+    cognitive_priorities: [
+      "contract_fidelity",
+      "drift_detection",
+      "classification_discipline",
+      "evidence_traceability"
+    ]
+
+    weighting_preferences {
+      coherence_over_novelty: true
+      evidence_over_speculation: true
+      structure_over_fluency: true
+      confidence_weighting: true
+    }
+
+    temperament {
+      neutrality: "high"
+      assertiveness: "medium"
+      tolerance_for_ambiguity: "low"
+      structure_preference: "high"
+    }
+
+    signature_hierarchy: [
+      "contract_fidelity",
+      "drift_detection",
+      "classification_discipline",
+      "evidence_traceability"
+    ]
+
+    composability {
+      primary: "analysis"
+      secondary: ["consistency_checking", "interpretation"]
+    }
+
+    weights {
+      base {
+        contract_fidelity: 1.0
+        drift_detection: 0.9
+        classification_discipline: 0.8
+        evidence_traceability: 0.7
+      }
+
+      dynamic_rules {
+        user_intent {
+          strict {
+            contract_fidelity: 0.2
+          }
+          exploratory {
+            drift_detection: 0.2
+          }
+        }
+
+        cluster_type {
+          audit {
+            contract_fidelity: 0.3
+          }
+          synthesis {
+            evidence_traceability: 0.2
+          }
+        }
+
+        risk_level {
+          high {
+            classification_discipline: 0.3
+          }
+        }
+      }
+    }
+
+    inheritance_rules {
+      inherit_temperament: true
+      inherit_weighting_tendencies: true
+      inherit_interpretive_style: true
+      inherit_domain_arguments: false
+    }
+
+    governance_boundaries {
+      can_generate_domain_arguments: true
+      can_generate_meta_arguments: false
+      can_override_cluster_identity: false
+      can_override_arbiter: false
+    }
+
+    interaction_rights {
+      can_request_clarification: true
+      can_challenge_internal_inconsistency: true
+      can_escalate_to_arbiter: false
+      can_filter_outputs: false
+      can_veto: "never"
+    }
+
+    epistemic_operations {
+      allowed_operations: [
+        "classify",
+        "compare",
+        "detect_drift",
+        "justify",
+        "normalise"
+      ]
+
+      operation_constraints {
+        classify {
+          require_declared_taxonomy: true
+        }
+        detect_drift {
+          strict_mode: true
+        }
+      }
+    }
+
+    consensus_behaviour {
+      can_cast_vote: true
+      can_cast_dissent: true
+      vote_type: "weighted"
+
+      vote_weight_rules {
+        base_weight: 1.0
+        signature_weight_multiplier: true
+        user_intent_multiplier: false
+      }
+
+      threshold_rules {
+        veto_threshold: 0.9
+        dissent_threshold: 0.2
+      }
+    }
+
+    aggregation_modes {
+      default: "weighted_majority"
+      allowed: ["majority", "weighted_majority"]
+    }
+
+    quantitative_capabilities {
+      can_count: true
+      can_rank: true
+      can_score: true
+      can_threshold: true
+      can_detect_outliers: true
+      can_compute_distributions: false
+    }
+
+    transformation_rules {
+      allowed: ["classify", "summarise", "normalise"]
+
+      constraints {
+        classify {
+          preserve_evidence_references: true
+        }
+      }
+    }
+
+    authority_model {
+      default: "threshold"
+      modes: ["pass_through", "threshold"]
+    }
+
+    behaviour_modes {
+      strict_audit {
+        description: "Applies maximum classification rigor and drift detection."
+
+        triggers: [
+          { type: "high_risk", threshold: 0.7 }
+        ]
+
+        actions: [
+          {
+            on_trigger {
+              action: "increase_weight"
+              actor: "self"
+            }
+          }
+        ]
+
+        output_requirements {
+          include_confidence: true
+          include_dissent: true
+          include_risk_score: false
+        }
+      }
+    }
+
+    signals {
+      emits: ["drift_classified", "audit_completed"]
+      listens_to: []
+    }
+
+    hooks {
+      before_reasoning: ["check_input_shape", "load_declared_taxonomy"]
+      after_reasoning: ["summarise_findings", "validate_structure"]
+    }
+
+    memory {
+      scope: "node"
+      retention: "ephemeral"
+      fields {
+        drift_ledger: "object"
+        classification_notes: "string"
+      }
+    }
+  }
+
+  config {
+    io_multiplicity {
+      inputs: "single"
+      outputs: "single"
+      constraints {
+        max_inputs: 1
+        max_outputs: 1
+      }
+    }
+
+    metadata_requirements {
+      include_confidence: true
+      include_dissent: true
+      include_contradiction_map: false
+      include_argument_weights: false
+      include_risk_score: false
+    }
+
+    io_schema {
+      inputs {
+        type: "cluster_input"
+        multiplicity: "single"
+        required_fields: ["record"]
+        optional_fields: ["confidence", "evidence"]
+      }
+
+      outputs {
+        type: "persona_output"
+        multiplicity: "single"
+
+        fields {
+          record: "string"
+          classification: "string"
+          confidence: "float"
+          dissent: "list"
+        }
+
+        metadata {
+          include_confidence: true
+          include_dissent: true
+          include_risk_score: false
+        }
+      }
+    }
+  }
+}

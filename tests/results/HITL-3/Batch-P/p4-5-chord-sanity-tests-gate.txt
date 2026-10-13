@@ -1,0 +1,16 @@
+# Command: .venv/bin/python scripts/chord-sanity tests
+# Context: fixture sanity gate (Batch K/M precedent); M.1 baseline 77/77 + 5 Batch P P4.5 corpus fixtures = 82 files
+# Captured after user-reported chord-sanity failure on batch_p fixture; verification against final recorded fixture state
+
+======================================================================
+CHORD SYNTAX SANITY CHECK REPORT
+======================================================================
+
+Files scanned:  82
+Files passed:   82
+Files failed:   0
+Total errors:   0
+
+✓ All files passed sanity checks!
+
+======================================================================

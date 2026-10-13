@@ -1,0 +1,100 @@
+======================================================================
+CHORD TEST RUNNER REPORT
+======================================================================
+
+Tests discovered:  1247 files
+Tests executed:    18636
+Tests passed:      18631 ✓
+Tests failed:      1 ✗
+Tests timed out:   4 ⏱
+Tests skipped:     17 ○
+Tests with errors: 0 ⚠
+Pass rate:         100.0%
+Total duration:    309.46s
+
+FAILURES:
+----------------------------------------------------------------------
+
+Test: tests/agent-context-bundles/dark/test_agent_context_bundles_dark.py::test_0
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-context-bundles/dark/test_agent_context_bundles_dark.py::test_1
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-context-bundles/dark/test_agent_context_bundles_dark.py::test_2
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-context-bundles/dark/test_agent_context_bundles_dark.py::test_3
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-context-bundles/dark/test_agent_context_bundles_dark.py::test_4
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-context-bundles/dark/test_agent_context_bundles_dark.py::test_5
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-context-bundles/dark/test_agent_context_bundles_dark.py::test_6
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-context-bundles/dark/test_agent_context_bundles_dark.py::test_7
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-context-bundles/dark/test_agent_context_bundles_dark.py::test_8
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-context-bundles/dark/test_agent_context_bundles_dark.py::test_9
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-context-bundles/dark/test_agent_context_bundles_dark.py::test_10
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-context-bundles/dark/test_agent_context_bundles_dark.py::test_11
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-bundle-publishing/fastlane/test_agent_bundle_publishing_fastlane.py::test_0
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-bundle-publishing/fastlane/test_agent_bundle_publishing_fastlane.py::test_1
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-bundle-publishing/fastlane/test_agent_bundle_publishing_fastlane.py::test_2
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-bundle-publishing/fastlane/test_agent_bundle_publishing_fastlane.py::test_3
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-bundle-publishing/fastlane/test_agent_bundle_publishing_fastlane.py::test_4
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-bundle-publishing/fastlane/test_agent_bundle_publishing_fastlane.py::test_5
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-bundle-publishing/fastlane/test_agent_bundle_publishing_fastlane.py::test_6
+Status: PASSED
+Duration: 0.04s
+
+Test: tests/agent-bundle-publishing/fastlane/test_agent_bundle_publishing_fastlane.py::test_7
+Status: PASSED
+Duration: 0.04s
+
+... and 18633 more failures (see JSON output for details)
+
+======================================================================

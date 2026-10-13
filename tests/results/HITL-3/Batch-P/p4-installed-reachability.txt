@@ -1,0 +1,188 @@
+HITL-3 Batch P — P4 installed-reachability evidence capture
+===========================================================
+
+Work unit: P4 — Packaging and installed reachability (charter §8 row P4; §9 PC4)
+Authority at execution: P-R7 (Batch P Work Session 3 Authority, 2026-10-12;
+verbatim in conversation_history/HITL-3/Batch-P/session-log.md §10.1)
+Captured: 2026-10-13 (execution session)
+Method: offline wheel build from the Batch-P working tree, install into a
+fresh venv carrying no repository code on sys.path, and execution of the
+installed console scripts from a non-repository working directory
+(the P2 live-crossing precedent for evidence that needs an environment
+outside the test suite). No network access was used at any step.
+
+1. BUILD ENVIRONMENT (offline)
+------------------------------
+$ uv venv /tmp/p4-build-venv --python /opt/homebrew/opt/python@3.12/bin/python3.12
+Using CPython 3.12.13 interpreter at: /opt/homebrew/opt/python@3.12/bin/python3.12
+Creating virtual environment at: /tmp/p4-build-venv
+$ uv pip install --offline --python /tmp/p4-build-venv "setuptools>=68" wheel
+Resolved 3 packages in 10ms
+Installed 3 packages in 6ms
+ + packaging==26.3
+ + setuptools==80.10.2
+ + wheel==0.47.0
+(both wheels served from the local uv cache — offline)
+
+2. WHEEL BUILD (setuptools.build_meta, PEP 517 backend, no build isolation)
+---------------------------------------------------------------------------
+$ /tmp/p4-build-venv/bin/python -c "from setuptools import build_meta; build_meta.build_wheel('/tmp/p4-wheelhouse')"
+    (run with cwd = /Users/calum.shaw-mackay/dev/chorais)
+→ /tmp/p4-wheelhouse/chorus_runtime-0.1.0-py3-none-any.whl (2,837,862 bytes)
+
+Wheel inventory (verified by zipfile inspection):
+- total entries: 1158
+- cognition/ entries: 222  ← the Batch-O assessment §11.8 packaging gap is closed
+- top-level packages: chorais, chord, cognition, ensemble, sutarti
+- dist-info: chorus_runtime-0.1.0.dist-info (METADATA, WHEEL, RECORD,
+  entry_points.txt, top_level.txt)
+
+entry_points.txt (verbatim):
+[console_scripts]
+chorais = chorais.cli.main:main
+chorais-web = chorais.web.standalone_cli:main
+chord = chord.cli:main
+chord-sanity = chord.tools.chord_sanity:main
+chord-test-all = chord.tools.chord_test_runner:main
+cognition = cognition.cli.main:main
+cognition-ui = cognition.ui.cli:main
+ensemble = ensemble.cli.main:main
+sutarti = sutarti.cli.main:main
+
+3. INSTALL ENVIRONMENT (fresh venv, no repository code on sys.path)
+-------------------------------------------------------------------
+$ uv venv /tmp/p4-install-venv --python /opt/homebrew/opt/python@3.12/bin/python3.12
+$ uv pip install --offline --no-deps --python /tmp/p4-install-venv /tmp/p4-wheelhouse/chorus_runtime-0.1.0-py3-none-any.whl
+Resolved 1 package in 8ms
+Prepared 1 package in 77ms
+Installed 1 package in 11ms
+ + chorus-runtime==0.1.0 (from file:///tmp/p4-wheelhouse/chorus_runtime-0.1.0-py3-none-any.whl)
+
+Runtime dependencies (declared: antlr4-python3-runtime==4.13.2, bcrypt,
+cryptography, fastapi, httpx, pyyaml, uvicorn[standard], zstandard, plus
+their transitive closure) were copied from the development environment's
+site-packages (.venv/lib/python3.12/site-packages) because no network was
+available and the local uv cache lacked platform-matching wheels for the
+binary dependencies. The development environment's editable chorus-runtime
+install (__editable__* finder) and dev tooling (pytest et al.) were NOT
+copied. Dependency provenance is recorded here for governance honesty; no
+network access was used.
+
+Import smoke check (cwd = /tmp/p4-run-cwd — the repository is NOT on sys.path
+for console-script and -c execution):
+$ /tmp/p4-install-venv/bin/python -c "import chorais.cli.main, cognition.cli.main, cognition.ui.cli; print('IMPORTS_OK')"
+IMPORTS_OK
+
+Installed console scripts present in /tmp/p4-install-venv/bin/:
+chorais, chorais-web, chord, chord-sanity, chord-test-all, cognition,
+cognition-ui, ensemble, sutarti
+
+4. INSTALLED GOVERNED CLUSTER EXECUTION (P2/P3 capability preserved)
+--------------------------------------------------------------------
+cwd: /tmp/p4-run-cwd (operator working directory, NOT the repository)
+$ CHORAIS_STD_DIR=/Users/calum.shaw-mackay/dev/chorais/standard_library \
+    /tmp/p4-install-venv/bin/chorais cognition run "Summarise the incident cluster positions" \
+    --cluster path:/Users/calum.shaw-mackay/dev/chorais/tests/fixtures/hitl_3/batch_p/p2-provider-cluster-manifest.json
+exit: 0 ; stderr: empty
+
+stdout (163,896 bytes): the published delegation response envelope
+(delegation.response), verbatim header:
+{
+  "created_at": "2026-10-13T09:24:40.908700+00:00",
+  "envelope_kind": "delegation",
+  "envelope_type": "delegation.response",
+  "envelope_version": 1,
+  "id": "delegation-response-b4f138c432db23df389089d4040ee74e2fcc4b0991266976573cb2329d1a752b",
+  "metadata": { "execution_id": "3f90c357-c7d4-4fcd-bd74-3a79c5bf733e", ... },
+  "trace_hash": "f4e2782ac5f3d35467ebdea3a5300526bdb02df2d330b91dd101661e2b72d2be",
+  "payload": { "traces": ["3168a8e945cec3aac9fd8d5a9d0133051ee9249c5ab2f4ec7a1d96911fc78e01", ...], ... }
+}
+
+Published trace identities (taken from the run's own stdout, not the filesystem):
+- envelope trace_hash:   f4e2782ac5f3d35467ebdea3a5300526bdb02df2d330b91dd101661e2b72d2be
+- engine trace hash (payload.traces[0]):
+                         3168a8e945cec3aac9fd8d5a9d0133051ee9249c5ab2f4ec7a1d96911fc78e01
+
+Default D4 store after the run (cwd-rooted P4 derivation — the installed
+distribution writes runtime evidence beside the operator's working state,
+not into site-packages):
+$ ls /tmp/p4-run-cwd/outputs/traces/
+3f90c357-c7d4-4fcd-bd74-3a79c5bf733e.json  (208,994 bytes)
+  artefact_kind: cognition_run_trace ; execution_id: 3f90c357-c7d4-4fcd-bd74-3a79c5bf733e
+  actor_reference: path:/Users/calum.shaw-mackay/dev/chorais/tests/fixtures/hitl_3/batch_p/p2-provider-cluster-manifest.json (actor_type: cluster)
+  trace_hashes: { "engine_trace_hash": "3168a8e9…", "envelope_trace_hash": "f4e2782a…" }
+    — both match the run's published stdout hashes
+  chain (verified from stored content at write time, both verified=true):
+    engine_chain:  { "mechanism": "sha256(canonical event stream json) == engine trace hash (cognition/trace/engine.py DeterministicTraceEngine.finalize)", "present": true, "verified": true }
+    envelope_chain: { "mechanism": "sha256(json.dumps(response_envelope.payload, sort_keys=True, default=str)) == response_envelope.trace_hash (cognition/engine/runtime.py _delegation_response_envelope)", "present": true, "verified": true }
+  engine_trace events: 14 (the deterministic governed pipeline: validate_input → cluster admissibility → pre-hooks → memory → pre-behaviour ×2 → execute_personas ×2 → epistemic → weights → consensus → metadata → cluster execution → governance)
+
+5. INSTALLED TRACE-HASH-DRIVEN RETRIEVAL (P3 capability preserved; D5 discharged)
+---------------------------------------------------------------------------------
+$ /tmp/p4-install-venv/bin/chorais cognition trace --trace-hash f4e2782ac5f3d35467ebdea3a5300526bdb02df2d330b91dd101661e2b72d2be
+exit: 0
+→ the artefact published by the run above, retrieved from the DEFAULT store
+  (no --trace-root given) by the envelope trace hash the run itself printed;
+  both chains re-verified from the stored content before emission (retrieval
+  fails loudly on no-match / ambiguity / broken chain); emitted artefact:
+  execution_id 3f90c357-c7d4-4fcd-bd74-3a79c5bf733e, trace_hashes identical
+  to the persisted artefact.
+
+$ /tmp/p4-install-venv/bin/chorais cognition trace --trace-hash 3168a8e945cec3aac9fd8d5a9d0133051ee9249c5ab2f4ec7a1d96911fc78e01
+exit: 0
+→ the SAME artefact (identical execution_id and both trace_hashes) retrieved
+  by the engine trace hash carried as payload.traces[0].
+
+Chain discipline (P-R6 Additional Constraint, on the installed surface): the
+retrievals were driven by the trace hashes the installed run itself published
+(envelope stdout trace_hash; payload.traces[0]) — no filesystem peeking to
+obtain the hash; the trace-hash ↔ trace-content chain holds end to end on the
+installed surface.
+
+6. INSTALLED BARE COGNITION SCRIPTS
+-----------------------------------
+$ /tmp/p4-install-venv/bin/cognition --help
+exit: 0
+usage: cognition [-h] [--envelope-version {1,2}] [--namespace NAMESPACE]
+                 [--output-format {json,yaml,text}] [--no-color]
+                 [--provider {openai,azure,local,gemini,claude,ollama,vllm}]
+                 [--persona PERSONA] [--cluster CLUSTER] [--query QUERY]
+                 [--config-provider CONFIG_PROVIDER]
+Run cognition engine with a selected LLM provider
+
+$ /tmp/p4-install-venv/bin/cognition-ui --help
+exit: 0
+usage: cognition-ui [-h] [--persona PERSONA] [--cluster CLUSTER] ...
+
+Observed (recorded, not a packaging defect): `cognition --version` exits 2
+with "cognition: error: unrecognized arguments: --version" — the bare
+cognition CLI parser defines no --version flag; its --help output carries the
+standard versioning flag set (--envelope-version/--namespace/--output-format/
+--no-color), so script reachability is evidenced by --help (exit 0) and the
+declared entry point import (IMPORTS_OK above).
+
+7. PC4 DISPOSITION (work-unit view; formal disposition remains a reconciliation act)
+------------------------------------------------------------------------------------
+"Installed-script reachability of the cognition CLIs is evidenced (packaging
+gap closed; `cognition*` included)" — EVIDENCED:
+- packaging gap closed: cognition* in [tool.setuptools.packages.find] include
+  (222 cognition/ entries in the built wheel; pinned in-suite by
+  tests/test_hitl_3_batch_p_p4_packaging_reachability.py, 6 passed —
+  p4-packaging-pytest.txt);
+- installed-script execution: the installed `chorais cognition run` executed
+  the governed deterministic cluster path end to end from a non-repository
+  cwd (governance-carried: 14 governed pipeline trace events; admissibility,
+  ceilings-before-fan-out, cluster coordination, consensus, trace flow all
+  exercised — P2/P3 capabilities preserved);
+- installed reachability: the installed `chorais cognition trace` retrieved
+  the run's evidence by both published trace hashes with both chains
+  re-verified; the bare `cognition` and `cognition-ui` scripts execute
+  (--help exit 0).
+
+Environment note: the recorded Ollama endpoint remains unavailable per the
+operator's standing notification; the P2 live gate stays skipped (PR4
+discipline — skipped stays skipped; nothing recorded as passed without
+execution). The P4 evidence exercises the deterministic governed path, which
+is the path D2 (P-R4) defines for transport-absent runs; the provider-backed
+crossing was already evidenced at P2 (p2-live-provider-crossing.txt) and is
+preserved, not re-run, here.

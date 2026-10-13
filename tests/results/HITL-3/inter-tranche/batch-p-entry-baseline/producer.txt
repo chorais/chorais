@@ -1,0 +1,30 @@
+CHORD full-suite entry baseline — producer stamp (Batch P entry, G8)
+purpose: provenance-stamped Batch P entry baseline capture (authority Decision 3, HITL-3_BATCH_P_PRE_OPENING_DECISIONS.md)
+capture window start (UTC): 2026-10-12T13:22:53+0000
+capture window start (local): 2026-10-12T14:22:53+0100
+host: HQ19490349
+user: calum.shaw-mackay
+os: Darwin 25.6.0
+git HEAD: b40c443963c43d854ad922365c8c237e957619ee
+git dirty entries (status --porcelain):       40
+python: Python 3.12.13
+pytest: pytest 9.1.1
+runner: scripts/chord-test-all -> chord/tools/chord_test_runner.py (Batch G.6)
+capture window end (UTC):
+2026-10-12T13:36:24+0000
+capture window end (local):
+2026-10-12T14:36:24+0100
+run 1 (full-suite observation): scripts/chord-test-all --output testsuite-full.json
+run 1 outcome: exit 1 — discovered 1247 files, executed 18636, passed 18631, failed 1, timed out 4, skipped 17, errors 0, duration 309.46s
+run 1 limitation: unfiltered report truncates per-test listing at 20 entries — 4 timeout identities not individually recoverable from run 1 report
+run 1 report sha256:
+0c324ce6d7a9fa548c2c33da288a2c81e1c1e1d12839f7085672d332214b1e13  tests/results/HITL-3/inter-tranche/batch-p-entry-baseline/testsuite-full.json
+run 2 (failure-detail pass, authority-directed --only-failures): scripts/chord-test-all --only-failures --output testsuite-failures.json
+run 2 outcome: exit 1 — discovered 1247 files, executed 18677, passed 18673, failed 2, timed out 2, skipped 17, errors 0, duration 371.37s
+run 2 residuals: tests/mvp/test_xm8_lockdown.py (5 pins FAILED); tests/test_hitl_3_batch_m_m5s4a_prompt_materialisation.py (TIMEOUT 30.01s); tests/test_hitl_3_batch_m_m5s4a_q6_q10_materialisation.py (TIMEOUT 30.01s); tests/verification/test_fastlane_cli.py (1 test FAILED — intermittent, absent from run 1 count)
+run 2 report sha256:
+83d1375f5a006c74d782c3df718f33353637f20254bbf38c3a83400468c182c1  tests/results/HITL-3/inter-tranche/batch-p-entry-baseline/testsuite-failures.json
+git HEAD at window end:
+b40c443963c43d854ad922365c8c237e957619ee
+git dirty entries at window end (porcelain, includes capture artefacts):
+      41

@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- /Users/calum.shaw-mackay/dev/chorais/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 29 items
+
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1BridgeRouteMaterialised::test_cluster_route_executes_and_maps_response PASSED [  3%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1BridgeRouteMaterialised::test_cluster_route_echoes_delegation_identity PASSED [  6%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1BridgeRouteMaterialised::test_cluster_route_payload_is_deterministic PASSED [ 10%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1BridgeRouteMaterialised::test_cluster_route_with_provider_transport_refused PASSED [ 13%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1BridgeRouteMaterialised::test_cluster_route_does_not_activate_arbitration PASSED [ 17%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1BridgeRouteMaterialised::test_persona_path_unchanged_after_dispatch PASSED [ 20%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1MembershipLoudness::test_stdlib_cluster_without_membership_fails_loud PASSED [ 24%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1MembershipLoudness::test_unresolvable_member_fails_loud_naming_cluster_and_member PASSED [ 27%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1GovernanceOnClusterRoute::test_governance_denial_is_loud PASSED [ 31%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1GovernanceOnClusterRoute::test_governance_forbidden_output_field_is_loud PASSED [ 34%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1GovernanceOnClusterRoute::test_governance_redaction_applied_on_cluster_output PASSED [ 37%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1ConsensusEngineSemantics::test_ranking_orders_by_score_descending PASSED [ 41%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1ConsensusEngineSemantics::test_dissent_tiebreak_sorts_after PASSED [ 44%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1ConsensusEngineSemantics::test_veto_suppresses_selection PASSED [ 48%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1ConsensusEngineSemantics::test_unknown_persona_in_results_fails_loud PASSED [ 51%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1ArbiterPreparedSurface::test_evaluate_final_output_requires_output_rights PASSED [ 55%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1ArbiterPreparedSurface::test_evaluate_persona_output_denies_execution PASSED [ 58%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1ArbiterPreparedSurface::test_evaluate_persona_output_enforces_forbidden_fields PASSED [ 62%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1ArbiterPreparedSurface::test_evaluate_persona_output_redacts_per_rights PASSED [ 65%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1CLIEndToEnd::test_cluster_delegation_e2e_materialised_route PASSED [ 68%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1CLIEndToEnd::test_cluster_delegation_e2e_stdlib_membership_gap_is_loud PASSED [ 72%]
+tests/test_hitl_3_batch_o_o1_cluster_executor.py::TestO1CLIEndToEnd::test_handler_cluster_manifest_succeeds PASSED [ 75%]
+tests/test_hitl_3_batch_p_p1_unfencing_act.py::TestP1SurfaceUnfenced::test_surface_executes_governed_cluster_route PASSED [ 79%]
+tests/test_hitl_3_batch_p_p1_unfencing_act.py::TestP1SurfaceUnfenced::test_surface_echoes_delegation_identity_verbatim PASSED [ 82%]
+tests/test_hitl_3_batch_p_p1_unfencing_act.py::TestP1SurfaceUnfenced::test_surface_payload_is_deterministic PASSED [ 86%]
+tests/test_hitl_3_batch_p_p1_unfencing_act.py::TestP1SurfaceUnfenced::test_surface_carries_no_fence_attribute_or_raise_path PASSED [ 89%]
+tests/test_hitl_3_batch_p_p1_unfencing_act.py::TestP1RetainedFences::test_factory_mode_fences_remain PASSED [ 93%]
+tests/test_hitl_3_batch_p_p1_unfencing_act.py::TestP1RetainedFences::test_distributed_scena_discovery_fence_remains PASSED [ 96%]
+tests/test_hitl_3_batch_p_p1_unfencing_act.py::TestP1ProviderBoundaryUnchanged::test_route_still_refuses_provider_backed_cluster_execution PASSED [100%]
+
+============================== 29 passed in 7.50s ==============================

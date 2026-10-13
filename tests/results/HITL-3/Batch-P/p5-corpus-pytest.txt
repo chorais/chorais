@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- /Users/calum.shaw-mackay/dev/chorais/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 5 items
+
+tests/test_hitl_3_batch_p_p4_5_chord_reference_corpus.py::TestHitl3BatchP45ChordReferenceCorpus::test_corpus_layout_covers_every_directed_batch 
+tests/test_hitl_3_batch_p_p4_5_chord_reference_corpus.py::TestHitl3BatchP45ChordReferenceCorpus::test_corpus_layout_covers_every_directed_batch PASSED [ 20%]
+tests/test_hitl_3_batch_p_p4_5_chord_reference_corpus.py::TestHitl3BatchP45ChordReferenceCorpus::test_every_fixture_carries_the_required_provenance_note 
+tests/test_hitl_3_batch_p_p4_5_chord_reference_corpus.py::TestHitl3BatchP45ChordReferenceCorpus::test_every_fixture_carries_the_required_provenance_note PASSED [ 40%]
+tests/test_hitl_3_batch_p_p4_5_chord_reference_corpus.py::TestHitl3BatchP45ChordReferenceCorpus::test_every_fixture_is_a_representative_working_example 
+tests/test_hitl_3_batch_p_p4_5_chord_reference_corpus.py::TestHitl3BatchP45ChordReferenceCorpus::test_every_fixture_is_a_representative_working_example PASSED [ 60%]
+tests/test_hitl_3_batch_p_p4_5_chord_reference_corpus.py::TestHitl3BatchP45ChordReferenceCorpus::test_parse_ir_validate_effective_pipeline_for_every_fixture 
+tests/test_hitl_3_batch_p_p4_5_chord_reference_corpus.py::TestHitl3BatchP45ChordReferenceCorpus::test_parse_ir_validate_effective_pipeline_for_every_fixture PASSED [ 80%]
+tests/test_hitl_3_batch_p_p4_5_chord_reference_corpus.py::TestHitl3BatchP45ChordReferenceCorpus::test_provenance_declared_invariants_hold 
+tests/test_hitl_3_batch_p_p4_5_chord_reference_corpus.py::TestHitl3BatchP45ChordReferenceCorpus::test_provenance_declared_invariants_hold PASSED [100%]
+
+==================== 5 passed, 25 subtests passed in 0.41s =====================

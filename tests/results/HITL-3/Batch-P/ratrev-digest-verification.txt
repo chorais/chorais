@@ -1,0 +1,1 @@
+72586f2b8f29d366dfcd8aa7b3124073ee8faaf4d2ca0a16b8642acaada328c6  tests/fixtures/mvp/lockdown_manifest.json

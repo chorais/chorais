@@ -1,0 +1,786 @@
+// ============================================================================
+// HITL-3 Chord Reference Corpus (Batch P P4.5) — Batch O fixture
+//
+// Tranche represented: HITL-3 Batch O — Cluster Materialisation & Execution
+//   (opened 2026-10-08; closed with governed cluster cognition materialised
+//   and executed end to end as a deterministic, prompt-level consensus
+//   pipeline).
+//
+// Capability represented: the full Batch O chain — declare → route → fan-out
+//   → coordinate → forward. This fixture declares a two-persona membership
+//   alongside the cluster that coordinates them: the cluster cognition carries
+//   the first-class consensus surface Batch O materialised (vote/dissent
+//   casting, weighted vote rules, veto/dissent thresholds) with
+//   weighted-majority aggregation, and the cluster config carries the fan-out
+//   io multiplicity and metadata propagation the governed pipeline enforces
+//   before fan-out (ceilings-before-fan-out posture, pre-fan-out governance
+//   carriage). Deterministic pipeline representation: no provider transport
+//   is declared anywhere in this fixture.
+//
+// Expected parser/IR invariants:
+//   invariant: personas=2 clusters=1 assemblies=0 profiles=0 postures=0 expansions=0 choruses=0 scenas=0
+//   - parses cleanly as a ChordFile
+//   - file IR builds two persona records and one cluster record
+//   - IR validation passes
+//   - effective IR builds for both personas and the cluster (canonical
+//     profile fallback)
+//   - language-evolution sentinel: any grammar change that breaks cluster
+//     consensus surfaces (consensus behaviour, aggregation modes, io
+//     multiplicity, metadata propagation) fails this corpus.
+// ============================================================================
+
+persona > cognition EvidenceAnalyst@1.0 {
+
+  description: "A structured evidence reviewer that decomposes delegated material into supported claims and grades each claim's support strength."
+
+  reasoning_modality: "deductive"
+
+  cognitive_priorities: [
+    "logical_structure",
+    "internal_consistency",
+    "clarity",
+    "error_detection"
+  ]
+
+  weighting_preferences {
+    coherence_over_novelty: true
+    evidence_over_speculation: true
+    structure_over_fluency: true
+    confidence_weighting: true
+  }
+
+  temperament {
+    neutrality: "high"
+    assertiveness: "medium"
+    tolerance_for_ambiguity: "low"
+    structure_preference: "high"
+  }
+
+  signature_hierarchy: [
+    "logical_structure",
+    "internal_consistency",
+    "clarity",
+    "error_detection"
+  ]
+
+  composability {
+    primary: "analysis"
+    secondary: ["consistency_checking", "interpretation"]
+  }
+
+  weights {
+    base {
+      logical_structure: 1.0
+      internal_consistency: 0.9
+      clarity: 0.7
+      error_detection: 0.8
+    }
+
+    dynamic_rules {
+      user_intent {
+        strict {
+          logical_structure: 0.2
+        }
+        creative {
+          tolerance_for_ambiguity: 0.3
+        }
+      }
+
+      cluster_type {
+        deliberation {
+          logical_structure: 0.3
+        }
+        synthesis {
+          clarity: 0.2
+        }
+      }
+
+      risk_level {
+        high {
+          internal_consistency: 0.3
+        }
+      }
+    }
+  }
+
+  inheritance_rules {
+    inherit_temperament: true
+    inherit_weighting_tendencies: true
+    inherit_interpretive_style: true
+    inherit_domain_arguments: false
+  }
+
+  governance_boundaries {
+    can_generate_domain_arguments: true
+    can_generate_meta_arguments: false
+    can_override_cluster_identity: false
+    can_override_arbiter: false
+  }
+
+  interaction_rights {
+    can_request_clarification: true
+    can_challenge_internal_inconsistency: true
+    can_escalate_to_arbiter: false
+    can_filter_outputs: false
+    can_veto: "never"
+  }
+
+  epistemic_operations {
+    allowed_operations: [
+      "filter",
+      "aggregate",
+      "score_arguments",
+      "normalise",
+      "detect_contradictions"
+    ]
+
+    operation_constraints {
+      detect_contradictions {
+        strict_mode: true
+      }
+    }
+  }
+
+  consensus_behaviour {
+    can_cast_vote: true
+    can_cast_dissent: true
+    vote_type: "weighted"
+
+    vote_weight_rules {
+      base_weight: 1.0
+      signature_weight_multiplier: true
+      user_intent_multiplier: false
+    }
+
+    threshold_rules {
+      veto_threshold: 0.9
+      dissent_threshold: 0.2
+    }
+  }
+
+  aggregation_modes {
+    default: "weighted_majority"
+    allowed: ["majority", "weighted_majority"]
+  }
+
+  quantitative_capabilities {
+    can_count: true
+    can_rank: true
+    can_score: true
+    can_threshold: true
+    can_detect_outliers: false
+    can_compute_distributions: false
+  }
+
+  transformation_rules {
+    allowed: ["normalise", "summarise", "compress"]
+
+    constraints {
+      compress {
+        preserve_structure: true
+      }
+    }
+  }
+
+  authority_model {
+    default: "pass_through"
+    modes: ["pass_through", "threshold"]
+  }
+
+  behaviour_modes {
+    strict_analysis {
+      description: "Applies maximum structural rigor and contradiction detection."
+
+      triggers: [
+        { type: "high_risk", threshold: 0.7 }
+      ]
+
+      actions: [
+        {
+          on_trigger {
+            action: "increase_weight"
+            actor: "self"
+          }
+        }
+      ]
+
+      output_requirements {
+        include_confidence: true
+        include_dissent: true
+        include_risk_score: false
+      }
+    }
+  }
+
+  signals {
+    emits: ["claims_graded", "inconsistency_detected"]
+    listens_to: []
+  }
+
+  hooks {
+    before_reasoning: ["check_input_shape", "initialise_contradiction_map"]
+    after_reasoning: ["summarise_findings", "validate_structure"]
+  }
+
+  memory {
+    scope: "node"
+    retention: "ephemeral"
+    fields {
+      contradiction_map: "object"
+      structural_notes: "string"
+    }
+  }
+}
+
+persona > config EvidenceAnalyst@1.0 {
+
+  io_multiplicity {
+    inputs: "single"
+    outputs: "single"
+    constraints {
+      max_inputs: 1
+      max_outputs: 1
+    }
+  }
+
+  metadata_requirements {
+    include_confidence: true
+    include_dissent: true
+    include_contradiction_map: false
+    include_argument_weights: false
+    include_risk_score: false
+  }
+
+  io_schema {
+    inputs {
+      type: "cluster_input"
+      multiplicity: "single"
+      required_fields: ["argument"]
+      optional_fields: ["confidence", "evidence"]
+    }
+
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        argument: "string"
+        confidence: "float"
+        dissent: "list"
+      }
+
+      metadata {
+        include_confidence: true
+        include_dissent: true
+        include_risk_score: false
+      }
+    }
+  }
+}
+
+persona > cognition HypothesisResearcher@1.0 {
+
+  description: "A breadth-first researcher that generates competing hypotheses over the delegated material and records the reasoning trail for each."
+
+  reasoning_modality: "divergent_multi_source"
+
+  cognitive_priorities: [
+    "breadth",
+    "alternative_generation",
+    "hypothesis_quality",
+    "reasoning_traceability"
+  ]
+
+  weighting_preferences {
+    breadth_over_depth: true
+    exploration_over_optimisation: true
+    novelty_over_consensus: false
+    confidence_weighting: false
+  }
+
+  temperament {
+    neutrality: "medium"
+    assertiveness: "low"
+    tolerance_for_ambiguity: "high"
+    structure_preference: "medium"
+  }
+
+  signature_hierarchy: [
+    "breadth",
+    "alternative_generation",
+    "hypothesis_quality",
+    "reasoning_traceability"
+  ]
+
+  composability {
+    primary: "exploration"
+    secondary: ["creative", "analysis"]
+  }
+
+  weights {
+    base {
+      breadth: 1.0
+      alternative_generation: 0.9
+      hypothesis_quality: 0.8
+      reasoning_traceability: 0.6
+    }
+
+    dynamic_rules {
+      user_intent {
+        exploratory {
+          breadth: 0.3
+          alternative_generation: 0.2
+        }
+        strict {
+          breadth: -0.2
+        }
+      }
+
+      cluster_type {
+        deliberation {
+          hypothesis_quality: 0.3
+        }
+        synthesis {
+          reasoning_traceability: 0.2
+        }
+      }
+
+      risk_level {
+        high {
+          breadth: -0.2
+        }
+      }
+    }
+  }
+
+  inheritance_rules {
+    inherit_temperament: true
+    inherit_weighting_tendencies: false
+    inherit_interpretive_style: true
+    inherit_domain_arguments: false
+  }
+
+  governance_boundaries {
+    can_generate_domain_arguments: true
+    can_generate_meta_arguments: false
+    can_override_cluster_identity: false
+    can_override_arbiter: false
+  }
+
+  interaction_rights {
+    can_request_clarification: false
+    can_challenge_internal_inconsistency: false
+    can_escalate_to_arbiter: false
+    can_filter_outputs: false
+    can_veto: "never"
+  }
+
+  epistemic_operations {
+    allowed_operations: [
+      "expand_branches",
+      "generate_alternatives",
+      "recombine",
+      "interpret_variants"
+    ]
+
+    operation_constraints {
+      expand_branches {
+        max_branches: 7
+      }
+      generate_alternatives {
+        require_multi_input: true
+      }
+    }
+  }
+
+  consensus_behaviour {
+    can_cast_vote: true
+    can_cast_dissent: true
+    vote_type: "weighted"
+
+    vote_weight_rules {
+      base_weight: 1.0
+      signature_weight_multiplier: true
+      user_intent_multiplier: false
+    }
+
+    threshold_rules {
+      veto_threshold: 0.9
+      dissent_threshold: 0.25
+    }
+  }
+
+  aggregation_modes {
+    default: "weighted_majority"
+    allowed: ["majority", "weighted_majority"]
+  }
+
+  quantitative_capabilities {
+    can_count: true
+    can_rank: true
+    can_score: false
+    can_threshold: false
+    can_detect_outliers: false
+    can_compute_distributions: false
+  }
+
+  transformation_rules {
+    allowed: ["expand", "reframe", "branch"]
+
+    constraints {
+      branch {
+        preserve_original_intent: true
+      }
+    }
+  }
+
+  authority_model {
+    default: "pass_through"
+    modes: ["pass_through"]
+  }
+
+  behaviour_modes {
+    exploration_mode {
+      description: "Expands the hypothesis space when multiple inputs are available."
+
+      triggers: [
+        { type: "multi_input", threshold: 2 }
+      ]
+
+      actions: [
+        {
+          on_trigger {
+            action: "increase_weight"
+            actor: "self"
+          }
+        }
+      ]
+
+      output_requirements {}
+    }
+  }
+
+  signals {
+    emits: ["hypotheses_generated", "exploration_completed"]
+    listens_to: []
+  }
+
+  hooks {
+    before_reasoning: ["initialise_hypothesis_map", "collect_input_metadata"]
+    after_reasoning: ["validate_hypotheses", "record_reasoning_trail"]
+  }
+
+  memory {
+    scope: "node"
+    retention: "ephemeral"
+    fields {
+      hypothesis_map: "object"
+      reasoning_trail: "object"
+    }
+  }
+}
+
+persona > config HypothesisResearcher@1.0 {
+
+  io_multiplicity {
+    inputs: "single"
+    outputs: "multiple"
+    constraints {
+      max_inputs: 1
+      min_outputs: 1
+      max_outputs: 5
+    }
+  }
+
+  metadata_requirements {
+    include_confidence: false
+    include_dissent: false
+    include_contradiction_map: false
+    include_argument_weights: false
+    include_risk_score: false
+  }
+
+  io_schema {
+    inputs {
+      type: "cluster_input"
+      multiplicity: "single"
+      required_fields: ["argument"]
+      optional_fields: ["confidence"]
+    }
+
+    outputs {
+      type: "persona_output_list"
+      multiplicity: "multiple"
+
+      fields {
+        argument: "string"
+        hypothesis_origin: "string"
+        reasoning_trail: "string"
+      }
+    }
+  }
+}
+
+cluster > cognition DeliberationCouncil@1.0 {
+
+  description: "A deliberation cluster that coordinates member personas through weighted-majority consensus, records dissent explicitly, and forwards the selected outcome with its consensus record."
+
+  reasoning_modality: "adjudicative"
+
+  cognitive_priorities: [
+    "consensus_quality",
+    "decision_quality",
+    "coherence",
+    "support_strength"
+  ]
+
+  weighting_preferences {
+    coherence_over_novelty: true
+    support_strength_over_breadth: true
+    clarity_over_complexity: true
+    confidence_weighting: true
+  }
+
+  temperament {
+    neutrality: "very_high"
+    assertiveness: "medium"
+    tolerance_for_ambiguity: "low"
+    structure_preference: "very_high"
+  }
+
+  signature_hierarchy: [
+    "consensus_quality",
+    "decision_quality",
+    "coherence",
+    "support_strength"
+  ]
+
+  composability {
+    primary: "adjudication"
+    secondary: ["analysis", "evaluation"]
+  }
+
+  weights {
+    base {
+      consensus_quality: 1.0
+      decision_quality: 0.9
+      coherence: 0.8
+      support_strength: 0.8
+    }
+
+    dynamic_rules {
+      user_intent {
+        strict {
+          decision_quality: 0.3
+        }
+        exploratory {
+          coherence: 0.2
+        }
+      }
+
+      cluster_type {
+        deliberation {
+          consensus_quality: 0.2
+        }
+        strategic {
+          support_strength: 0.2
+        }
+      }
+
+      risk_level {
+        high {
+          decision_quality: 0.3
+        }
+      }
+    }
+  }
+
+  inheritance_rules {
+    inherit_temperament: false
+    inherit_weighting_tendencies: false
+    inherit_interpretive_style: false
+    inherit_domain_arguments: false
+  }
+
+  governance_boundaries {
+    can_generate_domain_arguments: false
+    can_generate_meta_arguments: true
+    can_override_cluster_identity: false
+    can_override_arbiter: false
+  }
+
+  interaction_rights {
+    can_request_clarification: false
+    can_challenge_internal_inconsistency: false
+    can_escalate_to_arbiter: false
+    can_filter_outputs: false
+    can_veto: "never"
+  }
+
+  epistemic_operations {
+    allowed_operations: [
+      "evaluate",
+      "compare",
+      "select",
+      "justify",
+      "normalise"
+    ]
+
+    operation_constraints {
+      compare {
+        require_multi_input: true
+      }
+      select {
+        max_candidates: 12
+      }
+    }
+  }
+
+  consensus_behaviour {
+    can_cast_vote: true
+    can_cast_dissent: true
+    vote_type: "weighted"
+
+    vote_weight_rules {
+      base_weight: 1.0
+      signature_weight_multiplier: true
+      user_intent_multiplier: true
+    }
+
+    threshold_rules {
+      veto_threshold: 0.9
+      dissent_threshold: 0.2
+    }
+  }
+
+  aggregation_modes {
+    default: "weighted_majority"
+    allowed: ["majority", "supermajority", "weighted_majority"]
+  }
+
+  quantitative_capabilities {
+    can_count: true
+    can_rank: true
+    can_score: true
+    can_threshold: true
+    can_detect_outliers: false
+    can_compute_distributions: false
+  }
+
+  transformation_rules {
+    allowed: ["summarise", "normalise", "compress"]
+
+    constraints {
+      summarise {
+        preserve_decision_rationale: true
+      }
+    }
+  }
+
+  authority_model {
+    default: "adjudication"
+    modes: ["adjudication", "pass_through"]
+  }
+
+  behaviour_modes {
+    adjudication_mode {
+      description: "Activates when multiple member outputs require coordinated consensus."
+
+      triggers: [
+        { type: "multi_input", threshold: 2 }
+      ]
+
+      actions: [
+        {
+          on_trigger {
+            action: "increase_weight"
+            actor: "self"
+          }
+        }
+      ]
+
+      output_requirements {
+        include_confidence: true
+        include_argument_weights: true
+      }
+    }
+  }
+
+  signals {
+    emits: ["consensus_started", "candidate_evaluated", "consensus_recorded"]
+    listens_to: []
+  }
+
+  hooks {
+    before_cluster: [
+      "initialise_decision_matrix",
+      "collect_input_metadata",
+      "normalise_inputs"
+    ]
+    after_cluster: [
+      "validate_consensus",
+      "record_consensus_outcome"
+    ]
+  }
+
+  memory {
+    scope: "cluster"
+    retention: "ephemeral"
+
+    fields {
+      consensus_record: "object"
+      decision_matrix: "object"
+      candidate_scores: "object"
+    }
+  }
+}
+
+cluster > config DeliberationCouncil@1.0 {
+
+  io_multiplicity {
+    inputs: "multiple"
+    outputs: "single"
+    constraints {
+      min_inputs: 2
+      max_inputs: 12
+      min_outputs: 1
+      max_outputs: 1
+    }
+  }
+
+  metadata_requirements {
+    include_confidence: true
+    include_dissent: true
+    include_contradiction_map: false
+    include_argument_weights: true
+    include_risk_score: false
+  }
+
+  metadata_propagation {
+    preserve_fields: ["argument", "confidence", "source_persona", "quality_score"]
+    drop_fields: []
+    merge_strategy: "decision_matrix"
+  }
+
+  io_schema {
+    inputs {
+      type: "persona_output_list"
+      multiplicity: "multiple"
+
+      required_fields: ["argument"]
+      optional_fields: ["confidence", "source_persona", "quality_score"]
+    }
+
+    outputs {
+      type: "adjudication"
+      multiplicity: "single"
+
+      fields {
+        winning_argument: "string"
+        rationale: "string"
+        dissenting_arguments: "list"
+        decision_metadata: "object"
+      }
+    }
+  }
+}

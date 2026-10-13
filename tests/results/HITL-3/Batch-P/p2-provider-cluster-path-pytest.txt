@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- /Users/calum.shaw-mackay/dev/chorais/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 10 items
+
+tests/test_hitl_3_batch_p_p2_provider_cluster_path.py::TestP2ProviderBackedGovernedRoute::test_provider_backed_cluster_route_executes_end_to_end PASSED [ 10%]
+tests/test_hitl_3_batch_p_p2_provider_cluster_path.py::TestP2ProviderBackedGovernedRoute::test_provider_artefacts_are_auditable_and_member_distinct PASSED [ 20%]
+tests/test_hitl_3_batch_p_p2_provider_cluster_path.py::TestP2ProviderBackedGovernedRoute::test_provider_route_enforces_ceiling_before_fan_out PASSED [ 30%]
+tests/test_hitl_3_batch_p_p2_provider_cluster_path.py::TestP2ProviderBackedGovernedRoute::test_provider_route_preserves_governance_carriage PASSED [ 40%]
+tests/test_hitl_3_batch_p_p2_provider_cluster_path.py::TestP2ProviderBackedGovernedRoute::test_provider_route_payload_is_deterministic PASSED [ 50%]
+tests/test_hitl_3_batch_p_p2_provider_cluster_path.py::TestP2RefusalSemanticsAndUnchangedRoutes::test_cluster_route_refused_without_provider_routing PASSED [ 60%]
+tests/test_hitl_3_batch_p_p2_provider_cluster_path.py::TestP2RefusalSemanticsAndUnchangedRoutes::test_persona_route_refused_without_provider_routing PASSED [ 70%]
+tests/test_hitl_3_batch_p_p2_provider_cluster_path.py::TestP2RefusalSemanticsAndUnchangedRoutes::test_persona_provider_path_unchanged PASSED [ 80%]
+tests/test_hitl_3_batch_p_p2_provider_cluster_path.py::TestP2RefusalSemanticsAndUnchangedRoutes::test_deterministic_cluster_route_unchanged_without_transport PASSED [ 90%]
+tests/test_hitl_3_batch_p_p2_provider_cluster_path.py::TestP2LiveProviderCrossing::test_live_provider_backed_cluster_crossing_real_ollama SKIPPED [100%]
+
+========================= 9 passed, 1 skipped in 8.88s =========================

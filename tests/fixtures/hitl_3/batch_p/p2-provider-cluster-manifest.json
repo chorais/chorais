@@ -1,0 +1,20 @@
+{
+  "cluster_id": "p2_provider_cluster",
+  "version": "1.0.0",
+  "cognition": {},
+  "config": {
+    "output_type": "cluster_result",
+    "source": "hitl-3.batch-p.p2.fixture"
+  },
+  "persona_ids": ["analyst@1.0.0", "strategist@1.0.0"],
+  "weights": {"base": 1.0},
+  "memory_spec": {
+    "scope": "cluster",
+    "retention": "ephemeral",
+    "fields": ["cluster_state"]
+  },
+  "metadata": {
+    "source": "hitl-3.batch-p.p2.fixture",
+    "purpose": "P2 provider-backed governed cluster path fixture: a cluster WITH declared membership (cluster.persona_ids) executed end-to-end through the provider-backed governed route (authority P-R3 commencement + P-R4 D1/D2; P-S2/A3.2; DECOR-X.9.1; charter 6.2). Mirrors the P1 fixture structure; member ids are shared with the P1/O1 fixtures so member resolution follows the proven stdlib resolver path."
+  }
+}

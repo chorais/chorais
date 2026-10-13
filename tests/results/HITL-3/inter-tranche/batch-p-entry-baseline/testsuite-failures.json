@@ -1,0 +1,42 @@
+======================================================================
+CHORD TEST RUNNER REPORT
+======================================================================
+
+Tests discovered:  1247 files
+Tests executed:    18677
+Tests passed:      18673 ✓
+Tests failed:      2 ✗
+Tests timed out:   2 ⏱
+Tests skipped:     17 ○
+Tests with errors: 0 ⚠
+Pass rate:         100.0%
+Total duration:    371.37s
+
+FAILURES:
+----------------------------------------------------------------------
+
+Test: tests/mvp/test_xm8_lockdown.py::<multiple>
+Status: FAILED
+Duration: 10.84s
+Error: 5 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+Test: tests/test_hitl_3_batch_m_m5s4a_prompt_materialisation.py::<all>
+Status: TIMEOUT
+Duration: 30.01s
+Error: Test file exceeded 30s timeout
+Suggestion: Check for infinite loops or excessive computation in tests
+
+Test: tests/test_hitl_3_batch_m_m5s4a_q6_q10_materialisation.py::<all>
+Status: TIMEOUT
+Duration: 30.01s
+Error: Test file exceeded 30s timeout
+Suggestion: Check for infinite loops or excessive computation in tests
+
+Test: tests/verification/test_fastlane_cli.py::<multiple>
+Status: FAILED
+Duration: 4.78s
+Error: 1 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+======================================================================

@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 133 items
+
+tests/test_hitl_3_batch_o_o1_cluster_executor.py ......................  [ 16%]
+tests/test_hitl_3_batch_o_o2_cluster_identity_determinism.py ........... [ 24%]
+...                                                                      [ 27%]
+tests/test_hitl_3_batch_o_o3_cluster_consensus_surface.py .............. [ 37%]
+..                                                                       [ 39%]
+tests/test_hitl_3_batch_o_o4_cluster_entry_wiring.py ...........         [ 47%]
+tests/test_hitl_3_batch_p_p1_unfencing_act.py .......                    [ 52%]
+tests/test_hitl_3_batch_p_p2_provider_cluster_path.py .........s         [ 60%]
+tests/test_hitl_3_batch_p_p3_cli_trace_persistence.py .................. [ 73%]
+.                                                                        [ 74%]
+tests/test_hitl_3_batch_p_p4_packaging_reachability.py ......            [ 78%]
+tests/integration/test_hitl_3_batch_m_s2_natos_integration.py .......... [ 86%]
+..........                                                               [ 93%]
+tests/integration/test_hitl_3_batch_m_s7_cli_mode_b_integration.py ..... [ 97%]
+...                                                                      [100%]
+
+======================= 132 passed, 1 skipped in 42.49s ========================

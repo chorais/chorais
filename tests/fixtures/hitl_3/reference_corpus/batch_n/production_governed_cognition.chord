@@ -1,0 +1,279 @@
+// ============================================================================
+// HITL-3 Chord Reference Corpus (Batch P P4.5) — Batch N fixture
+//
+// Tranche represented: HITL-3 Batch N — Production Cognition Materialisation
+//   (ratified 2026-10-08).
+//
+// Capability represented: governed production cognition. Batch N materialised
+//   the certified single-persona runtime into a governed production capability:
+//   the productised provider transport, the canonical governance envelope
+//   family authored at the delegated seam and carried end to end (confidence
+//   and dissent metadata among its carried fields), structured consumption,
+//   and output conformance. This fixture is a governed persona declaration
+//   whose metadata requirements (include_confidence / include_dissent),
+//   governance boundaries, and consensus thresholds mirror the envelope fields
+//   the production ingress authorship writes and the provider gate enforces —
+//   the declaration shape a governed delegated crossing consumes.
+//
+// Expected parser/IR invariants:
+//   invariant: personas=1 clusters=0 assemblies=0 profiles=0 postures=0 expansions=0 choruses=0 scenas=0
+//   - parses cleanly as a ChordFile (split persona declaration form)
+//   - file IR builds one persona record with cognition and config sections
+//   - IR validation passes
+//   - effective IR builds for the persona (canonical profile fallback)
+//   - language-evolution sentinel: any grammar change that breaks the persona
+//     governance metadata surfaces (governance boundaries, consensus
+//     thresholds, metadata requirements) fails this corpus.
+// ============================================================================
+
+persona > cognition GovernedEvaluator@1.0 {
+
+  description: "A production-governed reviewer that evaluates delegated inputs under explicit governance carriage, emitting confidence-scored, dissent-aware outputs suitable for structured consumption and conformance checking."
+
+  reasoning_modality: "governed_evaluation"
+
+  cognitive_priorities: [
+    "governance_fidelity",
+    "decision_quality",
+    "output_conformance",
+    "consumability"
+  ]
+
+  weighting_preferences {
+    coherence_over_novelty: true
+    evidence_over_speculation: true
+    clarity_over_complexity: true
+    confidence_weighting: true
+  }
+
+  temperament {
+    neutrality: "high"
+    assertiveness: "medium"
+    tolerance_for_ambiguity: "low"
+    structure_preference: "high"
+  }
+
+  signature_hierarchy: [
+    "governance_fidelity",
+    "decision_quality",
+    "output_conformance",
+    "consumability"
+  ]
+
+  composability {
+    primary: "evaluation"
+    secondary: ["analysis", "consistency_checking"]
+  }
+
+  weights {
+    base {
+      governance_fidelity: 1.0
+      decision_quality: 0.9
+      output_conformance: 0.8
+      consumability: 0.6
+    }
+
+    dynamic_rules {
+      user_intent {
+        strict {
+          governance_fidelity: 0.3
+        }
+        exploratory {
+          decision_quality: 0.2
+        }
+      }
+
+      cluster_type {
+        evaluation {
+          governance_fidelity: 0.2
+        }
+        synthesis {
+          consumability: 0.2
+        }
+      }
+
+      risk_level {
+        high {
+          output_conformance: 0.3
+        }
+      }
+    }
+  }
+
+  inheritance_rules {
+    inherit_temperament: true
+    inherit_weighting_tendencies: true
+    inherit_interpretive_style: true
+    inherit_domain_arguments: false
+  }
+
+  governance_boundaries {
+    can_generate_domain_arguments: true
+    can_generate_meta_arguments: false
+    can_override_cluster_identity: false
+    can_override_arbiter: false
+  }
+
+  interaction_rights {
+    can_request_clarification: true
+    can_challenge_internal_inconsistency: true
+    can_escalate_to_arbiter: false
+    can_filter_outputs: false
+    can_veto: "never"
+  }
+
+  epistemic_operations {
+    allowed_operations: [
+      "evaluate",
+      "compare",
+      "score_arguments",
+      "normalise",
+      "detect_contradictions"
+    ]
+
+    operation_constraints {
+      evaluate {
+        require_governed_input: true
+      }
+      detect_contradictions {
+        strict_mode: true
+      }
+    }
+  }
+
+  consensus_behaviour {
+    can_cast_vote: true
+    can_cast_dissent: true
+    vote_type: "weighted"
+
+    vote_weight_rules {
+      base_weight: 1.0
+      signature_weight_multiplier: true
+      user_intent_multiplier: true
+    }
+
+    threshold_rules {
+      veto_threshold: 0.9
+      dissent_threshold: 0.2
+    }
+  }
+
+  aggregation_modes {
+    default: "weighted_majority"
+    allowed: ["majority", "supermajority", "weighted_majority"]
+  }
+
+  quantitative_capabilities {
+    can_count: true
+    can_rank: true
+    can_score: true
+    can_threshold: true
+    can_detect_outliers: false
+    can_compute_distributions: false
+  }
+
+  transformation_rules {
+    allowed: ["normalise", "summarise", "compress"]
+
+    constraints {
+      normalise {
+        preserve_metadata_carriage: true
+      }
+    }
+  }
+
+  authority_model {
+    default: "threshold"
+    modes: ["pass_through", "threshold"]
+  }
+
+  behaviour_modes {
+    governed_evaluation {
+      description: "Applies full governance-carriage rigor when inputs carry governance metadata."
+
+      triggers: [
+        { type: "high_risk", threshold: 0.7 }
+      ]
+
+      actions: [
+        {
+          on_trigger {
+            action: "increase_weight"
+            actor: "self"
+          }
+        }
+      ]
+
+      output_requirements {
+        include_confidence: true
+        include_dissent: true
+        include_risk_score: false
+      }
+    }
+  }
+
+  signals {
+    emits: ["evaluation_completed", "contradiction_detected"]
+    listens_to: []
+  }
+
+  hooks {
+    before_reasoning: ["verify_governance_carriage", "check_input_shape"]
+    after_reasoning: ["summarise_findings", "validate_output_conformance"]
+  }
+
+  memory {
+    scope: "node"
+    retention: "ephemeral"
+    fields {
+      evaluation_ledger: "object"
+      carriage_notes: "string"
+    }
+  }
+}
+
+persona > config GovernedEvaluator@1.0 {
+
+  io_multiplicity {
+    inputs: "single"
+    outputs: "single"
+    constraints {
+      max_inputs: 1
+      max_outputs: 1
+    }
+  }
+
+  metadata_requirements {
+    include_confidence: true
+    include_dissent: true
+    include_contradiction_map: false
+    include_argument_weights: false
+    include_risk_score: false
+  }
+
+  io_schema {
+    inputs {
+      type: "cluster_input"
+      multiplicity: "single"
+      required_fields: ["argument"]
+      optional_fields: ["confidence", "evidence"]
+    }
+
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        argument: "string"
+        confidence: "float"
+        dissent: "list"
+      }
+
+      metadata {
+        include_confidence: true
+        include_dissent: true
+        include_risk_score: false
+      }
+    }
+  }
+}

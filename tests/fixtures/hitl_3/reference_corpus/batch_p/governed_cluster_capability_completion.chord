@@ -1,0 +1,574 @@
+// ============================================================================
+// HITL-3 Chord Reference Corpus (Batch P P4.5) — Batch P fixture
+//
+// Tranche represented: HITL-3 Batch P — Governed Cluster Capability Completion
+//   (active 2026-10-12; P1 unfencing, P2 provider-backed governed cluster
+//   path, P3 trace persistence & retrieval, P4 packaging & installed
+//   reachability).
+//
+// Capability represented: the completed governed cluster capability as a
+//   language-level packaging chain. Batch P removed the ChorusExecutor fence
+//   (C1, under P-S1), enabled optional provider transport on the governed
+//   route within the authoritative pipeline (P-R4 D2 — transport is carried at
+//   runtime and remains optional; absence preserves the deterministic path, so
+//   this fixture declares no provider and represents the deterministic
+//   governed route), persisted and re-retrieved per-run trace evidence by
+//   trace-hash identity (P3), and closed the packaging gap so cognition
+//   surfaces are installed-reachable (P4). This fixture packages the whole
+//   capability as the language expresses it: a persona and its coordinating
+//   cluster, an assembly that binds them, and a chorus that packages the
+//   assembly with its execution and governance posture.
+//
+// Expected parser/IR invariants:
+//   invariant: personas=1 clusters=1 assemblies=1 profiles=0 postures=0 expansions=0 choruses=1 scenas=0
+//   - parses cleanly as a ChordFile (persona, cluster, assembly, chorus forms)
+//   - file IR builds one persona record, one cluster record, one assembly
+//     record (uses referencing the declared persona and cluster), and one
+//     chorus record (assemblies referencing the declared assembly)
+//   - IR validation passes (assembly uses refs and chorus assembly refs resolve
+//     within the file)
+//   - effective IR builds for the persona and the cluster (canonical profile
+//     fallback)
+//   - language-evolution sentinel: any grammar change that breaks the
+//     assembly/chorus packaging chain or the uses-reference resolution fails
+//     this corpus.
+// ============================================================================
+
+persona > cognition TraceCourier@1.0 {
+
+  description: "An evidence-focused member persona that produces confidence-scored arguments with recorded provenance, suitable for per-run trace evidence and post-run retrieval by trace-hash identity."
+
+  reasoning_modality: "evidential_analysis"
+
+  cognitive_priorities: [
+    "evidence_quality",
+    "provenance_completeness",
+    "clarity",
+    "retrievability"
+  ]
+
+  weighting_preferences {
+    coherence_over_novelty: true
+    evidence_over_speculation: true
+    structure_over_fluency: true
+    confidence_weighting: true
+  }
+
+  temperament {
+    neutrality: "high"
+    assertiveness: "medium"
+    tolerance_for_ambiguity: "low"
+    structure_preference: "high"
+  }
+
+  signature_hierarchy: [
+    "evidence_quality",
+    "provenance_completeness",
+    "clarity",
+    "retrievability"
+  ]
+
+  composability {
+    primary: "analysis"
+    secondary: ["consistency_checking", "interpretation"]
+  }
+
+  weights {
+    base {
+      evidence_quality: 1.0
+      provenance_completeness: 0.9
+      clarity: 0.8
+      retrievability: 0.7
+    }
+
+    dynamic_rules {
+      user_intent {
+        strict {
+          evidence_quality: 0.3
+        }
+        exploratory {
+          retrievability: 0.2
+        }
+      }
+
+      cluster_type {
+        deliberation {
+          evidence_quality: 0.2
+        }
+        audit {
+          provenance_completeness: 0.3
+        }
+      }
+
+      risk_level {
+        high {
+          provenance_completeness: 0.3
+        }
+      }
+    }
+  }
+
+  inheritance_rules {
+    inherit_temperament: true
+    inherit_weighting_tendencies: true
+    inherit_interpretive_style: true
+    inherit_domain_arguments: false
+  }
+
+  governance_boundaries {
+    can_generate_domain_arguments: true
+    can_generate_meta_arguments: false
+    can_override_cluster_identity: false
+    can_override_arbiter: false
+  }
+
+  interaction_rights {
+    can_request_clarification: true
+    can_challenge_internal_inconsistency: true
+    can_escalate_to_arbiter: false
+    can_filter_outputs: false
+    can_veto: "never"
+  }
+
+  epistemic_operations {
+    allowed_operations: [
+      "evaluate",
+      "compare",
+      "score_arguments",
+      "normalise",
+      "record_provenance"
+    ]
+
+    operation_constraints {
+      record_provenance {
+        require_source_identity: true
+      }
+      score_arguments {
+        require_confidence_scale: true
+      }
+    }
+  }
+
+  consensus_behaviour {
+    can_cast_vote: true
+    can_cast_dissent: true
+    vote_type: "weighted"
+
+    vote_weight_rules {
+      base_weight: 1.0
+      signature_weight_multiplier: true
+      user_intent_multiplier: false
+    }
+
+    threshold_rules {
+      veto_threshold: 0.9
+      dissent_threshold: 0.2
+    }
+  }
+
+  aggregation_modes {
+    default: "weighted_majority"
+    allowed: ["majority", "weighted_majority"]
+  }
+
+  quantitative_capabilities {
+    can_count: true
+    can_rank: true
+    can_score: true
+    can_threshold: true
+    can_detect_outliers: false
+    can_compute_distributions: false
+  }
+
+  transformation_rules {
+    allowed: ["normalise", "summarise", "compress"]
+
+    constraints {
+      normalise {
+        preserve_provenance_chain: true
+      }
+    }
+  }
+
+  authority_model {
+    default: "pass_through"
+    modes: ["pass_through", "threshold"]
+  }
+
+  behaviour_modes {
+    evidential_mode {
+      description: "Applies maximum provenance rigor when outputs are destined for trace evidence."
+
+      triggers: [
+        { type: "high_risk", threshold: 0.7 }
+      ]
+
+      actions: [
+        {
+          on_trigger {
+            action: "increase_weight"
+            actor: "self"
+          }
+        }
+      ]
+
+      output_requirements {
+        include_confidence: true
+        include_dissent: true
+        include_risk_score: false
+      }
+    }
+  }
+
+  signals {
+    emits: ["evidence_recorded", "provenance_completed"]
+    listens_to: []
+  }
+
+  hooks {
+    before_reasoning: ["check_input_shape", "initialise_provenance_table"]
+    after_reasoning: ["record_provenance_chain", "validate_output_shape"]
+  }
+
+  memory {
+    scope: "node"
+    retention: "ephemeral"
+    fields {
+      provenance_table: "object"
+      evidence_notes: "string"
+    }
+  }
+}
+
+persona > config TraceCourier@1.0 {
+
+  io_multiplicity {
+    inputs: "single"
+    outputs: "single"
+    constraints {
+      max_inputs: 1
+      max_outputs: 1
+    }
+  }
+
+  metadata_requirements {
+    include_confidence: true
+    include_dissent: true
+    include_contradiction_map: false
+    include_argument_weights: false
+    include_risk_score: false
+  }
+
+  io_schema {
+    inputs {
+      type: "cluster_input"
+      multiplicity: "single"
+      required_fields: ["argument"]
+      optional_fields: ["confidence", "evidence"]
+    }
+
+    outputs {
+      type: "persona_output"
+      multiplicity: "single"
+
+      fields {
+        argument: "string"
+        provenance: "string"
+        confidence: "float"
+        dissent: "list"
+      }
+
+      metadata {
+        include_confidence: true
+        include_dissent: true
+        include_risk_score: false
+      }
+    }
+  }
+}
+
+cluster > cognition GovernedDeliberation@1.0 {
+
+  description: "A governance-carried deliberation cluster that coordinates its member persona under admissibility ceilings and consensus discipline, and forwards the selected outcome with its consensus and trace references."
+
+  reasoning_modality: "adjudicative"
+
+  cognitive_priorities: [
+    "governance_carriage",
+    "consensus_quality",
+    "decision_quality",
+    "traceability"
+  ]
+
+  weighting_preferences {
+    coherence_over_novelty: true
+    support_strength_over_breadth: true
+    clarity_over_complexity: true
+    confidence_weighting: true
+  }
+
+  temperament {
+    neutrality: "very_high"
+    assertiveness: "medium"
+    tolerance_for_ambiguity: "low"
+    structure_preference: "very_high"
+  }
+
+  signature_hierarchy: [
+    "governance_carriage",
+    "consensus_quality",
+    "decision_quality",
+    "traceability"
+  ]
+
+  composability {
+    primary: "adjudication"
+    secondary: ["analysis", "evaluation"]
+  }
+
+  weights {
+    base {
+      governance_carriage: 1.0
+      consensus_quality: 0.9
+      decision_quality: 0.9
+      traceability: 0.8
+    }
+
+    dynamic_rules {
+      user_intent {
+        strict {
+          governance_carriage: 0.3
+        }
+        exploratory {
+          consensus_quality: 0.2
+        }
+      }
+
+      cluster_type {
+        deliberation {
+          consensus_quality: 0.2
+        }
+        audit {
+          traceability: 0.3
+        }
+      }
+
+      risk_level {
+        high {
+          governance_carriage: 0.3
+        }
+      }
+    }
+  }
+
+  inheritance_rules {
+    inherit_temperament: false
+    inherit_weighting_tendencies: false
+    inherit_interpretive_style: false
+    inherit_domain_arguments: false
+  }
+
+  governance_boundaries {
+    can_generate_domain_arguments: false
+    can_generate_meta_arguments: true
+    can_override_cluster_identity: false
+    can_override_arbiter: false
+  }
+
+  interaction_rights {
+    can_request_clarification: false
+    can_challenge_internal_inconsistency: false
+    can_escalate_to_arbiter: false
+    can_filter_outputs: false
+    can_veto: "never"
+  }
+
+  epistemic_operations {
+    allowed_operations: [
+      "evaluate",
+      "compare",
+      "select",
+      "justify",
+      "normalise"
+    ]
+
+    operation_constraints {
+      compare {
+        require_multi_input: true
+      }
+      select {
+        max_candidates: 12
+      }
+    }
+  }
+
+  consensus_behaviour {
+    can_cast_vote: true
+    can_cast_dissent: true
+    vote_type: "weighted"
+
+    vote_weight_rules {
+      base_weight: 1.0
+      signature_weight_multiplier: true
+      user_intent_multiplier: true
+    }
+
+    threshold_rules {
+      veto_threshold: 0.9
+      dissent_threshold: 0.2
+    }
+  }
+
+  aggregation_modes {
+    default: "weighted_majority"
+    allowed: ["majority", "supermajority", "weighted_majority"]
+  }
+
+  quantitative_capabilities {
+    can_count: true
+    can_rank: true
+    can_score: true
+    can_threshold: true
+    can_detect_outliers: false
+    can_compute_distributions: false
+  }
+
+  transformation_rules {
+    allowed: ["summarise", "normalise", "compress"]
+
+    constraints {
+      summarise {
+        preserve_decision_rationale: true
+      }
+    }
+  }
+
+  authority_model {
+    default: "adjudication"
+    modes: ["adjudication", "pass_through"]
+  }
+
+  behaviour_modes {
+    adjudication_mode {
+      description: "Activates when member outputs require coordinated consensus under governance carriage."
+
+      triggers: [
+        { type: "multi_input", threshold: 2 }
+      ]
+
+      actions: [
+        {
+          on_trigger {
+            action: "increase_weight"
+            actor: "self"
+          }
+        }
+      ]
+
+      output_requirements {
+        include_confidence: true
+        include_argument_weights: true
+      }
+    }
+  }
+
+  signals {
+    emits: ["consensus_started", "candidate_evaluated", "consensus_recorded"]
+    listens_to: []
+  }
+
+  hooks {
+    before_cluster: [
+      "initialise_decision_matrix",
+      "collect_input_metadata",
+      "normalise_inputs"
+    ]
+    after_cluster: [
+      "validate_consensus",
+      "record_trace_references"
+    ]
+  }
+
+  memory {
+    scope: "cluster"
+    retention: "ephemeral"
+
+    fields {
+      consensus_record: "object"
+      decision_matrix: "object"
+      trace_references: "object"
+    }
+  }
+}
+
+cluster > config GovernedDeliberation@1.0 {
+
+  io_multiplicity {
+    inputs: "multiple"
+    outputs: "single"
+    constraints {
+      min_inputs: 2
+      max_inputs: 12
+      min_outputs: 1
+      max_outputs: 1
+    }
+  }
+
+  metadata_requirements {
+    include_confidence: true
+    include_dissent: true
+    include_contradiction_map: false
+    include_argument_weights: true
+    include_risk_score: false
+  }
+
+  metadata_propagation {
+    preserve_fields: ["argument", "confidence", "source_persona", "quality_score"]
+    drop_fields: []
+    merge_strategy: "decision_matrix"
+  }
+
+  io_schema {
+    inputs {
+      type: "persona_output_list"
+      multiplicity: "multiple"
+
+      required_fields: ["argument"]
+      optional_fields: ["confidence", "source_persona", "quality_score"]
+    }
+
+    outputs {
+      type: "adjudication"
+      multiplicity: "single"
+
+      fields {
+        winning_argument: "string"
+        rationale: "string"
+        dissenting_arguments: "list"
+        decision_metadata: "object"
+      }
+    }
+  }
+}
+
+assembly GovernedClusterRunner@1.0 {
+  uses {
+    persona TraceCourier@1.0 as courier
+    cluster GovernedDeliberation@1.0 as council
+  }
+}
+
+chorus > GovernedClusterSuite@1.0 {
+  assemblies {
+    runner GovernedClusterRunner@1.0
+  }
+
+  execution {
+    execution_mode: "deterministic"
+  }
+
+  governance {
+    evidence_retention: "per_run"
+    retrieval_identity: "trace_hash"
+  }
+}

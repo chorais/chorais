@@ -1,0 +1,284 @@
+P6 — Legacy Governance-Field Census — raw scan capture (evidence artefact)
+===========================================================================
+
+Batch: HITL-3 Batch P (DECOR-X.9.1)
+Work unit: P6 — Legacy Governance-Field Census (SHOULD; absorbed per A3.5/P-S3)
+Acting authority: P-R10 (received 2026-10-13; "Authorise P6."; session-log.md §13.1) under
+the P-R10 governing set (Batch P charter; DECOR-X.9.1; existing authority grants; standing
+constraints; residual discipline).
+Charter authority for the act: none new (charter §6 item census row: absorbed SHOULD scope
+per A3.5; CHARTER_EVALUATION.md §6 census row, §7 row 9, §8 row P6).
+Date: 2026-10-13. Mode: read-only static census + evidence-corroboration checks. No code,
+test, fixture, configuration, or manifest surface touched.
+
+Census question (lineage): N2-work-unit.md §7 Unknowns L215 — "Whether any production
+surface still emits legacy governance fields — not established; outside N2 scope."
+(N2 §9 R3: "Legacy-field compatibility — surfaces still emitting legacy governance fields
+would fail loudly under canonical-only enforcement"; repo-wide census narrowed out of N2
+scope; deferred twice in Batch O — Batch-O/state/active-tranche.md L103–107 — and absorbed
+into Batch P SHOULD scope per A3.5; Batch P DECOR.md routed row L79.)
+
+Authoritative legacy-field definition (no invention): LEGACY_GOVERNANCE_FIELDS frozenset,
+chorais/governance_metadata_family.py L16–26 —
+    governance_metadata, governanceMetadataShadow, governance_profile, governanceProfile,
+    governance_tranche, governanceTranche, governanceEnvelope
+Canonical family: governanceId, governance_schema_version, namespace, policySet
+(GovernanceMetadata TypedDict, same file L11–14); X.9 context family additionally carries
+governance_profile_id / posture_ref / provider_allowlist (distinct from the legacy
+governance_profile / governanceProfile names).
+
+------------------------------------------------------------------------
+SCAN A — per-name repo-wide counts (exact-token, both word boundaries)
+------------------------------------------------------------------------
+Command:
+  for name in <7 names>; do grep -rIn -E "\\b${name}\\b" . --exclude-dir=.git
+    --exclude-dir=__pycache__ --exclude-dir=.venv --exclude-dir=.venv_py312
+    --exclude-dir=.pytest_cache --exclude='*.pyc' | wc -l; done
+
+  governance_metadata:          1325
+  governanceMetadataShadow:        2
+  governance_profile:           428
+  governanceProfile:               2
+  governance_tranche:              4
+  governanceTranche:               2
+  governanceEnvelope:              4
+
+------------------------------------------------------------------------
+SCAN B — full listing for the five names other than governance_metadata /
+governance_profile (exact-token)
+------------------------------------------------------------------------
+Command:
+  grep -rIn -E '\bgovernanceMetadataShadow\b|\bgovernanceProfile\b|\bgovernance_tranche\b
+  |\bgovernanceTranche\b|\bgovernanceEnvelope\b' . --exclude-dir=.git
+  --exclude-dir=__pycache__ --exclude-dir=.venv --exclude-dir=.venv_py312
+  --exclude-dir=.pytest_cache --exclude='*.pyc'
+
+  ./archive/pre_x144/non_slow_durations.txt:48743:        governance_tranche = str(governance.get("tranche") or "G-C1").strip()
+  ./archive/pre_x144/non_slow_durations.txt:48748:                tranche=governance_tranche,
+  ./chorais/scena/execution_envelope.py:1699:        for key in ("governance_metadata", "governanceEnvelope", "governanceProfileEnvelope")
+  ./chorais/governance_metadata_family.py:19:        "governanceMetadataShadow",
+  ./chorais/governance_metadata_family.py:21:        "governanceProfile",
+  ./chorais/governance_metadata_family.py:22:        "governance_tranche",
+  ./chorais/governance_metadata_family.py:23:        "governanceTranche",
+  ./chorais/governance_metadata_family.py:24:        "governanceEnvelope",
+  ./build/lib/chorais/scena/execution_envelope.py:1699:   (build mirror of the above)
+  ./build/lib/chorais/governance_metadata_family.py:19–24: (build mirror of the above)
+
+Verdict support: five names carry NO production emission anywhere — presence is limited to
+the ban definition, one detection tuple (governanceEnvelope), one archived pre-X.144 log
+snapshot (governance_tranche), and the build/ mirror.
+
+------------------------------------------------------------------------
+SCAN C — production quoted-literal scan (the payload-key-relevant subset)
+------------------------------------------------------------------------
+Command:
+  grep -rnI -E '(\"|'\'')(governance_metadata|governanceMetadataShadow|governance_profile
+  |governanceProfile|governance_tranche|governanceTranche|governanceEnvelope)(\"|'\'')
+  ./chorais ./chord ./cognition ./scripts ./governance ./standard_library
+  --exclude-dir=__pycache__
+
+  ./chorais/runtime/context_builder.py:183:    if "governance_metadata" in scena_metadata_values:
+  ./chorais/runtime/context_builder.py:185:            "deprecated metadata field 'governance_metadata'; use metadata['governance']",
+  ./chorais/runtime/assembly_executor.py:191:        if "governance_metadata" in metadata:
+  ./chorais/runtime/assembly_executor.py:193:                "Deprecated governance field 'governance_metadata' is not allowed; use 'governanceMetadata'"
+  ./chorais/runtime/orchestration_surface_compatibility.py:1246:                "governance_profile": self.governance_profile,
+  ./chorais/runtime/orchestration_surface_compatibility.py:1260:            "governance_profile": self.governance_profile,
+  ./chorais/runtime/orchestration_surface_compatibility.py:2778:        "governance_profile": str(governance_profile),
+  ./chorais/runtime/orchestration_surface_compatibility.py:2896:        governance_profile_id = str(governance_profile.get("governance_profile", ""))
+  ./chorais/runtime/orchestration_surface_compatibility.py:3018:        governance_profile=str(governance.get("governance_profile", "chorus-default")),
+  ./chorais/runtime/orchestration_surface_compatibility.py:15052:        authority_source="governance_metadata",
+  ./chorais/runtime/orchestration_surface_compatibility.py:15117:        authority_source="governance_metadata",
+  ./chorais/runtime/orchestration_surface_compatibility.py:15858:                "governance_profile": self.governance_profile,
+  ./chorais/runtime/orchestration_surface_compatibility.py:15871:            "governance_profile": self.governance_profile,
+  ./chorais/runtime/orchestration_surface_compatibility.py:15967:                "governance_profile": self.governance_profile,
+  ./chorais/runtime/orchestration_surface_compatibility.py:15981:            "governance_profile": self.governance_profile,
+  ./chorais/runtime/orchestration_surface_compatibility.py:17674:        or meta.get("governance_profile")
+  ./chorais/runtime/orchestration_surface_compatibility.py:17745:        "governance_profile": str(profile),
+  ./chorais/runtime/orchestration_surface_compatibility.py:17843:        governance_profile_id = str(governance_profile.get("governance_profile", ""))
+  ./chorais/runtime/orchestration_surface_compatibility.py:17966:        governance_profile=str(governance.get("governance_profile", "default")),
+  ./chorais/runtime/orchestration_surface_compatibility.py:18046:        or meta.get("governance_profile")
+  ./chorais/runtime/orchestration_surface_compatibility.py:18085:        "governance_profile": str(profile),
+  ./chorais/runtime/orchestration_surface_compatibility.py:18180:        governance_profile_id = str(governance_profile.get("governance_profile", ""))
+  ./chorais/runtime/orchestration_surface_compatibility.py:18304:        governance_profile=str(governance.get("governance_profile", "cluster-default")),
+  ./chorais/runtime/sealing_v2.py:342:        augmented["governance_metadata"] = {
+  ./chorais/runtime/sealing_v2.py:432:            "governance_metadata": {
+  ./chorais/runtime/persona_executor.py:585:        governance_metadata = getattr(persona_ir, "governance_metadata", None)
+  ./chorais/runtime/persona_executor.py:640:        raw = getattr(persona_ir, "governance_metadata", None)
+  ./chorais/scena/execution_envelope.py:1699:        for key in ("governance_metadata", "governanceEnvelope", "governanceProfileEnvelope")
+  ./chorais/cli/governance_utils.py:56:            if hasattr(self._hub, 'governance_metadata'):
+  ./chorais/cli/governance_utils.py:95:            if hasattr(self._hub, 'governance_metadata'):
+  ./chorais/execution/runtime_evaluator_invocation.py:1496:        or metadata.get("governance_profile")
+  ./chorais/execution/runtime_evaluator_invocation.py:1506:    if "governance_metadata" in metadata:
+  ./chorais/execution/registry_contract_matrix_runner.py:72:        ("governance_metadata", (
+  ./chorais/execution/hub.py:213:        "governance_metadata",
+  ./chorais/execution/hub.py:295:        object.__setattr__(self, "governance_metadata", {})
+  ./chorais/execution/hub.py:2858:  ...["governance_metadata"][metadata_key] = governance_contract.canonical_payload()
+  ./chorais/execution/hub.py:2860:  ...["governance_metadata"][metadata_key] = dict(governance_contract)
+  ./chorais/execution/registry_contract_test_matrix.py:372:            "governance_metadata": 0.9,
+  ./chorais/execution/registry_contract_test_matrix.py:447:        "governance_metadata",
+  ./chorais/execution/registry_precedence_overlay_contract.py:33:    GOVERNANCE_METADATA = "governance_metadata"
+  ./chorais/natos/envelope_converters.py:421:        if "governance_metadata" not in default_fragments:
+  ./chorais/natos/envelope_converters.py:422:            default_fragments["governance_metadata"] = NatosFragment(
+  ./chorais/natos/envelope_converters.py:423:                fragment_kind="governance_metadata",
+  ./chorais/governance_metadata_family.py:18–24:  (the ban definition itself — 7 names)
+  ./chord/bootstrap/run_chord.py:146:    if "governance_metadata" in metadata:
+  ./chord/bootstrap/run_chord.py:151:                "deprecated_field": "governance_metadata",
+  ./chord/bootstrap/run_chord.py:601:    if "governance_metadata" in runtime_context.scena_metadata:
+  ./cognition/delegation/contracts.py:167:        _require_mapping("governance_metadata", self.governance_metadata)
+  ./cognition/delegation/contracts.py:172:        object.__setattr__(self, "governance_metadata", _freeze_mapping(self.governance_metadata))
+  ./cognition/delegation/contracts.py:185:                "governance_metadata": self.governance_metadata,
+  ./cognition/delegation/contracts.py:212:            governance_metadata=payload.get("governance_metadata", {}),
+  ./cognition/delegation/contracts.py:330:    "governance_metadata",
+  ./cognition/prompt_builder/verification.txt:475:    "governance_profile": "baseline",
+  ./cognition/prompt_builder/persona.py:110:                    "governance_profile": context.governance.profile_id,
+  ./scripts/regenerate_core_hashes.py:169:        "governance_metadata": governance,
+
+------------------------------------------------------------------------
+SCAN D — production exact-token per-file counts (strict pattern, all seven
+names, both word boundaries)
+------------------------------------------------------------------------
+Command:
+  grep -rcI -E '\bgovernance_metadata\b|\bgovernanceMetadataShadow\b|\bgovernance_profile\b
+  |\bgovernanceProfile\b|\bgovernance_tranche\b|\bgovernanceTranche\b|\bgovernanceEnvelope\b'
+  ./chorais ./chord ./cognition ./scripts ./governance ./standard_library ./sutarti
+  --exclude-dir=__pycache__   (zero-count files elided)
+
+  ./chorais/runtime/orchestration_surface_compatibility.py:107
+  ./chorais/runtime/orchestration/identity_governance.py:33
+  ./chorais/runtime/context.py:29
+  ./chorais/runtime/runtime_classes.py:16
+  ./chord/stdlib/loader.py:12
+  ./chorais/runtime/persona_executor.py:11
+  ./chord/ir/effective_builder.py:8
+  ./chorais/execution/runtime_evaluator_invocation.py:8
+  ./chorais/execution/orchestrator/runtime.py:8
+  ./chorais/execution/hub.py:8
+  ./cognition/delegation/contracts.py:7
+  ./chorais/runtime/governance_profile_resolver.py:7
+  ./chorais/runtime/determinism_contract.py:7
+  ./chorais/natos/virtual_abyss.py:7
+  ./chorais/governance_metadata_family.py:7
+  ./cognition/engine/runtime.py:4
+  ./chord/bootstrap/run_chord.py:4
+  ./chorais/runtime/stage_executor.py:4
+  ./chorais/runtime/provider_runtime.py:4
+  ./chorais/runtime/output_conformance.py:4
+  ./chorais/natos/envelope_converters.py:4
+  ./chorais/execution/registry_entry_boundary_adapter.py:4
+  ./chorais/execution/registry_contract_test_matrix.py:4
+  ./chorais/cli/governance_utils.py:4
+  ./sutarti/registry/distributed.py:3
+  ./chord/ir/types.py:3
+  ./cognition/registry/chord_adapter.py:2
+  ./chorais/runtime/sealing_v2.py:2
+  ./chorais/runtime/runtime_loop.py:2
+  ./chorais/runtime/context_builder.py:2
+  ./chorais/runtime/assembly_executor.py:2
+  ./chorais/registry_entry_boundary_adapter.py:2
+  ./chorais/governance/integration.py:2
+  ./scripts/regenerate_core_hashes.py:1
+  ./cognition/prompt_builder/verification.txt:1
+  ./cognition/prompt_builder/persona.py:1
+  ./chorais/scena/execution_envelope.py:1
+  ./chorais/runtime/hydration.py:1
+  ./chorais/runtime/canonicalization.py:1
+  ./chorais/registry/base_registry.py:1
+  ./chorais/execution/registry_version_compatibility_contract.py:1
+  ./chorais/execution/registry_security_gate_contract.py:1
+  ./chorais/execution/registry_precedence_overlay_contract.py:1
+  ./chorais/execution/registry_contract_matrix_runner.py:1
+  ./chorais/cli/cognition_integration.py:1
+
+Method note (recorded): a first-pass loose scan (right boundary only) returned inflated
+per-file counts (e.g. orchestration_surface_compatibility.py 115 vs 107; identity_governance.py
+75 vs 33) because compound identifiers (governance_profile_resolver, GovernanceProfile,
+project_governance_metadata, x9_governance-adjacent names) match the legacy-name substring.
+The exact-token strict pattern is the census-authoritative scan; the loose pass was used
+only to make sure no exact-token site was missed.
+
+------------------------------------------------------------------------
+SCAN E — enforcement-point map (the canonical-only loud-refusal lattice)
+------------------------------------------------------------------------
+Command:
+  grep -rnI 'ensure_canonical_governance_metadata|find_legacy_governance_fields|
+  LEGACY_GOVERNANCE_FIELDS' ./chorais ./chord ./cognition ./scripts --exclude-dir=__pycache__
+
+Ban definition: chorais/governance_metadata_family.py L16 (frozenset), L29–30
+(find_legacy_governance_fields), L33–58 (ensure_canonical_governance_metadata — raises on
+any legacy key, then requires the four canonical fields).
+
+Production enforcement/canonicalisation sites (all read-only verified):
+  chorais/runtime/canonicalization.py            L156, L193 (canonicalise), L347 (legacy scan)
+  chorais/runtime/output_conformance.py          L208 (conformance legacy scan; docstring L30/L198 cites the ban)
+  chorais/runtime/context.py                     L986 (runtime context builder governance_profile normalisation)
+  chorais/scena/execution_envelope.py            L1762 (legacy scan of governance_raw), L1781 (canonicalise)
+  chorais/execution/runtime_evaluator_invocation.py  L1485 (execution_context.metadata legacy refusal),
+                                                     L1517 (governanceMetadata payload legacy scan), L1528 (canonicalise)
+  chorais/execution/discovery.py                 L3244 (legacy scan), L3252 (registry autodiscovery canonicalisation)
+  chorais/execution/hub.py                       L1073 (metadata_extensions legacy refusal, X88C1, "does not auto-convert aliases")
+  chord/bootstrap/run_chord.py                   L208, L713 (bootstrap governance map canonicalisation)
+  chord/ir/effective_builder.py                  L1172 (metadata_values legacy scan)
+Bridge surface: chorais/execution/governance_metadata_bridge.py L20 (imports
+CANONICAL_GOVERNANCE_SCHEMA_VERSION; project_governance_metadata emits canonical payloads only).
+
+Layer-level deprecation/refusal detectors for the scena/stage metadata key (distinct layer,
+same posture):
+  chorais/runtime/context_builder.py    L183–187 (raises ChordIRError: deprecated metadata field 'governance_metadata'; use metadata['governance'])
+  chorais/runtime/assembly_executor.py  L191–195 (raises AssemblyExecutionError; G3-C1 comment)
+  chorais/execution/orchestrator/runtime.py L805–813, L1276–1285 (deprecated_field diagnostics / denial)
+  chord/bootstrap/run_chord.py          L146–152, L601 (deprecation/refusal handling)
+
+Inbound tolerance/normalisation surfaces (recorded observations, not emissions):
+  chorais/registry/base_registry.py L104–113 + L366–372 — _normalize_metadata_extensions
+    aliases the legacy side-channel key "governance_metadata" → canonical "governance_contract"
+    at registration time (A+E remediation; canonical-absent-only; comment: "preserve canonical
+    governance domain when legacy side-channel metadata is provided by older registration paths").
+  chorais/execution/runtime_evaluator_invocation.py L1496 — governance_profile_id fallback chain
+    reads metadata.get("governance_profile"); UNREACHABLE for that name because the L1485 legacy
+    scan (which includes "governance_profile" in the frozenset) raises first; the "profile_id"
+    fallback remains live (not a banned name).
+
+Detection-superset observation (detection only, no ban-definition change):
+  chorais/scena/execution_envelope.py L1699 and chorais/execution/runtime_evaluator_invocation.py
+  L1486 additionally detect "governanceProfileEnvelope" — a name NOT in the authoritative
+  frozenset. Detection-only; the family module was not modified.
+
+------------------------------------------------------------------------
+SCAN F — behavioural corroboration (recorded runs show zero legacy refusals)
+------------------------------------------------------------------------
+Command:
+  grep -rc 'egacy governance|eprecated governance' tests/results/HITL-3/Batch-P/
+Result: zero matching lines across every recorded Batch P evidence capture (P1–P5).
+Rationale: every canonical entry point raises loudly on the legacy family; if any production
+path fed legacy governance fields to the gates, the recorded governed executions (P1 unfencing
+regression, P2 provider-backed cluster runs, P3 CLI persistence/retrieval, P4 installed runs,
+P4.5/P5 corpus and regression captures) would have failed visibly. No such failure is recorded.
+
+------------------------------------------------------------------------
+SCAN G — directory-level classification (exact-token)
+------------------------------------------------------------------------
+Strict repo-wide per-top-level-directory counts:
+  archive 608 | build 341 | tests 322 | chorais 297 | conversation_history 94 | docs 30 |
+  chord 27 | graphify-out 18 | cognition 15 | spec 9 | sutarti 3 | scripts 1
+
+Files-with-hits per non-production tree (strict):
+  build 43 | conversation_history 26 | docs 15 | graphify-out 7 | archive 7 | spec 1
+  archive breakdown: archive/fugue_docs 5 files; archive/pre_x144 2 files (incl.
+  non_slow_durations.txt — the pre-X.144 log snapshot carrying the two governance_tranche lines,
+  i.e. historic pre-ban emission evidence, archived).
+
+Non-production classification (no production emission is claimable from these):
+  build/        — build mirror of the package (stale copy; classified build artefact)
+  tests/        — test surface exercising the canonical family and the ban (expected hits)
+  archive/      — archived material incl. pre-X.144 logs (historic emission evidence, archived)
+  docs/, spec/  — documentation/spec prose
+  conversation_history/ — governance records quoting code paths and ruling text
+  graphify-out/ — prior analysis output (non-production)
+
+Census method limits (recorded): the scan is name-based and static. Dynamic key construction
+(f-string-built keys, generic dict-spreading into governance payloads) is not fully excludable
+statically; the authoritative mitigation is the runtime ban itself — every canonical gate
+raises on any legacy key it receives (SCAN E), and the recorded-run corroboration (SCAN F)
+shows the gates running clean across the Batch P evidence corpus.
+
+Capture ends.

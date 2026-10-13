@@ -1,0 +1,58 @@
+{
+  "activity": "P7 HITL-3 Provenance Freeze — re-pin map and membership validation",
+  "date": "2026-10-13",
+  "authority": "P-R11 (Batch P Work Session 7 Authority; figurativelycthulhu, Tech Lead; signed)",
+  "script": "tests/results/HITL-3/Batch-P/p7-refreeze-script.py",
+  "manifest_path": "tests/fixtures/mvp/lockdown_manifest.json",
+  "before_copy": "tests/results/HITL-3/Batch-P/p7-lockdown-manifest-before-freeze.json",
+  "after_copy": "tests/results/HITL-3/Batch-P/p7-lockdown-manifest-after-freeze.json",
+  "membership_count": 403,
+  "missing_entries": [],
+  "re_pinned_count": 6,
+  "re_pinned": {
+    "chorais/governance_metadata_family.py": {
+      "from": "8f72dedfa1852c9defb834b39c7216b9064851fcb6e6d0af90e3cc0044935ec5",
+      "to": "b0083a2a3d69078a763a5bfed09ee42def08060414fc8253387fa746864ace7f"
+    },
+    "chorais/runtime/chorus_executor.py": {
+      "from": "6ec8097b3e823e042a1ac2ec8f7989828c4dc4c32a33677134674c2f34382832",
+      "to": "3867767d98a6a946450084c45ec1a62606a02907606b65e3600e1fe9bb68d483"
+    },
+    "chorais/runtime/persona_executor.py": {
+      "from": "67857e455f93a9914b323a2362544f879a521df30498b874c23e80be5321962a",
+      "to": "973eb2d8ef1943c6ac292193650f81880dbc32f3500fb13632f5169802c0d9bd"
+    },
+    "chord/parser/generated/ChordLexer.py": {
+      "from": "cfc9c0c6e87ccb0bd0c96796bea383549a78135e886da808b16346e1a600eb25",
+      "to": "90c6a0114d781f248241c6948d0e0e621c75a35ad1833adffad26dc350ce6279"
+    },
+    "chord/parser/generated/ChordParser.py": {
+      "from": "cfb3fbf6317d6b197e8c01ddac34a438f1e580880ea38ed81371c912a25ecfd1",
+      "to": "a56b79ae3c89f31c791ce815b818e7b35cc84d1d06b4468218b76eb574fe47a0"
+    },
+    "chord/parser/generated/ChordVisitor.py": {
+      "from": "87f3a29ef08d1cd7788b2d7bf28d930be02e97fd8102d7dfb60cf2f9042ecfe7",
+      "to": "c6aad822a88ffe30082ca5be560b236e50de1f4f489d119c6209e8d4e90a2993"
+    }
+  },
+  "manifest_digest_before": "80db30e30d73e71ddaac4b3b4627b7699706aff4b8e7d3df314b2a9b2143f735",
+  "manifest_digest_after": "72586f2b8f29d366dfcd8aa7b3124073ee8faaf4d2ca0a16b8642acaada328c6",
+  "digest_stable_on_reread": true,
+  "live_hash_snapshots_stable": true,
+  "epochs_unchanged": true,
+  "membership_unchanged": true,
+  "attribution_observations": {
+    "method": "git last-commit evidence (read-only); no per-entry batch attribution asserted beyond these observations and the recorded Batch P acts",
+    "tests/fixtures/mvp/lockdown_manifest.json": "last commit fea5d41a 'HITL-3 Batch M Tests'",
+    "chorais/governance_metadata_family.py": "last commit 42d31e82 'Batch N implementation and fugue skills 1st runthrough'",
+    "chorais/runtime/chorus_executor.py": "last commit 01e6b231 'Initial Chorais Beta'; current state carries the recorded Batch P P1 C1 unfencing (P-S1/A3.1) and P2 optional provider transport (P-S2/P-R4 D2) as uncommitted working-tree changes",
+    "chorais/runtime/persona_executor.py": "last commit f57c8ed3 'Changes based on HITL-3 Batch M persona materialisation...'; later working-tree evolution (Batch N/O-era and onward) not attributed per-entry",
+    "chord/parser/generated/ChordLexer.py": "last commit f57c8ed3; later working-tree evolution not attributed per-entry",
+    "chord/parser/generated/ChordParser.py": "last commit f57c8ed3; later working-tree evolution not attributed per-entry",
+    "chord/parser/generated/ChordVisitor.py": "last commit f57c8ed3; later working-tree evolution not attributed per-entry"
+  },
+  "consistency_with_recorded_residual": {
+    "note": "The re-pin map is byte-consistent with the recorded P1-P5 posture captures: e.g. ChordVisitor.py pinned 87f3a29e... vs live c6aad822... appears verbatim in the P5 xm8 residual posture capture (p5-xm8-residual-posture-pytest.txt).",
+    "mismatch_membership": "identical to the membership-stable mismatch set recorded at p1/p2/p3/p4/p4-5/p5 xm8 residual posture captures"
+  }
+}
