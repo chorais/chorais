@@ -33,7 +33,6 @@ from chorais.execution.factory import ExecutionEngineFactory
 from chorais.execution.mock_engine import MockExecutionEngine, MockProviderRegistry
 from chorais.execution.registry import ProviderRegistry
 from chorais.execution.sync_engine import SyncExecutionEngine
-from chorais.runtime.chorus_executor import ChorusExecutor
 from chorais.runtime.context_builder import build_runtime_context
 from chorais.runtime.runtime_classes import to_canonical_dict
 from chorais.runtime.surface_fence import UnsupportedRuntimeSurfaceError
@@ -323,18 +322,19 @@ class TestXM7RuntimeSurfaceValidation(unittest.TestCase):
         self.assertIsInstance(mock_engine, MockExecutionEngine)
 
     def test_fenced_runtime_surfaces_raise_structured_errors(self) -> None:
+        # Batch P P1 (C1 unfencing act, P-S1/A3.1): the ChorusExecutor branch
+        # was removed — the surface is unfenced and pinned by
+        # tests/test_hitl_3_batch_p_p1_unfencing_act.py. The retained fences
+        # below still raise structured errors.
         with self.assertRaises(UnsupportedRuntimeSurfaceError) as async_ctx:
             ExecutionEngineFactory.create(mode="async")
         with self.assertRaises(UnsupportedRuntimeSurfaceError) as dist_ctx:
             ExecutionEngineFactory.create(mode="distributed")
-        with self.assertRaises(UnsupportedRuntimeSurfaceError) as chorus_ctx:
-            ChorusExecutor().execute()
         with self.assertRaises(UnsupportedRuntimeSurfaceError) as discovery_ctx:
             RuntimeRegistryHubBuilder().with_distributed_scena_manifest({}, node_id="node-1")
 
         self.assertEqual(async_ctx.exception.code, "runtime.execution.unsupported_mode")
         self.assertEqual(dist_ctx.exception.code, "runtime.execution.unsupported_mode")
-        self.assertEqual(chorus_ctx.exception.code, "runtime.surface.unsupported")
         self.assertEqual(discovery_ctx.exception.code, "runtime.discovery.unsupported_mode")
 
 

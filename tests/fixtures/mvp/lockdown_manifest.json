@@ -89,7 +89,7 @@
     "chorais/execution/x9_enforcement_conformance_report.py": "29859baedddbb9408dd68a98c5a81948b01f6537983ff1e9bf748879618759c4",
     "chorais/execution/x9_enforcement_contract.py": "32bd1ae3c258e94fd6a74a119ef07c5ea4c6fe2e31772c627b9096ba0151fc1e",
     "chorais/execution/x9_enforcement_runtime.py": "57166d070bb461dc7e23a74604c8bfa26f20d4c0052b8c97c59b009ad87a46bb",
-    "chorais/governance_metadata_family.py": "8f72dedfa1852c9defb834b39c7216b9064851fcb6e6d0af90e3cc0044935ec5",
+    "chorais/governance_metadata_family.py": "b0083a2a3d69078a763a5bfed09ee42def08060414fc8253387fa746864ace7f",
     "chorais/governor/__init__.py": "aa5a360409f808119bba6b52faede0a606cdd5cb3f94e9917e85784cbd5863d2",
     "chorais/governor/backend/__init__.py": "d760f4d7ea770a35526a9c4e8558ea239e831811738a838e3c1f30627cbcd6ab",
     "chorais/governor/backend/interface.py": "a173cfac03f98f9608927948b3f3fe577b14b46262b0f8f4bc7131da7c623b6a",
@@ -135,7 +135,7 @@
     "chorais/runtime/attestation.py": "c28e929392e3fbd93ea2728166cc8cedbc42f80e2c74a138a19afe3825f292d5",
     "chorais/runtime/canon_confidence.py": "be7b16c3ee563bb316683ee5f942f8ffbb98a0da295321190463b50c9e180d80",
     "chorais/runtime/canonicalization.py": "81a3cf67f7933bb7ee0141376a81cb28896ab5fa742f33991ed511894e63a5fb",
-    "chorais/runtime/chorus_executor.py": "6ec8097b3e823e042a1ac2ec8f7989828c4dc4c32a33677134674c2f34382832",
+    "chorais/runtime/chorus_executor.py": "3867767d98a6a946450084c45ec1a62606a02907606b65e3600e1fe9bb68d483",
     "chorais/runtime/cluster_executor.py": "04f83d229bc2d2e65f715eaf0cfc50ea9a9a611b35f21b43745a2a56bd6968c7",
     "chorais/runtime/context.py": "3d5a6b634eb7f92f6f7ce5d3ee88af527da54e9a4e6b838b786247dcb99b9753",
     "chorais/runtime/context_builder.py": "94b82b09073e67592ac2c9dca8a598eee56aa20a05142c3bd6db5687f90fae1c",
@@ -162,7 +162,7 @@
     "chorais/runtime/orchestration/graph_runtime.py": "ac38072852e28caa9756c57fe815293bb66d6de92a965b985805295bb1ce63d2",
     "chorais/runtime/orchestration/identity_governance.py": "8c28a6d33da1ab2b288cd252fba6ded3708d7d3fb1e6122372c51767bdebb5d1",
     "chorais/runtime/orchestration/persona.py": "10c55df4fee32dbe5975f22843592a682b7caf0329f7431505509347253a8716",
-    "chorais/runtime/persona_executor.py": "67857e455f93a9914b323a2362544f879a521df30498b874c23e80be5321962a",
+    "chorais/runtime/persona_executor.py": "973eb2d8ef1943c6ac292193650f81880dbc32f3500fb13632f5169802c0d9bd",
     "chorais/runtime/policy_violation_handler.py": "96d216a85aab84ad53b294922772f1116a4816a2d549c3ba923105ca72bc614f",
     "chorais/runtime/predicate_evaluator.py": "b4627d63ec99cb7d4f705dc54d3a46b918f78b211507b72ecf78b92cae0f6254",
     "chorais/runtime/provenance_chain.py": "605ef38946d8c7c12f09bd17ae61d43a4f0e755114eb4830a25bbe4d75f2ddf5",
@@ -279,9 +279,9 @@
     "chord/ir/types.py": "e6180c0795c114514aac71e015e77dd352bc76c0352dba35f7bb1479094bb107",
     "chord/ir/validator.py": "d892b2cc740f8882910acefaa135a20144f460775d8d2d24243b422575365ecb",
     "chord/parser/ast.py": "3a77b2f6df4fc3a2f9da63b5e6b090509fb613934b54ae6bfcf6eec34de1707a",
-    "chord/parser/generated/ChordLexer.py": "cfc9c0c6e87ccb0bd0c96796bea383549a78135e886da808b16346e1a600eb25",
-    "chord/parser/generated/ChordParser.py": "cfb3fbf6317d6b197e8c01ddac34a438f1e580880ea38ed81371c912a25ecfd1",
-    "chord/parser/generated/ChordVisitor.py": "87f3a29ef08d1cd7788b2d7bf28d930be02e97fd8102d7dfb60cf2f9042ecfe7",
+    "chord/parser/generated/ChordLexer.py": "90c6a0114d781f248241c6948d0e0e621c75a35ad1833adffad26dc350ce6279",
+    "chord/parser/generated/ChordParser.py": "a56b79ae3c89f31c791ce815b818e7b35cc84d1d06b4468218b76eb574fe47a0",
+    "chord/parser/generated/ChordVisitor.py": "c6aad822a88ffe30082ca5be560b236e50de1f4f489d119c6209e8d4e90a2993",
     "chord/stdlib/__init__.py": "4f7721becb8a7da75f0092c81c371b69ff3f508b320f0c3e6c053c97141b38ac",
     "chord/stdlib/import_graph.py": "4bd44f46242ef82771ddc6cc74a4c16794033c19b29332b5b3052a65198eb84b",
     "chord/stdlib/loader.py": "e706b9f5e9e5b3b3faa5ee0a19998fc24fc45e1659a38403f3d5c9e89845fa54",
@@ -640,6 +640,33 @@
         "note": "M.5.3 provider execution wiring (M.5-authorised; DP-1, D-M5.3-1..5): delegated path always carries the host-owned provider transport (invoke_provider authority), transport-side CR-08 governance gate, routing-drift and replay-echo drift gates before execution, delegation carriage into provider request metadata. Cognition engine (cognition/engine/runtime.py) is not XM8-pinned."
       }
     },
-    "m5s3_note": "XM8 remains authoritative. The single re-pin is the direct result of the authorised M.5.3 provider-execution wiring (DP-1: delegated path consumes the existing host provider runtime; one behaviour, no infrastructure-conditional execution). No unexpected surface drift was detected. The manifest was updated rather than replaced."
+    "m5s3_note": "XM8 remains authoritative. The single re-pin is the direct result of the authorised M.5.3 provider-execution wiring (DP-1: delegated path consumes the existing host provider runtime; one behaviour, no infrastructure-conditional execution). No unexpected surface drift was detected. The manifest was updated rather than replaced.",
+    "p7_re_pinned": {
+      "chorais/governance_metadata_family.py": {
+        "from": "8f72dedfa1852c9defb834b39c7216b9064851fcb6e6d0af90e3cc0044935ec5",
+        "to": "b0083a2a3d69078a763a5bfed09ee42def08060414fc8253387fa746864ace7f"
+      },
+      "chorais/runtime/chorus_executor.py": {
+        "from": "6ec8097b3e823e042a1ac2ec8f7989828c4dc4c32a33677134674c2f34382832",
+        "to": "3867767d98a6a946450084c45ec1a62606a02907606b65e3600e1fe9bb68d483"
+      },
+      "chorais/runtime/persona_executor.py": {
+        "from": "67857e455f93a9914b323a2362544f879a521df30498b874c23e80be5321962a",
+        "to": "973eb2d8ef1943c6ac292193650f81880dbc32f3500fb13632f5169802c0d9bd"
+      },
+      "chord/parser/generated/ChordLexer.py": {
+        "from": "cfc9c0c6e87ccb0bd0c96796bea383549a78135e886da808b16346e1a600eb25",
+        "to": "90c6a0114d781f248241c6948d0e0e621c75a35ad1833adffad26dc350ce6279"
+      },
+      "chord/parser/generated/ChordParser.py": {
+        "from": "cfb3fbf6317d6b197e8c01ddac34a438f1e580880ea38ed81371c912a25ecfd1",
+        "to": "a56b79ae3c89f31c791ce815b818e7b35cc84d1d06b4468218b76eb574fe47a0"
+      },
+      "chord/parser/generated/ChordVisitor.py": {
+        "from": "87f3a29ef08d1cd7788b2d7bf28d930be02e97fd8102d7dfb60cf2f9042ecfe7",
+        "to": "c6aad822a88ffe30082ca5be560b236e50de1f4f489d119c6209e8d4e90a2993"
+      }
+    },
+    "p7_freeze_note": "P7 HITL-3 Provenance Freeze (2026-10-13; tech-lead ruling P-R11, Batch P Work Session 7 Authority): the late-stage provenance freeze scheduled by the xm8 Scheduling Decision (Work Session 2 authority) executed under P-R11, with the manifest-owning authority deemed to be the Batch P Tech Lead for P7 execution only. The stale entries are re-pinned to the current accepted tree state \u2014 the drift accumulated across HITL-3 Batch N/O/P work since the M-era pin (chorus_executor.py carries the recorded Batch P P1 C1 unfencing and P2 provider-transport surface changes). Membership is UNCHANGED (403 entries; all present on disk; no additions and no pruning); epochs and locked_surfaces are unchanged (no epoch advancement authorised); version remains X.M.8 and status remains locked. The manifest was updated rather than replaced. The residual was surfaced at every Batch P P1-P5 posture capture (never silently corrected); this freeze is the loud recorded correction event and its ratification remains a Batch P reconciliation act. xm8 remains authoritative."
   }
 }

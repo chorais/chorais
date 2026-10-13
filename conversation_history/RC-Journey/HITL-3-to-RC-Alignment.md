@@ -19,7 +19,7 @@ program from the closure of HITL‑3 Batch K through to the Release Candidate
    from which all subsequent work is measured.
 2. Name and bound every remaining tranche between here and RC: the four
    remaining HITL‑3 batches (L, M, N, O), the ECOS mega‑tranches (A → I),
-   HITL‑4, GOV, and the RC mega‑tranche (Batch P).
+   HITL‑4, GOV, and the RC mega‑tranche.
 3. Serve as the **drift‑rooting reference**: every subsequent design
    document, implementation session, and ADR must be traceable to a
    milestone defined here. If implementation or design drifts from this
@@ -134,13 +134,37 @@ Already chartered (successor charter, `HITL-3-BATCH-K-SUCCESSOR-TRANCHE-CHARTER.
 - **Boundary note (carried forward):** cluster‑grammar unification was ruled ECOS‑scoped during Batch K (Addendum 2 §7). Batch M must either ratify that boundary or explicitly absorb cluster grammar — an alignment item to resolve at Batch M opening.
 - **Closure criteria:** single grammar source of truth (EBNF ≡ ANTLR4, regenerated parser in sync); all legacy Chord files parse or are ratified‑retired; cognition engine surfaces integrated and round‑tripable; grammar contract tests green.
 
-### 3.3 Batch N — Runtime Contract Consolidation
+### 3.3 Batch N — Production Cognition Materialisation — CLOSED 2026‑10‑08
+
+Planned in this roadmap as *Runtime Contract Consolidation*; executed and
+closed as **Production Cognition Materialisation**. The executed tranche
+records are the authoritative description of actual programme activity; the
+planned definition below is superseded as description while this
+subsection's position in programme lineage is preserved
+(`conversation_history/RC-Journey/ROADMAP_ADDENDUM_HITL-3_LINEAGE.md` §3).
+
+- **Executed record (full Fugue record set — reconciliation, ratification, closure):** `conversation_history/HITL-3/Batch-N/closure-record.md` L1–4 (formal name, closure date); ratification RATIFIED 2026‑10‑08 (closure record L29); cross‑cited at `conversation_history/HITL-3/Batch-O/closure-record.md` §Historical Context L51.
+
+*Planned definition (historical):*
 
 - **Scope:** consolidate the runtime contract family into one authoritative surface: runtime loop v2, errors v2, replay envelope/reference contract (resolving the Batch D vs B/E collision recorded as charter §2.3), scena lifecycle, runtime data model, API freeze surfaces, canonicalization and replay engine determinism.
 - **Dependencies:** Batch M (contracts reference unified grammar); §2.3 decision (may be taken early, at L.0, if the user prefers); drift‑detection framework alignment (x28 bucket from Batch L).
 - **Closure criteria:** one replay envelope/reference contract with a ratified ADR; all runtime contract tests (`*_b12`, `*_b13`, `x141`, `x5400`, `x8133`) green; api‑freeze snapshots re‑pinned and manifest‑locked.
 
-### 3.4 Batch O — Full‑System Determinism & SHA Pinning
+### 3.4 Batch O — Cluster Materialisation & Execution — CLOSED 2026‑10‑12
+
+Planned in this roadmap as *Full‑System Determinism & SHA Pinning*; executed
+and closed as **Cluster Materialisation & Execution**. The executed tranche
+records are the authoritative description of actual programme activity; the
+planned definition below is superseded as description while this
+subsection's position in programme lineage is preserved
+(`conversation_history/RC-Journey/ROADMAP_ADDENDUM_HITL-3_LINEAGE.md` §3).
+Artifact‑set‑wide SHA pinning is delegated to RC (roadmap §7 items 1–2) per
+the addendum's completion‑condition 3 re‑scope (addendum §5).
+
+- **Executed record (full Fugue record set — reconciliation, ratification, closure):** `conversation_history/HITL-3/Batch-O/closure-record.md` L1–7; `conversation_history/HITL-3/Batch-O/ratification-record.md` §Ratification Status L109–111 (RATIFIED); roadmap replacement effected by the O‑R2 amendment (`conversation_history/HITL-3/Batch-O/DECOR.md` L13).
+
+*Planned definition (historical):*
 
 - **Scope:** end‑to‑end determinism validation across lowering, raising, hydration, replay, and canonicalization; SHA pinning of canonical artifacts (generalising the xm7 golden fingerprint and xm8 lockdown‑manifest mechanisms to the full canonical artifact set); digest‑input determinism remediation (the k6/k7 digest‑nondeterminism findings); runner determinism (timeout/knob governance).
 - **Dependencies:** Batch N contracts frozen; Batch L full‑suite‑zero baseline.
@@ -154,17 +178,32 @@ graph TD
     L --> M[Batch M — Grammar Unification & Cognition Engine Integration]
     M --> N[Batch N — Runtime Contract Consolidation]
     N --> O[Batch O — Full-System Determinism & SHA Pinning]
-    O --> CLOSE[HITL-3 formal closure]
+    O --> P[Batch P — Governed Cluster Capability Completion]
+    P --> CLOSE[HITL-3 formal closure]
 ```
 
 ### 3.6 HITL‑3 formal closure point
 
-HITL‑3 formally closes **post Batch O**, when:
+HITL‑3 formally closes **post Batch P**, when (restated per the ratified
+addendum of record,
+`conversation_history/RC-Journey/ROADMAP_ADDENDUM_HITL-3_LINEAGE.md` §5):
 
-1. Batches L, M, N, O are closed with full session logs and ratified rulings.
-2. The grammar is unified and re‑frozen (gate re‑CLOSED after Batch M).
-3. Full‑system determinism is SHA‑pinned and verified end‑to‑end.
-4. The full suite is green (or every residual is a ratified, recorded drift item).
+1. Batches L, M, N, O and P are closed with full session logs and ratified rulings.
+2. The grammar is unified and re‑frozen (gate re‑CLOSED after Batch M) — satisfied
+   only when the post‑Batch‑M grammar state and gate posture are evidenced in the
+   programme record: `conversation_history/HITL-3/Batch-M/session-log.md` §2 M‑R1
+   (gate reopened exclusively for Batch M surfaces),
+   `conversation_history/HITL-3/Batch-K/HITL-3-BATCH-K-SESSION-LOG.md` §18.4 (gate
+   CLOSED at Batch K closure), `conversation_history/HITL-3/Batch-M/session-log.md`
+   §39 (closure/certification ruling), and the M.1 grammar‑contract validation
+   record (17,443/17,443 — `conversation_history/HITL-3/Batch-M/session-log.md`
+   header L6; `tests/results/HITL-3/Batch-M/testsuite-M1.json`).
+3. Deterministic governed cluster execution is evidenced end‑to‑end by recorded
+   corpus validation, deterministic replay evidence, trace‑envelope equality checks,
+   and accepted capability assessment. Artifact‑set‑wide SHA pinning is delegated
+   to RC (§7 items 1–2).
+4. The full suite is green (or every residual failure possesses a ratified
+   disposition and a recorded owner).
 5. A closure record is written to the HITL‑3 program log, and the DECOR
    lineage for ECOS is established.
 
@@ -308,7 +347,7 @@ model over the integrated HITL‑4 platform.
 - **Closure criteria:** enforcement + drift + compliance suites green;
   governance ADR set complete.
 
-## 7. RC (Batch P)
+## 7. RC
 
 The Release Candidate mega‑tranche. RC is the freeze‑and‑prove phase.
 
@@ -334,8 +373,8 @@ The Release Candidate mega‑tranche. RC is the freeze‑and‑prove phase.
 
 ### 8.1 Canonical chain
 
-**HITL‑3 (K → L → M → N → O) → ECOS (A → B → C → D → E → F → G → H → I) →
-HITL‑4 → GOV → RC (Batch P)**
+**HITL‑3 (K → L → M → N → O → P) → ECOS (A → B → C → D → E → F → G → H → I) →
+HITL‑4 → GOV → RC**
 
 ### 8.2 Roadmap diagram
 
@@ -347,7 +386,8 @@ graph TD
         M --> N["Batch N<br/>Runtime Contract Consolidation"]
         N --> O["Batch O<br/>Full-System Determinism<br/>& SHA Pinning"]
     end
-    O --> CLOSE{{"HITL-3 formal closure"}}
+    O --> P["Batch P<br/>Governed Cluster Capability Completion"]
+    P --> CLOSE{{"HITL-3 formal closure"}}
     CLOSE --> ECOS_A
     subgraph ECOS["ECOS Mega-Program"]
         ECOS_A["ECOS-A<br/>Stage & Action Semantics"] --> ECOS_B["ECOS-B<br/>Lowering Pipeline Unification"]
@@ -359,7 +399,7 @@ graph TD
     end
     ECOS_I --> H4["HITL-4<br/>ECOS Integration · Multi-Node<br/>Mesh Governance · Provider &<br/>Capability Negotiation Validation"]
     H4 --> GOV["GOV<br/>Posture · Enforcement · Drift Detection<br/>Metadata Propagation · Compliance"]
-    GOV --> RC["Batch P — RC<br/>Freeze · Determinism · Compliance<br/>Performance · Rollout"]
+    GOV --> RC["RC<br/>Freeze · Determinism · Compliance<br/>Performance · Rollout"]
 ```
 
 ---
@@ -371,17 +411,18 @@ graph TD
 | # | Milestone | State | Alignment marker |
 |---|---|---|---|
 | 1 | HITL‑3 Batch K — persona grammar, PersonaIR, provenance | **CLOSED** (k7 baseline, zero persona‑scope residuals) | Batch K session log §18 |
-| 2 | Batch L — Domain Remediation & RC Stabilization | Pending | Successor charter + session log |
-| 3 | Batch M — Grammar Unification & Cognition Engine Integration | Pending | Session log + grammar ADR set |
-| 4 | Batch N — Runtime Contract Consolidation | Pending | Session log + replay‑contract ADR |
-| 5 | Batch O — Full‑System Determinism & SHA Pinning | Pending | Session log + determinism/pinning ADRs |
-| 6 | HITL‑3 formal closure | Pending (post O) | Closure record |
-| 7 | ECOS‑A → D — semantic core + first‑pass plugin formalisation | Pending | ECOS session logs + ADR sets |
-| 8 | ECOS‑E → H — plugin provider expansion | Pending | Per‑domain session logs |
-| 9 | ECOS‑I — plugin formalisation second pass | Pending | Reconciled plugin ADR set |
-| 10 | HITL‑4 — integration validation | Pending | Integration validation record |
-| 11 | GOV — governance hardening | Pending | Governance ADR/compliance suite |
-| 12 | Batch P (RC) — freeze, validation, rollout | Pending | RC freeze manifest + release record |
+| 2 | Batch L — Domain Remediation & RC Stabilization | **CLOSED** 2026‑09‑24 | Closure via Batch M session log §1 L23 (no standalone Batch L closure record — pre‑Fugue shape) |
+| 3 | Batch M — Grammar Unification & Cognition Engine Integration | **CLOSED** 2026‑10‑06 | Batch M session log §39 L8532–8566 (tech‑lead closure/certification ruling) |
+| 4 | Batch N — Production Cognition Materialisation (planned as Runtime Contract Consolidation) | **CLOSED** 2026‑10‑08 | Batch N closure record L1–4; ratification RATIFIED 2026‑10‑08 (L29) |
+| 5 | Batch O — Cluster Materialisation & Execution (planned as Full‑System Determinism & SHA Pinning) | **CLOSED** 2026‑10‑12 | Batch O closure record L1–7; ratification §Ratification Status L109–111 |
+| 6 | Batch P — Governed Cluster Capability Completion | **PLANNED** | `ROADMAP_ADDENDUM_HITL-3_LINEAGE.md` §4 |
+| 7 | HITL‑3 formal closure | Pending (post P) | Closure record |
+| 8 | ECOS‑A → D — semantic core + first‑pass plugin formalisation | Pending | ECOS session logs + ADR sets |
+| 9 | ECOS‑E → H — plugin provider expansion | Pending | Per‑domain session logs |
+| 10 | ECOS‑I — plugin formalisation second pass | Pending | Reconciled plugin ADR set |
+| 11 | HITL‑4 — integration validation | Pending | Integration validation record |
+| 12 | GOV — governance hardening | Pending | Governance ADR/compliance suite |
+| 13 | RC — freeze, validation, rollout | Pending | RC freeze manifest + release record |
 
 ### 9.2 Drift‑rooting rule
 
@@ -405,13 +446,17 @@ never silently bypassed.
 ### 9.4 Alignment summary
 
 The program proceeds from the Batch K closure baseline (99.7% pass, zero
-persona‑scope residuals, grammar gate closed) through four remaining HITL‑3
-batches that remediate, unify, consolidate, and pin; through nine ECOS
-mega‑tranches that unify semantics and formalise‑then‑expand the plugin
-ecosystem; through HITL‑4 integration validation, GOV governance hardening,
-and finally the RC freeze. Each stage boundary above is a governance gate:
-nothing passes forward with unratified drift, and every tranche traces its
-authority to this document.
+persona‑scope residuals, grammar gate closed) through the executed HITL‑3
+batches — L (Domain Remediation & RC Stabilization), M (Grammar Unification
+& Cognition Engine Integration), N (executed as Production Cognition
+Materialisation), and O (executed as Cluster Materialisation & Execution) —
+and onward to the planned final HITL‑3 tranche, Batch P (Governed Cluster
+Capability Completion), which retires the remaining HITL‑owned capability
+and governance debt; then through nine ECOS mega‑tranches that unify
+semantics and formalise‑then‑expand the plugin ecosystem; through HITL‑4
+integration validation, GOV governance hardening, and finally the RC freeze.
+Each stage boundary above is a governance gate: nothing passes forward with
+unratified drift, and every tranche traces its authority to this document.
 
 ---
 

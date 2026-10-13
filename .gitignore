@@ -70,6 +70,14 @@ archive/snapshots/*.log
 code-archive/**
 
 # -----------------------------
+# Runtime evidence outputs
+# -----------------------------
+# Batch P P3 (D4): per-run trace artefacts are RUNTIME evidence written to a
+# dedicated runtime output location — runtime evidence ≠ test evidence
+# (tests/results/ stays tracked). Generated per run; not tracked.
+outputs/traces/
+
+# -----------------------------
 # OS-specific junk
 # -----------------------------
 ehthumbs.db

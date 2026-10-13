@@ -7,7 +7,7 @@ Authoritative contracts:
 """
 
 from dataclasses import replace
-from typing import Any, Mapping, NamedTuple, Sequence
+from typing import Any, Callable, Mapping, NamedTuple, Sequence
 
 from cognition.behaviour.engine import BehaviourEngine
 from cognition.consensus.engine import ConsensusEngine
@@ -130,6 +130,12 @@ class CognitionOrchestrator:
         cluster_model: ClusterModel,
         persona_models: Sequence[PersonaModel],
         context: ExecutionContext,
+        *,
+        persona_execution: Callable[
+            [Sequence[PersonaModel], ExecutionContext],
+            Sequence[PersonaExecutionResult],
+        ]
+        | None = None,
     ) -> CognitionExecutionResult:
         """
         Execute the full cognition pipeline.
@@ -138,6 +144,22 @@ class CognitionOrchestrator:
             cluster_model: ClusterModel for this run.
             persona_models: Sequence of PersonaModel.
             context: ExecutionContext for this run.
+            persona_execution: Optional fan-out stage override (Batch P P2:
+                provider-backed governed cluster path; authority P-R3
+                commencement + P-R4 D1/D2; P-S2/A3.2; DECOR-X.9.1; charter
+                §6.2). When provided, ONLY the persona fan-out stage is
+                delegated to this callable (provider-mediated member
+                execution); every other stage — input validation, the
+                admissibility ceiling BEFORE fan-out (ceilings-before-fan-out,
+                O5), pre hooks, memory initialisation, pre-execution
+                behaviour, epistemic ops, weights, consensus, metadata
+                propagation, cluster execution, governance evaluation and
+                trace finalisation — runs unchanged and centralised (P-R4 D1:
+                the existing authoritative pipeline is extended, never
+                replaced; governance, admissibility, consensus, cluster
+                coordination and trace flow remain authoritative and
+                centralised). Default None keeps the deterministic fan-out
+                (``_execute_personas``) byte-identical.
 
         Returns:
             CognitionExecutionResult
@@ -152,7 +174,9 @@ class CognitionOrchestrator:
             self._initialise_memory(cluster_model, context)
             self._evaluate_pre_behaviour(persona_models, context)
 
-            persona_results = self._execute_personas(persona_models, context)
+            persona_results = (persona_execution or self._execute_personas)(
+                persona_models, context
+            )
             epistemic_results = self._apply_epistemic_ops(persona_results, context)
             weighted_results = self._apply_weights(epistemic_results, cluster_model, context)
             consensus_result = self._aggregate_consensus(weighted_results, persona_models, context)
@@ -472,6 +496,129 @@ class CognitionOrchestrator:
                     "before_hooks": dict(before_hooks),
                     "after_hooks": dict(after_hooks),
                     "prompt": prompt,
+                },
+                confidence=0.5,
+                dissent=False,
+                trace_event_ids=trace_event_ids,
+                behaviour_state=behaviour_state,
+                effective_weights=effective_weights,
+                propagated_metadata=None,
+                model_version=model.version,
+                score=None,
+            )
+            post_behaviour = self.behaviour.evaluate_post_execution_behaviour(model, result, context)
+            result = replace(result, behaviour_state=post_behaviour)
+            self.validator.validate_persona_output(model, result, context)
+            results.append(result)
+        return results
+
+    def execute_personas_via_provider(
+        self,
+        persona_models: Sequence[PersonaModel],
+        context: ExecutionContext,
+        provider_invocation: Callable[
+            [PersonaModel, PersonaPromptStage], Mapping[str, Any]
+        ],
+    ) -> Sequence[PersonaExecutionResult]:
+        """Execute the persona fan-out stage through provider-mediated invocation.
+
+        Batch P P2 (authority: P-R3 commencement + P-R4 D1/D2; P-S2/A3.2;
+        DECOR-X.9.1; charter §6.2). Mirrors ``_execute_personas`` stage-for-
+        stage so the two fan-outs cannot drift: the shared deterministic
+        pre-execution prompt stage (``prepare_persona_prompt`` — memory-scope
+        allocation, before hooks, context derivation, trigger evaluation,
+        behaviour, weights, prompt build) is reused verbatim, the per-member
+        provider invocation is injected by the delegation route (the engine
+        assembles the member's M.5.2 provider request artefact; the host-owned
+        transport performs provider execution under its own authority, DP-1;
+        member identity rides ``signal.metadata.persona_id`` via artefact
+        reuse — no artefact contract expansion), and every post-execution
+        stage (after hooks, ``persona_executed`` trace event, result
+        construction, post-execution behaviour evaluation, IO validation) is
+        identical. The invocation returns the member's provider-mediated
+        output extension (output text plus provider block); it is merged onto
+        the deterministic payload base (persona_id / prompt / input_payload)
+        so the persona IO contract (required_output_fields) holds identically
+        on both fan-outs, and the provider block is echoed into the result
+        metadata for downstream auditability.
+
+        Admissibility is NOT re-checked here: the fan-out ceiling is enforced
+        in ``execute`` BEFORE this stage runs (ceilings-before-fan-out, O5).
+        Governance, consensus, cluster coordination and trace flow remain the
+        authoritative centralised stages (P-R4 D1: no alternative execution
+        pipeline).
+        """
+        results: list[PersonaExecutionResult] = []
+        for model in sorted(persona_models, key=lambda m: m.persona_id):
+            stage = self.prepare_persona_prompt(model, context)
+            prompt = stage.prompt
+            before_hooks = stage.before_hooks
+            behaviour_state = stage.behaviour_state
+            effective_weights = stage.effective_weights
+
+            # M.5.4.D-4 (D4-4 explainability) and M.5.4.D-6 (DP-D6-a):
+            # identical conditional derivation/activation traces to the
+            # deterministic fan-out — streamed, not attached to
+            # result.trace_event_ids (result contract unchanged).
+            if stage.derived_context is not None:
+                self.trace.record(
+                    stage="derive_context",
+                    subsystem="context_derivation",
+                    event_type="derived",
+                    payload={
+                        "execution_id": context.execution_id,
+                        "persona_id": model.persona_id,
+                        "derived_context": stage.derived_context,
+                    },
+                )
+
+            if stage.trigger_activation is not None:
+                self.trace.record(
+                    stage="evaluate_triggers",
+                    subsystem="trigger_activation",
+                    event_type="evaluated",
+                    payload={
+                        "execution_id": context.execution_id,
+                        "persona_id": model.persona_id,
+                        "trigger_activation": stage.trigger_activation,
+                    },
+                )
+
+            # The invocation returns the member's provider-mediated output
+            # extension; it is merged onto the deterministic payload base
+            # (persona_id / prompt / input_payload) so the persona IO contract
+            # (required_output_fields) holds identically on both fan-outs.
+            output_payload = {
+                "persona_id": model.persona_id,
+                "prompt": prompt,
+                "input_payload": dict(context.input_payload),
+                **dict(provider_invocation(model, stage)),
+            }
+            after_hooks = self.hooks.run_persona_after(model, context, output_payload)
+
+            trace_event_ids = [
+                self.trace.record(
+                    stage="execute_personas",
+                    subsystem="persona",
+                    event_type="persona_executed",
+                    payload={
+                        "execution_id": context.execution_id,
+                        "persona_id": model.persona_id,
+                        "before_hooks": dict(before_hooks),
+                        "after_hooks": dict(after_hooks),
+                    },
+                )
+            ]
+
+            result = PersonaExecutionResult(
+                persona_id=model.persona_id,
+                output_payload=output_payload,
+                metadata={
+                    "model_version": model.version,
+                    "before_hooks": dict(before_hooks),
+                    "after_hooks": dict(after_hooks),
+                    "prompt": prompt,
+                    "provider": dict(output_payload.get("provider") or {}),
                 },
                 confidence=0.5,
                 dissent=False,

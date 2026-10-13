@@ -35,6 +35,23 @@ QUERY = "Summarise the incident"
 
 
 # ---------------------------------------------------------------------------
+# P3 pin amendment (subject preserved): the P3 handlers now persist the
+# per-run trace artefact by default (Batch P P3, D4) — the default
+# runtime-evidence store is redirected away from the repo tree so this suite
+# stays hermetic. No asserted subject changes.
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture(autouse=True)
+def _p3_default_trace_store(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        cognition_integration_module,
+        "DEFAULT_TRACE_DIR",
+        tmp_path / "outputs" / "traces",
+    )
+
+
+# ---------------------------------------------------------------------------
 # Harness (mirrors the S3/S4 integration harness)
 # ---------------------------------------------------------------------------
 

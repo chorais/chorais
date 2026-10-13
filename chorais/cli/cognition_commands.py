@@ -28,6 +28,7 @@ from typing import Any
 
 from chorais.cli.cognition_integration import (
     emit_delegation_response,
+    persist_run_trace_artefact,
     run_cognition_delegation,
 )
 from chorais.cli.error_formatter import format_cli_error_output
@@ -42,6 +43,11 @@ def handle_cognition_file_run(
     File content travels verbatim as the canonical task query (M-S9: preserve
     verbatim). Missing or unreadable files fail loudly through the standard
     CLI error surface.
+
+    P3 (D3/D4): the per-run trace artefact (the evidence object) is persisted
+    before emission — by default at the deterministic default location, or
+    the ``--trace-out`` path when given (the wired registration carries the
+    flag; this retained unwired surface relies on the default).
     """
     try:
         file_path = Path(args.file)
@@ -51,12 +57,22 @@ def handle_cognition_file_run(
             if version_context is not None
             else CLIVersioningIntegration.create_version_context(args)
         )
+        trace_collector: dict[str, Any] = {}
         response, response_envelope = run_cognition_delegation(
             query=content,
             actor_reference=args.persona,
             provider=getattr(args, "provider", "") or "",
             execution_id=vc.execution_id,
             trace_id=vc.trace_id,
+            trace_collector=trace_collector,
+        )
+        persist_run_trace_artefact(
+            response_envelope,
+            execution_id=vc.execution_id,
+            actor_reference=args.persona,
+            actor_type="persona",
+            engine_trace=trace_collector,
+            out_path=getattr(args, "trace_out", None),
         )
         emit_delegation_response(
             response,
@@ -78,7 +94,7 @@ def handle_cognition_file_run(
         return 1
 
 
-def setup_cognition_commands(parent_parser: argparse.ArgumentParser) -> None:
+def setup_cognition_commands(parent_parser: argparse._SubParsersAction) -> None:
     """Register the file-ergonomics cognition surface (retained, unwired).
 
     The authoritative ``chorais cognition`` registration is

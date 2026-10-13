@@ -31,7 +31,7 @@ cognition = "cognition.cli.main:main"
 cognition-ui = "cognition.ui.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["chord*", "chorais*", "sutarti*", "ensemble*"]
+include = ["chord*", "chorais*", "cognition*", "sutarti*", "ensemble*"]
 
 [tool.pytest.ini_options]
 markers = [

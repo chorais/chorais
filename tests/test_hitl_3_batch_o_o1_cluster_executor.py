@@ -101,6 +101,25 @@ CLUSTER_OUTPUT_KEYS = {
 
 
 # ---------------------------------------------------------------------------
+# P3 pin amendment (subject preserved): the P3 handlers now persist the
+# per-run trace artefact by default (Batch P P3, D4) — the default
+# runtime-evidence store is redirected away from the repo tree so this suite
+# stays hermetic. No asserted subject changes.
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture(autouse=True)
+def _p3_default_trace_store(tmp_path, monkeypatch):
+    from chorais.cli import cognition_integration as _cognition_integration
+
+    monkeypatch.setattr(
+        _cognition_integration,
+        "DEFAULT_TRACE_DIR",
+        tmp_path / "outputs" / "traces",
+    )
+
+
+# ---------------------------------------------------------------------------
 # Envelope harness — mirrors the CLI delegation core (run_cognition_delegation)
 # ---------------------------------------------------------------------------
 
@@ -230,11 +249,16 @@ class TestO1BridgeRouteMaterialised:
         assert first["id"] == second["id"]
 
     def test_cluster_route_with_provider_transport_refused(self) -> None:
-        # M.5.3 boundary: provider-backed delegated execution remains
-        # persona-only; a cluster actor arriving with a host transport is
-        # refused loudly before any execution.
+        # M.5.3 boundary as amended by Batch P P2 (P-R3 commencement + P-R4
+        # D1/D2; P-S2/A3.2): the blanket cluster refusal is superseded — a
+        # cluster actor with a host transport now takes the provider-backed
+        # governed route when provider routing is present (pinned by
+        # tests/test_hitl_3_batch_p_p2_provider_cluster_path.py). This pin's
+        # request carries provider: "" so the route still refuses loudly
+        # BEFORE any execution, now with the M-S9 provider-routing message
+        # (shared with the M.5.2 request-assembly path).
         with pytest.raises(
-            ValueError, match="provider-backed cluster delegated execution is not wired"
+            ValueError, match="delegated request carries no provider routing"
         ):
             CognitionEngineRuntime().execute_delegation(
                 _envelope(),

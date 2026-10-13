@@ -11,7 +11,7 @@ import json
 from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 from uuid import uuid4
 
 from cognition.behaviour.engine import BehaviourEngine
@@ -98,9 +98,25 @@ class CognitionEngineRuntime:
 		cluster_model: ClusterModel,
 		persona_models: Sequence[PersonaModel],
 		context: ExecutionContext,
+		*,
+		persona_execution: Callable[
+			[Sequence[PersonaModel], ExecutionContext], Sequence[PersonaExecutionResult]
+		]
+		| None = None,
 	) -> CognitionExecutionResult:
+		"""Execute the authoritative pipeline; the fan-out stage is injectable.
+
+		Batch P P2 pass-through (authority: P-R3 commencement + P-R4 D1/D2;
+		P-S2/A3.2; DECOR-X.9.1; charter §6.2): default ``None`` keeps the
+		deterministic fan-out byte-identical; a provided stage provider-
+		mediates ONLY the fan-out inside the same centralised pipeline (P-R4
+		D1: governance, admissibility, consensus, cluster coordination and
+		trace flow remain authoritative and centralised).
+		"""
 		try:
-			result = self.orchestrator.execute(cluster_model, persona_models, context)
+			result = self.orchestrator.execute(
+				cluster_model, persona_models, context, persona_execution=persona_execution
+			)
 			governed_payload = self.governance.evaluate_final_output(result.output_payload, context)
 			metadata = dict(result.metadata)
 			metadata["governance"] = {
@@ -206,22 +222,36 @@ class CognitionEngineRuntime:
 		the runtime hub passed through (R5 activation) — no parallel
 		resolution path. Engine execution uses the authoritative orchestrator:
 		persona actors via ``execute_persona_only``; cluster actors (Batch O
-		O1 route materialisation) via ``_execute_cluster_delegation`` — member
-		resolution through the single resolver path, the full orchestrator
-		pipeline (fan-out, epistemic scoring, cluster weights, consensus
-		aggregation, cluster execution, governance evaluation), and response
-		mapping. The response echoes request identity.
+		O1 route materialisation; Batch P P2 provider-backed variant) via
+		``_execute_cluster_delegation`` / ``_execute_cluster_delegation_provider``
+		— member resolution through the single resolver path, the full
+		orchestrator pipeline (fan-out, epistemic scoring, cluster weights,
+		consensus aggregation, cluster execution, governance evaluation), and
+		response mapping. The response echoes request identity.
 
 		Batch O O4/O1: cluster actors are accepted at the entry through the
 		single resolver path and execute through the materialised cluster
 		route; the M.5.2 provider-request assembly path remains persona-only.
 
 		M.5.3 (DP-1, D-M5.3-1): when the host passes ``provider_transport``,
-		the delegated path is provider-backed — the engine assembles the M.5.2
-		provider request artefact, hands it to the host-owned transport
-		(provider execution authority remains ``invoke_provider``), and
-		interprets the provider-mediated response (D-M5.3-2/3/4). Without the
-		transport the prompt-producing delegated path is unchanged (Mode B).
+		the delegated persona path is provider-backed — the engine assembles
+		the M.5.2 provider request artefact, hands it to the host-owned
+		transport (provider execution authority remains ``invoke_provider``),
+		and interprets the provider-mediated response (D-M5.3-2/3/4).
+
+		Batch P P2 (authority: P-R3 commencement + P-R4 D1/D2; P-S2/A3.2;
+		DECOR-X.9.1; charter §6.2): a cluster actor arriving WITH a host
+		transport and provider routing takes the provider-backed governed
+		cluster route (``_execute_cluster_delegation_provider``) — the same
+		authoritative pipeline with a provider-mediated fan-out stage (D1:
+		the existing authoritative pipeline is extended, never replaced;
+		governance, admissibility, consensus, cluster coordination and trace
+		flow remain authoritative and centralised). Provider routing is still
+		required: a cluster actor with a transport but no
+		``runtime_metadata['provider']`` fails loudly before any execution
+		(the M-S9 routing message, shared with the M.5.2 assembly path).
+		Without the transport the prompt-producing delegated path is unchanged
+		(Mode B; the deterministic cluster route is unchanged byte-for-byte).
 		"""
 		if not isinstance(envelope, Mapping):
 			raise TypeError("delegation envelope must be a mapping")
@@ -233,18 +263,29 @@ class CognitionEngineRuntime:
 			# Batch O O1 (route materialisation): cluster actors — accepted at
 			# the delegation entry by O4 (A1 cluster-authorisation lift +
 			# O-R11; supersedes the S7 §16.25.2 deferral for cluster actors) —
-			# now take the materialised cluster execution route. They never
-			# enter the persona machinery (the certified MVP surface is
+			# never enter the persona machinery (the certified MVP surface is
 			# single-persona; a cluster executed through the persona path would
-			# be fabricated execution). The route is prompt-level deterministic:
-			# no provider execution occurs on any cluster path, so a cluster
-			# actor arriving with a host transport is refused loudly (the
-			# M.5.3 provider-backed delegated path remains persona-only).
+			# be fabricated execution).
+			#
+			# Batch P P2 (authority: P-R3 commencement + P-R4 D1/D2; P-S2/A3.2;
+			# DECOR-X.9.1; charter §6.2): with a host transport the route is
+			# provider-backed — the same authoritative pipeline with a
+			# provider-mediated fan-out stage (D1: the existing authoritative
+			# pipeline is extended, never replaced; governance, admissibility,
+			# consensus, cluster coordination and trace flow remain
+			# authoritative and centralised). Provider routing is still
+			# required: a cluster actor with a transport but no
+			# runtime_metadata['provider'] fails loudly BEFORE any execution
+			# (the M-S9 routing message, shared with the M.5.2 assembly path).
+			# Without the transport the prompt-level deterministic route of O1
+			# is unchanged byte-for-byte.
 			if provider_transport is not None:
-				raise ValueError(
-					"provider-backed cluster delegated execution is not wired: "
-					"the cluster execution route is prompt-level deterministic "
-					"(M.5.3 provider-backed delegated execution remains persona-only)"
+				return self._execute_cluster_delegation_provider(
+					request,
+					resolved,
+					repo_root=repo_root,
+					runtime_hub=runtime_hub,
+					provider_transport=provider_transport,
 				)
 			return self._execute_cluster_delegation(
 				request, resolved, repo_root=repo_root, runtime_hub=runtime_hub
@@ -362,6 +403,97 @@ class CognitionEngineRuntime:
 			governance_outcomes=dict(result.metadata.get("governance", {})),
 			# No arbitration occurred (O-R10: consensus precedes arbitration;
 			# the arbiter evaluation path stays inert in O1).
+			adjudication_outcomes={},
+			memory_outputs=(),
+			replay_metadata=replay_metadata,
+		)
+		return self._delegation_response_envelope(response)
+
+	def _execute_cluster_delegation_provider(
+		self,
+		request: DelegationRequest,
+		cluster_model: ClusterModel,
+		*,
+		repo_root: Path | str,
+		runtime_hub: Any = None,
+		provider_transport: Any,
+	) -> dict[str, Any]:
+		"""Execute one delegated cluster actor through the provider-backed route.
+
+		Batch P P2 (authority: P-R3 commencement + P-R4 D1/D2; P-S2/A3.2;
+		DECOR-X.9.1; charter §6.2). The SAME authoritative pipeline as the
+		deterministic cluster route (``_execute_cluster_delegation``): member
+		resolution through the single resolver path (R5), the O5 authored
+		governance carriage, the orchestrator pipeline (fan-out, epistemic
+		scoring, cluster weights, consensus aggregation, cluster execution,
+		governance evaluation — O-R10: consensus precedes arbitration), and
+		response mapping with D-8 identity echo. The fan-out stage alone is
+		provider-mediated: each member's M.5.2 provider request artefact is
+		assembled by the engine and handed to the host-owned transport
+		(provider execution authority remains with the host, DP-1), the
+		response is interpreted (D-M5.3-2/3/4), and the member's output
+		payload carries the provider-mediated output with its provider block.
+
+		P-R4 D1: the existing authoritative pipeline is extended, never
+		replaced — governance, admissibility (ceilings-before-fan-out,
+		enforced inside ``execute`` BEFORE fan-out), consensus, cluster
+		coordination and trace flow remain authoritative and centralised; no
+		alternative execution pipeline is created.
+		"""
+		self._require_provider_routing(request)
+		members = self._resolve_cluster_members(
+			cluster_model, repo_root=repo_root, runtime_hub=runtime_hub
+		)
+		context = self._delegation_execution_context(request)
+		# Batch O O5 (governance carriage): author governance from the cluster
+		# contract's governance_spec when the path carries no envelope-borne
+		# contract (N2 posture — envelope-borne carriage always wins).
+		context = self._apply_authored_governance_carriage(
+			cluster_model, request, context
+		)
+
+		def persona_execution(
+			persona_models: Sequence[PersonaModel],
+			execution_context: ExecutionContext,
+		) -> Sequence[PersonaExecutionResult]:
+			def invoke_member(model: PersonaModel, stage: Any) -> dict[str, Any]:
+				artefact = self._assemble_provider_request_artefact(
+					request, model, execution_context, stage=stage
+				)
+				provider_response = provider_transport(artefact)
+				outputs = self._interpret_provider_response(provider_response)
+				return {
+					"output": outputs["output"],
+					"provider": outputs["provider"],
+				}
+
+			return self.orchestrator.execute_personas_via_provider(
+				persona_models, execution_context, invoke_member
+			)
+
+		result = self.execute(
+			cluster_model, members, context, persona_execution=persona_execution
+		)
+		# D-8 (readiness §9.3/§9.4): echo the Chorais-assigned delegation
+		# counter and identity verbatim from the request. The facade never
+		# re-derives identity (S1 crossing freeze: no chorais imports).
+		replay_metadata = {
+			key: request.runtime_metadata[key]
+			for key in ("delegation_counter", "delegation_identity")
+			if key in request.runtime_metadata
+		}
+		response = DelegationResponse(
+			execution_id=request.execution_id,
+			actor_reference=request.actor_reference,
+			outputs=dict(result.output_payload),
+			# The provider-backed route finalises a real deterministic trace;
+			# its canonical hash is carried as a string trace reference
+			# (permissive trace ruling, tech lead 2026-09-29 — delegation
+			# contracts).
+			traces=(result.trace_hash,),
+			governance_outcomes=dict(result.metadata.get("governance", {})),
+			# No arbitration occurred (O-R10: consensus precedes arbitration;
+			# the arbiter evaluation path stays inert on the cluster route).
 			adjudication_outcomes={},
 			memory_outputs=(),
 			replay_metadata=replay_metadata,
@@ -570,19 +702,16 @@ class CognitionEngineRuntime:
 		context = self._delegation_execution_context(request)
 		return self._assemble_provider_request_artefact(request, resolved, context)
 
-	def _assemble_provider_request_artefact(
-		self,
-		request: DelegationRequest,
-		resolved: PersonaModel,
-		context: ExecutionContext,
-	) -> dict[str, Any]:
-		"""Build the provider-ready artefact for one materialised delegation.
+	@staticmethod
+	def _require_provider_routing(request: DelegationRequest) -> str:
+		"""Fail loudly when a delegated request carries no provider routing (M-S9).
 
-		Shared by ``assemble_provider_request`` (M.5.2 seam) and the M.5.3
-		provider-backed delegated path in ``execute_delegation`` — one assembly
-		implementation, no parallel artefact construction. Inputs are the
-		already-ingressed request, the resolved actor and the engine-native
-		execution context.
+		Single source of the routing refusal message, shared by the M.5.2
+		request-assembly path and the Batch P P2 provider-backed cluster
+		route (P-R3/P-R4; P-S2/A3.2): a provider-backed path requires
+		``runtime_metadata['provider']`` (DP-7: routing remains host-owned
+		execution metadata — cognition neither selects nor defaults
+		providers).
 		"""
 		provider = request.runtime_metadata.get("provider")
 		if not isinstance(provider, str) or not provider.strip():
@@ -590,10 +719,32 @@ class CognitionEngineRuntime:
 				"delegated request carries no provider routing; provider-ready "
 				"request assembly requires runtime_metadata['provider']"
 			)
+		return provider
+
+	def _assemble_provider_request_artefact(
+		self,
+		request: DelegationRequest,
+		resolved: PersonaModel,
+		context: ExecutionContext,
+		*,
+		stage: Any = None,
+	) -> dict[str, Any]:
+		"""Build the provider-ready artefact for one materialised delegation.
+
+		Shared by ``assemble_provider_request`` (M.5.2 seam), the M.5.3
+		provider-backed delegated path in ``execute_delegation``, and the
+		Batch P P2 provider-backed cluster fan-out (per-member; the stage
+		prepared by the shared orchestrator prompt stage is passed through so
+		each member is prepared exactly once). One assembly implementation, no
+		parallel artefact construction. Inputs are the already-ingressed
+		request, the resolved actor and the engine-native execution context.
+		"""
+		provider = self._require_provider_routing(request)
 		model = request.runtime_metadata.get("model")
 		model_name = model if isinstance(model, str) and model.strip() else None
 
-		stage = self.orchestrator.prepare_persona_prompt(resolved, context)
+		if stage is None:
+			stage = self.orchestrator.prepare_persona_prompt(resolved, context)
 		rendered = render_text_prompt(stage.prompt)
 
 		# D-8 (readiness §9.3/§9.4): echo the Chorais-assigned delegation

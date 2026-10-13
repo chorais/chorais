@@ -4,7 +4,6 @@ import unittest
 
 from chorais.execution.discovery import RuntimeRegistryHubBuilder
 from chorais.execution.factory import ExecutionEngineFactory
-from chorais.runtime.chorus_executor import ChorusExecutor
 from chorais.runtime.surface_fence import UnsupportedRuntimeSurfaceError
 
 
@@ -25,12 +24,10 @@ class TestRuntimeSurfaceFencingXM4(unittest.TestCase):
         self.assertEqual(ctx.exception.surface, "ExecutionEngineFactory")
         self.assertEqual(ctx.exception.details["requested_mode"], "distributed")
 
-    def test_chorus_executor_execute_is_structurally_fenced(self) -> None:
-        with self.assertRaises(UnsupportedRuntimeSurfaceError) as ctx:
-            ChorusExecutor().execute()
-
-        self.assertEqual(ctx.exception.surface, "ChorusExecutor")
-        self.assertEqual(ctx.exception.code, "runtime.surface.unsupported")
+    # Batch P P1 (C1 unfencing act, P-S1/A3.1): the ChorusExecutor surface
+    # fence was removed under its own recorded authority confirmation; the
+    # unfenced surface is pinned by tests/test_hitl_3_batch_p_p1_unfencing_act.py.
+    # The remaining runtime-surface fences below are intact and untouched.
 
     def test_distributed_scena_manifest_ingestion_is_structurally_fenced(self) -> None:
         builder = RuntimeRegistryHubBuilder()
