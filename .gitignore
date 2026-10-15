@@ -86,7 +86,7 @@ Desktop.ini
 # ==============================
 # REORGANIZATION NOTES (Sept 2026)
 # ==============================
-# DO NOT ignore conversation_history/ — all session logs are tracked
+# DO NOT ignore .fugue/history/ — all session logs are tracked
 # DO NOT ignore docs/ — all documentation is tracked
 # DO NOT ignore scripts/ — all utility scripts are tracked
 # DO NOT ignore tests/results/ — all test outputs are tracked

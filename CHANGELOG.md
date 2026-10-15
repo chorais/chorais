@@ -23,7 +23,7 @@ All notable changes to this project are documented in this file.
   - Batch A (Query Propagation) complete with comprehensive test coverage
   - Session logging infrastructure for tracking implementation progress
   - Issue taxonomy: IR generation, serialization, cross-subsystem consistency
-  - Session log: `conversation_history/HITL/HITL-2.0-session-log.md`
+  - Session log: `.fugue/history/HITL/HITL-2.0-session-log.md`
 
 - **FastAPI Web Server** — Unified API and static file serving
   - Mounts Presence SPA at root `/` with HTML fallback routing

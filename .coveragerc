@@ -6,7 +6,7 @@ source =
 omit =
     */__pycache__/*
     */tests/*
-    conversation_history/*
+    .fugue/history/*
 
 [report]
 show_missing = True

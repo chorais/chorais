@@ -54,7 +54,7 @@ Thumbs.db
 
 # Project Specific
 docs
-conversation_history
+.fugue/history
 scripts
 tests
 archive

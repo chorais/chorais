@@ -10,5 +10,5 @@ src = [
 
 exclude = [
   ".venv",
-  "conversation_history"
+  ".fugue/history"
 ]

@@ -118,7 +118,7 @@ After the reorganization (Sept 2026), project documentation is organized as foll
 
 📋 **[Project Structure Guide](PROJECT_STRUCTURE.md)** — Complete overview of the reorganized file structure  
 📚 **[Documentation Index](docs/INDEX.md)** — Master index of all project documentation (798 files)  
-🗂️ **[Conversation History Index](conversation_history/INDEX.md)** — Session logs organized by series (429 files)  
+🗂️ **[Conversation History Index](.fugue/history/INDEX.md)** — Session logs organized by series (429 files)  
 🔧 **[Scripts Guide](scripts/README.md)** — Utility scripts for testing and debugging (55 files)  
 ✅ **[Test Results](tests/results/INDEX.md)** — Test execution results and metrics (7 files)
 
@@ -127,9 +127,9 @@ After the reorganization (Sept 2026), project documentation is organized as foll
 - **Audit Reports** → [docs/audits/](docs/audits/)
 - **Design & Architecture** → [docs/design/](docs/design/)
 - **Feature Deliverables** → [docs/deliverables/](docs/deliverables/)
-- **BRANCH-0 Core Development** → [conversation_history/BRANCH-0_core-runtime/](conversation_history/BRANCH-0_core-runtime/)
-- **CIET 2.9 Integration Tests** → [conversation_history/CIET-2.9_cognition-engine-integration-tests/](conversation_history/CIET-2.9_cognition-engine-integration-tests/)
-- **HITL Human-in-the-Loop** → [conversation_history/HITL/](conversation_history/HITL/)
+- **BRANCH-0 Core Development** → [.fugue/history/BRANCH-0_core-runtime/](.fugue/history/BRANCH-0_core-runtime/)
+- **CIET 2.9 Integration Tests** → [.fugue/history/CIET-2.9_cognition-engine-integration-tests/](.fugue/history/CIET-2.9_cognition-engine-integration-tests/)
+- **HITL Human-in-the-Loop** → [.fugue/history/HITL/](.fugue/history/HITL/)
 
 ### **Cognition Engine Quickstart**
 
