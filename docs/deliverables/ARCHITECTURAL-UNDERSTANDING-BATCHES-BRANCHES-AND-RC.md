@@ -539,10 +539,10 @@ If proceeding with ECOS, GOV, or RC planning:
 
 - **RC-0 Index:** [docs/deliverables/RC-0_INDEX.md](../RC-0_INDEX.md)
 - **Architecture Decisions:** [docs/adr/](../../adr/) (27 ADRs covering registry, provenance, security, governance)
-- **ECOS Branch:** [conversation_history/ECOS-ecosystem-expansion/](../../conversation_history/ECOS-ecosystem-expansion/)
-- **GOV Branch:** [conversation_history/GOV-governance-integration/](../../conversation_history/GOV-governance-integration/)
-- **DX Branch:** [conversation_history/DX-developer-experience/](../../conversation_history/DX-developer-experience/)
-- **RC Journey:** [conversation_history/RC-release-candidate/](../../conversation_history/RC-release-candidate/)
+- **ECOS Branch:** [.fugue/history/ECOS-ecosystem-expansion/](../../.fugue/history/ECOS-ecosystem-expansion/)
+- **GOV Branch:** [.fugue/history/GOV-governance-integration/](../../.fugue/history/GOV-governance-integration/)
+- **DX Branch:** [.fugue/history/DX-developer-experience/](../../.fugue/history/DX-developer-experience/)
+- **RC Journey:** [.fugue/history/RC-release-candidate/](../../.fugue/history/RC-release-candidate/)
 
 ---
 

@@ -287,7 +287,7 @@ class PersonaIR:
 | **Implementation** | `chord/pipeline_v2/assembly_lowering.py` | Extend from H.1 |
 | **Tests** | `tests/test_assembly_h2_persona_semantics.py` | 52 wired tests |
 | **Design Docs** | `docs/deliverables/BATCH-H.2-*.md` | Architecture + semantics |
-| **Session Log** | `conversation_history/HITL-3-BATCH-H/H.2-SESSION-LOG.md` | Decisions + progress |
+| **Session Log** | `.fugue/history/HITL-3-BATCH-H/H.2-SESSION-LOG.md` | Decisions + progress |
 | **Deferred** | `docs/deliverables/HITL-3-BatchH/DEFERRED_DECISIONS.md` | Future items |
 
 ---
@@ -342,7 +342,7 @@ class PersonaIR:
 
 - **H.1 Foundation:** [BATCH-H.1-ASSEMBLY-LOWERING.md](../BATCH-H.1-ASSEMBLY-LOWERING.md)
 - **H.2 Architecture:** [BATCH-H.2-ARCHITECTURE-OVERVIEW.md](./BATCH-H.2-ARCHITECTURE-OVERVIEW.md)
-- **H.2 Session Log:** [H.2-SESSION-LOG.md](../../conversation_history/HITL-3-BATCH-H/H.2-SESSION-LOG.md)
+- **H.2 Session Log:** [H.2-SESSION-LOG.md](../../.fugue/history/HITL-3-BATCH-H/H.2-SESSION-LOG.md)
 - **Deferred Decisions:** [DEFERRED_DECISIONS.md](./DEFERRED_DECISIONS.md)
 - **Grammar Spec:** [spec/chord.ebnf](../../spec/chord.ebnf) (frozen)
 - **RC Roadmap:** [RC-0 Index](../RC-0_INDEX.md)

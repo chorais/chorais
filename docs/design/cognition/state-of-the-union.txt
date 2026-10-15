@@ -2,12 +2,12 @@
 
 **Tranche:** Batch M — Grammar Unification & Cognition Engine Integration
 **Phase:** M.0 (read-only analysis; no grammar/IR/envelope mutations performed)
-**Session:** HITL-3 / Batch-M · `conversation_history/HITL-3/Batch-M/`
-**Authoritative session log:** `conversation_history/HITL-3/Batch-M/session-log.md` (§8 = grounding register, §12 = M.0 record)
+**Session:** HITL-3 / Batch-M · `.fugue/history/HITL-3/Batch-M/`
+**Authoritative session log:** `.fugue/history/HITL-3/Batch-M/session-log.md` (§8 = grounding register, §12 = M.0 record)
 **Date:** 2026-09-25 · **Author:** Zed (GC) · **Tech lead:** fig (figurativelycthulhu)
 **Status:** COMPLETE — awaiting tech-lead approval to proceed to M.1
 **Evidence appendices (kept intact, do not delete):**
-`conversation_history/HITL-3/Batch-M/m0-drafts/A-cognition-inventory.md` (M.0.A),
+`.fugue/history/HITL-3/Batch-M/m0-drafts/A-cognition-inventory.md` (M.0.A),
 `m0-drafts/B-grammar-drift.md` (M.0.B), `m0-drafts/C-ir-surface-map.md` (M.0.C).
 
 **Governance bindings applied:** M-R1 (grammar gate reopened, Batch-M surfaces only) · M-R2 (cluster grammar absorbed) · M-R3 (no duplication of IR/grammar entities) · C-Q1 (conceptual IR names map-and-extend unless proven gap) · C-Q3 (persona grammar frozen except reconciliation-required mutation) · M-S1 (no full-suite execution by GC).
@@ -166,7 +166,7 @@ refactoring of an existing substrate.
 branches survive as branches. CEIT history lives on `main` as docs, session logs,
 and machine ledgers (`docs/CEIT-*`, `docs/audits/CEIT/`,
 `docs/design/cognition/ledger.json` covering CEIT-2.1→2.6.V2,
-`conversation_history/CIET-2.9*/`, `conversation_history/CIET-2.10/`).
+`.fugue/history/CIET-2.9*/`, `.fugue/history/CIET-2.10/`).
 
 | Artefact | Location | Type | Status | Notes | Required Action (M.1+) |
 |---|---|---|---|---|---|
@@ -182,8 +182,8 @@ and machine ledgers (`docs/CEIT-*`, `docs/audits/CEIT/`,
 | CEIT-2.5.x/2.6.x session logs (23 files: 2.5.0→2.5.14, 2.6.0→2.6.5, 2.6.3.V1, 2.6.V2) | `docs/conversation_history/2026-07-13-*.md` + `2026-07-14-*.md` | session logs | **implemented & active (historical evidence on main)** | Exactly 23 files verified by listing; dates 2026-07-13/14 | Keep as provenance; index in tranche index |
 | CEIT_TEST results JSONs | `tests/results/CEIT/2.9.23/{CEIT_TEST_0_1_SUMMARY.json, ceit_test_report.json}` | machine results | **active** | 1,522 test files / 21,008 cases; tranche_distribution Cognition:131, Unclassified:539 | Re-run classification to shrink "Unclassified" |
 | CEIT 2.9.25 results dir | `tests/results/CEIT/2.9.25/.gitkeep` | empty dir | **empty-shell** | Only `.gitkeep` | Populate or remove (ratification R-6) |
-| CIET-2.9 cognition-engine integration tests (21 tranche dirs 2.9.1-2.9.21 + final/summary/index/audit reports) | `conversation_history/CIET-2.9_cognition-engine-integration-tests/` (37 entries) | system-test flight evidence | **implemented & active** | `CIET-2.9-Final-Report.md`: "22/22 passed, Pass Rate 100%, 2026-08-20, production-ready for RC Freeze" (L1-11) | Note: these test the **chorais runtime** (Persona/Scena/Runtime locks), not the `cognition/` package — naming conflation risk (ratification R-2) |
-| CIET-2.10 lock tranches (session logs + technical blueprints + reconciliation) | `conversation_history/CIET-2.10/` (74 files) | freeze/lock evidence | **implemented & active** | Reconciliation doc: 27/27 core tests pass, 22 canonical hashes locked; deferred: cross-engine integration tests, determinism safeguards, distributed consensus (L1-25) | Feed deferred items into Batch M scope |
+| CIET-2.9 cognition-engine integration tests (21 tranche dirs 2.9.1-2.9.21 + final/summary/index/audit reports) | `.fugue/history/CIET-2.9_cognition-engine-integration-tests/` (37 entries) | system-test flight evidence | **implemented & active** | `CIET-2.9-Final-Report.md`: "22/22 passed, Pass Rate 100%, 2026-08-20, production-ready for RC Freeze" (L1-11) | Note: these test the **chorais runtime** (Persona/Scena/Runtime locks), not the `cognition/` package — naming conflation risk (ratification R-2) |
+| CIET-2.10 lock tranches (session logs + technical blueprints + reconciliation) | `.fugue/history/CIET-2.10/` (74 files) | freeze/lock evidence | **implemented & active** | Reconciliation doc: 27/27 core tests pass, 22 canonical hashes locked; deferred: cross-engine integration tests, determinism safeguards, distributed consensus (L1-25) | Feed deferred items into Batch M scope |
 | **CEIT vs CIET naming divergence** | docs use `CEIT-2.x` for implementation tranches; `CIET-2.9/2.10` for system-test/lock tranches; `cognition/e2e_envelope` docstrings use "CEIT-2.5.x" | naming | **finding** | Two expansions coexist (exact expansions not documented — UNKNOWN) | Canonicalize in glossary (ratification R-2) |
 
 #### 2.2.2 Cognition Engine code artefacts
@@ -1474,7 +1474,7 @@ with evidence and folded into the ratification list.
 | # | Item | Evidence | Needed decision |
 |---|---|---|---|
 | R-1 | `identityField` Map↔value divergence **inside the frozen persona baseline** | ebnf:167 vs g4:86-88 (§3.3) | Align EBNF→G4 (`Map`→`value`) or G4→EBNF; requires sign-off per C-Q3/K Addendum (M.1 step 8) |
-| R-2 | CEIT vs CIET naming divergence for the same cognition-engine lineage | ledger.json (CEIT) vs `conversation_history/CIET-2.9*`, `CIET-2.10` | Canonicalize naming in the glossary/domain model |
+| R-2 | CEIT vs CIET naming divergence for the same cognition-engine lineage | ledger.json (CEIT) vs `.fugue/history/CIET-2.9*`, `CIET-2.10` | Canonicalize naming in the glossary/domain model |
 | R-3 | Stale spec status lines: 5 × "CCE is not yet implemented" (`docs/design/chorais/cognition-engine-{api,folder-structure,integration,mvp-plan,persona-cognition-engine}.md`) + `execution-layer-enforcement-contract.md` header `Status: DESIGN` vs implemented code; 14 stale skeleton docstrings in cognition modules | §2.2.3, §2.7 | Authorize a documentation-truth pass (M.2 doc pass) |
 | R-4 | "Envelope grammar" (M-R1 surface) has **no grammar artefact** to reconcile | §3.6 | Confirm whether envelope grammar work in M.1 is new-surface creation (needs M-R3 gap justification) or is deferred/renamed |
 | R-5 | Non-existent `Cluster ::= "{" { "requires" StringLiteral } "}"` baseline fragment | E5 (§5) | Confirm the baseline record correction (cluster grammar = cluster decls + chorus-graph/envelope fragments per C-Q2) |
@@ -1508,4 +1508,4 @@ M.0 is approved and M.1 steps are individually chartered.
 ---
 
 **Prepared by:** Zed (GC) · **For:** fig (figurativelycthulhu, tech lead)
-**Session:** HITL-3 / Batch-M · Evidence appendices: `conversation_history/HITL-3/Batch-M/m0-drafts/{A-cognition-inventory,B-grammar-drift,C-ir-surface-map}.md`
+**Session:** HITL-3 / Batch-M · Evidence appendices: `.fugue/history/HITL-3/Batch-M/m0-drafts/{A-cognition-inventory,B-grammar-drift,C-ir-surface-map}.md`

@@ -201,7 +201,7 @@ configuration mutations:
 - `tests/results/HITL-3/Batch-M/materialisations-M-5-4-B/` (new corpus dir:
   320 artefact files + JSONL/JSON ledgers + analysis artefacts)
 - `docs/design/cognition/m5s4b-*.md` (this report and the five analysis reports)
-- `conversation_history/HITL-3/Batch-M/session-log.md` (§26 appended)
+- `.fugue/history/HITL-3/Batch-M/session-log.md` (§26 appended)
 
 ---
 

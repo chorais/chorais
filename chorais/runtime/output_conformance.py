@@ -2,7 +2,7 @@
 reporting over production cognition outputs.
 
 Posture (evidence-derived; work unit
-conversation_history/HITL-3/Batch-N/work-units/N4-work-unit.md):
+.fugue/history/HITL-3/Batch-N/work-units/N4-work-unit.md):
 
 - Consumer-side, observational-only (ruling C-2 — never enforced): nothing on
   the certified execution path imports this module; conformance reporting never

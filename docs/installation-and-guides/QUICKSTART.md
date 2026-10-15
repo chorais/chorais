@@ -267,7 +267,7 @@ After installation, explore:
 - **[docs/runtime/](docs/runtime/)** — Runtime concepts
 - **[docs/design/](docs/design/)** — Architecture and design decisions
 - **[examples/chord/](examples/chord/)** — Runnable examples
-- **[conversation_history/](conversation_history/)** — Session logs and deep-dives
+- **[.fugue/history/](.fugue/history/)** — Session logs and deep-dives
 
 ---
 

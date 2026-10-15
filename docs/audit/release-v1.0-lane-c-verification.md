@@ -95,4 +95,4 @@ Primary implementation/contract suites used:
 Governance companions:
 - docs/audit/release-v1.0-lane-c-sidas.md (Section 21.4)
 - docs/design/tranches/release-v1.0-path-c-overview.md
-- conversation_history/2026-05-31-c.verification.golden-dark-fastlane.md
+- .fugue/history/2026-05-31-c.verification.golden-dark-fastlane.md

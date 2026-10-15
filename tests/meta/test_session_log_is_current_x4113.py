@@ -11,7 +11,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT_PATH = REPO_ROOT / "scripts" / "generate_canon_status.py"
-SESSION_LOG_PATH = REPO_ROOT / "conversation_history" / "2026-03-31-branch-0-task-x4-runtime-integration-session-log.md"
+SESSION_LOG_PATH = REPO_ROOT / ".fugue/history" / "2026-03-31-branch-0-task-x4-runtime-integration-session-log.md"
 
 
 @unittest.skipIf(

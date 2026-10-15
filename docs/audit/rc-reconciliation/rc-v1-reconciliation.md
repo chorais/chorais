@@ -1,7 +1,7 @@
 # RC / v1 Requirements Reconciliation
 
 **Generated:** 2026-09-17  
-**Source Scope:** docs/ (798 files), conversation_history/ (429 files)
+**Source Scope:** docs/ (798 files), .fugue/history/ (429 files)
 
 ---
 
@@ -187,9 +187,9 @@
 ## Source Index
 
 **Primary Sources:**
-1. `conversation_history/RC-Journey/Reframing-rc` (59 lines)
-2. `conversation_history/RELEASE-V1.0_path/remaining-post-x/remaining-post-X-branch-todo.md` (293 lines)
-3. `conversation_history/CIET-2.10/CIET-2.10.0-session-log.md`
+1. `.fugue/history/RC-Journey/Reframing-rc` (59 lines)
+2. `.fugue/history/RELEASE-V1.0_path/remaining-post-x/remaining-post-X-branch-todo.md` (293 lines)
+3. `.fugue/history/CIET-2.10/CIET-2.10.0-session-log.md`
 4. `docs/deliverables/release-management/RELEASE_MANIFEST_COMPLETION.md`
 5. `docs/phases/PHASE-8B/PHASE-8B-IMPLEMENTATION-STRATEGY.md`
 6. `README.md` (231 lines)

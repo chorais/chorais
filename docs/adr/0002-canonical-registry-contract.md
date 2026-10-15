@@ -357,8 +357,8 @@ Allow varying hash algorithms or hash implementations per source.
 - [Canonical Registry Contract Specification](../docs/design/x6-canonical-registry-contract-specification.md)
 - [Canonical Registry Design Document](../docs/design/x6-canonical-registry-architecture-design.md)
 - [Canonical Registry Invariants](../docs/specs/registry/canonical-registry-invariants.md)
-- [X.6.0 Ticket](../conversation_history/2026-04-13-branch-0-x6-0-ingestion-session-log.md)
-- [X.6.IA Insight Analysis](../conversation_history/2026-04-13-branch-0-x6-insight-analysis.md)
+- [X.6.0 Ticket](../.fugue/history/2026-04-13-branch-0-x6-0-ingestion-session-log.md)
+- [X.6.IA Insight Analysis](../.fugue/history/2026-04-13-branch-0-x6-insight-analysis.md)
 
 ---
 

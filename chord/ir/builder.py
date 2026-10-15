@@ -4,7 +4,7 @@ IRBuilder: AST → IR conversion orchestrator.
 Converts ANTLR AST (dict-based from chord/parser/ast.py) into canonical IR dataclasses
 defined in chord/ir/types.py, following the IR Builder Normalisation Contract.
 
-Contract location: conversation_history/2026-03-27-ir-builder-normalisation-contract.md
+Contract location: .fugue/history/2026-03-27-ir-builder-normalisation-contract.md
 """
 
 from __future__ import annotations

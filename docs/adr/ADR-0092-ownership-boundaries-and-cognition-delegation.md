@@ -404,7 +404,7 @@ None of the above is authorised by this ADR. The M-S7 mutation gate remains clos
 
 ### Governance
 
-- `conversation_history/HITL-3/Batch-M/session-log.md` — standing rules M-S7…M-S10, C-Q1, C-Q6, rulings R-A…R-H, and the M.3.3 directive record (§15.5)
+- `.fugue/history/HITL-3/Batch-M/session-log.md` — standing rules M-S7…M-S10, C-Q1, C-Q6, rulings R-A…R-H, and the M.3.3 directive record (§15.5)
 
 ### Code anchors (verified this session)
 

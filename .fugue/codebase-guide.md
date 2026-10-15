@@ -53,7 +53,7 @@ High-level characteristics:
 | `docs/` | Documentation, architecture, design, ADRs, audits, deliverables, governance docs | Architecture / Documentation / History |
 | `governance/` | Governance rules: canonicalization, concurrency, evaluator, federation, runtime, diagnostics, tranche_closure | Architecture (Priority 2) |
 | `spec/` | Language and behavioural specification: `chord.ebnf`, `core/`, grammar guard pins | Architecture (Priority 3) |
-| `conversation_history/` | Canonical conversation history organised by tranche/branch/batch | History (canonical) |
+| `.fugue/history/` | Canonical conversation history organised by tranche/branch/batch | History (canonical) |
 | `tests/` | Primary validation suite | Validation |
 | `archive/` | Closed/legacy artefacts (build artifacts, consolidated, ecosystem-legacy, fugue_docs, pre_x144, snapshots, tools-v1) | Archive (always protected) |
 | `standard_library/` | Standard clusters and personas | Implementation (supporting content) |
@@ -134,7 +134,7 @@ beginning implementation work.
 
 ## Historical Sources
 
-- **Canonical history: `conversation_history/`** — the definitive, authoritative
+- **Canonical history: `.fugue/history/`** — the definitive, authoritative
   record of project evolution. Organised by tranche and megatranche (e.g.
   `BRANCH-0_core-runtime/`, `HITL-3/`, `SUTARTI_distributed-runtime/`,
   `CIET-2.9_*/`), with work batches and session outputs inside. All other former
@@ -186,14 +186,14 @@ beginning implementation work.
 - `archive/` — never modified automatically.
 
 ### Normally protected (no automatic modification)
-- `conversation_history/` — **with the open-tranche exception below.**
+- `.fugue/history/` — **with the open-tranche exception below.**
 - `.generated-backup/`
 - `graphify-out/`
 - `chord/parser/generated/`
 - `.venv*` (`.venv/`, `.venv_py312/`)
 
 **Open-tranche exception:** during a specific tranche/work unit, items under
-`conversation_history/` that are recorded outputs for that tranche — such as session
+`.fugue/history/` that are recorded outputs for that tranche — such as session
 logs, DECOR files, and so on — are **mutable while that tranche is open**. Once a
 tranche is closed, those files become nominally protected and must not be amended
 without explicit approval from the user.
@@ -246,7 +246,7 @@ How future agents should navigate this repository:
    (contracts are `-contract.md` files) and the frozen API surface.
 3. **Read before writing.** Consult `docs/adr/`, `docs/design/`, `governance/`, and
    `spec/` before implementation work.
-4. **History is read-mostly.** Read `conversation_history/` for context. Only write
+4. **History is read-mostly.** Read `.fugue/history/` for context. Only write
    there when your tranche is open and the file is a recorded output of that tranche
    (session logs, DECOR files, etc.).
 5. **Test results have one home:** `tests/results/<BRANCH_NAME>/<TRANCHE_ID>/`.
@@ -275,6 +275,8 @@ How future agents should navigate this repository:
 - **Consolidated history.** Former `docs/conversation_history/`,
   `docs/conversation-history/`, and `fugue_docs/` locations no longer exist; their
   contents were moved (conversation history → `conversation_history/`, fugue docs →
-  `archive/fugue_docs/`). Do not recreate them.
+  `archive/fugue_docs/`). Do not recreate them. On 2026-10-13 the history corpus
+  moved once more: `conversation_history/` → `.fugue/history/` (the retired original
+  is preserved at `archive/conversation_history/`).
 - **`docs/audit` (singular)** is the surviving audits location; a former
   `docs/audits/` (plural) has been consolidated into it.

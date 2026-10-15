@@ -7,7 +7,7 @@
 - **Mutation policy:** READ-ONLY ANALYSIS (as written). **M.2.0 CLOSED — ratified 2026-09-28 (§0 Ratification Overlay); M.2.1 mutations EXECUTED per §0.1 ledger (2026-09-28).**
 - **Standing rules:** M-S8 (no rename/merge/retire without ownership proof: semantic owner, active consumers, lifecycle position, round-trip impact, runtime impact) · C-Q1 (map-and-extend existing IR; new IR only on proven gap) · M-R3 (no duplication) · C-Q6 (round-trip contract: Zed proposes, tech lead approves).
 - **Companion documents:** `state-of-the-union.md` (unified output + M.2.1 proposal) · `semantic-ownership-map.md` · `round-trip-seams.md`.
-- **Foundation:** M.0 IR surface map (`conversation_history/HITL-3/Batch-M/m0-drafts/C-ir-surface-map.md`); all `file:line` citations re-verified 2026-09-28.
+- **Foundation:** M.0 IR surface map (`.fugue/history/HITL-3/Batch-M/m0-drafts/C-ir-surface-map.md`); all `file:line` citations re-verified 2026-09-28.
 
 ---
 

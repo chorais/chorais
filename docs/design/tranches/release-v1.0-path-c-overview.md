@@ -48,7 +48,7 @@ Primary artifact:
 
 Mandatory companion artifacts:
 - docs/audit/release-v1.0-lane-c-sidas.md (Section 21.1)
-- conversation_history/2026-05-31-ca-language-definition-irv2.md
+- .fugue/history/2026-05-31-ca-language-definition-irv2.md
 
 Deliverables locked by C.language.contract-definition:
 - complete EBNF -> AST mapping (no patching)
@@ -69,7 +69,7 @@ Primary artifact:
 
 Mandatory companion artifacts:
 - docs/audit/release-v1.0-lane-c-sidas.md (Section 21.2)
-- conversation_history/2026-05-31-cb-compiler-regeneration-lowering-projection.md
+- .fugue/history/2026-05-31-cb-compiler-regeneration-lowering-projection.md
 
 Deliverables locked by C.compiler.contract-alignment:
 - regenerated parser artifacts from authoritative EBNF
@@ -88,7 +88,7 @@ Primary artifact:
 
 Mandatory companion artifacts:
 - docs/audit/release-v1.0-lane-c-sidas.md (Section 21.3)
-- conversation_history/2026-05-31-c.safety.semantic-enforcement.md
+- .fugue/history/2026-05-31-c.safety.semantic-enforcement.md
 
 Deliverables locked by C.safety.semantic-enforcement:
 - deterministic static semantic analysis over IR v2 and EffectiveIR v2
@@ -106,7 +106,7 @@ Primary artifact:
 
 Mandatory companion artifacts:
 - docs/audit/release-v1.0-lane-c-sidas.md (Section 21.4)
-- conversation_history/2026-05-31-c.verification.golden-dark-fastlane.md
+- .fugue/history/2026-05-31-c.verification.golden-dark-fastlane.md
 
 Deliverables locked by C.verification.golden-dark-fastlane:
 - golden verification evidence for expected-good compiler/safety contract behavior

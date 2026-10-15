@@ -1,7 +1,7 @@
 """N5 parsing robustness — consumer-side observational recovery layer.
 
 Batch N work unit N5 (Parsing Robustness) under the HITL-3 programme, Fugue
-governance framework (work unit: conversation_history/HITL-3/Batch-N/
+governance framework (work unit: .fugue/history/HITL-3/Batch-N/
 N5-work-unit.md). Consumer-side, observational-only: this module composes the
 N3 structured-consumption projection (classification, repair probe) and the
 N4 conformance flags into a robustness report over production cognition

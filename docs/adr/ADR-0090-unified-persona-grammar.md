@@ -225,7 +225,7 @@ session log §18).
 - Successor work (domain remediation, replay reference contract decision,
   remaining k7 failure buckets) is chartered in the successor tranche
   charter:
-  [HITL-3-BATCH-K-SUCCESSOR-TRANCHE-CHARTER.md](../../conversation_history/HITL-3/Batch-K/HITL-3-BATCH-K-SUCCESSOR-TRANCHE-CHARTER.md).
+  [HITL-3-BATCH-K-SUCCESSOR-TRANCHE-CHARTER.md](../../.fugue/history/HITL-3/Batch-K/HITL-3-BATCH-K-SUCCESSOR-TRANCHE-CHARTER.md).
 
 ## References
 
@@ -234,4 +234,4 @@ session log §18).
 - `spec/chord.ebnf`
 - `docs/spec/chord/chord-ebnf-frozen.md`
 - `docs/design/persona/Batch-K-Persona-Grammar-Hardening-Spec.md`
-- Successor tranche charter: `conversation_history/HITL-3/Batch-K/HITL-3-BATCH-K-SUCCESSOR-TRANCHE-CHARTER.md`
+- Successor tranche charter: `.fugue/history/HITL-3/Batch-K/HITL-3-BATCH-K-SUCCESSOR-TRANCHE-CHARTER.md`

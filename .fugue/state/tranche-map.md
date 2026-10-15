@@ -7,7 +7,7 @@ Never fabricated — batches without evidence are marked UNKNOWN.
 
 ```text
 [?] Batches A–G   UNKNOWN — no tranche directories found under
-                  conversation_history/HITL-3/ (only batch-H, batch-I, batch-J,
+                  .fugue/history/HITL-3/ (only batch-H, batch-I, batch-J,
                   Batch-K, Batch-L, Batch-M exist). If earlier HITL-3 batches
                   exist, their location is unknown.
 
@@ -36,10 +36,90 @@ Never fabricated — batches without evidence are marked UNKNOWN.
                   (fea5d41a → 36ea1854, 13:18–13:23, 2026-10-06); branch in
                   sync with origin.
 
-[ ] Batch-N       NOT STARTED. Entry preconditions defined (F-5 §9, close-out
-                  report §3). Explicitly NOT authorised as of §39: "Batch N
-                  entry preconditions await separate tech-lead authorisation —
-                  none is granted by this entry." Standing pause in force.
+[✓] Batch-N       OPENED 2026-10-06 under DECOR-X.9.1 (HITL-3 Successor
+                  Tranche Activation) — Production Cognition Materialisation,
+                  TIER-2 charter. A1 lifts: "no Batch N"; "no handoff-contract
+                  implementation" (Batch N N6 scope only); "no cluster
+                  cognition work" (Batch N N7 preparation and materialisation
+                  planning only); "no ADR-RX-01 implementation" carried
+                  forward. A3: production transport wiring APPROVED;
+                  governance ingress writer APPROVED; structured consumption
+                  APPROVED; handoff contract APPROVED within Batch N scope;
+                  cluster materialisation APPROVED for preparation and
+                  materialisation planning only; cluster activation NOT
+                  APPROVED. Records: .fugue/history/HITL-3/Batch-N/
+                  CLOSED 2026-10-08 by tech-lead authority (figurativelycthulhu)
+                  — successful tranche; authorised objectives achieved under
+                  the authority boundaries recorded during execution. Verbatim:
+                  closure-authority-record.md; chronology: session log §10;
+                  historical record: closure-record.md. Standing pauses remain
+                  in force (“no ADR-RX-01 implementation”; cluster activation
+                  NOT APPROVED). Future work carried through the recorded
+                  successor inputs (SUCCESSOR_INPUTS.md).
+
+[✓] Batch-O       OPENED 2026-10-08 under DECOR-X.9.1 (HITL-3 Successor
+                  Tranche Activation) — Cluster Materialisation & Execution,
+                  TIER-2 charter consumed per A2 (Batch N SUCCESSOR_INPUTS.md,
+                  closure-record.md, capability assessment findings). Roadmap
+                  amendment (A2 verbatim): Batch O replaces the previous
+                  "Full-System Determinism & SHA Pinning" Batch O definition
+                  (RC-Journey §3.4 L143–146). A1 lift: "cluster activation NOT
+                  APPROVED" — Batch O only; six objective areas (cluster
+                  implementation, cluster validation, cluster execution,
+                  cluster governance validation, multi-persona execution
+                  testing, cluster capability assessment); excludes ADR-RX-01
+                  implementation (pause carried forward). A3: CLI Mode B
+                  transport wiring DEFERRED to charter evaluation; legacy
+                  governance-field census DEFERRED to charter evaluation;
+                  ADR-RX-01 remains paused. Records:
+                  .fugue/history/HITL-3/Batch-O/
+                  CLOSED 2026-10-12 by tech-lead authority
+                  (figurativelycthulhu); RATIFIED 2026-10-12
+                  (ratification-record.md) — successful tranche;
+                  authorised objective achieved within the recorded
+                  authority boundaries. Verbatim:
+                  closure-authority-record.md; chronology: session-log
+                  §O.20; historical record: closure-record.md. Standing
+                  pause remains in force ("no ADR-RX-01 implementation");
+                  the A1 lift expired with Batch O (O-R4); O-R9
+                  unexercised — ChorusExecutor fence intact. Future work
+                  carried through the recorded successor inputs
+                  (SUCCESSOR_INPUTS.md) and the draft successor charter
+                  (SUCCESSOR_TRANCHE_CHARTER.md — DRAFT, NOT APPROVED).
+
+[✓] Batch-P       OPENED 2026-10-12 under DECOR-X.9.1 — Title: HITL-3 Batch P
+                  Governed Cluster Capability Completion — TIER-1 charter
+                  (SUCCESSOR_TRANCHE_CHARTER.md approved with amendments by
+                  Decision 1 of HITL-3_BATCH_P_PRE_OPENING_DECISIONS.md).
+                  A1 lift: successor-bounded activation lift expiring with
+                  Batch P; ADR-RX-01 pause explicitly not lifted. A2 opening
+                  authorisation under Decision 4 (READY FOR BATCH P OPENING).
+                  A3: unfencing confirmation P-S1; provider-path
+                  certified-surface authority P-S2; C2 verbose/debug accepted
+                  as SHOULD-scope open item via CS3; C3 xm8 residual stands
+                  OPEN/TRACKED/OWNED/VISIBLE (Decision 2); CLI Mode B wiring
+                  re-routed to ECOS entry-debt register (addendum §8 row 4);
+                  legacy census absorbed as SHOULD scope. Records:
+                  .fugue/history/HITL-3/Batch-P/
+                  CLOSED 2026-10-13 by verbatim P-R15 closure authority
+                  (figurativelycthulhu, Tech Lead, SIGNED);
+                  RATIFIED 2026-10-13 (ratification-record.md) —
+                  successful tranche; the authorised objective achieved
+                  within the recorded authority boundaries; final
+                  disposition CLOSED (closure-record.md §Final Closure
+                  Decision — not CLOSED WITH RECORDED VARIANCE).
+                  Verbatim: closure-authority-record.md; chronology:
+                  session-log §20.2; historical record: closure-record.md.
+                  Standing pause remains in force ("no ADR-RX-01
+                  implementation"); P-S1/P-S2 expired with Batch P closure
+                  — post-closure cluster execution/activation and
+                  unfencing require separate recorded authority. Future
+                  work carried through the recorded successor inputs
+                  (SUCCESSOR_INPUTS.md) and the draft successor charter
+                  (SUCCESSOR_TRANCHE_CHARTER.md — DRAFT, NOT APPROVED).
+                  The HITL-3 Completion Determination and the ECOS
+                  Readiness Determination remain subsequent authority
+                  stages (P-R15 post-closure sequence).
 ```
 
 ## Batch-M internal milestones
@@ -64,5 +144,24 @@ Batch-M closure state: **HIGH (95)** — explicit closure ruling + close-out rep
 + today-dated commit agree.
 Batch sequence H→I→J→K→L→M: **HIGH (85)** — commit messages and artefacts agree.
 Batches A–G existence/location: **UNKNOWN**.
-Batch-N start: **KNOWN not-started** (explicit pause); authorisation timing:
-**UNKNOWN** — tech-lead decision.
+Batch-N opened: **KNOWN** (2026-10-06; A1/A2/A3 captured verbatim; records
+promoted to .fugue/history/HITL-3/Batch-N/); cluster activation:
+**NOT APPROVED** — future authority decision.
+Batch-N closed: **KNOWN** (2026-10-08; verbatim closure authority; programme
+records protected post-ratification per DECOR.md L94).
+Batch-O opened: **KNOWN** (2026-10-08; A1/A2/A3 captured verbatim; transition
+confidence 40 LOW — charter evaluation due at first work session). The A1
+lift of the cluster-activation pause is bounded to Batch O (O-R4).
+Batch-O closed: **KNOWN** (2026-10-12; verbatim closure authority;
+RATIFIED 2026-10-12; programme records protected post-ratification per
+DECOR.md L139–141; state retired after preservation at
+.fugue/history/HITL-3/Batch-O/state/).
+Batch-P opened: **KNOWN** (2026-10-12; A1/A2/A3 captured verbatim at the
+fugue-tranche-open Phase 3 interview; transition confidence 60 MEDIUM;
+TIER-1 charter; CS1–CS5 charter evaluation due at the first work session).
+P-S1/P-S2 authority bounded to Batch P and expiring with closure;
+"no ADR-RX-01 implementation" carried forward.
+Batch-P closed: **KNOWN** (2026-10-13; verbatim P-R15 closure authority;
+RATIFIED 2026-10-13; programme records protected post-ratification per
+DECOR.md L115; state retired after preservation at
+.fugue/history/HITL-3/Batch-P/state/; final disposition CLOSED).

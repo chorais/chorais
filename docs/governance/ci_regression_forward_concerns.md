@@ -33,7 +33,7 @@ No Task X.2 and onward ticket may be marked complete unless Task X.1 tests remai
    - bash scripts/check_x1_green_gate.sh
 2. For full repository confidence, run:
    - bash scripts/run_ci_checks.sh
-3. Record results in the active ticket log in conversation_history.
+3. Record results in the active ticket log in .fugue/history.
 
 ## Open Forward Concerns
 - Keep parser diagnostic output expectations stable where tests intentionally assert parser errors.

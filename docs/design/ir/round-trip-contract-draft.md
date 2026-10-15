@@ -13,7 +13,7 @@
   no contract test pins any clause of it yet.**
 - **Evidence anchors:** `docs/design/ir/round-trip-seams.md` (S1–S8, D-1…D-12),
   `docs/design/ir/canonicality-matrix.md`, `docs/design/ir/state-of-the-union.md`,
-  session log `conversation_history/HITL-3/Batch-M/session-log.md` (§14.3 R-C, §14.11–14.13).
+  session log `.fugue/history/HITL-3/Batch-M/session-log.md` (§14.3 R-C, §14.11–14.13).
 
 ---
 

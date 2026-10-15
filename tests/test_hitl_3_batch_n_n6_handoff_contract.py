@@ -7,7 +7,7 @@ handoff-contract implementation / Scope: Batch N N6 scope only"
 scope" (session-log.md §5 L215–216) + A2 binding context.
 
 Validates the implemented response handoff contract
-(conversation_history/HITL-3/Batch-N/response-handoff-contract.md; validated
+(.fugue/history/HITL-3/Batch-N/response-handoff-contract.md; validated
 design docs/design/cognition/m5s4e-response-handoff-contract.md + F-3
 amendments) across the carriage chain and the consumer contract:
 

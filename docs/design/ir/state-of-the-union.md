@@ -7,7 +7,7 @@
 - **Status:** **M.2.0 CLOSED (ratified 2026-09-28, §0)** — M.2.1 mutations EXECUTED 2026-09-28 (execution ledger: `canonicality-matrix.md` §0.1; session log §14.5–14.14). Authorisation was: P1, P3, P4, P5 (scoped subset), P6, P7, R-A option (c). **M-S9 now in force.** Historical references to `EffectiveAssemblyIR` denote the type renamed `AssemblyEffectiveIR` at M.2.1 (§14.11).
 - **Standing rules:** M-S8 · C-Q1 · C-Q6 · M-R3 · M-S1 (user-run full suite) · M-S4 (no commits).
 - **Companion documents:** `canonicality-matrix.md` (Deliverable J) · `semantic-ownership-map.md` (Deliverable B) · `round-trip-seams.md` (Deliverable I).
-- **Foundation:** M.0 IR surface map (`conversation_history/HITL-3/Batch-M/m0-drafts/C-ir-surface-map.md`); M.0 cognition state-of-the-union (`docs/design/cognition/state-of-the-union.md`); M.1 closure records (session log §13).
+- **Foundation:** M.0 IR surface map (`.fugue/history/HITL-3/Batch-M/m0-drafts/C-ir-surface-map.md`); M.0 cognition state-of-the-union (`docs/design/cognition/state-of-the-union.md`); M.1 closure records (session log §13).
 
 ---
 

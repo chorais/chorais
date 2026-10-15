@@ -28,7 +28,7 @@ Materials reviewed, with every load-bearing claim re-verified against the curren
 | Mutation surface 1 (adapter derivation) | `cognition/registry/chord_adapter.py` |
 | Mutation surface 2 (hydration feed) | `chorais/cli/runtime_cli.py` |
 | Validation artefacts | `tests/results/HITL-3/Batch-M/testsuite-m5s1*.json` |
-| Session log entry | `conversation_history/HITL-3/Batch-M/session-log.md` §19 |
+| Session log entry | `.fugue/history/HITL-3/Batch-M/session-log.md` §19 |
 
 Verification method: direct read of both mutation surfaces and their consumers; the
 derivation helpers (`_derive_weights` :50–77, `_derive_behaviour_config` :80–98,

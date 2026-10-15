@@ -171,7 +171,7 @@ RC Stabilization (bug fixes, tuning, final hardening)
 2. **Explore Existing Governance:**
    - Review `docs/adr/0001-0027` for registry, provenance, security, governance ADRs
    - Check `docs/design/architecture/` for system design context
-   - Review `conversation_history/HITL/` for existing DX work
+   - Review `.fugue/history/HITL/` for existing DX work
 
 3. **Plan ECOS Design Phase:**
    - Identify provider/plugin contract gaps
@@ -194,10 +194,10 @@ RC Stabilization (bug fixes, tuning, final hardening)
 
 ## Session Log Locations
 
-- `conversation_history/ECOS-ecosystem-expansion/` — ECOS session logs
-- `conversation_history/GOV-governance-integration/` — GOV session logs
-- `conversation_history/DX-developer-experience/` — DX session logs
-- `conversation_history/RC-release-candidate/` — RC stabilization logs
+- `.fugue/history/ECOS-ecosystem-expansion/` — ECOS session logs
+- `.fugue/history/GOV-governance-integration/` — GOV session logs
+- `.fugue/history/DX-developer-experience/` — DX session logs
+- `.fugue/history/RC-release-candidate/` — RC stabilization logs
 
 ---
 

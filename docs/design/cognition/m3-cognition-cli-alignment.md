@@ -19,13 +19,13 @@
 
 ## §1 Scope & Method
 
-- Corpus: `cognition/cli/`, `cognition/tools/`, `cognition/verification/`, `pyproject.toml`, `docs/COMPLETE_CLI_INVENTORY.md`, `docs/cli/` (absent — see §7), conversation-history trees (`conversation_history/`, `docs/conversation_history/`).
+- Corpus: `cognition/cli/`, `cognition/tools/`, `cognition/verification/`, `pyproject.toml`, `docs/COMPLETE_CLI_INVENTORY.md`, `docs/cli/` (absent — see §7), conversation-history trees (`.fugue/history/`, `docs/conversation_history/`).
 - Method: read code before citing; docstrings in `cognition/` treated as unreliable (≥14 modules claim skeleton over live bodies); no test runs (M-S7 pause); no intent inference.
 - Sub-questions: D1 earliest purpose · D2 last known purpose · D3 surviving purpose · D4 observability value · D5 comparative harness landscape · D6 contradiction check vs M.3.1a.
 
 ## §2 Inventory
 
-**CLI package** — `cognition/cli/` contains exactly 4 files: `__init__.py`, `__main__.py`, `main.py`, `resolve.py` (directory listing, this session). The module entry point `python -m cognition.cli` resolves via `cognition/cli/__main__.py` (recorded in Batch M M.0 draft, `conversation_history/HITL-3/Batch-M/m0-drafts/A-cognition-inventory.md:141-149`).
+**CLI package** — `cognition/cli/` contains exactly 4 files: `__init__.py`, `__main__.py`, `main.py`, `resolve.py` (directory listing, this session). The module entry point `python -m cognition.cli` resolves via `cognition/cli/__main__.py` (recorded in Batch M M.0 draft, `.fugue/history/HITL-3/Batch-M/m0-drafts/A-cognition-inventory.md:141-149`).
 
 **Entry points** (`pyproject.toml`, read this session):
 - `[project.scripts]` declares 9 console entries: `chord` :23, `chord-sanity` :24, `chord-test-all` :25, `chorais` :26, `chorais-web` :27, `sutarti` :28, `ensemble` :29, `cognition` :30, `cognition-ui` :31.
@@ -34,7 +34,7 @@
 
 ## §3 D1 — Earliest Purpose
 
-Earliest dated cognition-CLI-adjacent artefact found: `conversation_history/cognition.provider.ollama_vllm.jsonl` (internally dated 2026-06-04T00:00:00Z; the git tree was squashed at 01e6b23 / 2026-05-31, so this is 4 days post-squash — within the verified "earliest cognition implementation 2026-06-04" window).
+Earliest dated cognition-CLI-adjacent artefact found: `.fugue/history/cognition.provider.ollama_vllm.jsonl` (internally dated 2026-06-04T00:00:00Z; the git tree was squashed at 01e6b23 / 2026-05-31, so this is 4 days post-squash — within the verified "earliest cognition implementation 2026-06-04" window).
 
 - `:1` (intake): ticket scope = `cognition/provider/ollama.py`, `cognition/provider/vllm.py`, `cognition/provider/dispatcher.py`, **`cognition/cli/main.py`** — the CLI file already existed and was in scope.
 - `:2` (progress): "CLI provider choices now include ollama and vllm" — i.e. the CLI's `--provider` surface predates 2026-06-04 and was extended that day; changed files include `cognition/cli/main.py` and verification suites (`tests/verification/test_providers_golden.py`, `test_providers_dark.py`, `test_providers_fastlane.py`).
@@ -44,7 +44,7 @@ Earliest dated cognition-CLI-adjacent artefact found: `conversation_history/cogn
 
 ## §4 D2 — Last Known Purpose (HITL-1 Batch C)
 
-`conversation_history/HITL/HITL-1.0-session-log.md` — "HITL-1 BATCH C — Cognition CLI & Cognition UI Fixes (IMPLEMENTED)" (read this session):
+`.fugue/history/HITL/HITL-1.0-session-log.md` — "HITL-1 BATCH C — Cognition CLI & Cognition UI Fixes (IMPLEMENTED)" (read this session):
 
 - `:778-779`: pyproject console entries `cognition = "cognition.cli.main:main"`, `cognition-ui = "cognition.ui.cli:main"` — recorded as added in Batch C.
 - `:783-784`: "Users can now call `cognition --help` directly (was `python -m cognition.cli`)" / same for `cognition-ui`.
@@ -101,7 +101,7 @@ Read this session: `pyproject.toml` (full), `docs/COMPLETE_CLI_INVENTORY.md` (:1
 
 M.3.1a conclusion under test: the CLI is a "development/validation surface" (`m3-cognition-cli-reassessment.md` §6/§7; explicit non-verdict :142-146). New evidence gathered this session:
 
-1. **Versioning-flag alignment, inert** — `cognition/cli/main.py:16-25` imports the shared chorais CLI helpers; `--envelope-version` is declared via `add_global_versioning_flags` :178 (fallback copy :28-37, help text "NatosEnvelope version" :30). The flag's value is never read; no NatosEnvelope is ever constructed; output remains plain `key=value` prints :163-170. The M.0 Batch-M grounding register states the same independently: "engine CLI emits no NATOS envelope (plain prints)" (`conversation_history/HITL-3/Batch-M/session-log.md:265-275`). → *Cosmetic cross-CLI alignment; corroborates the harness reading, does not contradict it.*
+1. **Versioning-flag alignment, inert** — `cognition/cli/main.py:16-25` imports the shared chorais CLI helpers; `--envelope-version` is declared via `add_global_versioning_flags` :178 (fallback copy :28-37, help text "NatosEnvelope version" :30). The flag's value is never read; no NatosEnvelope is ever constructed; output remains plain `key=value` prints :163-170. The M.0 Batch-M grounding register states the same independently: "engine CLI emits no NATOS envelope (plain prints)" (`.fugue/history/HITL-3/Batch-M/session-log.md:265-275`). → *Cosmetic cross-CLI alignment; corroborates the harness reading, does not contradict it.*
 2. **Entry points now present** — the M.0 draft recorded "no console script in `pyproject.toml:22-27`" (`m0-drafts/A-cognition-inventory.md:141-149`), but the current tree has `cognition`/`cognition-ui` entries at `pyproject.toml:30-31` (with `packages.find` still omitting `cognition*` :34, so still uninstallable). → *A packaging-status change post-M.0 that does not change the detached-surface conclusion (the install split persists); chronology unknown (§10 U-D1).*
 3. **docs/cli/ removed** — inventoried 2026-09-18 (`docs/COMPLETE_CLI_INVENTORY.md:274-286`) but absent now, which retires one predecessor anchor (`docs/cli/README.md:19-23`) without contradicting its content. → *Evidence drift, not conclusion drift (§10 U-D2).*
 4. **D3/D4/D5 code reads** all reproduce the predecessor's anchors at identical lines (`main.py:40-48`, `:59-74`, `:100-171`, `:174-199`; provider call `:141`; six CLI-only artefacts) with one addition (the versioning-flag import block). No contradicting evidence was found.

@@ -152,7 +152,7 @@
 - [x] `docs/deliverables/BRANCH_VISION_AND_DEPENDENCIES.md` — Strategic context (1,200 lines)
 - [x] `docs/deliverables/HITL-3-BatchH/README.md` — Navigation guide (400 lines)
 - [x] `docs/deliverables/HITL-3-BatchH/ARCHITECTURAL_UNDERSTANDING.md` — Full context (800 lines)
-- [x] `conversation_history/HITL-3-Batch-H/HITL-3-BATCH-H-SESSION-LOG.md` — Progress tracking (300 lines)
+- [x] `.fugue/history/HITL-3-Batch-H/HITL-3-BATCH-H-SESSION-LOG.md` — Progress tracking (300 lines)
 
 ### Code Deliverables (H.1–H.6)
 - [ ] Assembly AST + lowering rules (H.1)
@@ -190,7 +190,7 @@
 1. **Start:** `docs/deliverables/HITL-3-BatchH/README.md` (10 min)
 2. **Deep dive:** `ARCHITECTURAL_UNDERSTANDING.md` (30 min)
 3. **Reference:** `BRANCH_VISION_AND_DEPENDENCIES.md` (30 min)
-4. **Track progress:** `conversation_history/HITL-3-Batch-H/HITL-3-BATCH-H-SESSION-LOG.md` (weekly)
+4. **Track progress:** `.fugue/history/HITL-3-Batch-H/HITL-3-BATCH-H-SESSION-LOG.md` (weekly)
 
 ### For fig (Tech Lead)
 1. **Weekly reviews:** Check session log for blockers

@@ -335,10 +335,10 @@ Every ECOS tranche should include:
 - `docs/design/developer-experience/` — DX IDE, debugger, CLI design
 
 ### Session Logs
-- `conversation_history/ECOS-ecosystem-expansion/` — ECOS session logs
-- `conversation_history/GOV-governance-integration/` — GOV session logs
-- `conversation_history/DX-developer-experience/` — DX session logs
-- `conversation_history/RC-release-candidate/` — RC stabilization logs
+- `.fugue/history/ECOS-ecosystem-expansion/` — ECOS session logs
+- `.fugue/history/GOV-governance-integration/` — GOV session logs
+- `.fugue/history/DX-developer-experience/` — DX session logs
+- `.fugue/history/RC-release-candidate/` — RC stabilization logs
 
 ### ADR References
 Key existing ADRs for reference during implementation:
@@ -426,8 +426,8 @@ Key existing ADRs for reference during implementation:
 - **README.md** — Chorais project overview
 - **docs/adr/** — Architectural Decision Records (0001–0027)
 - **docs/design/architecture/** — System architecture documentation
-- **conversation_history/HITL/** — Human-in-the-loop session logs (DX work to date)
-- **conversation_history/BRANCH-0_core-runtime/** — Core development history
+- **.fugue/history/HITL/** — Human-in-the-loop session logs (DX work to date)
+- **.fugue/history/BRANCH-0_core-runtime/** — Core development history
 
 ---
 

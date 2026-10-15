@@ -47,7 +47,7 @@
 
 ### ✅ 2. Session Logs & Decisions (2 files)
 
-**[H.2-SESSION-LOG.md](../../conversation_history/HITL-3-BATCH-H/H.2-SESSION-LOG.md)** (700 lines)
+**[H.2-SESSION-LOG.md](../../.fugue/history/HITL-3-BATCH-H/H.2-SESSION-LOG.md)** (700 lines)
 - Full session log with all clarifications
 - 8 decision questions answered (locked in)
 - Complete DECOR framework with implementation examples
@@ -259,7 +259,7 @@ Before declaring H.2 complete, verify:
 
 **Reference Documentation (already exists):**
 - `docs/deliverables/HITL-3-BatchH/` (this folder)
-- `conversation_history/HITL-3-BATCH-H/` (session logs)
+- `.fugue/history/HITL-3-BATCH-H/` (session logs)
 
 ---
 

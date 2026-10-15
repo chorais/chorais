@@ -221,7 +221,7 @@ pytest tests/unit/test_chorus_metadata_semantics_integration_x55c20.py::TestX55C
   - `tests/unit/test_chorus_safety_posture_semantics_x55c15.py` (C.15)
   - `tests/unit/test_chorus_memory_isolation_propagation_semantics_x55c16.py` (C.16)
   - `tests/unit/test_chorus_provider_invocation_semantics_x55c17.py` (C.17)
-- **Ticket**: X.5.5.C.20 (conversation_history/2026-03-31-branch-0-task-x4-runtime-integration-session-log.md)
+- **Ticket**: X.5.5.C.20 (.fugue/history/2026-03-31-branch-0-task-x4-runtime-integration-session-log.md)
 
 ---
 

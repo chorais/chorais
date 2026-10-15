@@ -346,11 +346,11 @@ The RC audit found 90% of tests are synthetic (mocked output shapes, not actual 
 |---|---|---|
 | **RC-0 Roadmap** | docs/deliverables/rc-0/RC-0_ROADMAP.md | Comprehensive roadmap (436 lines) |
 | **ADRs 0001–0027** | docs/adr/ | Architectural decisions underpinning ECOS/GOV |
-| **Batch H Design** | conversation_history/HITL-3-BATCH-H/ | Lowering pipeline (foundation for all three branches) |
-| **ECOS Design** | conversation_history/ECOS-ecosystem-expansion/ | Provider contracts, plugin interface |
-| **GOV Design** | conversation_history/GOV-governance-integration/ | Audit, security, compliance |
-| **DX Design** | conversation_history/DX-developer-experience/ | IDE, debugger, CLI tools |
-| **RC Stabilization** | conversation_history/RC-release-candidate/ | Release readiness, final hardening |
+| **Batch H Design** | .fugue/history/HITL-3-BATCH-H/ | Lowering pipeline (foundation for all three branches) |
+| **ECOS Design** | .fugue/history/ECOS-ecosystem-expansion/ | Provider contracts, plugin interface |
+| **GOV Design** | .fugue/history/GOV-governance-integration/ | Audit, security, compliance |
+| **DX Design** | .fugue/history/DX-developer-experience/ | IDE, debugger, CLI tools |
+| **RC Stabilization** | .fugue/history/RC-release-candidate/ | Release readiness, final hardening |
 
 ---
 

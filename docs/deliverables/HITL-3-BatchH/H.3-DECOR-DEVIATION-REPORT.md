@@ -2,7 +2,7 @@
 
 **Date:** 2026-09-18
 **Author:** Governance Compiler (GC), HITL-3 mode
-**Source of truth:** `conversation_history/HITL-3-BATCH-H/01-DECOR-ANALYSIS.md`
+**Source of truth:** `.fugue/history/HITL-3-BATCH-H/01-DECOR-ANALYSIS.md`
 **Scope:** Comparison of the initial DECOR (Designs, Extensions, Constraints, Opportunities, Risks) against the final Batch H design and implementation.
 
 ---

@@ -105,7 +105,7 @@ Total: **6–8 months** (with parallel work)
 - Read full roadmap: `docs/deliverables/rc-0/RC-0_ROADMAP.md`
 - ECOS context: Review `docs/adr/0001-0008` (registry, contracts, metadata)
 - GOV context: Review `docs/adr/0009-0027` (provenance, security, governance)
-- DX context: Check `conversation_history/HITL/` for existing CLI/debugger work
+- DX context: Check `.fugue/history/HITL/` for existing CLI/debugger work
 
 ---
 
@@ -113,4 +113,4 @@ Total: **6–8 months** (with parallel work)
 
 - **Full Roadmap:** `RC-0_ROADMAP.md`
 - **ADRs:** `docs/adr/` (27 total, covering registry, provenance, security, governance)
-- **Session Logs:** `conversation_history/ECOS-*`, `conversation_history/GOV-*`, `conversation_history/DX-*`, `conversation_history/RC-release-candidate/`
+- **Session Logs:** `.fugue/history/ECOS-*`, `.fugue/history/GOV-*`, `.fugue/history/DX-*`, `.fugue/history/RC-release-candidate/`

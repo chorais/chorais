@@ -89,7 +89,7 @@ S6/S7 precedent).
 | `tests/results/HITL-3/Batch-M/determinism-evidence.json` | NEW | First/second capture byte-comparison evidence (80 pairs) |
 | `tests/results/HITL-3/Batch-M/materialisation-matrix.md` | NEW | Directive-format audit matrix + AC evidence mapping |
 | `tests/results/HITL-3/Batch-M/differentiation-analysis.md` | NEW | Differentiation analysis + materialisation-loss findings (record-only) |
-| `conversation_history/HITL-3/Batch-M/session-log.md` | APPENDED (§22) | M.5.4.A execution record |
+| `.fugue/history/HITL-3/Batch-M/session-log.md` | APPENDED (§22) | M.5.4.A execution record |
 
 Reused (not mutated) authority surfaces: `chorais.runtime.persona_executor.PersonaExecutor`,
 `cognition.engine.runtime` (`_assemble_provider_request_artefact`),

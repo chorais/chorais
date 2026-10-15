@@ -2,7 +2,7 @@
 extraction from provider output text.
 
 Posture (evidence-derived; work unit
-conversation_history/HITL-3/Batch-N/work-units/N3-work-unit.md):
+.fugue/history/HITL-3/Batch-N/work-units/N3-work-unit.md):
 
 - The runtime consumes provider output as opaque text (``PersonaResult.output``,
   ``chorais/runtime/persona_executor.py``); this module is the consumer-side

@@ -170,8 +170,8 @@ Full per-doc verdicts with evidence: §2(a) below; governance constraint extract
 
 | Series | Location | Certifies / records | Status |
 |---|---|---|---|
-| CIET-2.9 (2.9.1-2.9.21) | `conversation_history/CIET-2.9_cognition-engine-integration-tests/` | System-test flight evidence: persona→cognition→scena→runtime pipeline validation, multi-persona orchestration, memory/multi-turn, distributed cognition, determinism validation, freeze violation detection | COMPLETE; live test surface `tests/unit/test_ciet_2_9_{1..20}_*.py` (20 files) |
-| CIET-2.10 (2.10.0-2.10.7) | `conversation_history/CIET-2.10/` | Freeze/lock evidence: Persona/Scena/Runtime engine locks (22 canonical hashes), provider layer lock, distributed registry consistency, presence/observability | 2.10.7 ACCEPTED (ZERO_DRIFT); reconciliation gaps fed 2.10.2+ |
+| CIET-2.9 (2.9.1-2.9.21) | `.fugue/history/CIET-2.9_cognition-engine-integration-tests/` | System-test flight evidence: persona→cognition→scena→runtime pipeline validation, multi-persona orchestration, memory/multi-turn, distributed cognition, determinism validation, freeze violation detection | COMPLETE; live test surface `tests/unit/test_ciet_2_9_{1..20}_*.py` (20 files) |
+| CIET-2.10 (2.10.0-2.10.7) | `.fugue/history/CIET-2.10/` | Freeze/lock evidence: Persona/Scena/Runtime engine locks (22 canonical hashes), provider layer lock, distributed registry consistency, presence/observability | 2.10.7 ACCEPTED (ZERO_DRIFT); reconciliation gaps fed 2.10.2+ |
 | CIET-2.10.CLEAN | same | Simulation removal & retest — real Sutarti subprocess/HTTP/port execution | ✅ ACCEPTED 2026-08-26 |
 | CIET-2.10.ALIGN | same | Cross-session reconciliation & sufficiency audit (40+ criteria) | ✅ COMPLETE — "PRODUCTION READY" verdict |
 | CEIT (counterpart) | `docs/design/cognition/ledger.json`, `docs/CEIT-2.8.*-IMPLEMENTATION-REPORT.md`, `docs/audits/CEIT/` | Implementation tranches CEIT-1.x → CEIT-2.6.V2 | Complete through CEIT-2.6.V2 (261 tests, 100%) |

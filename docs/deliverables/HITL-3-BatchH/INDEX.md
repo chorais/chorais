@@ -153,7 +153,7 @@ Before proceeding to next tranche, verify:
 
 ### Batch H Documentation
 - `/docs/audits/rc-reconciliation/EXECUTIVE_SUMMARY.md` — RC audit (context for Batch H)
-- `/conversation_history/HITL-3-BATCH-H/` — Session logs from other batches
+- `/.fugue/history/HITL-3-BATCH-H/` — Session logs from other batches
 
 ### Architecture References
 - `/docs/adr/` — 27 architectural decision records

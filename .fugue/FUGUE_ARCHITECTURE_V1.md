@@ -66,7 +66,7 @@ class; classes are never blurred.
 | Class | Location | Authority | Mutability |
 |---|---|---|---|
 | **Working State** | `.fugue/state/` | Staging artefacts. NOT authoritative programme records. Machine-consumable current-state. | Mutable by Fugue skills. |
-| **Programme Records** | `conversation_history/`, `docs/` | Authoritative record of programme evolution. | Mutable only while their tranche is open, and only for that tranche's recorded outputs. |
+| **Programme Records** | `.fugue/history/`, `docs/` | Authoritative record of programme evolution. | Mutable only while their tranche is open, and only for that tranche's recorded outputs. |
 | **Ratified Records** | Programme-record locations of closed/ratified tranches | Authoritative and final. | Protected; amendable only with explicit user approval. |
 | **Archived Records** | `archive/` | Legacy. | Always protected. Never modified. |
 
@@ -85,7 +85,7 @@ Canonical in the governance core (§8); enforced without exception:
 - `archive/` is always protected; `docs/architecture/`, `docs/design/`, and
   `docs/adr/` require explicit approval before modification.
 - Records are tranche-scoped: every record lives inside its owning tranche's
-  directory (`conversation_history/<BRANCH_NAME>/<TRANCHE_ID>/`); cross-tranche
+  directory (`.fugue/history/<BRANCH_NAME>/<TRANCHE_ID>/`); cross-tranche
   references are citations (`path + locator`), never duplication.
 - Test results belong in `tests/results/<BRANCH_NAME>/<TRANCHE_ID>/`;
   fixtures in `tests/fixtures/<purpose>/`; system contracts carry the
@@ -204,7 +204,7 @@ consolidated (see the core's Governance Changelog and each skill's changelog).
 - Resolved (2026-10-06): `.fugue/` is committed as a persistent governance
   overlay, including this document and the current working state. Note:
   `.fugue/state/` holds session-regenerated staging artefacts; programme-record
-  authority remains with `conversation_history/` and `docs/`.
+  authority remains with `.fugue/history/` and `docs/`.
 - Commit the in-repo `fugue-reconcile` v1.0 skill copy
   (`.agents/skills/fugue-reconcile/`, currently uncommitted).
 - Resolve the residual uncommitted surface (13 modified files, untracked

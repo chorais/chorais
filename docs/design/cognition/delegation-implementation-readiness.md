@@ -434,11 +434,11 @@ internal adoption by any authority (Q-M4-1 clarification).
 `docs/adr/ADR-0092-ownership-boundaries-and-cognition-delegation.md` ·
 `docs/design/cognition/delegation-boundary-design.md` (ruled; §17 ruling
 record) · session log §16.4–§16.6
-(`conversation_history/HITL-3/Batch-M/session-log.md`) · runtime anchors as
+(`.fugue/history/HITL-3/Batch-M/session-log.md`) · runtime anchors as
 cited per section (`chorais/chorais/runtime/…`, `chorais/chorais/execution/…`,
 `chorais/chorais/scena/…`) · cognition anchors as cited per section
 (`cognition/…`) · NATOS/Batch F anchors (`chorais/chorais/natos/`,
-`sdk/…`, `conversation_history/HITL-3-BATCH-F-SESSION-LOG.md`).
+`sdk/…`, `.fugue/history/HITL-3-BATCH-F-SESSION-LOG.md`).
 
 ## 12. Amendment Record — M.4.2 Review Rulings (tech lead, 2026-09-29)
 

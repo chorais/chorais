@@ -114,7 +114,7 @@ Success criteria check (directive + DR-S6 rulings):
 
 | # | Artefact | Note |
 |---|---|---|
-| 7 | `conversation_history/HITL-3/Batch-M/session-log.md` | §16.24 (16.24.1 S3 review rulings, 16.24.2 DR-S6 ruling record, 16.24.3 execution record) |
+| 7 | `.fugue/history/HITL-3/Batch-M/session-log.md` | §16.24 (16.24.1 S3 review rulings, 16.24.2 DR-S6 ruling record, 16.24.3 execution record) |
 | 8 | `docs/design/cognition/s6-implementation-report.md` | This report |
 
 ### Results artefacts (this stage)

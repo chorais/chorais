@@ -20,21 +20,21 @@ This index helps navigate all documentation for HITL-3 Batch H.2 Phase 1 (Defaul
    - Risk assessment and sign-off
    - **Read this for:** Project overview and official completion report
 
-2. **[conversation_history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/README.md](../../conversation_history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/README.md)** — QUICK START
+2. **[.fugue/history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/README.md](../../.fugue/history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/README.md)** — QUICK START
    - Quick overview
    - Test verification commands
    - Usage examples
    - Next phases
    - **Read this for:** Quick start and navigation
 
-3. **[conversation_history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/SESSION-LOG.md](../../conversation_history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/SESSION-LOG.md)** — DETAILED WORK LOG
+3. **[.fugue/history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/SESSION-LOG.md](../../.fugue/history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/SESSION-LOG.md)** — DETAILED WORK LOG
    - Complete session log
    - Step-by-step work completed
    - Test breakdown
    - Technical details
    - **Read this for:** Full project details and verification evidence
 
-4. **[conversation_history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/IMPLEMENTATION-SUMMARY.md](../../conversation_history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/IMPLEMENTATION-SUMMARY.md)** — TECHNICAL REFERENCE
+4. **[.fugue/history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/IMPLEMENTATION-SUMMARY.md](../../.fugue/history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/IMPLEMENTATION-SUMMARY.md)** — TECHNICAL REFERENCE
    - What was implemented
    - Configuration file formats
    - How it works (loading order, merging logic)
@@ -102,7 +102,7 @@ tests/test_defaults_registry_h2_integration.py (607 lines, 21 integration tests)
 docs/deliverables/HITL-3-BATCH-H2-PHASE1-COMPLETION.md       (Official completion report)
 docs/deliverables/HITL-3-BATCH-H2-PHASE1-INDEX.md            (This file)
 
-conversation_history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/
+.fugue/history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/
 ├─ README.md                                  (Quick start guide)
 ├─ SESSION-LOG.md                             (Complete session log)
 └─ IMPLEMENTATION-SUMMARY.md                  (Technical reference)
@@ -256,9 +256,9 @@ All objectives achieved:
 |----------|------|---------|
 | HITL-3-BATCH-H2-PHASE1-COMPLETION.md | 2026-09-17 | v1.0 |
 | HITL-3-BATCH-H2-PHASE1-INDEX.md | 2026-09-17 | v1.0 |
-| conversation_history/.../SESSION-LOG.md | 2026-09-17 | v1.0 |
-| conversation_history/.../IMPLEMENTATION-SUMMARY.md | 2026-09-17 | v1.0 |
-| conversation_history/.../README.md | 2026-09-17 | v1.0 |
+| .fugue/history/.../SESSION-LOG.md | 2026-09-17 | v1.0 |
+| .fugue/history/.../IMPLEMENTATION-SUMMARY.md | 2026-09-17 | v1.0 |
+| .fugue/history/.../README.md | 2026-09-17 | v1.0 |
 
 ---
 

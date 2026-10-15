@@ -53,7 +53,7 @@ Primary artifact:
 
 Mandatory companion artifacts:
 - docs/audit/release-v1.0-persona-sidas.md (Section 31.1)
-- conversation_history/2026-05-31-persona.routing.contract-definition.md
+- .fugue/history/2026-05-31-persona.routing.contract-definition.md
 
 Deliverables locked by persona.routing.contract-definition:
 - deterministic persona routing graph model
@@ -74,7 +74,7 @@ Primary artifact:
 
 Mandatory companion artifacts:
 - docs/audit/release-v1.0-persona-sidas.md (Section 31.2)
-- conversation_history/2026-05-31-persona.capability.resolution-engine.md
+- .fugue/history/2026-05-31-persona.capability.resolution-engine.md
 
 Deliverables locked by persona.capability.resolution-engine:
 - deterministic capability model (identity/metadata/lineage)
@@ -94,7 +94,7 @@ Primary artifact:
 
 Mandatory companion artifacts:
 - docs/audit/release-v1.0-persona-sidas.md (Section 31.3)
-- conversation_history/2026-05-31-persona.safety.semantic-enforcement.md
+- .fugue/history/2026-05-31-persona.safety.semantic-enforcement.md
 
 Deliverables locked by persona.safety.semantic-enforcement:
 - deterministic persona routing static-safety enforcement
@@ -114,7 +114,7 @@ Primary artifact:
 
 Mandatory companion artifacts:
 - docs/audit/release-v1.0-persona-sidas.md (Section 31.4)
-- conversation_history/2026-05-31-persona.verification.golden-dark-fastlane.md
+- .fugue/history/2026-05-31-persona.verification.golden-dark-fastlane.md
 
 Deliverables locked by persona.verification.golden-dark-fastlane:
 - expected-good persona routing/capability/safety verification evidence
@@ -133,7 +133,7 @@ Primary artifact:
 
 Mandatory companion artifacts:
 - docs/audit/release-v1.0-persona-sidas.md (Section 31.5)
-- conversation_history/2026-05-31-persona.verification.golden-dark-fastlane-matrix.md
+- .fugue/history/2026-05-31-persona.verification.golden-dark-fastlane-matrix.md
 
 Deliverables locked by persona.verification.golden-dark-fastlane-matrix:
 - full persona matrix coverage (G1-G7, D1-D9, F1-F5)

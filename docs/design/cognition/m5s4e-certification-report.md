@@ -414,7 +414,7 @@ any tier work (M.5.4.D series closure already gates those).
 ## §11 — Session Log Update
 
 Session log §36 appended:
-`conversation_history/HITL-3/Batch-M/session-log.md` (M.5.4.E execution
+`.fugue/history/HITL-3/Batch-M/session-log.md` (M.5.4.E execution
 record, artefact index, findings, pause state).
 
 ## §12 — Mandatory Pause

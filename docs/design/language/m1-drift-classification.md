@@ -288,7 +288,7 @@ ANTLR check after.
 ### 6.1 Gate closure record (pre-mutation, 2026-09-25)
 
 - **G1 / U1 — CLOSED** (verified against the live parser with
-  `conversation_history/HITL-3/Batch-M/u1-verify.py`, 38 cases, shapes derived
+  `.fugue/history/HITL-3/Batch-M/u1-verify.py`, 38 cases, shapes derived
   from real fixtures; baseline saved as `u1-baseline.txt`):
   - `@latest` parses; version AST node is `{"name": …, "version": "latest"}` —
     identical shape to numeric versions (string value, no token-type leak).
@@ -560,7 +560,7 @@ Pins are permanent: `spec/grammar-guards-persona.pin` (47/47),
 - §8 items resolved: table ratified (session log §13.2), C-1…C-7 ruled,
   C-7 confirmed, row-12 R-C Hybrid (§13.5–13.7), F-1…F-5 ruled and applied
   (§13.10).
-- Evidence artifacts (`conversation_history/HITL-3/Batch-M/`):
+- Evidence artifacts (`.fugue/history/HITL-3/Batch-M/`):
   `check-post-f1-f5.txt`, `u1-post-m1-mutations.txt`, `xm8-hash-audit.txt`,
   `xm8-hash-audit-post-repin.txt`, `u4-providers-survey.txt`,
   `sanity-post-fix.log`, parser backup

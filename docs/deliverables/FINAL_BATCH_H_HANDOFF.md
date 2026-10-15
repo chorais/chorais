@@ -317,7 +317,7 @@ docs/deliverables/
    ├─ README.md ← Start here (navigation)
    └─ ARCHITECTURAL_UNDERSTANDING.md ← Full context
 
-conversation_history/HITL-3-Batch-H/
+.fugue/history/HITL-3-Batch-H/
 └─ HITL-3-BATCH-H-SESSION-LOG.md ← Progress tracking
 ```
 

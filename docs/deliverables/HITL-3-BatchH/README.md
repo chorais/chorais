@@ -130,7 +130,7 @@ Runtime-Ready Execution Context
 1. **Today:** Read ARCHITECTURAL_UNDERSTANDING.md (full context)
 2. **Today:** Read BRANCH_VISION_AND_DEPENDENCIES.md (downstream dependencies)
 3. **Tomorrow:** Begin H.1 kickoff
-4. **Weekly:** Refer to `conversation_history/HITL-3-Batch-H/HITL-3-BATCH-H-SESSION-LOG.md` for decisions and progress
+4. **Weekly:** Refer to `.fugue/history/HITL-3-Batch-H/HITL-3-BATCH-H-SESSION-LOG.md` for decisions and progress
 
 ### For Tech Lead (fig)
 
@@ -219,8 +219,8 @@ Runtime-Ready Execution Context
 | Document | Location | Purpose |
 |----------|----------|---------|
 | **RC-0 Roadmap** | `docs/deliverables/rc-0/RC-0_ROADMAP.md` | ECOS/GOV/DX vision |
-| **Session Log** | `conversation_history/HITL-3-Batch-H/HITL-3-BATCH-H-SESSION-LOG.md` | Progress tracking |
-| **Batch G Summary** | `conversation_history/BATCH-G/` | Previous tranche reference |
+| **Session Log** | `.fugue/history/HITL-3-Batch-H/HITL-3-BATCH-H-SESSION-LOG.md` | Progress tracking |
+| **Batch G Summary** | `.fugue/history/BATCH-G/` | Previous tranche reference |
 | **ADRs** | `docs/adr/` | Architecture decisions (0001–0027) |
 
 ---

@@ -24,7 +24,7 @@
 | **HITL-3-READINESS-SUMMARY.md** | Final readiness confirmation | 600 | ✅ Final check |
 | **HITL-3-BATCH-H-DOCUMENTS.md** | This file — inventory | 300 | Reference |
 
-### Session Tracking: `conversation_history/HITL-3-Batch-H/`
+### Session Tracking: `.fugue/history/HITL-3-Batch-H/`
 
 | File | Purpose | Lines | Maintenance |
 |------|---------|-------|------------|
@@ -114,7 +114,7 @@
 
 ---
 
-### 5. conversation_history/HITL-3-Batch-H/HITL-3-BATCH-H-SESSION-LOG.md (Progress Tracking)
+### 5. .fugue/history/HITL-3-Batch-H/HITL-3-BATCH-H-SESSION-LOG.md (Progress Tracking)
 **Opening session log** with structure for tracking H.1–H.6 decisions and progress.
 
 **Contains:**
@@ -157,7 +157,7 @@
    - [ ] Reference `BRANCH_VISION_AND_DEPENDENCIES.md` section 4 for understanding downstream dependencies
 
 3. **Weekly:**
-   - [ ] Update `conversation_history/HITL-3-Batch-H/HITL-3-BATCH-H-SESSION-LOG.md` with decisions
+   - [ ] Update `.fugue/history/HITL-3-Batch-H/HITL-3-BATCH-H-SESSION-LOG.md` with decisions
 
 ---
 
@@ -169,7 +169,7 @@
    - [ ] Answer 4 design questions in `ARCHITECTURAL_UNDERSTANDING.md` section 8 (40 min)
 
 2. **Weekly checkpoints:**
-   - [ ] Review `conversation_history/HITL-3-Batch-H/HITL-3-BATCH-H-SESSION-LOG.md` for blockers (10 min)
+   - [ ] Review `.fugue/history/HITL-3-Batch-H/HITL-3-BATCH-H-SESSION-LOG.md` for blockers (10 min)
    - [ ] Review H.1 design before implementation (30 min at H.1 completion)
 
 3. **Critical path gates:**

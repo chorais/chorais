@@ -9,15 +9,15 @@ historical documents are preserved exactly as written (do not rewrite history).
 ## CEIT / CIET
 
 **Ruled:** Batch M ratification R-2 (user, 2026-09-25; session log
-`conversation_history/HITL-3/Batch-M/session-log.md` §10.9).
+`.fugue/history/HITL-3/Batch-M/session-log.md` §10.9).
 
 **Rule:** preserve both terms historically; standardise prospectively.
 **CEIT = implementation lineage. CIET = integration / certification lineage.**
 
 | Term | Ruled lineage | Covers |
 |---|---|---|
-| **CEIT** | Implementation lineage | Cognition Engine **implementation** tranches (CEIT-1.x → CEIT-2.6.V2): substrate, orchestration, determinism, verification, and distributed-substrate work recorded in `docs/design/cognition/ledger.json`, `docs/CEIT-*`, `docs/audits/CEIT/`, and the 2026-07-13/14 session logs. Attested expansion: "Cognition Engine Implementation Tranches" (`docs/audit/chorais -v1-master-audit.md:2919`; `docs/conversation_history/2026-07-13-CIET1.x-2.4-session-log.md:3`). |
-| **CIET** | Integration / certification lineage | Cognition Engine **integration / certification** tranches: system-test flight evidence (CIET-2.9) and freeze/lock evidence (CIET-2.10) under `conversation_history/CIET-2.9_cognition-engine-integration-tests/` and `conversation_history/CIET-2.10/`. |
+| **CEIT** | Implementation lineage | Cognition Engine **implementation** tranches (CEIT-1.x → CEIT-2.6.V2): substrate, orchestration, determinism, verification, and distributed-substrate work recorded in `docs/design/cognition/ledger.json`, `docs/CEIT-*`, `docs/audits/CEIT/`, and the 2026-07-13/14 session logs. Attested expansion: "Cognition Engine Implementation Tranches" (`docs/audit/chorais -v1-master-audit.md:2919`; `.fugue/history/CIET-2.5/2026-07-13-CIET1.x-2.4-session-log.md:3`). |
+| **CIET** | Integration / certification lineage | Cognition Engine **integration / certification** tranches: system-test flight evidence (CIET-2.9) and freeze/lock evidence (CIET-2.10) under `.fugue/history/CIET-2.9_cognition-engine-integration-tests/` and `.fugue/history/CIET-2.10/`. |
 
 **Usage rules going forward:**
 

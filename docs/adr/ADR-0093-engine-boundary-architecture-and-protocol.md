@@ -603,7 +603,7 @@ logic (R7/R8). EBA-P is the codification of that proven shape.
 
 ### Governance
 
-- `conversation_history/HITL-3/Batch-M/session-log.md` — §16 (M.4 execution record), §16.29 (final acceptance, ratification, closure), §17 (this authoring record)
+- `.fugue/history/HITL-3/Batch-M/session-log.md` — §16 (M.4 execution record), §16.29 (final acceptance, ratification, closure), §17 (this authoring record)
 
 ### Code anchors (verified 2026-10-01)
 

@@ -210,7 +210,7 @@ Developers/operators access Presence dashboard at http://127.0.0.1:8080 to monit
 **Source:**
 - `README.md` (L25)
 - `docs/start-here.md` (L30-49)
-- `conversation_history/HITL/` (directory structure indicates existence)
+- `.fugue/history/HITL/` (directory structure indicates existence)
 
 **What user expects:**
 HITL-2.0 framework enables manual validation, acceptance testing, and operator approval workflows integrated into the Chord execution pipeline. Developers can inject human decision points and validation gates.

@@ -65,7 +65,7 @@ locations:
     - path: CONTRIBUTING.md
 
   history:
-    - path: conversation_history/
+    - path: .fugue/history/
       tier: canonical
     - path: docs/audit/
       tier: secondary
@@ -107,7 +107,7 @@ protected:
   always:
     - archive/
   normally:
-    - path: conversation_history/
+    - path: .fugue/history/
       exception: >-
         Items that are recorded outputs of an open tranche (session logs, DECOR
         files, etc.) are mutable while that tranche is open. After tranche
@@ -124,7 +124,7 @@ protected:
 conventions:
   tranche_based_execution: true
   session_logging: true
-  conversation_history_is_primary_record: true
+  canonical_history_is_primary_record: true
   read_architecture_before_implementation: true
   fugue_artefacts_are_governance_overlays: true
   contract_file_suffix: "-contract.md"
@@ -132,5 +132,5 @@ conventions:
   design_directory: docs/design
   test_results_path: "tests/results/<BRANCH_NAME>/<TRANCHE_ID>"
   test_fixtures_path: "tests/fixtures/<purpose>"
-  branch_name_scope: "Megatranche/branch names, e.g. CEIT, CIET, HITL, ECOS, GOV, RC"
+  branch_name_scope: "Programme/Megatranche/branch names, e.g. CEIT, CIET, HITL, ECOS, GOV, RC"
   tranche_id_scope: "Connected work units, e.g. Batch-K, 2.9"

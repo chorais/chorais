@@ -11,7 +11,7 @@ This report documents the full ledger and session log extraction for CEIT-1.x (C
 
 **Deliverables:**
 1. Canonical ledger: `docs/governance/CIET1.x-2.4-ledger.json`
-2. Session log: `docs/conversation_history/2026-07-13-CIET1.x-2.4-session-log.md`
+2. Session log: `.fugue/history/CIET-2.5/2026-07-13-CIET1.x-2.4-session-log.md`
 3. This alignment report
 
 ---
@@ -155,7 +155,7 @@ This report documents the full ledger and session log extraction for CEIT-1.x (C
 - **Version:** 1.0
 
 ### Session Log
-- **File:** `docs/conversation_history/2026-07-13-CIET1.x-2.4-session-log.md`
+- **File:** `.fugue/history/CIET-2.5/2026-07-13-CIET1.x-2.4-session-log.md`
 - **Format:** Markdown
 - **Content:** Design prompts, verification prompts, cross-tranche metadata
 - **Timestamp:** 2026-07-13T00:00:00Z

@@ -124,7 +124,7 @@ Success criteria check (readiness §9 + M.4.4 directive):
 |---|---|---|
 | 10 | `tests/fixtures/mvp/lockdown_manifest.json` | XM8 re-pin for `chorais/runtime/persona_executor.py` (`ee56a8e4…` → `62704827…`) with the `rebaseline.s4_re_pinned` record + `s4_note` — manifest updated in place (never overwritten from git HEAD; S3 incident precedent honoured) |
 | 11 | `docs/design/cognition/s4-implementation-report.md` | This report |
-| 12 | `conversation_history/HITL-3/Batch-M/session-log.md` | §16.25.3 S4 execution record |
+| 12 | `.fugue/history/HITL-3/Batch-M/session-log.md` | §16.25.3 S4 execution record |
 
 ### Results artefacts (this stage)
 

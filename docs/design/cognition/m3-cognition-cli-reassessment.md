@@ -68,7 +68,7 @@ No evidence was found for a production reading of the CLI (UNKNOWN register, §7
 | Evidence | Anchor |
 |----------|--------|
 | Deliberate tooling tranches on 2026-06-04: `cognition.tooling.observability`, `llm.integration(provider+cli)`, `ui.visualisation`, `simulation.evaluation`, `verification.full-stack` | `cognition.provider.ollama_vllm.jsonl:1-2` (dated work log); `.jsonl:2-6` |
-| HITL-1 Batch C wired the entry points + UI tests | `conversation_history/HITL-1/HITL-1.0-session-log.md:778-799`, `:855-856`, `:916-924`, `:1304-1305` |
+| HITL-1 Batch C wired the entry points + UI tests | `.fugue/history/HITL-1/HITL-1.0-session-log.md:778-799`, `:855-856`, `:916-924`, `:1304-1305` |
 | Maintained user docs with output-format spec matching implementation | `docs/cli/cognition/index.md:1-103` (output format `:70-83` matches `cognition/cli/main.py:163-170`); `docs/cli/cognition-ui/index.md:1-87` ("renders terminal visualisations" `:13`) |
 | A coherent tooling family, all instantiating `CognitionEngineRuntime`: simulation harness (real-LLM scoring), benchmark, debug (`--dry-run`), trace viewer, UI, verification (dual-runtime trace-hash equivalence) | `cognition/simulation/cli.py:89-130` (+`simulation/persona_scoring.py:40`); `cognition/tools/benchmark.py:124-197`; `cognition/tools/debug_personas.py:108-193`; `cognition/tools/trace_viewer.py:99-129`; `cognition/ui/cli.py:16-38` (+`ui/persona_viewer.py:107-160`, `ui/cluster_viewer.py:25-35`); `cognition/verification/runner.py:76-86` |
 

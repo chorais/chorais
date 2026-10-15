@@ -180,7 +180,7 @@ defaults:
 ### New Files (2)
 ```
 tests/test_defaults_registry_h2_integration.py     (607 lines, 21 tests)
-conversation_history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/
+.fugue/history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/
 ├─ SESSION-LOG.md                                 (Complete session log)
 ├─ IMPLEMENTATION-SUMMARY.md                      (Technical details)
 └─ README.md                                       (Navigation guide)
@@ -352,4 +352,4 @@ python -m pytest tests/test_assembly_h2_persona_semantics.py tests/test_assembly
 **Completion Date:** 2026-09-17  
 **Completed by:** Agent (GC)  
 **Verification:** Full test suite passing (83/83)  
-**Documentation:** Complete in conversation_history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/
+**Documentation:** Complete in .fugue/history/HITL-3-Batch-H/H.2-DefaultsRegistry-Phase-1/

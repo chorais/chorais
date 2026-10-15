@@ -451,7 +451,7 @@ record) · `docs/design/cognition/delegation-implementation-readiness.md`
 `docs/design/cognition/duplicate-intent-matrix.md` ·
 `docs/design/cognition/cognition-entrypoint-analysis.md` ·
 `docs/design/cognition/m4-vs-m5-boundary-analysis.md` · session log §16.5–
-§16.10 (`conversation_history/HITL-3/Batch-M/session-log.md`) · x8133
+§16.10 (`.fugue/history/HITL-3/Batch-M/session-log.md`) · x8133
 precedent (Q-M2.1-4 Option 1, Batch M M.2 closure record).
 
 ---

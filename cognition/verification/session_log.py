@@ -7,7 +7,7 @@ from typing import Any, Mapping
 
 
 def _log_path() -> Path:
-    return Path(__file__).resolve().parents[2] / "conversation_history" / ".jsonl"
+    return Path(__file__).resolve().parents[2] / ".fugue/history" / ".jsonl"
 
 
 def write_tranche_log(tranche_name: str, metadata: Mapping[str, Any]) -> None:

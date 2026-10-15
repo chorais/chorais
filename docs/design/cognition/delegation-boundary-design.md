@@ -8,7 +8,7 @@
 | **Authority** | fig (figurativelycthulhu, tech lead) — rulings required |
 | **Executor** | Zed (GC) |
 | **Governing ADR** | `docs/adr/ADR-0092-ownership-boundaries-and-cognition-delegation.md` (Ratified, 2026-09-29) |
-| **Related** | ADR-0092; `docs/design/cognition/m3-hybrid-lineage-feasibility.md`; `m3-execution-boundary-map.md`; `m3-arbitration-capability-analysis.md`; `m3-cognitive-topology-report.md`; `m3-cognition-cli-alignment.md`; `docs/design/ir/state-of-the-union.md`; `docs/design/ir/round-trip-seams.md`; session log §16 (`conversation_history/HITL-3/Batch-M/session-log.md`) |
+| **Related** | ADR-0092; `docs/design/cognition/m3-hybrid-lineage-feasibility.md`; `m3-execution-boundary-map.md`; `m3-arbitration-capability-analysis.md`; `m3-cognitive-topology-report.md`; `m3-cognition-cli-alignment.md`; `docs/design/ir/state-of-the-union.md`; `docs/design/ir/round-trip-seams.md`; session log §16 (`.fugue/history/HITL-3/Batch-M/session-log.md`) |
 | **Mode constraints** | M-S7 mutation gate CLOSED for code (design artefacts only). M-S8, M-S9, M-S10, C-Q1/AF-6, C-Q6 in force. |
 
 ---
@@ -461,10 +461,10 @@ No predetermined outcome (Ruling 4). This is the **primary ruling request**.
 - **Batch F** ("NatosEnvelope Specification & Implementation", 2026-09-08) built
   schema, converters, wrapper, versioning, abyss support; **handler wiring never
   landed** (D-14 "All new cognition commands → specific envelope types",
-  `conversation_history/HITL-3-BATCH-F-SESSION-LOG.md:69`; D-16 wrapper
+  `.fugue/history/HITL-3-BATCH-F-SESSION-LOG.md:69`; D-16 wrapper
   `:79-116`; per-CLI defaults Chorais=text / Cognition=json `:99`).
   H.3.4 deferred language-layer wrapping
-  (`conversation_history/HITL-3-H.3.4-CLI-HANDOFF.md:139-144`).
+  (`.fugue/history/HITL-3-H.3.4-CLI-HANDOFF.md:139-144`).
 - **Only two raw `NatosEnvelope` constructions exist:** `sdk/hydration.py:76-88`,
   `sdk/versioning.py:37-46,:69-73`; `NatosEnvelopeV2` is imported only by dead
   `chorais/chorais/cli/cognition_commands.py:18-20`.
@@ -992,8 +992,8 @@ M.4.0 opening directive (session log §16.1); rulings 1–4 (§16.2).
 `cli/runtime_cli.py:901-936`; `cli/cli_output_wrapper.py`;
 `cli/cognition_commands.py:18-20`; `sdk/hydration.py:76-88`;
 `sdk/versioning.py:37-46,69-73`;
-`conversation_history/HITL-3-BATCH-F-SESSION-LOG.md:69,79-116,99`;
-`conversation_history/HITL-3-H.3.4-CLI-HANDOFF.md:139-144`.
+`.fugue/history/HITL-3-BATCH-F-SESSION-LOG.md:69,79-116,99`;
+`.fugue/history/HITL-3-H.3.4-CLI-HANDOFF.md:139-144`.
 
 **Arbitration:** `standard_library/clusters/arbiter/1.0.0/arbiter.chord`;
 `standard_library/clusters/mediator/1.0.0/mediator.chord:241`;

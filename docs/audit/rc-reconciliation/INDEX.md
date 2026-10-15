@@ -43,7 +43,7 @@
 - **Quick Scan:** See "High-Risk Synthetic Tests" and "Recommendations for RC Release"
 
 ### 4. **rc-v1-reconciliation.md** — Unified RC/v1 Requirements Inventory
-- **Purpose:** Consolidate all scattered RC/v1 requirements from docs/ and conversation_history/
+- **Purpose:** Consolidate all scattered RC/v1 requirements from docs/ and .fugue/history/
 - **Key Finding:** 47 requirements identified; 76% complete (16/21 core done), 2 contradictions, 3 critical gaps
 - **Highlights:**
   - 21 core requirements with status (complete/in-progress/blocked)

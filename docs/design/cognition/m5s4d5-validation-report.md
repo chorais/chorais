@@ -350,7 +350,7 @@ versus validating the already-reachable 24% (OPT-1).
   matches the accepted D-4 pin. No grammar changes.
 - New artefacts: 8 JSON evidence files + 1 transcript + 1 evidence script +
   this report + session-log §33 (all under `tests/results/HITL-3/Batch-M/`,
-  `docs/design/cognition/`, `conversation_history/HITL-3/Batch-M/`).
+  `docs/design/cognition/`, `.fugue/history/HITL-3/Batch-M/`).
 
 ---
 
@@ -481,7 +481,7 @@ classification (§1) cannot be interpreted without it.
 ### 12.7 Runtime precedent — BRANCH-0 Task 6.10 and execution substrate
 
 - **Task 6.10 — Signal Semantics** (completed 2026-03-27;
-  `conversation_history/BRANCH-0_core-runtime/X0-initial-tasks/X.1-x2-ebnf-ir/2026-03-27-task-6-execution-engine.md:802`):
+  `.fugue/history/BRANCH-0_core-runtime/X0-initial-tasks/X.1-x2-ebnf-ir/2026-03-27-task-6-execution-engine.md:802`):
   `SignalManager` emits declared node/assembly signals; treats
   `on_start`/`on_complete`/`on_error` as built-in lifecycle signals; **every
   emitted signal is recorded as an `Event` whose type is the signal name**
@@ -544,7 +544,7 @@ classification (§1) cannot be interpreted without it.
 | D5-7 Acceptance criteria | `tests/results/HITL-3/Batch-M/m5s4d5-activation-acceptance-criteria.json` |
 | D-6 recommendation package | `tests/results/HITL-3/Batch-M/m5s4d5-d6-recommendation.json` |
 | This report | `docs/design/cognition/m5s4d5-validation-report.md` |
-| Session log §33 | `conversation_history/HITL-3/Batch-M/session-log.md` |
+| Session log §33 | `.fugue/history/HITL-3/Batch-M/session-log.md` |
 
 ---
 

@@ -237,7 +237,7 @@ F1 row), `implementation-surface-ownership-review.md` §3.3/§7,
 `docs/design/provider-integration/PROVIDER_INTEGRATION_ANALYSIS.md`,
 `docs/design/CODEBASE_INVENTORY_PHASE_7.md` (describes `ProviderInvokerV2` — a
 different surface), `docs/governance/CIET1.x-2.4-ledger.json` (historical
-CEIT-1.5 tranche record), `conversation_history/*` (historical records — never
+CEIT-1.5 tranche record), `.fugue/history/*` (historical records — never
 touched). Documentation-truthing is M.6 work.
 
 ### 5.5 Deferred items

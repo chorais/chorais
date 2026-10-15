@@ -13,7 +13,7 @@
 
 **Purpose.** Reassess arbitration as evidence for the Hybrid Lineage (HL) interpretation. **Binding correction in force:** this document does *not* assume `Arbiter@1.0` is equivalent to "the arbitration mechanism". Hypothesis under test: **arbitration is a CAPABILITY; arbiters are cognitive actors; any cluster may require adjudication; any cluster may specify an arbiter implementation.** Sub-questions C1–C6 (terminology evolution, intended ownership, mechanism-vs-capability, intended level, determinism model, default-vs-specialised). **No verdict is issued** — the final section is FOR/AGAINST evidence input to ADR-M3 only.
 
-**Convention.** Citations are repo-relative (runtime code nested under `chorais/chorais/…`). Chronology claims are bounded by the squash: git dates are first-appearance bounds only; pre-2026-05-31 chronology relies on internally dated `conversation_history/` and `docs/conversation_history/` logs (both trees cited).
+**Convention.** Citations are repo-relative (runtime code nested under `chorais/chorais/…`). Chronology claims are bounded by the squash: git dates are first-appearance bounds only; pre-2026-05-31 chronology relies on internally dated `.fugue/history/` and `docs/conversation_history/` logs (both trees cited).
 
 ---
 
@@ -25,7 +25,7 @@ Carried forward from predecessor phases (spot-verified where re-cited below): th
 
 ## 1. (C1) Terminology evolution — arbiter / adjudication / authority / veto / judgement / escalation / consensus
 
-**Method.** Terms traced through both conversation trees (`conversation_history/` and `docs/conversation_history/`), stdlib assets, runtime/cognition code, and blueprint docs. Git dates are first-appearance **bounds** only (history squashed at `01e6b23`, 2026-05-31); pre-squash chronology relies on internally dated session logs.
+**Method.** Terms traced through both conversation trees (`.fugue/history/` and `docs/conversation_history/`), stdlib assets, runtime/cognition code, and blueprint docs. Git dates are first-appearance **bounds** only (history squashed at `01e6b23`, 2026-05-31); pre-squash chronology relies on internally dated session logs.
 
 ### 1.1 Term-by-term evolution
 
@@ -33,11 +33,11 @@ Carried forward from predecessor phases (spot-verified where re-cited below): th
 
 | Date | Surface | Meaning | Anchor |
 |---|---|---|---|
-| 2026-03-28 | Branch-0 task-8 log | `Arbiter@1.0` already exists as a **concrete stdlib cluster asset** — loader namespace example, locked namespace ID `arbiter`, regression assertion that it retains `reasoning_modality` | `conversation_history/BRANCH-0_core-runtime/X0-initial-tasks/X.1-x2-ebnf-ir/2026-03-28-branch-0-task-8-stdlib-regression-suite.md:150,:405,:656` |
+| 2026-03-28 | Branch-0 task-8 log | `Arbiter@1.0` already exists as a **concrete stdlib cluster asset** — loader namespace example, locked namespace ID `arbiter`, regression assertion that it retains `reasoning_modality` | `.fugue/history/BRANCH-0_core-runtime/X0-initial-tasks/X.1-x2-ebnf-ir/2026-03-28-branch-0-task-8-stdlib-regression-suite.md:150,:405,:656` |
 | 2026-03 (asset content, pre-squash era) | stdlib cluster | "A decision-making agent that evaluates persona outputs and selects the most coherent, well-supported argument, producing a structured adjudication"; `reasoning_modality: "adjudicative"`; `composability.primary: "adjudication"` | `standard_library/clusters/arbiter/1.0.0/arbiter.chord:3,:5,:35-38` |
 | 2026-09-16 | PCE blueprint | **"Governance & Authority Arbiter"** = cognition subsystem 6: enforcement of `governance_boundaries` / `interaction_rights` / `authority_model` with ordered veto/escalation checks — a governance ENFORCEMENT subsystem, not the cluster | `docs/design/chorais/persona-cognition-engine.md:195-212` (order `:205`) |
 | 2026-09 | cognition code | `GovernanceAuthorityArbiter` class = policy/redaction enforcement (rights gate, forbidden fields, redaction, required-rights check) | `cognition/governance/arbiter.py:18-129`; stub twin `cognition/engine/__init__.py:328-342` |
-| 2026-09-29 | Batch M reframing | "arbiters are specialised adjudicative actors" — **plural, actor-class** reading | `conversation_history/HITL-3/Batch-M/session-log.md:3478-3483` (quote `:3481`) |
+| 2026-09-29 | Batch M reframing | "arbiters are specialised adjudicative actors" — **plural, actor-class** reading | `.fugue/history/HITL-3/Batch-M/session-log.md:3478-3483` (quote `:3481`) |
 
 Meaning shift: concrete cluster asset → governance-enforcement subsystem → cognitive actor class. The compound term **"Authority Arbiter" is absent from both conversation_history trees** (searched) — it is a September-only construct of the CCE blueprint lineage. Note: the CURRENT content of `arbiter.chord` cannot be dated to March — post-squash commit `c383bd3` (2026-09-24) touched it (strategy→strategic rename; visible at `arbiter.chord:62`). See U-C8.
 
@@ -45,18 +45,18 @@ Meaning shift: concrete cluster asset → governance-enforcement subsystem → c
 
 | Date | Surface | Meaning | Anchor |
 |---|---|---|---|
-| 2026-03-29 | Branch-0 task-10 | A **lifecycle phase of cluster execution** (context init → routing → fan-out → arbitration → result construction); default = "first successful output in deterministic order"; weighted/voting/scoring "intentionally deferred"; "advanced arbitration" deferred to Task 11+ | `conversation_history/BRANCH-0_core-runtime/X0-initial-tasks/X.1-x2-ebnf-ir/2026-03-29-branch-0-task-10-execution-semantics-runtime-foundations.md:231-234,:276,:128` |
-| 2026-05-26 | X.8.13 | "tranche-level adjudication" of governance-gate blockers (process sense) | `conversation_history/BRANCH-0_core-runtime/X11-X13_misc/2026-05-26-branch-0-x8-13-implementation-conformance-remediation-session-log.md:220` |
+| 2026-03-29 | Branch-0 task-10 | A **lifecycle phase of cluster execution** (context init → routing → fan-out → arbitration → result construction); default = "first successful output in deterministic order"; weighted/voting/scoring "intentionally deferred"; "advanced arbitration" deferred to Task 11+ | `.fugue/history/BRANCH-0_core-runtime/X0-initial-tasks/X.1-x2-ebnf-ir/2026-03-29-branch-0-task-10-execution-semantics-runtime-foundations.md:231-234,:276,:128` |
+| 2026-05-26 | X.8.13 | "tranche-level adjudication" of governance-gate blockers (process sense) | `.fugue/history/BRANCH-0_core-runtime/X11-X13_misc/2026-05-26-branch-0-x8-13-implementation-conformance-remediation-session-log.md:220` |
 | 2026-05-26 | X.8.13 Delta 03 | "Hub Governance Contract Adjudication" — deterministic normalization of malformed governance contracts into evaluator-required shape | same file `:383,:391-434` |
-| 2026-08-25 | CIET-2.10.3 | Ratified runtime strategy: Cluster Executor contract = "Deterministic persona routing, first-success arbitration" | `conversation_history/CIET-2.10/CIET-2.10.3-technical-blueprint.md:48` |
+| 2026-08-25 | CIET-2.10.3 | Ratified runtime strategy: Cluster Executor contract = "Deterministic persona routing, first-success arbitration" | `.fugue/history/CIET-2.10/CIET-2.10.3-technical-blueprint.md:48` |
 | 2026-09-16 | PCE | "Route unresolved conflicts to arbiter path **when policy requires**" — arbitration as exception path | `docs/design/chorais/persona-cognition-engine.md:436-439` |
 
 **`adjudication`** — four concurrent senses:
 
 1. **Authored output-contract type**: `Arbiter@1.0` outputs type `"adjudication"` (`standard_library/clusters/arbiter/1.0.0/arbiter.chord:244`; signals `adjudication_started`/`decision_finalised` `:179-180`; memory field `adjudication_notes` `:202`) — **and so does `Mediator@1.0`** (`standard_library/clusters/mediator/1.0.0/mediator.chord:241`; taxonomy confirms both, `docs/personas/cluster-field-taxonomy.md:113-114`).
-2. **Persona composability mode**: `composability.primary: "adjudication"` on Arbiter (`arbiter.chord:36`); in the CIET-2.9.6 semantic-modelling audit, adjudication is **1 of 8 composability modes** (adversarial, evaluation, strategy, adjudication, mediation, exploration, integration, optimisation), "ALL 8 FULLY MODELED" (`conversation_history/CIET-2.9_cognition-engine-integration-tests/2.9.6_decision-synthesis/CIET-2.9.6-DEEP-DIVE-AUDIT.md:282-292,:329`; also `:505-515`).
+2. **Persona composability mode**: `composability.primary: "adjudication"` on Arbiter (`arbiter.chord:36`); in the CIET-2.9.6 semantic-modelling audit, adjudication is **1 of 8 composability modes** (adversarial, evaluation, strategy, adjudication, mediation, exploration, integration, optimisation), "ALL 8 FULLY MODELED" (`.fugue/history/CIET-2.9_cognition-engine-integration-tests/2.9.6_decision-synthesis/CIET-2.9.6-DEEP-DIVE-AUDIT.md:282-292,:329`; also `:505-515`).
 3. **Runtime contract-remediation sense**: "Adjudicate malformed-but-present governance contracts deterministically into evaluator-required shape" (X.8.13 log `:383`).
-4. **Registry state-adjudication sense**: distributed merge/conflict winner resolved lexicographically (`conversation_history/CIET-2.10/CIET-2.10.1.5-technical-blueprint.md:74-76,:359-360`, merge rules `:59-61`).
+4. **Registry state-adjudication sense**: distributed merge/conflict winner resolved lexicographically (`.fugue/history/CIET-2.10/CIET-2.10.1.5-technical-blueprint.md:74-76,:359-360`, merge rules `:59-61`).
 
 **`authority`** — enforcement vocabulary is September-cognition only:
 
@@ -80,7 +80,7 @@ Meaning shift: concrete cluster asset → governance-enforcement subsystem → c
 
 **`consensus`** — collides across two domains:
 
-- Branch-0 registry sense: replication-consensus, **deliberately never built** — "No consensus or replication internals were introduced" (`conversation_history/BRANCH-0_core-runtime/X11-X13_misc/2026-05-31-sutarti.engine.registry.contract-suite-definition.md:56-58`; twin log `2026-05-31-sutarti.engine.registry.verification.contract-definition.md:54-56`).
+- Branch-0 registry sense: replication-consensus, **deliberately never built** — "No consensus or replication internals were introduced" (`.fugue/history/BRANCH-0_core-runtime/X11-X13_misc/2026-05-31-sutarti.engine.registry.contract-suite-definition.md:56-58`; twin log `2026-05-31-sutarti.engine.registry.verification.contract-definition.md:54-56`).
 - Persona voting sense: CIET-2.9.x trait modelling; PCE Stage 3 (`persona-cognition-engine.md:420-423`) and subsystem 7 (`:214+`).
 - Cognition implementation: rank + advisory veto (`cognition/consensus/engine.py:78-91`); facade score-ranked variant (`cognition/engine/runtime.py:134-148`).
 - Cluster-authored `consensus_behaviour`: voting disabled in **all** clusters (`docs/personas/cluster-field-taxonomy.md:82-86,:158-159`).
@@ -102,9 +102,9 @@ Evidence per candidate owner, classified supported / contradicted / unknown. (No
 
 ### 2.1 Runtime-owned (Branch-0 / X.8 lineage) — arbitration as execution semantics
 
-- Arbitration was **defined inside cluster execution** from inception: "deterministic lifecycle phases: context initialization, routing, persona fan-out, arbitration, and result construction"; "default arbitration semantics as first successful output in deterministic order" (`conversation_history/BRANCH-0_core-runtime/X0-initial-tasks/X.1-x2-ebnf-ir/2026-03-29-branch-0-task-10-execution-semantics-runtime-foundations.md:231-234`).
+- Arbitration was **defined inside cluster execution** from inception: "deterministic lifecycle phases: context initialization, routing, persona fan-out, arbitration, and result construction"; "default arbitration semantics as first successful output in deterministic order" (`.fugue/history/BRANCH-0_core-runtime/X0-initial-tasks/X.1-x2-ebnf-ir/2026-03-29-branch-0-task-10-execution-semantics-runtime-foundations.md:231-234`).
 - Implemented exactly so: `_arbitrate` returns the first non-empty output over key-sorted results (`chorais/chorais/runtime/cluster_executor.py:233-244`); metadata records `strategy: "first_success"` (`:84-90`).
-- Ratified as contract: CIET-2.10.3 component table, Cluster Executor = "Deterministic persona routing, first-success arbitration" (`conversation_history/CIET-2.10/CIET-2.10.3-technical-blueprint.md:48`).
+- Ratified as contract: CIET-2.10.3 component table, Cluster Executor = "Deterministic persona routing, first-success arbitration" (`.fugue/history/CIET-2.10/CIET-2.10.3-technical-blueprint.md:48`).
 - The same lineage also "arbitrates" **governance contracts** deterministically (X.8.13 Delta 03, files changed `chorais/execution/hub.py` — log `:391-434`) and **evaluator precedence** incl. an `ESCALATE` state (`chorais/chorais/execution/precedence_engine.py:25-32`; pipeline order `chorais/chorais/execution/evaluators/pipeline.py:32-40`).
 - **Limits**: runtime arbitration never consults authored arbiter data — the only authored cluster field consumed is the `personas` ref list (M.3.1a verified: `chorais/chorais/runtime/cluster_executor.py:160-182`); routed personas are rebuilt with `cognition={}` (facts bank: `cluster_executor.py:150-156`).
 
@@ -234,7 +234,7 @@ Nine surfaces implement nine different arbitration/selection/adjudication conven
 
 | # | Surface | Convention actually implemented | Anchor | Notes |
 |---|---|---|---|---|
-| 1 | Runtime `ClusterExecutor._arbitrate` | **First-success** over key-sorted persona results | `chorais/chorais/runtime/cluster_executor.py:233-244`; metadata `strategy: "first_success"` `:84-90` | Deterministic; no scores, no weights, no veto, no LLM. Ratified CIET-2.10.3 (`conversation_history/CIET-2.10/CIET-2.10.3-technical-blueprint.md:48`) |
+| 1 | Runtime `ClusterExecutor._arbitrate` | **First-success** over key-sorted persona results | `chorais/chorais/runtime/cluster_executor.py:233-244`; metadata `strategy: "first_success"` `:84-90` | Deterministic; no scores, no weights, no veto, no LLM. Ratified CIET-2.10.3 (`.fugue/history/CIET-2.10/CIET-2.10.3-technical-blueprint.md:48`) |
 | 2 | Cognition `ConsensusEngine.aggregate` | **Score-ranked** `(-score, dissent, persona_id)`; "veto" = dissent_ratio > 0.66, **informational** (nulls selection id, nothing acts downstream) | `cognition/consensus/engine.py:78-91` | Deterministic given scores; scores themselves absent on orchestrator outputs (row 5) |
 | 3 | Cognition facade `execute_cluster_only` | **Score-ranked**, same sort key, **no veto gate** | `cognition/engine/runtime.py:134-148` | Diverges from row 2 (no veto) and row 1 (score-based) — D-M3-09 |
 | 4 | Cognition `GovernanceAuthorityArbiter` | **Deterministic policy enforcement** (rights gate → forbidden fields → redaction → required/granted rights) — not a selector at all | `cognition/governance/arbiter.py:75-129` | "Arbiter" name, enforcement behaviour |
@@ -242,7 +242,7 @@ Nine surfaces implement nine different arbitration/selection/adjudication conven
 | 6 | Cognition simulation `simulate_cluster_decision` | **"highest_score_lowest_flag_count"** `(-score, flag_count, persona_id)`, dissent_threshold 0.5 | `cognition/simulation/cluster_simulator.py:14-33` (policy string `:32`) | Fourth ranking convention (D-M3-09) |
 | 7 | X.8 precedence engine | **Deterministic state machine** over evaluator signals: dominant/fallback/suppressed/ambiguous/**escalate** | `chorais/chorais/execution/precedence_engine.py:25-32` | Escalation with no arbiter referent |
 | 8 | Orchestration-surface compatibility | Declared authority-surface arbitration modes: **deterministic / majority / strict** — validation-only (unknown values rejected) | `chorais/chorais/runtime/orchestration_surface_compatibility.py:2827-2829` | A *third* mode taxonomy; no executor consumes it |
-| 9 | Distributed registry (CIET-2.10.1.5) | **Lexicographic conflict winner** `(logical_timestamp, node_id)` | `conversation_history/CIET-2.10/CIET-2.10.1.5-technical-blueprint.md:59-61,:74-76,:359-360` | State adjudication sense |
+| 9 | Distributed registry (CIET-2.10.1.5) | **Lexicographic conflict winner** `(logical_timestamp, node_id)` | `.fugue/history/CIET-2.10/CIET-2.10.1.5-technical-blueprint.md:59-61,:74-76,:359-360` | State adjudication sense |
 
 **Cross-cutting findings:**
 
@@ -263,7 +263,7 @@ Nine surfaces implement nine different arbitration/selection/adjudication conven
 
 ### 6.2 Runtime intent: default is first-success, no arbiter actor at all
 
-- CIET-2.10.3 ratifies first-success as the cluster arbitration contract (`conversation_history/CIET-2.10/CIET-2.10.3-technical-blueprint.md:43-52`, component row `:48`).
+- CIET-2.10.3 ratifies first-success as the cluster arbitration contract (`.fugue/history/CIET-2.10/CIET-2.10.3-technical-blueprint.md:43-52`, component row `:48`).
 - Implementation matches (`chorais/chorais/runtime/cluster_executor.py:233-244`); no default arbiter cluster, no escalation hook, no rights check in the runtime path.
 
 ### 6.3 Cognition CLI: the Arbiter becomes the *default* — an inversion
@@ -303,7 +303,7 @@ Nine surfaces implement nine different arbitration/selection/adjudication conven
 6. Runtime arbitration is fully decoupled from any arbiter asset: first-success selection with no arbiter involvement (`cluster_executor.py:233-244`; CIET-2.10.3 `:48`) — arbitration demonstrably exists *without* an arbiter.
 7. User-facing docs model review/consensus clusters generically (`ModelReviewBoard@1.0.0` with `voting_model: "unanimous"`, `docs/user/chord/03-choruses-assemblies-clusters.md:442-448`; "Use clusters for consensus" `:498`).
 8. Namespace reservation is path-derived and permits namespaced specialised clusters (`chord/stdlib/loader.py:14-18`; reservation test `tests/unit/test_stdlib_plugin_loader.py:229-232`) — nothing structurally reserves adjudication to the root-level Arbiter asset.
-9. Batch M's own reframing uses the plural actor-class form: "arbiters are specialised adjudicative actors" (`conversation_history/HITL-3/Batch-M/session-log.md:3481`).
+9. Batch M's own reframing uses the plural actor-class form: "arbiters are specialised adjudicative actors" (`.fugue/history/HITL-3/Batch-M/session-log.md:3481`).
 10. Adjudication as a *word* spans an output type, a composability mode, a remediation process, and a merge rule (§1.1) — consistent with a capability concept distributed across layers, not one component.
 
 ### 7.2 AGAINST (evidence that arbitration in practice = the single Arbiter mechanism)

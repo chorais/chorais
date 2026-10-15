@@ -96,7 +96,7 @@ Different Python types = incompatible (int vs str, not 0.2 vs 1.5)
 ✅ **[DEFERRED_DECISIONS.md](./DEFERRED_DECISIONS.md)**  
 → Registry of decisions made but deferred to future tranches
 
-✅ **[H.2-SESSION-LOG.md](../../conversation_history/HITL-3-BATCH-H/H.2-SESSION-LOG.md)**  
+✅ **[H.2-SESSION-LOG.md](../../.fugue/history/HITL-3-BATCH-H/H.2-SESSION-LOG.md)**  
 → Full session log with all DECOR decisions + implementation phases
 
 ✅ **[ARCHITECTURAL-UNDERSTANDING-BATCHES-BRANCHES-AND-RC.md](../ARCHITECTURAL-UNDERSTANDING-BATCHES-BRANCHES-AND-RC.md)**  
@@ -343,7 +343,7 @@ Different Python types = incompatible (int vs str, not 0.2 vs 1.5)
 | **Implementation** | `chord/pipeline_v2/assembly_lowering.py` | Extend from H.1 |
 | **Tests** | `tests/test_assembly_h2_persona_semantics.py` | 52 wired tests |
 | **Design Docs** | `docs/deliverables/BATCH-H.2-*.md` | Architecture + semantics |
-| **Session Log** | `conversation_history/HITL-3-BATCH-H/H.2-SESSION-LOG.md` | Decisions + progress |
+| **Session Log** | `.fugue/history/HITL-3-BATCH-H/H.2-SESSION-LOG.md` | Decisions + progress |
 | **Kickoff** | `docs/deliverables/HITL-3-BatchH/BATCH-H.2-KICKOFF-REPORT.md` | Roadmap + criteria |
 
 ---

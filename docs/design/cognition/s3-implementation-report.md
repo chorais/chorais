@@ -134,7 +134,7 @@ Success criteria check (directive):
 | # | Artefact | Note |
 |---|---|---|
 | 8 | `tests/fixtures/mvp/lockdown_manifest.json` | XM8 re-pin for the S3 surface + **recovery** (§5.2) — 403 pinned / 403 matching, rebaseline reconstructed |
-| 9 | `conversation_history/HITL-3/Batch-M/xm8-manifest-recovery-s3.py` | Recovery script (audit trail for §5.2) |
+| 9 | `.fugue/history/HITL-3/Batch-M/xm8-manifest-recovery-s3.py` | Recovery script (audit trail for §5.2) |
 
 ### Results artefacts (this stage)
 
@@ -199,7 +199,7 @@ executed from evidence, not invention:
 
 - Last-known-good audit (`xm8-hash-audit-post-repin-x8133.txt`): 403 pinned /
   403 matching, versions grammar/ebnf/ir = `HITL-3-BATCH-M`.
-- The three ruled re-pin scripts in `conversation_history/HITL-3/Batch-M/`
+- The three ruled re-pin scripts in `.fugue/history/HITL-3/Batch-M/`
   provided the rebaseline record text verbatim (M.1 closure note, M.2.1
   ruling, x8133 Closure Determination).
 - `xm8-manifest-recovery-s3.py` rebuilt the manifest to the current accepted

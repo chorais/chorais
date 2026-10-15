@@ -95,7 +95,7 @@ acceptance); no deterministic enforcement was added.
 | `tests/results/HITL-3/Batch-M/comparison-d1-vs-a2.{json,md}` | D-1 vs accepted A-2 comparison: information equivalence, repair records, dedup accounting |
 | `tests/results/HITL-3/Batch-M/m5s4d1-single-source-io.txt` | Script transcript + source |
 | `docs/design/cognition/m5s4d1-implementation-report.md` | This document |
-| `conversation_history/HITL-3/Batch-M/session-log.md` | §29 appended (execution record) |
+| `.fugue/history/HITL-3/Batch-M/session-log.md` | §29 appended (execution record) |
 
 No files were deleted; accepted corpora and matrices were never overwritten
 (digest-verified).

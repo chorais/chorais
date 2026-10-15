@@ -143,7 +143,7 @@ Evidence and documentation (new artefacts only; nothing accepted overwritten):
 12. `docs/design/cognition/m5s4d2-rule-evaluation-design.md` (this tranche's
     design + ownership update).
 13. `docs/design/cognition/m5s4d2-implementation-report.md` (this document).
-14. `conversation_history/HITL-3/Batch-M/session-log.md` — §30 appended.
+14. `.fugue/history/HITL-3/Batch-M/session-log.md` — §30 appended.
 
 ## 4. Evidence vs Success Criteria
 
@@ -274,7 +274,7 @@ acceptance basis per the directive's review note.
 | Regression Evidence | Evidence transcript §RG-2 (616 passed) + D-2 test module |
 | Rollback Assessment | This report §9 |
 | Updated Ownership Report | `docs/design/cognition/m5s4d2-rule-evaluation-design.md` §3 |
-| Session Log Update | `conversation_history/HITL-3/Batch-M/session-log.md` §30 |
+| Session Log Update | `.fugue/history/HITL-3/Batch-M/session-log.md` §30 |
 
 Supporting: `matrix-d2.json`, `comparison-d2-vs-d1.{json,md}`,
 `dynamic-rule-firing-matrix-d2.json`, `fail-closed-evidence-d2.json`,

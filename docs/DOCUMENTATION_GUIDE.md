@@ -9,7 +9,7 @@ How to navigate and use the reorganized Chorais project documentation.
 | Project overview | [README.md](README.md) |
 | Complete file structure | [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) |
 | All documentation | [docs/INDEX.md](docs/INDEX.md) |
-| Session logs & conversations | [conversation_history/INDEX.md](conversation_history/INDEX.md) |
+| Session logs & conversations | [.fugue/history/INDEX.md](.fugue/history/INDEX.md) |
 | Debug & utility scripts | [scripts/README.md](scripts/README.md) |
 | Test results | [tests/results/INDEX.md](tests/results/INDEX.md) |
 
@@ -53,35 +53,35 @@ How to navigate and use the reorganized Chorais project documentation.
 
 ---
 
-### 🗂️ conversation_history/ — Session Logs
+### 🗂️ .fugue/history/ — Session Logs
 
 **429 files** of conversation history and session documentation.
 
 #### Active Series
 
 **BRANCH-0 Core Runtime** (208 files)
-- Where: [conversation_history/BRANCH-0_core-runtime/](conversation_history/BRANCH-0_core-runtime/)
+- Where: [.fugue/history/BRANCH-0_core-runtime/](.fugue/history/BRANCH-0_core-runtime/)
 - Contains: Core development tasks X.0 through X.13+
 - Key phases: EBNF/IR, orchestration, ingestion, compatibility, canonicalization, ecosystem expansion
 
 **CIET-2.9 Integration Tests** (55 files + 21 tranches)
-- Where: [conversation_history/CIET-2.9_cognition-engine-integration-tests/](conversation_history/CIET-2.9_cognition-engine-integration-tests/)
+- Where: [.fugue/history/CIET-2.9_cognition-engine-integration-tests/](.fugue/history/CIET-2.9_cognition-engine-integration-tests/)
 - Contains: 21 tranche folders covering cognition engine testing phases
 - Notable: Deep-dive audits, scenario testing, determinism validation
 
 **CIET-2.10** (121 files)
-- Where: [conversation_history/CIET-2.10/](conversation_history/CIET-2.10/)
+- Where: [.fugue/history/CIET-2.10/](.fugue/history/CIET-2.10/)
 - Contains: Latest CIET test suite execution logs
 
 **HITL (Human-in-the-Loop)** (38 files)
-- Where: [conversation_history/HITL/](conversation_history/HITL/)
+- Where: [.fugue/history/HITL/](.fugue/history/HITL/)
 - Contains: BATCH-F and BATCH-G sessions with phase implementations
 
 #### How to Navigate
 
-1. **By Series:** Start at [conversation_history/INDEX.md](conversation_history/INDEX.md)
-2. **By Development Phase:** Go to [BRANCH-0 INDEX](conversation_history/BRANCH-0_core-runtime/INDEX.md)
-3. **By Test Tranche:** Go to [CIET-2.9 INDEX](conversation_history/CIET-2.9_cognition-engine-integration-tests/INDEX.md)
+1. **By Series:** Start at [.fugue/history/INDEX.md](.fugue/history/INDEX.md)
+2. **By Development Phase:** Go to [BRANCH-0 INDEX](.fugue/history/BRANCH-0_core-runtime/INDEX.md)
+3. **By Test Tranche:** Go to [CIET-2.9 INDEX](.fugue/history/CIET-2.9_cognition-engine-integration-tests/INDEX.md)
 4. **By Date:** Look within series folders (files include datestamps)
 
 ---
@@ -129,10 +129,10 @@ See [scripts/README.md](scripts/README.md) for full details.
 1. Start: [docs/phases/PHASE-8B/](docs/phases/PHASE-8B/)
 2. Read: Implementation guides, deliverables, completion reports
 3. Deep dive: [docs/design/](docs/design/) for architecture decisions
-4. See results: [conversation_history/BRANCH-0_core-runtime/X8_canonicalization-governance/](conversation_history/BRANCH-0_core-runtime/X8_canonicalization-governance/) for implementation sessions
+4. See results: [.fugue/history/BRANCH-0_core-runtime/X8_canonicalization-governance/](.fugue/history/BRANCH-0_core-runtime/X8_canonicalization-governance/) for implementation sessions
 
 ### "I want to review CIET tranche 5 (Distributed Cognition)"
-1. Start: [conversation_history/CIET-2.9_cognition-engine-integration-tests/2.9.5_distributed-cognition/](conversation_history/CIET-2.9_cognition-engine-integration-tests/2.9.5_distributed-cognition/)
+1. Start: [.fugue/history/CIET-2.9_cognition-engine-integration-tests/2.9.5_distributed-cognition/](.fugue/history/CIET-2.9_cognition-engine-integration-tests/2.9.5_distributed-cognition/)
 2. Read: Session logs from the folder
 3. Review: Deep-dive audit reports (`*DEEP-DIVE-AUDIT.md`)
 4. Check: Tests and validation records
@@ -151,7 +151,7 @@ See [scripts/README.md](scripts/README.md) for full details.
 1. Start: [docs/design/provider-integration/](docs/design/provider-integration/)
 2. See: BATCH-G audits in [docs/audits/BATCH-G/](docs/audits/BATCH-G/)
 3. Review: Distributed consistency in [docs/deliverables/distributed-consistency/](docs/deliverables/distributed-consistency/)
-4. Follow: BRANCH-0 provider work in [conversation_history/BRANCH-0_core-runtime/](conversation_history/BRANCH-0_core-runtime/)
+4. Follow: BRANCH-0 provider work in [.fugue/history/BRANCH-0_core-runtime/](.fugue/history/BRANCH-0_core-runtime/)
 
 ---
 
@@ -175,7 +175,7 @@ See [scripts/README.md](scripts/README.md) for full details.
 ### Session Logs
 - **Pattern:** `YYYY-MM-DD-*-session-log.md`
 - **Purpose:** Conversation history, session records
-- **Location:** [conversation_history/](conversation_history/)
+- **Location:** [.fugue/history/](.fugue/history/)
 
 ---
 
@@ -215,7 +215,7 @@ See [PROJECT_CLEANUP_PLAN_REVISED.md](PROJECT_CLEANUP_PLAN_REVISED.md) for compl
 
 When adding new documentation:
 
-1. **Determine the category:** docs/, conversation_history/, scripts/, or tests/results/
+1. **Determine the category:** docs/, .fugue/history/, scripts/, or tests/results/
 2. **Find the right folder:** Use INDEX files to locate similar content
 3. **Follow naming conventions:** Use patterns like `*-COMPLETION-REPORT.md`, `*-DEEP-DIVE-AUDIT.md`
 4. **Add to INDEX:** Update relevant INDEX.md files to include new content

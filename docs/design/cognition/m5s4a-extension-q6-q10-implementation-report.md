@@ -80,7 +80,7 @@ pinned-file set, S6/S7/M.5.4.A precedent).
 | `tests/results/HITL-3/Batch-M/comparison-q1-q10.md` | NEW | Cross-corpus comparison (evidence-only) |
 | `tests/results/HITL-3/Batch-M/testsuite-m5s4a-ext.json` | NEW | Governed-runner evidence for the scoped M.5 suites |
 | `tests/results/HITL-3/Batch-M/m5s4a-materialisation-audit.txt` | REGENERATED | Script source + console transcript (kept in sync with the final script source) |
-| `conversation_history/HITL-3/Batch-M/session-log.md` | APPENDED (§23) | Extension execution record |
+| `.fugue/history/HITL-3/Batch-M/session-log.md` | APPENDED (§23) | Extension execution record |
 
 Note: `tests/results/HITL-3/Batch-M/materialisations/prompts.{1..5}/` were regenerated
 byte-identically by the same script run (the script rebuilds the tree from scratch);

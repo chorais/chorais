@@ -176,7 +176,7 @@ Define a written AST->IR normalization contract covering:
 **Status: In Progress**
 
 **Normalization Contract Reference:**
-- See: conversation_history/2026-03-27-ir-builder-normalisation-contract.md
+- See: .fugue/history/2026-03-27-ir-builder-normalisation-contract.md
 - This contract defines all normalization rules and separation-of-concerns boundaries
 
 **Ticket 2.1 Completed:**

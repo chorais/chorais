@@ -90,7 +90,7 @@ CEIT-2.5+ (Implementation & Verification)
    - Full traceability of implementation status, test counts, verification results
    - Cross-references to implementation files and test suites
 
-2. **Session Log** (`docs/conversation_history/2026-07-13-CIET1.x-2.4-session-log.md`):
+2. **Session Log** (`.fugue/history/CIET-2.5/2026-07-13-CIET1.x-2.4-session-log.md`):
    - CEIT-1 design prompt and verification summary
    - CEIT-2.1–2.4 design & verification prompts per tranche
    - Cross-tranche metadata (governance relationship, dependency order, blocking status)

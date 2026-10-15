@@ -549,7 +549,7 @@ They are chosen because they establish the semantic foundations for all later wo
 - docs/adr/0082-trace-viewer-v1.md
 - docs/audit/release-v1.0-path-b-sidas.md
 - docs/design/tranches/release-v1.0-path-b-overview.md
-- conversation_history/2026-05-31-b3-m5-fix-trace-viewer-implementation-alignment.md
+- .fugue/history/2026-05-31-b3-m5-fix-trace-viewer-implementation-alignment.md
 
 ---
 
@@ -579,7 +579,7 @@ They are chosen because they establish the semantic foundations for all later wo
 - docs/adr/0082-trace-viewer-v1.md
 - docs/audit/release-v1.0-path-b-sidas.md
 - docs/design/tranches/release-v1.0-path-b-overview.md
-- conversation_history/2026-05-31-b3-m5-fix2-trace-viewer-envelope-contract-completion.md
+- .fugue/history/2026-05-31-b3-m5-fix2-trace-viewer-envelope-contract-completion.md
 
 ---
 

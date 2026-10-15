@@ -257,7 +257,7 @@ Historical references to the retired module (recorded, not amended):
 `docs/phases/PHASE-8B/PHASE-8B.9-IMPLEMENTATION-GUIDE.md`,
 `PHASE-8B.9-QUICK-REFERENCE.md`, `docs/design/cognition/m3-state-of-the-union.md`,
 `cognition-entrypoint-analysis.md`, `implementation-surface-ownership-review.md`,
-`m4-vs-m5-boundary-analysis.md`, `conversation_history/*` (historical records —
+`m4-vs-m5-boundary-analysis.md`, `.fugue/history/*` (historical records —
 never touched), and the GAP-014 narrative inside
 `scripts/run_phase8b10_cli_surface_audit.sh`. Documentation-truthing is M.6
 work.

@@ -5,7 +5,7 @@ Your project has accumulated ~140 files in the root directory. This plan reorgan
 
 **Key Principles:**
 - ✅ **NO FILES DELETED** - only moved or archived
-- ✅ **Preserve existing structure** - `docs/`, `fugue_docs/`, `archive/`, `conversation_history/` already exist
+- ✅ **Preserve existing structure** - `docs/`, `fugue_docs/`, `archive/`, `.fugue/history/` already exist
 - ✅ **Group by series** - Files with CIET-2.9, BATCH-G.2, PHASE-8B prefixes grouped into subfolders
 - ✅ **Extend conversation_history** - Add subdirectories for each series/branch for better organization
 
@@ -15,7 +15,7 @@ Your project has accumulated ~140 files in the root directory. This plan reorgan
 
 **Existing directories in root:**
 - ✅ `docs/` - Well-organized documentation (26 subdirectories including audit, design, governance, conversation_history, spec)
-- ✅ `conversation_history/` - Session logs organized by series (CIET-2.10/, HITL/, RC-Journey/)
+- ✅ `.fugue/history/` - Session logs organized by series (CIET-2.10/, HITL/, RC-Journey/)
 - ✅ `fugue_docs/` - Fugue-specific docs with session_logs subdirectory
 - ✅ `archive/` - Legacy/old content archive
 - ✅ `scripts/` - Optional, not yet created
@@ -47,28 +47,28 @@ Your project has accumulated ~140 files in the root directory. This plan reorgan
 ### Group 2: CIET Series (9 files)
 **Purpose**: CEIT execution/implementation testing reports (CEIT-2.7, CEIT-2.8, CEIT-2.9)
 **Current Location**: Partial files in docs/conversation_history/ and root
-**Target**: `docs/audits/CEIT/` or `conversation_history/CIET-2.9/`
+**Target**: `docs/audits/CEIT/` or `.fugue/history/CIET-2.9/`
 
 **Files:**
 - CEIT-2.7.1-DISTRIBUTED-MODULES-AUDIT.md → `docs/audits/CEIT/2.7.1/`
 - CEIT-2.8.10-INSPECTION-REPORT.md → `docs/audits/CEIT/2.8.10/`
 - CEIT-2.8.5.4-COMPLETION-REPORT.md → `docs/audits/CEIT/2.8.5.4/`
 - CEIT_TEST_0_1_DIAGNOSTIC_REPORT.md → `docs/audits/CEIT/2.0.1/`
-- CEIT-2.9-COMPLETE-FINAL-SUMMARY.md → `conversation_history/CIET-2.9/` (primary reference)
-- CIET-2.9-COMPLETE-FINAL-SUMMARY.md → `conversation_history/CIET-2.9/`
-- CIET-2.9-SUMMARY.md → `conversation_history/CIET-2.9/`
-- CIET-2.9.22-* files (4 files) → `conversation_history/CIET-2.9/2.9.22/`
-- CIET-2.9.23-* files (3 files) → `conversation_history/CIET-2.9/2.9.23/`
-- CIET-2.9.24-* → `conversation_history/CIET-2.9/2.9.24/`
-- CIET-2.9.25-* files (3 files) → `conversation_history/CIET-2.9/2.9.25/`
+- CEIT-2.9-COMPLETE-FINAL-SUMMARY.md → `.fugue/history/CIET-2.9/` (primary reference)
+- CIET-2.9-COMPLETE-FINAL-SUMMARY.md → `.fugue/history/CIET-2.9/`
+- CIET-2.9-SUMMARY.md → `.fugue/history/CIET-2.9/`
+- CIET-2.9.22-* files (4 files) → `.fugue/history/CIET-2.9/2.9.22/`
+- CIET-2.9.23-* files (3 files) → `.fugue/history/CIET-2.9/2.9.23/`
+- CIET-2.9.24-* → `.fugue/history/CIET-2.9/2.9.24/`
+- CIET-2.9.25-* files (3 files) → `.fugue/history/CIET-2.9/2.9.25/`
 
-**Action**: Create `conversation_history/CIET-2.9/` with version subfolders
+**Action**: Create `.fugue/history/CIET-2.9/` with version subfolders
 
 ---
 
 ### Group 3: PHASE-8B Series (20 files)
 **Purpose**: Phase 8B implementation, delivery, compliance reports (8B.2 - 8B.10)
-**Target**: `docs/phases/PHASE-8B/` or `conversation_history/PHASE-8B/`
+**Target**: `docs/phases/PHASE-8B/` or `.fugue/history/PHASE-8B/`
 
 **Files organized by subversion:**
 - **8B.2/** → PHASE-8B.2-DELIVERY-SUMMARY.md
@@ -87,18 +87,18 @@ Your project has accumulated ~140 files in the root directory. This plan reorgan
 
 ### Group 4: HITL Series (21 files)
 **Purpose**: Human-in-the-loop phase reports and session logs (HITL-2, HITL-3, Batch F/G)
-**Current Location**: Some files in `conversation_history/HITL/`, rest in root
-**Target**: Extend `conversation_history/HITL/` with subfolders for Batch F and G
+**Current Location**: Some files in `.fugue/history/HITL/`, rest in root
+**Target**: Extend `.fugue/history/HITL/` with subfolders for Batch F and G
 
 **Files organized by batch:**
-- **BATCH-F/** → HITL-3-BATCH-F-* files (25 files from root) → `conversation_history/HITL/BATCH-F/`
+- **BATCH-F/** → HITL-3-BATCH-F-* files (25 files from root) → `.fugue/history/HITL/BATCH-F/`
   - Includes: audit reports, session logs, deliverables, phase reports
-  - Creates: `conversation_history/HITL/BATCH-F/PHASE-2/`, PHASE-6, PHASE-7, PHASE-7B, PHASE-8, etc.
-- **BATCH-G/** → New folder → `conversation_history/HITL/BATCH-G/`
+  - Creates: `.fugue/history/HITL/BATCH-F/PHASE-2/`, PHASE-6, PHASE-7, PHASE-7B, PHASE-8, etc.
+- **BATCH-G/** → New folder → `.fugue/history/HITL/BATCH-G/`
   - Sub-batches: G.2-B, G.2-C, G.2-D, G.3, G.4, G.5, G.6
   - Files: HITL-3-BATCH-G* files (15 files from root)
 
-**Action**: Extend `conversation_history/HITL/` with BATCH-F/ and BATCH-G/ subfolders
+**Action**: Extend `.fugue/history/HITL/` with BATCH-F/ and BATCH-G/ subfolders
 
 ---
 
@@ -108,8 +108,8 @@ Your project has accumulated ~140 files in the root directory. This plan reorgan
 |--------|-------|-----------------|
 | BATCH-G (G.1-G.6) | 17 | `docs/audits/BATCH-G/` |
 | PHASE-8B (8B.2-8B.10) | 20 | `docs/phases/PHASE-8B/` |
-| CEIT/CIET | 9 | `docs/audits/CEIT/` + `conversation_history/CIET-2.9/` |
-| HITL-3 (Batch F/G) | 21 | `docs/` + `conversation_history/HITL/` |
+| CEIT/CIET | 9 | `docs/audits/CEIT/` + `.fugue/history/CIET-2.9/` |
+| HITL-3 (Batch F/G) | 21 | `docs/` + `.fugue/history/HITL/` |
 | Distributed Consistency | 6 | `docs/deliverables/distributed-consistency/` |
 | SLO & Stability | 4 | `docs/deliverables/slo-stability/` |
 | Release Management | 3 | `docs/deliverables/release-management/` |
@@ -690,7 +690,7 @@ chorais/
 │       └── audit/
 │           └── phase-8B.6-audit-run.txt
 │
-├── conversation_history/
+├── .fugue/history/
 │   ├── INDEX.md (master index of all sessions)
 │   │
 │   ├── BRANCH-0_core-runtime/
@@ -925,7 +925,7 @@ chorais/
 ## 📂 Conversation History Organization Detail
 
 ### Overview
-- **Current state**: 255+ markdown files scattered in `conversation_history/` root
+- **Current state**: 255+ markdown files scattered in `.fugue/history/` root
 - **Goal**: Organize by branch/tranche/series using standardized naming: `SERIES_descriptive-name/`
 - **Existing subdirectories**: CIET-2.10/, HITL/, RC-Journey/ (PRESERVED)
 
@@ -1125,34 +1125,34 @@ mkdir -p tests/results/{CEIT/{2.9.23,2.9.25},CIET/2.10.1,latest,schema-inventory
 ### Phase 1B: Create conversation_history Folder Structure
 ```bash
 # Create main series folders
-mkdir -p conversation_history/{BRANCH-0_core-runtime,CIET-2.9_cognition-engine-integration-tests,SUTARTI_distributed-runtime}
-mkdir -p conversation_history/{PERSONA_capability-routing,B3_observability-milestone,VERIFICATION_safety-compliance}
-mkdir -p conversation_history/{COMPILER_regeneration,RELEASE-V1.0_path,general-misc}
+mkdir -p .fugue/history/{BRANCH-0_core-runtime,CIET-2.9_cognition-engine-integration-tests,SUTARTI_distributed-runtime}
+mkdir -p .fugue/history/{PERSONA_capability-routing,B3_observability-milestone,VERIFICATION_safety-compliance}
+mkdir -p .fugue/history/{COMPILER_regeneration,RELEASE-V1.0_path,general-misc}
 
 # Create BRANCH-0 subfolders
-mkdir -p conversation_history/BRANCH-0_core-runtime/{X0-initial-tasks,X5.5_orchestration-layer/{BASE,C20-C29}}
-mkdir -p conversation_history/BRANCH-0_core-runtime/{X6_ingestion-discovery/X6.0-X6.9,X7_compatibility-layer/X7-X7.2}
-mkdir -p conversation_history/BRANCH-0_core-runtime/{X8_canonicalization-governance/{X8.8-5,X8.9-X8.18,second-pass-audit}}
-mkdir -p conversation_history/BRANCH-0_core-runtime/{XM_meta-phases/{mvp-validation,readiness-lockdown}}
-mkdir -p conversation_history/BRANCH-0_core-runtime/{X10_ecosystem-expansion/{X10-X10.8,X10n-advanced,provider-registry,persona-bundles}}
-mkdir -p conversation_history/BRANCH-0_core-runtime/{X10_ecosystem-expansion/{scena-library,cli-extensions,lsp-server,docs-site,example-gallery,onboarding}}
-mkdir -p conversation_history/BRANCH-0_core-runtime/{X11-X13_misc,agent-publishing,context-bundles,blueprints,developer-experience}
-mkdir -p conversation_history/BRANCH-0_core-runtime/{ecosystem-expansion,provider-gateway,runtime-systems,scena-framework,agent-bundle-publishing}
+mkdir -p .fugue/history/BRANCH-0_core-runtime/{X0-initial-tasks,X5.5_orchestration-layer/{BASE,C20-C29}}
+mkdir -p .fugue/history/BRANCH-0_core-runtime/{X6_ingestion-discovery/X6.0-X6.9,X7_compatibility-layer/X7-X7.2}
+mkdir -p .fugue/history/BRANCH-0_core-runtime/{X8_canonicalization-governance/{X8.8-5,X8.9-X8.18,second-pass-audit}}
+mkdir -p .fugue/history/BRANCH-0_core-runtime/{XM_meta-phases/{mvp-validation,readiness-lockdown}}
+mkdir -p .fugue/history/BRANCH-0_core-runtime/{X10_ecosystem-expansion/{X10-X10.8,X10n-advanced,provider-registry,persona-bundles}}
+mkdir -p .fugue/history/BRANCH-0_core-runtime/{X10_ecosystem-expansion/{scena-library,cli-extensions,lsp-server,docs-site,example-gallery,onboarding}}
+mkdir -p .fugue/history/BRANCH-0_core-runtime/{X11-X13_misc,agent-publishing,context-bundles,blueprints,developer-experience}
+mkdir -p .fugue/history/BRANCH-0_core-runtime/{ecosystem-expansion,provider-gateway,runtime-systems,scena-framework,agent-bundle-publishing}
 
 # Create CIET-2.9 subfolders
-mkdir -p conversation_history/CIET-2.9_cognition-engine-integration-tests/{2.9.{1..21}_*}
+mkdir -p .fugue/history/CIET-2.9_cognition-engine-integration-tests/{2.9.{1..21}_*}
 
 # Create SUTARTI subfolders
-mkdir -p conversation_history/SUTARTI_distributed-runtime/{engine/{communication,execution,distributed-service,registry,safety,verification},cluster,ir,scena,persona,security,registry}
+mkdir -p .fugue/history/SUTARTI_distributed-runtime/{engine/{communication,execution,distributed-service,registry,safety,verification},cluster,ir,scena,persona,security,registry}
 
 # Create other series folders
-mkdir -p conversation_history/PERSONA_capability-routing/{capability-resolution-engine,routing-contract,safety-semantic-enforcement,verification-golden-dark-fastlane}
-mkdir -p conversation_history/B3_observability-milestone/{M1_unified-design,M2_unified-implementation,M3_unified-implementation,M4_tests-docs,M5_trace-viewer-fixes}
-mkdir -p conversation_history/VERIFICATION_safety-compliance/{c-refactor-semantic-renaming,c-safety-semantic-enforcement,c-verification-golden-dark-fastlane}
-mkdir -p conversation_history/COMPILER_regeneration/{ca-language-definition,cb-compiler-regeneration}
-mkdir -p conversation_history/REGRESSION_concerns/{ci-forward-concerns,detected-concerns-todo}
-mkdir -p conversation_history/RELEASE-V1.0_path/remaining-post-x
-mkdir -p conversation_history/general-misc/{runtime-system-audit,documentation-needs}
+mkdir -p .fugue/history/PERSONA_capability-routing/{capability-resolution-engine,routing-contract,safety-semantic-enforcement,verification-golden-dark-fastlane}
+mkdir -p .fugue/history/B3_observability-milestone/{M1_unified-design,M2_unified-implementation,M3_unified-implementation,M4_tests-docs,M5_trace-viewer-fixes}
+mkdir -p .fugue/history/VERIFICATION_safety-compliance/{c-refactor-semantic-renaming,c-safety-semantic-enforcement,c-verification-golden-dark-fastlane}
+mkdir -p .fugue/history/COMPILER_regeneration/{ca-language-definition,cb-compiler-regeneration}
+mkdir -p .fugue/history/REGRESSION_concerns/{ci-forward-concerns,detected-concerns-todo}
+mkdir -p .fugue/history/RELEASE-V1.0_path/remaining-post-x
+mkdir -p .fugue/history/general-misc/{runtime-system-audit,documentation-needs}
 ```
 
 ### Phase 2: Move Root-Level .md Files to docs/
@@ -1162,8 +1162,8 @@ mkdir -p conversation_history/general-misc/{runtime-system-audit,documentation-n
 2. Move CEIT/CIET.* files to `docs/audits/CEIT/` or keep CIET-2.9 in conversation_history
 3. Move PHASE-8B.* files to `docs/phases/PHASE-8B/` subdirectories
 4. Move other PHASE-* files to respective `docs/phases/PHASE-N/`
-5. Move HITL-3-BATCH-F-* files to `docs/phases/HITL-3-BATCH-F/` or `conversation_history/HITL/BATCH-F/`
-6. Move HITL-3-BATCH-G-* files to `conversation_history/HITL/BATCH-G/`
+5. Move HITL-3-BATCH-F-* files to `docs/phases/HITL-3-BATCH-F/` or `.fugue/history/HITL/BATCH-F/`
+6. Move HITL-3-BATCH-G-* files to `.fugue/history/HITL/BATCH-G/`
 7. Move DISTRIBUTED_CONSISTENCY_* to `docs/deliverables/distributed-consistency/`
 8. Move SLO_* to `docs/deliverables/slo-stability/`
 9. Move RELEASE_MANIFEST_* to `docs/deliverables/release-management/`
@@ -1194,9 +1194,9 @@ Moving from root into organized series folders (PRESERVE ALL FILES):
 - `docs/design/INDEX.md` - Design documentation index
 - `docs/deliverables/INDEX.md` - Feature deliverables index
 - `docs/references/INDEX.md` - Reference materials index
-- `conversation_history/INDEX.md` - Master conversation history index (255+ files by series)
-- `conversation_history/BRANCH-0_core-runtime/INDEX.md` - Branch-0 sessions by task series
-- `conversation_history/CIET-2.9_cognition-engine-integration-tests/INDEX.md` - Tranche directory
+- `.fugue/history/INDEX.md` - Master conversation history index (255+ files by series)
+- `.fugue/history/BRANCH-0_core-runtime/INDEX.md` - Branch-0 sessions by task series
+- `.fugue/history/CIET-2.9_cognition-engine-integration-tests/INDEX.md` - Tranche directory
 - Similar INDEX.md files for other series
 - `scripts/README.md` - Script descriptions and usage
 - `tests/results/INDEX.md` - Test result metadata and archive instructions
@@ -1206,14 +1206,14 @@ Add patterns for organized structure:
 ```
 # Temporary test artifacts
 tests/results/archive/
-conversation_history/.DS_Store
+.fugue/history/.DS_Store
 docs/.DS_Store
 
 # Keep all .md and .json files (no deletions)
 ```
 
 ### Phase 6: Create Summary/Navigation Files
-- Update root `README.md` with link to `docs/INDEX.md` and `conversation_history/INDEX.md`
+- Update root `README.md` with link to `docs/INDEX.md` and `.fugue/history/INDEX.md`
 - Create `PROJECT_STRUCTURE.md` in root (explaining the new layout)
 - Create `ROADMAP.md` linking to all phase deliverables
 - Create `DOCUMENTATION_GUIDE.md` (how to navigate the documentation)
@@ -1256,7 +1256,7 @@ docs/.DS_Store
 ## 📋 Approval Checklist
 
 - [ ] Review folder structure for docs/
-- [ ] Review folder structure for conversation_history/
+- [ ] Review folder structure for .fugue/history/
 - [ ] Review folder structure for scripts/ and tests/
 - [ ] Confirm all file categorizations (NO deletions)
 - [ ] Approve branch/tranche/series naming scheme

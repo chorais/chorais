@@ -7,7 +7,7 @@ Complete guide to the reorganized Chorais project structure after cleanup.
 The Chorais project is now organized into five main areas:
 
 1. **docs/** — Documentation (798 files)
-2. **conversation_history/** — Session logs (429 files)
+2. **.fugue/history/** — Session logs (429 files)
 3. **scripts/** — Utilities (55 files)
 4. **tests/results/** — Test outputs (7 files)
 5. **Root** — Configuration and primary docs (README, CHANGELOG, config files)
@@ -103,14 +103,14 @@ See [docs/INDEX.md](docs/INDEX.md) for detailed documentation index.
 
 ---
 
-## conversation_history/ — Session Logs
+## .fugue/history/ — Session Logs
 
 **Purpose:** Organized conversation history and session logs grouped by series, branch, and component.
 
 **Structure:**
 
 ```
-conversation_history/
+.fugue/history/
 ├── INDEX.md                              # Master session index
 ├── BRANCH-0_core-runtime/                # Core runtime development (208 files)
 │   ├── INDEX.md
@@ -159,7 +159,7 @@ conversation_history/
 | HITL | 38 | Human-in-loop sessions |
 | Others | 8 | RC, regression, release planning |
 
-See [conversation_history/INDEX.md](conversation_history/INDEX.md) for detailed series index.
+See [.fugue/history/INDEX.md](.fugue/history/INDEX.md) for detailed series index.
 
 ---
 
@@ -233,7 +233,7 @@ These directories contain the active application code and are NOT reorganized.
 ### Quick Links
 
 1. **Documentation Overview** → [docs/INDEX.md](docs/INDEX.md)
-2. **Session Logs Overview** → [conversation_history/INDEX.md](conversation_history/INDEX.md)
+2. **Session Logs Overview** → [.fugue/history/INDEX.md](.fugue/history/INDEX.md)
 3. **Scripts Guide** → [scripts/README.md](scripts/README.md)
 4. **Test Results** → [tests/results/INDEX.md](tests/results/INDEX.md)
 5. **Project Plan** → [PROJECT_CLEANUP_PLAN_REVISED.md](PROJECT_CLEANUP_PLAN_REVISED.md)
@@ -244,10 +244,10 @@ These directories contain the active application code and are NOT reorganized.
 → [docs/phases/PHASE-8B/](docs/phases/PHASE-8B/)
 
 **Looking for CIET 2.9 tranche 5 sessions?**
-→ [conversation_history/CIET-2.9_cognition-engine-integration-tests/2.9.5_distributed-cognition/](conversation_history/CIET-2.9_cognition-engine-integration-tests/2.9.5_distributed-cognition/)
+→ [.fugue/history/CIET-2.9_cognition-engine-integration-tests/2.9.5_distributed-cognition/](.fugue/history/CIET-2.9_cognition-engine-integration-tests/2.9.5_distributed-cognition/)
 
 **Looking for BRANCH-0 X.5.5 orchestration logs?**
-→ [conversation_history/BRANCH-0_core-runtime/X5.5_orchestration-layer/](conversation_history/BRANCH-0_core-runtime/X5.5_orchestration-layer/)
+→ [.fugue/history/BRANCH-0_core-runtime/X5.5_orchestration-layer/](.fugue/history/BRANCH-0_core-runtime/X5.5_orchestration-layer/)
 
 **Looking for distributed consistency deliverables?**
 → [docs/deliverables/distributed-consistency/](docs/deliverables/distributed-consistency/)
@@ -259,7 +259,7 @@ These directories contain the active application code and are NOT reorganized.
 | Area | Files | Type |
 |------|-------|------|
 | docs/ | 798 | Documentation |
-| conversation_history/ | 429 | Session logs |
+| .fugue/history/ | 429 | Session logs |
 | scripts/ | 55 | Utilities |
 | tests/results/ | 7 | Test outputs |
 | Root | 8 | Config & primary docs |
@@ -288,7 +288,7 @@ These directories contain the active application code and are NOT reorganized.
 ## Next Steps
 
 1. Review documentation in [docs/INDEX.md](docs/INDEX.md)
-2. Explore session logs in [conversation_history/INDEX.md](conversation_history/INDEX.md)
+2. Explore session logs in [.fugue/history/INDEX.md](.fugue/history/INDEX.md)
 3. Check out scripts in [scripts/README.md](scripts/README.md)
 4. Refer to detailed phase/deliverable docs as needed
 

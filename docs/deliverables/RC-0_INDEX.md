@@ -176,10 +176,10 @@ Chorais already has:
 
 Track progress and decisions in:
 
-- `conversation_history/ECOS-ecosystem-expansion/` — ECOS session logs
-- `conversation_history/GOV-governance-integration/` — GOV session logs
-- `conversation_history/DX-developer-experience/` — DX session logs
-- `conversation_history/RC-release-candidate/` — RC stabilization logs
+- `.fugue/history/ECOS-ecosystem-expansion/` — ECOS session logs
+- `.fugue/history/GOV-governance-integration/` — GOV session logs
+- `.fugue/history/DX-developer-experience/` — DX session logs
+- `.fugue/history/RC-release-candidate/` — RC stabilization logs
 
 ---
 
@@ -192,7 +192,7 @@ Track progress and decisions in:
 | **Architectural Decisions** | `docs/adr/` (27 ADRs) |
 | **Phases & Deliverables** | `docs/phases/`, `docs/deliverables/` |
 | **Test Results** | `tests/results/` |
-| **Existing DX Work** | `conversation_history/HITL/` (CLI, debugger work to date) |
+| **Existing DX Work** | `.fugue/history/HITL/` (CLI, debugger work to date) |
 
 ---
 

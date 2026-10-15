@@ -1,13 +1,13 @@
 # Project Cleanup & Organization Plan (REVISED - WITH CONVERSATION_HISTORY)
 
 ## Executive Summary
-Your project has accumulated ~140 files in the root directory plus 255+ loose files in `conversation_history/`. This revised plan organizes **documentation, test files, and session logs only** into a clean folder structure suitable for GitHub publication, leveraging existing directory infrastructure and grouping files by branch/tranche/series name for better discoverability.
+Your project has accumulated ~140 files in the root directory plus 255+ loose files in `.fugue/history/`. This revised plan organizes **documentation, test files, and session logs only** into a clean folder structure suitable for GitHub publication, leveraging existing directory infrastructure and grouping files by branch/tranche/series name for better discoverability.
 
 **Key Principles:**
 - ✅ **NO FILES DELETED** - only moved or organized
 - ✅ **SAFETY FIRST** - Only touches documentation, markdown, test files, and conversation logs
 - ✅ **NO RUNTIME CODE REORGANIZED** - All Python/core application files in `chorais/`, `chord/`, `cognition/`, `sutarti/` remain untouched
-- ✅ **Preserve existing structure** - `docs/`, `fugue_docs/`, `archive/`, `conversation_history/`, source directories all preserved
+- ✅ **Preserve existing structure** - `docs/`, `fugue_docs/`, `archive/`, `.fugue/history/`, source directories all preserved
 - ✅ **Group by series** - Documentation files grouped into logical series folders
 - ✅ **Extend conversation_history** - Add subdirectories for each session series/branch/tranche
 - ✅ **Standardized naming** - Folder pattern: `SERIES_descriptive-name/` for easy recognition
@@ -18,7 +18,7 @@ Your project has accumulated ~140 files in the root directory plus 255+ loose fi
 
 **Existing directories in root:**
 - ✅ `docs/` - Well-organized documentation (26 subdirectories)
-- ✅ `conversation_history/` - Session logs already has CIET-2.10/, HITL/, RC-Journey/ (WILL EXTEND)
+- ✅ `.fugue/history/` - Session logs already has CIET-2.10/, HITL/, RC-Journey/ (WILL EXTEND)
 - ✅ `fugue_docs/` - Fugue-specific docs
 - ✅ `archive/` - Legacy/old content archive
 - ✅ `chorais/`, `chord/`, `cognition/`, `sutarti/` - **Source code directories (UNTOUCHED)**
@@ -126,9 +126,9 @@ docs/
         └── phase-8B.6-audit-run.txt
 ```
 
-### conversation_history/ (MAJOR EXPANSION - 255+ files organized by series)
+### .fugue/history/ (MAJOR EXPANSION - 255+ files organized by series)
 ```
-conversation_history/
+.fugue/history/
 ├── INDEX.md (master index of all 255+ sessions)
 ├── BRANCH-0_core-runtime/
 │   ├── INDEX.md
@@ -289,7 +289,7 @@ tests/
 | BATCH-G (G.1-G.6) | 17 | `docs/audits/BATCH-G/` | Markdown docs |
 | PHASE-8B (8B.2-8B.10) | 20 | `docs/phases/PHASE-8B/` | Markdown docs |
 | CEIT/CIET | 9 | `docs/audits/CEIT/` | Markdown docs |
-| HITL-3 (Batch F/G) | 21 | `conversation_history/HITL/` | Session logs |
+| HITL-3 (Batch F/G) | 21 | `.fugue/history/HITL/` | Session logs |
 | Distributed Consistency | 6 | `docs/deliverables/distributed-consistency/` | Markdown docs |
 | SLO & Stability | 4 | `docs/deliverables/slo-stability/` | Markdown docs |
 | Release Management | 3 | `docs/deliverables/release-management/` | Markdown docs |
@@ -337,7 +337,7 @@ tests/
 - ✅ Test output JSON files in root
 - ✅ Test utility Python files (test_*.py, debug_*.py, analyze_*.py, harness files)
 - ✅ Shell scripts for testing/auditing (*.sh)
-- ✅ Conversation history session log files (from conversation_history/)
+- ✅ Conversation history session log files (from .fugue/history/)
 
 **This cleanup does NOT touch:**
 - ❌ `chorais/` source directory
@@ -377,28 +377,28 @@ mkdir -p docs/diffs/{PHASE-4,PHASE-5,PHASE-5B,PHASE-6,PHASE-8B,specs}
 mkdir -p docs/references/{cli,outputs/regression-outputs,trees,audit}
 ```
 
-### Phase 1B: Create conversation_history/ Series Folders
+### Phase 1B: Create .fugue/history/ Series Folders
 ```bash
 # BRANCH-0 structure
-mkdir -p conversation_history/BRANCH-0_core-runtime/{X0-initial-tasks/{X.1-x2-ebnf-ir,X.3-x5-runtime-foundations,X.6-x8-runtime-integration},X5.5_orchestration-layer/{BASE,C20-C29},X6_ingestion-discovery/X6.0-X6.9,X7_compatibility-layer/X7-X7.2,X8_canonicalization-governance/{X8.8-5,X8.9-X8.18,second-pass-audit},XM_meta-phases/{mvp-validation,readiness-lockdown},X10_ecosystem-expansion/{X10-X10.8,X10n-advanced,provider-registry,persona-bundles,scena-library,cli-extensions,lsp-server,docs-site,example-gallery,onboarding},X11-X13_misc,agent-publishing,context-bundles,blueprints,developer-experience,ecosystem-expansion,provider-gateway,runtime-systems,scena-framework,agent-bundle-publishing}
+mkdir -p .fugue/history/BRANCH-0_core-runtime/{X0-initial-tasks/{X.1-x2-ebnf-ir,X.3-x5-runtime-foundations,X.6-x8-runtime-integration},X5.5_orchestration-layer/{BASE,C20-C29},X6_ingestion-discovery/X6.0-X6.9,X7_compatibility-layer/X7-X7.2,X8_canonicalization-governance/{X8.8-5,X8.9-X8.18,second-pass-audit},XM_meta-phases/{mvp-validation,readiness-lockdown},X10_ecosystem-expansion/{X10-X10.8,X10n-advanced,provider-registry,persona-bundles,scena-library,cli-extensions,lsp-server,docs-site,example-gallery,onboarding},X11-X13_misc,agent-publishing,context-bundles,blueprints,developer-experience,ecosystem-expansion,provider-gateway,runtime-systems,scena-framework,agent-bundle-publishing}
 
 # CIET-2.9 structure (21 tranches)
-for i in {1..21}; do mkdir -p "conversation_history/CIET-2.9_cognition-engine-integration-tests/2.9.${i}"_*; done
+for i in {1..21}; do mkdir -p ".fugue/history/CIET-2.9_cognition-engine-integration-tests/2.9.${i}"_*; done
 
 # SUTARTI structure
-mkdir -p conversation_history/SUTARTI_distributed-runtime/{engine/{communication,execution,distributed-service,registry,safety,verification},cluster,ir,scena,persona,security,registry,tool-and-memory,final-regression,governance-elevation}
+mkdir -p .fugue/history/SUTARTI_distributed-runtime/{engine/{communication,execution,distributed-service,registry,safety,verification},cluster,ir,scena,persona,security,registry,tool-and-memory,final-regression,governance-elevation}
 
 # Other series
-mkdir -p conversation_history/PERSONA_capability-routing/{capability-resolution-engine,routing-contract,safety-semantic-enforcement,verification-golden-dark-fastlane}
-mkdir -p conversation_history/B3_observability-milestone/{M1_unified-design,M2_unified-implementation,M3_unified-implementation,M4_tests-docs,M5_trace-viewer-fixes}
-mkdir -p conversation_history/VERIFICATION_safety-compliance/{c-refactor-semantic-renaming,c-safety-semantic-enforcement,c-verification-golden-dark-fastlane}
-mkdir -p conversation_history/COMPILER_regeneration/{ca-language-definition,cb-compiler-regeneration}
-mkdir -p conversation_history/REGRESSION_concerns/{ci-forward-concerns,detected-concerns-todo}
-mkdir -p conversation_history/RELEASE-V1.0_path/remaining-post-x
-mkdir -p conversation_history/general-misc/{runtime-system-audit,documentation-needs}
+mkdir -p .fugue/history/PERSONA_capability-routing/{capability-resolution-engine,routing-contract,safety-semantic-enforcement,verification-golden-dark-fastlane}
+mkdir -p .fugue/history/B3_observability-milestone/{M1_unified-design,M2_unified-implementation,M3_unified-implementation,M4_tests-docs,M5_trace-viewer-fixes}
+mkdir -p .fugue/history/VERIFICATION_safety-compliance/{c-refactor-semantic-renaming,c-safety-semantic-enforcement,c-verification-golden-dark-fastlane}
+mkdir -p .fugue/history/COMPILER_regeneration/{ca-language-definition,cb-compiler-regeneration}
+mkdir -p .fugue/history/REGRESSION_concerns/{ci-forward-concerns,detected-concerns-todo}
+mkdir -p .fugue/history/RELEASE-V1.0_path/remaining-post-x
+mkdir -p .fugue/history/general-misc/{runtime-system-audit,documentation-needs}
 
 # Extend HITL
-mkdir -p conversation_history/HITL/{BATCH-F,BATCH-G}
+mkdir -p .fugue/history/HITL/{BATCH-F,BATCH-G}
 ```
 
 ### Phase 1C: Create scripts/ & tests/results/ Folders
@@ -424,7 +424,7 @@ mkdir -p tests/results/{CEIT/{2.9.23,2.9.25},CIET/2.10.1,latest,schema-inventory
 - Move .sh scripts to `scripts/audit/`
 - Move test result .json files to `tests/results/` subdirectories
 
-### Phase 4: Reorganize conversation_history/ (255+ files)
+### Phase 4: Reorganize .fugue/history/ (255+ files)
 Move from root into organized series folders (PRESERVE ALL FILES):
 
 1. **BRANCH-0 files**: Move all `2026-03-*` through `2026-05-*` branch-0 files into appropriate X0, X5.5, X6, X7, X8, XM, X10, X11-X13, and feature-specific folders
@@ -445,15 +445,15 @@ Move from root into organized series folders (PRESERVE ALL FILES):
 - `docs/design/INDEX.md` - Design documentation index
 - `docs/deliverables/INDEX.md` - Feature deliverables index
 - `docs/references/INDEX.md` - Reference materials index
-- `conversation_history/INDEX.md` - Master conversation history index
-- `conversation_history/BRANCH-0_core-runtime/INDEX.md` - Branch-0 sessions by task series
-- `conversation_history/CIET-2.9_cognition-engine-integration-tests/INDEX.md` - Tranche directory
+- `.fugue/history/INDEX.md` - Master conversation history index
+- `.fugue/history/BRANCH-0_core-runtime/INDEX.md` - Branch-0 sessions by task series
+- `.fugue/history/CIET-2.9_cognition-engine-integration-tests/INDEX.md` - Tranche directory
 - Similar INDEX.md files for other series
 - `scripts/README.md` - Script descriptions and usage
 - `tests/results/INDEX.md` - Test result metadata
 
 ### Phase 6: Create Navigation & Summary Docs
-- Update root `README.md` with links to `docs/INDEX.md` and `conversation_history/INDEX.md`
+- Update root `README.md` with links to `docs/INDEX.md` and `.fugue/history/INDEX.md`
 - Create `PROJECT_STRUCTURE.md` explaining the new layout
 - Create `DOCUMENTATION_GUIDE.md` (how to navigate documentation)
 
@@ -462,7 +462,7 @@ Move from root into organized series folders (PRESERVE ALL FILES):
 # Add patterns for organized structure
 echo "# Temporary test artifacts
 tests/results/archive/
-conversation_history/.DS_Store
+.fugue/history/.DS_Store
 docs/.DS_Store" >> .gitignore
 ```
 
@@ -496,7 +496,7 @@ docs/.DS_Store" >> .gitignore
 ## ✅ Approval & Next Steps
 
 **Checklist:**
-- [ ] Review folder structure for docs/, conversation_history/, scripts/, tests/results/
+- [ ] Review folder structure for docs/, .fugue/history/, scripts/, tests/results/
 - [ ] Confirm all file categorizations
 - [ ] Approve branch/tranche/series naming scheme
 - [ ] Ready for Phase 1A (folder creation)
