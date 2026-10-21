@@ -25,7 +25,7 @@ def __getattr__(name: str):
         return value
 
     # Lazy compatibility fallback for legacy orchestration runtime symbols.
-    _legacy_surface_runtime = importlib.import_module(f"{__name__}.orchestration_surface_compatibility")
+    _legacy_surface_runtime = importlib.import_module(f"{__name__}.orchestration_surface")
 
     if hasattr(_legacy_surface_runtime, name):
         value = getattr(_legacy_surface_runtime, name)
@@ -100,7 +100,7 @@ from .stability_envelope_drift_detection import (
 )
 
 # Drift Detection Framework (Enhanced V1)
-from .drift_detection_framework import (
+from .drift_detection import (
     DriftObservation,
     DriftContext,
     DriftDetectionResult as DriftDetectionResultV1,
@@ -254,20 +254,6 @@ from .mcp import (
     parse_mcp_tool_response,
 )
 
-from .runtime_loop_v2 import RuntimeLoopV2, RuntimeLoopV2Error, RuntimeLoopV2Request, RuntimeLoopV2Result
-from .persona_gate_v2 import PersonaGateDecisionV2, PersonaGateErrorV2, PersonaGateV2
-from .routing_v2 import RouteEntryV2, RoutePlanV2, RoutingErrorV2, RoutingV2
-from .invocation_planner_v2 import InvocationPlanEntryV2, InvocationPlanV2, InvocationPlannerV2, InvocationPlanningErrorV2
-from .invocation_executor_v2 import (
-    InvocationExecutionErrorV2,
-    InvocationExecutionRecordV2,
-    InvocationExecutionReportV2,
-    InvocationExecutorV2,
-    ProviderInvokerV2,
-)
-from .state_transition_v2 import StateTransitionEngineV2, StateTransitionSnapshotV2
-from .sealing_v2 import SealedRuntimeArtifactsV2, SealingEngineV2
-from .distributed_hooks_v2 import DistributedHooksResultV2, DistributedRuntimeHooksV2
 from .runtime_debugger_v1 import (
     Breakpoint,
     BreakpointEngine,

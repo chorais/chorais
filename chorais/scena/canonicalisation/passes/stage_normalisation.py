@@ -8,7 +8,8 @@ Applies:
 - field normalisation (whitespace stripping)
 - origin flattening to ``CanonicalOrigin`` (§5.3)
 - minimal metadata stub (refined by X.5.3.2 MetadataNormalisationPass)
-- canonical ordering by ``stage.id`` lexicographically (§4.1)
+- canonical ordering by ``(source_order, name)`` — authored intent first,
+  name as deterministic tie-break (WU-2 §2.2 / S8, X.5.3.9)
 - canonical index assignment (0-based, post-sort)
 """
 
@@ -77,7 +78,7 @@ class StageNormalisationPass:
     canonically-identified, ordered ``CanonicalStage`` and replaces the
     seeded placeholder entries in ``ctx.canon_stage_index``.
 
-    Ordering: lexicographic by ``stage.id`` (§4.1).
+    Ordering: ``(source_order, name)`` — authored intent first (WU-2 §2.2/S8).
     Indices: 0-based, assigned after sort.
     """
 
@@ -86,8 +87,11 @@ class StageNormalisationPass:
     def run(self, ctx: CanonicalisationContext) -> None:
         """Apply stage normalisation in-place to *ctx*."""
         # --- Phase 1: build canonical stages from expanded sources ------------
+        # WU-2 §2.2 (S8/X6): the canonical index derives from authored intent.
+        # The shared GC ordering policy (X.5.3.9) orders the expanded stages by
+        # (source_order, name) before construction.
         raw: list[CanonicalStage] = []
-        for expanded_stage in ctx.expanded.stages:
+        for expanded_stage in sort_stages(ctx.expanded.stages):
             normalised_name = expanded_stage.name.strip()
             normalised_type = expanded_stage.type.strip()
             canonical_id = f"stage_{normalised_name}"
@@ -113,10 +117,7 @@ class StageNormalisationPass:
                 )
             )
 
-        # --- Phase 2: canonical ordering by id (§4.1 / R3) ------------------
-        raw = list(sort_stages(raw))
-
-        # --- Phase 3: assign canonical indices and overwrite context ---------
+        # --- Phase 2/3: assign canonical indices and overwrite context -------
         ctx.canon_stage_index.clear()
         for idx, stage in enumerate(raw):
             indexed = CanonicalStage(

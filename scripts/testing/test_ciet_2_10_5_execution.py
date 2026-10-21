@@ -763,7 +763,7 @@ All three run patterns executed deterministically:
 **Acceptance:** ✅ PASS (All acceptance criteria met)
 """
         
-        Path("conversation_history/CIET-2.10/multi-instance-execution-report.md").write_text(report)
+        Path(".fugue/history/CIET-2.10/multi-instance-execution-report.md").write_text(report)
     
     def _generate_manifest(self):
         """Generate multi-instance-manifest.md."""
@@ -860,7 +860,7 @@ Cross-instance consistency confirmed with ZERO_DRIFT status.
 **Acceptance Status:** ✅ PASS
 """
         
-        Path("conversation_history/CIET-2.10/multi-instance-manifest.md").write_text(manifest)
+        Path(".fugue/history/CIET-2.10/multi-instance-manifest.md").write_text(manifest)
     
     def _generate_drift_report(self):
         """Generate multi-instance-drift-report.md."""
@@ -1036,7 +1036,7 @@ No drift detected in any component.
 **Acceptance:** ✅ PASS (ZERO_DRIFT)
 """
         
-        Path("conversation_history/CIET-2.10/multi-instance-drift-report.md").write_text(report)
+        Path(".fugue/history/CIET-2.10/multi-instance-drift-report.md").write_text(report)
 
 
 def main():

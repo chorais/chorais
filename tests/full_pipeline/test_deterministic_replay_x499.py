@@ -82,7 +82,7 @@ class TestDeterministicReplayX499(unittest.TestCase):
         assert_replay_snapshot_matches_expected_output(snapshot1, "replay_snapshot")
 
         self.assertEqual(
-            [r.stage.stage_type for r in run1.decision.stage_results],
+            [r.stage.phase for r in run1.decision.stage_results],
             ["ingress", "safety", "governor", "provider", "memory", "persona", "cluster", "finalize"],
         )
 

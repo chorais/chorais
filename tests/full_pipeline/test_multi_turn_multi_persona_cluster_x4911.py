@@ -266,8 +266,8 @@ class TestMultiTurnMultiPersonaClusterX4911(unittest.TestCase):
             provider_outputs.append(provider_output)
             
             # Collect stage results
-            stage_types = [result.stage.stage_type for result in run.decision.stage_results]
-            stage_results_lists.append(stage_types)
+            phases = [result.stage.phase for result in run.decision.stage_results]
+            stage_results_lists.append(phases)
             
             # Verify payload structure
             payload = run.payload

@@ -43,13 +43,13 @@ class OrchestratorErrorHandler:
         exception: Exception,
     ) -> OrchestratorError:
         scena_name = self._resolve_scena_name(context)
-        stage_type = stage.stage_type
-        subsystem_meta = self._subsystem_metadata_snapshot(context, stage_type)
+        phase = stage.phase
+        subsystem_meta = self._subsystem_metadata_snapshot(context, phase)
         continuation_policy = self.continuation_policy(context)
 
         mapped_error_type = (
-            stage_type
-            if stage_type in {
+            phase
+            if phase in {
                 "ingress",
                 "safety",
                 "governor",
@@ -67,7 +67,7 @@ class OrchestratorErrorHandler:
             stage=stage.name,
             metadata={
                 "exception_type": type(exception).__name__,
-                "stage_type": stage_type,
+                "phase": phase,
                 "scena_name": scena_name,
                 "subsystem_metadata": subsystem_meta,
                 "continuation_policy": continuation_policy,
@@ -75,20 +75,20 @@ class OrchestratorErrorHandler:
             timestamp=self.clock.now(),
         )
 
-    def should_halt(self, stage_type: str, error: OrchestratorError) -> bool:
+    def should_halt(self, phase: str, error: OrchestratorError) -> bool:
         policy = error.metadata.get("continuation_policy", {})
         if not isinstance(policy, Mapping):
             policy = {}
 
-        if stage_type in {"ingress", "safety", "governor", "finalize", "unknown"}:
+        if phase in {"ingress", "safety", "governor", "finalize", "unknown"}:
             return True
-        if stage_type == "provider":
+        if phase == "provider":
             return not bool(policy.get("continue_on_provider_error", False))
-        if stage_type == "memory":
+        if phase == "memory":
             return not bool(policy.get("continue_on_memory_error", False))
-        if stage_type == "persona":
+        if phase == "persona":
             return not bool(policy.get("continue_on_persona_error", False))
-        if stage_type == "cluster":
+        if phase == "cluster":
             return not bool(policy.get("continue_on_cluster_error", False))
         return True
 
@@ -114,7 +114,7 @@ class OrchestratorErrorHandler:
 
             snapshot = {
                 "scena_name": self._resolve_scena_name(context),
-                "stage_type": stage.stage_type,
+                "phase": stage.phase,
                 "metadata_keys": sorted(metadata.keys()),
             }
             record = _EscalationRecord(
@@ -159,11 +159,11 @@ class OrchestratorErrorHandler:
                             defaults[key] = bool(policy_meta[key])
         return defaults
 
-    def _subsystem_metadata_snapshot(self, context: Any, stage_type: str) -> dict[str, Any]:
+    def _subsystem_metadata_snapshot(self, context: Any, phase: str) -> dict[str, Any]:
         metadata = getattr(context, "metadata", None)
         if not isinstance(metadata, Mapping):
             return {}
-        subsystem = metadata.get(stage_type)
+        subsystem = metadata.get(phase)
         if isinstance(subsystem, Mapping):
             return self._sanitize_mapping(subsystem)
         return {}

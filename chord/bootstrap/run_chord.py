@@ -60,6 +60,7 @@ from chorais.runtime.governance_defaults import (
 )
 from chorais.runtime.runtime_classes import (
     build_runtime_steps_from_plan,
+    canonical_error,
     CapabilityProfile,
     NextStep,
     PersonaRuntimeContext,
@@ -243,8 +244,9 @@ class _GovernedBootstrapStageExecutor:
         governance, governance_error = _resolve_unified_bootstrap_governance(context)
         if governance is None:
             assert governance_error is not None
-            error = self._canonical_error(
+            error = canonical_error(
                 code=str(governance_error.get("code", "bootstrap.governance.missing_metadata")),
+                origin="bootstrap_governance",
                 message=str(governance_error.get("message", "Governance metadata is required but missing")),
                 metadata={"stage_id": stage_id, "reason": governance_error.get("reason", "missing_metadata"), **dict(governance_error.get("details", {}))},
             )
@@ -263,8 +265,9 @@ class _GovernedBootstrapStageExecutor:
         governor_context = _bootstrap_governor_runtime_context(context, usage)
         governance_decision = self.governor_runtime.check_and_gate(governor_context, usage)
         if not governance_decision.is_allowed:
-            error = self._canonical_error(
+            error = canonical_error(
                 code="bootstrap.governance.execution_denied",
+                origin="bootstrap_governance",
                 message=f"Governance denied stage execution: {governance_decision.reason}",
                 metadata={
                     "stage_id": stage_id,
@@ -277,19 +280,6 @@ class _GovernedBootstrapStageExecutor:
         # Governance checks passed - delegate to real executor
         # (All governance gates have been validated above; execution is authorized)
         return self.stage_executor.execute(context, plan, state, stage_id)
-
-    @staticmethod
-    def _canonical_error(code: str, message: str, metadata: dict[str, Any] | None = None) -> dict[str, Any]:
-        """Create a canonical error object."""
-        return {
-            "code": code,
-            "message": message,
-            "severity": "error",
-            "origin": "bootstrap_governance",
-            "metadata": metadata or {},
-        }
-
-
 
 @dataclass(slots=True)
 class _GovernedBootstrapTransitionRouter:
@@ -323,7 +313,6 @@ class _GovernedBootstrapTransitionRouter:
             key=lambda t: (getattr(t, "priority", 0), getattr(t, "transition_id", "")),
         )
 
-        # --- Authoritative precedence arbitration for outgoing transitions ---
         if len(ordered) > 1:
             signals: list[EvaluatorSignal] = []
             for t in ordered:
@@ -393,8 +382,10 @@ class _GovernedBootstrapTransitionRouter:
                     },
                 )
             next_stage_id = str(getattr(dominant_transition, "to_stage_id", ""))
+            selected_transition = dominant_transition
         else:
             next_stage_id = str(getattr(ordered[0], "to_stage_id", ""))
+            selected_transition = ordered[0]
 
         if not next_stage_id:
             return NextStep(kind="terminate_error", termination_reason="invalid_transition")
@@ -428,7 +419,17 @@ class _GovernedBootstrapTransitionRouter:
                     },
                 )
 
-        return NextStep(kind="next_stage", next_stage_id=next_stage_id)
+        # WU-6 (A5/D5): attribute the executed transition so the runtime loop's
+        # canonical state-advance digest chain can record the lossless carrier
+        # (predicate IR + priority) of the transition the router selected.
+        return NextStep(
+            kind="next_stage",
+            next_stage_id=next_stage_id,
+            routing_metadata={
+                "transition_id": str(getattr(selected_transition, "transition_id", "") or ""),
+                "route_kind": "bootstrap",
+            },
+        )
 
 
 

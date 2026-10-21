@@ -1,4 +1,5 @@
 {
+  "entry_stage": "stage_A",
   "errors": [
     {
       "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
@@ -61,7 +62,7 @@
       "severity": "error"
     }
   ],
-  "hash": "0c53de206950e805286b0536983908bb3cd18c480a1fa64037d523845f0dd59b",
+  "hash": "47f11727e5fc9a21174cd4690179458bc47322ffa0a992f55dfa6588deddb454",
   "metadata": {
     "errors": [],
     "schema": null,
@@ -69,7 +70,7 @@
   },
   "name": "Transitions",
   "scena_id": "",
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "stages": [
     {
       "config": {
@@ -370,7 +371,7 @@
         "source_type": "ast"
       },
       "to": "B",
-      "type": "goto"
+      "type": "always"
     },
     {
       "condition": "should_finish",

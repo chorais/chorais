@@ -458,7 +458,7 @@ class CIET2104Harness:
         print("CIET-2.10.4 — Artefact Generation")
         print("=" * 80)
 
-        output_dir = Path("conversation_history/CIET-2.10")
+        output_dir = Path(".fugue/history/CIET-2.10")
         output_dir.mkdir(parents=True, exist_ok=True)
 
         # Artefact 1: Test Suite

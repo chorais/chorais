@@ -1,0 +1,59 @@
+ok, lets reposition what our RC journey is going to be :
+1) A cooldown (not freeze) for the internal foundations - what we're currently aiming for with CIET-2.10
+- This stipulates the core engines, systems, subsystems and components are in a position to be alpha (not RC tested)
+- We use this to confirm that the system holds up and is capable of being 'run'
+- Chord files should be loadable, with approriate errors displayed when the chord syntax is incorrect
+- Local Chorais - the simple 'why is the sky blue?' represented via chord, must be able to be run against a local ollama instance and the result displayed to the user - this represents the absolute minimum of a running chorais system - no arbitrations, no clusters, no memory storage, no pipes, no chains, no transformation, etc
+- Single instance Sutarti, the distributed endpoint system must be able to wrapper a local instance of chorais and then the same 'why is the sky blue?' chord be 'posted' or if necessary loaded at startup and then called, over an endpoint to the sutarti instance , invoked and the the response sent back, initially this should be callable without a user or authentication. Meaning I can run this via a siimple curl command, and test the basic flow without needing any specific setup.
+- Multi instance -  Two sutarti instances should be startable on the same machine using different ports
+- Distributed registry - The two sutarti instances should be able to register with each other and recognize each other as part of a distributed system. This will allow for basic communication and coordination between the instances.
+- Presence UI - Display the presence user interface to display the status and presence of the sutarti instances, allowing users to see which instances are currently active and available for communication.
+
+All of these things should be startable by a user - it is this point where Chorais brings in 'human-in-the-loop' and the user can see the system is running and can interact with it. The user should be able to see the status of the system, including any errors or issues that may arise, and be able to take appropriate action to resolve them.
+
+At this point we will have a basic but functional RC environment that allows us to test the core functionalities of our system. The next steps will involve:
+
+2) Base testing remediaL actions:
+From the initial human uat testing, we will identify any issues or bugs that need to be addressed. This will involve:
+- Implementing remaining error handling and logging mechanisms to ensure that any issues can be easily identified and resolved.
+- Testing support for both chord lite & complex chord files and ensuring that they can be executed correctly
+- Testing support for user authentication and authorization to secure the endpoints and ensure that only authorized users can access the system.
+- Implementing any necessary fixes or improvements based on the feedback received from the initial testing phase.
+- Ensuring that multi instances and distributed support are functioning correctly and that the system can handle multiple instances running simultaneously without issues.
+
+3) Ecosystem integration and advanced features:
+Once the base testing and remediation actions have been completed, we will move on to integrating the system with other components of the ecosystem and implementing advanced features. This will involve:
+- Integrating with external services and APIs to enhance the functionality of the system and provide additional capabilities.
+- Implementing advanced features such as data transformation, chaining, and memory storage to enable more complex workflows and use cases.
+- Conducting performance testing and optimization to ensure that the system can handle high loads and perform efficiently under various conditions.
+
+This includes broadening the integration layer to support more complex interactions and workflows, as well as ensuring that the system can scale effectively to meet the needs of users, and ensuring we have enough AI providers, storage systems, persistent memory, output areas and all the std library pipes/chains and variable/field support and transformations to support the full range of use cases we anticipate.
+
+4) Governance and compliance:
+As we move towards a more mature and feature-rich system, it is important to implement governance and compliance measures to ensure that the system operates within legal and regulatory frameworks. We already have a large ruleset and  governance framework in place, but we will need to ensure that it is fully integrated into the system and that all components adhere to the established guidelines. Governance rules have to be playable and testable.'
+
+At theis point we can move to:
+
+5) Release Candidate (RC) testing and validation:
+- Conducting thorough testing and validation of the system to ensure that it meets the requirements and expectations of users and stakeholders.
+- Performing user acceptance testing (UAT) to gather feedback and identify any remaining issues or areas for improvement.
+- Finalizing documentation and user guides to provide clear instructions and guidance for users on how to effectively utilize the system.
+- Preparing for the official release of the system, including any necessary marketing and communication efforts to inform users and stakeholders of the upcoming release.
+
+Section 5 was originally slated as tranche CIET-2.9.10.
+
+Given the size of this work. I suggest we reframe the release candidate journey into a more structured and phased approach, allowing for better management of tasks and clearer milestones. This will help ensure that each phase is completed thoroughly before moving on to the next, reducing the risk of overlooking critical issues.
+We finish the overall CIET branch with CIET-2.9.25 amending CIET-2.9-25 scope to look at finalising the cooling (not freeze) of the core system foundation completed so far in the CIET-2.9 tranche
+
+From here we create a number of new and independent tranches that we can detail later, with the last one being the release candidate:
+---
+HITL-1.0.0 - Human-in-the-loop testing and validation, the primary focus is on testing and validating the foundation cooldown state, based on all tranches and branches up to this point, while also focusing on user interaction and feedback to ensure the system meets user needs and expectations - there will likely be a number of sub-branches under this to address specific areas of testing and validation, such as user interface testing, workflow testing, and performance testing, alongside any necessary bug fixes or improvements identified during the testing process.
+---
+ECOS-1.0.0 - Ecosystem integration and advanced features, focusing on integrating the system with external services and implementing advanced functionalities. This will involve testing and validating the integration points, ensuring that the system can effectively communicate and interact with other components of the ecosystem, and implementing any necessary enhancements or optimizations to support complex workflows and use cases. It will also mean that coreintrefaces may alter based on the expansion of the ecosystem and the addition of new features, requiring careful consideration and testing to ensure compatibility and stability.
+This will also test the plugin and extension framework, ensuring that third-party developers can create and integrate their own plugins and extensions into the system, expanding its capabilities and providing additional value to users. This will involve testing the plugin architecture, validating the functionality of existing plugins, and providing documentation and support for developers to create their own plugins.
+---
+GOV-1.0.0 - Governance and compliance, focusing on ensuring that the system adheres to established governance rules and compliance requirements. This will involve testing and validating the governance framework, ensuring that all components of the system operate within legal and regulatory frameworks, and implementing any necessary changes or improvements to ensure compliance. It will also involve providing documentation and guidance for users on how to adhere to governance rules and best practices when using the system.
+---
+Finally, we will have the RC-1.0.0 tranche, which will focus on the final release candidate testing and validation, ensuring that the system is stable, reliable, and ready for release. This will involve conducting thorough testing and validation of the system, addressing any remaining issues or bugs
+---
+Each of these branches will have its own set of tasks, milestones, and deliverables and possible sub branches, allowing for a more organized and structured approach to the release candidate journey. By breaking down the work into smaller, manageable phases, we can ensure that each aspect of the system is thoroughly tested and validated before moving on to the next phase, ultimately leading to a more robust and reliable release candidate.

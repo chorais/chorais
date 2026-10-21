@@ -62,7 +62,7 @@ class TestMetadataVolumeStressX4913(unittest.TestCase):
 
         self.assertTrue(run.decision.is_allowed)
         self.assertEqual(
-            [result.stage.stage_type for result in run.decision.stage_results],
+            [result.stage.phase for result in run.decision.stage_results],
             ["ingress", "safety", "governor", "provider", "memory", "persona", "cluster", "finalize"],
         )
 

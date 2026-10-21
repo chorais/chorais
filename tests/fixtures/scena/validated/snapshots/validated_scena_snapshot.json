@@ -293,52 +293,6 @@
       },
       "index": 0,
       "metadata": {
-        "errors": [],
-        "schema": {
-          "additionalProperties": true,
-          "defaults": {
-            "mode": "safe",
-            "policy": "default_policy"
-          },
-          "properties": {
-            "a": {
-              "type": "object"
-            },
-            "mode": {
-              "default": "safe",
-              "type": "string"
-            },
-            "policy": {
-              "default": "default_policy",
-              "type": "string"
-            },
-            "z": {
-              "type": "number"
-            }
-          },
-          "type": "object"
-        },
-        "values": {
-          "a": {
-            "k1": 1,
-            "k2": 2
-          },
-          "engine_version": "1.0.0",
-          "mode": "strict",
-          "policy": "default_policy",
-          "z": 9
-        }
-      },
-      "name": "alpha",
-      "schema": null,
-      "type": "persona"
-    },
-    {
-      "config": {
-        "kind": "persona"
-      },
-      "index": 1,
-      "metadata": {
         "errors": [
           {
             "ast_path": [
@@ -408,42 +362,32 @@
       },
       "name": "beta",
       "schema": null,
+      "source_order": 0,
       "type": "persona"
-    }
-  ],
-  "transitions": [
+    },
     {
-      "condition": null,
-      "error": null,
-      "from_": "alpha",
-      "index": 0,
-      "is_valid": true,
-      "kind": "default",
+      "config": {
+        "kind": "persona"
+      },
+      "index": 1,
       "metadata": {
-        "errors": [
-          {
-            "ast_path": [
-              "scena",
-              "transitions",
-              "alpha:beta",
-              "metadata",
-              "a"
-            ],
-            "code": "SCENA_METADATA_TYPE_MISMATCH",
-            "message": "Field 'a': expected number, got dict",
-            "origin": null,
-            "semantic_path": null,
-            "severity": "error",
-            "suggested_fix": "Change 'a' to a number value"
-          }
-        ],
+        "errors": [],
         "schema": {
           "additionalProperties": true,
+          "defaults": {
+            "mode": "safe",
+            "policy": "default_policy"
+          },
           "properties": {
             "a": {
-              "type": "number"
+              "type": "object"
             },
-            "k": {
+            "mode": {
+              "default": "safe",
+              "type": "string"
+            },
+            "policy": {
+              "default": "default_policy",
               "type": "string"
             },
             "z": {
@@ -458,19 +402,23 @@
             "k2": 2
           },
           "engine_version": "1.0.0",
-          "k": "v",
           "mode": "strict",
           "policy": "default_policy",
           "z": 9
         }
       },
-      "to": "beta"
-    },
+      "name": "alpha",
+      "schema": null,
+      "source_order": 1,
+      "type": "persona"
+    }
+  ],
+  "transitions": [
     {
       "condition": "stages.alpha.ready == true",
       "error": null,
       "from_": "beta",
-      "index": 1,
+      "index": 0,
       "is_valid": true,
       "kind": "default",
       "metadata": {
@@ -529,7 +477,63 @@
           "z": 2
         }
       },
+      "source_order": 0,
       "to": "alpha"
+    },
+    {
+      "condition": null,
+      "error": null,
+      "from_": "alpha",
+      "index": 1,
+      "is_valid": true,
+      "kind": "default",
+      "metadata": {
+        "errors": [
+          {
+            "ast_path": [
+              "scena",
+              "transitions",
+              "alpha:beta",
+              "metadata",
+              "a"
+            ],
+            "code": "SCENA_METADATA_TYPE_MISMATCH",
+            "message": "Field 'a': expected number, got dict",
+            "origin": null,
+            "semantic_path": null,
+            "severity": "error",
+            "suggested_fix": "Change 'a' to a number value"
+          }
+        ],
+        "schema": {
+          "additionalProperties": true,
+          "properties": {
+            "a": {
+              "type": "number"
+            },
+            "k": {
+              "type": "string"
+            },
+            "z": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "values": {
+          "a": {
+            "k1": 1,
+            "k2": 2
+          },
+          "engine_version": "1.0.0",
+          "k": "v",
+          "mode": "strict",
+          "policy": "default_policy",
+          "z": 9
+        }
+      },
+      "source_order": 1,
+      "to": "beta"
     }
   ],
   "version": "1.0.0"

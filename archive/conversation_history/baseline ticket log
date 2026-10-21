@@ -1,0 +1,103 @@
+# Branch <tbd> - Task <tbd>: Ticket Track (Baseline)
+
+Date: March 28, 2026
+Status: Baseline scaffold created (awaiting ticket preamble)
+
+## Log Maintenance Protocol (Standard)
+
+Apply this protocol to each task/session log using this scaffold:
+- At ticket intake:
+  - Add or update the Ticket Intake row.
+  - Capture dependencies and explicit exit criteria.
+- At ticket completion:
+  - Add a completion delta with requirement coverage.
+  - Log implementation summary with changed files/modules.
+  - Log validation evidence with test deltas and cumulative totals.
+- At session close:
+  - Reconcile intake statuses against implemented outcomes.
+  - Update Decision Log with new architectural or policy commitments.
+  - Update gap/opportunity analysis using baseline comparison tags:
+    - Matched baseline assumptions
+    - Intentional divergence
+    - Unintentional divergence
+    - Residual gap and next-action proposal
+
+Non-negotiable fields per completed ticket:
+- Requirement coverage
+- Implementation summary
+- Validation evidence
+- Residual gap (if any)
+
+## Task Purpose
+Capture Task <tbd> planning assumptions, ticket-by-ticket execution, and end-of-task gap analysis.
+
+## Input Status
+- Ticket preamble: pending from user.
+- Ticket list: pending from user.
+
+## Read-Only Starting Design Breakdown (Pre-Preamble)
+
+This section is intentionally read-only baseline context. It records assumptions before ticket execution and will be compared against final implementation outcomes.
+
+### Baseline Assumptions (Pre-Preamble)
+- Task 9 will include a multi-ticket sequence requiring implementation and regression validation.
+- Tickets are expected to include explicit acceptance criteria and measurable outcomes.
+- Each ticket should be logged with: requirement coverage, implementation summary, and validation evidence.
+
+### Baseline Design Frame (Pre-Preamble)
+- Scope decomposition:
+  - Ticket intake and requirement mapping.
+  - Implementation with smallest safe change set per ticket.
+  - Targeted tests then full regression as needed.
+  - Documentation updates after each completed ticket.
+- Quality controls:
+  - Deterministic behavior where applicable.
+  - Typed/explicit diagnostics for policy failures.
+  - Backward compatibility unless ticket explicitly changes behavior.
+
+### Baseline Risks to Compare Later
+- Requirement drift between stated ticket intent and implemented behavior.
+- Coverage drift where parser/IR/effective/runtime layers are not all validated.
+- Documentation drift where ledger language lags implementation semantics.
+
+### Final Comparison Template (for End-of-Task Recommendations)
+- What matched baseline assumptions:
+- What diverged intentionally:
+- What diverged unexpectedly:
+- Residual gaps by severity:
+- Recommendations:
+
+## Ticket Ledger (Task tbd)
+
+Use one section per ticket as it arrives.
+
+Template:
+### x.y - <Ticket Title>
+Status: Not started
+
+Goal coverage:
+- 
+
+Implementation summary:
+- 
+
+Validation:
+- 
+
+Notes:
+- 
+
+## Session Log (Task <tbd>)
+
+### 2026-03-28 - Task <tbd> Baseline Initialization
+- Created Task 9 history scaffold.
+- Added read-only pre-preamble design baseline.
+- Prepared ticket ledger and execution log sections for incremental updates.
+
+## Current Task <tbd> Status
+
+Completed tickets:
+- None.
+
+Open/deferred:
+- Waiting for Task #<tbd> preamble and first ticket.

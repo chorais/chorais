@@ -15,7 +15,7 @@ Following: tests/unit/test_stability_envelope_x27.py patterns
 
 import pytest
 from datetime import datetime, timezone
-from chorais.runtime.drift_detection_framework import (
+from chorais.runtime.drift_detection import (
     DriftObservation, DriftContext, DriftDetectionResult, DriftType, DriftSeverity, DriftCategory,
     SchemaVersionDriftDetector, RoutingPlanDriftDetector, CertificationDriftDetector,
     ProvenanceDriftDetector, FastlaneDriftDetector, DistributedConsistencyDriftDetector,

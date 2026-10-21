@@ -9,28 +9,19 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from chorais.scena.ast import MetadataAST, StageAST, TransitionAST
+from chorais.scena.ast import AUTHORED_TRANSITION_KINDS, MetadataAST, TransitionAST
 from chorais.scena.errors import ScenaValidationError
-from chorais.scena.validated import ValidatedMetadata, ValidatedTransition
+from chorais.scena.validated import ValidatedMetadata, ValidatedTransition, _authored_source_order
 from chorais.scena.validation.errors import error
 from chorais.scena.validation.schemas import validate_metadata_schema
 from chorais.scena.validation.utils import is_string, sort_transitions
 
 from chorais.scena.validation.passes import ValidationPass
 
-_ALLOWED_TRANSITION_KINDS = {"persona", "cluster", "custom", "memory", "tool"}
-
 
 def _transition_path(transition: TransitionAST, *suffix: str) -> tuple[str, ...]:
     edge = f"{transition.from_}:{transition.to}"
     return ("scena", "transitions", edge, *suffix)
-
-
-def _stage_kind(stage: StageAST) -> str:
-    declared = str(stage.config.get("kind") or stage.config.get("category") or "").strip()
-    if declared:
-        return declared
-    return stage.type
 
 
 def validate_condition_syntax(condition: str) -> tuple[bool, str | None]:
@@ -93,7 +84,7 @@ class TransitionValidationPass(ValidationPass):
 
         validated_transitions: list[ValidatedTransition] = []
 
-        for transition in ctx.ast.transitions:
+        for position, transition in enumerate(ctx.ast.transitions):
             transition_errors: list[ScenaValidationError] = []
             metadata_errors: list[ScenaValidationError] = []
 
@@ -118,32 +109,27 @@ class TransitionValidationPass(ValidationPass):
                     )
                 )
 
-            from_kind = _stage_kind(from_stage) if from_stage is not None else ""
-            to_kind = _stage_kind(to_stage) if to_stage is not None else ""
-
             if from_stage is not None and to_stage is not None:
-                # J.3 (4B.2): Transition legality is by membership, not equality.
-                # Stages relate by execution order and concurrency, not type sameness.
-                if from_kind not in _ALLOWED_TRANSITION_KINDS:
+                # A3/R5 (WU-2 §4.1): edge-kind legality replaces the stage-
+                # category membership set. The legal-edge matrix over (source
+                # category, target category, predicate) is total over the
+                # closed Axis-1 categories — every category pair is legal — so
+                # the only restrictive axis is the edge's authored kind.
+                # Stage categories (incl. "provider", retained per ADR-0094
+                # Open Item 2) never gate a transition.
+                if transition.kind not in AUTHORED_TRANSITION_KINDS:
                     transition_errors.append(
                         error(
                             "SCENA_TRANSITION_ILLEGAL",
                             (
-                                f"Illegal transition kind '{from_kind}' for "
+                                f"Illegal transition kind '{transition.kind}' for "
                                 f"'{transition.from_}:{transition.to}'"
                             ),
                             ast_path=_transition_path(transition),
-                        )
-                    )
-                if to_kind not in _ALLOWED_TRANSITION_KINDS:
-                    transition_errors.append(
-                        error(
-                            "SCENA_TRANSITION_ILLEGAL",
-                            (
-                                f"Illegal transition kind '{to_kind}' for "
-                                f"'{transition.from_}:{transition.to}'"
+                            fix=(
+                                "Use one of the closed authored kinds: "
+                                "goto, when, on_error, default"
                             ),
-                            ast_path=_transition_path(transition),
                         )
                     )
 
@@ -222,6 +208,10 @@ class TransitionValidationPass(ValidationPass):
                     ),
                     is_valid=len(hard_errors) == 0,
                     error=hard_errors[0] if hard_errors else None,
+                    source_order=_authored_source_order(
+                        transition.metadata.values if transition.metadata else None,
+                        position,
+                    ),
                 )
             )
 

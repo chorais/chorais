@@ -163,14 +163,14 @@ def _signal():
 
 def _graph_config(*, provider_fallback: bool = False, include_custom_stage: bool = False):
     stages = [
-        {"name": "ingress", "stage_type": "ingress"},
-        {"name": "safety", "stage_type": "safety"},
-        {"name": "governor", "stage_type": "governor"},
-        {"name": "provider", "stage_type": "provider"},
-        {"name": "memory", "stage_type": "memory"},
-        {"name": "persona", "stage_type": "persona", "metadata": {"transition_to": "Persona@B"}},
-        {"name": "cluster", "stage_type": "cluster", "metadata": {"transition_to": "Cluster@B"}},
-        {"name": "finalize", "stage_type": "finalize"},
+        {"name": "ingress", "phase": "ingress"},
+        {"name": "safety", "phase": "safety"},
+        {"name": "governor", "phase": "governor"},
+        {"name": "provider", "phase": "provider"},
+        {"name": "memory", "phase": "memory"},
+        {"name": "persona", "phase": "persona", "metadata": {"transition_to": "Persona@B"}},
+        {"name": "cluster", "phase": "cluster", "metadata": {"transition_to": "Cluster@B"}},
+        {"name": "finalize", "phase": "finalize"},
     ]
     transitions = {
         "ingress": ["safety"],
@@ -184,12 +184,12 @@ def _graph_config(*, provider_fallback: bool = False, include_custom_stage: bool
     }
 
     if include_custom_stage:
-        stages.insert(5, {"name": "moderator", "stage_type": "moderator", "rank": 4})
+        stages.insert(5, {"name": "moderator", "phase": "moderator", "rank": 4})
         transitions["provider"] = ["moderator"]
         transitions["moderator"] = ["memory"]
 
     if provider_fallback:
-        stages.insert(4, {"name": "provider_fallback", "stage_type": "provider", "order": 1})
+        stages.insert(4, {"name": "provider_fallback", "phase": "provider", "order": 1})
         transitions["provider"] = ["provider_fallback"]
         transitions["provider_fallback"] = ["memory"]
 
@@ -483,7 +483,7 @@ class TestOrchestratorCrossSubsystemProgressionX486(unittest.TestCase):
             clock = FixedClock(fixed_time)
 
             def custom_handler(context, stage, signal):
-                calls.append(stage.stage_type)
+                calls.append(stage.phase)
                 context.metadata.setdefault("moderator", {})["text"] = signal.text
                 return {"is_success": True, "decision": "allow"}
 

@@ -493,6 +493,7 @@ class ExpansionApplicationPass:
             metadata=ExpandedMetadata(values=next_metadata_values, origin=next_metadata_origin),
             origin=next_origin,
             index=base_stage.index,
+            source_order=base_stage.source_order,
         )
 
     def _instantiate_body_stages(
@@ -548,6 +549,9 @@ class ExpansionApplicationPass:
                 metadata=ExpandedMetadata(values=metadata, origin=origin),
                 origin=origin,
                 index=None,
+                # Expansion-body stages carry their authored position within the
+                # expansion body as source_order (WU-2 §2.2 / S8).
+                source_order=index,
             )
             ctx.set_stage(expanded)
             local_to_global[local_name] = concrete_name
@@ -626,6 +630,9 @@ class ExpansionApplicationPass:
                 metadata=ExpandedMetadata(values=metadata_values, origin=origin),
                 origin=origin,
                 index=None,
+                # Expansion-body transitions carry their authored position within
+                # the expansion body as source_order (WU-2 §2.2 / S8).
+                source_order=index,
             )
             ctx.set_transition(transition)
             transition_names.append(f"{from_stage}->{to_stage}")

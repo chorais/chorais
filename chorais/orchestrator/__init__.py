@@ -12,7 +12,7 @@ from .models import (
     OrchestratorStage,
     OrchestratorStageError,
     OrchestratorStageResult,
-    OrchestratorStageType,
+    OrchestratorPhase,
     OrchestratorTransitionError,
 )
 
@@ -30,6 +30,6 @@ __all__ = [
     "OrchestratorStage",
     "OrchestratorStageError",
     "OrchestratorStageResult",
-    "OrchestratorStageType",
+    "OrchestratorPhase",
     "OrchestratorTransitionError",
 ]

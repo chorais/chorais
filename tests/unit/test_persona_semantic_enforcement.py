@@ -2,16 +2,11 @@ from __future__ import annotations
 
 import unittest
 
-from chord.pipeline_v2.types import (
-    CapabilityMetadataV2,
-    DeterminismMetadataV2,
-    DistributedLineageV2,
-    EffectiveScenaIRv2,
-    MetadataV2,
-    PersonaMetadataV2,
-    ScenaIRv2,
-)
 from chorais.persona import (
+    PersonaCapabilitySurface,
+    PersonaDistributedSurface,
+    PersonaMetadataSurface,
+    PersonaScenaIRSurface,
     CapabilityBindings,
     PersonaCapabilityResolutionEngine,
     PersonaRouteEdge,
@@ -49,54 +44,40 @@ def _graph() -> PersonaRoutingGraph:
     )
 
 
-def _ir_v2() -> ScenaIRv2:
-    return ScenaIRv2(
+def _ir() -> PersonaScenaIRSurface:
+    return PersonaScenaIRSurface(
         name="SafetyFlow",
         version="1.0",
         entry_stage_id=None,
         run_target="Flow@1.0",
         stages=(),
-        metadata=MetadataV2(schema_version="effective-ir-v2/1.0"),
-        persona=PersonaMetadataV2(persona_id="persona.root@1.0", policy_version="v1", scope="analysis"),
-        capability=CapabilityMetadataV2(capability_id="compile.capability.flow", provider_candidates=("builtin", "openai")),
-        distributed=DistributedLineageV2(
+        metadata=PersonaMetadataSurface(schema_version="persona-ir-surface/1.0"),
+        capability=PersonaCapabilitySurface(capability_id="compile.capability.flow", provider_candidates=("builtin", "openai")),
+        distributed=PersonaDistributedSurface(
             partition_key="p",
             lease_key="l",
             commit_key="c",
             reconcile_key="r",
             replay_collector="rc",
-        ),
-        determinism=DeterminismMetadataV2(
-            profile_id="det.v1",
-            ordering_profile="source-order+lexical",
-            canonicalization_version="1.0",
-            replay_mode="strict",
         ),
     )
 
 
-def _effective_ir_v2() -> EffectiveScenaIRv2:
-    return EffectiveScenaIRv2(
+def _effective_ir() -> PersonaScenaIRSurface:
+    return PersonaScenaIRSurface(
         name="SafetyFlow",
         version="1.0",
         entry_stage_id=None,
         run_target="Flow@1.0",
         stages=(),
-        metadata=MetadataV2(schema_version="effective-ir-v2/1.0"),
-        persona=PersonaMetadataV2(persona_id="persona.root@1.0", policy_version="v1", scope="analysis"),
-        capability=CapabilityMetadataV2(capability_id="compile.capability.flow", provider_candidates=("builtin", "openai")),
-        distributed=DistributedLineageV2(
+        metadata=PersonaMetadataSurface(schema_version="persona-ir-surface/1.0"),
+        capability=PersonaCapabilitySurface(capability_id="compile.capability.flow", provider_candidates=("builtin", "openai")),
+        distributed=PersonaDistributedSurface(
             partition_key="p",
             lease_key="l",
             commit_key="c",
             reconcile_key="r",
             replay_collector="rc",
-        ),
-        determinism=DeterminismMetadataV2(
-            profile_id="det.v1",
-            ordering_profile="source-order+lexical",
-            canonicalization_version="1.0",
-            replay_mode="strict",
         ),
     )
 
@@ -112,8 +93,8 @@ class TestPersonaSemanticEnforcement(unittest.TestCase):
         inferred = engine.infer_capabilities(
             persona_metadata={"capability": {"capabilities": ["tool.search"]}},
             scena_invocations=scena_invocations,
-            ir_v2=_ir_v2(),
-            effective_ir_v2=_effective_ir_v2(),
+            ir=_ir(),
+            effective_ir=_effective_ir(),
             distributed_metadata={"required_capabilities": ["tool.risk"]},
         )
         resolution = engine.resolve_capabilities(
@@ -125,8 +106,8 @@ class TestPersonaSemanticEnforcement(unittest.TestCase):
         bindings = engine.build_bindings(
             resolution=resolution,
             scena_invocations=scena_invocations,
-            ir_v2=_ir_v2(),
-            effective_ir_v2=_effective_ir_v2(),
+            ir=_ir(),
+            effective_ir=_effective_ir(),
         )
 
         report = enforce_persona_semantic_safety(
@@ -136,8 +117,8 @@ class TestPersonaSemanticEnforcement(unittest.TestCase):
             resolution=resolution,
             bindings=bindings,
             scena_invocations=scena_invocations,
-            ir_v2=_ir_v2(),
-            effective_ir_v2=_effective_ir_v2(),
+            ir=_ir(),
+            effective_ir=_effective_ir(),
             distributed_metadata={
                 "partition_key": "p",
                 "lease_key": "l",
@@ -184,8 +165,8 @@ class TestPersonaSemanticEnforcement(unittest.TestCase):
         inferred = engine.infer_capabilities(
             persona_metadata={"capability": {"capability_id": ["tool.search"]}},
             scena_invocations=scena_invocations,
-            ir_v2=None,
-            effective_ir_v2=None,
+            ir=None,
+            effective_ir=None,
             distributed_metadata=None,
         )
         resolution = engine.resolve_capabilities(
@@ -197,8 +178,8 @@ class TestPersonaSemanticEnforcement(unittest.TestCase):
         bindings = engine.build_bindings(
             resolution=resolution,
             scena_invocations=scena_invocations,
-            ir_v2=_ir_v2(),
-            effective_ir_v2=_effective_ir_v2(),
+            ir=_ir(),
+            effective_ir=_effective_ir(),
         )
 
         broken_bindings = CapabilityBindings(
@@ -210,7 +191,7 @@ class TestPersonaSemanticEnforcement(unittest.TestCase):
             scena_binding={
                 "invocation_bindings": [{"invocation_id": "a", "capability_id": "tool.unknown"}],
             },
-            ir_v2_binding={
+            ir_binding={
                 "capability": {"capability_id": "tool.unknown", "provider_candidates": []},
                 "extra": {"lineage": {"lineage_digest": "broken"}},
             },

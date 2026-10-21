@@ -51,8 +51,8 @@ def test_f2_minimal_capability_resolution() -> None:
     inferred = engine.infer_capabilities(
         persona_metadata={"capability": {"capabilities": ["tool.search"]}},
         scena_invocations=(),
-        ir_v2=None,
-        effective_ir_v2=None,
+        ir=None,
+        effective_ir=None,
         distributed_metadata=None,
     )
     resolution = engine.resolve_capabilities(

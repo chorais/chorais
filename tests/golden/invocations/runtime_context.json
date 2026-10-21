@@ -22,7 +22,7 @@
         "transitions": []
       },
       "id": "stage_End",
-      "index": 0,
+      "index": 1,
       "inputs": [],
       "metadata": {
         "errors": [],
@@ -73,7 +73,7 @@
         ]
       },
       "id": "stage_Work",
-      "index": 1,
+      "index": 0,
       "inputs": [],
       "metadata": {
         "errors": [],

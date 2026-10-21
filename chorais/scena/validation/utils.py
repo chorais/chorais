@@ -91,14 +91,43 @@ def sort_errors(errors: list[ScenaValidationError]) -> list[ScenaValidationError
     )
 
 
+def _stage_source_order(s: Any) -> int:
+    """Authored source order for stage-like objects (WU-2 §2.2 / S8).
+
+    ValidatedStage/ExpandedStage carry ``source_order``; StageAST carries the
+    authored value on ``order``. Objects with neither sort after unordered
+    peers by name (deterministic tie-break).
+    """
+    for attr in ("source_order", "order"):
+        value = getattr(s, attr, None)
+        if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+            return value
+    return 0
+
+
 def sort_stages(stages: list[Any]) -> list[Any]:
-    """Sort stages deterministically by name."""
-    return sorted(stages, key=lambda s: s.name)
+    """Sort stages by authored intent: ``(source_order, name)`` (WU-2 §2.2 / S8).
+
+    Authored ``source_order`` is the semantics-bearing key; the name is the
+    deterministic tie-break only.
+    """
+    return sorted(stages, key=lambda s: (_stage_source_order(s), s.name))
 
 
 def sort_transitions(transitions: list[Any]) -> list[Any]:
-    """Sort transitions deterministically by (from_, to) pair."""
-    return sorted(transitions, key=lambda t: (t.from_, t.to))
+    """Sort transitions by authored intent: ``(source_order, from_, to)`` (WU-2 §2.2 / S8).
+
+    Authored ``source_order`` is the semantics-bearing key; ``(from_, to)`` is
+    the deterministic tie-break only.
+    """
+    return sorted(
+        transitions,
+        key=lambda t: (
+            getattr(t, "source_order", 0) or 0,
+            t.from_,
+            t.to,
+        ),
+    )
 
 
 __all__ = [

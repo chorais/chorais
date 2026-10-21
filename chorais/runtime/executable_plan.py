@@ -18,7 +18,7 @@ from .runtime_classes import (
 # Predicate IR
 # ---------------------------------------------------------------------------
 
-PredicateKind = Literal["always", "conditional", "error", "never"]
+PredicateKind = Literal["always", "conditional", "error"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -28,7 +28,7 @@ class PredicateIR:
     raw: str | None = None
 
     def __post_init__(self) -> None:
-        if self.kind not in ("always", "conditional", "error", "never"):
+        if self.kind not in ("always", "conditional", "error"):
             raise ValueError(f"invalid PredicateIR.kind: {self.kind!r}")
         if self.kind == "conditional" and not self.expression:
             raise ValueError("conditional predicate requires a non-empty expression")
@@ -286,6 +286,19 @@ class ExecutablePlanBuilder:
         stages_by_id: dict[str, ExecutableStage],
         transition_graph: dict[str, list[ExecutableTransition]],
     ) -> str:
+        # Consume the declared L2 entry stage (WU-2 §2.2 / S10; wired WU-6).
+        # ``derive_entry_stage`` is the only conformant entry rule and the
+        # canonical form carries its result; the bridge consumes it rather
+        # than re-deriving. Legacy forms without a declared value fall back
+        # to the bridge's own chain below.
+        declared = scena.entry_stage
+        if declared:
+            if declared not in stages_by_id:
+                raise ExecutablePlanValidationError(
+                    f"declared entry_stage {declared!r} does not exist in plan stages"
+                )
+            return declared
+
         # Prefer an explicit hint in metadata.
         if scena.metadata and "entry_stage_id" in scena.metadata.values:
             entry = str(scena.metadata.values["entry_stage_id"])

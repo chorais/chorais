@@ -152,6 +152,7 @@
           "overlays": [],
           "semantic_path": "stages.s1"
         },
+        "source_order": 0,
         "type": "provider"
       },
       {
@@ -181,6 +182,7 @@
           "overlays": [],
           "semantic_path": "stages.s2"
         },
+        "source_order": 0,
         "type": "provider"
       }
     ],

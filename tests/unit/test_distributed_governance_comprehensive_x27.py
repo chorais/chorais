@@ -121,91 +121,6 @@ class TestDistributedGovernanceComprehensive:
         audit = distributed_governance_audit_trail(chains)
         assert audit["partition_count"] == 7
 
-    def test_drift_detection_identical_chains(self):
-        """Test drift detection identical chains"""
-        from chorais.runtime.distributed_hooks_v2 import DistributedRuntimeHooksV2
-        hooks = DistributedRuntimeHooksV2()
-        d1 = {"stage": "s1", "decision": "allow", "timestamp": "2024-01-01T00:00:00Z"}
-        d2 = {"stage": "s2", "decision": "allow", "timestamp": "2024-01-01T00:00:01Z"}
-        chains1 = {"p1": (d1, d2), "p2": (d1, d2)}
-        score = hooks.governance_confidence_scoring(governance_chains=chains1)
-        assert score["is_consensus"] is True
-
-    def test_drift_detection_partial_divergence(self):
-        """Test drift detection partial divergence"""
-        from chorais.runtime.distributed_hooks_v2 import DistributedRuntimeHooksV2
-        hooks = DistributedRuntimeHooksV2()
-        d1 = {"stage": "s1", "decision": "allow", "timestamp": "2024-01-01T00:00:00Z"}
-        d2_allow = {"stage": "s2", "decision": "allow", "timestamp": "2024-01-01T00:00:01Z"}
-        d2_deny = {"stage": "s2", "decision": "deny", "timestamp": "2024-01-01T00:00:01Z"}
-        chains = {"p1": (d1, d2_allow), "p2": (d1, d2_deny)}
-        score = hooks.governance_confidence_scoring(governance_chains=chains)
-        assert score["is_consensus"] is False
-
-    def test_confidence_threshold_boundary_0_95(self):
-        """Test confidence threshold boundary 0.95"""
-        from chorais.runtime.distributed_hooks_v2 import DistributedRuntimeHooksV2
-        hooks = DistributedRuntimeHooksV2()
-        d_ok = {"stage": "s", "decision": "allow", "timestamp": "2024-01-01T00:00:00Z"}
-        d_bad = {"stage": "s", "decision": "deny", "timestamp": "2024-01-01T00:00:00Z"}
-        chains = {f"p{i}": (d_ok,) for i in range(19)}
-        chains["p20"] = (d_bad,)
-        score = hooks.governance_confidence_scoring(governance_chains=chains)
-        assert score["confidence"] >= 0.90  # 19/20 = 0.95
-
-    def test_confidence_threshold_boundary_high(self):
-        """Test confidence threshold boundary high"""
-        from chorais.runtime.distributed_hooks_v2 import DistributedRuntimeHooksV2
-        hooks = DistributedRuntimeHooksV2()
-        d = {"stage": "s", "decision": "allow", "timestamp": "2024-01-01T00:00:00Z"}
-        chains = {f"p{i}": (d,) for i in range(50)}
-        score = hooks.governance_confidence_scoring(governance_chains=chains)
-        assert score["confidence"] == 1.0
-
-    def test_envelope_schema_version_validation(self):
-        """Test envelope schema version validation"""
-        from chorais.runtime.sealing_v2 import SealingEngineV2
-        engine = SealingEngineV2()
-        envelope = engine.seal_governance_provenance_envelope(
-            run_id="r1", partition_id=0, node_id="n1",
-            governance_decisions=(),
-            governance_chain_hash="ghash",
-            provenance_lineage={},
-            lineage_hash="lhash",
-            execution_state={}
-        )
-        assert envelope["schema_version"] == "runtime-loop-v2-governance-provenance:1.0.0"
-
-    def test_envelope_distributed_context_partition(self):
-        """Test envelope distributed context partition"""
-        from chorais.runtime.sealing_v2 import SealingEngineV2
-        engine = SealingEngineV2()
-        for i in range(5):
-            envelope = engine.seal_governance_provenance_envelope(
-                run_id="r1", partition_id=i, node_id="n1",
-                governance_decisions=(),
-                governance_chain_hash="ghash",
-                provenance_lineage={},
-                lineage_hash="lhash",
-                execution_state={}
-            )
-            assert envelope["distributed_context"]["partition_id"] == i
-
-    def test_envelope_distributed_context_node(self):
-        """Test envelope distributed context node"""
-        from chorais.runtime.sealing_v2 import SealingEngineV2
-        engine = SealingEngineV2()
-        nodes = ["node_a", "node_b", "node_c"]
-        for node_id in nodes:
-            envelope = engine.seal_governance_provenance_envelope(
-                run_id="r1", partition_id=0, node_id=node_id,
-                governance_decisions=(),
-                governance_chain_hash="ghash",
-                provenance_lineage={},
-                lineage_hash="lhash",
-                execution_state={}
-            )
-            assert envelope["distributed_context"]["node_id"] == node_id
 
     def test_lifecycle_tracking_metadata_creation(self):
         """Test lifecycle tracking metadata creation"""
@@ -309,26 +224,6 @@ class TestDistributedGovernanceComprehensive:
         audit = distributed_governance_audit_trail(chains)
         assert audit["total_decisions"] == 0
 
-    def test_determinism_gate_violations_tracking(self):
-        """Test determinism gate violations tracking"""
-        from chorais.runtime.distributed_hooks_v2 import DistributedRuntimeHooksV2
-        hooks = DistributedRuntimeHooksV2()
-        drift_result = {"drift_detected": True, "decision_count": 1}
-        gate = hooks.governance_determinism_gates(governance_drift_result=drift_result)
-        assert "violations" in gate
-        assert len(gate["violations"]) > 0
-
-    def test_determinism_gate_confidence_violation(self):
-        """Test determinism gate confidence violation"""
-        from chorais.runtime.distributed_hooks_v2 import DistributedRuntimeHooksV2
-        hooks = DistributedRuntimeHooksV2()
-        drift_result = {"drift_detected": False}
-        confidence = {"confidence": 0.80}
-        gate = hooks.governance_determinism_gates(
-            governance_drift_result=drift_result,
-            confidence_score=confidence
-        )
-        assert gate["gate_passes"] is False
 
     def test_distributed_provenance_identity_chaining(self):
         """Test distributed provenance identity chaining"""

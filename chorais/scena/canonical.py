@@ -6,10 +6,10 @@ import hashlib
 import json
 from dataclasses import dataclass, field
 from types import MappingProxyType
-from typing import Any, Literal, Mapping
+from typing import Any, Literal, Mapping, Sequence
 
 from chorais.scena.errors import ScenaCanonicalisationError
-from chorais.scena.expanded import ExpandedScena
+from chorais.scena.expansion.model import ExpandedScena
 
 # Import Chord IR types for ValueIR handling
 try:
@@ -381,11 +381,101 @@ class CanonicalTransition:
 
 
 @dataclass(frozen=True)
+class CanonicalProjectionRecord:
+    """Hashed projection record for an L1 field not representable in L2 form.
+
+    ADR-0078 C1 mechanism (ECOS-A WU-8 I-3): a field dropped at the canonical
+    boundary is recorded as ``{field, reason, digest_of_l1_form}``.  The
+    digest is sha256 over the canonical JSON (``sort_keys``, compact
+    separators) of the L1 form, giving provenance / replay evidence without
+    altering the canonical semantic form.
+    """
+
+    field: str
+    reason: str
+    digest_of_l1_form: str
+
+    def to_dict(self) -> dict[str, Any]:
+        """Evidence export form — never wired into the canonical serialisation."""
+        return {
+            "field": self.field,
+            "reason": self.reason,
+            "digest_of_l1_form": self.digest_of_l1_form,
+        }
+
+
+@dataclass(frozen=True)
+class CanonicalProvenance:
+    """Merge provenance + projection evidence carried at the canonical boundary.
+
+    WU-8 I-2 (ADR-0078 C3): preserves H.3.3 merge evidence (``origins``,
+    ``merge_report``, ``conflicts``, ``inheritance_traces``) that would
+    otherwise die at the ScenaAST hop, together with C1 hashed projection
+    records (WU-8 I-3) for L1-only fields with no L2 representation.
+
+    NOT part of the canonical semantic form: excluded from
+    ``CanonicalScena.to_dict()`` / ``serialise()`` and therefore from the
+    canonical structure hash.  Populated at the L1→L2 bridge
+    (``chord.bootstrap.chord_to_scena``).  Contents are frozen: mappings
+    become ``MappingProxyType``, sequences become tuples.
+    """
+
+    origins: Mapping[str, str] = field(default_factory=dict)
+    merge_report: Mapping[str, Any] = field(default_factory=dict)
+    conflicts: tuple[Mapping[str, Any], ...] = ()
+    inheritance_traces: tuple[Mapping[str, Any], ...] = ()
+    projection_records: tuple[CanonicalProjectionRecord, ...] = ()
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "origins", _freeze_mapping(self.origins))
+        report = dict(self.merge_report)
+        if isinstance(report.get("parent_chain"), list):
+            report["parent_chain"] = tuple(report["parent_chain"])
+        if isinstance(report.get("fragment_order"), list):
+            report["fragment_order"] = tuple(report["fragment_order"])
+        if isinstance(report.get("override_map"), dict):
+            report["override_map"] = _freeze_mapping(report["override_map"])
+        object.__setattr__(self, "merge_report", _freeze_mapping(report))
+        if isinstance(self.conflicts, list):
+            object.__setattr__(
+                self,
+                "conflicts",
+                tuple(_freeze_mapping(dict(c)) for c in self.conflicts),
+            )
+        if isinstance(self.inheritance_traces, list):
+            object.__setattr__(
+                self,
+                "inheritance_traces",
+                tuple(_freeze_mapping(dict(t)) for t in self.inheritance_traces),
+            )
+        if isinstance(self.projection_records, list):
+            object.__setattr__(self, "projection_records", tuple(self.projection_records))
+
+    def to_dict(self) -> dict[str, Any]:
+        """Evidence export form — never wired into the canonical serialisation."""
+        return {
+            "origins": dict(self.origins),
+            "merge_report": {
+                "parent_chain": list(self.merge_report.get("parent_chain", ())),
+                "fragment_order": list(self.merge_report.get("fragment_order", ())),
+                "override_map": dict(self.merge_report.get("override_map", {})),
+            },
+            "conflicts": [dict(c) for c in self.conflicts],
+            "inheritance_traces": [dict(t) for t in self.inheritance_traces],
+            "projection_records": [r.to_dict() for r in self.projection_records],
+        }
+
+
+@dataclass(frozen=True)
 class CanonicalScena:
     """Canonical Internal Representation (CIR) — the semantic normal form of a scena."""
     
     name: str
-    schema_version: str = "1.0.0"  # canonical schema version (X.5.3.0.A, governance-controlled)
+    # Canonical schema version (X.5.3.0.A, governance-controlled). Bumped 2.0.0
+    # in ECOS-A WU-5: canonical index derivation changed from name-order to
+    # authored (source_order, name) intent (WU-2 §2.2 / S8, X6) — a
+    # compatibility-breaking ordering-semantics change per X.5.3.9.
+    schema_version: str = "2.0.0"
     scena_id: str = ""           # stable scena identifier (populated by X.5.3.1)
     version: CanonicalVersion | None = None
     stages: tuple[CanonicalStage, ...] = ()
@@ -394,6 +484,14 @@ class CanonicalScena:
     trace: tuple[CanonicalTraceEvent, ...] = ()  # canonical trace (populated by X.5.3.3)
     hash: str = ""              # structure hash (populated by X.5.3.6)
     errors: tuple[CanonicalError, ...] = ()
+    # Declared entry stage (WU-2 §2.2 / S10): canonical stage id, derived by
+    # ``derive_entry_stage`` — the only conformant entry rule.
+    entry_stage: str | None = None
+    # Merge provenance + projection evidence (WU-8 I-2/I-3, ADR-0078 C1/C3).
+    # NOT part of the canonical semantic form: excluded from ``to_dict()``,
+    # ``serialise()`` and the canonical structure hash.  Populated at the
+    # L1→L2 bridge; ``None`` for canonicals built without evidence carriage.
+    provenance: CanonicalProvenance | None = None
 
     def __post_init__(self) -> None:
         if not self.name:
@@ -420,6 +518,7 @@ class CanonicalScena:
             "trace": [event.to_dict() for event in self.trace],
             "hash": self.hash,
             "errors": [err.to_dict() for err in self.errors],
+            "entry_stage": self.entry_stage,
         }
 
     def ordering_hash(self) -> str:
@@ -446,76 +545,18 @@ class CanonicalScena:
 
     @classmethod
     def from_expanded(cls, expanded: ExpandedScena) -> "CanonicalScena":
-        """Create CanonicalScena from ExpandedScena (placeholder mapping, no canonicalisation logic)."""
-        # Create canonical stages with indices
-        stages = tuple(
-            CanonicalStage(
-                id=f"stage_{stage.name}",
-                name=stage.name,
-                type=stage.type,
-                config=stage.config,
-                metadata=CanonicalMetadata(
-                    values=stage.metadata.values if stage.metadata else {},
-                    schema=stage.metadata.schema if stage.metadata else None,
-                    errors=stage.metadata.errors if stage.metadata else (),
-                ) if stage.metadata else None,
-                index=idx,
-                origin=CanonicalOrigin(
-                    source_type=stage.origin.source_type,
-                    source_name=stage.origin.source_name,
-                    path=stage.origin.path,
-                ),
-            )
-            for idx, stage in enumerate(expanded.stages)
-        )
-        
-        # Create canonical transitions with indices
-        transitions = tuple(
-            CanonicalTransition(
-                from_=trans.from_,
-                to=trans.to,
-                condition=trans.condition,
-                metadata=CanonicalMetadata(
-                    values=trans.metadata.values if trans.metadata else {},
-                    schema=trans.metadata.schema if trans.metadata else None,
-                    errors=trans.metadata.errors if trans.metadata else (),
-                ) if trans.metadata else None,
-                index=idx,
-                origin=CanonicalOrigin(
-                    source_type=trans.origin.source_type,
-                    source_name=trans.origin.source_name,
-                    path=trans.origin.path,
-                ),
-            )
-            for idx, trans in enumerate(expanded.transitions)
-        )
-        
-        # Parse version if present
-        version = None
-        if expanded.version:
-            major = expanded.version.major
-            minor = expanded.version.minor
-            patch = expanded.version.patch
-            version = CanonicalVersion(major=major, minor=minor, patch=patch)
-        
-        # Extract metadata
-        metadata = None
-        if expanded.metadata:
-            metadata = CanonicalMetadata(
-                values=expanded.metadata.values,
-                schema=expanded.metadata.schema,
-                errors=expanded.metadata.errors,
-            )
-        
-        return cls(
-            name=expanded.name,
-            version=version,
-            stages=stages,
-            transitions=transitions,
-            metadata=metadata,
-            hash="",  # Computed by X.5.3.6 HashingPass
-            errors=(),
-        )
+        """Create CanonicalScena from an ExpandedScena.
+
+        S5/R2 (ECOS-A WU-5): the canonicalisation engine is the single L2
+        construction path — this constructor delegates to it so every entry
+        point produces identical canonical semantics (shared ordering keys,
+        ADR-0094 §4.1 mapping, entry-stage derivation, hashing).
+        """
+        # Imported lazily: the canonicalisation package imports this module's
+        # canonical types, so a module-level import here would be circular.
+        from chorais.scena.canonicalisation.api import canonicalise
+
+        return canonicalise(expanded)
 
 
 __all__ = [
@@ -528,4 +569,72 @@ __all__ = [
     "CanonicalIO",
     "CanonicalTraceEvent",
     "CanonicalError",
+    "CanonicalProvenance",
+    "CanonicalProjectionRecord",
+    "ENTRY_STAGE_METADATA_KEY",
+    "derive_entry_stage",
 ]
+
+
+# ---------------------------------------------------------------------------
+# Entry-stage derivation (WU-2 §2.2 / S10 — the only conformant entry rule)
+# ---------------------------------------------------------------------------
+
+ENTRY_STAGE_METADATA_KEY = "entry_stage_id"
+
+
+def derive_entry_stage(
+    stages: Sequence[CanonicalStage],
+    transitions: Sequence[CanonicalTransition],
+    metadata: CanonicalMetadata | None,
+) -> str | None:
+    """Derive the declared L2 entry stage (WU-2 §2.2, S10 expectation).
+
+    Contract fallback chain — no other entry rule is conformant:
+
+      1. explicit metadata hint (``entry_stage_id``) when it names a stage
+         (canonical id or stage name both resolve); an unknown hint is a
+         canonicalisation error;
+      2. lexicographic-min root (stage with no incoming transition);
+      3. lowest ``(index, id)`` among cycle members when no root exists.
+
+    The returned value is always a canonical stage id (``stage_{name}``),
+    matching the L3 ``ExecutablePlan.entry_stage_id`` surface. The runtime
+    bridge already implements this same chain; consuming the declared L2
+    value is WU-6 wiring (frozen bridge untouched in WU-5).
+    """
+    names_to_id = {s.name: s.id for s in stages}
+    ids = {s.id for s in stages}
+
+    hint: str | None = None
+    if metadata is not None:
+        raw = metadata.values.get(ENTRY_STAGE_METADATA_KEY)
+        if raw is not None:
+            hint = str(raw)
+    if hint is not None:
+        if hint in names_to_id:
+            return names_to_id[hint]
+        if hint in ids:
+            return hint
+        raise ScenaCanonicalisationError(
+            code="SCENA_CANON_ENTRY_STAGE_UNKNOWN",
+            message=(
+                f"metadata {ENTRY_STAGE_METADATA_KEY} {hint!r} does not exist "
+                "in scena stages"
+            ),
+            severity="error",
+            semantic_path="scena.metadata",
+            suggested_fix=(
+                f"Set {ENTRY_STAGE_METADATA_KEY} to an existing stage name or "
+                "canonical stage id, or remove the hint."
+            ),
+        )
+
+    targets = {t.to for t in transitions}
+    roots = sorted(name for name in names_to_id if name not in targets)
+    if roots:
+        return names_to_id[roots[0]]
+    if stages:
+        best = min(stages, key=lambda s: (s.index, s.id))
+        return best.id
+    return None

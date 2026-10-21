@@ -81,14 +81,14 @@ def _context() -> SimpleNamespace:
 
 def _core_scena_config() -> dict[str, object]:
     stages = [
-        {"name": "ingress", "stage_type": "ingress"},
-        {"name": "safety", "stage_type": "safety"},
-        {"name": "governor", "stage_type": "governor"},
-        {"name": "provider", "stage_type": "provider"},
-        {"name": "memory", "stage_type": "memory"},
-        {"name": "persona", "stage_type": "persona", "metadata": {"transition_to": "Persona@B"}},
-        {"name": "cluster", "stage_type": "cluster", "metadata": {"transition_to": "Cluster@B"}},
-        {"name": "finalize", "stage_type": "finalize"},
+        {"name": "ingress", "phase": "ingress"},
+        {"name": "safety", "phase": "safety"},
+        {"name": "governor", "phase": "governor"},
+        {"name": "provider", "phase": "provider"},
+        {"name": "memory", "phase": "memory"},
+        {"name": "persona", "phase": "persona", "metadata": {"transition_to": "Persona@B"}},
+        {"name": "cluster", "phase": "cluster", "metadata": {"transition_to": "Cluster@B"}},
+        {"name": "finalize", "phase": "finalize"},
     ]
     transitions = {
         "ingress": ["safety"],
@@ -110,15 +110,15 @@ def _core_scena_config() -> dict[str, object]:
 
 def _core_plus_custom_scena_config() -> dict[str, object]:
     stages = [
-        {"name": "ingress", "stage_type": "ingress"},
-        {"name": "safety", "stage_type": "safety"},
-        {"name": "governor", "stage_type": "governor"},
-        {"name": "provider", "stage_type": "provider"},
-        {"name": "analytics", "stage_type": "custom:analytics", "rank": 4},
-        {"name": "memory", "stage_type": "memory"},
-        {"name": "persona", "stage_type": "persona", "metadata": {"transition_to": "Persona@B"}},
-        {"name": "cluster", "stage_type": "cluster", "metadata": {"transition_to": "Cluster@B"}},
-        {"name": "finalize", "stage_type": "finalize"},
+        {"name": "ingress", "phase": "ingress"},
+        {"name": "safety", "phase": "safety"},
+        {"name": "governor", "phase": "governor"},
+        {"name": "provider", "phase": "provider"},
+        {"name": "analytics", "phase": "custom:analytics", "rank": 4},
+        {"name": "memory", "phase": "memory"},
+        {"name": "persona", "phase": "persona", "metadata": {"transition_to": "Persona@B"}},
+        {"name": "cluster", "phase": "cluster", "metadata": {"transition_to": "Cluster@B"}},
+        {"name": "finalize", "phase": "finalize"},
     ]
     transitions = {
         "ingress": ["safety"],
@@ -225,8 +225,8 @@ class TestOrchestratorDeterministicReplayX48F(unittest.TestCase):
         self.assertIn("analytics", names_a)
 
         idx = names_a.index("analytics")
-        self.assertEqual(stages_a[idx]["stage"]["stage_type"], "custom:analytics")
-        self.assertEqual(stages_b[idx]["stage"]["stage_type"], "custom:analytics")
+        self.assertEqual(stages_a[idx]["stage"]["phase"], "custom:analytics")
+        self.assertEqual(stages_b[idx]["stage"]["phase"], "custom:analytics")
         self.assertEqual(stages_a[idx]["output"], stages_b[idx]["output"])
         self.assertEqual(stages_a[idx]["metadata"], stages_b[idx]["metadata"])
 

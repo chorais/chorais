@@ -34,6 +34,8 @@ cognition-ui = "cognition.ui.cli:main"
 include = ["chord*", "chorais*", "cognition*", "sutarti*", "ensemble*"]
 
 [tool.pytest.ini_options]
+# archive/ holds retired RET-1 estate copies; keep pytest collection out of it.
+norecursedirs = [".*", "*.egg", "build", "CVS", "dist", "node_modules", "venv", ".venv", "archive"]
 markers = [
   "slow: marks tests as slow (>30s), can be skipped with -m 'not slow'",
   "integration: marks tests as integration tests",

@@ -47,29 +47,29 @@ class TestOrchestratorSignal(unittest.TestCase):
 
 class TestOrchestratorStage(unittest.TestCase):
     def test_constructs_and_orders_deterministically(self) -> None:
-        a = OrchestratorStage(name="safety", stage_type="safety", order=1)
-        b = OrchestratorStage(name="ingress", stage_type="ingress", order=0)
-        c = OrchestratorStage(name="provider", stage_type="provider", order=2)
+        a = OrchestratorStage(name="safety", phase="safety", order=1)
+        b = OrchestratorStage(name="ingress", phase="ingress", order=0)
+        c = OrchestratorStage(name="provider", phase="provider", order=2)
         self.assertEqual([s.name for s in sorted([a, b, c])], ["ingress", "safety", "provider"])
 
     def test_invalid_values_raise(self) -> None:
         with self.assertRaises(OrchestratorStageError):
-            OrchestratorStage(name="", stage_type="ingress", order=0)
+            OrchestratorStage(name="", phase="ingress", order=0)
         with self.assertRaises(OrchestratorStageError):
-            OrchestratorStage(name="x", stage_type="", order=0)
+            OrchestratorStage(name="x", phase="", order=0)
         with self.assertRaises(OrchestratorStageError):
-            OrchestratorStage(name="x", stage_type=1, order=0)  # type: ignore[arg-type]
+            OrchestratorStage(name="x", phase=1, order=0)  # type: ignore[arg-type]
         with self.assertRaises(OrchestratorStageError):
-            OrchestratorStage(name="x", stage_type="ingress", order=-1)
+            OrchestratorStage(name="x", phase="ingress", order=-1)
 
-    def test_custom_stage_type_is_supported(self) -> None:
-        stage = OrchestratorStage(name="moderator", stage_type="moderator", order=3)
-        self.assertEqual(stage.stage_type, "moderator")
+    def test_custom_phase_is_supported(self) -> None:
+        stage = OrchestratorStage(name="moderator", phase="moderator", order=3)
+        self.assertEqual(stage.phase, "moderator")
 
 
 class TestOrchestratorStageResult(unittest.TestCase):
     def test_constructs_and_serializes(self) -> None:
-        stage = OrchestratorStage(name="ingress", stage_type="ingress", order=0)
+        stage = OrchestratorStage(name="ingress", phase="ingress", order=0)
         err = OrchestratorError(error_type="unknown", message="none", stage="ingress", timestamp=_utc())
         result = OrchestratorStageResult(
             stage=stage,
@@ -86,8 +86,8 @@ class TestOrchestratorStageResult(unittest.TestCase):
 
 class TestOrchestratorDecision(unittest.TestCase):
     def test_constructs_immutable_and_deterministic(self) -> None:
-        s1 = OrchestratorStage(name="provider", stage_type="provider", order=2)
-        s2 = OrchestratorStage(name="ingress", stage_type="ingress", order=0)
+        s1 = OrchestratorStage(name="provider", phase="provider", order=2)
+        s2 = OrchestratorStage(name="ingress", phase="ingress", order=0)
         r1 = OrchestratorStageResult(stage=s1, is_success=True, timestamp=_utc())
         r2 = OrchestratorStageResult(stage=s2, is_success=True, timestamp=_utc())
         d1 = OrchestratorDecision(

@@ -3,6 +3,7 @@ from __future__ import annotations
 import unittest
 
 from chorais.persona import (
+    PersonaScenaIRSurface,
     CapabilityBindings,
     CapabilityIdentity,
     CapabilityInference,
@@ -79,7 +80,7 @@ class TestPersonaVerificationDark(unittest.TestCase):
                 ],
                 "metadata": {},
             },
-            ir_v2_binding={
+            ir_binding={
                 "capability": {"capability_id": "tool.other", "provider_candidates": ["z", "a", "a"]},
                 "extra": {"lineage": {"lineage_digest": "wrong"}},
             },

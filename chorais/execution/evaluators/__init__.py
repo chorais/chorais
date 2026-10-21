@@ -1,4 +1,10 @@
-"""X.8.2 evaluator contract package."""
+"""X.8.2 evaluator contract package.
+
+A6 boundary (WU-2 §3.3): this package is the registry-admission pipeline. It
+never dispatches actions. ``chorais.execution.runtime_evaluator_invocation``
+consumes these evaluators inside stage execution; action semantics live on
+the execution path, not here.
+"""
 
 from chorais.execution.evaluators.contract import (
     BaseEvaluator,

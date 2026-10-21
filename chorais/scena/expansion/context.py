@@ -53,6 +53,7 @@ class ExpansionContext:
                         semantic_path=f"stages.{stage.name}",
                     ),
                     index=stage.index,
+                    source_order=stage.source_order,
                 )
         if not self.transition_index:
             for transition in self.validated.transitions:
@@ -67,6 +68,7 @@ class ExpansionContext:
                         semantic_path=f"transitions.{transition.from_}->{transition.to}",
                     ),
                     index=transition.index,
+                    source_order=transition.source_order,
                 )
 
     def add_error(self, error: ExpansionError) -> None:

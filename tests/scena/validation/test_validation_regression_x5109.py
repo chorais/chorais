@@ -248,11 +248,11 @@ class TestX5109StructuralRegression(unittest.TestCase):
         )
         self.assertEqual(
             tuple(field.name for field in dataclasses.fields(ValidatedStage)),
-            ("name", "type", "index", "config", "metadata", "schema"),
+            ("name", "type", "index", "config", "metadata", "schema", "source_order"),
         )
         self.assertEqual(
             tuple(field.name for field in dataclasses.fields(ValidatedTransition)),
-            ("from_", "to", "index", "condition", "kind", "metadata", "is_valid", "error"),
+            ("from_", "to", "index", "condition", "kind", "metadata", "is_valid", "error", "source_order"),
         )
         self.assertEqual(
             tuple(field.name for field in dataclasses.fields(ValidatedMetadata)),
@@ -299,7 +299,10 @@ class TestX5109DeterminismRegression(unittest.TestCase):
         self.assertEqual(validated1.to_dict(), validated2.to_dict())
         self.assertEqual(_fingerprint(validated1), _fingerprint(validated2))
 
-    def test_ast_declaration_order_does_not_change_validated_output(self) -> None:
+    def test_ast_declaration_order_is_ordering_intent(self) -> None:
+        # WU-2 §2.2 (S8): authored declaration order is the semantics-bearing
+        # ordering key; metadata key order is normalised, stage/transition order
+        # follows declaration order.
         ast_a = ScenaAST(
             name="order_demo",
             version=_version(),
@@ -324,8 +327,13 @@ class TestX5109DeterminismRegression(unittest.TestCase):
         v1 = validate_scena(ast_a)
         v2 = validate_scena(ast_b)
 
-        self.assertEqual(v1.to_dict(), v2.to_dict())
-        self.assertEqual(_fingerprint(v1), _fingerprint(v2))
+        self.assertEqual([s.name for s in v1.stages], ["b", "a"])
+        self.assertEqual([s.name for s in v2.stages], ["a", "b"])
+        self.assertNotEqual(v1.to_dict(), v2.to_dict())
+        self.assertEqual(
+            [(t.from_, t.to) for t in v1.transitions],
+            [("b", "a"), ("a", "b")],
+        )
 
     def test_indices_are_deterministic(self) -> None:
         validated = validate_scena(_snapshot_ast(), metadata_schemas=_schema_map())

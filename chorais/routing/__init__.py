@@ -11,7 +11,7 @@ from chorais.routing.route_scorer import RouteScorer, RouteScoreReport
 from chorais.routing.route_governance import RouteGovernanceValidator
 from chorais.routing.route_provenance import RouteProvenanceSealer
 from chorais.routing.route_registry_bridge import RouteRegistryBridge
-from chorais.routing.route_execution_plan import ExecutionPlan, ExecutionPlanBuilder
+from chorais.routing.route_execution_plan import RouteExecutionPlan, RouteExecutionPlanBuilder
 
 __all__ = [
     "DistributedRouter",
@@ -22,6 +22,6 @@ __all__ = [
     "RouteGovernanceValidator",
     "RouteProvenanceSealer",
     "RouteRegistryBridge",
-    "ExecutionPlan",
-    "ExecutionPlanBuilder",
+    "RouteExecutionPlan",
+    "RouteExecutionPlanBuilder",
 ]

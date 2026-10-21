@@ -2,16 +2,11 @@ from __future__ import annotations
 
 import unittest
 
-from chord.pipeline_v2.types import (
-    CapabilityMetadataV2,
-    DeterminismMetadataV2,
-    DistributedLineageV2,
-    EffectiveScenaIRv2,
-    MetadataV2,
-    PersonaMetadataV2,
-    ScenaIRv2,
-)
 from chorais.persona import (
+    PersonaCapabilitySurface,
+    PersonaDistributedSurface,
+    PersonaMetadataSurface,
+    PersonaScenaIRSurface,
     PersonaCapabilityResolutionEngine,
     PersonaRouteEdge,
     PersonaRouteNode,
@@ -31,54 +26,40 @@ CASE_TO_DESIGN_DOCS = {
 }
 
 
-def _ir(name: str, cap_id: str, providers: tuple[str, ...], distributed_suffix: str) -> ScenaIRv2:
-    return ScenaIRv2(
+def _ir(name: str, cap_id: str, providers: tuple[str, ...], distributed_suffix: str) -> PersonaScenaIRSurface:
+    return PersonaScenaIRSurface(
         name=name,
         version="1.0",
         entry_stage_id=None,
         run_target=f"{name}@1.0",
         stages=(),
-        metadata=MetadataV2(schema_version="effective-ir-v2/1.0"),
-        persona=PersonaMetadataV2(persona_id="persona.root@1.0", policy_version="v1", scope="analysis"),
-        capability=CapabilityMetadataV2(capability_id=cap_id, provider_candidates=providers),
-        distributed=DistributedLineageV2(
+        metadata=PersonaMetadataSurface(schema_version="persona-ir-surface/1.0"),
+        capability=PersonaCapabilitySurface(capability_id=cap_id, provider_candidates=providers),
+        distributed=PersonaDistributedSurface(
             partition_key=f"partition.{distributed_suffix}",
             lease_key=f"lease.{distributed_suffix}",
             commit_key=f"commit.{distributed_suffix}",
             reconcile_key=f"reconcile.{distributed_suffix}",
             replay_collector=f"collector.{distributed_suffix}",
-        ),
-        determinism=DeterminismMetadataV2(
-            profile_id="persona.matrix.det.v1",
-            ordering_profile="source-order+lexical",
-            canonicalization_version="1.0",
-            replay_mode="strict",
         ),
     )
 
 
-def _effective_ir(name: str, cap_id: str, providers: tuple[str, ...], distributed_suffix: str) -> EffectiveScenaIRv2:
-    return EffectiveScenaIRv2(
+def _effective_ir(name: str, cap_id: str, providers: tuple[str, ...], distributed_suffix: str) -> PersonaScenaIRSurface:
+    return PersonaScenaIRSurface(
         name=name,
         version="1.0",
         entry_stage_id=None,
         run_target=f"{name}@1.0",
         stages=(),
-        metadata=MetadataV2(schema_version="effective-ir-v2/1.0"),
-        persona=PersonaMetadataV2(persona_id="persona.root@1.0", policy_version="v1", scope="analysis"),
-        capability=CapabilityMetadataV2(capability_id=cap_id, provider_candidates=providers),
-        distributed=DistributedLineageV2(
+        metadata=PersonaMetadataSurface(schema_version="persona-ir-surface/1.0"),
+        capability=PersonaCapabilitySurface(capability_id=cap_id, provider_candidates=providers),
+        distributed=PersonaDistributedSurface(
             partition_key=f"partition.{distributed_suffix}",
             lease_key=f"lease.{distributed_suffix}",
             commit_key=f"commit.{distributed_suffix}",
             reconcile_key=f"reconcile.{distributed_suffix}",
             replay_collector=f"collector.{distributed_suffix}",
-        ),
-        determinism=DeterminismMetadataV2(
-            profile_id="persona.matrix.det.v1",
-            ordering_profile="source-order+lexical",
-            canonicalization_version="1.0",
-            replay_mode="strict",
         ),
     )
 
@@ -101,16 +82,16 @@ def _run_golden_case(
     context_metadata: dict[str, object],
     persona_metadata: dict[str, object],
     scena_invocations: tuple[dict[str, object], ...],
-    ir_v2: ScenaIRv2,
-    effective_ir_v2: EffectiveScenaIRv2,
+    ir: PersonaScenaIRSurface,
+    effective_ir: PersonaScenaIRSurface,
     distributed_metadata: dict[str, object],
 ) -> tuple[tuple[str, ...], str, object]:
     engine = PersonaCapabilityResolutionEngine()
     inferred = engine.infer_capabilities(
         persona_metadata=persona_metadata,
         scena_invocations=scena_invocations,
-        ir_v2=ir_v2,
-        effective_ir_v2=effective_ir_v2,
+        ir=ir,
+        effective_ir=effective_ir,
         distributed_metadata=distributed_metadata,
     )
     resolution = engine.resolve_capabilities(
@@ -122,8 +103,8 @@ def _run_golden_case(
     bindings = engine.build_bindings(
         resolution=resolution,
         scena_invocations=scena_invocations,
-        ir_v2=ir_v2,
-        effective_ir_v2=effective_ir_v2,
+        ir=ir,
+        effective_ir=effective_ir,
     )
     report = enforce_persona_semantic_safety(
         graph=graph,
@@ -132,8 +113,8 @@ def _run_golden_case(
         resolution=resolution,
         bindings=bindings,
         scena_invocations=scena_invocations,
-        ir_v2=ir_v2,
-        effective_ir_v2=effective_ir_v2,
+        ir=ir,
+        effective_ir=effective_ir,
         distributed_metadata=distributed_metadata,
     )
     return (
@@ -155,8 +136,8 @@ class TestPersonaMatrixGolden(unittest.TestCase):
             context_metadata={},
             persona_metadata={"capability": {"capabilities": ["tool.search"]}},
             scena_invocations=({"id": "invoke", "kind": "tool", "target": "search", "capability_id": "tool.search"},),
-            ir_v2=_ir("G1", "persona.matrix.g1", ("builtin",), "g1"),
-            effective_ir_v2=_effective_ir("G1", "persona.matrix.g1", ("builtin",), "g1"),
+            ir=_ir("G1", "persona.matrix.g1", ("builtin",), "g1"),
+            effective_ir=_effective_ir("G1", "persona.matrix.g1", ("builtin",), "g1"),
             distributed_metadata=_distributed("g1"),
         )
         self.assertEqual(caps, ("persona.matrix.g1", "tool.search"))
@@ -181,8 +162,8 @@ class TestPersonaMatrixGolden(unittest.TestCase):
             context_metadata={"domain": "x"},
             persona_metadata={"capability": {"capabilities": ["tool.root"]}},
             scena_invocations=({"id": "invoke", "kind": "tool", "target": "root", "capability_id": "tool.root"},),
-            ir_v2=_ir("G2", "persona.matrix.g2", ("builtin",), "g2"),
-            effective_ir_v2=_effective_ir("G2", "persona.matrix.g2", ("builtin",), "g2"),
+            ir=_ir("G2", "persona.matrix.g2", ("builtin",), "g2"),
+            effective_ir=_effective_ir("G2", "persona.matrix.g2", ("builtin",), "g2"),
             distributed_metadata=_distributed("g2"),
         )
         second = _run_golden_case(
@@ -191,8 +172,8 @@ class TestPersonaMatrixGolden(unittest.TestCase):
             context_metadata={"domain": "x"},
             persona_metadata={"capability": {"capabilities": ["tool.root"]}},
             scena_invocations=({"id": "invoke", "kind": "tool", "target": "root", "capability_id": "tool.root"},),
-            ir_v2=_ir("G2", "persona.matrix.g2", ("builtin",), "g2"),
-            effective_ir_v2=_effective_ir("G2", "persona.matrix.g2", ("builtin",), "g2"),
+            ir=_ir("G2", "persona.matrix.g2", ("builtin",), "g2"),
+            effective_ir=_effective_ir("G2", "persona.matrix.g2", ("builtin",), "g2"),
             distributed_metadata=_distributed("g2"),
         )
         self.assertEqual(first, second)
@@ -209,8 +190,8 @@ class TestPersonaMatrixGolden(unittest.TestCase):
             context_metadata={},
             persona_metadata={"capability": {"capabilities": ["tool.search", "memory.session"]}},
             scena_invocations=(),
-            ir_v2=_ir("G3", "persona.matrix.g3", ("builtin",), "g3"),
-            effective_ir_v2=_effective_ir("G3", "persona.matrix.g3", ("builtin",), "g3"),
+            ir=_ir("G3", "persona.matrix.g3", ("builtin",), "g3"),
+            effective_ir=_effective_ir("G3", "persona.matrix.g3", ("builtin",), "g3"),
             distributed_metadata=_distributed("g3"),
         )
         self.assertIn("tool.search", caps)
@@ -231,8 +212,8 @@ class TestPersonaMatrixGolden(unittest.TestCase):
                 {"id": "i1", "kind": "tool", "target": "search"},
                 {"id": "i2", "kind": "memory", "target": "session"},
             ),
-            ir_v2=_ir("G4", "persona.matrix.g4", ("builtin",), "g4"),
-            effective_ir_v2=_effective_ir("G4", "persona.matrix.g4", ("builtin",), "g4"),
+            ir=_ir("G4", "persona.matrix.g4", ("builtin",), "g4"),
+            effective_ir=_effective_ir("G4", "persona.matrix.g4", ("builtin",), "g4"),
             distributed_metadata=_distributed("g4"),
         )
         self.assertIn("tool.search", caps)
@@ -262,8 +243,8 @@ class TestPersonaMatrixGolden(unittest.TestCase):
             context_metadata={"domain": "child"},
             persona_metadata={"capability": {"capabilities": ["tool.meta"]}},
             scena_invocations=(),
-            ir_v2=_ir("G5", "persona.matrix.g5", ("builtin",), "g5"),
-            effective_ir_v2=_effective_ir("G5", "persona.matrix.g5", ("builtin",), "g5"),
+            ir=_ir("G5", "persona.matrix.g5", ("builtin",), "g5"),
+            effective_ir=_effective_ir("G5", "persona.matrix.g5", ("builtin",), "g5"),
             distributed_metadata=_distributed("g5"),
         )
         self.assertTrue({"tool.base", "tool.child", "tool.edge", "tool.meta"}.issubset(set(caps)))
@@ -281,8 +262,8 @@ class TestPersonaMatrixGolden(unittest.TestCase):
             context_metadata={},
             persona_metadata={"capability": {"capabilities": ["tool.search"]}},
             scena_invocations=({"id": "invoke", "kind": "tool", "target": "search", "capability_id": "tool.search"},),
-            ir_v2=_ir("G6", "persona.matrix.g6", ("builtin", "openai"), "g6"),
-            effective_ir_v2=_effective_ir("G6", "persona.matrix.g6", ("builtin", "openai"), "g6"),
+            ir=_ir("G6", "persona.matrix.g6", ("builtin", "openai"), "g6"),
+            effective_ir=_effective_ir("G6", "persona.matrix.g6", ("builtin", "openai"), "g6"),
             distributed_metadata=distributed,
         )
         self.assertIn("tool.search", caps)
@@ -307,8 +288,8 @@ class TestPersonaMatrixGolden(unittest.TestCase):
                 {"id": "invoke_search", "kind": "tool", "target": "search", "capability_id": "tool.search"},
                 {"id": "invoke_integrate", "kind": "tool", "target": "integrate", "capability_id": "tool.integrate"},
             ),
-            ir_v2=_ir("G7", "persona.matrix.g7", ("builtin", "openai"), "g7"),
-            effective_ir_v2=_effective_ir("G7", "persona.matrix.g7", ("builtin", "openai"), "g7"),
+            ir=_ir("G7", "persona.matrix.g7", ("builtin", "openai"), "g7"),
+            effective_ir=_effective_ir("G7", "persona.matrix.g7", ("builtin", "openai"), "g7"),
             distributed_metadata=_distributed("g7", ("tool.integrate",)),
         )
         self.assertIn("tool.search", caps)

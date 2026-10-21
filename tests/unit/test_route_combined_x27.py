@@ -19,8 +19,8 @@ from chorais.routing.route_registry_bridge import (
 )
 from chorais.routing.route_execution_plan import (
     ExecutionPhase,
-    ExecutionPlan,
-    ExecutionPlanBuilder,
+    RouteExecutionPlan,
+    RouteExecutionPlanBuilder,
     build_execution_plan,
 )
 from chorais.routing.route_planner import RoutePlan, RouteNode
@@ -287,7 +287,7 @@ class TestExecutionPlan:
     def test_plan_creation(self):
         """Test creating an execution plan."""
         phase = ExecutionPhase(phase_name="DISPATCH", phase_index=0)
-        plan = ExecutionPlan(
+        plan = RouteExecutionPlan(
             plan_id="plan-001",
             route_id="route-001",
             phases=(phase,),
@@ -301,7 +301,7 @@ class TestExecutionPlan:
     def test_plan_validation_valid(self):
         """Test validation of valid plan."""
         phase = ExecutionPhase(phase_name="DISPATCH", phase_index=0)
-        plan = ExecutionPlan(
+        plan = RouteExecutionPlan(
             plan_id="plan-001",
             route_id="route-001",
             phases=(phase,),
@@ -313,7 +313,7 @@ class TestExecutionPlan:
     
     def test_plan_validation_empty_id(self):
         """Test validation fails with empty plan_id."""
-        plan = ExecutionPlan(plan_id="", route_id="route-001")
+        plan = RouteExecutionPlan(plan_id="", route_id="route-001")
         is_valid, errors = plan.validate()
         assert not is_valid
     
@@ -324,7 +324,7 @@ class TestExecutionPlan:
             ExecutionPhase(phase_name="PERSONA", phase_index=1),
             ExecutionPhase(phase_name="SCENA", phase_index=2),
         )
-        plan = ExecutionPlan(
+        plan = RouteExecutionPlan(
             plan_id="plan-001",
             route_id="route-001",
             phases=phases,
@@ -336,11 +336,11 @@ class TestExecutionPlan:
 
 
 class TestExecutionPlanBuilder:
-    """Tests for ExecutionPlanBuilder."""
+    """Tests for RouteExecutionPlanBuilder."""
     
     def test_builder_basic(self):
         """Test basic builder usage."""
-        builder = ExecutionPlanBuilder()
+        builder = RouteExecutionPlanBuilder()
         plan = (
             builder
             .with_plan_id("plan-001")
@@ -356,7 +356,7 @@ class TestExecutionPlanBuilder:
     
     def test_builder_with_gates(self):
         """Test builder with various gates enabled."""
-        builder = ExecutionPlanBuilder()
+        builder = RouteExecutionPlanBuilder()
         plan = (
             builder
             .with_plan_id("plan-001")
@@ -461,7 +461,7 @@ class TestExecutionPlanCanonical:
             ExecutionPhase(phase_name="SCENA", phase_index=2),
         )
         
-        plan = ExecutionPlan(
+        plan = RouteExecutionPlan(
             plan_id="plan-001",
             route_id="route-001",
             phases=phases,

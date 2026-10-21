@@ -26,6 +26,22 @@ Startup determines:
 and produces Initial Decor.
 
 ---
+## Programme Awareness
+
+Where programme governance artefacts exist, Fugue Startup consumes them as authoritative
+programme context.
+
+Startup does not define programme intent, programme topology, programme completion criteria, or programme ownership.
+
+Those responsibilities belong to
+programme-open.
+
+Startup reconstructs current execution position within a programme and generates
+working-session context for the active tranche.
+
+When programme artefacts do not exist, Startup falls back to evidence-based reconstruction from the history root.
+
+---
 
 # Governance Core
 
@@ -132,17 +148,29 @@ Record mutability depends on lifecycle state.
 
 ---
 
-# Phase 2 - Discover Current Work
+# Phase 2 - Discover Programme Context and Current Work
 
 Using repository guidance:
 
 Inspect:
 
 ```text
-conversation_history/
+history root/
 docs/
 tests/results/
 ```
+
+Where present, also inspect:
+
+- programme-charter.md
+- programme-map.md
+- programme-completion-model.md
+- programme-debt-register.md
+- tranche-map.md
+
+These artefacts are authoritative programme context.
+
+Prefer programme-open artefacts over historical reconstruction when both exist and do not conflict.
 
 Identify:
 
@@ -170,7 +198,15 @@ State evidence explicitly.
 
 ---
 
-# Phase 3 - Programme State Reconstruction
+# Phase 3 - Programme State Validation and Reconstruction
+
+If programme governance artefacts exist, Startup validates the current repository
+state against them.
+
+If programme governance artefacts do not exist, Startup reconstructs programme
+state from repository evidence.
+
+Reconstruction is a compatibility mode, not the preferred operating mode.
 
 Determine:
 
@@ -286,34 +322,32 @@ Only report observable risks.
 
 ---
 
-# Phase 4 - Generate Tranche Map
+Validate:
 
-Create:
-
-```text
 .fugue/state/tranche-map.md
-```
+
+against:
+
+- programme-map.md
+- current tranche state
+- recent tranche activity
 
 Purpose:
 
-Render current programme position.
+Confirm that tranche topology and
+programme position remain consistent.
 
-Example:
+If a tranche map already exists:
 
-```text
-HITL-3
+- validate it
+- update status if required
+- report inconsistencies
 
-[✓] Batch-J
-[✓] Batch-K
-[>] Batch-L
-[ ] Batch-M
-```
+If no tranche map exists:
 
-If a complete map cannot be determined:
-
-Generate the best evidence-based partial view.
-
-State uncertainty explicitly.
+- generate an evidence-based tranche map
+- explicitly report that Startup is
+  operating in compatibility mode
 
 Never fabricate tranche state.
 
@@ -348,7 +382,7 @@ When repository conventions require it, tranche-specific copies must be promoted
 
 Examples:
 
-conversation_history/
+history root/
 docs/design/
 
 The repository lifecycle model determines the authoritative destination.
@@ -358,6 +392,20 @@ The repository lifecycle model determines the authoritative destination.
 # Current Initiative
 
 Current active initiative.
+
+---
+
+## Programme Context
+
+Where available, summarise:
+
+- programme purpose
+- programme outcomes
+- completion model
+- inherited constraints
+- inherited obligations
+
+from programme governance artefacts.
 
 ---
 
@@ -453,6 +501,15 @@ Summary.
 High / Medium / Low.
 
 Explain uncertainties.
+
+Startup does not create or redefine:
+
+- programme objectives
+- programme topology
+- programme completion criteria
+
+Those responsibilities belong to
+programme-open.
 
 ---
 
@@ -579,16 +636,18 @@ Startup is successful when:
 1. Repository understanding has been loaded.
 2. Current programme state has been reconstructed.
 3. Initial Decor has been generated.
-4. A tranche map exists.
-5. A new agent can immediately understand:
+4. A tranche map exists or has been validated.
+5. Programme governance artefacts have been consumed where present.
+6. Current tranche position within the programme has been established.
+7. A new agent can immediately understand:
    - where they are,
    - what is active,
    - what matters,
    - what should happen next.
 
-6. The lifecycle state of the current tranche has been identified.
-7. Active programme records have been distinguished from ratified records.
-8. Working state has been distinguished from authoritative programme records.
+8. The lifecycle state of the current tranche has been identified.
+9. Active programme records have been distinguished from ratified records.
+10. Working state has been distinguished from authoritative programme records.
 
 without requiring repository-specific explanation from the user.
 

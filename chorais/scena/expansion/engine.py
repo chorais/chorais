@@ -86,13 +86,11 @@ def default_engine() -> ExpansionEngine:
 
 
 def _build_expanded_scena(ctx: ExpansionContext) -> ExpandedScena:
-    ordered_stages = tuple(
-        stage for _, stage in sorted(ctx.stage_index.items(), key=lambda item: item[0])
-    )
-    ordered_transitions = tuple(
-        transition
-        for _, transition in sorted(ctx.transition_index.items(), key=lambda item: item[0])
-    )
+    # Insertion order is authoritative: the determinism pass (X.5.2.6) rebuilds
+    # both indexes in (source_order, name)-derived order (WU-2 §2.2 / S8), so
+    # re-sorting by key here would destroy authored ordering intent again.
+    ordered_stages = tuple(ctx.stage_index.values())
+    ordered_transitions = tuple(ctx.transition_index.values())
 
     metadata = ctx.scena_metadata or ExpandedMetadata(
         values={},

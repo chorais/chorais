@@ -55,7 +55,7 @@ class TestCustomStageIntegrationX498(unittest.TestCase):
         )
 
         self.assertEqual(
-            [result.stage.stage_type for result in run.decision.stage_results],
+            [result.stage.phase for result in run.decision.stage_results],
             [
                 "custom:preprocess",
                 "ingress",
@@ -79,7 +79,7 @@ class TestCustomStageIntegrationX498(unittest.TestCase):
             _custom_integration_scena(),
         )
 
-        stage_by_type = {result.stage.stage_type: result for result in run.decision.stage_results}
+        stage_by_type = {result.stage.phase: result for result in run.decision.stage_results}
 
         preprocess_output = stage_by_type["custom:preprocess"].output
         self.assertIsInstance(preprocess_output, dict)

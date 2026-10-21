@@ -10,6 +10,7 @@ from .provider_binding_v1 import capability_for_tool_id
 from .tool_governance import ToolGovernanceEnforcerProtocol
 from .runtime_classes import (
     CanonicalError,
+    canonical_error,
     PersonaRuntimeContext,
     RuntimeState,
     RuntimeTraceEvent,
@@ -151,13 +152,15 @@ class DefaultToolInvoker:
         try:
             capabilities = self.provider_adapter.resolve_capabilities(request.provider_id, context=context)
         except Exception as exc:
-            error = self._canonical_error(
-                code="runtime.tool.unknown_provider",
-                message=str(exc) or exc.__class__.__name__,
-                origin="provider_adapter",
-                error_type="provider_error",
-                metadata={"stage_id": stage_id, "provider_id": request.provider_id},
-            )
+            error = self._decorate_error(
+                        canonical_error(
+                            code="runtime.tool.unknown_provider",
+                            message=str(exc) or exc.__class__.__name__,
+                            origin="provider_adapter",
+                            metadata={"stage_id": stage_id, "provider_id": request.provider_id},
+                        ),
+                        error_type="provider_error",
+                    )
             self._emit_error_event(state, events, stage_id, error)
             return self._error_result(request, events, error, state=state)
 
@@ -202,17 +205,19 @@ class DefaultToolInvoker:
                     return self._error_result(request, events, typed_error, state=state)
                 except Exception:
                     pass
-            error = self._canonical_error(
-                code="runtime.tool.unsupported_capability",
-                message=str(exc) or exc.__class__.__name__,
-                origin="provider_adapter",
-                error_type="provider_error",
-                metadata={
+            error = self._decorate_error(
+                        canonical_error(
+                            code="runtime.tool.unsupported_capability",
+                            message=str(exc) or exc.__class__.__name__,
+                            origin="provider_adapter",
+                            metadata={
                     "stage_id": stage_id,
                     "tool_id": request.tool_id,
                     "provider_id": request.provider_id,
                 },
-            )
+                        ),
+                        error_type="provider_error",
+                    )
             self._emit_error_event(state, events, stage_id, error)
             return self._error_result(request, events, error, state=state)
 
@@ -230,13 +235,15 @@ class DefaultToolInvoker:
             context=context,
         )
         if not envelope.success:
-            error = envelope.canonical_errors[0] if envelope.canonical_errors else self._canonical_error(
-                code="runtime.tool.invocation_failed",
-                message="Provider invocation failed",
-                origin="provider_adapter",
-                error_type="execution_error",
-                metadata={"stage_id": stage_id, "provider_id": request.provider_id},
-            )
+            error = envelope.canonical_errors[0] if envelope.canonical_errors else self._decorate_error(
+                                                                                       canonical_error(
+                                                                                           code="runtime.tool.invocation_failed",
+                                                                                           message="Provider invocation failed",
+                                                                                           origin="provider_adapter",
+                                                                                           metadata={"stage_id": stage_id, "provider_id": request.provider_id},
+                                                                                       ),
+                                                                                       error_type="execution_error",
+                                                                                   )
             typed_error = self._decorate_error(error, error_type=self._error_type_for(error))
             self._emit_error_event(state, events, stage_id, typed_error)
             return self._error_result(request, events, typed_error, state=state, raw_response=envelope.raw_response)
@@ -293,13 +300,15 @@ class DefaultToolInvoker:
             return self._error_result(request, events, replay_schema_error, state=state, raw_response=envelope.raw_response)
 
         if self.enforce_tool_replay_metadata and "replay_metadata" not in normalized_sanitized_output:
-            error = self._canonical_error(
-                code="runtime.tool.replay_metadata_missing",
-                message="Tool output must include replay_metadata",
-                origin="tool_invoker",
-                error_type="execution_error",
-                metadata={"tool_id": request.tool_id, "provider_id": request.provider_id},
-            )
+            error = self._decorate_error(
+                        canonical_error(
+                            code="runtime.tool.replay_metadata_missing",
+                            message="Tool output must include replay_metadata",
+                            origin="tool_invoker",
+                            metadata={"tool_id": request.tool_id, "provider_id": request.provider_id},
+                        ),
+                        error_type="execution_error",
+                    )
             self._emit_error_event(state, events, stage_id, error)
             return self._error_result(request, events, error, state=state, raw_response=envelope.raw_response)
 
@@ -393,34 +402,6 @@ class DefaultToolInvoker:
             return to_canonical_dict({"value": dict(raw_response)})["value"]
         return {"value": raw_response}
 
-    def _canonical_error(
-        self,
-        *,
-        code: str,
-        message: str,
-        origin: str,
-        error_type: str,
-        metadata: Mapping[str, Any],
-    ) -> CanonicalError:
-        return {
-            "severity": "error",
-            "code": code,
-            "message": message,
-            "origin": origin,
-            "error_code": code,
-            "error_message": message,
-            "error_type": error_type,
-            "metadata": to_canonical_dict(
-                {
-                    "value": {
-                        **dict(metadata),
-                        "error_code": code,
-                        "error_message": message,
-                        "error_type": error_type,
-                    }
-                }
-            )["value"],
-        }
 
     def _as_mapping(self, value: Any) -> dict[str, Any]:
         if isinstance(value, Mapping):
@@ -436,33 +417,39 @@ class DefaultToolInvoker:
     ) -> ToolInvocationRequest | CanonicalError:
         tool_name = envelope.get("tool_name")
         if not isinstance(tool_name, str) or not tool_name:
-            return self._canonical_error(
-                code="runtime.tool.schema_error",
-                message="missing tool_name",
-                origin="tool_invoker",
-                error_type="schema_error",
-                metadata={"field": "tool_name", "stage_id": state.current_stage_id},
-            )
+            return self._decorate_error(
+                       canonical_error(
+                           code="runtime.tool.schema_error",
+                           message="missing tool_name",
+                           origin="tool_invoker",
+                           metadata={"field": "tool_name", "stage_id": state.current_stage_id},
+                       ),
+                       error_type="schema_error",
+                   )
 
         provider_id = envelope.get("provider_id")
         if not isinstance(provider_id, str) or not provider_id:
-            return self._canonical_error(
-                code="runtime.tool.schema_error",
-                message="missing provider_id",
-                origin="tool_invoker",
-                error_type="schema_error",
-                metadata={"field": "provider_id", "stage_id": state.current_stage_id},
-            )
+            return self._decorate_error(
+                       canonical_error(
+                           code="runtime.tool.schema_error",
+                           message="missing provider_id",
+                           origin="tool_invoker",
+                           metadata={"field": "provider_id", "stage_id": state.current_stage_id},
+                       ),
+                       error_type="schema_error",
+                   )
 
         arguments = envelope.get("tool_input", {})
         if not isinstance(arguments, Mapping):
-            return self._canonical_error(
-                code="runtime.tool.schema_error",
-                message="tool_input must be an object",
-                origin="tool_invoker",
-                error_type="schema_error",
-                metadata={"field": "tool_input", "stage_id": state.current_stage_id},
-            )
+            return self._decorate_error(
+                       canonical_error(
+                           code="runtime.tool.schema_error",
+                           message="tool_input must be an object",
+                           origin="tool_invoker",
+                           metadata={"field": "tool_input", "stage_id": state.current_stage_id},
+                       ),
+                       error_type="schema_error",
+                   )
 
         policies = envelope.get("policies") if isinstance(envelope.get("policies"), Mapping) else {"stage": {}, "tool": {"allowed": True}}
         try:
@@ -478,23 +465,27 @@ class DefaultToolInvoker:
                 redaction_metadata=envelope.get("redaction_metadata") if isinstance(envelope.get("redaction_metadata"), Mapping) else None,
             )
         except Exception as exc:
-            return self._canonical_error(
-                code="runtime.tool.schema_error",
-                message=str(exc) or "invalid tool invocation envelope",
-                origin="tool_invoker",
-                error_type="schema_error",
-                metadata={"field": "envelope", "stage_id": state.current_stage_id},
-            )
+            return self._decorate_error(
+                       canonical_error(
+                           code="runtime.tool.schema_error",
+                           message=str(exc) or "invalid tool invocation envelope",
+                           origin="tool_invoker",
+                           metadata={"field": "envelope", "stage_id": state.current_stage_id},
+                       ),
+                       error_type="schema_error",
+                   )
 
     def _validate_request_schema(self, request: ToolInvocationRequest, *, context: PersonaRuntimeContext) -> CanonicalError | None:
         if context.capability_profile.tools and request.tool_id not in context.capability_profile.tools:
-            return self._canonical_error(
-                code="runtime.tool.schema_error",
-                message=f"Unknown tool {request.tool_id!r}",
-                origin="tool_invoker",
-                error_type="schema_error",
-                metadata={"tool_id": request.tool_id, "field": "tool_name"},
-            )
+            return self._decorate_error(
+                       canonical_error(
+                           code="runtime.tool.schema_error",
+                           message=f"Unknown tool {request.tool_id!r}",
+                           origin="tool_invoker",
+                           metadata={"tool_id": request.tool_id, "field": "tool_name"},
+                       ),
+                       error_type="schema_error",
+                   )
 
         schema = self._SCHEMA_BY_TOOL.get(request.tool_id)
         if schema is None:
@@ -505,24 +496,28 @@ class DefaultToolInvoker:
         optional: dict[str, Any] = dict(schema.get("optional", {}))
         missing = sorted(field for field in required.keys() if field not in arguments)
         if missing:
-            return self._canonical_error(
-                code="runtime.tool.invalid_arguments",
-                message=f"Missing required arguments: {', '.join(missing)}",
-                origin="tool_invoker",
-                error_type="schema_error",
-                metadata={"tool_id": request.tool_id, "missing": missing},
-            )
+            return self._decorate_error(
+                       canonical_error(
+                           code="runtime.tool.invalid_arguments",
+                           message=f"Missing required arguments: {', '.join(missing)}",
+                           origin="tool_invoker",
+                           metadata={"tool_id": request.tool_id, "missing": missing},
+                       ),
+                       error_type="schema_error",
+                   )
 
         allowed = set(required.keys()) | set(optional.keys())
         undeclared = sorted(set(arguments.keys()) - allowed)
         if undeclared:
-            return self._canonical_error(
-                code="runtime.tool.invalid_arguments",
-                message=f"Undeclared arguments: {', '.join(undeclared)}",
-                origin="tool_invoker",
-                error_type="schema_error",
-                metadata={"tool_id": request.tool_id, "undeclared": undeclared},
-            )
+            return self._decorate_error(
+                       canonical_error(
+                           code="runtime.tool.invalid_arguments",
+                           message=f"Undeclared arguments: {', '.join(undeclared)}",
+                           origin="tool_invoker",
+                           metadata={"tool_id": request.tool_id, "undeclared": undeclared},
+                       ),
+                       error_type="schema_error",
+                   )
 
         issues: list[str] = []
         for field, expected in {**required, **optional}.items():
@@ -537,13 +532,15 @@ class DefaultToolInvoker:
                 type_name = expected.__name__ if hasattr(expected, "__name__") else "number"
                 issues.append(f"{field} must be {type_name}")
         if issues:
-            return self._canonical_error(
-                code="runtime.tool.invalid_arguments",
-                message="; ".join(issues),
-                origin="tool_invoker",
-                error_type="schema_error",
-                metadata={"tool_id": request.tool_id, "type_errors": issues},
-            )
+            return self._decorate_error(
+                       canonical_error(
+                           code="runtime.tool.invalid_arguments",
+                           message="; ".join(issues),
+                           origin="tool_invoker",
+                           metadata={"tool_id": request.tool_id, "type_errors": issues},
+                       ),
+                       error_type="schema_error",
+                   )
         return None
 
     def _build_invocation_metadata(self, request: ToolInvocationRequest) -> dict[str, Any]:
@@ -671,13 +668,15 @@ class DefaultToolInvoker:
         except KeyError:
             return None
         if "execution_status" not in output:
-            return self._canonical_error(
-                code="runtime.tool.malformed_provider_output",
-                message="Provider output missing execution_status",
-                origin="provider_adapter",
-                error_type="provider_error",
-                metadata={"tool_id": request.tool_id, "provider_id": request.provider_id},
-            )
+            return self._decorate_error(
+                       canonical_error(
+                           code="runtime.tool.malformed_provider_output",
+                           message="Provider output missing execution_status",
+                           origin="provider_adapter",
+                           metadata={"tool_id": request.tool_id, "provider_id": request.provider_id},
+                       ),
+                       error_type="provider_error",
+                   )
         return None
 
     def _validate_replay_metadata(
@@ -693,23 +692,27 @@ class DefaultToolInvoker:
         if replay is None:
             return None
         if not isinstance(replay, Mapping):
-            return self._canonical_error(
-                code="runtime.tool.schema_error",
-                message="replay_metadata must be an object",
-                origin="tool_invoker",
-                error_type="schema_error",
-                metadata={"tool_id": request.tool_id, "provider_id": request.provider_id, "field": "replay_metadata"},
-            )
+            return self._decorate_error(
+                       canonical_error(
+                           code="runtime.tool.schema_error",
+                           message="replay_metadata must be an object",
+                           origin="tool_invoker",
+                           metadata={"tool_id": request.tool_id, "provider_id": request.provider_id, "field": "replay_metadata"},
+                       ),
+                       error_type="schema_error",
+                   )
         required_fields = ("tool_input", "tool_output", "tool_error")
         missing = [field for field in required_fields if field not in replay]
         if missing:
-            return self._canonical_error(
-                code="runtime.tool.schema_error",
-                message=f"Malformed replay_metadata: missing {', '.join(missing)}",
-                origin="tool_invoker",
-                error_type="schema_error",
-                metadata={"tool_id": request.tool_id, "provider_id": request.provider_id, "missing": missing},
-            )
+            return self._decorate_error(
+                       canonical_error(
+                           code="runtime.tool.schema_error",
+                           message=f"Malformed replay_metadata: missing {', '.join(missing)}",
+                           origin="tool_invoker",
+                           metadata={"tool_id": request.tool_id, "provider_id": request.provider_id, "missing": missing},
+                       ),
+                       error_type="schema_error",
+                   )
         return None
 
 

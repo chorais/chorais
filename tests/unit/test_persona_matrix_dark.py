@@ -3,6 +3,7 @@ from __future__ import annotations
 import unittest
 
 from chorais.persona import (
+    PersonaScenaIRSurface,
     CapabilityBindings,
     CapabilityIdentity,
     CapabilityInference,
@@ -184,7 +185,7 @@ class TestPersonaMatrixDark(unittest.TestCase):
         bindings = CapabilityBindings(
             persona_binding={"z": 1, "a": 2},
             scena_binding={"metadata": {"z": 1, "a": 2}, "invocation_bindings": []},
-            ir_v2_binding={"extra": {"z": 1, "a": 2}},
+            ir_binding={"extra": {"z": 1, "a": 2}},
         )
         report = enforce_persona_semantic_safety(
             graph=graph,
@@ -222,7 +223,7 @@ class TestPersonaMatrixDark(unittest.TestCase):
         bindings = CapabilityBindings(
             persona_binding={"persona_id": "persona.child@1.0", "lineage_digest": lineage.lineage_digest, "capability_ids": ["tool.child"], "metadata": {}},
             scena_binding={"invocation_bindings": [{"invocation_id": "invoke", "capability_id": "tool.unknown", "lineage_digest": lineage.lineage_digest}]},
-            ir_v2_binding={"capability": {"capability_id": "tool.unknown", "provider_candidates": ["builtin"]}, "extra": {"lineage": {"lineage_digest": lineage.lineage_digest}}},
+            ir_binding={"capability": {"capability_id": "tool.unknown", "provider_candidates": ["builtin"]}, "extra": {"lineage": {"lineage_digest": lineage.lineage_digest}}},
         )
         report = enforce_persona_semantic_safety(
             graph=graph,

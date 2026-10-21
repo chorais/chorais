@@ -89,6 +89,13 @@ class TransitionAST:
         }
 
 
+# Closed authored transition-kind vocabulary (WU-2 §4.1; frozen posture per
+# G4). "never" is reserved-but-unused: legal but error-precedence unreachable
+# and never scheduled. Edge-kind legality (A3/R5) validates against this set —
+# NOT against stage categories.
+AUTHORED_TRANSITION_KINDS = frozenset({"goto", "when", "on_error", "default", "never"})
+
+
 @dataclass(frozen=True)
 class OverlayAST:
     target: str

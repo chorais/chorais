@@ -25,7 +25,7 @@ __all__ = [
 def __getattr__(name: str):
     if name not in __all__:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-    module = import_module("chorais.runtime.orchestration_surface_compatibility")
+    module = import_module("chorais.runtime.orchestration_surface")
     value = getattr(module, name)
     globals()[name] = value
     return value

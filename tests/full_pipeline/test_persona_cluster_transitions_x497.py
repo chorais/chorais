@@ -56,15 +56,15 @@ def _custom_hint_transition_scena() -> dict[str, object]:
     scena["name"] = "PersonaClusterCustomHintScena"
     scena["custom_stage_ranks"] = {"custom:transition_hint": 550}
     scena["stages"] = [
-        {"name": "ingress", "stage_type": "ingress"},
-        {"name": "safety", "stage_type": "safety"},
-        {"name": "governor", "stage_type": "governor"},
-        {"name": "provider", "stage_type": "provider"},
-        {"name": "memory", "stage_type": "memory"},
-        {"name": "transition_hint", "stage_type": "custom:transition_hint"},
-        {"name": "persona", "stage_type": "persona", "metadata": {"transition_from": "default"}},
-        {"name": "cluster", "stage_type": "cluster", "metadata": {"transition_from": "default"}},
-        {"name": "finalize", "stage_type": "finalize"},
+        {"name": "ingress", "phase": "ingress"},
+        {"name": "safety", "phase": "safety"},
+        {"name": "governor", "phase": "governor"},
+        {"name": "provider", "phase": "provider"},
+        {"name": "memory", "phase": "memory"},
+        {"name": "transition_hint", "phase": "custom:transition_hint"},
+        {"name": "persona", "phase": "persona", "metadata": {"transition_from": "default"}},
+        {"name": "cluster", "phase": "cluster", "metadata": {"transition_from": "default"}},
+        {"name": "finalize", "phase": "finalize"},
     ]
     scena["transitions"] = {
         "ingress": ["safety"],
@@ -117,7 +117,7 @@ class TestPersonaClusterTransitionsX497(unittest.TestCase):
         )
 
         persona_result = run.decision.stage_results[5]
-        self.assertEqual(persona_result.stage.stage_type, "persona")
+        self.assertEqual(persona_result.stage.phase, "persona")
         summary = persona_result.metadata.get("summary", {})
         self.assertEqual(summary.get("transition_from"), "default")
         self.assertEqual(summary.get("transition_to"), "Persona@A")
@@ -139,7 +139,7 @@ class TestPersonaClusterTransitionsX497(unittest.TestCase):
         )
 
         cluster_result = run.decision.stage_results[6]
-        self.assertEqual(cluster_result.stage.stage_type, "cluster")
+        self.assertEqual(cluster_result.stage.phase, "cluster")
         summary = cluster_result.metadata.get("summary", {})
         self.assertEqual(summary.get("transition_from"), "default")
         self.assertEqual(summary.get("transition_to"), "Cluster@A")

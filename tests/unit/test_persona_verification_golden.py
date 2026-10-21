@@ -2,16 +2,11 @@ from __future__ import annotations
 
 import unittest
 
-from chord.pipeline_v2.types import (
-    CapabilityMetadataV2,
-    DeterminismMetadataV2,
-    DistributedLineageV2,
-    EffectiveScenaIRv2,
-    MetadataV2,
-    PersonaMetadataV2,
-    ScenaIRv2,
-)
 from chorais.persona import (
+    PersonaCapabilitySurface,
+    PersonaDistributedSurface,
+    PersonaMetadataSurface,
+    PersonaScenaIRSurface,
     PersonaCapabilityResolutionEngine,
     PersonaRouteEdge,
     PersonaRouteNode,
@@ -76,54 +71,40 @@ def _golden_graph() -> PersonaRoutingGraph:
     )
 
 
-def _golden_ir() -> ScenaIRv2:
-    return ScenaIRv2(
+def _golden_ir() -> PersonaScenaIRSurface:
+    return PersonaScenaIRSurface(
         name="PersonaGoldenFlow",
         version="1.0",
         entry_stage_id=None,
         run_target="PersonaGolden@1.0",
         stages=(),
-        metadata=MetadataV2(schema_version="effective-ir-v2/1.0"),
-        persona=PersonaMetadataV2(persona_id="persona.root@1.0", policy_version="v1", scope="analysis"),
-        capability=CapabilityMetadataV2(capability_id="persona.golden.capability", provider_candidates=("builtin", "openai")),
-        distributed=DistributedLineageV2(
+        metadata=PersonaMetadataSurface(schema_version="persona-ir-surface/1.0"),
+        capability=PersonaCapabilitySurface(capability_id="persona.golden.capability", provider_candidates=("builtin", "openai")),
+        distributed=PersonaDistributedSurface(
             partition_key="partition.alpha",
             lease_key="lease.alpha",
             commit_key="commit.alpha",
             reconcile_key="reconcile.alpha",
             replay_collector="collector.alpha",
-        ),
-        determinism=DeterminismMetadataV2(
-            profile_id="persona.det.v1",
-            ordering_profile="source-order+lexical",
-            canonicalization_version="1.0",
-            replay_mode="strict",
         ),
     )
 
 
-def _golden_effective_ir() -> EffectiveScenaIRv2:
-    return EffectiveScenaIRv2(
+def _golden_effective_ir() -> PersonaScenaIRSurface:
+    return PersonaScenaIRSurface(
         name="PersonaGoldenFlow",
         version="1.0",
         entry_stage_id=None,
         run_target="PersonaGolden@1.0",
         stages=(),
-        metadata=MetadataV2(schema_version="effective-ir-v2/1.0"),
-        persona=PersonaMetadataV2(persona_id="persona.root@1.0", policy_version="v1", scope="analysis"),
-        capability=CapabilityMetadataV2(capability_id="persona.golden.capability", provider_candidates=("builtin", "openai")),
-        distributed=DistributedLineageV2(
+        metadata=PersonaMetadataSurface(schema_version="persona-ir-surface/1.0"),
+        capability=PersonaCapabilitySurface(capability_id="persona.golden.capability", provider_candidates=("builtin", "openai")),
+        distributed=PersonaDistributedSurface(
             partition_key="partition.alpha",
             lease_key="lease.alpha",
             commit_key="commit.alpha",
             reconcile_key="reconcile.alpha",
             replay_collector="collector.alpha",
-        ),
-        determinism=DeterminismMetadataV2(
-            profile_id="persona.det.v1",
-            ordering_profile="source-order+lexical",
-            canonicalization_version="1.0",
-            replay_mode="strict",
         ),
     )
 
@@ -149,8 +130,8 @@ class TestPersonaVerificationGolden(unittest.TestCase):
         inferred = engine.infer_capabilities(
             persona_metadata={"capability": {"capabilities": ["tool.risk", "tool.portfolio"]}},
             scena_invocations=scena_invocations,
-            ir_v2=_golden_ir(),
-            effective_ir_v2=_golden_effective_ir(),
+            ir=_golden_ir(),
+            effective_ir=_golden_effective_ir(),
             distributed_metadata=distributed,
         )
         resolution = engine.resolve_capabilities(
@@ -162,8 +143,8 @@ class TestPersonaVerificationGolden(unittest.TestCase):
         bindings = engine.build_bindings(
             resolution=resolution,
             scena_invocations=scena_invocations,
-            ir_v2=_golden_ir(),
-            effective_ir_v2=_golden_effective_ir(),
+            ir=_golden_ir(),
+            effective_ir=_golden_effective_ir(),
         )
 
         report = enforce_persona_semantic_safety(
@@ -173,8 +154,8 @@ class TestPersonaVerificationGolden(unittest.TestCase):
             resolution=resolution,
             bindings=bindings,
             scena_invocations=scena_invocations,
-            ir_v2=_golden_ir(),
-            effective_ir_v2=_golden_effective_ir(),
+            ir=_golden_ir(),
+            effective_ir=_golden_effective_ir(),
             distributed_metadata=distributed,
         )
 
@@ -188,8 +169,8 @@ class TestPersonaVerificationGolden(unittest.TestCase):
 
         invocation_bindings = bindings.scena_binding["invocation_bindings"]
         self.assertEqual([entry["invocation_id"] for entry in invocation_bindings], ["invoke_memory", "invoke_portfolio", "invoke_risk"])
-        self.assertEqual(bindings.ir_v2_binding["capability"]["capability_id"], "persona.golden.capability")
-        self.assertEqual(bindings.ir_v2_binding["capability"]["provider_candidates"], ["builtin", "openai"])
+        self.assertEqual(bindings.ir_binding["capability"]["capability_id"], "persona.golden.capability")
+        self.assertEqual(bindings.ir_binding["capability"]["provider_candidates"], ["builtin", "openai"])
 
     def test_golden_deterministic_repeat_equivalence(self) -> None:
         engine = PersonaCapabilityResolutionEngine()
@@ -211,8 +192,8 @@ class TestPersonaVerificationGolden(unittest.TestCase):
             inferred = engine.infer_capabilities(
                 persona_metadata={"capability": {"capabilities": ["tool.risk"]}},
                 scena_invocations=scena_invocations,
-                ir_v2=_golden_ir(),
-                effective_ir_v2=_golden_effective_ir(),
+                ir=_golden_ir(),
+                effective_ir=_golden_effective_ir(),
                 distributed_metadata=distributed,
             )
             resolution = engine.resolve_capabilities(
@@ -224,8 +205,8 @@ class TestPersonaVerificationGolden(unittest.TestCase):
             bindings = engine.build_bindings(
                 resolution=resolution,
                 scena_invocations=scena_invocations,
-                ir_v2=_golden_ir(),
-                effective_ir_v2=_golden_effective_ir(),
+                ir=_golden_ir(),
+                effective_ir=_golden_effective_ir(),
             )
             report = enforce_persona_semantic_safety(
                 graph=graph,
@@ -234,13 +215,13 @@ class TestPersonaVerificationGolden(unittest.TestCase):
                 resolution=resolution,
                 bindings=bindings,
                 scena_invocations=scena_invocations,
-                ir_v2=_golden_ir(),
-                effective_ir_v2=_golden_effective_ir(),
+                ir=_golden_ir(),
+                effective_ir=_golden_effective_ir(),
                 distributed_metadata=distributed,
             )
             return (
                 resolution.lineage.lineage_digest,
-                str(bindings.ir_v2_binding),
+                str(bindings.ir_binding),
                 str(report.summary["digest"]),
             )
 

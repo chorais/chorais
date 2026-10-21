@@ -15,8 +15,10 @@ from chorais.scena.validated import (
     ValidatedExpansion,
     ValidatedMetadata,
     ValidatedOverlay,
+    ValidatedScena,
     ValidatedStage,
     ValidatedTransition,
+    _authored_source_order,
 )
 from chorais.scena.validation.defaults import resolve_missing_fields
 from chorais.scena.validation.errors import error
@@ -243,8 +245,13 @@ class MetadataValidationPass(ValidationPass):
                 config=dict(stage.config),
                 metadata=ValidatedMetadata(values=dict(stage.metadata.values) if stage.metadata else {}),
                 schema=None,
+                source_order=(
+                    stage.order
+                    if isinstance(stage.order, int) and stage.order >= 0
+                    else position
+                ),
             )
-            for stage in ctx.ast.stages
+            for position, stage in enumerate(ctx.ast.stages)
         )
 
         stage_values_by_name: dict[str, dict[str, Any]] = {}
@@ -269,6 +276,7 @@ class MetadataValidationPass(ValidationPass):
                     config=dict(vstg.config),
                     metadata=validated_meta,
                     schema=vstg.schema,
+                    source_order=vstg.source_order,
                 )
             )
             stage_values_by_name[vstg.name] = dict(validated_meta.values)
@@ -286,8 +294,12 @@ class MetadataValidationPass(ValidationPass):
                 metadata=ValidatedMetadata(values=dict(t.metadata.values) if t.metadata else {}),
                 is_valid=True,
                 error=None,
+                source_order=_authored_source_order(
+                    t.metadata.values if t.metadata else None,
+                    position,
+                ),
             )
-            for t in ctx.ast.transitions
+            for position, t in enumerate(ctx.ast.transitions)
         )
         transition_ast_map = {(t.from_, t.to): t for t in ctx.ast.transitions}
         updated_transitions: list[ValidatedTransition] = []
@@ -312,6 +324,7 @@ class MetadataValidationPass(ValidationPass):
                     metadata=validated_meta,
                     is_valid=vtr.is_valid,
                     error=vtr.error,
+                    source_order=vtr.source_order,
                 )
             )
 

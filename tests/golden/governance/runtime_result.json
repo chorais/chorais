@@ -30,6 +30,21 @@
     "total_stages_executed": 1,
     "total_tool_invocations": 0
   },
+  "state_transition_snapshot": {
+    "records": [],
+    "state": {
+      "accumulated_outputs": {},
+      "current_stage_id": "stage_Guarded",
+      "logical_time": 0,
+      "memory_deltas": {},
+      "recursion_depth": 0,
+      "stage_counter": 0,
+      "stage_locals": {},
+      "terminated": false,
+      "tool_invocation_counter": 0
+    },
+    "transition_digests": []
+  },
   "status": "terminated",
   "termination_reason": "normal_no_transitions",
   "trace": [

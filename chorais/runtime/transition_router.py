@@ -13,7 +13,8 @@ from .runtime_classes import (
     RuntimeState,
     RuntimeTraceEvent,
     StageResult,
-    to_canonical_dict,
+    canonical_error,
+    canonical_payload,
 )
 
 
@@ -85,7 +86,7 @@ class DefaultTransitionRouter:
                 return NextStep(
                     kind="next_stage",
                     next_stage_id=selected.to_stage_id,
-                    routing_metadata=self._canonical_payload(
+                    routing_metadata=canonical_payload(
                         {
                             "transition_id": selected.transition_id,
                             "route_kind": "error",
@@ -194,7 +195,8 @@ class DefaultTransitionRouter:
                 },
             )
             if not matched:
-                error = self._canonical_error(
+                error = canonical_error(
+                    origin="router",
                     code="runtime.router.no_matching_decision_branch",
                     message=(
                         f"No decision transition matched value {decision_value!r} "
@@ -236,7 +238,8 @@ class DefaultTransitionRouter:
             )
 
         if len(unconditional_transitions) > 1:
-            error = self._canonical_error(
+            error = canonical_error(
+                origin="router",
                 code="runtime.router.ambiguous_unconditional_transitions",
                 message=f"Stage {stage_id!r} has more than one unconditional transition",
                 metadata={
@@ -329,7 +332,7 @@ class DefaultTransitionRouter:
         return NextStep(
             kind="next_stage",
             next_stage_id=next_stage_id,
-            routing_metadata=self._canonical_payload(routing_metadata),
+            routing_metadata=canonical_payload(routing_metadata),
         )
 
     def _termination_next_step(
@@ -353,14 +356,14 @@ class DefaultTransitionRouter:
         return NextStep(
             kind=kind,
             termination_reason=reason,
-            routing_metadata=self._canonical_payload(
+            routing_metadata=canonical_payload(
                 {
                     "trace_events": events,
                     "termination_reason": reason,
                     "logical_time": logical_time,
                 }
             ),
-            termination_payload=self._canonical_payload({"error": error}) if error is not None else None,
+            termination_payload=canonical_payload({"error": error}) if error is not None else None,
         )
 
     def _emit_event(
@@ -379,7 +382,7 @@ class DefaultTransitionRouter:
                 "event_kind": event_kind,
                 "source": "router",
                 "logical_time": next_time,
-                "metadata": self._canonical_payload({"stage_id": stage_id, **dict(metadata)}),
+                "metadata": canonical_payload({"stage_id": stage_id, **dict(metadata)}),
             }
         )
         return next_time
@@ -454,26 +457,6 @@ class DefaultTransitionRouter:
 
     def _is_unconditional_transition(self, transition: ExecutableTransition) -> bool:
         return transition.predicate_ir.kind == "always"
-
-    def _canonical_error(
-        self,
-        *,
-        code: str,
-        message: str,
-        metadata: Mapping[str, Any],
-    ) -> CanonicalError:
-        return {
-            "severity": "error",
-            "code": code,
-            "message": message,
-            "origin": "router",
-            "metadata": self._canonical_payload(metadata),
-        }
-
-    def _canonical_payload(self, payload: Any) -> dict[str, Any]:
-        if isinstance(payload, Mapping):
-            return to_canonical_dict({"value": payload})["value"]
-        return {"value": payload}
 
 
 __all__ = [

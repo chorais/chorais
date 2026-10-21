@@ -12,7 +12,7 @@ from .common import _freeze_mapping, _stable_hash, _to_jsonable
 
 
 def _models():
-    from .. import orchestration_surface_compatibility as models
+    from .. import orchestration_surface as models
 
     return models
 

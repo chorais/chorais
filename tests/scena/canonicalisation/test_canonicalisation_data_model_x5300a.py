@@ -251,8 +251,11 @@ class TestCanonicalTransitionType:
 
 class TestCanonicalScenaNewFields:
     def test_schema_version_defaults_to_v1(self) -> None:
+        # ECOS-A WU-5: bumped to 2.0.0 — canonical index derivation changed from
+        # name-order to authored (source_order, name) intent (WU-2 §2.2 / S8),
+        # a compatibility-breaking ordering-semantics change per X.5.3.9.
         scena = _minimal_scena()
-        assert scena.schema_version == "1.0.0"
+        assert scena.schema_version == "2.0.0"
 
     def test_schema_version_can_be_set(self) -> None:
         scena = _minimal_scena(schema_version="2.0.0")
@@ -304,7 +307,7 @@ class TestCanonicalScenaNewFields:
     def test_to_dict_contains_schema_version(self) -> None:
         scena = _minimal_scena()
         d = scena.to_dict()
-        assert d["schema_version"] == "1.0.0"
+        assert d["schema_version"] == "2.0.0"
 
     def test_to_dict_contains_scena_id(self) -> None:
         scena = _minimal_scena(scena_id="demo-xyz")

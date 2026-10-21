@@ -465,7 +465,7 @@ def __getattr__(name: str):
         return value
 
     # Transitional fallback while symbols are migrated out of orchestration.legacy_surface.
-    legacy = import_module("chorais.runtime.orchestration_surface_compatibility")
+    legacy = import_module("chorais.runtime.orchestration_surface")
     if hasattr(legacy, name):
         value = getattr(legacy, name)
         globals()[name] = value

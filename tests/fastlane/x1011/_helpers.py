@@ -23,11 +23,14 @@ class EnvelopeHubProxy:
     def __getattr__(self, name: str) -> Any:
         return getattr(self._inner, name)
 
-    def evaluate_scena_execution_envelope(self, **kwargs: Any) -> tuple[dict[str, Any], dict[str, Any]]:
+    def evaluate_scena_execution_envelope(self, **kwargs: Any) -> tuple[Any, Any]:
         self.envelope_calls.append(dict(kwargs))
         if self._blocked:
             raise RuntimeError("governance blocked")
-        return ({"allowed": True}, {"trace": []})
+        # WU-6 (R9/T5): the executor's contract envelope builder consumes the
+        # hub's declared return contract (EvaluatorResult, EvaluatorPipelineTrace)
+        # — delegate to the real hub evaluator instead of fabricating payloads.
+        return self._inner.evaluate_scena_execution_envelope(**kwargs)
 
 
 class CountingProviderEngine:
@@ -100,17 +103,25 @@ class SimpleMemoryEngine:
 
 
 def build_registered_hub(run_id: str, *, blocked: bool = False) -> EnvelopeHubProxy:
-    hub = build_integration_hub()
+    # WU-6 (R9/T5): registered scena subjects execute through the contract
+    # execution envelope builder, whose governance evaluator requires an
+    # operational governance contract. The G3-R1 accommodation is hub-level
+    # governance defaults — configured here for the fastlane transport hub.
+    hub = build_integration_hub(default_governance_schema_version="chorais-governance:1.0.0")
     hub.get_registry("scenas").register(
         run_id,
         ScenaConfig(run_id=run_id, assembly_id="asm.fastlane", parameters_hash="sha256:fastlane"),
         metadata_extensions={
             "governance_contract": {},
             "security_contract": {"trust_level": "trusted", "workspace_id": "ws-fastlane"},
-            "provenance_contract": {"source_type": "runtime", "source_id": f"scena:{run_id}"},
-            "federation_contract": {},
-            "precedence_contract": {},
-            "scena_lifecycle_contract": {"state": "PENDING", "storage_tier": "HOT"},
+            "provenance_contract": {
+                "source_type": "workspace",
+                "source_id": "workspace:ws-fastlane",
+                "workspace_id": "ws-fastlane",
+            },
+            "federation_contract": {"federation_boundary": "local"},
+            "precedence_contract": {"source_type_priority": {"workspace": 0}},
+            "scena_lifecycle_contract": {"state": "ACTIVE", "storage_tier": "HOT"},
         },
     )
     return EnvelopeHubProxy(hub, blocked=blocked)

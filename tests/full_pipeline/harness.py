@@ -106,23 +106,23 @@ def _maybe_raise_transition_failure(
     runtime: Any,
     context: Any,
     *,
-    stage_type: str,
+    phase: str,
     transition_from: str,
     transition_to: str | None,
 ) -> None:
     failures = _transition_failures(runtime)
-    if not failures.should_fail(stage_type):
+    if not failures.should_fail(phase):
         return
 
     metadata_dict = _metadata_dict(context)
-    namespace = metadata_dict.setdefault(stage_type, {})
+    namespace = metadata_dict.setdefault(phase, {})
     namespace["call_count"] = namespace.get("call_count", 0) + 1
     namespace["transition_from"] = transition_from
     namespace["transition_to"] = transition_to
-    namespace["owner"] = stage_type
+    namespace["owner"] = phase
     namespace["failed"] = True
-    namespace["reason"] = failures.message_for(stage_type)
-    raise RuntimeError(failures.message_for(stage_type))
+    namespace["reason"] = failures.message_for(phase)
+    raise RuntimeError(failures.message_for(phase))
 
 
 def _patched_apply_persona_transition(self: Any, context: Any, stage: Any, signal: Any) -> str | None:
@@ -144,7 +144,7 @@ def _patched_apply_persona_transition(self: Any, context: Any, stage: Any, signa
     _maybe_raise_transition_failure(
         self,
         context,
-        stage_type="persona",
+        phase="persona",
         transition_from=transition_from,
         transition_to=target if isinstance(target, str) and target else None,
     )
@@ -196,7 +196,7 @@ def _patched_apply_cluster_transition(self: Any, context: Any, stage: Any, signa
     _maybe_raise_transition_failure(
         self,
         context,
-        stage_type="cluster",
+        phase="cluster",
         transition_from=transition_from,
         transition_to=target if isinstance(target, str) and target else None,
     )
@@ -237,7 +237,7 @@ def _patched_apply_cluster_transition(self: Any, context: Any, stage: Any, signa
 def _patched_stage_summary(self: Any, stage: Any, output: Any) -> dict[str, Any]:
     """Add transition_from details for persona/cluster stage summaries in tests."""
     summary = _original_stage_summary(self, stage, output)
-    if stage.stage_type in {"persona", "cluster"} and isinstance(summary, dict):
+    if stage.phase in {"persona", "cluster"} and isinstance(summary, dict):
         patched = dict(summary)
         raw_from = stage.metadata.get("transition_from")
         patched["transition_from"] = raw_from if isinstance(raw_from, str) and raw_from else "default"

@@ -1,0 +1,588 @@
+============================= test session starts ==============================
+collecting ... collected 11 items
+
+tests/unit/test_runtime_replay_engine_x8133.py::test_runtime_replay_engine_is_first_class_and_deterministic PASSED [  9%]
+tests/unit/test_runtime_replay_engine_x8133.py::test_runtime_replay_engine_classifies_baseline_divergence PASSED [ 18%]
+tests/unit/test_runtime_replay_engine_x8133.py::test_runtime_replay_engine_enforces_baseline_divergence_block PASSED [ 27%]
+tests/unit/test_runtime_replay_engine_x8133.py::test_runtime_replay_engine_multi_scenario_matrix_is_deterministic PASSED [ 36%]
+tests/unit/test_runtime_replay_engine_x8133.py::test_runtime_replay_engine_multi_scenario_matrix_can_enforce PASSED [ 45%]
+tests/unit/test_runtime_replay_engine_x8133.py::test_replay_canonicalization_stage_is_deterministic FAILED [ 54%]
+tests/unit/test_runtime_replay_engine_x8133.py::test_replay_canonicalization_stage_captures_divergence_classification PASSED [ 63%]
+tests/unit/test_runtime_replay_engine_x8133.py::test_runtime_replay_engine_classifies_governance_divergence PASSED [ 72%]
+tests/unit/test_runtime_replay_engine_x8133.py::test_runtime_replay_engine_classifies_security_posture_divergence PASSED [ 81%]
+tests/unit/test_runtime_replay_engine_x8133.py::test_replay_conformance_gate_is_deterministic PASSED [ 90%]
+tests/unit/test_runtime_replay_engine_x8133.py::test_replay_conformance_gate_classifies_negative_paths PASSED [100%]
+
+=================================== FAILURES ===================================
+_____________ test_replay_canonicalization_stage_is_deterministic ______________
+
+    def test_replay_canonicalization_stage_is_deterministic() -> None:
+        stage_a = run_replay_canonicalization_stage()
+        stage_b = run_replay_canonicalization_stage()
+    
+        assert isinstance(stage_a, ReplayCanonicalizationStageResult)
+>       assert stage_a.canonical_payload() == stage_b.canonical_payload()
+E       AssertionError: assert {'replay_result': {'ingress': {'signal': 'replay', 'scena': {'run_id': 'run-x8133-env', 'workspace_id': 'ws-x8133'}, 'metadata': {}, 'posture': {'security': {'security_level': 'trusted', 'loader_trust': 2, 'provider_trust': 2, 'persona_trust': 2, 'pipe_trust': 2, 'federated_trust': 2, 'allowed_providers': ['openai'], 'allowed_personas': ['analyst@1.0'], 'allowed_pipes': ['sanitize']}, 'trust': {'scena_trust': 'trusted', 'binding_trust': 'trusted', 'registry_trust': 'trusted', 'federated_trust': 'trusted'}}, 'governance': {'governance_mode': 'standard', 'workspace_governance_level': 1, 'scena_governance_level': 1, 'workspace_id': 'ws-x8133', 'execution_allowed': True}, 'live_shaping_hash': '9ca14ee93622ccbbab157a75c6fd9f33385ddabf8d4921f70ca54f43e56d5a91', 'ingress_hash': '7652f517a21a9997cc9c07f3fc33e843e02e2b2f3c067ea82d12ace418cc01b4'}, 'envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290', 'replay_result': {'succeeded': True, 'phase_completed': 'envelope_reconstruction', 'divergences': [], 'provenance': ['evaluator:compatibility', 'evaluator:federation', 'evaluator:governance', 'evaluator:precedence', 'evaluator:replay_sealing', 'evaluator:security', 'execution:2ff027ad-b7ca-5971-a021-a98cc3a9d580', 'runtime_hub_builder:persona:analyst@1.0', 'runtime_hub_builder:pipe:sanitize', 'runtime_hub_builder:provider:openai'], 'envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290', 'scena_hash': 'f3ceb27a44fd180d64f09ad44f57ef34babdbd3932401dbab5977a691956bc6a', 'registry_hash': 'b0237609dde02504481e261111864bf1ab3bc4661c86d4738c4b762fb65daf1d'}, 'golden_artifact': {'replay_result': {'succeeded': True, 'phase_completed': 'envelope_reconstruction', 'divergences': [], 'provenance': ['evaluator:compatibility', 'evaluator:federation', 'evaluator:governance', 'evaluator:precedence', 'evaluator:replay_sealing', 'evaluator:security', 'execution:2ff027ad-b7ca-5971-a021-a98cc3a9d580', 'runtime_hub_builder:persona:analyst@1.0', 'runtime_hub_builder:pipe:sanitize', 'runtime_hub_builder:provider:openai'], 'envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290', 'scena_hash': 'f3ceb27a44fd180d64f09ad44f57ef34babdbd3932401dbab5977a691956bc6a', 'registry_hash': 'b0237609dde02504481e261111864bf1ab3bc4661c86d4738c4b762fb65daf1d'}, 'handoff': {'replay_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290', 'behavioral_determinism_hash': '337dbe4f53f5649a539302007a3d5475bf05f02a272b206df5b540386f3fb32d', 'behavioral_replay_hash': '5c7bcbf9d8bd3ca0f1adecbd553744c98ab72ff13adaa8054079dfc160b1d057', 'behavioral_golden_hash': '10a2b16ee8d675772264586cf201a72b900e253c0a4418380985c135bec4cfe0', 'behavioral_equivalence_class': '688741e62900db4a995c3bb1a80e12dba8f2d2e47808f30665b2caf494783e42', 'continuity_status': 'pass', 'continuity_failures': []}, 'golden_payload': {'golden_version': '1.0.0', 'canonical_runtime': {'envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290', 'scena_hash': 'f3ceb27a44fd180d64f09ad44f57ef34babdbd3932401dbab5977a691956bc6a', 'registry_hash': 'b0237609dde02504481e261111864bf1ab3bc4661c86d4738c4b762fb65daf1d'}}, 'conformance_gate': {'gate_passed': True, 'gate_status': 'pass', 'gate_failures': [], 'gate_hash': '4ba31b8c3c2b1cb505d6641cc05ef677e875de868f8c63e67bbd596194c72350', 'evidence': {'checks': {'replay_succeeded': True, 'replay_phase_completed': True, 'handoff_continuity_pass': True, 'handoff_behavioral_determinism_hash': True, 'handoff_behavioral_replay_hash': True, 'handoff_behavioral_golden_hash': True, 'handoff_behavioral_equivalence_class': True, 'continuity_hash_present': True, 'artifact_hash_present': True}, 'failure_count': 0, 'handoff_continuity_failures': [], 'replay_envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290'}}, 'continuity_hash': '9b25c4f8509e0ba9475074a5be344b76bf4a1a9fec49beebf40484c3e7981e51', 'artifact_hash': '7d070e0577cae8d1160b5f3e2405a5df13929cb22d63365b53f8f3b620dc8c42'}, 'diagnostics': [], 'continuity_status': 'pass', 'behavioral_equivalence_match': True, 'determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass', 'governance_divergence_aspects': [], 'security_divergence_aspects': []}, 'continuity_matrix': {'entries': [{'scenario_id': 'baseline_primary', 'continuity_status': 'pass', 'diagnostic_count': 0, 'behavioral_equivalence_match': True, 'replay_phase_completed': 'envelope_reconstruction', 'conformance_gate_status': 'pass', 'determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass'}, {'scenario_id': 'baseline_signal_normalization', 'continuity_status': 'pass', 'diagnostic_count': 0, 'behavioral_equivalence_match': True, 'replay_phase_completed': 'envelope_reconstruction', 'conformance_gate_status': 'pass', 'determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass'}, {'scenario_id': 'baseline_metadata_posture', 'continuity_status': 'pass', 'diagnostic_count': 0, 'behavioral_equivalence_match': True, 'replay_phase_completed': 'envelope_reconstruction', 'conformance_gate_status': 'pass', 'determinism_fingerprint': 'f616b602719bb8ee3a3c583a0967266b3d1dade8f674ecb52c1339a9ba69af4c', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass'}], 'diagnostics': [], 'summary': {'scenarios_total': 3, 'scenarios_pass': 3, 'scenarios_diverged': 0, 'diagnostic_count': 0}, 'matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a'}, 'replay_diagnostics': [], 'replay_to_golden_continuity_status': 'pass', 'behavioral_equivalence_class': '688741e62900db4a995c3bb1a80e12dba8f2d2e47808f30665b2caf494783e42', 'replay_determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef', 'continuity_matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a', 'golden_regeneration_hash': '7d070e0577cae8d1160b5f3e2405a5df13929cb22d63365b53f8f3b620dc8c42', 'golden_continuity_hash': '9b25c4f8509e0ba9475074a5be344b76bf4a1a9fec49beebf40484c3e7981e51', 'replay_canonicalization_hash': 'd2a614d61ff2c2998f02ba8d5e33ce375db77e4a18f4bf81bb83951c661e1ed6', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass', 'governance_divergence_aspects': [], 'security_divergence_aspects': [], 'replay_conformance_gate': {'gate_status': 'pass', 'continuity_matrix_summary': {'scenarios_total': 3, 'scenarios_pass': 3, 'scenarios_diverged': 0, 'diagnostic_count': 0}, 'governance_conformance_status': 'pass', 'security_posture_status': 'pass', 'replay_canonicalization_hash_present': True, 'replay_to_golden_continuity_status': 'pass', 'behavioral_equivalence_class_present': True, 'replay_determinism_fingerprint_present': True, 'matrix_determinism_fingerprint_present': True, 'divergence_aspects': [], 'failures': [], 'gate_hash': '0448fc2f20a0aa488dbe4969cc46457c315be0c5dd12a172f0e8724a1ee33358'}} == {'replay_result': {'ingress': {'signal': 'replay', 'scena': {'run_id': 'run-x8133-env', 'workspace_id': 'ws-x8133'}, 'metadata': {}, 'posture': {'security': {'security_level': 'trusted', 'loader_trust': 2, 'provider_trust': 2, 'persona_trust': 2, 'pipe_trust': 2, 'federated_trust': 2, 'allowed_providers': ['openai'], 'allowed_personas': ['analyst@1.0'], 'allowed_pipes': ['sanitize']}, 'trust': {'scena_trust': 'trusted', 'binding_trust': 'trusted', 'registry_trust': 'trusted', 'federated_trust': 'trusted'}}, 'governance': {'governance_mode': 'standard', 'workspace_governance_level': 1, 'scena_governance_level': 1, 'workspace_id': 'ws-x8133', 'execution_allowed': True}, 'live_shaping_hash': '9ca14ee93622ccbbab157a75c6fd9f33385ddabf8d4921f70ca54f43e56d5a91', 'ingress_hash': '7652f517a21a9997cc9c07f3fc33e843e02e2b2f3c067ea82d12ace418cc01b4'}, 'envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10', 'replay_result': {'succeeded': True, 'phase_completed': 'envelope_reconstruction', 'divergences': [], 'provenance': ['evaluator:compatibility', 'evaluator:federation', 'evaluator:governance', 'evaluator:precedence', 'evaluator:replay_sealing', 'evaluator:security', 'execution:4e6034df-ad18-5dcb-81e5-e12333ac76ce', 'runtime_hub_builder:persona:analyst@1.0', 'runtime_hub_builder:pipe:sanitize', 'runtime_hub_builder:provider:openai'], 'envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10', 'scena_hash': '98973e0d60cf481188d43512490f6c559a2b18b729670e6db384ce4befbb8f50', 'registry_hash': '107566346c6a2ddbd2283ee6f073ae6b12ab70b51e8cab0950d128b7dd2f4133'}, 'golden_artifact': {'replay_result': {'succeeded': True, 'phase_completed': 'envelope_reconstruction', 'divergences': [], 'provenance': ['evaluator:compatibility', 'evaluator:federation', 'evaluator:governance', 'evaluator:precedence', 'evaluator:replay_sealing', 'evaluator:security', 'execution:4e6034df-ad18-5dcb-81e5-e12333ac76ce', 'runtime_hub_builder:persona:analyst@1.0', 'runtime_hub_builder:pipe:sanitize', 'runtime_hub_builder:provider:openai'], 'envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10', 'scena_hash': '98973e0d60cf481188d43512490f6c559a2b18b729670e6db384ce4befbb8f50', 'registry_hash': '107566346c6a2ddbd2283ee6f073ae6b12ab70b51e8cab0950d128b7dd2f4133'}, 'handoff': {'replay_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10', 'behavioral_determinism_hash': '06d637b295a3ed22af6498e4f119fea564db682bca9de5b639018b55aa9cb061', 'behavioral_replay_hash': 'bd02081e5541b3542bb5627a54cef8cc3eda81d5f11faea279e597a2df7b0bee', 'behavioral_golden_hash': '6bbd65ec6ded5599060370b662e3b889885b37241b84c080e8d7f9118b4de9f3', 'behavioral_equivalence_class': '3f50b86ff8bde57735b2bacac2aeee096b2da1ab7ae49edefab3125bd12c5e5c', 'continuity_status': 'pass', 'continuity_failures': []}, 'golden_payload': {'golden_version': '1.0.0', 'canonical_runtime': {'envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10', 'scena_hash': '98973e0d60cf481188d43512490f6c559a2b18b729670e6db384ce4befbb8f50', 'registry_hash': '107566346c6a2ddbd2283ee6f073ae6b12ab70b51e8cab0950d128b7dd2f4133'}}, 'conformance_gate': {'gate_passed': True, 'gate_status': 'pass', 'gate_failures': [], 'gate_hash': '4ba31b8c3c2b1cb505d6641cc05ef677e875de868f8c63e67bbd596194c72350', 'evidence': {'checks': {'replay_succeeded': True, 'replay_phase_completed': True, 'handoff_continuity_pass': True, 'handoff_behavioral_determinism_hash': True, 'handoff_behavioral_replay_hash': True, 'handoff_behavioral_golden_hash': True, 'handoff_behavioral_equivalence_class': True, 'continuity_hash_present': True, 'artifact_hash_present': True}, 'failure_count': 0, 'handoff_continuity_failures': [], 'replay_envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10'}}, 'continuity_hash': '13fe09ffc9ab48615197db95b54451e93af8466932a9829767775eeda4b666bd', 'artifact_hash': '7b739c6eca817a86531cf03ddde06953c541993cd4d07ff32c475717a1cd3987'}, 'diagnostics': [], 'continuity_status': 'pass', 'behavioral_equivalence_match': True, 'determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass', 'governance_divergence_aspects': [], 'security_divergence_aspects': []}, 'continuity_matrix': {'entries': [{'scenario_id': 'baseline_primary', 'continuity_status': 'pass', 'diagnostic_count': 0, 'behavioral_equivalence_match': True, 'replay_phase_completed': 'envelope_reconstruction', 'conformance_gate_status': 'pass', 'determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass'}, {'scenario_id': 'baseline_signal_normalization', 'continuity_status': 'pass', 'diagnostic_count': 0, 'behavioral_equivalence_match': True, 'replay_phase_completed': 'envelope_reconstruction', 'conformance_gate_status': 'pass', 'determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass'}, {'scenario_id': 'baseline_metadata_posture', 'continuity_status': 'pass', 'diagnostic_count': 0, 'behavioral_equivalence_match': True, 'replay_phase_completed': 'envelope_reconstruction', 'conformance_gate_status': 'pass', 'determinism_fingerprint': '62a45652e667ca3f26712a6e2f05a0fecad655da5d2d86211f8df824f6a29f35', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass'}], 'diagnostics': [], 'summary': {'scenarios_total': 3, 'scenarios_pass': 3, 'scenarios_diverged': 0, 'diagnostic_count': 0}, 'matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a'}, 'replay_diagnostics': [], 'replay_to_golden_continuity_status': 'pass', 'behavioral_equivalence_class': '3f50b86ff8bde57735b2bacac2aeee096b2da1ab7ae49edefab3125bd12c5e5c', 'replay_determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736', 'continuity_matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a', 'golden_regeneration_hash': '7b739c6eca817a86531cf03ddde06953c541993cd4d07ff32c475717a1cd3987', 'golden_continuity_hash': '13fe09ffc9ab48615197db95b54451e93af8466932a9829767775eeda4b666bd', 'replay_canonicalization_hash': 'd2a614d61ff2c2998f02ba8d5e33ce375db77e4a18f4bf81bb83951c661e1ed6', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass', 'governance_divergence_aspects': [], 'security_divergence_aspects': [], 'replay_conformance_gate': {'gate_status': 'pass', 'continuity_matrix_summary': {'scenarios_total': 3, 'scenarios_pass': 3, 'scenarios_diverged': 0, 'diagnostic_count': 0}, 'governance_conformance_status': 'pass', 'security_posture_status': 'pass', 'replay_canonicalization_hash_present': True, 'replay_to_golden_continuity_status': 'pass', 'behavioral_equivalence_class_present': True, 'replay_determinism_fingerprint_present': True, 'matrix_determinism_fingerprint_present': True, 'divergence_aspects': [], 'failures': [], 'gate_hash': '0448fc2f20a0aa488dbe4969cc46457c315be0c5dd12a172f0e8724a1ee33358'}}
+E         
+E         Common items:
+E         {'continuity_matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a',
+E          'governance_conformance_status': 'pass',
+E          'governance_divergence_aspects': [],
+E          'replay_canonicalization_hash': 'd2a614d61ff2c2998f02ba8d5e33ce375db77e4a18f4bf81bb83951c661e1ed6',
+E          'replay_conformance_gate': {'behavioral_equivalence_class_present': True,
+E                                      'continuity_matrix_summary': {'diagnostic_count': 0,
+E                                                                    'scenarios_diverged': 0,
+E                                                                    'scenarios_pass': 3,
+E                                                                    'scenarios_total': 3},
+E                                      'divergence_aspects': [],
+E                                      'failures': [],
+E                                      'gate_hash': '0448fc2f20a0aa488dbe4969cc46457c315be0c5dd12a172f0e8724a1ee33358',
+E                                      'gate_status': 'pass',
+E                                      'governance_conformance_status': 'pass',
+E                                      'matrix_determinism_fingerprint_present': True,
+E                                      'replay_canonicalization_hash_present': True,
+E                                      'replay_determinism_fingerprint_present': True,
+E                                      'replay_to_golden_continuity_status': 'pass',
+E                                      'security_posture_status': 'pass'},
+E          'replay_diagnostics': [],
+E          'replay_to_golden_continuity_status': 'pass',
+E          'security_divergence_aspects': [],
+E          'security_posture_status': 'pass'}
+E         Differing items:
+E         {'continuity_matrix': {'entries': [{'scenario_id': 'baseline_primary', 'continuity_status': 'pass', 'diagnostic_count'...verged': 0, 'diagnostic_count': 0}, 'matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a'}} != {'continuity_matrix': {'entries': [{'scenario_id': 'baseline_primary', 'continuity_status': 'pass', 'diagnostic_count'...verged': 0, 'diagnostic_count': 0}, 'matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a'}}
+E         {'golden_continuity_hash': '9b25c4f8509e0ba9475074a5be344b76bf4a1a9fec49beebf40484c3e7981e51'} != {'golden_continuity_hash': '13fe09ffc9ab48615197db95b54451e93af8466932a9829767775eeda4b666bd'}
+E         {'golden_regeneration_hash': '7d070e0577cae8d1160b5f3e2405a5df13929cb22d63365b53f8f3b620dc8c42'} != {'golden_regeneration_hash': '7b739c6eca817a86531cf03ddde06953c541993cd4d07ff32c475717a1cd3987'}
+E         {'replay_result': {'ingress': {'signal': 'replay', 'scena': {'run_id': 'run-x8133-env', 'workspace_id': 'ws-x8133'}, '...'gate_failures': [], 'gate_hash': '4ba31b8c3c2b1cb505d6641cc05ef677e875de868f8c63e67bbd596194c72350', ...}, ...}, ...}} != {'replay_result': {'ingress': {'signal': 'replay', 'scena': {'run_id': 'run-x8133-env', 'workspace_id': 'ws-x8133'}, '...'gate_failures': [], 'gate_hash': '4ba31b8c3c2b1cb505d6641cc05ef677e875de868f8c63e67bbd596194c72350', ...}, ...}, ...}}
+E         {'behavioral_equivalence_class': '688741e62900db4a995c3bb1a80e12dba8f2d2e47808f30665b2caf494783e42'} != {'behavioral_equivalence_class': '3f50b86ff8bde57735b2bacac2aeee096b2da1ab7ae49edefab3125bd12c5e5c'}
+E         {'replay_determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef'} != {'replay_determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736'}
+E         
+E         Full diff:
+E           {
+E               'replay_result': {
+E                   'ingress': {
+E                       'signal': 'replay',
+E                       'scena': {
+E                           'run_id': 'run-x8133-env',
+E                           'workspace_id': 'ws-x8133',
+E                       },
+E                       'metadata': {},
+E                       'posture': {
+E                           'security': {
+E                               'security_level': 'trusted',
+E                               'loader_trust': 2,
+E                               'provider_trust': 2,
+E                               'persona_trust': 2,
+E                               'pipe_trust': 2,
+E                               'federated_trust': 2,
+E                               'allowed_providers': [
+E                                   'openai',
+E                               ],
+E                               'allowed_personas': [
+E                                   'analyst@1.0',
+E                               ],
+E                               'allowed_pipes': [
+E                                   'sanitize',
+E                               ],
+E                           },
+E                           'trust': {
+E                               'scena_trust': 'trusted',
+E                               'binding_trust': 'trusted',
+E                               'registry_trust': 'trusted',
+E                               'federated_trust': 'trusted',
+E                           },
+E                       },
+E                       'governance': {
+E                           'governance_mode': 'standard',
+E                           'workspace_governance_level': 1,
+E                           'scena_governance_level': 1,
+E                           'workspace_id': 'ws-x8133',
+E                           'execution_allowed': True,
+E                       },
+E                       'live_shaping_hash': '9ca14ee93622ccbbab157a75c6fd9f33385ddabf8d4921f70ca54f43e56d5a91',
+E                       'ingress_hash': '7652f517a21a9997cc9c07f3fc33e843e02e2b2f3c067ea82d12ace418cc01b4',
+E                   },
+E         -         'envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10',
+E         +         'envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290',
+E                   'replay_result': {
+E                       'succeeded': True,
+E                       'phase_completed': 'envelope_reconstruction',
+E                       'divergences': [],
+E                       'provenance': [
+E                           'evaluator:compatibility',
+E                           'evaluator:federation',
+E                           'evaluator:governance',
+E                           'evaluator:precedence',
+E                           'evaluator:replay_sealing',
+E                           'evaluator:security',
+E         -                 'execution:4e6034df-ad18-5dcb-81e5-e12333ac76ce',
+E         +                 'execution:2ff027ad-b7ca-5971-a021-a98cc3a9d580',
+E                           'runtime_hub_builder:persona:analyst@1.0',
+E                           'runtime_hub_builder:pipe:sanitize',
+E                           'runtime_hub_builder:provider:openai',
+E                       ],
+E         -             'envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10',
+E         -             'scena_hash': '98973e0d60cf481188d43512490f6c559a2b18b729670e6db384ce4befbb8f50',
+E         -             'registry_hash': '107566346c6a2ddbd2283ee6f073ae6b12ab70b51e8cab0950d128b7dd2f4133',
+E         +             'envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290',
+E         +             'scena_hash': 'f3ceb27a44fd180d64f09ad44f57ef34babdbd3932401dbab5977a691956bc6a',
+E         +             'registry_hash': 'b0237609dde02504481e261111864bf1ab3bc4661c86d4738c4b762fb65daf1d',
+E                   },
+E                   'golden_artifact': {
+E                       'replay_result': {
+E                           'succeeded': True,
+E                           'phase_completed': 'envelope_reconstruction',
+E                           'divergences': [],
+E                           'provenance': [
+E                               'evaluator:compatibility',
+E                               'evaluator:federation',
+E                               'evaluator:governance',
+E                               'evaluator:precedence',
+E                               'evaluator:replay_sealing',
+E                               'evaluator:security',
+E         -                     'execution:4e6034df-ad18-5dcb-81e5-e12333ac76ce',
+E         +                     'execution:2ff027ad-b7ca-5971-a021-a98cc3a9d580',
+E                               'runtime_hub_builder:persona:analyst@1.0',
+E                               'runtime_hub_builder:pipe:sanitize',
+E                               'runtime_hub_builder:provider:openai',
+E                           ],
+E         -                 'envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10',
+E         -                 'scena_hash': '98973e0d60cf481188d43512490f6c559a2b18b729670e6db384ce4befbb8f50',
+E         -                 'registry_hash': '107566346c6a2ddbd2283ee6f073ae6b12ab70b51e8cab0950d128b7dd2f4133',
+E         +                 'envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290',
+E         +                 'scena_hash': 'f3ceb27a44fd180d64f09ad44f57ef34babdbd3932401dbab5977a691956bc6a',
+E         +                 'registry_hash': 'b0237609dde02504481e261111864bf1ab3bc4661c86d4738c4b762fb65daf1d',
+E                       },
+E                       'handoff': {
+E         -                 'replay_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10',
+E         -                 'behavioral_determinism_hash': '06d637b295a3ed22af6498e4f119fea564db682bca9de5b639018b55aa9cb061',
+E         -                 'behavioral_replay_hash': 'bd02081e5541b3542bb5627a54cef8cc3eda81d5f11faea279e597a2df7b0bee',
+E         -                 'behavioral_golden_hash': '6bbd65ec6ded5599060370b662e3b889885b37241b84c080e8d7f9118b4de9f3',
+E         -                 'behavioral_equivalence_class': '3f50b86ff8bde57735b2bacac2aeee096b2da1ab7ae49edefab3125bd12c5e5c',
+E         +                 'replay_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290',
+E         +                 'behavioral_determinism_hash': '337dbe4f53f5649a539302007a3d5475bf05f02a272b206df5b540386f3fb32d',
+E         +                 'behavioral_replay_hash': '5c7bcbf9d8bd3ca0f1adecbd553744c98ab72ff13adaa8054079dfc160b1d057',
+E         +                 'behavioral_golden_hash': '10a2b16ee8d675772264586cf201a72b900e253c0a4418380985c135bec4cfe0',
+E         +                 'behavioral_equivalence_class': '688741e62900db4a995c3bb1a80e12dba8f2d2e47808f30665b2caf494783e42',
+E                           'continuity_status': 'pass',
+E                           'continuity_failures': [],
+E                       },
+E                       'golden_payload': {
+E                           'golden_version': '1.0.0',
+E                           'canonical_runtime': {
+E         -                     'envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10',
+E         -                     'scena_hash': '98973e0d60cf481188d43512490f6c559a2b18b729670e6db384ce4befbb8f50',
+E         -                     'registry_hash': '107566346c6a2ddbd2283ee6f073ae6b12ab70b51e8cab0950d128b7dd2f4133',
+E         +                     'envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290',
+E         +                     'scena_hash': 'f3ceb27a44fd180d64f09ad44f57ef34babdbd3932401dbab5977a691956bc6a',
+E         +                     'registry_hash': 'b0237609dde02504481e261111864bf1ab3bc4661c86d4738c4b762fb65daf1d',
+E                           },
+E                       },
+E                       'conformance_gate': {
+E                           'gate_passed': True,
+E                           'gate_status': 'pass',
+E                           'gate_failures': [],
+E                           'gate_hash': '4ba31b8c3c2b1cb505d6641cc05ef677e875de868f8c63e67bbd596194c72350',
+E                           'evidence': {
+E                               'checks': {
+E                                   'replay_succeeded': True,
+E                                   'replay_phase_completed': True,
+E                                   'handoff_continuity_pass': True,
+E                                   'handoff_behavioral_determinism_hash': True,
+E                                   'handoff_behavioral_replay_hash': True,
+E                                   'handoff_behavioral_golden_hash': True,
+E                                   'handoff_behavioral_equivalence_class': True,
+E                                   'continuity_hash_present': True,
+E                                   'artifact_hash_present': True,
+E                               },
+E                               'failure_count': 0,
+E                               'handoff_continuity_failures': [],
+E         +                     'replay_envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290',
+E         -                     'replay_envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10',
+E         -                 },
+E         -             },
+E         +                 },
+E         ? ++++
+E         -             'continuity_hash': '13fe09ffc9ab48615197db95b54451e93af8466932a9829767775eeda4b666bd',
+E         -             'artifact_hash': '7b739c6eca817a86531cf03ddde06953c541993cd4d07ff32c475717a1cd3987',
+E         +             },
+E         +             'continuity_hash': '9b25c4f8509e0ba9475074a5be344b76bf4a1a9fec49beebf40484c3e7981e51',
+E         +             'artifact_hash': '7d070e0577cae8d1160b5f3e2405a5df13929cb22d63365b53f8f3b620dc8c42',
+E                   },
+E                   'diagnostics': [],
+E                   'continuity_status': 'pass',
+E                   'behavioral_equivalence_match': True,
+E         -         'determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736',
+E         +         'determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef',
+E                   'governance_conformance_status': 'pass',
+E                   'security_posture_status': 'pass',
+E                   'governance_divergence_aspects': [],
+E                   'security_divergence_aspects': [],
+E               },
+E               'continuity_matrix': {
+E                   'entries': [
+E                       {
+E                           'scenario_id': 'baseline_primary',
+E                           'continuity_status': 'pass',
+E                           'diagnostic_count': 0,
+E                           'behavioral_equivalence_match': True,
+E                           'replay_phase_completed': 'envelope_reconstruction',
+E                           'conformance_gate_status': 'pass',
+E         -                 'determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736',
+E         +                 'determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef',
+E                           'governance_conformance_status': 'pass',
+E                           'security_posture_status': 'pass',
+E                       },
+E                       {
+E                           'scenario_id': 'baseline_signal_normalization',
+E                           'continuity_status': 'pass',
+E                           'diagnostic_count': 0,
+E                           'behavioral_equivalence_match': True,
+E                           'replay_phase_completed': 'envelope_reconstruction',
+E                           'conformance_gate_status': 'pass',
+E         -                 'determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736',
+E         +                 'determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef',
+E                           'governance_conformance_status': 'pass',
+E                           'security_posture_status': 'pass',
+E                       },
+E                       {
+E                           'scenario_id': 'baseline_metadata_posture',
+E                           'continuity_status': 'pass',
+E                           'diagnostic_count': 0,
+E                           'behavioral_equivalence_match': True,
+E                           'replay_phase_completed': 'envelope_reconstruction',
+E                           'conformance_gate_status': 'pass',
+E         -                 'determinism_fingerprint': '62a45652e667ca3f26712a6e2f05a0fecad655da5d2d86211f8df824f6a29f35',
+E         +                 'determinism_fingerprint': 'f616b602719bb8ee3a3c583a0967266b3d1dade8f674ecb52c1339a9ba69af4c',
+E                           'governance_conformance_status': 'pass',
+E                           'security_posture_status': 'pass',
+E                       },
+E                   ],
+E                   'diagnostics': [],
+E                   'summary': {
+E                       'scenarios_total': 3,
+E                       'scenarios_pass': 3,
+E                       'scenarios_diverged': 0,
+E                       'diagnostic_count': 0,
+E                   },
+E                   'matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a',
+E               },
+E               'replay_diagnostics': [],
+E               'replay_to_golden_continuity_status': 'pass',
+E         -     'behavioral_equivalence_class': '3f50b86ff8bde57735b2bacac2aeee096b2da1ab7ae49edefab3125bd12c5e5c',
+E         -     'replay_determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736',
+E         +     'behavioral_equivalence_class': '688741e62900db4a995c3bb1a80e12dba8f2d2e47808f30665b2caf494783e42',
+E         +     'replay_determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef',
+E               'continuity_matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a',
+E         -     'golden_regeneration_hash': '7b739c6eca817a86531cf03ddde06953c541993cd4d07ff32c475717a1cd3987',
+E         -     'golden_continuity_hash': '13fe09ffc9ab48615197db95b54451e93af8466932a9829767775eeda4b666bd',
+E         +     'golden_regeneration_hash': '7d070e0577cae8d1160b5f3e2405a5df13929cb22d63365b53f8f3b620dc8c42',
+E         +     'golden_continuity_hash': '9b25c4f8509e0ba9475074a5be344b76bf4a1a9fec49beebf40484c3e7981e51',
+E               'replay_canonicalization_hash': 'd2a614d61ff2c2998f02ba8d5e33ce375db77e4a18f4bf81bb83951c661e1ed6',
+E               'governance_conformance_status': 'pass',
+E               'security_posture_status': 'pass',
+E               'governance_divergence_aspects': [],
+E               'security_divergence_aspects': [],
+E               'replay_conformance_gate': {
+E                   'gate_status': 'pass',
+E                   'continuity_matrix_summary': {
+E                       'scenarios_total': 3,
+E                       'scenarios_pass': 3,
+E                       'scenarios_diverged': 0,
+E                       'diagnostic_count': 0,
+E                   },
+E                   'governance_conformance_status': 'pass',
+E                   'security_posture_status': 'pass',
+E                   'replay_canonicalization_hash_present': True,
+E                   'replay_to_golden_continuity_status': 'pass',
+E                   'behavioral_equivalence_class_present': True,
+E                   'replay_determinism_fingerprint_present': True,
+E                   'matrix_determinism_fingerprint_present': True,
+E                   'divergence_aspects': [],
+E                   'failures': [],
+E                   'gate_hash': '0448fc2f20a0aa488dbe4969cc46457c315be0c5dd12a172f0e8724a1ee33358',
+E               },
+E           }
+
+tests/unit/test_runtime_replay_engine_x8133.py:253: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_runtime_replay_engine_x8133.py::test_replay_canonicalization_stage_is_deterministic - AssertionError: assert {'replay_result': {'ingress': {'signal': 'replay', 'scena': {'run_id': 'run-x8133-env', 'workspace_id': 'ws-x8133'}, 'metadata': {}, 'posture': {'security': {'security_level': 'trusted', 'loader_trust': 2, 'provider_trust': 2, 'persona_trust': 2, 'pipe_trust': 2, 'federated_trust': 2, 'allowed_providers': ['openai'], 'allowed_personas': ['analyst@1.0'], 'allowed_pipes': ['sanitize']}, 'trust': {'scena_trust': 'trusted', 'binding_trust': 'trusted', 'registry_trust': 'trusted', 'federated_trust': 'trusted'}}, 'governance': {'governance_mode': 'standard', 'workspace_governance_level': 1, 'scena_governance_level': 1, 'workspace_id': 'ws-x8133', 'execution_allowed': True}, 'live_shaping_hash': '9ca14ee93622ccbbab157a75c6fd9f33385ddabf8d4921f70ca54f43e56d5a91', 'ingress_hash': '7652f517a21a9997cc9c07f3fc33e843e02e2b2f3c067ea82d12ace418cc01b4'}, 'envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290', 'replay_result': {'succeeded': True, 'phase_completed': 'envelope_reconstruction', 'divergences': [], 'provenance': ['evaluator:compatibility', 'evaluator:federation', 'evaluator:governance', 'evaluator:precedence', 'evaluator:replay_sealing', 'evaluator:security', 'execution:2ff027ad-b7ca-5971-a021-a98cc3a9d580', 'runtime_hub_builder:persona:analyst@1.0', 'runtime_hub_builder:pipe:sanitize', 'runtime_hub_builder:provider:openai'], 'envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290', 'scena_hash': 'f3ceb27a44fd180d64f09ad44f57ef34babdbd3932401dbab5977a691956bc6a', 'registry_hash': 'b0237609dde02504481e261111864bf1ab3bc4661c86d4738c4b762fb65daf1d'}, 'golden_artifact': {'replay_result': {'succeeded': True, 'phase_completed': 'envelope_reconstruction', 'divergences': [], 'provenance': ['evaluator:compatibility', 'evaluator:federation', 'evaluator:governance', 'evaluator:precedence', 'evaluator:replay_sealing', 'evaluator:security', 'execution:2ff027ad-b7ca-5971-a021-a98cc3a9d580', 'runtime_hub_builder:persona:analyst@1.0', 'runtime_hub_builder:pipe:sanitize', 'runtime_hub_builder:provider:openai'], 'envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290', 'scena_hash': 'f3ceb27a44fd180d64f09ad44f57ef34babdbd3932401dbab5977a691956bc6a', 'registry_hash': 'b0237609dde02504481e261111864bf1ab3bc4661c86d4738c4b762fb65daf1d'}, 'handoff': {'replay_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290', 'behavioral_determinism_hash': '337dbe4f53f5649a539302007a3d5475bf05f02a272b206df5b540386f3fb32d', 'behavioral_replay_hash': '5c7bcbf9d8bd3ca0f1adecbd553744c98ab72ff13adaa8054079dfc160b1d057', 'behavioral_golden_hash': '10a2b16ee8d675772264586cf201a72b900e253c0a4418380985c135bec4cfe0', 'behavioral_equivalence_class': '688741e62900db4a995c3bb1a80e12dba8f2d2e47808f30665b2caf494783e42', 'continuity_status': 'pass', 'continuity_failures': []}, 'golden_payload': {'golden_version': '1.0.0', 'canonical_runtime': {'envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290', 'scena_hash': 'f3ceb27a44fd180d64f09ad44f57ef34babdbd3932401dbab5977a691956bc6a', 'registry_hash': 'b0237609dde02504481e261111864bf1ab3bc4661c86d4738c4b762fb65daf1d'}}, 'conformance_gate': {'gate_passed': True, 'gate_status': 'pass', 'gate_failures': [], 'gate_hash': '4ba31b8c3c2b1cb505d6641cc05ef677e875de868f8c63e67bbd596194c72350', 'evidence': {'checks': {'replay_succeeded': True, 'replay_phase_completed': True, 'handoff_continuity_pass': True, 'handoff_behavioral_determinism_hash': True, 'handoff_behavioral_replay_hash': True, 'handoff_behavioral_golden_hash': True, 'handoff_behavioral_equivalence_class': True, 'continuity_hash_present': True, 'artifact_hash_present': True}, 'failure_count': 0, 'handoff_continuity_failures': [], 'replay_envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290'}}, 'continuity_hash': '9b25c4f8509e0ba9475074a5be344b76bf4a1a9fec49beebf40484c3e7981e51', 'artifact_hash': '7d070e0577cae8d1160b5f3e2405a5df13929cb22d63365b53f8f3b620dc8c42'}, 'diagnostics': [], 'continuity_status': 'pass', 'behavioral_equivalence_match': True, 'determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass', 'governance_divergence_aspects': [], 'security_divergence_aspects': []}, 'continuity_matrix': {'entries': [{'scenario_id': 'baseline_primary', 'continuity_status': 'pass', 'diagnostic_count': 0, 'behavioral_equivalence_match': True, 'replay_phase_completed': 'envelope_reconstruction', 'conformance_gate_status': 'pass', 'determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass'}, {'scenario_id': 'baseline_signal_normalization', 'continuity_status': 'pass', 'diagnostic_count': 0, 'behavioral_equivalence_match': True, 'replay_phase_completed': 'envelope_reconstruction', 'conformance_gate_status': 'pass', 'determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass'}, {'scenario_id': 'baseline_metadata_posture', 'continuity_status': 'pass', 'diagnostic_count': 0, 'behavioral_equivalence_match': True, 'replay_phase_completed': 'envelope_reconstruction', 'conformance_gate_status': 'pass', 'determinism_fingerprint': 'f616b602719bb8ee3a3c583a0967266b3d1dade8f674ecb52c1339a9ba69af4c', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass'}], 'diagnostics': [], 'summary': {'scenarios_total': 3, 'scenarios_pass': 3, 'scenarios_diverged': 0, 'diagnostic_count': 0}, 'matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a'}, 'replay_diagnostics': [], 'replay_to_golden_continuity_status': 'pass', 'behavioral_equivalence_class': '688741e62900db4a995c3bb1a80e12dba8f2d2e47808f30665b2caf494783e42', 'replay_determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef', 'continuity_matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a', 'golden_regeneration_hash': '7d070e0577cae8d1160b5f3e2405a5df13929cb22d63365b53f8f3b620dc8c42', 'golden_continuity_hash': '9b25c4f8509e0ba9475074a5be344b76bf4a1a9fec49beebf40484c3e7981e51', 'replay_canonicalization_hash': 'd2a614d61ff2c2998f02ba8d5e33ce375db77e4a18f4bf81bb83951c661e1ed6', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass', 'governance_divergence_aspects': [], 'security_divergence_aspects': [], 'replay_conformance_gate': {'gate_status': 'pass', 'continuity_matrix_summary': {'scenarios_total': 3, 'scenarios_pass': 3, 'scenarios_diverged': 0, 'diagnostic_count': 0}, 'governance_conformance_status': 'pass', 'security_posture_status': 'pass', 'replay_canonicalization_hash_present': True, 'replay_to_golden_continuity_status': 'pass', 'behavioral_equivalence_class_present': True, 'replay_determinism_fingerprint_present': True, 'matrix_determinism_fingerprint_present': True, 'divergence_aspects': [], 'failures': [], 'gate_hash': '0448fc2f20a0aa488dbe4969cc46457c315be0c5dd12a172f0e8724a1ee33358'}} == {'replay_result': {'ingress': {'signal': 'replay', 'scena': {'run_id': 'run-x8133-env', 'workspace_id': 'ws-x8133'}, 'metadata': {}, 'posture': {'security': {'security_level': 'trusted', 'loader_trust': 2, 'provider_trust': 2, 'persona_trust': 2, 'pipe_trust': 2, 'federated_trust': 2, 'allowed_providers': ['openai'], 'allowed_personas': ['analyst@1.0'], 'allowed_pipes': ['sanitize']}, 'trust': {'scena_trust': 'trusted', 'binding_trust': 'trusted', 'registry_trust': 'trusted', 'federated_trust': 'trusted'}}, 'governance': {'governance_mode': 'standard', 'workspace_governance_level': 1, 'scena_governance_level': 1, 'workspace_id': 'ws-x8133', 'execution_allowed': True}, 'live_shaping_hash': '9ca14ee93622ccbbab157a75c6fd9f33385ddabf8d4921f70ca54f43e56d5a91', 'ingress_hash': '7652f517a21a9997cc9c07f3fc33e843e02e2b2f3c067ea82d12ace418cc01b4'}, 'envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10', 'replay_result': {'succeeded': True, 'phase_completed': 'envelope_reconstruction', 'divergences': [], 'provenance': ['evaluator:compatibility', 'evaluator:federation', 'evaluator:governance', 'evaluator:precedence', 'evaluator:replay_sealing', 'evaluator:security', 'execution:4e6034df-ad18-5dcb-81e5-e12333ac76ce', 'runtime_hub_builder:persona:analyst@1.0', 'runtime_hub_builder:pipe:sanitize', 'runtime_hub_builder:provider:openai'], 'envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10', 'scena_hash': '98973e0d60cf481188d43512490f6c559a2b18b729670e6db384ce4befbb8f50', 'registry_hash': '107566346c6a2ddbd2283ee6f073ae6b12ab70b51e8cab0950d128b7dd2f4133'}, 'golden_artifact': {'replay_result': {'succeeded': True, 'phase_completed': 'envelope_reconstruction', 'divergences': [], 'provenance': ['evaluator:compatibility', 'evaluator:federation', 'evaluator:governance', 'evaluator:precedence', 'evaluator:replay_sealing', 'evaluator:security', 'execution:4e6034df-ad18-5dcb-81e5-e12333ac76ce', 'runtime_hub_builder:persona:analyst@1.0', 'runtime_hub_builder:pipe:sanitize', 'runtime_hub_builder:provider:openai'], 'envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10', 'scena_hash': '98973e0d60cf481188d43512490f6c559a2b18b729670e6db384ce4befbb8f50', 'registry_hash': '107566346c6a2ddbd2283ee6f073ae6b12ab70b51e8cab0950d128b7dd2f4133'}, 'handoff': {'replay_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10', 'behavioral_determinism_hash': '06d637b295a3ed22af6498e4f119fea564db682bca9de5b639018b55aa9cb061', 'behavioral_replay_hash': 'bd02081e5541b3542bb5627a54cef8cc3eda81d5f11faea279e597a2df7b0bee', 'behavioral_golden_hash': '6bbd65ec6ded5599060370b662e3b889885b37241b84c080e8d7f9118b4de9f3', 'behavioral_equivalence_class': '3f50b86ff8bde57735b2bacac2aeee096b2da1ab7ae49edefab3125bd12c5e5c', 'continuity_status': 'pass', 'continuity_failures': []}, 'golden_payload': {'golden_version': '1.0.0', 'canonical_runtime': {'envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10', 'scena_hash': '98973e0d60cf481188d43512490f6c559a2b18b729670e6db384ce4befbb8f50', 'registry_hash': '107566346c6a2ddbd2283ee6f073ae6b12ab70b51e8cab0950d128b7dd2f4133'}}, 'conformance_gate': {'gate_passed': True, 'gate_status': 'pass', 'gate_failures': [], 'gate_hash': '4ba31b8c3c2b1cb505d6641cc05ef677e875de868f8c63e67bbd596194c72350', 'evidence': {'checks': {'replay_succeeded': True, 'replay_phase_completed': True, 'handoff_continuity_pass': True, 'handoff_behavioral_determinism_hash': True, 'handoff_behavioral_replay_hash': True, 'handoff_behavioral_golden_hash': True, 'handoff_behavioral_equivalence_class': True, 'continuity_hash_present': True, 'artifact_hash_present': True}, 'failure_count': 0, 'handoff_continuity_failures': [], 'replay_envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10'}}, 'continuity_hash': '13fe09ffc9ab48615197db95b54451e93af8466932a9829767775eeda4b666bd', 'artifact_hash': '7b739c6eca817a86531cf03ddde06953c541993cd4d07ff32c475717a1cd3987'}, 'diagnostics': [], 'continuity_status': 'pass', 'behavioral_equivalence_match': True, 'determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass', 'governance_divergence_aspects': [], 'security_divergence_aspects': []}, 'continuity_matrix': {'entries': [{'scenario_id': 'baseline_primary', 'continuity_status': 'pass', 'diagnostic_count': 0, 'behavioral_equivalence_match': True, 'replay_phase_completed': 'envelope_reconstruction', 'conformance_gate_status': 'pass', 'determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass'}, {'scenario_id': 'baseline_signal_normalization', 'continuity_status': 'pass', 'diagnostic_count': 0, 'behavioral_equivalence_match': True, 'replay_phase_completed': 'envelope_reconstruction', 'conformance_gate_status': 'pass', 'determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass'}, {'scenario_id': 'baseline_metadata_posture', 'continuity_status': 'pass', 'diagnostic_count': 0, 'behavioral_equivalence_match': True, 'replay_phase_completed': 'envelope_reconstruction', 'conformance_gate_status': 'pass', 'determinism_fingerprint': '62a45652e667ca3f26712a6e2f05a0fecad655da5d2d86211f8df824f6a29f35', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass'}], 'diagnostics': [], 'summary': {'scenarios_total': 3, 'scenarios_pass': 3, 'scenarios_diverged': 0, 'diagnostic_count': 0}, 'matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a'}, 'replay_diagnostics': [], 'replay_to_golden_continuity_status': 'pass', 'behavioral_equivalence_class': '3f50b86ff8bde57735b2bacac2aeee096b2da1ab7ae49edefab3125bd12c5e5c', 'replay_determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736', 'continuity_matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a', 'golden_regeneration_hash': '7b739c6eca817a86531cf03ddde06953c541993cd4d07ff32c475717a1cd3987', 'golden_continuity_hash': '13fe09ffc9ab48615197db95b54451e93af8466932a9829767775eeda4b666bd', 'replay_canonicalization_hash': 'd2a614d61ff2c2998f02ba8d5e33ce375db77e4a18f4bf81bb83951c661e1ed6', 'governance_conformance_status': 'pass', 'security_posture_status': 'pass', 'governance_divergence_aspects': [], 'security_divergence_aspects': [], 'replay_conformance_gate': {'gate_status': 'pass', 'continuity_matrix_summary': {'scenarios_total': 3, 'scenarios_pass': 3, 'scenarios_diverged': 0, 'diagnostic_count': 0}, 'governance_conformance_status': 'pass', 'security_posture_status': 'pass', 'replay_canonicalization_hash_present': True, 'replay_to_golden_continuity_status': 'pass', 'behavioral_equivalence_class_present': True, 'replay_determinism_fingerprint_present': True, 'matrix_determinism_fingerprint_present': True, 'divergence_aspects': [], 'failures': [], 'gate_hash': '0448fc2f20a0aa488dbe4969cc46457c315be0c5dd12a172f0e8724a1ee33358'}}
+  
+  Common items:
+  {'continuity_matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a',
+   'governance_conformance_status': 'pass',
+   'governance_divergence_aspects': [],
+   'replay_canonicalization_hash': 'd2a614d61ff2c2998f02ba8d5e33ce375db77e4a18f4bf81bb83951c661e1ed6',
+   'replay_conformance_gate': {'behavioral_equivalence_class_present': True,
+                               'continuity_matrix_summary': {'diagnostic_count': 0,
+                                                             'scenarios_diverged': 0,
+                                                             'scenarios_pass': 3,
+                                                             'scenarios_total': 3},
+                               'divergence_aspects': [],
+                               'failures': [],
+                               'gate_hash': '0448fc2f20a0aa488dbe4969cc46457c315be0c5dd12a172f0e8724a1ee33358',
+                               'gate_status': 'pass',
+                               'governance_conformance_status': 'pass',
+                               'matrix_determinism_fingerprint_present': True,
+                               'replay_canonicalization_hash_present': True,
+                               'replay_determinism_fingerprint_present': True,
+                               'replay_to_golden_continuity_status': 'pass',
+                               'security_posture_status': 'pass'},
+   'replay_diagnostics': [],
+   'replay_to_golden_continuity_status': 'pass',
+   'security_divergence_aspects': [],
+   'security_posture_status': 'pass'}
+  Differing items:
+  {'continuity_matrix': {'entries': [{'scenario_id': 'baseline_primary', 'continuity_status': 'pass', 'diagnostic_count'...verged': 0, 'diagnostic_count': 0}, 'matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a'}} != {'continuity_matrix': {'entries': [{'scenario_id': 'baseline_primary', 'continuity_status': 'pass', 'diagnostic_count'...verged': 0, 'diagnostic_count': 0}, 'matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a'}}
+  {'golden_continuity_hash': '9b25c4f8509e0ba9475074a5be344b76bf4a1a9fec49beebf40484c3e7981e51'} != {'golden_continuity_hash': '13fe09ffc9ab48615197db95b54451e93af8466932a9829767775eeda4b666bd'}
+  {'golden_regeneration_hash': '7d070e0577cae8d1160b5f3e2405a5df13929cb22d63365b53f8f3b620dc8c42'} != {'golden_regeneration_hash': '7b739c6eca817a86531cf03ddde06953c541993cd4d07ff32c475717a1cd3987'}
+  {'replay_result': {'ingress': {'signal': 'replay', 'scena': {'run_id': 'run-x8133-env', 'workspace_id': 'ws-x8133'}, '...'gate_failures': [], 'gate_hash': '4ba31b8c3c2b1cb505d6641cc05ef677e875de868f8c63e67bbd596194c72350', ...}, ...}, ...}} != {'replay_result': {'ingress': {'signal': 'replay', 'scena': {'run_id': 'run-x8133-env', 'workspace_id': 'ws-x8133'}, '...'gate_failures': [], 'gate_hash': '4ba31b8c3c2b1cb505d6641cc05ef677e875de868f8c63e67bbd596194c72350', ...}, ...}, ...}}
+  {'behavioral_equivalence_class': '688741e62900db4a995c3bb1a80e12dba8f2d2e47808f30665b2caf494783e42'} != {'behavioral_equivalence_class': '3f50b86ff8bde57735b2bacac2aeee096b2da1ab7ae49edefab3125bd12c5e5c'}
+  {'replay_determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef'} != {'replay_determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736'}
+  
+  Full diff:
+    {
+        'replay_result': {
+            'ingress': {
+                'signal': 'replay',
+                'scena': {
+                    'run_id': 'run-x8133-env',
+                    'workspace_id': 'ws-x8133',
+                },
+                'metadata': {},
+                'posture': {
+                    'security': {
+                        'security_level': 'trusted',
+                        'loader_trust': 2,
+                        'provider_trust': 2,
+                        'persona_trust': 2,
+                        'pipe_trust': 2,
+                        'federated_trust': 2,
+                        'allowed_providers': [
+                            'openai',
+                        ],
+                        'allowed_personas': [
+                            'analyst@1.0',
+                        ],
+                        'allowed_pipes': [
+                            'sanitize',
+                        ],
+                    },
+                    'trust': {
+                        'scena_trust': 'trusted',
+                        'binding_trust': 'trusted',
+                        'registry_trust': 'trusted',
+                        'federated_trust': 'trusted',
+                    },
+                },
+                'governance': {
+                    'governance_mode': 'standard',
+                    'workspace_governance_level': 1,
+                    'scena_governance_level': 1,
+                    'workspace_id': 'ws-x8133',
+                    'execution_allowed': True,
+                },
+                'live_shaping_hash': '9ca14ee93622ccbbab157a75c6fd9f33385ddabf8d4921f70ca54f43e56d5a91',
+                'ingress_hash': '7652f517a21a9997cc9c07f3fc33e843e02e2b2f3c067ea82d12ace418cc01b4',
+            },
+  -         'envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10',
+  +         'envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290',
+            'replay_result': {
+                'succeeded': True,
+                'phase_completed': 'envelope_reconstruction',
+                'divergences': [],
+                'provenance': [
+                    'evaluator:compatibility',
+                    'evaluator:federation',
+                    'evaluator:governance',
+                    'evaluator:precedence',
+                    'evaluator:replay_sealing',
+                    'evaluator:security',
+  -                 'execution:4e6034df-ad18-5dcb-81e5-e12333ac76ce',
+  +                 'execution:2ff027ad-b7ca-5971-a021-a98cc3a9d580',
+                    'runtime_hub_builder:persona:analyst@1.0',
+                    'runtime_hub_builder:pipe:sanitize',
+                    'runtime_hub_builder:provider:openai',
+                ],
+  -             'envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10',
+  -             'scena_hash': '98973e0d60cf481188d43512490f6c559a2b18b729670e6db384ce4befbb8f50',
+  -             'registry_hash': '107566346c6a2ddbd2283ee6f073ae6b12ab70b51e8cab0950d128b7dd2f4133',
+  +             'envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290',
+  +             'scena_hash': 'f3ceb27a44fd180d64f09ad44f57ef34babdbd3932401dbab5977a691956bc6a',
+  +             'registry_hash': 'b0237609dde02504481e261111864bf1ab3bc4661c86d4738c4b762fb65daf1d',
+            },
+            'golden_artifact': {
+                'replay_result': {
+                    'succeeded': True,
+                    'phase_completed': 'envelope_reconstruction',
+                    'divergences': [],
+                    'provenance': [
+                        'evaluator:compatibility',
+                        'evaluator:federation',
+                        'evaluator:governance',
+                        'evaluator:precedence',
+                        'evaluator:replay_sealing',
+                        'evaluator:security',
+  -                     'execution:4e6034df-ad18-5dcb-81e5-e12333ac76ce',
+  +                     'execution:2ff027ad-b7ca-5971-a021-a98cc3a9d580',
+                        'runtime_hub_builder:persona:analyst@1.0',
+                        'runtime_hub_builder:pipe:sanitize',
+                        'runtime_hub_builder:provider:openai',
+                    ],
+  -                 'envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10',
+  -                 'scena_hash': '98973e0d60cf481188d43512490f6c559a2b18b729670e6db384ce4befbb8f50',
+  -                 'registry_hash': '107566346c6a2ddbd2283ee6f073ae6b12ab70b51e8cab0950d128b7dd2f4133',
+  +                 'envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290',
+  +                 'scena_hash': 'f3ceb27a44fd180d64f09ad44f57ef34babdbd3932401dbab5977a691956bc6a',
+  +                 'registry_hash': 'b0237609dde02504481e261111864bf1ab3bc4661c86d4738c4b762fb65daf1d',
+                },
+                'handoff': {
+  -                 'replay_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10',
+  -                 'behavioral_determinism_hash': '06d637b295a3ed22af6498e4f119fea564db682bca9de5b639018b55aa9cb061',
+  -                 'behavioral_replay_hash': 'bd02081e5541b3542bb5627a54cef8cc3eda81d5f11faea279e597a2df7b0bee',
+  -                 'behavioral_golden_hash': '6bbd65ec6ded5599060370b662e3b889885b37241b84c080e8d7f9118b4de9f3',
+  -                 'behavioral_equivalence_class': '3f50b86ff8bde57735b2bacac2aeee096b2da1ab7ae49edefab3125bd12c5e5c',
+  +                 'replay_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290',
+  +                 'behavioral_determinism_hash': '337dbe4f53f5649a539302007a3d5475bf05f02a272b206df5b540386f3fb32d',
+  +                 'behavioral_replay_hash': '5c7bcbf9d8bd3ca0f1adecbd553744c98ab72ff13adaa8054079dfc160b1d057',
+  +                 'behavioral_golden_hash': '10a2b16ee8d675772264586cf201a72b900e253c0a4418380985c135bec4cfe0',
+  +                 'behavioral_equivalence_class': '688741e62900db4a995c3bb1a80e12dba8f2d2e47808f30665b2caf494783e42',
+                    'continuity_status': 'pass',
+                    'continuity_failures': [],
+                },
+                'golden_payload': {
+                    'golden_version': '1.0.0',
+                    'canonical_runtime': {
+  -                     'envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10',
+  -                     'scena_hash': '98973e0d60cf481188d43512490f6c559a2b18b729670e6db384ce4befbb8f50',
+  -                     'registry_hash': '107566346c6a2ddbd2283ee6f073ae6b12ab70b51e8cab0950d128b7dd2f4133',
+  +                     'envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290',
+  +                     'scena_hash': 'f3ceb27a44fd180d64f09ad44f57ef34babdbd3932401dbab5977a691956bc6a',
+  +                     'registry_hash': 'b0237609dde02504481e261111864bf1ab3bc4661c86d4738c4b762fb65daf1d',
+                    },
+                },
+                'conformance_gate': {
+                    'gate_passed': True,
+                    'gate_status': 'pass',
+                    'gate_failures': [],
+                    'gate_hash': '4ba31b8c3c2b1cb505d6641cc05ef677e875de868f8c63e67bbd596194c72350',
+                    'evidence': {
+                        'checks': {
+                            'replay_succeeded': True,
+                            'replay_phase_completed': True,
+                            'handoff_continuity_pass': True,
+                            'handoff_behavioral_determinism_hash': True,
+                            'handoff_behavioral_replay_hash': True,
+                            'handoff_behavioral_golden_hash': True,
+                            'handoff_behavioral_equivalence_class': True,
+                            'continuity_hash_present': True,
+                            'artifact_hash_present': True,
+                        },
+                        'failure_count': 0,
+                        'handoff_continuity_failures': [],
+  +                     'replay_envelope_hash': '388a0b05e95b235deb664353d8553095b5038dab23854b9be295b3d295736290',
+  -                     'replay_envelope_hash': '694d701708aeb3ab9910ff0a4b4c6168dc4d0136bb8f298e70da7a4eece58f10',
+  -                 },
+  -             },
+  +                 },
+  ? ++++
+  -             'continuity_hash': '13fe09ffc9ab48615197db95b54451e93af8466932a9829767775eeda4b666bd',
+  -             'artifact_hash': '7b739c6eca817a86531cf03ddde06953c541993cd4d07ff32c475717a1cd3987',
+  +             },
+  +             'continuity_hash': '9b25c4f8509e0ba9475074a5be344b76bf4a1a9fec49beebf40484c3e7981e51',
+  +             'artifact_hash': '7d070e0577cae8d1160b5f3e2405a5df13929cb22d63365b53f8f3b620dc8c42',
+            },
+            'diagnostics': [],
+            'continuity_status': 'pass',
+            'behavioral_equivalence_match': True,
+  -         'determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736',
+  +         'determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef',
+            'governance_conformance_status': 'pass',
+            'security_posture_status': 'pass',
+            'governance_divergence_aspects': [],
+            'security_divergence_aspects': [],
+        },
+        'continuity_matrix': {
+            'entries': [
+                {
+                    'scenario_id': 'baseline_primary',
+                    'continuity_status': 'pass',
+                    'diagnostic_count': 0,
+                    'behavioral_equivalence_match': True,
+                    'replay_phase_completed': 'envelope_reconstruction',
+                    'conformance_gate_status': 'pass',
+  -                 'determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736',
+  +                 'determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef',
+                    'governance_conformance_status': 'pass',
+                    'security_posture_status': 'pass',
+                },
+                {
+                    'scenario_id': 'baseline_signal_normalization',
+                    'continuity_status': 'pass',
+                    'diagnostic_count': 0,
+                    'behavioral_equivalence_match': True,
+                    'replay_phase_completed': 'envelope_reconstruction',
+                    'conformance_gate_status': 'pass',
+  -                 'determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736',
+  +                 'determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef',
+                    'governance_conformance_status': 'pass',
+                    'security_posture_status': 'pass',
+                },
+                {
+                    'scenario_id': 'baseline_metadata_posture',
+                    'continuity_status': 'pass',
+                    'diagnostic_count': 0,
+                    'behavioral_equivalence_match': True,
+                    'replay_phase_completed': 'envelope_reconstruction',
+                    'conformance_gate_status': 'pass',
+  -                 'determinism_fingerprint': '62a45652e667ca3f26712a6e2f05a0fecad655da5d2d86211f8df824f6a29f35',
+  +                 'determinism_fingerprint': 'f616b602719bb8ee3a3c583a0967266b3d1dade8f674ecb52c1339a9ba69af4c',
+                    'governance_conformance_status': 'pass',
+                    'security_posture_status': 'pass',
+                },
+            ],
+            'diagnostics': [],
+            'summary': {
+                'scenarios_total': 3,
+                'scenarios_pass': 3,
+                'scenarios_diverged': 0,
+                'diagnostic_count': 0,
+            },
+            'matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a',
+        },
+        'replay_diagnostics': [],
+        'replay_to_golden_continuity_status': 'pass',
+  -     'behavioral_equivalence_class': '3f50b86ff8bde57735b2bacac2aeee096b2da1ab7ae49edefab3125bd12c5e5c',
+  -     'replay_determinism_fingerprint': 'ba718bf194bbdb3a9f4a4487ea5885813f4a8e7b4c17e46c27a393daaa970736',
+  +     'behavioral_equivalence_class': '688741e62900db4a995c3bb1a80e12dba8f2d2e47808f30665b2caf494783e42',
+  +     'replay_determinism_fingerprint': '090708fb2bd0820a3edae8533ba7e2c3048598897a83e79df85a8449ddcfbcef',
+        'continuity_matrix_hash': 'cf3550e7c62c83300438d0fae38bfdc2684980d1b24d7917e9f9ea14b50ff81a',
+  -     'golden_regeneration_hash': '7b739c6eca817a86531cf03ddde06953c541993cd4d07ff32c475717a1cd3987',
+  -     'golden_continuity_hash': '13fe09ffc9ab48615197db95b54451e93af8466932a9829767775eeda4b666bd',
+  +     'golden_regeneration_hash': '7d070e0577cae8d1160b5f3e2405a5df13929cb22d63365b53f8f3b620dc8c42',
+  +     'golden_continuity_hash': '9b25c4f8509e0ba9475074a5be344b76bf4a1a9fec49beebf40484c3e7981e51',
+        'replay_canonicalization_hash': 'd2a614d61ff2c2998f02ba8d5e33ce375db77e4a18f4bf81bb83951c661e1ed6',
+        'governance_conformance_status': 'pass',
+        'security_posture_status': 'pass',
+        'governance_divergence_aspects': [],
+        'security_divergence_aspects': [],
+        'replay_conformance_gate': {
+            'gate_status': 'pass',
+            'continuity_matrix_summary': {
+                'scenarios_total': 3,
+                'scenarios_pass': 3,
+                'scenarios_diverged': 0,
+                'diagnostic_count': 0,
+            },
+            'governance_conformance_status': 'pass',
+            'security_posture_status': 'pass',
+            'replay_canonicalization_hash_present': True,
+            'replay_to_golden_continuity_status': 'pass',
+            'behavioral_equivalence_class_present': True,
+            'replay_determinism_fingerprint_present': True,
+            'matrix_determinism_fingerprint_present': True,
+            'divergence_aspects': [],
+            'failures': [],
+            'gate_hash': '0448fc2f20a0aa488dbe4969cc46457c315be0c5dd12a172f0e8724a1ee33358',
+        },
+    }
+========================= 1 failed, 10 passed in 2.26s =========================

@@ -16,11 +16,10 @@ from chorais.scena.canonical import (
     CanonicalError,
 )
 from chorais.scena.errors import ScenaCanonicalisationError
-from chorais.scena.expanded import (
+from chorais.scena.expansion.model import (
     ExpandedScena,
     ExpandedStage,
     ExpandedTransition,
-    ExpandedMetadata,
     ExpansionOrigin,
 )
 from chorais.scena.validated import (
@@ -422,7 +421,7 @@ class TestPlaceholderMapping(unittest.TestCase):
 
     def test_from_expanded_preserves_origin_metadata(self) -> None:
         """from_expanded should preserve origin tracking."""
-        origin = ExpansionOrigin(source_type="ast", source_name="test")
+        origin = ExpansionOrigin(ast_path="stages[0]", semantic_path="stages.s1")
         expanded = ExpandedScena(
             name="test",
             stages=(
@@ -432,7 +431,7 @@ class TestPlaceholderMapping(unittest.TestCase):
         canonical = CanonicalScena.from_expanded(expanded)
         stage = canonical.stages[0]
         self.assertEqual(stage.origin.source_type, "ast")
-        self.assertEqual(stage.origin.source_name, "test")
+        self.assertEqual(stage.origin.path, "stages.s1")
 
 
 class TestUtilityHelpers(unittest.TestCase):

@@ -6,7 +6,7 @@ import hashlib
 import json
 from typing import Any, Mapping
 
-from chord.pipeline_v2.types import EffectiveScenaIRv2, ScenaIRv2
+from chorais.persona.ir_surface import PersonaScenaIRSurface
 
 from .capability_resolution import (
     CapabilityBindings,
@@ -348,8 +348,8 @@ def _collect_capability_diagnostics(
     resolution: CapabilityResolution | None,
     bindings: CapabilityBindings | None,
     scena_invocations: tuple[Mapping[str, Any], ...] | None,
-    ir_v2: ScenaIRv2 | None,
-    effective_ir_v2: EffectiveScenaIRv2 | None,
+    ir: PersonaScenaIRSurface | None,
+    effective_ir: PersonaScenaIRSurface | None,
     forbidden_persona_capabilities: tuple[tuple[str, str], ...],
 ) -> list[PersonaSemanticDiagnostic]:
     diagnostics: list[PersonaSemanticDiagnostic] = []
@@ -641,7 +641,7 @@ def _collect_capability_diagnostics(
                     )
                 )
 
-        ir_binding = _as_mapping(bindings.ir_v2_binding)
+        ir_binding = _as_mapping(bindings.ir_binding)
         cap_binding = _as_mapping(ir_binding.get("capability"))
         bound_capability_id = str(cap_binding.get("capability_id") or "").strip()
         if scena_invocations and not bound_capability_id:
@@ -651,7 +651,7 @@ def _collect_capability_diagnostics(
                     family="E-PSAF-BIND",
                     severity="error",
                     surface="binding",
-                    path="bindings.ir_v2_binding.capability.capability_id",
+                    path="bindings.ir_binding.capability.capability_id",
                     message="IR capability binding requires non-empty capability_id for invocation-bearing graphs",
                     metadata={},
                 )
@@ -660,8 +660,8 @@ def _collect_capability_diagnostics(
         if bound_capability_id and bound_capability_id not in set(resolved_ids):
             declared_capabilities = {
                 cap for cap in (
-                    str(ir_v2.capability.capability_id).strip() if ir_v2 is not None else "",
-                    str(effective_ir_v2.capability.capability_id).strip() if effective_ir_v2 is not None else "",
+                    str(ir.capability.capability_id).strip() if ir is not None else "",
+                    str(effective_ir.capability.capability_id).strip() if effective_ir is not None else "",
                 )
                 if cap
             }
@@ -672,7 +672,7 @@ def _collect_capability_diagnostics(
                         family="E-PSAF-BIND",
                         severity="error",
                         surface="binding",
-                        path="bindings.ir_v2_binding.capability.capability_id",
+                        path="bindings.ir_binding.capability.capability_id",
                         message="IR capability binding must resolve from capability set or declared IR capability surfaces",
                         metadata={"capability_id": bound_capability_id},
                     )
@@ -686,7 +686,7 @@ def _collect_capability_diagnostics(
                     family="E-PSAF-BIND",
                     severity="error",
                     surface="binding",
-                    path="bindings.ir_v2_binding.capability.provider_candidates",
+                    path="bindings.ir_binding.capability.provider_candidates",
                     message="IR capability binding requires provider_candidates for invocation-bearing graphs",
                     metadata={},
                 )
@@ -699,7 +699,7 @@ def _collect_capability_diagnostics(
                     family="E-PSAF-DET",
                     severity="error",
                     surface="determinism",
-                    path="bindings.ir_v2_binding.capability.provider_candidates",
+                    path="bindings.ir_binding.capability.provider_candidates",
                     message="IR provider candidates must be canonical-sorted and unique",
                     metadata={"provider_candidates": provider_candidates},
                 )
@@ -790,7 +790,7 @@ def _collect_metadata_diagnostics(
         for section_name, section in (
             ("bindings.persona_binding", bindings.persona_binding),
             ("bindings.scena_binding", bindings.scena_binding),
-            ("bindings.ir_v2_binding", bindings.ir_v2_binding),
+            ("bindings.ir_binding", bindings.ir_binding),
         ):
             for path, mapping in _iter_nested_maps(section_name, section):
                 if not _keys_sorted(mapping):
@@ -814,27 +814,27 @@ def _collect_distributed_diagnostics(
     resolution: CapabilityResolution | None,
     bindings: CapabilityBindings | None,
     distributed_metadata: Mapping[str, Any] | None,
-    ir_v2: ScenaIRv2 | None,
-    effective_ir_v2: EffectiveScenaIRv2 | None,
+    ir: PersonaScenaIRSurface | None,
+    effective_ir: PersonaScenaIRSurface | None,
 ) -> list[PersonaSemanticDiagnostic]:
     diagnostics: list[PersonaSemanticDiagnostic] = []
 
     distributed_source = _as_mapping(distributed_metadata)
-    if not distributed_source and ir_v2 is not None:
+    if not distributed_source and ir is not None:
         distributed_source = {
-            "partition_key": ir_v2.distributed.partition_key,
-            "lease_key": ir_v2.distributed.lease_key,
-            "commit_key": ir_v2.distributed.commit_key,
-            "reconcile_key": ir_v2.distributed.reconcile_key,
-            "replay_collector": ir_v2.distributed.replay_collector,
+            "partition_key": ir.distributed.partition_key,
+            "lease_key": ir.distributed.lease_key,
+            "commit_key": ir.distributed.commit_key,
+            "reconcile_key": ir.distributed.reconcile_key,
+            "replay_collector": ir.distributed.replay_collector,
         }
-    if not distributed_source and effective_ir_v2 is not None:
+    if not distributed_source and effective_ir is not None:
         distributed_source = {
-            "partition_key": effective_ir_v2.distributed.partition_key,
-            "lease_key": effective_ir_v2.distributed.lease_key,
-            "commit_key": effective_ir_v2.distributed.commit_key,
-            "reconcile_key": effective_ir_v2.distributed.reconcile_key,
-            "replay_collector": effective_ir_v2.distributed.replay_collector,
+            "partition_key": effective_ir.distributed.partition_key,
+            "lease_key": effective_ir.distributed.lease_key,
+            "commit_key": effective_ir.distributed.commit_key,
+            "reconcile_key": effective_ir.distributed.reconcile_key,
+            "replay_collector": effective_ir.distributed.replay_collector,
         }
 
     for key in _REQUIRED_DISTRIBUTED_KEYS:
@@ -852,10 +852,10 @@ def _collect_distributed_diagnostics(
                 )
             )
 
-    if ir_v2 is not None and effective_ir_v2 is not None:
+    if ir is not None and effective_ir is not None:
         for key in _REQUIRED_DISTRIBUTED_KEYS:
-            ir_value = str(getattr(ir_v2.distributed, key)).strip()
-            effective_value = str(getattr(effective_ir_v2.distributed, key)).strip()
+            ir_value = str(getattr(ir.distributed, key)).strip()
+            effective_value = str(getattr(effective_ir.distributed, key)).strip()
             if ir_value != effective_value:
                 diagnostics.append(
                     _diag(
@@ -864,13 +864,13 @@ def _collect_distributed_diagnostics(
                         severity="error",
                         surface="distributed",
                         path=f"distributed.{key}",
-                        message="IR v2 and EffectiveIR v2 distributed keys must match",
-                        metadata={"ir_v2": ir_value, "effective_ir_v2": effective_value},
+                        message="IR and effective IR distributed keys must match",
+                        metadata={"ir": ir_value, "effective_ir": effective_value},
                     )
                 )
 
     if resolution is not None and bindings is not None:
-        lineage_extra = _as_mapping(_as_mapping(bindings.ir_v2_binding).get("extra"))
+        lineage_extra = _as_mapping(_as_mapping(bindings.ir_binding).get("extra"))
         binding_lineage = _as_mapping(lineage_extra.get("lineage"))
         if binding_lineage.get("lineage_digest") != resolution.lineage.lineage_digest:
             diagnostics.append(
@@ -879,7 +879,7 @@ def _collect_distributed_diagnostics(
                     family="E-PSAF-DIST",
                     severity="error",
                     surface="distributed",
-                    path="bindings.ir_v2_binding.extra.lineage.lineage_digest",
+                    path="bindings.ir_binding.extra.lineage.lineage_digest",
                     message="binding lineage digest must match resolution lineage digest",
                     metadata={},
                 )
@@ -896,8 +896,8 @@ def enforce_persona_semantic_safety(
     resolution: CapabilityResolution | None = None,
     bindings: CapabilityBindings | None = None,
     scena_invocations: tuple[Mapping[str, Any], ...] | None = None,
-    ir_v2: ScenaIRv2 | None = None,
-    effective_ir_v2: EffectiveScenaIRv2 | None = None,
+    ir: PersonaScenaIRSurface | None = None,
+    effective_ir: PersonaScenaIRSurface | None = None,
     distributed_metadata: Mapping[str, Any] | None = None,
     forbidden_persona_capabilities: tuple[tuple[str, str], ...] = (),
 ) -> PersonaSemanticEnforcementReport:
@@ -916,8 +916,8 @@ def enforce_persona_semantic_safety(
             resolution=resolution,
             bindings=bindings,
             scena_invocations=scena_invocations,
-            ir_v2=ir_v2,
-            effective_ir_v2=effective_ir_v2,
+            ir=ir,
+            effective_ir=effective_ir,
             forbidden_persona_capabilities=forbidden_persona_capabilities,
         )
     )
@@ -933,8 +933,8 @@ def enforce_persona_semantic_safety(
             resolution=resolution,
             bindings=bindings,
             distributed_metadata=distributed_metadata,
-            ir_v2=ir_v2,
-            effective_ir_v2=effective_ir_v2,
+            ir=ir,
+            effective_ir=effective_ir,
         )
     )
 

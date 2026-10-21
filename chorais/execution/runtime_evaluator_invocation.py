@@ -2,6 +2,11 @@
 
 Defines how evaluators run during scena execution and the canonical runtime
 metadata/context structures used for deterministic evaluator invocation.
+
+A6 boundary (WU-2 §3.3): this module is the dispatch-side consumer of
+evaluators inside stage execution. It does not define action semantics and
+performs no registry admission — admission is ``execution/evaluators/``
+(X.8.2).
 """
 
 from __future__ import annotations

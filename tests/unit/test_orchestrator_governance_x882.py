@@ -121,7 +121,7 @@ def test_universal_governance_gate_applies_to_all_stage_categories() -> None:
     decision = runtime.run(_context(), _signal(), _graph_all_categories())
 
     assert decision.is_allowed is True
-    assert [r.stage.stage_type for r in decision.stage_results] == [
+    assert [r.stage.phase for r in decision.stage_results] == [
         "ingress",
         "safety",
         "governor",
@@ -170,7 +170,7 @@ def test_governance_denial_blocks_execution_for_non_governor_stage() -> None:
     assert decision.is_allowed is False
     assert [r.stage.name for r in decision.stage_results] == ["ingress", "safety"]
     blocked = decision.stage_results[-1]
-    assert blocked.stage.stage_type == "safety"
+    assert blocked.stage.phase == "safety"
     assert blocked.metadata["governance"]["code"] == "bootstrap.governance.execution_denied"
     assert safety.evaluate.call_count == 0
 

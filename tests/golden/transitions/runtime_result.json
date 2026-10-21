@@ -44,6 +44,45 @@
     "total_stages_executed": 3,
     "total_tool_invocations": 0
   },
+  "state_transition_snapshot": {
+    "records": [
+      {
+        "from_stage_id": "stage_A",
+        "predicate_expression": null,
+        "predicate_kind": "always",
+        "predicate_raw": null,
+        "priority": 0,
+        "state_digest": "c12b687dab34cafb0cc427daeae236020762b157bf40cf709ad745015daa487a",
+        "to_stage_id": "stage_B",
+        "transition_id": "stage_A:stage_B:0"
+      },
+      {
+        "from_stage_id": "stage_B",
+        "predicate_expression": "should_finish",
+        "predicate_kind": "conditional",
+        "predicate_raw": "should_finish",
+        "priority": 1,
+        "state_digest": "07f0f6cfa5111f600d5e970fb9d1d95507845c22e67852d7dbce6d8ee4653173",
+        "to_stage_id": "stage_C",
+        "transition_id": "stage_B:stage_C:1"
+      }
+    ],
+    "state": {
+      "accumulated_outputs": {},
+      "current_stage_id": "stage_C",
+      "logical_time": 0,
+      "memory_deltas": {},
+      "recursion_depth": 0,
+      "stage_counter": 2,
+      "stage_locals": {},
+      "terminated": false,
+      "tool_invocation_counter": 0
+    },
+    "transition_digests": [
+      "c12b687dab34cafb0cc427daeae236020762b157bf40cf709ad745015daa487a",
+      "07f0f6cfa5111f600d5e970fb9d1d95507845c22e67852d7dbce6d8ee4653173"
+    ]
+  },
   "status": "terminated",
   "termination_reason": "normal_no_transitions",
   "trace": [

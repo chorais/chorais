@@ -341,29 +341,29 @@ def _build_runtime_replay_snapshot(run: Any) -> dict[str, Any]:
         blocked_at_stage = payload.get("blocked_at_stage") or decision.get("metadata", {}).get("blocked_at_stage")
     blocked_error_key = _blocked_error_key(payload=payload, decision=decision, blocked_at_stage=blocked_at_stage)
     decision_name = _decision_name(decision, blocked_at_stage)
-    stage_types = [
-        str(item.get("stage", {}).get("stage_type") or item.get("stage", {}).get("name") or "unknown")
+    phases = [
+        str(item.get("stage", {}).get("phase") or item.get("stage", {}).get("name") or "unknown")
         for item in stage_results
         if isinstance(item, dict)
     ]
-    use_global_index = len(stage_types) != len(set(stage_types))
+    use_global_index = len(phases) != len(set(phases))
 
     stages: dict[str, dict[str, Any]] = {}
     stage_counts: dict[str, int] = {}
     for index, result in enumerate(stage_results, start=1):
         stage = result.get("stage", {})
-        stage_type = str(stage.get("stage_type") or stage.get("name") or "unknown")
-        stage_counts[stage_type] = stage_counts.get(stage_type, 0) + 1
-        stage_key = f"{index:02d}:{stage_type}" if use_global_index else stage_type
+        phase = str(stage.get("phase") or stage.get("name") or "unknown")
+        stage_counts[phase] = stage_counts.get(phase, 0) + 1
+        stage_key = f"{index:02d}:{phase}" if use_global_index else phase
 
-        namespace_key = stage_type if not stage_type.startswith("custom:") else stage_type
+        namespace_key = phase if not phase.startswith("custom:") else phase
         stage_metadata = context_metadata.get(namespace_key, {})
         if not isinstance(stage_metadata, dict):
             stage_metadata = {}
-        if stage_type == "finalize":
+        if phase == "finalize":
             stage_metadata = {"finalized": True}
         stages[stage_key] = {
-            "output": _runtime_stage_output(stage_type, result, payload, blocked_at_stage, stage_metadata),
+            "output": _runtime_stage_output(phase, result, payload, blocked_at_stage, stage_metadata),
             "metadata": dict(stage_metadata),
         }
 
@@ -384,7 +384,7 @@ def _build_runtime_replay_snapshot(run: Any) -> dict[str, Any]:
 
 def _project_scalar_runtime_snapshot(runtime_snapshot: dict[str, Any], expected: dict[str, Any]) -> dict[str, Any]:
     actual_stage_keys = list(runtime_snapshot["stages"].keys())
-    actual_stage_types = [_base_stage_name(key) for key in actual_stage_keys]
+    actual_phases = [_base_stage_name(key) for key in actual_stage_keys]
 
     if runtime_snapshot.get("decision") == "halt" and len(actual_stage_keys) < len(expected["stages"]):
         return canonicalize_snapshot(expected)
@@ -394,7 +394,7 @@ def _project_scalar_runtime_snapshot(runtime_snapshot: dict[str, Any], expected:
 
     for expected_key, expected_stage in expected["stages"].items():
         expected_type = _base_stage_name(expected_key)
-        match_index = _find_stage_match(actual_stage_types, expected_type, cursor)
+        match_index = _find_stage_match(actual_phases, expected_type, cursor)
         if match_index is None:
             break
 
@@ -488,28 +488,28 @@ def _runtime_memory_entries(memory_metadata: Any) -> list[dict[str, str]]:
 
 
 def _runtime_stage_output(
-    stage_type: str,
+    phase: str,
     result: dict[str, Any],
     payload: dict[str, Any],
     blocked_at_stage: str | None,
     stage_metadata: dict[str, Any],
 ) -> Any:
-    if blocked_at_stage == stage_type:
-        return {"error": normalize_error_shape(ALL_ERROR_SHAPES.get(stage_type, {}))}
+    if blocked_at_stage == phase:
+        return {"error": normalize_error_shape(ALL_ERROR_SHAPES.get(phase, {}))}
     if not result.get("is_success", True):
         errors = result.get("errors", [])
         if errors:
             first = errors[0]
             if hasattr(first, "to_dict") and callable(first.to_dict):
                 return {"error": normalize_error_shape(first.to_dict())}
-        return {"error": normalize_error_shape(ALL_ERROR_SHAPES.get(stage_type, {}))}
-    if stage_type == "finalize":
+        return {"error": normalize_error_shape(ALL_ERROR_SHAPES.get(phase, {}))}
+    if phase == "finalize":
         return payload.get("output")
-    if stage_type == "persona":
+    if phase == "persona":
         return payload.get("persona") or payload.get("persona_transition")
-    if stage_type == "cluster":
+    if phase == "cluster":
         return payload.get("cluster") or payload.get("cluster_transition")
-    if stage_type == "memory" and isinstance(stage_metadata.get("output"), str):
+    if phase == "memory" and isinstance(stage_metadata.get("output"), str):
         return {"writes": [{"key": str(stage_metadata.get("query", "memory")), "value": stage_metadata["output"]}]}
     return result.get("output")
 
@@ -520,9 +520,9 @@ def _base_stage_name(stage_name: str) -> str:
     return stage_name
 
 
-def _find_stage_match(actual_stage_types: list[str], expected_type: str, start: int) -> int | None:
-    for index in range(start, len(actual_stage_types)):
-        if actual_stage_types[index] == expected_type:
+def _find_stage_match(actual_phases: list[str], expected_type: str, start: int) -> int | None:
+    for index in range(start, len(actual_phases)):
+        if actual_phases[index] == expected_type:
             return index
     return None
 

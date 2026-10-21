@@ -70,12 +70,17 @@ class ExpandedStage:
     metadata: ExpandedMetadata = field(default_factory=ExpandedMetadata)
     origin: ExpansionOrigin = field(default_factory=ExpansionOrigin)
     index: int | None = None
+    # Authored ordering intent (WU-2 §2.2 / S8): carried losslessly from the
+    # validated layer; the semantics-bearing sort key is (source_order, name).
+    source_order: int = 0
 
     def __post_init__(self) -> None:
         if not self.name:
             raise ValueError("ExpandedStage.name must be non-empty")
         if not self.type:
             raise ValueError("ExpandedStage.type must be non-empty")
+        if not isinstance(self.source_order, int) or self.source_order < 0:
+            raise ValueError("ExpandedStage.source_order must be a non-negative integer")
         if isinstance(self.config, dict):
             object.__setattr__(self, "config", _freeze_mapping(self.config))
 
@@ -87,6 +92,7 @@ class ExpandedStage:
             "metadata": self.metadata.to_dict(),
             "origin": self.origin.to_dict(),
             "index": self.index,
+            "source_order": self.source_order,
         }
 
 
@@ -94,17 +100,22 @@ class ExpandedStage:
 class ExpandedTransition:
     from_: str
     to: str
-    condition: str | None
+    condition: str | None = None
     kind: str = "default"  # authored transition kind (TransitionIR.kind): "goto"|"when"|"on_error"|"default"
     metadata: ExpandedMetadata = field(default_factory=ExpandedMetadata)
     origin: ExpansionOrigin = field(default_factory=ExpansionOrigin)
     index: int | None = None
+    # Authored ordering intent (WU-2 §2.2 / S8): carried losslessly from the
+    # validated layer; the semantics-bearing sort key is (source_order, from_, to).
+    source_order: int = 0
 
     def __post_init__(self) -> None:
         if not self.from_:
             raise ValueError("ExpandedTransition.from_ must be non-empty")
         if not self.to:
             raise ValueError("ExpandedTransition.to must be non-empty")
+        if not isinstance(self.source_order, int) or self.source_order < 0:
+            raise ValueError("ExpandedTransition.source_order must be a non-negative integer")
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -115,6 +126,7 @@ class ExpandedTransition:
             "metadata": self.metadata.to_dict(),
             "origin": self.origin.to_dict(),
             "index": self.index,
+            "source_order": self.source_order,
         }
 
 

@@ -14,7 +14,7 @@ from types import MappingProxyType
 from typing import Any, Literal, Mapping
 
 OrchestratorSource = Literal["user", "system", "memory", "ingress", "provider"]
-CanonicalOrchestratorStageType = Literal[
+CanonicalOrchestratorPhase = Literal[
     "ingress",
     "safety",
     "governor",
@@ -24,7 +24,7 @@ CanonicalOrchestratorStageType = Literal[
     "cluster",
     "finalize",
 ]
-OrchestratorStageType = str
+OrchestratorPhase = str
 OrchestratorErrorType = Literal[
     "ingress",
     "safety",
@@ -39,7 +39,7 @@ OrchestratorErrorType = Literal[
 _ALLOWED_SOURCES: frozenset[str] = frozenset(
     {"user", "system", "memory", "ingress", "provider"}
 )
-_ALLOWED_STAGE_TYPES: frozenset[str] = frozenset(
+_ALLOWED_PHASES: frozenset[str] = frozenset(
     {
         "ingress",
         "safety",
@@ -164,16 +164,16 @@ class OrchestratorStage:
     """One stage in deterministic scena orchestration."""
 
     name: str
-    stage_type: OrchestratorStageType
+    phase: OrchestratorPhase
     metadata: Mapping[str, Any] = field(default_factory=dict)
     order: int = 0
 
     def __post_init__(self) -> None:
         if not isinstance(self.name, str) or not self.name:
             raise OrchestratorStageError("OrchestratorStage.name must be a non-empty string")
-        if not isinstance(self.stage_type, str) or not self.stage_type:
+        if not isinstance(self.phase, str) or not self.phase:
             raise OrchestratorStageError(
-                "OrchestratorStage.stage_type must be a non-empty string",
+                "OrchestratorStage.phase must be a non-empty string",
                 stage_name=self.name,
             )
         if not isinstance(self.order, int) or self.order < 0:
@@ -192,12 +192,12 @@ class OrchestratorStage:
             return self.order < other.order
         if self.name != other.name:
             return self.name < other.name
-        return self.stage_type < other.stage_type
+        return self.phase < other.phase
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "name": self.name,
-            "stage_type": self.stage_type,
+            "phase": self.phase,
             "metadata": dict(self.metadata),
             "order": self.order,
         }
@@ -559,7 +559,7 @@ def _to_serializable(value: Any) -> Any:
 
 
 __all__ = [
-    "CanonicalOrchestratorStageType",
+    "CanonicalOrchestratorPhase",
     "ExecutionGraph",
     "ExecutionGraphCursor",
     "OrchestratorDecision",
@@ -573,7 +573,7 @@ __all__ = [
     "OrchestratorStage",
     "OrchestratorStageError",
     "OrchestratorStageResult",
-    "OrchestratorStageType",
+    "OrchestratorPhase",
     "OrchestratorTransitionError",
     "TransitionGovernanceError",
 ]

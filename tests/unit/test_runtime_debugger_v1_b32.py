@@ -2,17 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from chord.ir.types import (
-    InvocationIR,
-    MapIR,
-    MetadataIR,
-    RunChorusIR,
-    ScenaIR,
-    StageIR,
-    StringIR,
-    TransitionIR,
-)
-from chord.pipeline_v2 import compile_scena_ir_v2
+from tests.fixtures.debugger_payloads import debugger_envelope_payloads as _sample_envelopes
 from chorais.runtime.runtime_debugger_v1 import (
     Breakpoint,
     BreakpointEngine,
@@ -23,84 +13,6 @@ from chorais.runtime.runtime_debugger_v1 import (
     StateCaptureEngine,
     SteppingEngine,
 )
-
-
-def _metadata_ir() -> MetadataIR:
-    return MetadataIR(
-        values={
-            "schema_version": StringIR("effective-ir-v2/1.0"),
-            "persona": MapIR(
-                entries={
-                    "persona_id": StringIR("runtime.debugger"),
-                    "policy_version": StringIR("v1"),
-                    "scope": StringIR("runtime"),
-                }
-            ),
-            "capability": MapIR(
-                entries={
-                    "capability_id": StringIR("runtime.debugger.inspect"),
-                    "provider_candidates": StringIR("builtin"),
-                }
-            ),
-            "distributed": MapIR(
-                entries={
-                    "partition_key": StringIR("partition.alpha"),
-                    "lease_key": StringIR("lease.alpha"),
-                    "commit_key": StringIR("commit.alpha"),
-                    "reconcile_key": StringIR("reconcile.alpha"),
-                    "replay_collector": StringIR("collector.alpha"),
-                }
-            ),
-            "determinism": MapIR(
-                entries={
-                    "profile_id": StringIR("determinism.debugger.v1"),
-                    "ordering_profile": StringIR("source-order+lexical"),
-                    "canonicalization_version": StringIR("1.0"),
-                    "replay_mode": StringIR("strict"),
-                }
-            ),
-            "replay": MapIR(entries={"schema": StringIR("replay-v2")}),
-            "governance": MapIR(entries={"policy": StringIR("strict")}),
-        }
-    )
-
-
-def _sample_scena_ir() -> ScenaIR:
-    return ScenaIR(
-        name="RuntimeDebuggerPipeline",
-        version="1.0.0",
-        run=RunChorusIR(name="Suite", version="1.0"),
-        metadata=_metadata_ir(),
-        stages={
-            "scena__0": StageIR(
-                id="scena__0",
-                name="Scena",
-                source_order=0,
-                invocations=[InvocationIR(kind="tool", target="inspect", arguments={}, source_order=0)],
-                transitions=[TransitionIR(kind="goto", target_stage="ir__1", source_order=0)],
-            ),
-            "ir__1": StageIR(
-                id="ir__1",
-                name="IR",
-                source_order=1,
-                invocations=[InvocationIR(kind="memory", target="cache", arguments={}, source_order=0)],
-                transitions=[TransitionIR(kind="goto", target_stage="effective__2", source_order=0)],
-            ),
-            "effective__2": StageIR(
-                id="effective__2",
-                name="Effective",
-                source_order=2,
-                invocations=[InvocationIR(kind="tool", target="emit", arguments={}, source_order=0)],
-                transitions=[],
-            ),
-        },
-        entry_stage="scena__0",
-    )
-
-
-def _sample_envelopes() -> tuple[dict[str, object], dict[str, object]]:
-    result = compile_scena_ir_v2(_sample_scena_ir())
-    return result.scena_evaluator_envelope, result.evaluator_runtime_envelope
 
 
 def _sample_timeline() -> list[dict[str, object]]:

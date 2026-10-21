@@ -51,11 +51,11 @@ def validate_scena(scena: dict[str, Any]) -> None:
         if not isinstance(stage, dict):
             raise ValueError(f"scena.stages[{index}] must be an object")
         name = stage.get("name")
-        stage_type = stage.get("stage_type")
+        phase = stage.get("phase")
         if not isinstance(name, str) or not name:
             raise ValueError(f"scena.stages[{index}].name must be non-empty string")
-        if not isinstance(stage_type, str) or not stage_type:
-            raise ValueError(f"scena.stages[{index}].stage_type must be non-empty string")
+        if not isinstance(phase, str) or not phase:
+            raise ValueError(f"scena.stages[{index}].phase must be non-empty string")
         stage_names.append(name)
 
     transitions = scena["transitions"]

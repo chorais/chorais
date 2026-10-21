@@ -23,8 +23,10 @@ from chorais.scena.canonicalisation.passes.stage_normalisation import (
     _stub_canonicalise_metadata,
 )
 from chorais.scena.canonicalisation.passes.transition_normalisation import (
+    TRANSITION_KIND_TO_CANONICAL_TYPE,
     TransitionNormalisationPass,
 )
+from chorais.scena.errors import ScenaCanonicalisationError
 from chorais.scena.expansion.model import (
     ExpandedMetadata,
     ExpandedScena,
@@ -65,6 +67,7 @@ def _transition(
     condition: str | None = None,
     metadata: ExpandedMetadata | None = None,
     origin: ExpansionOrigin | None = None,
+    source_order: int = 0,
 ) -> ExpandedTransition:
     return ExpandedTransition(
         from_=from_,
@@ -75,6 +78,7 @@ def _transition(
             ast_path=f"transitions",
             semantic_path=f"transitions.{from_}->{to}",
         ),
+        source_order=source_order,
     )
 
 
@@ -447,7 +451,13 @@ class TestTransitionNormalisationPassConstruction:
     def test_all_expanded_transitions_appear_in_context(self) -> None:
         expanded = _expanded(
             stages=[_stage("a"), _stage("b"), _stage("c")],
-            transitions=[_transition("a", "b"), _transition("b", "c"), _transition("a", "c")],
+            # a→c is conditional: a stage may carry at most one always-class
+            # (always|default) outgoing edge (ADR-0094 §4.1).
+            transitions=[
+                _transition("a", "b"),
+                _transition("b", "c"),
+                _transition("a", "c", condition="route_c"),
+            ],
         )
         ctx = _run_transition_pass(expanded)
         assert ctx.get_transition("a", "b") is not None
@@ -460,20 +470,24 @@ class TestTransitionNormalisationPassConstruction:
 # ---------------------------------------------------------------------------
 
 class TestTransitionNormalisationOrdering:
-    def test_transitions_sorted_by_from_to_type(self) -> None:
-        """Input order (b→c, a→c, a→b) → canonical (a→b, a→c, b→c)."""
+    def test_transitions_sorted_by_authored_order(self) -> None:
+        """Authored (source_order, from_, to) is the ordering key (WU-2 §2.2/S8).
+
+        Input order (b→c, a→c, a→b) — a→c is conditional to respect the
+        single always-class edge rule (ADR-0094 §4.1).
+        """
         expanded = _expanded(
             stages=[_stage("a"), _stage("b"), _stage("c")],
             transitions=[
-                _transition("b", "c"),
-                _transition("a", "c"),
-                _transition("a", "b"),
+                _transition("b", "c", source_order=0),
+                _transition("a", "c", condition="alt", source_order=1),
+                _transition("a", "b", source_order=2),
             ],
         )
         ctx = _run_transition_pass(expanded)
-        assert ctx.get_transition("a", "b").index == 0  # type: ignore[union-attr]
+        assert ctx.get_transition("b", "c").index == 0  # type: ignore[union-attr]
         assert ctx.get_transition("a", "c").index == 1  # type: ignore[union-attr]
-        assert ctx.get_transition("b", "c").index == 2  # type: ignore[union-attr]
+        assert ctx.get_transition("a", "b").index == 2  # type: ignore[union-attr]
 
     def test_transition_indices_are_contiguous_and_zero_based(self) -> None:
         expanded = _expanded(
@@ -485,13 +499,22 @@ class TestTransitionNormalisationOrdering:
         assert indices == [0, 1, 2]
 
     def test_transition_ordering_is_deterministic_regardless_of_input_order(self) -> None:
+        # a→b is conditional to respect the single always-class edge rule.
         edge_list = [("z", "y"), ("a", "z"), ("a", "b")]
         stages = [_stage(n) for n in {"z", "y", "a", "b"}]
         expanded_fwd = _expanded(
-            stages=stages, transitions=[_transition(*e) for e in edge_list]
+            stages=stages,
+            transitions=[
+                _transition(*e, condition="alt" if e == ("a", "b") else None)
+                for e in edge_list
+            ],
         )
         expanded_rev = _expanded(
-            stages=stages, transitions=[_transition(*e) for e in reversed(edge_list)]
+            stages=stages,
+            transitions=[
+                _transition(*e, condition="alt" if e == ("a", "b") else None)
+                for e in reversed(edge_list)
+            ],
         )
         ctx_fwd = _run_transition_pass(expanded_fwd)
         ctx_rev = _run_transition_pass(expanded_rev)
@@ -507,14 +530,20 @@ class TestTransitionNormalisationOrdering:
         assert ctx.get_transition("a", "b").index == 0  # type: ignore[union-attr]
 
     def test_engine_ordered_transitions_reflect_canonical_sort(self) -> None:
+        # a→b is conditional to respect the single always-class edge rule.
         expanded = _expanded(
             stages=[_stage("a"), _stage("b"), _stage("c")],
-            transitions=[_transition("c", "a"), _transition("a", "c"), _transition("a", "b")],
+            transitions=[
+                _transition("c", "a", source_order=0),
+                _transition("a", "c", source_order=1),
+                _transition("a", "b", condition="alt", source_order=2),
+            ],
         )
         engine = CanonicalisationEngine(passes=[StageNormalisationPass(), TransitionNormalisationPass()])
         canon = engine.run(expanded)
         pairs = [(t.from_, t.to) for t in canon.transitions]
-        assert pairs == sorted(pairs)
+        # Authored (source_order, from_, to) ordering — authored intent first.
+        assert pairs == [("c", "a"), ("a", "c"), ("a", "b")]
 
 
 # ---------------------------------------------------------------------------
@@ -682,13 +711,19 @@ class TestIntegrationDefaultEngine:
         assert ids == sorted(ids)
 
     def test_full_engine_transitions_in_canonical_order(self) -> None:
+        # a→b is conditional to respect the single always-class edge rule.
         expanded = _expanded(
             stages=[_stage("a"), _stage("b"), _stage("c")],
-            transitions=[_transition("c", "a"), _transition("a", "c"), _transition("a", "b")],
+            transitions=[
+                _transition("c", "a", source_order=0),
+                _transition("a", "c", source_order=1),
+                _transition("a", "b", condition="alt", source_order=2),
+            ],
         )
         canon = default_engine().run(expanded)
         keys = [(t.from_, t.to) for t in canon.transitions]
-        assert keys == sorted(keys)
+        # Authored (source_order, from_, to) ordering — authored intent first.
+        assert keys == [("c", "a"), ("a", "c"), ("a", "b")]
 
     def test_full_engine_stage_count_matches_expanded(self) -> None:
         expanded = _expanded(stages=[_stage("x"), _stage("y"), _stage("z")])
@@ -799,3 +834,146 @@ class TestSchemaCompliance:
         )
         canon = default_engine().run(expanded)
         assert isinstance(canon.transitions[0].origin, CanonicalOrigin)
+
+
+# ---------------------------------------------------------------------------
+# Transition-kind mapping (ADR-0094 §4.1 — applied once at L2) + enforcement
+# ---------------------------------------------------------------------------
+
+
+class TestTransitionKindMapping:
+    def test_mapping_table_matches_contract(self) -> None:
+        assert TRANSITION_KIND_TO_CANONICAL_TYPE == {
+            "goto": "always",
+            "when": "conditional",
+            "on_error": "error",
+            "default": "default",
+            "never": "never",
+        }
+
+    def test_goto_maps_to_always(self) -> None:
+        expanded = _expanded(
+            stages=[_stage("a"), _stage("b")],
+            transitions=[
+                ExpandedTransition(
+                    from_="a",
+                    to="b",
+                    condition=None,
+                    kind="goto",
+                    origin=ExpansionOrigin(ast_path="transitions"),
+                )
+            ],
+        )
+        ctx = _run_transition_pass(expanded)
+        assert ctx.get_transition("a", "b").type == "always"  # type: ignore[union-attr]
+
+    def test_when_maps_to_conditional(self) -> None:
+        expanded = _expanded(
+            stages=[_stage("a"), _stage("b")],
+            transitions=[
+                ExpandedTransition(
+                    from_="a", to="b", condition="stage.a != None", kind="when"
+                )
+            ],
+        )
+        ctx = _run_transition_pass(expanded)
+        assert ctx.get_transition("a", "b").type == "conditional"  # type: ignore[union-attr]
+
+    def test_on_error_maps_to_error(self) -> None:
+        expanded = _expanded(
+            stages=[_stage("a"), _stage("b")],
+            transitions=[
+                ExpandedTransition(from_="a", to="b", condition=None, kind="on_error")
+            ],
+        )
+        ctx = _run_transition_pass(expanded)
+        assert ctx.get_transition("a", "b").type == "error"  # type: ignore[union-attr]
+
+    def test_default_stays_default_at_canonical_layer(self) -> None:
+        # M.2.1 layer ruling: kind-less/default edges retain the canonical
+        # "default" type at L2; the executable predicate layer lowers to always.
+        expanded = _expanded(
+            stages=[_stage("a"), _stage("b")],
+            transitions=[_transition("a", "b")],
+        )
+        ctx = _run_transition_pass(expanded)
+        assert ctx.get_transition("a", "b").type == "default"  # type: ignore[union-attr]
+
+    def test_never_is_reserved_pass_through(self) -> None:
+        expanded = _expanded(
+            stages=[_stage("a"), _stage("b")],
+            transitions=[
+                ExpandedTransition(from_="a", to="b", condition=None, kind="never")
+            ],
+        )
+        ctx = _run_transition_pass(expanded)
+        assert ctx.get_transition("a", "b").type == "never"  # type: ignore[union-attr]
+
+
+class TestTransitionCanonicalisationErrors:
+    def test_when_without_condition_is_canonicalisation_error(self) -> None:
+        expanded = _expanded(
+            stages=[_stage("a"), _stage("b")],
+            transitions=[
+                ExpandedTransition(from_="a", to="b", condition=None, kind="when")
+            ],
+        )
+        with pytest.raises(ScenaCanonicalisationError) as excinfo:
+            _run_transition_pass(expanded)
+        assert excinfo.value.code == "SCENA_CANON_TRANSITION_CONDITION_REQUIRED"
+
+    def test_unknown_kind_is_canonicalisation_error(self) -> None:
+        expanded = _expanded(
+            stages=[_stage("a"), _stage("b")],
+            transitions=[
+                ExpandedTransition(from_="a", to="b", condition=None, kind="maybe")
+            ],
+        )
+        with pytest.raises(ScenaCanonicalisationError) as excinfo:
+            _run_transition_pass(expanded)
+        assert excinfo.value.code == "SCENA_CANON_TRANSITION_UNKNOWN_KIND"
+
+    def test_two_always_class_edges_from_one_stage_is_error(self) -> None:
+        expanded = _expanded(
+            stages=[_stage("a"), _stage("b"), _stage("c")],
+            transitions=[_transition("a", "b"), _transition("a", "c")],
+        )
+        with pytest.raises(ScenaCanonicalisationError) as excinfo:
+            _run_transition_pass(expanded)
+        assert excinfo.value.code == "SCENA_CANON_TRANSITION_ALWAYS_CLASS_CONFLICT"
+
+    def test_goto_and_default_from_one_stage_is_error(self) -> None:
+        expanded = _expanded(
+            stages=[_stage("a"), _stage("b"), _stage("c")],
+            transitions=[
+                ExpandedTransition(from_="a", to="b", condition=None, kind="goto"),
+                ExpandedTransition(from_="a", to="c", condition=None, kind="default"),
+            ],
+        )
+        with pytest.raises(ScenaCanonicalisationError) as excinfo:
+            _run_transition_pass(expanded)
+        assert excinfo.value.code == "SCENA_CANON_TRANSITION_ALWAYS_CLASS_CONFLICT"
+
+    def test_conditional_plus_single_default_is_legal(self) -> None:
+        expanded = _expanded(
+            stages=[_stage("a"), _stage("b"), _stage("c")],
+            transitions=[
+                ExpandedTransition(from_="a", to="b", condition="x == 1", kind="when"),
+                _transition("a", "c"),
+            ],
+        )
+        ctx = _run_transition_pass(expanded)
+        assert ctx.get_transition("a", "b").type == "conditional"  # type: ignore[union-attr]
+        assert ctx.get_transition("a", "c").type == "default"  # type: ignore[union-attr]
+
+    def test_error_edges_are_not_always_class(self) -> None:
+        expanded = _expanded(
+            stages=[_stage("a"), _stage("b"), _stage("c")],
+            transitions=[
+                ExpandedTransition(from_="a", to="b", condition=None, kind="on_error"),
+                _transition("a", "c"),
+            ],
+        )
+        ctx = _run_transition_pass(expanded)
+        assert ctx.get_transition("a", "b").type == "error"  # type: ignore[union-attr]
+        assert ctx.get_transition("a", "c").type == "default"  # type: ignore[union-attr]

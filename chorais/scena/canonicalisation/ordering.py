@@ -16,10 +16,14 @@ Any change to a sort key is a **compatibility-breaking change** that requires:
 
 Do **not** inline sort keys anywhere else in the codebase.
 
-Ordering rules (R1, X.5.3.9)
+Ordering rules (R1, X.5.3.9 — updated ECOS-A WU-5, WU-2 §2.2/S8)
 -----------------------------
-stages:       (stage.index, stage.id)     — positional precedence, then lexicographic id for ties
-transitions:  (transition.index, transition.from_, transition.to)   — positional, then source/target
+stages:       (authored source_order when present, else stage.index, then name/id)
+              — authored intent is the semantics-bearing key; the name/id is the
+deterministic tie-break. CanonicalStage objects (no source_order) therefore
+sort by their assigned index, which X.5.3.1 derives from (source_order, name).
+transitions:  (authored source_order when present, else transition.index, then
+              from_, to) — same authored-intent-first posture.
 trace:        (event.stage_id, event.event, event.timestamp)        — stage grouping, then event type, then time
 errors:       (error.severity, error.code, error.message)           — severity, then code, then message
 metadata keys: str.lower() order (implemented inside CanonicalMetadata.__post_init__; documented here)
@@ -28,7 +32,7 @@ object keys:   sorted() — Python's default lexicographic order
 
 from __future__ import annotations
 
-from typing import Iterable, Sequence
+from typing import Any, Iterable, Sequence
 
 from chorais.scena.canonical import (
     CanonicalError,
@@ -45,23 +49,38 @@ from chorais.scena.canonical import (
 # directly importable by callers that build their own sorted() expressions.
 # They are intentionally not lambdas so they are picklable and repr-stable.
 
-def _stage_key(s: CanonicalStage) -> tuple[int, str]:
-    """GC ordering key for CanonicalStage (X.5.3.9).
+def _authored_primary(s: Any) -> int:
+    """Authored-intent primary key: source_order when carried, else index."""
+    source = getattr(s, "source_order", None)
+    if isinstance(source, int) and not isinstance(source, bool):
+        return source
+    index = getattr(s, "index", 0)
+    return index if isinstance(index, int) and not isinstance(index, bool) else 0
 
-    Primary:   stage.index   — preserves positional precedence from expansion
-    Secondary: stage.id      — lexicographic tiebreak for determinism
+
+def _stage_key(s: CanonicalStage) -> tuple[int, str]:
+    """GC ordering key for stages (X.5.3.9, WU-2 §2.2/S8).
+
+    Primary:   authored source_order when carried (ExpandedStage), else the
+               canonical index (CanonicalStage) — which X.5.3.1 derives from
+               (source_order, name), so authored intent is preserved.
+    Secondary: stage.name (== stage.id ordering, ``stage_{name}``), the
+               deterministic tie-break.
     """
-    return (s.index, s.id)
+    name = getattr(s, "name", None)
+    if not isinstance(name, str) or not name:
+        name = getattr(s, "id", "") or ""
+    return (_authored_primary(s), name)
 
 
 def _transition_key(t: CanonicalTransition) -> tuple[int, str, str]:
-    """GC ordering key for CanonicalTransition (X.5.3.9).
+    """GC ordering key for transitions (X.5.3.9, WU-2 §2.2/S8).
 
-    Primary:   transition.index  — positional precedence
-    Secondary: transition.from_  — source stage
-    Tertiary:  transition.to     — target stage
+    Primary:   authored source_order when carried, else the canonical index.
+    Secondary: transition.from_ — source stage.
+    Tertiary:  transition.to     — target stage.
     """
-    return (t.index, t.from_, t.to)
+    return (_authored_primary(t), t.from_, t.to)
 
 
 def _trace_key(e: CanonicalTraceEvent) -> tuple[str, str, str]:
@@ -84,20 +103,22 @@ def _error_key(e: CanonicalError) -> tuple[str, str, str]:
 # Public API
 # ---------------------------------------------------------------------------
 
-def sort_stages(stages: Iterable[CanonicalStage]) -> tuple[CanonicalStage, ...]:
+def sort_stages(stages: Iterable[Any]) -> tuple[Any, ...]:
     """Return a deterministically ordered tuple of stages (X.5.3.9).
 
-    Sort key: ``(stage.index, stage.id)`` — see ``_stage_key``.
+    Sort key: ``(authored source_order | index, name)`` — see ``_stage_key``.
+    Accepts ExpandedStage (authored ordering intent) and CanonicalStage
+    (assigned canonical index).
     """
     return tuple(sorted(stages, key=_stage_key))
 
 
 def sort_transitions(
-    transitions: Iterable[CanonicalTransition],
-) -> tuple[CanonicalTransition, ...]:
+    transitions: Iterable[Any],
+) -> tuple[Any, ...]:
     """Return a deterministically ordered tuple of transitions (X.5.3.9).
 
-    Sort key: ``(transition.index, transition.from_, transition.to)``
+    Sort key: ``(authored source_order | index, from_, to)``
     — see ``_transition_key``.
     """
     return tuple(sorted(transitions, key=_transition_key))

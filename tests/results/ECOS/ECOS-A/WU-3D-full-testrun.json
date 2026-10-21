@@ -1,0 +1,101 @@
+======================================================================
+CHORD TEST RUNNER REPORT
+======================================================================
+
+Tests discovered:  1253 files
+Tests executed:    18701
+Tests passed:      18696 ✓
+Tests failed:      2 ✗
+Tests timed out:   3 ⏱
+Tests skipped:     17 ○
+Tests with errors: 0 ⚠
+Pass rate:         100.0%
+Total duration:    274.04s
+
+FAILURES:
+----------------------------------------------------------------------
+
+Test: tests/full_pipeline/test_full_pipeline_regression_suite_x4914.py::<all>
+Status: TIMEOUT
+Duration: 30.02s
+Error: Test file exceeded 30s timeout
+Suggestion: Check for infinite loops or excessive computation in tests
+
+Test: tests/mvp/test_xm8_lockdown.py::<multiple>
+Status: FAILED
+Duration: 9.70s
+Error: 6 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+STDOUT:
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: $HOME/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 3 items
+
+tests/mvp/test_xm8_lockdown.py ...                                 [100%]
+
+=================================== FAILURES ===================================
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/admissibility.py') _
+tests/mvp/test_xm8_lockdown.py:72: in test_manifest_matches_frozen_hashes_and_versions
+    self.assertEqual(_sha256(path), expected_hash)
+E   AssertionError: 'ed242a1325051dbeed22d37a2dbd4aa446726814d6b644e8dc3f3145dde17aee' != 'd50878ce2517ea56f4edca795d52028b6529890d2724b454bf50901eae15e708'
+E   - ed242a1325051dbeed22d37a2dbd4aa446726814d6b644e8dc3f3145dde17aee
+E   + d50878ce2517ea56f4edca795d52028b6529890d2724b454bf50901eae15e708
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/runtime_classes.py') _
+tests/mvp/test_xm8_lockdown.py:72: in test_manifest_matches_frozen_hashes_and_versions
+    self.assertEqual(_sha256(path), expected_hash)
+E   AssertionError: '9891005acdb9c1215ee901cdefec62806e0fb52997c4e88227a1ca292c1643bc' != '6e817d40c67240f497dc1e7e89972e7817fe9398c214ecb81b856fb7e99f8993'
+E   - 9891005acdb9c1215ee901cdefec62806e0fb52997c4e88227a1ca292c1643bc
+E   + 6e817d40c67240f497dc1e7e89972e7817fe9398c214ecb81b856fb7e99f8993
+_ TestXM8Lockdown.test_manifest_matches_frozen_hashes_and_versions (path='chorais/runtime/runtime_loop.py') _
+tests/mvp/test_xm8_lockdown.py:72: in test_manifest_matches_frozen_hashes_and_versions
+    self.assertEqual(_sha256(path), expected_hash)
+E   AssertionError: '0b90ccb017fa5a93e3d9282514b824675198f6e5ad85e6aebe4f210f67087006' != '1a10b5e01c03b
+
+Test: tests/test_hitl_3_batch_m_m5s4a_prompt_materialisation.py::<all>
+Status: TIMEOUT
+Duration: 30.01s
+Error: Test file exceeded 30s timeout
+Suggestion: Check for infinite loops or excessive computation in tests
+
+Test: tests/test_hitl_3_batch_m_m5s4a_q6_q10_materialisation.py::<all>
+Status: TIMEOUT
+Duration: 30.01s
+Error: Test file exceeded 30s timeout
+Suggestion: Check for infinite loops or excessive computation in tests
+
+Test: tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py::<multiple>
+Status: FAILED
+Duration: 5.14s
+Error: 1 test(s) failed
+Suggestion: Check assertion errors and test logic
+
+STDOUT:
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
+rootdir: $HOME/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 25 items
+
+tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py ................... [ 76%]
+....F.                                                                   [100%]
+
+=================================== FAILURES ===================================
+_ TestFabricatedSurfacesRemoved.test_cognition_integration_has_no_fabricated_handlers _
+tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py:500: in test_cognition_integration_has_no_fabricated_handlers
+    assert not hasattr(cognition_integration_module, name), name
+E   AssertionError: handle_cognition_trace
+E   assert not True
+E    +  where True = hasattr(cognition_integration_module, 'handle_cognition_trace')
+=========================== short test summary info ============================
+FAILED tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py::TestFabricatedSurfacesRemoved::test_cognition_integration_has_no_fabricated_handlers
+========================= 1 failed, 24 passed in 4.61s =========================
+
+
+======================================================================

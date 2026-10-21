@@ -236,7 +236,7 @@ class ScenaOrchestratorRuntime:
                 {
                     "name": stage_result.stage.name,
                     "order": stage_result.stage.order,
-                    "stage_type": stage_result.stage.stage_type,
+                    "phase": stage_result.stage.phase,
                     "is_success": stage_result.is_success,
                     "timestamp": stage_result.timestamp.isoformat(),
                 }
@@ -524,7 +524,7 @@ class ScenaOrchestratorRuntime:
             output={"is_allowed": False, "reason": message},
             errors=(error,),
             metadata={
-                "stage_type": stage.stage_type,
+                "phase": stage.phase,
                 "summary": {"runtime_block": True, "reason": message},
                 "halt_execution": True,
                 "escalation": {
@@ -659,13 +659,13 @@ class ScenaOrchestratorRuntime:
                     message=failure_message,
                     stage=stage.name,
                     metadata={
-                        "stage_type": stage.stage_type,
+                        "phase": stage.phase,
                         "continuation_policy": self.error_handler.continuation_policy(context),
                     },
                     timestamp=timestamp,
                 )
                 errors = (failed,)
-                halt_execution = self.error_handler.should_halt(stage.stage_type, failed)
+                halt_execution = self.error_handler.should_halt(stage.phase, failed)
                 self.error_handler.record_escalation(context, stage, failed)
                 escalation_summary = {
                     "halt_execution": halt_execution,
@@ -678,7 +678,7 @@ class ScenaOrchestratorRuntime:
                 output=output,
                 errors=errors,
                 metadata={
-                    "stage_type": stage.stage_type,
+                    "phase": stage.phase,
                     "visited": list(cursor.visited),
                     "summary": self._stage_summary(stage, output),
                     "governance": {
@@ -694,7 +694,7 @@ class ScenaOrchestratorRuntime:
             )
         except Exception as exc:
             error = self.error_handler.handle_stage_error(context, stage, exc)
-            halt_execution = self.error_handler.should_halt(stage.stage_type, error)
+            halt_execution = self.error_handler.should_halt(stage.phase, error)
             self.error_handler.record_escalation(context, stage, error)
             evaluator_gate_codes = self._extract_evaluator_policy_codes(error.message)
             evaluator_gate = "Evaluator pipeline blocked" in error.message
@@ -704,7 +704,7 @@ class ScenaOrchestratorRuntime:
                 output=None,
                 errors=(error,),
                 metadata={
-                    "stage_type": stage.stage_type,
+                    "phase": stage.phase,
                     "visited": list(cursor.visited),
                     "summary": {"error_type": type(exc).__name__},
                     "governance": {
@@ -746,14 +746,14 @@ class ScenaOrchestratorRuntime:
                     code=code,
                     message=self._governance_error_message(code, reason or "invalid_structure"),
                     reason=reason or "invalid_structure",
-                    details={"stage_type": stage.stage_type, **details},
+                    details={"phase": stage.phase, **details},
                 )
             return None, None
 
         # A+E remediation: apply pre-dispatch governance checks to all stages
         # except provider. Provider remains governed by the dedicated governor
         # stage decision used by deterministic subsystem progression tests.
-        if stage.stage_type == "provider":
+        if stage.phase == "provider":
             return None, None
 
         usage = self._token_usage_from_signal(context, signal)
@@ -767,7 +767,7 @@ class ScenaOrchestratorRuntime:
                 checks.append(
                     {
                         "stage": stage.name,
-                        "stage_type": stage.stage_type,
+                        "phase": stage.phase,
                         "allowed": bool(getattr(decision, "is_allowed", False)),
                         "reason": str(getattr(decision, "reason", "")),
                         "profile_id": str(governance_metadata.get("profile_id") or ""),
@@ -785,7 +785,7 @@ class ScenaOrchestratorRuntime:
                 message=f"Governance denied stage execution: {denial_reason}",
                 reason=denial_reason,
                 details={
-                    "stage_type": stage.stage_type,
+                    "phase": stage.phase,
                     "violations": getattr(decision, "metadata", {}).get("violations", [])
                     if isinstance(getattr(decision, "metadata", {}), Mapping)
                     else [],
@@ -861,7 +861,7 @@ class ScenaOrchestratorRuntime:
             },
             errors=(error,),
             metadata={
-                "stage_type": stage.stage_type,
+                "phase": stage.phase,
                 "visited": list(visited),
                 "summary": {
                     "runtime_block": True,
@@ -950,30 +950,30 @@ class ScenaOrchestratorRuntime:
         stage: OrchestratorStage,
         signal: OrchestratorSignal,
     ) -> Any:
-        # Stage input mapping is deterministic and driven only by stage_type.
-        if stage.stage_type == "ingress":
+        # Stage input mapping is deterministic and driven only by phase.
+        if stage.phase == "ingress":
             ingress_input = self._derive_ingress_input(context, signal)
             return self.ingress.route(context, ingress_input)
-        if stage.stage_type == "safety":
+        if stage.phase == "safety":
             safety_input = self._derive_safety_input(context, signal)
             return self.safety.evaluate(context, safety_input)
-        if stage.stage_type == "governor":
+        if stage.phase == "governor":
             usage = self._derive_governor_input(context, signal)
             return self.governor.check_and_gate(context, usage)
-        if stage.stage_type == "provider":
+        if stage.phase == "provider":
             provider_input = self._derive_provider_input(context, signal)
             return self.provider.invoke(context, provider_input)
-        if stage.stage_type == "memory":
+        if stage.phase == "memory":
             memory_input = self._derive_memory_input(context, signal)
             return self.memory.execute(context, memory_input)
-        if stage.stage_type == "persona":
+        if stage.phase == "persona":
             return self._apply_persona_transition(context, stage, signal)
-        if stage.stage_type == "cluster":
+        if stage.phase == "cluster":
             return self._apply_cluster_transition(context, stage, signal)
-        if stage.stage_type == "finalize":
+        if stage.phase == "finalize":
             return self._finalize_stage_output(context, signal)
 
-        custom_handler = self.custom_stage_handlers.get(stage.stage_type)
+        custom_handler = self.custom_stage_handlers.get(stage.phase)
         if custom_handler is not None:
             return custom_handler(context, stage, signal)
 
@@ -981,7 +981,7 @@ class ScenaOrchestratorRuntime:
             "Unsupported orchestrator stage type (no custom handler registered)",
             scena_name=self._resolve_scena_name(context),
             stage_name=stage.name,
-            context_metadata={"stage_type": stage.stage_type},
+            context_metadata={"phase": stage.phase},
         )
 
     def _build_decision(
@@ -1004,16 +1004,16 @@ class ScenaOrchestratorRuntime:
         cluster_transition: str | None = None
 
         for result in stage_results:
-            if result.stage.stage_type == "persona" and isinstance(result.output, str):
+            if result.stage.phase == "persona" and isinstance(result.output, str):
                 persona_transition = result.output
-            if result.stage.stage_type == "cluster" and isinstance(result.output, str):
+            if result.stage.phase == "cluster" and isinstance(result.output, str):
                 cluster_transition = result.output
 
         for result in reversed(stage_results):
-            if result.stage.stage_type == "finalize" and isinstance(result.output, str):
+            if result.stage.phase == "finalize" and isinstance(result.output, str):
                 final_output = result.output
                 break
-            if result.stage.stage_type == "provider":
+            if result.stage.phase == "provider":
                 if isinstance(result.output, ProviderResponse):
                     final_output = result.output.output_text
                     break
@@ -1022,7 +1022,7 @@ class ScenaOrchestratorRuntime:
                 ):
                     final_output = result.output["output_text"]
                     break
-            if result.stage.stage_type == "memory":
+            if result.stage.phase == "memory":
                 maybe = self._extract_memory_output_text(result.output)
                 if maybe is not None:
                     final_output = maybe
@@ -1060,7 +1060,7 @@ class ScenaOrchestratorRuntime:
         )
 
     def _derive_stage_success(self, stage: OrchestratorStage, output: Any) -> bool:
-        if stage.stage_type == "ingress":
+        if stage.phase == "ingress":
             # P0‑Prime ingress+gating remediation: ingress validates structure only.
             if hasattr(output, "selected_route") and hasattr(output, "candidate_routes"):
                 return True
@@ -1068,11 +1068,11 @@ class ScenaOrchestratorRuntime:
                 if "selected_route" in output and "candidate_routes" in output:
                     return True
             return bool(getattr(output, "is_allowed", False))
-        if stage.stage_type == "safety":
+        if stage.phase == "safety":
             return bool(getattr(output, "is_safe", False))
-        if stage.stage_type == "governor":
+        if stage.phase == "governor":
             return bool(getattr(output, "is_allowed", False))
-        if stage.stage_type == "provider":
+        if stage.phase == "provider":
             return not isinstance(output, ProviderErrorModel)
         generic_success = getattr(output, "is_success", None)
         if isinstance(generic_success, bool):
@@ -1088,12 +1088,12 @@ class ScenaOrchestratorRuntime:
         if output is None:
             return default
 
-        if stage.stage_type in {"safety", "governor"}:
+        if stage.phase in {"safety", "governor"}:
             reason = getattr(output, "reason", None)
             if isinstance(reason, str) and reason:
                 return reason
 
-        if stage.stage_type in {"provider", "memory"}:
+        if stage.phase in {"provider", "memory"}:
             for field in ("error", "message", "reason", "detail"):
                 value = getattr(output, field, None)
                 if isinstance(value, str) and value:
@@ -1111,16 +1111,16 @@ class ScenaOrchestratorRuntime:
         halt_flag = result.metadata.get("halt_execution")
         if isinstance(halt_flag, bool):
             return halt_flag
-        if result.stage.stage_type in {"safety", "governor"}:
+        if result.stage.phase in {"safety", "governor"}:
             return not result.is_success
         return False
 
     def _is_blocking_result(self, result: OrchestratorStageResult) -> bool:
-        if result.stage.stage_type == "ingress":
+        if result.stage.phase == "ingress":
             return not result.is_success
-        if result.stage.stage_type == "governor":
+        if result.stage.phase == "governor":
             return not bool(getattr(result.output, "is_allowed", result.is_success))
-        if result.stage.stage_type == "safety":
+        if result.stage.phase == "safety":
             return not bool(getattr(result.output, "is_safe", result.is_success))
         return False
 
@@ -1232,32 +1232,32 @@ class ScenaOrchestratorRuntime:
         )
 
     def _stage_summary(self, stage: OrchestratorStage, output: Any) -> dict[str, Any]:
-        if stage.stage_type == "ingress":
+        if stage.phase == "ingress":
             return {
                 "is_allowed": bool(getattr(output, "is_allowed", False)),
                 "policy": getattr(output, "policy_applied", None),
             }
-        if stage.stage_type == "safety":
+        if stage.phase == "safety":
             violations = getattr(output, "violations", ())
             return {
                 "is_safe": bool(getattr(output, "is_safe", False)),
                 "violation_count": len(violations) if isinstance(violations, tuple) else 0,
             }
-        if stage.stage_type == "governor":
+        if stage.phase == "governor":
             return {
                 "is_allowed": bool(getattr(output, "is_allowed", False)),
                 "reason": getattr(output, "reason", None),
             }
-        if stage.stage_type == "provider":
+        if stage.phase == "provider":
             return {
                 "provider_name": getattr(output, "provider_name", None),
                 "is_error": isinstance(output, ProviderErrorModel),
             }
-        if stage.stage_type == "memory":
+        if stage.phase == "memory":
             return {"result_type": type(output).__name__ if output is not None else None}
-        if stage.stage_type in {"persona", "cluster"}:
+        if stage.phase in {"persona", "cluster"}:
             return {"transition_to": output}
-        if stage.stage_type == "finalize":
+        if stage.phase == "finalize":
             return {"has_output": isinstance(output, str) and len(output) > 0}
         return {}
 
@@ -1382,7 +1382,7 @@ class ScenaOrchestratorRuntime:
         return None
 
     def _error_type_for_stage(self, stage: OrchestratorStage) -> str:
-        if stage.stage_type in {
+        if stage.phase in {
             "ingress",
             "safety",
             "governor",
@@ -1391,7 +1391,7 @@ class ScenaOrchestratorRuntime:
             "persona",
             "cluster",
         }:
-            return stage.stage_type
+            return stage.phase
         return "unknown"
 
     def _resolve_scena_name(self, context: Any) -> str | None:
@@ -1435,18 +1435,18 @@ class ScenaOrchestratorRuntime:
         if handlers is None:
             return {}
         out: dict[str, Callable[[Any, OrchestratorStage, OrchestratorSignal], Any]] = {}
-        for stage_type, handler in handlers.items():
-            if not isinstance(stage_type, str) or not stage_type:
+        for phase, handler in handlers.items():
+            if not isinstance(phase, str) or not phase:
                 raise OrchestratorExecutionError(
                     "Custom stage handler keys must be non-empty strings",
-                    context_metadata={"stage_type": stage_type},
+                    context_metadata={"phase": phase},
                 )
             if not callable(handler):
                 raise OrchestratorExecutionError(
                     "Custom stage handlers must be callable",
-                    context_metadata={"stage_type": stage_type},
+                    context_metadata={"phase": phase},
                 )
-            out[stage_type] = handler
+            out[phase] = handler
         return out
 
     def _to_dict(self, value: Any) -> Any:

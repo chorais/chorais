@@ -211,6 +211,25 @@ class TestEntryStageResolution(unittest.TestCase):
         with self.assertRaises(ExecutablePlanValidationError):
             _builder().build(scena, _context())
 
+    def test_declared_entry_stage_is_consumed(self) -> None:
+        # WU-6: the bridge consumes the declared L2 entry stage (S10) rather
+        # than re-deriving. The declared value intentionally differs from the
+        # fallback derivation (lexicographic-min root would select "s-a").
+        scena = CanonicalScena(name="declared", stages=(_stage("s-b"), _stage("s-a")), entry_stage="s-b")
+        plan = _builder().build(scena, _context())
+        self.assertEqual(plan.entry_stage_id, "s-b")
+
+    def test_declared_entry_stage_takes_precedence_over_metadata_hint(self) -> None:
+        meta = CanonicalMetadata(values={"entry_stage_id": "s-a"})
+        scena = CanonicalScena(name="declared-over-hint", stages=(_stage("s-a"), _stage("s-b")), metadata=meta, entry_stage="s-b")
+        plan = _builder().build(scena, _context())
+        self.assertEqual(plan.entry_stage_id, "s-b")
+
+    def test_declared_entry_stage_unknown_raises(self) -> None:
+        scena = CanonicalScena(name="bad-declared", stages=(_stage("s-a"),), entry_stage="ghost-stage")
+        with self.assertRaises(ExecutablePlanValidationError):
+            _builder().build(scena, _context())
+
 
 class TestPredicateIR(unittest.TestCase):
     """AC-7: All four PredicateKind values normalised correctly."""

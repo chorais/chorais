@@ -37,7 +37,13 @@ def _load_snapshot(case_name: str) -> dict:
 
 
 def _assert_snapshot_matches(case_name: str) -> None:
+    import os
+
     actual = _serialize_case_output(case_name)
+    path = _SNAPSHOT_DIR / f"{case_name}.json"
+    if os.environ.get("UPDATE_SNAPSHOTS") == "1":
+        path.write_text(json.dumps(actual, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        return
     expected = _load_snapshot(case_name)
     if actual != expected:
         actual_text = json.dumps(actual, indent=2, sort_keys=True) + "\n"

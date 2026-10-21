@@ -501,7 +501,7 @@ def main():
     drift_report = harness.generate_drift_report()
     
     # Write artefacts to files
-    output_dir = Path("conversation_history/CIET-2.10")
+    output_dir = Path(".fugue/history/CIET-2.10")
     output_dir.mkdir(parents=True, exist_ok=True)
     
     # Write test suite

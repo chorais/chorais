@@ -638,7 +638,7 @@ Canonical hashing confirms no drift across any component or run.
 **Final Status:** ✅ ACCEPTED (ZERO_DRIFT)
 """
         
-        Path("conversation_history/CIET-2.10/distributed-registry-activation-report.md").write_text(report)
+        Path(".fugue/history/CIET-2.10/distributed-registry-activation-report.md").write_text(report)
     
     def _generate_manifest(self):
         """Generate distributed-registry-manifest.md."""
@@ -752,7 +752,7 @@ Canonical hashing validates identical registry state on all nodes.
 **Manifest Status:** ✅ COMPLETE
 """
         
-        Path("conversation_history/CIET-2.10/distributed-registry-manifest.md").write_text(manifest)
+        Path(".fugue/history/CIET-2.10/distributed-registry-manifest.md").write_text(manifest)
     
     def _generate_drift_report(self):
         """Generate distributed-registry-drift-report.md."""
@@ -877,7 +877,7 @@ Canonical hashing validates consistency across all nodes and processes.
 **Acceptance Status:** ✅ PASS (ZERO_DRIFT)
 """
         
-        Path("conversation_history/CIET-2.10/distributed-registry-drift-report.md").write_text(report)
+        Path(".fugue/history/CIET-2.10/distributed-registry-drift-report.md").write_text(report)
 
 
 def main():

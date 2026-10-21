@@ -376,7 +376,7 @@ class TestTransitionGovernanceEnforcement:
         assert decision.metadata["blocked_at_stage"] == "cluster"
 
         blocked = decision.stage_results[-1]
-        assert blocked.stage.stage_type == "cluster"
+        assert blocked.stage.phase == "cluster"
         assert blocked.is_success is False
 
     def test_transition_rejects_deprecated_stage_governance_metadata_field(self) -> None:
@@ -430,7 +430,7 @@ class TestTransitionGovernanceEnforcement:
         assert decision.is_allowed is False
         assert decision.metadata["blocked_at_stage"] == "persona"
         blocked = decision.stage_results[-1]
-        assert blocked.stage.stage_type == "persona"
+        assert blocked.stage.phase == "persona"
         assert blocked.is_success is False
 
     def test_transition_prefers_stage_canonical_governance_when_alias_also_present(self) -> None:

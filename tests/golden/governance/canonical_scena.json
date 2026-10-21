@@ -1,4 +1,5 @@
 {
+  "entry_stage": "stage_Guarded",
   "errors": [
     {
       "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
@@ -21,7 +22,7 @@
       "severity": "error"
     }
   ],
-  "hash": "61126dd51758e762464aa8e3e10e88412f9ee10a7968a1c09ea6836cceeb3b0a",
+  "hash": "84f1f36d7ee184569f27e5a3839330444d3bfdab7a884a19ff6f7bd233d0ee20",
   "metadata": {
     "errors": [],
     "schema": null,
@@ -29,7 +30,7 @@
   },
   "name": "Governance",
   "scena_id": "",
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "stages": [
     {
       "config": {

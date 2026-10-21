@@ -14,7 +14,7 @@ from chorais.orchestrator.models import (
 )
 
 
-_STAGE_RANK: dict[str, int] = {
+_PHASE_RANK: dict[str, int] = {
     "ingress": 0,
     "safety": 1,
     "governor": 2,
@@ -25,7 +25,7 @@ _STAGE_RANK: dict[str, int] = {
     "finalize": 7,
 }
 _DEFAULT_CUSTOM_STAGE_RANK = 6
-_SINGLETON_STAGE_TYPES: frozenset[str] = frozenset({"ingress", "safety", "governor", "finalize"})
+_SINGLETON_PHASES: frozenset[str] = frozenset({"ingress", "safety", "governor", "finalize"})
 
 
 class OrchestratorStageCoordinator:
@@ -55,7 +55,7 @@ class OrchestratorStageCoordinator:
             stages.append(
                 OrchestratorStage(
                     name=spec["name"],
-                    stage_type=spec["stage_type"],
+                    phase=spec["phase"],
                     metadata=spec["metadata"],
                     order=idx,
                 )
@@ -155,35 +155,35 @@ class OrchestratorStageCoordinator:
 
         for index, raw in enumerate(raw_stages):
             if isinstance(raw, str):
-                stage_type = raw
-                if not isinstance(stage_type, str) or not stage_type:
+                phase = raw
+                if not isinstance(phase, str) or not phase:
                     raise OrchestratorGraphError(
-                        "Each stage must declare valid stage_type",
-                        context_metadata={"stage_type": stage_type},
+                        "Each stage must declare valid phase",
+                        context_metadata={"phase": phase},
                     )
-                count = type_counts.get(stage_type, 0) + 1
-                type_counts[stage_type] = count
-                name = stage_type if count == 1 else f"{stage_type}_{count}"
+                count = type_counts.get(phase, 0) + 1
+                type_counts[phase] = count
+                name = phase if count == 1 else f"{phase}_{count}"
                 explicit_order = None
-                rank = self._resolve_stage_rank(stage_type, None, custom_rank_map, stage_name=name)
+                rank = self._resolve_stage_rank(phase, None, custom_rank_map, stage_name=name)
                 metadata = {}
                 transitions = None
                 is_entrypoint = False
             else:
-                stage_type = self._config_value(raw, "stage_type")
-                if not isinstance(stage_type, str) or not stage_type:
+                phase = self._config_value(raw, "phase")
+                if not isinstance(phase, str) or not phase:
                     raise OrchestratorGraphError(
-                        "Each stage must declare valid stage_type",
-                        context_metadata={"stage_type": stage_type},
+                        "Each stage must declare valid phase",
+                        context_metadata={"phase": phase},
                     )
-                count = type_counts.get(stage_type, 0) + 1
-                type_counts[stage_type] = count
-                default_name = stage_type if count == 1 else f"{stage_type}_{count}"
+                count = type_counts.get(phase, 0) + 1
+                type_counts[phase] = count
+                default_name = phase if count == 1 else f"{phase}_{count}"
                 name = self._config_value(raw, "name") or default_name
                 if not isinstance(name, str) or not name:
                     raise OrchestratorGraphError(
                         "Stage name must be non-empty string",
-                        context_metadata={"stage_type": stage_type},
+                        context_metadata={"phase": phase},
                     )
                 explicit_order = self._config_value(raw, "order")
                 if explicit_order is not None and not isinstance(explicit_order, int):
@@ -192,7 +192,7 @@ class OrchestratorStageCoordinator:
                         stage_name=name,
                     )
                 raw_rank = self._config_value(raw, "rank")
-                rank = self._resolve_stage_rank(stage_type, raw_rank, custom_rank_map, stage_name=name)
+                rank = self._resolve_stage_rank(phase, raw_rank, custom_rank_map, stage_name=name)
                 metadata = self._config_value(raw, "metadata")
                 if metadata is None:
                     metadata = {}
@@ -216,7 +216,7 @@ class OrchestratorStageCoordinator:
             specs.append(
                 {
                     "name": name,
-                    "stage_type": stage_type,
+                    "phase": phase,
                     "rank": rank,
                     "explicit_order": explicit_order,
                     "declaration_index": index,
@@ -229,7 +229,7 @@ class OrchestratorStageCoordinator:
         return specs
 
     def _default_stage_specs(self) -> list[dict[str, Any]]:
-        ordered_types = [
+        ordered_phases = [
             "ingress",
             "safety",
             "governor",
@@ -241,16 +241,16 @@ class OrchestratorStageCoordinator:
         ]
         return [
             {
-                "name": stage_type,
-                "stage_type": stage_type,
-                "rank": _STAGE_RANK[stage_type],
+                "name": phase,
+                "phase": phase,
+                "rank": _PHASE_RANK[phase],
                 "explicit_order": None,
                 "declaration_index": idx,
                 "metadata": {},
                 "declared_transitions": None,
                 "is_entrypoint": idx == 0,
             }
-            for idx, stage_type in enumerate(ordered_types)
+            for idx, phase in enumerate(ordered_phases)
         ]
 
     def _build_transitions(
@@ -364,20 +364,20 @@ class OrchestratorStageCoordinator:
             if not isinstance(value, int):
                 raise OrchestratorGraphError(
                     "custom_stage_ranks values must be integers",
-                    context_metadata={"stage_type": key, "rank": value},
+                    context_metadata={"phase": key, "rank": value},
                 )
             out[key] = value
         return out
 
     def _resolve_stage_rank(
         self,
-        stage_type: str,
+        phase: str,
         explicit_rank: Any,
         custom_rank_map: Mapping[str, int],
         *,
         stage_name: str,
     ) -> int:
-        if stage_type in _STAGE_RANK:
+        if phase in _PHASE_RANK:
             if explicit_rank is not None and not isinstance(explicit_rank, int):
                 raise OrchestratorGraphError(
                     "Stage rank must be integer when provided",
@@ -387,9 +387,9 @@ class OrchestratorStageCoordinator:
                 raise OrchestratorGraphError(
                     "Canonical stage types cannot override rank; use order for tie-breaking",
                     stage_name=stage_name,
-                    context_metadata={"stage_type": stage_type, "rank": explicit_rank},
+                    context_metadata={"phase": phase, "rank": explicit_rank},
                 )
-            return _STAGE_RANK[stage_type]
+            return _PHASE_RANK[phase]
 
         if explicit_rank is not None:
             if not isinstance(explicit_rank, int):
@@ -399,7 +399,7 @@ class OrchestratorStageCoordinator:
                 )
             return explicit_rank
 
-        mapped = custom_rank_map.get(stage_type)
+        mapped = custom_rank_map.get(phase)
         if isinstance(mapped, int):
             return mapped
 
@@ -413,26 +413,26 @@ class OrchestratorStageCoordinator:
 
         counts: dict[str, int] = {}
         for stage in graph.stages:
-            counts[stage.stage_type] = counts.get(stage.stage_type, 0) + 1
+            counts[stage.phase] = counts.get(stage.phase, 0) + 1
 
-        for stage_type in _SINGLETON_STAGE_TYPES:
-            if counts.get(stage_type, 0) > 1 and stage_type not in allow_multi:
+        for phase in _SINGLETON_PHASES:
+            if counts.get(phase, 0) > 1 and phase not in allow_multi:
                 raise OrchestratorGraphError(
                     "Stage type exceeds singleton constraint",
                     scena_name=self._metadata_value(graph.metadata, "scena_name"),
-                    context_metadata={"stage_type": stage_type, "count": counts.get(stage_type, 0)},
+                    context_metadata={"phase": phase, "count": counts.get(phase, 0)},
                 )
 
     def _validate_persona_cluster_positions(self, graph: ExecutionGraph) -> None:
         provider_or_memory_orders = [
-            stage.order for stage in graph.stages if stage.stage_type in {"provider", "memory"}
+            stage.order for stage in graph.stages if stage.phase in {"provider", "memory"}
         ]
-        finalize_orders = [stage.order for stage in graph.stages if stage.stage_type == "finalize"]
+        finalize_orders = [stage.order for stage in graph.stages if stage.phase == "finalize"]
         max_provider_memory = max(provider_or_memory_orders) if provider_or_memory_orders else None
         min_finalize = min(finalize_orders) if finalize_orders else None
 
         for stage in graph.stages:
-            if stage.stage_type not in {"persona", "cluster"}:
+            if stage.phase not in {"persona", "cluster"}:
                 continue
             if max_provider_memory is None:
                 raise OrchestratorGraphError(

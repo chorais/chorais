@@ -34,6 +34,35 @@ starts, the skill must:
 
 ---
 
+## Governance Reference Models
+
+The Fugue Governance skill is composed of
+a Governance Core and additional governance
+reference models.
+
+The Governance Core provides:
+
+- authority
+- evidence
+- confidence
+- contradiction
+- uncertainty
+- record precedence
+
+Additional governance semantics are defined in:
+
+- decor-model.md
+- work-model.md
+- execution-model.md
+
+Skills should load and apply the governance
+models relevant to the lifecycle activity
+being performed.
+
+Not every activity requires every model.
+
+---
+
 # 1. Fugue Skill Contract
 
 - **Phases in order.** Perform the skill's phases in order. Never skip a
@@ -91,6 +120,33 @@ priority overrides lower:
 6. **Specifications** — language and contract specifications.
 7. **Repository signals** — timestamps, branch names, results directories.
    Supporting indicators only; must never override explicit documentation.
+
+### Authority Context Capture (FM-M3)
+
+Recorded 2026-10-19 per the methodology amendment candidate **FM-M3 —
+Authority Context Capture** (DRAFT — NOT ISSUED — NOT RATIFIED; trial
+candidate). Interpretation-support change only: no authority model,
+evidence hierarchy, DECOR requirements, closure criteria, ratification
+criteria, or work-unit lifecycle semantics are altered. Recorded posture:
+implemented candidate, not ratified, trial status; version alignment
+deferred to the post-ECOS-B combined FM-M1/FM-M2/FM-M3 review
+(`.fugue/history/governance/FM-M3_AUTHORITY_CONTEXT_CAPTURE.md`).
+
+At tranche open, fugue-tranche-open performs an **Authority Context
+Review** immediately after the formal opening interview and before DECOR
+generation: a plain-language restatement of what the tranche exists to
+achieve, followed by the standing question whether anything about the
+domain's future direction, architecture, strategic objective, intended
+end state, or the authority's framing of the problem is not yet visible
+in the records.
+
+**Governance position.** Captured context is informational and
+non-authoritative. It is recorded under **Authority Context** (or
+**Opening Context Notes**) in the tranche-opening records. It does not
+create scope, create work units, alter authority, alter evidence, amend
+DECOR, or modify charter obligations — unless later converted into an
+Authority Ruling, DECOR Statement, ADR, Governance Record, or other
+authoritative artefact through normal governance processes.
 
 # 3. Confidence Framework
 
@@ -173,6 +229,8 @@ they are never hidden.
   guidance; governance documents conflicting with design documents.
 - **Historical contradictions** — session logs disagreeing; decision records
   disagreeing.
+- **Project-artefact contradictions** — a Project Artefact (§8) conflicting
+  with Programme Records or Working State.
 
 **Conflict surfacing.** When detected, record a dedicated section:
 
@@ -205,17 +263,45 @@ Unknown    — not established; no reasonable conclusion can be drawn
 Output must clearly indicate which state applies to each determination the
 skill is responsible for. Skills list their own classification targets.
 
-# 7. Record-Class Model
+# 7. History Root
 
-Fugue distinguishes four record classes. Every artefact a skill creates or
+The history root contains programme, tranche, authority, reconciliation, ratification, closure, determination, and governance records.
+
+### Resolution Rule
+
+Consumers resolve history root in the following order:
+
+1. the canoncial history path as per .fugue/fugue-config.yaml
+2. .fugue/history/
+3. conversation_history/ (if it exists)
+
+The first existing location becomes the
+active history root.
+
+> **2026-10-13 — History root relocation.** The former compatibility root
+> `conversation_history/` was retired: the corpus moved to `.fugue/history/`
+> and the retired original is preserved at `archive/conversation_history/`.
+> Mapping: `conversation_history/<X>` = `.fugue/history/<X>`.
+
+If multiple candidate history roots exist simultaneously, the highest-precedence location becomes the active history root and lower-precedence locations are treated as compatibility surfaces only.
+
+Skills, procedures, and governance
+activities must reference "history root"
+rather than hard-coded filesystem paths.
+Consumers should always resolve history root according to the Governance Core resolution rule rather than hard-coding paths.
+
+# 8. Record-Class Model
+
+Fugue distinguishes five record classes. Every artefact a skill creates or
 touches belongs to exactly one class. Never blur them.
 
 | Class | Location | Authority | Mutability |
 |---|---|---|---|
 | **Working State** | `.fugue/state/` | Staging artefacts. NOT authoritative programme records. Machine-consumable current-state. | Mutable by Fugue skills. |
-| **Programme Records** | `conversation_history/`, `docs/` | Authoritative record of programme evolution. | Mutable **only while their tranche is open**, and only for that tranche's recorded outputs. |
+| **Programme Records** | `history root/`, `docs/` | Authoritative record of programme evolution. | Mutable **only while their tranche is open**, and only for that tranche's recorded outputs. |
 | **Ratified Records** | Programme-record locations of closed/ratified tranches | Authoritative and final. | Protected. Amendable only with explicit user approval. |
 | **Archived Records** | `archive/` | Legacy. | Always protected. Never modified. |
+| **Project Artefacts** | `.fugue/` root (or other project-level locations explicitly designated by Fugue governance) | **None.** Informative only — context, positioning, configuration, guidance. Never create authority; never approve, open, close, or ratify work; never override programme records. | Intentionally mutable — only through the artefact's defined owning mechanism or an explicit user-approved amendment process. |
 
 **Authority semantics:**
 
@@ -228,8 +314,85 @@ touches belongs to exactly one class. Never blur them.
   authoritative and the working-state copy is a staging mirror.
 - **Session-scoped artefacts** (e.g. startup reports) are working state and
   are not modified by other skills.
+- Project artefacts answer *"where is the project positioned and headed?"* —
+  durable, project-scoped context. They are never operational state.
 
-# 8. Lifecycle Rules
+### Project Artefact Rules
+
+Adopted 2026-10-15 per the governance change proposal **"Project Artefacts
+Introduction"**. Foundation-only change: no skills modified, no lifecycle
+behaviours mandated.
+
+Project Artefacts record project-level context, positioning, configuration,
+and guidance — understanding of the project as a whole rather than
+authoritative records of programme execution. They may contain project
+positioning, project direction, repository understanding, project
+configuration, project-level inventories, and project-level reference
+material.
+
+**Precedence.** Where information differs between a Project Artefact and
+Programme Records, Programme Records take precedence. Project Artefacts may
+be updated to reflect Programme Records. Programme Records must never be
+modified to align with a Project Artefact.
+
+**Non-binding.** Project Artefacts are not contracts, commitments,
+approvals, or programme charters. They represent current understanding
+only. Future programme execution may confirm, refine, amend, split, merge,
+reorder, or retire material recorded within them.
+
+**Consumption.** Consumers must treat Project Artefact content as
+positioning, not operational state. A Project Artefact must not be used as
+the authoritative source of open/closed programme status, current tranche
+state, or current execution state; consumers resolve operational state from
+Programme Records, Working State, or Ratified Records as appropriate.
+
+**Contradiction handling.** Where a contradiction exists between a Project
+Artefact and Programme Records, it must be surfaced in the §5 contradiction
+format. Consumers must not silently resolve contradictions. Resolution may
+occur through Project Artefact amendment or later governance activity; the
+contradiction remains a first-class record until resolved.
+
+**Scoping and mutation.** Project Artefacts are project-scoped, not
+tranche-scoped; the tranche-directory rule in §9 governs programme records
+and does not apply to them. They remain bound by the core mutation
+principles: never overwrite evidence, never rewrite history, prefer
+amendment over replacement.
+
+At adoption, `.fugue/project-roadmap.md` is the sole recognised member.
+Classification of `codebase-guide.md`, `repository-map.md`, and
+`fugue-config.yaml` under this class is deferred to future governance.
+
+### Executive Summaries (FM-M1)
+
+Adopted 2026-10-19 per the methodology amendment **FM-M1 — Executive
+Summary Layer**. Communication-layer change only: no authority model,
+evidence hierarchy, DECOR requirements, closure criteria, ratification
+criteria, or work-unit lifecycle semantics are altered.
+
+`TRANCHE_OPEN_SUMMARY.md` (created by fugue-tranche-open) and
+`TRANCHE_CLOSE_SUMMARY.md` (created by fugue-tranche-closure) are mandatory
+tranche records. Each lives in its owning tranche's programme-record
+directory (§9) and provides a human-readable entry point (why the tranche
+exists, what it will deliver) and exit point (what it achieved, what
+remains, what happens next) for readers who do not wish to consume the
+full governance artefact set.
+
+**Governance position.** Executive summaries are informational and
+non-authoritative. They never create, alter, or substitute for authority,
+evidence, rulings, or dispositions. The authoritative records remain: the
+Session Log, DECOR, ADRs, Closure Records, and Ratification Records.
+
+**Precedence.** Where information differs between an executive summary and
+an authoritative record, the authoritative record takes precedence.
+Summaries may be corrected to reflect authoritative records; authoritative
+records must never be modified to align with a summary. Differences are
+surfaced per §5, never silently resolved.
+
+**Mutability.** Summaries follow tranche-record mutability (§9): mutable
+while their tranche is open (or, for the close summary, while closure is in
+progress), protected once the tranche is ratified and closed.
+
+# 9. Lifecycle Rules
 
 Respect without exception:
 
@@ -242,7 +405,7 @@ Respect without exception:
 - Recorded outputs of **other** tranches are never modified by a skill
   working on a different tranche.
 - **Tranche-scoped records.** Every record lives inside its owning tranche's
-  directory (`conversation_history/<BRANCH_NAME>/<TRANCHE_ID>/`). Never
+  directory (`history root/<BRANCH_NAME>/<TRANCHE_ID>/`). Never
   place a record where its owning tranche is ambiguous, and never move or
   copy record content across tranche boundaries. Cross-tranche references
   are citations (`path + locator`), never duplication.
@@ -253,7 +416,38 @@ Respect without exception:
 - Standing pauses and inherited governance rulings remain in force unless
   explicitly lifted by recorded authority.
 
-# 9. Mutation Discipline
+### Canonical Work Item Identifiers (FM-M2)
+
+Adopted 2026-10-19 per the methodology amendment **FM-M2 — Canonical Work
+Item Identifiers**. The canonical format, usage rules, and worked examples
+are defined in the Fugue Work Model (`work-model.md` §1); the
+backwards-compatibility guarantee below binds every Fugue skill.
+
+**Backwards Compatibility**
+
+Canonical Work Item Identifiers supplement existing work-item references.
+
+Historical tranche records, ADRs, DECOR artefacts, session logs and
+closure records are not required to be rewritten.
+
+Where a historical work item already has a widely used identifier (for
+example WU-3D, WU-8 or RET-1), that identifier remains a valid historical
+alias.
+
+For new work, the canonical identifier is authoritative and the
+historical-style label is optional.
+
+References may include both forms where helpful, for example:
+
+```text
+ECOS-A:3:D (WU-3D)
+ECOS-A:R1 (RET-1)
+```
+
+This amendment improves traceability and searchability without altering
+governance history.
+
+# 10. Mutation Discipline
 
 - **Never overwrite.** Existing programme records, active-state markers, and
   other tranches' or sessions' artefacts are never overwritten. A target
@@ -271,7 +465,7 @@ Respect without exception:
   created, modified, or deleted; the skill verifies this at completion and
   reports it.
 
-# 10. Precedence
+# 11. Precedence
 
 - This core is the **floor**, not the ceiling. Skills may add stricter rules
   and workflow specialisations; they may not weaken core anti-hallucination,
@@ -335,3 +529,90 @@ binding reference.
 **Skill versions at extraction:** `fugue-initialise` v1.1,
 `fugue-startup` v1.1, `fugue-tranche-open` v1.3. Behavioural intent
 unchanged; only duplicated governance concerns were consolidated.
+
+## v1.1 — Project Artefacts record class (2026-10-15)
+
+Adopted per the governance change proposal **"Project Artefacts
+Introduction"** (presented 2026-10-15). Foundation-only change: no skills
+modified; no roadmap lifecycle behaviours mandated.
+
+**Added:**
+
+- Fifth record class **Project Artefacts** (§8): durable, project-scoped,
+  non-authoritative context/positioning/configuration artefacts, mutated
+  only through a defined owning mechanism or an explicit user-approved
+  amendment process.
+- Four Project Artefact governance rules (§8): **Precedence** (Programme
+  Records take precedence; records never bend to artefacts), **Non-Binding**
+  (current understanding only), **Consumption** (positioning, not
+  operational state — resolve state from records), **Contradiction
+  Handling** (first-class, never silently resolved).
+- New §5 contradiction category: **Project-artefact contradictions**.
+- Initial membership: `.fugue/project-roadmap.md` only.
+
+**Immediate behavioural effect:** none. Skills consume Project Artefacts
+only when future skill integrations define those behaviours.
+
+## v1.2 — Executive Summary Layer (FM-M1) (2026-10-19)
+
+Adopted per the methodology amendment **FM-M1 — Executive Summary Layer**.
+Methodology enhancement only: no authority model, evidence hierarchy, DECOR
+requirements, closure criteria, ratification criteria, or work-unit
+lifecycle semantics altered.
+
+**Added:**
+
+- Executive-summary governance position (§8): `TRANCHE_OPEN_SUMMARY.md`
+  (fugue-tranche-open) and `TRANCHE_CLOSE_SUMMARY.md`
+  (fugue-tranche-closure) are mandatory tranche records, informational and
+  non-authoritative; the authoritative records remain the Session Log,
+  DECOR, ADRs, Closure Records, and Ratification Records.
+- Executive-summary precedence rule (§8): authoritative records govern;
+  summaries may be corrected to match records, records never bend to
+  summaries; differences surfaced per §5.
+- Executive-summary mutability (§8): tranche-record mutability per §9 —
+  mutable while open, protected on ratification.
+
+## v1.3 — Canonical Work Item Identifiers (FM-M2) (2026-10-19)
+
+Adopted per the methodology amendment **FM-M2 — Canonical Work Item
+Identifiers**. Methodology enhancement only: no artefact renames, no
+rewriting of historical records, no invalidated references; authority
+model, evidence hierarchy, and lifecycle semantics unchanged.
+
+**Added:**
+
+- Canonical Work Item Identifier subsection (§9): the required
+  **Backwards Compatibility** paragraph, binding every Fugue skill —
+  historical tranche records, ADRs, DECOR artefacts, session logs, and
+  closure records are not required to be rewritten; widely used
+  historical identifiers (WU-3D, WU-8, RET-1) remain valid legacy
+  aliases; for new work the canonical identifier is authoritative.
+- Normative canonical format, usage rules (Canonical ID + Friendly Name
+  for every new work unit), and alias semantics defined in
+  `work-model.md` v1.2 §1.
+
+## v1.4 — Authority Context Capture (FM-M3) (2026-10-19)
+
+Recorded per the methodology amendment candidate **FM-M3 — Authority
+Context Capture** (DRAFT — NOT ISSUED — NOT RATIFIED; trial candidate).
+Methodology enhancement only: no authority model, evidence hierarchy,
+DECOR requirements, closure criteria, ratification criteria, or
+work-unit lifecycle semantics are altered.
+
+**Added:**
+
+- Authority Context Capture subsection (§2): at tranche open, an
+  **Authority Context Review** is performed immediately after the formal
+  opening interview and before DECOR generation — a plain-language
+  restatement of the tranche's purpose plus the standing question for
+  strategic, architectural, or conceptual context not yet visible in the
+  records.
+- Governance position: captured context is informational and
+  non-authoritative; recorded under **Authority Context** (or **Opening
+  Context Notes**); it creates no scope, creates no work units, alters no
+  authority/evidence/DECOR/charter obligations unless later converted
+  through normal governance processes.
+- Trial carriage: first live application at the next tranche opening;
+  ECOS-B unaffected (backwards compatible). Version alignment deferred to
+  the post-ECOS-B combined FM-M1/FM-M2/FM-M3 review.

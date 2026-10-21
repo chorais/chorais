@@ -222,6 +222,7 @@ class MetadataResolutionPass:
             metadata=ExpandedMetadata(values=merged, origin=stage.metadata.origin),
             origin=stage.origin,
             index=stage.index,
+            source_order=stage.source_order,
         )
         ctx.add_trace(
             TraceEvent(
@@ -274,6 +275,7 @@ class MetadataResolutionPass:
             metadata=ExpandedMetadata(values=merged, origin=transition.metadata.origin),
             origin=transition.origin,
             index=transition.index,
+            source_order=transition.source_order,
         )
         ctx.add_trace(
             TraceEvent(

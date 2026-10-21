@@ -17,7 +17,7 @@ from chorais.routing.route_scorer import RouteScorer, RouteScoreReport, score_ro
 from chorais.routing.route_governance import RouteGovernanceValidator, GovernanceChain, create_governance_chain, GovernanceDecision
 from chorais.routing.route_provenance import RouteProvenanceSealer, ProvenanceBundle, create_provenance_bundle, ProvenanceLineage
 from chorais.routing.route_registry_bridge import RouteRegistryBridge, RegistryConsistencyReport, create_registry_consistency_report
-from chorais.routing.route_execution_plan import ExecutionPlan, build_execution_plan
+from chorais.routing.route_execution_plan import RouteExecutionPlan, build_execution_plan
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,7 +27,7 @@ class RoutingDecision:
     route_id: str
     """Selected route ID."""
     
-    execution_plan: ExecutionPlan = field(default_factory=lambda: ExecutionPlan(plan_id="", route_id=""))
+    execution_plan: RouteExecutionPlan = field(default_factory=lambda: RouteExecutionPlan(plan_id="", route_id=""))
     """Execution plan for this route."""
     
     route_score: float = 0.90

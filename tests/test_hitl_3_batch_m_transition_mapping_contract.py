@@ -1,12 +1,16 @@
-"""HITL-3 Batch M — M.2.1 R-C transition/predicate mapping contract.
+"""HITL-3 Batch M — transition/predicate mapping contract.
 
-Pins the ratified lossless transition-kind mapping table (R-C, M-S9) across
-the Chain-B vocabularies:
+Originally pinned the Batch-M M.2.1 R-C lossless mapping table (R-C, M-S9).
+ECOS-A WU-5 (2026-10-16) retargets the canonical-layer pins to the ratified
+ADR-0094 §4.1 single mapping (applied once at L2), which supersedes the
+R-C ``goto``→``goto`` leg; the kind-less→``default`` leg is retained per the
+recorded M.2.1 reconciliation (``CanonicalTransition.type`` may be
+``"default"`` and is never re-typed to ``always`` at the canonical layer —
+the executable predicate layer lowers it):
 
-- ``TransitionIR.kind`` (goto | when | on_error) survives canonicalisation:
-  ``goto`` → CanonicalTransition.type ``"goto"``,
-  ``when`` → ``"conditional"``,
-  ``on_error`` → ``"error"``.
+- ``goto`` → canonical type ``"always"`` (unconditional edge).
+- ``when`` → ``"conditional"`` (condition mandatory at L2).
+- ``on_error`` → ``"error"``.
 - Untyped transitions retain canonical type ``"default"``; the predicate
   layer maps ``"default"`` to ``always`` (pre-existing fall-through in
   ``_normalise_predicate``).
@@ -16,6 +20,8 @@ the Chain-B vocabularies:
 - Kind-less transitions carrying a condition must NOT lose the condition
   (M-S9): canonical type stays ``"default"`` and the predicate stays
   ``conditional``.
+- ``never`` is reserved-but-unused (WU-2 §4.1): retained at L2, treated as
+  error-precedence unreachable and never scheduled.
 
 Chain A (hydration → RuntimeScena) already receives ``TransitionIR.kind``
 unchanged; the pins here guard Chain B.
@@ -87,11 +93,15 @@ def _plan_predicate_kinds(canonical: CanonicalScena) -> dict[tuple[str, str], st
 
 
 def test_mapping_table_is_pinned() -> None:
+    # ADR-0094 §4.1 single mapping (applied once at L2), ratified 2026-10-15;
+    # supersedes the Batch-M M.2.1 R-C goto→goto leg. "default" retention is
+    # the recorded M.2.1 reconciliation; "never" is reserved-but-unused.
     assert TRANSITION_KIND_TO_CANONICAL_TYPE == {
-        "goto": "goto",
+        "goto": "always",
         "when": "conditional",
         "on_error": "error",
         "default": "default",
+        "never": "never",
     }
 
 
@@ -109,10 +119,11 @@ def test_on_error_predicate_is_error_in_executable_plan() -> None:
     assert kinds[("Mid", "Recover")] == "error"
 
 
-def test_goto_maps_to_goto_and_always_predicate() -> None:
+def test_goto_maps_to_always_and_always_predicate() -> None:
     canonical = chord_to_scena(CONTRACT_CHORD, filename="contract.chord")
     transitions = _canonical_transitions(canonical)
-    assert transitions[("Start", "Mid")].type == "goto"
+    # ADR-0094 §4.1: goto → canonical predicate "always" at L2.
+    assert transitions[("Start", "Mid")].type == "always"
     kinds = _plan_predicate_kinds(canonical)
     assert kinds[("Start", "Mid")] == "always"
 

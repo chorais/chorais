@@ -25,6 +25,19 @@ def _to_python_value(value: Any) -> Any:
     return value
 
 
+def _authored_source_order(values: Mapping[str, Any] | None, position: int) -> int:
+    """Resolve authored source order for a transition (WU-2 §2.2 / S8).
+
+    TransitionIR.source_order is carried in AST metadata; when absent the
+    authored position in the AST transition list is the authored intent.
+    """
+    if values:
+        raw = values.get("source_order")
+        if isinstance(raw, int) and not isinstance(raw, bool) and raw >= 0:
+            return raw
+    return position
+
+
 @dataclass(frozen=True)
 class ValidatedMetadata:
     """Represents validated metadata with schema and errors."""
@@ -63,6 +76,10 @@ class ValidatedStage:
     config: Mapping[str, Any] = field(default_factory=dict)
     metadata: ValidatedMetadata | None = None
     schema: Mapping[str, Any] | None = None
+    # Authored ordering intent (WU-2 §2.2 / S8): explicit StageAST.order when
+    # authored, else the authored position in the AST stage list. Carried
+    # losslessly so downstream ordering keys are (source_order, name).
+    source_order: int = 0
 
     def __post_init__(self) -> None:
         if not self.name:
@@ -71,6 +88,8 @@ class ValidatedStage:
             raise ValueError("ValidatedStage.type must be non-empty")
         if not isinstance(self.index, int) or self.index < 0:
             raise ValueError("ValidatedStage.index must be a non-negative integer")
+        if not isinstance(self.source_order, int) or self.source_order < 0:
+            raise ValueError("ValidatedStage.source_order must be a non-negative integer")
         if isinstance(self.config, dict):
             object.__setattr__(self, "config", _freeze_mapping(self.config))
         if isinstance(self.schema, dict):
@@ -85,6 +104,7 @@ class ValidatedStage:
             "config": dict(self.config),
             "metadata": self.metadata.to_dict() if self.metadata else None,
             "schema": dict(self.schema) if self.schema else None,
+            "source_order": self.source_order,
         }
 
 
@@ -100,12 +120,17 @@ class ValidatedTransition:
     metadata: ValidatedMetadata | None = None
     is_valid: bool = True
     error: ScenaValidationError | None = None
+    # Authored ordering intent (WU-2 §2.2 / S8): TransitionIR.source_order when
+    # carried in metadata, else the authored position in the AST transition list.
+    source_order: int = 0
 
     def __post_init__(self) -> None:
         if not self.from_ or not self.to:
             raise ValueError("ValidatedTransition from_ and to must be non-empty")
         if not isinstance(self.index, int) or self.index < 0:
             raise ValueError("ValidatedTransition.index must be a non-negative integer")
+        if not isinstance(self.source_order, int) or self.source_order < 0:
+            raise ValueError("ValidatedTransition.source_order must be a non-negative integer")
 
     def to_dict(self) -> dict[str, Any]:
         """Convert ValidatedTransition to dictionary for debugging."""
@@ -118,6 +143,7 @@ class ValidatedTransition:
             "metadata": self.metadata.to_dict() if self.metadata else None,
             "is_valid": self.is_valid,
             "error": self.error.to_dict() if self.error else None,
+            "source_order": self.source_order,
         }
 
 

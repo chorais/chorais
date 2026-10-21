@@ -43,7 +43,7 @@ def _long_pipeline_scena() -> dict[str, object]:
     return clone_scenario("long_pipeline")
 
 
-def _expected_stage_types() -> list[str]:
+def _expected_phases() -> list[str]:
     return [
         "custom:preprocess",
         "custom:preprocess",
@@ -83,8 +83,8 @@ class TestLongPipelineStressX4910(unittest.TestCase):
             _long_pipeline_scena(),
         )
 
-        actual_types = [result.stage.stage_type for result in run.decision.stage_results]
-        expected_types = _expected_stage_types()
+        actual_types = [result.stage.phase for result in run.decision.stage_results]
+        expected_types = _expected_phases()
         self.assertEqual(len(actual_types), len(expected_types))
         self.assertEqual(actual_types, expected_types)
 
@@ -111,7 +111,7 @@ class TestLongPipelineStressX4910(unittest.TestCase):
         for name, item in custom_entries.items():
             self.assertTrue(name.startswith("custom_") or name.startswith("preprocess_"))
             self.assertIsInstance(item, dict)
-            self.assertIn("stage_type", item)
+            self.assertIn("phase", item)
             self.assertIn("output", item)
 
         for namespace in ("custom:preprocess", "custom:analytics", "custom:postprocess"):
@@ -131,14 +131,14 @@ class TestLongPipelineStressX4910(unittest.TestCase):
         )
 
         for result in run.decision.stage_results:
-            stage_type = result.stage.stage_type
-            if stage_type == "custom:preprocess":
+            phase = result.stage.phase
+            if phase == "custom:preprocess":
                 self.assertEqual(result.output.get("preprocess"), "preprocessed_input")
-            elif stage_type == "custom:analytics":
+            elif phase == "custom:analytics":
                 self.assertEqual(result.output.get("analytics"), "analytics_result")
-            elif stage_type == "custom:postprocess":
+            elif phase == "custom:postprocess":
                 self.assertEqual(result.output.get("postprocess"), "postprocessed_output")
-            elif stage_type in {"ingress", "safety", "governor", "provider", "memory", "persona", "cluster", "finalize"}:
+            elif phase in {"ingress", "safety", "governor", "provider", "memory", "persona", "cluster", "finalize"}:
                 self.assertTrue(result.is_success)
 
         memory_meta = run.context.metadata.get("memory", {})
@@ -160,7 +160,7 @@ class TestLongPipelineStressX4910(unittest.TestCase):
         self.assertEqual(payload.get("output"), "postprocessed_output")
 
         stages = payload.get("stages", [])
-        self.assertEqual(len(stages), len(_expected_stage_types()))
+        self.assertEqual(len(stages), len(_expected_phases()))
 
     def test_long_pipeline_is_deterministic_across_runs(self) -> None:
         scena = _long_pipeline_scena()

@@ -103,6 +103,7 @@
           "overlays": [],
           "semantic_path": "stages.root"
         },
+        "source_order": 0,
         "type": "provider"
       }
     ],

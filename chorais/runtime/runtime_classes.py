@@ -779,6 +779,44 @@ def to_canonical_dict(value: Any) -> dict[str, Any]:
     return canonical
 
 
+def canonical_payload(payload: Any) -> dict[str, Any]:
+    """Authoritative payload canonicalisation for runtime error/trace surfaces.
+
+    ECOS-A WU-3D D1: single implementation consolidating the identical helpers
+    previously duplicated across ``DefaultRuntimeLoop``,
+    ``DefaultTransitionRouter`` and ``DefaultStageExecutor``. Output form is
+    unchanged: mappings canonicalise via :func:`to_canonical_dict`, non-mapping
+    payloads wrap as ``{"value": ...}``.
+    """
+    if isinstance(payload, Mapping):
+        return to_canonical_dict({"value": payload})["value"]
+    return {"value": payload}
+
+
+def canonical_error(
+    *,
+    code: str,
+    message: str,
+    origin: str,
+    metadata: Mapping[str, Any],
+    severity: str = "error",
+) -> CanonicalError:
+    """Authoritative canonical error record constructor (ECOS-A WU-3D D1).
+
+    Consolidates the ``_canonical_error`` helpers previously duplicated across
+    the runtime loop, transition router and stage executor. ``origin`` carries
+    the emitting surface (e.g. ``"runtime"``, ``"router"``,
+    ``"stage_executor"``).
+    """
+    return {
+        "severity": severity,
+        "code": code,
+        "message": message,
+        "origin": origin,
+        "metadata": canonical_payload(metadata),
+    }
+
+
 def _freeze_mapping(mapping: Mapping[str, Any]) -> Mapping[str, Any]:
     frozen: dict[str, Any] = {}
     for key, value in mapping.items():
@@ -997,6 +1035,8 @@ __all__ = [
     "CanonicalError",
     "CanonicalErrorOrigin",
     "CanonicalErrorSeverity",
+    "canonical_error",
+    "canonical_payload",
     "ClusterContext",
     "CapabilityProfile",
     "ExecutableStageType",

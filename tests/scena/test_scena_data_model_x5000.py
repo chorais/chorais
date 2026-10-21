@@ -15,14 +15,19 @@ from chord.ir.types import (
 )
 from chorais.scena.ast import OverlayAST, ScenaAST, VersionAST, ast_path, pretty_print
 from chorais.scena.canonical import CanonicalScena
-from chorais.scena.compiled import ExecutionPlan
 from chorais.scena.errors import (
     ScenaCompilationError,
     ScenaExpansionError,
     ScenaValidationError,
     ScenaVersionError,
 )
-from chorais.scena.expanded import ExpandedScena
+from chorais.scena.expansion.model import (
+    ExpandedMetadata,
+    ExpandedScena,
+    ExpandedStage,
+    ExpandedTransition,
+    ExpansionOrigin,
+)
 from chorais.scena.types import ScenaSemanticPipeline
 from chorais.scena.validated import ValidatedScena
 from chorais.scena.versioning import (
@@ -31,6 +36,55 @@ from chorais.scena.versioning import (
     ScenaVersion,
     is_version_compatible,
 )
+
+
+def _expanded_direct(validated: ValidatedScena) -> ExpandedScena:
+    """Direct validated→expanded construction for data-model plumbing tests.
+
+    S5/R2 (ECOS-A WU-5) removed the X.5.0.3 placeholder ExpandedScena model;
+    the expansion engine applies full overlay/metadata semantics (covered by
+    tests/scena/expansion), which this fixture's registry-shaped effective IR
+    is not built to satisfy. These tests exercise model wiring, not expansion.
+    """
+    return ExpandedScena(
+        name=validated.name,
+        version=validated.version,
+        stages=tuple(
+            ExpandedStage(
+                name=stage.name,
+                type=stage.type,
+                config=dict(stage.config),
+                metadata=ExpandedMetadata(values=dict(stage.metadata.values))
+                if stage.metadata
+                else ExpandedMetadata(),
+                origin=ExpansionOrigin(
+                    ast_path=f"stages[{stage.index}]",
+                    semantic_path=f"stages.{stage.name}",
+                ),
+                index=stage.index,
+                source_order=stage.source_order,
+            )
+            for stage in validated.stages
+        ),
+        transitions=tuple(
+            ExpandedTransition(
+                from_=transition.from_,
+                to=transition.to,
+                condition=transition.condition,
+                kind=transition.kind,
+                metadata=ExpandedMetadata(values=dict(transition.metadata.values))
+                if transition.metadata
+                else ExpandedMetadata(),
+                origin=ExpansionOrigin(
+                    ast_path=f"transitions[{transition.index}]",
+                    semantic_path=f"transitions.{transition.from_}->{transition.to}",
+                ),
+                index=transition.index,
+                source_order=transition.source_order,
+            )
+            for transition in validated.transitions
+        ),
+    )
 
 
 def _effective_scena() -> ScenaEffectiveIR:
@@ -107,24 +161,30 @@ class TestValidatedModel(unittest.TestCase):
 
 class TestExpandedModel(unittest.TestCase):
     def test_expanded_structure_and_metadata(self) -> None:
-        expanded = ExpandedScena.from_validated(
+        # S5/R2 (ECOS-A WU-5): the X.5.0.3 placeholder model (and its
+        # from_validated mapping) was merged away. The expansion engine applies
+        # full overlay/metadata semantics (covered by tests/scena/expansion);
+        # this data-model fixture uses a direct expanded construction.
+        expanded = _expanded_direct(
             ValidatedScena.from_ast(ScenaAST.from_effective_ir(_effective_scena()))
         )
         self.assertEqual(expanded.name, "semantic_demo")
         self.assertFalse(expanded.has_errors)
-        self.assertEqual(len(expanded.expansion_trace), 1)
-        self.assertEqual(expanded.expansion_trace[0].operation, "inheritance")
+        # The fixture's effective IR declares registry entries and a run chorus
+        # but no stages (the retired placeholder test pinned its own synthetic
+        # trace entry instead).
+        self.assertEqual(len(expanded.stages), 0)
 
 
 class TestCanonicalModel(unittest.TestCase):
     def test_canonical_ordering_is_deterministic(self) -> None:
         canonical_1 = CanonicalScena.from_expanded(
-            ExpandedScena.from_validated(
+            _expanded_direct(
                 ValidatedScena.from_ast(ScenaAST.from_effective_ir(_effective_scena()))
             )
         )
         canonical_2 = CanonicalScena.from_expanded(
-            ExpandedScena.from_validated(
+            _expanded_direct(
                 ValidatedScena.from_ast(ScenaAST.from_effective_ir(_effective_scena()))
             )
         )
@@ -132,41 +192,13 @@ class TestCanonicalModel(unittest.TestCase):
 
     def test_canonical_hashing(self) -> None:
         canonical = CanonicalScena.from_expanded(
-            ExpandedScena.from_validated(
+            _expanded_direct(
                 ValidatedScena.from_ast(ScenaAST.from_effective_ir(_effective_scena()))
             )
         )
         digest = canonical.structure_hash()
         self.assertEqual(len(digest), 64)
         self.assertEqual(digest, canonical.structure_hash())
-
-
-class TestExecutionPlanModel(unittest.TestCase):
-    def test_execution_plan_structure(self) -> None:
-        canonical = CanonicalScena.from_expanded(
-            ExpandedScena.from_validated(
-                ValidatedScena.from_ast(ScenaAST.from_effective_ir(_effective_scena()))
-            )
-        )
-        plan = ExecutionPlan.from_canonical(canonical)
-        self.assertEqual(plan.name, "semantic_demo")
-        self.assertIsNotNone(plan.version)
-        self.assertEqual(plan.version.to_string(), "1.2.3")
-        self.assertIsNotNone(plan.metadata_contract)
-        self.assertIsInstance(plan.stages, tuple)
-        self.assertIsInstance(plan.transitions, tuple)
-
-    def test_execution_plan_runtime_payload_compatibility(self) -> None:
-        canonical = CanonicalScena.from_expanded(
-            ExpandedScena.from_validated(
-                ValidatedScena.from_ast(ScenaAST.from_effective_ir(_effective_scena()))
-            )
-        )
-        plan = ExecutionPlan.from_canonical(canonical)
-        payload = plan.to_dict()
-        self.assertIn("stages", payload)
-        self.assertIn("transitions", payload)
-        self.assertIn("metadata_contract", payload)
 
 
 class TestErrorModel(unittest.TestCase):
@@ -228,15 +260,20 @@ class TestPipelineType(unittest.TestCase):
     def test_pipeline_type_ordering_and_typing(self) -> None:
         ast = ScenaAST.from_effective_ir(_effective_scena())
         validated = ValidatedScena.from_ast(ast)
-        expanded = ExpandedScena.from_validated(validated)
+        expanded = _expanded_direct(validated)
         canonical = CanonicalScena.from_expanded(expanded)
-        compiled = ExecutionPlan.from_canonical(canonical)
+
+        class _CompiledStageStandIn:
+            """Stand-in for the executable-plan leg (L1 plan family retired)."""
+
+            name = "semantic_demo"
+
         pipeline = ScenaSemanticPipeline(
             ast=ast,
             validated=validated,
             expanded=expanded,
             canonical=canonical,
-            compiled=compiled,
+            compiled=_CompiledStageStandIn(),
         )
         self.assertEqual(pipeline.ast.name, "semantic_demo")
         self.assertEqual(pipeline.validated.name, "semantic_demo")

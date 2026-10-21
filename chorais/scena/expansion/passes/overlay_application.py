@@ -96,6 +96,7 @@ def _baseline_stage(stage: ValidatedStage) -> ExpandedStage:
             inherited_from=(),
         ),
         index=stage.index,
+        source_order=stage.source_order,
     )
 
 
@@ -215,6 +216,7 @@ class OverlayApplicationPass:
                 metadata=next_metadata,
                 origin=origin,
                 index=current_stage.index,
+                source_order=current_stage.source_order,
             )
             ctx.set_stage(updated_stage)
 

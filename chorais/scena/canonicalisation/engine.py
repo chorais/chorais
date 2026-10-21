@@ -11,6 +11,7 @@ from chorais.scena.canonical import (
     CanonicalStage,
     CanonicalTransition,
     CanonicalVersion,
+    derive_entry_stage,
 )
 from chorais.scena.canonicalisation.context import CanonicalisationContext
 from chorais.scena.canonicalisation.drift_guard import assert_post_pass_invariants
@@ -110,15 +111,19 @@ def _build_canonical_scena(ctx: CanonicalisationContext) -> CanonicalScena:
 
     Ordering is delegated to the shared canonical ordering policy (X.5.3.9).
     """
+    sorted_stages = sort_stages(ctx.canon_stage_index.values())
+    sorted_transitions = sort_transitions(ctx.canon_transition_index.values())
     return CanonicalScena(
         name=ctx.expanded.name,
         version=ctx.canon_version,
-        stages=sort_stages(ctx.canon_stage_index.values()),
-        transitions=sort_transitions(ctx.canon_transition_index.values()),
+        stages=sorted_stages,
+        transitions=sorted_transitions,
         metadata=ctx.canon_metadata,
         trace=tuple(ctx.canon_trace),
         hash=ctx.canon_hash,
         errors=tuple(ctx.canon_errors),
+        # Declared entry stage (WU-2 §2.2 / S10) — derived once, here.
+        entry_stage=derive_entry_stage(sorted_stages, sorted_transitions, ctx.canon_metadata),
     )
 
 

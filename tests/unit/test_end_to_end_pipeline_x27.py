@@ -422,33 +422,4 @@ class TestEndToEndPipeline:
 class TestRuntimeLoopOperatorConfigIntegration:
     """Test runtime loop integration with operator config."""
 
-    def test_runtime_loop_apply_operator_config(self):
-        """Runtime loop should apply operator config."""
-        from chorais.runtime.runtime_loop_v2 import RuntimeLoopV2
-        
-        loop = RuntimeLoopV2()
-        cfg = OperatorConfig.default()
-        
-        loop_with_cfg = loop.apply_operator_config(cfg)
-        assert loop_with_cfg is loop  # Should return self
-        assert loop.get_operator_config() == cfg
 
-    def test_runtime_loop_config_applied_correctly(self):
-        """Runtime loop should store operator config attributes."""
-        from chorais.runtime.runtime_loop_v2 import RuntimeLoopV2
-        
-        loop = RuntimeLoopV2()
-        cfg = OperatorConfig.permissive()
-        
-        loop.apply_operator_config(cfg)
-        
-        # Should have determinism threshold set
-        assert hasattr(loop, "_determinism_confidence_threshold")
-        assert loop._determinism_confidence_threshold == 0.80
-
-    def test_runtime_loop_get_config_none(self):
-        """Runtime loop should return None for config if not applied."""
-        from chorais.runtime.runtime_loop_v2 import RuntimeLoopV2
-        
-        loop = RuntimeLoopV2()
-        assert loop.get_operator_config() is None

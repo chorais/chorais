@@ -2,16 +2,11 @@ from __future__ import annotations
 
 import unittest
 
-from chord.pipeline_v2.types import (
-    CapabilityMetadataV2,
-    DeterminismMetadataV2,
-    DistributedLineageV2,
-    EffectiveScenaIRv2,
-    MetadataV2,
-    PersonaMetadataV2,
-    ScenaIRv2,
-)
 from chorais.persona import (
+    PersonaCapabilitySurface,
+    PersonaDistributedSurface,
+    PersonaMetadataSurface,
+    PersonaScenaIRSurface,
     PersonaCapabilityResolutionEngine,
     PersonaRouteEdge,
     PersonaRouteNode,
@@ -61,54 +56,40 @@ def _sample_graph() -> PersonaRoutingGraph:
     )
 
 
-def _sample_ir_v2() -> ScenaIRv2:
-    return ScenaIRv2(
+def _sample_ir() -> PersonaScenaIRSurface:
+    return PersonaScenaIRSurface(
         name="CapabilityFlow",
         version="1.0",
         entry_stage_id=None,
         run_target="Flow@1.0",
         stages=(),
-        metadata=MetadataV2(schema_version="effective-ir-v2/1.0", extra={"distributed": {"capability_hints": ["tool.search"]}}),
-        persona=PersonaMetadataV2(persona_id="persona.root@1.0", policy_version="v1", scope="analysis"),
-        capability=CapabilityMetadataV2(capability_id="compile.capability.flow", provider_candidates=("builtin", "openai")),
-        distributed=DistributedLineageV2(
+        metadata=PersonaMetadataSurface(schema_version="persona-ir-surface/1.0", extra={"distributed": {"capability_hints": ["tool.search"]}}),
+        capability=PersonaCapabilitySurface(capability_id="compile.capability.flow", provider_candidates=("builtin", "openai")),
+        distributed=PersonaDistributedSurface(
             partition_key="p",
             lease_key="l",
             commit_key="c",
             reconcile_key="r",
             replay_collector="rc",
-        ),
-        determinism=DeterminismMetadataV2(
-            profile_id="det.v1",
-            ordering_profile="source-order+lexical",
-            canonicalization_version="1.0",
-            replay_mode="strict",
         ),
     )
 
 
-def _sample_effective_ir_v2() -> EffectiveScenaIRv2:
-    return EffectiveScenaIRv2(
+def _sample_effective_ir() -> PersonaScenaIRSurface:
+    return PersonaScenaIRSurface(
         name="CapabilityFlow",
         version="1.0",
         entry_stage_id=None,
         run_target="Flow@1.0",
         stages=(),
-        metadata=MetadataV2(schema_version="effective-ir-v2/1.0", extra={"distributed": {"capability_hints": ["memory.session"]}}),
-        persona=PersonaMetadataV2(persona_id="persona.root@1.0", policy_version="v1", scope="analysis"),
-        capability=CapabilityMetadataV2(capability_id="compile.capability.flow.effective", provider_candidates=("openai", "builtin")),
-        distributed=DistributedLineageV2(
+        metadata=PersonaMetadataSurface(schema_version="persona-ir-surface/1.0", extra={"distributed": {"capability_hints": ["memory.session"]}}),
+        capability=PersonaCapabilitySurface(capability_id="compile.capability.flow.effective", provider_candidates=("openai", "builtin")),
+        distributed=PersonaDistributedSurface(
             partition_key="p",
             lease_key="l",
             commit_key="c",
             reconcile_key="r",
             replay_collector="rc",
-        ),
-        determinism=DeterminismMetadataV2(
-            profile_id="det.v1",
-            ordering_profile="source-order+lexical",
-            canonicalization_version="1.0",
-            replay_mode="strict",
         ),
     )
 
@@ -123,8 +104,8 @@ class TestPersonaCapabilityResolutionEngine(unittest.TestCase):
                 {"id": "2", "kind": "tool", "target": "search"},
                 {"id": "1", "kind": "memory", "target": "session", "capability_id": "memory.session"},
             ),
-            ir_v2=_sample_ir_v2(),
-            effective_ir_v2=_sample_effective_ir_v2(),
+            ir=_sample_ir(),
+            effective_ir=_sample_effective_ir(),
             distributed_metadata={"required_capabilities": ["tool.risk"]},
         )
         inferred_second = engine.infer_capabilities(
@@ -133,16 +114,16 @@ class TestPersonaCapabilityResolutionEngine(unittest.TestCase):
                 {"id": "1", "kind": "memory", "target": "session", "capability_id": "memory.session"},
                 {"id": "2", "kind": "tool", "target": "search"},
             ),
-            ir_v2=_sample_ir_v2(),
-            effective_ir_v2=_sample_effective_ir_v2(),
+            ir=_sample_ir(),
+            effective_ir=_sample_effective_ir(),
             distributed_metadata={"required_capabilities": ["tool.risk"]},
         )
 
         self.assertEqual(inferred_first, inferred_second)
         self.assertTrue(any(item.source == "persona.metadata" for item in inferred_first))
         self.assertTrue(any(item.source == "scena.invocation" for item in inferred_first))
-        self.assertTrue(any(item.source == "ir_v2.capability" for item in inferred_first))
-        self.assertTrue(any(item.source == "effective_ir_v2.capability" for item in inferred_first))
+        self.assertTrue(any(item.source == "ir.capability" for item in inferred_first))
+        self.assertTrue(any(item.source == "effective_ir.capability" for item in inferred_first))
         self.assertTrue(any(item.source == "distributed.metadata" for item in inferred_first))
 
     def test_resolution_preserves_lineage_and_metadata(self) -> None:
@@ -150,8 +131,8 @@ class TestPersonaCapabilityResolutionEngine(unittest.TestCase):
         inferred = engine.infer_capabilities(
             persona_metadata={"capability": {"capability_id": ["tool.risk"]}},
             scena_invocations=(),
-            ir_v2=None,
-            effective_ir_v2=None,
+            ir=None,
+            effective_ir=None,
             distributed_metadata=None,
         )
 
@@ -182,8 +163,8 @@ class TestPersonaCapabilityResolutionEngine(unittest.TestCase):
             context_metadata={"domain": "finance"},
             persona_metadata={"capability": {"capabilities": ["tool.search"]}},
             scena_invocations=scena_invocations,
-            ir_v2=_sample_ir_v2(),
-            effective_ir_v2=_sample_effective_ir_v2(),
+            ir=_sample_ir(),
+            effective_ir=_sample_effective_ir(),
             distributed_metadata={"required_capabilities": ["tool.risk"]},
         )
         second_resolution, second_bindings = engine.resolve(
@@ -192,8 +173,8 @@ class TestPersonaCapabilityResolutionEngine(unittest.TestCase):
             context_metadata={"domain": "finance"},
             persona_metadata={"capability": {"capabilities": ["tool.search"]}},
             scena_invocations=tuple(reversed(scena_invocations)),
-            ir_v2=_sample_ir_v2(),
-            effective_ir_v2=_sample_effective_ir_v2(),
+            ir=_sample_ir(),
+            effective_ir=_sample_effective_ir(),
             distributed_metadata={"required_capabilities": ["tool.risk"]},
         )
 
@@ -202,7 +183,7 @@ class TestPersonaCapabilityResolutionEngine(unittest.TestCase):
 
         persona_binding = first_bindings.persona_binding
         scena_binding = first_bindings.scena_binding
-        ir_binding = first_bindings.ir_v2_binding
+        ir_binding = first_bindings.ir_binding
 
         self.assertEqual(persona_binding["persona_id"], "persona.finance@1.0")
         self.assertEqual(

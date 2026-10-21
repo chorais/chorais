@@ -6,7 +6,7 @@ import pytest
 from dataclasses import dataclass, field
 from typing import Any, Mapping
 
-from chorais.runtime.orchestration_surface_compatibility import (
+from chorais.runtime.orchestration_surface import (
     SecurityClassCanonical,
     SecurityClassBindingCanonical,
     PrincipalSecurityClassSatisfaction,
@@ -315,7 +315,7 @@ class TestPrincipalSatisfactionResolution:
 
     def test_resolve_satisfaction_via_roles(self):
         """Test resolving principal satisfaction via roles."""
-        from chorais.runtime.orchestration_surface_compatibility import (
+        from chorais.runtime.orchestration_surface import (
             _resolve_principal_security_class_satisfaction,
         )
 
@@ -343,7 +343,7 @@ class TestPrincipalSatisfactionResolution:
 
     def test_resolve_satisfaction_via_capabilities(self):
         """Test resolving principal satisfaction via capabilities."""
-        from chorais.runtime.orchestration_surface_compatibility import (
+        from chorais.runtime.orchestration_surface import (
             _resolve_principal_security_class_satisfaction,
         )
 
@@ -365,7 +365,7 @@ class TestPrincipalSatisfactionResolution:
 
     def test_resolve_no_satisfaction(self):
         """Test principal with no matching roles or capabilities."""
-        from chorais.runtime.orchestration_surface_compatibility import (
+        from chorais.runtime.orchestration_surface import (
             _resolve_principal_security_class_satisfaction,
         )
 
@@ -392,7 +392,7 @@ class TestFloorCeilingBuilding:
 
     def test_build_floor_from_requirements(self):
         """Test building floor band from governance requirements."""
-        from chorais.runtime.orchestration_surface_compatibility import (
+        from chorais.runtime.orchestration_surface import (
             _build_security_class_floor_ceiling,
         )
 
@@ -417,7 +417,7 @@ class TestFloorCeilingBuilding:
 
     def test_build_ceiling_from_constraints(self):
         """Test building ceiling band from safety posture constraints."""
-        from chorais.runtime.orchestration_surface_compatibility import (
+        from chorais.runtime.orchestration_surface import (
             _build_security_class_floor_ceiling,
         )
 

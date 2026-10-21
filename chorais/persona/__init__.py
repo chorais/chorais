@@ -10,6 +10,14 @@ from .capability_resolution import (
     PersonaRouteNode,
     PersonaRoutingGraph,
 )
+from .ir_surface import (
+    PersonaCapabilitySurface,
+    PersonaDistributedSurface,
+    PersonaInvocationSurface,
+    PersonaMetadataSurface,
+    PersonaScenaIRSurface,
+    PersonaStageSurface,
+)
 from .registry import (
     PersonaCapabilities,
     PersonaNotFoundError,
@@ -31,6 +39,10 @@ __all__ = [
     "CapabilityResolution",
     "PersonaCapabilities",
     "PersonaCapabilityResolutionEngine",
+    "PersonaCapabilitySurface",
+    "PersonaDistributedSurface",
+    "PersonaInvocationSurface",
+    "PersonaMetadataSurface",
     "PersonaNotFoundError",
     "PersonaProviderMapping",
     "PersonaRouteEdge",
@@ -39,5 +51,7 @@ __all__ = [
     "PersonaSemanticDiagnostic",
     "PersonaSemanticEnforcementReport",
     "PersonaRoutingGraph",
+    "PersonaScenaIRSurface",
+    "PersonaStageSurface",
     "enforce_persona_semantic_safety",
 ]

@@ -7,9 +7,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-from chord.bootstrap.chord_to_scena import chord_to_scena
-from chord.bootstrap.run_chord import run_chord_source
-from chord.pipeline_v2 import compile_scena_ir_v2
 from chorais.runtime.runtime_classes import RuntimeTraceEvent, to_canonical_dict
 from chorais.runtime.runtime_debugger_v1 import (
     Breakpoint,
@@ -233,88 +230,28 @@ def _banner(cli: DebugCliSession) -> str:
 
 
 def _load_debug_artifacts(path_or_source: str) -> tuple[list[RuntimeTraceEvent], dict[str, object], dict[str, object]]:
+    """Load debugger artifacts from an assembly JSON payload.
+
+    RET-1 (item E): the chord-source envelope path was retired — it ran the
+    dormant pipeline_v2 compile (which always raised on CanonicalScena) and
+    provided no operational value. Only the JSON payload path remains.
+    """
     path = Path(path_or_source)
 
-    if path.exists():
-        if path.suffix == ".json":
-            payload = json.loads(path.read_text(encoding="utf-8"))
-            timeline, scena, runtime = _from_assembly_payload(payload)
-            return timeline, scena, runtime
+    if not path.exists():
+        raise ValueError(
+            "debug requires an assembly JSON payload file; "
+            f"input not found or is raw chord source: {path_or_source}"
+        )
+    if path.suffix != ".json":
+        raise ValueError(
+            "debug requires an assembly JSON payload file "
+            "(timeline + scena_evaluator_envelope + evaluator_runtime_envelope); "
+            f"non-JSON artifact input is not supported: {path_or_source}"
+        )
 
-        source = path.read_text(encoding="utf-8")
-        return _from_chord_source(source)
-
-    return _from_chord_source(path_or_source)
-
-
-def _from_chord_source(source: str) -> tuple[list[RuntimeTraceEvent], dict[str, object], dict[str, object]]:
-    runtime = run_chord_source(source)
-    timeline = [dict(event) for event in runtime.trace]
-    # R-A(c) M.2.1 (D-6 unmask): compiler-v2 failures surface as failures.
-    # The previous silent fallback fabricated envelopes for every chord input
-    # (compile_scena_ir_v2 always raises on CanonicalScena), masking the
-    # broken V2 wiring. The _fallback_* helpers are retained but now uncalled.
-    scena_ir = chord_to_scena(source)
-    compiled = compile_scena_ir_v2(scena_ir)
-    return timeline, dict(compiled.scena_evaluator_envelope), dict(compiled.evaluator_runtime_envelope)
-
-
-def _fallback_scena_envelope(timeline: Sequence[RuntimeTraceEvent]) -> dict[str, object]:
-    stage_ids = sorted(
-        {
-            str(dict(event.get("metadata", {})).get("stage_id", ""))
-            for event in timeline
-            if str(dict(event.get("metadata", {})).get("stage_id", ""))
-        }
-    )
-    return {
-        "metadata": {
-            "schema_version": "effective-ir-v2/unknown",
-            "profile_id": "debug.cli.fallback",
-            "routing_markers": {"entry_stage": stage_ids[0] if stage_ids else "runtime"},
-            "determinism_markers": {"ordering_profile": "logical-time+event-id"},
-            "persona": {"persona_id": "unknown", "scope": "runtime"},
-            "capability": {"capability_id": "unknown", "provider_candidates": "unknown"},
-            "distributed": {},
-            "replay": {"schema": "replay-v2"},
-        }
-    }
-
-
-def _fallback_runtime_envelope(timeline: Sequence[RuntimeTraceEvent]) -> dict[str, object]:
-    distributed_keys = {
-        "partition_key": "",
-        "lease_key": "",
-        "commit_key": "",
-        "reconcile_key": "",
-        "replay_collector": "",
-    }
-    for event in timeline:
-        metadata = dict(event.get("metadata", {}))
-        for key in sorted(distributed_keys.keys()):
-            if not distributed_keys[key] and str(metadata.get(key, "")).strip():
-                distributed_keys[key] = str(metadata.get(key, "")).strip()
-    return {
-        "metadata": {
-            "determinism_profile": {
-                "profile_id": "debug.cli.fallback",
-                "ordering_profile": "logical-time+event-id",
-                "canonicalization_version": "1.0",
-                "semantic_digest": "fallback",
-                "metadata_digest": "fallback",
-            },
-            "persona": {"persona_id": "unknown", "scope": "runtime"},
-            "capability": {"capability_id": "unknown", "provider_candidates": "unknown"},
-            "distributed": distributed_keys,
-            "replay": {
-                "schema": "replay-v2",
-                "semantic_digest": "fallback",
-                "ordering_digest": "fallback",
-                "transition_vector_digest": "fallback",
-            },
-        },
-        "execution_intent": {"transition_vector": []},
-    }
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return _from_assembly_payload(payload)
 
 
 def _from_assembly_payload(payload: object) -> tuple[list[RuntimeTraceEvent], dict[str, object], dict[str, object]]:

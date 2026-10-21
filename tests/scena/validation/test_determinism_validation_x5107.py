@@ -51,30 +51,40 @@ class TestX5107PassBasics(unittest.TestCase):
 
 
 class TestX5107StageOrdering(unittest.TestCase):
-    def test_stage_ordering_is_lexicographic(self) -> None:
+    def test_stage_ordering_follows_authored_intent(self) -> None:
+        # WU-2 §2.2 (S8): authored source_order is the semantics-bearing key;
+        # the name is only a deterministic tie-break.
         ast = _ast(stages=(_stage("zeta"), _stage("alpha"), _stage("mid")))
         result = validate_scena(ast)
-        self.assertEqual([stage.name for stage in result.stages], ["alpha", "mid", "zeta"])
+        self.assertEqual([stage.name for stage in result.stages], ["zeta", "alpha", "mid"])
 
     def test_stage_indices_are_stable(self) -> None:
         ast = _ast(stages=(_stage("zeta"), _stage("alpha"), _stage("mid")))
         result = validate_scena(ast)
         self.assertEqual([stage.index for stage in result.stages], [0, 1, 2])
 
-    def test_stage_order_independent_of_ast_order(self) -> None:
+    def test_stage_order_follows_ast_declaration_order(self) -> None:
+        # WU-2 §2.2 (S8): authored declaration order is ordering intent — two
+        # ASTs differing only in declaration order produce differently ordered
+        # (but otherwise equivalent) validated output.
         ast1 = _ast(stages=(_stage("b"), _stage("a")))
         ast2 = _ast(stages=(_stage("a"), _stage("b")))
-        self.assertEqual(validate_scena(ast1).to_dict(), validate_scena(ast2).to_dict())
+        v1 = validate_scena(ast1)
+        v2 = validate_scena(ast2)
+        self.assertEqual([stage.name for stage in v1.stages], ["b", "a"])
+        self.assertEqual([stage.name for stage in v2.stages], ["a", "b"])
+        self.assertNotEqual(v1.to_dict(), v2.to_dict())
 
 
 class TestX5107TransitionOrdering(unittest.TestCase):
-    def test_transition_ordering_is_lexicographic(self) -> None:
+    def test_transition_ordering_follows_authored_intent(self) -> None:
+        # WU-2 §2.2 (S8): authored source_order is the semantics-bearing key.
         ast = _ast(
             stages=(_stage("a"), _stage("b"), _stage("c")),
             transitions=(_transition("b", "c"), _transition("a", "c"), _transition("a", "b")),
         )
         result = validate_scena(ast)
-        self.assertEqual([(transition.from_, transition.to) for transition in result.transitions], [("a", "b"), ("a", "c"), ("b", "c")])
+        self.assertEqual([(transition.from_, transition.to) for transition in result.transitions], [("b", "c"), ("a", "c"), ("a", "b")])
 
     def test_transition_indices_are_stable(self) -> None:
         ast = _ast(

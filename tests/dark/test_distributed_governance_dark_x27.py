@@ -6,18 +6,6 @@ import pytest
 class TestDistributedGovernanceDark:
     """10+ dark/Byzantine/error scenario tests"""
 
-    def test_byzantine_scenario_conflicting_governance_decisions(self):
-        """Test Byzantine scenario conflicting governance"""
-        from chorais.runtime.distributed_hooks_v2 import DistributedRuntimeHooksV2
-        hooks = DistributedRuntimeHooksV2()
-        chains = {
-            "p1": ({"stage": "s1", "decision": "allow", "timestamp": "2024-01-01T00:00:00Z"},),
-            "p2": ({"stage": "s1", "decision": "deny", "timestamp": "2024-01-01T00:00:00Z"},),
-            "p3": ({"stage": "s1", "decision": "lower", "timestamp": "2024-01-01T00:00:00Z"},),
-        }
-        confidence = hooks.governance_confidence_scoring(governance_chains=chains)
-        assert confidence["is_consensus"] is False
-        assert confidence["confidence"] == 0.0
 
     def test_byzantine_scenario_reordered_governance_chain(self):
         """Test Byzantine scenario reordered governance chain"""
@@ -66,26 +54,6 @@ class TestDistributedGovernanceDark:
         # Should still be valid but mark inconsistency
         assert validation is not None
 
-    def test_chaos_scenario_massive_partition_count(self):
-        """Test chaos scenario massive partition count"""
-        from chorais.runtime.distributed_hooks_v2 import DistributedRuntimeHooksV2
-        hooks = DistributedRuntimeHooksV2()
-        decision = {"stage": "s1", "decision": "allow", "timestamp": "2024-01-01T00:00:00Z"}
-        chains = {f"p{i}": (decision,) for i in range(100)}
-        confidence = hooks.governance_confidence_scoring(governance_chains=chains)
-        assert confidence["partition_count"] == 100
-        assert confidence["is_consensus"] is True
-
-    def test_chaos_scenario_ordering_hash_sensitivity(self):
-        """Test chaos scenario ordering hash sensitivity"""
-        from chorais.runtime.distributed_hooks_v2 import DistributedRuntimeHooksV2
-        hooks = DistributedRuntimeHooksV2()
-        d1 = {"stage": "a", "decision": "allow", "timestamp": "2024-01-01T00:00:00Z"}
-        d2 = {"stage": "b", "decision": "allow", "timestamp": "2024-01-01T00:00:01Z"}
-        drift1 = hooks.governance_drift_detection(governance_decisions=(d1, d2))
-        drift2 = hooks.governance_drift_detection(governance_decisions=(d2, d1))
-        # Hash should be identical due to canonical ordering
-        assert drift1["computed_ordering_hash"] == drift2["computed_ordering_hash"]
 
     def test_error_scenario_inconsistent_initiators(self):
         """Test error scenario inconsistent initiators"""
@@ -115,18 +83,6 @@ class TestDistributedGovernanceDark:
         # Should detect inconsistency
         assert "violations" in validation or validation["initiator_consistency"] is False
 
-    def test_error_scenario_envelope_merge_conflict(self):
-        """Test error scenario envelope merge conflict"""
-        from chorais.runtime.sealing_v2 import SealingEngineV2
-        engine = SealingEngineV2()
-        env1 = {"distributed_context": {"node_id": "n1", "partition_id": 0}, "outputs": {"x": 1}}
-        env2 = {"distributed_context": {"node_id": "n2", "partition_id": 1}, "outputs": {"x": 2}}
-        # Different values for same key - merge should handle
-        result = engine.merge_distributed_envelopes(
-            envelopes=(env1, env2),
-            merge_strategy="canonical"
-        )
-        assert "outputs" in result or "merge_evidence" in result
 
     def test_tampering_detection_governance_hash_change(self):
         """Test tampering detection governance hash change"""

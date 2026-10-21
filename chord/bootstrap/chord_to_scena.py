@@ -22,7 +22,7 @@ bridge boundary.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import os
 from pathlib import Path
 
@@ -42,6 +42,7 @@ from chorais.scena.validation.api import validate_scena
 from chord.ir.builder import IRBuilder
 from chord.ir.effective_builder import EffectiveIRBuilder
 from chord.ir.types import ScalarIR, ScenaIR, RunChorusIR
+from chord.lowering.scena_provenance import build_canonical_provenance
 from chord.parser.ast import parse_chord_text
 
 
@@ -162,6 +163,106 @@ def _generate_default_scena(file_ir) -> ScenaIR:
 
 
 
+def canonical_scena_from_file_ir(
+    file_ir: Any,
+    scena_ir: ScenaIR,
+    *,
+    filename: str | None = None,
+) -> CanonicalScena:
+    """Canonicalise a held ScenaIR through the single authoritative chain.
+
+    Shared L1→L2 lowering used by :func:`chord_to_scena` (source entry) and by
+    execution-side context builders that hold a parsed ``ChordFileIR``
+    (ECOS-A WU-6 S7 bypass removal — the routing context consumes the contract
+    chain rather than stopping at L1).
+
+    Pipeline stages and canonical error types (steps 3–7 of ``chord_to_scena``):
+        3. Build Scena Effective IR → ChordIRError
+        4. Build ScenaAST           → ChordIRError
+        5. Validate ScenaAST        → ChordScenaValidationError
+        6. Expand scena             → ChordExpansionError
+        7. Canonicalise scena       → ChordCanonicalisationError
+    """
+    # ── 3. ChordIRError — effective IR ───────────────────────────────────
+    try:
+        registry = _BootstrapRegistry(choruses=dict(file_ir.choruses))
+        stdlib_registry = _load_stdlib_registry_for_bootstrap()
+        effective_ir = EffectiveIRBuilder(file_ir, stdlib_registry=stdlib_registry).build_scena_effective_ir(
+            scena_ir, registry
+        )
+    except Exception as exc:
+        raise ChordIRError(
+            str(exc),
+            filename=filename,
+            underlying=exc,
+        ) from exc
+
+    # ── 4. ChordIRError — ScenaAST mapping ───────────────────────────────
+    try:
+        scena_ast = ScenaAST.from_effective_ir(effective_ir)
+    except Exception as exc:
+        raise ChordIRError(
+            str(exc),
+            filename=filename,
+            underlying=exc,
+        ) from exc
+
+    # ── 5. ChordScenaValidationError ─────────────────────────────────────
+    # registry=None: tool/memory/provider existence checks are out of scope
+    # for this stage (X.5.4.10.A).  Graph integrity is checked in step 4.
+    try:
+        validated = validate_scena(scena_ast, registry=None)
+    except Exception as exc:
+        raise ChordScenaValidationError(
+            str(exc),
+            filename=filename,
+            underlying=exc,
+        ) from exc
+
+    if validated.has_errors:
+        hard_errors = sorted(
+            (err for err in validated.errors if err.severity == "error"),
+            key=lambda e: (e.code, e.message),
+        )
+        messages = "; ".join(
+            f"[{err.code}] {err.message}" for err in hard_errors
+        )
+        raise ChordScenaValidationError(
+            messages,
+            filename=filename,
+            validation_errors=list(hard_errors),
+        )
+
+    # ── 6. ChordExpansionError ───────────────────────────────────────────
+    try:
+        expanded = expand_scena(validated, registry=None)
+    except Exception as exc:
+        raise ChordExpansionError(
+            str(exc),
+            filename=filename,
+            underlying=exc,
+        ) from exc
+
+    # ── 7. ChordCanonicalisationError ────────────────────────────────────
+    try:
+        canonical = canonicalise(expanded)
+    except Exception as exc:
+        raise ChordCanonicalisationError(
+            str(exc),
+            filename=filename,
+            underlying=exc,
+        ) from exc
+
+    # ── Merge provenance + projection evidence (WU-8 I-2/I-3) ────────────
+    # Attached at the L1→L2 boundary: the merged ScenaIR carries H.3.3 merge
+    # evidence and L1-only contract fields that die at the ScenaAST hop.
+    # Provenance is evidence carriage, not canonical form — it never enters
+    # to_dict()/serialise() or the canonical structure hash.
+    canonical = replace(canonical, provenance=build_canonical_provenance(scena_ir))
+
+    return canonical
+
+
 def chord_to_scena(
     source: str,
     *,
@@ -235,77 +336,9 @@ def chord_to_scena(
     else:
         scena_ir = next(iter(file_ir.scenas.values()))
 
-    # ── 3. ChordIRError — effective IR ──────────────────────────────────────
-    try:
-        registry = _BootstrapRegistry(choruses=dict(file_ir.choruses))
-        stdlib_registry = _load_stdlib_registry_for_bootstrap()
-        effective_ir = EffectiveIRBuilder(file_ir, stdlib_registry=stdlib_registry).build_scena_effective_ir(
-            scena_ir, registry
-        )
-    except Exception as exc:
-        raise ChordIRError(
-            str(exc),
-            filename=filename,
-            underlying=exc,
-        ) from exc
-
-    # ── 4. ChordIRError — ScenaAST mapping ──────────────────────────────────
-    try:
-        scena_ast = ScenaAST.from_effective_ir(effective_ir)
-    except Exception as exc:
-        raise ChordIRError(
-            str(exc),
-            filename=filename,
-            underlying=exc,
-        ) from exc
-
-    # ── 5. ChordScenaValidationError ────────────────────────────────────────
-    # registry=None: tool/memory/provider existence checks are out of scope
-    # for this stage (X.5.4.10.A).  Graph integrity is checked in step 4.
-    try:
-        validated = validate_scena(scena_ast, registry=None)
-    except Exception as exc:
-        raise ChordScenaValidationError(
-            str(exc),
-            filename=filename,
-            underlying=exc,
-        ) from exc
-
-    if validated.has_errors:
-        hard_errors = sorted(
-            (err for err in validated.errors if err.severity == "error"),
-            key=lambda e: (e.code, e.message),
-        )
-        messages = "; ".join(
-            f"[{err.code}] {err.message}" for err in hard_errors
-        )
-        raise ChordScenaValidationError(
-            messages,
-            filename=filename,
-            validation_errors=list(hard_errors),
-        )
-
-    # ── 6. ChordExpansionError ───────────────────────────────────────────────
-    try:
-        expanded = expand_scena(validated, registry=None)
-    except Exception as exc:
-        raise ChordExpansionError(
-            str(exc),
-            filename=filename,
-            underlying=exc,
-        ) from exc
-
-    # ── 7. ChordCanonicalisationError ───────────────────────────────────────
-    try:
-        canonical = canonicalise(expanded)
-    except Exception as exc:
-        raise ChordCanonicalisationError(
-            str(exc),
-            filename=filename,
-            underlying=exc,
-        ) from exc
-
-    return canonical
+    # ── 3-7. Effective IR → ScenaAST → validate → expand → canonicalise ──
+    # (single authoritative chain, shared with canonical_scena_from_file_ir)
+    return canonical_scena_from_file_ir(file_ir, scena_ir, filename=filename)
 
 
-__all__ = ["chord_to_scena"]
+__all__ = ["canonical_scena_from_file_ir", "chord_to_scena"]

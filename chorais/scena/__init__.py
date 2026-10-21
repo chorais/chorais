@@ -17,16 +17,6 @@ from chorais.scena.canonical import (
     CanonicalTransition,
     CanonicalVersion,
 )
-from chorais.scena.compiled import (
-    ExecutionMetadata,
-    ExecutionMetadataContract,
-    ExecutionOrigin,
-    ExecutionPlan,
-    ExecutionStage,
-    ExecutionTransition,
-    ExecutionVersion,
-    HaltingRule,
-)
 from chorais.scena.errors import (
     ScenaCanonicalisationError,
     ScenaCompilationError,
@@ -35,13 +25,12 @@ from chorais.scena.errors import (
     ScenaValidationError,
     ScenaVersionError,
 )
-from chorais.scena.expanded import (
+from chorais.scena.expansion.model import (
     ExpandedMetadata,
     ExpandedScena,
     ExpandedStage,
     ExpandedTransition,
     ExpansionOrigin,
-    ExpansionTraceEntry,
 )
 from chorais.scena.types import ScenaSemanticPipeline
 from chorais.scena.validated import (
@@ -118,10 +107,6 @@ __all__ = [
     "CanonicalStage",
     "CanonicalTransition",
     "CanonicalMetadataSchema",
-    "ExecutionPlan",
-    "ExecutionStage",
-    "ExecutionTransition",
-    "ExecutionMetadataContract",
     "ScenaSemanticError",
     "ScenaValidationError",
     "ScenaExpansionError",

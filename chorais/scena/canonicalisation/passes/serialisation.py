@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from chorais.scena.canonical import CanonicalScena
+from chorais.scena.canonical import CanonicalScena, derive_entry_stage
 from chorais.scena.canonicalisation.context import CanonicalisationContext
 from chorais.scena.canonicalisation.ordering import (
     sort_errors,
@@ -17,16 +17,22 @@ def _snapshot(ctx: CanonicalisationContext) -> CanonicalScena:
     """Build a deterministic canonical snapshot from context state.
 
     Ordering is delegated to the shared canonical ordering policy (X.5.3.9).
+    The declared entry stage (WU-2 §2.2 / S10) is derived identically to the
+    final build and the hashing snapshot so the serialised bytes match the
+    canonical form.
     """
+    stages = sort_stages(ctx.canon_stage_index.values())
+    transitions = sort_transitions(ctx.canon_transition_index.values())
     return CanonicalScena(
         name=ctx.expanded.name,
         version=ctx.canon_version,
-        stages=sort_stages(ctx.canon_stage_index.values()),
-        transitions=sort_transitions(ctx.canon_transition_index.values()),
+        stages=stages,
+        transitions=transitions,
         metadata=ctx.canon_metadata,
         trace=sort_trace(ctx.canon_trace),
         hash="",
         errors=sort_errors(ctx.canon_errors),
+        entry_stage=derive_entry_stage(stages, transitions, ctx.canon_metadata),
     )
 
 

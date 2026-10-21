@@ -669,6 +669,26 @@ def _provider_capability_diagnostic(
     )
 
 
+# ECOS-A WU-3D D3: authoritative recovery-action vocabulary, assimilated from
+# the dormant recovery-engine ladder so the vocabulary has one authority.
+# Alignment with RuntimeFailureSemanticsEngine (documented, not behavioural):
+#   FAIL_STOP                     <-> governance-fatal codes (terminal)
+#   DETERMINISTIC_RETRY           <-> operational retryable prefixes
+#   DETERMINISTIC_FALLBACK_ROUTE  <-> provider fallback classes
+#   COMPENSATING_ACTIONS_ONLY     <-> compensation-required outcomes
+RECOVERY_ACTION_FAIL_STOP = "FAIL_STOP"
+RECOVERY_ACTION_DETERMINISTIC_FALLBACK_ROUTE = "DETERMINISTIC_FALLBACK_ROUTE"
+RECOVERY_ACTION_DETERMINISTIC_RETRY = "DETERMINISTIC_RETRY"
+RECOVERY_ACTION_COMPENSATING_ACTIONS_ONLY = "COMPENSATING_ACTIONS_ONLY"
+
+RECOVERY_ACTION_LADDER: tuple[str, ...] = (
+    RECOVERY_ACTION_FAIL_STOP,
+    RECOVERY_ACTION_DETERMINISTIC_FALLBACK_ROUTE,
+    RECOVERY_ACTION_DETERMINISTIC_RETRY,
+    RECOVERY_ACTION_COMPENSATING_ACTIONS_ONLY,
+)
+
+
 class RuntimeFailureSemanticsEngine:
     """Identity-aware runtime failure model for governance, operational, and stasis outcomes."""
 

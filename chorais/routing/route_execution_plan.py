@@ -65,8 +65,13 @@ class ExecutionPhase:
 
 
 @dataclass(frozen=True, slots=True)
-class ExecutionPlan:
-    """Deterministic execution plan for a route."""
+class RouteExecutionPlan:
+    """Deterministic execution plan for a route.
+
+    Renamed from ``ExecutionPlan`` (RET-1 L2/R3) after the retired
+    ``scena.compiled.ExecutionPlan`` family was removed — the routing
+    plan now owns the unambiguous name.
+    """
     
     plan_id: str
     """Unique execution plan identifier."""
@@ -150,7 +155,7 @@ class ExecutionPlan:
         return len(errors) == 0, errors
 
 
-class ExecutionPlanBuilder:
+class RouteExecutionPlanBuilder:
     """Builds deterministic execution plans."""
     
     def __init__(self):
@@ -166,47 +171,47 @@ class ExecutionPlanBuilder:
         self.provenance_sealing_enabled: bool = True
         self.envelope_sealing_enabled: bool = True
     
-    def with_plan_id(self, plan_id: str) -> ExecutionPlanBuilder:
+    def with_plan_id(self, plan_id: str) -> RouteExecutionPlanBuilder:
         """Set plan ID."""
         self.plan_id = plan_id
         return self
     
-    def with_route_id(self, route_id: str) -> ExecutionPlanBuilder:
+    def with_route_id(self, route_id: str) -> RouteExecutionPlanBuilder:
         """Set route ID."""
         self.route_id = route_id
         return self
     
-    def with_partition_count(self, partition_count: int) -> ExecutionPlanBuilder:
+    def with_partition_count(self, partition_count: int) -> RouteExecutionPlanBuilder:
         """Set partition count."""
         self.partition_count = partition_count
         return self
     
-    def with_execution_mode(self, execution_mode: str) -> ExecutionPlanBuilder:
+    def with_execution_mode(self, execution_mode: str) -> RouteExecutionPlanBuilder:
         """Set execution mode."""
         self.execution_mode = execution_mode
         return self
     
-    def enable_determinism_gates(self, enabled: bool = True) -> ExecutionPlanBuilder:
+    def enable_determinism_gates(self, enabled: bool = True) -> RouteExecutionPlanBuilder:
         """Enable/disable determinism gates."""
         self.determinism_gates_enabled = enabled
         return self
     
-    def enable_replay_equivalence(self, enabled: bool = True) -> ExecutionPlanBuilder:
+    def enable_replay_equivalence(self, enabled: bool = True) -> RouteExecutionPlanBuilder:
         """Enable/disable replay equivalence."""
         self.replay_equivalence_enabled = enabled
         return self
     
-    def enable_governance_sealing(self, enabled: bool = True) -> ExecutionPlanBuilder:
+    def enable_governance_sealing(self, enabled: bool = True) -> RouteExecutionPlanBuilder:
         """Enable/disable governance sealing."""
         self.governance_sealing_enabled = enabled
         return self
     
-    def enable_provenance_sealing(self, enabled: bool = True) -> ExecutionPlanBuilder:
+    def enable_provenance_sealing(self, enabled: bool = True) -> RouteExecutionPlanBuilder:
         """Enable/disable provenance sealing."""
         self.provenance_sealing_enabled = enabled
         return self
     
-    def enable_envelope_sealing(self, enabled: bool = True) -> ExecutionPlanBuilder:
+    def enable_envelope_sealing(self, enabled: bool = True) -> RouteExecutionPlanBuilder:
         """Enable/disable envelope sealing."""
         self.envelope_sealing_enabled = enabled
         return self
@@ -217,7 +222,7 @@ class ExecutionPlanBuilder:
         partition_id: str = "",
         payload: Optional[dict[str, Any]] = None,
         timeout_seconds: float = 30.0,
-    ) -> ExecutionPlanBuilder:
+    ) -> RouteExecutionPlanBuilder:
         """Add a phase to the execution plan."""
         phase_index = len(self.phases)
         phase = ExecutionPhase(
@@ -230,11 +235,11 @@ class ExecutionPlanBuilder:
         self.phases.append(phase)
         return self
     
-    def build(self) -> ExecutionPlan:
+    def build(self) -> RouteExecutionPlan:
         """Build the execution plan."""
         phases_tuple = tuple(self.phases)
         
-        return ExecutionPlan(
+        return RouteExecutionPlan(
             plan_id=self.plan_id,
             route_id=self.route_id,
             phases=phases_tuple,
@@ -256,7 +261,7 @@ def build_execution_plan(
     enable_governance_sealing: bool = True,
     enable_provenance_sealing: bool = True,
     enable_envelope_sealing: bool = True,
-) -> ExecutionPlan:
+) -> RouteExecutionPlan:
     """
     Build an execution plan from a route plan.
     
@@ -280,9 +285,9 @@ def build_execution_plan(
         enable_envelope_sealing: Enable envelope sealing
     
     Returns:
-        ExecutionPlan
+        RouteExecutionPlan
     """
-    builder = ExecutionPlanBuilder()
+    builder = RouteExecutionPlanBuilder()
     
     # Generate plan ID from route
     plan_id = f"plan-{route_plan.route_id}"

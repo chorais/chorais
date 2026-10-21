@@ -246,7 +246,7 @@ def deserialise(data: bytes | str) -> CanonicalScena:
 
     return CanonicalScena(
         name=payload.get("name", ""),
-        schema_version=payload.get("schema_version", "1.0.0"),
+        schema_version=payload.get("schema_version", "2.0.0"),
         scena_id=payload.get("scena_id", ""),
         version=_parse_version(payload.get("version")),
         stages=tuple(stages),
@@ -255,6 +255,7 @@ def deserialise(data: bytes | str) -> CanonicalScena:
         trace=trace,
         hash=payload.get("hash", ""),
         errors=errors,
+        entry_stage=payload.get("entry_stage"),
     )
 
 

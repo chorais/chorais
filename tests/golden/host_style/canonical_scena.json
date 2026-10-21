@@ -1,4 +1,5 @@
 {
+  "entry_stage": null,
   "errors": [
     {
       "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
@@ -11,7 +12,7 @@
       "severity": "error"
     }
   ],
-  "hash": "96eb97dd18fccc3a0504a76495bc0a288a9fb76005acb8412505766a40b2e268",
+  "hash": "b3484b072159f7f4be71b5e3eeb7a0197c6933e554fa1f4837de1b2751046c9e",
   "metadata": {
     "errors": [],
     "schema": null,
@@ -19,7 +20,7 @@
   },
   "name": "HostStyle",
   "scena_id": "",
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "stages": [],
   "trace": [
     {

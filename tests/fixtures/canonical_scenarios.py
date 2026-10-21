@@ -15,14 +15,14 @@ SCENARIO_LIBRARY_VERSION: Final[str] = "x4.10.2"
 
 def _core_stages(*, persona_to: str, cluster_to: str) -> list[dict[str, Any]]:
     return [
-        {"name": "ingress", "stage_type": "ingress"},
-        {"name": "safety", "stage_type": "safety"},
-        {"name": "governor", "stage_type": "governor"},
-        {"name": "provider", "stage_type": "provider"},
-        {"name": "memory", "stage_type": "memory"},
-        {"name": "persona", "stage_type": "persona", "metadata": {"transition_to": persona_to}},
-        {"name": "cluster", "stage_type": "cluster", "metadata": {"transition_to": cluster_to}},
-        {"name": "finalize", "stage_type": "finalize"},
+        {"name": "ingress", "phase": "ingress"},
+        {"name": "safety", "phase": "safety"},
+        {"name": "governor", "phase": "governor"},
+        {"name": "provider", "phase": "provider"},
+        {"name": "memory", "phase": "memory"},
+        {"name": "persona", "phase": "persona", "metadata": {"transition_to": persona_to}},
+        {"name": "cluster", "phase": "cluster", "metadata": {"transition_to": cluster_to}},
+        {"name": "finalize", "phase": "finalize"},
     ]
 
 
@@ -68,14 +68,14 @@ HAPPY_PATH_SCENA: Final[dict[str, Any]] = {
 MULTI_TURN_SCENA: Final[dict[str, Any]] = {
     "name": "MultiTurnScena",
     "stages": [
-        {"name": "ingress", "stage_type": "ingress"},
-        {"name": "safety", "stage_type": "safety"},
-        {"name": "governor", "stage_type": "governor"},
-        {"name": "provider", "stage_type": "provider"},
-        {"name": "memory", "stage_type": "memory"},
-        {"name": "persona", "stage_type": "persona", "metadata": {"transition_to": "Persona@Engaged"}},
-        {"name": "cluster", "stage_type": "cluster", "metadata": {"transition_to": "Cluster@Default"}},
-        {"name": "finalize", "stage_type": "finalize"},
+        {"name": "ingress", "phase": "ingress"},
+        {"name": "safety", "phase": "safety"},
+        {"name": "governor", "phase": "governor"},
+        {"name": "provider", "phase": "provider"},
+        {"name": "memory", "phase": "memory"},
+        {"name": "persona", "phase": "persona", "metadata": {"transition_to": "Persona@Engaged"}},
+        {"name": "cluster", "phase": "cluster", "metadata": {"transition_to": "Cluster@Default"}},
+        {"name": "finalize", "phase": "finalize"},
     ],
     "transitions": _core_transitions(),
     "entrypoint": "ingress",
@@ -100,14 +100,14 @@ MULTI_TURN_SCENA: Final[dict[str, Any]] = {
 MULTI_TURN_MULTI_PERSONA_CLUSTER_SCENA: Final[dict[str, Any]] = {
     "name": "MultiTurnMultiPersonaClusterScena",
     "stages": [
-        {"name": "ingress", "stage_type": "ingress"},
-        {"name": "safety", "stage_type": "safety"},
-        {"name": "governor", "stage_type": "governor"},
-        {"name": "provider", "stage_type": "provider"},
-        {"name": "memory", "stage_type": "memory"},
+        {"name": "ingress", "phase": "ingress"},
+        {"name": "safety", "phase": "safety"},
+        {"name": "governor", "phase": "governor"},
+        {"name": "provider", "phase": "provider"},
+        {"name": "memory", "phase": "memory"},
         {
             "name": "persona",
-            "stage_type": "persona",
+            "phase": "persona",
             "metadata": {
                 "transitions": {
                     "default": "Persona@A",
@@ -119,7 +119,7 @@ MULTI_TURN_MULTI_PERSONA_CLUSTER_SCENA: Final[dict[str, Any]] = {
         },
         {
             "name": "cluster",
-            "stage_type": "cluster",
+            "phase": "cluster",
             "metadata": {
                 "transitions": {
                     "default": "Cluster@A",
@@ -129,7 +129,7 @@ MULTI_TURN_MULTI_PERSONA_CLUSTER_SCENA: Final[dict[str, Any]] = {
                 }
             },
         },
-        {"name": "finalize", "stage_type": "finalize"},
+        {"name": "finalize", "phase": "finalize"},
     ],
     "transitions": _core_transitions(),
     "entrypoint": "ingress",
@@ -165,14 +165,14 @@ GOVERNOR_BLOCK_SCENA: Final[dict[str, Any]] = {
     "name": "GovernorBlockScena",
     "metadata": {"governor_policy": "strict"},
     "stages": [
-        {"name": "ingress", "stage_type": "ingress"},
-        {"name": "safety", "stage_type": "safety"},
-        {"name": "governor", "stage_type": "governor", "metadata": {"policy": "strict"}},
-        {"name": "provider", "stage_type": "provider"},
-        {"name": "memory", "stage_type": "memory"},
-        {"name": "persona", "stage_type": "persona", "metadata": {"transition_to": "Persona@Budgeted"}},
-        {"name": "cluster", "stage_type": "cluster", "metadata": {"transition_to": "Cluster@Budgeted"}},
-        {"name": "finalize", "stage_type": "finalize"},
+        {"name": "ingress", "phase": "ingress"},
+        {"name": "safety", "phase": "safety"},
+        {"name": "governor", "phase": "governor", "metadata": {"policy": "strict"}},
+        {"name": "provider", "phase": "provider"},
+        {"name": "memory", "phase": "memory"},
+        {"name": "persona", "phase": "persona", "metadata": {"transition_to": "Persona@Budgeted"}},
+        {"name": "cluster", "phase": "cluster", "metadata": {"transition_to": "Cluster@Budgeted"}},
+        {"name": "finalize", "phase": "finalize"},
     ],
     "transitions": _core_transitions(),
     "entrypoint": "ingress",
@@ -254,14 +254,14 @@ PERSONA_CLUSTER_TRANSITION_SCENA: Final[dict[str, Any]] = {
         }
     },
     "stages": [
-        {"name": "ingress", "stage_type": "ingress"},
-        {"name": "safety", "stage_type": "safety"},
-        {"name": "governor", "stage_type": "governor"},
-        {"name": "provider", "stage_type": "provider"},
-        {"name": "memory", "stage_type": "memory"},
+        {"name": "ingress", "phase": "ingress"},
+        {"name": "safety", "phase": "safety"},
+        {"name": "governor", "phase": "governor"},
+        {"name": "provider", "phase": "provider"},
+        {"name": "memory", "phase": "memory"},
         {
             "name": "persona",
-            "stage_type": "persona",
+            "phase": "persona",
             "metadata": {
                 "transition_from": "default",
                 "transitions": {
@@ -272,7 +272,7 @@ PERSONA_CLUSTER_TRANSITION_SCENA: Final[dict[str, Any]] = {
         },
         {
             "name": "cluster",
-            "stage_type": "cluster",
+            "phase": "cluster",
             "metadata": {
                 "transition_from": "default",
                 "transitions": {
@@ -282,7 +282,7 @@ PERSONA_CLUSTER_TRANSITION_SCENA: Final[dict[str, Any]] = {
                 },
             },
         },
-        {"name": "finalize", "stage_type": "finalize"},
+        {"name": "finalize", "phase": "finalize"},
     ],
     "transitions": _core_transitions(),
     "entrypoint": "ingress",
@@ -303,17 +303,17 @@ CUSTOM_STAGE_SCENA: Final[dict[str, Any]] = {
         "custom:postprocess": 6,
     },
     "stages": [
-        {"name": "preprocess", "stage_type": "custom:preprocess"},
-        {"name": "ingress", "stage_type": "ingress"},
-        {"name": "safety", "stage_type": "safety"},
-        {"name": "governor", "stage_type": "governor"},
-        {"name": "provider", "stage_type": "provider"},
-        {"name": "analytics", "stage_type": "custom:analytics"},
-        {"name": "memory", "stage_type": "memory"},
-        {"name": "persona", "stage_type": "persona", "metadata": {"transition_to": "Persona@Custom"}},
-        {"name": "cluster", "stage_type": "cluster", "metadata": {"transition_to": "Cluster@Custom"}},
-        {"name": "postprocess", "stage_type": "custom:postprocess"},
-        {"name": "finalize", "stage_type": "finalize"},
+        {"name": "preprocess", "phase": "custom:preprocess"},
+        {"name": "ingress", "phase": "ingress"},
+        {"name": "safety", "phase": "safety"},
+        {"name": "governor", "phase": "governor"},
+        {"name": "provider", "phase": "provider"},
+        {"name": "analytics", "phase": "custom:analytics"},
+        {"name": "memory", "phase": "memory"},
+        {"name": "persona", "phase": "persona", "metadata": {"transition_to": "Persona@Custom"}},
+        {"name": "cluster", "phase": "cluster", "metadata": {"transition_to": "Cluster@Custom"}},
+        {"name": "postprocess", "phase": "custom:postprocess"},
+        {"name": "finalize", "phase": "finalize"},
     ],
     "transitions": {
         "preprocess": ["ingress"],
@@ -363,13 +363,13 @@ def _build_long_pipeline_scena() -> dict[str, Any]:
     ]
 
     stages: list[dict[str, Any]] = []
-    for index, (name, stage_type, rank) in enumerate(ordered):
-        stage: dict[str, Any] = {"name": name, "stage_type": stage_type, "order": index}
+    for index, (name, phase, rank) in enumerate(ordered):
+        stage: dict[str, Any] = {"name": name, "phase": phase, "order": index}
         if isinstance(rank, int):
             stage["rank"] = rank
-        if stage_type == "persona":
+        if phase == "persona":
             stage["metadata"] = {"transition_to": "Persona@Stress"}
-        if stage_type == "cluster":
+        if phase == "cluster":
             stage["metadata"] = {"transition_to": "Cluster@Stress"}
         stages.append(stage)
 
@@ -426,14 +426,14 @@ ERROR_STORM_SCENA: Final[dict[str, Any]] = {
     "provider": {"halt_on_error": True},
     "memory": {"halt_on_error": True},
     "stages": [
-        {"name": "ingress", "stage_type": "ingress"},
-        {"name": "safety", "stage_type": "safety"},
-        {"name": "governor", "stage_type": "governor", "metadata": {"policy": "strict"}},
-        {"name": "provider", "stage_type": "provider"},
-        {"name": "memory", "stage_type": "memory"},
-        {"name": "persona", "stage_type": "persona", "metadata": {"transition_to": "Persona@Storm"}},
-        {"name": "cluster", "stage_type": "cluster", "metadata": {"transition_to": "Cluster@Storm"}},
-        {"name": "finalize", "stage_type": "finalize"},
+        {"name": "ingress", "phase": "ingress"},
+        {"name": "safety", "phase": "safety"},
+        {"name": "governor", "phase": "governor", "metadata": {"policy": "strict"}},
+        {"name": "provider", "phase": "provider"},
+        {"name": "memory", "phase": "memory"},
+        {"name": "persona", "phase": "persona", "metadata": {"transition_to": "Persona@Storm"}},
+        {"name": "cluster", "phase": "cluster", "metadata": {"transition_to": "Cluster@Storm"}},
+        {"name": "finalize", "phase": "finalize"},
     ],
     "transitions": _core_transitions(),
     "entrypoint": "ingress",

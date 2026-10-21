@@ -30,8 +30,9 @@ from .runtime_classes import (
     RuntimeStep,
     RuntimeState,
     RuntimeTraceEvent,
+    canonical_error,
+    canonical_payload,
     sort_runtime_trace_events,
-    to_canonical_dict,
 )
 from .runtime_loop_observability import (
     DefaultRuntimeLoopObserver,
@@ -40,6 +41,7 @@ from .runtime_loop_observability import (
 )
 from .runtime_loop_debug import RuntimeLoopDebugCollector, RuntimeLoopDebugSnapshot
 from .stage_executor import StageExecutor
+from .state_transition import StateTransitionEngine, StateTransitionSnapshot
 from .transition_router import TransitionRouter
 
 
@@ -119,6 +121,12 @@ class RuntimeResult:
     canonical_errors: list[CanonicalError]
     observability_report: RuntimeObservabilityReport
     debug_snapshots: list[RuntimeLoopDebugSnapshot] = field(default_factory=list)
+    # ECOS-A WU-6 (A5/D5): canonical digest-chain state advance over the
+    # executed transitions (chorais/runtime/state_transition.py). The loop's
+    # mutable RuntimeState remains adapter-internal and never appears in the
+    # chain — the fold binds the loop-entry state snapshot plus lossless
+    # transition records (predicate kind/expression/raw + priority).
+    state_transition_snapshot: StateTransitionSnapshot | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -201,7 +209,8 @@ class DefaultRuntimeLoop:
 
         entry_stage_id = str(plan.entry_stage_id or "")
         if not entry_stage_id or entry_stage_id not in plan.stages_by_id:
-            error = self._canonical_error(
+            error = canonical_error(
+                origin="runtime",
                 code="runtime.plan.invalid_entrypoint",
                 message=f"Plan entrypoint {entry_stage_id!r} does not exist",
                 metadata={"entry_stage_id": entry_stage_id},
@@ -253,6 +262,13 @@ class DefaultRuntimeLoop:
         state.terminated = False
         runtime_steps = self._require_canonical_runtime_steps(plan=plan, runtime_steps=runtime_steps)
 
+        # ECOS-A WU-6 (A5/D5) canonical state-advance wiring: the digest chain
+        # binds the loop-entry state snapshot (mutable accumulation stays
+        # adapter-internal and never enters hashes) plus the lossless record
+        # of every executed transition.
+        state_transition_entry_state = self._snapshot_runtime_state(state)
+        state_transition_records: list[Any] = []
+
         self._emit_event(
             state,
             trace,
@@ -278,7 +294,8 @@ class DefaultRuntimeLoop:
         while True:
             current_stage_id = state.current_stage_id
             if current_stage_id not in plan.stages_by_id:
-                error = self._canonical_error(
+                error = canonical_error(
+                    origin="runtime",
                     code="runtime.plan.invalid_transition",
                     message=f"Current stage {current_stage_id!r} does not exist in plan",
                     metadata={"stage_id": current_stage_id},
@@ -307,6 +324,8 @@ class DefaultRuntimeLoop:
                     trace=trace,
                     canonical_errors=canonical_errors,
                     debug_snapshots=debug_collector.snapshots(),
+                    state_transition_entry_state=state_transition_entry_state,
+                    state_transition_records=state_transition_records,
                 )
 
             debug_collector.start_stage(current_stage_id, state.logical_time, state)
@@ -394,6 +413,8 @@ class DefaultRuntimeLoop:
                     trace=trace,
                     canonical_errors=canonical_errors,
                     debug_snapshots=debug_collector.snapshots(),
+                    state_transition_entry_state=state_transition_entry_state,
+                    state_transition_records=state_transition_records,
                 )
 
             next_step = self.transition_router.route(
@@ -458,12 +479,15 @@ class DefaultRuntimeLoop:
                     trace=trace,
                     canonical_errors=canonical_errors,
                     debug_snapshots=debug_collector.snapshots(),
+                    state_transition_entry_state=state_transition_entry_state,
+                    state_transition_records=state_transition_records,
                 )
 
             next_stage_id = str(next_step.next_stage_id or "")
             if next_stage_id not in plan.stages_by_id:
                 debug_collector.finish_stage(current_stage_id)
-                error = self._canonical_error(
+                error = canonical_error(
+                    origin="runtime",
                     code="runtime.plan.invalid_transition",
                     message=f"Router selected unknown stage {next_stage_id!r}",
                     metadata={"stage_id": current_stage_id, "next_stage_id": next_stage_id},
@@ -492,15 +516,24 @@ class DefaultRuntimeLoop:
                     trace=trace,
                     canonical_errors=canonical_errors,
                     debug_snapshots=debug_collector.snapshots(),
+                    state_transition_entry_state=state_transition_entry_state,
+                    state_transition_records=state_transition_records,
                 )
 
             debug_collector.finish_stage(current_stage_id)
             state.current_stage_id = next_stage_id
+            self._record_state_transition(
+                plan=plan,
+                from_stage_id=current_stage_id,
+                next_step=next_step,
+                records=state_transition_records,
+            )
 
             governance_metadata = self._effective_governance_metadata(context)
             max_stages = int(governance_metadata.get("max_stages_executed", 100))
             if self._max_stage_limit_checks_enabled() and state.stage_counter > max_stages:
-                error = self._canonical_error(
+                error = canonical_error(
+                    origin="runtime",
                     code="runtime.policy.max_stage_limit_exceeded",
                     message=f"Runtime loop exceeded max_stages_executed={max_stages}",
                     metadata={
@@ -533,6 +566,8 @@ class DefaultRuntimeLoop:
                     trace=trace,
                     canonical_errors=canonical_errors,
                     debug_snapshots=debug_collector.snapshots(),
+                    state_transition_entry_state=state_transition_entry_state,
+                    state_transition_records=state_transition_records,
                 )
 
     def _require_canonical_runtime_steps(
@@ -650,7 +685,7 @@ class DefaultRuntimeLoop:
                 "event_kind": event_kind,
                 "source": "runtime_loop",
                 "logical_time": state.logical_time,
-                "metadata": self._canonical_payload({"stage_id": stage_id, **dict(metadata)}),
+                "metadata": canonical_payload({"stage_id": stage_id, **dict(metadata)}),
             }
         )
 
@@ -672,7 +707,7 @@ class DefaultRuntimeLoop:
             "code": str(error.get("code") or "runtime.router.termination_error"),
             "message": str(error.get("message") or "Router terminated with an error"),
             "origin": str(error.get("origin") or "router"),
-            "metadata": self._canonical_payload(error.get("metadata") if isinstance(error.get("metadata"), Mapping) else {}),
+            "metadata": canonical_payload(error.get("metadata") if isinstance(error.get("metadata"), Mapping) else {}),
         }
 
     def _contains_critical_policy_error(self, errors: list[CanonicalError]) -> bool:
@@ -693,18 +728,77 @@ class DefaultRuntimeLoop:
         trace: list[RuntimeTraceEvent],
         canonical_errors: list[CanonicalError],
         debug_snapshots: list[RuntimeLoopDebugSnapshot],
+        state_transition_entry_state: RuntimeState | None = None,
+        state_transition_records: tuple[Any, ...] | list[Any] = (),
     ) -> RuntimeResult:
+        state_transition_snapshot: StateTransitionSnapshot | None = None
+        if state_transition_entry_state is not None:
+            state_transition_snapshot = StateTransitionEngine().apply(
+                prior_state=state_transition_entry_state,
+                transitions=tuple(state_transition_records),
+            )
         return RuntimeResult(
             status=status,
             final_stage_id=final_stage_id,
             termination_reason=termination_reason,
-            accumulated_outputs=self._canonical_payload(state.accumulated_outputs),
+            accumulated_outputs=canonical_payload(state.accumulated_outputs),
             memory_deltas=self._canonical_memory_deltas(state.memory_deltas),
             trace=sort_runtime_trace_events(trace),
             canonical_errors=[dict(error) for error in canonical_errors],
             observability_report=self.observer.build_report(state),
             debug_snapshots=list(debug_snapshots),
+            state_transition_snapshot=state_transition_snapshot,
         )
+
+    @staticmethod
+    def _snapshot_runtime_state(state: RuntimeState) -> RuntimeState:
+        """Loop-entry state snapshot for the canonical digest chain (A5/D5).
+
+        The snapshot freezes the state as of loop entry so the fold binds
+        pre-execution content only; mutable accumulation during execution
+        never enters hashes or replay surfaces.
+        """
+        return RuntimeState(
+            current_stage_id=state.current_stage_id,
+            logical_time=state.logical_time,
+            stage_counter=state.stage_counter,
+            tool_invocation_counter=state.tool_invocation_counter,
+            recursion_depth=state.recursion_depth,
+            accumulated_outputs=dict(state.accumulated_outputs),
+            memory_deltas={key: list(value) for key, value in state.memory_deltas.items()},
+            stage_locals=dict(state.stage_locals),
+            terminated=state.terminated,
+        )
+
+    @staticmethod
+    def _record_state_transition(
+        *,
+        plan: ExecutablePlan,
+        from_stage_id: str,
+        next_step: NextStep,
+        records: list[Any],
+    ) -> None:
+        """Record the executed transition (lossless carriers) for the chain.
+
+        The selected transition is recovered from the plan graph by the
+        router-attributed ``transition_id`` so the record carries the full
+        predicate IR and priority. A custom router that does not attribute a
+        resolvable transition id contributes no record (the chain covers what
+        the loop can attribute losslessly).
+        """
+        transition_id = str((next_step.routing_metadata or {}).get("transition_id", ""))
+        if not transition_id:
+            return
+        for transition in plan.transition_graph.get(from_stage_id, ()):
+            if transition.transition_id != transition_id:
+                continue
+            # Only complete lossless carriers enter the chain: a transition
+            # without the full predicate-IR + priority carrier set (e.g.
+            # duck-typed plan entries) contributes no record.
+            if not hasattr(transition, "predicate_ir") or not hasattr(transition, "priority"):
+                return
+            records.append(transition)
+            return
 
     def _count_stage_tool_invocations(self, events: list[RuntimeTraceEvent]) -> int:
         return sum(1 for event in events if event.get("event_kind") == "tool_invocation")
@@ -720,26 +814,12 @@ class DefaultRuntimeLoop:
         return sum(1 for event in events if event.get("event_kind") == "policy_violation")
 
     def _canonical_memory_deltas(self, payload: Mapping[str, Any]) -> dict[str, list[dict[str, Any]]]:
-        canonical = self._canonical_payload(payload)
+        canonical = canonical_payload(payload)
         return {
             str(stage_id): [dict(item) for item in deltas]
             for stage_id, deltas in canonical.items()
             if isinstance(deltas, list)
         }
-
-    def _canonical_error(self, *, code: str, message: str, metadata: Mapping[str, Any]) -> CanonicalError:
-        return {
-            "severity": "error",
-            "code": code,
-            "message": message,
-            "origin": "runtime",
-            "metadata": self._canonical_payload(metadata),
-        }
-
-    def _canonical_payload(self, payload: Any) -> dict[str, Any]:
-        if isinstance(payload, Mapping):
-            return to_canonical_dict({"value": payload})["value"]
-        return {"value": payload}
 
 
 __all__ = [

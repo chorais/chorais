@@ -28,6 +28,19 @@ class ScenaExecutionContext:
     observability_config: Mapping[str, Any]
     """Observability configuration."""
 
+    canonical_scena: Any | None = None
+    """L2 canonical artefact (ECOS-A WU-6 S7 bypass removal).
+
+    Built through the single authoritative chain
+    (``chord.bootstrap.chord_to_scena.canonical_scena_from_file_ir``) so the
+    execution context consumes the contract chain instead of stopping at L1.
+    ``None`` when the chain could not canonicalise the scena; the failure is
+    recorded in ``canonical_scena_error`` rather than swallowed.
+    """
+
+    canonical_scena_error: str | None = None
+    """Reason ``canonical_scena`` is absent (chain failure evidence)."""
+
 
 @dataclass(frozen=True, slots=True)
 class PersonaExecutionContext:
@@ -76,6 +89,22 @@ class ScenaBuilder:
         
         scena_ir = file_ir.scenas[scena_key]
         
+        # WU-6 (S7): derive the L2 canonical artefact through the single
+        # authoritative chain so the context no longer bypasses
+        # ast→validated→expanded→canonical. Best-effort: a chain failure is
+        # recorded as explicit evidence (``canonical_scena_error``) instead of
+        # failing context construction — the routing surface is advisory and
+        # the execution spine (run_chord_source) re-derives the chain and
+        # surfaces the same failure class at its own step.
+        canonical_scena: Any | None = None
+        canonical_scena_error: str | None = None
+        try:
+            from chord.bootstrap.chord_to_scena import canonical_scena_from_file_ir
+
+            canonical_scena = canonical_scena_from_file_ir(file_ir, scena_ir)
+        except Exception as exc:
+            canonical_scena_error = f"{type(exc).__name__}: {exc}"
+        
         return ScenaExecutionContext(
             scena_ir=scena_ir,
             file_ir=file_ir,
@@ -88,6 +117,8 @@ class ScenaBuilder:
                 "registry": True,
                 "routing": True,
             },
+            canonical_scena=canonical_scena,
+            canonical_scena_error=canonical_scena_error,
         )
     
     def extract_scena_metadata(

@@ -5,7 +5,7 @@ import hashlib
 import json
 from typing import Any, Mapping
 
-from chord.pipeline_v2.types import EffectiveScenaIRv2, ScenaIRv2
+from chorais.persona.ir_surface import PersonaScenaIRSurface
 
 
 def _canonical_json(payload: Mapping[str, Any]) -> str:
@@ -148,7 +148,7 @@ class CapabilityResolution:
 class CapabilityBindings:
     persona_binding: Mapping[str, Any]
     scena_binding: Mapping[str, Any]
-    ir_v2_binding: Mapping[str, Any]
+    ir_binding: Mapping[str, Any]
 
 
 class PersonaCapabilityResolutionEngine:
@@ -159,8 +159,8 @@ class PersonaCapabilityResolutionEngine:
         *,
         persona_metadata: Mapping[str, Any] | None,
         scena_invocations: tuple[Mapping[str, Any], ...] | None,
-        ir_v2: ScenaIRv2 | None,
-        effective_ir_v2: EffectiveScenaIRv2 | None,
+        ir: PersonaScenaIRSurface | None,
+        effective_ir: PersonaScenaIRSurface | None,
         distributed_metadata: Mapping[str, Any] | None,
     ) -> tuple[CapabilityInference, ...]:
         inferred: list[CapabilityInference] = []
@@ -196,45 +196,45 @@ class PersonaCapabilityResolutionEngine:
                     )
                 )
 
-        if ir_v2 is not None:
-            if _as_string(ir_v2.capability.capability_id):
+        if ir is not None:
+            if _as_string(ir.capability.capability_id):
                 inferred.append(
                     CapabilityInference(
-                        capability_id=ir_v2.capability.capability_id.strip(),
-                        source="ir_v2.capability",
-                        evidence="ir_v2.capability.capability_id",
-                        metadata={"provider_candidates": list(ir_v2.capability.provider_candidates)},
+                        capability_id=ir.capability.capability_id.strip(),
+                        source="ir.capability",
+                        evidence="ir.capability.capability_id",
+                        metadata={"provider_candidates": list(ir.capability.provider_candidates)},
                     )
                 )
-            for stage in sorted(ir_v2.stages, key=lambda item: (item.source_order, item.id, item.name)):
+            for stage in sorted(ir.stages, key=lambda item: (item.source_order, item.id, item.name)):
                 for invocation in sorted(stage.invocations, key=lambda item: (item.source_order, item.kind, item.target)):
                     inferred.append(
                         CapabilityInference(
                             capability_id=f"{invocation.kind}.{invocation.target}",
-                            source="ir_v2.invocation",
+                            source="ir.invocation",
                             evidence=f"{stage.id}:{invocation.target}",
                             metadata={"stage_id": stage.id},
                         )
                     )
 
-        if effective_ir_v2 is not None:
-            if _as_string(effective_ir_v2.capability.capability_id):
+        if effective_ir is not None:
+            if _as_string(effective_ir.capability.capability_id):
                 inferred.append(
                     CapabilityInference(
-                        capability_id=effective_ir_v2.capability.capability_id.strip(),
-                        source="effective_ir_v2.capability",
-                        evidence="effective_ir_v2.capability.capability_id",
-                        metadata={"provider_candidates": list(effective_ir_v2.capability.provider_candidates)},
+                        capability_id=effective_ir.capability.capability_id.strip(),
+                        source="effective_ir.capability",
+                        evidence="effective_ir.capability.capability_id",
+                        metadata={"provider_candidates": list(effective_ir.capability.provider_candidates)},
                     )
                 )
-            dist = effective_ir_v2.metadata.extra.get("distributed") if isinstance(effective_ir_v2.metadata.extra, dict) else None
+            dist = effective_ir.metadata.extra.get("distributed") if isinstance(effective_ir.metadata.extra, dict) else None
             distributed_hint = _as_mapping(dist).get("capability_hints")
             for hint in _as_string_tuple(distributed_hint):
                 inferred.append(
                     CapabilityInference(
                         capability_id=hint,
-                        source="effective_ir_v2.metadata",
-                        evidence="effective_ir_v2.metadata.extra.distributed.capability_hints",
+                        source="effective_ir.metadata",
+                        evidence="effective_ir.metadata.extra.distributed.capability_hints",
                         metadata={},
                     )
                 )
@@ -376,8 +376,8 @@ class PersonaCapabilityResolutionEngine:
         *,
         resolution: CapabilityResolution,
         scena_invocations: tuple[Mapping[str, Any], ...] | None,
-        ir_v2: ScenaIRv2 | None,
-        effective_ir_v2: EffectiveScenaIRv2 | None,
+        ir: PersonaScenaIRSurface | None,
+        effective_ir: PersonaScenaIRSurface | None,
     ) -> CapabilityBindings:
         resolved_ids = tuple(item.identity.capability_id for item in resolution.ordered_capabilities)
 
@@ -422,18 +422,18 @@ class PersonaCapabilityResolutionEngine:
 
         provider_candidates: tuple[str, ...] = ()
         capability_id = resolved_ids[0] if resolved_ids else ""
-        if ir_v2 is not None:
-            if ir_v2.capability.provider_candidates:
-                provider_candidates = tuple(sorted(set(ir_v2.capability.provider_candidates)))
-            if _as_string(ir_v2.capability.capability_id):
-                capability_id = ir_v2.capability.capability_id.strip()
-        if effective_ir_v2 is not None:
-            if effective_ir_v2.capability.provider_candidates:
-                provider_candidates = tuple(sorted(set(effective_ir_v2.capability.provider_candidates)))
-            if _as_string(effective_ir_v2.capability.capability_id):
-                capability_id = effective_ir_v2.capability.capability_id.strip()
+        if ir is not None:
+            if ir.capability.provider_candidates:
+                provider_candidates = tuple(sorted(set(ir.capability.provider_candidates)))
+            if _as_string(ir.capability.capability_id):
+                capability_id = ir.capability.capability_id.strip()
+        if effective_ir is not None:
+            if effective_ir.capability.provider_candidates:
+                provider_candidates = tuple(sorted(set(effective_ir.capability.provider_candidates)))
+            if _as_string(effective_ir.capability.capability_id):
+                capability_id = effective_ir.capability.capability_id.strip()
 
-        ir_v2_binding = _canonicalize_map(
+        ir_binding = _canonicalize_map(
             {
             "capability": {
                 "capability_id": capability_id,
@@ -458,7 +458,7 @@ class PersonaCapabilityResolutionEngine:
         return CapabilityBindings(
             persona_binding=persona_binding,
             scena_binding=scena_binding,
-            ir_v2_binding=ir_v2_binding,
+            ir_binding=ir_binding,
         )
 
     def resolve(
@@ -469,15 +469,15 @@ class PersonaCapabilityResolutionEngine:
         context_metadata: Mapping[str, Any] | None,
         persona_metadata: Mapping[str, Any] | None,
         scena_invocations: tuple[Mapping[str, Any], ...] | None,
-        ir_v2: ScenaIRv2 | None,
-        effective_ir_v2: EffectiveScenaIRv2 | None,
+        ir: PersonaScenaIRSurface | None,
+        effective_ir: PersonaScenaIRSurface | None,
         distributed_metadata: Mapping[str, Any] | None,
     ) -> tuple[CapabilityResolution, CapabilityBindings]:
         inferred = self.infer_capabilities(
             persona_metadata=persona_metadata,
             scena_invocations=scena_invocations,
-            ir_v2=ir_v2,
-            effective_ir_v2=effective_ir_v2,
+            ir=ir,
+            effective_ir=effective_ir,
             distributed_metadata=distributed_metadata,
         )
         resolution = self.resolve_capabilities(
@@ -489,8 +489,8 @@ class PersonaCapabilityResolutionEngine:
         bindings = self.build_bindings(
             resolution=resolution,
             scena_invocations=scena_invocations,
-            ir_v2=ir_v2,
-            effective_ir_v2=effective_ir_v2,
+            ir=ir,
+            effective_ir=effective_ir,
         )
         return resolution, bindings
 

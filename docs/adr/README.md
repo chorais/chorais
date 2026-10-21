@@ -28,6 +28,13 @@ Use ADRs when you need to understand why a design or governance decision exists,
 - [ADR-0091 Persona EBNF/ANTLR Coupling](ADR-0091-persona-ebnf-antlr-coupling.md)
 - [ADR-0092 Ownership Boundaries and Cognition Delegation](ADR-0092-ownership-boundaries-and-cognition-delegation.md)
 - [ADR-0093 Engine Boundary Architecture and Protocol (EBA-P)](ADR-0093-engine-boundary-architecture-and-protocol.md)
+- [ADR-0094 Unified Stage & Action Semantic Contract](ADR-0094-unified-stage-action-semantic-contract.md)
+- [ADR-0095 Semantic Resolution Domains](ADR-0095-semantic-resolution-domains.md)
+- [ADR-0096 Deterministic Selection & Identity Freeze](ADR-0096-deterministic-selection-identity-freeze.md)
+- [ADR-0097 RegistryHub Architectural Role](ADR-0097-registryhub-architectural-role.md)
+- [ADR-0098 Semantic Resolution Participation Model](ADR-0098-semantic-resolution-participation-model.md)
+- [ADR-0099 Common Resolution Vocabulary](ADR-0099-common-resolution-vocabulary.md)
+- [ADR-0100 Architectural Identity Model](ADR-0100-architectural-identity-model.md)
 
 ## Related Categories
 

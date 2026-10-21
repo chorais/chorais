@@ -16,20 +16,20 @@ from chorais.orchestrator.models import (
 from chorais.providers.models import ProviderResponse
 
 
-def _stage(name: str, stage_type: str, order: int) -> OrchestratorStage:
-    return OrchestratorStage(name=name, stage_type=stage_type, order=order)
+def _stage(name: str, phase: str, order: int) -> OrchestratorStage:
+    return OrchestratorStage(name=name, phase=phase, order=order)
 
 
 def _result(
     name: str,
-    stage_type: str,
+    phase: str,
     order: int,
     success: bool,
     output=None,
     errors=(),
 ) -> OrchestratorStageResult:
     return OrchestratorStageResult(
-        stage=_stage(name, stage_type, order),
+        stage=_stage(name, phase, order),
         is_success=success,
         output=output,
         errors=errors,

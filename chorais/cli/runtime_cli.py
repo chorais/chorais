@@ -44,7 +44,7 @@ from chorais.runtime.admissibility import (
 )
 from chorais.runtime.canon_confidence import compute_canon_confidence
 from chorais.runtime.diagnostics import RuntimeDiagnosticsCollector
-from chorais.runtime.drift_detection_framework import (
+from chorais.runtime.drift_detection import (
     DriftContext,
     DriftDetectionCoordinator,
     DriftSeverity,

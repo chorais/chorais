@@ -1,9 +1,9 @@
 {
   "canonical_scena": {
-    "fingerprint": "35e1077568f6f3da2f42af6bd29c5966506f5353c5ebcaf875619218f41b7c93",
-    "hash": "e1b798633a2b5c4d0546943a28ae7c4b12c35f81bf9a4b88ac1d23a35add3a7a",
+    "fingerprint": "2120313f47202e336480a434419e82ab2abff37a2d2ca65f9b1ed89bf4334b44",
+    "hash": "e08412731f8c4e68eda82633737b1fbcf7e3e5360d0d208ff7232f81ecfa1dd1",
     "name": "Simple",
-    "schema_version": "1.0.0",
+    "schema_version": "2.0.0",
     "stage_ids": [
       "stage_Start"
     ],
@@ -47,7 +47,7 @@
   },
   "runtime_result": {
     "final_stage_id": "stage_Start",
-    "fingerprint": "a7b0bd8934ed5aa05a8d80c7812b00b9d90bad7e6b57d9f24df7154792ff32b5",
+    "fingerprint": "9b32b6e228a7d010778a36faa7aabe9fca8657f9c2d730409b21bb58b7b7360f",
     "status": "terminated",
     "termination_reason": "normal_no_transitions",
     "trace_event_count": 11,

@@ -1,4 +1,5 @@
 {
+  "entry_stage": "stage_Init",
   "errors": [
     {
       "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
@@ -81,7 +82,7 @@
       "severity": "error"
     }
   ],
-  "hash": "46ac4e42bb9354d699ccaaba894424395e4299e1c716612e38117ba3e125ca87",
+  "hash": "43126d78039c17595d62ed7163a80b777062bf8ead23ef5d89df68583771d035",
   "metadata": {
     "errors": [],
     "schema": null,
@@ -89,33 +90,8 @@
   },
   "name": "Multi",
   "scena_id": "",
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "stages": [
-    {
-      "config": {
-        "invocations": [],
-        "kind": "custom",
-        "source_order": 2,
-        "stage_id": "done__2",
-        "transitions": []
-      },
-      "id": "stage_Done",
-      "index": 0,
-      "inputs": [],
-      "metadata": {
-        "errors": [],
-        "schema": null,
-        "values": {}
-      },
-      "name": "Done",
-      "origin": {
-        "path": "stages.Done",
-        "source_name": null,
-        "source_type": "ast"
-      },
-      "outputs": [],
-      "type": "custom"
-    },
     {
       "config": {
         "invocations": [
@@ -141,7 +117,7 @@
         ]
       },
       "id": "stage_Init",
-      "index": 1,
+      "index": 0,
       "inputs": [],
       "metadata": {
         "errors": [],
@@ -188,7 +164,7 @@
         ]
       },
       "id": "stage_Process",
-      "index": 2,
+      "index": 1,
       "inputs": [],
       "metadata": {
         "errors": [],
@@ -198,6 +174,31 @@
       "name": "Process",
       "origin": {
         "path": "stages.Process",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
+    },
+    {
+      "config": {
+        "invocations": [],
+        "kind": "custom",
+        "source_order": 2,
+        "stage_id": "done__2",
+        "transitions": []
+      },
+      "id": "stage_Done",
+      "index": 2,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "Done",
+      "origin": {
+        "path": "stages.Done",
         "source_name": null,
         "source_type": "ast"
       },
@@ -233,7 +234,7 @@
   "trace": [
     {
       "details": {
-        "ast_path": "stages[0]",
+        "ast_path": "stages[2]",
         "expansion_name": null,
         "final_keys": [],
         "from_path": null,
@@ -260,7 +261,7 @@
     },
     {
       "details": {
-        "ast_path": "stages[1]",
+        "ast_path": "stages[0]",
         "expansion_name": null,
         "final_keys": [],
         "from_path": null,
@@ -287,7 +288,7 @@
     },
     {
       "details": {
-        "ast_path": "stages[2]",
+        "ast_path": "stages[1]",
         "expansion_name": null,
         "final_keys": [],
         "from_path": null,
@@ -487,7 +488,7 @@
         "source_type": "ast"
       },
       "to": "Process",
-      "type": "goto"
+      "type": "always"
     },
     {
       "condition": "is_done",

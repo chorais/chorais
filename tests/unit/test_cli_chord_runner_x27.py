@@ -66,39 +66,12 @@ class TestChordRunner:
         """Test successful validation."""
         mock_load.return_value = "chord_source"
         mock_parse.return_value = ({"valid": True}, {"valid": True})
-        
+
         runner = ChordRunner()
         is_valid, error = runner.validate("test.chord")
-        
+
         assert is_valid
         assert error is None
-    
-    @patch("chorais.cli.chord_runner.ChordRunner._load_chord")
-    @patch("chorais.cli.chord_runner.ChordRunner._parse_ir")
-    @patch("chorais.cli.chord_runner.ChordRunner._route_execution")
-    def test_debug_plan(self, mock_route, mock_parse, mock_load):
-        """Test debug plan generation."""
-        mock_load.return_value = "chord_source"
-        mock_parse.return_value = ({"nodes": []}, {"personas": []})
-        
-        mock_decision = MagicMock()
-        mock_decision.route_id = "route-001"
-        mock_decision.route_score = 0.95
-        mock_decision.governance_approval = True
-        mock_decision.registry_consistent = True
-        mock_decision.provenance_sealed = True
-        mock_decision.envelope_hash = "hash123"
-        mock_decision.execution_plan = MagicMock()
-        mock_decision.execution_plan.to_canonical_dict.return_value = {}
-        mock_route.return_value = mock_decision
-        
-        runner = ChordRunner()
-        plan = runner.debug_plan("test.chord")
-        
-        assert "scena_ir" in plan
-        assert "persona_ir" in plan
-        assert "routing_decision" in plan
-        assert "execution_plan" in plan
 
 
 class TestChordRunResult:

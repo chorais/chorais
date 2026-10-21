@@ -24,7 +24,7 @@ class ScenaSemanticPipeline(NamedTuple):
     validated: Any  # ValidatedScena
     expanded: Any  # ExpandedScena
     canonical: Any  # CanonicalScena
-    compiled: Any  # ExecutionPlan
+    compiled: Any  # executable plan produced by the authoritative lowering path
 
     @classmethod
     def from_ast(cls, ast: Any) -> ScenaSemanticPipeline:

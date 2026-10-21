@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Authority** | Calum (figurativelycthulhu), HITL-3 / Batch M |
+| **Authority** | figurativelycthulhu, HITL-3 / Batch M |
 | **Executor** | Zed (GC) |
 | **Date** | 2026-10-02 |
 | **Tranche** | M.5.4.B — Provider Execution Corpus |

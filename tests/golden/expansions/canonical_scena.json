@@ -1,4 +1,5 @@
 {
+  "entry_stage": "stage_Source",
   "errors": [
     {
       "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
@@ -41,7 +42,7 @@
       "severity": "error"
     }
   ],
-  "hash": "8e36a9822d76621dd06818f2c43ec19db85698ed3ffcdd93b711d36bdf33c038",
+  "hash": "6a79b2bd4ff27c97c727853063356ec27a4ef6afcf39dd8f886ea2f63da67274",
   "metadata": {
     "errors": [],
     "schema": null,
@@ -49,33 +50,8 @@
   },
   "name": "Expansions",
   "scena_id": "",
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "stages": [
-    {
-      "config": {
-        "invocations": [],
-        "kind": "custom",
-        "source_order": 1,
-        "stage_id": "sink__1",
-        "transitions": []
-      },
-      "id": "stage_Sink",
-      "index": 0,
-      "inputs": [],
-      "metadata": {
-        "errors": [],
-        "schema": null,
-        "values": {}
-      },
-      "name": "Sink",
-      "origin": {
-        "path": "stages.Sink",
-        "source_name": null,
-        "source_type": "ast"
-      },
-      "outputs": [],
-      "type": "custom"
-    },
     {
       "config": {
         "invocations": [
@@ -101,7 +77,7 @@
         ]
       },
       "id": "stage_Source",
-      "index": 1,
+      "index": 0,
       "inputs": [],
       "metadata": {
         "errors": [],
@@ -116,12 +92,37 @@
       },
       "outputs": [],
       "type": "custom"
+    },
+    {
+      "config": {
+        "invocations": [],
+        "kind": "custom",
+        "source_order": 1,
+        "stage_id": "sink__1",
+        "transitions": []
+      },
+      "id": "stage_Sink",
+      "index": 1,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "Sink",
+      "origin": {
+        "path": "stages.Sink",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
     }
   ],
   "trace": [
     {
       "details": {
-        "ast_path": "stages[0]",
+        "ast_path": "stages[1]",
         "expansion_name": null,
         "final_keys": [],
         "from_path": null,
@@ -148,7 +149,7 @@
     },
     {
       "details": {
-        "ast_path": "stages[1]",
+        "ast_path": "stages[0]",
         "expansion_name": null,
         "final_keys": [],
         "from_path": null,
@@ -251,7 +252,7 @@
         "source_type": "ast"
       },
       "to": "Sink",
-      "type": "goto"
+      "type": "always"
     }
   ],
   "version": {

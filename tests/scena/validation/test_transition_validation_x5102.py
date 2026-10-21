@@ -61,9 +61,9 @@ class TestX5102EndpointValidation(unittest.TestCase):
         self.assertIn("SCENA_TRANSITION_UNKNOWN_TO_STAGE", [e.code for e in result.errors])
 
     def test_transition_between_different_stage_types_is_legal(self) -> None:
-        # J.3 4B.2 governance clarification (2026-09-22): transition legality is by
-        # membership in the allowed-kind set, not kind equality. A persona -> cluster
-        # transition is legal; SCENA_TRANSITION_TYPE_MISMATCH no longer exists.
+        # J.3 4B.2 governance clarification (2026-09-22): transition legality is
+        # by edge kind, not kind equality. A persona -> cluster transition is
+        # legal; SCENA_TRANSITION_TYPE_MISMATCH no longer exists.
         stages = (_stage("a", "persona"), _stage("b", "cluster"))
         ast = _ast(stages, (_transition("a", "b"),))
         result = ValidationEngine.default_engine().run(ast)
@@ -71,9 +71,24 @@ class TestX5102EndpointValidation(unittest.TestCase):
         self.assertNotIn("SCENA_TRANSITION_TYPE_MISMATCH", codes)
         self.assertNotIn("SCENA_TRANSITION_ILLEGAL", codes)
 
-    def test_illegal_transition_non_persona_cluster(self) -> None:
+    def test_provider_stage_transitions_are_legal(self) -> None:
+        # A3/R5 (WU-2 §4.1; ADR-0094 Open Item 2): "provider" is a retained
+        # stage category and never gates a transition — the old category-
+        # membership legality set flagged provider→X edges (recorded defect).
         stages = (_stage("a", "provider"), _stage("b", "provider"))
         ast = _ast(stages, (_transition("a", "b"),))
+        result = ValidationEngine.default_engine().run(ast)
+        self.assertNotIn("SCENA_TRANSITION_ILLEGAL", [e.code for e in result.errors])
+
+    def test_illegal_transition_kind_is_flagged(self) -> None:
+        # A3/R5: edge-kind legality — unknown authored kinds are illegal.
+        stages = (_stage("a", "persona"), _stage("b", "persona"))
+        ast = _ast(stages, (_transition("a", "b"),))
+        # Hand-build the AST transition with an out-of-vocabulary kind.
+        from chorais.scena.ast import TransitionAST as _T
+
+        bad = _T(from_="a", to="b", kind="bogus")
+        ast = _ast(stages, (bad,))
         result = ValidationEngine.default_engine().run(ast)
         self.assertIn("SCENA_TRANSITION_ILLEGAL", [e.code for e in result.errors])
 
@@ -193,9 +208,11 @@ class TestX5102Determinism(unittest.TestCase):
         )
         ast = _ast(stages, transitions)
         result = ValidationEngine.default_engine().run(ast)
+        # WU-2 §2.2 (S8): authored position is the ordering intent — the
+        # (from_, to) pair is only a deterministic tie-break.
         self.assertEqual(
             [(t.from_, t.to) for t in result.transitions],
-            [("a", "b"), ("a", "c"), ("b", "c")],
+            [("b", "c"), ("a", "c"), ("a", "b")],
         )
 
     def test_error_ordering_stable(self) -> None:
@@ -225,9 +242,10 @@ class TestX5102ContextAttachment(unittest.TestCase):
         ast = _ast(stages, transitions)
         ctx = ValidationContext.for_ast(ast)
         TransitionValidationPass().run(ctx)
+        # WU-2 §2.2 (S8): authored order preserved.
         self.assertEqual(
             list(ctx.transition_index.keys()),
-            ["a:b", "b:a"],
+            ["b:a", "a:b"],
         )
 
 

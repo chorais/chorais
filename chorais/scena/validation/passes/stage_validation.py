@@ -120,7 +120,7 @@ class StageValidationPass(ValidationPass):
         seen_names: set[str] = set()
         validated_stages: list[ValidatedStage] = []
 
-        for stage in ctx.ast.stages:
+        for position, stage in enumerate(ctx.ast.stages):
             stage_errors: list[ScenaValidationError] = []
 
             # 1) Stage name validation
@@ -326,6 +326,12 @@ class StageValidationPass(ValidationPass):
                     config=resolved_config,
                     metadata=validated_metadata,
                     schema=schema,
+                    # WU-2 §2.2 (S8): explicit authored order wins, else authored position.
+                    source_order=(
+                        stage.order
+                        if isinstance(stage.order, int) and stage.order >= 0
+                        else position
+                    ),
                 )
             )
 

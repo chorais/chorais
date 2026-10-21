@@ -145,6 +145,7 @@
           "overlays": [],
           "semantic_path": "stages.typed"
         },
+        "source_order": 0,
         "type": "provider"
       }
     ],

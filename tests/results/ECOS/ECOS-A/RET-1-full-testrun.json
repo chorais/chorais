@@ -1,0 +1,32 @@
+{
+  "summary": {
+    "total_tests": 1239,
+    "total_executed": 18456,
+    "passed": 18454,
+    "failed": 2,
+    "timeout": 0,
+    "skipped": 17,
+    "errors": 0,
+    "pass_rate_percent": 100.0,
+    "total_duration_sec": 241.44
+  },
+  "results": [
+    {
+      "test_file": "tests/mvp/test_xm8_lockdown.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 5.41,
+      "error_message": "61 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    },
+    {
+      "test_file": "tests/unit/test_hitl_3_batch_m_s7_cli_mode_b_unit.py",
+      "test_name": "<multiple>",
+      "status": "failed",
+      "duration_sec": 2.41,
+      "error_message": "1 test(s) failed",
+      "suggestion": "Check assertion errors and test logic"
+    }
+  ],
+  "status": "fail"
+}

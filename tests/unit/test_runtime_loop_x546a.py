@@ -137,6 +137,80 @@ class TestRuntimeLoopX546A(unittest.TestCase):
         self.assertEqual(result.final_stage_id, "s2")
         self.assertEqual(result.termination_reason, "no_outgoing_transitions")
 
+    def test_state_transition_snapshot_carries_predicate_and_priority(self) -> None:
+        # WU-6 A5/D2/D5: the executed state advance folds the canonical
+        # digest chain over lossless transition records — predicate kind,
+        # expression and priority are preserved in the chain records.
+        stages = (
+            ExecutableStage(stage_id="s1", stage_kind="prompt", payload={}),
+            ExecutableStage(stage_id="s2", stage_kind="prompt", payload={}),
+            ExecutableStage(stage_id="s3", stage_kind="prompt", payload={}),
+        )
+        transition_graph = {
+            "s1": (
+                ExecutableTransition(
+                    transition_id="s1:s2:1",
+                    from_stage_id="s1",
+                    to_stage_id="s2",
+                    predicate_ir=PredicateIR(kind="conditional", expression="p_true"),
+                    priority=1,
+                ),
+            ),
+            "s2": (
+                ExecutableTransition(
+                    transition_id="s2:s3:0",
+                    from_stage_id="s2",
+                    to_stage_id="s3",
+                    predicate_ir=PredicateIR(kind="always"),
+                    priority=0,
+                ),
+            ),
+            "s3": (),
+        }
+        loop = DefaultRuntimeLoop(
+            stage_executor=RecordingStageExecutor(),
+            transition_router=DefaultTransitionRouter(
+                predicate_evaluator=RecordingPredicateEvaluator({"p_true": True})
+            ),
+        )
+        plan = self._plan(stages, transition_graph)
+        run_kwargs = {
+            "context": self._context(),
+            "plan": plan,
+            "state": RuntimeState(current_stage_id="s1"),
+            "runtime_steps": self._runtime_steps(plan),
+        }
+
+        result = loop.run(**run_kwargs)
+
+        self.assertEqual(result.status, "terminated")
+        snapshot = result.state_transition_snapshot
+        self.assertIsNotNone(snapshot)
+        self.assertEqual(len(snapshot.records), 2)
+        self.assertEqual(snapshot.records[0].predicate_kind, "conditional")
+        self.assertEqual(snapshot.records[0].predicate_expression, "p_true")
+        self.assertEqual(snapshot.records[0].priority, 1)
+        self.assertEqual(snapshot.records[1].predicate_kind, "always")
+        self.assertEqual(snapshot.records[1].priority, 0)
+        self.assertEqual(snapshot.state["current_stage_id"], "s3")
+        self.assertEqual(snapshot.state["stage_counter"], 2)
+        self.assertEqual(len(snapshot.transition_digests), 2)
+        for digest in snapshot.transition_digests:
+            self.assertRegex(digest, r"^[0-9a-f]{64}$")
+
+        # The chain is deterministic across runs and independent of mutable
+        # accumulation (the fold binds the loop-entry state snapshot).
+        second = DefaultRuntimeLoop(
+            stage_executor=RecordingStageExecutor(),
+            transition_router=DefaultTransitionRouter(
+                predicate_evaluator=RecordingPredicateEvaluator({"p_true": True})
+            ),
+        ).run(**run_kwargs)
+        self.assertEqual(
+            second.state_transition_snapshot.transition_digests,
+            snapshot.transition_digests,
+        )
+
     def test_predicate_branching_routes_deterministically(self) -> None:
         stages = (
             ExecutableStage(stage_id="s1", stage_kind="prompt", payload={}),

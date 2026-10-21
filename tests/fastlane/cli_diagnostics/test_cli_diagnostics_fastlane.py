@@ -105,6 +105,12 @@ def test_snapshot_scena_ir_and_effective_ir_dumps_are_stable() -> None:
     ir_payload = _extract_json_payload(ir_output)
     eff_payload = _extract_json_payload(eff_output)
 
-    assert _digest(scena_payload) == "a661e297f5608c701d7ee83d46fed54fcb5fef79455cb2becb78406b833b0b69"
+    # WU-8 (I-2/I-3): the canonical scena diagnostic dump carries the
+    # provenance evidence block (merge evidence + C1 hashed projection
+    # records); the governed canonical form (to_dict/serialise/hash) is
+    # unchanged — golden_ingestion/x5004 pin that. Only this diagnostic
+    # fingerprint moved: 761d0865… -> 3b1782e0… (Expected Pin Drift, AD-10
+    # precedent; reconciliation deferred to programme-close per E3).
+    assert _digest(scena_payload) == "3b1782e0c89ca4b99282e25ff3b32931ae37f08bfc42034e4eb1c2f7cf96064a"
     assert _digest(ir_payload) == "4d87a0c38483d7b5fa81775cc237ed2bba783c0c07c8e929cca92079e564953c"
     assert _digest(eff_payload) == "97b47cb28f8b627013202e6d4193e1f7df76f89dba201c8db9aac87b74556a40"

@@ -165,7 +165,7 @@ Potential Documentation Directories
 
 Potential Historical Artefacts
 
-- conversation_history/
+- history root/
 
 Potential Validation Directories
 
@@ -237,7 +237,7 @@ Where should Fugue obtain historical context from?
 
 Examples:
 
-- conversation_history/
+- history root/
 - session logs
 - decision logs
 - architecture journals
@@ -443,7 +443,7 @@ Draft State
     .fugue/state/
 
 Active Tranche Records
-    conversation_history/
+    history root/
     docs/design/
 
 Ratified Records
@@ -530,7 +530,7 @@ Documentation
     docs/
 
 History
-    conversation_history/
+    history root/
 
 Validation
     tests/

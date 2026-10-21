@@ -9,7 +9,15 @@ from __future__ import annotations
 
 import copy
 from typing import Dict, List, Optional, Any
-from chord.ir.types import ScenaIR, StageIR, TransitionIR
+from chord.ir.types import (
+    MemoryConfigIR,
+    MetadataIR,
+    ProviderConfigIR,
+    SafetyConfigIR,
+    ScenaIR,
+    StageIR,
+    TransitionIR,
+)
 
 
 class ScenaMergeError(Exception):
@@ -182,7 +190,11 @@ class ScenaMerger:
             if fragment.run and fragment.run.name:
                 merged_run = fragment.run
 
-            # Merge Stages
+            # Merge Stages — duplicate stage names across fragments resolve
+            # last-wins (H.3.1): the winning fragment's StageIR wholesale
+            # replaces the earlier one (fresh deep copy, never aliased to
+            # either input); the override is traced below via override_map /
+            # inheritance_traces and origins point at the winning fragment.
             for stage_id, stage in fragment.stages.items():
                 if stage.name in merged_stages:
                     override_map[f"stages.{stage.name}"] = frag_id
@@ -197,7 +209,10 @@ class ScenaMerger:
                 for transition in merged_stages[stage.name].transitions:
                     transition.origin = frag_id
 
-        # Build new ScenaIR
+        # Build new ScenaIR.  The shallow copy carries over last-fragment
+        # fields wholesale; every block this merger produces is replaced with
+        # a fresh object below, so no input fragment is ever aliased or
+        # mutated (WU-8 I-1 / X4 remediation).
         merged_scena = copy.copy(fragments[-1])
         merged_scena.version = version
         merged_scena.extends = extends
@@ -215,22 +230,15 @@ class ScenaMerger:
         }
         merged_scena.conflicts = conflicts
         merged_scena.inheritance_traces = inheritance_traces
-        merged_scena.merge_report = {
-            "parent_chain": parent_chain,
-            "fragment_order": fragment_order,
-            "override_map": override_map
-        }
-        merged_scena.conflicts = conflicts
-        merged_scena.inheritance_traces = inheritance_traces
 
-        if merged_scena.metadata:
-            merged_scena.metadata.values = merged_metadata
-        if merged_scena.providers:
-            merged_scena.providers.values = merged_providers
-        if merged_scena.memory:
-            merged_scena.memory.values = merged_memory
-        if merged_scena.safety:
-            merged_scena.safety.values = merged_safety
+        # WU-8 I-1 / X4: blocks are fresh objects built from the merged dicts
+        # and assigned unconditionally — merged values survive even when the
+        # last fragment carries no block, and input fragments are never
+        # mutated through shared block objects.
+        merged_scena.metadata = MetadataIR(values=dict(merged_metadata))
+        merged_scena.providers = ProviderConfigIR(values=dict(merged_providers))
+        merged_scena.memory = MemoryConfigIR(values=dict(merged_memory))
+        merged_scena.safety = SafetyConfigIR(values=dict(merged_safety))
         if merged_run:
             merged_scena.run = merged_run
 

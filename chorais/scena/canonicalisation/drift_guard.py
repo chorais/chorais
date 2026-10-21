@@ -15,7 +15,7 @@ import re
 from dataclasses import replace
 from typing import Any
 
-from chorais.scena.canonical import CanonicalError, CanonicalScena
+from chorais.scena.canonical import CanonicalError, CanonicalScena, derive_entry_stage
 from chorais.scena.canonicalisation.context import CanonicalisationContext
 from chorais.scena.canonicalisation.hashing import compute_hash
 from chorais.scena.canonicalisation.ordering import (
@@ -70,15 +70,18 @@ def _fail_drift(ctx: CanonicalisationContext, pass_name: str, reason: str, detai
 
 
 def _hashless_snapshot(ctx: CanonicalisationContext) -> CanonicalScena:
+    stages = sort_stages(ctx.canon_stage_index.values())
+    transitions = sort_transitions(ctx.canon_transition_index.values())
     return CanonicalScena(
         name=ctx.expanded.name,
         version=ctx.canon_version,
-        stages=sort_stages(ctx.canon_stage_index.values()),
-        transitions=sort_transitions(ctx.canon_transition_index.values()),
+        stages=stages,
+        transitions=transitions,
         metadata=ctx.canon_metadata,
         trace=sort_trace(ctx.canon_trace),
         hash="",
         errors=sort_errors(ctx.canon_errors),
+        entry_stage=derive_entry_stage(stages, transitions, ctx.canon_metadata),
     )
 
 
@@ -151,6 +154,7 @@ def assert_post_pass_invariants(ctx: CanonicalisationContext, pass_name: str) ->
             "trace",
             "hash",
             "errors",
+            "entry_stage",
         }
         observed = set(payload.keys())
         if observed != expected_keys:

@@ -376,6 +376,7 @@ class InheritanceResolutionPass:
                 metadata=ExpandedMetadata(values=metadata, origin=next_metadata_origin),
                 origin=next_origin,
                 index=stage.index,
+                source_order=stage.source_order,
             ),
             True,
             merged_fields,
@@ -599,6 +600,7 @@ class InheritanceResolutionPass:
                 metadata=ExpandedMetadata(values=metadata, origin=next_metadata_origin),
                 origin=next_origin,
                 index=child.index,
+                source_order=child.source_order,
             ),
             merged_fields,
         )
@@ -676,6 +678,7 @@ class InheritanceResolutionPass:
                 metadata=ExpandedMetadata(values=metadata, origin=next_metadata_origin),
                 origin=next_origin,
                 index=child.index,
+                source_order=child.source_order,
             )
             ctx.set_transition(updated)
             ctx.add_trace(

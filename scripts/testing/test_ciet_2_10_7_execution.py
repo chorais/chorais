@@ -565,7 +565,7 @@ ZERO_DRIFT confirmed across all components and runs.
 
 **Acceptance Status:** ✅ ACCEPTED (ZERO_DRIFT)
 """
-        Path("conversation_history/CIET-2.10/presence-observability-surface-report.md").write_text(report)
+        Path(".fugue/history/CIET-2.10/presence-observability-surface-report.md").write_text(report)
     
     def _generate_manifest(self):
         """Generate presence-observability-manifest.md."""
@@ -660,7 +660,7 @@ produce identical hashes across all nodes and runs.
 
 **Manifest Status:** ✅ COMPLETE
 """
-        Path("conversation_history/CIET-2.10/presence-observability-manifest.md").write_text(manifest)
+        Path(".fugue/history/CIET-2.10/presence-observability-manifest.md").write_text(manifest)
     
     def _generate_drift_report(self):
         """Generate presence-observability-drift-report.md."""
@@ -772,7 +772,7 @@ All observability operations produce identical results.
 
 **Acceptance Status:** ✅ PASS (ZERO_DRIFT)
 """
-        Path("conversation_history/CIET-2.10/presence-observability-drift-report.md").write_text(report)
+        Path(".fugue/history/CIET-2.10/presence-observability-drift-report.md").write_text(report)
 
 
 def main():

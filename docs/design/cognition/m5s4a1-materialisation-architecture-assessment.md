@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Authority | Calum (figurativelycthulhu) |
+| Authority | figurativelycthulhu |
 | Executor | Zed (GC) |
 | Date | 2026-10-02 |
 | Tranche | M.5.4.A-1 (sub-tranche of M.5.4.A) |

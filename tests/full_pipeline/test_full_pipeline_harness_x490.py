@@ -92,7 +92,7 @@ class TestFullPipelineHarnessX490(unittest.TestCase):
             path.write_text(__import__("json").dumps(scena), encoding="utf-8")
             loaded = load_scena(
                 path,
-                custom_stages=[{"name": "analytics", "stage_type": "custom:analytics", "rank": 4}],
+                custom_stages=[{"name": "analytics", "phase": "custom:analytics", "rank": 4}],
                 scena_policies={"orchestrator_response_mode": "structured"},
             )
 
@@ -105,9 +105,9 @@ class TestFullPipelineHarnessX490(unittest.TestCase):
 name: MainScena
 stages:
   - name: ingress
-    stage_type: ingress
+    phase: ingress
   - name: finalize
-    stage_type: finalize
+    phase: finalize
 transitions:
   ingress: [finalize]
   finalize: []

@@ -1,0 +1,6 @@
+manifest version: X.M.8  status: locked
+locked_surfaces: {'documentation_version': 'X.M.8', 'ebnf_version': 'HITL-3-BATCH-M', 'governance_metadata_version': 'X.M.3', 'grammar_version': 'HITL-3-BATCH-M', 'ir_version': 'X.M.3', 'runtime_surface_version': 'X.M.4', 'scena_version': 'X.M.3', 'test_corpus_version': 'X.M.8'}
+pinned files: 405
+matching: 405
+stale (hash drift): 0
+missing: 0

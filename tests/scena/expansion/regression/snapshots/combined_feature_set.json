@@ -289,6 +289,7 @@
           "overlays": [],
           "semantic_path": "stages.base"
         },
+        "source_order": 0,
         "type": "provider"
       },
       {
@@ -325,6 +326,7 @@
           "overlays": [],
           "semantic_path": "stages.derived"
         },
+        "source_order": 0,
         "type": "provider"
       },
       {
@@ -368,6 +370,7 @@
           ],
           "semantic_path": "stages.ingest"
         },
+        "source_order": 0,
         "type": "provider"
       },
       {
@@ -405,6 +408,7 @@
           "overlays": [],
           "semantic_path": "stages.ingest.uses.macro_a[0].body.stages.a"
         },
+        "source_order": 0,
         "type": "provider"
       },
       {
@@ -443,6 +447,7 @@
           "overlays": [],
           "semantic_path": "stages.ingest.uses.macro_a[0].body.stages.a.uses.macro_b[0].body.stages.b"
         },
+        "source_order": 0,
         "type": "provider"
       }
     ],
@@ -1291,6 +1296,7 @@
           "overlays": [],
           "semantic_path": "transitions.ingest->derived"
         },
+        "source_order": 0,
         "to": "derived"
       },
       {
@@ -1323,6 +1329,7 @@
           "overlays": [],
           "semantic_path": "stages.ingest.uses.macro_a[0].body.transitions[0]"
         },
+        "source_order": 0,
         "to": "ingest__macro_a__1__a"
       },
       {
@@ -1357,6 +1364,7 @@
           "overlays": [],
           "semantic_path": "stages.ingest.uses.macro_a[0].body.stages.a.uses.macro_b[0].body.transitions[0]"
         },
+        "source_order": 0,
         "to": "ingest__macro_a__1__a__macro_b__1__b"
       }
     ],

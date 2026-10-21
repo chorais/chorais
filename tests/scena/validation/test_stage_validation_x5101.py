@@ -264,7 +264,8 @@ class TestX5101Determinism(unittest.TestCase):
             _stage("mid", "provider"),
         ))
         validated = ValidationEngine.default_engine().run(ast)
-        self.assertEqual([s.name for s in validated.stages], ["alpha", "mid", "zeta"])
+        # WU-2 §2.2 (S8): authored declaration order is the ordering intent.
+        self.assertEqual([s.name for s in validated.stages], ["zeta", "alpha", "mid"])
 
     def test_error_ordering_stable(self) -> None:
         ast = _ast((_stage("1bad", "totally_unknown"), _stage("1bad", "totally_unknown")))
@@ -287,8 +288,10 @@ class TestX5101ContextAttachment(unittest.TestCase):
         ast = _ast((_stage("zeta", "provider"), _stage("alpha", "provider")))
         ctx = ValidationContext.for_ast(ast)
         StageValidationPass().run(ctx)
-        self.assertEqual([s.name for s in ctx.validated_stages], ["alpha", "zeta"])
-        self.assertEqual(ctx.stage_index, {"alpha": 0, "zeta": 1})
+        # WU-2 §2.2 (S8): authored position is the ordering intent — zeta was
+        # authored first, so it keeps index 0 (name is only a tie-break).
+        self.assertEqual([s.name for s in ctx.validated_stages], ["zeta", "alpha"])
+        self.assertEqual(ctx.stage_index, {"zeta": 0, "alpha": 1})
 
 
 if __name__ == "__main__":

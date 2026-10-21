@@ -1,4 +1,5 @@
 {
+  "entry_stage": "stage_extract",
   "errors": [
     {
       "code": "SCENA_EXPANSION_FAILURE",
@@ -18,7 +19,7 @@
       "severity": "warning"
     }
   ],
-  "hash": "6db4893eaed6e2f7974fc7a7995e681cb0998b8919d07f3835da07ced9b77ef2",
+  "hash": "f39a6e355f65831a9b2697773c2bdf1650cd5b84d23c89970a88ec74c0227fc4",
   "metadata": {
     "errors": [],
     "schema": null,
@@ -32,7 +33,7 @@
   },
   "name": "x537_fixture",
   "scena_id": "",
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "stages": [
     {
       "config": {

@@ -13,7 +13,6 @@ from typing import Any, Mapping, Optional
 
 from chord.bootstrap.chord_to_scena import chord_to_scena
 from chord.bootstrap.run_chord import run_chord_source
-from chord.pipeline_v2 import compile_scena_ir_v2
 from chorais.cli.logging import (
     CliLogger,
     ExecutionLog,
@@ -158,35 +157,6 @@ class ChordRunner:
             # R-A(c) M.2.1 (D-6 unmask): failure identity surfaces explicitly.
             return False, f"{type(exc).__name__}: {exc}"
     
-    def debug_plan(self, chord_path: str, cluster_state: Optional[Mapping[str, Any]] = None) -> Mapping[str, Any]:
-        """
-        Debug execution plan for a chord file.
-        
-        Args:
-            chord_path: Path to chord file
-            cluster_state: Optional cluster state for routing
-            
-        Returns:
-            Debug information
-        """
-        chord_source = self._load_chord(chord_path)
-        scena_ir, persona_ir = self._parse_ir(chord_source)
-        routing_decision = self._route_execution(scena_ir, persona_ir, cluster_state or {})
-        
-        return {
-            "scena_ir": scena_ir,
-            "persona_ir": persona_ir,
-            "routing_decision": {
-                "route_id": routing_decision.route_id,
-                "route_score": routing_decision.route_score,
-                "governance_approval": routing_decision.governance_approval,
-                "registry_consistent": routing_decision.registry_consistent,
-                "provenance_sealed": routing_decision.provenance_sealed,
-                "envelope_hash": routing_decision.envelope_hash,
-            },
-            "execution_plan": routing_decision.execution_plan.to_canonical_dict() if routing_decision.execution_plan else {},
-        }
-    
     def _load_chord(self, chord_path: str) -> str:
         """Load chord source from file."""
         path = Path(chord_path)
@@ -196,16 +166,21 @@ class ChordRunner:
         return path.read_text(encoding="utf-8")
     
     def _parse_ir(self, chord_source: str) -> tuple[Mapping[str, Any], Mapping[str, Any]]:
-        """Parse chord source to IR."""
-        # First compile to scena IR
-        scena_ir = compile_scena_ir_v2(chord_to_scena(chord_source))
-        
+        """Parse chord source to the authoritative canonical scena surface.
+
+        Re-pointed in RET-1 (item E/G): the dormant pipeline_v2 compile step
+        (which always raised on CanonicalScena) is replaced by the
+        authoritative lowering output — ``chord_to_scena`` canonicalised to a
+        mapping.
+        """
+        scena_ir = to_canonical_dict(chord_to_scena(chord_source))
+
         # Parse persona IR (placeholder - will be enriched by persona routing layer)
         persona_ir = {
             "source": chord_source[:100],  # Abbreviated for now
             "compiled": True,
         }
-        
+
         return scena_ir, persona_ir
     
     def _route_execution(

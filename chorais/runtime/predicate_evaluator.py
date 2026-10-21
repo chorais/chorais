@@ -10,6 +10,7 @@ from .runtime_classes import (
     CanonicalError,
     PersonaRuntimeContext,
     RuntimeState,
+    canonical_error,
     to_canonical_dict,
 )
 
@@ -53,10 +54,6 @@ class DefaultPredicateEvaluator:
                 result = {"value": True, "details": {"kind": "always"}}
                 self._emit_debug(predicate_ir=predicate_ir, stage_id=stage_id, result=result)
                 return result
-            if predicate_ir.kind == "never":
-                result = {"value": False, "details": {"kind": "never"}}
-                self._emit_debug(predicate_ir=predicate_ir, stage_id=stage_id, result=result)
-                return result
             if predicate_ir.kind == "error":
                 result = {"value": False, "details": {"kind": "error"}}
                 self._emit_debug(predicate_ir=predicate_ir, stage_id=stage_id, result=result)
@@ -84,10 +81,14 @@ class DefaultPredicateEvaluator:
             return result
         except Exception as exc:
             node = self._normalise_expression_node(predicate_ir)
-            error = self._canonical_error(
-                stage_id=stage_id,
+            metadata: dict[str, Any] = {"stage_id": stage_id}
+            if isinstance(node, Mapping):
+                metadata["ir_node"] = dict(node)
+            error = canonical_error(
+                code="runtime.router.predicate_evaluation_error",
+                origin="predicate_evaluator",
                 message=str(exc) or exc.__class__.__name__,
-                ir_node=node if isinstance(node, Mapping) else None,
+                metadata=metadata,
             )
             result = {
                 "value": False,
@@ -280,24 +281,6 @@ class DefaultPredicateEvaluator:
         if isinstance(value, Mapping):
             return value
         raise ValueError(f"field {field!r} must be an object")
-
-    def _canonical_error(
-        self,
-        *,
-        stage_id: str,
-        message: str,
-        ir_node: Mapping[str, Any] | None,
-    ) -> CanonicalError:
-        metadata: dict[str, Any] = {"stage_id": stage_id}
-        if ir_node is not None:
-            metadata["ir_node"] = dict(ir_node)
-        return {
-            "severity": "error",
-            "code": "runtime.router.predicate_evaluation_error",
-            "origin": "predicate_evaluator",
-            "message": message,
-            "metadata": to_canonical_dict({"value": metadata})["value"],
-        }
 
     def _expression_type(self, node: Mapping[str, Any]) -> str:
         if "op" in node:

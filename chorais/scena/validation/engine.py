@@ -48,14 +48,21 @@ def _build_validated_scena(ctx: ValidationContext) -> ValidatedScena:
             ValidatedStage(
                 name=stage.name,
                 type=stage.type,
+                index=position,
                 config=dict(stage.config) if stage.config else {},
                 metadata=(
                     ValidatedMetadata(values=dict(stage.metadata.values))
                     if stage.metadata
                     else None
                 ),
+                # WU-2 §2.2 (S8): authored position is the fallback ordering intent.
+                source_order=(
+                    stage.order
+                    if isinstance(stage.order, int) and stage.order >= 0
+                    else position
+                ),
             )
-            for stage in ast.stages
+            for position, stage in enumerate(ast.stages)
         )
 
     if ctx.validated_transitions:
@@ -72,8 +79,16 @@ def _build_validated_scena(ctx: ValidationContext) -> ValidatedScena:
                     if transition.metadata
                     else None
                 ),
+                source_order=(
+                    transition.metadata.values.get("source_order")
+                    if transition.metadata
+                    and isinstance(transition.metadata.values.get("source_order"), int)
+                    and not isinstance(transition.metadata.values.get("source_order"), bool)
+                    and transition.metadata.values.get("source_order") >= 0
+                    else position
+                ),
             )
-            for transition in ast.transitions
+            for position, transition in enumerate(ast.transitions)
         )
 
     if ctx.validated_overlays:

@@ -290,7 +290,7 @@ def build_custom_stage_handlers(
         context: Any,
         namespace: str,
         *,
-        stage_type: str,
+        phase: str,
         input_text: str,
         output: str,
         extra: dict[str, Any] | None = None,
@@ -298,7 +298,7 @@ def build_custom_stage_handlers(
         target = context.metadata.setdefault(namespace, {})
         target["call_count"] = target.get("call_count", 0) + 1
         target["custom_stage"] = namespace.split(":", 1)[-1]
-        target["stage_type"] = stage_type
+        target["phase"] = phase
         target["input_text"] = input_text
         target["output"] = output
         target["timestamp"] = getattr(getattr(context, "timestamp", None), "isoformat", lambda: "")()
@@ -306,21 +306,21 @@ def build_custom_stage_handlers(
             target.update(extra)
 
     def analytics_handler(context: Any, stage: Any, signal: Any) -> dict[str, Any]:
-        key = f"custom:{getattr(stage, 'stage_type', 'custom:analytics')}"
+        key = f"custom:{getattr(stage, 'phase', 'custom:analytics')}"
         if failures.should_fail(key):
             raise RuntimeError(failures.message_for(key))
         calls.append("custom:analytics")
         custom_meta = context.metadata.setdefault("custom_stages", {})
         output = str(CUSTOM_ANALYTICS_OUTPUT["output"])
         custom_meta[stage.name] = {
-            "stage_type": stage.stage_type,
+            "phase": stage.phase,
             "input_text": signal.text,
             "output": output,
         }
         _record_custom_namespace(
             context,
             "custom:analytics",
-            stage_type=stage.stage_type,
+            phase=stage.phase,
             input_text=signal.text,
             output=output,
         )
@@ -328,26 +328,26 @@ def build_custom_stage_handlers(
         return {
             "is_success": True,
             "stage": stage.name,
-            "stage_type": stage.stage_type,
+            "phase": stage.phase,
             "analytics": output,
         }
 
     def preprocess_handler(context: Any, stage: Any, signal: Any) -> dict[str, Any]:
-        key = f"custom:{getattr(stage, 'stage_type', 'custom:preprocess')}"
+        key = f"custom:{getattr(stage, 'phase', 'custom:preprocess')}"
         if failures.should_fail(key):
             raise RuntimeError(failures.message_for(key))
         calls.append("custom:preprocess")
         output = str(CUSTOM_PREPROCESS_OUTPUT["output"])
         custom_meta = context.metadata.setdefault("custom_stages", {})
         custom_meta[stage.name] = {
-            "stage_type": stage.stage_type,
+            "phase": stage.phase,
             "input_text": signal.text,
             "output": output,
         }
         _record_custom_namespace(
             context,
             "custom:preprocess",
-            stage_type=stage.stage_type,
+            phase=stage.phase,
             input_text=signal.text,
             output=output,
         )
@@ -355,26 +355,26 @@ def build_custom_stage_handlers(
         return {
             "is_success": True,
             "stage": stage.name,
-            "stage_type": stage.stage_type,
+            "phase": stage.phase,
             "preprocess": output,
         }
 
     def postprocess_handler(context: Any, stage: Any, signal: Any) -> dict[str, Any]:
-        key = f"custom:{getattr(stage, 'stage_type', 'custom:postprocess')}"
+        key = f"custom:{getattr(stage, 'phase', 'custom:postprocess')}"
         if failures.should_fail(key):
             raise RuntimeError(failures.message_for(key))
         calls.append("custom:postprocess")
         output = str(CUSTOM_POSTPROCESS_OUTPUT["output"])
         custom_meta = context.metadata.setdefault("custom_stages", {})
         custom_meta[stage.name] = {
-            "stage_type": stage.stage_type,
+            "phase": stage.phase,
             "input_text": signal.text,
             "output": output,
         }
         _record_custom_namespace(
             context,
             "custom:postprocess",
-            stage_type=stage.stage_type,
+            phase=stage.phase,
             input_text=signal.text,
             output=output,
         )
@@ -385,12 +385,12 @@ def build_custom_stage_handlers(
         return {
             "is_success": True,
             "stage": stage.name,
-            "stage_type": stage.stage_type,
+            "phase": stage.phase,
             "postprocess": output,
         }
 
     def transition_hint_handler(context: Any, stage: Any, signal: Any) -> dict[str, Any]:
-        key = f"custom:{getattr(stage, 'stage_type', 'custom:transition_hint')}"
+        key = f"custom:{getattr(stage, 'phase', 'custom:transition_hint')}"
         if failures.should_fail(key):
             raise RuntimeError(failures.message_for(key))
         calls.append("custom:transition_hint")
@@ -401,7 +401,7 @@ def build_custom_stage_handlers(
             "source": "custom_stage",
         }
         custom_meta[stage.name] = {
-            "stage_type": stage.stage_type,
+            "phase": stage.phase,
             "input_text": signal.text,
             "transition_hint": hint,
             "output": "transition_hint_ok",
@@ -410,7 +410,7 @@ def build_custom_stage_handlers(
         return {
             "is_success": True,
             "stage": stage.name,
-            "stage_type": stage.stage_type,
+            "phase": stage.phase,
             "transition_hint": hint,
         }
 

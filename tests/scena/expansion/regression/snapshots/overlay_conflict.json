@@ -212,6 +212,7 @@
           ],
           "semantic_path": "stages.target"
         },
+        "source_order": 0,
         "type": "provider"
       }
     ],

@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from string import Formatter
 from typing import Any, Mapping, Protocol
 
+from .error_registry import classify_recoverability
 from .executable_plan import ExecutableTransition, PredicateIR, StagePolicy, ToolPolicy
 from .memory_adapter import MemoryAdapterProtocol
 from .memory_governance import DefaultMemoryGovernanceEnforcer, MemoryGovernanceEnforcerProtocol
@@ -20,6 +21,8 @@ from .runtime_classes import (
     StageResult,
     ToolInvocationRequest,
     ToolInvocationResult,
+    canonical_error,
+    canonical_payload,
     sort_runtime_trace_events,
     to_canonical_dict,
 )
@@ -55,7 +58,7 @@ class DefaultStageExecutor:
             return self._result_from_error(
                 state=state,
                 stage_id=stage_id,
-                error=self._canonical_error(
+                error=canonical_error(
                     code="runtime.stage.unknown_stage",
                     message=f"Stage {stage_id!r} does not exist in the executable plan",
                     origin="stage_executor",
@@ -95,7 +98,7 @@ class DefaultStageExecutor:
             try:
                 result = self._execute_stage(context, plan, state, stage)
             except Exception as exc:
-                error = self._canonical_error(
+                error = canonical_error(
                     code="runtime.stage.unexpected_exception",
                     message=str(exc) or exc.__class__.__name__,
                     origin="stage_executor",
@@ -129,7 +132,7 @@ class DefaultStageExecutor:
         self._record_circuit_breaker_outcome(plan, state, stage_id, result)
 
         if result.outputs:
-            state.accumulated_outputs[stage_id] = self._canonical_payload(result.outputs)
+            state.accumulated_outputs[stage_id] = canonical_payload(result.outputs)
         if result.errors:
             state.accumulated_outputs["__last_error__"] = result.errors[-1]
 
@@ -169,7 +172,7 @@ class DefaultStageExecutor:
         if stage_type == "custom":
             return self._execute_custom_stage(stage)
 
-        error = self._canonical_error(
+        error = canonical_error(
             code="runtime.stage.unsupported_stage_type",
             message=f"Unsupported stage type {stage_type!r}",
             origin="stage_executor",
@@ -263,7 +266,7 @@ class DefaultStageExecutor:
             return self._result_from_error(
                 state,
                 stage.stage_id,
-                self._canonical_error(
+                canonical_error(
                     code="runtime.stage.tool_ids_missing",
                     message="ToolStage requires at least one tool_id",
                     origin="stage_executor",
@@ -276,7 +279,7 @@ class DefaultStageExecutor:
             return self._result_from_error(
                 state,
                 stage.stage_id,
-                self._canonical_error(
+                canonical_error(
                     code="runtime.stage.parallel_tools_unsupported",
                     message="ToolStage only supports sequential execution",
                     origin="stage_executor",
@@ -382,7 +385,7 @@ class DefaultStageExecutor:
             return self._result_from_error(
                 state,
                 stage.stage_id,
-                self._canonical_error(
+                canonical_error(
                     code="runtime.stage.predicate_missing",
                     message=f"Predicate ref {predicate_ref!r} could not be resolved",
                     origin="stage_executor",
@@ -406,7 +409,7 @@ class DefaultStageExecutor:
             stage_id=stage.stage_id,
             metadata={"predicate_ref": predicate_ref, "output_key": output_key},
         )
-        return StageResult(status="success", outputs={output_key: self._canonical_payload(result)}, events=events)
+        return StageResult(status="success", outputs={output_key: canonical_payload(result)}, events=events)
 
     def _execute_composite_stage(
         self,
@@ -424,7 +427,7 @@ class DefaultStageExecutor:
             return self._result_from_error(
                 state,
                 stage.stage_id,
-                self._canonical_error(
+                canonical_error(
                     code="runtime.stage.recursion_limit_exceeded",
                     message="CompositeStage recursion depth exceeded governance limit",
                     origin="stage_executor",
@@ -442,7 +445,7 @@ class DefaultStageExecutor:
         try:
             for sub_stage_id in sub_stage_ids:
                 sub_result = self.execute(context, plan, state, sub_stage_id)
-                outputs[sub_stage_id] = self._canonical_payload(sub_result.outputs)
+                outputs[sub_stage_id] = canonical_payload(sub_result.outputs)
                 tool_results.extend(sub_result.tool_results)
                 errors.extend(sub_result.errors)
                 events.extend(sub_result.events)
@@ -508,7 +511,7 @@ class DefaultStageExecutor:
         input_error_key = str(config.get("input_error_key") or "__last_error__")
         incoming = state.accumulated_outputs.get(input_error_key) or state.accumulated_outputs.get("__last_error__")
         if not isinstance(incoming, Mapping):
-            incoming = self._canonical_error(
+            incoming = canonical_error(
                 code="runtime.stage.missing_error_context",
                 message="ErrorStage requires an incoming canonical error",
                 origin="stage_executor",
@@ -727,7 +730,7 @@ class DefaultStageExecutor:
         )
         if not bool(getattr(decision, "allowed", False)):
             canonical_errors = tuple(getattr(decision, "canonical_errors", ()) or ())
-            error = dict(canonical_errors[0]) if canonical_errors else self._canonical_error(
+            error = dict(canonical_errors[0]) if canonical_errors else canonical_error(
                 code="runtime.policy.memory_operation_disallowed",
                 message="Memory operation blocked by governance",
                 origin="memory_governance",
@@ -905,7 +908,7 @@ class DefaultStageExecutor:
             elif operation == "delete":
                 key = str(payload.get("key") or "")
                 if not hasattr(self.memory_adapter, "delete"):
-                    return None, self._canonical_error(
+                    return None, canonical_error(
                         code="runtime.memory.delete_failed",
                         message="Memory adapter does not support delete",
                         origin="memory_adapter",
@@ -920,14 +923,14 @@ class DefaultStageExecutor:
                     except TypeError:
                         result = delete_method(scope, key, context)
             else:
-                return None, self._canonical_error(
+                return None, canonical_error(
                     code="runtime.memory.invalid_operation",
                     message=f"Unsupported memory operation {operation!r}",
                     origin="stage_executor",
                     metadata={"scope": scope, "operation": operation, "stage_id": stage_id},
                 )
         except Exception as exc:
-            return None, self._canonical_error(
+            return None, canonical_error(
                 code=f"runtime.memory.{operation}_failed",
                 message=str(exc) or exc.__class__.__name__,
                 origin="memory_adapter",
@@ -937,7 +940,7 @@ class DefaultStageExecutor:
         if hasattr(result, "success") and hasattr(result, "canonical_errors"):
             if not bool(getattr(result, "success", False)):
                 canonical_errors = tuple(getattr(result, "canonical_errors", ()) or ())
-                error = dict(canonical_errors[0]) if canonical_errors else self._canonical_error(
+                error = dict(canonical_errors[0]) if canonical_errors else canonical_error(
                     code=f"runtime.memory.{operation}_failed",
                     message=f"Memory {operation} failed",
                     origin="memory_adapter",
@@ -1101,7 +1104,7 @@ class DefaultStageExecutor:
             raw_code = str(raw_error.get("code") or "runtime.tool.error")
             raw_message = str(raw_error.get("message") or "Tool invocation failed")
             raw_metadata = raw_error.get("metadata") if isinstance(raw_error.get("metadata"), Mapping) else {}
-            error = self._canonical_error(
+            error = canonical_error(
                 code=raw_code,
                 message=raw_message,
                 origin=raw_origin,
@@ -1111,6 +1114,9 @@ class DefaultStageExecutor:
                     "provider_id": request.provider_id,
                     "error": raw_error,
                     "upstream_metadata": dict(raw_metadata) if isinstance(raw_metadata, Mapping) else {},
+                    # T2 (WU-7): additive recoverability classification of the projected
+                    # canonical error code — evidence only, no recovery enforcement (SC2).
+                    "recoverability_class": classify_recoverability(raw_code),
                 },
             )
             self._emit_error(events, state, stage_id, error)
@@ -1180,7 +1186,7 @@ class DefaultStageExecutor:
         max_stages = int(governance_metadata.get("max_stages_executed", 100))
         if state.stage_counter <= max_stages:
             return None
-        return self._canonical_error(
+        return canonical_error(
             code="runtime.policy.max_stage_limit_exceeded",
             message=f"Stage {stage_id!r} exceeded max_stages_executed={max_stages}",
             origin="stage_executor",
@@ -1218,7 +1224,7 @@ class DefaultStageExecutor:
         stage_state = policy_state.get(stage_id)
         if not isinstance(stage_state, dict) or not stage_state.get("circuit_open"):
             return None
-        return self._canonical_error(
+        return canonical_error(
             code="runtime.policy.circuit_breaker_open",
             message=f"Stage {stage_id!r} is blocked by an open circuit breaker",
             origin="stage_executor",
@@ -1297,7 +1303,7 @@ class DefaultStageExecutor:
         code: str,
         message: str,
     ) -> StageResult:
-        error = self._canonical_error(
+        error = canonical_error(
             code=code,
             message=message,
             origin=origin,
@@ -1349,7 +1355,7 @@ class DefaultStageExecutor:
             "event_kind": event_kind,
             "source": source,
             "logical_time": state.logical_time,
-            "metadata": self._canonical_payload({"stage_id": stage_id, **dict(metadata)}),
+            "metadata": canonical_payload({"stage_id": stage_id, **dict(metadata)}),
         }
         events.append(event)
 
@@ -1363,7 +1369,7 @@ class DefaultStageExecutor:
     ) -> None:
         state.memory_deltas.setdefault(stage_id, [])
         state.memory_deltas[stage_id].append(
-            self._canonical_payload({"kind": operation, **dict(payload)})
+            canonical_payload({"kind": operation, **dict(payload)})
         )
 
     def _lookup_path(self, value: Any, path: str) -> Any:
@@ -1392,28 +1398,6 @@ class DefaultStageExecutor:
                 if nested_error is not None:
                     return nested_error
         return None
-
-    def _canonical_error(
-        self,
-        *,
-        code: str,
-        message: str,
-        origin: str,
-        metadata: Mapping[str, Any],
-        severity: str = "error",
-    ) -> CanonicalError:
-        return {
-            "severity": severity,
-            "code": code,
-            "message": message,
-            "origin": origin,
-            "metadata": self._canonical_payload(metadata),
-        }
-
-    def _canonical_payload(self, payload: Any) -> dict[str, Any]:
-        if isinstance(payload, Mapping):
-            return to_canonical_dict({"value": payload})["value"]
-        return {"value": payload}
 
     def _source_for_origin(self, origin: str) -> RuntimeTraceEventSource:
         mapping: dict[str, RuntimeTraceEventSource] = {

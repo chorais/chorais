@@ -130,6 +130,7 @@ class DeterminismValidationPass(ValidationPass):
                 config=_sort_nested(dict(stage.config)),
                 metadata=_normalized_metadata(stage.metadata),
                 schema=_sort_nested(dict(stage.schema)) if stage.schema is not None else None,
+                source_order=stage.source_order,
             )
             for index, stage in enumerate(sorted_source_stages)
         )
@@ -160,6 +161,7 @@ class DeterminismValidationPass(ValidationPass):
                 metadata=_normalized_metadata(transition.metadata),
                 is_valid=transition.is_valid,
                 error=transition.error,
+                source_order=transition.source_order,
             )
             for index, transition in enumerate(sorted_source_transitions)
         )

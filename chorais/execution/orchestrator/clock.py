@@ -16,7 +16,12 @@ class Clock(Protocol):
 
 @dataclass(frozen=True)
 class SystemClock:
-    """Default wall-clock implementation used in production runtime flows."""
+    """Wall-clock provider for the X.4.8 orchestrator pipeline (production-dormant).
+
+    Wall-clock values surface only in serialized evidence timestamps; they never
+    enter hashes, ordering, or identity. Deterministic tests and replay
+    assertions inject FixedClock instead.
+    """
 
     def now(self) -> datetime:
         return datetime.now(timezone.utc)

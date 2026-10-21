@@ -5,11 +5,12 @@ from typing import Any, Mapping, Protocol
 
 from .provider_binding_v1 import (
     DefaultProviderBindingV1,
+    ProviderBindingResultV1,
     ProviderRegistryRecordV1,
     capability_for_tool_id,
     is_mcp_provider_id,
 )
-from .runtime_classes import CanonicalError, PersonaRuntimeContext, to_canonical_dict
+from .runtime_classes import CanonicalError, PersonaRuntimeContext, canonical_error, to_canonical_dict
 
 
 @dataclass(frozen=True, slots=True)
@@ -111,6 +112,85 @@ class DefaultProviderAdapter:
             metadata=to_canonical_dict({"value": dict(discovered.get("metadata", {}))})["value"],
         )
 
+    def _unbound_target(
+        self,
+        *,
+        provider_id: str,
+        tool_id: str,
+        call_kind: str,
+        request_metadata: Mapping[str, Any],
+        context: PersonaRuntimeContext,
+    ) -> ProviderTarget:
+        """Resolve a target directly against ``provider_id`` without registry binding."""
+        capabilities = self.resolve_capabilities(provider_id, context=context)
+        if capabilities.supported_tools and tool_id not in capabilities.supported_tools:
+            raise ValueError(f"unsupported tool {tool_id!r} for provider {provider_id!r}")
+
+        model_hint = str(request_metadata.get("model_id") or "") if isinstance(request_metadata, Mapping) else ""
+        model_id = model_hint or None
+        if model_id is None and capabilities.supported_models:
+            model_id = capabilities.supported_models[0]
+
+        backend_route = f"{provider_id}:{tool_id}:{call_kind}"
+        return ProviderTarget(
+            provider_id=provider_id,
+            resolved_tool_id=tool_id,
+            model_id=model_id,
+            backend_route=backend_route,
+            binding_metadata={
+                "call_kind": str(call_kind),
+                "supports_streaming": capabilities.supports_streaming,
+            },
+        )
+
+    def _bound_target(
+        self,
+        binding: ProviderBindingResultV1,
+        *,
+        tool_id: str,
+        call_kind: str,
+        request_metadata: Mapping[str, Any],
+        context: PersonaRuntimeContext,
+        backend_route: str,
+        resolve_model_id: bool,
+        validate_supported_tools: bool,
+        mcp_provider: bool,
+    ) -> ProviderTarget:
+        """Assemble a target against a bound registry provider.
+
+        MCP bindings always route through the ``mcp://`` scheme, carry no
+        model resolution and skip supported-tool validation; registry
+        bindings resolve models, validate the bound provider and use the
+        ``:`` route scheme.
+        """
+        capabilities = self.resolve_capabilities(binding.provider_id, context=context)
+        if validate_supported_tools and capabilities.supported_tools and tool_id not in capabilities.supported_tools:
+            raise ValueError(f"unsupported tool {tool_id!r} for provider {binding.provider_id!r}")
+
+        if resolve_model_id:
+            model_hint = str(request_metadata.get("model_id") or "") if isinstance(request_metadata, Mapping) else ""
+            model_id = model_hint or None
+            if model_id is None and capabilities.supported_models:
+                model_id = capabilities.supported_models[0]
+        else:
+            model_id = None
+
+        binding_metadata: dict[str, Any] = {
+            "call_kind": str(call_kind),
+            "supports_streaming": capabilities.supports_streaming,
+            "provider_binding": binding.envelope.to_canonical_dict(),
+        }
+        if mcp_provider:
+            binding_metadata["mcp_provider"] = True
+
+        return ProviderTarget(
+            provider_id=binding.provider_id,
+            resolved_tool_id=tool_id,
+            model_id=model_id,
+            backend_route=backend_route,
+            binding_metadata=binding_metadata,
+        )
+
     def bind_target(
         self,
         *,
@@ -121,75 +201,30 @@ class DefaultProviderAdapter:
         request_metadata: Mapping[str, Any],
     ) -> ProviderTarget:
         if provider_id.startswith("intrinsic"):
-            capabilities = self.resolve_capabilities(provider_id, context=context)
-            if capabilities.supported_tools and tool_id not in capabilities.supported_tools:
-                raise ValueError(f"unsupported tool {tool_id!r} for provider {provider_id!r}")
-
-            model_hint = str(request_metadata.get("model_id") or "") if isinstance(request_metadata, Mapping) else ""
-            model_id = model_hint or None
-            if model_id is None and capabilities.supported_models:
-                model_id = capabilities.supported_models[0]
-
-            backend_route = f"{provider_id}:{tool_id}:{call_kind}"
-            return ProviderTarget(
+            return self._unbound_target(
                 provider_id=provider_id,
-                resolved_tool_id=tool_id,
-                model_id=model_id,
-                backend_route=backend_route,
-                binding_metadata={
-                    "call_kind": str(call_kind),
-                    "supports_streaming": capabilities.supports_streaming,
-                },
+                tool_id=tool_id,
+                call_kind=call_kind,
+                request_metadata=request_metadata,
+                context=context,
             )
 
-        if is_mcp_provider_id(provider_id):
+        is_mcp = is_mcp_provider_id(provider_id)
+        capability: str
+        if is_mcp:
+            # MCP routes resolve the capability strictly; unknown tool ids propagate.
             capability = capability_for_tool_id(tool_id)
-            records = self._provider_records(context)
-            provider_parameters = request_metadata.get("provider_parameters") if isinstance(request_metadata, Mapping) else None
-            binding = self.provider_binding.bind_provider(
-                capability=capability,
-                provider_hint=provider_id,
-                provider_parameters=provider_parameters if isinstance(provider_parameters, Mapping) else None,
-                providers=records,
-            )
-            capabilities = self.resolve_capabilities(binding.provider_id, context=context)
-            backend_route = f"mcp://{binding.provider_id}/{tool_id}/{call_kind}"
-            return ProviderTarget(
-                provider_id=binding.provider_id,
-                resolved_tool_id=tool_id,
-                model_id=None,
-                backend_route=backend_route,
-                binding_metadata={
-                    "call_kind": str(call_kind),
-                    "supports_streaming": capabilities.supports_streaming,
-                    "provider_binding": binding.envelope.to_canonical_dict(),
-                    "mcp_provider": True,
-                },
-            )
-
-        try:
-            capability = capability_for_tool_id(tool_id)
-        except KeyError:
-            capabilities = self.resolve_capabilities(provider_id, context=context)
-            if capabilities.supported_tools and tool_id not in capabilities.supported_tools:
-                raise ValueError(f"unsupported tool {tool_id!r} for provider {provider_id!r}")
-
-            model_hint = str(request_metadata.get("model_id") or "") if isinstance(request_metadata, Mapping) else ""
-            model_id = model_hint or None
-            if model_id is None and capabilities.supported_models:
-                model_id = capabilities.supported_models[0]
-
-            backend_route = f"{provider_id}:{tool_id}:{call_kind}"
-            return ProviderTarget(
-                provider_id=provider_id,
-                resolved_tool_id=tool_id,
-                model_id=model_id,
-                backend_route=backend_route,
-                binding_metadata={
-                    "call_kind": str(call_kind),
-                    "supports_streaming": capabilities.supports_streaming,
-                },
-            )
+        else:
+            try:
+                capability = capability_for_tool_id(tool_id)
+            except KeyError:
+                return self._unbound_target(
+                    provider_id=provider_id,
+                    tool_id=tool_id,
+                    call_kind=call_kind,
+                    request_metadata=request_metadata,
+                    context=context,
+                )
 
         records = self._provider_records(context)
         provider_parameters = request_metadata.get("provider_parameters") if isinstance(request_metadata, Mapping) else None
@@ -200,26 +235,21 @@ class DefaultProviderAdapter:
             providers=records,
         )
 
-        capabilities = self.resolve_capabilities(binding.provider_id, context=context)
-        if capabilities.supported_tools and tool_id not in capabilities.supported_tools:
-            raise ValueError(f"unsupported tool {tool_id!r} for provider {binding.provider_id!r}")
-
-        model_hint = str(request_metadata.get("model_id") or "") if isinstance(request_metadata, Mapping) else ""
-        model_id = model_hint or None
-        if model_id is None and capabilities.supported_models:
-            model_id = capabilities.supported_models[0]
-
-        backend_route = f"{binding.provider_id}:{tool_id}:{call_kind}"
-        return ProviderTarget(
-            provider_id=binding.provider_id,
-            resolved_tool_id=tool_id,
-            model_id=model_id,
+        backend_route = (
+            f"mcp://{binding.provider_id}/{tool_id}/{call_kind}"
+            if is_mcp
+            else f"{binding.provider_id}:{tool_id}:{call_kind}"
+        )
+        return self._bound_target(
+            binding,
+            tool_id=tool_id,
+            call_kind=call_kind,
+            request_metadata=request_metadata,
+            context=context,
             backend_route=backend_route,
-            binding_metadata={
-                "call_kind": str(call_kind),
-                "supports_streaming": capabilities.supports_streaming,
-                "provider_binding": binding.envelope.to_canonical_dict(),
-            },
+            resolve_model_id=not is_mcp,
+            validate_supported_tools=not is_mcp,
+            mcp_provider=is_mcp,
         )
 
     def _provider_records(self, context: PersonaRuntimeContext) -> tuple[ProviderRegistryRecordV1, ...]:
@@ -281,7 +311,7 @@ class DefaultProviderAdapter:
                     )
                 except Exception:
                     pass
-            error = self._canonical_error(
+            error = canonical_error(
                 code="runtime.tool.invocation_failed",
                 origin="workspace_adapter",
                 message=str(exc) or exc.__class__.__name__,
@@ -301,7 +331,7 @@ class DefaultProviderAdapter:
         if isinstance(response, Mapping) and str(response.get("execution_status") or "").lower() == "error":
             error_payload = response.get("error")
             if isinstance(error_payload, Mapping):
-                canonical_error = {
+                error_record = {
                     "severity": str(error_payload.get("severity") or "error"),
                     "code": str(error_payload.get("code") or "runtime.tool.invocation_failed"),
                     "origin": str(error_payload.get("origin") or "workspace_adapter"),
@@ -312,7 +342,7 @@ class DefaultProviderAdapter:
                     success=False,
                     normalized_output=None,
                     raw_response=to_canonical_dict({"value": dict(response)})["value"],
-                    canonical_errors=(canonical_error,),
+                    canonical_errors=(error_record,),
                 )
 
         normalized = to_canonical_dict({"value": dict(response) if isinstance(response, Mapping) else {"value": response}})["value"]
@@ -322,22 +352,6 @@ class DefaultProviderAdapter:
             raw_response=normalized,
             canonical_errors=(),
         )
-
-    def _canonical_error(
-        self,
-        *,
-        code: str,
-        origin: str,
-        message: str,
-        metadata: Mapping[str, Any],
-    ) -> CanonicalError:
-        return {
-            "severity": "error",
-            "code": code,
-            "origin": origin,
-            "message": message,
-            "metadata": to_canonical_dict({"value": dict(metadata)})["value"],
-        }
 
 
 __all__ = [

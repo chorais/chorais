@@ -1,4 +1,5 @@
 {
+  "entry_stage": "stage_Work",
   "errors": [
     {
       "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
@@ -41,7 +42,7 @@
       "severity": "error"
     }
   ],
-  "hash": "461f611fd820cf356bd3e65fc1f77acdd28418e23b0c5f70fa17f89895a15a27",
+  "hash": "fc3ba7863ca83212904ace2fccea727380318a047b182f60ccde5099f32e6be7",
   "metadata": {
     "errors": [],
     "schema": null,
@@ -49,33 +50,8 @@
   },
   "name": "Invocations",
   "scena_id": "",
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "stages": [
-    {
-      "config": {
-        "invocations": [],
-        "kind": "custom",
-        "source_order": 1,
-        "stage_id": "end__1",
-        "transitions": []
-      },
-      "id": "stage_End",
-      "index": 0,
-      "inputs": [],
-      "metadata": {
-        "errors": [],
-        "schema": null,
-        "values": {}
-      },
-      "name": "End",
-      "origin": {
-        "path": "stages.End",
-        "source_name": null,
-        "source_type": "ast"
-      },
-      "outputs": [],
-      "type": "custom"
-    },
     {
       "config": {
         "invocations": [
@@ -111,7 +87,7 @@
         ]
       },
       "id": "stage_Work",
-      "index": 1,
+      "index": 0,
       "inputs": [],
       "metadata": {
         "errors": [],
@@ -126,12 +102,37 @@
       },
       "outputs": [],
       "type": "custom"
+    },
+    {
+      "config": {
+        "invocations": [],
+        "kind": "custom",
+        "source_order": 1,
+        "stage_id": "end__1",
+        "transitions": []
+      },
+      "id": "stage_End",
+      "index": 1,
+      "inputs": [],
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "End",
+      "origin": {
+        "path": "stages.End",
+        "source_name": null,
+        "source_type": "ast"
+      },
+      "outputs": [],
+      "type": "custom"
     }
   ],
   "trace": [
     {
       "details": {
-        "ast_path": "stages[0]",
+        "ast_path": "stages[1]",
         "expansion_name": null,
         "final_keys": [],
         "from_path": null,
@@ -158,7 +159,7 @@
     },
     {
       "details": {
-        "ast_path": "stages[1]",
+        "ast_path": "stages[0]",
         "expansion_name": null,
         "final_keys": [],
         "from_path": null,
@@ -261,7 +262,7 @@
         "source_type": "ast"
       },
       "to": "End",
-      "type": "goto"
+      "type": "always"
     }
   ],
   "version": {

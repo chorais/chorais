@@ -212,7 +212,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "debug",
         help="Run deterministic Runtime Debugger v1 CLI session.",
     )
-    debug_parser.add_argument("assembly_or_chorus", help="Path to .chord/.json artifacts or raw chord source")
+    debug_parser.add_argument("assembly_or_chorus", help="Path to debugger assembly JSON payload")
     debug_parser.add_argument(
         "--format",
         choices=("table", "json", "ndjson"),
@@ -626,12 +626,6 @@ def _build_parser() -> argparse.ArgumentParser:
         "--mesh",
         help="Mesh name to inspect (optional)",
     )
-
-    registry_deps = registry_subparsers.add_parser(
-        "dependencies",
-        help="Show registry dependencies for a chord file.",
-    )
-    registry_deps.add_argument("path", help="Path to the .chord source file")
 
     registry_consistency = registry_subparsers.add_parser(
         "check-consistency",
@@ -1187,13 +1181,17 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
                 print(format_output(output, getattr(args, "output_format", "json")))
                 return 0
-            return run_debug_cli(
-                assembly_or_chorus=str(args.assembly_or_chorus),
-                fmt=str(args.debug_format),
-                command=args.cmd,
-                replay_trace=args.replay_trace,
-                trace_output=getattr(args, "trace_output", None),
-            )
+            try:
+                return run_debug_cli(
+                    assembly_or_chorus=str(args.assembly_or_chorus),
+                    fmt=str(args.debug_format),
+                    command=args.cmd,
+                    replay_trace=args.replay_trace,
+                    trace_output=getattr(args, "trace_output", None),
+                )
+            except (ValueError, FileNotFoundError, json.JSONDecodeError) as exc:
+                print(json.dumps({"error": str(exc)}, indent=2), file=sys.stderr)
+                return 1
 
         if args.command == "trace":
             from chorais.cli.envelope_io import EnvelopeIO
@@ -1361,22 +1359,6 @@ def main(argv: Sequence[str] | None = None) -> int:
                     }
                     print(json.dumps(result, indent=2, sort_keys=True))
                     return 1
-            
-            if args.registry_command == "dependencies":
-                from chorais.cli.dependency_graph import DependencyGraphBuilder, DependencyAnalyzer
-                from chorais.cli.chord_runner import ChordRunner
-                runner = ChordRunner()
-                debug_info = runner.debug_plan(str(args.path))
-                builder = DependencyGraphBuilder(debug_info["scena_ir"], debug_info["persona_ir"])
-                graph = builder.build()
-                analyzer = DependencyAnalyzer(graph)
-                stats = analyzer.get_statistics()
-                result = {
-                    "graph": graph.to_dict(),
-                    "statistics": stats,
-                }
-                print(json.dumps(result, indent=2, sort_keys=True))
-                return 0
             
             if args.registry_command == "check-consistency":
                 try:

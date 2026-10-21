@@ -196,6 +196,15 @@ def _load_text_snapshot(name: str) -> str:
 
 
 def _assert_snapshot_equal(snapshot_name: str, actual: object) -> None:
+    import os
+
+    path = SNAPSHOT_DIR / snapshot_name
+    if os.environ.get("UPDATE_SNAPSHOTS") == "1":
+        if snapshot_name.endswith(".json"):
+            path.write_text(json.dumps(actual, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        else:
+            path.write_text(str(actual), encoding="utf-8")
+        return
     expected = _load_json_snapshot(snapshot_name)
     if actual == expected:
         return

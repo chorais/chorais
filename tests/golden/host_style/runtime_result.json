@@ -37,6 +37,34 @@
     "total_stages_executed": 2,
     "total_tool_invocations": 0
   },
+  "state_transition_snapshot": {
+    "records": [
+      {
+        "from_stage_id": "stage_Start",
+        "predicate_expression": null,
+        "predicate_kind": "always",
+        "predicate_raw": null,
+        "priority": 0,
+        "state_digest": "4ead6afa2cf54abd65fb3dc101725065651d6ed78d88bc3088380487d3e8da1a",
+        "to_stage_id": "stage_End",
+        "transition_id": "stage_Start:stage_End:0"
+      }
+    ],
+    "state": {
+      "accumulated_outputs": {},
+      "current_stage_id": "stage_End",
+      "logical_time": 0,
+      "memory_deltas": {},
+      "recursion_depth": 0,
+      "stage_counter": 1,
+      "stage_locals": {},
+      "terminated": false,
+      "tool_invocation_counter": 0
+    },
+    "transition_digests": [
+      "4ead6afa2cf54abd65fb3dc101725065651d6ed78d88bc3088380487d3e8da1a"
+    ]
+  },
   "status": "terminated",
   "termination_reason": "normal_no_transitions",
   "trace": [

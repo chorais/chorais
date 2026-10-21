@@ -25,12 +25,16 @@ def _sort_nested(value: Any) -> Any:
     return value
 
 
-def _stage_sort_key(stage: ExpandedStage) -> tuple[str, str, str]:
-    return (stage.name, stage.type, stage.origin.semantic_path or "")
+def _stage_sort_key(stage: ExpandedStage) -> tuple[int, str, str, str]:
+    # WU-2 §2.2 (S8): authored source_order is the semantics-bearing key;
+    # name/type/path are deterministic tie-breaks only.
+    return (stage.source_order, stage.name, stage.type, stage.origin.semantic_path or "")
 
 
-def _transition_sort_key(transition: ExpandedTransition) -> tuple[str, str, str]:
-    return (transition.from_, transition.to, transition.origin.semantic_path or "")
+def _transition_sort_key(transition: ExpandedTransition) -> tuple[int, str, str, str]:
+    # WU-2 §2.2 (S8): authored source_order is the semantics-bearing key;
+    # (from_, to) and origin path are deterministic tie-breaks only.
+    return (transition.source_order, transition.from_, transition.to, transition.origin.semantic_path or "")
 
 
 def _severity_rank(severity: str) -> int:
@@ -115,6 +119,7 @@ class ExpansionDeterminismPass:
                 ),
                 origin=stage.origin,
                 index=stage.index,
+                source_order=stage.source_order,
             )
             ctx.set_stage(normalized)
 
@@ -131,6 +136,7 @@ class ExpansionDeterminismPass:
                 ),
                 origin=transition.origin,
                 index=transition.index,
+                source_order=transition.source_order,
             )
             ctx.set_transition(normalized)
 
@@ -145,6 +151,7 @@ class ExpansionDeterminismPass:
                 metadata=stage.metadata,
                 origin=stage.origin,
                 index=idx,
+                source_order=stage.source_order,
             )
             updated[updated_stage.name] = updated_stage
         ctx.stage_index = updated
@@ -161,6 +168,7 @@ class ExpansionDeterminismPass:
                 metadata=transition.metadata,
                 origin=transition.origin,
                 index=idx,
+                source_order=transition.source_order,
             )
             updated[(updated_transition.from_, updated_transition.to)] = updated_transition
         ctx.transition_index = updated

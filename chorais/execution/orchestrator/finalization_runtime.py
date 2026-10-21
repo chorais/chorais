@@ -59,13 +59,13 @@ class OrchestratorFinalizationRuntime:
 
         # 1) Last successful finalize stage output.
         for result in reversed(decision.stage_results):
-            if result.stage.stage_type == "finalize" and result.is_success:
+            if result.stage.phase == "finalize" and result.is_success:
                 if isinstance(result.output, str):
                     return result.output
 
         # 2) Last successful provider output.
         for result in reversed(decision.stage_results):
-            if result.stage.stage_type != "provider" or not result.is_success:
+            if result.stage.phase != "provider" or not result.is_success:
                 continue
             output = result.output
             if isinstance(output, ProviderResponse):
@@ -85,7 +85,7 @@ class OrchestratorFinalizationRuntime:
 
         # 3) Memory-backed final content.
         for result in reversed(decision.stage_results):
-            if result.stage.stage_type != "memory" or not result.is_success:
+            if result.stage.phase != "memory" or not result.is_success:
                 continue
             content = self._memory_content(result)
             if isinstance(content, str):
@@ -110,7 +110,7 @@ class OrchestratorFinalizationRuntime:
             stages.append(
                 {
                     "name": result.stage.name,
-                    "type": result.stage.stage_type,
+                    "type": result.stage.phase,
                     "order": result.stage.order,
                     "success": result.is_success,
                     "output_present": result.output is not None,

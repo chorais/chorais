@@ -114,7 +114,7 @@ class TestSingleTurnHappyPathX491(unittest.TestCase):
             "finalize",
         ]
 
-        actual_types = [result.stage.stage_type for result in decision.stage_results]
+        actual_types = [result.stage.phase for result in decision.stage_results]
         self.assertEqual(
             actual_types,
             expected_types,

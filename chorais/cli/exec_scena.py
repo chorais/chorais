@@ -63,7 +63,10 @@ class _IntegrationMemoryBackend(MemoryAdapter):
         return None
 
 
-def build_integration_hub() -> RuntimeRegistryHub:
+def build_integration_hub(
+    *,
+    default_governance_schema_version: str | None = None,
+) -> RuntimeRegistryHub:
     providers = ProviderRegistry()
     providers.register_backend("provider.integration", _IntegrationProviderBackend())
 
@@ -75,6 +78,7 @@ def build_integration_hub() -> RuntimeRegistryHub:
         memory=memory,
         safety=SafetyRegistry(),
         scenas=ScenaRegistry(),
+        default_governance_schema_version=default_governance_schema_version,
     )
 
 

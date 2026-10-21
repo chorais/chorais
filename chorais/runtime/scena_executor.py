@@ -28,7 +28,7 @@ from chorais.runtime.errors import (
 from chorais.runtime.persona_executor import PersonaExecutor
 from chorais.runtime.runtime_classes import RUNTIME_TRACE_EVENT_KINDS, RUNTIME_TRACE_EVENT_SOURCES
 from chorais.runtime.scena_invocation import MemoryInvocationEngine, ProviderInvocationEngine
-from chorais.scena.registry import ScenaLifecycleState
+from chorais.scena.registry import ScenaConfig, ScenaLifecycleState
 
 
 class ScenaGraphNormalizationError(ValueError):
@@ -410,6 +410,7 @@ class ScenaExecutor:
         initial_context: Any,
     ) -> dict[str, Any]:
         metadata_extensions: dict[str, Any] = {}
+        has_registry_subject = False
         resolved_spec = dict(scena_spec or {})
         workspace_id = ""
         posture = "default"
@@ -421,6 +422,13 @@ class ScenaExecutor:
                 scena_registry = self._hub.get_registry("scenas")
                 entry = scena_registry.get_entry(run_id)
                 metadata_extensions = dict(getattr(entry, "metadata_extensions", {}))
+                # WU-6 (R9/T5): a conformant scena subject is a hub entry bound
+                # to a real ScenaConfig adapter — the same bindability rule
+                # ``ScenaRegistry.get_scena`` enforces. Entries without the
+                # adapter binding cannot pass the contract envelope's X7C60
+                # gate and keep the legacy evaluator gate.
+                adapter = getattr(getattr(entry, "adapter_config", None), "get", lambda _key: None)("adapter")
+                has_registry_subject = isinstance(adapter, ScenaConfig)
             except Exception:
                 pass
 
@@ -450,6 +458,7 @@ class ScenaExecutor:
             "run_id": run_id,
             "scena_spec": resolved_spec,
             "metadata_extensions": metadata_extensions,
+            "has_registry_subject": has_registry_subject,
             "workspace_id": workspace_id or None,
             "posture": posture,
             "security_level": security_level,
@@ -475,6 +484,16 @@ class ScenaExecutor:
                 "scena_lifecycle_contract": {"state": "PENDING", "storage_tier": "HOT"},
             }
 
+        # WU-6 (R9/T5): hub-resolved scena subjects bind through the
+        # contract execution envelope (real capability binding, fail-closed
+        # governance gates) — replacing the synthetic-subject hub path for
+        # scena subjects per the R9 disposition. Ad-hoc transport specs
+        # without a registry subject keep the legacy evaluator gate; a
+        # spec-only posture is an open authority question (recorded).
+        if resolved.get("has_registry_subject"):
+            self._build_contract_execution_envelope(resolved)
+            return
+
         scenario_payload = {
             "scena_payload": {
                 "run_id": run_id,
@@ -490,15 +509,30 @@ class ScenaExecutor:
             scenario_payload=scenario_payload,
         )
 
-    def _build_execution_graph(self, scena_spec: dict[str, Any]) -> dict[str, Any]:
-        """Compatibility shim retained for X.11.1 tests/surfaces."""
-        graph = self._normalize_scena(scena_spec, initial_input={})
-        return {
-            "nodes": {node["id"]: node for node in graph.nodes},
-            "adjacency": graph.edges,
-            "reverse": graph.reverse_edges,
-            "order": graph.order,
-        }
+    def _build_contract_execution_envelope(self, resolved: dict[str, Any]) -> None:
+        """Bind the scena subject through the contract execution envelope (R9/T5).
+
+        ``build_scena_execution_envelope`` is fail-closed: any hard governance,
+        trust-posture, registry-integrity or determinism violation raises, and
+        the caller's existing envelope exception path converts it to a blocked
+        run. Envelope evidence is recorded on the hub runtime-envelope cache by
+        the builder itself; no result-surface fields change.
+        """
+        # Lazy import: keeps the executor's module import graph unchanged and
+        # avoids the runtime → scena.envelope → execution.* load-order edge.
+        from chorais.scena.execution_envelope import (
+            RuntimeBindingContext,
+            build_scena_execution_envelope,
+        )
+
+        run_id = str(resolved["run_id"])
+        binding_context = RuntimeBindingContext(
+            hub=self._hub,
+            workspace_id=resolved.get("workspace_id") or None,
+            posture=str(resolved.get("posture", "default")),
+            security_level=str(resolved.get("security_level", "trusted")),
+        )
+        build_scena_execution_envelope(run_id, binding_context=binding_context)
 
     def _normalize_scena(self, scena_spec: dict[str, Any], initial_input: Any) -> NormalizedGraph:
         """Deterministically normalize scena steps into an execution graph."""

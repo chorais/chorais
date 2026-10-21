@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Authority | Calum (figurativelycthulhu, tech lead) |
+| Authority | figurativelycthulhu, tech lead |
 | Executor | Zed (GC) |
 | Date | 2026-10-02 |
 | Tranche | HITL-3 / Batch M — M.5 (Cognition Activation), stage M.5.4.A EXTENSION (Q6–Q10) |
@@ -10,7 +10,7 @@
 | Mode | Prompt capture / audit / analysis only — no provider execution, no OLLAMA usage, no remote execution, no production mutation |
 
 > **Path convention.** All paths are repository-relative. Authorisation basis: the
-> M.5.4.A Extension directive (HITL-3 / Batch M, authority Calum) with acceptance
+> M.5.4.A Extension directive (HITL-3 / Batch M, authority figurativelycthulhu) with acceptance
 > criteria AC-Q6-1..AC-Q6-8, extending the accepted M.5.4.A baseline (Q1–Q5,
 > accepted per session log §22). Standing context: M.5 Authorisation Package
 > (DP-1..DP-7, mandatory guards), ADR-0092, ADR-0093 (EBA-P) incl. the ratified
@@ -284,6 +284,6 @@ for a future, separately-authorised tranche.
 ---
 
 **Prepared By:** Zed (GC)
-**For:** Calum (figurativelycthulhu) — M.5.4.A extension review gate
+**For:** figurativelycthulhu — M.5.4.A extension review gate
 **Scope:** Capture/audit/analysis evidence only; no production mutation; no stage
 self-authorisation beyond M.5.4.A.

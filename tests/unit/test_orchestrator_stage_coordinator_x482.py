@@ -20,14 +20,14 @@ class TestOrchestratorStageCoordinatorX482(unittest.TestCase):
         config = {
             "name": "MainScena",
             "stages": [
-                {"name": "ingress", "stage_type": "ingress"},
-                {"name": "safety", "stage_type": "safety"},
-                {"name": "governor", "stage_type": "governor"},
-                {"name": "provider", "stage_type": "provider"},
-                {"name": "memory", "stage_type": "memory"},
-                {"name": "persona", "stage_type": "persona"},
-                {"name": "cluster", "stage_type": "cluster"},
-                {"name": "finalize", "stage_type": "finalize"},
+                {"name": "ingress", "phase": "ingress"},
+                {"name": "safety", "phase": "safety"},
+                {"name": "governor", "phase": "governor"},
+                {"name": "provider", "phase": "provider"},
+                {"name": "memory", "phase": "memory"},
+                {"name": "persona", "phase": "persona"},
+                {"name": "cluster", "phase": "cluster"},
+                {"name": "finalize", "phase": "finalize"},
             ],
         }
 
@@ -36,7 +36,7 @@ class TestOrchestratorStageCoordinatorX482(unittest.TestCase):
         self.assertIsInstance(graph, ExecutionGraph)
         self.assertEqual(graph.entrypoint, "ingress")
         self.assertEqual(
-            [s.stage_type for s in graph.stages],
+            [s.phase for s in graph.stages],
             ["ingress", "safety", "governor", "provider", "memory", "persona", "cluster", "finalize"],
         )
 
@@ -44,10 +44,10 @@ class TestOrchestratorStageCoordinatorX482(unittest.TestCase):
         config = {
             "name": "MainScena",
             "stages": [
-                {"name": "provider_b", "stage_type": "provider", "order": 2},
-                {"name": "provider_a", "stage_type": "provider", "order": 1},
-                {"name": "ingress", "stage_type": "ingress"},
-                {"name": "finalize", "stage_type": "finalize"},
+                {"name": "provider_b", "phase": "provider", "order": 2},
+                {"name": "provider_a", "phase": "provider", "order": 1},
+                {"name": "ingress", "phase": "ingress"},
+                {"name": "finalize", "phase": "finalize"},
             ],
         }
 
@@ -62,8 +62,8 @@ class TestOrchestratorStageCoordinatorX482(unittest.TestCase):
         config = {
             "name": "MainScena",
             "stages": [
-                {"name": "ingress", "stage_type": "ingress"},
-                {"name": "finalize", "stage_type": "finalize"},
+                {"name": "ingress", "phase": "ingress"},
+                {"name": "finalize", "phase": "finalize"},
             ],
             "transitions": {"ingress": ["missing"], "finalize": []},
         }
@@ -76,10 +76,10 @@ class TestOrchestratorStageCoordinatorX482(unittest.TestCase):
             "name": "MainScena",
             "allow_multiple_stage_types": ["ingress", "finalize"],
             "stages": [
-                {"name": "ingress_a", "stage_type": "ingress"},
-                {"name": "ingress_b", "stage_type": "ingress"},
-                {"name": "finalize_a", "stage_type": "finalize"},
-                {"name": "finalize_b", "stage_type": "finalize"},
+                {"name": "ingress_a", "phase": "ingress"},
+                {"name": "ingress_b", "phase": "ingress"},
+                {"name": "finalize_a", "phase": "finalize"},
+                {"name": "finalize_b", "phase": "finalize"},
             ],
             "transitions": {
                 "ingress_a": ["ingress_b"],
@@ -99,16 +99,16 @@ class TestOrchestratorStageCoordinatorX482(unittest.TestCase):
             "stages": [
                 {
                     "name": "ingress_a",
-                    "stage_type": "ingress",
+                    "phase": "ingress",
                     "metadata": {"loop_capable": True},
                 },
                 {
                     "name": "ingress_b",
-                    "stage_type": "ingress",
+                    "phase": "ingress",
                     "metadata": {"loop_capable": True},
                 },
-                {"name": "finalize_a", "stage_type": "finalize"},
-                {"name": "finalize_b", "stage_type": "finalize"},
+                {"name": "finalize_a", "phase": "finalize"},
+                {"name": "finalize_b", "phase": "finalize"},
             ],
             "transitions": {
                 "ingress_a": ["ingress_b"],
@@ -126,9 +126,9 @@ class TestOrchestratorStageCoordinatorX482(unittest.TestCase):
             "name": "MainScena",
             "allow_multiple_stage_types": ["finalize"],
             "stages": [
-                {"name": "ingress", "stage_type": "ingress"},
-                {"name": "finalize_a", "stage_type": "finalize"},
-                {"name": "finalize_b", "stage_type": "finalize"},
+                {"name": "ingress", "phase": "ingress"},
+                {"name": "finalize_a", "phase": "finalize"},
+                {"name": "finalize_b", "phase": "finalize"},
             ],
             "transitions": {
                 "ingress": ["finalize_a"],
@@ -145,9 +145,9 @@ class TestOrchestratorStageCoordinatorX482(unittest.TestCase):
         config = {
             "name": "MainScena",
             "stages": [
-                {"name": "ingress_a", "stage_type": "ingress"},
-                {"name": "ingress_b", "stage_type": "ingress"},
-                {"name": "finalize", "stage_type": "finalize"},
+                {"name": "ingress_a", "phase": "ingress"},
+                {"name": "ingress_b", "phase": "ingress"},
+                {"name": "finalize", "phase": "finalize"},
             ],
         }
 
@@ -158,9 +158,9 @@ class TestOrchestratorStageCoordinatorX482(unittest.TestCase):
         config = {
             "name": "MainScena",
             "stages": [
-                {"name": "ingress", "stage_type": "ingress"},
-                {"name": "persona", "stage_type": "persona"},
-                {"name": "finalize", "stage_type": "finalize"},
+                {"name": "ingress", "phase": "ingress"},
+                {"name": "persona", "phase": "persona"},
+                {"name": "finalize", "phase": "finalize"},
             ],
         }
 
@@ -171,9 +171,9 @@ class TestOrchestratorStageCoordinatorX482(unittest.TestCase):
         config = {
             "name": "MainScena",
             "stages": [
-                {"name": "ingress", "stage_type": "ingress"},
-                {"name": "provider", "stage_type": "provider"},
-                {"name": "finalize", "stage_type": "finalize"},
+                {"name": "ingress", "phase": "ingress"},
+                {"name": "provider", "phase": "provider"},
+                {"name": "finalize", "phase": "finalize"},
             ],
         }
         graph = self.coordinator.build_graph(config)
@@ -188,13 +188,13 @@ class TestOrchestratorStageCoordinatorX482(unittest.TestCase):
         config = {
             "name": "MainScena",
             "stages": [
-                {"name": "ingress", "stage_type": "ingress"},
-                {"name": "safety", "stage_type": "safety"},
-                {"name": "governor", "stage_type": "governor"},
-                {"name": "provider_main", "stage_type": "provider", "order": 0},
-                {"name": "provider_fallback", "stage_type": "provider", "order": 1},
-                {"name": "memory", "stage_type": "memory"},
-                {"name": "finalize", "stage_type": "finalize"},
+                {"name": "ingress", "phase": "ingress"},
+                {"name": "safety", "phase": "safety"},
+                {"name": "governor", "phase": "governor"},
+                {"name": "provider_main", "phase": "provider", "order": 0},
+                {"name": "provider_fallback", "phase": "provider", "order": 1},
+                {"name": "memory", "phase": "memory"},
+                {"name": "finalize", "phase": "finalize"},
             ],
             "transitions": {
                 "ingress": ["safety"],
@@ -210,14 +210,14 @@ class TestOrchestratorStageCoordinatorX482(unittest.TestCase):
         second = self.coordinator.build_graph(config)
         self.assertEqual(first.to_dict(), second.to_dict())
 
-    def test_build_graph_supports_custom_stage_type_with_default_rank(self) -> None:
+    def test_build_graph_supports_custom_phase_with_default_rank(self) -> None:
         config = {
             "name": "MainScena",
             "stages": [
-                {"name": "ingress", "stage_type": "ingress"},
-                {"name": "provider", "stage_type": "provider"},
-                {"name": "moderator", "stage_type": "moderator"},
-                {"name": "finalize", "stage_type": "finalize"},
+                {"name": "ingress", "phase": "ingress"},
+                {"name": "provider", "phase": "provider"},
+                {"name": "moderator", "phase": "moderator"},
+                {"name": "finalize", "phase": "finalize"},
             ],
         }
 
@@ -232,11 +232,11 @@ class TestOrchestratorStageCoordinatorX482(unittest.TestCase):
                 "audit": 5,
             },
             "stages": [
-                {"name": "ingress", "stage_type": "ingress"},
-                {"name": "provider", "stage_type": "provider"},
-                {"name": "audit", "stage_type": "audit"},
-                {"name": "moderator", "stage_type": "moderator", "rank": 3},
-                {"name": "finalize", "stage_type": "finalize"},
+                {"name": "ingress", "phase": "ingress"},
+                {"name": "provider", "phase": "provider"},
+                {"name": "audit", "phase": "audit"},
+                {"name": "moderator", "phase": "moderator", "rank": 3},
+                {"name": "finalize", "phase": "finalize"},
             ],
         }
 
@@ -247,9 +247,9 @@ class TestOrchestratorStageCoordinatorX482(unittest.TestCase):
         config = {
             "name": "MainScena",
             "stages": [
-                {"name": "ingress", "stage_type": "ingress", "rank": 99},
-                {"name": "provider", "stage_type": "provider"},
-                {"name": "finalize", "stage_type": "finalize"},
+                {"name": "ingress", "phase": "ingress", "rank": 99},
+                {"name": "provider", "phase": "provider"},
+                {"name": "finalize", "phase": "finalize"},
             ],
         }
 

@@ -237,7 +237,7 @@ def _scenario_deterministic_core_replay(testcase: unittest.TestCase) -> list[Any
     )
     testcase.assertTrue(run.decision.is_allowed)
     testcase.assertEqual(
-        [result.stage.stage_type for result in run.decision.stage_results],
+        [result.stage.phase for result in run.decision.stage_results],
         ["ingress", "safety", "governor", "provider", "memory", "persona", "cluster", "finalize"],
     )
     return [run]

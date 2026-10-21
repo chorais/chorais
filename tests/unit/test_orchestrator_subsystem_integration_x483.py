@@ -171,7 +171,7 @@ class TestOrchestratorSubsystemIntegrationX483(unittest.TestCase):
         )
 
         decision = runtime.run(_context(), _signal(), _graph())
-        summaries = {result.stage.stage_type: result.metadata.get("summary") for result in decision.stage_results}
+        summaries = {result.stage.phase: result.metadata.get("summary") for result in decision.stage_results}
 
         self.assertIn("is_allowed", summaries["ingress"])
         self.assertIn("is_safe", summaries["safety"])
