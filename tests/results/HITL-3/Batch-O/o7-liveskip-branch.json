@@ -43,8 +43,8 @@
   },
   "probe_exit_code": 0,
   "probe_invocation": ".venv/bin/python -m pytest -q <probe> (cwd repository root)",
-  "probe_module": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/o7-liveskip-probe.py",
-  "probe_transcript": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/o7-liveskip-probe-pytest.txt",
+  "probe_module": "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/o7-liveskip-probe.py",
+  "probe_transcript": "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/o7-liveskip-probe-pytest.txt",
   "skip_branch": {
     "ac1_posture_note": "the unroutable endpoint is a deterministic negative-gate fixture ONLY; no live crossing targets it \u2014 live crossings use the remote endpoint exclusively (AC-1: remote, never localhost, Batch M \u00a721.7)",
     "fixture_endpoint": "http://127.0.0.1:1",

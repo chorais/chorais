@@ -18,7 +18,7 @@ This map **replaces** the HITL-3 tranche map previously held at this path (all H
 
 ---
 
-## ECOS tranches (ECOS-A CLOSED; ECOS-B CLOSED; ECOS-C ACTIVE; ECOS-D…I NOT OPENED)
+## ECOS tranches (ECOS-A CLOSED; ECOS-B CLOSED; ECOS-C CLOSED; ECOS-D…I NOT OPENED)
 
 ```text
 [✓] ECOS-A   Stage & Action Semantics Unification
@@ -81,26 +81,51 @@ This map **replaces** the HITL-3 tranche map previously held at this path (all H
              ECOS-C remains NOT OPENED; the C-2 adoption decision
              carries to the ECOS-C charter evaluation.
 
-[>] ECOS-C   Registry Unification & Semantic Resolution
+[✓] ECOS-C   Registry Unification & Semantic Resolution
              OPENED 2026-10-20 under DECOR anchor DECOR-ECOS.3
              (recorded authority: A1 confirmation, A2, A3 ×5;
              charter APPROVED WITH AMENDMENTS C-R1…C-R6, binding
              as rulings C-R1…C-R9). Deps: Batch N; ECOS-A/B
-             surfaces (ECOS-A and ECOS-B CLOSED). Consolidation
-             tranche — classification-first, evidence-first
-             posture: primary opening question is what
-             authoritative resolution surfaces exist (C-R2)
-             before any unification consideration (C-R1);
-             Single Resolution lens only (C-R3); C-2 provenance
-             remainder adopted as successor input, NOT
-             commissioned (C-R7); FM-M1/FM-M2/FM-M3 all trial
-             status, combined review deferred to post-ECOS-C
-             (C-R8); FM-M3 first live trial executed at opening
-             (Authority Context captured, non-empty). No work
-             units commissioned at activation; no protected-area
-             writes authorised by opening. Records:
+             surfaces (ECOS-A and ECOS-B CLOSED). Classification
+             and architecture tranche — classification-first,
+             evidence-first posture held end-to-end (C-R1…C-R9):
+             executed ECOS-C:1, :1:A, :1:B, :2, :3, :4, :5 (investigation),
+             :6, :6:A, :6:B (architecture + identity), :6:C
+             (alignment) — read-only and artefact-creating;
+             zero code changes; suite untouched
+             (`tests/results/ECOS/ECOS-C/` empty, truthful;
+             AN-ECOS-C-01 adopted by the closure act). Findings:
+             posture matrix RATIFIED (AD-ECOS-C-5 — O3-R2 Satisfied
+             evidence-bounded; O3-R1/R3/R4/R5 + O8-R1 Partially
+             Satisfied); baseline ADR-0095–0100 fully ratified
+             (AD-ECOS-C-6-B with amendments A1–A5;
+             AD-ECOS-C-R1…R5); RegistryHub ratified as
+             composition/convergence/access/hosting/enforcement
+             participant, never authority (ADR-0097); identity a
+             first-class domain (ADR-0100); blueprint = Undefined
+             Domain Concept (U-C5-1, Authority Reserved).
+             RECONCILED 2026-10-21 (COMPLETE: 11 RECORDED; routed
+             rows 3 RECORDED + 5 DEFERRED, 0 UNKNOWN; 17/17
+             unknowns, 0 Blocking; grants Q1–Q3).
+             CLOSED 2026-10-21 by authority act AD-ECOS-C-CLOSE
+             (figurativelycthulhu, Tech Lead); final disposition
+             CLOSED WITH RECORDED RESERVATIONS (five reservations
+             recorded, non-blocking — closure-record.md §15);
+             Charter §11 determined by the act (Strategic
+             SATISFIED; (a)/(b)/(e) SATISFIED; (c)/(f)/(g)
+             SATISFIED WITH RESERVATION; (d) SATISFIED AS
+             INTERPRETED per AN-ECOS-C-01); export of the
+             architectural baseline approved to ECOS-D…H per the
+             reconciliation export package — no new scope
+             commissioned. Records:
              .fugue/history/ECOS-ecosystem-expansion/ECOS-C/
-             ECOS-D…I remain NOT OPENED.
+             (including preserved working state under state/).
+             Chronology: session-log §1–§11. Successor material:
+             SUCCESSOR_INPUTS.md (7 routed rows, 0 UNKNOWN) and
+             SUCCESSOR_TRANCHE_CHARTER.md (DRAFT, NOT APPROVED) —
+             ECOS-D remains NOT OPENED; the C-2 adoption decision
+             and the §A1 disposition rule carry to the ECOS-D
+             charter evaluation.
 
 [ ] ECOS-D   Plugin Formalisation & Architecture — 1st Pass    NOT OPENED
              deps: ECOS-A, ECOS-B, ECOS-C
@@ -142,7 +167,7 @@ Scopes, dependency rationale, and closure shapes: `programme-map.md` §3 (and th
 
 - **Topology adoption: HIGH** — recorded frame programme record (`HITL-3-to-RC-Alignment.md` §4), charter §10, and interview Q11 authority confirmation all agree.
 - **ECOS-A CLOSED: KNOWN** (opened 2026-10-15 — ratified 2026-10-19 — closed 2026-10-19, DECOR-ECOS.1) — ratified (Tier-6 ratification-record.md) and closed under recorded authority; records preserved at `.fugue/history/ECOS-ecosystem-expansion/ECOS-A/` (including preserved opening state under `state/`).
-- **ECOS-B CLOSED: KNOWN** (opened 2026-10-19 — ratified 2026-10-19 — closed 2026-10-19, DECOR-ECOS.2) — ratified (Tier-6 ratification-record.md, six positions ACCEPTED) and closed under recorded authority (closure-authority-record.md); records preserved at `.fugue/history/ECOS-ecosystem-expansion/ECOS-B/` (including preserved working state under `state/`). **ECOS-C ACTIVE: KNOWN** (opened 2026-10-20, DECOR-ECOS.3) — opened under recorded authority (A1 confirmation, A2, A3 ×5; charter APPROVED WITH AMENDMENTS C-R1…C-R6, binding as C-R1…C-R9); records at `.fugue/history/ECOS-ecosystem-expansion/ECOS-C/`. **ECOS-D…I NOT OPENED: KNOWN** — no other ECOS tranche activity exists in the record.
+- **ECOS-B CLOSED: KNOWN** (opened 2026-10-19 — ratified 2026-10-19 — closed 2026-10-19, DECOR-ECOS.2) — ratified (Tier-6 ratification-record.md, six positions ACCEPTED) and closed under recorded authority (closure-authority-record.md); records preserved at `.fugue/history/ECOS-ecosystem-expansion/ECOS-B/` (including preserved working state under `state/`). **ECOS-C CLOSED: KNOWN** (opened 2026-10-20 — reconciled 2026-10-21 — ratified 2026-10-20/21 — closed 2026-10-21, DECOR-ECOS.3) — ratified (posture matrix AD-ECOS-C-5; baseline ADR-0095–0100 fully ratified via AD-ECOS-C-6-B + AD-ECOS-C-R1…R5) and closed under recorded authority (AD-ECOS-C-CLOSE — CLOSED WITH RECORDED RESERVATIONS, five non-blocking reservations); records preserved at `.fugue/history/ECOS-ecosystem-expansion/ECOS-C/` (including preserved working state under `state/`). **ECOS-D…I NOT OPENED: KNOWN** — no other ECOS tranche activity exists in the record.
 
 ---
 

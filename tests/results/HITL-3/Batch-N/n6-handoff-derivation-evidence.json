@@ -4,18 +4,18 @@
   "purpose": "O5 verification against Batch M design outputs: runtime derivation replayed over the F-3 corpus basis",
   "inputs": {
     "oracle": {
-      "path": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/handoff-contract-validation-m54f.json",
+      "path": "$HOME/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/handoff-contract-validation-m54f.json",
       "sha256": "da978e91e7beb2b8064b64d2bb5ee77faf53c7866f69fddb8894afdae5079328",
       "rows_shape": "dict keyed by model tag (a/b); 336 rows each"
     },
     "ledgers": {
       "a": {
-        "path": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/corpus-m54f.jsonl",
+        "path": "$HOME/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/corpus-m54f.jsonl",
         "sha256": "fa4d987b035ef48477df292dafd8e404a92a20793923970ff4c119dac1a67dbe",
         "rows": 336
       },
       "b": {
-        "path": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-b/corpus-m54f.jsonl",
+        "path": "$HOME/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-b/corpus-m54f.jsonl",
         "sha256": "e869230936b861afe31448865a6edf14ab39a6cda39f87644da4bfd826200457",
         "rows": 336
       }

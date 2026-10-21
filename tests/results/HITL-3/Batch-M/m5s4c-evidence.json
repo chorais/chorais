@@ -2,9 +2,9 @@
   "tranche": "M.5.4.C materialisation optimisation and ownership analysis",
   "generated_at": "2026-10-02T13:37:16+00:00",
   "read_only_inputs": {
-    "materialisations_a2": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-a2",
-    "corpus_b": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-M-5-4-B",
-    "matrix_a2": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/matrix-a2.json",
+    "materialisations_a2": "$HOME/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-a2",
+    "corpus_b": "$HOME/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-M-5-4-B",
+    "matrix_a2": "$HOME/dev/chorais/tests/results/HITL-3/Batch-M/matrix-a2.json",
     "b_rows": 160,
     "conformance_observations": 530,
     "realised_state_rows": 160

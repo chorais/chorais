@@ -1,6 +1,6 @@
 {
+  "canonical_scena_digest": "a0298f9f63a5011c12134cf8ddbd4b0a76c49fc0ebcfa8ecfdc2fadad3dcc21d",
   "example_id": "example3_scena_library",
-  "source": "ensemble/onboarding/examples/example3_scena_library/input.chord",
-  "canonical_scena_digest": "af1ae72c731d0f464beac1fd401400bf701e770dfcbe4b55d58266b662bb9825",
-  "runtime_result_digest": "7db2d45caef61a55286d1826162bba3328da11bfcb3e9190f87d4fb434db93fc"
+  "runtime_result_digest": "4f909a89a039db2f858120a0c18a0c2e71484872be858b9d8e578d35bc53c40d",
+  "source": "ensemble/onboarding/examples/example3_scena_library/input.chord"
 }

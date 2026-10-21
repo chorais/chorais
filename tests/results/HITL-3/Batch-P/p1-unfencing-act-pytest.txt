@@ -1,7 +1,7 @@
 ============================= test session starts ==============================
-platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- /Users/calum.shaw-mackay/dev/chorais/.venv/bin/python
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- $HOME/dev/chorais/.venv/bin/python
 cachedir: .pytest_cache
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -17,18 +17,18 @@ tests/test_hitl_3_batch_p_p1_unfencing_act.py::TestP1ProviderBoundaryUnchanged::
 tests/unit/test_runtime_surface_fencing_xm4.py::TestRuntimeSurfaceFencingXM4::test_distributed_scena_manifest_ingestion_is_structurally_fenced PASSED [ 32%]
 tests/unit/test_runtime_surface_fencing_xm4.py::TestRuntimeSurfaceFencingXM4::test_factory_async_mode_is_structurally_fenced PASSED [ 36%]
 tests/unit/test_runtime_surface_fencing_xm4.py::TestRuntimeSurfaceFencingXM4::test_factory_distributed_mode_is_structurally_fenced PASSED [ 40%]
-tests/mvp/test_xm7_full_system_validation.py::TestXM7UnifiedPipeline::test_golden_pipeline_variants_execute 
+tests/mvp/test_xm7_full_system_validation.py::TestXM7UnifiedPipeline::test_golden_pipeline_variants_execute
 tests/mvp/test_xm7_full_system_validation.py::TestXM7UnifiedPipeline::test_golden_pipeline_variants_execute PASSED [ 44%]
 tests/mvp/test_xm7_full_system_validation.py::TestXM7UnifiedPipeline::test_runtime_context_and_plan_are_linked PASSED [ 48%]
 tests/mvp/test_xm7_full_system_validation.py::TestXM7UnifiedPipeline::test_unified_pipeline_covers_mvp_surface PASSED [ 52%]
 tests/mvp/test_xm7_full_system_validation.py::TestXM7DarkPipelines::test_dark_cli_error_surface PASSED [ 56%]
 tests/mvp/test_xm7_full_system_validation.py::TestXM7DarkPipelines::test_dark_governance_metadata_error PASSED [ 60%]
-tests/mvp/test_xm7_full_system_validation.py::TestXM7DarkPipelines::test_dark_parse_ir_validation_errors 
+tests/mvp/test_xm7_full_system_validation.py::TestXM7DarkPipelines::test_dark_parse_ir_validation_errors
 tests/mvp/test_xm7_full_system_validation.py::TestXM7DarkPipelines::test_dark_parse_ir_validation_errors PASSED [ 64%]
 tests/mvp/test_xm7_full_system_validation.py::TestXM7DarkPipelines::test_dark_runtime_execution_error PASSED [ 68%]
 tests/mvp/test_xm7_full_system_validation.py::TestXM7DarkPipelines::test_dark_stdlib_loader_error_surface PASSED [ 72%]
 tests/mvp/test_xm7_full_system_validation.py::TestXM7Determinism::test_conformance_and_replay_outputs_are_deterministic PASSED [ 76%]
-tests/mvp/test_xm7_full_system_validation.py::TestXM7Determinism::test_pipeline_artifacts_are_deterministic 
+tests/mvp/test_xm7_full_system_validation.py::TestXM7Determinism::test_pipeline_artifacts_are_deterministic
 tests/mvp/test_xm7_full_system_validation.py::TestXM7Determinism::test_pipeline_artifacts_are_deterministic PASSED [ 80%]
 tests/mvp/test_xm7_full_system_validation.py::TestXM7RuntimeSurfaceValidation::test_fenced_runtime_surfaces_raise_structured_errors PASSED [ 84%]
 tests/mvp/test_xm7_full_system_validation.py::TestXM7RuntimeSurfaceValidation::test_supported_execution_modes_work PASSED [ 88%]

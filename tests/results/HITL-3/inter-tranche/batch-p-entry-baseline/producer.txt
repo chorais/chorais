@@ -3,7 +3,6 @@ purpose: provenance-stamped Batch P entry baseline capture (authority Decision 3
 capture window start (UTC): 2026-10-12T13:22:53+0000
 capture window start (local): 2026-10-12T14:22:53+0100
 host: HQ19490349
-user: calum.shaw-mackay
 os: Darwin 25.6.0
 git HEAD: b40c443963c43d854ad922365c8c237e957619ee
 git dirty entries (status --porcelain):       40

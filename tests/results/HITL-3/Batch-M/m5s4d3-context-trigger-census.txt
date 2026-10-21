@@ -2,7 +2,7 @@
 started: 2026-10-02T16:03:28+00:00
 
 M.5.4.D-3 CONTEXT DERIVATION & TRIGGER ACTIVATION REVIEW — census
-repo:     /Users/calum.shaw-mackay/dev/chorais
+repo:     $HOME/dev/chorais
 corpus:   16 accepted stdlib personas
 mode:     READ-ONLY (resolve + observe existing engine surfaces)
 

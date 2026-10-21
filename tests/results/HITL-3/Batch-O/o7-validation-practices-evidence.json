@@ -56,8 +56,8 @@
       ],
       "total": 5
     },
-    "corpus_definition": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o6-corpus-definition.json",
-    "derivation_ledger": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o6-derivation-ledger.json",
+    "corpus_definition": "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o6-corpus-definition.json",
+    "derivation_ledger": "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o6-derivation-ledger.json",
     "executed_clusters": [
       "o1_probe_cluster",
       "o5_governed_cluster"
@@ -196,18 +196,18 @@
     },
     "generated_utc": "2026-10-12T08:26:58.465297+00:00",
     "record_paths": [
-      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/determinism.json",
-      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/envelope_o1_probe.json",
-      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/envelope_o5_governed.json",
-      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/envelope_wins_positive.json",
-      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/orchestrator_o1_probe.json",
-      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/orchestrator_o5_governed.json",
-      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/orchestrator_risk_elevated.json",
-      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_envelope_ceiling.json",
-      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_envelope_precedes_authored.json",
-      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_fenced_ceiling.json",
-      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_governance_denial.json",
-      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_provider_transport.json"
+      "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/determinism.json",
+      "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/envelope_o1_probe.json",
+      "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/envelope_o5_governed.json",
+      "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/envelope_wins_positive.json",
+      "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/orchestrator_o1_probe.json",
+      "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/orchestrator_o5_governed.json",
+      "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/orchestrator_risk_elevated.json",
+      "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_envelope_ceiling.json",
+      "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_envelope_precedes_authored.json",
+      "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_fenced_ceiling.json",
+      "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_governance_denial.json",
+      "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-cluster-executions/refusal_provider_transport.json"
     ],
     "records_written": [
       "determinism",
@@ -272,7 +272,7 @@
         },
         {
           "check": "analyst-Q1-model-a: corpus cell exists for the crossed pair (provenance)",
-          "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/analyst/response.txt",
+          "detail": "$HOME/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/analyst/response.txt",
           "ok": true
         },
         {
@@ -317,7 +317,7 @@
         },
         {
           "check": "strategist-Q1-model-a: corpus cell exists for the crossed pair (provenance)",
-          "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/strategist/response.txt",
+          "detail": "$HOME/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/strategist/response.txt",
           "ok": true
         },
         {
@@ -362,7 +362,7 @@
         },
         {
           "check": "analyst-Q1-model-b: corpus cell exists for the crossed pair (provenance)",
-          "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/analyst/response.txt",
+          "detail": "$HOME/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/analyst/response.txt",
           "ok": true
         }
       ],
@@ -370,9 +370,9 @@
     },
     "crossing_count": 3,
     "crossings": [
-      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-analyst-Q1-model-a.json",
-      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-strategist-Q1-model-a.json",
-      "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-analyst-Q1-model-b.json"
+      "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-analyst-Q1-model-a.json",
+      "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-strategist-Q1-model-a.json",
+      "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-analyst-Q1-model-b.json"
     ],
     "env": {
       "endpoint": "http://192.168.68.86:11434/api/generate",
@@ -511,8 +511,8 @@
     },
     "probe_exit_code": 0,
     "probe_invocation": ".venv/bin/python -m pytest -q <probe> (cwd repository root)",
-    "probe_module": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/o7-liveskip-probe.py",
-    "probe_transcript": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/o7-liveskip-probe-pytest.txt",
+    "probe_module": "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/o7-liveskip-probe.py",
+    "probe_transcript": "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/o7-liveskip-probe-pytest.txt",
     "skip_branch": {
       "ac1_posture_note": "the unroutable endpoint is a deterministic negative-gate fixture ONLY; no live crossing targets it \u2014 live crossings use the remote endpoint exclusively (AC-1: remote, never localhost, Batch M \u00a721.7)",
       "fixture_endpoint": "http://127.0.0.1:1",
@@ -698,7 +698,7 @@
           },
           {
             "check": "analyst-Q1-model-a: corpus cell exists for the crossed pair (provenance)",
-            "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/analyst/response.txt",
+            "detail": "$HOME/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/analyst/response.txt",
             "ok": true
           },
           {
@@ -743,7 +743,7 @@
           },
           {
             "check": "strategist-Q1-model-a: corpus cell exists for the crossed pair (provenance)",
-            "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/strategist/response.txt",
+            "detail": "$HOME/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/strategist/response.txt",
             "ok": true
           },
           {
@@ -788,7 +788,7 @@
           },
           {
             "check": "analyst-Q1-model-b: corpus cell exists for the crossed pair (provenance)",
-            "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/analyst/response.txt",
+            "detail": "$HOME/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/analyst/response.txt",
             "ok": true
           }
         ],

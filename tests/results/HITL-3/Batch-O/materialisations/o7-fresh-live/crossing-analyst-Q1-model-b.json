@@ -1,10 +1,10 @@
 {
-  "artefact": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-analyst-Q1-model-b.json",
+  "artefact": "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-analyst-Q1-model-b.json",
   "corpus_cell": {
     "byte_equal_to_corpus": true,
     "fresh_output_sha256": "2efa66f4094308f4d5527d15f799a02105e56a7fc2025395db5e67cbb6cf8bac",
     "note": "informational only \u2014 fresh live output is sampling-non-deterministic (design doc \u00a75 L104); the trio replay validates the fresh output through the modules and never asserts corpus equality",
-    "source": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/analyst/response.txt",
+    "source": "$HOME/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/analyst/response.txt",
     "source_sha256": "2efa66f4094308f4d5527d15f799a02105e56a7fc2025395db5e67cbb6cf8bac"
   },
   "crossing": {

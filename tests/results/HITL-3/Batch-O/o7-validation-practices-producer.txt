@@ -7,5 +7,5 @@
 [o7] phase C done
 [o7] phase D: cluster-evidence cross-check (O6 corpus)
 [o7] phase D done
-[o7] evidence written: /Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/o7-validation-practices-evidence.json
+[o7] evidence written: $HOME/dev/chorais/tests/results/HITL-3/Batch-O/o7-validation-practices-evidence.json
 [o7] summary: fresh_live executed=True crossings=3; live_skip probe exit=0; cluster records=12; corpus cells verified=252/252

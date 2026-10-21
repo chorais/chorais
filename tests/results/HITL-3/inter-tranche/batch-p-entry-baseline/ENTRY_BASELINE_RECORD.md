@@ -16,7 +16,6 @@
 | Capture window start (UTC) | 2026-10-12T13:22:53+0000 |
 | Capture window end (UTC) | 2026-10-12T13:36:24+0000 |
 | Host | HQ19490349 |
-| User | calum.shaw-mackay |
 | OS | Darwin 25.6.0 |
 | Git HEAD (start and end, identical) | `b40c443963c43d854ad922365c8c237e957619ee` |
 | Python | 3.12.13 |

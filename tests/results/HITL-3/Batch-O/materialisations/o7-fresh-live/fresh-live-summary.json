@@ -44,7 +44,7 @@
       },
       {
         "check": "analyst-Q1-model-a: corpus cell exists for the crossed pair (provenance)",
-        "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/analyst/response.txt",
+        "detail": "$HOME/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/analyst/response.txt",
         "ok": true
       },
       {
@@ -89,7 +89,7 @@
       },
       {
         "check": "strategist-Q1-model-a: corpus cell exists for the crossed pair (provenance)",
-        "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/strategist/response.txt",
+        "detail": "$HOME/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-a/outputs.Q1/strategist/response.txt",
         "ok": true
       },
       {
@@ -134,7 +134,7 @@
       },
       {
         "check": "analyst-Q1-model-b: corpus cell exists for the crossed pair (provenance)",
-        "detail": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/analyst/response.txt",
+        "detail": "$HOME/dev/chorais/tests/results/HITL-3/Batch-M/materialisations-f/model-b/outputs.Q1/analyst/response.txt",
         "ok": true
       }
     ],
@@ -142,9 +142,9 @@
   },
   "crossing_count": 3,
   "crossings": [
-    "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-analyst-Q1-model-a.json",
-    "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-strategist-Q1-model-a.json",
-    "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-analyst-Q1-model-b.json"
+    "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-analyst-Q1-model-a.json",
+    "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-strategist-Q1-model-a.json",
+    "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o7-fresh-live/crossing-analyst-Q1-model-b.json"
   ],
   "env": {
     "endpoint": "http://192.168.68.86:11434/api/generate",

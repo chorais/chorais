@@ -27,7 +27,7 @@ Installed 3 packages in 6ms
 2. WHEEL BUILD (setuptools.build_meta, PEP 517 backend, no build isolation)
 ---------------------------------------------------------------------------
 $ /tmp/p4-build-venv/bin/python -c "from setuptools import build_meta; build_meta.build_wheel('/tmp/p4-wheelhouse')"
-    (run with cwd = /Users/calum.shaw-mackay/dev/chorais)
+    (run with cwd = $HOME/dev/chorais)
 → /tmp/p4-wheelhouse/chorus_runtime-0.1.0-py3-none-any.whl (2,837,862 bytes)
 
 Wheel inventory (verified by zipfile inspection):
@@ -80,9 +80,9 @@ cognition-ui, ensemble, sutarti
 4. INSTALLED GOVERNED CLUSTER EXECUTION (P2/P3 capability preserved)
 --------------------------------------------------------------------
 cwd: /tmp/p4-run-cwd (operator working directory, NOT the repository)
-$ CHORAIS_STD_DIR=/Users/calum.shaw-mackay/dev/chorais/standard_library \
+$ CHORAIS_STD_DIR=$HOME/dev/chorais/standard_library \
     /tmp/p4-install-venv/bin/chorais cognition run "Summarise the incident cluster positions" \
-    --cluster path:/Users/calum.shaw-mackay/dev/chorais/tests/fixtures/hitl_3/batch_p/p2-provider-cluster-manifest.json
+    --cluster path:$HOME/dev/chorais/tests/fixtures/hitl_3/batch_p/p2-provider-cluster-manifest.json
 exit: 0 ; stderr: empty
 
 stdout (163,896 bytes): the published delegation response envelope
@@ -109,7 +109,7 @@ not into site-packages):
 $ ls /tmp/p4-run-cwd/outputs/traces/
 3f90c357-c7d4-4fcd-bd74-3a79c5bf733e.json  (208,994 bytes)
   artefact_kind: cognition_run_trace ; execution_id: 3f90c357-c7d4-4fcd-bd74-3a79c5bf733e
-  actor_reference: path:/Users/calum.shaw-mackay/dev/chorais/tests/fixtures/hitl_3/batch_p/p2-provider-cluster-manifest.json (actor_type: cluster)
+  actor_reference: path:$HOME/dev/chorais/tests/fixtures/hitl_3/batch_p/p2-provider-cluster-manifest.json (actor_type: cluster)
   trace_hashes: { "engine_trace_hash": "3168a8e9…", "envelope_trace_hash": "f4e2782a…" }
     — both match the run's published stdout hashes
   chain (verified from stored content at write time, both verified=true):

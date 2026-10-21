@@ -31,8 +31,8 @@
     ],
     "total": 5
   },
-  "corpus_definition": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o6-corpus-definition.json",
-  "derivation_ledger": "/Users/calum.shaw-mackay/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o6-derivation-ledger.json",
+  "corpus_definition": "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o6-corpus-definition.json",
+  "derivation_ledger": "$HOME/dev/chorais/tests/results/HITL-3/Batch-O/materialisations/o6-derivation-ledger.json",
   "executed_clusters": [
     "o1_probe_cluster",
     "o5_governed_cluster"

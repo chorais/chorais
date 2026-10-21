@@ -2,7 +2,7 @@
 started: 2026-10-02T09:18:35+00:00
 
 M.5.4.A PERSONA MATERIALISATION AUDIT — evidence capture
-repo:    /Users/calum.shaw-mackay/dev/chorais
+repo:    $HOME/dev/chorais
 corpus:  16 personas x 10 questions
 personas: adversarial_critic, analyst, chaos_monkey, creative, critic, devils_advocate, engineer, ethicist, historian, librarian, linguist, optimiser, red_team_operator, researcher, safety_officer, strategist
 Q1: Explain delegated cognition.

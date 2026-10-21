@@ -1,6 +1,6 @@
 ============================= test session starts ==============================
 platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: $HOME/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -15,7 +15,7 @@ self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_mat
 
     def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
         manifest = _load_manifest()
-    
+
         self.assertEqual(manifest["version"], "X.M.8")
         self.assertEqual(manifest["status"], "locked")
         self.assertEqual(
@@ -31,11 +31,11 @@ self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_mat
                 "test_corpus_version": "X.M.8",
             },
         )
-    
+
         files = manifest["files"]
         self.assertIsInstance(files, dict)
         self.assertTrue(files, "expected a non-empty lockdown manifest")
-    
+
         for rel_path, expected_hash in files.items():
             with self.subTest(path=rel_path):
                 path = ROOT / rel_path
@@ -52,7 +52,7 @@ self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_mat
 
     def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
         manifest = _load_manifest()
-    
+
         self.assertEqual(manifest["version"], "X.M.8")
         self.assertEqual(manifest["status"], "locked")
         self.assertEqual(
@@ -68,11 +68,11 @@ self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_mat
                 "test_corpus_version": "X.M.8",
             },
         )
-    
+
         files = manifest["files"]
         self.assertIsInstance(files, dict)
         self.assertTrue(files, "expected a non-empty lockdown manifest")
-    
+
         for rel_path, expected_hash in files.items():
             with self.subTest(path=rel_path):
                 path = ROOT / rel_path
@@ -89,7 +89,7 @@ self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_mat
 
     def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
         manifest = _load_manifest()
-    
+
         self.assertEqual(manifest["version"], "X.M.8")
         self.assertEqual(manifest["status"], "locked")
         self.assertEqual(
@@ -105,11 +105,11 @@ self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_mat
                 "test_corpus_version": "X.M.8",
             },
         )
-    
+
         files = manifest["files"]
         self.assertIsInstance(files, dict)
         self.assertTrue(files, "expected a non-empty lockdown manifest")
-    
+
         for rel_path, expected_hash in files.items():
             with self.subTest(path=rel_path):
                 path = ROOT / rel_path
@@ -126,7 +126,7 @@ self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_mat
 
     def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
         manifest = _load_manifest()
-    
+
         self.assertEqual(manifest["version"], "X.M.8")
         self.assertEqual(manifest["status"], "locked")
         self.assertEqual(
@@ -142,11 +142,11 @@ self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_mat
                 "test_corpus_version": "X.M.8",
             },
         )
-    
+
         files = manifest["files"]
         self.assertIsInstance(files, dict)
         self.assertTrue(files, "expected a non-empty lockdown manifest")
-    
+
         for rel_path, expected_hash in files.items():
             with self.subTest(path=rel_path):
                 path = ROOT / rel_path
@@ -163,7 +163,7 @@ self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_mat
 
     def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
         manifest = _load_manifest()
-    
+
         self.assertEqual(manifest["version"], "X.M.8")
         self.assertEqual(manifest["status"], "locked")
         self.assertEqual(
@@ -179,11 +179,11 @@ self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_mat
                 "test_corpus_version": "X.M.8",
             },
         )
-    
+
         files = manifest["files"]
         self.assertIsInstance(files, dict)
         self.assertTrue(files, "expected a non-empty lockdown manifest")
-    
+
         for rel_path, expected_hash in files.items():
             with self.subTest(path=rel_path):
                 path = ROOT / rel_path
@@ -200,7 +200,7 @@ self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_mat
 
     def test_manifest_matches_frozen_hashes_and_versions(self) -> None:
         manifest = _load_manifest()
-    
+
         self.assertEqual(manifest["version"], "X.M.8")
         self.assertEqual(manifest["status"], "locked")
         self.assertEqual(
@@ -216,11 +216,11 @@ self = <tests.mvp.test_xm8_lockdown.TestXM8Lockdown testMethod=test_manifest_mat
                 "test_corpus_version": "X.M.8",
             },
         )
-    
+
         files = manifest["files"]
         self.assertIsInstance(files, dict)
         self.assertTrue(files, "expected a non-empty lockdown manifest")
-    
+
         for rel_path, expected_hash in files.items():
             with self.subTest(path=rel_path):
                 path = ROOT / rel_path
