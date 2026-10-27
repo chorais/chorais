@@ -268,3 +268,25 @@ All dispositions remain with the Authority. Nothing in this record predetermines
 **Draft only. Held in reserve. Not issued. Not binding.**
 
 Revisit trigger: the post-ECOS-B **combined FM-M1/FM-M2/FM-M3 review** — at which point Authority revisits this record together with `FM-M1_M2_RATIFICATION_DIRECTIVE.md` and amends/approves accordingly.
+
+---
+
+## Post-Record Addendum (2026-10-21) — Ratification Recorded
+
+**AD-FM-M3-R1** (figurativelycthulhu, Tech Lead, 2026-10-21 — `.fugue/history/governance/AD-FM-M3-R1_FM-M3_RATIFICATION_DISPOSITION.md`) ratifies **FM-M3 — Authority Context Capture** as an accepted Fugue methodology. Sections above retain their original draft-era wording (append-only discipline, reconciliation §18 M6 precedent); the ratified posture is recorded here.
+
+| Posture element | State after AD-FM-M3-R1 |
+|---|---|
+| Ratification | **RATIFIED** (Determination 4: no amendments — ratified in its existing form) |
+| Trial status | COMPLETE — one full lifecycle (ECOS-C, open → archival), first live trial non-empty |
+| Governance status | ACCEPTED |
+| Placement | Interview → Phase 3A Authority Context Capture → DECOR Generation → Activation — unchanged, per the act |
+| Coexistence | FM-M1 Retained · FM-M2 Retained · FM-M3 Retained and Ratified — distinct layers (Communication / Identity & Traceability / Interpretation); no supersession, withdrawal, or merger |
+| Governance boundaries | Reaffirmed: Authority Context ≠ Authority Decision ≠ Authority Grant ≠ Scope Authorisation; conversion of captured context into scope/architecture/implementation/governance action continues to require existing governance processes and authority acts |
+| Default designation | Declined at this time — evidence base limited to one complete lifecycle; future default consideration possible on additional lifecycle evidence |
+| Version alignment | Ratification condition met for FM-M3; alignment not yet executed — entangled with FM-M1/M2 version state in the same skill files (their ratification remains open, register §B17), so alignment posture is flagged to Authority rather than executed by this addendum |
+| Review evidence | `FM-M3_METHODOLOGY_REVIEW.md` (2026-10-21) — consumed by the act |
+
+The §10 revisit trigger has fired and is discharged for the FM-M3 matter. The FM-M1/FM-M2 ratification question remains open under `FM-M1_M2_RATIFICATION_DIRECTIVE.md` (unchanged by the act; register §B17).
+
+*Addendum recorded 2026-10-21 by the Fugue Executor — executor recording of AD-FM-M3-R1.*

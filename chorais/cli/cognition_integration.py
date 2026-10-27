@@ -55,9 +55,20 @@ evidence ≠ test evidence; never under ``tests/results/``), with the optional
 ``chorais cognition trace --trace-hash <hash>`` retrieves a persisted
 artefact by trace-hash identity, re-verifying the trace-hash ↔ trace-content
 chains from the stored content before anything is emitted (Additional
-Constraint: retrieval must be trace-hash-driven). No CLI Mode B work and no
-transport construction (D2 unchanged); installed-surface reachability
-remains P4's responsibility (D5).
+Constraint: retrieval must be trace-hash-driven).
+
+ECOS-D:5 supersession (authority: AD-ECOS-D-5-CS-01; certified-surface gate
+satisfied): the prior D2 statement — "No CLI Mode B work and no transport
+construction (D2 unchanged)" — is superseded for the handler layer.
+``chorais cognition run --provider`` now constructs a real provider
+transport at the handler-layer transport boundary
+(``chorais.cli.provider_transport``) and invokes the installed provider
+surface through the shared delegated-provider execution mechanism
+(``chorais.runtime.delegated_provider``), with loud model resolution and
+registry-availability gating. This module's shared core
+(``run_cognition_delegation``) still constructs no transports; absence of
+``provider_transport`` preserves the deterministic path byte-for-byte.
+Installed-surface reachability remains P4's responsibility (D5).
 """
 
 from __future__ import annotations
@@ -71,13 +82,20 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence, Tuple
 
 from chorais.cli.error_formatter import format_cli_error_output
+from chorais.cli.provider_transport import (
+    CLI_STAGE_ID,
+    build_cli_delegation_request,
+    build_cli_provider_context,
+    build_cli_provider_transport,
+)
 from chorais.cli.versioning_integration import CLIVersioningIntegration
 
 # Default actor reference (aligned with the Mode A harness default persona).
 DEFAULT_PERSONA_REFERENCE = "analyst@1.0.0"
 
-# Canonical stage identifier for the CLI delegation ingress.
-CLI_STAGE_ID = "cognition.cli"
+# ECOS-D:5: CLI_STAGE_ID's home moved to chorais.cli.provider_transport (the
+# handler-layer transport boundary); it is re-exported here for seam parity
+# with every consumer that imports it from this module.
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -133,6 +151,7 @@ def run_cognition_delegation(
     actor_reference: str,
     provider: str = "",
     provider_transport: Any = None,
+    delegation_request: Any = None,
     actor_type: str = "persona",
     execution_id: str = "",
     trace_id: str | None = None,
@@ -162,8 +181,14 @@ def run_cognition_delegation(
     (``PersonaExecutor._invoke_cognition_delegation``). Absence of transport
     preserves the deterministic path; presence of transport enables the
     provider-backed governed route within the existing authoritative
-    pipeline. No CLI Mode B work is authorised (D2) — the CLI command
-    handlers construct no transports; no ECOS-routed work is absorbed.
+    pipeline. ECOS-D:5 (authority: AD-ECOS-D-5-CS-01) supersedes the prior
+    D2 statement for the handler layer: ``chorais cognition run --provider``
+    constructs the transport at the handler-layer boundary
+    (``chorais.cli.provider_transport``) and may pass the pre-built
+    ``delegation_request`` so the transport closure and this core share one
+    delegation identity. This core still constructs no transports; absence
+    of ``provider_transport``/``delegation_request`` preserves the
+    deterministic path byte-for-byte.
 
     Batch P P3 (authority: P-R5 P3 commencement + P-R6 D3/D4 + Additional
     Constraint; charter §6.3; DECOR-X.9.1): the core gains the optional
@@ -175,9 +200,7 @@ def run_cognition_delegation(
     (every non-CLI caller, including ChorusExecutor) preserves the path
     exactly — the response and envelope are identical with and without it.
     """
-    from cognition.delegation import ActorType, DelegationRequest
     from cognition.engine.runtime import CognitionEngineRuntime
-    from chorais.natos.execution_identity import compute_delegation_identity
     from chorais.runtime.persona_executor import PersonaExecutor
 
     execution_id = str(execution_id or "").strip()
@@ -194,43 +217,25 @@ def run_cognition_delegation(
             f"(got {actor_type_value!r}; arbiter actors remain deferred)"
         )
 
-    counter = 1
-    context_values: dict[str, Any] = {
-        "execution_id": execution_id,
-        "trace_id": trace_id,
-    }
-    execution_parameters: dict[str, Any] = {
-        "requested_provider": provider,
-    }
-    identity = compute_delegation_identity(
-        execution_id=execution_id,
-        stage_id=CLI_STAGE_ID,
-        actor_reference=actor_reference,
-        actor_type=actor_type_value,
-        context_values=context_values,
-        execution_parameters=execution_parameters,
-        delegation_counter=counter,
-    )
-
-    request = DelegationRequest(
-        execution_id=execution_id,
-        stage_id=CLI_STAGE_ID,
-        actor_reference=actor_reference,
-        actor_type=ActorType(actor_type_value),
-        # Canonical task input, verbatim (DR-S6-2 lineage).
-        query=query,
-        context=context_values,
-        runtime_metadata={
-            "provider": provider,
-            "delegation_counter": counter,
-            "delegation_identity": identity,
-        },
-        # D-5: read-only governance envelope — the CLI carries none; memory
-        # persistence activation is M.5 work (Ruling 11), so no references.
-        governance_metadata={},
-        memory_references=(),
-        execution_parameters=execution_parameters,
-    )
+    if delegation_request is None:
+        # ECOS-D:5: request construction lives in the handler-layer boundary
+        # module (chorais.cli.provider_transport) so a handler-built request
+        # and this core's request are identical by construction (one identity
+        # source). The guards above already validated identity/actor_type;
+        # build_cli_delegation_request re-validates them idempotently.
+        request = build_cli_delegation_request(
+            query=query,
+            actor_reference=actor_reference,
+            provider=provider,
+            actor_type=actor_type_value,
+            execution_id=execution_id,
+            trace_id=trace_id,
+        )
+    else:
+        # ECOS-D:5 (AD-ECOS-D-5-CS-01): the handler layer pre-builds the
+        # request and passes the same object to the transport closure and
+        # this core.
+        request = delegation_request
 
     envelope = PersonaExecutor._materialise_delegation_request(request)
     runtime = CognitionEngineRuntime()
@@ -646,15 +651,57 @@ def handle_cognition_run(
         actor_reference = cluster_reference if cluster_reference else args.persona
         actor_type = "cluster" if cluster_reference else "persona"
         trace_collector: dict[str, Any] = {}
-        response, response_envelope = run_cognition_delegation(
-            query=args.query,
-            actor_reference=actor_reference,
-            actor_type=actor_type,
-            provider=getattr(args, "provider", "") or "",
-            execution_id=vc.execution_id,
-            trace_id=vc.trace_id,
-            trace_collector=trace_collector,
-        )
+        # ECOS-D:5 (AD-ECOS-D-5-CS-01): handler-layer provider transport
+        # construction. With --provider unset, core_kwargs is exactly the
+        # pre-ECOS-D:5 call — the deterministic path is unchanged
+        # byte-for-byte. With --provider set, the handler builds the real
+        # runtime hub, the delegation request (one identity source shared
+        # with the core), the real execution context and the transport
+        # (loud resolution gates: model required, registry availability
+        # checked) and passes all three across the seam.
+        provider_name = (getattr(args, "provider", "") or "").strip()
+        model_name = (getattr(args, "model", "") or "").strip()
+        if model_name and not provider_name:
+            raise ValueError(
+                "--model requires --provider: model selection parameterises "
+                "an explicitly requested provider invocation (loud "
+                "resolution; no silent default)"
+            )
+        core_kwargs: dict[str, Any] = {
+            "query": args.query,
+            "actor_reference": actor_reference,
+            "actor_type": actor_type,
+            "provider": provider_name,
+            "execution_id": vc.execution_id,
+            "trace_id": vc.trace_id,
+            "trace_collector": trace_collector,
+        }
+        if provider_name:
+            hub = build_runtime_hub()
+            delegation_request = build_cli_delegation_request(
+                query=args.query,
+                actor_reference=actor_reference,
+                provider=provider_name,
+                actor_type=actor_type,
+                execution_id=vc.execution_id,
+                trace_id=vc.trace_id,
+            )
+            provider_context = build_cli_provider_context(
+                hub,
+                execution_id=vc.execution_id,
+                actor_reference=actor_reference,
+                actor_type=actor_type,
+            )
+            transport = build_cli_provider_transport(
+                provider_name=provider_name,
+                model_name=model_name,
+                request=delegation_request,
+                context=provider_context,
+            )
+            core_kwargs["runtime_hub"] = hub
+            core_kwargs["provider_transport"] = transport
+            core_kwargs["delegation_request"] = delegation_request
+        response, response_envelope = run_cognition_delegation(**core_kwargs)
         persist_run_trace_artefact(
             response_envelope,
             execution_id=vc.execution_id,
@@ -877,6 +924,15 @@ def register_cognition_subcommand(subparsers: Any) -> argparse.ArgumentParser:
         "--provider",
         default="",
         help="Requested provider name (carried as an execution parameter)",
+    )
+    run_parser.add_argument(
+        "--model",
+        default="",
+        help=(
+            "Model name for the --provider invocation (ECOS-D:5: required "
+            "with --provider — loud resolution, no silent default; fails "
+            "loudly when given without --provider)"
+        ),
     )
     run_parser.add_argument(
         "--trace-out",

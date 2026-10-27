@@ -16,9 +16,15 @@ This map **replaces** the HITL-3 tranche map previously held at this path (all H
 
 (state retirement after preservation, per the recorded precedent used for Batch-O/Batch-P state retirement). No HITL-3 content is lost by this replacement.
 
+**Activation update (2026-10-21):** ECOS-D was **OPENED and ACTIVATED** the same day under `fugue-tranche-open` v1.6 (DECOR anchor **DECOR-ECOS.4**; authority figurativelycthulhu, Tech Lead). The Authority Opening Grant approved opening; the opening interview, FM-M3 Authority Context Review, Charter Evaluation Event, staged DECOR-ECOS.4, activation assessment (75 HIGH) and opening recommendation were accepted by the **ECOS-D Activation Grant**, which dispositioned **ECOS-D — ACTIVE, effective immediately** (rulings D-R1…D-R6 accepted; the D-R2 Authority Clarification on foundational plugin-substrate implementation adopted). This supersedes the "ECOS-D remains NOT OPENED" statements above and in the ECOS-C row: the §A1 disposition (D-R3 — ADOPT), the C-2 adoption decision (D-R4 — RE-SCOPE), the P-S4–P-S8 re-adoption (D-R5) and the DP-7 re-affirmation (D-R6) were taken at the ECOS-D opening and are no longer carried. Records: `.fugue/history/ECOS-ecosystem-expansion/ECOS-D/` (`DECOR.md`, `session-log.md`, `TRANCHE_OPEN_SUMMARY.md`); results: `tests/results/ECOS/ECOS-D/`.
+
+**Charter-status update (2026-10-21):** the ECOS-C successor charter (`ECOS-C/SUCCESSOR_TRANCHE_CHARTER.md`) was **APPROVED WITH AMENDMENTS** by **AD-ECOS-D-CHARTER-01** (2026-10-21; Amendments A-1–A-3 incorporated; disposition at `.fugue/history/governance/AD-ECOS-D-CHARTER-01_ECOS-D_CHARTER_EVALUATION_DISPOSITION.md`). The ECOS-C row's "(DRAFT, NOT APPROVED)" description records the generation-time posture, superseded by that act. ECOS-D remains **NOT OPENED**; the debt-register §A1 disposition and the C-2 adoption decision remain owed at the opening (never silently carried).
+
+**Closure update (2026-10-22):** ECOS-D was **RATIFIED** (AD-ECOS-D-R1 — all seven units ECOS-D:1…:7 Accepted; capability determination: Delegated Provider Substrate Implemented + Demonstrated, NOT Operational/Production-Proven; U-C×4 → ROUTE TO PLUGIN-ARCHITECTURE ADR; P-4 → DEFER; XM8 +1 → RECORDED) and **CLOSED** (AD-ECOS-D-CLOSE-REVIEW-01 — CLOSURE APPROVED; "fugue-tranche-closure — AUTHORISED. ECOS-D — READY FOR CLOSURE") under `fugue-tranche-closure` v1.1 Phases 1–15. Final disposition: **CLOSED** (plain — no reservations; DECOR-ECOS.4 closed with the tranche). The working state was preserved verbatim at `ECOS-D/state/` (7 artefacts, SHA-256 verified) before retirement; `prior-tranche.md` now records ECOS-D as the inter-tranche reference. Successor material: `ECOS-D/SUCCESSOR_INPUTS.md` (11 routed rows, 0 UNKNOWN) and `ECOS-D/SUCCESSOR_TRANCHE_CHARTER.md` (DRAFT, NOT APPROVED) — ECOS-E remains NOT OPENED. Chronology: `ECOS-D/session-log.md` §1–§11.
+
 ---
 
-## ECOS tranches (ECOS-A CLOSED; ECOS-B CLOSED; ECOS-C CLOSED; ECOS-D…I NOT OPENED)
+## ECOS tranches (ECOS-A CLOSED; ECOS-B CLOSED; ECOS-C CLOSED; ECOS-D CLOSED; ECOS-E…I NOT OPENED)
 
 ```text
 [✓] ECOS-A   Stage & Action Semantics Unification
@@ -127,8 +133,48 @@ This map **replaces** the HITL-3 tranche map previously held at this path (all H
              and the §A1 disposition rule carry to the ECOS-D
              charter evaluation.
 
-[ ] ECOS-D   Plugin Formalisation & Architecture — 1st Pass    NOT OPENED
-             deps: ECOS-A, ECOS-B, ECOS-C
+[✓] ECOS-D   Plugin Formalisation & Architecture — 1st Pass    CLOSED
+             OPENED and ACTIVATED 2026-10-21 under DECOR anchor DECOR-ECOS.4
+             (recorded authority: A1 confirmation, A2, A3 ×3 + C-2 re-scope
+             + DP-7 re-affirmation; charter APPROVED WITH AMENDMENTS
+             AD-ECOS-D-CHARTER-01, binding as rulings D-R1…D-R6; D-R2
+             Authority Clarification adopted at activation). Deps: ECOS-A,
+             ECOS-B, ECOS-C (all CLOSED). Architecture-led formalisation
+             tranche — architecture primary; foundational plugin-substrate
+             implementation authorised where required to validate the
+             architecture (D-R2 clarification); provider delivery outside
+             the primary mission. Executed ECOS-D:1…:7: formalisation :1–:4
+             (contract/registration PG-1…10; dependency semantics DE-1…5;
+             capability advertisement CA-1…6; intake/fallback FB-1…5 —
+             estate ASSESSED, not ratified); §A1 execution :5 (delegated
+             provider substrate — `runtime/delegated_provider.py` +
+             `cli/provider_transport.py`; CR-08 parameterised; X.9 single
+             execution authority; byte-identity verified; real-wired 10P;
+             AD-ECOS-D-5-CS-01 certified-surface gate); XM8 S7 handling :6;
+             C-2 substrate/provenance-boundary architecture :7 (P-4
+             specified, deferred). RECONCILED 2026-10-22 (COMPLETE:
+             15 RECORDED / 6 PARTIAL-RECORDED / 0 UNRECORDED / 0 UNDECLARED /
+             4 DEFERRED; 12 routed rows, 0 UNKNOWN; confidence 100 HIGH).
+             RATIFIED 2026-10-22 (AD-ECOS-D-R1; ratification-record.md
+             Tier-6 — units ×7 Accepted; capability Delegated Provider
+             Substrate Implemented + Demonstrated, NOT Operational/
+             Production-Proven; U-C×4 → ROUTE TO PLUGIN-ARCHITECTURE ADR;
+             P-4 DEFER; XM8 +1 RECORDED). CLOSED 2026-10-22 by authority
+             act AD-ECOS-D-CLOSE-REVIEW-01 (figurativelycthulhu, Tech
+             Lead); final disposition CLOSED (closure-record.md §15 —
+             not CLOSED WITH RECORDED RESERVATIONS; authorised objective
+             YES, programme vision PARTIAL — O4's ratified-ADR component
+             awaits the plugin-architecture ADR, designated successor
+             vehicle, not commissioned; O7 achieved). Records:
+             .fugue/history/ECOS-ecosystem-expansion/ECOS-D/
+             (including preserved working state under state/).
+             Results: tests/results/ECOS/ECOS-D/ (13 evidence pairs).
+             Chronology: session-log §1–§11. Standing pauses: ADR-RX-01
+             IN FORCE; XM8 discipline IN FORCE (census 78F — RECORDED +1,
+             programme-close owned); DP-7 unchanged; P-S4–P-S8 expired
+             with closure. Successor material: SUCCESSOR_INPUTS.md
+             (11 routed rows, 0 UNKNOWN) and SUCCESSOR_TRANCHE_CHARTER.md
+             (DRAFT, NOT APPROVED) — ECOS-E remains NOT OPENED.
 
 [ ] ECOS-E   Provider Expansion: Cognition & Memory            NOT OPENED
              deps: ECOS-D
@@ -167,7 +213,7 @@ Scopes, dependency rationale, and closure shapes: `programme-map.md` §3 (and th
 
 - **Topology adoption: HIGH** — recorded frame programme record (`HITL-3-to-RC-Alignment.md` §4), charter §10, and interview Q11 authority confirmation all agree.
 - **ECOS-A CLOSED: KNOWN** (opened 2026-10-15 — ratified 2026-10-19 — closed 2026-10-19, DECOR-ECOS.1) — ratified (Tier-6 ratification-record.md) and closed under recorded authority; records preserved at `.fugue/history/ECOS-ecosystem-expansion/ECOS-A/` (including preserved opening state under `state/`).
-- **ECOS-B CLOSED: KNOWN** (opened 2026-10-19 — ratified 2026-10-19 — closed 2026-10-19, DECOR-ECOS.2) — ratified (Tier-6 ratification-record.md, six positions ACCEPTED) and closed under recorded authority (closure-authority-record.md); records preserved at `.fugue/history/ECOS-ecosystem-expansion/ECOS-B/` (including preserved working state under `state/`). **ECOS-C CLOSED: KNOWN** (opened 2026-10-20 — reconciled 2026-10-21 — ratified 2026-10-20/21 — closed 2026-10-21, DECOR-ECOS.3) — ratified (posture matrix AD-ECOS-C-5; baseline ADR-0095–0100 fully ratified via AD-ECOS-C-6-B + AD-ECOS-C-R1…R5) and closed under recorded authority (AD-ECOS-C-CLOSE — CLOSED WITH RECORDED RESERVATIONS, five non-blocking reservations); records preserved at `.fugue/history/ECOS-ecosystem-expansion/ECOS-C/` (including preserved working state under `state/`). **ECOS-D…I NOT OPENED: KNOWN** — no other ECOS tranche activity exists in the record.
+- **ECOS-B CLOSED: KNOWN** (opened 2026-10-19 — ratified 2026-10-19 — closed 2026-10-19, DECOR-ECOS.2) — ratified (Tier-6 ratification-record.md, six positions ACCEPTED) and closed under recorded authority (closure-authority-record.md); records preserved at `.fugue/history/ECOS-ecosystem-expansion/ECOS-B/` (including preserved working state under `state/`). **ECOS-C CLOSED: KNOWN** (opened 2026-10-20 — reconciled 2026-10-21 — ratified 2026-10-20/21 — closed 2026-10-21, DECOR-ECOS.3) — ratified (posture matrix AD-ECOS-C-5; baseline ADR-0095–0100 fully ratified via AD-ECOS-C-6-B + AD-ECOS-C-R1…R5) and closed under recorded authority (AD-ECOS-C-CLOSE — CLOSED WITH RECORDED RESERVATIONS, five non-blocking reservations); records preserved at `.fugue/history/ECOS-ecosystem-expansion/ECOS-C/` (including preserved working state under `state/`). **ECOS-D CLOSED: KNOWN** (opened and activated 2026-10-21 — reconciled 2026-10-22 — ratified 2026-10-22 — closed 2026-10-22, DECOR-ECOS.4) — ratified (AD-ECOS-D-R1; Tier-6 ratification-record.md — units ×7 Accepted; capability Delegated Provider Substrate Implemented + Demonstrated) and closed under recorded authority (AD-ECOS-D-CLOSE-REVIEW-01 — final disposition CLOSED, no reservations); records preserved at `.fugue/history/ECOS-ecosystem-expansion/ECOS-D/` (including preserved working state under `state/`). **ECOS-E…I NOT OPENED: KNOWN** — no other ECOS tranche activity exists in the record.
 
 ---
 

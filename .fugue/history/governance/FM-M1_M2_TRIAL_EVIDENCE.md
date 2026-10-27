@@ -71,6 +71,26 @@ template change, or skill-set change is authorised by this record.
 - Tranche ruling: `.fugue/history/ECOS-ecosystem-expansion/ECOS-B/DECOR.md` (B-R6) · `ECOS-B/session-log.md` §2 and §5 (Session ID ECOS-B-OPEN-01)
 - Skill implementation: `.agents/skills/fugue-tranche-open/SKILL.md` v1.4 (template in *Artefact Templates*)
 
+## Entry 2 — Evidence Log Closure — FM-M1/FM-M2 Ratification (AD-FM-M12-R1)
+
+**Date:** 2026-10-21
+**Lifecycle stage:** Post-ECOS-C combined methodology review (C-R8; register §B17/§B18) — review conducted and dispositioned
+**Evidence item:** ratification outcome for the amendments whose trial evidence this log holds
+**Acts recorded (elsewhere):**
+
+- **AD-FM-M3-R1** (2026-10-21) — FM-M3 (Authority Context Capture) ratified; trial COMPLETE; default designation declined. `.fugue/history/governance/AD-FM-M3-R1_FM-M3_RATIFICATION_DISPOSITION.md`
+- **AD-FM-M12-R1** (2026-10-21) — FM-M1 ratified as **Communication Continuity Method**; FM-M2 ratified as **Identity & Traceability Method**; methodology set CONFIRMED (FM-M1/M2/M3 all Ratified, effective immediately); FM-M1 designated Standard Communication Methodology; FM-M2 Standard Traceability Methodology; FM-M3 approved non-default; no ratification amendments. `.fugue/history/governance/AD-FM-M12-R1_FM-M1_M2_RATIFICATION_DISPOSITION.md`
+
+**Entry 1 closure:** the "What This Means In Practice" improvement observation carried by Entry 1 was acknowledged by AD-FM-M12-R1 §FM-M1 OBSERVATION — accepted as informative guidance, **not adopted as a formal methodology amendment**; future amendment remains a separate authority action. Entry 1's open loop is closed.
+
+**Review-conduct cross-references:**
+
+- Combined review record: `.fugue/history/governance/FM-M3_METHODOLOGY_REVIEW.md` (§1–§14; §15 records this act's outcome)
+- Ratification directive (unamended; post-record addendum appended): `.fugue/history/governance/FM-M1_M2_RATIFICATION_DIRECTIVE.md`
+- Debt register: §B17 RESOLVED · §B18 RESOLVED · Register Note 6 (`programme-debt-register.md`)
+
+**Classification:** log-closure entry — records authority acts taken elsewhere; ratifies nothing itself. This evidence log is closed; its review trigger (directive §5) is discharged. Entries above retain their original wording (append-only convention).
+
 ---
 
 ## Appendix — Evidence Log Convention

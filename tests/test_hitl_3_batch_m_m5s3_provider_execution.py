@@ -303,6 +303,15 @@ def _materialised_request(
 
 
 class TestProviderTransportUnit:
+    # Supersession (applied ECOS-D:5, 2026-10-21, per AD-ECOS-D-5-CS-01):
+    # the delegated-provider execution mechanism moved from
+    # PersonaExecutor._delegated_provider_execution to
+    # chorais.runtime.delegated_provider.execute_delegated_provider_request
+    # (single shared substrate — host path and CLI Mode B transport execute
+    # ONE mechanism). The invoke_provider injection point for the delegated
+    # path therefore moved to chorais.runtime.delegated_provider.invoke_provider;
+    # all delegated-path patches in this class target that module. The host
+    # path pins require_governance_carriage=True (CR-08 unchanged).
     def _artefact(self, hub: Any, request: Any) -> dict[str, Any]:
         envelope = PersonaExecutor._materialise_delegation_request(request)
         return CognitionEngineRuntime().assemble_provider_request(
@@ -339,7 +348,7 @@ class TestProviderTransportUnit:
                 metadata={"deterministic": True},
             )
 
-        monkeypatch.setattr("chorais.runtime.persona_executor.invoke_provider", _spy)
+        monkeypatch.setattr("chorais.runtime.delegated_provider.invoke_provider", _spy)
         result = transport(artefact)
 
         # DP-1/AC-4: the transport delegates to the single provider authority.
@@ -393,7 +402,7 @@ class TestProviderTransportUnit:
             metadata={"m": {"inner": 1}},
         )
         monkeypatch.setattr(
-            "chorais.runtime.persona_executor.invoke_provider", lambda *a, **k: response
+            "chorais.runtime.delegated_provider.invoke_provider", lambda *a, **k: response
         )
         result = transport(artefact)
 
@@ -423,7 +432,9 @@ class TestProviderTransportUnit:
         def _must_not_execute(*args: Any, **kwargs: Any) -> ProviderResponse:
             raise AssertionError("ungoverned delegated execution must not reach the provider")
 
-        monkeypatch.setattr("chorais.runtime.persona_executor.invoke_provider", _must_not_execute)
+        monkeypatch.setattr(
+            "chorais.runtime.delegated_provider.invoke_provider", _must_not_execute
+        )
         with pytest.raises(ValueError, match="CR-08"):
             transport(artefact)
 
@@ -446,7 +457,9 @@ class TestProviderTransportUnit:
         def _must_not_execute(*args: Any, **kwargs: Any) -> ProviderResponse:
             raise AssertionError("routing drift must not reach the provider")
 
-        monkeypatch.setattr("chorais.runtime.persona_executor.invoke_provider", _must_not_execute)
+        monkeypatch.setattr(
+            "chorais.runtime.delegated_provider.invoke_provider", _must_not_execute
+        )
         with pytest.raises(ValueError, match="routing drift"):
             transport(artefact)
 
@@ -472,7 +485,9 @@ class TestProviderTransportUnit:
         def _must_not_execute(*args: Any, **kwargs: Any) -> ProviderResponse:
             raise AssertionError("echo drift must not reach the provider")
 
-        monkeypatch.setattr("chorais.runtime.persona_executor.invoke_provider", _must_not_execute)
+        monkeypatch.setattr(
+            "chorais.runtime.delegated_provider.invoke_provider", _must_not_execute
+        )
         with pytest.raises(ValueError, match="replay drift"):
             transport(artefact)
 

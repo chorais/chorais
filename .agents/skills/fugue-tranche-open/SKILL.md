@@ -5,7 +5,7 @@ description: Open a new tranche and perform the inter-tranche → active-tranche
 
 # Fugue Tranche Open
 
-**Version: 1.4**
+**Version: 1.6**
 
 ## Purpose
 
@@ -576,7 +576,7 @@ This skill never performs them.
 
 ---
 
-# Phase 3A - Authority Context Review (FM-M3 — trial, un-ratified)
+# Phase 3A - Authority Context Review (FM-M3 — ratified)
 
 Immediately after the formal tranche-opening interview and **before**
 DECOR generation, perform the **Authority Context Review**.
@@ -631,7 +631,7 @@ Recording rules:
   Authority Ruling, DECOR Statement, ADR, Governance Record, or other
   authoritative artefact through normal governance processes.
 
-Governance position (FM-M3 — trial, un-ratified): informational,
+Governance position (FM-M3 — ratified): informational,
 non-authoritative, fully backwards compatible. If authority provides no
 additional context, record `No additional authority context captured` and
 proceed.
@@ -1134,7 +1134,7 @@ Before completing, verify:
 - `session-log.md` and `DECOR.md` promoted into programme records.
 - `TRANCHE_OPEN_SUMMARY.md` created in the tranche's programme records
   (FM-M1; informational, non-authoritative).
-- Authority Context Review performed (FM-M3 — trial, un-ratified); captured
+- Authority Context Review performed (FM-M3 — ratified); captured
   context recorded under Authority Context in the opening records, or
   explicitly recorded as absent.
 - `tranche-map.md` updated (`[>]`).
@@ -1166,7 +1166,7 @@ This skill is complete when:
 6. The executive open summary (`TRANCHE_OPEN_SUMMARY.md`) exists in the
    tranche's programme records as the human-readable entry point
    (informational, non-authoritative — FM-M1).
-7. The Authority Context Review (FM-M3 — trial, un-ratified) was performed
+7. The Authority Context Review (FM-M3 — ratified) was performed
    after the opening interview and before DECOR generation, with captured
    context recorded informationally (non-authoritative, non-scope-creating)
    or explicitly recorded as absent.
@@ -1221,12 +1221,26 @@ tranche exist, what will it deliver, and what is out of scope?" from
 `TRANCHE_OPEN_SUMMARY.md` — informational and non-authoritative (FM-M1).
 
 Where authority holds framing not yet visible in the records, it is
-captured at opening through the Authority Context Review (FM-M3 — trial,
-un-ratified) — informational, non-authoritative, non-scope-creating.
+captured at opening through the Authority Context Review (FM-M3 —
+ratified) — informational, non-authoritative, non-scope-creating.
 
 ---
 
 # Changelog
+
+## v1.6 — Methodology ratification & version alignment (2026-10-21)
+
+- FM-M1 (v1.4) and FM-M3 (v1.5) **ratified** — AD-FM-M12-R1 (FM-M1/FM-M2;
+  methodology set confirmed) and AD-FM-M3-R1 (FM-M3).
+- Header aligned `Version: 1.4` → `1.6` per the ratification directive's
+  version-alignment deferral (§7), resolved by ratification.
+- In-body posture annotations "(FM-M3 — trial, un-ratified)" updated to
+  "(FM-M3 — ratified)" — Phase 3A heading, governance position, validation
+  checklist, completion criteria, and success definition; the v1.5 entry
+  below retains its historical wording.
+- No behavioural change: Phase 3A placement, recording rules, governance
+  position (informational, non-authoritative, non-scope-creating,
+  backwards compatible), and all other lifecycle semantics are unchanged.
 
 ## v1.5 — Authority Context Capture (FM-M3) (2026-10-19)
 

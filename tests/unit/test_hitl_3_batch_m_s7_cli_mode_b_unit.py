@@ -4,8 +4,21 @@ Unit area of the S7 validation mandate. Proves the uplifted Mode B command
 surfaces (R6/R7/R8; M.4.3 authorisation package §2; S7 clarification):
 
 - Registration semantics: the ``cognition`` group carries the bridge-native
-  grammar (run/inspect) and the fabricated surfaces (explain/trace/replay,
-  ``--cluster``) are gone, not preserved.
+  grammar (run/inspect) and the fabricated surfaces (explain/replay,
+  ``--cluster``) are gone, not preserved. Supersession (applied ECOS-D:6,
+  2026-10-21, per ECOS-A WU-3E §4.8): ``handle_cognition_trace`` is no longer
+  pinned absent — see the dated supersession note at
+  ``test_cognition_integration_has_no_fabricated_handlers``.
+- Supersession (applied ECOS-D:5, 2026-10-21, per AD-ECOS-D-5-CS-01): the
+  handler-emission pins previously passed ``provider="mock"`` — under pre-:5
+  semantics ``--provider`` was carried as an execution parameter only and the
+  deterministic handler path was unaffected. ECOS-D:5 gives ``--provider``
+  real handler-layer transport semantics with loud resolution gates
+  (``--model`` required; provider must be registered in the runtime hub
+  provider registry), so those pins now exercise the deterministic surface
+  (``--provider`` unset) — see the dated note at ``_run_args``. The
+  ``--provider`` loud-gate behaviour is pinned by
+  ``tests/unit/test_ecosd5_provider_transport_real_wired.py``.
 - Shared-core request construction (R8): ``run_cognition_delegation`` builds
   the D-3 contract with Chorais-side identity (D-8, counter = 1 for a fresh
   CLI execution), materialises via the authoritative NATOS constructor, and
@@ -389,10 +402,20 @@ class TestHandlersAndEmission:
 def _run_args(output_format: str = "json") -> Any:
     import argparse as argparse_module
 
+    # Supersession (applied ECOS-D:5, 2026-10-21, per AD-ECOS-D-5-CS-01):
+    # provider was previously "mock" — under pre-:5 semantics --provider was
+    # carried as an execution parameter only and the deterministic handler
+    # path was unaffected. ECOS-D:5 gives --provider real handler-layer
+    # transport semantics with loud resolution gates (--model required;
+    # provider must be registered in the runtime hub provider registry), so
+    # these emission pins now exercise the deterministic surface
+    # (--provider unset). The --provider loud-gate behaviour is pinned by
+    # tests/unit/test_ecosd5_provider_transport_real_wired.py.
     return argparse_module.Namespace(
         query=QUERY,
         persona=ACTOR,
-        provider="mock",
+        provider="",
+        model="",
         output_format=output_format,
         envelope_version=1,
         namespace=None,
@@ -491,9 +514,14 @@ class TestFabricatedSurfacesRemoved:
             assert not hasattr(cognition_commands_module, name), name
 
     def test_cognition_integration_has_no_fabricated_handlers(self) -> None:
+        # Dated supersession note (Batch-O precedent): handle_cognition_trace
+        # superseded as a fabricated-surface pin on 2026-10-16 — the surface
+        # was authorised and accepted by Batch P (P-R6 D3 + Additional
+        # Constraint; accepted P-R7; installed reachability evidenced P4,
+        # P-R9); the remaining three symbols remain pinned absent.
+        # Amendment applied ECOS-D:6, 2026-10-21, per ECOS-A WU-3E §4.8.
         for name in (
             "handle_cognition_explain",
-            "handle_cognition_trace",
             "handle_cognition_replay",
             "_get_cognition_engine",
         ):

@@ -5,7 +5,7 @@ description: Shared governance core binding all Fugue skills — skill contract,
 
 # Fugue Governance Core
 
-**Version: 1.0**
+**Version: 1.5**
 
 ## Purpose
 
@@ -123,14 +123,18 @@ priority overrides lower:
 
 ### Authority Context Capture (FM-M3)
 
-Recorded 2026-10-19 per the methodology amendment candidate **FM-M3 —
-Authority Context Capture** (DRAFT — NOT ISSUED — NOT RATIFIED; trial
-candidate). Interpretation-support change only: no authority model,
+Recorded 2026-10-19 per the methodology amendment **FM-M3 — Authority
+Context Capture**, **ratified by AD-FM-M3-R1 (2026-10-21)**; methodology
+set confirmed by AD-FM-M12-R1 (2026-10-21) — FM-M1/FM-M2/FM-M3 all
+ratified. Interpretation-support change only: no authority model,
 evidence hierarchy, DECOR requirements, closure criteria, ratification
 criteria, or work-unit lifecycle semantics are altered. Recorded posture:
-implemented candidate, not ratified, trial status; version alignment
-deferred to the post-ECOS-B combined FM-M1/FM-M2/FM-M3 review
-(`.fugue/history/governance/FM-M3_AUTHORITY_CONTEXT_CAPTURE.md`).
+implemented, ratified, accepted; captured context remains informational
+and non-authoritative — conversion into scope, architecture,
+implementation, governance action, or authority disposition continues to
+require existing governance processes and authority acts
+(`.fugue/history/governance/FM-M3_AUTHORITY_CONTEXT_CAPTURE.md`;
+ratification: `.fugue/history/governance/AD-FM-M3-R1_FM-M3_RATIFICATION_DISPOSITION.md`).
 
 At tranche open, fugue-tranche-open performs an **Authority Context
 Review** immediately after the formal opening interview and before DECOR
@@ -616,3 +620,18 @@ work-unit lifecycle semantics are altered.
 - Trial carriage: first live application at the next tranche opening;
   ECOS-B unaffected (backwards compatible). Version alignment deferred to
   the post-ECOS-B combined FM-M1/FM-M2/FM-M3 review.
+
+## v1.5 — Methodology ratification & version alignment (2026-10-21)
+
+- FM-M1 (v1.2), FM-M2 (v1.3) and FM-M3 (v1.4) **ratified** — AD-FM-M12-R1
+  (FM-M1/FM-M2; methodology set confirmed) and AD-FM-M3-R1 (FM-M3).
+  Methodology set: FM-M1 Communication Layer · FM-M2 Identity &
+  Traceability Layer · FM-M3 Interpretation Layer — complementary,
+  non-hierarchical, usable together; none retired, superseded, or merged.
+- Header aligned `Version: 1.0` → `1.5` per the ratification directive's
+  version-alignment deferral (§7), resolved by ratification.
+- §2 Authority Context Capture posture updated from trial candidate to
+  ratified; the trial-status wording in the v1.2–v1.4 entries is retained
+  as the historical record of each change's state at the time.
+- No behavioural change: governance rules, evidence hierarchy, DECOR,
+  closure, ratification, and lifecycle semantics are unchanged.

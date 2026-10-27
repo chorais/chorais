@@ -3,13 +3,14 @@
 ## 1. Charter Status
 
 ```text
-Status:      DRAFT
+Status:      APPROVED WITH AMENDMENTS — AD-ECOS-D-CHARTER-01 (2026-10-21)
 Origin:      Generated from ECOS-C closure evidence (fugue-tranche-closure v1.1,
              Phase 9 successor derivation + successor-charter-formation procedure v1.0)
-Authority:   NOT APPROVED
+Authority:   APPROVED WITH AMENDMENTS (AD-ECOS-D-CHARTER-01); Amendments A-1…A-3
+             incorporated 2026-10-21 — see Amendment Record (end of file)
 ```
 
-Originating tranche: ECOS-C — Registry Unification & Semantic Resolution (CLOSED WITH RECORDED RESERVATIONS 2026-10-21). Creation date: 2026-10-21. This charter is successor-planning evidence only: it does not create, open, authorise, or approve a successor tranche, and it grants no authority. Approval is a separate human authority decision; until then the candidate identity and scope below carry no standing.
+Originating tranche: ECOS-C — Registry Unification & Semantic Resolution (CLOSED WITH RECORDED RESERVATIONS 2026-10-21). Creation date: 2026-10-21. At generation this charter was successor-planning evidence only: it created no tranche, opened nothing, and granted no authority. **Approved with amendments by AD-ECOS-D-CHARTER-01 (2026-10-21)** following the ECOS-D Charter Consistency Review; Amendments A-1…A-3 incorporated the same day (original generation-time wording preserved in the Amendment Record). Charter approval is not an opening act: ECOS-D remains NOT OPENED; opening requires `fugue-tranche-open` with recorded verbatim grants (preconditions 6, 7 and 9 below remain UNMET).
 
 ## 2. Proposed Successor Identity
 
@@ -28,7 +29,7 @@ Close the capability gap between **classified** plugin-ecosystem knowledge and *
 
 - Capability record §3 (the classification estate delivered by ECOS-C — census, participation matrices, export package) — the raw material ECOS-D consumes;
 - `SUCCESSOR_INPUTS.md` §1 rows 6–7 and §5 (the ECOS-aligned uncommissioned candidates: U-C1-2 plugin-category entry-point instances; U-C2-3 `required_tool_capabilities` consumer set; U-C3-2 Chord dependency/requirement grammar unsurveyed; U-C4-2 plugin-injected `get_entry` fallback population; 6:C tension row 1 — Trait Request → Identity Outcome);
-- reconciliation §14 ECOS-D export row (mandatory alignment points: ADR-0095 no-collapse rule + ADR-0100 category model; dependency-expression concepts stay classified until commissioned).
+- reconciliation §14 ECOS-D export row (mandatory alignment points: ADR-0095 no-collapse rule + ADR-0100 category model; dependency-expression concepts stay classified until commissioned) and its consumed design artefacts for ECOS-D — DESIGN-02 (`trait-capability-domain-model.md`) and DESIGN-05 (`ecos-resolution-alignment-guide.md`) (added per AD-ECOS-D-CHARTER-01 Amendment A-3).
 
 The capability objective is a **1st Pass**: formalise the contract/registration/dependency architecture on the ratified baseline; it is not a mandate to implement plugin features.
 
@@ -46,9 +47,9 @@ Required categories, each with source:
 
 Candidate scope items, each evidence-backed:
 
-1. **Plugin contract formalisation** — a ratified (or assessed) model of what a plugin is, what it may inject, and what boundaries it crosses (candidates: ADR-0097 §Decision 2 registration-is-not-a-hub-responsibility; the participation matrix).
+1. **Plugin contract formalisation** — a ratified (or assessed) model of what a plugin is, what it may inject, and what boundaries it crosses (candidates: ADR-0097 §Decision 2 registration-is-not-a-hub-responsibility; the participation matrix; DESIGN-02 trait-capability domain model; DESIGN-05 ECOS resolution alignment guide).
 2. **Registration surfaces & registration authority** — classify-then-formalise how plugins register (registry families, `extra_registries` intake, category entry points `{prefix}.registry_providers` — U-C1-2 census).
-3. **Dependency-expression model** — consume ECOS-C:3 TR-9's identity/trait/hybrid classification and ADR-0095's domain separation (no-collapse) toward a dependency semantics for plugins (U-C3-2 grammar unsurveyed); formalisation only as commissioned by the charter evaluation.
+3. **Dependency-expression model** — consume ECOS-C:3 TR-9's identity/trait/hybrid classification and ADR-0095's domain separation (no-collapse) toward a dependency semantics for plugins (U-C3-2 grammar unsurveyed), aligned against DESIGN-02 and DESIGN-05; formalisation only as commissioned by the charter evaluation.
 4. **Capability advertisement & consumer census** — `required_tool_capabilities` producer/consumer set (U-C2-3) as the input to capability-aware plugin contracts.
 5. **Plugin-injected registry intake & fallback census** — the `get_entry` fallback population (U-C4-2) and H1 intake path.
 6. **CLI Mode B transport wiring + §A1 disposition** — the recorded ECOS-D-owned debt-register item, dispositioned at this tranche's charter evaluation.
@@ -87,18 +88,18 @@ OUT OF SCOPE
 | 2 | Dependency ECOS-A closed | MET | `ECOS-A/closure-record.md`; tranche map `[✓]` |
 | 3 | Dependency ECOS-B closed | MET | `ECOS-B/closure-record.md` §15; tranche map `[✓]` |
 | 4 | Dependency ECOS-C closed | MET | `ECOS-C/closure-record.md` §15 (this closure); tranche map `[✓]` on update |
-| 5 | ECOS-D charter evaluation performed by authority | UNMET | No ECOS-D evaluation exists in the record; no automatic conversion |
+| 5 | ECOS-D charter evaluation performed by authority | **MET** (2026-10-21) | Performed and dispositioned by **AD-ECOS-D-CHARTER-01** — APPROVED WITH AMENDMENTS (A-1…A-3 incorporated) |
 | 6 | ECOS-D opening authority granted verbatim | UNMET | Requires `fugue-tranche-open` with recorded grants |
 | 7 | Debt-register §A1 disposition at charter evaluation | UNMET | Recorded rule: dispositioned at the earliest ECOS charter evaluation, never silently carried |
-| 8 | Combined FM-M1/M2/M3 review disposition | UNKNOWN | Deferred at ECOS-C opening (C-R8); separately reviewable; scheduling is an authority matter |
+| 8 | Combined FM-M1/M2/M3 review disposition | **MET (RESOLVED 2026-10-21)** | AD-FM-M3-R1: FM-M3 **Ratified** · AD-FM-M12-R1: FM-M1 **Ratified**, FM-M2 **Ratified**, methodology set **Confirmed** · register §B17/§B18 RESOLVED (Notes 5–6). ECOS-D consumes the ratified methodology baseline; no re-review (AD-ECOS-D-CHARTER-01 Amendments A-1/A-2) |
 | 9 | P-S re-adoption decision (standing matter) | UNMET (future A3 decision) | P-S4–P-S8 expired with ECOS-C closure; re-adoption is a fresh opening decision |
 
 No precondition converts automatically; UNMET items remain UNMET until recorded authority resolves them.
 
 ## 10. Candidate Work Streams (recommendations only — not approved work units)
 
-- **R-1 — Plugin contract & registration-surface formalisation.** Purpose: a ratified contract/registration model aligned to ADR-0095/0097/0100. Evidence basis: export row alignment points; U-C1-2; ADR-0097 §Decision 2.
-- **R-2 — Dependency-expression semantics (1st Pass).** Purpose: consume TR-9's identity/trait/hybrid classification toward plugin dependency semantics without creating a query language or resolver. Evidence basis: U-C3-2; ADR-0095 no-collapse rule; ADR-0100 Dependency Identity category; 6:C tension row 1.
+- **R-1 — Plugin contract & registration-surface formalisation.** Purpose: a ratified contract/registration model aligned to ADR-0095/0097/0100 and DESIGN-02/DESIGN-05. Evidence basis: export row alignment points; U-C1-2; ADR-0097 §Decision 2; DESIGN-02; DESIGN-05.
+- **R-2 — Dependency-expression semantics (1st Pass).** Purpose: consume TR-9's identity/trait/hybrid classification toward plugin dependency semantics without creating a query language or resolver. Evidence basis: U-C3-2; ADR-0095 no-collapse rule; ADR-0100 Dependency Identity category; 6:C tension row 1; DESIGN-02; DESIGN-05.
 - **R-3 — Capability advertisement census.** Purpose: `required_tool_capabilities` consumer set as contract input. Evidence basis: U-C2-3; SR-1/SR-3 capability-awareness evidence.
 - **R-4 — Plugin-injected registry intake census.** Purpose: `extra_registries` + `get_entry` fallback population. Evidence basis: U-C4-2; H1.
 - **R-5 — §A1 disposition + CLI Mode B transport wiring.** Purpose: the recorded ECOS-D-owned debt item. Evidence basis: tranche-map opening rule; carried-obligations row; charter out-of-scope note.
@@ -132,7 +133,7 @@ Measurable, no implementation detail assumed (final wording belongs to the ECOS-
 
 - **Proposed DECOR anchor:** DECOR-ECOS.4 (ECOS-D Tranche Activation).
 - **Proposed mandate summary (advisory):** plugin formalisation 1st Pass — classification-first consumption of the ratified ECOS-C baseline: census the plugin estate, formalise contract/registration/dependency architecture on evidence, disposition §A1 and the C-2 adoption decision, and align every artefact against ADR-0095–0100 without re-litigating them.
-- **Proposed routing themes (advisory):** §A1 disposition; C-2 adoption decision; ECOS-D-class unknown intake (U-C1-2, U-C2-3, U-C3-2, U-C4-2); S7 stale-pin handling; FM-M3 review disposition (C-R8); P-S re-adoption decision.
+- **Proposed routing themes (advisory):** §A1 disposition; C-2 adoption decision; ECOS-D-class unknown intake (U-C1-2, U-C2-3, U-C3-2, U-C4-2); S7 stale-pin handling; P-S re-adoption decision. *(FM-M3 review disposition removed per AD-ECOS-D-CHARTER-01 Amendment A-2 — the C-R8 review is complete; ECOS-D consumes the ratified methodology baseline rather than re-reviewing it.)*
 
 ## Confidence Assessment
 
@@ -145,3 +146,23 @@ Measurable, no implementation detail assumed (final wording belongs to the ECOS-
 ---
 
 *Generated at ECOS-C closure, 2026-10-21, under the successor-charter-formation procedure v1.0. This charter approves nothing, opens nothing, and authorises nothing — ECOS-D remains NOT OPENED; opening requires its own recorded authority act via `fugue-tranche-open`.*
+
+---
+
+## Amendment Record — AD-ECOS-D-CHARTER-01 (2026-10-21)
+
+**Disposition:** AD-ECOS-D-CHARTER-01 — ECOS-D Charter Evaluation — **APPROVED WITH AMENDMENTS** (recorded verbatim at `.fugue/history/governance/AD-ECOS-D-CHARTER-01_ECOS-D_CHARTER_EVALUATION_DISPOSITION.md`). Amendment of this ECOS-C-held record was executed under the act's explicit approval (ECOS-C record-protection rule: amendment only with explicit user approval). Opening Readiness per the act: Architectural Alignment PASS · Export Consumption PASS · Baseline Compatibility PASS · Reserved Concern Compliance PASS · Governance Compatibility PASS.
+
+**A-1 — FM review status refresh.** §9 precondition 8 replaced. Superseded wording, preserved verbatim:
+
+> `| 8 | Combined FM-M1/M2/M3 review disposition | UNKNOWN | Deferred at ECOS-C opening (C-R8); separately reviewable; scheduling is an authority matter |`
+
+Recorded posture: FM-M3 **Ratified** (AD-FM-M3-R1); FM-M1 **Ratified**, FM-M2 **Ratified**, methodology set **Confirmed** (AD-FM-M12-R1); register §B17/§B18 **RESOLVED** (Notes 5–6).
+
+**A-2 — obsolete FM routing removed.** §14 routing theme "FM-M3 review disposition (C-R8)" removed (superseded wording quoted in the §14 note). The C-R8 methodology review is complete; ECOS-D consumes the resulting methodology baseline rather than re-reviewing it.
+
+**A-3 — baseline references completed.** DESIGN-02 (`trait-capability-domain-model.md`) and DESIGN-05 (`ecos-resolution-alignment-guide.md`) added alongside the referenced ADR set (§4, §6 items 1 and 3, §10 R-1/R-2), per the reconciliation §14 ECOS-D export row's consumed design artefacts.
+
+**§9 precondition 5** is MET by the act itself (the charter evaluation was performed and dispositioned by AD-ECOS-D-CHARTER-01). Preconditions 6 (verbatim opening grant via `fugue-tranche-open`), 7 (debt-register §A1 disposition — not taken by this act; remains owed per the never-silently-carried rule) and 9 (P-S re-adoption decision) remain UNMET pending the opening event. The C-2 adoption decision (adopt / defer / re-scope / reject with recorded justification) was likewise not taken by this act, which reviewed the charter's consumption of it; it remains reserved to the opening.
+
+Generation-time posture note: this file was generated DRAFT / NOT APPROVED at ECOS-C closure (2026-10-21); that posture is superseded by AD-ECOS-D-CHARTER-01. ECOS-D remains **NOT OPENED**.

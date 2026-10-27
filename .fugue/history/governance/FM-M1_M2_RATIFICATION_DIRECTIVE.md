@@ -227,3 +227,32 @@ The skill-set implementations cited by this directive were verified 2026-10-19. 
 **Draft only. Held in reserve. Not issued. Not binding.**
 
 Revisit trigger: ECOS-B tranche closure — at which point Authority revisits this record and amends/approves accordingly (§5 review trigger; §6 draft disposition).
+
+---
+
+## Post-Record Addendum (2026-10-21) — Ratification Recorded
+
+**AD-FM-M12-R1** (figurativelycthulhu, Tech Lead, 2026-10-21 — `.fugue/history/governance/AD-FM-M12-R1_FM-M1_M2_RATIFICATION_DISPOSITION.md`) ratifies **FM-M1 — Communication Continuity Method** and **FM-M2 — Identity & Traceability Method** as recognised Fugue methodologies and confirms the methodology set with **FM-M3 — Authority Context Capture Method** (AD-FM-M3-R1). Sections above retain their original draft-era wording (append-only discipline, reconciliation §18 M6 precedent); the ratified posture is recorded here.
+
+| Directive element | Discharge |
+|---|---|
+| §5 review trigger | Satisfied — two completed lifecycles used the artefacts end-to-end (ECOS-B, ECOS-C); the combined review was conducted (`FM-M3_METHODOLOGY_REVIEW.md`, 2026-10-21) |
+| §5 review questions 1–7 | Answered in the review record; Authority findings (AD-FM-M12-R1 §AUTHORITY FINDINGS): no governance-control, authority-act, or communication-ambiguity conflicts for FM-M1; no governance-control, authority-ambiguity, or reconciliation/closure impairment for FM-M2 |
+| §6 draft disposition ("Ratify / Ratify") | Discharged — both amendments ratified in their existing form; no ratification amendments required (Determination 4) |
+| §7 version-alignment deferral | Resolved — alignment executed 2026-10-21 (updated §8 posture below) |
+| Default status | FM-M1 designated Standard Communication Methodology; FM-M2 Standard Traceability Methodology; FM-M3 approved, non-default |
+| FM-M1 improvement candidate (Entry 1, "What This Means In Practice") | Accepted as informative guidance; **not** adopted as a formal amendment; future amendment remains a separate authority action (AD-FM-M12-R1 §FM-M1 OBSERVATION) |
+
+Updated §8 posture after ratification and alignment (2026-10-21):
+
+| Artefact | Recorded state after AD-FM-M12-R1 |
+|---|---|
+| `.agents/skills/fugue-governance/SKILL.md` | §8 Executive Summaries (FM-M1); §9 Canonical Work Item Identifiers (FM-M2); §2 Authority Context Capture (FM-M3) — all ratified; header aligned `Version: 1.0` → `1.5` (changelog v1.5 records ratification + alignment) |
+| `.agents/skills/fugue-tranche-open/SKILL.md` | `TRANCHE_OPEN_SUMMARY.md` creation (Phase 6, FM-M1); Phase 3A Authority Context Review (FM-M3) — both ratified; header aligned `Version: 1.4` → `1.6` (changelog v1.6 records ratification + alignment) |
+| `.agents/skills/fugue-tranche-closure/SKILL.md` | Phase 14 Executive Close Summary (FM-M1) — ratified; header already aligned (`Version: 1.1`) |
+| `.agents/skills/fugue-governance/contracts/closure-output-contract.md` | Class 5 — Communication Outputs (FM-M1) — ratified; header already aligned (`Version: 1.1`) |
+| `.agents/skills/fugue-governance/work-model.md` | §1 Canonical Work Item Identifier (FM-M2) — ratified; header already aligned (`Version: 1.2`) |
+
+**End status after this act:** the FM-M series methodology set is ratified and confirmed — FM-M1 (Communication Layer) · FM-M2 (Identity & Traceability Layer) · FM-M3 (Interpretation Layer); complementary, non-hierarchical, usable together; none retired, superseded, or merged. Future modifications require dedicated authority dispositions.
+
+*Addendum recorded 2026-10-21 by the Fugue Executor — executor recording of AD-FM-M12-R1.*
