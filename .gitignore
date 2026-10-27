@@ -104,3 +104,6 @@ chorus_runtime.egg-info/
 # Rollback backups from rebuild_chord_parser.sh (generated, not tracked)
 .generated-backup/
 graphify-out/
+
+# txt dual extensions renames of chord files
+standard_library/personas/*.chord.txt

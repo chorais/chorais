@@ -35,6 +35,7 @@ Use ADRs when you need to understand why a design or governance decision exists,
 - [ADR-0098 Semantic Resolution Participation Model](ADR-0098-semantic-resolution-participation-model.md)
 - [ADR-0099 Common Resolution Vocabulary](ADR-0099-common-resolution-vocabulary.md)
 - [ADR-0100 Architectural Identity Model](ADR-0100-architectural-identity-model.md)
+- [ADR-0101 Plugin Distribution, Manifest & Identity](ADR-0101-plugin-distribution-manifest-identity.md)
 
 ## Related Categories
 
