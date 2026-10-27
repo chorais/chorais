@@ -36,6 +36,7 @@ Use ADRs when you need to understand why a design or governance decision exists,
 - [ADR-0099 Common Resolution Vocabulary](ADR-0099-common-resolution-vocabulary.md)
 - [ADR-0100 Architectural Identity Model](ADR-0100-architectural-identity-model.md)
 - [ADR-0101 Plugin Distribution, Manifest & Identity](ADR-0101-plugin-distribution-manifest-identity.md)
+- [ADR-0102 Capability & Trait Architecture](ADR-0102-capability-trait-architecture.md)
 
 ## Related Categories
 
