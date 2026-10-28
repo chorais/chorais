@@ -38,6 +38,7 @@ Use ADRs when you need to understand why a design or governance decision exists,
 - [ADR-0101 Plugin Distribution, Manifest & Identity](ADR-0101-plugin-distribution-manifest-identity.md)
 - [ADR-0102 Capability & Trait Architecture](ADR-0102-capability-trait-architecture.md)
 - [ADR-0103 Resource Architecture](ADR-0103-resource-architecture.md)
+- [ADR-0104 Resolution, Selection, Admission & Candidate Sets](ADR-0104-resolution-selection-admission-candidate-sets.md)
 
 ## Related Categories
 
