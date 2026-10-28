@@ -40,6 +40,7 @@ Use ADRs when you need to understand why a design or governance decision exists,
 - [ADR-0103 Resource Architecture](ADR-0103-resource-architecture.md)
 - [ADR-0104 Resolution, Selection, Admission & Candidate Sets](ADR-0104-resolution-selection-admission-candidate-sets.md)
 - [ADR-0105 Provenance, Trust & Integrity](ADR-0105-provenance-trust-integrity.md)
+- [ADR-0106 Chord Query Surfaces & Collection Semantics](ADR-0106-chord-query-surfaces-collection-semantics.md)
 
 ## Related Categories
 
