@@ -1,0 +1,29 @@
+# DX future consumption
+
+Suggested developer/audience reader, not an authoring or user-research mandate.
+The [canonical concerns](../future-concern-register.md) retain source grades.
+
+## Primary DX concerns
+
+| Concern | Consumption focus |
+|---|---|
+| [ED-01](../future-concern-register.md#ed-01) | Technical identity versus unresolved product-family positioning |
+| [ED-20](../future-concern-register.md#ed-20) | Thirteen role-specific explanation profiles, not measured comprehension |
+| [ED-21](../future-concern-register.md#ed-21) | External adoption/production claims need corresponding actual evidence |
+
+## Cross-consumption, not transfer
+
+[ED-03](../future-concern-register.md#ed-03),
+[ED-14](../future-concern-register.md#ed-14),
+[ED-19](../future-concern-register.md#ed-19),
+[ED-22](../future-concern-register.md#ed-22),
+[ED-23](../future-concern-register.md#ed-23),
+[ED-24](../future-concern-register.md#ed-24).
+[ED-28](../future-concern-register.md#ed-28) retains unresolved product/version/
+taxonomy meaning in the holding area.
+
+Targets: [A13 developer/CLI/editor/example routes](../EVIDENCE-DISPOSITION-CATALOGUE.md#a13---developer-and-audience-routes),
+[A12 reproducible workflow attribution](../EVIDENCE-DISPOSITION-CATALOGUE.md#a12---stability-validation-and-release-facing-evidence).
+Consume identity as information; apply outcome-evidence review only when such
+claims are made, under [TOC-DX-01/02](../tranche-opening-constraints.md#2-trigger-register).
+`DX-T*` is an uncommissioned topic label.

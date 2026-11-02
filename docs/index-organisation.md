@@ -1,4 +1,4 @@
-# Documentation Index
+`# Documentation Index
 
 Master index of all project documentation organized by category.
 
@@ -20,6 +20,21 @@ Master index of all project documentation organized by category.
 ## Audits
 
 Comprehensive audit reports and validation records.
+
+### Strategic Review Programme
+
+Permanent review corpora and their bounded authority-facing records:
+
+- [Burn Batch 01 - Architectural Evidence Review](audit/architectural-evidence-review-2026/README.md)
+- [Burn Batch 02 - Adoption and Discoverability Review](audit/adoption-and-discoverability-review-2026/README.md)
+- [Burn Batch 03 - Documentation Reality and Audience Readiness Review](audit/documentation-reality-and-audience-readiness-review-2026/README.md)
+- [Burn Batch 04 - Runtime Neutrality and Mesh Federation Review](audit/runtime-neutrality-and-mesh-federation-review-2026/README.md)
+- [Burn Batch 05 - Constitutional Execution and Conformance Review](audit/constitutional-execution-and-conformance-review-2026/README.md)
+- [Burn Batch 06 - Reference Implementation Readiness Review](audit/reference-implementation-readiness-review-2026/README.md)
+- [Burn Batch 07 - Constitutional Evidence Sufficiency Review](audit/constitutional-evidence-sufficiency-review-2026/README.md)
+- [Burn Batch 08 - Strategic Constitutional Synthesis Review](audit/strategic-constitutional-synthesis-review-2026/README.md)
+- [Strategic Review Programme - Ratification and Closure (Closed)](../.fugue/history/governance/strategic-review-programme/programme-history/README.md)
+- [Burn Batches 03 & 04 - Finalisation, Closure and Relocation](audit/BURN-BATCH-03-04-FINALISATION-REPORT.md)
 
 ### BATCH-G Audits
 

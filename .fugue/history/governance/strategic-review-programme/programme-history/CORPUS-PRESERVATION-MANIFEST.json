@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "programme": "Chorais Strategic Review Programme",
+  "authority_record": "AD-STRATEGIC-REVIEW-RATIFICATION-01",
+  "recorded_date": "2026-11-02",
+  "repository_head": "bdf56e96248d167532fd74fe7e13c08938b692e5",
+  "algorithm": "SHA-256",
+  "path_base": "repository root",
+  "preservation": "Original canonical files retained in place; raw-byte identity only, not certification of content.",
+  "corpus": [
+    {
+      "path": "docs/audit/architectural-evidence-review-2026/ADR-DISCOVERY.md",
+      "bytes": 31358,
+      "sha256": "6dfb415d0cc4e575f0c1e66b9ae32c9b14d21082793426e07ce651793672cc4b"
+    },
+    {
+      "path": "docs/audit/architectural-evidence-review-2026/BURN-BATCH-01-AUTHORITY-FINDINGS.md",
+      "bytes": 26802,
+      "sha256": "7f9f7854fd844fac295b80e5e481076a59f7ffe4f6954928156fdbd5076e4b72"
+    },
+    {
+      "path": "docs/audit/architectural-evidence-review-2026/CONSISTENCY-EVIDENCE.md",
+      "bytes": 50789,
+      "sha256": "c09b9fc9afef2bc9b519d8452426d3184bd463b27153f61d7fea01c798d0fd56"
+    },
+    {
+      "path": "docs/audit/architectural-evidence-review-2026/GOVERNANCE-STRESS-TEST.md",
+      "bytes": 30787,
+      "sha256": "924505ed22618caaefdd681836513ab9b1c77f9d690a38e22cda2d301f20d2f0"
+    },
+    {
+      "path": "docs/audit/architectural-evidence-review-2026/README.md",
+      "bytes": 833,
+      "sha256": "74ab0e325c9a9569b8286bc11dd23f723000ff273ab30dd48b3d2a3fe6f1d2dc"
+    },
+    {
+      "path": "docs/audit/architectural-evidence-review-2026/STRATEGIC-EVIDENCE-CATALOGUE.md",
+      "bytes": 37619,
+      "sha256": "41bb110fbcc61ab84705404943a8e8d29cfb197cebe48cc7ef6116106cc4e0f8"
+    },
+    {
+      "path": "docs/audit/adoption-and-discoverability-review-2026/ADOPTION-AUTHORITY-FINDINGS.md",
+      "bytes": 22678,
+      "sha256": "fb4a6fe8a1a8ed4d4c5b72ba5c0161a6e11ee534e345fc1d1c83ba4bec1c8034"
+    },
+    {
+      "path": "docs/audit/adoption-and-discoverability-review-2026/ADOPTION-EVIDENCE-CATALOGUE.md",
+      "bytes": 26787,
+      "sha256": "2b0163cd6cf5570e99857f0bc652f439243cdf9e2fc9a6c9af14eaa430016797"
+    },
+    {
+      "path": "docs/audit/adoption-and-discoverability-review-2026/ADOPTION-FUTURES.md",
+      "bytes": 19091,
+      "sha256": "eb45808fa9037efba9f672fc5249b2531ada59e2c1d262c6b233e51041fd5645"
+    },
+    {
+      "path": "docs/audit/adoption-and-discoverability-review-2026/CONTRIBUTOR-ADOPTION-AUDIT.md",
+      "bytes": 18779,
+      "sha256": "757a0e77da554e9f83294284cf9dcb3de4988babfdb0f2470ec123f8b00d30b2"
+    },
+    {
+      "path": "docs/audit/adoption-and-discoverability-review-2026/POSITIONING-AUDIT.md",
+      "bytes": 21878,
+      "sha256": "b969db4285d1223cf7db65574125de86bdbfbc87b45996781064b7d9b266db5c"
+    },
+    {
+      "path": "docs/audit/adoption-and-discoverability-review-2026/README.md",
+      "bytes": 1612,
+      "sha256": "34b51f058905239f574aa5d6f43392e3baab77974c868c6d3d94fa5c1fa9c9c0"
+    },
+    {
+      "path": "docs/audit/adoption-and-discoverability-review-2026/REPOSITORY-ARCHAEOLOGY.md",
+      "bytes": 23686,
+      "sha256": "67d8119b8d2becbb7fe06955712f0120ff3c185c1f760a4b72da19e9b52071d7"
+    },
+    {
+      "path": "docs/audit/documentation-reality-and-audience-readiness-review-2026/AUDIENCE-NARRATIVE-SIMULATION.md",
+      "bytes": 19116,
+      "sha256": "d6535a41345dec47a8725971509ffcf3bf204c632e38dc97b2fe7bb2bb1cd946"
+    },
+    {
+      "path": "docs/audit/documentation-reality-and-audience-readiness-review-2026/AUDIENCE-READINESS-AUTHORITY-FINDINGS.md",
+      "bytes": 22505,
+      "sha256": "982b287ef157c8dc2a5df8d169e73ce5e48dd73493b1e913e99eda9924f2183a"
+    },
+    {
+      "path": "docs/audit/documentation-reality-and-audience-readiness-review-2026/AUDIENCE-READINESS-INTERPRETATION-MEMORANDUM.md",
+      "bytes": 8808,
+      "sha256": "aa4b439f5dcab3517ad4ff992d65e05b302f6625604c50c9efb861a64e982230"
+    },
+    {
+      "path": "docs/audit/documentation-reality-and-audience-readiness-review-2026/BURN-BATCH-03-CLOSURE-RECORD.md",
+      "bytes": 3963,
+      "sha256": "de741697a105f1c7ba27e7751ea43eb1ee6fad2b5ec9aecd41784b17be44a73d"
+    },
+    {
+      "path": "docs/audit/documentation-reality-and-audience-readiness-review-2026/DELIVERY-AUDIENCE-READINESS.md",
+      "bytes": 23189,
+      "sha256": "acb02e1d627175308e737f86fb6ce94271295e35652ebae94da892f073325322"
+    },
+    {
+      "path": "docs/audit/documentation-reality-and-audience-readiness-review-2026/DOCUMENTATION-REALITY-CATALOGUE.md",
+      "bytes": 22558,
+      "sha256": "7bd83c20a23ef8909c4cc7d0a100be8491a2a81ae5f4ef06ab3c688858bec77e"
+    },
+    {
+      "path": "docs/audit/documentation-reality-and-audience-readiness-review-2026/PRACTITIONER-AUDIENCE-READINESS.md",
+      "bytes": 42498,
+      "sha256": "617f36a9728870a23dba050d9d3f513956af33343f9323a55bbc863877aa0ecc"
+    },
+    {
+      "path": "docs/audit/documentation-reality-and-audience-readiness-review-2026/README.md",
+      "bytes": 2162,
+      "sha256": "0d4df2e7c7a7ea5beca4dddbbcaed0ca43191f380f1e1e4ac75bfcd3cae44441"
+    },
+    {
+      "path": "docs/audit/documentation-reality-and-audience-readiness-review-2026/STRATEGIC-AUDIENCE-READINESS.md",
+      "bytes": 23333,
+      "sha256": "f83c9092dce6c27c31806d96d699d9950bc74b027b1742331b4da8fe6800a51d"
+    },
+    {
+      "path": "docs/audit/runtime-neutrality-and-mesh-federation-review-2026/BURN-BATCH-04-AUTHORITY-ADDENDUM.md",
+      "bytes": 7316,
+      "sha256": "68de2f2b466292a98f970be71e6fdb0f9d20fa848e306e407871989a383b318e"
+    },
+    {
+      "path": "docs/audit/runtime-neutrality-and-mesh-federation-review-2026/BURN-BATCH-04-CLOSURE-RECORD.md",
+      "bytes": 4602,
+      "sha256": "8fbf35162cc98a33291c705acedd6b5c650d4b68c47c38b12580a4918367dd09"
+    },
+    {
+      "path": "docs/audit/runtime-neutrality-and-mesh-federation-review-2026/CROSS-RUNTIME-DETERMINISM-ASSESSMENT.md",
+      "bytes": 47857,
+      "sha256": "7c8048c0425d584b40eee87d8e5f79ff181a41ffb4225f229fc98f0349809d76"
+    },
+    {
+      "path": "docs/audit/runtime-neutrality-and-mesh-federation-review-2026/EFFECTIVEIR-PORTABILITY-REVIEW.md",
+      "bytes": 36480,
+      "sha256": "e70d51725545c0b3dfd6048c1eeb8abfbeb27a32e72df5e4a3814df0b9a18d67"
+    },
+    {
+      "path": "docs/audit/runtime-neutrality-and-mesh-federation-review-2026/MESH-FEDERATION-READINESS.md",
+      "bytes": 47125,
+      "sha256": "8747632ed172d4ec74e0243e98998cec1a9ed97e59f52aea6a0e619666eee7c7"
+    },
+    {
+      "path": "docs/audit/runtime-neutrality-and-mesh-federation-review-2026/PYTHON-COUPLING-AUDIT.md",
+      "bytes": 38010,
+      "sha256": "878f47ec516fb5ff681d8af43f01e77c8e4ebaf6a5c3a0b158d90aa217dce6a8"
+    },
+    {
+      "path": "docs/audit/runtime-neutrality-and-mesh-federation-review-2026/README.md",
+      "bytes": 2838,
+      "sha256": "6d8ff1649c0f1b163fe1254dfd1b472644ae874e05f3005a047d9e9984e26e90"
+    },
+    {
+      "path": "docs/audit/runtime-neutrality-and-mesh-federation-review-2026/RUNTIME-NEUTRALITY-AUTHORITY-FINDINGS.md",
+      "bytes": 40939,
+      "sha256": "1a0ec69f15f592b30d40468efbd4b1793accda26e527e43b9ab9a3ace3f6482e"
+    },
+    {
+      "path": "docs/audit/runtime-neutrality-and-mesh-federation-review-2026/RUNTIME-NEUTRALITY-CATALOGUE.md",
+      "bytes": 53598,
+      "sha256": "37951c2f6e513042818cb7c2796d0255f3db6e9b7f45322791c4b5b0315c4f03"
+    },
+    {
+      "path": "docs/audit/runtime-neutrality-and-mesh-federation-review-2026/RUNTIME-SUBSTITUTABILITY-ASSESSMENT.md",
+      "bytes": 35577,
+      "sha256": "4da2e54bc0c0eaedee7789e83c9866e3247a0c33bffbad139dd360d81eda532a"
+    },
+    {
+      "path": "docs/audit/constitutional-execution-and-conformance-review-2026/CONFORMANCE-DOMAIN-ANALYSIS.md",
+      "bytes": 14581,
+      "sha256": "d2c51487113e4c03e91c2df33bc2cf90fdc500c25977234079088c7b2d6a1b6c"
+    },
+    {
+      "path": "docs/audit/constitutional-execution-and-conformance-review-2026/CONSTITUTIONAL-BEHAVIOUR-INVENTORY.md",
+      "bytes": 28361,
+      "sha256": "c33447edc6fe5e13a82f18accc2d6229605cf5e3e9ff540bdd25e1be272f2522"
+    },
+    {
+      "path": "docs/audit/constitutional-execution-and-conformance-review-2026/CONSTITUTIONAL-CONFORMANCE-AUTHORITY-FINDINGS.md",
+      "bytes": 20021,
+      "sha256": "b949363e27ed62607d44e9e2f3d548ea7ae07fa348071d9835029ff331428e2b"
+    },
+    {
+      "path": "docs/audit/constitutional-execution-and-conformance-review-2026/CONSTITUTIONAL-CONFORMANCE-CATALOGUE.md",
+      "bytes": 29458,
+      "sha256": "03612b8b0d3311e624a3e51a9c04eb97371e7aa363c755dc03b97eae2e375004"
+    },
+    {
+      "path": "docs/audit/constitutional-execution-and-conformance-review-2026/DETERMINISM-AND-IDENTITY-CONFORMANCE.md",
+      "bytes": 15775,
+      "sha256": "e1bc6e62f81c772b9f7006f5d3b64029ea32b0d9734f313f1a130728af3f7e2b"
+    },
+    {
+      "path": "docs/audit/constitutional-execution-and-conformance-review-2026/EXECUTION-SUBSTRATE-CONSTITUTION-REVIEW.md",
+      "bytes": 16120,
+      "sha256": "33077e679c8c67c4d59c4a263efe7f08d5dd49a7c8a617df8fe9bcb0172c1ed8"
+    },
+    {
+      "path": "docs/audit/constitutional-execution-and-conformance-review-2026/README.md",
+      "bytes": 3621,
+      "sha256": "3b33e8795310a1249afc85007b172e150c905a4f773f751e8bc3eafe4d1961af"
+    },
+    {
+      "path": "docs/audit/constitutional-execution-and-conformance-review-2026/REPLAY-AND-GOVERNANCE-CONFORMANCE.md",
+      "bytes": 14090,
+      "sha256": "af7a6808db382dac9fa1d48aaed931619df8a1b7e47deba1c97fe726e270fbec"
+    },
+    {
+      "path": "docs/audit/reference-implementation-readiness-review-2026/BEHAVIOUR-STABILITY-REVIEW.md",
+      "bytes": 7420,
+      "sha256": "c0b322d6c1872979f076aee34e64ab55cef2c03263d32445a3c0bda236a628f7"
+    },
+    {
+      "path": "docs/audit/reference-implementation-readiness-review-2026/CONSTITUTIONAL-COVERAGE-ASSESSMENT.md",
+      "bytes": 11744,
+      "sha256": "0375eb613b5bb61defcea32f8674c5a380b79e107e3c92a546237aa3c68e6bbc"
+    },
+    {
+      "path": "docs/audit/reference-implementation-readiness-review-2026/DETERMINISM-IDENTITY-REFERENCE-READINESS.md",
+      "bytes": 7191,
+      "sha256": "df7950e9994ba6daccee8ab8ef25b7e0a7e1703591d3f6090d3d09f019b72d31"
+    },
+    {
+      "path": "docs/audit/reference-implementation-readiness-review-2026/README.md",
+      "bytes": 12498,
+      "sha256": "3097a2af518c26cf71df25dd23757c1fc4acb2c31160d80ad18bae53651f8eba"
+    },
+    {
+      "path": "docs/audit/reference-implementation-readiness-review-2026/REFERENCE-IMPLEMENTATION-READINESS-AUTHORITY-FINDINGS.md",
+      "bytes": 11818,
+      "sha256": "a08a8f7fcc7d905943dfd5dd2d02d0fec66e7dffe6f735662525a48a757679b2"
+    },
+    {
+      "path": "docs/audit/reference-implementation-readiness-review-2026/REFERENCE-IMPLEMENTATION-READINESS-CATALOGUE.md",
+      "bytes": 21423,
+      "sha256": "a5fbe2879b9c8c7168d3d0092411bbf32b557e1950fd223a79e6987972ee615e"
+    },
+    {
+      "path": "docs/audit/reference-implementation-readiness-review-2026/REFERENCE-READINESS-INVENTORY.md",
+      "bytes": 11776,
+      "sha256": "d1ae03e7c4643addfb562ce3fadbe11f27068a21c1dc81b28d4844cefd0355eb"
+    },
+    {
+      "path": "docs/audit/reference-implementation-readiness-review-2026/REPLAY-GOVERNANCE-REFERENCE-READINESS.md",
+      "bytes": 7617,
+      "sha256": "0f06781793d0fe65ba8c408fcc48aa66d3a586ba4d9d6732c2b6f9b1c0935026"
+    },
+    {
+      "path": "docs/audit/constitutional-evidence-sufficiency-review-2026/CONFORMANCE-SUFFICIENCY-REVIEW.md",
+      "bytes": 6529,
+      "sha256": "5a38a1f006b483fd19e7ad7dcc607b1163f7087b0f2da5034984dcb8bc5f8414"
+    },
+    {
+      "path": "docs/audit/constitutional-evidence-sufficiency-review-2026/CONSTITUTIONAL-EVIDENCE-SUFFICIENCY-AUTHORITY-FINDINGS.md",
+      "bytes": 12885,
+      "sha256": "33e6ef8ab07cf72b92de380d7e7067a1f68b879fbc921ac7a4e671870462fd22"
+    },
+    {
+      "path": "docs/audit/constitutional-evidence-sufficiency-review-2026/CONSTITUTIONAL-EVIDENCE-SUFFICIENCY-CATALOGUE.md",
+      "bytes": 22812,
+      "sha256": "63931de0263e4bc3f85dd9565784ec357ac77a07980c4cc15b02f2e042bf2fc4"
+    },
+    {
+      "path": "docs/audit/constitutional-evidence-sufficiency-review-2026/DETERMINISM-IDENTITY-SUFFICIENCY.md",
+      "bytes": 7875,
+      "sha256": "0a99f4727c5729a4dac1cc97db66931374fc9674471188290d83f4b861391c8f"
+    },
+    {
+      "path": "docs/audit/constitutional-evidence-sufficiency-review-2026/EXISTING-EVIDENCE-INVENTORY.md",
+      "bytes": 20212,
+      "sha256": "c587f1097c5fd1432c888c84ac2d8aa4def3cceb0cdd69091096d5a29e2ae12e"
+    },
+    {
+      "path": "docs/audit/constitutional-evidence-sufficiency-review-2026/README.md",
+      "bytes": 7094,
+      "sha256": "5266def897dad8630b7420c9d791675485666f47c55fb9eb4b0bc32fff732647"
+    },
+    {
+      "path": "docs/audit/constitutional-evidence-sufficiency-review-2026/REFERENCE-DESIGNATION-SUFFICIENCY.md",
+      "bytes": 5976,
+      "sha256": "ff2b062f9cc3675f2636eff6e52d9b7857a9ec5db4ac542711be29f82f8f5bd9"
+    },
+    {
+      "path": "docs/audit/constitutional-evidence-sufficiency-review-2026/REPLAY-GOVERNANCE-SUFFICIENCY.md",
+      "bytes": 7806,
+      "sha256": "38d7ae13bc9dede7fee34d21b78c6271b11b4454fadd8d752874ec626e4e4a56"
+    },
+    {
+      "path": "docs/audit/strategic-constitutional-synthesis-review-2026/CONSOLIDATED-CONSTITUTIONAL-FINDINGS.md",
+      "bytes": 22981,
+      "sha256": "4ae7c321691350280424a50f29e1dd5e508be3a86a5a5a3aacf31d0bc77a2390"
+    },
+    {
+      "path": "docs/audit/strategic-constitutional-synthesis-review-2026/ESTABLISHED-POSITION-REVIEW.md",
+      "bytes": 6708,
+      "sha256": "0e3b97098eaf3fb7f0b7998237172e6a6301801dbdf7a001482be0bc39537228"
+    },
+    {
+      "path": "docs/audit/strategic-constitutional-synthesis-review-2026/PROGRAMME-EVIDENCE-INVENTORY.md",
+      "bytes": 17502,
+      "sha256": "5d47dd2e3289a9ba47f9368d3b7a6dfc5531840bd8f31ebb1c0eb531a78fed42"
+    },
+    {
+      "path": "docs/audit/strategic-constitutional-synthesis-review-2026/README.md",
+      "bytes": 3709,
+      "sha256": "0a2d38a13153d4e7ffe203cd64259abb6d74f8ef9540db5fbae954559c472de4"
+    },
+    {
+      "path": "docs/audit/strategic-constitutional-synthesis-review-2026/STRATEGIC-CONSTITUTIONAL-AUTHORITY-FINDINGS.md",
+      "bytes": 11107,
+      "sha256": "b7f3eef21e819935000c9517150f0f7a01619fbe9be96a5f01509ac6ce31bd6f"
+    },
+    {
+      "path": "docs/audit/strategic-constitutional-synthesis-review-2026/STRATEGIC-CONSTITUTIONAL-STATE.md",
+      "bytes": 7240,
+      "sha256": "8ad1c6661c6cc6b40e6086412f910c33fc9aed5b6904cc83461d72ab2d866790"
+    },
+    {
+      "path": "docs/audit/strategic-constitutional-synthesis-review-2026/STRATEGIC-REVIEW-PROGRAMME-SYNTHESIS.md",
+      "bytes": 18005,
+      "sha256": "1d3327fe1020c79e8607bf5d85848f7ad4a20a165ad1de9667690a73b861976d"
+    },
+    {
+      "path": "docs/audit/strategic-constitutional-synthesis-review-2026/UNESTABLISHED-POSITION-REVIEW.md",
+      "bytes": 9979,
+      "sha256": "85964d663f67397b9407c17e8d1ca3804e8d7237372228aaf0ce955a84b7f5af"
+    }
+  ],
+  "supporting_context": [
+    {
+      "path": ".fugue/history/governance/strategic-review-programme/cross-batch/consolidated-concern-register.md",
+      "bytes": 28251,
+      "sha256": "2a43b264794bdef8d2a846a2a53c82a3fb04afbb98f2584d77fadec20e64ece0"
+    },
+    {
+      "path": ".fugue/history/governance/strategic-review-programme/cross-batch/programme-consumer-register.md",
+      "bytes": 5567,
+      "sha256": "ed4f48e54b5d07691fc84366337201cc22c55c9b10c5518d9a565dfc5d86221c"
+    },
+    {
+      "path": ".fugue/history/governance/strategic-review-programme/cross-batch/strategic-review-index.md",
+      "bytes": 7185,
+      "sha256": "50ebfa3b2f49b9c1845224af957e3f6f63cb33fafac267f2cd514ec685de77b2"
+    },
+    {
+      "path": ".fugue/history/governance/strategic-review-programme/templates/concern-register-template.md",
+      "bytes": 955,
+      "sha256": "24fecabefc8a2e11a1cf77443c905e5e1f980b8c53a9163ee25269be88624e54"
+    },
+    {
+      "path": ".fugue/history/governance/strategic-review-programme/templates/findings-summary-template.md",
+      "bytes": 301,
+      "sha256": "190477b07a3e5be9ad0922af15b665753fb5f0270841835d274e3ecbe6ab7e35"
+    },
+    {
+      "path": ".fugue/history/governance/strategic-review-programme/templates/programme-consumer-register-template.md",
+      "bytes": 410,
+      "sha256": "76f086232b6a474bc8a3d76340974b48a728a6c49078a7373c06bcebc7e451a3"
+    },
+    {
+      "path": "docs/audit/BURN-BATCH-03-04-FINALISATION-REPORT.md",
+      "bytes": 15224,
+      "sha256": "2782a112b662a8894ed07a21bcdf8fb78589ab00b59b1501d932038e3573194b"
+    }
+  ]
+}
