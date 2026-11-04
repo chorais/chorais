@@ -5,7 +5,9 @@ description: Reconstruct current programme state, identify active work, generate
 
 # Fugue Startup
 
-**Version: 1.1**
+**Version: 1.3**
+
+> **Programme state domains (ADR-GOV-CLARIFICATION-01, 2026-11-04):** every governed programme owns a dedicated state domain `.fugue/state/<programme-id>/` (e.g. ECOS → `.fugue/state/ecos/`). `.fugue/state/` paths in this skill resolve within the owning programme's state domain. Root-level state remains only for non-programme artefacts held in place (retired-programme domains, HITL-3 retirement records, FM-29 validation workspace).
 
 ## Purpose
 
@@ -172,6 +174,27 @@ These artefacts are authoritative programme context.
 
 Prefer programme-open artefacts over historical reconstruction when both exist and do not conflict.
 
+### Programme Registry Consult (FM-M5-APPLICATION-02)
+
+Where `.fugue/programmes/INDEX.md` exists, read it first for programme
+discovery: which programmes exist and which are ACTIVE, INTER-TRANCHE,
+DORMANT or CLOSED, with current-tranche, last-decision and authority-attribution
+summaries — one read, without scanning individual programme state domains.
+
+- The registry is **derived discovery state, never authoritative**. After
+  consulting it, resolve per-programme detail from the programme's own
+  state domain and records exactly as below — the registry narrows where
+  to look; it never substitutes for looking.
+- On any contradiction between a registry row and a programme's state
+  domain, the state domain is correct: report the discrepancy and propose
+  a registry refresh. Never silently self-heal; never treat the registry
+  as evidence against observed state.
+- The registry is read-only for startup: startup reports from it and
+  never writes rows. Row updates happen only through the acts that change
+  programme state (open, tranche open, closure, dormancy, restart).
+- If the registry is absent, proceed exactly as before — its absence is
+  never an error and never blocks discovery.
+
 Identify:
 
 - active initiatives
@@ -194,7 +217,36 @@ Determine whether work is:
   RATIFIED
   ARCHIVED
   INTER-TRANCHE
+  DORMANT (programme-level — see Programme Dormancy Check below)
 State evidence explicitly.
+
+### Programme Dormancy Check (FM-M5)
+
+Check the programme's state domain for a live dormancy marker:
+
+```text
+<programme state domain>/programme-dormancy.md   (Status: DORMANT)
+```
+
+If present, the programme is OPEN · DORMANT. Report the dormant state
+directly from the record — reason for dormancy, last tranche and last
+decision, unresolved populations (counts and identifiers), and restart
+conditions. The record is the answer; no replay of programme history is
+required.
+
+Do not treat a dormant programme as work-ready. Do not propose opening a
+tranche. Restart requires an authority act consuming the dormancy record;
+after a restart act the programme stands at OPEN · INTER-TRANCHE and the
+existing opening machinery applies unchanged. There is no
+DORMANT → ACTIVE-TRANCHE path.
+
+If no dormancy marker exists, the programme is not dormant — never infer
+dormancy from prose in closed markers, closure acts or history. Fall back
+to the normal state-resolution evidence path.
+
+A live DORMANT marker coexisting with contradicting live state (for
+example an active-tranche.md with Status: ACTIVE) is a state contradiction:
+surface it and stop, per the governance core's contradiction handling.
 
 ---
 
@@ -653,7 +705,37 @@ without requiring repository-specific explanation from the user.
 
 ---
 
-# Changelog
+## Changelog
+
+## v1.3 — Programme registry consult (FM-M5-APPLICATION-02) (2026-11-03)
+
+- New Phase 2 "Programme Registry Consult": where
+  `.fugue/programmes/INDEX.md` exists, read it first for programme
+  discovery (which programmes exist; which are ACTIVE / INTER-TRANCHE /
+  DORMANT / CLOSED) — one read instead of scanning state domains.
+- Registry is derived discovery state, never authoritative: per-programme
+  detail is still resolved from state domains and records; on contradiction
+  the state domain wins and a refresh is proposed, never self-healed.
+- Startup is read-only against the registry — it never writes rows.
+- Registry absence changes nothing: discovery proceeds exactly as before.
+- Dormancy detection (v1.2) unchanged; the registry complements, never
+  replaces, the `programme-dormancy.md` marker.
+
+## v1.2 — Programme dormancy detection (FM-M5) (2026-11-03)
+
+- Applied the FM-M5 lifecycle capability to state resolution (M5-D4 G-2;
+  application under FM-M5-APPLICATION-01, project-local skill set).
+- New Phase 2 "Programme Dormancy Check": on finding a live
+  `programme-dormancy.md` (Status: DORMANT) in the programme's state
+  domain, report the dormant state with reason, last tranche/decision,
+  unresolved populations and restart conditions — directly from the
+  record, no replay; never treat the programme as work-ready; never
+  propose opening (AC-4).
+- Absence fallback recorded: no marker means not dormant; dormancy is
+  never inferred from prose. DORMANT added to the Phase 2 state list.
+- No DORMANT → ACTIVE path asserted anywhere (AC-1); no dormancy
+  artefacts generated (AC-2 — out of this skill's mandate entirely);
+  behavioural changes otherwise none.
 
 ## v1.1 — Governance core extraction (2026-10-06)
 

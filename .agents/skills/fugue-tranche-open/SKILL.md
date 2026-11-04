@@ -5,7 +5,7 @@ description: Open a new tranche and perform the inter-tranche → active-tranche
 
 # Fugue Tranche Open
 
-**Version: 1.6**
+**Version: 1.8**
 
 ## Purpose
 
@@ -78,6 +78,8 @@ The following must exist and be recent:
 .fugue/state/startup-report.md
 .fugue/state/tranche-map.md
 ```
+
+> **Programme state domains (ADR-GOV-CLARIFICATION-01, 2026-11-04):** every governed programme owns a dedicated state domain `.fugue/state/<programme-id>/`. The `.fugue/state/` paths in this skill resolve within the owning programme's state domain (e.g. `.fugue/state/ecos/tranche-map.md` for ECOS).
 
 If programme governance artefacts exist, they must be consumed and validated before tranche activation.
 
@@ -202,6 +204,8 @@ Read:
 .fugue/state/startup-report.md
 .fugue/state/tranche-map.md
 .fugue/state/active-tranche.md        (if present)
+programme-dormancy.md in the programme's state domain   (if present — dormancy marker, FM-M5)
+.fugue/programmes/INDEX.md             (if present — programme registry: discovery surface, FM-M5-APPLICATION-02)
 .fugue/state/initial-decor.md         (if present)
 ```
 
@@ -267,6 +271,39 @@ Each inherited programme obligation must be explicitly classified as:
 The disposition must be recorded in DECOR and traced to programme inputs.
 
 Programme contradictions are surfaced according to the Governance Core and block activation until resolved.
+
+## 2.0 Dormancy Check (FM-M5)
+
+If a live dormancy marker exists in the target programme's state domain —
+`programme-dormancy.md` with `Status: DORMANT` — the programme is
+OPEN · DORMANT and **no tranche may be opened**:
+
+```text
+STOP — programme dormant.
+A restart authority act is required first.
+```
+
+A restart act consumes the dormancy record, cites which recorded restart
+condition(s) now hold, restores OPEN · INTER-TRANCHE (recorded as
+PROGRAMME-RESTART-<NN>), and retires the dormancy marker verbatim into
+programme records. Only after the restart act restores INTER-TRANCHE does
+this skill's opening path apply — unchanged, with no special DORMANT
+pathway. There is no DORMANT → ACTIVE-TRANCHE opening route.
+
+Do not treat the dormancy marker as an anomaly or a state contradiction to
+resolve: it is authoritative Priority-1 state. Do not open around it.
+
+### Programme Registry Consult (FM-M5-APPLICATION-02)
+
+Where `.fugue/programmes/INDEX.md` exists, consult it during Phase 1 for
+programme discovery and cross-programme status context (which programmes
+exist; their lifecycle states; the target programme's last decision and
+authority attribution). The registry is derived discovery state, never
+authoritative: every transition precondition below is still verified
+against the target programme's own state domain and records, exactly as
+before. On any contradiction between a registry row and observed state,
+observed state wins — report the discrepancy and propose a registry
+refresh. If the registry is absent, proceed exactly as before.
 
 ## 2.1 Inter-Tranche State Confirmed
 
@@ -1226,7 +1263,36 @@ ratified) — informational, non-authoritative, non-scope-creating.
 
 ---
 
-# Changelog
+## Changelog
+
+## v1.8 — Programme registry consult (FM-M5-APPLICATION-02) (2026-11-03)
+
+- Phase 1 read list extended with `.fugue/programmes/INDEX.md` (if
+  present): the programme registry — derived discovery state for one-read
+  programme discovery and cross-programme status context.
+- New "Programme Registry Consult" note after the Dormancy Check: registry
+  is never authoritative — all transition preconditions remain verified
+  against the target programme's own state domain; on contradiction,
+  observed state wins and a refresh is proposed, never self-healed.
+- Registry absence changes nothing: the opening path proceeds exactly as
+  before.
+- Dormancy stop gate (v1.7) unchanged — the registry complements discovery
+  and never bypasses the DORMANT STOP or the restart-act requirement.
+- No DORMANT → ACTIVE-TRANCHE route is introduced by this change (DP-3
+  intact).
+
+## v1.7 — Dormancy stop gate (FM-M5) (2026-11-03)
+
+- Applied the FM-M5 lifecycle capability (M5-D4 G-2; application under
+  FM-M5-APPLICATION-01, project-local skill set).
+- New Phase 2 precondition §2.0 Dormancy Check: a live
+  `programme-dormancy.md` (Status: DORMANT) in the target programme's
+  state domain STOPs opening before all preconditions — a restart
+  authority act consuming the dormancy record is required first (AC-3).
+- Phase 1 read list extended with the dormancy marker.
+- No DORMANT → ACTIVE-TRANCHE opening route exists anywhere in this skill
+  (AC-1); after a restart act restores INTER-TRANCHE, the opening path
+  applies unchanged. Opening behaviour is otherwise unchanged.
 
 ## v1.6 — Methodology ratification & version alignment (2026-10-21)
 

@@ -5,7 +5,7 @@ description: Reconcile an active tranche approaching closure — verify declared
 
 # Fugue Reconcile
 
-**Version: 1.0**
+**Version: 1.2**
 
 ## Purpose
 
@@ -78,11 +78,28 @@ Run:
 and be recent. If they are stale relative to visible repository activity,
 re-run `/fugue-startup` first.
 
+> **Programme state domains (ADR-GOV-CLARIFICATION-01, 2026-11-04):** every governed programme owns a dedicated state domain `.fugue/state/<programme-id>/`. The `.fugue/state/` paths in this skill resolve within the owning programme's state domain (e.g. `.fugue/state/ecos/tranche-map.md` for ECOS).
+
 3. **Requires an active tranche.** `.fugue/state/active-tranche.md` must
    exist with `Status: ACTIVE`. If no tranche is active, STOP — this skill
    does not open tranches (`fugue-tranche-open` does) and does not close
    them. If the marker shows a different tranche than the user names, surface
    the contradiction and ask.
+   A live dormancy marker (`programme-dormancy.md`, `Status: DORMANT`) in
+   the programme's state domain is a recognised, expected stop cause
+   (FM-M5): the programme has no active tranche because it is dormant —
+   report it as such, not as an anomaly. Behaviour is otherwise unchanged:
+   this skill never reconciles, opens or closes a dormant programme, and
+   generates no dormancy artefacts (DP-4 severed).
+   Where `.fugue/programmes/INDEX.md` exists, it may be consulted for
+   programme-discovery context (FM-M5-APPLICATION-02). The registry is
+   derived discovery state, never authoritative: reconciliation evidence
+   and dispositions remain anchored in programme state domains and
+   programme records. Reconciliation never writes registry rows (row
+   updates belong to the acts that change programme state); if a registry
+   row contradicts observed state, report the discrepancy and propose a
+   registry refresh — never silently self-heal, never treat the registry
+   as evidence over observed state.
 
 4. **Never close, certify, or ratify.** This skill never writes closure,
    certification, or ratification status lines and never records a closure
@@ -785,7 +802,31 @@ unexercised tech-lead authority decision.
 
 ---
 
-# Changelog
+## Changelog
+
+## v1.2 — Programme registry consult (FM-M5-APPLICATION-02) (2026-11-03)
+
+- Documentation alignment only (project-local skill set). Fundamental
+  Rules #3 extended: where `.fugue/programmes/INDEX.md` exists it may be
+  consulted for programme-discovery context; the registry is derived
+  discovery state, never authoritative — reconciliation evidence stays
+  anchored in state domains and programme records; reconciliation never
+  writes registry rows and proposes (never performs) a refresh on
+  contradiction.
+- No behavioural modification: reconciliation phases, disposition
+  taxonomy, closure discipline and the dormancy STOP cause (v1.1) are
+  unchanged.
+
+## v1.1 — Documentation alignment: FM-M5 dormancy (2026-11-03)
+
+- Documentation alignment only (FM-M5-APPLICATION-01, project-local skill
+  set). Fundamental Rules #3 amended to record dormancy as a recognised
+  expected STOP cause: a dormant programme (DORMANT marker per
+  `fugue-governance` v1.6 §9) is a valid reason for reconciliation to
+  stop before completion, with no behavioural change to reconciliation
+  phases, disposition taxonomy, or closure discipline.
+- No behavioural modification. Dormancy recording is not mutation and
+  reconciliations still never close, ratify, or transition programmes.
 
 ## v1.0 — Initial production release (2026-10-06)
 

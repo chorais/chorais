@@ -5,7 +5,7 @@ description: Shared governance core binding all Fugue skills — skill contract,
 
 # Fugue Governance Core
 
-**Version: 1.5**
+**Version: 1.7**
 
 ## Purpose
 
@@ -451,6 +451,207 @@ ECOS-A:R1 (RET-1)
 This amendment improves traceability and searchability without altering
 governance history.
 
+### Programme Lifecycle States and Dormancy (FM-M5)
+
+Adopted 2026-11-03 per the methodology amendment **FM-M5 — Programme
+Dormancy, Reactivation and State Queryability** (M5-D3 authority
+determination PARTIALLY ADOPT, AO-02; applied by FM-M5-APPLICATION-01,
+application records `.fugue/history/governance/FM-M5/APPLICATION-01/`).
+Capability specification of record:
+`chorais/.fugue/history/governance/FM-M5/M5-T1/M5-D2-lifecycle-extension-draft.md`
+§3, as dispositioned by `M5-D3-authority-determination.md`.
+
+**Programme lifecycle state vocabulary.** A programme may stand in:
+
+- `OPEN · ACTIVE-TRANCHE` — a tranche is active
+- `OPEN · INTER-TRANCHE` — between tranches; the next constitutional
+  decision is reserved to the programme authority
+- `OPEN · DORMANT` — parked indefinitely with recorded restart conditions;
+  valid, restartable, evidence-preserving, no authorised work, no planned
+  tranche
+- programme closed / retired — via the existing programme-close path only
+
+**DORMANT state.**
+
+```text
+Entered only from:   OPEN · INTER-TRANCHE   (dormancy act — explicit
+                     authority act)
+Exited only to:      OPEN · INTER-TRANCHE   (restart act — explicit
+                     authority act)
+
+Entry conditions (all objectively checkable from recorded state —
+M5-D2 §3.1.1):
+C1  No active tranche — no active-tranche.md with Status: ACTIVE in the
+    programme's state domain
+C2  No planned or authorised successor work — no successor charter,
+    planned tranche or authorised next step recorded in the tranche map,
+    programme map or closure records
+C3  Programme remains valid and restartable — restart conditions are
+    recorded as checkable conditions on recorded state (not scheduled or
+    ambition-based triggers)
+C4  Populations preserved — governance corpus, active questions, active
+    concerns and deferred territory remain recorded and are consumed by
+    reference; the dormancy act mutates none of them
+
+D-1 Dormancy Prohibition (M5-D2 §3.1.2):
+A programme carrying a recorded completion determination (programme-close
+eligible: completion authority + determination) shall NOT enter DORMANT.
+Its terminal path is the existing programme-close / retirement path.
+DORMANT ≠ RETIRED is a checkable rule, not a convention.
+```
+
+There is **no DORMANT → ACTIVE-TRANCHE edge**. Revival always passes
+through the restart act into INTER-TRANCHE, after which the existing
+tranche-opening machinery operates unchanged (M5-D2 §3.2; determination
+point DP-3). Mid-tranche parking and direct DORMANT → PROGRAMME CLOSED
+shortcuts are likewise not created.
+
+**Dormancy is a recording act, not a mutation act.** The dormancy act
+creates the state marker and record. It resolves, transfers, renumbers or
+reclassifies no question, concern or governance item, and mutates no
+accepted-governance corpus (M5-D2 §3.1.3). Applying this capability
+transitions no programme: a dormant programme first appears only when a
+programme authority issues a dormancy act.
+
+**Marker priority.** A live `programme-dormancy.md` with
+`Status: DORMANT` in a programme's state domain is Priority-1 state
+evidence — same ladder position as `active-tranche.md`. Absence of the
+marker means the programme is not dormant; dormancy is never inferred from
+prose in closed markers, closure acts or history. A retired dormancy record
+in programme records is history of a past episode, not live state. A live
+DORMANT marker coexisting with contradicting live state in the same domain
+(for example an `active-tranche.md` with `Status: ACTIVE`) is a state
+contradiction: surface it and stop, per §5 Contradiction Handling — never
+reconcile it silently by picking one artefact.
+
+**Record types.** Two record types serve the two transitions; the live
+marker and the queryability record are one combined file,
+`programme-dormancy.md`, in the programme's state domain. Numbering is per
+dormancy episode: PROGRAMME-DORMANCY-01, PROGRAMME-DORMANCY-02, …; restart
+records are PROGRAMME-RESTART-<NN>. At restart the live marker is retired
+verbatim into programme records — never overwritten or deleted. Canonical
+templates (verbatim from M5-D2 §3.4.2 and §3.4.3 as dispositioned by
+M5-D3 — no drift):
+
+```markdown
+# Programme Dormancy — <PROGRAMME>
+
+> Authoritative Fugue working-state marker (Priority 1 evidence).
+> Record type: PROGRAMME-DORMANCY-<NN>. Live dormancy marker for <PROGRAMME>.
+> Promoted copy: <programme-records-path>/PROGRAMME-DORMANCY-<NN>.md
+> Created by dormancy act <ACT-ID> (<date>). This marker is a recording act:
+> it creates no governance, resolves no questions, transfers no ownership,
+> and mutates no programme population.
+
+Status: DORMANT
+State: OPEN · DORMANT
+Programme: <PROGRAMME>
+Dormancy act: <ACT-ID>
+Date: <YYYY-MM-DD>
+Authority: <authority grant / commission reference>
+
+## Reason for dormancy
+
+<One paragraph: why the programme stopped and why it is parked rather than
+closed.>
+
+## Last tranche and last decision
+
+Last tranche: <Tn> (closed <date>) — closure record: <locator>
+Last decision: <one-line summary of the final authority decision> — <locator>
+
+## Governance position
+
+Accepted governance in force: <corpus identifiers> — consumed by reference:
+<locator(s)>. Unchanged by this act.
+
+## Unresolved populations (consumed by reference — unchanged by this act)
+
+Active questions: <count> ACTIVE — register references: <locator(s)>
+Active concerns: <identifiers + statuses> — <locator(s)>
+Deferred territory: <territory + status> — <locator(s)>
+Residual risks / irregularities: <identifiers or "none recorded"> — <locator(s)>
+
+## Restart conditions (all checkable against recorded state)
+
+R1  <condition — objectively checkable against a named recorded artefact>
+R2  <condition>
+
+## Restart pathway
+
+Restart requires an authority act consuming this record, citing which
+restart condition(s) hold with evidence. The restart act restores
+OPEN · INTER-TRANCHE (recorded as PROGRAMME-RESTART-<NN>); the existing
+tranche-open machinery then operates unchanged. No direct
+DORMANT → ACTIVE-TRANCHE transition exists.
+```
+
+```markdown
+# Programme Restart — <PROGRAMME>
+
+> Record type: PROGRAMME-RESTART-<NN>. Record of the restart act. This is a
+> record, not a state (the programme's post-restart state is
+> OPEN · INTER-TRANCHE).
+
+Status: EXECUTED
+Programme: <PROGRAMME>
+Restart act: <ACT-ID>
+Date: <YYYY-MM-DD>
+Authority: <authority grant / commission reference>
+
+Dormancy record consumed: <locator> (dormant since <date>)
+What changed since dormancy: <evidence, with locators>
+Why restart: restart condition(s) <Rn> now hold — <evidence locators>
+Destination state: OPEN · INTER-TRANCHE
+Marker disposition: programme-dormancy.md retired verbatim to
+<programme-records-path>/PROGRAMME-DORMANCY-<NN>.md
+```
+
+**Skill consumption.** `fugue-startup` reports dormant state directly from
+the record — reason, last decision, unresolved populations, restart
+conditions — without replay, and never treats a dormant programme as
+work-ready or proposes opening. `fugue-tranche-open` STOPs on a live
+DORMANT marker before preconditions and requires a restart authority act.
+`fugue-reconcile` treats dormancy as a recognised, expected stop cause.
+Closure skills generate no dormancy artefacts: the closure-time generation
+provision was explicitly not adopted (DP-4 severed) — no automatic or
+semi-automatic dormancy generation exists anywhere in the skill suite.
+
+### Programme Registry and Discovery (FM-M5-APPLICATION-02)
+
+The canonical programme-discovery surface is
+`.fugue/programmes/INDEX.md` — a derived, by-reference registry enabling
+one-read answers to: what programmes exist, which are ACTIVE /
+INTER-TRANCHE / DORMANT / CLOSED, what the current tranche and last
+decision are, and which authority acts opened, parked or closed them.
+
+- **Derived, not authoritative.** Programme state domains
+  (`.fugue/state/<programme>/`) remain the only authoritative programme
+  state. Registry rows consume them by reference (path + locator) and
+  create no authority, grant nothing, and supersede nothing. The registry
+  introduces no lifecycle states, transitions, dormancy or restart rules.
+- **Precedence on contradiction.** Where a registry row contradicts a
+  programme's state domain, the state domain is correct. Consumers report
+  the discrepancy and propose a registry refresh; they never silently
+  self-heal and never let the registry override observed state.
+- **Write points.** Registry rows are written only by the act that changes
+  programme state: programme open, tranche open, closure act, dormancy
+  act, restart act — each an additive row edit (update in place; move the
+  row to the correct state section on transition). Programme state
+  domains are never modified to keep the registry in step.
+- **Ownership attribution is by act.** The corpus deliberately tracks no
+  people-ownership structures; "who opened / parked / closed" is answered
+  by citing the authority act, which names its granting authority.
+- **Dormancy unchanged.** `programme-dormancy.md` in the programme's own
+  state domain remains the live dormancy marker (Priority-1). The registry
+  only makes dormant programmes discoverable; it never replaces the
+  marker, and absence of a marker still means not dormant.
+- **Skill consumption.** `fugue-startup`, `fugue-tranche-open` and
+  `fugue-reconcile` consult the registry for programme discovery and
+  status reporting, then resolve per-programme detail from state domains
+  as before. Discovery becomes one read; authoritative verification
+  remains per-domain.
+
 # 10. Mutation Discipline
 
 - **Never overwrite.** Existing programme records, active-state markers, and
@@ -635,3 +836,51 @@ work-unit lifecycle semantics are altered.
   as the historical record of each change's state at the time.
 - No behavioural change: governance rules, evidence hierarchy, DECOR,
   closure, ratification, and lifecycle semantics are unchanged.
+
+## v1.6 — Programme dormancy lifecycle extension (FM-M5) (2026-11-03)
+
+- Adopted and applied the FM-M5 lifecycle capability: one new programme
+  state **DORMANT**, two authority transitions (INTER-TRANCHE → DORMANT;
+  DORMANT → INTER-TRANCHE), two record types (PROGRAMME-DORMANCY-<NN>,
+  PROGRAMME-RESTART-<NN>) with canonical templates, and the **D-1 dormancy
+  prohibition** (DORMANT ≠ RETIRED).
+- New §9 subsection "Programme Lifecycle States and Dormancy (FM-M5)":
+  state vocabulary, entry conditions C1–C4, marker priority for
+  `programme-dormancy.md` (Priority-1, same ladder position as
+  `active-tranche.md`), recording-not-mutation discipline, absence
+  fallback, contradiction rule, and skill consumption summary.
+- Canonical templates transcribed verbatim from M5-D2 §3.4.2/§3.4.3 as
+  dispositioned by M5-D3 — no drift, no enhancement (AC-5).
+- Explicitly not adopted, and excluded from the applied methodology: the
+  closure-time generation provision (DP-4 severed — no skill generates
+  dormancy artefacts) and any DORMANT → ACTIVE-TRANCHE edge (DP-3).
+- Application transitions no programme; ADR-GOV remains unchanged (AC-6,
+  AC-7). Application records:
+  `chorais/.fugue/history/governance/FM-M5/APPLICATION-01/`. Basis: M5-D3
+  (PARTIALLY ADOPT, AO-02); M5-D4 §4 (G-2) and §8 (AC-1…AC-7); applied
+  under FM-M5-APPLICATION-01 (project-local skills only; global-skill
+  promotion is a separate later authority act).
+- Behavioural additions only — no existing governance rule is weakened:
+  evidence hierarchy, DECOR, closure, ratification and mutation discipline
+  are unchanged.
+
+## v1.7 — Programme registry and discovery surface (2026-11-03)
+
+- New §9 subsection "Programme Registry and Discovery
+  (FM-M5-APPLICATION-02)": `.fugue/programmes/INDEX.md` established as the
+  canonical programme-discovery surface — one-read discovery of programme
+  existence and lifecycle state (ACTIVE / INTER-TRANCHE / DORMANT / CLOSED)
+  without scanning individual programme state domains.
+- Registry discipline recorded: derived-not-authoritative (state domains
+  remain the only authoritative programme state); precedence on contradiction
+  (state domain wins, discrepancy reported, refresh proposed — never
+  self-healed); write points limited to the acts that change programme state;
+  ownership attribution by authority act, not people-ownership structures
+  (FM-M5 non-goal preserved).
+- Dormancy semantics untouched (C-02): `programme-dormancy.md` remains the
+  live Priority-1 marker in the programme's own state domain; the registry
+  only makes dormant programmes discoverable.
+- Documentation/consultation addition only — no existing lifecycle rule,
+  dormancy rule or mutation rule is modified.
+- Applied under FM-M5-APPLICATION-02 (project-local skills only). Records:
+  `chorais/.fugue/history/governance/FM-M5/APPLICATION-02/`.

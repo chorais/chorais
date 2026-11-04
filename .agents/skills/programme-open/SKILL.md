@@ -14,6 +14,10 @@ description: programme-open establishes a new programme before any tranche work 
 
 ---
 
+> **Programme state domains (ADR-GOV-CLARIFICATION-01, 2026-11-04):** every governed programme owns a dedicated state domain `.fugue/state/<programme-id>/`. The `.fugue/state/` output paths in this skill (programme-inputs.md, tranche-map.md, programme-open-report.md) are created within the opening programme's state domain — e.g. `.fugue/state/<programme-id>/programme-inputs.md` — not at the `.fugue/state/` root.
+
+---
+
 # Purpose
 
 The purpose of `programme-open` is to establish a programme before any tranche activity occurs.
