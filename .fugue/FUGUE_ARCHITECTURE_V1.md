@@ -74,6 +74,40 @@ Promotion is the one-way act of copying content from working state into
 programme records; after promotion the programme record is authoritative and
 the working-state copy is a staging mirror.
 
+### 3.1 Programme State Domains
+
+Recorded under ADR-GOV-CLARIFICATION-01 (Programme State Domain
+Normalisation, 2026-11-04):
+
+- **State ownership.** Every governed programme owns a dedicated state
+  domain `.fugue/state/<programme-id>/`. State ownership belongs to the
+  programme — never to a tranche, work unit, or feature.
+- **Programme responsibility.** A programme owns, maintains and retires its
+  state domain. Tranches operate *within* their programme's state domain;
+  they never own independent top-level state roots. Tranche-local working
+  artefacts (active-tranche, startup-report, initial-decor, etc.) live in
+  the programme's domain while the tranche is open and are retired into the
+  tranche's preserved `state/` records at closure.
+- **Expected layout.**
+
+  ```text
+  .fugue/state/
+  ├── <programme-id>/          # live programme state domain
+  │   ├── prior-tranche.md, tranche-map.md, programme inputs/reports …
+  │   └── (retired domains held in place after programme close)
+  ├── adr-gov/, adr-skills/, fm-m5/   # retired/retained programme domains
+  └── fm-29-validation/        # adjacent working-state domain (not a programme)
+  ```
+
+- **Root-level state.** The `.fugue/state/` root holds only non-programme
+  artefacts held in place (HITL-3 retirement records) or adjacent
+  non-programme working-state domains. No live programme's operational
+  state resides directly beneath `.fugue/state/`.
+- **Scope.** This rule records repository structure only. It introduces no
+  new lifecycle semantics, authority semantics, or programme definitions
+  (FM-M6 Project Scope formalisation remains a recorded future concern,
+  not authorised).
+
 ---
 
 ## 4. Lifecycle Rules
@@ -92,6 +126,20 @@ Canonical in the governance core (§8); enforced without exception:
   `-contract.md` suffix; architecture decisions are ADRs in `docs/adr`.
 - Standing pauses and inherited rulings remain in force until explicitly
   lifted by recorded authority.
+- Programme dormancy is a first-class lifecycle state (FM-M5, adopted via
+  FM-M5-T1 M5-D3 AO-02, applied via FM-M5-APPLICATION-01): `DORMANT` is
+  entered from `INTER-TRANCHE` by an explicit authority act recorded as
+  `PROGRAMME-DORMANCY-01`, and exits only to `INTER-TRANCHE` via
+  `PROGRAMME-RESTART-01` — there is no `DORMANT → ACTIVE` path. A programme
+  carrying a completion determination may not enter dormancy (D-1: dormant
+  ≠ retired). Canonical templates live in the governance core (§9).
+- Programme discovery is served by the programme registry
+  (`.fugue/programmes/INDEX.md`, FM-M5-APPLICATION-02): a derived,
+  by-reference, one-read discovery surface for programme existence and
+  lifecycle state. It is never authoritative — programme state domains
+  remain the only authoritative programme state; on contradiction the
+  state domain wins and a registry refresh is proposed, never self-healed.
+  Registry rows are written only by the acts that change programme state.
 
 ---
 
@@ -165,11 +213,11 @@ lifecycle rules, mutation discipline, and precedence.
 
 | Skill | Version | Role |
 |---|---|---|
-| `fugue-governance` | 1.0 | Shared governance core (reference skill) |
+| `fugue-governance` | 1.7 | Shared governance core (reference skill) |
 | `fugue-initialise` | 1.1 | Repository discovery, interview, foundational artefacts |
-| `fugue-startup` | 1.1 | Programme-state reconstruction, Initial Decor |
-| `fugue-tranche-open` | 1.3 | Inter-tranche → active-tranche transition |
-| `fugue-reconcile` | 1.0 | Closure-evidence reconciliation (designed 2026-10-06) |
+| `fugue-startup` | 1.3 | Programme-state reconstruction, Initial Decor |
+| `fugue-tranche-open` | 1.8 | Inter-tranche → active-tranche transition |
+| `fugue-reconcile` | 1.2 | Closure-evidence reconciliation (designed 2026-10-06) |
 
 Extraction lineage: `fugue-initialise` v1.1, `fugue-startup` v1.1, and
 `fugue-tranche-open` v1.3 were the versions at governance-core extraction;

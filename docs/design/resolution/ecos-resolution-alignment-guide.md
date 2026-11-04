@@ -2,7 +2,7 @@
 
 Status: Mutable design baseline (ECOS-C:6 DESIGN-05) — guidance only; awaiting authority acceptance
 Directive: ECOS-C:6 — Semantic Resolution Foundation Architecture & ADR Formation
-Evidence base: ECOS-C:4 §4.8 RH-8 (dependency matrix) · ECOS-C:5 §4.11 FS-4 (alignment matrix, AD-accepted) · `.fugue/state/tranche-map.md` L100–123
+Evidence base: ECOS-C:4 §4.8 RH-8 (dependency matrix) · ECOS-C:5 §4.11 FS-4 (alignment matrix, AD-accepted) · `.fugue/state/ecos/tranche-map.md` L106–129 (relocated 2026-11-04 under ADR-GOV-CLARIFICATION-01 from `.fugue/state/tranche-map.md` L100–123; line range adjusted for the relocation header)
 Scope: How future ECOS tranches consume the ECOS-C architectural foundations. Classification only — no work migration, no scope allocation, no sequencing.
 
 ---
