@@ -129,6 +129,11 @@ def attach_boundary_metadata(entry: RegistryEntry, context: BoundaryContext) -> 
         "governance_contract",
         "shim_contract",
         "federation_contract",
+        # FC-003B G-1/I-1: declared configuration requirements and the redacted
+        # admission outcome (key names and status only, never values) are part
+        # of the committed registry entry.
+        "configuration_requirements",
+        "configuration_admission",
     ):
         value = dict(context.metadata or {}).get(key)
         if value is not None:

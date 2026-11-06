@@ -1,0 +1,40 @@
+# ECOS-HELLO canonical plugin manifest.
+#
+# Declarative representation of the hello_world plugin manifest. The consumer
+# validation (tests/ecos_hello/test_ecos_hello_consumer.py) loads this file and
+# constructs the public `chorais.execution.plugin_manifest_contract.PluginManifest`
+# dataclass from it — ECOS-CORE does not yet provide a manifest-from-YAML loader
+# (recorded as an ECOS-HELLO DX gap, non-blocking).
+#
+# Plugin identity:  demo.hello_world@1.0.0
+# Namespace:        plugins  (composed registry-object addresses render as
+#                   plugins.demo.hello_world.<registration>@1.0.0 — ADR-0101 §7.1)
+# Capability:       hello-world (ADR-0102 declaration, trait-narrowed)
+
+name: demo.hello_world
+version: "1.0.0"
+namespace: plugins
+
+metadata:
+  publisher: demo
+  description: "Canonical ECOS-HELLO example plugin: greet a named subject."
+  purpose: "ECOS-HELLO first consumer validation"
+
+declarations:
+  capabilities:
+    - capability: hello-world
+      description: "Greet a named subject with 'Hello, {name}'."
+      traits:
+        - name: greeting
+          properties:
+            kind: "text"
+
+registrations:
+  - name: hello-greeter
+    category: provider
+    payload:
+      engine: "hello-world"
+      action: "greet"
+
+distribution:
+  distribution_id: "dist:demo-hello-world"

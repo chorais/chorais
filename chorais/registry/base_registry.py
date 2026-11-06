@@ -3,7 +3,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 import copy
 import re
-from typing import Any, ClassVar, Generic, Mapping, TypeVar
+from typing import Any, Callable, ClassVar, Generic, Mapping, TypeVar
 
 from chorais.core_identity import (
     PROTECTION_PROTECTED_CORE,
@@ -23,6 +23,99 @@ from chorais.registry_entry_boundary_adapter import (
 
 AdapterT = TypeVar("AdapterT")
 CapabilityT = TypeVar("CapabilityT")
+
+
+# ---------------------------------------------------------------------------
+# FC-003B G-1: configuration-requirement admission helpers
+# ---------------------------------------------------------------------------
+
+def parse_configuration_requirements(
+    requirements: Any,
+    *,
+    error_factory: Callable[[str], Exception],
+) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Parse a ``configuration_requirements`` declaration domain.
+
+    Accepted shape: a mapping with optional ``required`` and ``optional``
+    lists of non-empty, unique field names. No other keys are accepted.
+    Returns ``(required, optional)``.
+    """
+    if not isinstance(requirements, Mapping):
+        raise error_factory("configuration_requirements must be a mapping")
+    unsupported = sorted(str(key) for key in requirements if key not in ("required", "optional"))
+    if unsupported:
+        raise error_factory(
+            "configuration_requirements contains unsupported keys: " + ", ".join(unsupported)
+        )
+    parsed: list[tuple[str, ...]] = []
+    for field_name in ("required", "optional"):
+        value = requirements.get(field_name)
+        if value is None:
+            value = []
+        if not isinstance(value, (list, tuple)):
+            raise error_factory(
+                f"configuration_requirements.{field_name} must be a list of field names"
+            )
+        names: list[str] = []
+        for item in value:
+            if not isinstance(item, str) or not item.strip():
+                raise error_factory(
+                    f"configuration_requirements.{field_name} entries must be non-empty strings"
+                )
+            names.append(item)
+        if len(set(names)) != len(names):
+            raise error_factory(
+                f"configuration_requirements.{field_name} contains duplicate entries"
+            )
+        parsed.append(tuple(names))
+    required, optional = parsed
+    overlap = sorted(set(required) & set(optional))
+    if overlap:
+        raise error_factory(
+            "configuration_requirements fields cannot be both required and optional: "
+            + ", ".join(overlap)
+        )
+    return required, optional
+
+
+def configuration_requirement_missing(adapter_config: Mapping[str, Any], key: str) -> bool:
+    """Return True when a declared requirement has no usable supplied value.
+
+    A requirement is satisfied when the adapter configuration exposes the key
+    directly or with a leading underscore; a value counts as supplied only
+    when it is present and neither ``None`` nor an empty string.
+    """
+    candidates = [candidate for candidate in (key, f"_{key}") if candidate in adapter_config]
+    if not candidates:
+        return True
+    return all(
+        adapter_config[candidate] is None
+        or (isinstance(adapter_config[candidate], str) and adapter_config[candidate] == "")
+        for candidate in candidates
+    )
+
+
+def undeclared_configuration_values(
+    adapter_config: Mapping[str, Any],
+    required: tuple[str, ...],
+    optional: tuple[str, ...],
+) -> list[str]:
+    """Return supplied public configuration keys not declared by the provider.
+
+    Private (underscore-prefixed) attributes are treated as internal state,
+    not configuration, and are never reported. When the adapter configuration
+    cannot be enumerated (the ``repr`` fallback), the result is empty: no
+    conclusion is drawn rather than a false one.
+    """
+    if set(adapter_config) == {"repr"}:
+        return []
+    declared = set(required) | set(optional)
+    undeclared = {
+        key
+        for key in adapter_config
+        if key != "repr" and not key.startswith("_") and key not in declared
+    }
+    return sorted(undeclared)
 
 
 def _normalize_semver(version: str) -> str:
@@ -143,6 +236,15 @@ class BaseCategoryRegistry(Generic[AdapterT, CapabilityT], ABC):
             metadata_extensions=metadata_snapshot,
             source=source,
             namespace=namespace,
+        )
+        # FC-003B G-1 admission seam: providers may declare configuration
+        # requirements as declaration content; admission validates the declared
+        # requirements against the adapter's own configuration snapshot before
+        # the entry identity is committed. Opt-in per category via override.
+        self._validate_configuration_requirements(
+            name=name,
+            adapter=adapter,
+            metadata_extensions=metadata_snapshot,
         )
         if capabilities is not None:
             metadata_snapshot["capabilities_contract"] = capabilities
@@ -347,6 +449,24 @@ class BaseCategoryRegistry(Generic[AdapterT, CapabilityT], ABC):
     @abstractmethod
     def _validate_metadata_extensions(self, metadata_extensions: dict[str, Any]) -> None:
         """Validate category-specific metadata requirements."""
+
+    def _validate_configuration_requirements(
+        self,
+        *,
+        name: str,
+        adapter: AdapterT,
+        metadata_extensions: dict[str, Any],
+    ) -> None:
+        """FC-003B G-1: validate declared configuration requirements.
+
+        Opt-in admission seam. The base implementation is a no-op so existing
+        category registries are unaffected; provider and memory registries
+        override this to enforce ``configuration_requirements`` declared in
+        metadata extensions. Runs before identity-contract construction so the
+        recorded admission outcome (key names only, never values) is part of
+        the committed entry metadata.
+        """
+        return None
 
     @abstractmethod
     def _diagnostic_code(self, short_code: str) -> str:

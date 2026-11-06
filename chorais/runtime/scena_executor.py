@@ -10,7 +10,13 @@ from chord.ir.types import ClusterIR, PersonaIR
 from chorais.execution.hub import RuntimeRegistryHub
 from chorais.pipes.adapter import PipeContext
 from chorais.runtime.cluster_executor import ClusterExecutor
-from chorais.runtime.context import ExecutionContext, MemoryContext, ProviderContext
+from chorais.runtime.context import (
+    ExecutionContext,
+    MemoryContext,
+    ProviderContext,
+    normalize_memory_declarations,
+    normalize_provider_declarations,
+)
 from chorais.runtime.errors import (
     GovernanceBlockedError,
     TypedMemoryError,
@@ -2560,10 +2566,22 @@ class ScenaExecutor:
             provider_context=ProviderContext(
                 provider_registry=getattr(self._hub, "providers", {}),
                 registry_hub=self._hub,
+                # FC-003B G-2: hydrated declarations cross into the execution
+                # pipeline through the accepted initial-context structures.
+                provider_declarations=normalize_provider_declarations(
+                    initial_context.get("provider_declarations")
+                    if isinstance(initial_context, dict)
+                    else None
+                ),
             ),
             memory_context=MemoryContext(
                 memory_backend=(initial_context.get("memory_backend") if isinstance(initial_context, dict) else "default"),
                 active_backend_name=(initial_context.get("memory_backend") if isinstance(initial_context, dict) else "default"),
+                memory_declarations=normalize_memory_declarations(
+                    initial_context.get("memory_declarations")
+                    if isinstance(initial_context, dict)
+                    else None
+                ),
             ),
         )
         return context

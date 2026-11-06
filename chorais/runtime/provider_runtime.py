@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, Mapping
 
 from chorais.execution.provider import ProviderExecutionRuntime
 from chorais.provider.backend.interface import invoke_provider_backend
@@ -14,7 +14,7 @@ from chorais.providers.adapter import (
 )
 from chorais.providers.models import ProviderSignal
 from chorais.execution.x9_enforcement_runtime import run_x9_gate_with_session_log
-from chorais.runtime.context import ExecutionContext
+from chorais.runtime.context import ExecutionContext, declaration_aliases_for, declaration_config_for
 from chorais.runtime.errors import (
     TypedProviderError,
     ProviderFallbackRuntimeError,
@@ -134,11 +134,43 @@ def select_provider(context: ExecutionContext, request: dict[str, Any]) -> str:
     )
 
 
+def _configuration_provenance(
+    declarations: Any,
+    provider: str,
+    provider_config: dict[str, Any],
+    request_config: dict[str, Any],
+) -> dict[str, str]:
+    """FC-003B I-1: per-key configuration origin (key names only, never values).
+
+    Origins: ``context`` (ProviderContext.provider_config),
+    ``declaration:<alias>`` (hydrated provider declaration), ``request``
+    (request-scoped provider_config). Precedence request > declaration >
+    context, so later origins overwrite earlier ones per key.
+    """
+    origins: dict[str, str] = {key: "context" for key in provider_config}
+    for alias in declaration_aliases_for(declarations or {}, provider):
+        declaration = declarations[alias]
+        config = declaration.get("config")
+        if isinstance(config, Mapping):
+            for key in config:
+                origins[key] = f"declaration:{alias}"
+    for key in request_config:
+        origins[key] = "request"
+    return origins
+
+
 def _build_provider_request(context: ExecutionContext, provider: str, request: dict[str, Any]) -> ProviderRequest:
     provider_context = context.provider_context
     provider_config = _as_mapping(provider_context.provider_config if provider_context is not None else {})
     request_config = _as_mapping(request.get("provider_config"))
-    merged = {**provider_config, **request_config}
+    # FC-003B G-2: hydrated declaration config participates in the merge with
+    # deterministic precedence request > declaration > context. Selection
+    # remains declaration-blind: the merge happens only after a provider has
+    # been selected.
+    declaration_config = declaration_config_for(
+        getattr(provider_context, "provider_declarations", {}) or {}, provider
+    ) if provider_context is not None else {}
+    merged = {**provider_config, **declaration_config, **request_config}
 
     model = request.get("model")
     if not isinstance(model, str) or not model:
@@ -166,6 +198,16 @@ def _build_provider_request(context: ExecutionContext, provider: str, request: d
     request_metadata = deepcopy(_as_mapping(request.get("metadata")))
     request_metadata.setdefault("provider", provider)
     request_metadata.setdefault("stream", bool(request.get("stream", False)))
+    declarations = (
+        getattr(provider_context, "provider_declarations", None)
+        if provider_context is not None
+        else None
+    )
+    if declarations:
+        # FC-003B I-1: value-origin provenance, keys only.
+        request_metadata["configuration_provenance"] = _configuration_provenance(
+            declarations, provider, provider_config, request_config
+        )
     signal = ProviderSignal(
         text=prompt,
         metadata={

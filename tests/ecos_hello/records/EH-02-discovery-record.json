@@ -1,0 +1,10 @@
+{
+  "capability": "hello-world",
+  "exclusions": [],
+  "matched_registry_object": "plugins.demo.hello_world.hello-greeter@1.0.0",
+  "matched_traits": [
+    "greeting"
+  ],
+  "source_plugin": "demo.hello_world@1.0.0",
+  "stage": "EH-02"
+}

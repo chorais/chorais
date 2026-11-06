@@ -1,0 +1,9 @@
+{
+  "admission_outcome": "AdmissionResult(admitted=True, concern_results=(ConcernResult(concern='reachability', passed=True, reason='ok'), ConcernResult(concern='existence', passed=True, reason='ok'), ConcernResult(concern='resource_availability', passed=True, reason='ok'), ConcernResult(concern='trust', passed=True, reason=\"external trust evidence: admission-time carrier frozen inputs ('FrozenEvaluationInput',)\"), ConcernResult(concern='governance', passed=True, reason='ok')), short_circuited_at=None, failure_class=None, evidence=('admission follows resolution of candidate \\'plugins.demo.hello_world.hello-greeter@1.0.0\\' (NR-4; record outcome \\'CANDIDATE_SELECTED\\', replayable reason: \"selected candidate \\'plugins.demo.hello_world.hello-greeter@1.0.0\\' resolved\")', \"concern 'reachability': PASS (ok)\", \"concern 'existence': PASS (ok)\", \"concern 'resource_availability': PASS (ok)\", \"concern 'trust': PASS (external trust evidence: admission-time carrier frozen inputs ('FrozenEvaluationInput',))\", \"concern 'governance': PASS (ok)\", 'all five concerns passed: candidate admitted for external authority disposition (admission performs no authority act)'))",
+  "frozen_trust_digest": "e28c9bf219fb91c2081b99ff24f046d8c1e124306750d4f308c52f8bbd452b89",
+  "resolution_record_verified": true,
+  "resolution_resolved_candidate": "plugins.demo.hello_world.hello-greeter@1.0.0",
+  "selected_ref": "plugins.demo.hello_world.hello-greeter@1.0.0",
+  "selection_layer": "intent",
+  "stage": "EH-04"
+}

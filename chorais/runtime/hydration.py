@@ -203,6 +203,30 @@ class RuntimeProviderInstance:
         }
 
 
+def provider_declarations_from_runtime_scena(runtime_scena: Any) -> dict[str, dict[str, Any]]:
+    """FC-003B G-2: canonical provider declarations from a hydrated RuntimeScena.
+
+    Bridges the hydration pipeline and the execution pipeline: hydrated
+    ``RuntimeProviderInstance`` values (alias → backend name + authored config)
+    are converted into the canonical alias → ``{"provider", "config"}``
+    declaration form consumed by ``ProviderContext.provider_declarations``.
+    Deterministic: aliases are emitted in sorted order.
+    """
+    declarations: dict[str, dict[str, Any]] = {}
+    providers = getattr(runtime_scena, "providers", None) or {}
+    for alias in sorted(providers):
+        instance = providers[alias]
+        provider_name = getattr(instance, "provider_name", None)
+        if not isinstance(provider_name, str) or not provider_name:
+            continue
+        config = getattr(instance, "config", None)
+        declarations[str(alias)] = {
+            "provider": provider_name,
+            "config": dict(config) if isinstance(config, Mapping) else {},
+        }
+    return declarations
+
+
 @dataclass(frozen=True, slots=True)
 class RuntimePersona:
     """A fully hydrated runtime persona (Batch K — Phase K.4).

@@ -1,0 +1,8 @@
+{
+  "capability_preserved": "hello-world",
+  "identity_preserved": "demo.hello_world@1.0.0",
+  "lowered_digest": "660844a377da11217c8c4f4d27da64ee316ebaea48f42e0487d8ad9f075c5753",
+  "plugin_reference_survives": true,
+  "source": "tests/ecos_hello/scena/hello_world.scena",
+  "stage": "EH-05"
+}

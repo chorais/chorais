@@ -28,9 +28,15 @@ This map **replaces** the HITL-3 tranche map previously held at this path (all H
 
 **Closure update (2026-10-22):** ECOS-D was **RATIFIED** (AD-ECOS-D-R1 — all seven units ECOS-D:1…:7 Accepted; capability determination: Delegated Provider Substrate Implemented + Demonstrated, NOT Operational/Production-Proven; U-C×4 → ROUTE TO PLUGIN-ARCHITECTURE ADR; P-4 → DEFER; XM8 +1 → RECORDED) and **CLOSED** (AD-ECOS-D-CLOSE-REVIEW-01 — CLOSURE APPROVED; "fugue-tranche-closure — AUTHORISED. ECOS-D — READY FOR CLOSURE") under `fugue-tranche-closure` v1.1 Phases 1–15. Final disposition: **CLOSED** (plain — no reservations; DECOR-ECOS.4 closed with the tranche). The working state was preserved verbatim at `ECOS-D/state/` (7 artefacts, SHA-256 verified) before retirement; `prior-tranche.md` now records ECOS-D as the inter-tranche reference. Successor material: `ECOS-D/SUCCESSOR_INPUTS.md` (11 routed rows, 0 UNKNOWN) and `ECOS-D/SUCCESSOR_TRANCHE_CHARTER.md` (DRAFT, NOT APPROVED) — ECOS-E remains NOT OPENED. Chronology: `ECOS-D/session-log.md` §1–§11.
 
+**Opening update (2026-11-04):** ECOS-CORE was **OPENED and ACTIVATED** under `fugue-tranche-open` v1.8 (DECOR anchor **DECOR-ECOS.5**; authority figurativelycthulhu, Tech Lead). A1 standing-pause lifts: **none required** (no pause names ECOS-CORE or tranche-opening; all inherited pauses carried forward unlifted). A2 opening authorisation (verbatim): "Proceed with ECOS-CORE Plugin Foundation Implementation." A3 (verbatim): "Replace: ECOS-D ↓ ECOS-E with: ECOS-D ↓ ECOS-CORE ↓ ECOS-E" — a **topology amendment** executed under this map's Opening rules ("Topology is a recorded starting topology, not frozen — amendable through recorded authority"): ECOS-CORE sits between ECOS-D (CLOSED) and ECOS-E, which remains **NOT OPENED**. Charter provenance **TIER-3**: the ECOS-CORE commission is the mandate; the opening record is the charter-of-record (ECOS-D's SUCCESSOR_TRANCHE_CHARTER.md names ECOS-E — DRAFT/NOT APPROVED — and was not consumed; lifecycle gap noted). Preconditions: 6 MET (P7 by documented substitution — startup state reconstructed from tranche-map/prior-tranche/registry, current 2026-11-04) + 1 resolved-by-A3 (topology). Rulings CORE-R1…CORE-R7 recorded binding at activation. Transition confidence 60 (MEDIUM). Records: `.fugue/history/ECOS-ecosystem-expansion/ECOS-CORE/` (`DECOR.md`, `session-log.md`, `TRANCHE_OPEN_SUMMARY.md`); results: `tests/results/ECOS/ECOS-CORE/`.
+
 ---
 
-## ECOS tranches (ECOS-A CLOSED; ECOS-B CLOSED; ECOS-C CLOSED; ECOS-D CLOSED; ECOS-E…I NOT OPENED)
+**Closure update (2026-11-05):** ECOS-CORE was **CLOSED** under **AD-ECOS-CORE-CLOSE-01** (CLOSURE AUTHORITY — APPROVED; disposition **SUCCESSFUL**). The Authority reviewed CORE-D1/D2/D6/D7 and associated evidence, determined ADR-0101…ADR-0106 VALIDATED with all ECOS-CORE evidence requirements satisfied and the platform operationally ready, accepted all six ADRs for operational use (Compliance Register progressed VALIDATED → **ACCEPTED FOR OPERATIONAL USE**), and closed the tranche. Recorded follow-up items outside closure scope: XM8 Lockdown Refresh; HITL-3 Batch M Failures; M5S4A Timeouts; Repository-Wide Operational Debt. Procedural deviation recorded: closure executed directly on the authority act without standalone reconciliation/ratification records (Authority performed the review function; ADR-SKILLS programme-closure precedent). State evidence preserved verbatim at `ECOS-CORE/state/` (active-tranche, tranche-decor, tranche-open-report, tranche-map + superseded ECOS-D prior-tranche reference) before retirement; `prior-tranche.md` now records ECOS-CORE as the inter-tranche reference. No active tranche remains; ECOS-E stays NOT OPENED. Closure records: `.fugue/history/ECOS-ecosystem-expansion/ECOS-CORE/` (`closure-authority-record.md`, `closure-record.md`, `SUCCESSOR_INPUTS.md`, `TRANCHE_CLOSE_SUMMARY.md`). ECOS-HELLO (consumer-validation programme) closed same day under AD-ECOS-HELLO-CLOSE-01; its fixture `tests/ecos_hello/` is designated the canonical consumer/plugin/scena/replay fixture and a protected regression asset.
+
+---
+
+## ECOS tranches (ECOS-A CLOSED; ECOS-B CLOSED; ECOS-C CLOSED; ECOS-D CLOSED; ECOS-CORE CLOSED; ECOS-E ACTIVE; ECOS-F…I NOT OPENED)
 
 ```text
 [✓] ECOS-A   Stage & Action Semantics Unification
@@ -182,8 +188,43 @@ This map **replaces** the HITL-3 tranche map previously held at this path (all H
              (11 routed rows, 0 UNKNOWN) and SUCCESSOR_TRANCHE_CHARTER.md
              (DRAFT, NOT APPROVED) — ECOS-E remains NOT OPENED.
 
-[ ] ECOS-E   Provider Expansion: Cognition & Memory            NOT OPENED
-             deps: ECOS-D
+[✓] ECOS-CORE Plugin Foundation Implementation (Programme      CLOSED
+             Extension) — opened 2026-11-04 under DECOR anchor
+             DECOR-ECOS.5 (recorded authority: A1 none required;
+             A2 "Proceed with ECOS-CORE Plugin Foundation
+             Implementation."; A3 topology amendment verbatim).
+             TIER-3 charter provenance — opening record is the
+             charter-of-record. Deps: ECOS-D (CLOSED 2026-10-22).
+             Implements ADR-0101…ADR-0106 (ratified 2026-10-27/28)
+             into an operational, validated plugin substrate:
+             runtime, capability registry, contracts, governance
+             integration, validation framework (CORE-D1…CORE-D7).
+             Evidence-gated per-ADR status model; closes only when
+             all six ADRs are VALIDATED through recorded evidence.
+             All six ADRs ACCEPTED FOR OPERATIONAL USE under
+             AD-ECOS-CORE-CLOSE-01 (2026-11-05); tranche CLOSED,
+             disposition SUCCESSFUL. Working state preserved at
+             ECOS-CORE/state/ and retired. ECOS-E remains NOT
+             OPENED (first consumer of the foundation). Records:
+             .fugue/history/ECOS-ecosystem-expansion/ECOS-CORE/
+             (closure-authority-record.md, closure-record.md,
+             SUCCESSOR_INPUTS.md, TRANCHE_CLOSE_SUMMARY.md)
+             Results: tests/results/ECOS/ECOS-CORE/
+
+[>] ECOS-E   Provider Expansion: Cognition & Memory            ACTIVE
+             OPENED 2026-11-05 under DECOR anchor DECOR-ECOS.6 (recorded
+             authority: A1 none required — pauses carried unlifted; A2
+             "Proceed with ECOS-E: Provider Expansion: Cognition & Memory.";
+             A3 ×6 — charter disposition, DP-7 re-affirmed, P-S4–P-S8
+             re-adopted, substrate posture inherited Demonstrated, P-6 adopted
+             into Stream F, DE-2/DE-3 adopted as ledger items). TIER-1 charter
+             provenance — ECOS-D/SUCCESSOR_TRANCHE_CHARTER.md APPROVED WITH
+             AMENDMENTS (E-A1…E-A7); Commission v2 adopted as the opening
+             refinement package. Rulings E-R1…E-R10 binding at activation.
+             deps: ECOS-CORE (CLOSED 2026-11-05). Records:
+             .fugue/history/ECOS-ecosystem-expansion/ECOS-E/
+             (session-log.md, DECOR.md, TRANCHE_OPEN_SUMMARY.md, six
+             shared-understanding inputs). Results: tests/results/ECOS/ECOS-E/
 
 [ ] ECOS-F   Provider Expansion: Knowledge & Content           NOT OPENED
              deps: ECOS-D

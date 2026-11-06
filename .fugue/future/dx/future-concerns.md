@@ -22,6 +22,12 @@ The [canonical concerns](../future-concern-register.md) retain source grades.
 [ED-28](../future-concern-register.md#ed-28) retains unresolved product/version/
 taxonomy meaning in the holding area.
 
+## Routed from ECOS-E (2026-11-05)
+
+| Concern | Consumption focus |
+|---|---|
+| [DX-FC-ABYSS-001](DX-FC-ABYSS-001-abyss-provider-expansion.md) | Abyss Provider Expansion — storage-provider implementations behind the stable `abyss://` reference contract; routed from ECOS-E-FC-002 (bounded: Abyss sits BESIDE the Memory Provider family). Explicit non-scope: memory providers, memory retrieval, similarity search, vector recall, memory object models. |
+
 Targets: [A13 developer/CLI/editor/example routes](../EVIDENCE-DISPOSITION-CATALOGUE.md#a13---developer-and-audience-routes),
 [A12 reproducible workflow attribution](../EVIDENCE-DISPOSITION-CATALOGUE.md#a12---stability-validation-and-release-facing-evidence).
 Consume identity as information; apply outcome-evidence review only when such

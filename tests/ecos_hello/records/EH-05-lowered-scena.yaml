@@ -1,0 +1,169 @@
+allow:
+  patterns: {}
+artifact_graph:
+  assemblies:
+  - Main@1.0
+  choruses:
+  - HelloSuite@1.0
+  clusters: []
+  personas: []
+concurrency_determinism:
+  determinism_score: 1.0
+  expected_runs: 1
+  expected_unique_hashes: 1
+  violations: []
+conflicts: []
+deny:
+  patterns: {}
+entry_stage: greet__0
+extends: null
+governance_envelope:
+  behavioral: {}
+  compatibility:
+    postures:
+      items:
+      - provenance: authored
+        value: chorais@1.0.0
+      provenance: derived
+  ethics: {}
+  forensics: {}
+  governance: {}
+  identity: {}
+  lifecycle: {}
+  metadata: {}
+  posture_ref: null
+  profiles:
+  - chorais@1.0
+ingress:
+  entries: {}
+inheritance_traces: []
+memory:
+  values: {}
+merge_report:
+  fragment_order:
+  - fragment:0
+  override_map: {}
+  parent_chain: []
+metadata:
+  capability:
+    provenance: authored
+    value: hello-world
+  plugin:
+    provenance: authored
+    value: demo.hello_world@1.0.0
+name: HelloWorld
+origins:
+  metadata.capability: fragment:0
+  metadata.plugin: fragment:0
+  stages.Done: fragment:0
+  stages.Greet: fragment:0
+providers:
+  values: {}
+registry:
+  entries: {}
+replay_metadata:
+  determinism_score:
+    provenance: authored
+    value: 1.0
+  has_barrier:
+    provenance: authored
+    value: false
+  has_deterministic:
+    provenance: authored
+    value: false
+  has_parallel:
+    provenance: authored
+    value: false
+  stage_order:
+    items:
+    - provenance: authored
+      value: greet__0
+    - provenance: authored
+      value: done__1
+    provenance: authored
+resources:
+  categories: {}
+run:
+  name: HelloSuite
+  version: '1.0'
+safety:
+  values: {}
+stage_order:
+- greet__0
+- done__1
+stages:
+  done__1:
+    aggregate_mode: false
+    barrier_stages: []
+    canonical_order: 1
+    dependency_edges: []
+    deterministic: false
+    governance: null
+    id: done__1
+    implicit_error_fallback: true
+    implicit_next: false
+    implicit_self_loop: false
+    implicit_when_true: false
+    invocations: []
+    logical_tick: 0
+    name: Done
+    origin: fragment:0
+    original_transitions_count: 0
+    parallel_actions: []
+    parallel_mode: false
+    parallel_strategy: null
+    replay_metadata: {}
+    seq: 1
+    source_order: 1
+    stage_type: custom
+    timeout_mode: null
+    timeout_ms: null
+    transitions: []
+    wait_for: []
+    with_blocks: []
+  greet__0:
+    aggregate_mode: false
+    barrier_stages: []
+    canonical_order: 0
+    dependency_edges: []
+    deterministic: false
+    governance: null
+    id: greet__0
+    implicit_error_fallback: true
+    implicit_next: false
+    implicit_self_loop: false
+    implicit_when_true: false
+    invocations:
+    - arguments:
+        mode:
+          provenance: authored
+          value: greet
+      dsl_name: hello-world
+      kind: tool
+      logical_tick: 0
+      seq: 0
+      source_order: 0
+      target: hello-world
+    logical_tick: 0
+    name: Greet
+    origin: fragment:0
+    original_transitions_count: 1
+    parallel_actions: []
+    parallel_mode: false
+    parallel_strategy: null
+    replay_metadata: {}
+    seq: 0
+    source_order: 0
+    stage_type: custom
+    timeout_mode: null
+    timeout_ms: null
+    transitions:
+    - kind: goto
+      origin: fragment:0
+      predicate: null
+      source_order: 0
+      target_stage: done__1
+    wait_for: []
+    with_blocks: []
+uses: []
+version: 1.0.0

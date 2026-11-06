@@ -57,9 +57,9 @@ _None. No programme currently has an active tranche._
 
 ## OPEN · INTER-TRANCHE
 
-| Programme | Current tranche (last closed) | Last decision | Authority (act + locator) | Dormancy status |
-|---|---|---|---|---|
-| **ECOS** (ECOS-ecosystem-expansion) | ECOS-D — Plugin Formalisation & Architecture, 1st Pass (opened/activated 2026-10-21; ratified AD-ECOS-D-R1; CLOSED 2026-10-22, no reservations) — inter-tranche reference: `.fugue/state/ecos/prior-tranche.md`; tranche map: `.fugue/state/ecos/tranche-map.md` | AD-ECOS-D-CLOSE-REVIEW-01 (2026-10-22) — ECOS-D RATIFIED (7 units Accepted; capability: Delegated Provider Substrate Implemented + Demonstrated) and CLOSED; ECOS-E successor charter DRAFT, NOT APPROVED — opening remains a separate authority act | Tech Lead authority acts AD-ECOS-D-R1 / AD-ECOS-D-CLOSE-REVIEW-01 — `.fugue/history/ECOS-ecosystem-expansion/ECOS-D/` (closure-authority-record.md, ratification-record.md) | Not dormant; no dormancy marker. **Placement note:** ECOS's programme working state resides in its programme state domain `.fugue/state/ecos/` (programme-open-report.md, prior-tranche.md, tranche-map.md, programme-inputs.md, ecos-readiness/ — relocated from the `.fugue/state/` root 2026-11-04 under ADR-GOV-CLARIFICATION-01) |
+| Programme | Last tranche | Closed | Closure authority (act + locator) | Next-step reference | Dormancy status |
+|---|---|---|---|---|---|
+| **ECOS** (ECOS-ecosystem-expansion) | **ECOS-CORE** — Plugin Foundation Implementation (Programme Extension); implemented ADR-0101…ADR-0106 (ratified 2026-10-27/28) into an operational, validated plugin substrate (CORE-D1…CORE-D7); all six ADRs **ACCEPTED FOR OPERATIONAL USE** under AD-ECOS-CORE-CLOSE-01 | 2026-11-05 (AD-ECOS-CORE-CLOSE-01; disposition SUCCESSFUL) | AD-ECOS-CORE-CLOSE-01 (CLOSURE AUTHORITY — APPROVED; Programme Authority) — closure record `.fugue/history/ECOS-ecosystem-expansion/ECOS-CORE/closure-authority-record.md` + `closure-record.md`; preserved state `ECOS-CORE/state/`; results `tests/results/ECOS/ECOS-CORE/`; follow-up items outside closure scope: XM8 Lockdown Refresh, HITL-3 Batch M Failures, M5S4A Timeouts, Repository-Wide Operational Debt | Next topology position **ECOS-E** (Provider Expansion: Cognition & Memory) — NOT OPENED; requires its own opening authority act; draft charter `ECOS-D/SUCCESSOR_TRANCHE_CHARTER.md` (DRAFT/NOT APPROVED); successor inputs `ECOS-CORE/SUCCESSOR_INPUTS.md`; inter-tranche reference `.fugue/state/ecos/prior-tranche.md`; official inter-tranche position + planning period recorded under **AD-ECOS-PROGRAMME-STATUS-01** (2026-11-05; act record `.fugue/history/ECOS-ecosystem-expansion/AD-ECOS-PROGRAMME-STATUS-01.md`) — next programme decision concerns Platform Consumption, not Construction | Not dormant; no dormancy marker. ECOS programme state domain `.fugue/state/ecos/` (tranche-map.md, prior-tranche.md, programme-inputs.md, programme-open-report.md, ecos-readiness/) |
 
 ---
 
@@ -117,6 +117,64 @@ retirement records (2026-10-14) held in place.
 - Refresh triggers: any act under R-2; any consumer-flagged contradiction (R-4)
 
 ## Refresh log
+
+- **2026-11-05 (refresh 13 — AD-ECOS-PROGRAMME-STATUS-01, programme status
+  recorded; no transition).** ECOS status act **AD-ECOS-PROGRAMME-STATUS-01**
+  (PROGRAMME STATUS AUTHORITY; Decision RECORDED) confirmed the official
+  programme state **OPEN · INTER-TRANCHE** with no active tranche and no open
+  execution authority — registry row unchanged in semantics (R-2: acts that
+  record without transition are still logged). The act re-records: ECOS-CORE
+  and ECOS-HELLO CLOSED · SUCCESSFUL; ADR-0101…ADR-0106 ACCEPTED FOR
+  OPERATIONAL USE (the accepted ECOS platform baseline); the ECOS-HELLO
+  fixture as protected canonical reference assets (future consumer-behaviour
+  platform changes shall be evaluated against it); programme lessons learned;
+  GAP-01…GAP-08 as intentional non-blocking carry-forwards (no grounds to
+  reopen ECOS-CORE); external matters (XM8 Lockdown Refresh, HITL-3 Batch M
+  Failures, M5S4A Timeouts, Repository-Wide Operational Debt) subject to
+  separate authority action; standing constraints (XM8 Freeze Discipline,
+  AD-ECOS-D-5-CS-01, DP-7, O-R10, Protected-Area Rules, ADR-RX-01) unchanged.
+  Platform Construction concluded successfully; ECOS enters an intentional
+  planning period — next decision concerns Platform Consumption. ECOS-E
+  remains NOT OPENED; any successor tranche requires its own authority review
+  and opening act. Act record:
+  `.fugue/history/ECOS-ecosystem-expansion/AD-ECOS-PROGRAMME-STATUS-01.md`.
+- **2026-11-05 (refresh 12 — ECOS-CORE tranche close + ECOS-HELLO close).**
+  ECOS transitioned OPEN · ACTIVE-TRANCHE → **OPEN · INTER-TRANCHE**: tranche
+  **ECOS-CORE** CLOSED under **AD-ECOS-CORE-CLOSE-01** (CLOSURE AUTHORITY —
+  APPROVED; disposition SUCCESSFUL). Authority reviewed CORE-D1/D2/D6/D7,
+  determined ADR-0101…ADR-0106 VALIDATED with all evidence requirements
+  satisfied and the platform operationally ready, accepted all six ADRs for
+  operational use (Compliance Register: VALIDATED → ACCEPTED FOR OPERATIONAL
+  USE), and closed the tranche. Follow-up items outside closure scope:
+  XM8 Lockdown Refresh, HITL-3 Batch M Failures, M5S4A Timeouts,
+  Repository-Wide Operational Debt. Procedural deviation recorded: closure
+  executed directly on the authority act without standalone
+  reconciliation/ratification records. Working state preserved at
+  `ECOS-CORE/state/` and retired; `prior-tranche.md` now records ECOS-CORE.
+  Same day, the **ECOS-HELLO** consumer-validation programme closed under
+  **AD-ECOS-HELLO-CLOSE-01** (SUCCESSFUL): fixture `tests/ecos_hello/`
+  designated Canonical Consumer Validation / Canonical Plugin Example /
+  Canonical Scena Example / Canonical Replay Fixture and a protected
+  regression asset; all 8 gaps NON-BLOCKING, routed to DX / ECOS-E /
+  Platform follow-up. ECOS-E remains NOT OPENED. Row moved by the closure
+  acts per R-2.
+
+- **2026-11-04 (refresh 11 — ECOS-CORE tranche open).** ECOS transitioned
+  OPEN · INTER-TRANCHE → **OPEN · ACTIVE-TRANCHE**: tranche **ECOS-CORE**
+  (Plugin Foundation Implementation, Programme Extension) opened under
+  fugue-tranche-open v1.8 (DECOR-ECOS.5; 2026-11-04; TIER-3 charter
+  provenance — opening record is the charter-of-record). Implements the
+  ratified plugin-architecture corpus ADR-0101…ADR-0106 (AD-ADR-010X-
+  RATIFICATION-01, 2026-10-27/28) into an operational, validated plugin
+  substrate (CORE-D1…CORE-D7) under an evidence-gated per-ADR status model
+  (CORE-R1…CORE-R7 binding at activation). Position fixed by verbatim A3
+  topology amendment: "Replace: ECOS-D ↓ ECOS-E with: ECOS-D ↓ ECOS-CORE ↓
+  ECOS-E" — ECOS-E remains NOT OPENED (first consumer). Predecessor ECOS-D
+  CLOSED 2026-10-22 verified; standing pauses carried unlifted (ADR-RX-01,
+  XM8 discipline census 78F, certified-surface authority requirement, DP-7,
+  O-R10). Transition confidence 60 (MEDIUM). Row moved by the opening act
+  itself per R-2. Open report: `.fugue/state/ecos/tranche-open-report.md`;
+  opening records: `.fugue/history/ECOS-ecosystem-expansion/ECOS-CORE/`.
 
 - **2026-11-04 (refresh 10 — ADR-GOV-CLARIFICATION-01).** Repository
   governance clarification (Programme State Domain Normalisation) executed:

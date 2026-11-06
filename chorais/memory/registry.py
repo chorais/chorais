@@ -11,10 +11,16 @@ from dataclasses import dataclass, field
 from typing import Any, ClassVar, Mapping
 
 from chorais.memory.adapter import MemoryAdapter, MemoryBackendNotFoundError
-from chorais.registry.base_registry import BaseCategoryRegistry
+from chorais.registry.base_registry import (
+    BaseCategoryRegistry,
+    configuration_requirement_missing,
+    parse_configuration_requirements,
+    undeclared_configuration_values,
+)
 from chorais.registry_entry_boundary_adapter import (
     BoundaryContext,
     RegistryEntry,
+    _extract_adapter_config,
     attach_boundary_metadata,
     construct_registry_entry,
 )
@@ -306,6 +312,61 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapter, MemoryCapabilities]):
                 raise MemoryMetadataError("security_contract requires trust_level")
         elif security is not None and not hasattr(security, "trust_level"):
             raise MemoryMetadataError("security_contract must expose trust_level")
+
+    def _validate_configuration_requirements(
+        self,
+        *,
+        name: str,
+        adapter: MemoryAdapter,
+        metadata_extensions: dict[str, Any],
+    ) -> None:
+        """FC-003B G-1: admission validation of declared configuration.
+
+        Mirrors the provider registry seam: memory providers may declare
+        ``configuration_requirements``; required values absent from the
+        adapter's own configuration snapshot reject registration; undeclared
+        supplied values produce a warning diagnostic; the admission outcome is
+        recorded as a redacted metadata domain (key names only, never values).
+        """
+        requirements = metadata_extensions.get("configuration_requirements")
+        if requirements is None:
+            return
+        required, optional = parse_configuration_requirements(
+            requirements, error_factory=MemoryMetadataError
+        )
+        adapter_config = _extract_adapter_config(adapter)
+        missing = sorted(
+            key for key in required if configuration_requirement_missing(adapter_config, key)
+        )
+        if missing:
+            raise MemoryMetadataError(
+                f"memory provider '{name}' configuration requirements unsatisfied: "
+                "missing required values: " + ", ".join(missing)
+            )
+        undeclared = undeclared_configuration_values(adapter_config, required, optional)
+        if undeclared:
+            self.attach_diagnostic(
+                {
+                    "code": self._diagnostic_code("02"),
+                    "severity": "warning",
+                    "boundary": "runtime_registry_registration",
+                    "category": self.category_name,
+                    "entry_id": name,
+                    "message": (
+                        f"memory provider '{name}' supplied undeclared configuration values"
+                    ),
+                    "details": {"keys": undeclared},
+                }
+            )
+        metadata_extensions["configuration_admission"] = {
+            "status": "admitted_with_warnings" if undeclared else "admitted",
+            "required_declared": list(required),
+            "optional_declared": list(optional),
+            "required_satisfied": list(required),
+            "missing_required": [],
+            "undeclared_values": undeclared,
+            "redacted": True,
+        }
 
 
 __all__ = [

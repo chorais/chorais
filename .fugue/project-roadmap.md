@@ -165,7 +165,7 @@ Periods below are evidence-derived; no period is asserted without records. Confi
 - **Important discoveries:** the **Legacy Programme Rule** works (a programme predating its own governance tooling can be closed honestly via recorded substitution); rehearsal before authority pays; programme close is cheap when tranche boundaries were closed properly; the programme governance layer (programme-open / programme-determine / readiness-determine / programme-close) was **distilled from HITL-3**, not the reverse.
 - **Notable outcomes:** `programme-closure-record.md` — PROGRAMME CLOSED 2026-10-14, SUCCESSOR AUTHORISED: ECOS (destination); readiness rehearsal **CONDITIONALLY_READY** (confidence 65, decision support); no active programme state remains (`.fugue/state/` verified retired).
 - **Reason the project is in this phase:** the recorded P-R15 post-closure sequence deliberately inserts authority stages (HITL-3 Completion Determination — exercised; **ECOS Readiness Determination — next**) before any successor opening.
-- **Evidence:** `.fugue/history/HITL-3/programme-history/**`; `.fugue/history/HITL-3/programme-state/**`; `.fugue/HISTORY_MIGRATION_REPORT.md`; `.fugue/state/prior-tranche.md`; `.fugue/history/governance/FM-29_PROGRAMME_GOVERNANCE_LAYER.md` (PROPOSED / PENDING VALIDATION).
+- **Evidence:** `.fugue/history/HITL-3/programme-history/**`; `.fugue/history/HITL-3/programme-state/**`; `.fugue/HISTORY_MIGRATION_REPORT.md`; `.fugue/state/ecos/prior-tranche.md` (relocated 2026-11-04, ADR-GOV-CLARIFICATION-01); `.fugue/history/governance/FM-29_PROGRAMME_GOVERNANCE_LAYER.md` (PROPOSED / PENDING VALIDATION).
 - **Confidence:** 90 (HIGH).
 
 ## 5. Current Project Position
@@ -463,7 +463,7 @@ Observations and recommendations only. **No skills were modified, no governance 
 | Layer | Artefacts |
 |---|---|
 | Programme closure records | `.fugue/history/HITL-3/programme-history/**` (determination, completion authority, readiness determination, closure record); root determination copy |
-| Programme state | `.fugue/history/HITL-3/programme-state/**`; `.fugue/state/prior-tranche.md`; `.fugue/state/tranche-map.md`; `.fugue/state/fm-29-validation/` |
+| Programme state | `.fugue/history/HITL-3/programme-state/**`; `.fugue/state/ecos/prior-tranche.md`; `.fugue/state/ecos/tranche-map.md` (both relocated 2026-11-04, ADR-GOV-CLARIFICATION-01); `.fugue/state/fm-29-validation/` |
 | Governance records | `.fugue/history/governance/**` (baseline review, FM-29 layer, P pre-opening decisions, V-2 resolution, promotion application) |
 | Roadmap instruments | `.fugue/history/RC-Journey/**` (alignment plan, addendum, application record, `Reframing-rc`, HITL-3-to-RC alignment) |
 | Pre-HITL-3 lineage | `.fugue/history/CIET-2.5/`, `CIET-2.6/`, `CIET-2.9_cognition-engine-integration-tests/`, `CIET-2.10/`; `BRANCH-0_core-runtime/**` (structural survey + representative records); `RELEASE-V1.0_path/`; `REGRESSION_concerns/`; `general-misc/`; `baseline ticket log` |

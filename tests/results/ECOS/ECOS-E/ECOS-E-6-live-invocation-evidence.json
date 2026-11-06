@@ -1,0 +1,78 @@
+{
+  "captured": "2026-11-05",
+  "work_unit": "ECOS-E:6 DV-4/DV-5 live invocation evidence",
+  "endpoint": "http://localhost:11434",
+  "model": "llama3.1:8b",
+  "request": {
+    "provider": "ecose6-ollama",
+    "model": "llama3.1:8b",
+    "prompt": "Reply with the single token: ECOS-E6-LIVE-OK",
+    "temperature": 0.0,
+    "max_tokens": 24
+  },
+  "response": {
+    "provider_name": "ecose6-ollama",
+    "model_name": "llama3.1:8b",
+    "output_text": "ECOS-E6-LIVE-OK",
+    "raw_output_keys": [
+      "context",
+      "created_at",
+      "done",
+      "done_reason",
+      "eval_count",
+      "eval_duration",
+      "load_duration",
+      "model",
+      "prompt_eval_cached_count",
+      "prompt_eval_count",
+      "prompt_eval_duration",
+      "response",
+      "total_duration"
+    ],
+    "raw_output_observables": {
+      "model": "llama3.1:8b",
+      "done": true,
+      "done_reason": "stop",
+      "total_duration": 3949016292,
+      "prompt_eval_count": 24,
+      "eval_count": 9
+    },
+    "metadata": {
+      "vendor": "ollama",
+      "backend_kind": "llm",
+      "completion_status": "complete",
+      "done_reason": "stop",
+      "truncated": false,
+      "completion_tokens": 9,
+      "completion_budget": 24,
+      "prompt_eval_count": 24,
+      "container_type": "prose"
+    }
+  },
+  "observation_family": {
+    "provider": "ecose6-ollama",
+    "model": "llama3.1:8b",
+    "capabilities": {
+      "supports_streaming": true,
+      "supports_tools": false,
+      "supports_vision": false,
+      "vendor": "ollama",
+      "backend_kind": "llm",
+      "mode": "local"
+    },
+    "last_response_metadata": {
+      "vendor": "ollama",
+      "backend_kind": "llm",
+      "completion_status": "complete",
+      "done_reason": "stop",
+      "truncated": false,
+      "completion_tokens": 9,
+      "completion_budget": 24,
+      "prompt_eval_count": 24,
+      "container_type": "prose"
+    }
+  },
+  "token_usage": {
+    "ecose6-ollama": 0
+  }
+}

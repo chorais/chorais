@@ -1,0 +1,42 @@
+# ECOS-HELLO canonical scena source (chord language).
+#
+# Grammar authority: chord/grammar/Chord.g4 as accepted by the repository's
+# chord parser/CLI. The scena carries the hello_world plugin reference and
+# capability in its metadata block (values survive lowering verbatim into the
+# IR and effective-IR artifacts with authored provenance), and its single
+# Greet stage invokes the hello-world capability through the grammar's tool
+# invocation surface. The run block binds the scena to its chorus.
+#
+# Deterministic by construction: no parallel/wait/barrier qualifiers, one
+# linear transition, authored values only.
+
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > HelloSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > HelloWorld@1.0.0 {
+  metadata {
+    plugin: "demo.hello_world@1.0.0"
+    capability: "hello-world"
+  }
+
+  stage Greet {
+    tool hello-world(mode: "greet")
+    goto Done
+  }
+
+  stage Done {}
+
+  run {
+    chorus: HelloSuite@1.0
+  }
+}

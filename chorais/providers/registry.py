@@ -8,11 +8,17 @@ from chorais.provider.backend.interface import (
     assert_provider_backend_conformance,
 )
 from chorais.providers.adapter import ProviderNotFoundError
-from chorais.registry.base_registry import BaseCategoryRegistry
 from chorais.providers.models import ProviderBackendCapabilities
+from chorais.registry.base_registry import (
+    BaseCategoryRegistry,
+    configuration_requirement_missing,
+    parse_configuration_requirements,
+    undeclared_configuration_values,
+)
 from chorais.registry_entry_boundary_adapter import (
     BoundaryContext,
     RegistryEntry,
+    _extract_adapter_config,
     attach_boundary_metadata,
     construct_registry_entry,
 )
@@ -340,6 +346,61 @@ class ProviderRegistry(BaseCategoryRegistry[ProviderBackend, ProviderBackendCapa
                 raise ProviderMetadataError(
                     "governance_contract missing required attributes: " + ", ".join(missing)
                 )
+
+    def _validate_configuration_requirements(
+        self,
+        *,
+        name: str,
+        adapter: ProviderBackend,
+        metadata_extensions: dict[str, Any],
+    ) -> None:
+        """FC-003B G-1: admission validation of declared configuration.
+
+        Provider owns requirements (declaration content); the deployment owns
+        supplied values. Required values absent from the adapter's own
+        configuration snapshot reject registration. Undeclared supplied values
+        produce a warning diagnostic. The admission outcome is recorded as a
+        redacted metadata domain: key names and status only, never values.
+        """
+        requirements = metadata_extensions.get("configuration_requirements")
+        if requirements is None:
+            return
+        required, optional = parse_configuration_requirements(
+            requirements, error_factory=ProviderMetadataError
+        )
+        adapter_config = _extract_adapter_config(adapter)
+        missing = sorted(
+            key for key in required if configuration_requirement_missing(adapter_config, key)
+        )
+        if missing:
+            raise ProviderMetadataError(
+                f"provider '{name}' configuration requirements unsatisfied: "
+                "missing required values: " + ", ".join(missing)
+            )
+        undeclared = undeclared_configuration_values(adapter_config, required, optional)
+        if undeclared:
+            self.attach_diagnostic(
+                {
+                    "code": self._diagnostic_code("02"),
+                    "severity": "warning",
+                    "boundary": "runtime_registry_registration",
+                    "category": self.category_name,
+                    "entry_id": name,
+                    "message": (
+                        f"provider '{name}' supplied undeclared configuration values"
+                    ),
+                    "details": {"keys": undeclared},
+                }
+            )
+        metadata_extensions["configuration_admission"] = {
+            "status": "admitted_with_warnings" if undeclared else "admitted",
+            "required_declared": list(required),
+            "optional_declared": list(optional),
+            "required_satisfied": list(required),
+            "missing_required": [],
+            "undeclared_values": undeclared,
+            "redacted": True,
+        }
 
     @staticmethod
     def _project_capabilities_from_adapter(

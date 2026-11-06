@@ -1,0 +1,14 @@
+{
+  "expected_replay_digest": "820a0bb70e23ca97efde941997b1cdfcaaf5d0a7daafe2112c2cde3aaa6eb2bf",
+  "lowering_digests": [
+    "660844a377da11217c8c4f4d27da64ee316ebaea48f42e0487d8ad9f075c5753",
+    "660844a377da11217c8c4f4d27da64ee316ebaea48f42e0487d8ad9f075c5753"
+  ],
+  "lowering_digests_equal": true,
+  "pipeline_replay_hashes": [
+    "820a0bb70e23ca97efde941997b1cdfcaaf5d0a7daafe2112c2cde3aaa6eb2bf",
+    "820a0bb70e23ca97efde941997b1cdfcaaf5d0a7daafe2112c2cde3aaa6eb2bf"
+  ],
+  "replay_equality": true,
+  "stage": "EH-06"
+}

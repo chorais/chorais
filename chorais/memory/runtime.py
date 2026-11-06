@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, Mapping
 
 from chorais.registry_entry_boundary_adapter import (
     BoundaryContext,
@@ -86,7 +86,27 @@ def memory_retrieve(persona_ir: PersonaIR | PersonaEffectiveIR, context: Any) ->
 
         backend = _resolve_memory_backend(context)
         if backend is not None:
-            retrieved = backend.retrieve(_memory_query(context), context)
+            declaration_config, declaration_origin = _memory_declaration_config(context)
+            if declaration_config:
+                # FC-003B G-2/I-1: hydrated memory declaration config is
+                # consumed at runtime; provenance records key names only.
+                _log(
+                    context,
+                    f"memory.retrieve config_source={declaration_origin} "
+                    f"keys={sorted(declaration_config)}",
+                )
+                try:
+                    retrieved = backend.retrieve(
+                        _memory_query(context), context, **declaration_config
+                    )
+                except TypeError:
+                    # MemoryBackend-protocol backends accept retrieval keywords
+                    # (top_k/filters) without a context parameter.
+                    retrieved = backend.retrieve(
+                        _memory_query(context), **declaration_config
+                    )
+            else:
+                retrieved = backend.retrieve(_memory_query(context), context)
             if isinstance(retrieved, list):
                 entries = list(entries) + list(retrieved)
 
@@ -277,6 +297,39 @@ def _to_text(value: Any) -> str:
     if value is None:
         return ""
     return str(value)
+
+
+def _memory_declaration_config(context: Any) -> tuple[dict[str, Any], str]:
+    """FC-003B G-2: declaration config for the resolved memory backend.
+
+    Returns ``(config, origin)``. Config keys are merged deterministically
+    across aliases declaring the resolved backend (sorted alias order, later
+    aliases win per key). Origin names the declaring aliases for provenance;
+    values are never recorded. Empty config when no declarations apply.
+    """
+    memory_context = getattr(context, "memory_context", None)
+    declarations = getattr(memory_context, "memory_declarations", None) or {}
+    if not declarations:
+        return {}, ""
+    backend_name = getattr(memory_context, "active_backend_name", None)
+    if backend_name is None:
+        backend = getattr(memory_context, "memory_backend", None)
+        backend_name = backend if isinstance(backend, str) else None
+    if backend_name is None:
+        return {}, ""
+    merged: dict[str, Any] = {}
+    aliases: list[str] = []
+    for alias in sorted(declarations):
+        declaration = declarations[alias]
+        if not isinstance(declaration, Mapping) or declaration.get("provider") != backend_name:
+            continue
+        config = declaration.get("config")
+        if isinstance(config, Mapping) and config:
+            merged.update(config)
+            aliases.append(alias)
+    if not merged:
+        return {}, ""
+    return merged, "declaration:" + "+".join(aliases)
 
 
 def _log(context: Any, message: str) -> None:

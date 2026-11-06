@@ -131,6 +131,84 @@ def _clone_provider_context(context: ProviderContext | None) -> ProviderContext 
         provider_token_usage=copy.deepcopy(context.provider_token_usage),
         provider_token_breakdown=copy.deepcopy(context.provider_token_breakdown),
         fallback_attempts=list(context.fallback_attempts),
+        provider_declarations=copy.deepcopy(context.provider_declarations),
+    )
+
+
+def _normalize_declarations(value: Any, *, subject: str) -> dict[str, dict[str, Any]]:
+    """FC-003B G-2: normalize hydrated declarations into canonical form.
+
+    Canonical declaration: ``{"provider": <backend name>, "config": <mapping>}``
+    keyed by declaration alias. Malformed shapes fail loudly.
+    """
+    if value is None:
+        return {}
+    if not isinstance(value, Mapping):
+        raise ExecutionContextError(f"{subject}_declarations must be a mapping keyed by alias")
+    normalized: dict[str, dict[str, Any]] = {}
+    for alias, declaration in value.items():
+        if not isinstance(alias, str) or not alias:
+            raise ExecutionContextError(
+                f"{subject}_declarations aliases must be non-empty strings"
+            )
+        if not isinstance(declaration, Mapping):
+            raise ExecutionContextError(f"{subject} declaration '{alias}' must be a mapping")
+        provider = declaration.get("provider")
+        if not isinstance(provider, str) or not provider:
+            raise ExecutionContextError(
+                f"{subject} declaration '{alias}' requires a non-empty string 'provider'"
+            )
+        config = declaration.get("config")
+        if config is None:
+            config = {}
+        if not isinstance(config, Mapping):
+            raise ExecutionContextError(
+                f"{subject} declaration '{alias}' config must be a mapping"
+            )
+        normalized[alias] = {"provider": provider, "config": dict(config)}
+    return normalized
+
+
+def normalize_provider_declarations(value: Any) -> dict[str, dict[str, Any]]:
+    """FC-003B G-2: normalize provider declarations for ProviderContext."""
+    return _normalize_declarations(value, subject="provider")
+
+
+def normalize_memory_declarations(value: Any) -> dict[str, dict[str, Any]]:
+    """FC-003B G-2: normalize memory declarations for MemoryContext."""
+    return _normalize_declarations(value, subject="memory")
+
+
+def declaration_config_for(
+    declarations: Mapping[str, Mapping[str, Any]],
+    provider_name: str,
+) -> dict[str, Any]:
+    """FC-003B G-2: merge declaration config for one resolved backend name.
+
+    Deterministic: aliases are visited in sorted order; when several aliases
+    declare the same backend, later aliases win per key. Returns key/value
+    config only — provenance surfaces are recorded separately by callers.
+    """
+    merged: dict[str, Any] = {}
+    for alias in sorted(declarations):
+        declaration = declarations[alias]
+        if not isinstance(declaration, Mapping) or declaration.get("provider") != provider_name:
+            continue
+        config = declaration.get("config")
+        if isinstance(config, Mapping):
+            merged.update(config)
+    return merged
+
+
+def declaration_aliases_for(
+    declarations: Mapping[str, Mapping[str, Any]],
+    provider_name: str,
+) -> list[str]:
+    """FC-003B I-1: aliases declaring a backend, in sorted order (keys only)."""
+    return sorted(
+        alias
+        for alias, declaration in declarations.items()
+        if isinstance(declaration, Mapping) and declaration.get("provider") == provider_name
     )
 
 
@@ -206,6 +284,9 @@ class ProviderContext:
     provider_token_usage: dict[str, int] = field(default_factory=dict)
     provider_token_breakdown: dict[str, dict[str, int]] = field(default_factory=dict)
     fallback_attempts: list[str] = field(default_factory=list)
+    # FC-003B G-2: canonical hydrated provider declarations keyed by alias;
+    # each entry is {"provider": <backend name>, "config": <mapping>}.
+    provider_declarations: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     def select_provider(self, preferred: str | None = None) -> str:
         if preferred is not None and self._has_provider(preferred):
@@ -327,6 +408,9 @@ class MemoryContext:
     memory_stats: dict[str, int] = field(
         default_factory=lambda: {"reads": 0, "writes": 0, "embeds": 0, "scores": 0}
     )
+    # FC-003B G-2: canonical hydrated memory provider declarations keyed by
+    # alias; each entry is {"provider": <backend name>, "config": <mapping>}.
+    memory_declarations: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     def retrieve(self, query: Any):
         if self.memory_backend is None or not hasattr(self.memory_backend, "retrieve"):

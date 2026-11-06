@@ -1,0 +1,10 @@
+{
+  "admission_outcome": "AdmissionOutcome(admitted=True, plugin_identity='demo.hello_world@1.0.0', registry_object_addresses=('plugins.demo.hello_world.hello-greeter@1.0.0',), violations=())",
+  "composed_registry_address": "plugins.demo.hello_world.hello-greeter@1.0.0",
+  "manifest_source": "tests/ecos_hello/plugins/hello_world/plugin.yaml",
+  "plugin_identity": "demo.hello_world@1.0.0",
+  "registry_entries": [
+    "plugins.demo.hello_world.hello-greeter@1.0.0"
+  ],
+  "stage": "EH-01"
+}

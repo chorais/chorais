@@ -374,6 +374,17 @@ class RuntimeRegistryHub:
             self.snapshot_id = snapshot_id
             super().__init__(f"Snapshot not found for snapshot_id '{snapshot_id}'")
 
+    class RegistryEntrySynthesisForbiddenError(RuntimeError):
+        """Raised when registry-entry synthesis via the former hub fallback is attempted.
+
+        ADR-0104 §11.5 resolves estate finding FB-3 in favour of loud failure:
+        the hub never synthesises Registry Entries. Registries lacking a
+        ``get_entry`` surface must migrate to the RuntimeRegistry contract.
+        Fabricated identities must remain explicitly distinguishable
+        (ADR-0101 §13.4); the ``runtime_hub_fallback`` marker is retained in
+        ``plugin_admission.FABRICATED_SOURCE_MARKERS`` as detection machinery.
+        """
+
     def get_entry(self, category: str, name: str) -> RegistryEntry:
         canonical_category = self._canonical_category(category)
         registry = self.get_registry(canonical_category)
@@ -392,29 +403,17 @@ class RuntimeRegistryHub:
             self._run_entry_enforcement_hooks(category=canonical_category, name=name, entry=entry)
             return entry
 
-        # Fallback for plugin-injected registries that have not migrated yet.
-        adapter = registry.get(name)
-        entry = construct_registry_entry(
-            {"name": name, "version": "1.0.0", "adapter": adapter},
-            BoundaryContext(
-                boundary="runtime_hub_resolution",
-                category=self._coerce_category(canonical_category),
-                namespace="workspace",
-                entry_id=name,
-                source="runtime_hub_fallback",
-            ),
+        # ADR-0104 §11.5 (FB-3 resolved in favour of loud failure): the hub
+        # never synthesises Registry Entries for registries lacking a
+        # ``get_entry`` surface. Registries must migrate to the
+        # RuntimeRegistry contract; synthetic admission is forbidden.
+        raise RuntimeRegistryHub.RegistryEntrySynthesisForbiddenError(
+            f"Registry entry synthesis is forbidden (ADR-0104 §11.5, FB-3): "
+            f"category '{canonical_category}' registry for '{name}' lacks a "
+            "get_entry surface. Registries must migrate to the "
+            "RuntimeRegistry contract; the former runtime_hub_fallback "
+            "synthesis path is removed in favour of loud failure."
         )
-        self._assert_entry_valid(entry, category=canonical_category, name=name)
-        self._run_canonical_evaluators_for_registry_entry(
-            category=canonical_category,
-            name=name,
-            entry=entry,
-            workspace_id=self._workspace_id_from_entry(entry),
-            posture=self._posture_from_entry(entry),
-            security_level=self._security_level_from_entry(entry),
-        )
-        self._run_entry_enforcement_hooks(category=canonical_category, name=name, entry=entry)
-        return entry
 
     def _run_entry_enforcement_hooks(self, *, category: str, name: str, entry: RegistryEntry) -> None:
         """Central choke point for authoritative enforcement wiring.
@@ -1781,6 +1780,18 @@ class RuntimeRegistryHub:
         try:
             entry = self.get_entry("providers", name)
             return self._unwrap_adapter(entry, self.get_registry("providers").get(name))
+        except RuntimeRegistryHub.RegistryEntrySynthesisForbiddenError:
+            # ADR-0104 §11.5 (FB-3 loud failure): the hub does not synthesise
+            # Registry Entries for registries lacking ``get_entry``; the typed
+            # getter degrades to the registry's own object — no fabricated
+            # identity is constructed.
+            try:
+                adapter = self.get_registry("providers").get(name)
+            except KeyError as exc:
+                raise ProviderNotFoundError(name) from exc
+            if adapter is None:
+                raise ProviderNotFoundError(name) from None
+            return adapter
         except KeyError as exc:
             raise ProviderNotFoundError(name) from exc
 
@@ -1796,6 +1807,16 @@ class RuntimeRegistryHub:
         try:
             entry = self.get_entry("memory", name)
             return self._unwrap_adapter(entry, self.get_registry("memory").get(name))
+        except RuntimeRegistryHub.RegistryEntrySynthesisForbiddenError:
+            # ADR-0104 §11.5 (FB-3 loud failure): degrade to the registry's
+            # own object; no fabricated identity is constructed.
+            try:
+                adapter = self.get_registry("memory").get(name)
+            except KeyError as exc:
+                raise MemoryBackendNotFoundError(name) from exc
+            if adapter is None:
+                raise MemoryBackendNotFoundError(name) from None
+            return adapter
         except KeyError as exc:
             raise MemoryBackendNotFoundError(name) from exc
 
@@ -1811,6 +1832,16 @@ class RuntimeRegistryHub:
         try:
             entry = self.get_entry("safety", name)
             return self._unwrap_adapter(entry, self.get_registry("safety").get(name))
+        except RuntimeRegistryHub.RegistryEntrySynthesisForbiddenError:
+            # ADR-0104 §11.5 (FB-3 loud failure): degrade to the registry's
+            # own object; no fabricated identity is constructed.
+            try:
+                adapter = self.get_registry("safety").get(name)
+            except KeyError as exc:
+                raise SafetyPipelineNotFoundError(name) from exc
+            if adapter is None:
+                raise SafetyPipelineNotFoundError(name) from None
+            return adapter
         except KeyError as exc:
             raise SafetyPipelineNotFoundError(name) from exc
 

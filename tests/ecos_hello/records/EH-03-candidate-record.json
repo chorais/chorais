@@ -1,0 +1,15 @@
+{
+  "candidate_set_lifecycle": "REALISED",
+  "frozen_ordering": [
+    "plugins.demo.hello_world.hello-greeter@1.0.0"
+  ],
+  "producer_evidence": [
+    "matching: 1 possibility(ies)",
+    "resource-filter: remaining ('plugins.demo.hello_world.hello-greeter@1.0.0',)"
+  ],
+  "remaining_possibilities": [
+    "plugins.demo.hello_world.hello-greeter@1.0.0"
+  ],
+  "resource_requirement": "greeting_capacity >= 1 (observed)",
+  "stage": "EH-03"
+}

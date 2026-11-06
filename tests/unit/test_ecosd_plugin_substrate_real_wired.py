@@ -17,12 +17,12 @@ Validated for real, with no entry_points mocking anywhere in this file
   installed distribution (ECOS-D:1 registration-surface contract).
 * Provider objects pass the discovery X.9 gate and plugin categories are
   integrated into the hub by ``RuntimeRegistryHubBuilder`` (H1 intake).
-* A plugin category whose registry lacks ``get_entry``/``list`` resolves
-  through the hub ``get_entry`` fallback. Characterisation finding (recorded
-  as an ECOS-D:4 contract gap): the ``BoundaryContext.source`` marker
-  (``runtime_hub_fallback``) is consumed at construction and is NOT carried
-  on the synthesised entry — the entry is indistinguishable from a
-  registry-carried entry by inspection alone.
+* A plugin category whose registry lacks ``get_entry``/``list`` is refused
+  loudly by ``hub.get_entry``: ADR-0104 §11.5 resolves the ECOS-D:4 contract
+  gap (finding FB-3) in favour of loud failure — the former
+  ``runtime_hub_fallback`` synthesis path is removed. The
+  ``FABRICATED_SOURCE_MARKERS`` detection machinery in ``plugin_admission``
+  is retained unchanged (ADR-0101 §13.4).
 """
 
 from __future__ import annotations
@@ -35,6 +35,7 @@ import textwrap
 import unittest
 
 from chorais.execution.discovery import RegistryCategoryLoader, RuntimeRegistryHubBuilder
+from chorais.execution.hub import RuntimeRegistryHub
 
 _FIXTURE_MODULE_NAME = "ecosd1_plugin_fixture"
 
@@ -160,38 +161,28 @@ class TestRealWiredRegistrationSurface(unittest.TestCase):
 
 
 class TestRealWiredFallbackPopulation(unittest.TestCase):
-    """ECOS-D:4 — H1 intake → get_entry fallback / list_entries population (U-C4-2)."""
+    """ECOS-D:4 — H1 intake → get_entry loud refusal / list_entries population (U-C4-2).
 
-    def test_get_entry_fallback_synthesises_entry_for_registry_without_get_entry(self) -> None:
+    Characterisation updated under ECOS-CORE Stratum 3 (ADR-0104 §11.5, FB-3
+    removal): the former synthesis path is replaced by loud failure.
+    """
+
+    def test_get_entry_loudly_refuses_registry_without_get_entry(self) -> None:
         with _RealInstalledDistribution():
             hub = RuntimeRegistryHubBuilder().discover().build()
-            entry = hub.get_entry("ledgers", "ledger-a")
+            with self.assertRaises(RuntimeRegistryHub.RegistryEntrySynthesisForbiddenError) as ctx:
+                hub.get_entry("ledgers", "ledger-a")
 
-        self.assertEqual(entry.id, "ledger-a")
-        self.assertEqual(
-            (entry.version.major, entry.version.minor, entry.version.patch),
-            (1, 0, 0),
-            "fallback-synthesised entries carry the hardcoded 1.0.0 version (PG-3)",
-        )
-        self.assertEqual(
-            entry.namespace,
-            "workspace",
-            "fallback hardcodes the workspace namespace even for plugin-injected categories",
-        )
-        # Characterisation of the found architecture (ECOS-D:4 contract gap):
-        # hub.get_entry's fallback builds the synthetic entry with
-        # BoundaryContext(source="runtime_hub_fallback"), but
-        # construct_registry_entry (registry_entry_boundary_adapter.py) consumes
-        # the boundary context without carrying source onto the entry, so the
-        # returned entry carries no fallback marker at all.
-        self.assertEqual(
-            entry.metadata_extensions,
-            {},
-            "fallback-synthesised entries carry no runtime_hub_fallback marker "
-            "(source is dropped at construction)",
+        message = str(ctx.exception)
+        self.assertIn("ADR-0104 §11.5", message, "loud failure cites the resolving ADR section")
+        self.assertIn("FB-3", message, "loud failure cites the estate finding")
+        self.assertIn(
+            "ledgers",
+            message,
+            "loud failure identifies the category whose registry lacks get_entry",
         )
 
-    def test_list_entries_empty_for_fallback_only_plugin_registries(self) -> None:
+    def test_list_entries_empty_for_registry_without_population_surfaces(self) -> None:
         with _RealInstalledDistribution():
             hub = RuntimeRegistryHubBuilder().discover().build()
 
