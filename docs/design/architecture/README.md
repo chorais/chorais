@@ -10,6 +10,7 @@ Use architecture docs when you need system shape, boundary lines, runtime data f
 ## Important Documents
 
 - [Chord/Chorais boundary](chord-chorais-boundary.md)
+- [Memory architecture](memory-architecture.md)
 - [Runtime data model](runtime_data_model.md)
 - [Runtime invariants](runtime_invariants.md)
 - [IR dependency graph](ir-dependency-graph.md)

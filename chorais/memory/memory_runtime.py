@@ -277,11 +277,25 @@ class MemoryRuntime:
                 )
                 value = None
                 if result.results:
-                    raw = result.results[0].entry.text
-                    try:
-                        value = json.loads(raw)
-                    except Exception:
-                        value = raw
+                    # INV-9-8 remediation (ECOS-E:14): backends without
+                    # read_json may ignore the namespace/key filters, so the
+                    # top-1 candidate is not necessarily the requested key.
+                    # Only use the candidate when its identity matches the
+                    # requested namespace/key; otherwise the key is not
+                    # addressable on this backend and the read is "not
+                    # found" — never another key's value.
+                    entry = result.results[0].entry
+                    entry_namespace = str(entry.metadata.get("namespace", ""))
+                    entry_key = str(entry.metadata.get("key", ""))
+                    identity_matches = (
+                        entry_namespace == namespace and entry_key == key_name
+                    ) or entry.id == f"{namespace}:{key_name}"
+                    if identity_matches:
+                        raw = entry.text
+                        try:
+                            value = json.loads(raw)
+                        except Exception:
+                            value = raw
         except Exception as exc:
             raise TypedMemoryReadError(
                 f"Memory read failed for backend '{backend_name}'",

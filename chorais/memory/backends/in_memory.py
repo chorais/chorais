@@ -79,6 +79,7 @@ class InMemoryMemoryBackend(MemoryBackend):
             "supports_embedding": True,
             "supports_json_crud": True,
             "supports_vector_search": False,
+            "supports_delete": True,
         }
 
     def write_json(self, *, namespace: str, key: str, value: Any, metadata: Mapping[str, Any] | None = None) -> None:

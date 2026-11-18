@@ -8,9 +8,10 @@ No knowledge of providers, safety, or any other runtime category.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, ClassVar, Mapping
+from typing import Any, ClassVar, Mapping, Union
 
 from chorais.memory.adapter import MemoryAdapter, MemoryBackendNotFoundError
+from chorais.memory.backend import MemoryBackend
 from chorais.registry.base_registry import (
     BaseCategoryRegistry,
     configuration_requirement_missing,
@@ -24,6 +25,13 @@ from chorais.registry_entry_boundary_adapter import (
     attach_boundary_metadata,
     construct_registry_entry,
 )
+
+# INV-E13-7 alignment (ECOS-E:14): the registry accepts BOTH adapter
+# families at runtime — the legacy context-style :class:`MemoryAdapter` ABC
+# and backend-style :class:`MemoryBackend` protocol implementations. The
+# registry's declared adapter type is widened to match that runtime reality;
+# registration no longer diverges from its type-level acceptance.
+MemoryAdapterLike = Union[MemoryAdapter, MemoryBackend]
 
 
 @dataclass(slots=True)
@@ -44,7 +52,7 @@ class MemoryMetadataError(ValueError):
     """Raised when memory metadata extensions are structurally invalid."""
 
 
-class MemoryRegistry(BaseCategoryRegistry[MemoryAdapter, MemoryCapabilities]):
+class MemoryRegistry(BaseCategoryRegistry[MemoryAdapterLike, MemoryCapabilities]):
     """Runtime registry for memory backend adapters and their capabilities."""
 
     category_name: ClassVar[str] = "memory"
@@ -60,7 +68,7 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapter, MemoryCapabilities]):
     def register(
         self,
         name: str,
-        adapter: MemoryAdapter,
+        adapter: MemoryAdapterLike,
         *,
         capabilities: MemoryCapabilities | None = None,
         boundary: str = "runtime_registry_registration",
@@ -82,7 +90,7 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapter, MemoryCapabilities]):
     def register_ephemeral_backend(
         self,
         name: str,
-        adapter: MemoryAdapter,
+        adapter: MemoryAdapterLike,
         *,
         capabilities: MemoryCapabilities | None = None,
         metadata_extensions: dict[str, Any] | None = None,
@@ -103,7 +111,7 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapter, MemoryCapabilities]):
     def register_durable_backend(
         self,
         name: str,
-        adapter: MemoryAdapter,
+        adapter: MemoryAdapterLike,
         *,
         capabilities: MemoryCapabilities | None = None,
         metadata_extensions: dict[str, Any] | None = None,
@@ -124,7 +132,7 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapter, MemoryCapabilities]):
     def register_vector_backend(
         self,
         name: str,
-        adapter: MemoryAdapter,
+        adapter: MemoryAdapterLike,
         *,
         capabilities: MemoryCapabilities | None = None,
         metadata_extensions: dict[str, Any] | None = None,
@@ -146,7 +154,7 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapter, MemoryCapabilities]):
         """Associate capability metadata with a named backend."""
         self._set_capabilities(name, capabilities)
 
-    def get(self, name: str) -> MemoryAdapter:
+    def get(self, name: str) -> MemoryAdapterLike:
         try:
             return super().get(name)
         except KeyError as exc:
@@ -201,7 +209,7 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapter, MemoryCapabilities]):
         wanted = str(backend_kind).strip().lower()
         return [name for name in names if (self.backend_kind(name) or "").lower() == wanted]
 
-    def select_backend(self, name: str, backend_kind: str | None = None) -> MemoryAdapter:
+    def select_backend(self, name: str, backend_kind: str | None = None) -> MemoryAdapterLike:
         adapter = self.get(name)
         if backend_kind is None:
             return adapter
@@ -235,7 +243,7 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapter, MemoryCapabilities]):
         self,
         *,
         name: str,
-        adapter: MemoryAdapter,
+        adapter: MemoryAdapterLike,
         capabilities: MemoryCapabilities | None,
         boundary: str,
         source: str,
@@ -317,7 +325,7 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapter, MemoryCapabilities]):
         self,
         *,
         name: str,
-        adapter: MemoryAdapter,
+        adapter: MemoryAdapterLike,
         metadata_extensions: dict[str, Any],
     ) -> None:
         """FC-003B G-1: admission validation of declared configuration.
@@ -370,6 +378,7 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapter, MemoryCapabilities]):
 
 
 __all__ = [
+    "MemoryAdapterLike",
     "MemoryCapabilityError",
     "MemoryCapabilities",
     "MemoryMetadataError",

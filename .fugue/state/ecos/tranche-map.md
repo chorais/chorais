@@ -36,7 +36,7 @@ This map **replaces** the HITL-3 tranche map previously held at this path (all H
 
 ---
 
-## ECOS tranches (ECOS-A CLOSED; ECOS-B CLOSED; ECOS-C CLOSED; ECOS-D CLOSED; ECOS-CORE CLOSED; ECOS-E ACTIVE; ECOS-F…I NOT OPENED)
+## ECOS tranches (ECOS-A CLOSED; ECOS-B CLOSED; ECOS-C CLOSED; ECOS-D CLOSED; ECOS-CORE CLOSED; ECOS-E CLOSED; ECOS-F OPENED as Tranche A 2026-11-18; ECOS-G…I NOT OPENED)
 
 ```text
 [✓] ECOS-A   Stage & Action Semantics Unification
@@ -211,7 +211,7 @@ This map **replaces** the HITL-3 tranche map previously held at this path (all H
              SUCCESSOR_INPUTS.md, TRANCHE_CLOSE_SUMMARY.md)
              Results: tests/results/ECOS/ECOS-CORE/
 
-[>] ECOS-E   Provider Expansion: Cognition & Memory            ACTIVE
+[✓] ECOS-E   Provider Expansion: Cognition & Memory            CLOSED
              OPENED 2026-11-05 under DECOR anchor DECOR-ECOS.6 (recorded
              authority: A1 none required — pauses carried unlifted; A2
              "Proceed with ECOS-E: Provider Expansion: Cognition & Memory.";
@@ -226,8 +226,1385 @@ This map **replaces** the HITL-3 tranche map previously held at this path (all H
              (session-log.md, DECOR.md, TRANCHE_OPEN_SUMMARY.md, six
              shared-understanding inputs). Results: tests/results/ECOS/ECOS-E/
 
-[ ] ECOS-F   Provider Expansion: Knowledge & Content           NOT OPENED
-             deps: ECOS-D
+             **Execution sequence (updated by authority tranche-map update
+             directive, 2026-11-05, authority figurativelycthulhu):**
+
+                 ECOS-E:7        B/C   Memory Provider Engine Assessment   ✓ Closed
+                   ↓
+                 ECOS-E-FC-003A  Provider Configuration Consumption
+                                 Assessment                            ✓ Closed
+                   ↓
+                 ECOS-E-FC-003B  Provider Configuration Consumption
+                                 Implementation                        ✓ Closed
+                   ↓
+                 ECOS-E-FC-004   Provider Configuration Governance     ✓ Closed
+                   ↓
+                 ECOS-E-FC-004B  Provider Configuration Governance
+                                 Implementation                        ✓ Closed
+                   ↓
+                 ECOS-E:8A       B     Reference Memory Provider
+                                       Foundation                ✓ Closed
+                   ↓
+                 ECOS-E:8B       B/C   Memory Scope & Segmentation
+                                                       ✓ Closed
+                   ↓
+                 ECOS-E-FC-005  Execution Memory Boundary
+                                 Assessment                        ✓ Closed
+                   ↓
+                 ECOS-E-FC-006  Execution Memory & Persistence
+                                 Boundary Architecture
+                                                                   ✓ Closed
+                   ↓
+                 ECOS-E:8C       B/C   Memory Composition & Sharing
+                                 Model
+                                                                   ✓ Closed
+                   ↓
+                 ECOS-E:8D       B/D   Memory Lifecycle & Persistence
+                                                                   ✓ Closed
+                   ↓
+                 ECOS-E:8E       B/D/E Operational Memory Behaviour
+                                                         ✓ Closed
+                 ECOS-E:8EA      B/D/E Boundary Ownership Audit
+                                                         ✓ Closed
+                   ↓
+                 ECOS-E:9        E     Capability Negotiation
+                                                         ✓ Closed
+                   ↓
+                 ECOS-E:10       D+F   Substrate Consumption &
+                                       Versioning / Evolution
+                                 RECLASSIFIED (GUIDANCE) — GOVERNANCE / EVIDENCE / EVOLUTION CONTROL
+                                                         ✓ Closed
+                   ↓
+                 ECOS-E:11       I     Memory Core Realisation
+                                       (Boundary + Identity + Replay)
+                                                         ✓ Closed
+                   ↓
+                 ECOS-E:12       I     Capability & Governance Surface Realisation
+                                                         ✓ Closed
+                   ↓
+                 ECOS-E:13       I     Capability Consumption &
+                                       Runtime Integration
+                                                         ✓ Closed
+                   ↓
+                 ECOS-E:14       I     Trust Audit Remediation &
+                                       Provider Alignment
+                                                         ✓ Closed
+                   ↓
+                 ECOS-E:15       V     Programme Verification, Test Cohesion &
+                                       Operational Readiness Assessment
+                                                         ✓ Closed
+
+             Rationale (verbatim): FC-001 determined where configuration
+             should live. FC-003A determined why configuration was not
+             consumed. FC-003B implemented and validated configuration
+             consumption. A governance question now exists: how should
+             consumed and unconsumed configuration be disclosed and
+             governed? This question should be resolved before validating
+             reference memory providers.
+
+             Scope note (authority, verbatim): FC-004 is governance-only
+             and must not reopen FC-001 or FC-003 decisions. The
+             configuration path is now considered established; FC-004
+             governs its use.
+
+             Directive record:
+             .fugue/history/ECOS-ecosystem-expansion/ECOS-E/
+             ECOS-E-FC-004-provider-configuration-governance.md
+
+             **FC-004B commission (authority, 2026-11-05):** FC-003B and
+             FC-004 both CLOSED — SUCCESSFUL (authority closure statements
+             recorded; CED-21 RESOLVED WITHIN BASELINE — concern closed).
+             FC-004B Provider Configuration Governance Implementation
+             COMMISSIONED: implement the FC-004 governance outcomes as
+             reusable documentation standards (GI-1 canonical reference
+             `docs/providers/configuration.md`; GI-2 provider blueprint;
+             GI-3 machine-readable alignment with `configuration_requirements`
+             / `configuration_admission`; GI-4 engine-admissibility
+             documentation; GI-5 future-family template) with Addenda A1
+             (acceptance matrix), A2 (provider blueprint), A3 (engine
+             blueprint) and an additional acceptance criterion: not
+             complete until at least one AI provider and one memory
+             provider are documented via the provider template and at
+             least one engine surface via the engine template. Explicit
+             exclusions: Filtered enforcement, schema introduction, secret
+             channels, trust-model changes, ADR modifications, provider
+             runtime changes. Consumers: ECOS-E:8, future provider/engine
+             families. Full record:
+             ECOS-E-FC-004B-provider-configuration-governance-implementation.md
+
+             **FC-004B closure (authority, 2026-11-05):
+             `ECOS-E-FC-004B-AUTHORITY-CLOSURE-STATEMENT.md`** — CLOSED —
+             SUCCESSFUL; GI-1…GI-5 COMPLETE; acceptance matrix DOC/MR/CON/
+             GOV all PASS; additional acceptance criterion satisfied
+             (one AI provider ✓, one memory provider ✓, one engine surface
+             ✓); Filtered distinct/recognised/reserved (Filtered ≠ Ignore,
+             adoption deferred). Programme progression recorded: FC-001 →
+             FC-003 → FC-004 → FC-004B — Provider Configuration workstream
+             COMPLETE. ECOS-E:8 and all future provider/engine families
+             inherit configuration ownership, consumption, governance,
+             documentation, provider blueprint, engine blueprint, and
+             family onboarding template as mandatory inherited inputs.
+
+             **ECOS-E:8 refactor (authority tranche map update directive,
+             2026-11-05, `ECOS-E-8-TRANCHE-MAP-UPDATE.md`):** ECOS-E:8 is
+             refactored from a single "Reference Memory Providers" unit
+             into a **multi-stage validation tranche** — the original
+             definition (≥1 stdlib memory provider through
+             Discovery/Admission/Selection/Execution) was necessary but
+             insufficient after ECOS-E:7 + FC-003A/003B/004/004B
+             established the Memory Object Model, configuration
+             consumption, governance, documentation standards, and
+             templates. Authority determination (verbatim intent): E:8 is
+             no longer merely a provider validation unit — it is the
+             first full-scale validation of the accepted Memory Object
+             Model using real providers; provider implementation alone is
+             not sufficient; memory topology, scope, lifecycle and
+             operational behaviours must also be assessed. Stages:
+             **ECOS-E:8A** (B) Reference Memory Provider Foundation —
+             minimum targets SQLite, Redis, Qdrant; registration,
+             admission, hydration, execution, FC-003 consumption pathway,
+             FC-004 governance pathway; outputs: Provider Validation
+             Report, Provider Comparisons, Provider Capability Matrix.
+             **ECOS-E:8B** (B/C) Memory Scope & Segmentation — execution/
+             scena/shared/global memory, namespace boundaries; hypotheses
+             H1–H4; smallest safe isolation boundary. **ECOS-E:8C** (B/C)
+             Memory Composition & Sharing — inter-execution/inter-scena
+             sharing, shared lanes, composition, visibility, space
+             topology. **ECOS-E:8D** (B/D) Memory Lifecycle & Persistence
+             — persistence, retention, replay, mutation, hibernate,
+             recovery, cold/warm/hot memory; replay×memory interaction.
+             **ECOS-E:8E** (B/D/E) Operational Memory Behaviour —
+             mutation, replay, recovery, eviction, TTL, visibility,
+             operational correctness under real execution; AE-7 review
+             inputs; E:9/E:10 inputs. The expanded structure is adopted
+             as the authoritative tranche map and shall be consumed
+             before commissioning the opening of ECOS-E:8A.
+
+             **APS-MEM-001 (authority position statement, adopted,
+             2026-11-05, `ECOS-E-APS-MEM-001-MEMORY-AUTHORITY-POSITION-
+             STATEMENT.md`):** the authority adopts the layered-memory
+             determination as authoritative programme position — Chorais
+             possesses One Memory Concept implemented as Two Architectural
+             Layers: Execution Memory (private, execution-bound,
+             non-shareable, runtime-owned; AP-2, AP-4 CM-1 Execution
+             Isolation Principle) and Provider Memory (the authorised
+             cross-execution sharing surface; AP-5, context-free per
+             AP-6). The boundary between them is architectural,
+             intentional, and first-class (AP-7: promotion, persistence,
+             restoration, identity carriage, attribution, translation).
+             Controlled duplication is adopted for memory-layer
+             interactions (AP-8); Execution Memory shall not become a
+             Memory Provider (AP-9); future PersistentExecutionMemory
+             facilities remain Execution Memory facilities (AP-10).
+             No ADR changes are authorised at this time; FC-006 may
+             recommend ADR create/revise/retire/supersede following its
+             architectural assessment. Per APS-MEM-001:
+             **ECOS-E:8B → CLOSED — SUCCESSFUL**
+             (`ECOS-E-8B-AUTHORITY-CLOSURE-STATEMENT.md`) and
+             **ECOS-E-FC-005 → CLOSED — SUCCESSFUL**
+             (`ECOS-E-FC-005-AUTHORITY-CLOSURE-STATEMENT.md`).
+             **ECOS-E-FC-006** (Execution Memory & Persistence Boundary
+             Architecture) is RESERVED FOR COMMISSIONING as successor;
+             inserted after FC-005 and before ECOS-E:8C. Successor
+             inheritance: 8C — execution memory private, provider memory
+             shareable, exchange must traverse a provider surface;
+             8D — persistent execution memory valid but distinct from
+             provider ownership; 8E — providers remain context-free,
+             repairs at the boundary, no execution-aware providers.
+
+             **FC-006 authority disposition (closed, 2026-11-06,
+             `ECOS-E-FC-006-AUTHORITY-DISPOSITION.md`):**
+             **ECOS-E-FC-006 → CLOSED — SUCCESSFUL.** Acceptance
+             matrices ARC-1…5, ADR-1…5, AUTH-1…5 accepted. PF-MEM-001
+             recorded: the Memory Boundary is a first-class
+             architectural surface owning Promotion, Persistence,
+             Restoration, Translation, Attribution, and Identity
+             Carriage. Ratified architecture: One Memory Concept as
+             Execution Memory → Memory Boundary → Provider Memory.
+             **ADR-0107, ADR-0108, ADR-0109, ADR-0110, ADR-0111
+             RATIFIED (ACTIVE)** from candidates CAND-0107…0111 and
+             promoted into the corpus (`docs/adr/ADR-0107-…` through
+             `docs/adr/ADR-0111-…`); ADR-0110 and ADR-0111 are
+             co-dependent and inherited together. Successor routing
+             per disposition: 8C inherits the ratified ADR set and
+             PF-MEM-001 (sharing/composition shall not reopen
+             memory-layer separation); 8D inherits Persistent
+             Execution Memory, Identity Carriage, Boundary Persistence,
+             and the Memory Boundary as accepted concepts; 8E inherits
+             F-8A-1, Payload Shape Divergence, Boundary-Owned
+             Translation, and the Provider Context-Free Rule — E:8E
+             shall not repair memory defects by making providers
+             execution-aware.
+
+             **ECOS-E:8C commission received and executed
+             (2026-11-06):** Memory Composition & Sharing Model —
+             design assessment within the ratified architecture
+             (APS-MEM-001 + ADR-0107…0111 normative; C-1…C-6 fixed).
+             Determinations (advisory): five memory-space kinds S-1…S-5
+             (Persona, Scena, Assembly, Shared Lane, Global); Project
+             rejected; session reclassified as a Family A scope name;
+             chorus = governance scope, not space owner; Execution
+             Memory is not a space (AP-4/AP-9). Singular
+             declaration-bound ownership; write delegation by grant,
+             no ownership transfer; lineage inherits access, never
+             ownership. Declared visibility, default deny across
+             spaces; reference ≠ visibility. **INV-8C-1: explicit
+             sharing adopted as the target model** (owner-declared
+             typed grants; implicit sharing = disclosed co-tenancy,
+             superseded per declared space, not ratified).
+             **INV-8C-2: Global Memory valid/useful/governable as S-5**
+             (declared-only, write-restricted, attribution mandatory);
+             ambient globality rejected. **INV-8C-3: hierarchy Global →
+             Shared → Assembly → Scena → Persona adopted with an
+             evidence-based amendment** — Execution Memory is not a
+             level (private per AP-4); it feeds spaces via the Memory
+             Boundary. Composition: declared, one-level, grant-bounded,
+             per-space provenance preserved. Namespace model: three
+             composed layers — substrate partition (L-1, unchanged) ×
+             space name (L-2, derived from construct identities,
+             replay-stable) × execution scope (L-3, unchanged);
+             namespace-scoped entry ids close the P-B2 overwrite
+             surface; reserved metadata keys under a platform prefix
+             (documentation duty per ADR-0111). Governance surfaces:
+             read/write explicit per-space; share/compose/delegate
+             declaration-time, owner-governed; observation implicit
+             only for own operations. **ADR impact: no amendments to
+             ADR-0107…0111; one new ADR recommended — ADR-0112 Memory
+             Space Topology** (candidate-package route per FC-006
+             precedent). Honest findings: the topology model is design
+             not reality (realisation routes: boundary implementation
+             E:8E; observation surface future work; docs alignment
+             FC-004B surface); implicit sharing persists until spaces
+             are declared; inert declared surface noted
+             (`write_visibility local|global` — storage-inert,
+             disposition routed to boundary work). Deliverables:
+             `ECOS-E-8C-MEMORY-SPACE-TAXONOMY-REPORT.md`,
+             `ECOS-E-8C-OWNERSHIP-MODEL-REPORT.md`,
+             `ECOS-E-8C-VISIBILITY-MODEL-REPORT.md`,
+             `ECOS-E-8C-SHARING-MODEL-ASSESSMENT.md`,
+             `ECOS-E-8C-COMPOSITION-MODEL-ASSESSMENT.md`,
+             `ECOS-E-8C-NAMESPACE-MODEL-REPORT.md`,
+             `ECOS-E-8C-GOVERNANCE-SURFACE-REPORT.md`,
+             `ECOS-E-8C-INV-8C-2-GLOBAL-MEMORY-VIABILITY.md`,
+             `ECOS-E-8C-ADR-IMPACT-ASSESSMENT.md`,
+             `ECOS-E-8C-FINDINGS-REPORT.md`. Awaiting authority
+             closure.
+
+             **ECOS-E:8C authority disposition (closed, 2026-11-06,
+             `ECOS-E-8C-AUTHORITY-DISPOSITION.md`):**
+             **ECOS-E:8C → CLOSED — SUCCESSFUL.** All acceptance
+             matrices accepted (SPC/SHR/CMP/GOV/ADR each 5/5;
+             INV-8C-1 through INV-8C-3 accepted). **PF-MEM-002
+             recorded:** Memory Spaces exist only within Provider
+             Memory; Execution Memory contains scopes, not spaces —
+             normative interpretation of ADR-0107/0108/0109.
+             Adoptions: hierarchy amendment accepted and Execution
+             Memory restoration as a hierarchy level explicitly
+             rejected; singular ownership (exactly one owner; no
+             sharing/transfer/inheritance of ownership; access
+             grantable — Ownership ≠ Access); declared visibility,
+             default deny, four levels (owner-private/granted/
+             member-scoped/global-read), Reference ≠ Visibility;
+             explicit sharing adopted as the ratified model, implicit
+             sharing rejected and reclassified as Disclosed
+             Co-tenancy; declared one-level composition (spaces
+             contain records, not spaces); three-layer namespace
+             L-1 Substrate Partition → L-2 Memory Space → L-3
+             Execution Scope, Compose Never Conflate,
+             namespace-scoped entry IDs as the P-B2 resolution
+             direction; Global Space (S-5) valid, ambient globality
+             rejected; six governance surfaces with
+             Share/Compose/Delegate declaration-time and Read/Write
+             operation-time; providers governance-neutral. No
+             amendments to ADR-0107…0111; the ADR-0108 scope-store
+             question discharged, not reopened. **CAND-0112 Memory
+             Space Topology generated** per authorisation
+             (`.fugue/work/adr-candidates/CAND-0112-memory-space-topology.md`)
+             — unified, not fragmented, per authority direction;
+             awaiting quality review, readiness determination, and
+             external disposition (promotion is a ratification act).
+             Implementation planning deferred until after E:8D
+             closure and ADR-0112 ratification per Authority
+             determination. Successor routing: 8D receives space
+             taxonomy, ownership, visibility, namespace, global
+             space model, revocation boundaries, and
+             execution-persistence constraints as normative design
+             inputs; 8E receives namespace resolution, grant
+             enforcement, composition resolution, space governance,
+             the `write_visibility` disposition (routed to
+             implementation work), and boundary translation
+             constraints as implementation inputs.
+
+             **ECOS-E:8D commission received and executed
+             (2026-11-06):** Memory Lifecycle, Persistence & Recovery
+             Model — design assessment within the ratified
+             architecture (APS-MEM-001, PF-MEM-001/002, ADR-0107…0111
+             and the E:8C topology model normative; C-1…C-6 fixed).
+             Determinations (advisory): four record lifecycle states
+             adopted — Ephemeral, Persistent, Archived (reserved),
+             Deleted — with Hibernated admissible only as an Execution
+             Memory facility state (AP-10); Transient rejected as an
+             alias, Recovered/Restored reclassified as transitions.
+             Owner-declared per-space retention classes (S-1 long,
+             S-2/S-3 lifecycle-anchored, S-4 explicit-only, S-5
+             long/permanent), record-level resolution via the inert
+             `retention_hint` surface confirmed as consume-as-carrier;
+             boundary evaluates policy, substrates enact mechanics
+             (TTL is a mechanism, never a semantic model; no ambient
+             TTL/eviction/permanence). **INV-8D-2: execution
+             persistence adopted** — snapshots/recovery/hibernation/
+             PersistentExecutionMemory as a first-class Execution
+             Memory facility persisted through Provider Memory
+             (AP-10-compliant), execution-private namespaces keyed on
+             execution-unique identity outside L-2; restored state
+             re-enters through governance; the never-drained
+             `persistent_queue` stub superseded. Replay = deterministic
+             reconstruction by selection (never state duplication or
+             private-state resume); replay-deterministic identity
+             drives replay, execution-unique identity marks the
+             replayed run (INV-8D-3 allocation: restore =
+             execution-unique, replay = deterministic, attribution =
+             execution-unique, deletion = both surfaces). Recovery:
+             Provider Memory sole authoritative source; boundary-owned
+             restoration; valid only with attribution + governance
+             re-validation + valid space + reachable substrate.
+             **Revocation ≠ Deletion ≠ Expiration** determined:
+             revocation withdraws access (operation-time governance;
+             E:8C hand-off closed), deletion destroys records with
+             deletion-fact provenance (attribution dies with the
+             record), expiration is policy maturation; reclamation is
+             storage-level purge of policy-matured records. Continuity
+             classes adopted as a derivation lattice (Execution-Only ⊂
+             Restart-Survivable ⊂ Deployment-Survivable ⊆ Permanent;
+             Replay-Survivable orthogonal — no recognised surface
+             attains it until ADR-0111 carriage is populated). INV-8D-1
+             survive matrix completed across all recognised surfaces.
+             **ADR impact: no amendments to ADR-0107…0111 or ADR-0112;
+             one new ADR recommended — ADR-0113 Memory Lifecycle,
+             Persistence & Recovery Model** (unified; candidate
+             generation awaits authorisation). Honest findings: the
+             lifecycle model is design not reality (zero TTL/eviction/
+             retention/snapshot/recovery machinery repo-wide);
+             deletion machinery is the deepest gap (protocol has no
+             delete; Redis/Qdrant no deletion; `delete_json` silent
+             no-op; SQLite kv/entries divergence-on-delete recorded as
+             E:8E constraints); Family A scope names over-claim
+             lifetime (honest correction: InMemoryBackend is per
+             `run_chord_source` call, not process-global — strengthens
+             AP-4); replay excludes memory entirely today.
+             Deliverables: `ECOS-E-8D-LIFECYCLE-TAXONOMY-REPORT.md`,
+             `ECOS-E-8D-RETENTION-MODEL-REPORT.md`,
+             `ECOS-E-8D-EXECUTION-PERSISTENCE-REPORT.md`,
+             `ECOS-E-8D-REPLAY-MODEL-ASSESSMENT.md`,
+             `ECOS-E-8D-RECOVERY-MODEL-ASSESSMENT.md`,
+             `ECOS-E-8D-REVOCATION-DELETION-REPORT.md`,
+             `ECOS-E-8D-EXPIRATION-RECLAMATION-REPORT.md`,
+             `ECOS-E-8D-CONTINUITY-CLASSES-REPORT.md`,
+             `ECOS-E-8D-ADR-IMPACT-ASSESSMENT.md`,
+             `ECOS-E-8D-FINDINGS-REPORT.md`. Awaiting authority
+             closure.
+
+             **ECOS-E:8D authority disposition (closed, 2026-11-06,
+             `ECOS-E-8D-AUTHORITY-DISPOSITION.md`):**
+             **ECOS-E:8D → CLOSED — SUCCESSFUL.** All acceptance
+             matrices accepted (LIF/PER/DEL each 5/5; INV-1…3 and
+             ADR-1…5 accepted). **PF-MEM-003 recorded:** Memory
+             Semantics are Boundary-Owned (Retention, Recovery, Replay,
+             Expiration, Deletion Semantics, Lifecycle Policy); Memory
+             Mechanics are Provider-Owned (TTL, Physical Deletion,
+             Storage Reclamation, Archival Storage, Persistence
+             Mechanics). **PF-MEM-004 recorded:** Deletion is a
+             first-class lifecycle operation but not yet a first-class
+             provider capability (no protocol delete; Redis/Qdrant no
+             deletion; SQLite divergent; runtime partial) —
+             implementation constraint for E:8E. Adoptions: canonical
+             taxonomy Ephemeral/Persistent/Archived/Deleted with
+             Hibernated as Execution-Memory-facility state and
+             Recovered/Restored/Promoted/Reclaimed as transitions;
+             PersistentExecutionMemory + Snapshots/Recovery/
+             Hibernation/Restoration as first-class Execution Memory
+             facilities persisting **through** Provider Memory; Replay
+             = Deterministic Reconstruction by Selection (State
+             Resurrection / Private-State Resume rejected), Replay
+             Identity = replay-deterministic, Restore Identity =
+             execution-unique; Provider Memory sole authoritative
+             recovery source (boundary-owned; attribution + governance
+             + valid space + reachable substrate); owner-declared
+             retention with Retention Hint confirmed Consume-As-Carrier;
+             Revocation ≠ Deletion ≠ Expiration with Deletion-Fact
+             Provenance (deleted content remains deleted; only the fact
+             of deletion survives); continuity lattice Execution-Only ⊂
+             Restart-Survivable ⊂ Deployment-Survivable ⊆ Permanent with
+             Replay-Survivable as orthogonal identity-carriage property
+             (no surface currently attains it). Honest findings
+             accepted, including the Family-A run-local (not
+             process-global) correction strengthening execution
+             isolation. No amendments to ADR-0107…0111 or ADR-0112.
+             **CAND-0113 authorised for candidate generation** and a
+             subsequent **CAND-0113 ADR Candidate Authorisation**
+             received (ten Ratified Principles, dependency chain,
+             non-goals, success criteria) — candidate generated at
+             `.fugue/work/adr-candidates/CAND-0113-memory-lifecycle-persistence-recovery-model.md`,
+             unified, aligned to the authorised principles; awaiting
+             quality review, readiness determination, and external
+             disposition (promotion is a ratification act).
+             **Post-E:8D implementation planning AUTHORISED**
+             (architecture/topology/lifecycle all sufficiently
+             defined); boundary realisation, protocol changes, provider
+             changes, and repair work remain reserved to successor
+             implementation concerns. Successor routing: E:8E receives
+             execution persistence, replay enablement, identity
+             carriage population, deletion capability gaps,
+             deletion-fact provenance, retention hint realisation,
+             PersistentExecutionMemory, namespace resolution, boundary
+             restoration, F-8A-1 repair, and payload translation repair
+             as implementation constraints; E:9 receives continuity
+             classes/replay-survivable capability/durability
+             classification/capability negotiation as governance
+             inputs; E:10 receives lifecycle preservation/retention
+             semantics/continuity guarantees/identity-carriage
+             guarantees as evolution constraints.
+
+             **ECOS-E:8E commission received and executed (2026-11-06):**
+             Memory Boundary Realisation and Lifecycle Implementation —
+             the first implementation tranche against the fully-ratified
+             Memory Governance Set (ADR-0107…0113 normative; nothing
+             reopened; constraints C-1…C-8 honoured). Commission recorded
+             verbatim at
+             `ECOS-E-8E-memory-boundary-realisation-and-lifecycle-implementation.md`.
+             Three parallel evidence passes against the live codebase
+             established the current state: no boundary component exists
+             (four uncoordinated Family A→B crossing paths: legacy
+             `memory_writeback`/`memory_retrieve` with TypeError fallbacks,
+             `MemoryRuntime` pipeline+JSON surfaces, `MemoryInvocationEngine`
+             dual-routing, and direct backend calls); F-8A-1 confirmed at
+             `chorais/memory/runtime.py` L146/L153 (`backend.write(entry,
+             context)` vs protocol `write(entry)`); the canonical
+             `MemoryWritePipeline`/`MemoryRetrievalPipeline` exist but are
+             bypassed; two distinct `InMemory*` classes exist (Family A
+             runtime 4-scope store wired by `run_chord.py` L661–672; Family B
+             `InMemoryMemoryBackend` with full JSON CRUD — unused by wiring);
+             namespace filters are silently ignored by SQLite/Redis/Qdrant
+             retrieve; `retention_hint`/`write_visibility` validated then
+             dropped; `retention_policy {allow_archive, allow_purge}`
+             governance gates (X7G40/X7G41) already exist and are reused.
+             Deliverables: `ECOS-E-8E-MEMORY-BOUNDARY-IMPLEMENTATION-REPORT.md`
+             (boundary in `chorais/memory_boundary.py`; pipelines become
+             boundary-invoked provider mechanics; four crossing paths
+             collapse onto `promote()`),
+             `ECOS-E-8E-F8A-1-REPAIR-REPORT.md` (repair through the
+             boundary; protocol NOT widened; persistent_queue dispositioned
+             SUPERSEDED AND RETIRED — never drained anywhere),
+             `ECOS-E-8E-PAYLOAD-SHAPE-ALIGNMENT-REPORT.md` (`MemoryEntry`
+             canonical; boundary translation; legacy tolerated;
+             `MemoryWriteEntry` dispositioned vestigial),
+             `ECOS-E-8E-IDENTITY-CARRIAGE-IMPLEMENTATION-REPORT.md`
+             (boundary stamps `chorais.request_id`/`chorais.correlation_id`;
+             Replay-Survivable mechanism = carriage + deterministic-selection
+             restore),
+             `ECOS-E-8E-EXECUTION-PERSISTENCE-IMPLEMENTATION-REPORT.md`
+             (snapshot = scope stores + buffer + identity envelope +
+             governance fingerprint; `exec-privileged:{request_id}`
+             execution-private partition outside L-2; governance
+             re-validation on restore),
+             `ECOS-E-8E-DELETION-CAPABILITY-STRATEGY-REPORT.md`
+             (capability-flagged protocol extension `delete`/
+             `supports_delete`; silent no-op removed; SQLite twin divergence
+             fixed; four-fact deletion ledger `chorais:deletion-ledger`),
+             `ECOS-E-8E-RETENTION-ENFORCEMENT-REPORT.md` (hint
+             consume-as-carrier; owner-declared classes; X7G40/X7G41 reuse;
+             per-backend expiry mechanics),
+             `ECOS-E-8E-NAMESPACE-ENFORCEMENT-REPORT.md` (L-1/L-2/L-3
+             enforcement; namespace-scoped entry ids `{space}:{key}` closing
+             P-B2 structurally; grant tables; one-level composition fan-in;
+             backend namespace-filter repairs),
+             `ECOS-E-8E-ADR-IMPACT-ASSESSMENT.md` (NO ADR action across
+             ADR-0107…0113; protocol evolution governed by the Ratification
+             Act clarification; two FC-004B documentation duties),
+             `ECOS-E-8E-FINDINGS-REPORT.md` (all acceptance matrices
+             satisfied; five formal repair dispositions; six new evidence
+             findings of record), and
+             `ECOS-E-8E-MEMORY-IMPLEMENTATION-ROADMAP.md` (six phases,
+             dependency graph, migration plan, executable exit criteria).
+             Honest findings: planning tranche — no code/protocol/provider/
+             ADR changes; no tests run; roadmap phases are engineering
+             judgement, not commitments; implementation work remains
+             governed by successor commissions per the Ratification Act.
+             Awaiting authority closure.
+
+             **ECOS-E:8EA commission received and executed (2026-11-06):**
+             Execution Memory / Provider Memory Boundary Ownership Audit —
+             pre-closure conformance audit of ADR-0110 responsibility
+             ownership; audit-only scope (no redesign, no ADRs, no
+             implementation). Commission recorded verbatim at
+             `ECOS-E-8EA-boundary-ownership-audit.md`. Two read-only
+             evidence passes (Execution family; Provider family)
+             established: the provider membrane is clean — zero
+             execution-context references across all five backends and the
+             whole `chorais/memory/` tree; registry negotiation
+             context-free (PRV-1/PRV-2 PASS); the FC-005 family
+             code-location disposition holds; every ADR-0110
+             responsibility has a determinate location — eight are absent,
+             fragmented, execution-resident, or inert (promotion,
+             restoration, memory-scoped replay, identity carriage,
+             lifecycle semantics all absent; translation fragmented 4
+             sites/3 shapes; persistence orchestration improperly but
+             incidentally owned via seven crossing paths, refined from
+             E:8E's four). New findings of record: INV-8EA-1 (second
+             protocol violation, `memory/runtime.py:109`
+             `backend.retrieve(query, context)` vs keyword-only protocol,
+             no fallback on that branch — routes to roadmap Phase 1);
+             INV-8EA-2 (namespace-unsafe Redis/Qdrant JSON fallback —
+             Redis discards the query, `del query` at
+             `redis_memory.py:88`; wrong-key reads and cross-persona
+             leakage possible — routes to Phase 3); INV-8EA-3 (correction:
+             `retention_hint`/`write_visibility` persisted as inert
+             provenance metadata in the non-legacy path, dropped only in
+             legacy path, never enforced); INV-8EA-4 (`correlation_id`
+             lives on `PersonaRuntimeContext`, not `ExecutionContext`);
+             INV-8EA-5 (five provider backends, not four —
+             `FaissVectorMemoryBackend` absent from prior inventories;
+             Redis/Qdrant duck-conform only); INV-8EA-6 (crossing-path
+             inventory refined to seven). Deliverables:
+             `ECOS-E-8EA-BOUNDARY-OWNERSHIP-MATRIX.md`,
+             `ECOS-E-8EA-RESPONSIBILITY-MAPPING-REPORT.md`,
+             `ECOS-E-8EA-EXECUTION-FAMILY-ASSESSMENT.md`,
+             `ECOS-E-8EA-PROVIDER-FAMILY-ASSESSMENT.md`,
+             `ECOS-E-8EA-BOUNDARY-CONFORMANCE-REPORT.md`,
+             `ECOS-E-8EA-FINDINGS-REPORT.md`,
+             `ECOS-E-8EA-DETERMINATION.md`. Determination submitted:
+             separation architecturally adopted, structurally real,
+             membrane-clean — not yet implementation-realised (expected:
+             E:8E was planning-only; implementation reserved to successor
+             commissions); residual defect inventory closed and roadmap
+             P0–P5 valid without restructuring; no ADR action. All 13
+             acceptance items verified/determined. Awaiting authority
+             disposition; submitted as closure evidence for E:8E.
+
+             **ECOS-E:8EA authority disposition received and effected
+             (2026-11-06):** CLOSED — SUCCESSFUL. All 13 acceptance items
+             accepted (OWN-1…5, BND-1…5, PRV-1…3) and all commissioned
+             deliverables. Principal determination accepted: "the membrane
+             is real; the implementation is not yet complete" — not
+             contradictory; architectural, structural and ownership planes
+             validated while realisation remains pending (consistent with
+             E:8E purpose). Provider context-freedom confirmed (zero
+             execution-context dependencies; registry/admission/contracts
+             context-free) — continued ADR-0109 / AP-6 compliance.
+             ADR-0110 ownership model remains valid; the eight boundary
+             responsibilities are correctly assigned; incompleteness in
+             code confirms implementation sequencing, not ownership. Audit
+             findings accepted: INV-8EA-1 into the F-8A-1 defect family
+             (roadmap Phase 1); INV-8EA-2 (roadmap Phase 3); INV-8EA-3…6
+             as inventory/evidence refinements. FC-005, FC-006, ADR-0110,
+             ADR-0111 independently validated by direct audit; no ADR
+             amendment/clarification/supersession. **PF-MEM-005 RECORDED**
+             (the memory boundary ownership model has been validated
+             independently of its implementation — boundary ownership is
+             programme-verified, no longer hypothetical). Deletion remains
+             a capability question, not an architecture question; delete
+             capability evaluation and supports_delete routed to ECOS-E:9;
+             no protocol expansion authorised by 8EA. Successor routing:
+             E:8E receives INV-8EA-1/2, refined crossing-path inventory,
+             and boundary ownership verification; E:9 receives the delete
+             capability question, supports_delete assessment, and
+             capability negotiation inputs.
+
+             **ECOS-E:8E authority disposition received and effected
+             (2026-11-06):** CLOSED — SUCCESSFUL. All 25 acceptance items
+             accepted (BND/REP/PER/LIF/RMP 5/5 each). Boundary adopted as
+             the implementation realisation surface for all eight ADR-0110
+             responsibilities; recommended placement accepted as an
+             implementation detail, redirectable without ADR impact.
+             F-8A-1 shall be resolved through boundary promotion,
+             translation and identity carriage — never by making providers
+             execution-aware. Payload divergence is a translation concern
+             (translation ownership = Memory Boundary). Identity carriage
+             model accepted (execution-unique + replay-deterministic
+             identities; replay enablement contingent on carriage
+             population). PersistentExecutionMemory direction accepted —
+             execution persistence remains Execution Memory persisted
+             THROUGH Provider Memory. Roadmap P0–P5 accepted as
+             engineering planning, not approved delivery commitments;
+             implementation authorisation remains governed by successor
+             commissions. ADR-0107…0113 compliance confirmed; no
+             amendment/clarification/extension/supersession authorised.
+             Memory Programme complete through: architecture, topology,
+             lifecycle, boundary audit, implementation planning (8A, 8B,
+             FC-005, FC-006, 8C, 8D, 8E, 8EA). ECOS-E:9 AUTHORISED AS
+             SUCCESSOR CONCERN — capability negotiation, delete
+             capability, supports_delete, continuity-class negotiation,
+             and provider capability discovery explicitly routed; any
+             protocol expansion occurs under E:9 governance. E:9
+             commission not yet received — not self-created.
+
+             **ECOS-E:9 execution note (2026-11-06):** Commission recorded
+             verbatim and executed as a planning tranche (no code, protocol,
+             provider, or ADR changes; no tests run). All ten commissioned
+             deliverables produced. Acceptance coverage: CAP-1…5, PRV-1…5,
+             NEG-1…5, DEL-1…5, ADR-1…5 (20/20); commissioned investigations
+             INV-9-1…4 discharged. Key determinations: four-class capability
+             taxonomy (contract-core mandatory; behavioural optional;
+             declarative facts; derived/invalid — replay_survivable and
+             identity_carriage rejected as provider capabilities,
+             provenance/retention_metadata aliased to metadata passthrough);
+             capabilities() as single source of truth with registry
+             projection; Discover → Match → Resolve → Fallback → Reject
+             negotiation with required/preferred/optional strengths and
+             declared-only fallback chains; name-primary selection with
+             capability verification at resolution. INV-9-1 verdict: delete
+             = optional capability (supports_delete) AND optional
+             capability-gated protocol operation; silent no-op prohibited.
+             Continuity: continuity_class + durability_conditions as Class C
+             facts; replay-survivability remains Boundary-derived. New
+             findings of record INV-9-5…9-12 (capabilities decorative + two
+             disconnected capability systems; Faiss misadvertisement; Qdrant
+             durability self-declared; Redis/Qdrant lack all four JSON CRUD
+             incl. write_json, masked by runtime fallbacks + wrong-key read
+             hazard; embedder incomparability; namespace asymmetry — Faiss
+             honours namespace only, correcting prior inventory claims; no
+             fallback machinery; delete_json silent no-op). Definitive
+             capability negotiation matrix produced (13 rows × 5 providers,
+             all Assess entries replaced with evidence-backed verdicts). ADR
+             impact: no amendment to ADR-0109/0110/0113; recommendation to
+             authority — create ADR-0114 (Memory Provider Capability Model)
+             via the established candidate-generation pathway, unified, not
+             fragmented. Awaiting: **ECOS-E:9 authority disposition** — not
+             self-created.
+
+             **ECOS-E programme direction update received (2026-11-06,
+             guidance only — no authority act):** recorded verbatim at
+             ECOS-E-PROGRAMME-DIRECTION-UPDATE.md. Authority declares the
+             design/governance phase structurally complete through E:9
+             (awaiting disposition). E:10 reclassified by authority
+             interpretation: Governance + Operational Evidence + Evolution
+             Control — NOT an implementation tranche; likely the terminal
+             governance tranche of the Memory Programme. E:11+ realigned as
+             Implementation Programme (boundary realisation, identity
+             carriage population, replay enablement, capability projection
+             and negotiation wiring, namespace enforcement, delete
+             capability support, retention enforcement, execution
+             persistence, provider alignment) unless E:10 uncovers a
+             material design deficiency. ADR-0114 viewed by authority as
+             justified; candidate generation expected after E:9
+             disposition. Anticipated sequence: dispose E:9 → authorise
+             CAND-0114 → ratify ADR-0114 → commission E:10 → dispose E:10
+             → transition to implementation-led concerns. Planning posture
+             updated; no state change effected — E:9 remains awaiting
+             authority disposition — not self-created.
+
+             **ECOS-E:9 authority disposition received and effected
+             (2026-11-06):** CLOSED — SUCCESSFUL. All 25 acceptance items
+             accepted (CAP/PRV/NEG/DEL/ADR 5/5 each) plus all commissioned
+             investigations INV-9-1…4 and findings of record INV-9-5…12
+             accepted as inventory/evidence refinements. Four-class
+             capability model adopted (Class A contract-core mandatory;
+             Class B behavioural optional; Class C declarative facts;
+             Class D derived — never provider claims). Declaration model
+             ratified: capabilities() single source of truth → registry
+             projection (registry shall not become an independent
+             declaration source). Negotiation lifecycle ratified:
+             Discover → Match → Resolve → Fallback → Reject;
+             required/preferred/optional strengths; declared-only
+             fallbacks; ambient fallback rejected. Selection model:
+             Name-Primary / Kind-Refined / Capability-Verified;
+             capability-driven discovery rejected as the primary
+             mechanism. Delete: supports_delete = Class B optional
+             capability; delete = optional capability-gated protocol
+             operation subject to implementation-time authority review;
+             deletion meaning stays Boundary-owned; silent delete success
+             prohibited. Continuity: continuity_class +
+             durability_conditions = Class C facts; Replay-Survivable =
+             derived, never declared. Versioning: source-versioned,
+             additive evolution, tolerant readers, controlled vocabulary,
+             loud failure; identity-affecting capability changes are
+             deliberate migrations. ADR-0109/0110/0113: no amendment.
+             **ADR-0114 AUTHORISED FOR CANDIDATE GENERATION** (unified,
+             not fragmented). Capability Governance ESTABLISHED.
+             Successor routing: ADR-0114 receives the entire E:9
+             capability model; E:10 receives capability verification,
+             operational evidence, capability evolution, substrate
+             consumption, capability maturity, provider evolution, P-6
+             disposition — and remains Governance + Operational Evidence,
+             not an implementation tranche. Memory Programme now complete
+             through: architecture, topology, lifecycle, boundary
+             ownership, implementation planning, capability governance.
+
+             **ADR-0114 Ratification Authority Act received and effected
+             (2026-11-06):** RATIFIED — ACTIVE. Promoted to
+             `docs/adr/ADR-0114-memory-provider-capability-model.md`
+             (corpus format: Depends On APS-MEM-001 + ADR-0107…0113;
+             evidence basis by reference to the act, E:9 disposition and
+             deliverables); CAND-0114 header amended — Status Ratified,
+             disposition recorded, candidate retained in place for
+             traceability. All seven determinations normative: four-class
+             taxonomy (Class D derived properties shall not be
+             provider-advertised); declaration Provider → capabilities()
+             → Registry Projection (projection derivative, not
+             authoritative); negotiation Discover → Match → Resolve →
+             Fallback → Reject (declared-only fallbacks; ambient fallback
+             and silent degradation prohibited; mismatch fails loudly);
+             selection Name-Primary / Kind-Refined / Capability-Verified
+             (capability-driven discovery rejected as primary);
+             supports_delete = Class B optional capability and delete =
+             optional capability-gated protocol operation subject to
+             implementation-time authority review (deletion meaning
+             Boundary-owned; silent delete success prohibited);
+             continuity_class + durability_conditions = Class C facts,
+             Replay-Survivable derived not declared (ADR-0110/0111/0113
+             preserved without amendment); source-versioned capabilities
+             with additive evolution, tolerant readers, controlled
+             vocabulary, loud failure; capability removal prohibited
+             absent supersession-level authority review;
+             identity-affecting capability changes are deliberate
+             migrations. INV-9-5…12 confirmed as evidence/inventory
+             refinements. **Memory Governance Stack COMPLETE**
+             (ADR-0107…0114). E:10 routed: Governance + Operational
+             Evidence + Provider Evolution — capability verification,
+             operational evidence, capability maturity, capability
+             evolution, provider evolution, substrate consumption, P-6
+             disposition. E:11+ planning assumption: Implementation Sweep
+             unless E:10 uncovers a material governance deficiency. No
+             implementation authority granted by the act.
+
+             **ECOS-E:10 execution note (2026-11-06):** Commission recorded
+             verbatim and executed as a governance/operational-evidence
+             tranche (no code, protocol, provider, or ADR changes; no tests
+             run by the tranche). All eleven commissioned deliverables
+             produced: Capability Verification Model, Operational Evidence
+             Model, Capability Maturity Model, Provider Evolution Model,
+             Capability Evolution Model, Substrate Consumption, Substrate
+             Migration, Capability Trust Audit, P-6 Disposition, ADR Impact
+             Assessment, Findings Report. Acceptance coverage: VER-1…5,
+             EVD-1…5, MAT-1…5, EVO-1…5, SUB-1…5, P6-1…5, FIN-1…5 (30/30).
+             Every recommendation carries a classified evidence item or an
+             explicit [Claim] label per the Required Evidence Standard.
+             Headline results: first capability trust audit executed —
+             supports_write Trusted across all five providers; no provider
+             holds any Verified/Operational (L4+) claim (no durability or
+             verification machinery exists); Faiss index misadvertisement
+             stands (INV-9-6 unchanged); Replay-Survivable unmet for all
+             providers (identity carriage unpopulated). ADR impact: No
+             Action across ADR-0107…0114. P-6 formally RE-SCOPED — original
+             consumption premise revoked by the programme direction update;
+             capability-versioning half superseded by ADR-0114
+             Determination 7; residual (dormant lowering stubs,
+             execution/versioning.py:73-146, DORMANT per ECOS-B-3 census,
+             gated on unknown U2 dynamic-dispatch reachability) routed to
+             the E:11+ implementation sweep. Not silently carried forward.
+             Records:
+             .fugue/history/ECOS-ecosystem-expansion/ECOS-E/
+             (ECOS-E-10-*-REPORT.md, ECOS-E-10-CAPABILITY-TRUST-AUDIT.md,
+             ECOS-E-10-ADR-IMPACT-ASSESSMENT.md,
+             ECOS-E-10-FINDINGS-REPORT.md). Awaiting authority disposition.
+
+             **ECOS-E:10 authority disposition received and effected
+             (2026-11-06):** CLOSED — SUCCESSFUL. All 35 acceptance items
+             accepted (VER/EVD/MAT/EVO/SUB/P6/FIN 5/5 each). Verification
+             model adopted: classes V-D (declaration consistency), V-B
+             (behavioural), V-Du (durability), V-C (condition
+             reachability); states Unverified, Self-Declared,
+             Declaration-Pinned, Demonstrated, Verified, Misadvertised,
+             Unsupported, Unverifiable. Evidence model adopted: classes
+             E-S/E-T/E-R/E-C/E-D/E-O; Claim ≠ Evidence; sufficiency and
+             classification rules accepted (durability claims require
+             E-D minimum — tests inadmissible as primary evidence).
+             Maturity ladder adopted: L1 Declared → L2 Implemented →
+             L3 Demonstrated → L4 Verified → L5 Operational, with
+             Misadvertised/Unsupported/Unverifiable as valid
+             non-promotional states. Provider evolution governed by
+             ADR-0114 Determination 7; identity-affecting capability
+             change = deliberate migration. Capability evolution: ADR-0114
+             fully accommodates extension/deprecation/replacement/
+             supersession — no ADR action. Substrate governance adopted:
+             condition-bound trust, scope-bound evidence, evidence decay;
+             migration-risk taxonomy R1 (data-loss-capable) / R2
+             (trust-reducing) / R3 (trust-neutral) for operational use.
+             Trust audit accepted as the first operational validation pass
+             against ADR-0114: supports_write Trusted across all
+             recognised providers; no provider holds L4/L5 status; Faiss
+             index misadvertisement continuing pending implementation
+             correction; Replay-Survivable Unmet across all providers
+             (identity-carriage inputs unrealised). P-6 RE-SCOPED
+             confirmed (neither adopted, deferred, nor rejected);
+             residual routed to E:11+ implementation work. INV-E10-1…6
+             accepted as governance findings and implementation inputs.
+             ADR-0107…0114: No Action; no successor ADR required at this
+             stage. Governance Integration Determination: ECOS-E does not
+             own governance decisions; it shall provide governance-facing
+             facts, metadata, descriptors and integration surfaces
+             sufficient for future Host-owned governance evaluation per
+             ADR-0093; no Governance Engine authorised. **Memory
+             Governance Programme COMPLETE** (architecture, topology,
+             lifecycle, boundary ownership, implementation planning,
+             capability governance, operational evidence, evolution
+             governance all ✓); future work is implementation-led unless
+             a new authority directive determines otherwise. Successor
+             routing: E:11+ receives capability projection, capability
+             conditions, continuity/durability descriptors, governance
+             metadata, governance-facing integration surfaces, boundary
+             realisation, identity carriage, replay enablement,
+             capability negotiation realisation, delete capability
+             realisation, namespace enforcement, execution persistence;
+             GOV Programme receives future consideration inputs (trust,
+             verification/evidence/maturity governance, compliance,
+             admissibility, provider certification) — no GOV work
+             authorised. Operational Evidence & Evolution Governance
+             ESTABLISHED. Commission for E:11+ not yet received — not
+             self-created.
+
+             **ECOS-E:11 execution note (2026-11-06):** Commission recorded
+             verbatim and executed as the first implementation tranche of
+             the post-governance sweep (Memory Core Realisation — Boundary
+             + Identity + Replay). Implemented: chorais/memory/boundary.py
+             (Memory Boundary per ADR-0110 — promotion, persistence
+             orchestration, restoration, translation, identity carriage,
+             replay support, lifecycle semantics, attribution); Canonical
+             Memory Record; ExecutionIdentity dual identity carriage
+             (ADR-0111) under the reserved chorais.* metadata namespace;
+             deterministic replay machinery (ADR-0113 P3 — reconstruction
+             by selection, never private-state resume); lifecycle
+             semantics with deletion-fact provenance (ADR-0113 P6/P7);
+             governance-facts surfaces (facts, not verdicts). Test-only
+             FilePersistentMemoryProvider created beneath tests/ (not a
+             production provider; honest capability declarations per
+             ADR-0114). Principal commission sequence demonstrated in test:
+             persist → process termination → recreate → restore → replay →
+             identity continuity verified using only persisted state. Test
+             evidence: tests/memory/ — 23 passed; existing memory unit
+             suite 699 passed (no regressions). Eight deliverables recorded
+             (record model, identity carriage, boundary persistence,
+             recovery, replay enablement, boundary ownership verification,
+             replay survivability assessment, findings); acceptance matrix
+             35/35 satisfied. Replay-Survivable (E:10 trust-audit UNMET)
+             now materially re-evaluatable — carriage inputs present,
+             boundary selection available, provider durability declared +
+             demonstrated for the test provider (test evidence only; no
+             L4/L5 claim). Scope discipline: F-8A-1 NOT repaired (boundary
+             built as its future routing surface; repair remains E:8E
+             roadmap Phase 1); no GOV implementation; no capability
+             trust/verification/maturity/admission acts; no protocol or
+             existing-backend changes; no commits. Awaiting: **E:11
+             authority disposition** — not self-created.
+
+             **ECOS-E:11 authority disposition received and effected
+             (2026-11-06):** Disposition recorded verbatim at
+             ECOS-E-11-AUTHORITY-DISPOSITION.md. Disposition: **CLOSED —
+             SUCCESSFUL**. All 35 acceptance items accepted (ID/PS/RP/LF/
+             AR/E11-EVD/VAL 5/5 each). Key determinations: Memory Boundary
+             accepted as the authoritative ownership surface (ADR-0110
+             preserved; no provider semantic-ownership expansion);
+             Canonical Memory Record accepted as the authoritative
+             persistent memory representation with structural validation
+             rules; ADR-0111 identity carriage determined IMPLEMENTED —
+             identity written, persisted, recovered, replayed end to end;
+             persistence ownership confirmed Boundary-Owned with
+             provider-specific mechanics permitted; replay accepted as
+             deterministic reconstruction, not private-state resume;
+             FilePersistentMemoryProvider accepted as Infrastructure (not
+             production capability) and encouraged as the reference
+             implementation for future replay/survivability validation.
+             Principal outcome: Replay-Survivable determined **NO LONGER
+             UNMET** — demonstrated and evaluatable, subject to individual
+             provider continuity/durability characteristics; no E:10
+             maturity or trust state assigned through this disposition
+             (E:10 framework governs). E:10 baseline reassessment accepted:
+             identity/replay inputs, validation and reconstruction Absent →
+             Implemented; recovery/replay evidence None → Demonstrated;
+             replay survivability Unmet → Demonstrated. Governance
+             integration reaffirmed (ECOS-E does not own governance
+             decisions; ADR-0093 consistent); scope discipline recorded (no
+             GOV, no capability governance, no protocol changes; F-8A-1 not
+             repaired — existing successor path retained, no additional
+             routing). Programme determinations: Memory Governance
+             Programme COMPLETE; **Memory Core ESTABLISHED**; **Replay
+             Enablement ESTABLISHED**; **Identity Carriage ESTABLISHED**.
+             Successor routing: **ECOS-E:12** receives capability
+             projection, capability conditions, continuity/durability
+             descriptors, capability/provider/governance-facing metadata,
+             registry projection — primary objective: Make Memory Providers
+             Governable (without governance adjudication); GOV Programme
+             receives future consideration inputs (trust, verification,
+             compliance, certification, admissibility, adjudication) — no
+             GOV implementation authority granted. Note: the disposition
+             renumbers the successor concern from the planned E:11+
+             implementation sweep to ECOS-E:12. Awaiting: **ECOS-E:12
+             commission** — not self-created.
+
+             **ECOS-E:12 execution note (2026-11-06):** Commission recorded
+             verbatim and executed as the second implementation tranche
+             (Capability & Governance Surface Realisation — make memory
+             providers governable). Implemented: chorais/memory/
+             governance_surface.py — capability projection against the
+             ADR-0114 four-class taxonomy (Class A protocol-floor facts;
+             Class B behavioural; Class C declarative; Class D derived
+             declarations recorded with loud E12-CP-001 violation
+             diagnostics — derived properties never honoured);
+             expression-only capability conditions (five kinds; no
+             adjudication logic by design, per E12-2 non-scope);
+             continuity and durability descriptors parsed against the
+             ADR-0113 vocabulary (E12-CT-001 warning / E12-CT-002
+             violation diagnostics; replay-survivable as a declared
+             continuity class is a violation, ADR-0114 Det 6);
+             ProviderDescriptor + ProviderProvenance metadata (identity,
+             kind, version, configuration requirements keys-only,
+             provenance); GovernanceMetadata facts surface
+             (facts-not-verdicts guard test-asserted; boundary record
+             facts consumed read-only via MemoryBoundary.governance_facts());
+             GovernanceSurface deterministic inspection API;
+             GovernanceCatalogue discovery/inspection catalogue views
+             (derivative snapshot only, not a second registry authority);
+             MemoryRegistryProjection read-only registry projection (reads
+             list_backends/get_capabilities/backend_kind/get_entry; no
+             register or mutation surface; registry ownership unchanged
+             per ADR-0093). Unclassified capability keys surfaced loudly,
+             never dropped (E12-CP-002; INV-9-5 discipline continued).
+             Demonstration provider: FilePersistentMemoryProvider
+             (continuity_class restart-survivable + durability_conditions
+             projected as structured descriptors). Test evidence:
+             tests/memory/test_governance_surface.py — 24 passed;
+             tests/memory/ 47 passed (no E:11 regression); tests/unit -k
+             memory 699 passed (baseline held). Nine deliverables recorded
+             (capability projection, capability conditions, continuity
+             descriptor, provider metadata, governance surface, registry
+             projection, Future GOV Integration handoff package, ADR
+             impact assessment, findings report); acceptance matrix 35/35
+             satisfied. ADR impact: No Action across ADR-0093 and
+             ADR-0107…0114. Scope discipline: no GOV implementation; no
+             trust/verification/maturity/compliance/certification/admission
+             acts; no condition adjudication; no protocol changes; no
+             registry ownership change; providers remain context-free; no
+             commits. Awaiting: **ECOS-E:12 authority disposition** — not
+             self-created.
+
+             **ECOS-E:12 authority disposition received and effected
+             (2026-11-06):** Disposition recorded verbatim at
+             ECOS-E-12-AUTHORITY-DISPOSITION.md. Disposition: **CLOSED —
+             SUCCESSFUL**. All 35 acceptance items accepted (CP/CC/CT/PM/
+             GS/GI 5/5 each). Key determinations: capability projection
+             accepted as a derivative, read-only, non-authoritative
+             representation of capabilities() (single source of truth
+             reaffirmed, ADR-0114 Det 2); loud detection of derived-
+             advertisement and unknown-classification violations accepted
+             as valid safeguards; condition expression realised without
+             condition adjudication (distinction preserved intentionally);
+             continuity/durability descriptors accepted with validation
+             preventing Replay-Survivable from becoming a provider-declared
+             fact (ADR-0114 Det 6 — Derived, not Declared); provider
+             metadata (ProviderDescriptor/ProviderProvenance) and
+             governance surfaces (GovernanceMetadata/GovernanceSurface)
+             accepted as Facts, not Governance Decisions; registry
+             projection (GovernanceCatalogue/MemoryRegistryProjection)
+             determined NOT to constitute registry ownership — read-only,
+             derivative, inspection-oriented, not authoritative, mutable
+             or admission-capable; no parallel registry creation found.
+             ADR-0093 conformance reviewed specifically: No New Layer, No
+             Governance Engine, No Registry Authority Shift, No Admission
+             Authority Shift — compliant with EBA-P. ADR impact: No Action
+             across ADR-0093 and ADR-0107…0114; no amendments, extensions
+             or successor ADR required. Programme determinations: Memory
+             Governance Programme COMPLETE; Memory Core Established;
+             **Memory Governance Surface ESTABLISHED**; Memory Providers
+             **GOVERNANCE-READY**; Future GOV Integration **PREPARED**.
+             Principal architectural outcome recorded: facts are exposable;
+             verdicts remain external. Successor routing: **ECOS-E:13**
+             receives capability negotiation realisation, capability
+             selection realisation, capability resolution, provider
+             selection, capability consumption, condition evaluation and
+             capability-aware runtime integration — primary objective:
+             move from Inspectable Capability to Consumable Capability.
+             GOV Programme: potential concerns (capability trust,
+             verification/maturity/compliance/admissibility governance,
+             provider certification) determined IDENTIFIED but NOT YET
+             REGISTERED — .fugue/future/GOV/ has not received concern
+             records; identification ≠ registration; formal GOV concern
+             registration remains a separate authority action (using the
+             E:12 GOV Integration deliverable as source material) and is
+             NOT self-executed by this note. Until registration, no GOV
+             concern is active, commissioned or routed.
+
+             **GOV concern registration effected under authority grant
+             (2026-11-06):** The authority (E:12 disposition) commissioned
+             the filing of the E:12-derived GOV concern records and granted
+             authority to file them in .fugue/future/GOV/. Filed:
+             .fugue/future/gov/ECOS-E-12-concern-records.md — concerns
+             GC-01 Capability Trust, GC-02 Verification, GC-03 Maturity,
+             GC-04 Compliance, GC-05 Admissibility, GC-06 Provider
+             Certification, GC-07 Provider Governance (registered as
+             future-concern records only — NOT commissioned, routed or
+             scheduled; distinct GC-xx lineage). Discoverability entry
+             added to .fugue/future/gov/future-concerns.md.
+
+             **ECOS-E:13 execution note (2026-11-06):** Commission recorded
+             verbatim and executed as the third implementation tranche
+             (Capability Consumption & Runtime Integration — move from
+             Inspectable Capability to Consumable Capability). Implemented:
+             chorais/memory/capability_runtime.py — no existing memory
+             module modified. Capability negotiation (E13-1):
+             Discover→Match→Resolve→Fallback→Reject per ADR-0114 Det 3;
+             strengths Required/Preferred/Optional; Class B satisfied by
+             truthy declaration, falsy = explicit absence; **declared
+             fallbacks only** — ambient fallback does not exist; derived-
+             property requirements (replay_survivable/supports_replay_
+             survivable) rejected at construction (E13-NEG-002, ADR-0114
+             Det 6); undeclared keys surfaced as E13-NEG-003 vocabulary
+             warnings. Capability selection (E13-2): Name-Primary/
+             Kind-Refined/Capability-Verified over an explicit candidate
+             snapshot (GovernanceCatalogue or descriptor sequence) — no
+             capability-driven discovery (ECOS-E:9 selection model);
+             deterministic ordering; per-candidate explanations; loud
+             failure E13-SEL-001 with explanations attached. Provider
+             resolution (E13-3): identity→kind→capability→condition against
+             the live registry via the read-only E:12 projection (E13-RES-001
+             unknown, E13-RES-002 kind mismatch); continuity/durability
+             facts auto-populated from descriptors; **provider-declared
+             conditions evaluated and surfaced as facts (E13-RES-005
+             warning), never adjudicated** — rejecting on a provider's own
+             declared conditions would be an admissibility act (explicit
+             non-scope). Condition evaluation (E13-5): controlled total
+             grammar (key=value / key!=value / key / !key; deterministic
+             normal form); outcomes SATISFIED/UNSATISFIED/UNEVALUABLE;
+             prose is UNEVALUABLE and loud (E13-CND-002), never guessed;
+             caller requirements enforced loud (E13-CND-001). Capability
+             consumption (E13-4): every operation gated on the declaration
+             via the E:12 projection — write, embedding, retrieval with
+             capability-gated filters (E13-CON-003; filters never silently
+             discarded, INV-9-10), delete gated on supports_delete +
+             delete_json mechanics with explicit observable outcome (no
+             silent delete success, INV-9-12; absence/conflict loud E13-CON-
+             001/E13-CON-002), vector search, generic future-capability
+             consume_operation, and **consume_replay_support always raises
+             E13-CON-004** — replay support is boundary-owned (ADR-0110)
+             and replay-survivability is derived (ADR-0114 Det 6).
+             Explicit failure model (E13-7): CapabilityRuntimeError base
+             carrying structured failure_facts (code/severity/message/
+             details) across NEG/SEL/RES/CND/CON families. Runtime
+             integration (E13-6): CapabilityAwareMemoryRuntime wiring E:12
+             surfaces + E:13 machinery + E:11 MemoryBoundary — persist/
+             recover/replay route through the boundary under capability-
+             gated consumption; capability_chain() exposes the executable
+             chain Declaration→Projection→Selection→Resolution→Conditions→
+             Consumption→Runtime. Special assessment (commission
+             requirement): replay capability validation **demonstrated** —
+             capability-aware resolve(kind, requirements, continuity
+             condition) → persist 3 identity-stamped entries → process
+             termination → recreation from persisted state → capability-
+             gated recover → capability-gated replay → identity continuity
+             verified (identity_continuous=True, plan selected_ids
+             memory:1..3) via FilePersistentMemoryProvider; E:11 outcomes
+             not invalidated. Test evidence: tests/memory/
+             test_capability_runtime.py — 61 passed; tests/memory/ 108
+             passed (no regression); tests/unit -k memory 699 passed
+             (baseline held). Nine deliverables recorded (negotiation,
+             selection, resolution, consumption, condition evaluation,
+             runtime integration, explicit failure model, ADR impact
+             assessment, findings report); acceptance matrix 35/35
+             satisfied. ADR impact: No Action across ADR-0093 and
+             ADR-0107…0114. Scope discipline: no GOV implementation; no
+             trust/verification/compliance/certification/admission acts;
+             no condition adjudication; no ADR changes; no protocol
+             changes; no registry ownership change; providers remain
+             context-free; no commits. Awaiting: **ECOS-E:13 authority
+             disposition** — not self-created.
+
+             **ECOS-E:13 authority disposition received and effected
+             (2026-11-06):** Disposition recorded verbatim at
+             ECOS-E-13-AUTHORITY-DISPOSITION.md. Disposition: **CLOSED —
+             SUCCESSFUL**. All 35 acceptance items accepted (NEG/SEL/
+             RES/COND/CON/FAIL/INT 5/5 each). Determinations: ADR-0114
+             negotiation lifecycle realised as executable runtime concern
+             **without modification or extension** of the ratified model;
+             declared fallbacks valid, ambient fallbacks invalid
+             ("fallbacks are declared or they do not exist" accepted as
+             realised behaviour); CapabilitySelector accepted — selection
+             remains identity-aware, capability-aware, deterministic with
+             capability-driven discovery explicitly rejected, snapshot-
+             based and auditable; ProviderResolver accepted — provider
+             conditions **surfaced, not adjudicated** (facts, not
+             verdicts); CapabilityConsumptionPipeline accepted — write,
+             embedding, retrieval, filtering, delete, vector search and
+             future capabilities consumed subject to declared provider
+             capabilities, with two long-standing hazards closed:
+             **INV-9-10** (silent filter discard) and **INV-9-12** (silent
+             delete success) closed through explicit capability gating and
+             loud failure behaviour; silent degradation PROHIBITED;
+             unsupported capability/unsatisfied condition/negotiation
+             failure/provider mismatch/capability conflict accepted as
+             loud operational concerns; the full executable chain
+             Declaration→Projection→Negotiation→Selection→Resolution→
+             Condition Evaluation→Consumption→Runtime **accepted as
+             established**; special replay assessment accepted —
+             Persist→Terminate→Recreate→Recover→Replay→Identity Continuity
+             remains demonstrably valid under capability-aware runtime,
+             **ECOS-E:11 outcomes preserved**, replay-survivability remains
+             demonstrable. ADR conformance: No Action across ADR-0093 and
+             ADR-0107…0114; no amendment, extension or successor ADR
+             required. Findings: INV-E13-1…7 accepted as implementation
+             findings of record; INV-E13-7 (MemoryRegistry.register_*
+             runtime acceptance vs MemoryAdapter type-level acceptance)
+             routed forward as **implementation inventory** — no runtime
+             defect, no architectural deviation, future alignment
+             desirable. Programme determinations: E:9…E:13 ✓; Memory
+             Governance Programme ✓ Complete; Memory Core ✓ Established;
+             Memory Governance Surface ✓ Established; Memory Providers ✓
+             Governance-Ready; **Capability-Aware Runtime ✓ Established**;
+             final disposition: Capability Consumption ESTABLISHED,
+             Capability-Aware Runtime ESTABLISHED, **Memory Capability
+             Model OPERATIONALLY REALISED**. Successor routing: GC-01…GC-07
+             determined **separately registered** within the GOV
+             future-concern domain and **no longer dependent on ECOS-E
+             successor tranches**; ECOS-E owns implementation, GOV owns
+             future governance evaluation — separation unchanged. Closure
+             question answered: through explicit negotiation, selection,
+             resolution, condition evaluation and capability-gated
+             consumption — implemented, tested and demonstrated. **No
+             successor ECOS-E tranche commissioned by this disposition** —
+             awaiting further authority direction.
+
+             **ECOS-E:14 execution note (2026-11-06):** Commission recorded
+             verbatim (corrective and evidential; classification
+             Implementation; explicit non-scope honoured — no architecture,
+             topology, lifecycle or capability-model change; no ADR action;
+             no GOV implementation or GC-01…GC-07 execution; no trust,
+             compliance, certification, admissibility or maturity
+             assignment). The ECOS-E:10 trust audit was rerun against the
+             current implementation state across all six recognised
+             providers (SQLite, Redis, Qdrant, InMemory, Faiss,
+             FilePersistent — Redis/Qdrant assessed on declarations,
+             projection and loud consumption gates only; lazy clients never
+             invoked). Remediations effected: **INV-9-6** (Faiss
+             misadvertisement) — `index` corrected to
+             `in-process-brute-force-cosine`, honest
+             `continuity_class: "execution-only"` declared,
+             `supports_delete: True` added; **mechanics-without-declaration
+             eliminated** — `supports_delete: True` added to SQLite,
+             InMemory and FilePersistentMemoryProvider (deletion meaning
+             remains boundary-owned per ADR-0114 Determination 5);
+             **INV-9-8** (wrong-key read hazard) — `MemoryRuntime.read_json`
+             fallback now uses a retrieved candidate only when its identity
+             matches the requested namespace/key, otherwise not-found;
+             **INV-E13-7** — `MemoryRegistry` type-level acceptance widened
+             to runtime reality (`MemoryAdapterLike = Union[MemoryAdapter,
+             MemoryBackend]`), four `# type: ignore[arg-type]` removed;
+             E:13 loud-absence pins repointed to a dedicated
+             mechanics-without-declaration stub (INV-E13-5 remediated
+             incidentally). Audit rerun results: Misadvertised 1 → 0;
+             declared ⇔ mechanics census rule machine-verified (delete_json
+             ⇔ supports_delete; search_json ⇔ supports_json_crud, Qdrant
+             vector-search documented exception — declaration truthful,
+             E13-CON-002 loud, generic `consume_operation` route declared);
+             Redis/Qdrant persistence claims reaffirmed Unverified
+             (evidence-gated, E-D/E-O absent); no provider declares derived
+             properties; filter-key coverage asymmetry routed
+             (INV-E14-5); continuity declaration gaps routed (INV-E14-8);
+             INV-E13-3 prose conditions reaffirmed UNEVALUABLE by design;
+             INV-9-10/INV-9-12 closures verified holding. Replay posture:
+             per-provider — Conditionally Satisfied (FilePersistent within
+             declared continuity conditions), Unmet (Faiss execution-only,
+             InMemory ephemeral), Condition-Dependent (Redis/Qdrant
+             environment-routed); E:11 principal sequence re-executed under
+             the capability-aware runtime with identity continuity verified
+             from persisted state only. No provider holds L4/L5; no trust
+             or maturity assignment performed. ADR impact: **No Action ×5**
+             (ADR-0093, ADR-0110, ADR-0111, ADR-0113, ADR-0114 preserved;
+             all remediations Class B declaration additions or Class C fact
+             corrections). Nine deliverables recorded
+             (`ECOS-E-14-TRUST-AUDIT-REASSESSMENT-REPORT.md`,
+             `ECOS-E-14-PROVIDER-ALIGNMENT-REPORT.md`,
+             `ECOS-E-14-MISADVERTISEMENT-REMEDIATION-REPORT.md`,
+             `ECOS-E-14-PROVIDER-CAPABILITY-CENSUS-REPORT.md`,
+             `ECOS-E-14-REPLAY-SURVIVABILITY-REASSESSMENT-REPORT.md`,
+             `ECOS-E-14-RUNTIME-ALIGNMENT-FINDINGS-REPORT.md`,
+             `ECOS-E-14-EVIDENCE-BASELINE-REFRESH-REPORT.md`,
+             `ECOS-E-14-ADR-IMPACT-ASSESSMENT.md`,
+             `ECOS-E-14-FINDINGS-REPORT.md`). Test evidence: 50 new
+             alignment tests (`tests/memory/test_trust_audit_alignment.py`);
+             tests/memory 158 passed (108 baseline + 50); tests/unit -k
+             memory 699 passed (baseline held); golden/faiss suites 18
+             passed; diagnostics clean on all touched files; context-free;
+             no commits. Acceptance matrix **30/30 executed** (TA/AL/MA/RP/
+             FIN/ADR ×5). Awaiting: **ECOS-E:14 authority disposition** —
+             not self-created.
+
+             **ECOS-E:14 authority disposition received and effected
+             (2026-11-06):** Disposition recorded verbatim at
+             ECOS-E-14-AUTHORITY-DISPOSITION.md. Disposition: **CLOSED —
+             SUCCESSFUL**. All 30 acceptance items accepted (TA/AL/MA/RP/
+             FIN/ADR 5/5 each). Determinations: refreshed trust-audit
+             assessment accepted as materially stronger than the ECOS-E:10
+             baseline; provider-alignment review accepted — mechanics-
+             without-declaration reduced, declaration drift assessed,
+             capability drift assessed, consumption alignment verified;
+             **INV-9-6** (Faiss misadvertisement) **CLOSED** through
+             implementation correction and validation — misadvertised
+             providers **1 → 0**; **INV-E13-7** (MemoryAdapter typing
+             alignment) **CLOSED** — runtime defect none, typing defect
+             remediated; declaration alignment accepted (supports_delete
+             alignment, continuity_class correction, declaration
+             normalisation); replay-survivability reassessed —
+             **Replay-Survivable no longer classified Unmet**,
+             E:11 principal sequence re-executed under the capability-aware
+             runtime, **FilePersistent Provider Conditionally Satisfied**
+             accepted as an evidence-backed replay posture; evidence
+             baseline refreshed (verification, evidence, capability and
+             alignment positions updated for future GOV consumption); **no
+             provider holds L4/L5** (governance evaluation remains outside
+             ECOS-E authority); outstanding findings explicit, tracked and
+             routed — Qdrant vector-search surface mismatch routed rather
+             than disputed, filter-key coverage asymmetry (INV-E14-5) and
+             continuity-class declaration gaps (INV-E14-8) recorded as
+             implementation inventory, no finding silently carried
+             forward. ADR impact: **No Action ×5** (ADR-0093, ADR-0110,
+             ADR-0111, ADR-0113, ADR-0114 preserved); no amendment,
+             extension or successor ADR required. Programme
+             determinations: E:9…E:14 ✓; Memory Governance Programme ✓
+             Complete; Memory Core / Governance Surface / Capability-Aware
+             Runtime / Trust Audit Refresh / Provider Alignment /
+             Misadvertisement Remediation ESTABLISHED; **Memory Capability
+             Model ALIGNED WITH IMPLEMENTATION REALITY**. GC-01…GC-07
+             reaffirmed registered future GOV concerns; trust assignment,
+             compliance, certification, admissibility and governance
+             adjudication remain GOV-owned. Closure question answered:
+             **"Materially Yes"** — misadvertisements remediated,
+             declaration alignment improved, replay posture reassessed,
+             implementation inventory refreshed, remaining discrepancies
+             explicitly routed. Accompanying **ECOS-E Programme Addendum
+             ECOS-E-A1** (Governance Handoff & Final Validation Posture)
+             recorded verbatim at
+             ECOS-E-A1-governance-handoff-final-validation-posture.md —
+             governance handoff effected, ECOS-E:15 determined as the
+             *anticipated final tranche* only (**not commissioned** —
+             "if commissioned" per authority). **No ECOS-E:15 commission**
+             — awaiting further authority direction.
+
+             **ECOS-E:15 execution note (2026-11-06):** Commission
+             subsequently recorded verbatim at
+             ECOS-E-15-programme-verification-test-cohesion-operational-
+             readiness.md and executed as the final validation tranche
+             (Programme Verification, Test Cohesion & Operational Readiness
+             Assessment; classification Verification/Validation/Evidence;
+             explicit non-scope honoured — no new features, providers,
+             capabilities, architecture, governance models or ADRs; no GOV
+             execution). Verification evidence (2026-11-06): tests/memory
+             + replay_golden + mvp/memory + fastlane/x1011 **181 passed,
+             25 subtests**; tests/unit -k memory **699 passed, 34
+             subtests**; tests/dark **324 passed**; tests/golden **337
+             passed, 14 subtests**; ECOS-D:5 real-wired CLI provider-path
+             suite **10 passed**. Authority-directed CLI Mode B golden
+             repair ("Add fix 1 and 2 to the tests") executed and
+             completed test-only — loud model gate satisfied (model
+             carriage in run args), loud model gate verified
+             (TestLoudModelResolution: pinned error envelope), provider
+             registry availability gate satisfied (golden _DelegationHub
+             exposes the runtime providers-registry surface with a
+             deterministic ProviderBackend-conforming backend, S3-harness
+             precedent), and provider-path output contract realigned to
+             the ECOS-D:5 real-wired shape; golden corpus 7 failed → 0
+             failed; no production code modified. Findings: INV-E15-1
+             (golden drift) CLOSED; INV-E15-2 (file-path provider
+             carriage — no transport constructed, no loud gate on
+             `cognition run <file> --provider`) ROUTED; INV-E15-3 (corpus
+             hygiene: dead test, tautological assertion, import-time
+             localhost probes, mkdtemp leak, timing assertions, four-fold
+             replay-sequence duplication, intra-file redundancy, "fiass"
+             typos) RECORDED as implementation inventory; INV-E15-4
+             (harness tooling: ruff absent from venv → make lint
+             inoperable there; committed canon-status record stale ~57
+             days, regeneration required before next committing activity)
+             ROUTED. Twelve deliverables recorded (unit cohesion,
+             integration, golden, dark, replay/recovery, capability
+             runtime, CLI/harness, evidence quality, programme cohesion,
+             ADR impact, findings, operational readiness), all headed
+             **Executed — awaiting authority disposition**. ADR impact:
+             **No Action ×5** (ADR-0093, ADR-0110, ADR-0111, ADR-0113,
+             ADR-0114 preserved). Operational readiness: weighted
+             **79.0 / 100 — Ready With Findings** (band 75–89);
+             recommendation: programme closable with findings; no further
+             ECOS-E architectural work identified. No trust, maturity,
+             compliance, certification or admissibility determination made
+             (GOV-owned; GC-01…GC-07 separately registered). Awaiting:
+             **ECOS-E:15 authority disposition** — not self-created.
+
+             **ECOS-E:15 disposition received (2026-11-06):**
+             Recorded verbatim at
+             ECOS-E-15-AUTHORITY-DISPOSITION.md. Disposition:
+             **CLOSED — SUCCESSFUL**; acceptance matrix **40/40**
+             satisfied. Determinations: programme verification
+             corpus accepted (181/699/324/337/10 across suites);
+             INV-E15-1 **CLOSED** (golden failures 7 → 0, accepted
+             as test-harness alignment, not production behaviour
+             change); INV-E15-2 **ROUTED**; INV-E15-3 **RECORDED**;
+             INV-E15-4 **ROUTED**; INV-E15-5 **CONFIRMED** — no
+             finding unclassified or silently carried; replay &
+             recovery re-verified (replay-survivability remains
+             Demonstrable, consistent with E:11/E:14); capability
+             runtime chain re-verified; evidence quality accepted
+             (consistency/traceability/testability/repeatability ✓);
+             programme cohesion accepted (no architectural or
+             cross-tranche contradictions); ADR impact **No Action
+             ×5** (ADR-0093, ADR-0110, ADR-0111, ADR-0113, ADR-0114
+             preserved). Operational readiness: **READY WITH
+             FINDINGS — 79.0 / 100**; programme closable; findings
+             not blocking closure. **RC Programme Routing executed
+             under the disposition's authority grant** — successor
+             concern records RC-E15-1 (file-path provider carriage,
+             from INV-E15-2), RC-E15-2 (test corpus hardening &
+             cohesion, from INV-E15-3), RC-E15-3 (harness reliability
+             & tooling hygiene, from INV-E15-4) filed at
+             `.fugue/future/rc/ECOS-E-15-concern-records.md` —
+             Registered — not commissioned; RC owns future
+             remediation; ECOS-E identified the concerns. GOV
+             retains GC-01…GC-07 unchanged. Programme determinations:
+             Memory Governance Programme **COMPLETE**; Memory Core,
+             Memory Governance Surface, Capability-Aware Runtime,
+             Trust Audit Refresh, Provider Alignment, Programme
+             Verification **ESTABLISHED**; ECOS-E Architectural Work
+             **COMPLETE**; Memory Programme **CLOSABLE WITH
+             FINDINGS**; closure question answered **"Yes. Ready
+             With Findings."** Note: this disposition closes the
+             ECOS-E work units; **tranche closure itself is NOT
+             effected here** — the map header retains ECOS-E ACTIVE;
+             formal tranche closure / programme close remain separate
+             lifecycle authority acts (not self-created).
+
+             **Closure update (2026-11-06):** ECOS-E was **CLOSED** by
+             recorded authority — `ECOS-E-PROGRAMME-CLOSURE-ACT.md`
+             (recorded verbatim 2026-11-06; ECOS-E CLOSED, all commissioned
+             architecture/implementation/verification work completed,
+             programme outcome set ESTABLISHED, ADR-0093/0107–0114 unchanged
+             — No Amendment / No Extension / No Successor ADR, readiness
+             79.0/100 READY WITH FINDINGS with findings not blocking
+             closure, final programme question answered "Yes. Implemented,
+             validated, verified and evidenced.") consumed under
+             `ratification-record.md` (RATIFIED FOR CLOSURE; Closure
+             Blocker RESOLVED; Step 4 authorised) per the Closure Remediation
+             Authority Direction. Remediation executed: reconciliation
+             45/45 HIGH (26 work units RECORDED; Findings A/B/C
+             dispositioned and ratified; ECOS-HELLO continuity 7 passed /
+             0 failed), ratification recorded, capability assessment
+             ratified (5 Operational / 19 Demonstrated / 1 Implemented /
+             1 Assessed / 0 Production-Proven — nothing promoted by
+             closure; no provider L4/L5). fugue-tranche-closure v1.1
+             Phases 1–15 executed; **DECOR-ECOS.6 closed with the
+             tranche**; working state preserved verbatim at `ECOS-E/state/`
+             and retired; `prior-tranche.md` now records ECOS-E as the
+             inter-tranche reference (superseded ECOS-CORE content
+             preserved at `ECOS-E/state/prior-tranche-ECOS-CORE-superseded.md`).
+             Closure records: `.fugue/history/ECOS-ecosystem-expansion/ECOS-E/`
+             (`closure-authority-record.md`, `closure-record.md`,
+             `SUCCESSOR_INPUTS.md` — 12 routed concerns, 0 UNKNOWN,
+             `SUCCESSOR_TRANCHE_CHARTER.md` — ECOS-F candidate DRAFT/NOT
+             APPROVED, `TRANCHE_CLOSE_SUMMARY.md`, `TRANCHE_CLOSURE_REPORT.md`).
+             GOV owns GC-01…GC-07; RC owns RC-E15-1/2/3; ECOS-E retains no
+             active future concerns. ECOS-F…I remain NOT OPENED.
+
+[>] ECOS-F   Provider Expansion: Knowledge & Content           OPENED 2026-11-18
+             opened as Tranche A — Implementation Delivery (Lattice Record
+             Foundation; DECOR-ECOS.7; authority TA-01 exercising ACA-07
+             D-9/D-10; charter ECOS-F-TRANCHE-A-charter.md APPROVED TA-01 D-4;
+             records: .fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-A/;
+             results: .../ECOS-F/Tranche-A/results/)
+             deps: ECOS-D (CLOSED — satisfied)
 
 [ ] ECOS-G   Provider Expansion: Data & Flow                   NOT OPENED
              deps: ECOS-D
@@ -260,7 +1637,7 @@ Scopes, dependency rationale, and closure shapes: `programme-map.md` §3 (and th
 
 - **Topology adoption: HIGH** — recorded frame programme record (`HITL-3-to-RC-Alignment.md` §4), charter §10, and interview Q11 authority confirmation all agree.
 - **ECOS-A CLOSED: KNOWN** (opened 2026-10-15 — ratified 2026-10-19 — closed 2026-10-19, DECOR-ECOS.1) — ratified (Tier-6 ratification-record.md) and closed under recorded authority; records preserved at `.fugue/history/ECOS-ecosystem-expansion/ECOS-A/` (including preserved opening state under `state/`).
-- **ECOS-B CLOSED: KNOWN** (opened 2026-10-19 — ratified 2026-10-19 — closed 2026-10-19, DECOR-ECOS.2) — ratified (Tier-6 ratification-record.md, six positions ACCEPTED) and closed under recorded authority (closure-authority-record.md); records preserved at `.fugue/history/ECOS-ecosystem-expansion/ECOS-B/` (including preserved working state under `state/`). **ECOS-C CLOSED: KNOWN** (opened 2026-10-20 — reconciled 2026-10-21 — ratified 2026-10-20/21 — closed 2026-10-21, DECOR-ECOS.3) — ratified (posture matrix AD-ECOS-C-5; baseline ADR-0095–0100 fully ratified via AD-ECOS-C-6-B + AD-ECOS-C-R1…R5) and closed under recorded authority (AD-ECOS-C-CLOSE — CLOSED WITH RECORDED RESERVATIONS, five non-blocking reservations); records preserved at `.fugue/history/ECOS-ecosystem-expansion/ECOS-C/` (including preserved working state under `state/`). **ECOS-D CLOSED: KNOWN** (opened and activated 2026-10-21 — reconciled 2026-10-22 — ratified 2026-10-22 — closed 2026-10-22, DECOR-ECOS.4) — ratified (AD-ECOS-D-R1; Tier-6 ratification-record.md — units ×7 Accepted; capability Delegated Provider Substrate Implemented + Demonstrated) and closed under recorded authority (AD-ECOS-D-CLOSE-REVIEW-01 — final disposition CLOSED, no reservations); records preserved at `.fugue/history/ECOS-ecosystem-expansion/ECOS-D/` (including preserved working state under `state/`). **ECOS-E…I NOT OPENED: KNOWN** — no other ECOS tranche activity exists in the record.
+- **ECOS-B CLOSED: KNOWN** (opened 2026-10-19 — ratified 2026-10-19 — closed 2026-10-19, DECOR-ECOS.2) — ratified (Tier-6 ratification-record.md, six positions ACCEPTED) and closed under recorded authority (closure-authority-record.md); records preserved at `.fugue/history/ECOS-ecosystem-expansion/ECOS-B/` (including preserved working state under `state/`). **ECOS-C CLOSED: KNOWN** (opened 2026-10-20 — reconciled 2026-10-21 — ratified 2026-10-20/21 — closed 2026-10-21, DECOR-ECOS.3) — ratified (posture matrix AD-ECOS-C-5; baseline ADR-0095–0100 fully ratified via AD-ECOS-C-6-B + AD-ECOS-C-R1…R5) and closed under recorded authority (AD-ECOS-C-CLOSE — CLOSED WITH RECORDED RESERVATIONS, five non-blocking reservations); records preserved at `.fugue/history/ECOS-ecosystem-expansion/ECOS-C/` (including preserved working state under `state/`). **ECOS-D CLOSED: KNOWN** (opened and activated 2026-10-21 — reconciled 2026-10-22 — ratified 2026-10-22 — closed 2026-10-22, DECOR-ECOS.4) — ratified (AD-ECOS-D-R1; Tier-6 ratification-record.md — units ×7 Accepted; capability Delegated Provider Substrate Implemented + Demonstrated) and closed under recorded authority (AD-ECOS-D-CLOSE-REVIEW-01 — final disposition CLOSED, no reservations); records preserved at `.fugue/history/ECOS-ecosystem-expansion/ECOS-D/` (including preserved working state under `state/`). **ECOS-E CLOSED: KNOWN** (opened 2026-11-05 — reconciled 2026-11-06 — ratified 2026-11-06 — closed 2026-11-06 under the ECOS-E Programme Closure Act consumed via ratification-record.md, DECOR-ECOS.6; see the Closure update in the ECOS-E entry above; execution chronology: 8-series work units 8A, 8B, FC-005, FC-006, 8C, 8D, 8E, 8EA all executed and closed under recorded authority — dispositions in `.fugue/history/ECOS-ecosystem-expansion/ECOS-E/`; Memory Governance Set ADR-0107…0114 ACTIVE (governance stack complete); implementation planning COMPLETE; E:9 and E:10 executed and closed under recorded authority (capability governance, operational evidence and evolution governance ESTABLISHED; Memory Governance Programme COMPLETE per the E:10 disposition); E:11 executed and closed under recorded authority (first implementation tranche — Memory Core ESTABLISHED: Boundary, Identity Carriage, Persistence, Recovery, Replay implemented and demonstrated; Replay-Survivable determined NO LONGER UNMET; ADR-0111 IMPLEMENTED; 35/35 acceptance; successor concern renumbered to ECOS-E:12); ECOS-E:12 commission recorded verbatim and executed (second implementation tranche — Capability & Governance Surface Realisation: capability projection classified against the ADR-0114 four-class taxonomy, expression-only capability conditions, continuity/durability descriptors, provider metadata with provenance, governance metadata facts surface, deterministic inspection APIs, derivative GovernanceCatalogue + read-only MemoryRegistryProjection — memory providers governable in surface terms without governance implementation; 35/35 acceptance; nine deliverables recorded; closed under recorded authority — CLOSED — SUCCESSFUL, 35/35 accepted; Memory Governance Surface ESTABLISHED; Memory Providers GOVERNANCE-READY; Future GOV Integration PREPARED; facts exposable, verdicts external; ADR-0093 EBA-P compliant (no new layer, no governance engine, no registry or admission authority shift); successor concern ECOS-E:13 routed (Inspectable → Consumable Capability); GOV concerns identified and subsequently REGISTERED under the E:12-disposition authority grant (GC-01…GC-07 filed at .fugue/future/gov/ECOS-E-12-concern-records.md — registered, not commissioned); ECOS-E:13 commission recorded verbatim and executed (third implementation tranche — Capability Consumption & Runtime Integration: ADR-0114 negotiation lifecycle realised with declared-fallbacks-only and derived-property construction rejection, Name-Primary/Kind-Refined/Capability-Verified selection over explicit snapshots (no capability-driven discovery), registry-grounded provider resolution with provider-declared conditions surfaced-not-adjudicated, controlled total condition grammar (prose UNEVALUABLE and loud), capability-gated consumption with loud absence/conflict/filters gates and boundary-owned replay (E13-CON-004), total explicit failure model, CapabilityAwareMemoryRuntime integration with the E:11 boundary; special assessment demonstrated — capability-aware persist→terminate→recreate→recover→replay→identity-continuity via FilePersistentMemoryProvider; 35/35 acceptance; nine deliverables recorded; ADR impact No Action across the stack; closed under recorded authority — CLOSED — SUCCESSFUL, 35/35 accepted; Capability Consumption ESTABLISHED; Capability-Aware Runtime ESTABLISHED; Memory Capability Model OPERATIONALLY REALISED; INV-9-10 and INV-9-12 closed via capability gating; INV-E13-7 routed as implementation inventory; GC-01…GC-07 determined separately registered and no longer dependent on ECOS-E successor tranches; no successor ECOS-E tranche commissioned by the E:13 disposition — awaiting further authority direction); ECOS-E:14 commission recorded verbatim and executed (fourth and final-closure implementation tranche — Trust Audit Remediation & Provider Alignment: ECOS-E:10 trust audit rerun against the current implementation state across all six recognised providers; INV-9-6 (Faiss misadvertisement) remediated and validated — index corrected to in-process-brute-force-cosine, honest execution-only continuity_class declared, supports_delete added — misadvertised providers 1→0; mechanics-without-declaration eliminated via supports_delete on SQLite/InMemory/FilePersistent; INV-9-8 wrong-key read hazard fixed; INV-E13-7 remediated via MemoryRegistry type-widening with implementation workarounds removed; replay posture per-provider — FilePersistent Conditionally Satisfied, Faiss/InMemory Unmet, Redis/Qdrant Condition-Dependent; E:11 principal sequence re-executed under the capability-aware runtime with identity continuity verified from persisted state only; no provider holds L4/L5; Qdrant vector-search surface mismatch, filter-key coverage asymmetry (INV-E14-5) and continuity-class declaration gaps (INV-E14-8) routed as explicit implementation inventory; 50 new alignment tests; 30/30 acceptance; nine deliverables recorded; ADR impact No Action ×5; closed under recorded authority — CLOSED — SUCCESSFUL; Trust Audit Refresh ESTABLISHED; Provider Alignment ESTABLISHED; Misadvertisement Remediation ESTABLISHED; Memory Capability Model ALIGNED WITH IMPLEMENTATION REALITY); ECOS-E-A1 addendum recorded verbatim and effected (ECOS-E Programme Addendum — Governance Handoff & Final Validation Posture: GC-01…GC-07 determined Registered, Discoverable and Authoritatively Filed at .fugue/future/gov/ and no longer dependent on future ECOS-E activity; governance ownership transferred to GOV — trust evaluation, verification governance, maturity governance, compliance governance, admissibility governance, provider certification — with no transfer of implementation responsibility; programme position reaffirmed COMPLETE/ESTABLISHED across Memory Core, Governance Surface, Capability-Aware Runtime and Provider Alignment; no outstanding architectural discovery work, no ADR candidates, no unresolved architecture questions; ECOS-E:15 — Verification & Test Cohesion Sweep, classification Validation/Hardening/Evidence — determined as the anticipated final tranche only, NOT commissioned ("if commissioned" per authority); future ECOS-E activity to be judged against a verification/evidence/cohesion/operational-readiness threshold rather than new feature delivery); ECOS-E:15 commission recorded verbatim and executed (final validation tranche — Programme Verification, Test Cohesion & Operational Readiness Assessment: full corpus re-execution green — tests/memory + replay_golden + mvp/memory + fastlane/x1011 181 passed/25 subtests, tests/unit -k memory 699 passed/34 subtests, tests/dark 324 passed, tests/golden 337 passed/14 subtests, ECOS-D:5 real-wired CLI provider-path suite 10 passed; authority-directed CLI Mode B golden repair executed test-only — loud model gate satisfied via model carriage in run args, loud model gate verified via new TestLoudModelResolution pinning the error envelope, provider registry availability gate satisfied via a providers-registry stub exposing a deterministic ProviderBackend-conforming backend in the golden _DelegationHub (S3-harness precedent), provider-path output contract realigned to the ECOS-D:5 real-wired shape — golden corpus 7 failed → 0 failed, no production code modified; findings INV-E15-1 golden drift CLOSED, INV-E15-2 file-path provider carriage (no transport constructed, no loud gate on cognition run <file> --provider) ROUTED, INV-E15-3 corpus hygiene inventory (dead test, tautological assertion, import-time localhost probes, mkdtemp leak, timing assertions, four-fold replay-sequence duplication, intra-file redundancy, fiass typos) RECORDED, INV-E15-4 harness tooling gaps (ruff absent from venv → make lint inoperable there; committed canon-status record stale ~57 days, regeneration required before next committing activity) ROUTED; twelve deliverables recorded headed Executed — awaiting authority disposition; ADR impact No Action ×5 — ADR-0093, ADR-0110, ADR-0111, ADR-0113, ADR-0114 preserved; operational readiness weighted 79.0/100 — Ready With Findings, recommendation programme closable with findings, no further ECOS-E architectural work identified; E:11 replay-survivability, E:13 capability-runtime and E:14 alignment conclusions re-confirmed under re-execution; no trust, maturity, compliance, certification or admissibility determination made — GOV-owned, GC-01…GC-07 separately registered; awaiting ECOS-E:15 authority disposition — not self-created); ECOS-E:15 disposition recorded verbatim and effected (final validation tranche closed — CLOSED — SUCCESSFUL, 40/40 acceptance; INV-E15-1 golden drift CLOSED (golden corpus 7 failed → 0 failed, accepted as test-harness alignment not production behaviour change); INV-E15-2 ROUTED, INV-E15-3 RECORDED, INV-E15-4 ROUTED, INV-E15-5 CONFIRMED — no finding unclassified or silently carried; replay and recovery re-verified — replay-survivability remains Demonstrable consistent with E:11/E:14; capability runtime chain re-verified; evidence quality accepted — consistency, traceability, testability, repeatability; programme cohesion accepted — no architectural or cross-tranche contradictions; operational readiness READY WITH FINDINGS 79.0/100, programme closable with findings; ADR impact No Action ×5 — ADR-0093, ADR-0110, ADR-0111, ADR-0113, ADR-0114 preserved; RC Programme Routing executed under the disposition authority grant — RC-E15-1 file-path provider carriage, RC-E15-2 test corpus hardening & cohesion, RC-E15-3 harness reliability & tooling hygiene filed at .fugue/future/rc/ECOS-E-15-concern-records.md — registered, not commissioned; RC owns future remediation, ECOS-E identified the concerns; GOV retains GC-01…GC-07; programme determinations: Memory Governance Programme COMPLETE; Memory Core, Memory Governance Surface, Capability-Aware Runtime, Trust Audit Refresh, Provider Alignment, Programme Verification ESTABLISHED; ECOS-E Architectural Work COMPLETE; Memory Programme CLOSABLE WITH FINDINGS; closure question answered Yes — Ready With Findings; tranche closure itself remains a separate lifecycle authority act — ECOS-E remains ACTIVE pending explicit closure)); ECOS-F…I NOT OPENED).
 
 ---
 

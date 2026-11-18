@@ -772,3 +772,111 @@ amendment. Potential tests are starting points, not passing/complete proofs.
 | Blocking Status | Mandatory Review Constraint, TOC-HOLD-01, only for claims relying on these unclosed targets |
 | Disposition Rationale | Holding prevents speculative allocation while retaining ECOS/GOV/DX consumption visibility |
 | Future Tranche Candidates | None allocated; ECOS-T*/GOV-T*/DX-T* reader suggestions only |
+
+## ED-29
+
+| Field | Record |
+|---|---|
+| Concern ID | ED-29 |
+| Title | Registry Family Federation Model |
+| Source Finding | PSU-005 Governance And Core Boundary; ECOS-F pre-concern analyses ([concern document](ED-29-registry-family-federation-model.md)) — outside the CF/EP/UP/SU/SF lineage; see the concern document's Placement Note |
+| Finding Type | Open ecosystem registry federation question |
+| Current Status | FUTURE CONCERN — Unresolved, Not Scheduled |
+| Primary Category | ECOS |
+| Destination Programme | ECOS-F Part Two suggested consumer; no assignment |
+| Destination Release | Unassigned; not scheduled work |
+| Consumption Stage | Before designing cross-system registry federation or family participation |
+| Constitutional Domain | Registry ownership, federation, locality and governance boundaries |
+| Description | RegistryHub evolves toward a reusable registry-entrypoint implementation inside independently owned Registry Families; the long-term federation model is unresolved |
+| Why It Matters | Cross-system discovery, exchange and registry governance depend on a resolved federation model |
+| Potential Repository Areas | [Concern document](ED-29-registry-family-federation-model.md); [ECOS-F platform-decision analyses](../history/ECOS-ecosystem-expansion/ECOS-F/platform-decisions/) |
+| Potential ADR Areas | Future ADR work only if separately commissioned by the ECOS-F Architecture Authority |
+| Potential Runtime Areas | Registry/entrypoint surfaces only as potential consumers of later authorised work |
+| Potential Governance Areas | Registry family governance boundaries; no new ownership created by registration |
+| Potential Tests | None allocated |
+| Potential Evidence Requirements | Trigger-condition assessment per the concern document |
+| Dependencies | F10-OQ1, F10-FC8, F11-FC12, F10-FC3 (ECOS-F concern space, recorded in `../history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/`); supplements them, does not replace them |
+| Blocking Status | Informational Constraint; no execution block |
+| Disposition Rationale | Registered for future pickup; activation governed by the concern's trigger conditions |
+| Future Tranche Candidates | None allocated |
+
+## ED-30
+
+| Field | Record |
+|---|---|
+| Concern ID | ED-30 |
+| Title | Registry Identity, Addressability And Resolution Semantics |
+| Source Finding | Registry Identity, Addressability And Resolution Semantics Pre-Future Concern Analysis; subsequent Platform Shared Understanding work ([concern document](ED-30-registry-identity-addressability-resolution-semantics.md)) — outside the CF/EP/UP/SU/SF lineage; see the concern document's Placement Note |
+| Finding Type | Open registry identity, addressability and resolution question |
+| Current Status | FUTURE CONCERN — Unresolved, Not Scheduled |
+| Primary Category | ECOS |
+| Destination Programme | ECOS-F Part Two suggested consumer; no assignment |
+| Destination Release | Unassigned; not scheduled work |
+| Consumption Stage | Before designing registry federation, cross-family references or identity resolution |
+| Constitutional Domain | Registry identity, addressability, resolution semantics and reference integrity |
+| Description | The boundary between Identifier, Locator and Discovery Expression is unresolved; registry-family emergence exposes unresolved concern space on identity ownership, addressability and resolution distinct from federation (ED-29) |
+| Why It Matters | Cross-family references, exchange (F11-FC12) and discovery depend on stable identity, addressability and resolution semantics |
+| Potential Repository Areas | [Concern document](ED-30-registry-identity-addressability-resolution-semantics.md); [ECOS-F platform-decision analyses](../history/ECOS-ecosystem-expansion/ECOS-F/platform-decisions/) |
+| Potential ADR Areas | Future ADR work only if separately commissioned by the ECOS-F Architecture Authority |
+| Potential Runtime Areas | Registry/resolution surfaces only as potential consumers of later authorised work |
+| Potential Governance Areas | Registry taxonomy and identity governance boundaries; no new ownership created by registration |
+| Potential Tests | None allocated |
+| Potential Evidence Requirements | Trigger-condition assessment per the concern document |
+| Dependencies | ED-29, F10-OQ1, F10-FC8, F11-FC12 (ECOS-F concern space, recorded in `../history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/`); supplements them, does not replace or supersede them |
+| Blocking Status | Informational Constraint; no execution block |
+| Disposition Rationale | Registered for future pickup; activation governed by the concern's trigger conditions |
+| Future Tranche Candidates | None allocated |
+
+## ED-31
+
+| Field | Record |
+|---|---|
+| Concern ID | ED-31 |
+| Title | Stimulus Surface, Reinforcement And Memory Telemetry |
+| Source Finding | Authority Directive — Register ED-31 (2026-11-16) following PSU-008 evidence analysis ([concern document](ED-31-stimulus-surface-reinforcement-and-memory-telemetry.md)) — outside the CF/EP/UP/SU/SF lineage; see the concern document's Placement Note |
+| Finding Type | Observed architectural gap — conceptual home for interaction/behavioural signals |
+| Current Status | FUTURE CONCERN — Unresolved, Not Scheduled |
+| Primary Category | ECOS |
+| Destination Programme | ECOS-F Part Two suggested consumer; no assignment |
+| Destination Release | Unassigned; not scheduled work |
+| Consumption Stage | Before designing any signal, telemetry, reinforcement or lifecycle-input mechanism spanning grades |
+| Constitutional Domain | Behavioural signals, usage telemetry, reinforcement and stimulus conceptual ownership |
+| Description | Interaction-influenced characteristics (confidence, trust, priority, decay, corroboration, challenge, review, maturity) evolve through signals with no unified conceptual home; signals exist only as grade-local inputs (placement evidence, decay indicators, relationship evidence, ranking surfaces); whether a unified Stimulus Surface is required is the recorded open question |
+| Why It Matters | Any future confidence, decay, materialisation or maturity mechanism depends on a resolved stimulus concept; ratified boundaries (ADR-0128 no-tenth-surface, ADR-0131/0138 source-anchoring) already constrain the answer space |
+| Potential Repository Areas | [Concern document](ED-31-stimulus-surface-reinforcement-and-memory-telemetry.md); [ECOS-F shared-understanding models](../history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/) |
+| Potential ADR Areas | Future ADR work only if separately commissioned by the ECOS-F Architecture Authority |
+| Potential Runtime Areas | Observation/telemetry surfaces only as potential consumers of later authorised work |
+| Potential Governance Areas | No new governance; stimulus signals must not confer authority; review/authorisation remains Governance-owned |
+| Potential Tests | None allocated |
+| Potential Evidence Requirements | Trigger-condition assessment and corpus-composition verification per the concern document (§6 evidence review, §7 ownership analysis) |
+| Dependencies | F9-FC5, F5-FC1, F5-OQ5, F6-FC7, F12-FC1, F8-FC2, F8-FC6, DA-FC1, GC-01; F10-FC2/FC3/FC4 preserved; supplements them, does not replace or supersede them |
+| Blocking Status | Informational Constraint; no execution block |
+| Disposition Rationale | Registered for future pickup; records the stimulus-classification question without answering it |
+| Future Tranche Candidates | None allocated |
+
+## ED-32
+
+| Field | Record |
+|---|---|
+| Concern ID | ED-32 |
+| Title | Chorais And Lattice Event Model Consolidation |
+| Source Finding | Authority Directive — Register ED-32 (2026-11-18) following IA-06 Stimulus Surface Contract implementation-architecture work ([concern document](ED-32-chorais-and-lattice-event-model-consolidation.md)) — outside the CF/EP/UP/SU/SF lineage; see the concern document's Placement Note |
+| Finding Type | Open event-model convergence question — relationship between Lattice Stimulus Events and Chorais Execution Events undetermined |
+| Current Status | FUTURE CONCERN — Unresolved, Not Scheduled |
+| Primary Category | ECOS |
+| Destination Programme | Cross-part suggested consumer (ECOS-F Part Two and Chorais execution surfaces); no assignment |
+| Destination Release | Unassigned; not scheduled work |
+| Consumption Stage | After implementation experience exists for IA-06 Stimulus Surface and the currently planned Chorais execution/event system |
+| Constitutional Domain | Event architecture, observation models, execution eventing and subsystem autonomy boundaries |
+| Description | Lattice introduces IA-06 Stimulus Events as an immutable observation model (usage, understanding telemetry, aggregation, evolution-policy inputs); Chorais already possesses execution-oriented event concepts through Scena execution, workflow orchestration, runtime behaviour and platform event processing; whether these are different views of one architectural concept or fundamentally different event families is undetermined — current evidence is insufficient to warrant convergence |
+| Why It Matters | A potential future ECOS-F Event Contract would affect ownership boundaries, subsystem autonomy, Scena execution and Governance eventing; IA-06 §12.2 explicitly places platform-wide event convergence outside IA-06 scope, so any convergence determination requires separate authority and evidence |
+| Potential Repository Areas | [Concern document](ED-32-chorais-and-lattice-event-model-consolidation.md); [IA-06 Stimulus Surface Contract](../history/ECOS-ecosystem-expansion/ECOS-F/implementation-architecture/IA-06-stimulus-surface-contract.md); [ECOS-F implementation-architecture](../history/ECOS-ecosystem-expansion/ECOS-F/implementation-architecture/) |
+| Potential ADR Areas | Future ADR work only if separately commissioned by the ECOS-F Architecture Authority |
+| Potential Runtime Areas | Event/observation and execution surfaces only as potential consumers of later authorised work |
+| Potential Governance Areas | No new governance; no ownership boundary affected by registration; convergence effects on ownership boundaries and Governance eventing remain the recorded Research Questions (RQ-4, RQ-7) |
+| Potential Tests | None allocated |
+| Potential Evidence Requirements | Implementation experience for IA-06 Stimulus Surface and the currently planned Chorais execution/event system, per the concern document's Recommended Trigger |
+| Dependencies | ED-31 (supplements, does not replace or supersede); IA-06 Stimulus Surface Contract; Chorais execution model surfaces (`.fugue/codebase-guide.md`); ED-29/ED-30 RegistryHub evolution cited as analogy only — must not be used as proof of convergence |
+| Blocking Status | Informational Constraint; no execution block |
+| Disposition Rationale | Registered for future pickup; records the event-model convergence question without answering it; no assumption of convergence and no changes to IA-06 or existing Chorais execution models |
+| Future Tranche Candidates | None allocated |

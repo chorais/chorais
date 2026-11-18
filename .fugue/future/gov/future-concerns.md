@@ -17,6 +17,21 @@ and rationale live only in the [concern register](../future-concern-register.md)
 | [ED-22](../future-concern-register.md#ed-22) | Historical rank, chronology and authority continuity |
 | [ED-23](../future-concern-register.md#ed-23) | Existing routes versus new assignment |
 
+## ECOS-E-derived concerns (registered 2026-11-06)
+
+Filed by authority commission from the ECOS-E:12 Future GOV Integration
+handoff package; consumption records, not commissions:
+
+| Concern | Consumption focus |
+|---|---|
+| [GC-01](ECOS-E-12-concern-records.md#gc-01) | Capability trust evaluation over governance-facing facts |
+| [GC-02](ECOS-E-12-concern-records.md#gc-02) | Verification workflows mapping E:10 verification classes to evidence |
+| [GC-03](ECOS-E-12-concern-records.md#gc-03) | Maturity promotion/regression rules and evidence gates |
+| [GC-04](ECOS-E-12-concern-records.md#gc-04) | Controlled-vocabulary compliance via projection diagnostics |
+| [GC-05](ECOS-E-12-concern-records.md#gc-05) | Admissibility predicates; registry admission remains distinct |
+| [GC-06](ECOS-E-12-concern-records.md#gc-06) | Provider certification; sequenced after deployment ownership exists |
+| [GC-07](ECOS-E-12-concern-records.md#gc-07) | Provider evolution oversight per ADR-0114 Determination 7 |
+
 ## Cross-consumption, not transfer
 
 [ED-01](../future-concern-register.md#ed-01),

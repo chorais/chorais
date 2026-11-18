@@ -55,9 +55,84 @@ class _PersonasRegistryStub:
         return self._entries.get(key)
 
 
+class _RuntimeProviderBackend:
+    """New-protocol deterministic backend for the delegated provider path.
+
+    Conforms to the runtime ``ProviderBackend`` protocol so the CLI
+    delegated path's host-owned provider execution (``invoke_provider``)
+    resolves it through the hub providers registry. Output is a
+    distinguishable deterministic transformation of the request — not a
+    prompt echo (M.5.3 AC-1; D-M5.3-1 harness amendment, Option 1
+    RATIFIED).
+    """
+
+    def __init__(self) -> None:
+        self.calls: list[dict[str, Any]] = []
+
+    @property
+    def call_count(self) -> int:
+        return len(self.calls)
+
+    def capabilities(self) -> Any:
+        from chorais.providers.models import ProviderBackendCapabilities
+
+        return ProviderBackendCapabilities()
+
+    def invoke(self, request: Any) -> Any:
+        from chorais.providers.models import ProviderResponse
+
+        text = request.signal.text
+        self.calls.append(
+            {
+                "prompt": text,
+                "provider_name": request.provider_name,
+                "model_name": request.model_name,
+                "parameters": dict(request.parameters),
+                "metadata": dict(request.metadata),
+            }
+        )
+        return ProviderResponse(
+            provider_name=request.provider_name,
+            model_name=request.model_name,
+            output_text=(
+                f"PROVIDER_EXECUTED::{request.model_name}::{len(text)}::{text[:24]}"
+            ),
+            raw_output={"usage": {"prompt_tokens": len(text), "completion_tokens": 13}},
+            metadata={"deterministic": True},
+        )
+
+
+class _ProvidersRegistryStub:
+    """Duck-typed runtime providers registry resolved by the CLI provider path.
+
+    Satisfies both surfaces the delegated path consumes: the loud-resolution
+    availability gate (``ProviderContext._provider_names`` via
+    ``list_providers``) and backend resolution (``invoke_provider`` via
+    ``get``/``get_capabilities``).
+    """
+
+    def __init__(self, backend: Any) -> None:
+        self._backend = backend
+
+    def list_providers(self) -> list[str]:
+        return ["mock"]
+
+    def get(self, name: str) -> Any:
+        if name != "mock":
+            raise KeyError(name)
+        return self._backend
+
+    def get_capabilities(self, name: str) -> Any:
+        return self._backend.capabilities()
+
+
 class _DelegationHub:
     def __init__(self) -> None:
         self.personas = _PersonasRegistryStub()
+        # Mode B provider path: the hub exposes the runtime providers
+        # registry surface that the loud-resolution gate and
+        # ``invoke_provider`` resolve through (ECOS-D:5 real-wired shape).
+        self.providers = _ProvidersRegistryStub(_RuntimeProviderBackend())
 
     def get_registry(self, name: str) -> Any:
         if name == "personas":
@@ -120,6 +195,7 @@ def _run_args(output_format: str = "json") -> Any:
         query=QUERY,
         persona=ACTOR,
         provider="mock",
+        model="mock-model",
         output_format=output_format,
         envelope_version=1,
         namespace=None,
@@ -133,6 +209,7 @@ def _file_args(file: str, output_format: str = "json") -> Any:
         file=file,
         persona=ACTOR,
         provider="mock",
+        model="mock-model",
         output_format=output_format,
         envelope_version=1,
         namespace=None,
@@ -178,8 +255,14 @@ class TestRunHappyPath:
         assert isinstance(payload["adjudication_outcomes"], dict)
         assert payload["memory_outputs"] == []
 
-        # The delegated engine output is the real orchestrator output.
-        assert payload["outputs"].get("selected_persona_id") == ACTOR
+        # Provider-path contract (ECOS-D:5 real-wired shape): outputs carry
+        # the interpreted provider response, not the deterministic-path
+        # selected_persona_id.
+        assert payload["outputs"]["output"].startswith(
+            "PROVIDER_EXECUTED::mock-model::"
+        )
+        assert payload["outputs"]["provider"]["provider_name"] == "mock"
+        assert payload["outputs"]["provider"]["model_name"] == "mock-model"
 
     def test_envelope_id_derives_from_identity(self, capsys: Any) -> None:
         hub = _hub()
@@ -295,5 +378,49 @@ class TestFileRunHappyPath:
         assert envelope["envelope_type"] == "delegation.response"
         # Response contract carries outputs (the query lineage is proven by
         # the facade-capture in the integration suite); identity echoes hold.
+        # The file path carries --provider as an execution parameter only —
+        # no provider transport is constructed here — so the deterministic
+        # in-process contract holds (see E:15 findings).
         assert envelope["payload"]["outputs"]["selected_persona_id"] == ACTOR
         assert envelope["payload"]["execution_id"] == EXECUTION_ID
+
+
+# ---------------------------------------------------------------------------
+# loud model resolution — no silent default (M-S9 discipline)
+# ---------------------------------------------------------------------------
+
+
+class TestLoudModelResolution:
+    def test_provider_invocation_without_model_fails_loudly(
+        self, capsys: Any
+    ) -> None:
+        """A ``--provider`` invocation without ``--model`` fails with a
+        pinned, honest error envelope — never a silent default model
+        (loud resolution; no silent default)."""
+        import argparse as argparse_module
+
+        hub = _hub()
+        args = argparse_module.Namespace(
+            query=QUERY,
+            persona=ACTOR,
+            provider="mock",
+            model="",
+            output_format="json",
+            envelope_version=1,
+            namespace=None,
+        )
+        with patch(
+            "chorais.cli.cognition_integration.build_runtime_hub", lambda: hub
+        ):
+            exit_code = handle_cognition_run(
+                args, version_context=_version_context()
+            )
+
+        assert exit_code == 1
+        envelope = _run_json(capsys)
+        assert envelope["error_code"] == "runtime.execution.invocation_failed"
+        assert envelope["error_type"] == "execution_error"
+        assert "requires a model" in envelope["message"]
+        assert "pass --model" in envelope["message"]
+        assert envelope["metadata"]["exception_type"] == "ValueError"
+        assert envelope["severity"] == "error"

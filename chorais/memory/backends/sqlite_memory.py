@@ -103,6 +103,7 @@ class SQLiteMemoryBackend(MemoryBackend):
             "supports_embedding": True,
             "supports_json_crud": True,
             "supports_vector_search": False,
+            "supports_delete": True,
             "storage": "sqlite",
         }
 

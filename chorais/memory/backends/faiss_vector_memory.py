@@ -71,13 +71,21 @@ class FaissVectorMemoryBackend(MemoryBackend):
         self.write_json(namespace=namespace, key=key, value=value, metadata=dict(entry.metadata))
 
     def capabilities(self) -> Mapping[str, Any]:
+        # Trust-audit alignment (ECOS-E:14 / INV-9-6): the former
+        # "index": "faiss-compatible" declaration was a misadvertisement —
+        # no faiss import exists; this backend is a pure in-process
+        # brute-force cosine index over dictionaries. The declaration now
+        # states the implemented mechanics, and continuity_class states the
+        # honest (ephemeral) continuity class per ADR-0114 Class C facts.
         return {
             "supports_write": True,
             "supports_filters": True,
             "supports_embedding": True,
             "supports_json_crud": True,
             "supports_vector_search": True,
-            "index": "faiss-compatible",
+            "supports_delete": True,
+            "index": "in-process-brute-force-cosine",
+            "continuity_class": "execution-only",
         }
 
     def write_json(self, *, namespace: str, key: str, value: Any, metadata: Mapping[str, Any] | None = None) -> None:

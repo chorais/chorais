@@ -2,148 +2,85 @@
 
 > Authoritative Fugue working-state marker (Priority 1 evidence).
 > Staging artefact — the authoritative programme record of this opening is:
-> `.fugue/history/ECOS-ecosystem-expansion/ECOS-E/session-log.md`
+> `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-A/session-log.md`
 
+```text
 Status: ACTIVE
-Tranche: ECOS-E
-Megatranche/Branch: ECOS
-Programme: ECOS-ecosystem-expansion
-Formal name: Provider Expansion: Cognition & Memory
-Opened: 2026-11-05
-Authority grants:
-  A1 pause lifts: "No standing pause lift is required. All standing pauses and
-    constraints remain in force and are carried forward unlifted. ADR-RX-01
-    remains IN FORCE. XM8 discipline remains IN FORCE. All protected-area
-    controls remain IN FORCE."
-  A2 opening authorisation: "Proceed with ECOS-E: Provider Expansion: Cognition
-    & Memory. Authority determines that: ECOS-CORE is complete. ECOS-HELLO is
-    complete. ADR-0101 .. ADR-0106 are accepted for operational use. Shared
-    Understanding sufficient for tranche opening is now recorded. ECOS-E is
-    authorised to begin discovery, implementation and validation of AI Provider
-    and Memory Provider ecosystems upon the accepted platform baseline."
-  A3 precondition decisions (6):
-    A3-1 ECOS-D successor charter APPROVED WITH AMENDMENTS per amendment set
-      E-A1 through E-A7.
-    A3-2 "DP-7 is RE-AFFIRMED. Existing claim boundaries remain unchanged.
-      Expansion outside DP-7 requires separate recorded authority."
-    A3-3 "P-S4 through P-S8 are RE-ADOPTED for ECOS-E. All opening review
-      obligations, evidence obligations and authority controls remain active."
-    A3-4 "Delegated Provider Substrate posture is inherited as
-      Implemented + Demonstrated and not Operational. Operational claims must
-      be earned through tranche evidence. Stream D owns posture assessment and
-      posture promotion evidence."
-    A3-5 "P-6 is ADOPTED into Stream F. Stream F shall disposition: Adopt,
-      Defer, Re-Scope, Reject — with recorded rationale."
-    A3-6 "Dependency-declaration concerns (DE-2 / DE-3) are ADOPTED as Contract
-      Evolution Ledger items. No declaration-format decision is authorised by
-      this opening. Architecture-impacting decisions remain ADR matters."
-DECOR anchor: DECOR-ECOS.6 (ECOS-E Tranche Activation)
-Charter provenance: TIER-1 (`ECOS-D/SUCCESSOR_TRANCHE_CHARTER.md`, APPROVED WITH
-  AMENDMENTS E-A1…E-A7; charter status at consumption: DRAFT / NOT APPROVED)
-Predecessor: ECOS-CORE — CLOSED 2026-11-05 (disposition SUCCESSFUL);
-  evidence: `.fugue/history/ECOS-ecosystem-expansion/ECOS-CORE/closure-record.md`
-  L6–8; closure authority AD-ECOS-CORE-CLOSE-01 (`closure-authority-record.md`)
-Location (programme records): .fugue/history/ECOS-ecosystem-expansion/ECOS-E/
-Results location: tests/results/ECOS/ECOS-E/
+Tranche: ECOS-F Tranche A
+Megatranche/Branch: ECOS (ECOS-ecosystem-expansion)
+Formal name: ECOS-F Tranche A — Implementation Delivery (Lattice Record Foundation)
+Opened: 2026-11-18
+DECOR anchor: DECOR-ECOS.7 (ECOS-F Tranche A Activation)
+Charter provenance: TIER-1 consumed (ECOS-E/SUCCESSOR_TRANCHE_CHARTER.md —
+  DRAFT/NOT APPROVED, planning evidence; mandate evolved under ECOS-F
+  authority chain ACA-02…ACA-12) + charter-of-record
+  ECOS-F/ECOS-F-TRANCHE-A-charter.md APPROVED by TA-01 D-4
+Predecessor: ECOS-E — CLOSED 2026-11-06; evidence:
+  .fugue/state/ecos/prior-tranche.md;
+  .fugue/history/ECOS-ecosystem-expansion/ECOS-E/ECOS-E-PROGRAMME-CLOSURE-ACT.md
+  + ratification-record.md (RATIFIED FOR CLOSURE)
+Location (programme records): .fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-A/
+Results location: .fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-A/results/
+```
+
+Authority grants (verbatim sources in the session log §5):
+
+```text
+A1 pause lifts: none required — no inherited pause names this opening; all
+  inherited pauses carry forward unlifted
+A2 opening authorisation: TA-01 D-2 — "The Authority hereby opens: ECOS-F
+  Tranche A" (exercising ACA-07 D-9/D-10)
+A3 precondition decisions: TA-01 D-4 — "The proposed Tranche A Charter is
+  approved." (with CC-1…CC-5) — resolves P12, the only non-MET precondition
+```
 
 ## Entry Preconditions (five-state)
 
-| # | Precondition | State | Evidence / Resolution (A3) |
+| # | Precondition | State | Evidence / Resolution |
 |---|---|---|---|
-| 1 | ECOS programme OPEN | MET | `programme-charter.md` §1 (opened 2026-10-15) |
-| 2 | ECOS-CORE / ECOS-HELLO CLOSED | MET | `ECOS-CORE/closure-record.md` L6–8; `prior-tranche.md` |
-| 3 | ADR-0101…0106 ACCEPTED FOR OPERATIONAL USE | MET | `prior-tranche.md` §Capability Summary (Compliance Register, AD-ECOS-CORE-CLOSE-01) |
-| 4 | Shared Understanding Inputs RECORDED | MET | six records in `ECOS-E/` (ai-provider-model, memory-provider-model, provider-family-model, provider-origin-governance-model, core-provider-philosophy, shared-library-registry-object-topology) |
-| 5 | Startup state refreshed | MET | `.fugue/state/ecos/startup-report.md` (2026-11-05, fugue-startup v1.3) |
-| 6 | Charter evaluation by authority | MET | A3-1 — APPROVED WITH AMENDMENTS (E-A1…E-A7) |
-| 7 | Opening authority verbatim | MET | A2 (recorded above) |
-| 8 | DP-7 boundary decision | MET | A3-2 — RE-AFFIRMED unchanged |
-| 9 | P-S4–P-S8 re-adoption | MET | A3-3 — RE-ADOPTED for ECOS-E |
-| 10 | Substrate posture ownership | MET | A3-4 — inherited Demonstrated; Stream D owns posture assessment/promotion |
-| 11 | P-6 routed-item disposition | MET | A3-5 — ADOPTED into Stream F |
-| 12 | DE-2/DE-3 dependency-declaration interface | MET | A3-6 — ADOPTED as Contract Evolution Ledger items; no format decision authorised |
+| P1 | Architecture complete | MET | ACA-12 A1; ECOS-F-09 §1 |
+| P2 | ADR estate reconciled | MET | ACA-12 A2; ACA-08/09/10 records |
+| P3 | Authority determinations executed | MET | ACA-12 A3 |
+| P4 | Readiness baseline established | MET | ECOS-F-09 readiness baseline (READY-STATE REGISTER CLEAN) |
+| P5 | Readiness verdict terminal | MET | ACA-12 READY WITH CONDITIONS; charter-bound |
+| P6 | Technology selection analysis complete + validated | MET | technology-selection-analysis-report.md |
+| P7 | Repository created | MET | ~/dev/lattice exists (no source) |
+| P8 | No implementation work commenced | MET | no go.mod, no source files (2026-11-18) |
+| P9 | Charter assembled with conditions | MET | ECOS-F-TRANCHE-A-charter.md §5 |
+| P10 | No active-tranche contradiction | MET | no active-tranche.md in .fugue/state/ecos/ pre-opening |
+| P11 | Opening authority present | MET | ACA-07 D-10 |
+| P12 | Charter approval + verbatim grants | RESOLVED BY AUTHORITY | TA-01 D-2 + D-4 |
 
 ## Standing Pauses Carried Forward
 
-- ADR-RX-01 ("no ADR-RX-01 implementation") — IN FORCE; any lift is its own
-  recorded authority act (debt-register §C1; ECOS-CORE closure-record §Standing Pauses)
-- Post-closure cluster execution/activation/unfencing authority ungranted
-- XM8 freeze discipline — frozen digest `72586f2b…28c6`, census 78F;
-  re-freeze is programme-close owned; no tranche-level refreeze
-- Certified-surface authority requirement for provider-path/transport work
-  (AD-ECOS-D-5-CS-01) — expected tranche activity (ruling E-R9)
-- Deterministic-path byte-identity expectation for transport work
-- DP-7 provider-validation claim boundary (remote Ollama `gemma4:12b`) —
-  RE-AFFIRMED (A3-2)
-- O-R10 consensus-before-arbitration
-- HITL-3 five-fixture reference corpus as parse/IR regression sentinel
-- Federated six-peer-root shape and frozen API surface
-- Protected-area rules (`docs/adr/`, `docs/design/`, `docs/architecture/`
-  approval-gated) — no direct ratification writes authorised by this opening
-- Reserved concerns bound posture claims: Blueprint (U-C5-1 Authority Reserved),
-  NATOS, Identity Correlation, Identity Retirement, Trait Request → Identity
-  Outcome (classified-not-formalised)
+Inherited (unlifted): ADR-RX-01 IN FORCE; post-closure cluster
+execution/activation/unfencing authority ungranted; xm8 freeze discipline
+(digest `72586f2b8f29d366dfcd8aa7b3124073ee8faaf4d2ca0a16b8642acaada328c6`);
+HITL-3 five-fixture parse/IR regression sentinel; O-R10
+consensus-before-arbitration; certified-surface authority requirement for
+ECOS provider-path/transport work (does not bind independent Lattice record
+work); deterministic-path byte-identity expectation; federated six-peer-root
+shape (ECOS platform side); protected-area rules.
+
+Created at activation (TA-R3): Discovery, Understanding, Governance Runtime,
+Collections, Relationships, Federation, Mesh, Placement, Recovery, Background
+Re-Evaluation — binding until the assertion persistence path is proven.
 
 ## Authority Context (FM-M3 — informational)
 
-Recorded verbatim at opening by the authority (figurativelycthulhu):
-
-1. **ECOS-E Is The First Real Consumer Tranche.** The first substantial consumer
-   of the accepted ECOS platform — not the next architecture tranche. The burden
-   of proof within ECOS-E is "Why can this not be achieved using the accepted
-   platform?" rather than "How should the platform change?" Platform change is
-   the exception; platform consumption the default.
-2. **Provider Implementations Are Evidence Sources.** Ollama, llama.cpp, vLLM,
-   OpenAI-Compatible endpoints, Exo, Unsloth are evidence sources for
-   understanding provider behaviour — not a catalogue-building objective. The
-   objective is understanding what providers are, expose, and require:
-   capabilities, traits, metadata, resources, selection requirements useful
-   beyond any individual implementation.
-3. **The Provider Is More Important Than The Engine.** Likely trap: design
-   engine first. Authority intent: provider object models drive engine
-   specialisation, not the reverse. Engines remain largely aligned with
-   ADR-0093 / EBA-P; provider families reveal where specialisation is actually
-   required.
-4. **Capability And Trait Discovery Remain Primary.** No large speculative
-   taxonomies up front. Preferred order: Observation → Classification →
-   Validation → Standardisation, not Speculation → Standardisation →
-   Implementation. Capabilities and traits emerge from real providers, real
-   consumers, real execution where practical.
-5. **Core Providers Are Architecturally Ordinary.** Core providers are not a
-   second provider architecture. Standard-library providers participate in
-   identity, manifest, capabilities, traits, admission, resolution, provenance
-   using the same fundamental model as any other provider. The distinction is
-   primarily origin, distribution, governance posture, trust expectations — not
-   architectural structure.
-6. **Memory Is A Behaviour, Not A Storage Technology.** Begin from memory
-   behaviour, not storage-product selection. Redis, SQLite, S3, Azure Blob,
-   Filesystem Storage are implementation candidates, not definitions of memory.
-   Avoid coupling memory to database/filesystem/object store/cache too early;
-   understand behaviour, scope, persistence, visibility, replay first.
-7. **ECOS-I Exists Intentionally.** ECOS-E records architectural pressure,
-   gaps, questions and evidence without being obligated to resolve them. Where
-   an issue appears architectural: capture it, validate it, route it.
-8. **Success Is Not Provider Count.** Success is whether the accepted platform
-   can host real AI Providers and real Memory Providers — discovered, admitted,
-   selected, governed, executed. A smaller number of deeply understood
-   providers is preferred over a larger number of superficially integrated
-   providers.
-9. **Long-Term Programme Direction.** Progression remains ECOS-E (Cognition &
-   Memory) → ECOS-F (Knowledge & Content) → ECOS-G (Data & Flow) → ECOS-H
-   (Identity & Trust) → ECOS-I (Architecture Pass 2). ECOS-E produces findings
-   useful to successor tranches, not optimised solely for local objectives.
-
-Recorded interpretation: **Provider Expansion First. Architectural Change Last.
-Evidence Before Escalation. Consumption Before Modification.**
+No additional authority context captured beyond TA-01 at opening execution;
+review remains open. Plain-language purpose: prove the Lattice record path —
+contract → generated type → filesystem provider → persist → retrieve →
+validate → integration test — excluding everything above it.
 
 ## Transition Confidence
 
-Score: 75 (MEDIUM — top of band)
-Reason: Tier-1 charter consumed (+15); explicit predecessor closure evidence
-(+15); verbatim authority grants complete A1/A2/A3 (+10); all entry
-preconditions MET with evidence (+15); consistent lineage charter ↔ predecessor
-rulings ↔ map (+10); startup state agrees with repository signals (+10) = 75.
-Not rated HIGH (80+): the Tier-1 charter stood at DRAFT/NOT APPROVED at
-consumption and its operative content (E-A1…E-A7, DECOR-ECOS.6) was established
-by in-session authority acts rather than pre-existing documents; no
-contradictions were detected, but the evidence base is single-session.
+```text
+Score: 75 (HIGH)
++15 TIER-1 charter · +15 predecessor closure evidence · +10 verbatim grants
+· +15 preconditions 12/12 · +10 consistent lineage · +10 state agrees
+Surfaced (no deduction): TIER-1 draft-charter scope divergence
+(ECOS-platform providers → independent Lattice) — non-authoritative
+planning artefact superseded by ECOS-F's recorded authority chain; opening
+authority governs.
+```
