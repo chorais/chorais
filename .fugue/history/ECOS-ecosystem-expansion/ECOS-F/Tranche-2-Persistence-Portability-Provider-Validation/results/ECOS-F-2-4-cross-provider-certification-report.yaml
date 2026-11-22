@@ -1,0 +1,90 @@
+# ECOS-F:2:4 — Cross-Provider Certification Report (D-1)
+#
+# DERIVED EVIDENCE — certification posture assembled from the
+# machine-measured artefacts listed under derived_from. No verdict in this
+# file was hand-measured; the machine artefacts are the authoritative
+# measurement records (IC-5).
+#
+# Certification-framework agreement basis (AC10): the ECOS-F:1 certification
+# matrix (cmd/certify — register linkage, index, validator, provider,
+# path, regeneration, error taxonomy, drift) executes against the certified
+# filesystem baseline, which remains the ECOS-F:1 baseline provider; its
+# provider surface (validator <-> provider verdict, rule identity and
+# byte-identical round trip per fixture) is provider-parameterised through
+# certify.Config.ProviderOpen (ECOS-F:2:1 AC7). Corpus-wide certification-
+# framework agreement for sqlite and postgres is measured through the
+# provider-neutral conformance harness, which executes the same generated
+# validator, index and fixture corpus through store.Store with the same
+# expectations (verdict, ET class, rule identity, byte-identity). The
+# taxonomy probe surface is filesystem-mechanism-specific by design (it
+# corrupts stored bytes at the filesystem layer) and is not reattributed to
+# other providers.
+
+work_unit: ECOS-F:2:4
+deliverable: D-1 Cross-Provider Certification Report
+generated: 2026-11-19
+evidence_class: derived
+derived_from:
+  - results/ECOS-F-2-4-certification-report.yaml
+  - results/ECOS-F-2-4-filesystem-conformance.yaml
+  - results/ECOS-F-2-4-sqlite-conformance.yaml
+  - results/ECOS-F-2-4-postgres-conformance.yaml
+  - results/ECOS-F-2-4-equivalence-filesystem-sqlite.yaml
+  - results/ECOS-F-2-4-equivalence-cross-report.yaml
+
+certification_matrix:
+  framework: cmd/certify (ECOS-F:1 WP-07 framework, provider-parameterised)
+  baseline_provider: filesystem (ECOS-F:1 certified baseline)
+  result: PASS
+  surfaces:
+    register_linkage: PASS
+    index: PASS
+    validator: PASS
+    provider: PASS
+    path: PASS
+    regeneration: PASS
+    error_taxonomy: PASS
+    drift: PASS
+  source: results/ECOS-F-2-4-certification-report.yaml
+
+provider_certification:
+  - provider: filesystem
+    status: CERTIFIED (ECOS-F:1 baseline; ECOS-F:2:1 D-7 tranche baseline)
+    conformance: PASS 11/11
+  - provider: sqlite
+    status: CERTIFIED (ECOS-F:2:2 D-2)
+    conformance: PASS 11/11
+  - provider: postgres
+    status: CERTIFIED (ECOS-F:2:3 D-2)
+    conformance: PASS 11/11
+
+certification_framework_agreement:
+  statement: >
+    the certification framework's provider surface (one validation
+    authority: validator verdict, contracted rule identity, ET-1 fail-closed
+    classification, byte-identical round trip) agrees corpus-wide for every
+    certified provider, measured through the conformance harness over the
+    same generated corpus
+  evidence: equivalence matrix (3/3 pairs agree: true; 11/11 per run)
+  source: results/ECOS-F-2-4-equivalence-cross-report.yaml
+
+chain_validation:
+  chain: >
+    Canonical Contract Register -> Generated Types -> Generated Validators
+    -> Generated Fixtures -> Certification Framework
+  satisfied_by: [filesystem, sqlite, postgres]
+  provider_specific_interpretation: none detected
+
+verification:
+  build: PASS
+  vet: PASS
+  test: PASS (internal/store/postgres executed live against PostgreSQL 15.18)
+  contract_freeze: INTACT (regeneration gate PASS; zero contract artefact changes)
+
+conclusion: >
+  The implemented persistence architecture is certified, characterised and
+  bounded at tranche scope: all three certified providers satisfy the same
+  contract-derived certification framework without provider-specific
+  interpretation, and all remaining persistence capabilities are explicitly
+  known and recorded (see outstanding-persistence-capabilities register,
+  lattice/docs/providers/).

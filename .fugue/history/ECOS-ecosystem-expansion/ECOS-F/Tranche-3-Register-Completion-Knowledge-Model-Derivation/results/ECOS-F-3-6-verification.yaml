@@ -1,0 +1,93 @@
+# ECOS-F:3:6 — Verification Artefact (D-7 results artefact, IC-5)
+# Machine-readable record of the verification battery and determinism
+# corroboration for ECOS-F:3:6.
+
+artefact: ECOS-F-3-6-verification
+work_unit: ECOS-F:3:6
+generated: "2026-11-19"
+repository: /Users/calum.shaw-mackay/dev/lattice
+
+gates:
+  regeneration:
+    command: go run ./cmd/registergen
+    result: OK
+  regeneration_gate:
+    command: go run ./cmd/registergen -verify
+    result: PASS
+    detail: empty diff — regenerated artefacts identical to repository
+  build:
+    command: go build ./...
+    result: PASS
+  vet:
+    command: go vet ./...
+    result: PASS
+  tests:
+    command: go test ./...
+    result: PASS
+    packages_ok:
+      - internal/assertion
+      - internal/certify
+      - internal/harness
+      - internal/identity
+      - internal/restart
+      - internal/store/fs
+      - internal/store/postgres
+      - internal/store/sqlite
+      - tests
+  certification:
+    command: go run ./cmd/certify
+    result: PASS
+    detail:
+      register: "revision 6, 43 classes declared"
+      register_linkage: PASS
+      index: "11 entries — PASS — no orphans"
+      regeneration: PASS
+      error_taxonomy: "PASS — ET-1 fail closed / ET-2 explicit degradation"
+      path: "PASS — admission, retrieval, supersession, preservation"
+      drift: "PASS — no information outside the Register"
+      fixtures: "11/11 PASS (1 positive + 10 negative probes)"
+
+register_validation:
+  revision_declared: 6
+  supported_revisions: [1, 2, 3, 4, 5, 6]
+  class_distribution:
+    implemented: 1
+    field_level_derived: 41
+    determined: 1
+    class_level_staged: 0
+    total: 43
+  staged_classes_repo_wide: 0
+  verification_method: "grep across contracts/families/*.yaml after regeneration"
+
+determinism_corroboration:
+  note: >-
+    repository untracked in git; drift corroborated by regeneration-gate
+    empty diff plus content hashes rather than a VCS diff
+  method:
+    - regeneration gate empty-diff result
+    - content hashes below
+  hashes_md5:
+    contracts/register.yaml: f57f24eea94ea0ddb584a9eef71fb5cb
+    contracts/families/ff-evolution-maturity-dissonance.yaml: 486fbdd6a023e352b0b2bc90c44f6769
+    docs/contracts/generated/FA-ASSERTION.md: 8a0bc085b65a6b0343aa57adae3310fc
+    docs/contracts/generated/crosswalk.md: 272214ce54fce52371edb873a9b6f3eb
+    docs/contracts/generated/manifest.md: 2148393f47ea0dd625caf5e33e7bc1e4
+
+ic5_discipline:
+  results_captured: true
+  artefacts:
+    - results/ECOS-F-3-6-derivation-manifest.yaml
+    - results/ECOS-F-3-6-verification.yaml
+  work_unit_reports:
+    - ECOS-F-3-6-clarification-determination-record.md
+    - ECOS-F-3-6-evolution-derivation-report.md
+    - ECOS-F-3-6-maturity-derivation-report.md
+    - ECOS-F-3-6-dissonance-derivation-report.md
+    - ECOS-F-3-6-register-amendment-record.md
+    - ECOS-F-3-6-regeneration-certification-report.md
+    - ECOS-F-3-6-execution-record.md
+
+standing_pauses:
+  sd_1: preserved
+  mesh_federation_pauses: preserved
+  adr_write_gate: respected — no ADR amended

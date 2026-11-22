@@ -1,0 +1,76 @@
+# ECOS-F:3:4 — Verification Results (D-7 results artefact, IC-5)
+# Machine-readable verification record for the F-B Governance, Trust,
+# Bridge & FABRIC cohort derivation.
+
+artefact: ECOS-F-3-4-verification
+work_unit: ECOS-F:3:4
+generated: "2026-11-19"
+repository: /Users/calum.shaw-mackay/dev/lattice
+
+gates:
+  - gate: generation
+    command: go run ./cmd/registergen
+    result: OK
+  - gate: regeneration
+    command: go run ./cmd/registergen -verify
+    result: PASS (empty diff)
+  - gate: build
+    command: go build ./...
+    result: PASS
+  - gate: vet
+    command: go vet ./...
+    result: PASS
+  - gate: tests
+    command: go test ./...
+    result: PASS
+    packages_passing:
+      - internal/assertion
+      - internal/certify
+      - internal/harness
+      - internal/identity
+      - internal/restart
+      - internal/store/fs
+      - internal/store/postgres
+      - internal/store/sqlite
+      - tests
+  - gate: certification
+    command: go run ./cmd/certify
+    result: PASS
+
+certification_detail:
+  register_revision: 4
+  classes_declared: 43
+  register_linkage: PASS
+  index: "11 entries — PASS — complete, no orphans"
+  regeneration: "PASS — diff empty against the repository"
+  error_taxonomy: "PASS — ET-1 fail closed and ET-2 explicit degradation type-distinguishable"
+  path: "PASS — admission, retrieval, supersession, preservation certified"
+  drift: "PASS — no information outside the Register"
+  fixtures: "11/11 PASS — 1 positive admitted; 10 negatives fail closed for expected rule identities"
+
+derivation_status_distribution:
+  field_level_implemented: 1
+  field_level_derived: 25
+  class_level_staged: 16
+  determined_no_derivation: 1
+  total: 43
+
+drift:
+  repository_drift: none reported
+  generated_artefacts_hand_edited: none
+  provider_verdicts_match_validator: true
+
+compatibility:
+  supported_revisions: [1, 2, 3, 4]
+  persisted_revision_1_records: conformant
+  persisted_revision_2_records: conformant
+  persisted_revision_3_records: conformant
+  certified_restart_posture_preserved: true
+
+scope_boundaries_held:
+  implementation_added: none
+  providers_modified: none
+  contracts_amended: none
+  envelope_structures_amended: none
+  unrelated_families_modified: none
+  fa_assertion_generation_surface: unchanged (sole implemented class)

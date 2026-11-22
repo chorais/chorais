@@ -1,0 +1,84 @@
+# ECOS-F:2:6 — Record Integrity Inventory (D-8)
+# Governance manifest produced during ECOS-F:2:6 execution (2026-11-19).
+# Counts below were verified by directory inspection at execution time.
+# Machine-measured certification outcomes remain those recorded in the
+# ECOS-F-2-1..2-5 artefacts produced by cmd/conformance, cmd/certify and
+# cmd/restartcheck; this manifest is NOT a machine-measured claim.
+
+tranche: ECOS-F:2
+work_unit: ECOS-F:2:6
+generated: "2026-11-19"
+generator: "ECOS-F:2:6 execution (governance activity; hand-assembled manifest, inspection-verified)"
+
+record_inventory:
+  commissions: 7
+  commission_files:
+    - ECOS-F-2-0-planning-and-charter-assembly-commission.md
+    - ECOS-F-2-1-provider-conformance-harness-equivalence-specification-commission.md
+    - ECOS-F-2-2-sqlite-persistence-provider-commission.md
+    - ECOS-F-2-3-postgresql-persistence-provider-commission.md
+    - ECOS-F-2-4-cross-provider-certification-equivalence-report-commission.md
+    - ECOS-F-2-5-ca-1-restart-re-read-validation-commission.md
+    - ECOS-F-2-6-inheritance-disposition-records-closure-readiness-commission.md
+  execution_records: 6
+  execution_record_files:
+    - ECOS-F-2-1-execution-record.md
+    - ECOS-F-2-2-sqlite-persistence-provider-execution-record.md
+    - ECOS-F-2-3-postgresql-persistence-provider-execution-record.md
+    - ECOS-F-2-4-cross-provider-certification-equivalence-report-execution-record.md
+    - ECOS-F-2-5-ca-1-restart-re-read-validation-execution-record.md
+    - ECOS-F-2-6-inheritance-disposition-records-closure-readiness-execution-record.md
+  dispositions: 5
+  disposition_files:
+    - ECOS-F-2-1-provider-conformance-harness-equivalence-specification-disposition.md
+    - ECOS-F-2-2-sqlite-persistence-provider-disposition.md
+    - ECOS-F-2-3-postgresql-persistence-provider-disposition.md
+    - ECOS-F-2-4-cross-provider-certification-equivalence-report-disposition.md
+    - ECOS-F-2-5-ca-1-restart-re-read-validation-disposition.md
+  pending_dispositions:
+    - work_unit: ECOS-F:2:6
+      note: "expected — disposition is the next authority act"
+
+deliverables:
+  ECOS-F-2-6:
+    D-1: ECOS-F-2-6-inheritance-disposition-register.md
+    D-2: ECOS-F-2-6-open-items-register.md
+    D-3: ECOS-F-2-6-closure-readiness-assessment.md
+    D-4: ECOS-F-2-6-tranche-record-integrity-assessment.md
+    D-5: ECOS-F-2-6-successor-tranche-preparation-review.md
+    D-6: ECOS-F-2-6-closure-recommendation.md
+    D-7: ECOS-F-2-6-reconciliation-package.md
+    D-8: results/ECOS-F-2-6-record-integrity-inventory.yaml
+
+results_artefacts:
+  total: 21
+  by_work_unit:
+    ECOS-F-2-1: 2
+    ECOS-F-2-2: 3
+    ECOS-F-2-3: 3
+    ECOS-F-2-4: 8
+    ECOS-F-2-5: 5
+  machine_measured: 20
+  governance_manifests: 1
+
+verification_run_2026-11-19:
+  # Machine-measured during ECOS-F:2:6 execution (lattice repo)
+  regeneration_gate: "PASS (empty diff)"
+  build: PASS
+  vet: PASS
+  cmd_certify: "CERTIFICATION PASS (register revision 1 unchanged; linkage PASS; index 11/11; regeneration PASS; taxonomy PASS; path PASS; drift PASS; fixtures 11/11)"
+  provider_modifications: none
+  contract_amendments: none
+
+inheritance_disposition_summary:
+  IC-1: "OPEN — DEFERRED, ROUTED ONWARD (contract-capable activity)"
+  IC-2: "OPEN — CARRIED, ROUTED ONWARD (future authority review; no observations surfaced)"
+  IC-3: "OPEN — CARRIED, ROUTED ONWARD (contract-capable activity)"
+  IC-4: "OPEN — CARRIED, ROUTED ONWARD (contract-amendment path only)"
+  IC-5: "VERIFIED — COMPLIANT ACROSS TRANCHE (standing discipline)"
+  CA-1: "CLOSED (ECOS-F:2:5 D-2)"
+
+state_mirrors:
+  active_tranche: "consistent as of refresh 24; refresh 25 = this act's write point"
+  registry: "consistent as of refresh 24; refresh 25 = this act's write point"
+  contradiction_found: false

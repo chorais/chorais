@@ -95,3 +95,44 @@ Entries are added or amended only when a ratified ADR creates or amends a
 contract class, and recording occurs at the then-current Register
 Reconciliation Act. Last reconciliation: 2026-11-13 (Register
 Reconciliation Act 2026-11).
+
+---
+
+## Addendum 2026-11-18 — WP-04 Field-Level Production Commencement (recording only)
+
+Recorded at ECOS-F Tranche A WP-04 (ADR-0140 Contract Foundation;
+TA-01 D-6). This addendum records; it creates no class and amends no
+existing entry.
+
+- An implementation-side Canonical Contract Register now exists in the
+  independent Lattice repository (`~/dev/lattice/contracts/register.yaml`
+  plus `contracts/families/`), derived from this governance Register's
+  class inventory and from the owning ADR responsibility tables. It
+  remains a derived artefact under ADR-0140 Determination 11; divergence
+  resolves to the record.
+- **FA-ASSERTION** has been promoted to field-level implemented within
+  the implementation Register: full ADR-0116 D-3 responsibility grade
+  (14 fields) plus Visibility Classification (ADR-0140 D2-3,
+  reference-carrying, value source ADR-0127). Generated types,
+  layer-1 validator, positive and negative fixtures and a regeneration
+  gate exist and pass (`go test ./...`; gate diffs empty).
+- All other classes remain class-level staged with tracked staging
+  references CCR-STAGE-1..42 (CC-4 discipline); residual field-level
+  derivation is owed to register production (D2-2), gated by TA-01 D-7
+  exclusions and standing pauses. CC-2 is satisfied at **foundation
+  grade**; full field-level production for the staged classes is
+  surfaced to the Authority as outstanding, not silently absorbed.
+- The full class ↔ owning record ↔ derivation-source crosswalk (CC-3
+  input) is generated at `~/dev/lattice/docs/contracts/generated/crosswalk.md`.
+- Label collision reminder: family **F-F** (ADR-0140; Evolution,
+  Maturity & Dissonance, ACA-09 annotation) is distinct from the
+  **Fabric Family** classes FF-A/FF-B/FF-C (ADR-0142/ADR-0143) recorded
+  above. The implementation Register records the fabric classes under a
+  separate `FABRIC` family with generation deferred (federation/mesh
+  standing pause).
+- Provenance deviation recorded at WP-04: generated artefacts carry no
+  wall-clock timestamp (byte-determinism for the regeneration gate);
+  determinism over the WP-02 §4.2 `generated-at` field.
+
+This addendum is annotation-only (RRA-01 discipline; no new
+architecture introduced).

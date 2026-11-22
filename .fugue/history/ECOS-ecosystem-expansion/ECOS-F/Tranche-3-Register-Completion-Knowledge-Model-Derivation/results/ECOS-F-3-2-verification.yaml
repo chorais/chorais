@@ -1,0 +1,66 @@
+# ECOS-F:3:2 — Verification Results (D-7 results artefact, IC-5)
+# Verification battery executed against the lattice repository after the
+# F-A cohort derivation, register revision bump and regeneration.
+
+artefact: ECOS-F-3-2-verification
+work_unit: ECOS-F:3:2
+generated: "2026-11-19"
+repository: /Users/calum.shaw-mackay/dev/lattice
+
+verification:
+  - check: generation
+    command: go run ./cmd/registergen
+    outcome: "GENERATION: OK"
+  - check: regeneration gate
+    command: go run ./cmd/registergen -verify
+    outcome: "PASS (empty diff)"
+    significance: >-
+      Checked-in generated artefacts are exactly Register-derived output —
+      no hand-edits, no drift (WP-04 AC12). Crosswalk staged count 42 → 35;
+      new derived-classes section lists CCR-STAGE-1..7 (total 7).
+  - check: build
+    command: go build ./...
+    outcome: PASS
+  - check: vet
+    command: go vet ./...
+    outcome: PASS
+  - check: tests
+    command: go test ./...
+    outcome: >-
+      PASS — all packages ok (assertion, certify, harness, identity,
+      restart, store/fs, store/postgres, store/sqlite, tests)
+  - check: certification
+    command: go run ./cmd/certify
+    outcome: >-
+      CERTIFICATION: PASS — register revision 2; 43 classes declared;
+      index 11 entries complete no orphans; regeneration empty diff;
+      error taxonomy ET-1/ET-2 distinguishable; path (admission,
+      retrieval, supersession, preservation) certified; drift none;
+      fixture matrix 11/11 PASS (positive accepted/admitted; 10 negatives
+      rejected with contracted rule identities)
+
+revision_compat:
+  positive_fixture_revision: 2
+  supported_revisions: [1, 2]
+  revision_1_fixtures: "still valid (supported) — persisted rev-1 records remain contract-valid"
+  version_violation_fixture: "revision 99 still rejected (E-VERSION)"
+  restart_posture: >-
+    ECOS-F:2 certified restart/re-read behaviour survives the register
+    revision bump.
+
+certification_scope_note: >-
+  Certification remains FA-ASSERTION-based (the single generated class).
+  The seven derived classes carry complete field-level derivations but are
+  not generated; no fixture or validator surface exists for them — recorded
+  deferral posture (CC-4), not a certification gap.
+
+lattice_mutations:
+  - lattice/contracts/register.yaml (revision 1 → 2; supported_revisions [1, 2])
+  - lattice/contracts/families/fa-knowledge.yaml (7 entries promoted to field-level-derived; 93 fields, 32 invariants; header comment updated)
+  - lattice/internal/registergen/generate.go (truthfulness amendment — data-driven derivation prose; emitClassDoc revision example)
+  - lattice/internal/certify/certify_test.go (revision assertion follows live register)
+  - regenerated artefacts: internal/contract/gen/latticecontracts_gen.go; docs/contracts/generated/FA-ASSERTION.md, manifest.md, crosswalk.md; tests/fixtures/generated/*
+
+read_only_surfaces:
+  - chorais/docs/adr/* (owning ADRs cited, never modified)
+  - ECOS-F:3:1 governance artefacts (not amended)

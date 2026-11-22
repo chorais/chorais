@@ -5,7 +5,7 @@ description: Reconcile an active tranche approaching closure — verify declared
 
 # Fugue Reconcile
 
-**Version: 1.2**
+**Version: 1.3**
 
 ## Purpose
 
@@ -746,6 +746,14 @@ Before completing, verify:
   mirrors, every row cited.
 - Every declared item dispositioned (five-state taxonomy) with
   `path + locator` evidence.
+- DECOR five-section conformance verified (decor-model §3/§9 — FM-M6-T1):
+  the tranche DECOR carries explicit Design / Extensions / Constraints /
+  Opportunities / Risks sections, every category is dispositioned, and no
+  category is absent. For pre-v1.9 legacy-shaped DECORs, record the lens
+  mapping (Mandate + Exit Expectations → Design; Routed Items +
+  Obligations → Extensions; Constraints + Pauses → Constraints) and flag
+  the missing Risks/Opportunities surfaces as an observation for §7
+  mutation — not a retrospective rewrite.
 - Deferred items routed with evidence-backed destinations; unknowns recorded.
 - UNDECLARED outputs surfaced; disposition grants captured verbatim.
 - `reconciliation-report.md` created in the tranche's programme records
@@ -803,6 +811,19 @@ unexercised tech-lead authority decision.
 ---
 
 ## Changelog
+
+## v1.3 — DECOR five-section conformance check (FM-M6-T1) (2026-11-19)
+
+- Applied the DECOR Model Conformance methodology tranche FM-M6-T1
+  (authority record: `.fugue/history/governance/FM-M6/FM-M6-T1/FM-M6-T1-AUTHORITY-RECORD.md`).
+- Validation Checklist extended: reconciliation now verifies the tranche
+  DECOR carries the five sections of `fugue-governance/decor-model.md`
+  §3 and that every category is dispositioned (§9 — no category omitted).
+- For legacy-shaped DECORs (pre five-section template), the lens mapping
+  is recorded and the absent Risks/Opportunities surfaces are flagged as
+  observations for §7 mutation — reconciliation never rewrites the DECOR.
+- Consistent with fugue-tranche-open v1.9, which generates five-section
+  tranche DECORs.
 
 ## v1.2 — Programme registry consult (FM-M5-APPLICATION-02) (2026-11-03)
 

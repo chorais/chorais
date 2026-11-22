@@ -1,0 +1,79 @@
+provider: sqlite
+manifest_storage: /tmp/lattice-restart-sqlite
+process_restart: persist and verify executed in separate OS processes
+verified_at: "2026-11-19T13:34:59Z"
+positives:
+    - file: assertion-positive-full.yaml
+      class: FA-ASSERTION
+      id: asrt-positive-001
+      sha256: 5969bce850ad16a727bff9e993a7bad987b993e043bb455119a7b3a6a329cfc0
+      exists_after_restart: true
+      retrieved: true
+      byte_identical: true
+      sha256_match: true
+      contract_valid: true
+      pass: true
+negative_retries:
+    - file: negative-unknown-field.yaml
+      expected_rule: E-UNKNOWN-FIELD
+      class: ET-1
+      rule: E-UNKNOWN-FIELD
+      pass: true
+    - file: negative-missing-required.yaml
+      expected_rule: E-MISSING-REQUIRED
+      class: ET-1
+      rule: E-MISSING-REQUIRED
+      pass: true
+    - file: negative-cardinality.yaml
+      expected_rule: E-CARDINALITY
+      class: ET-1
+      rule: E-CARDINALITY
+      pass: true
+    - file: negative-ref-untyped.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: negative-ref-wrong-type.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: negative-ref-embedding.yaml
+      expected_rule: E-REF-TYPING
+      class: ET-1
+      rule: E-REF-TYPING
+      pass: true
+    - file: negative-enum-violation.yaml
+      expected_rule: E-ENUM-MEMBERSHIP
+      class: ET-1
+      rule: E-ENUM-MEMBERSHIP
+      pass: true
+    - file: negative-malformed-value.yaml
+      expected_rule: E-MALFORMED-VALUE
+      class: ET-1
+      rule: E-MALFORMED-VALUE
+      pass: true
+    - file: negative-yaml-profile-alias.yaml
+      expected_rule: E-YAML-PROFILE
+      class: ET-1
+      rule: E-YAML-PROFILE
+      pass: true
+    - file: negative-version-violation.yaml
+      expected_rule: E-VERSION
+      class: ET-1
+      rule: E-VERSION
+      pass: true
+probes:
+    - name: absent
+      expected: retrieve=ET-2, exists=false
+      class: ET-2
+      rule: ""
+      pass: true
+    - name: duplicate
+      expected: persist=ET-1
+      class: ET-1
+      rule: ""
+      pass: true
+pass: true
+failed: 0

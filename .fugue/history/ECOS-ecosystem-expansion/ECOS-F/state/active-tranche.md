@@ -84,3 +84,23 @@ Surfaced (no deduction): TIER-1 draft-charter scope divergence
 planning artefact superseded by ECOS-F's recorded authority chain; opening
 authority governs.
 ```
+
+## Reconciliation Status
+
+```text
+Reconciliation: 2026-11-19 — COMPLETE (report:
+  .fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-A/reconciliation-report.md)
+TA-09 (recorded 2026-11-19): ECOS-F:1 CLOSED WITH CONDITIONS — inheritance
+  register IC-1..IC-5 established; CC-3 SATISFIED; no successor opened;
+  no implementation authorised
+Flagged: WP-08 UNRECORDED and authority-silent (absent from TA-09 D-4 and
+  IC-1..IC-5) — disposition remains open; supplementary authority note
+  recommended (see reconciliation report, Open Decisions)
+State note: Status above remains ACTIVE pending the separate active→prior
+  lifecycle transition (closure step); TA-09 D-5 records the closure
+  determination. Reconciliation does not close.
+TA-09A (2026-11-19): WP-08 SATISFIED BY SUCCESSOR ACTIVITY (M-01); CLOSED
+  for charter/ratification/closure/inheritance review purposes. All planned
+  ECOS-F:1 work units now possess explicit disposition (TA-09A D-4).
+  Reconciliation addendum recorded; confidence +10 (MEDIUM); 0 UNRECORDED.
+```

@@ -1,0 +1,49 @@
+# ECOS-F:3:1 — Baseline Results Artefact Manifest (D-7, IC-5)
+
+artefact: ECOS-F-3-1-audit-manifest
+work_unit: ECOS-F:3:1
+generated: "2026-11-19"
+discipline: IC-5 Results Capture Discipline
+
+records:
+  - deliverable: D-1 Register Audit Report
+    path: ../ECOS-F-3-1-register-audit-report.md
+  - deliverable: D-2 CCR-STAGE Inventory
+    path: ../ECOS-F-3-1-ccr-stage-inventory.md
+  - deliverable: D-3 Dependency Map
+    path: ../ECOS-F-3-1-dependency-map.md
+  - deliverable: D-4 Derivation Readiness Assessment
+    path: ../ECOS-F-3-1-derivation-readiness-assessment.md
+  - deliverable: D-5 Derivation Sequencing Report
+    path: ../ECOS-F-3-1-derivation-sequencing-report.md
+  - deliverable: D-6 Proposed Work Unit Catalogue
+    path: ../ECOS-F-3-1-proposed-work-unit-catalogue.md
+    authority: non-authoritative recommendation
+  - deliverable: D-7 Baseline Results Artefacts
+    paths:
+      - ECOS-F-3-1-register-inventory.yaml
+      - ECOS-F-3-1-verification.yaml
+      - ECOS-F-3-1-audit-manifest.yaml
+  - deliverable: D-8 Execution Record
+    path: ../ECOS-F-3-1-execution-record.md
+    acceptance_criteria: "ECOS-F:3:1-AC1..AC30 accounted — all MET"
+
+verification_summary:
+  regen_gate: "PASS (empty diff)"
+  build: PASS
+  vet: PASS
+  tests: PASS
+  lattice_mutations: none
+
+headline:
+  register_revision: 1
+  classes_total: 43
+  staged: 42
+  staging_refs: "CCR-STAGE-1..42 (1:1)"
+  readiness:
+    ready_for_derivation: 34
+    requires_clarification: 7
+    already_satisfied_no_derivation_owed: 1
+    already_satisfied_implemented: 1
+    blocked: 0
+    superseded: 0

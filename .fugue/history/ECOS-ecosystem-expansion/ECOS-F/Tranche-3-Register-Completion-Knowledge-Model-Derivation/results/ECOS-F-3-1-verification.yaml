@@ -1,0 +1,46 @@
+# ECOS-F:3:1 — Verification Results (D-7 baseline results artefact, IC-5)
+# Read-only verification battery executed against the lattice repository
+# during the register audit. The audit modified no lattice file.
+
+artefact: ECOS-F-3-1-verification
+work_unit: ECOS-F:3:1
+generated: "2026-11-19"
+repository: /Users/calum.shaw-mackay/dev/lattice
+read_only_audit: true
+
+verification:
+  - check: regeneration gate
+    command: go run ./cmd/registergen -verify
+    outcome: "PASS (empty diff)"
+    significance: >-
+      Register unchanged under audit; generated artefacts byte-stable with
+      register revision 1. Confirms the audit consumed generated artefacts
+      without modification (ECOS-F:3:1-AC28 posture).
+  - check: build
+    command: go build ./...
+    outcome: PASS
+  - check: vet
+    command: go vet ./...
+    outcome: PASS
+  - check: tests
+    command: go test ./...
+    outcome: "PASS — all packages ok (assertion, certify, harness, identity,
+      restart, store/fs, store/postgres, store/sqlite, tests)"
+
+audit_evidence:
+  register_files_read:
+    - contracts/register.yaml (94 lines, revision 1)
+    - contracts/families/fa-knowledge.yaml
+    - contracts/families/fb-governance-trust-bridge.yaml
+    - contracts/families/fc-lifecycle-preservation.yaml
+    - contracts/families/fd-discovery-exchange.yaml
+    - contracts/families/fe-observation.yaml
+    - contracts/families/ff-evolution-maturity-dissonance.yaml
+    - contracts/families/post-ratification-fabric.yaml
+  generated_artefacts_read:
+    - docs/contracts/generated/manifest.md
+    - docs/contracts/generated/crosswalk.md
+  corroboration:
+    - "crosswalk.md table: 43 classes, staging refs CCR-STAGE-1..42, total staged 42 — 1:1 with family files"
+    - "manifest.md: only FA-ASSERTION field-level implemented and generated"
+  lattice_mutations: none

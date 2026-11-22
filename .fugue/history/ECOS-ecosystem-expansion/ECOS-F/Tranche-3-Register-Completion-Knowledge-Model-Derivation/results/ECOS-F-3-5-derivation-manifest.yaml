@@ -1,0 +1,193 @@
+# ECOS-F:3:5 — Derivation Manifest (D-7 results artefact, IC-5)
+# Machine-readable record of the F-D Discovery & Exchange + F-E
+# Observation & Health cohort derivation executed against the lattice
+# repository.
+
+artefact: ECOS-F-3-5-derivation-manifest
+work_unit: ECOS-F:3:5
+generated: "2026-11-19"
+repository: /Users/calum.shaw-mackay/dev/lattice
+
+register:
+  files:
+    - contracts/families/fd-discovery-exchange.yaml
+    - contracts/families/fe-observation.yaml
+    - contracts/register.yaml
+  revision_before: 4
+  revision_after: 5
+  supported_revisions: [1, 2, 3, 4, 5]
+  class_count_declared_fd: 6
+  class_count_declared_fe: 3
+  class_count_declared_total: 43
+  class_count_actual_total: 43
+
+derivation_order:
+  # F-D cohort — recorded order follows the accepted dependency model
+  # (ADR flow 0126 → 0127 → 0128 → 0129 → 0130 → 0132); the commission
+  # mandates no order.
+  - order: 1
+    class: FD-DISCOVERY-RESULT-RECORDS
+    staging_ref: CCR-STAGE-24
+    owning_adr: "ADR-0126 D-3/D-2 (Discovery)"
+    fields_derived: 8
+    invariants: 7
+    verbatim_enums: 1
+    grade: derived-doctrine
+    new_typed_targets: 5
+    disclosures:
+      - discovery-request surface has no separate register class; target-class binding recorded-not-enumerated
+  - order: 2
+    class: FD-DISCOVERY-CONTEXT-RECORDS
+    staging_ref: CCR-STAGE-25
+    owning_adr: "ADR-0127 D-7/D-6 (Context)"
+    fields_derived: 32
+    invariants: 8
+    verbatim_enums: 4
+    grade: full
+    new_typed_targets: 16
+    disclosures:
+      - D-7 structures transcribed verbatim at responsibility grade (untyped); structure attribution recorded per field
+      - conditional presence follows the ratified Structure Class discriminator
+  - order: 3
+    class: FD-RANKING-SELECTION-RECORDS
+    staging_ref: CCR-STAGE-26
+    owning_adr: "ADR-0128 D-8/D-3/D-6 (Ranking and Selection)"
+    fields_derived: 31
+    invariants: 8
+    verbatim_enums: 3
+    grade: full
+    new_typed_targets: 3
+    disclosures:
+      - D-8 structures transcribed verbatim at responsibility grade (untyped); structure attribution recorded per field
+      - nine delivery-surface names kept recorded-not-enumerated
+  - order: 4
+    class: FD-DISTRIBUTED-DISCOVERY-RECORDS
+    staging_ref: CCR-STAGE-27
+    owning_adr: "ADR-0129 (Distributed Discovery)"
+    fields_derived: 10
+    invariants: 8
+    verbatim_enums: 0
+    grade: derived-doctrine
+    new_typed_targets: 6
+    disclosures:
+      - participation tokens kept recorded-not-enumerated
+      - federation standing pause preserved
+  - order: 5
+    class: FD-EXCHANGE-RECORDS
+    staging_ref: CCR-STAGE-28
+    owning_adr: "ADR-0130 (Exchange)"
+    fields_derived: 12
+    invariants: 10
+    verbatim_enums: 1
+    grade: derived-doctrine
+    new_typed_targets: 4
+    disclosures:
+      - mesh semantics standing pause preserved
+  - order: 6
+    class: FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS
+    staging_ref: CCR-STAGE-29
+    owning_adr: "ADR-0132 (Re-Evaluation)"
+    fields_derived: 10
+    invariants: 10
+    verbatim_enums: 4
+    grade: derived-doctrine
+    new_typed_targets: 1
+    disclosures:
+      - ACA-10 degraded labels kept recorded-not-enumerated
+  # F-E cohort — recorded order follows the accepted dependency model
+  # (ADR flow 0131 → 0131 → 0138), sequenced after F-D so source-anchoring
+  # targets exist.
+  - order: 7
+    class: FE-ANALYTICS-OBSERVATION-RECORDS
+    staging_ref: CCR-STAGE-30
+    owning_adr: "ADR-0131 D-2/D-3 (Analytics)"
+    fields_derived: 9
+    invariants: 8
+    verbatim_enums: 1
+    grade: derived-doctrine
+    new_typed_targets: 3
+    register_correction: staged derivation_source "ADR-0131 responsibility table" corrected to ADR-0131 D-2/D-3 (OBS-FE-1, disclosed)
+    disclosures:
+      - Source Anchors typed binding open-by-amendment per ACA-09; open posture disclosed
+  - order: 8
+    class: FE-AGGREGATE-OBSERVATION-RECORDS
+    staging_ref: CCR-STAGE-31
+    owning_adr: "ADR-0131 D-8 (Analytics)"
+    fields_derived: 7
+    invariants: 8
+    verbatim_enums: 0
+    disclosed_enum_postures: 1
+    grade: derived-doctrine
+    new_typed_targets: 1
+    disclosures:
+      - Aggregate Product closure not asserted by owning record (OBS-FE-2); carried recorded-not-asserted-closed
+      - no Recorded At field — no composition-timestamp convention ratified; V-D evaluates at consumption time (OBS-FE-3)
+  - order: 9
+    class: FE-HEALTH-RECORDS
+    staging_ref: CCR-STAGE-32
+    owning_adr: "ADR-0138 D-1/R-2 (Health and Operations)"
+    fields_derived: 7
+    invariants: 9
+    verbatim_enums: 1
+    grade: derived-doctrine
+    new_typed_targets: 9
+    register_correction: staged derivation_source "ADR-0138 responsibility table" corrected to ADR-0138 D-1/R-2 (same posture as OBS-FE-1, disclosed)
+    disclosures:
+      - D-10 CAN-observe categories mapped onto register tokens; crystallised mapping disclosed, amendment via owning record
+      - no health-status vocabulary exists or may be minted (ADR-0138)
+      - O-2 new-artefact-class proposal rejected at ratification; Id is derivation-provenance identity, not a class grant
+
+cohort_totals:
+  classes_derived: 9
+  fields: 126
+  invariants: 76
+  verbatim_enums: 15
+  disclosed_enum_postures: 1
+  typed_reference_fields: 28
+  typed_targets: 47
+  typed_targets_cross_family: 26
+  typed_targets_intra_cohort: 5
+  typed_targets_intra_family: 1
+  typed_targets_intra_class: 15
+  register_corrections_disclosed: 2
+
+fd_cohort_totals:
+  classes_derived: 6
+  fields: 103
+  invariants: 51
+  verbatim_enums: 13
+
+fe_cohort_totals:
+  classes_derived: 3
+  fields: 23
+  invariants: 25
+  verbatim_enums: 2
+  disclosed_enum_postures: 1
+
+ic1_position:
+  before: "27/43 derived-or-better; 16 staged; 1 determined"
+  after: "36/43 dispositioned-or-better (35 derived-or-better); 7 staged; 1 determined"
+  remaining_staged: "7 classes, all F-F (evolution, maturity, dissonance)"
+  critical_path: "all four audit-identified critical-path classes remain discharged (S1, S6, S15, S41)"
+
+dependency_baseline:
+  amended: false
+  newly_crystallised_edges_recorded: true
+  cycles_detected: false
+
+observations:
+  - id: OBS-FE-1
+    subject: staged derivation_source "responsibility table" names no ratified artefact (S30, S32)
+    treatment: corrected to actual ratified sources (ADR-0131 D-2/D-3; ADR-0138 D-1/R-2)
+    routing: disclosed in register entries, family header and work-unit reports
+    contract_content_change: none
+  - id: OBS-FE-2
+    subject: aggregate-product set closure not asserted by ADR-0131 D-8
+    treatment: enum carried recorded-not-asserted-closed
+    routing: disclosed in enum_authority and classification basis
+    contract_content_change: none
+  - id: OBS-FE-3
+    subject: no composition-timestamp convention ratified for aggregate records
+    treatment: no Recorded At field introduced for FE-AGGREGATE-OBSERVATION-RECORDS
+    routing: disclosed in classification basis
+    contract_content_change: none

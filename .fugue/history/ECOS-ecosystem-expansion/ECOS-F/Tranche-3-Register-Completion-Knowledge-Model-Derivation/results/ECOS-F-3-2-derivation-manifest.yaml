@@ -1,0 +1,169 @@
+# ECOS-F:3:2 — Derivation Manifest (D-7 results artefact, IC-5)
+# Machine-readable record of the F-A knowledge cohort derivation executed
+# against the lattice repository.
+
+artefact: ECOS-F-3-2-derivation-manifest
+work_unit: ECOS-F:3:2
+generated: "2026-11-19"
+repository: /Users/calum.shaw-mackay/dev/lattice
+
+register:
+  file: contracts/families/fa-knowledge.yaml
+  revision_before: 1
+  revision_after: 2
+  supported_revisions: [1, 2]
+  class_count_declared: 8
+  class_count_actual: 8
+
+derivation_order:
+  - order: 1
+    class: FA-RELATIONSHIP
+    staging_ref: CCR-STAGE-1
+    owning_adr: ADR-0118 D-8
+    fields_derived: 16
+    invariants: 4
+    grade: full
+  - order: 2
+    class: FA-RELATIONSHIP-AGGREGATE
+    staging_ref: CCR-STAGE-2
+    owning_adr: ADR-0139 D-3
+    fields_derived: 6
+    invariants: 4
+    grade: retained-operational
+  - order: 3
+    class: FA-ENGRAM
+    staging_ref: CCR-STAGE-6
+    owning_adr: "ADR-0122 D-5/D-6"
+    fields_derived: 20
+    invariants: 6
+    grade: full
+  - order: 4
+    class: FA-UNDERSTANDING-EVENT
+    staging_ref: CCR-STAGE-7
+    owning_adr: "ADR-0123 D-6/D-2/D-7/D-8"
+    fields_derived: 19
+    invariants: 5
+    grade: full
+  - order: 5
+    class: FA-PERSPECTIVE
+    staging_ref: CCR-STAGE-4
+    owning_adr: "ADR-0121 D-2 pos 5/D-7"
+    fields_derived: 9
+    invariants: 4
+    grade: full
+  - order: 6
+    class: FA-LENS
+    staging_ref: CCR-STAGE-5
+    owning_adr: "ADR-0121 D-2 pos 5/D-4"
+    fields_derived: 10
+    invariants: 5
+    grade: full
+  - order: 7
+    class: FA-COLLECTION
+    staging_ref: CCR-STAGE-3
+    owning_adr: "ADR-0125 D-6/D-7"
+    fields_derived: 13
+    invariants: 4
+    grade: full
+
+totals:
+  classes_promoted: 7
+  fields_derived: 93
+  invariants_derived: 32
+  staged_classes_before: 42
+  staged_classes_after: 35
+  field_level_implemented: 1
+  field_level_derived: 7
+  class_level_staged: 35
+
+enumerated_sets:
+  - field: Relationship Acceptance State
+    authority: ADR-0118 D-8 acceptance ladder
+  - field: Relationship Lifecycle
+    authority: ADR-0118 D-8 lifecycle stages
+  - field: Relationship Classification
+    authority: ADR-0118 D-8
+  - field: Lens/Perspective Lifecycle
+    authority: "ADR-0121 D-7 pos 1 (six-state)"
+  - field: Engram Preservation Mode
+    authority: ADR-0122 D-6
+  - field: Engram Materialisation
+    authority: "ADR-0122 D-6 (lowercase verbatim)"
+  - field: Engram Reconstructability
+    authority: "ADR-0122 D-6 (lowercase verbatim)"
+  - field: Engram Validity
+    authority: ADR-0122 D-6
+  - field: Event Lifecycle
+    authority: "ADR-0123 D-8 (Provisional elevated)"
+  - field: Collection Scope
+    authority: ADR-0125 D-6 (F:8 Addendum A)
+  - field: Collection Membership Rules
+    authority: ADR-0125 D-6 (F:8 Addendum A)
+  - field: Collection Lifecycle
+    authority: ADR-0125 D-7
+
+recorded_not_enumerated:
+  - Relationship Type (CAND-0120)
+  - Relationship Provenance (CAND-0121 successor structure)
+  - Relationship Authority/Behaviour (CAND-0126)
+  - Engram Provenance (illustrative list, not closed)
+  - Event Provenance (illustrative list, not closed)
+  - Engram Acceptance State / Approval State rungs (CAND-0126)
+  - Lens Vocabulary targets (registry identities, not contract classes)
+  - Collection Visibility Policy expression form
+  - Perspective/Lens Scope (no closed set ratified)
+
+newly_surfaced_reference_dependencies:
+  note: >-
+    Field-reference edges found during derivation; recorded here and in
+    D-1/D-2, NOT amended into the ECOS-F:3:1 dependency map.
+  edges:
+    - from: FA-RELATIONSHIP
+      to: FA-PERSPECTIVE
+      via: Perspective Context
+      evidence: "ADR-0118 D-8; ADR-0120 D-2; ADR-0121 D-5 pos 1"
+    - from: FA-ENGRAM
+      to: FA-PERSPECTIVE
+      via: Perspective Identity / Perspective Contributors
+      evidence: "ADR-0120 D-2; ADR-0121 D-5, D-10"
+    - from: FA-ENGRAM
+      to: FA-UNDERSTANDING-EVENT
+      via: Understanding Event
+      evidence: "ADR-0122 D-4; ADR-0123 D-2"
+    - from: FA-UNDERSTANDING-EVENT
+      to: FA-PERSPECTIVE
+      via: Driving Perspective / Perspective Contributors
+      evidence: ADR-0123 D-2
+    - from: FA-UNDERSTANDING-EVENT
+      to: FA-ENGRAM
+      via: "Output Engram / Candidate Outputs"
+      evidence: ADR-0123 D-2
+
+register_amendments:
+  revision_bump:
+    rationale: >-
+      Derived fields require envelope revision 2; revision 1 retained in
+      supported_revisions so persisted revision-1 records remain conformant
+      (ECOS-F:2 certified restart behaviour preserved).
+  status_vocabulary_introduced: field-level-derived
+  generator_truthfulness_amendment:
+    file: lattice/internal/registergen/generate.go
+    sites: 5
+    summary: >-
+      derivationCounts/derivationSummary helpers; @@DERIVATION@@ template
+      placeholder; manifest counts; crosswalk derived section + data-driven
+      staged prose; emitClassDoc revision example data-driven.
+  certification_test_amendment:
+    file: lattice/internal/certify/certify_test.go
+    summary: >-
+      Revision assertion now follows the live register via loadRegister
+      instead of a frozen constant (consequence of the recorded revision
+      bump).
+
+ic1_position:
+  before: >-
+    BASELINED (ECOS-F:3:1) — 1/43 classes field-level derived or better;
+    42 staged
+  after: >-
+    8/43 classes field-level derived or better (1 implemented + 7 derived);
+    35 staged; derivation sequence cohort 1 of the F-A family complete

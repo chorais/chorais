@@ -1,0 +1,18 @@
+providers:
+    - filesystem
+    - sqlite
+    - postgres
+comparisons:
+    - a: filesystem
+      b: sqlite
+      agree: true
+      detail: after-restart verdict, classification and rule identity agree across providers
+    - a: filesystem
+      b: postgres
+      agree: true
+      detail: after-restart verdict, classification and rule identity agree across providers
+    - a: sqlite
+      b: postgres
+      agree: true
+      detail: after-restart verdict, classification and rule identity agree across providers
+pass: true

@@ -1,0 +1,149 @@
+provider: postgres
+results:
+    - file: assertion-positive-full.yaml
+      expected: accepted
+      validator:
+        verdict: accepted
+        class: ""
+        rule: ""
+      provider:
+        verdict: admitted
+        class: ""
+        rule: ""
+      byte_identical: true
+      pass: true
+    - file: negative-unknown-field.yaml
+      expected: rejected
+      expected_rule: E-UNKNOWN-FIELD
+      validator:
+        verdict: rejected
+        class: ""
+        rule: E-UNKNOWN-FIELD
+      provider:
+        verdict: rejected
+        class: ET-1
+        rule: E-UNKNOWN-FIELD
+      byte_identical: false
+      pass: true
+    - file: negative-missing-required.yaml
+      expected: rejected
+      expected_rule: E-MISSING-REQUIRED
+      validator:
+        verdict: rejected
+        class: ""
+        rule: E-MISSING-REQUIRED
+      provider:
+        verdict: rejected
+        class: ET-1
+        rule: E-MISSING-REQUIRED
+      byte_identical: false
+      pass: true
+    - file: negative-cardinality.yaml
+      expected: rejected
+      expected_rule: E-CARDINALITY
+      validator:
+        verdict: rejected
+        class: ""
+        rule: E-CARDINALITY
+      provider:
+        verdict: rejected
+        class: ET-1
+        rule: E-CARDINALITY
+      byte_identical: false
+      pass: true
+    - file: negative-ref-untyped.yaml
+      expected: rejected
+      expected_rule: E-REF-TYPING
+      validator:
+        verdict: rejected
+        class: ""
+        rule: E-REF-TYPING
+      provider:
+        verdict: rejected
+        class: ET-1
+        rule: E-REF-TYPING
+      byte_identical: false
+      pass: true
+    - file: negative-ref-wrong-type.yaml
+      expected: rejected
+      expected_rule: E-REF-TYPING
+      validator:
+        verdict: rejected
+        class: ""
+        rule: E-REF-TYPING
+      provider:
+        verdict: rejected
+        class: ET-1
+        rule: E-REF-TYPING
+      byte_identical: false
+      pass: true
+    - file: negative-ref-embedding.yaml
+      expected: rejected
+      expected_rule: E-REF-TYPING
+      validator:
+        verdict: rejected
+        class: ""
+        rule: E-REF-TYPING
+      provider:
+        verdict: rejected
+        class: ET-1
+        rule: E-REF-TYPING
+      byte_identical: false
+      pass: true
+    - file: negative-enum-violation.yaml
+      expected: rejected
+      expected_rule: E-ENUM-MEMBERSHIP
+      validator:
+        verdict: rejected
+        class: ""
+        rule: E-ENUM-MEMBERSHIP
+      provider:
+        verdict: rejected
+        class: ET-1
+        rule: E-ENUM-MEMBERSHIP
+      byte_identical: false
+      pass: true
+    - file: negative-malformed-value.yaml
+      expected: rejected
+      expected_rule: E-MALFORMED-VALUE
+      validator:
+        verdict: rejected
+        class: ""
+        rule: E-MALFORMED-VALUE
+      provider:
+        verdict: rejected
+        class: ET-1
+        rule: E-MALFORMED-VALUE
+      byte_identical: false
+      pass: true
+    - file: negative-yaml-profile-alias.yaml
+      expected: rejected
+      expected_rule: E-YAML-PROFILE
+      validator:
+        verdict: rejected
+        class: ""
+        rule: E-YAML-PROFILE
+      provider:
+        verdict: rejected
+        class: ET-1
+        rule: E-YAML-PROFILE
+      byte_identical: false
+      pass: true
+    - file: negative-version-violation.yaml
+      expected: rejected
+      expected_rule: E-VERSION
+      validator:
+        verdict: rejected
+        class: ""
+        rule: E-VERSION
+      provider:
+        verdict: rejected
+        class: ET-1
+        rule: E-VERSION
+      byte_identical: false
+      pass: true
+pass: true
+total: 11
+positive_accepted: 1
+negative_rejected: 10
+failed: 0

@@ -1,0 +1,88 @@
+# ECOS-F:2:4 — Cross-Provider Equivalence Report (D-2)
+#
+# DERIVED EVIDENCE — every measured value below is copied verbatim from the
+# machine-measured artefacts listed under derived_from. No number in this
+# file was hand-measured; the machine artefacts are the authoritative
+# measurement records (IC-5 results-capture discipline).
+#
+# Scope: tranche-wide aggregate equivalence of the certified provider set
+# (filesystem, sqlite, postgres) over the complete generated fixture corpus
+# (11 fixtures: 1 positive, 10 negative), per E2-R1 and the accepted
+# equivalence specification.
+
+work_unit: ECOS-F:2:4
+deliverable: D-2 Cross-Provider Equivalence Report
+generated: 2026-11-19
+evidence_class: derived
+derived_from:
+  - results/ECOS-F-2-4-filesystem-conformance.yaml
+  - results/ECOS-F-2-4-sqlite-conformance.yaml
+  - results/ECOS-F-2-4-postgres-conformance.yaml
+  - results/ECOS-F-2-4-equivalence-filesystem-sqlite.yaml
+  - results/ECOS-F-2-4-equivalence-cross-report.yaml
+corpus:
+  fixtures_dir: tests/fixtures/generated
+  index: tests/fixtures/generated/index_gen.yaml
+  total: 11
+  positive: 1
+  negative: 10
+
+providers:
+  - provider: filesystem
+    role: certified tranche baseline (ECOS-F:2:1 D-7)
+    conformance: PASS
+    total: 11
+    positive_accepted: 1
+    negative_rejected: 10
+    failed: 0
+  - provider: sqlite
+    role: certified provider (ECOS-F:2:2 D-2)
+    conformance: PASS
+    total: 11
+    positive_accepted: 1
+    negative_rejected: 10
+    failed: 0
+  - provider: postgres
+    role: certified provider (ECOS-F:2:3 D-2)
+    conformance: PASS
+    total: 11
+    positive_accepted: 1
+    negative_rejected: 10
+    failed: 0
+
+equivalence_matrix:
+  - pair: filesystem <-> sqlite
+    agree: true
+    detail: verdict, error class and rule identity agree corpus-wide
+    source: results/ECOS-F-2-4-equivalence-filesystem-sqlite.yaml
+  - pair: filesystem <-> postgres
+    agree: true
+    detail: verdict, error class and rule identity agree corpus-wide
+    source: results/ECOS-F-2-4-equivalence-cross-report.yaml (comparison 1)
+  - pair: sqlite <-> postgres
+    agree: true
+    detail: verdict, error class and rule identity agree corpus-wide
+    source: results/ECOS-F-2-4-equivalence-cross-report.yaml (comparison 2)
+
+byte_identity:
+  statement: >
+    byte-identity was measured per fixture on every executed run
+    (byte_identical field in the machine artefacts); it holds true for the
+    persisted positive fixture on every run (filesystem, sqlite, postgres)
+    and is inapplicable (false) for negative fixtures, which are rejected
+    before any document is persisted
+  agreement: true
+
+aggregate:
+  pairwise_agreements: 3
+  pairwise_divergences: 0
+  corpus: 11 fixtures
+  verdict_agreement: true
+  et_classification_agreement: true
+  rule_identity_agreement: true
+  e2_r1: COMPLIANT
+
+conclusion: >
+  All three certified providers agree corpus-wide in verdict, error
+  classification and rule identity for the complete generated fixture
+  corpus. Zero divergences. E2-R1 holds at tranche scope.

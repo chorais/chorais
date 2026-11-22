@@ -5,7 +5,7 @@ description: Open a new tranche and perform the inter-tranche → active-tranche
 
 # Fugue Tranche Open
 
-**Version: 1.8**
+**Version: 1.9**
 
 ## Purpose
 
@@ -199,6 +199,8 @@ Read:
 
 ```text
 ~/.agents/skills/fugue-governance/SKILL.md   (governance core — binding)
+~/.agents/skills/fugue-governance/decor-model.md   (DECOR model — binding on
+   DECOR creation; decor-model §1 names this skill a consumer: load and obey)
 .fugue/codebase-guide.md
 .fugue/fugue-config.yaml
 .fugue/state/startup-report.md
@@ -708,20 +710,51 @@ Create:
 .fugue/state/tranche-decor.md
 ```
 
-The tranche-level DECOR records the governance frame of the tranche:
+**Load and obey `fugue-governance/decor-model.md`** (§1). The tranche
+DECOR is a DECOR whose scope is the tranche (decor-model §2) and must
+contain the **five sections** of decor-model §3 — Design, Extensions,
+Constraints, Opportunities, Risks. "No category may be omitted" (§9):
+where a section has no content at activation, record that explicitly
+(e.g. "None identified at activation") — an empty section is conformant;
+an absent section is not.
+
+The tranche-level DECOR records the governance frame of the tranche,
+mapped into the five sections:
+
+### Design
 
 - DECOR anchor (ID, title, activation date, authority)
 - governance rulings recorded at activation (binding), with R-IDs
 - mandate and scope boundaries; non-goals
-- DECOR items routed in from the predecessor (source → destination,
-  disposition: Adopted / Deferred / Still Open / Rejected)
-- inherited constraints and standing pauses (including unlifted pauses)
 - exit expectations (what closure/ratification will require)
 - programme outcomes supported
-- inherited programme obligations
-- programme constraints applicable to this tranche
 
-When a successor charter exists, use the approved portions of the charter as DECOR grounding inputs.
+### Extensions
+
+- work streams and goals authorised for this tranche beyond inherited
+  scope, each identifying its source: Inherited / Discovered / Authorised
+- DECOR items routed in from the predecessor (source → destination,
+  disposition: Adopted / Deferred / Still Open / Rejected)
+- inherited programme obligations
+
+### Constraints
+
+- inherited constraints and standing pauses (including unlifted pauses)
+- programme constraints applicable to this tranche
+- activation boundaries and governance requirements
+
+### Opportunities
+
+- recognised but non-mandatory work (future enhancements, candidate
+  investigations, potential efficiencies), each with a source; never
+  closure obligations (decor-model §3)
+
+### Risks
+
+- recognised uncertainty (technical, scope, governance, operational,
+  dependency risks), each with a source or mitigation where known
+
+When a successor charter exists, use the approved portions of the charter as DECOR grounding inputs — in particular, charter risk registers map to the Risks section, and deferred or optional work recorded in the charter maps to Opportunities.
 
 Differences between:
 
@@ -732,6 +765,16 @@ Differences between:
 must be surfaced explicitly.
 
 Opening authority remains authoritative.
+
+**Legacy mapping note.** For tranches opened before the five-section
+requirement, the legacy DECOR shape (Governance Rulings / Mandate /
+Routed Items / Inherited Constraints / Exit Expectations) maps onto the
+five lenses as: Mandate + Exit Expectations → Design; Routed Items +
+Inherited Obligations → Extensions; Constraints + Standing Pauses →
+Constraints. Conformance for an ACTIVE legacy DECOR is achieved only via
+a dated, append-only decor-model §7 mutation — never by retrospective
+restructuring. Historical (reconciled/ratified/archived) DECORs are
+untouched.
 
 The DECOR is a **programme-record-grade artefact staged in working state**.
 Phase 6 promotes it. Do not mark it authoritative in working state.
@@ -769,7 +812,9 @@ history root/<BRANCH_NAME>/<TRANCHE_ID>/
   transition confidence score
 
 **`DECOR.md`** — the promoted tranche DECOR (content of Phase 5), marked
-`Status: ACTIVE` with the DECOR anchor ID. If TIER-3 charter provenance was
+`Status: ACTIVE` with the DECOR anchor ID. The promoted DECOR carries the
+five sections of decor-model §3; reconciliation and closure disposition
+every category (decor-model §8/§9). If TIER-3 charter provenance was
 recorded, `session-log.md` serves additionally as the charter-of-record.
 
 **`TRANCHE_OPEN_SUMMARY.md`** — the tranche's human-readable executive
@@ -942,50 +987,50 @@ Reason: <evidence-derived>
 Status: ACTIVE (staged)
 DECOR anchor: <ID> (<title>) — activated <date> by <authority>
 Charter provenance: TIER-<n>
+Structure: five sections per fugue-governance/decor-model.md §3
 
 ## Governance Rulings (recorded at activation, binding)
 
 | # | Ruling | Content |
 |---|---|---|
 
-## Mandate and Scope
+## Design
 
-<mandate>
-
-## Programme Alignment
-
-Supported Programme Outcomes
-
-- ...
-
-Programme Acceptance Criteria Supported
-
-- ...
-
-Inherited Programme Obligations
-
-- ...
-
-Relevant Programme Constraints
-
-- ...
+<mandate; scope boundaries; exit expectations; supported programme
+outcomes and programme acceptance criteria supported>
 
 ### Non-Goals
 
 - <non-goal>
 
-## Routed DECOR Items
+## Extensions
+
+<work streams and goals authorised beyond inherited scope, each with
+source Inherited / Discovered / Authorised>
+
+### Routed DECOR Items
 
 | Source (predecessor ref + locator) | Item | Destination | Disposition |
 |---|---|---|---|
 
-## Inherited Constraints and Standing Pauses
+### Inherited Programme Obligations
 
-- <constraint / unlifted pause + source locator>
+- <obligation + source locator>
 
-## Exit Expectations
+## Constraints
 
-<what closure/ratification will require>
+- <inherited constraints, standing pauses (incl. unlifted), programme
+  constraints, activation boundaries — each + source locator>
+
+## Opportunities
+
+- <recognised non-mandatory work + source; or "None identified at
+  activation">
+
+## Risks
+
+- <recognised uncertainty + source/mitigation; or "None identified at
+  activation">
 ```
 
 ## `history root/<BRANCH_NAME>/<TRANCHE_ID>/TRANCHE_OPEN_SUMMARY.md`
@@ -1264,6 +1309,31 @@ ratified) — informational, non-authoritative, non-scope-creating.
 ---
 
 ## Changelog
+
+## v1.9 — DECOR five-section conformance (FM-M6-T1) (2026-11-19)
+
+- Applied the DECOR Model Conformance methodology tranche FM-M6-T1
+  (authority record: `.fugue/history/governance/FM-M6/FM-M6-T1/FM-M6-T1-AUTHORITY-RECORD.md`).
+- Phase 5 reworked: tranche DECORs must contain the five sections of
+  `fugue-governance/decor-model.md` §3 (Design / Extensions / Constraints /
+  Opportunities / Risks). Previously Risks and Opportunities were
+  structurally absent from every generated tranche DECOR — a template
+  divergence, not execution drift (all surveyed ECOS tranche DECORs
+  followed the legacy Phase 5 shape). Empty-but-present sections are
+  conformant; absent sections are not (§9).
+- Phase 1 read list extended with `fugue-governance/decor-model.md`:
+  decor-model §1 names this skill a consumer; the skill now loads and
+  obeys the model explicitly.
+- Phase 6 promotion note aligned: DECOR.md carries the five sections;
+  reconciliation and closure disposition every category (§8/§9).
+- `.fugue/state/tranche-decor.md` artefact template restructured to the
+  five-section shape.
+- Legacy mapping note recorded in Phase 5: pre-v1.9 DECOR shapes map
+  Mandate + Exit Expectations → Design, Routed Items + Obligations →
+  Extensions, Constraints + Pauses → Constraints; active legacy DECORs
+  are remediated only by a dated §7 mutation — never retrospective
+  rewrites (ruling M6-R2/M6-R3 of the FM-M6-T1 DECOR).
+- Historical tranche DECORs are untouched.
 
 ## v1.8 — Programme registry consult (FM-M5-APPLICATION-02) (2026-11-03)
 

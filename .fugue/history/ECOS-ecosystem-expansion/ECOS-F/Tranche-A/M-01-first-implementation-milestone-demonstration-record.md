@@ -1,0 +1,335 @@
+# ECOS-F Tranche A
+# M-01 Execution Record
+# First Implementation Milestone Demonstration
+
+## Status
+
+EXECUTED — demonstration complete. ACCEPTED as ACHIEVED by TA-08 (M-01
+Milestone Acceptance & Tranche Position Determination): milestone chain
+of TA-01 D-8 satisfied; implementation foundations IF-1..IF-8 accepted
+as established; Tranche A Phase 1 Foundation COMPLETE; delivery PAUSED,
+programme in AWAITING AUTHORITY DIRECTION state (TA-08 D-7..D-9).
+
+## Authority Basis
+
+Executed under:
+
+```text
+M-01
+First Implementation Milestone Demonstration & Acceptance Act
+```
+
+established by:
+
+```text
+TA-01 D-8
+First Milestone Definition
+```
+
+prepared by WP-04..WP-07 and assessed READY by TA-07 D-5.
+
+Authority boundary honoured: this act demonstrates, verifies, evaluates
+and assesses; milestone acceptance itself remains a separate Authority
+Disposition (M-01 Authority Boundary).
+
+---
+
+# Demonstration Discipline
+
+```text
+No new capability was created.
+No implementation work was performed.
+No code was changed.
+No contract artefact was changed.
+The demonstration used the existing implementation exclusively.
+```
+
+All demonstrations were executed fresh (test caches bypassed with
+`-count=1`) against the repository corpus in `~/dev/lattice`
+(module `github.com/chorais/lattice`, TSD-1).
+
+---
+
+# Demonstration Results (D-1..D-8)
+
+## D-1 — Canonical Contract Register derivation chain (DO-1, DO-2)
+
+```text
+Register (contracts/register.yaml, revision 1, 43 classes)
+  ↓
+Generated Types      internal/contract/gen
+  ↓
+Generated Validators internal/contract/gen (gen.ValidateLatticeDocument)
+  ↓
+Generated Fixtures   tests/fixtures/generated (+ index_gen.yaml)
+```
+
+Evidence: RegisterLinkage PASS — fixture revision 1 and class
+FA-ASSERTION resolve against the Register itself; regeneration gate
+proves every artefact byte-derivable from the Register.
+
+## D-2 — Regeneration Demonstration
+
+```text
+$ go run ./cmd/registergen -verify
+REGENERATION GATE: PASS (empty diff)
+```
+
+## D-3 — Positive Fixture Demonstration (generated fixture → validate →
+persist → retrieve → validate → pass)
+
+```text
+assertion-positive-full.yaml
+  validator  accepted
+  provider   admitted
+  retrieval  byte-identical round trip
+  revalidates PASS (path surface preservation check)
+```
+
+## D-4 — Negative Fixture Demonstration (correct rejection, by rule)
+
+```text
+negative-unknown-field.yaml       E-UNKNOWN-FIELD
+negative-missing-required.yaml    E-MISSING-REQUIRED
+negative-cardinality.yaml         E-CARDINALITY
+negative-ref-untyped.yaml         E-REF-TYPING
+negative-ref-wrong-type.yaml      E-REF-TYPING
+negative-ref-embedding.yaml       E-REF-TYPING
+negative-enum-violation.yaml      E-ENUM-MEMBERSHIP
+negative-malformed-value.yaml     E-MALFORMED-VALUE
+negative-yaml-profile-alias.yaml  E-YAML-PROFILE
+negative-version-violation.yaml   E-VERSION
+```
+
+Every rejection: validator rule == provider rule == contracted expected
+rule; every provider rejection is ET-1.
+
+## D-5 — Filesystem Persistence Demonstration (write → store → load →
+validate)
+
+```text
+Provider surface: admission-gated write, atomic store, byte-identical
+load, retrieval validation fail closed on non-conformant stored content.
+```
+
+## D-6 — Assertion Lifecycle Demonstration (identity validation →
+admission → persistence → retrieval → supersession)
+
+```text
+PATH surface: PASS — admission, retrieval, supersession and
+preservation certified. Identity admission policy (TA-05 AQ-1, TA-06
+AQ-3) enforced: canonical ULID admission, immutable records, successor
+Supersedes link, prior never mutated.
+```
+
+Corroborated by `internal/assertion` test suite
+(`TestTA05D7MilestoneChain`) and `internal/identity` canonical-form
+tests — all passing.
+
+## D-7 — Error Taxonomy Demonstration
+
+```text
+ERROR TAXONOMY: PASS — ET-1 fail closed and ET-2 explicit degradation
+are type-distinguishable across absent (ET-2 only, nil payload, never
+success-shaped), invalid (ET-1), duplicate (ET-1) and corrupt stored
+(ET-1 on retrieval) probes.
+```
+
+## D-8 — Certification Demonstration
+
+```text
+REGISTER LINKAGE  PASS
+INDEX             PASS  11 entries complete, no orphans
+REGENERATION      PASS  empty diff
+ERROR TAXONOMY    PASS
+PATH              PASS
+DRIFT             PASS  no information outside the Register
+FIXTURES          PASS  11/11
+CERTIFICATION     PASS
+```
+
+---
+
+# Verification Evidence
+
+```text
+$ go build ./...        BUILD_PASS
+$ go vet ./...          VET_PASS
+$ go test ./... -count=1
+  ok  internal/assertion   0.731s
+  ok  internal/certify     1.270s
+  ok  internal/identity    0.425s
+  ok  internal/store/fs    1.569s
+  ok  tests                0.979s
+$ go run ./cmd/registergen -verify
+  REGENERATION GATE: PASS (empty diff)
+$ go run ./cmd/certify -report docs/certification/wp-07-certification-report.yaml
+  CERTIFICATION: PASS
+```
+
+Machine-readable evidence: `docs/certification/wp-07-certification-report.yaml`
+(regenerated by this demonstration; contents unchanged — itself drift
+evidence).
+
+---
+
+# Demonstration Objectives Verification (DO-1..DO-6)
+
+| DO | Objective | Demonstrated by |
+|----|-----------|-----------------|
+| DO-1 | Contract-first implementation | D-1 derivation chain; artefacts derive solely from the Register |
+| DO-2 | Generated artefact integrity | D-2 regeneration empty diff; D-8 drift PASS |
+| DO-3 | Persistence integrity | D-3, D-5 provider round trips |
+| DO-4 | Validation integrity | D-3, D-4 admission/retrieval/negative validation |
+| DO-5 | Assertion lifecycle integrity | D-6 identity, admission, persistence, retrieval, supersession |
+| DO-6 | Certification integrity | D-7, D-8 taxonomy and certification passing |
+
+---
+
+# Acceptance Criteria Mapping (M-01-AC1..AC20)
+
+| AC | Requirement | Evidence | Verdict |
+|----|-------------|----------|---------|
+| AC1 | Register sole contract authority | D-1 linkage; D-8 drift | PASS |
+| AC2 | Artefacts derivable from Register | D-2 regeneration | PASS |
+| AC3 | Regeneration empty diff | D-2 | PASS |
+| AC4 | Positive fixtures validate | D-3 | PASS |
+| AC5 | Positive fixtures persist | D-3 | PASS |
+| AC6 | Positive fixtures retrieve | D-3 | PASS |
+| AC7 | Retrieved fixtures remain conformant | D-3 preservation revalidation | PASS |
+| AC8 | Negative fixtures rejected | D-4 (10/10) | PASS |
+| AC9 | Negative fixtures fail for expected rule | D-4 rule equality | PASS |
+| AC10 | Persistence preserves contract integrity | D-5 | PASS |
+| AC11 | Identity validation enforced | D-6 | PASS |
+| AC12 | Supersession enforced | D-6 | PASS |
+| AC13 | ET-1 fails closed | D-7 probes | PASS |
+| AC14 | ET-2 explicitly identifiable | D-7 absent probe (nil payload) | PASS |
+| AC15 | Contract certification passing | D-8 | PASS |
+| AC16 | Drift certification passing | D-8 | PASS |
+| AC17 | Build verification | BUILD_PASS | PASS |
+| AC18 | Vet verification | VET_PASS | PASS |
+| AC19 | Test verification | all packages ok (-count=1) | PASS |
+| AC20 | No additional implementation work required | this demonstration used the existing implementation exclusively; zero code changes | VERIFIED |
+
+---
+
+# Milestone Success Criteria (MSC-1..MSC-5)
+
+```text
+MSC-1  The TA-01 D-8 milestone chain is demonstrated end-to-end:
+
+       Contract                Canonical Contract Register (revision 1)
+       ↓ Generated Type        internal/contract/gen
+       ↓ Filesystem Provider   internal/store/fs
+       ↓ Persist Assertion     path layer admission → provider
+       ↓ Retrieve Assertion    provider → decode → DeepEqual round trip
+       ↓ Contract Validation   admission + retrieval validation gates
+       ↓ Integration Success   certification matrix + integration tests PASS
+
+MSC-2  Behaviour consistent with ADR-0140, WP-02, WP-04, WP-05, WP-06,
+       WP-07 — every demonstration executed against artefacts those
+       work packages produced, without amendment.
+
+MSC-3  No contract reinterpretation — the generated contract layer
+       remains the only validation authority; provider rule ==
+       validator rule corpus-wide.
+
+MSC-4  No implementation drift — DriftCheck PASS; regeneration empty.
+
+MSC-5  The milestone is accepted-recommendable without reopening any
+       previously accepted work package — no defect was discovered in
+       WP-01..WP-07 outputs during demonstration.
+```
+
+---
+
+# MD-2 Evidence Package
+
+```text
+Demonstration outputs     captured in this record (D-1..D-8, verification)
+Certification report      docs/certification/wp-07-certification-report.yaml
+Regeneration gate         cmd/registergen -verify output (empty diff)
+Test verification         go test ./... -count=1 (all packages ok)
+Breach-detection proofs   internal/certify test suite (doctored fixture,
+                          orphan fixture) — passing
+```
+
+---
+
+# MD-3 Milestone Acceptance Recommendation
+
+```text
+ACCEPTED
+```
+
+Recommended for acceptance on the following grounds:
+
+```text
+All demonstrations complete (D-1..D-8).
+All acceptance criteria verified (AC1..AC20).
+All milestone success criteria demonstrated (MSC-1..MSC-5).
+No defect discovered; no corrective work required.
+No contract reinterpretation; no drift.
+The milestone statement is demonstrably true:
+
+  The original Tranche A implementation milestone has been
+  achieved using the existing implementation without
+  requiring additional capability development.
+```
+
+---
+
+# MD-4 Post-Milestone Assessment
+
+## Programme position
+
+```text
+Tranche A's original milestone (TA-01 D-8) is achieved. The first
+production-quality single-node implementation of Lattice now
+demonstrates a complete, certified, mechanically enforceable
+contract-driven persistence path:
+
+  Register → Generated Artefacts → Validation → Filesystem Persistence →
+  Retrieval → Assertion Lifecycle (identity, supersession) → Certification
+```
+
+## What exists after the milestone
+
+```text
+Canonical Contract Register (revision 1) + regeneration gate
+Generated types, validators, fixtures, documentation (43 classes
+declared; FA-ASSERTION implemented to fixture-certified depth)
+Filesystem persistence provider (ET-1/ET-2 discipline)
+Typed assertion path (admission, retrieval, supersession)
+Certification harness + CLI + committed certification report
+```
+
+## What does not exist (unchanged boundaries)
+
+```text
+Discovery, Understanding, Relationships, Collections, Governance
+Runtime, Federation, Mesh — excluded by TA-01 D-7 and M-01 Excluded
+scope. Staged contract derivations (CCR-STAGE) remain tracked.
+Identity issuance remains out of scope (IA-01 §15). IA-01 Record
+Envelope remains deferred (TA-06 AQ-2).
+```
+
+## Forward position
+
+The remaining Tranche A charter elements (WP-08 First End-To-End
+Milestone execution as a work package, CC-2 staged derivations, CC-3
+crosswalk acceptance, CC-4 naming/instrument-form follow-ups, CC-5
+alignment items) remain available to the Authority. Per M-01 Authority
+Boundary, future work opens only under separate Authority direction.
+
+---
+
+# Disposition Requested
+
+M-01 is submitted for Authority disposition with the recommendation:
+
+```text
+Milestone ACCEPTED
+```
+
+## End Of M-01 Demonstration Record

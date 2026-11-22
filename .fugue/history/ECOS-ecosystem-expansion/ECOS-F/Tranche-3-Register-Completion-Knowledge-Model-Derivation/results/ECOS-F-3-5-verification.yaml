@@ -1,0 +1,91 @@
+# ECOS-F:3:5 — Verification Results (D-7 results artefact, IC-5)
+# Machine-readable verification record for the F-D Discovery & Exchange +
+# F-E Observation & Health cohort derivation.
+
+artefact: ECOS-F-3-5-verification
+work_unit: ECOS-F:3:5
+generated: "2026-11-19"
+repository: /Users/calum.shaw-mackay/dev/lattice
+
+gates:
+  - gate: generation
+    command: go run ./cmd/registergen
+    result: OK
+  - gate: regeneration
+    command: go run ./cmd/registergen -verify
+    result: PASS (empty diff)
+    determinism_corroboration: >-
+      checksum over all 15 generated artefacts identical before and after
+      a second generator run (2115b54c46b41a6db85bec7d74e3cc98)
+  - gate: build
+    command: go build ./...
+    result: PASS
+  - gate: vet
+    command: go vet ./...
+    result: PASS
+  - gate: tests
+    command: go test ./...
+    result: PASS
+    packages_passing:
+      - internal/assertion
+      - internal/certify
+      - internal/harness
+      - internal/identity
+      - internal/restart
+      - internal/store/fs
+      - internal/store/postgres
+      - internal/store/sqlite
+      - tests
+  - gate: certification
+    command: go run ./cmd/certify
+    result: PASS
+
+certification_detail:
+  register_revision: 5
+  classes_declared: 43
+  register_linkage: PASS
+  index: "11 entries — PASS — complete, no orphans"
+  regeneration: "PASS — diff empty against the repository"
+  error_taxonomy: "PASS — ET-1 fail closed and ET-2 explicit degradation type-distinguishable"
+  path: "PASS — admission, retrieval, supersession, preservation certified"
+  drift: "PASS — no information outside the Register"
+  fixtures: "11/11 PASS — 1 positive admitted; 10 negatives fail closed for expected rule identities (incl. negative-version-violation)"
+
+derivation_status_distribution:
+  field_level_implemented: 1
+  field_level_derived: 34
+  class_level_staged: 7
+  determined_no_derivation: 1
+  total: 43
+
+drift:
+  repository_drift: none reported
+  generated_artefacts_hand_edited: none
+  provider_verdicts_match_validator: true
+
+compatibility:
+  supported_revisions: [1, 2, 3, 4, 5]
+  persisted_revision_1_records: conformant
+  persisted_revision_2_records: conformant
+  persisted_revision_3_records: conformant
+  persisted_revision_4_records: conformant
+  certified_restart_posture_preserved: true
+  ca1_restart_battery_note: >-
+    full three-phase persist/verify/compare battery not re-executed
+    (ECOS-F:2:5 scope); standing certification preserved; restart test
+    package passed within go test ./...
+
+generator:
+  amended: false
+  assessment: >-
+    derivation prose computes from live counts via derivationCounts();
+    no generator amendment required for this cohort
+
+scope_boundaries_held:
+  implementation_added: none
+  providers_modified: none
+  contracts_amended: none
+  envelope_structures_amended: none
+  unrelated_families_modified: none
+  fa_assertion_generation_surface: unchanged (sole implemented class)
+  unratified_vocabularies_minted: none

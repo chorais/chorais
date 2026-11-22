@@ -1,0 +1,198 @@
+# ECOS-F:3:6 — Derivation Manifest (D-7 results artefact, IC-5)
+# Machine-readable record of the F-F Evolution, Maturity & Dissonance
+# clarification & derivation executed against the lattice repository.
+
+artefact: ECOS-F-3-6-derivation-manifest
+work_unit: ECOS-F:3:6
+generated: "2026-11-19"
+repository: /Users/calum.shaw-mackay/dev/lattice
+
+register:
+  files:
+    - contracts/families/ff-evolution-maturity-dissonance.yaml
+    - contracts/register.yaml
+  revision_before: 5
+  revision_after: 6
+  supported_revisions: [1, 2, 3, 4, 5, 6]
+  class_count_declared_ff: 7
+  class_count_declared_total: 43
+  class_count_actual_total: 43
+
+clarification:
+  outcome: resolved for all seven staged classes
+  resolved_chain: >-
+    ECOS-F ACA-09 D-3/D-4/D-5 record-status grants → ADR-0140 D-6
+    enhancement (D2-1/D2-2, IR-1..IR-8) → owning record structure surfaces
+    (IA-07 Evolution per Foundations C-R4; IA-08 Maturity & Dissonance per
+    ACA-07 D-2 and C-R4) → IA-09 §2.4/§13 mesh-participation surfaces
+  grade_all_classes: derived-doctrine
+  structure_surfaces:
+    CCR-STAGE-33: "IA-07 §5.3 (example grade)"
+    CCR-STAGE-34: "IA-07 §7.3 (example grade)"
+    CCR-STAGE-35: "IA-07 §9.3 (example grade)"
+    CCR-STAGE-36: "IA-08 §13A.3 (schema grade)"
+    CCR-STAGE-37: "IA-08 §15A.2 (schema grade)"
+    CCR-STAGE-38: "IA-08 §14A.3 (schema grade)"
+    CCR-STAGE-39: "IA-08 §15B (example grade only)"
+  ia08_correction: >-
+    IA-08 carries ratified contract schemas (§13A/§14A/§15A) and an example
+    (§15B) beyond its Phase-1 doctrine characterisation — discovered at
+    authoring, corrected and disclosed (OBS-FF-3)
+
+derivation_order:
+  # Recorded order follows the mandated commission sequence:
+  # Phase 1 clarification (S33..S39), Phase 2 derivation in class order.
+  - order: 1
+    class: FF-EVOLUTION-STATE
+    staging_ref: CCR-STAGE-33
+    owning_adr: "ADR-0140 D-6 enhancement (ECOS-F ACA-09 D-3 grant)"
+    fields_derived: 9
+    invariants: 7
+    closed_enums: 0
+    grade: derived-doctrine
+    typed_targets_fields: 1
+    typed_targets: 4
+    disclosures:
+      - common operational-metadata surface carried though IA-07 names no metadata field (register-wide pattern per ADR-0140 D-2/D-3 Metadata rule)
+  - order: 2
+    class: FF-EVOLUTION-EVIDENCE
+    staging_ref: CCR-STAGE-34
+    owning_adr: "ADR-0140 D-6 enhancement (ECOS-F ACA-09 D-3 grant)"
+    fields_derived: 7
+    invariants: 6
+    closed_enums: 0
+    grade: derived-doctrine
+    typed_targets_fields: 2
+    typed_targets: 5
+    disclosures:
+      - metadata disclosure as at FF-EVOLUTION-STATE
+  - order: 3
+    class: FF-EVOLUTION-CANDIDATE
+    staging_ref: CCR-STAGE-35
+    owning_adr: "ADR-0140 D-6 enhancement (ECOS-F ACA-09 D-3 grant)"
+    fields_derived: 7
+    invariants: 8
+    closed_enums: 0
+    grade: derived-doctrine
+    typed_targets_fields: 2
+    typed_targets: 5
+    disclosures:
+      - candidate change-type open (§9.3 value is an example; policy-outcome and evolvable-characteristic lists explicitly open) — recorded-not-enumerated
+      - metadata disclosure as at FF-EVOLUTION-STATE
+  - order: 4
+    class: FF-MATURITY-EVIDENCE
+    staging_ref: CCR-STAGE-36
+    owning_adr: "ADR-0140 D-6 enhancement (ECOS-F ACA-09 D-3 grant)"
+    fields_derived: 11
+    invariants: 8
+    closed_enums: 0
+    grade: derived-doctrine
+    typed_targets_fields: 2
+    typed_targets: 2
+    disclosures:
+      - evidence type and stability signals open (IA-08 §4.3; IA-08-AC20 "or equivalent") — recorded-not-enumerated
+      - observed-characteristics transcribed verbatim, never closed
+      - metadata disclosure as at FF-EVOLUTION-STATE
+  - order: 5
+    class: FF-MATURITY-CANDIDATE
+    staging_ref: CCR-STAGE-37
+    owning_adr: "ADR-0140 D-6 enhancement (ECOS-F ACA-09 D-3 grant)"
+    fields_derived: 8
+    invariants: 8
+    closed_enums: 0
+    grade: derived-doctrine
+    typed_targets_fields: 2
+    typed_targets: 2
+    disclosures:
+      - assessment vocabulary explicitly open (IA-08 §4.4, §4.5, IA-08-O6) — recorded-not-enumerated
+      - metadata disclosure as at FF-EVOLUTION-STATE
+  - order: 6
+    class: FF-DISSONANCE-EVIDENCE
+    staging_ref: CCR-STAGE-38
+    owning_adr: "ADR-0140 D-6 enhancement (ECOS-F ACA-09 D-3 grant)"
+    fields_derived: 11
+    invariants: 9
+    closed_enums: 0
+    grade: derived-doctrine
+    typed_targets_fields: 3
+    typed_targets: 3
+    disclosures:
+      - evidence type and conflict signals open (IA-08 §5.2, §5.3; IA-08-AC19 "or equivalent") — recorded-not-enumerated
+      - observed-conflict transcribed verbatim, never closed
+      - metadata disclosure as at FF-EVOLUTION-STATE
+  - order: 7
+    class: FF-DISSONANCE-CANDIDATE
+    staging_ref: CCR-STAGE-39
+    owning_adr: "ADR-0140 D-6 enhancement (ECOS-F ACA-09 D-3 grant)"
+    fields_derived: 8
+    invariants: 8
+    closed_enums: 0
+    grade: derived-doctrine
+    typed_targets_fields: 2
+    typed_targets: 2
+    disclosures:
+      - Generated At recorded zero-or-one by symmetry with the ratified IA-08 §15A schema (§15B example carries no generatedAt) — disclosed derived structural choice under ECOS-F:3:3/3:4 precedent (OBS-FF-4)
+      - assessment vocabulary explicitly open (IA-08 §5.4; §10.1/§10.2 movement examples; IA-08-O6) — recorded-not-enumerated
+      - metadata disclosure as at FF-EVOLUTION-STATE
+
+cohort_totals:
+  classes_derived: 7
+  fields: 61
+  invariants: 54
+  closed_enums: 0
+  typed_reference_fields: 14
+  typed_targets: 23
+  typed_targets_cross_family: 17
+  typed_targets_intra_family: 6
+  disclosed_structural_choices: 1
+  metadata_disclosures: 7
+  count_method: "awk/grep recount from the amended YAML after regeneration; regen gate diff empty"
+
+per_class_counts:
+  FF-EVOLUTION-STATE:       { fields: 9,  invariants: 7, closed_enums: 0 }
+  FF-EVOLUTION-EVIDENCE:    { fields: 7,  invariants: 6, closed_enums: 0 }
+  FF-EVOLUTION-CANDIDATE:   { fields: 7,  invariants: 8, closed_enums: 0 }
+  FF-MATURITY-EVIDENCE:     { fields: 11, invariants: 8, closed_enums: 0 }
+  FF-MATURITY-CANDIDATE:    { fields: 8,  invariants: 8, closed_enums: 0 }
+  FF-DISSONANCE-EVIDENCE:   { fields: 11, invariants: 9, closed_enums: 0 }
+  FF-DISSONANCE-CANDIDATE:  { fields: 8,  invariants: 8, closed_enums: 0 }
+
+ic1_position:
+  before: "36/43 dispositioned-or-better; 7 staged; 1 determined"
+  after: "43/43 dispositioned-or-better (1 implemented + 41 derived + 1 determined); 0 staged"
+  staged_remaining: 0
+  critical_path: "all four audit-identified critical-path classes discharged (S1, S6, S15, S41); S33..S39 were the clarification band, not critical path"
+
+dependency_baseline:
+  amended: false
+  newly_crystallised_edges_recorded: true
+  cycles_detected: false
+
+register_distribution_after:
+  implemented: 1
+  field_level_derived: 41
+  determined: 1
+  class_level_staged: 0
+  total: 43
+
+observations:
+  - id: OBS-FF-1
+    subject: ADR-0140 D-6 D2-1 parenthetical names IA-09 §2.4/§13 as Evolution structure source while Foundations C-R4 assigns Evolution ownership to IA-07 (the only ratified Evolution structure source)
+    treatment: IA-07 treated as owning record per C-R4; IA-09 supplies mesh-participation surfaces; no prior authority rewritten register-side
+    routing: IC-2 review
+    contract_content_change: none
+  - id: OBS-FF-2
+    subject: IA-09 §2.4/§13.2 renders candidates plural while the ADR-0140 D-6 grant is singular (flagged note)
+    treatment: contract carries the grant exactly as granted (singular)
+    routing: IC-2 review (same destination family as OBS-2 from ECOS-F:3:4)
+    contract_content_change: none
+  - id: OBS-FF-3
+    subject: IA-08 carries ratified contract schemas (§13A Maturity Evidence, §14A Dissonance Evidence, §15A Maturity Candidate) and the §15B example beyond its Phase-1 doctrine-without-structures characterisation
+    treatment: clarification posture corrected; Maturity/Dissonance derivations cite the §13A/§14A/§15A/§15B surfaces directly; grade consequence recorded
+    routing: recorded in ECOS-F:3:6 execution evidence (correction to the work unit's own clarification record)
+    contract_content_change: raises derivation grade of CCR-STAGE-36..39 to schema/example grade as ratified
+  - id: OBS-FF-4
+    subject: IA-08 §15A carries generatedAt; §15B Dissonance Candidate example does not
+    treatment: FF-DISSONANCE-CANDIDATE Generated At recorded zero-or-one by symmetry with the ratified §15A schema
+    routing: disclosed in the register entry's classification.basis (ECOS-F:3:3/3:4 precedent)
+    contract_content_change: one disclosed field cardinality; no authority rewritten

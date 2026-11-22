@@ -1,0 +1,138 @@
+# ECOS-F:3:4 — Derivation Manifest (D-7 results artefact, IC-5)
+# Machine-readable record of the F-B Governance, Trust, Bridge & FABRIC
+# cohort derivation executed against the lattice repository.
+
+artefact: ECOS-F-3-4-derivation-manifest
+work_unit: ECOS-F:3:4
+generated: "2026-11-19"
+repository: /Users/calum.shaw-mackay/dev/lattice
+
+register:
+  files:
+    - contracts/families/fb-governance-trust-bridge.yaml
+    - contracts/families/post-ratification-fabric.yaml
+    - contracts/register.yaml
+  revision_before: 3
+  revision_after: 4
+  supported_revisions: [1, 2, 3, 4]
+  class_count_declared_fb: 7
+  class_count_declared_fabric: 3
+  class_count_declared_total: 43
+  class_count_actual_total: 43
+
+derivation_order:
+  - order: 1
+    class: FB-GOVERNANCE-RECORDS
+    staging_ref: CCR-STAGE-8
+    owning_adr: "ADR-0124 (governance taxonomies); ADR-0136 D-3/D-4 persistence"
+    fields_derived: 9
+    invariants: 6
+    verbatim_enums: 4
+    grade: derived-doctrine
+  - order: 2
+    class: FABRIC-FF-B
+    staging_ref: CCR-STAGE-41
+    owning_adr: "ADR-0142 D-8 (D-2 capability set; F9-FC9)"
+    fields_derived: 7
+    invariants: 6
+    verbatim_enums: 2
+    grade: full
+    register_correction: owning_adr corrected from staged ADR-0143 to ADR-0142 D-8
+  - order: 3
+    class: FABRIC-FF-C
+    staging_ref: CCR-STAGE-42
+    owning_adr: "ADR-0143 D-9 (D-2 seven-state set)"
+    fields_derived: 7
+    invariants: 8
+    verbatim_enums: 1
+    grade: full
+  - order: 4
+    class: FB-TRUST-POSTURE-RECORD
+    staging_ref: CCR-STAGE-9
+    owning_adr: "ADR-0134 D-2/D-3 (ADR-0122 lineage)"
+    fields_derived: 9
+    invariants: 6
+    verbatim_enums: 1
+    derived_enums_disclosed: 1
+    grade: full
+    disclosures:
+      - trust taxonomy divergence-resolves-to-record: D-2 body (None, Limited, Moderate, Strong, Equivalent) transcribed over disposition-summary paraphrase
+  - order: 5
+    class: FB-ALIGNMENT-RECORD
+    staging_ref: CCR-STAGE-10
+    owning_adr: "ADR-0134 D-7 (D-2 levels and doctrine)"
+    fields_derived: 9
+    invariants: 6
+    verbatim_enums: 2
+    derived_enums_disclosed: 1
+    grade: full
+  - order: 6
+    class: FB-TRUST-EVENT-RECORDS
+    staging_ref: CCR-STAGE-11
+    owning_adr: "ADR-0134 D-8 (co-occurrence discipline; DA-FC1)"
+    fields_derived: 8
+    invariants: 6
+    verbatim_enums: 1
+    grade: derived-doctrine
+    new_typed_edges: 1
+  - order: 7
+    class: FB-BRIDGE-LATTICE-AGREEMENT
+    staging_ref: CCR-STAGE-12
+    owning_adr: "ADR-0135 D-3/D-4/D-10/D-11 (AB-05)"
+    fields_derived: 8
+    invariants: 7
+    verbatim_enums: 1
+    derived_enums_disclosed: 1
+    grade: derived-doctrine
+  - order: 8
+    class: FB-BRIDGE-PER-LEG-POSTURE-RECORDS
+    staging_ref: CCR-STAGE-13
+    owning_adr: "ADR-0135 D-5/D-6/D-10"
+    fields_derived: 9
+    invariants: 7
+    verbatim_enums: 0
+    derived_enums_disclosed: 1
+    grade: derived-doctrine
+    new_typed_edges: 3
+  - order: 9
+    class: FB-BRIDGE-GOVERNANCE-AND-LIFECYCLE-RECORDS
+    staging_ref: CCR-STAGE-14
+    owning_adr: "ADR-0135 D-4/D-10/D-11 (AB-05; R-2 pattern)"
+    fields_derived: 8
+    invariants: 7
+    verbatim_enums: 1
+    grade: derived-doctrine
+    new_typed_edges: 1
+
+determination:
+  class: FABRIC-FF-A
+  staging_ref: CCR-STAGE-40
+  owning_adr: "ADR-0142 D-8"
+  determination: No-Derivation-Owed
+  rationale: >-
+    FF-A grants fabric identity semantics only; no stored record class is
+    ratified, no field surface exists to derive, and no future derivation
+    obligation attaches.
+  destination: CCR-STAGE-40 closed as determined
+  ic1_coverage: satisfied by determination, not by derivation
+
+cohort_totals:
+  classes_derived: 9
+  classes_determined: 1
+  fields: 74
+  invariants: 59
+  verbatim_enums: 13
+  derived_enums_disclosed: 4
+  new_typed_edges: 6
+
+ic1_position:
+  before: "17/43 derived-or-better; 26 staged"
+  after: "27/43 derived-or-better; 16 staged; 1 determined"
+  critical_path_after: "all four audit-identified critical-path classes discharged (S1, S6, S15, S41)"
+
+naming_observations:
+  - id: OBS-2
+    subject: FF-/FABRIC prefix collision (fabric-family labels vs ADR-0140 family F-F)
+    treatment: recorded in family-file label-discipline note; verified intact
+    routing: routed to IC-2 (CC-4 Naming Flags) review
+    label_rename: none authorised or performed

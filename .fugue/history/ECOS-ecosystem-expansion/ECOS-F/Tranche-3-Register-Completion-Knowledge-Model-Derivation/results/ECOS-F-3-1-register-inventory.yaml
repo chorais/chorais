@@ -1,0 +1,658 @@
+# ECOS-F:3:1 — Register Inventory (D-7 baseline results artefact, IC-5)
+# Machine-readable inventory of the Canonical Contract Register surface,
+# produced by read-only audit. Every entry is traceable to a register source
+# location. No field-level derivation is performed or implied by this artefact.
+
+artefact: ECOS-F-3-1-register-inventory
+work_unit: ECOS-F:3:1
+deliverable: D-7 (Baseline Results Artefact)
+generated: "2026-11-19"
+source_register: lattice/contracts/register.yaml
+source_register_revision: 1
+source_register_revised: "2026-11-18"
+corroboration: lattice-registergen v1.0.0 crosswalk (docs/contracts/generated/crosswalk.md) — 1:1 agreement
+
+register_totals:
+  classes_total: 43
+  classes_derived_implemented: 1
+  classes_staged: 42
+  staging_refs_total: 42          # CCR-STAGE-1..42, 1:1 with staged classes
+  families_total: 7               # F-A, F-B, F-C, F-D, F-E, F-F, FABRIC
+
+readiness_summary:
+  ready_for_derivation: 34
+  requires_clarification: 7
+  blocked: 0
+  superseded: 0
+  already_satisfied_implemented: 1
+  already_satisfied_no_derivation_owed: 1
+  staging_ref_disposition_required: 42   # every staging ref needs an explicit outcome for IC-1 discharge
+
+classes:
+
+  # ---- Family F-A (Knowledge Artefacts) ------------------------------------
+  - id: FA-ASSERTION
+    family: F-A
+    name: Assertion
+    register_status: field-level-implemented
+    staging_ref: null
+    inventory_class: implemented
+    readiness: already-satisfied
+    generation: active
+    owning_adr: "ADR-0116"
+    derivation_source: "ADR-0116 D-3 (+D-4); Visibility Classification per ADR-0140 D2-3 (ADR-0127)"
+    rationale: "Field-level contract implemented, generated and certified; generation active."
+    rationale_source: "contracts/families/fa-knowledge.yaml:31; docs/contracts/generated/manifest.md:11"
+    residual_observations:
+      - "CAND-0118 — Behaviour membership not ratified as closed set (fa-knowledge.yaml:103-109)"
+      - "CAND-0122 — Perspective Confidence Profiles sub-structure deferred (fa-knowledge.yaml:74-78)"
+      - "CAND-0126 — Authority regime refinement (fa-knowledge.yaml:97-101)"
+
+  - id: FA-RELATIONSHIP
+    family: F-A
+    name: Relationship
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-1
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0118"
+    derivation_source: "ADR-0118 D-8 responsibility table"
+    rationale: "Named ratified responsibility table; standing pause is an implementation pause, not a derivation blocker."
+    rationale_source: "contracts/families/fa-knowledge.yaml:162-178"
+
+  - id: FA-RELATIONSHIP-AGGREGATE
+    family: F-A
+    name: Relationship Aggregate
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-2
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0139"
+    derivation_source: "ADR-0139 D-3 responsibility table (six responsibilities)"
+    rationale: "Named responsibility table with six enumerated responsibilities; depends on FA-RELATIONSHIP derivation."
+    rationale_source: "contracts/families/fa-knowledge.yaml:180-200"
+
+  - id: FA-COLLECTION
+    family: F-A
+    name: Collection
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-3
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0125"
+    derivation_source: "ADR-0125 D-6 responsibility table"
+    rationale: "Named ratified responsibility table; standing pause does not block model derivation."
+    rationale_source: "contracts/families/fa-knowledge.yaml:202-216"
+
+  - id: FA-PERSPECTIVE
+    family: F-A
+    name: Perspective
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-4
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0121"
+    derivation_source: "ADR-0121 ratified responsibility table"
+    rationale: "Named ratified responsibility table; exercised through Understanding Events (sequencing dependency on CCR-STAGE-7)."
+    rationale_source: "contracts/families/fa-knowledge.yaml:218-234"
+
+  - id: FA-LENS
+    family: F-A
+    name: Lens
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-5
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0121"
+    derivation_source: "ADR-0121 D-7 responsibility table"
+    rationale: "Named ratified responsibility table; Understanding-surface cohort dependency on CCR-STAGE-4/7."
+    rationale_source: "contracts/families/fa-knowledge.yaml:236-250"
+
+  - id: FA-ENGRAM
+    family: F-A
+    name: Engram
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-6
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0122"
+    derivation_source: "ADR-0122 D-5 responsibility table"
+    rationale: "Named ratified responsibility table; derivation root for Understanding Event co-citation and F-F maturity lineage."
+    rationale_source: "contracts/families/fa-knowledge.yaml:252-268"
+
+  - id: FA-UNDERSTANDING-EVENT
+    family: F-A
+    name: Understanding Event
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-7
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0123 (with ADR-0122)"
+    derivation_source: "ADR-0123 responsibility table (with ADR-0122); remediation F-3 co-citation note"
+    rationale: "Named responsibility table with recorded co-citation; depends on FA-ENGRAM derivation."
+    rationale_source: "contracts/families/fa-knowledge.yaml:270-284"
+
+  # ---- Family F-B (Governance, Trust & Bridge Artefacts) -------------------
+  - id: FB-GOVERNANCE-RECORDS
+    family: F-B
+    name: Governance Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-8
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0124"
+    derivation_source: "ADR-0124 responsibility table; ADR-0136 D-4 handling notes"
+    rationale: "Named responsibility table; cross-family handling dependency on ADR-0136 (F-C lifecycle records)."
+    rationale_source: "contracts/families/fb-governance-trust-bridge.yaml:17-29"
+
+  - id: FB-TRUST-POSTURE-RECORD
+    family: F-B
+    name: Trust Posture Record
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-9
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0134"
+    derivation_source: "ADR-0134 responsibility table"
+    rationale: "Named responsibility table; mesh/federation operational coupling noted in deferral record."
+    rationale_source: "contracts/families/fb-governance-trust-bridge.yaml:31-43"
+
+  - id: FB-ALIGNMENT-RECORD
+    family: F-B
+    name: Alignment Record
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-10
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0134"
+    derivation_source: "ADR-0134 responsibility table"
+    rationale: "Named responsibility table; same owning record as CCR-STAGE-9/11."
+    rationale_source: "contracts/families/fb-governance-trust-bridge.yaml:45-57"
+
+  - id: FB-TRUST-EVENT-RECORDS
+    family: F-B
+    name: Trust Event Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-11
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0134"
+    derivation_source: "ADR-0134 responsibility table"
+    rationale: "Named responsibility table; same owning record as CCR-STAGE-9/10."
+    rationale_source: "contracts/families/fb-governance-trust-bridge.yaml:59-71"
+
+  - id: FB-BRIDGE-LATTICE-AGREEMENT
+    family: F-B
+    name: Bridge Lattice Agreement
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-12
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0135"
+    derivation_source: "ADR-0135 responsibility table"
+    rationale: "Named responsibility table; mesh-operation artefact coupling noted in deferral record."
+    rationale_source: "contracts/families/fb-governance-trust-bridge.yaml:73-85"
+
+  - id: FB-BRIDGE-PER-LEG-POSTURE-RECORDS
+    family: F-B
+    name: Bridge Per-Leg Posture Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-13
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0135"
+    derivation_source: "ADR-0135 responsibility table"
+    rationale: "Named responsibility table; same owning record as CCR-STAGE-12/14."
+    rationale_source: "contracts/families/fb-governance-trust-bridge.yaml:87-99"
+
+  - id: FB-BRIDGE-GOVERNANCE-AND-LIFECYCLE-RECORDS
+    family: F-B
+    name: Bridge Governance And Lifecycle Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-14
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0135"
+    derivation_source: "ADR-0135 responsibility table"
+    rationale: "Named responsibility table; same owning record as CCR-STAGE-12/13."
+    rationale_source: "contracts/families/fb-governance-trust-bridge.yaml:101-113"
+
+  # ---- Family F-C (Lifecycle & Preservation Artefacts) ---------------------
+  - id: FC-LIFECYCLE-STATE-RECORDS
+    family: F-C
+    name: Lifecycle State Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-15
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0136"
+    derivation_source: "ADR-0136 D-1 (lifecycle states) and D-4 (record handling)"
+    rationale: "Named determinations; derivation root for FB-GOVERNANCE-RECORDS handling dependency."
+    rationale_source: "contracts/families/fc-lifecycle-preservation.yaml:15-27"
+
+  - id: FC-DARK-TIER-DELETION-RECORDS
+    family: F-C
+    name: Dark Tier Deletion Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-16
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0136"
+    derivation_source: "ADR-0136 D-9 (dark tier deletion)"
+    rationale: "Named determination; same owning ADR as CCR-STAGE-15."
+    rationale_source: "contracts/families/fc-lifecycle-preservation.yaml:29-41"
+
+  - id: FC-SNAPSHOT-MANIFEST
+    family: F-C
+    name: Snapshot Manifest
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-17
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0137"
+    derivation_source: "ADR-0137 D-3 (snapshot model)"
+    rationale: "Named determination; cohort root of the seven ADR-0137 recovery classes."
+    rationale_source: "contracts/families/fc-lifecycle-preservation.yaml:43-55"
+
+  - id: FC-SNAPSHOT-LAYER-RECORDS
+    family: F-C
+    name: Snapshot Layer Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-18
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0137"
+    derivation_source: "ADR-0137 D-3 (snapshot model)"
+    rationale: "Named determination; shares snapshot-model source with CCR-STAGE-17."
+    rationale_source: "contracts/families/fc-lifecycle-preservation.yaml:57-69"
+
+  - id: FC-VERIFICATION-GATE-RECORDS
+    family: F-C
+    name: Verification Gate Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-19
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0137"
+    derivation_source: "ADR-0137 responsibility table"
+    rationale: "Named responsibility table."
+    rationale_source: "contracts/families/fc-lifecycle-preservation.yaml:71-83"
+
+  - id: FC-RECOVERY-OUTCOME-RECORDS
+    family: F-C
+    name: Recovery Outcome Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-20
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0137"
+    derivation_source: "ADR-0137 responsibility table"
+    rationale: "Named responsibility table."
+    rationale_source: "contracts/families/fc-lifecycle-preservation.yaml:85-97"
+
+  - id: FC-REHYDRATION-RECORDS
+    family: F-C
+    name: Rehydration Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-21
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0137"
+    derivation_source: "ADR-0137 responsibility table"
+    rationale: "Named responsibility table."
+    rationale_source: "contracts/families/fc-lifecycle-preservation.yaml:99-111"
+
+  - id: FC-DRIFT-OBSERVATION-RECORDS
+    family: F-C
+    name: Drift Observation Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-22
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0137"
+    derivation_source: "ADR-0137 responsibility table"
+    rationale: "Named responsibility table."
+    rationale_source: "contracts/families/fc-lifecycle-preservation.yaml:113-125"
+
+  - id: FC-RETENTION-ENFORCEMENT-RECORDS
+    family: F-C
+    name: Retention Enforcement Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-23
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0137"
+    derivation_source: "ADR-0137 responsibility table"
+    rationale: "Named responsibility table."
+    rationale_source: "contracts/families/fc-lifecycle-preservation.yaml:127-139"
+
+  # ---- Family F-D (Discovery & Exchange Artefacts) -------------------------
+  - id: FD-DISCOVERY-RESULT-RECORDS
+    family: F-D
+    name: Discovery Result Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-24
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0126"
+    derivation_source: "ADR-0126 responsibility table"
+    rationale: "Named responsibility table; fail-closed doctrine ACA-10 D-1 noted for implementation layer."
+    rationale_source: "contracts/families/fd-discovery-exchange.yaml:15-27"
+
+  - id: FD-DISCOVERY-CONTEXT-RECORDS
+    family: F-D
+    name: Discovery Context Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-25
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0127"
+    derivation_source: "ADR-0127 responsibility table"
+    rationale: "Named responsibility table; shared owning record with FA-ASSERTION Visibility Classification field."
+    rationale_source: "contracts/families/fd-discovery-exchange.yaml:29-41"
+
+  - id: FD-RANKING-SELECTION-RECORDS
+    family: F-D
+    name: Ranking Selection Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-26
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0128"
+    derivation_source: "ADR-0128 responsibility table"
+    rationale: "Named responsibility table."
+    rationale_source: "contracts/families/fd-discovery-exchange.yaml:43-55"
+
+  - id: FD-DISTRIBUTED-DISCOVERY-RECORDS
+    family: F-D
+    name: Distributed Discovery Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-27
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0129"
+    derivation_source: "ADR-0129 responsibility table"
+    rationale: "Named responsibility table."
+    rationale_source: "contracts/families/fd-discovery-exchange.yaml:57-69"
+
+  - id: FD-EXCHANGE-RECORDS
+    family: F-D
+    name: Exchange Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-28
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0130"
+    derivation_source: "ADR-0130 responsibility table"
+    rationale: "Named responsibility table."
+    rationale_source: "contracts/families/fd-discovery-exchange.yaml:71-83"
+
+  - id: FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS
+    family: F-D
+    name: Re-Evaluation Trigger And Outcome Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-29
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0132"
+    derivation_source: "ADR-0132 responsibility table"
+    rationale: "Named responsibility table."
+    rationale_source: "contracts/families/fd-discovery-exchange.yaml:85-97"
+
+  # ---- Family F-E (Observation & Health Artefacts) -------------------------
+  - id: FE-ANALYTICS-OBSERVATION-RECORDS
+    family: F-E
+    name: Analytics Observation Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-30
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0131"
+    derivation_source: "ADR-0131 responsibility table"
+    rationale: "Named responsibility table."
+    rationale_source: "contracts/families/fe-observation.yaml:15-27"
+
+  - id: FE-AGGREGATE-OBSERVATION-RECORDS
+    family: F-E
+    name: Aggregate Observation Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-31
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0131"
+    derivation_source: "ADR-0131 responsibility table"
+    rationale: "Named responsibility table; same owning record as CCR-STAGE-30."
+    rationale_source: "contracts/families/fe-observation.yaml:29-41"
+
+  - id: FE-HEALTH-RECORDS
+    family: F-E
+    name: Health Records
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-32
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0138"
+    derivation_source: "ADR-0138 responsibility table"
+    rationale: "Named responsibility table."
+    rationale_source: "contracts/families/fe-observation.yaml:43-55"
+
+  # ---- Family F-F (Evolution, Maturity & Dissonance) -----------------------
+  - id: FF-EVOLUTION-STATE
+    family: F-F
+    name: Evolution State Record
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-33
+    inventory_class: staged
+    readiness: requires-clarification
+    generation: deferred
+    owning_adr: "ACA-09 D-3"
+    derivation_source: "ACA-09 D-3; lineage obligations per Foundations C-R4; structure per IA-07 and IA-09 §2.4/§13"
+    rationale: >-
+      Derivation source cites architecture records (IA-07, IA-09 §2.4/§13)
+      rather than a ratified ADR responsibility table alone; register rule D2-1
+      derives fields mechanically from ratified responsibility tables. The
+      ratified field surface must be located or a clarification determination
+      obtained before mechanical derivation.
+    rationale_source: "contracts/families/ff-evolution-maturity-dissonance.yaml:18-32; contracts/register.yaml:9-13"
+    clarification:
+      blocker: "Derivation source is architecture-record-based (IA-07/IA-09); ratified field table not named in the register entry."
+      destination: "Clarification activity within the F-F derivation work unit; routed to owning determination ACA-09 D-3."
+
+  - id: FF-EVOLUTION-EVIDENCE
+    family: F-F
+    name: Evolution Evidence Record
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-34
+    inventory_class: staged
+    readiness: requires-clarification
+    generation: deferred
+    owning_adr: "ACA-09 D-3"
+    derivation_source: "ACA-09 D-3; IA-07; IA-09 §2.4/§13"
+    rationale: "As CCR-STAGE-33 — architecture-record-based derivation source."
+    rationale_source: "contracts/families/ff-evolution-maturity-dissonance.yaml:34-46"
+    clarification:
+      blocker: "Derivation source is architecture-record-based (IA-07/IA-09)."
+      destination: "Clarification activity within the F-F derivation work unit; routed to ACA-09 D-3."
+
+  - id: FF-EVOLUTION-CANDIDATE
+    family: F-F
+    name: Evolution Candidate Record
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-35
+    inventory_class: staged
+    readiness: requires-clarification
+    generation: deferred
+    owning_adr: "ACA-09 D-3"
+    derivation_source: "ACA-09 D-3; IA-07; IA-09 §2.4/§13"
+    rationale: "As CCR-STAGE-33 — architecture-record-based derivation source."
+    rationale_source: "contracts/families/ff-evolution-maturity-dissonance.yaml:48-60"
+    clarification:
+      blocker: "Derivation source is architecture-record-based (IA-07/IA-09)."
+      destination: "Clarification activity within the F-F derivation work unit; routed to ACA-09 D-3."
+
+  - id: FF-MATURITY-EVIDENCE
+    family: F-F
+    name: Maturity Evidence Record
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-36
+    inventory_class: staged
+    readiness: requires-clarification
+    generation: deferred
+    owning_adr: "ACA-09 D-4"
+    derivation_source: "ACA-09 D-4; IA-08 (Engram Lifecycle and Maturity) per ACA-07 D-2"
+    rationale: "As CCR-STAGE-33 — architecture-record-based derivation source (IA-08)."
+    rationale_source: "contracts/families/ff-evolution-maturity-dissonance.yaml:62-74"
+    clarification:
+      blocker: "Derivation source is architecture-record-based (IA-08)."
+      destination: "Clarification activity within the F-F derivation work unit; routed to ACA-09 D-4."
+
+  - id: FF-MATURITY-CANDIDATE
+    family: F-F
+    name: Maturity Candidate Record
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-37
+    inventory_class: staged
+    readiness: requires-clarification
+    generation: deferred
+    owning_adr: "ACA-09 D-4"
+    derivation_source: "ACA-09 D-4; IA-08 per ACA-07 D-2"
+    rationale: "As CCR-STAGE-33 — architecture-record-based derivation source (IA-08)."
+    rationale_source: "contracts/families/ff-evolution-maturity-dissonance.yaml:76-88"
+    clarification:
+      blocker: "Derivation source is architecture-record-based (IA-08)."
+      destination: "Clarification activity within the F-F derivation work unit; routed to ACA-09 D-4."
+
+  - id: FF-DISSONANCE-EVIDENCE
+    family: F-F
+    name: Dissonance Evidence Record
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-38
+    inventory_class: staged
+    readiness: requires-clarification
+    generation: deferred
+    owning_adr: "ACA-09 D-5"
+    derivation_source: "ACA-09 D-5; IA-08"
+    rationale: "As CCR-STAGE-33 — architecture-record-based derivation source (IA-08)."
+    rationale_source: "contracts/families/ff-evolution-maturity-dissonance.yaml:90-102"
+    clarification:
+      blocker: "Derivation source is architecture-record-based (IA-08)."
+      destination: "Clarification activity within the F-F derivation work unit; routed to ACA-09 D-5."
+
+  - id: FF-DISSONANCE-CANDIDATE
+    family: F-F
+    name: Dissonance Candidate Record
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-39
+    inventory_class: staged
+    readiness: requires-clarification
+    generation: deferred
+    owning_adr: "ACA-09 D-5"
+    derivation_source: "ACA-09 D-5; IA-08"
+    rationale: "As CCR-STAGE-33 — architecture-record-based derivation source (IA-08)."
+    rationale_source: "contracts/families/ff-evolution-maturity-dissonance.yaml:104-116"
+    clarification:
+      blocker: "Derivation source is architecture-record-based (IA-08)."
+      destination: "Clarification activity within the F-F derivation work unit; routed to ACA-09 D-5."
+
+  # ---- Family FABRIC (Post-Ratification Fabric) ----------------------------
+  - id: FABRIC-FF-A
+    family: FABRIC
+    name: Fabric Identity (Fabric Family FF-A)
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-40
+    inventory_class: staged
+    readiness: already-satisfied-no-derivation-owed
+    generation: deferred
+    owning_adr: "ADR-0142"
+    derivation_source: "ADR-0142 — fabric identity discipline; NO stored record class exists for FF-A"
+    rationale: >-
+      Register records field_derivation: not-applicable — identity-discipline
+      class with no stored record class; nothing to derive or generate.
+      IC-1 discharge requires an explicit no-derivation-owed determination
+      for this staging ref, not a field model.
+    rationale_source: "contracts/families/post-ratification-fabric.yaml:22-38"
+    disposition_note: "Explicit no-derivation-owed determination required in the derivation sequence (never silently lapsed)."
+
+  - id: FABRIC-FF-B
+    family: FABRIC
+    name: Capability Advertisement Record (Fabric Family FF-B)
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-41
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0143"
+    derivation_source: "ADR-0143 responsibility table"
+    rationale: "Named responsibility table."
+    rationale_source: "contracts/families/post-ratification-fabric.yaml:40-52"
+
+  - id: FABRIC-FF-C
+    family: FABRIC
+    name: Membership Record (Fabric Family FF-C)
+    register_status: class-level-staged
+    staging_ref: CCR-STAGE-42
+    inventory_class: staged
+    readiness: ready-for-derivation
+    generation: deferred
+    owning_adr: "ADR-0143"
+    derivation_source: "ADR-0143 responsibility table"
+    rationale: "Named responsibility table."
+    rationale_source: "contracts/families/post-ratification-fabric.yaml:54-66"
+
+observations:
+  - id: OBS-1
+    subject: FA-ASSERTION residual CAND deferrals
+    detail: "Behaviour membership (CAND-0118), Perspective Confidence Profiles sub-structure (CAND-0122), Authority regime (CAND-0126) remain unratified refinements inside the already-derived class."
+    scope: "Outside IC-1 (CCR-STAGE-1..42); recorded only."
+    destination: "Owning CAND records; future register amendment via the owning-record amendment path."
+    source: "contracts/families/fa-knowledge.yaml:74-109"
+  - id: OBS-2
+    subject: FF-/FABRIC prefix label collision
+    detail: "Family F-F and Fabric Families FF-A/FF-B/FF-C share the FF- prefix; collision is recorded in the register family header and generated crosswalk."
+    scope: "IC-2 (CC-4 naming review) input; no decision taken at audit."
+    destination: "IC-2 review during derivation activity."
+    source: "contracts/families/post-ratification-fabric.yaml:1-13; docs/contracts/generated/crosswalk.md:5"
+  - id: OBS-3
+    subject: Determination-level pinning absent for some classes
+    detail: "Several staged entries cite a whole-ADR responsibility table (e.g. ADR-0124, ADR-0126, ADR-0131, ADR-0137, ADR-0143) without a determination-level pin; derivation work units should record the specific determination relied on."
+    scope: "Derivation-quality observation; not a blocker."
+    destination: "To be recorded at derivation time within each family work unit."
+    source: "Per-class derivation_source fields in this inventory."
+  - id: OBS-4
+    subject: IC-2 / IC-3 review items not yet triggerable
+    detail: "No CC-4 naming observations and no CC-5 C-R7/OC-5 alignment observations surfaced at audit; the lattice repo contains these only as discipline labels."
+    scope: "IC-2/IC-3 remain adopted for review and routing; no decision at audit."
+    destination: "Review during derivation work units (per tranche DECOR routing)."
+    source: "grep of lattice/docs + lattice/contracts for C-R7/OC-5/CC-4 (2026-11-19); Tranche-3 DECOR.md routed-items table"

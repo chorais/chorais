@@ -1,0 +1,234 @@
+# ECOS-F:3:3 — Derivation Manifest (D-7 results artefact, IC-5)
+# Machine-readable record of the F-C Lifecycle & Preservation cohort
+# derivation executed against the lattice repository.
+
+artefact: ECOS-F-3-3-derivation-manifest
+work_unit: ECOS-F:3:3
+generated: "2026-11-19"
+repository: /Users/calum.shaw-mackay/dev/lattice
+
+register:
+  file: contracts/families/fc-lifecycle-preservation.yaml
+  revision_before: 2
+  revision_after: 3
+  supported_revisions: [1, 2, 3]
+  class_count_declared: 9
+  class_count_actual: 9
+
+derivation_order:
+  - order: 1
+    phase: 1
+    class: FC-LIFECYCLE-STATE-RECORDS
+    staging_ref: CCR-STAGE-15
+    owning_adr: "ADR-0136 D-1/D-4/D-11 (ACA-09 D-8 crosswalk)"
+    fields_derived: 6
+    invariants: 5
+    grade: retained-operational
+  - order: 2
+    phase: 1
+    class: FC-DARK-TIER-DELETION-RECORDS
+    staging_ref: CCR-STAGE-16
+    owning_adr: "ADR-0136 D-9 (D-2, D-3)"
+    fields_derived: 6
+    invariants: 4
+    grade: full
+  - order: 3
+    phase: 2
+    class: FC-SNAPSHOT-MANIFEST
+    staging_ref: CCR-STAGE-17
+    owning_adr: "ADR-0137 D-3 (D-5, Determination 5)"
+    fields_derived: 8
+    invariants: 4
+    grade: retained-operational
+  - order: 4
+    phase: 2
+    class: FC-SNAPSHOT-LAYER-RECORDS
+    staging_ref: CCR-STAGE-18
+    owning_adr: ADR-0137 D-3
+    fields_derived: 5
+    invariants: 3
+    grade: retained-operational
+  - order: 5
+    phase: 2
+    class: FC-VERIFICATION-GATE-RECORDS
+    staging_ref: CCR-STAGE-19
+    owning_adr: ADR-0137 D-4
+    fields_derived: 6
+    invariants: 3
+    grade: full
+  - order: 6
+    phase: 2
+    class: FC-RECOVERY-OUTCOME-RECORDS
+    staging_ref: CCR-STAGE-20
+    owning_adr: "ADR-0137 D-5 (with ADR-0136 D-8)"
+    fields_derived: 7
+    invariants: 4
+    grade: full
+  - order: 7
+    phase: 2
+    class: FC-REHYDRATION-RECORDS
+    staging_ref: CCR-STAGE-21
+    owning_adr: "ADR-0137 D-7 (executing ADR-0136 D-1, D-2)"
+    fields_derived: 6
+    invariants: 3
+    grade: full
+  - order: 8
+    phase: 2
+    class: FC-DRIFT-OBSERVATION-RECORDS
+    staging_ref: CCR-STAGE-22
+    owning_adr: ADR-0137 D-9
+    fields_derived: 6
+    invariants: 3
+    grade: retained-operational
+  - order: 9
+    phase: 2
+    class: FC-RETENTION-ENFORCEMENT-RECORDS
+    staging_ref: CCR-STAGE-23
+    owning_adr: "ADR-0137 D-10 (executing ADR-0136 D-9 / F12-OQ3)"
+    fields_derived: 7
+    invariants: 5
+    grade: retained-operational
+
+totals:
+  classes_promoted: 9
+  fields_derived: 57
+  invariants_derived: 34
+  enumerated_sets: 5
+  staged_classes_before: 35
+  staged_classes_after: 26
+  field_level_implemented: 1
+  field_level_derived: 16
+  class_level_staged: 26
+
+determination_pins:
+  note: >-
+    OBS-3 — five Phase 2 entries previously cited the ADR-0137
+    responsibility table without a determination pin; pins established at
+    derivation per the ECOS-F:3:1 standard, provenance recorded in
+    derivation_source. S17/S18 were already D-3-pinned at staging.
+  pinned:
+    - class: FC-VERIFICATION-GATE-RECORDS
+      staging_ref: CCR-STAGE-19
+      pin: ADR-0137 D-4
+    - class: FC-RECOVERY-OUTCOME-RECORDS
+      staging_ref: CCR-STAGE-20
+      pin: "ADR-0137 D-5 (with ADR-0136 D-8)"
+    - class: FC-REHYDRATION-RECORDS
+      staging_ref: CCR-STAGE-21
+      pin: ADR-0137 D-7
+    - class: FC-DRIFT-OBSERVATION-RECORDS
+      staging_ref: CCR-STAGE-22
+      pin: ADR-0137 D-9
+    - class: FC-RETENTION-ENFORCEMENT-RECORDS
+      staging_ref: CCR-STAGE-23
+      pin: "ADR-0137 D-10 (executing ADR-0136 D-9 / F12-OQ3)"
+
+enumerated_sets:
+  - field: Lifecycle Stage
+    class: FC-LIFECYCLE-STATE-RECORDS
+    authority: "ADR-0136 D-1 six-state model (verbatim: Active, Ageing, Decaying, Review, Archive, Rehydrate-or-Delete)"
+  - field: Snapshot Layer
+    class: FC-SNAPSHOT-LAYER-RECORDS
+    authority: "ADR-0137 D-3 six ratified layers (verbatim: Assertion, Relationship, Collection, Engram, Governance, Exchange)"
+  - field: Verification Outcome
+    class: FC-VERIFICATION-GATE-RECORDS
+    authority: "ADR-0137 D-4 fail-closed eligibility posture (binary: Pass, Fail)"
+  - field: Recovery Outcome State
+    class: FC-RECOVERY-OUTCOME-RECORDS
+    authority: "ADR-0137 D-5 partial-recovery posture (binary: Complete, Partial)"
+  - field: Enforcement Act Outcome
+    class: FC-RETENTION-ENFORCEMENT-RECORDS
+    authority: "ADR-0137 D-10 enforcement boundaries (ternary: Disposal Executed, Candidate Surfaced, Retained)"
+
+recorded_not_enumerated:
+  - Drift comparison method (deliberately estate policy per ADR-0137 D-9; CAND-0144-NQ1 deferred unowned)
+  - Operational restoration stage (ADR-0137 D-5 stage — not one of the six D-3 snapshot layers)
+  - D-9 review-routing destinations (ratified routes recorded as StructuredRecord content, not a closed value set)
+  - Evaluated-record population in FC-RETENTION-ENFORCEMENT-RECORDS (estate data, not a register class surface)
+
+newly_surfaced_reference_dependencies:
+  note: >-
+    Typed field-reference edges crystallised at derivation per the
+    ECOS-F:3:1 dependency map's standing instruction ("relationship
+    dependencies between staged classes will crystallise at derivation and
+    must be recorded in each family work unit"). Recorded here and in D-3,
+    NOT amended into the ECOS-F:3:1 dependency map.
+  edges:
+    - from: FC-SNAPSHOT-LAYER-RECORDS
+      to: FC-SNAPSHOT-MANIFEST
+      via: Manifest Reference (typed RecordReference, target_class IR-4)
+      evidence: "ADR-0137 D-5 completeness-verification duty; derivation-time structural judgment disclosed in register notes"
+    - from: FC-DRIFT-OBSERVATION-RECORDS
+      to: FA-ENGRAM
+      via: Compared Engram (typed RecordReference, target_class IR-4)
+      evidence: "ADR-0137 D-9 drift observation (what was compared)"
+    - from: FC-LIFECYCLE-STATE-RECORDS
+      to: "FA-ASSERTION, FA-RELATIONSHIP, FA-COLLECTION, FA-ENGRAM"
+      via: Subject Artefact (typed RecordReference)
+      evidence: "ADR-0136 D-1 lifecycle-participant applicability (L418-431); governance records exempt"
+    - from: FC-DARK-TIER-DELETION-RECORDS
+      to: "FA-ASSERTION, FA-RELATIONSHIP, FA-COLLECTION, FA-ENGRAM"
+      via: Deleted Artefact Reference (typed RecordReference)
+      evidence: "ADR-0136 D-2 Dark row; AR-3"
+    - from: FC-SNAPSHOT-MANIFEST
+      to: "FA-ASSERTION, FA-RELATIONSHIP, FA-COLLECTION, FA-ENGRAM"
+      via: Archive References (typed RecordReferenceSet, zero-or-more)
+      evidence: "ADR-0137 D-3 manifest metadata; D-5 archive-reference eligibility"
+    - from: FC-REHYDRATION-RECORDS
+      to: "FA-ASSERTION, FA-RELATIONSHIP, FA-COLLECTION, FA-ENGRAM"
+      via: Rehydrated Artefact (typed RecordReference)
+      evidence: "ADR-0137 D-7 act record; D-6 excluded surfaces re-include the artefact"
+
+register_amendments:
+  revision_bump:
+    rationale: >-
+      Derived fields require envelope revision 3; revisions 1-2 retained in
+      supported_revisions so persisted revision-1/revision-2 records remain
+      conformant (ECOS-F:2 certified restart behaviour and ECOS-F:3:2
+      revision-2 interchange posture preserved).
+  structural_choices:
+    - staging_ref retained on all nine entries
+    - field_derivation: complete on all nine entries
+    - owning-determination pins established for S19-S23 (OBS-3)
+    - deferral_notes updated to record per-class TA-01 D-7/D-8 generation deferrals
+    - class_count_declared: 9 unchanged
+  no_generator_amendment: >-
+    registergen/generate.go unchanged — data-driven truthfulness machinery
+    from ECOS-F:3:2 picked up the F-C promotions automatically.
+  no_test_amendment: >-
+    certify/certify_test.go unchanged — revision assertion already follows
+    the live register.
+
+new_observations:
+  - id: OBS-4
+    summary: >-
+      ADR-0137 D-8 ratifies regeneration act records (R-2; regeneration
+      without an act record prohibited) but no register class exists for
+      them in the declared F-C inventory (class_count_declared: 9, fixed).
+      The duty is currently carried inside FC-RECOVERY-OUTCOME-RECORDS
+      (Restored Layers: regeneration recorded per D-8) and
+      FC-SNAPSHOT-LAYER-RECORDS INV-2.
+    routing: >-
+      Dedicated register class (or explicit determination that regeneration
+      act records live within an existing class) routed to register
+      maintenance / future authority act. Never silently lapsed; not
+      represented as implemented capability.
+  - id: commission-label-mapping
+    summary: >-
+      The ECOS-F:3:3 commission labels CCR-STAGE-16 "FC-LIFECYCLE-HANDLING-RECORDS";
+      the accepted ECOS-F:3:1 inventory maps CCR-STAGE-16 to register class
+      FC-DARK-TIER-DELETION-RECORDS. Derivation performed under the
+      registered identity; no rename, no silent relapse. Disclosed in D-1
+      and carried in D-8.
+
+ic1_position:
+  before: >-
+    8/43 classes field-level derived or better (1 implemented + 7 derived
+    after ECOS-F:3:2); 35 staged; ECOS-F:3:1 critical path had three of four
+    classes remaining (CCR-STAGE-15, CCR-STAGE-6 discharged earlier,
+    CCR-STAGE-41 outstanding)
+  after: >-
+    17/43 classes field-level derived or better (1 implemented + 16
+    derived); 26 staged; ECOS-F:3:1 critical path reduced to CCR-STAGE-41;
+    CCR-STAGE-15 discharged (ECOS-F:3:3 SC-4); F-A and F-C families fully
+    derived

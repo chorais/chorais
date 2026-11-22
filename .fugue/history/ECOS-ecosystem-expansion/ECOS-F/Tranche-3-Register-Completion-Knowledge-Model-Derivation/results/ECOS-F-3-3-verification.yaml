@@ -1,0 +1,80 @@
+# ECOS-F:3:3 — Verification Results (D-7 results artefact, IC-5)
+# Verification battery executed against the lattice repository after the
+# F-C cohort derivation, register revision bump and regeneration.
+
+artefact: ECOS-F-3-3-verification
+work_unit: ECOS-F:3:3
+generated: "2026-11-19"
+repository: /Users/calum.shaw-mackay/dev/lattice
+
+verification:
+  - check: generation
+    command: go run ./cmd/registergen
+    outcome: "GENERATION: OK"
+  - check: regeneration gate
+    command: go run ./cmd/registergen -verify
+    outcome: "PASS (empty diff)"
+    significance: >-
+      Checked-in generated artefacts are exactly Register-derived output —
+      no hand-edits, no drift (WP-04 AC12). Crosswalk staged count 35 → 26;
+      derived-classes section lists CCR-STAGE-1..7 and CCR-STAGE-15..23
+      (total 16).
+  - check: build
+    command: go build ./...
+    outcome: PASS
+  - check: vet
+    command: go vet ./...
+    outcome: PASS
+  - check: tests
+    command: go test ./...
+    outcome: >-
+      PASS — all packages ok (assertion, certify, harness, identity,
+      restart, store/fs, store/postgres, store/sqlite, tests)
+  - check: certification
+    command: go run ./cmd/certify
+    outcome: >-
+      CERTIFICATION: PASS — register revision 3; 43 classes declared
+      (including all nine F-C classes); index 11 entries complete no
+      orphans; regeneration empty diff; error taxonomy ET-1/ET-2
+      distinguishable; path (admission, retrieval, supersession,
+      preservation) certified; drift none; fixture matrix 11/11 PASS
+      (positive accepted/admitted; 10 negatives rejected with contracted
+      rule identities)
+
+revision_compat:
+  positive_fixture_revision: 3
+  supported_revisions: [1, 2, 3]
+  revision_1_fixtures: "still valid (supported) — persisted rev-1 records remain contract-valid"
+  revision_2_fixtures: "still valid (supported) — persisted rev-2 records remain contract-valid"
+  version_violation_fixture: "revision 99 still rejected (E-VERSION)"
+  restart_posture: >-
+    ECOS-F:2 certified restart/re-read behaviour and the ECOS-F:3:2
+    accepted revision-2 interchange posture both survive the register
+    revision bump.
+
+certification_scope_note: >-
+  Certification remains FA-ASSERTION-based (the single generated class).
+  The nine derived classes carry complete field-level derivations but are
+  not generated; no fixture or validator surface exists for them — recorded
+  deferral posture (CC-4), not a certification gap.
+
+lattice_mutations:
+  - lattice/contracts/register.yaml (revision 2 → 3; supported_revisions [1, 2, 3])
+  - lattice/contracts/families/fc-lifecycle-preservation.yaml (9 entries promoted to field-level-derived; 57 fields, 34 invariants, 5 enumerated sets; determination pins OBS-3; header comment updated)
+  - regenerated artefacts: internal/contract/gen/latticecontracts_gen.go; docs/contracts/generated/FA-ASSERTION.md, manifest.md, crosswalk.md; tests/fixtures/generated/*
+
+read_only_surfaces:
+  - chorais/docs/adr/* (owning ADRs cited, never modified)
+  - lattice/contracts/families/fa-knowledge.yaml (F-A family untouched)
+  - lattice/internal/registergen/generate.go (unchanged — data-driven since ECOS-F:3:2)
+  - lattice/internal/certify/certify_test.go (unchanged)
+  - ECOS-F:3:1 and ECOS-F:3:2 governance artefacts (not amended)
+
+ic1_position:
+  before: >-
+    8/43 classes field-level derived or better; 35 staged (position after
+    ECOS-F:3:2)
+  after: >-
+    17/43 classes field-level derived or better (1 implemented + 16
+    derived); 26 staged; critical path reduced to CCR-STAGE-41;
+    CCR-STAGE-15 discharged (ECOS-F:3:3 SC-4)
