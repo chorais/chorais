@@ -78,10 +78,22 @@ tranche-map update exist for that transition in the recorded state. Uncommitted
 Tranche 7:1 work (§1 D1) is consistent with a not-yet-recorded closure, and is
 directly visible in Source A's open state.
 
-Resolution Status: Unresolved
+Resolution Status: RESOLVED — closure position upheld
 ```
 
-Per Governance Core §5, this contradiction is recorded and surfaced, not auto-resolved. The Authority should confirm the ECOS-F:7 closure position (and Register Revision 11 basis) so the dormancy record, registry update, and roadmap reconciliation can be executed through their normal lifecycle acts.
+**Resolution (2026-11-22, post-generation):** resolved by the Authority act
+**CT-1-RECONCILIATION-DETERMINATION** (recorded verbatim in
+`.fugue/history/ALPHA-DEMO/programme-charter.md`). Source Position B was
+verified genuine during resolution: the ECOS-F:7 Tranche Closure
+Determination (received verbatim 2026-11-22) and closure record exist at
+`ECOS-F/Tranche-7-Knowledge-Execution-Determinations/`; the tranche-map was
+already reconciled to the closure position. Confirmed state: ECOS-F:7 CLOSED,
+ECOS-F CLOSED, ECOS DORMANT, ECOS-G/H/I NOT OPENED. Authorised reconciliation
+actions executed: ECOS dormancy marker generated
+(`.fugue/state/ecos/programme-dormancy.md`); registry INDEX refreshed
+(refresh 41 — ECOS → OPEN · DORMANT; ALPHA-DEMO added OPEN · INTER-TRANCHE;
+refresh-40 ECOS row preserved verbatim at
+`ECOS-F/state/registry-ecos-row-refresh-40-preservation.md`).
 
 ---
 
