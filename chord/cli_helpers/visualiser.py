@@ -9,6 +9,12 @@ import json
 from pathlib import Path
 from typing import Any
 
+from chord.bootstrap.chord_to_scena import _generate_default_scena
+from chord.errors import ChordIngestionError
+from chord.ir.builder import IRBuilder
+from chord.ir.effective_builder import EffectiveIRBuilder
+from chord.parser.ast import parse_chord_text
+
 
 class MermaidDiagramGenerator:
     """Generate Mermaid diagrams from Chord artifacts."""
@@ -171,3 +177,71 @@ def generate_mermaid_from_json(json_path: Path, artifact_type: str = "auto") -> 
     """
     generator = MermaidDiagramGenerator()
     return generator.generate_from_json_file(json_path, artifact_type)
+
+
+def generate_mermaid_from_chord(chord_path: Path) -> str:
+    """Generate a Mermaid scena-transition diagram directly from a .chord file.
+
+    Parses the Chord source through the frozen ingestion contracts (the same
+    parse chain as ``lint_chord_source``), builds the scena effective IR, and
+    renders its stages and transitions as a scena-shaped Mermaid diagram via
+    the existing generator — no execution, no export intermediate (ALPHA-DEMO:2
+    Priority 4: ``chord visualise`` no longer refuses the input it advertises).
+    """
+    source = chord_path.read_text(encoding="utf-8")
+    ast = parse_chord_text(source, filename=str(chord_path))
+    file_ir = IRBuilder().build_file_ir(ast)
+
+    if not file_ir.scenas:
+        # Backward compatibility: default scena when none declared (same
+        # contract as the lint path).
+        scena_ir = _generate_default_scena(file_ir)
+    else:
+        scena_ir = next(iter(file_ir.scenas.values()))
+
+    effective_ir = EffectiveIRBuilder(file_ir).build_scena_effective_ir(
+        scena_ir, _ChordVisualiseRegistry(dict(file_ir.choruses))
+    )
+
+    stages = sorted(
+        effective_ir.stages.values(),
+        key=lambda stage: (stage.source_order, stage.name, stage.id),
+    )
+    id_to_name = {stage.id: stage.name for stage in stages}
+
+    transitions: list[dict[str, str]] = []
+    for stage in stages:
+        ordered = sorted(
+            stage.transitions,
+            key=lambda transition: (transition.source_order, transition.kind, transition.target_stage),
+        )
+        for transition in ordered:
+            label = transition.kind
+            if transition.predicate is not None and transition.predicate:
+                label = f"{transition.kind} when {transition.predicate}"
+            transitions.append(
+                {
+                    "from": stage.name,
+                    "to": id_to_name.get(transition.target_stage, transition.target_stage),
+                    "label": label,
+                }
+            )
+
+    scena_data = {
+        "nodes": {stage.name: {"id": stage.id} for stage in stages},
+        "transitions": transitions,
+    }
+    return MermaidDiagramGenerator().generate_from_scena(scena_data)
+
+
+class _ChordVisualiseRegistry:
+    """Registry shim for EffectiveIRBuilder (mirrors the lint-path shim)."""
+
+    def __init__(self, choruses: dict[str, object]) -> None:
+        self._choruses = choruses
+
+    def get_chorus(self, key: str) -> object | None:
+        return self._choruses.get(key)
+
+    def merged_registry_entries(self) -> dict[str, Any]:
+        return {}

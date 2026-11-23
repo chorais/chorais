@@ -20,6 +20,7 @@ from chord.cli_helpers import (
     UnifiedOutputFormatter,
     OutputFormat,
 )
+from chord.cli_helpers.visualiser import generate_mermaid_from_chord
 from chord.test_runner.cli import run_diagnostics as run_test_runner_diagnostics
 from chord.test_runner.cli import run_pipeline as run_test_runner_pipeline
 
@@ -565,14 +566,21 @@ def _handle_visualise(args: argparse.Namespace) -> int:
         
         # Try to generate diagram
         if path.suffix == ".chord":
-            # For .chord files, we'd need to parse and extract artifacts
-            # For now, show a helpful message
-            print(
-                "[info] To visualize a .chord file, first export its IR/scena to JSON, "
-                "then visualize the JSON.",
-                file=sys.stderr,
-            )
-            return 1
+            # Parse the Chord source through the frozen ingestion contracts and
+            # render its scena transitions directly (ALPHA-DEMO:2 Priority 4 —
+            # the advertised input is no longer refused). Ingestion failures
+            # surface loudly as errors, never as diagrams (AP-1).
+            diagram = generate_mermaid_from_chord(path)
+
+            # Output result
+            if args.output:
+                output_path = Path(args.output)
+                output_path.write_text(diagram, encoding="utf-8")
+                print(f"[ok] Diagram written to: {output_path}")
+                return 0
+            else:
+                print(diagram)
+                return 0
         
         # For JSON files, generate diagram
         if path.suffix == ".json":

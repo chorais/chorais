@@ -329,8 +329,20 @@ def _format_output(data: dict, format_type: str) -> str:
         return str(data)
 
 
-def _print_startup_banner(node_id: str, endpoint: str, mode: str, is_https: bool = False) -> None:
-    """Print colored startup banner."""
+def _print_startup_banner(
+    node_id: str,
+    endpoint: str,
+    mode: str,
+    is_https: bool = False,
+    status: str | None = None,
+) -> None:
+    """Print colored startup banner.
+
+    AD2-WP3.3 (AP-1): the banner is printed after ``runtime.startup()``
+    completes and displays the real startup status returned by the health
+    gates — previously it printed pre-startup placeholder text before any
+    real state existed.
+    """
     # ANSI color codes
     CYAN = "\033[36m"
     GREEN = "\033[32m"
@@ -339,6 +351,7 @@ def _print_startup_banner(node_id: str, endpoint: str, mode: str, is_https: bool
     RESET = "\033[0m"
     
     protocol = "HTTPS 🔒" if is_https else "HTTP"
+    status_line = f"{status or 'starting'}"
     
     banner = f"""
 {BOLD}{CYAN}╔════════════════════════════════════════════════════════════╗{RESET}
@@ -352,7 +365,7 @@ def _print_startup_banner(node_id: str, endpoint: str, mode: str, is_https: bool
 {BOLD}{CYAN}║{RESET}  Endpoint:  {GREEN}{endpoint:<45}{BOLD}{CYAN}║{RESET}
 {BOLD}{CYAN}║{RESET}  Protocol:  {GREEN}{protocol:<45}{BOLD}{CYAN}║{RESET}
 {BOLD}{CYAN}║{RESET}                                                              {BOLD}{CYAN}║{RESET}
-{BOLD}{CYAN}║{RESET}  {YELLOW}➜  Listening for commands...{RESET}                        {BOLD}{CYAN}║{RESET}
+{BOLD}{CYAN}║{RESET}  Status:    {GREEN}{status_line:<45}{BOLD}{CYAN}║{RESET}
 {BOLD}{CYAN}║{RESET}  {YELLOW}➜  Press Ctrl+C to shutdown{RESET}                         {BOLD}{CYAN}║{RESET}
 {BOLD}{CYAN}║{RESET}                                                              {BOLD}{CYAN}║{RESET}
 {BOLD}{CYAN}╚════════════════════════════════════════════════════════════╝{RESET}
@@ -469,9 +482,6 @@ def _cmd_start(args: argparse.Namespace) -> int:
             print("❌ HTTPS endpoint requires --cert, --key, or --generate-cert", file=sys.stderr)
             return 1
     
-    # Print banner with correct endpoint
-    _print_startup_banner(node_id, final_endpoint, mode, is_https=is_https)
-    
     # Save active endpoint for subsequent commands to find server
     _save_active_endpoint(final_endpoint)
     
@@ -492,6 +502,16 @@ def _cmd_start(args: argparse.Namespace) -> int:
         
         # Startup
         startup_result = runtime.startup()
+        
+        # AD2-WP3.3 (AP-1): banner printed after real startup so displayed
+        # state is actual runtime state, not pre-startup placeholder text.
+        _print_startup_banner(
+            node_id,
+            final_endpoint,
+            mode,
+            is_https=is_https,
+            status=startup_result.get("status", "unknown"),
+        )
         
         # Import and run FastAPI server
         from ..web.api import create_sutarti_api

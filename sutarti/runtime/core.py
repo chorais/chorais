@@ -287,11 +287,20 @@ class SutartiRuntime:
             self.active_executions[exec_id] = execution_context
             
             # Use Chorais runtime if available
-            if self.chorais_runtime_hub:
-                # Call through to Chorais execution pipeline
-                result = self._execute_via_chorais(execution_context)
+            if chord_file:
+                if self.chorais_runtime_hub:
+                    # Call through to Chorais execution pipeline
+                    result = self._execute_via_chorais(execution_context)
+                else:
+                    result = {"error": "No Chorais runtime available", "exec_id": exec_id}
+            elif kwargs.get("actor_reference") or kwargs.get("provider"):
+                # AD2-WP3 (ALPHA-DEMO:2): governed congregation delegation —
+                # the minimal end-user substrate (prompt → governed
+                # congregation → consensus → governance evidence → trace
+                # hash) through the certified delegated-cognition pipeline.
+                result = self._execute_congregation_via_chorais(execution_context)
             else:
-                result = {"error": "No Chorais runtime available", "exec_id": exec_id}
+                result = {"error": "No chord file specified", "exec_id": exec_id}
             
             execution_context["status"] = "completed"
             execution_context["result"] = result
@@ -510,6 +519,145 @@ class SutartiRuntime:
                 "error": str(e),
             }
     
+    def _build_chorais_delegation_hub(self) -> Any:
+        """Build the workspace-overlay runtime hub for congregation delegation.
+
+        AD2-WP3 (ALPHA-DEMO:2): cwd-rooted workspace overlays mirror the CLI
+        ingress (``chorais.cli.cognition_integration.build_runtime_hub``);
+        actor resolution falls back to the stdlib scope inside the single
+        resolver path. Injectable seam for deterministic tests.
+        """
+        from chorais.cli.cognition_integration import build_runtime_hub
+
+        return build_runtime_hub()
+
+    def _execute_congregation_via_chorais(self, execution_context: dict[str, Any]) -> dict[str, Any]:
+        """Execute one governed congregation delegation (AD2-WP3, ALPHA-DEMO:2).
+
+        Minimal end-user substrate: prompt → governed congregation → consensus
+        → governance evidence → trace hash. Reuses the certified delegated-
+        cognition pipeline (``run_cognition_delegation``) and its handler-layer
+        transport boundary (``chorais.cli.provider_transport``) — no second
+        provider pipeline is created (DP-1). Failures are loud: an error is
+        returned with status "failed", never presented as model output (AP-1).
+        """
+        parameters = execution_context.get("parameters", {})
+        query = str(parameters.get("query", "") or "")
+        actor_reference = str(parameters.get("actor_reference", "") or "").strip()
+        actor_type = str(parameters.get("actor_type", "persona") or "persona").strip().lower()
+        provider = str(parameters.get("provider", "") or "").strip()
+        model = str(parameters.get("model", "") or "").strip()
+        exec_id = execution_context["exec_id"]
+
+        def _failure(error: str) -> dict[str, Any]:
+            return {
+                "exec_id": exec_id,
+                "node_id": self.node_id,
+                "status": "failed",
+                "error": error,
+            }
+
+        if not actor_reference:
+            return _failure("No actor reference specified")
+        if actor_type not in ("persona", "cluster"):
+            return _failure(f"Unsupported actor_type: {actor_type!r}")
+        if not provider:
+            return _failure("No provider specified")
+        if not model:
+            return _failure("No model specified")
+
+        try:
+            from chorais.cli.cognition_integration import (
+                persist_run_trace_artefact,
+                run_cognition_delegation,
+            )
+            from chorais.cli.provider_transport import (
+                activate_ollama_production_backend,
+                build_cli_delegation_request,
+                build_cli_provider_context,
+                build_cli_provider_transport,
+            )
+
+            trace_collector: dict[str, Any] = {}
+            hub = self._build_chorais_delegation_hub()
+            if provider == "ollama":
+                # AD2-WP2 seam: opt-in production-transport activation for the
+                # DP-7 provider route (loud failure without endpoint config).
+                activate_ollama_production_backend(hub)
+            delegation_request = build_cli_delegation_request(
+                query=query,
+                actor_reference=actor_reference,
+                provider=provider,
+                actor_type=actor_type,
+                execution_id=exec_id,
+                trace_id=None,
+            )
+            provider_context = build_cli_provider_context(
+                hub,
+                execution_id=exec_id,
+                actor_reference=actor_reference,
+                actor_type=actor_type,
+            )
+            transport = build_cli_provider_transport(
+                provider_name=provider,
+                model_name=model,
+                request=delegation_request,
+                context=provider_context,
+            )
+            response, response_envelope = run_cognition_delegation(
+                query=query,
+                actor_reference=actor_reference,
+                provider=provider,
+                actor_type=actor_type,
+                execution_id=exec_id,
+                trace_id=None,
+                runtime_hub=hub,
+                provider_transport=transport,
+                delegation_request=delegation_request,
+                trace_collector=trace_collector,
+            )
+            artefact_path = persist_run_trace_artefact(
+                response_envelope,
+                execution_id=exec_id,
+                actor_reference=actor_reference,
+                actor_type=actor_type,
+                engine_trace=trace_collector,
+            )
+
+            payload = response_envelope.get("payload", {})
+            outputs = payload.get("outputs", {})
+            selected: Any = outputs.get("selected_output")
+            if isinstance(selected, dict):
+                output_text = str(selected.get("output", ""))
+                selected_persona = outputs.get("selected_persona_id")
+            else:
+                output_text = str(outputs.get("output", ""))
+                selected_persona = actor_reference if actor_type == "persona" else None
+
+            provider_block = outputs.get("provider")
+            if not isinstance(provider_block, dict) and isinstance(selected, dict):
+                provider_block = selected.get("provider")
+
+            return {
+                "exec_id": exec_id,
+                "node_id": self.node_id,
+                "status": "completed",
+                "query": query,
+                "actor_reference": actor_reference,
+                "actor_type": actor_type,
+                "provider": {"provider": provider, "model": model},
+                "provider_attribution": provider_block,
+                "output": output_text,
+                "selected_persona_id": selected_persona,
+                "consensus_ranking": outputs.get("ranked_persona_ids"),
+                "governance_outcomes": payload.get("governance_outcomes"),
+                "trace_hash": str(response_envelope.get("trace_hash", "") or ""),
+                "trace_artefact": str(artefact_path),
+            }
+        except Exception as e:
+            self._log_event("execution", "runtime", "error", f"Congregation execution failed: {e}")
+            return _failure(str(e))
+
     def _stop_execution(self, exec_id: str) -> None:
         """Stop an active execution."""
         if exec_id in self.active_executions:

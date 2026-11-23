@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
+
 import argparse
 import sys
 from typing import Sequence
@@ -126,7 +129,25 @@ def run_pipeline(
             reporter.success("runtime execution completed")
 
             reporter.stage("replay")
-            replay = replay_validator.validate_replay(runtime_result)
+            # Replay assertion wiring (ALPHA-DEMO:2 Priority 4): when a golden
+            # file already exists (and this run is not generating/updating
+            # it), the recorded payload's canonical digest is the expected
+            # digest — the replay stage then performs a real assertion
+            # instead of only computing a hash. First-run and
+            # --generate-golden runs pass no expected digest and the validator
+            # reports honestly that no assertion was performed.
+            expected_digest: str | None = None
+            if not (update_golden or generate_golden):
+                golden_path = golden_file.golden_path_for_source(loaded.path)
+                if golden_path.exists():
+                    try:
+                        recorded = json.loads(golden_path.read_text(encoding="utf-8"))
+                        expected_digest = hashlib.sha256(
+                            json.dumps(recorded, sort_keys=True, separators=(",", ":")).encode("utf-8")
+                        ).hexdigest()
+                    except (OSError, ValueError):
+                        expected_digest = None
+            replay = replay_validator.validate_replay(runtime_result, expected_digest=expected_digest)
             if replay.is_valid:
                 reporter.success(f"replay hash: {replay.digest}")
             else:

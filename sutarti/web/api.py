@@ -17,13 +17,19 @@ Provides:
 
 from __future__ import annotations
 
+import asyncio
+from pathlib import Path
 from typing import Any
-from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from sutarti.web.error_formatter import raise_api_error
 from pydantic import BaseModel
 import json
 from datetime import datetime
 import uuid
+
+import os
 
 from ..runtime.core import SutartiRuntime, RuntimeMode, HealthStatus
 from .websocket_handlers import (
@@ -42,6 +48,14 @@ class ExecuteRequest(BaseModel):
     persona: str | None = None
     scenario: str | None = None
     query: str | None = None
+    # AD2-WP3 (ALPHA-DEMO:2): governed congregation delegation fields. When
+    # actor_reference and provider are supplied (no chord_file), the request
+    # routes through the certified delegated-cognition pipeline. Existing
+    # chord-file behaviour is unchanged when these fields are absent.
+    actor_reference: str | None = None
+    actor_type: str | None = None
+    provider: str | None = None
+    model: str | None = None
 
 
 class ExecuteResponse(BaseModel):
@@ -117,22 +131,104 @@ class RegistryMergeRequest(BaseModel):
 
 # ========== API Factory ==========
 
-def create_sutarti_api(runtime: SutartiRuntime) -> FastAPI:
+def create_sutarti_api(
+    runtime: SutartiRuntime,
+    artifacts_dir: str | Path | None = None,
+) -> FastAPI:
     """
     Create FastAPI app with all Sutarti endpoints.
     
     Args:
         runtime: SutartiRuntime instance
+        artifacts_dir: trace-artefact directory for the live bridge's
+            real artifacts channel (default ``outputs/traces/``)
     
     Returns:
         FastAPI application
     """
     app = FastAPI(
-        title="Sutarti Runtime API",
+        title="Sutarti API",
         description="Distributed execution runtime API",
         version="1.0.0",
     )
-    
+
+    # AD2-WP3 / D1 (ALPHA-DEMO:2): the end-user demonstration surface (Presence
+    # UI) calls this API cross-origin in development mode (UI dev server and
+    # runtime endpoint are different origins). Without CORS the browser blocks
+    # the preflighted POST /api/execute — the missing interoperability layer
+    # behind the D1 "UI <-> backend addressing" wiring gap. Origins are
+    # env-configurable (comma-separated); the permissive default is an explicit
+    # demonstration posture, not a production claim (AP-1).
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=os.environ.get("SUTARTI_CORS_ORIGINS", "*").split(","),
+        allow_credentials=False,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    # ========== AD2-WP3-OPS: Live operator surfaces (ALPHA-DEMO:2) ==========
+    # The operator demonstration backend is this sutarti process: real
+    # execution + real observability on a single origin. The bridge publishes
+    # real runtime state onto the shared chorais.web.live machinery (AP-4
+    # reuse); WS transport, subscriptions, throttling and the polling
+    # fallback are the existing certified machinery, unmounted in the web
+    # app (W6) and mounted here for the demonstration posture.
+    from .live import SutartiLiveBridge, now_iso
+    from chorais.web.live.websocket import get_websocket_live_manager
+    from chorais.web.live.polling import get_polling_handler
+
+    bridge = SutartiLiveBridge(runtime, artifacts_dir=artifacts_dir)
+
+    @app.on_event("startup")
+    async def _publish_initial_live_state() -> None:
+        """Publish the real initial snapshot so polling consumers receive
+        truthful state immediately instead of an empty channel."""
+        bridge.attach_loop(asyncio.get_running_loop())
+        await bridge.publish_initial_state()
+
+    @app.websocket("/ws/live")
+    async def live_websocket(websocket: WebSocket) -> None:
+        """Live data WebSocket (shared machinery, demonstration posture).
+
+        session=None skips the RBAC subscription check by design: the
+        sutarti demonstration origin carries no auth sessions. This is an
+        explicit demonstration posture (AP-1 truthfulness applies to
+        *content*; the posture is documented, not disguised as production)."""
+        client_id = websocket.query_params.get("client_id") or (
+            f"sutarti-{uuid.uuid4().hex[:12]}"
+        )
+        await get_websocket_live_manager().handle_connection(
+            websocket, client_id, session=None
+        )
+
+    @app.get("/api/live/{channel}")
+    async def live_poll(channel: str) -> Response:
+        """Polling fallback: last real event on the channel.
+
+        204 when no real event exists yet — never a fabricated payload
+        (AP-1)."""
+        payload = await get_polling_handler().get_latest_event(channel)
+        if payload is None:
+            return Response(status_code=204)
+        return Response(content=payload, media_type="application/json")
+
+    @app.get("/api/runtime/summary")
+    async def runtime_summary() -> dict[str, Any]:
+        """Real runtime summary (health-derived) for the operator dashboard."""
+        summary = bridge.build_runtime_summary().to_dict()["data"]
+        summary["node_id"] = runtime.node_id
+        summary["active_executions"] = len(runtime.active_executions)
+        return summary
+
+    @app.get("/api/runtime/artifacts")
+    async def runtime_artifacts() -> dict[str, Any]:
+        """Real trace-artefact listing for the operator dashboard."""
+        return {
+            "artifacts": bridge.list_artifacts(),
+            "timestamp": now_iso(),
+        }
+
     # ========== Health & Status Endpoints ==========
     
     @app.get("/api/health")
@@ -154,24 +250,43 @@ def create_sutarti_api(runtime: SutartiRuntime) -> FastAPI:
     @app.post("/api/execute")
     async def execute(request: ExecuteRequest) -> ExecuteResponse:
         """Execute a Chord file or persona-based execution."""
+        # AD2-WP3-OPS (ALPHA-DEMO:2): the runtime call is blocking (real
+        # provider latency can reach the 600 s transport timeout); running it
+        # on the event loop would starve WS heartbeats and polling, making
+        # AC-P35-1 (execution observed from initiation through completion)
+        # impossible. Offload to the executor (Charter §6 execution plumbing).
+        loop = asyncio.get_running_loop()
+        bridge.attach_loop(loop)
         try:
-            result = runtime.execute(
-                chord_file=request.chord_file,
-                persona=request.persona,
-                scenario=request.scenario,
-                query=request.query,
-            )
-            return ExecuteResponse(
-                exec_id=result.get("exec_id", "unknown"),
-                status="completed",
-                result=result,
+            result = await loop.run_in_executor(
+                None,
+                lambda: runtime.execute(
+                    chord_file=request.chord_file,
+                    persona=request.persona,
+                    scenario=request.scenario,
+                    query=request.query,
+                    actor_reference=request.actor_reference,
+                    actor_type=request.actor_type,
+                    provider=request.provider,
+                    model=request.model,
+                ),
             )
         except Exception as e:
+            # Real failure path: the runtime error observability event has
+            # already produced the failed execution event via the bridge
+            # callback (real source) — nothing fabricated here (AP-1).
             raise_api_error(
                 e,
                 stage_id="web.api.execute",
                 context={"endpoint": "/api/execute", "error_type": type(e).__name__}
             )
+        # Real completion/failure publication from the actual result dict.
+        await bridge.publish_execution_result(result)
+        return ExecuteResponse(
+            exec_id=result.get("exec_id", "unknown"),
+            status="completed",
+            result=result,
+        )
     
     # ========== Registry Endpoints - Local ==========
     
@@ -542,28 +657,54 @@ def create_sutarti_api(runtime: SutartiRuntime) -> FastAPI:
     
     @app.get("/api/presence/health")
     async def get_presence_health() -> dict[str, Any]:
-        """Get presence health summary."""
+        """Get presence health summary.
+
+        AD2-WP3.3 (AP-1): node health is now derived from actual peer
+        health status (previously only the local node was counted
+        healthy); ``avg_response_time_ms`` was a hardcoded constant with
+        no measurement source and is removed rather than fabricated.
+        """
         nodes = runtime.cluster_membership | {runtime.node_id}
-        healthy_count = len([n for n in nodes if n == runtime.node_id])  # Simplified
-        
+        peers = {p.node_id: p for p in runtime.mesh_peers.values()}
+        healthy_count = 0
+        for node_id in nodes:
+            if node_id == runtime.node_id:
+                if runtime.health_status.value == "healthy":
+                    healthy_count += 1
+            else:
+                peer = peers.get(node_id)
+                if peer is not None and peer.health_status == "healthy":
+                    healthy_count += 1
+
         return {
             "total_nodes": len(nodes),
             "healthy_nodes": healthy_count,
             "degraded_nodes": 0,
             "unhealthy_nodes": len(nodes) - healthy_count,
-            "avg_response_time_ms": 5.0,
             "last_update": datetime.utcnow().isoformat(),
         }
     
     @app.get("/api/presence/observability")
     async def get_presence_observability() -> dict[str, Any]:
-        """Get presence observability summary."""
+        """Get presence observability summary.
+
+        AD2-WP3.3 (AP-1): previously reported ``events_per_second``,
+        ``error_rate`` and ``average_latency_ms`` as hardcoded constants
+        with no measurement source; they are removed rather than fabricated.
+        ``total_events`` is real (observability log length).
+        """
         return {
             "total_events": len(runtime.observability_log),
-            "events_per_second": 10.0,
-            "error_rate": 0.0,
-            "average_latency_ms": 5.0,
             "last_update": datetime.utcnow().isoformat(),
         }
-    
+
+    # ========== AD2-WP3.1: Operator surface reachable through the platform ==========
+    # Serve the Presence SPA (built into chorais/web/static by the Presence
+    # build) from this origin so the operator/end-user surfaces are reachable
+    # through the running platform (AC-P31-1). Mounted last so API and WS
+    # routes registered above take precedence.
+    static_dir = Path(__file__).resolve().parents[2] / "chorais" / "web" / "static"
+    if static_dir.is_dir():
+        app.mount("/", StaticFiles(directory=str(static_dir), html=True), name="static")
+
     return app

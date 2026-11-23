@@ -5,6 +5,16 @@
 <nav>
   <ul>
     <li>
+      <a href="/congregation" class:active={$page.url.pathname === '/congregation'}>
+        Congregation
+      </a>
+    </li>
+    <li>
+      <a href="/operator" class:active={$page.url.pathname === '/operator'}>
+        Operator
+      </a>
+    </li>
+    <li>
       <a href="/runtime" class:active={$page.url.pathname === '/runtime'}>
         Dashboard
       </a>

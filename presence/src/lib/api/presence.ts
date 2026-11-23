@@ -24,15 +24,11 @@ export interface PresenceHealthData {
   healthy_nodes: number;
   degraded_nodes: number;
   unhealthy_nodes: number;
-  avg_response_time_ms: number;
   last_update: string;
 }
 
 export interface PresenceObservabilityData {
   total_events: number;
-  events_per_second: number;
-  error_rate: number;
-  average_latency_ms: number;
   last_update: string;
 }
 

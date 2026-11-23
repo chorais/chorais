@@ -53,8 +53,9 @@ def _patch_fast_pipeline(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dic
             "output": {"value": 1},
         }
 
-    def fake_validate_replay(runtime_result: object) -> SimpleNamespace:
+    def fake_validate_replay(runtime_result: object, *, expected_digest: str | None = None) -> SimpleNamespace:
         _ = runtime_result
+        _ = expected_digest
         calls["replay"] += 1
         return SimpleNamespace(is_valid=True, digest="digest-123", message="ok")
 

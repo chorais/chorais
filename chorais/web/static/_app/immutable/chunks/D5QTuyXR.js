@@ -1,0 +1,1 @@
+async function e(){const t=await fetch("/api/runtime/summary",{credentials:"include"});if(!t.ok)throw new Error("Failed to fetch runtime summary");return t.json()}async function r(){const t=await fetch("/api/runtime/artifacts",{credentials:"include"});if(!t.ok)throw new Error("Failed to fetch artifacts");return t.json()}export{r as a,e as g};

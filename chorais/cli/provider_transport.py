@@ -30,6 +30,7 @@ ingress — now lives here (ECOS-D:5 home move from
 
 from __future__ import annotations
 
+import os
 from datetime import datetime, timezone
 from typing import Any
 
@@ -151,6 +152,68 @@ def build_cli_provider_context(
     )
 
 
+# DP-7 demo activation (ALPHA-DEMO:2 AD2-WP2): registration metadata for the
+# production Ollama transport backend, following the fc003b-ratified admission
+# pattern (configuration requirements declared optional; redacted admission
+# outcome recorded on the entry).
+OLLAMA_PRODUCTION_METADATA_EXTENSIONS: dict[str, Any] = {
+    "security_contract": {"trust_level": "low"},
+    "governance_contract": {"risk_class": "low", "impact_class": "low"},
+    "version_contract": {"version": "1.0.0"},
+    "provenance_contract": {"source": "cli_provider_transport"},
+    "federation_contract": {"scope": "local"},
+    "configuration_requirements": {
+        "optional": ["max_tokens", "temperature", "mirostat"]
+    },
+}
+
+
+def activate_ollama_production_backend(hub: Any, *, provider_name: str = "ollama") -> None:
+    """Activate the production Ollama transport backend for provider invocation.
+
+    AD2-WP2 (ALPHA-DEMO:2): establishes one authoritative DP-7 provider route
+    through the ratified production transport
+    (``chorais.providers.ollama_runtime_transport``, Batch N N1) instead of a
+    demo-only bridge. Opt-in and loud:
+
+    - the base endpoint is read from ``CHORAIS_OLLAMA_ENDPOINT`` (base URL
+      only — the transport appends ``/api/generate``); an absent or empty
+      value fails loudly (no silent localhost default). The legacy
+      ``OLLAMA_ENDPOINT`` convention is path-suffixed for the legacy client
+      and is deliberately not consumed here;
+    - ``OLLAMA_TIMEOUT_SECONDS`` (default 600) parameterises the transport;
+    - an already-registered provider name is left untouched (idempotent);
+    - registration goes through the conformance-checked
+      ``register_backend`` admission seam with the fc003b-ratified metadata.
+
+    The deterministic ``--provider``-unset path never reaches this helper.
+    """
+    from chorais.providers.ollama_runtime_transport import (
+        register_ollama_production_provider,
+    )
+
+    endpoint = os.getenv("CHORAIS_OLLAMA_ENDPOINT", "").strip()
+    if not endpoint:
+        raise ValueError(
+            f"provider {provider_name!r} activation requires CHORAIS_OLLAMA_ENDPOINT "
+            "(base URL, e.g. http://192.168.68.86:11434) — loud resolution; "
+            "no silent default endpoint"
+        )
+    providers_registry = getattr(hub, "providers", None)
+    if providers_registry is None:
+        raise ValueError("runtime hub carries no provider registry")
+    if provider_name in providers_registry.list():
+        return
+    timeout_seconds = float(os.getenv("OLLAMA_TIMEOUT_SECONDS", "600"))
+    register_ollama_production_provider(
+        providers_registry,
+        provider_name,
+        endpoint,
+        timeout_seconds=timeout_seconds,
+        metadata_extensions=dict(OLLAMA_PRODUCTION_METADATA_EXTENSIONS),
+    )
+
+
 def build_cli_provider_transport(
     *,
     provider_name: str,
@@ -209,6 +272,8 @@ def build_cli_provider_transport(
 
 __all__ = [
     "CLI_STAGE_ID",
+    "OLLAMA_PRODUCTION_METADATA_EXTENSIONS",
+    "activate_ollama_production_backend",
     "build_cli_delegation_request",
     "build_cli_provider_context",
     "build_cli_provider_transport",

@@ -82,7 +82,13 @@ class ClusterExecutor:
 
         selected_key, selected_output = self._arbitrate(persona_results)
         arbitration_metadata = {
-            "strategy": "first_success",
+            # Honest label (ALPHA-DEMO:2 Priority 4): the default host
+            # arbitration is first non-empty output in sorted persona order —
+            # not consensus and not "first success". Consensus-into-
+            # arbitration wiring is forbidden without its own discipline
+            # (O-R10), so the label is corrected rather than the strategy
+            # upgraded.
+            "strategy": "first_non_empty",
             "selected_persona": selected_key,
             "attempted_personas": sorted(routed_personas.keys()),
             "successful_personas": sorted(persona_results.keys()),

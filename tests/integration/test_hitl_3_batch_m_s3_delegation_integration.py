@@ -442,7 +442,7 @@ class TestIntegratedGateAndArbitration:
             "successful_personas",
             "failed_personas",
         }
-        assert result.arbitration_metadata["strategy"] == "first_success"
+        assert result.arbitration_metadata["strategy"] == "first_non_empty"
         assert result.arbitration_metadata["failed_personas"] == []
         assert result.safety_violations == []
 

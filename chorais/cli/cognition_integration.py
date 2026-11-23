@@ -84,6 +84,7 @@ from typing import Any, Mapping, Sequence, Tuple
 from chorais.cli.error_formatter import format_cli_error_output
 from chorais.cli.provider_transport import (
     CLI_STAGE_ID,
+    activate_ollama_production_backend,
     build_cli_delegation_request,
     build_cli_provider_context,
     build_cli_provider_transport,
@@ -678,6 +679,12 @@ def handle_cognition_run(
         }
         if provider_name:
             hub = build_runtime_hub()
+            if provider_name == "ollama":
+                # AD2-WP2 (ALPHA-DEMO:2): opt-in production-transport
+                # activation for the DP-7 provider route. Loud failure when
+                # CHORAIS_OLLAMA_ENDPOINT is absent; every other provider
+                # name keeps the unchanged registry-availability gate.
+                activate_ollama_production_backend(hub)
             delegation_request = build_cli_delegation_request(
                 query=args.query,
                 actor_reference=actor_reference,

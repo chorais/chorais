@@ -74,6 +74,7 @@ def create_app(config: WebConfig) -> FastAPI:
     # Register routes
     from .routes import runtime, health
     from .auth import endpoints as auth_endpoints
+    from .live.routes import router as live_router
     from chorais.stress import router as stress_router
     from chorais.chaos import router as chaos_router
     
@@ -82,6 +83,12 @@ def create_app(config: WebConfig) -> FastAPI:
     app.include_router(auth_endpoints.router, prefix="/auth", tags=["auth"])
     app.include_router(stress_router, tags=["mesh-stress"])
     app.include_router(chaos_router, tags=["mesh-chaos"])
+    # AD2-WP3.1 (ALPHA-DEMO:2): mount the live-data machinery (W6 wiring
+    # gap — WS /ws/live + polling /api/live/{channel} existed but were
+    # mounted nowhere). The web-app feed is truthful-but-idle: no
+    # publishers exist in this process, so channels serve no fabricated
+    # content (AP-1). Operator surfaces are served from the sutarti origin.
+    app.include_router(live_router, tags=["live"])
     
     # API root endpoint with metadata
     @app.get("/api")

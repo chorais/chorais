@@ -1,0 +1,40 @@
+name: Replay Goldens Multi-Python Matrix
+
+# RG-08: Verify replay-golden determinism across the supported Python matrix.
+# The replay contract and golden fixtures must be byte-stable across Python
+# versions (3.10+). This workflow runs the replay-golden suite on every
+# supported interpreter so cross-version drift is caught in-repo.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  replay-goldens:
+    name: replay-goldens (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pytest
+
+      - name: Run replay-golden suite
+        run: pytest tests/replay_golden/ -v
+
+      - name: Run replay-golden determinism (double-run + concurrency)
+        run: pytest tests/replay_golden/test_replay_goldens_x599.py -v -k "double_run or concurrency"

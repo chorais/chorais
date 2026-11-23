@@ -88,7 +88,7 @@ class TestClusterExecutor(unittest.TestCase):
         result = cluster_executor.execute(_cluster_with_personas("Analyst@1.0", "Reviewer@1.0"), {"q": "test"}, context)
 
         self.assertEqual(result.output, "analyst output")
-        self.assertEqual(result.arbitration_metadata["strategy"], "first_success")
+        self.assertEqual(result.arbitration_metadata["strategy"], "first_non_empty")
         self.assertEqual(result.arbitration_metadata["selected_persona"], "Analyst@1.0")
 
     def test_arbitration_failure_raises_typed_error(self):

@@ -132,15 +132,69 @@ class RoutingEvent:
         }
 
 
+@dataclass(frozen=True)
+class ArtifactsListEvent:
+    """Full artifacts list snapshot.
+
+    Distinct from ArtifactsEvent (per-artifact delta): carries the complete
+    artifact list as ``data.artifacts`` — the shape the dashboard's
+    ``artifacts`` channel consumer expects.
+    """
+
+    artifacts: List[Dict[str, Any]]  # [{id, name, created_at, size}, ...]
+    timestamp: str  # ISO 8601
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            'type': 'artifacts',
+            'data': {
+                'artifacts': list(self.artifacts),
+                'timestamp': self.timestamp,
+            },
+        }
+
+
+@dataclass(frozen=True)
+class ExecutionEvent:
+    """Execution lifecycle event (started / completed / failed).
+
+    Published from real execution state only: ``trace_hash``,
+    ``governance_outcomes`` and ``output`` are present only when the real
+    execution produced them (AP-1 — never fabricated when absent).
+    """
+
+    exec_id: str
+    phase: str  # 'started', 'completed', 'failed'
+    node_id: str
+    actor_reference: Optional[str] = None
+    actor_type: Optional[str] = None
+    provider: Optional[str] = None
+    model: Optional[str] = None
+    status: Optional[str] = None
+    trace_hash: Optional[str] = None
+    governance_outcomes: Optional[Dict[str, Any]] = None
+    output: Optional[str] = None
+    error: Optional[str] = None
+    timestamp: str = ''  # ISO 8601
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            'type': 'executions',
+            'data': asdict(self),
+        }
+
+
 # Union of all event types
 LiveEvent = (
     RuntimeSummaryEvent |
     ArtifactsEvent |
+    ArtifactsListEvent |
     BackgroundJobsEvent |
     PluginEvent |
     DeterminismEvent |
     ReplayEvent |
-    RoutingEvent
+    RoutingEvent |
+    ExecutionEvent
 )
 
 

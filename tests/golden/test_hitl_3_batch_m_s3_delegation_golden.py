@@ -378,7 +378,7 @@ class TestClusterRoundTrip:
         result = cluster_executor.execute(cluster_ir, {"query": QUERY}, context)
 
         assert result.safety_violations == []
-        assert result.arbitration_metadata["strategy"] == "first_success"
+        assert result.arbitration_metadata["strategy"] == "first_non_empty"
         assert sorted(result.arbitration_metadata["successful_personas"]) == ["p1", "p2"]
         assert result.arbitration_metadata["selected_persona"] == "p1"
         for persona_result in result.persona_results.values():
