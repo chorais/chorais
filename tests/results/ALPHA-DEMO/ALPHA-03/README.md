@@ -45,6 +45,7 @@ Scenario-to-WP4 mapping: WP2 Scenario A ≈ WP4 Scenario 2 (Compiler Refuses To 
 | `AD3-AC3X-VALIDATION-REPORT.md` | **COMPLETE — READY FOR READINESS REVIEW (AD3-VAL-01)** | AC-3.1–AC-3.6 SATISFIED on recorded evidence; AC-3.7 PARTIALLY SATISFIED (Authority determination reserved to Readiness Review); capability-complete YES with two named governance conditions; no NOT SATISFIED criteria |
 | `AD3-WP6-24H-RECALL-EVALUATION.md` | **COMPLETE — NARRATIVE OBJECTIVE ACHIEVED (AD3-WP6)** | Four observer-class primary memories (evidence-backed); FM-M3 all six rankings CONFIRMED, no revision; Lattice message survival assessment with framing dependency; strategic question answered: why, not merely what |
 | `AD3-READINESS-REVIEW.md` | **COMPLETE — READY WITH CONDITIONS (AD3-RR-01)** | RR-1..RR-6 answered directly (all YES / governance-and-presentation-only); F-2 resolved OPTION A and posture documented in WP5 suite; conditions C-1 baseline commits (blocks closure only), C-2 runbook amendment, C-3 first-delivery FM-M3 confirmations; closure recommendation issued |
+| `AD3-CLOSURE-READINESS-NOTE.md` | **COMPLETE — C-1 + C-2 SATISFIED (Pre-Closure Determination executed, 2026-11-23)** | Baseline commits pushed and evidenced (chorais `415e85ce`→`b47c1a05`, lattice `f46fc39`; origin/main verified both); C-2 runbook amendments recorded; C-3 non-blocking restated; scratch disclosure and observations; ALPHA-DEMO:3 Eligible For Closure Determination |
 
 ## Recorded session actions of note
 
