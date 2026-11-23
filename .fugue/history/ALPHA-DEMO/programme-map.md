@@ -28,6 +28,16 @@ History root: .fugue/history/ALPHA-DEMO/
 | **ALPHA-DEMO:2…N** | Demonstration execution tranches — scenario construction, controlled implementation (charter §6), Presence wiring, Lattice visualisation, runbook and narrative artefacts; shape determined by the :1 gap assessment |
 | **Closure** | Authority determination against CC-1…CC-5; successor-landscape decision (charter §10) |
 
+## Recorded Progression (reconciled 2026-11-23)
+
+| Tranche | Status |
+|---|---|
+| ALPHA-DEMO:1 | CLOSED 2026-11-22 · PASS (FM-M7) — assessment record: `tests/results/ALPHA-DEMO/ALPHA-01/ALPHA-01-GAP-ASSESSMENT.md` |
+| ALPHA-DEMO:2 | CLOSED 2026-11-23 · PASS (FM-M7 Acceptance and Closure Act) — posture: `tests/results/ALPHA-DEMO/ALPHA-02/AD2-AC-POSTURE-ASSESSMENT.md`; authority strategic determination: "ALPHA-DEMO no longer lacks implementation capability…" — construction → readiness and rehearsal |
+| ALPHA-DEMO:3 | COMMISSIONED 2026-11-23, NOT OPENED — Demonstration Readiness and Rehearsal (commissioning act verbatim: `ALPHA-02/AUTHORITY-COMMISSIONING-ALPHA-03.md`) |
+
+Post-:3 successor expectation: ALPHA-DEMO Demonstration Validation Review and Programme Closure Determination (commissioning act).
+
 ## Successor Expectation
 
 At closure the Authority determines whether ECOS remains dormant, ECOS is reactivated, GOV is opened, DX is opened, RC preparation begins, or a successor programme is commissioned (charter §10). The retained recorded lineage ECOS → HITL-4 → GOV → RC (AD-1) is the reference frame for that determination.

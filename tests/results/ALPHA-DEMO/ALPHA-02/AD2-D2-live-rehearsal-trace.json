@@ -1,0 +1,70 @@
+{
+  "actor_reference": "analyst@1.0.0",
+  "actor_type": "persona",
+  "artefact_kind": "cognition_run_trace",
+  "artefact_version": 1,
+  "chain": {
+    "engine_chain": {
+      "mechanism": "sha256(canonical event stream json) == engine trace hash (cognition/trace/engine.py DeterministicTraceEngine.finalize)",
+      "present": false,
+      "verified": null
+    },
+    "envelope_chain": {
+      "mechanism": "sha256(json.dumps(response_envelope.payload, sort_keys=True, default=str)) == response_envelope.trace_hash (cognition/engine/runtime.py _delegation_response_envelope)",
+      "present": true,
+      "verified": true
+    }
+  },
+  "created_at": "2026-11-23T09:20:21.060216+00:00",
+  "engine_trace": {
+    "canonical_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "events": []
+  },
+  "execution_id": "21716c4f-edb3-4b0c-b998-642e7dcf6d4c",
+  "response_envelope": {
+    "created_at": "2026-11-23T09:20:21.059516+00:00",
+    "envelope_kind": "delegation",
+    "envelope_type": "delegation.response",
+    "envelope_version": 1,
+    "id": "delegation-response-813762eeacb76650ab9b0ad229a5d58e44610ba608e57cebfa36098219684631",
+    "metadata": {
+      "execution_id": "21716c4f-edb3-4b0c-b998-642e7dcf6d4c"
+    },
+    "natos_version": "1.0.0",
+    "payload": {
+      "actor_reference": "analyst@1.0.0",
+      "adjudication_outcomes": {},
+      "execution_id": "21716c4f-edb3-4b0c-b998-642e7dcf6d4c",
+      "governance_outcomes": {},
+      "memory_outputs": [],
+      "outputs": {
+        "output": "{\n  \"input_payload\": {\n    \"memory_references\": [],\n    \"query\": \"In one sentence, what does governed AI orchestration mean?\"\n  },\n  \"persona_id\": \"analyst\",\n  \"prompt\": \"In one sentence, what does governed AI orchestration mean?\",\n  \"argument\": \"Governed AI orchestration refers to the systematic coordination of multiple artificial intelligence systems within a framework of predefined ethical, legal, and operational constraints to ensure predictable, safe, and compliant outcomes.\",\n  \"confidence\": 0.95,\n  \"dissent\": [\n    \"Some may argue the definition is too broad and should focus more specifically on the technical 'orchestration' layer (API routing/load balancing) rather than the 'governance' policy layer.\",\n    \"A more technical interpretation might prioritize the automated management of model workflows over the policy-driven constraints.\"\n  ]\n}",
+        "provider": {
+          "metadata": {
+            "backend_kind": "llm",
+            "completion_budget": 1024,
+            "completion_status": "complete",
+            "completion_tokens": 194,
+            "container_type": "json",
+            "done_reason": "stop",
+            "prompt_eval_count": 2212,
+            "truncated": false,
+            "vendor": "ollama"
+          },
+          "model_name": "gemma4:12b",
+          "provider_name": "ollama"
+        }
+      },
+      "replay_metadata": {
+        "delegation_counter": 1,
+        "delegation_identity": "813762eeacb76650ab9b0ad229a5d58e44610ba608e57cebfa36098219684631"
+      },
+      "traces": []
+    },
+    "trace_hash": "ea702c122b9098dabc21dbf7a318a953692e98f8847de9b6bc78add909c33592"
+  },
+  "trace_hashes": {
+    "engine_trace_hash": "",
+    "envelope_trace_hash": "ea702c122b9098dabc21dbf7a318a953692e98f8847de9b6bc78add909c33592"
+  }
+}

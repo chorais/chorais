@@ -1,0 +1,25 @@
+{
+  "cluster_id": "alpha_congregation",
+  "version": "1.0.0",
+  "description": "ALPHA-DEMO:3 declared demonstration congregation (AD3-WP2 Scenario C). Three distinct stdlib personas execute a governed fan-out through the authoritative orchestrator pipeline (member resolution, fan-out, epistemic scoring, consensus aggregation, O-R10). Members resolve through the single resolver path from the standard library core scope.",
+  "cognition": {
+    "purpose": "governed multi-persona deliberation for the ALPHA-DEMO end-user demonstration",
+    "cluster_type": "deliberation"
+  },
+  "config": {
+    "output_type": "cluster_result",
+    "source": "alpha-demo-3.scenario-C.manifest"
+  },
+  "persona_ids": [
+    "analyst@1.0.0",
+    "creative@1.0.0",
+    "ethicist@1.0.0"
+  ],
+  "weights": {
+    "base": 1.0
+  },
+  "metadata": {
+    "source": "alpha-demo-3",
+    "provenance": "Declared demonstration congregation for AD3-WP2 Scenario C; members are stdlib personas resolved via the single resolver path (AP-1: no fabricated membership)."
+  }
+}
