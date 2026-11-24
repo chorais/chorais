@@ -12,6 +12,7 @@ Provides:
 - /api/observe - Observability events
 - /api/telemetry/summary - Truthful telemetry aggregation from runtime state
 - /api/mesh/topology - Runtime-derived truthful topology (AL4-WP-4)
+- /api/performance/summary - Evidence-based performance summary (AL4-WP-5)
 - /api/presence - Mesh node presence
 - /api/cluster/join - Join mesh
 - /api/cluster/leave - Leave mesh
@@ -33,6 +34,7 @@ import uuid
 
 from ..runtime.core import SutartiRuntime, RuntimeMode, HealthStatus
 from .governance import GovernanceSurface, evidence_map
+from .performance import build_performance_evidence
 from .telemetry import build_telemetry_summary
 from .topology import build_topology
 from .websocket_handlers import (
@@ -431,6 +433,19 @@ def create_sutarti_api(
         """
         return build_topology(runtime)
 
+    @app.get(
+        "/api/performance/summary",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
+    async def performance_summary() -> dict[str, Any]:
+        """Evidence-based performance summary (AL4-WP-5).
+
+        Every displayed figure is an observed value or an arithmetic
+        derivation over observed values, labelled with its derivation;
+        metrics without runtime producers are declared unavailable rather
+        than invented (AL4-PERF-AC-1..8, R-5, DA-P1). GET-only, READ-governed.
+        """
+        return build_performance_evidence(runtime, traces_dir=artifacts_dir)
 
     @app.get(
         "/api/runtime/summary",

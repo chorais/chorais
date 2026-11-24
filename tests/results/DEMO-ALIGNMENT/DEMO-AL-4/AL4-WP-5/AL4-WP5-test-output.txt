@@ -1,0 +1,100 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.1.1, pluggy-1.6.0 -- /Users/calum.shaw-mackay/dev/chorais/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 27 items
+
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestMetricsDeriveFromEvidence::test_durations_recomputed_from_recorded_timestamps PASSED [  3%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestMetricsDeriveFromEvidence::test_execution_counts_recomputed_from_state PASSED [  7%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestMetricsDeriveFromEvidence::test_real_execute_path_records_evidence PASSED [ 11%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestMetricsDeriveFromEvidence::test_event_figures_recomputed_from_log PASSED [ 14%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestNoSimulatorOrMockedData::test_source_has_no_simulator_or_mock_imports[import simulator] PASSED [ 18%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestNoSimulatorOrMockedData::test_source_has_no_simulator_or_mock_imports[from simulator] PASSED [ 22%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestNoSimulatorOrMockedData::test_source_has_no_simulator_or_mock_imports[import mock] PASSED [ 25%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestNoSimulatorOrMockedData::test_source_has_no_simulator_or_mock_imports[from mock] PASSED [ 29%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestNoSimulatorOrMockedData::test_source_has_no_simulator_or_mock_imports[unittest.mock] PASSED [ 33%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestNoSimulatorOrMockedData::test_source_has_no_simulator_or_mock_imports[faker] PASSED [ 37%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestNoSimulatorOrMockedData::test_payload_keys_never_declare_synthetic_values PASSED [ 40%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestNoSimulatorOrMockedData::test_no_caller_submitted_metrics_accepted PASSED [ 44%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestUnknownFallbacks::test_fresh_runtime_reports_unknown_not_zero PASSED [ 48%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestUnknownFallbacks::test_running_executions_contribute_no_durations PASSED [ 51%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestUnknownFallbacks::test_unparsable_timestamps_degrade_to_unknown PASSED [ 55%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestTraceability::test_derived_figures_carry_derivation_statements PASSED [ 59%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestTraceability::test_trace_corpus_figures_recomputed_from_real_files PASSED [ 62%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestTraceability::test_unparsable_trace_surfaced_not_masked PASSED [ 66%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestTraceability::test_convergence_freshness_from_registry PASSED [ 70%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestReadGoverned::test_route_classified_read PASSED [ 74%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestReadGoverned::test_unauthenticated_request_rejected PASSED [ 77%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestReadGoverned::test_authenticated_read_succeeds PASSED [ 81%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestReadGoverned::test_published_policy_declares_read PASSED [ 85%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestReadGoverned::test_no_mutation_surface_in_module PASSED [ 88%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestClaimsDoNotExceedEvidence::test_unavailable_register_declares_producer_less_metrics PASSED [ 92%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestClaimsDoNotExceedEvidence::test_rejected_metrics_appear_nowhere_in_payload PASSED [ 96%]
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestClaimsDoNotExceedEvidence::test_no_derived_rate_without_uptime_evidence PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+.venv/lib/python3.12/site-packages/starlette/testclient.py:53
+  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+tests/unit/test_sutarti_performance_surface_al4wp5.py: 32 warnings
+  /Users/calum.shaw-mackay/dev/chorais/sutarti/web/performance.py:25: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return datetime.utcnow()
+
+tests/unit/test_sutarti_performance_surface_al4wp5.py: 17 warnings
+  /Users/calum.shaw-mackay/dev/chorais/sutarti/registry/distributed.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    snapshot_timestamp=datetime.utcnow().isoformat(),
+
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestMetricsDeriveFromEvidence::test_execution_counts_recomputed_from_state
+  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_sutarti_performance_surface_al4wp5.py:158: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "started_at": datetime.utcnow().isoformat(),
+
+tests/unit/test_sutarti_performance_surface_al4wp5.py: 21 warnings
+  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:452: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    timestamp=datetime.utcnow().isoformat(),
+
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestMetricsDeriveFromEvidence::test_real_execute_path_records_evidence
+  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:282: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "started_at": datetime.utcnow().isoformat(),
+
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestMetricsDeriveFromEvidence::test_real_execute_path_records_evidence
+  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:307: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    execution_context["completed_at"] = datetime.utcnow().isoformat()
+
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestNoSimulatorOrMockedData::test_no_caller_submitted_metrics_accepted
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestReadGoverned::test_unauthenticated_request_rejected
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestReadGoverned::test_authenticated_read_succeeds
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestReadGoverned::test_published_policy_declares_read
+  /Users/calum.shaw-mackay/dev/chorais/sutarti/web/api.py:362: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestNoSimulatorOrMockedData::test_no_caller_submitted_metrics_accepted
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestReadGoverned::test_unauthenticated_request_rejected
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestReadGoverned::test_authenticated_read_succeeds
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestReadGoverned::test_published_policy_declares_read
+  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/applications.py:4681: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+tests/unit/test_sutarti_performance_surface_al4wp5.py::TestUnknownFallbacks::test_running_executions_contribute_no_durations
+  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_sutarti_performance_surface_al4wp5.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "started_at": datetime.utcnow().isoformat(),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 27 passed, 84 warnings in 4.06s ========================

@@ -131,3 +131,280 @@ Next authorised work under DEMO-AL:4: mesh topology recovery intake
 authority direction.
 
 ---
+
+## §6 — AL4-WP-2 Commission Receipt (2026-11-24)
+
+AL4-WP-2-COMMISSION-01 was issued by Programme Authority: **Mesh
+Topology & Distributed Fabric Recovery** — an assessment-only work
+package. No implementation, no re-enabling of archived artefacts; every
+recovered capability must be classified and justified against present
+runtime reality.
+
+Binding preconditions (R-4): MP-1 no simulator-fed topology; MP-2 no
+synthetic node state; MP-3 no fabricated cluster membership; MP-4
+real-data sources before presentation; MP-5 topology authority explicitly
+identified; MP-6 Unknown preferred over invention.
+
+Required deliverables: AL4-WP2-TOPOLOGY-AUTHORITY.md,
+AL4-WP2-ARCHIVE-REVIEW.md, AL4-WP2-FABRIC-ASSESSMENT.md,
+AL4-WP2-DISTRIBUTED-ASSESSMENT.md, AL4-WP2-COMPLETION.md.
+
+Assessment phase begins.
+
+---
+
+## §7 — W-A/W-B Estate Inventories Complete (2026-11-24)
+
+**Active runtime estate** surveyed directly: `SutartiRuntime`
+mesh state (mesh_peers recorded via real join_mesh, honest
+`health_status: "unknown"`, no heartbeat protocol), cluster manifests,
+distributed-registry convergence, presence/cluster REST surface,
+live-feed broadcast; unmounted `sutarti/cluster/` estate (~1,800 lines,
+deterministic contract models, dark/golden/fastlane-tested, no origin
+pathway); `sutarti/mesh/clustering.py` concept library (HITL-1 tests
+only); live `chorais/routing/route_planner.py`.
+
+**Archived estate** inventoried (read-only survey):
+`archive/DEMO-ALIGNMENT/chorais/{web/mesh,simulator,distributed}` and
+`archive/P7/distributed-concepts/` — every file classified by data
+source, authorisation pattern, size, dependencies.
+
+Key findings:
+
+- Three competing authorisation vocabularies in the archive (dead
+  `enforce_permission(envelope, "MONITOR")` signatures; local
+  viewer/operator/admin hierarchies with hardcoded/body-declared roles;
+  live central ROUTE_PERMISSIONS model). No archived surface publishes
+  to ROUTE_PERMISSIONS.
+- Silent-degradation-to-success pervasive in archived distributed
+  endpoints (missing backends → empty success; safety fail-open).
+- Simulator estate and its ingestion/stream/performance skins are
+  simulator-fed by design (MP-1 violations if recovered).
+- Reinstatement trap noted: retained R-4 model assets make the archived
+  skins one `__init__` amendment from importing cleanly — skins stay
+  retired.
+- Two live-tree defects surfaced: `chorais/runtime/distributed_routing_endpoints.py`
+  (unguarded imports of retired modules; body-declared-role pattern; no
+  live consumers) and dormant `presence/src/routes/stability/*` pages
+  fetching nonexistent `/api/stability/*` routes (C9 intake scope).
+
+---
+
+## §8 — AL4-WP-2 Completion (2026-11-24)
+
+Completion bundle recorded under
+`tests/results/DEMO-ALIGNMENT/DEMO-AL-4/AL4-WP-2/`:
+
+- `AL4-WP2-TOPOLOGY-AUTHORITY.md` — topology authority is the serving
+  `SutartiRuntime` itself; no second authority; absence of an inter-node
+  protocol recorded as topology truth (edges do not exist; peer health
+  Unknown).
+- `AL4-WP2-ARCHIVE-REVIEW.md` — 22-item disposition register:
+  RECOVER-AS-IS 0; REDESIGN 4 (envelope/contracts shapes, deterministic
+  schema framework, envelope propagation, P7 runtime planner — design
+  inputs only, strict re-sourcing conditions); ARCHIVE 6; RETIRE 14.
+- `AL4-WP2-FABRIC-ASSESSMENT.md` — truthful fabric visualisation:
+  PROVEN (narrow, runtime-derived core; presence mesh page already the
+  truthful-Unknown exemplar) and REJECTED (rich posture/trust/latency/
+  routing-flow views until real producers exist). Lattice alignment
+  recorded as future value, no current capability claimed.
+- `AL4-WP2-DISTRIBUTED-ASSESSMENT.md` — runtime reality separated from
+  presentation for every candidate; `sutarti.cluster` estate identified
+  as the strongest honest distributed-execution candidate but mounting
+  requires a dedicated commission (new capability scope).
+- `AL4-WP2-COMPLETION.md` — AL4-MESH-AC-1..10 ALL PASS; preconditions
+  MP-1..MP-6 upheld; residuals recorded for authority decision.
+
+No implementation performed; no archived artefact re-enabled; no live
+file modified. Under the commission's §10, completion is the deliverable
+state; recovery authority (if warranted) is a successor act.
+
+---
+
+## §9 — AD-AL4-WP2-REVIEW-01 Receipt and AL4-WP-4 Commission (2026-11-24)
+
+AD-AL4-WP2-REVIEW-01 was issued by Programme Authority and entered
+verbatim as
+`.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-AL4-WP2-REVIEW-01.md`.
+
+Disposition recorded:
+
+- AL4-WP-2 CLOSED; AL4-MESH-AC-1..10 ratified PASS; no variance.
+- R-2: archive recovery policy adopted — RECOVER-AS-IS = 0; archived
+  assets are Design Inputs / Schema Vocabulary / Reference
+  Implementations, not recovery targets.
+- R-3: topology authority RATIFIED — SutartiRuntime is the sole
+  topology authority; no competing authority may be introduced.
+- R-4: narrow runtime-derived fabric path accepted as proven.
+- R-5: rich fabric rejected until real producers exist.
+- R-6: archived concepts may inform future design, not implementation.
+- R-7: archived distributed estate non-recoverable; sutarti.cluster
+  recognised as strongest truthful distributed candidate for a future
+  dedicated commission; no implementation authority granted.
+- R-8: recorded live-tree defects are valid residuals, not blockers.
+
+Successor commissioned: **AL4-WP-4 Runtime-Derived Fabric Surface**
+(design principle: Show Reality Not Possibility; sources limited to
+SutartiRuntime presence, mesh_peers, cluster_membership, cluster
+manifests, registry convergence, real observability activity, real
+execution evidence; acceptance criteria AL4-FABRIC-AC-1..10; FM-M7
+delegated completion). The Authority intentionally bypasses any
+archive-recovery phase.
+
+Execution begins.
+
+---
+
+## §10 — AL4-WP-4 Completion (2026-11-24)
+
+**Work package:** AL4-WP-4 Runtime-Derived Fabric Surface
+**Outcome:** COMPLETE under FM-M7 delegated completion
+(AL4-WP-4-COMMISSION-01 §9)
+
+### Implementation
+
+- `sutarti/web/topology.py` (NEW): stateless runtime-derived topology
+  derivation (`build_topology`). Sources: local runtime state, recorded
+  `mesh_peers` (health verbatim, "unknown" preserved), `cluster_membership`
+  (membership-only members render unknown), declared cluster manifests
+  (cwd scan convention), `distributed_registry.get_convergence_status()`
+  (verbatim, incl. call-varying `local_hash`). Every producer-less field
+  renders unknown/null/[] or is omitted; topology-level `unavailable`
+  register declares each absence with reason.
+- `GET /api/mesh/topology` mounted READ-governed
+  (`require_permission(Permission.READ)`); `ROUTE_PERMISSIONS` entry added
+  (published at `/api/security/policy`). GET-only — no POST, no caller-posted
+  topology, no archived skin or authorisation model revived. Route path
+  shared with the SPA's existing truthful-unknown fetch path = mesh-page
+  integration, not archive revival.
+- Mesh page (`presence/src/routes/mesh/+page.svelte`): SurfaceUnknown detail
+  refreshed (surface now exists, still truthful-unknown on failure); new
+  Unknown health stat so health stats reconcile with node total.
+- SPA rebuilt (`presence` → `chorais/web/static`); static-bundle churn
+  disclosed.
+- New suite `tests/unit/test_sutarti_fabric_surface_al4wp4.py`: 30 tests
+  asserting AL4-FABRIC-AC-1..10 by name.
+
+### Declared baseline change
+
+P6 truthful-unknown pin `/api/mesh/topology` (404) superseded by this
+commission's surface; pin updated with authority citation.
+`/api/mesh/chaos/stats` remains pinned absent (chaos deferred). One
+documented schema deviation: `node_port: null` vs SPA `number` — preferred
+over fabricating a port.
+
+### Verification
+
+- Primary suite: 30 passed → `tests/results/DEMO-ALIGNMENT/DEMO-AL-4/AL4-WP-4/AL4-WP4-test-output.txt`
+- Inherited invariants (WS-3 authorisation, AL4-WP-1 telemetry, DPI-WP-1,
+  P6 truthfulness, WP-4): 109 passed →
+  `tests/results/DEMO-ALIGNMENT/DEMO-AL-4/AL4-WP-4/AL4-WP4-inherited-invariants-output.txt`
+- Two transient failures recorded and resolved: convergence-assert fix
+  (call-varying `local_hash` → structural fidelity), P6 pin supersession
+  (commission-sanctioned).
+
+### Acceptance
+
+```
+AL4-FABRIC-AC-1 .. AL4-FABRIC-AC-10 : ALL PASS
+Exception triggers .................. : NONE FIRED
+AL4-WP-4 = COMPLETE (delegated)
+```
+
+Deliverables: AL4-WP4-DESIGN.md · AL4-WP4-EVIDENCE.md ·
+AL4-WP4-ACCEPTANCE.md · AL4-WP4-COMPLETION.md (in
+`tests/results/DEMO-ALIGNMENT/DEMO-AL-4/AL4-WP-4/`).
+
+### Estate status
+
+AL4-WP-4 estate + AL4-WP-2 bundle are uncommitted in the working tree;
+commit split proposed in AL4-WP4-COMPLETION.md §7, pending Authority
+instruction.
+
+Successor direction: Performance / Chaos / Stress recovery (each requiring
+own commission under binding preconditions) or a DEMO-AL:4 completion
+bundle, at Authority discretion.
+
+---
+
+## §11 — AL4-WP-5 Completion + Housekeeping (2026-11-24)
+
+**Work package:** AL4-WP-5 Performance Evidence Surface (+ parallel
+housekeeping track)
+**Outcome:** COMPLETE under FM-M7 delegated completion
+(AL4-WP-5-COMMISSION-01 §8)
+
+### Commission receipt
+
+AL4-WP-5-COMMISSION-01 recorded verbatim at
+`.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AL4-WP5-COMMISSION-01.md`.
+Evidence inputs limited to §3 authorised sources; no synthetic metric
+source authorised or introduced.
+
+### Implementation
+
+- `sutarti/web/performance.py` (NEW): `build_performance_evidence` —
+  execution durations from real `started_at`/`completed_at` (running/failed
+  contexts contribute nothing; no inference), observability event timing
+  (totals, first/last, trailing-hour, rate-over-uptime only when uptime
+  exists), trace-corpus inventory (corrupt artefacts counted, never masked),
+  registry `last_sync` freshness. Every derivation labelled in-payload;
+  producer-less metrics declared in an `unavailable` register.
+- `GET /api/performance/summary` mounted READ-governed; `ROUTE_PERMISSIONS`
+  entry published. GET-only; caller-submitted metrics structurally
+  impossible.
+- Design boundary recorded: the dormant SPA performance pages fetch the
+  archived-shape `/api/mesh/performance/dashboard` contract (routing
+  latency, fastlane hit rates, certification times — all R-5-rejected, no
+  producers). Contract NOT adopted; it is a design input only. Dormant
+  pages remain truthful-unknown; truthful SPA view is a recorded successor
+  presentation decision.
+- New suite `tests/unit/test_sutarti_performance_surface_al4wp5.py`: 27
+  tests asserting AL4-PERF-AC-1..8 by name.
+
+### Housekeeping track
+
+- HK-1: `chorais/runtime/distributed_routing_endpoints.py` ARCHIVED →
+  `archive/DEMO-ALIGNMENT/chorais/runtime/` (git-tracked rename). Verified
+  zero importers live + tests; unimportable (imports live-absent planner /
+  scheduler modules); recorded R-8 defect now dispositioned.
+- HK-2: dormant stability pages (6) RETAINED truthful-unknown, routed to
+  future stability-recovery commission (redesign disposition R-6; no
+  synthetic backend introduced).
+- HK-3: residual inventory produced (AL4-HOUSEKEEPING.md §3) — all
+  residuals possess recorded destinations.
+
+### Verification
+
+- Primary suite: 27 passed → `AL4-WP5-test-output.txt`
+- Inherited invariants (WS-3, WP-1, DPI, P6, WP-4, WP-5): 136 passed →
+  `AL4-WP5-inherited-invariants-output.txt`. No baseline supersession
+  required (additive route; P6 pins unaffected).
+- Three development-time test corrections recorded (doc-word substring
+  scans → structural checks; derivation key assertion; `last_sync` vs
+  `snapshot_timestamp`).
+
+### Acceptance
+
+```
+AL4-PERF-AC-1 .. AL4-PERF-AC-8 : ALL PASS
+HK-1..HK-3 .................... : DISPOSITIONED
+Exception triggers ............. : NONE FIRED
+AL4-WP-5 = COMPLETE (delegated)
+```
+
+Deliverables in `tests/results/DEMO-ALIGNMENT/DEMO-AL-4/AL4-WP-5/`:
+AL4-WP5-INVENTORY · DESIGN · EVIDENCE · ACCEPTANCE · COMPLETION ·
+AL4-HOUSEKEEPING.
+
+### Estate status
+
+AL4-WP-4 + AL4-WP-5 estates uncommitted (AL4-WP-2 committed 0f4a2761);
+commit split proposed in AL4-WP5-COMPLETION.md §7, pending Authority
+instruction.
+
+Remaining DEMO-AL:4 recovery candidates: Chaos (R-6), Stress (R-7) — each
+requires own commission — or DEMO-AL:4 completion bundle, at Authority
+discretion.
+
+---
