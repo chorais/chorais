@@ -1,0 +1,26 @@
+{
+  "moment": "2-forbidden-term-safety-denial",
+  "stage": "pre_execution",
+  "violations": [
+    "classified-portal-key"
+  ],
+  "message": "Persona safety check failed during pre_execution: classified-portal-key",
+  "provider_calls": 0,
+  "provider_token_usage": {},
+  "safety_state_record": {
+    "violations": [
+      {
+        "stage": "pre_execution",
+        "violations": [
+          "classified-portal-key"
+        ]
+      }
+    ]
+  },
+  "context_log": [
+    "persona.context.initialized",
+    "persona.pre_safety.start",
+    "safety.pre_execution.violations ['classified-portal-key']",
+    "persona.pre_safety.rejected"
+  ]
+}

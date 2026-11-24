@@ -1,0 +1,63 @@
+{
+  "invocation_count_trace_derived": 1,
+  "model_invoked": "gemma4:12b",
+  "observability_report": {
+    "policy_violations": 0,
+    "total_memory_operations": 1,
+    "total_stages_executed": 3,
+    "total_tool_invocations": 1
+  },
+  "provider_selected": "ollama",
+  "stage_metrics": {
+    "stage_End": {
+      "memory_operations": 1,
+      "policy_violations": 0,
+      "status": "success",
+      "tool_invocations": 0
+    },
+    "stage_Start": {
+      "memory_operations": 0,
+      "policy_violations": 0,
+      "status": "success",
+      "tool_invocations": 0
+    },
+    "stage_ask_ollama": {
+      "memory_operations": 0,
+      "policy_violations": 0,
+      "status": "success",
+      "tool_invocations": 2
+    }
+  },
+  "tool_invocation_events": [
+    {
+      "event_id": "stage_ask_ollama:00000013:tool_invocation",
+      "event_kind": "tool_invocation",
+      "logical_time": 13,
+      "metadata": {
+        "provider_id": "ollama",
+        "stage_id": "stage_ask_ollama",
+        "tool_id": "gemma4:12b"
+      },
+      "source": "tool_invoker"
+    }
+  ],
+  "tool_invocation_metric_diagnostics": {
+    "counter_derived": 2,
+    "note": "Ratified per-attempt ordinal counter (HITL-3 Batch M S4/S6) increments at stage-executor and tool-invoker layers; this metric counts actual tool_invocation trace events.",
+    "source": "trace_events:tool_invocation",
+    "value": 1
+  },
+  "tool_result_events": [
+    {
+      "event_id": "stage_ask_ollama:00000020:tool_result",
+      "event_kind": "tool_result",
+      "logical_time": 20,
+      "metadata": {
+        "stage_id": "stage_ask_ollama",
+        "status": "success",
+        "tool_id": "gemma4:12b"
+      },
+      "source": "tool_invoker"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+request: s4-disc-alpha-r2
+scope:
+  classes:
+    - FA-COLLECTION

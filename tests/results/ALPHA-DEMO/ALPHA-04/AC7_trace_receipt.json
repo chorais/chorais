@@ -1,0 +1,10 @@
+{
+  "envelope_type": "runtime.success",
+  "event_count": 32,
+  "execution_id": "3c90124b-6bc5-4816-8527-d1deb49df4dc",
+  "logical_time_end": 38,
+  "namespace": "exec/3c90124b-6bc5-4816-8527-d1deb49df4dc",
+  "replay_digest_sha256": "94cfc51d3ed132ee598d9204647dcef4e1a027ae1c4bd8722ed1decd3187d97f",
+  "replay_digest_source": "chord test replay stage (canonical SHA-256 over canonicalised runtime result)",
+  "trace_id": "919f91fc-2cdc-49ed-b984-4abc142729e7"
+}

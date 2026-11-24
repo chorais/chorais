@@ -1,0 +1,15 @@
+{
+  "digests_identical": true,
+  "golden_match": true,
+  "golden_path": "tests/fixtures/breakthrough/sky_blue.chord.golden.json",
+  "instrument": "chord test (test-runner pipeline): replay stage computes canonical SHA-256 over the runtime result; golden stage asserts against the recorded payload",
+  "mode_replay_finding": "chorais run --mode replay --envelope-in rehydrates the ECOS runtime and fails with ProviderNotFoundError('ollama'): the ECOS provider registry has no ollama registration on the replay path. Wiring ollama into ECOS replay hydration is out of ALPHA-DEMO:4 scope (no ECOS reactivation). The ratified golden-replay instrument satisfies AC-8 reconstruction from recorded evidence. ProviderHydrationError for chord-authored 'backend' key was corrected (truthfulness correction, minimal, ratified-contract aligned: Batch M R-C 'provider' key accepts 'backend' alias).",
+  "reconstructs": {
+    "compilation_path": "canonical scena hash + assembly_lowering metadata (AC1_AC2_lowering_evidence.json)",
+    "execution_path": "recorded trace with deterministic event ids and logical times (AC3_execution_trace.json)",
+    "output_assignment": "memory_deltas + accumulated_outputs sky_answer binding (AC5_memory_outputs.json)",
+    "provider_selection": "tool_invocation event metadata provider_id=ollama, tool_id=gemma4:12b (AC4_tool_invocation.json)"
+  },
+  "run_1_replay_digest": "94cfc51d3ed132ee598d9204647dcef4e1a027ae1c4bd8722ed1decd3187d97f",
+  "run_2_replay_digest": "94cfc51d3ed132ee598d9204647dcef4e1a027ae1c4bd8722ed1decd3187d97f"
+}

@@ -1,0 +1,14 @@
+{
+  "canonical_errors": [],
+  "envelope_type": "runtime.success",
+  "execution_id": "3c90124b-6bc5-4816-8527-d1deb49df4dc",
+  "final_stage_id": "stage_End",
+  "stage_sequence": [
+    "stage_Start",
+    "stage_ask_ollama",
+    "stage_End"
+  ],
+  "status": "terminated",
+  "termination_reason": "normal_no_transitions",
+  "trace_id": "919f91fc-2cdc-49ed-b984-4abc142729e7"
+}

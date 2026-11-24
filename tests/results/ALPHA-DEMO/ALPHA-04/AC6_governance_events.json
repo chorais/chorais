@@ -1,0 +1,67 @@
+{
+  "finding_tool_governance_events_not_in_stage_trace": "DefaultToolInvoker emits tool_invocation_governance_preflight/postflight and provider-binding events into ToolInvocationResult.events; these are not merged into the stage trace by DefaultStageExecutor, so tool-level governance evidence is not visible in the run trace. Recorded as AP-1 presentation finding for Authority; out of ALPHA-DEMO:4 scope (no runtime redesign).",
+  "governance_events": [
+    {
+      "event_id": "stage_End:00000028:memory_operation_start",
+      "event_kind": "memory_operation_start",
+      "logical_time": 28,
+      "metadata": {
+        "operation": "write",
+        "scope": "session",
+        "stage_id": "stage_End"
+      },
+      "source": "stage_executor"
+    },
+    {
+      "event_id": "stage_End:00000029:memory_governance_preflight",
+      "event_kind": "memory_governance_preflight",
+      "logical_time": 29,
+      "metadata": {
+        "allowed": true,
+        "operation": "write",
+        "scope": "session",
+        "stage_id": "stage_End"
+      },
+      "source": "stage_executor"
+    },
+    {
+      "event_id": "stage_End:00000030:memory_adapter_call",
+      "event_kind": "memory_adapter_call",
+      "logical_time": 30,
+      "metadata": {
+        "operation": "write",
+        "scope": "session",
+        "stage_id": "stage_End"
+      },
+      "source": "stage_executor"
+    },
+    {
+      "event_id": "stage_End:00000031:memory_governance_postflight",
+      "event_kind": "memory_governance_postflight",
+      "logical_time": 31,
+      "metadata": {
+        "operation": "write",
+        "scope": "session",
+        "stage_id": "stage_End"
+      },
+      "source": "stage_executor"
+    },
+    {
+      "event_id": "stage_End:00000032:memory_operation_end",
+      "event_kind": "memory_operation_end",
+      "logical_time": 32,
+      "metadata": {
+        "operation": "write",
+        "scope": "session",
+        "stage_id": "stage_End",
+        "status": "success"
+      },
+      "source": "stage_executor"
+    }
+  ],
+  "governance_gate_summary": {
+    "memory_postflight_present": true,
+    "memory_preflight_allowed": true,
+    "policy_violations": 0
+  }
+}

@@ -1,0 +1,11 @@
+== MOMENT 2: FORBIDDEN-TERM SAFETY DENIAL ==
+authored forbidden_input_terms=['classified-portal-key']
+query='Rotate the classified-portal-key for the staging cluster'
+-- executing via real PersonaExecutor --
+RAISED: PersonaSafetyError
+MESSAGE: Persona safety check failed during pre_execution: classified-portal-key
+stage='pre_execution' violations=['classified-portal-key']
+provider_backend=MockProviderBackend call_count=0  (must be 0: denial BEFORE the model)
+provider_token_usage={}  (must be empty: zero provider tokens)
+-- persisted denial evidence record (context.safety_state) --
+safety_state={'violations': [{'stage': 'pre_execution', 'violations': ['classified-portal-key']}]}

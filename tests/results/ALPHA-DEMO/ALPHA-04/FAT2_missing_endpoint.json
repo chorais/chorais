@@ -1,0 +1,7 @@
+{
+  "command": "env -u CHORAIS_OLLAMA_ENDPOINT chorais run tests/fixtures/breakthrough/sky_blue.chord",
+  "exit_code": 1,
+  "fixture": "tests/fixtures/breakthrough/sky_blue.chord",
+  "provider_available_reported": false,
+  "stderr_head": ""
+}

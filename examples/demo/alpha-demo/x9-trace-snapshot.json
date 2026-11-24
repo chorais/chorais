@@ -1,0 +1,89 @@
+{
+  "enforcement_decisions": [
+    {
+      "allowed": false,
+      "call_site": "persona",
+      "category": "providers",
+      "decision": "rejected",
+      "diagnostic_code": "X9.E002",
+      "diagnostic_message": "Persona not authorised for provider",
+      "enforcement_code": "X9.E002",
+      "entry_name": "openai",
+      "reason": "Persona not authorised for provider",
+      "replay_context": {
+        "call_site": "persona",
+        "category": "providers",
+        "entry_name": "openai",
+        "persona_id": "DelegatedAnalyst@1.0.0",
+        "requested_provider": "openai"
+      },
+      "replay_diagnostics": [
+        {
+          "call_site": "persona",
+          "code": "X9.E002",
+          "details": {
+            "base_enforcement_code": "X9.E002",
+            "category": "providers",
+            "entry_name": "openai",
+            "reason": "Persona not authorised for provider"
+          },
+          "enforcement_result": "rejected",
+          "message": "Persona not authorised for provider",
+          "safe_metadata_snapshot": {
+            "governance_schema_version": "chorais-governance:1.0.0",
+            "has_governance_contract": true,
+            "metadata_domains": [
+              "governance_contract"
+            ],
+            "provider_allowlist_count": 1
+          },
+          "severity": "block"
+        }
+      ],
+      "replay_metadata": {
+        "governance_contract": {
+          "governanceId": "gov-alpha-demo",
+          "governance_schema_version": "chorais-governance:1.0.0",
+          "provider_allowlist": [
+            "other-provider"
+          ]
+        }
+      },
+      "replay_oracle_ref": "x9.replay.oracle.v1",
+      "safe_metadata_snapshot": {
+        "governance_schema_version": "chorais-governance:1.0.0",
+        "has_governance_contract": true,
+        "metadata_domains": [
+          "governance_contract"
+        ],
+        "provider_allowlist_count": 1
+      },
+      "trace_envelope_ref": "trace:alpha-demo-denied-before-model"
+    }
+  ],
+  "enforcement_diagnostics": [
+    {
+      "call_site": "persona",
+      "code": "X9.E002",
+      "details": {
+        "base_enforcement_code": "X9.E002",
+        "category": "providers",
+        "entry_name": "openai",
+        "reason": "Persona not authorised for provider"
+      },
+      "enforcement_result": "rejected",
+      "message": "Persona not authorised for provider",
+      "safe_metadata_snapshot": {
+        "governance_schema_version": "chorais-governance:1.0.0",
+        "has_governance_contract": true,
+        "metadata_domains": [
+          "governance_contract"
+        ],
+        "provider_allowlist_count": 1
+      },
+      "severity": "block"
+    }
+  ],
+  "replay_oracle_ref": "x9.replay.oracle.v1",
+  "trace_envelope_ref": "trace:alpha-demo-denied-before-model"
+}

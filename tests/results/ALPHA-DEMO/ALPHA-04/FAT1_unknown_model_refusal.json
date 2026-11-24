@@ -1,0 +1,30 @@
+{
+  "canonical_error_code": "runtime.tool.invocation_failed",
+  "canonical_error_model": "made_up_model",
+  "command": "CHORAIS_OLLAMA_ENDPOINT=... chorais run tests/fixtures/breakthrough/sky_blue_unknown_model.chord",
+  "envelope_type": "runtime.error",
+  "exit_code": 1,
+  "final_stage_id": "stage_ask_ollama",
+  "fixture": "tests/fixtures/breakthrough/sky_blue_unknown_model.chord",
+  "model_substitution_occurred": false,
+  "provider_fallback_occurred": false,
+  "status": "error",
+  "terminal_output_bindings_executed": false,
+  "termination_reason": "unhandled_error",
+  "tool_invocation_events": [
+    {
+      "event_id": "stage_ask_ollama:00000013:tool_invocation",
+      "event_kind": "tool_invocation",
+      "logical_time": 13,
+      "metadata": {
+        "provider_id": "ollama",
+        "stage_id": "stage_ask_ollama",
+        "tool_id": "made_up_model"
+      },
+      "source": "tool_invoker"
+    }
+  ],
+  "tool_result_status": [
+    "error"
+  ]
+}

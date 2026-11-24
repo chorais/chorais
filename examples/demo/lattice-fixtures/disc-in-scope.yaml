@@ -1,0 +1,4 @@
+request: s4-disc-in-scope
+scope:
+  classes:
+    - FA-COLLECTION

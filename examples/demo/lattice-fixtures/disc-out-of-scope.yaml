@@ -1,0 +1,5 @@
+request: s4-disc-out-of-scope
+scope:
+  classes:
+    - FA-LENS
+    - FA-UNKNOWN-CLASS

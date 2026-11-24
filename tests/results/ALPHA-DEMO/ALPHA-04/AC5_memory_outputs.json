@@ -1,0 +1,226 @@
+{
+  "accumulated_outputs": {
+    "stage_End": {
+      "_sky_answer_memory_write": {
+        "acknowledged": true,
+        "key": "sky_answer",
+        "metadata": {},
+        "scope": "session"
+      },
+      "sky_answer": "The short answer is that the sky is blue because of a phenomenon called **Rayleigh scattering.**\n\nHere is the step-by-step breakdown of how it works:\n\n### 1. Sunlight is a Rainbow\nAlthough sunlight looks white to us, it is actually made up of all the colors of the rainbow (red, orange, yellow, green, blue, indigo, and violet). Light travels as waves, and each color has a different wavelength:\n*   **Red light** travels in long, lazy waves.\n*   **Blue and violet light** travel in much shorter, choppier waves.\n\n### 2. The Atmosphere is an Obstacle Course\nEarth's atmosphere is filled with gases (mostly nitrogen and oxygen) and tiny particles. When sunlight hits these gas molecules, the light bumps into them and scatters in different directions.\n\n### 3. Short Waves Scatter More\nBecause blue light travels in shorter, smaller waves, it strikes the gas molecules and gets scattered much more easily than red light. \n*   Think of it like this: Long red waves can pass through the atmosphere relatively straight, like a large ship moving through water. Short blue waves are like small pebbles being tossed into a pool\u2014they bounce off everything and fly in every direction.\n\n### 4. Why don't we see a violet sky?\nIf blue light scatters the most, you might wonder why the sky isn't **violet**, since violet waves are even shorter than blue ones. There are two main reasons:\n1.  **Sunlight Output:** The Sun emits much more blue light than violet light.\n2.  **Human Vision:** Human eyes are much more sensitive to blue than violet. Our brains interpret the mix of scattered colors as pale blue.\n\n---\n\n### Bonus: Why is the sunset red?\nWhen the sun is setting, the light has to travel through much more of the atmosphere to reach your eyes because it is hitting at a low angle. By the time the light gets to you, the blue light has been scattered away completely, leaving only the long-wavelength **reds and oranges** to pass through."
+    },
+    "stage_ask_ollama": {
+      "execution_status": "success",
+      "output_metadata": {
+        "execution_status": "success",
+        "input_schema_version": "1.0",
+        "invocation_id": "96664867-c072-5510-b589-2bbefa822654",
+        "invocation_timestamp": "1970-01-01T00:00:00Z",
+        "output_schema_version": "1.0",
+        "replay_metadata_version": "1.0",
+        "tool_name": "gemma4:12b",
+        "tool_version": "1.0"
+      },
+      "output_payload": {
+        "completion_metadata": {
+          "backend_kind": "llm",
+          "completion_budget": 1024,
+          "completion_status": "complete",
+          "completion_tokens": 443,
+          "container_type": "markdown-labelled",
+          "done_reason": "stop",
+          "prompt_eval_count": 19,
+          "truncated": false,
+          "vendor": "ollama"
+        },
+        "endpoint": "http://192.168.68.86:11434",
+        "model": "gemma4:12b",
+        "text": "The short answer is that the sky is blue because of a phenomenon called **Rayleigh scattering.**\n\nHere is the step-by-step breakdown of how it works:\n\n### 1. Sunlight is a Rainbow\nAlthough sunlight looks white to us, it is actually made up of all the colors of the rainbow (red, orange, yellow, green, blue, indigo, and violet). Light travels as waves, and each color has a different wavelength:\n*   **Red light** travels in long, lazy waves.\n*   **Blue and violet light** travel in much shorter, choppier waves.\n\n### 2. The Atmosphere is an Obstacle Course\nEarth's atmosphere is filled with gases (mostly nitrogen and oxygen) and tiny particles. When sunlight hits these gas molecules, the light bumps into them and scatters in different directions.\n\n### 3. Short Waves Scatter More\nBecause blue light travels in shorter, smaller waves, it strikes the gas molecules and gets scattered much more easily than red light. \n*   Think of it like this: Long red waves can pass through the atmosphere relatively straight, like a large ship moving through water. Short blue waves are like small pebbles being tossed into a pool\u2014they bounce off everything and fly in every direction.\n\n### 4. Why don't we see a violet sky?\nIf blue light scatters the most, you might wonder why the sky isn't **violet**, since violet waves are even shorter than blue ones. There are two main reasons:\n1.  **Sunlight Output:** The Sun emits much more blue light than violet light.\n2.  **Human Vision:** Human eyes are much more sensitive to blue than violet. Our brains interpret the mix of scattered colors as pale blue.\n\n---\n\n### Bonus: Why is the sunset red?\nWhen the sun is setting, the light has to travel through much more of the atmosphere to reach your eyes because it is hitting at a low angle. By the time the light gets to you, the blue light has been scattered away completely, leaving only the long-wavelength **reds and oranges** to pass through."
+      },
+      "provider_binding": {
+        "capability": "llm.generate",
+        "endpoint": "http://192.168.68.86:11434",
+        "provider_name": "ollama",
+        "provider_version": "1.0.0"
+      },
+      "provider_raw": {
+        "execution_status": "success",
+        "output_metadata": {
+          "execution_status": "success",
+          "input_schema_version": "1.0",
+          "invocation_id": "ollama-production:gemma4:12b",
+          "invocation_timestamp": "deterministic",
+          "output_schema_version": "1.0",
+          "replay_metadata_version": "1.0",
+          "tool_name": "gemma4:12b",
+          "tool_version": "1.0"
+        },
+        "output_payload": {
+          "completion_metadata": {
+            "backend_kind": "llm",
+            "completion_budget": 1024,
+            "completion_status": "complete",
+            "completion_tokens": 443,
+            "container_type": "markdown-labelled",
+            "done_reason": "stop",
+            "prompt_eval_count": 19,
+            "truncated": false,
+            "vendor": "ollama"
+          },
+          "endpoint": "http://192.168.68.86:11434",
+          "model": "gemma4:12b",
+          "text": "The short answer is that the sky is blue because of a phenomenon called **Rayleigh scattering.**\n\nHere is the step-by-step breakdown of how it works:\n\n### 1. Sunlight is a Rainbow\nAlthough sunlight looks white to us, it is actually made up of all the colors of the rainbow (red, orange, yellow, green, blue, indigo, and violet). Light travels as waves, and each color has a different wavelength:\n*   **Red light** travels in long, lazy waves.\n*   **Blue and violet light** travel in much shorter, choppier waves.\n\n### 2. The Atmosphere is an Obstacle Course\nEarth's atmosphere is filled with gases (mostly nitrogen and oxygen) and tiny particles. When sunlight hits these gas molecules, the light bumps into them and scatters in different directions.\n\n### 3. Short Waves Scatter More\nBecause blue light travels in shorter, smaller waves, it strikes the gas molecules and gets scattered much more easily than red light. \n*   Think of it like this: Long red waves can pass through the atmosphere relatively straight, like a large ship moving through water. Short blue waves are like small pebbles being tossed into a pool\u2014they bounce off everything and fly in every direction.\n\n### 4. Why don't we see a violet sky?\nIf blue light scatters the most, you might wonder why the sky isn't **violet**, since violet waves are even shorter than blue ones. There are two main reasons:\n1.  **Sunlight Output:** The Sun emits much more blue light than violet light.\n2.  **Human Vision:** Human eyes are much more sensitive to blue than violet. Our brains interpret the mix of scattered colors as pale blue.\n\n---\n\n### Bonus: Why is the sunset red?\nWhen the sun is setting, the light has to travel through much more of the atmosphere to reach your eyes because it is hitting at a low angle. By the time the light gets to you, the blue light has been scattered away completely, leaving only the long-wavelength **reds and oranges** to pass through."
+        },
+        "provider_binding": {
+          "capability": "llm.generate",
+          "endpoint": "http://192.168.68.86:11434",
+          "provider_name": "ollama",
+          "provider_version": "1.0.0"
+        },
+        "replay_metadata": {
+          "provider_name": "ollama",
+          "provider_version": "1.0.0",
+          "tool_error": null,
+          "tool_input": {
+            "prompt": "Why is the sky blue?",
+            "structured_output_schema": {}
+          },
+          "tool_name": "gemma4:12b",
+          "tool_output": {
+            "completion_metadata": {
+              "backend_kind": "llm",
+              "completion_budget": 1024,
+              "completion_status": "complete",
+              "completion_tokens": 443,
+              "container_type": "markdown-labelled",
+              "done_reason": "stop",
+              "prompt_eval_count": 19,
+              "truncated": false,
+              "vendor": "ollama"
+            },
+            "endpoint": "http://192.168.68.86:11434",
+            "model": "gemma4:12b",
+            "text": "The short answer is that the sky is blue because of a phenomenon called **Rayleigh scattering.**\n\nHere is the step-by-step breakdown of how it works:\n\n### 1. Sunlight is a Rainbow\nAlthough sunlight looks white to us, it is actually made up of all the colors of the rainbow (red, orange, yellow, green, blue, indigo, and violet). Light travels as waves, and each color has a different wavelength:\n*   **Red light** travels in long, lazy waves.\n*   **Blue and violet light** travel in much shorter, choppier waves.\n\n### 2. The Atmosphere is an Obstacle Course\nEarth's atmosphere is filled with gases (mostly nitrogen and oxygen) and tiny particles. When sunlight hits these gas molecules, the light bumps into them and scatters in different directions.\n\n### 3. Short Waves Scatter More\nBecause blue light travels in shorter, smaller waves, it strikes the gas molecules and gets scattered much more easily than red light. \n*   Think of it like this: Long red waves can pass through the atmosphere relatively straight, like a large ship moving through water. Short blue waves are like small pebbles being tossed into a pool\u2014they bounce off everything and fly in every direction.\n\n### 4. Why don't we see a violet sky?\nIf blue light scatters the most, you might wonder why the sky isn't **violet**, since violet waves are even shorter than blue ones. There are two main reasons:\n1.  **Sunlight Output:** The Sun emits much more blue light than violet light.\n2.  **Human Vision:** Human eyes are much more sensitive to blue than violet. Our brains interpret the mix of scattered colors as pale blue.\n\n---\n\n### Bonus: Why is the sunset red?\nWhen the sun is setting, the light has to travel through much more of the atmosphere to reach your eyes because it is hitting at a low angle. By the time the light gets to you, the blue light has been scattered away completely, leaving only the long-wavelength **reds and oranges** to pass through."
+          }
+        },
+        "replay_sealing_contract": {
+          "provider_name": "ollama",
+          "provider_version": "1.0.0",
+          "tool_error": null,
+          "tool_input": {
+            "prompt": "Why is the sky blue?",
+            "structured_output_schema": {}
+          },
+          "tool_name": "gemma4:12b",
+          "tool_output": {
+            "completion_metadata": {
+              "backend_kind": "llm",
+              "completion_budget": 1024,
+              "completion_status": "complete",
+              "completion_tokens": 443,
+              "container_type": "markdown-labelled",
+              "done_reason": "stop",
+              "prompt_eval_count": 19,
+              "truncated": false,
+              "vendor": "ollama"
+            },
+            "endpoint": "http://192.168.68.86:11434",
+            "model": "gemma4:12b",
+            "text": "The short answer is that the sky is blue because of a phenomenon called **Rayleigh scattering.**\n\nHere is the step-by-step breakdown of how it works:\n\n### 1. Sunlight is a Rainbow\nAlthough sunlight looks white to us, it is actually made up of all the colors of the rainbow (red, orange, yellow, green, blue, indigo, and violet). Light travels as waves, and each color has a different wavelength:\n*   **Red light** travels in long, lazy waves.\n*   **Blue and violet light** travel in much shorter, choppier waves.\n\n### 2. The Atmosphere is an Obstacle Course\nEarth's atmosphere is filled with gases (mostly nitrogen and oxygen) and tiny particles. When sunlight hits these gas molecules, the light bumps into them and scatters in different directions.\n\n### 3. Short Waves Scatter More\nBecause blue light travels in shorter, smaller waves, it strikes the gas molecules and gets scattered much more easily than red light. \n*   Think of it like this: Long red waves can pass through the atmosphere relatively straight, like a large ship moving through water. Short blue waves are like small pebbles being tossed into a pool\u2014they bounce off everything and fly in every direction.\n\n### 4. Why don't we see a violet sky?\nIf blue light scatters the most, you might wonder why the sky isn't **violet**, since violet waves are even shorter than blue ones. There are two main reasons:\n1.  **Sunlight Output:** The Sun emits much more blue light than violet light.\n2.  **Human Vision:** Human eyes are much more sensitive to blue than violet. Our brains interpret the mix of scattered colors as pale blue.\n\n---\n\n### Bonus: Why is the sunset red?\nWhen the sun is setting, the light has to travel through much more of the atmosphere to reach your eyes because it is hitting at a low angle. By the time the light gets to you, the blue light has been scattered away completely, leaving only the long-wavelength **reds and oranges** to pass through."
+          }
+        },
+        "tool_invocation": {
+          "capability": "llm.generate",
+          "contract_version": "1.0",
+          "provider_id": "ollama",
+          "tool_name": "gemma4:12b"
+        },
+        "tool_name": "gemma4:12b"
+      },
+      "rendered_prompt": "Why is the sky blue?",
+      "replay_metadata": {
+        "provider_name": "ollama",
+        "provider_version": "1.0.0",
+        "tool_error": null,
+        "tool_input": {
+          "prompt": "Why is the sky blue?",
+          "structured_output_schema": {}
+        },
+        "tool_name": "gemma4:12b",
+        "tool_output": {
+          "completion_metadata": {
+            "backend_kind": "llm",
+            "completion_budget": 1024,
+            "completion_status": "complete",
+            "completion_tokens": 443,
+            "container_type": "markdown-labelled",
+            "done_reason": "stop",
+            "prompt_eval_count": 19,
+            "truncated": false,
+            "vendor": "ollama"
+          },
+          "endpoint": "http://192.168.68.86:11434",
+          "model": "gemma4:12b",
+          "text": "The short answer is that the sky is blue because of a phenomenon called **Rayleigh scattering.**\n\nHere is the step-by-step breakdown of how it works:\n\n### 1. Sunlight is a Rainbow\nAlthough sunlight looks white to us, it is actually made up of all the colors of the rainbow (red, orange, yellow, green, blue, indigo, and violet). Light travels as waves, and each color has a different wavelength:\n*   **Red light** travels in long, lazy waves.\n*   **Blue and violet light** travel in much shorter, choppier waves.\n\n### 2. The Atmosphere is an Obstacle Course\nEarth's atmosphere is filled with gases (mostly nitrogen and oxygen) and tiny particles. When sunlight hits these gas molecules, the light bumps into them and scatters in different directions.\n\n### 3. Short Waves Scatter More\nBecause blue light travels in shorter, smaller waves, it strikes the gas molecules and gets scattered much more easily than red light. \n*   Think of it like this: Long red waves can pass through the atmosphere relatively straight, like a large ship moving through water. Short blue waves are like small pebbles being tossed into a pool\u2014they bounce off everything and fly in every direction.\n\n### 4. Why don't we see a violet sky?\nIf blue light scatters the most, you might wonder why the sky isn't **violet**, since violet waves are even shorter than blue ones. There are two main reasons:\n1.  **Sunlight Output:** The Sun emits much more blue light than violet light.\n2.  **Human Vision:** Human eyes are much more sensitive to blue than violet. Our brains interpret the mix of scattered colors as pale blue.\n\n---\n\n### Bonus: Why is the sunset red?\nWhen the sun is setting, the light has to travel through much more of the atmosphere to reach your eyes because it is hitting at a low angle. By the time the light gets to you, the blue light has been scattered away completely, leaving only the long-wavelength **reds and oranges** to pass through."
+        }
+      },
+      "replay_sealing_contract": {
+        "provider_name": "ollama",
+        "provider_version": "1.0.0",
+        "tool_error": null,
+        "tool_input": {
+          "prompt": "Why is the sky blue?",
+          "structured_output_schema": {}
+        },
+        "tool_name": "gemma4:12b",
+        "tool_output": {
+          "completion_metadata": {
+            "backend_kind": "llm",
+            "completion_budget": 1024,
+            "completion_status": "complete",
+            "completion_tokens": 443,
+            "container_type": "markdown-labelled",
+            "done_reason": "stop",
+            "prompt_eval_count": 19,
+            "truncated": false,
+            "vendor": "ollama"
+          },
+          "endpoint": "http://192.168.68.86:11434",
+          "model": "gemma4:12b",
+          "text": "The short answer is that the sky is blue because of a phenomenon called **Rayleigh scattering.**\n\nHere is the step-by-step breakdown of how it works:\n\n### 1. Sunlight is a Rainbow\nAlthough sunlight looks white to us, it is actually made up of all the colors of the rainbow (red, orange, yellow, green, blue, indigo, and violet). Light travels as waves, and each color has a different wavelength:\n*   **Red light** travels in long, lazy waves.\n*   **Blue and violet light** travel in much shorter, choppier waves.\n\n### 2. The Atmosphere is an Obstacle Course\nEarth's atmosphere is filled with gases (mostly nitrogen and oxygen) and tiny particles. When sunlight hits these gas molecules, the light bumps into them and scatters in different directions.\n\n### 3. Short Waves Scatter More\nBecause blue light travels in shorter, smaller waves, it strikes the gas molecules and gets scattered much more easily than red light. \n*   Think of it like this: Long red waves can pass through the atmosphere relatively straight, like a large ship moving through water. Short blue waves are like small pebbles being tossed into a pool\u2014they bounce off everything and fly in every direction.\n\n### 4. Why don't we see a violet sky?\nIf blue light scatters the most, you might wonder why the sky isn't **violet**, since violet waves are even shorter than blue ones. There are two main reasons:\n1.  **Sunlight Output:** The Sun emits much more blue light than violet light.\n2.  **Human Vision:** Human eyes are much more sensitive to blue than violet. Our brains interpret the mix of scattered colors as pale blue.\n\n---\n\n### Bonus: Why is the sunset red?\nWhen the sun is setting, the light has to travel through much more of the atmosphere to reach your eyes because it is hitting at a low angle. By the time the light gets to you, the blue light has been scattered away completely, leaving only the long-wavelength **reds and oranges** to pass through."
+        }
+      },
+      "tool_invocation": {
+        "capability": "llm.generate",
+        "contract_version": "1.0",
+        "provider_id": "ollama",
+        "tool_name": "gemma4:12b"
+      },
+      "tool_name": "gemma4:12b"
+    }
+  },
+  "memory_deltas": {
+    "stage_End": [
+      {
+        "kind": "write",
+        "request": {
+          "key": "sky_answer",
+          "value": {
+            "value": "The short answer is that the sky is blue because of a phenomenon called **Rayleigh scattering.**\n\nHere is the step-by-step breakdown of how it works:\n\n### 1. Sunlight is a Rainbow\nAlthough sunlight looks white to us, it is actually made up of all the colors of the rainbow (red, orange, yellow, green, blue, indigo, and violet). Light travels as waves, and each color has a different wavelength:\n*   **Red light** travels in long, lazy waves.\n*   **Blue and violet light** travel in much shorter, choppier waves.\n\n### 2. The Atmosphere is an Obstacle Course\nEarth's atmosphere is filled with gases (mostly nitrogen and oxygen) and tiny particles. When sunlight hits these gas molecules, the light bumps into them and scatters in different directions.\n\n### 3. Short Waves Scatter More\nBecause blue light travels in shorter, smaller waves, it strikes the gas molecules and gets scattered much more easily than red light. \n*   Think of it like this: Long red waves can pass through the atmosphere relatively straight, like a large ship moving through water. Short blue waves are like small pebbles being tossed into a pool\u2014they bounce off everything and fly in every direction.\n\n### 4. Why don't we see a violet sky?\nIf blue light scatters the most, you might wonder why the sky isn't **violet**, since violet waves are even shorter than blue ones. There are two main reasons:\n1.  **Sunlight Output:** The Sun emits much more blue light than violet light.\n2.  **Human Vision:** Human eyes are much more sensitive to blue than violet. Our brains interpret the mix of scattered colors as pale blue.\n\n---\n\n### Bonus: Why is the sunset red?\nWhen the sun is setting, the light has to travel through much more of the atmosphere to reach your eyes because it is hitting at a low angle. By the time the light gets to you, the blue light has been scattered away completely, leaving only the long-wavelength **reds and oranges** to pass through."
+          }
+        },
+        "result": {
+          "acknowledged": true,
+          "key": "sky_answer",
+          "metadata": {},
+          "scope": "session"
+        },
+        "scope": "session"
+      }
+    ],
+    "stage_Start": [],
+    "stage_ask_ollama": []
+  },
+  "memory_write_acknowledged": true,
+  "sky_answer_populated": true
+}

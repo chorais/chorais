@@ -1,0 +1,13 @@
+{
+  "errors": [
+    {
+      "code": "runtime.stage.tool_ids_missing",
+      "metadata": {
+        "stage_id": "stage_tool"
+      }
+    }
+  ],
+  "probe": "FAT-3 missing tool binding",
+  "status": "error",
+  "synthetic_executions": []
+}

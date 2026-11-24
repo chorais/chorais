@@ -1,0 +1,87 @@
+{
+  "assembly_lowering_metadata": {
+    "assemblies": [
+      "SkyAnswer@1.0"
+    ],
+    "chorus": "SkyExplanation@1.0",
+    "memory_slots": {
+      "sky_answer": {
+        "scope": "session",
+        "writable": true
+      }
+    },
+    "node_stage_map": {
+      "ask_ollama": {
+        "assembly": "SkyAnswer@1.0",
+        "model": "gemma4:12b",
+        "provider": "ollama",
+        "stage_id": "stage_ask_ollama"
+      }
+    },
+    "output_bindings": {
+      "sky_answer": {
+        "memory_write": {
+          "binding_key": "_sky_answer_memory_write",
+          "scope": "session"
+        },
+        "reference": [
+          "ask_ollama",
+          "output",
+          "response"
+        ],
+        "source_stage": "stage_ask_ollama"
+      }
+    },
+    "schema": "alpha-demo-4/wp1"
+  },
+  "canonical_hash": "5b71c26fd2a67315d0d0b672ec7b6950b18b1ec77d7b5f6302396beb95106714",
+  "entry_stage": null,
+  "fixture": "tests/fixtures/breakthrough/sky_blue.chord",
+  "stages": [
+    {
+      "config_keys": [
+        "sub_stage_ids"
+      ],
+      "id": "stage_Start",
+      "index": 0,
+      "origin": "assembly_lowering",
+      "type": "composite"
+    },
+    {
+      "config_keys": [
+        "input_bindings",
+        "model_id",
+        "model_provider_id",
+        "prompt_template",
+        "structured_output_schema"
+      ],
+      "id": "stage_ask_ollama",
+      "index": 1,
+      "origin": "ask_ollama",
+      "type": "prompt"
+    },
+    {
+      "config_keys": [
+        "output_bindings"
+      ],
+      "id": "stage_End",
+      "index": 2,
+      "origin": "assembly_lowering",
+      "type": "terminal"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "stage_Start",
+      "index": 0,
+      "to": "stage_ask_ollama",
+      "type": "default"
+    },
+    {
+      "from": "stage_ask_ollama",
+      "index": 1,
+      "to": "stage_End",
+      "type": "default"
+    }
+  ]
+}

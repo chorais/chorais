@@ -1,6 +1,6 @@
 # ALPHA-DEMO:3 Evidence Directory
 
-Tranche: ALPHA-DEMO:3 — Demonstration Readiness and Rehearsal (OPEN 2026-11-23; DECOR-ALPHA-DEMO.3 ACTIVE; FM-M7 Fast-Fugue).
+Tranche: ALPHA-DEMO:3 — Demonstration Readiness and Rehearsal (**CLOSED 2026-11-23 · PASS · OBJECTIVE ACHIEVED**, FM-M7 Closure Act; DECOR-ALPHA-DEMO.3 discharged). Programme determination (same act): **ALPHA-DEMO COMPLETE · SUCCESS** — defining message: "Governed determinism you can watch." Verbatim: `.fugue/history/ALPHA-DEMO/ALPHA-03/AUTHORITY-CLOSURE-ALPHA-03.md`.
 
 This directory receives the tranche's evidence artefacts: demonstration scripts, scenario rehearsal logs, runbook validation runs, and 24-Hour Recall evaluations. Naming convention follows ALPHA-02 (`AD3-*` prefixed artefacts).
 
@@ -53,5 +53,7 @@ Scenario-to-WP4 mapping: WP2 Scenario A ≈ WP4 Scenario 2 (Compiler Refuses To 
 - Scenario 4 growth stage re-verified live: request `s4-disc-alpha` byte-identical across filesystem/sqlite/postgres (`record_sha256 e3c46a94…`, `ordering_digest 7c40f47b…`). See session-log §6.9.
 - Import-json golden correction **RATIFIED** by the Authority as a Truthfulness Correction (not Capability Expansion). See session-log §6.12.
 - Scenario C live rehearsal: congregation `alpha_congregation@1.0.0` (analyst/creative/ethicist) executed live through the governed pipeline twice from clean environments; consensus ranking `ethicist → creative → analyst` both runs. Findings for the Authority: F-1 confidence/dissent displayed are pipeline defaults, not persona self-reports (AP-1 relabelling needed); F-2 one-screen UI still sends a single persona (cluster path proven live but not UI-wired); F-3 governance evidence on this path is one truthful line. See session-log §6.13–§6.14 and scenario script §8.
+
+Closure record: `AUTHORITY-CLOSURE-ALPHA-03.md` + `TRANCHE_CLOSE_SUMMARY.md` (authority-verbatim; includes the ALPHA-DEMO Programme Success Assessment — COMPLETE · SUCCESS) at `.fugue/history/ALPHA-DEMO/ALPHA-03/`; state archive `ALPHA-03/state/`.
 
 Governing records: `.fugue/history/ALPHA-DEMO/ALPHA-03/session-log.md`; commissioning act verbatim at `.fugue/history/ALPHA-DEMO/ALPHA-02/AUTHORITY-COMMISSIONING-ALPHA-03.md`.
