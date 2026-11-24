@@ -133,6 +133,14 @@ ROUTE_PERMISSIONS: dict[tuple[str, str], Permission] = {
     ("POST", "/api/registry/merge"): Permission.CONFIGURE,
     # ADMIN_ACTION — system availability / security mutation
     ("POST", "/api/shutdown"): Permission.ADMIN_ACTION,
+    # AL3-WP-2 (DEMO-AL:3, A-1): identity-plane classification. /auth/me is
+    # the operator identity inspection surface; it is session-gated by the
+    # middleware and now declares its permission from the SAME published map
+    # (WS3-AC-1: no unclassified operator route on the identity plane).
+    # /auth/login (credential exchange) and /auth/logout (session teardown)
+    # remain authentication mechanics, not operator capability, and are
+    # deliberately unclassified.
+    ("GET", "/auth/me"): Permission.READ,
     # WebSocket (subscription authorisation in the unified live manager)
     ("WS", "/ws/live"): Permission.READ,
 }

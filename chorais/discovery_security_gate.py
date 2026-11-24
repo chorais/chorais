@@ -30,7 +30,7 @@ from enum import Enum
 import re
 from typing import Any, Mapping, MutableMapping, Optional
 
-from chorais.execution.x9_enforcement_runtime import run_x9_gate_with_session_log
+from chorais.execution.admission_runtime import run_admission_gate_with_decision_log
 
 
 # ---------------------------------------------------------------------------
@@ -494,7 +494,7 @@ def run_loader_discovery_security_gate_authoritative(
             )
         )
 
-    x9_result = run_x9_gate_with_session_log(
+    admission_result = run_admission_gate_with_decision_log(
         call_site="loader",
         category=category,
         entry_name=entry_id,
@@ -503,30 +503,30 @@ def run_loader_discovery_security_gate_authoritative(
             "source_type": source_type,
         },
     )
-    if not x9_result.allowed:
+    if not admission_result.allowed:
         primary = (
-            dict(x9_result.diagnostics[0])
-            if x9_result.diagnostics and isinstance(x9_result.diagnostics[0], Mapping)
+            dict(admission_result.diagnostics[0])
+            if admission_result.diagnostics and isinstance(admission_result.diagnostics[0], Mapping)
             else {}
         )
         diagnostics.append(
             _diag(
-                code=x9_result.enforcement_code,
+                code=admission_result.enforcement_code,
                 severity="error",
                 category=category,
                 entry_name=entry_id,
-                message=str(primary.get("message") or x9_result.reason),
+                message=str(primary.get("message") or admission_result.reason),
                 source_type=source_type,
                 details={
-                    "x9_diagnostic": primary,
-                    "x9_diagnostics": list(x9_result.diagnostics),
+                    "admission_diagnostic": primary,
+                    "admission_diagnostics": list(admission_result.diagnostics),
                 },
             )
         )
 
     action = _enforcement_for_classification(trust_class)
     accepted = action in {LoaderEnforcementAction.ACCEPT, LoaderEnforcementAction.WARN}
-    if not x9_result.allowed:
+    if not admission_result.allowed:
         action = LoaderEnforcementAction.BLOCK
         accepted = False
 

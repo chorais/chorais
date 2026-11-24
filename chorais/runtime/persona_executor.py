@@ -41,7 +41,7 @@ from chorais.providers.adapter import (
 )
 from chorais.providers.completion_handoff import COMPLETION_METADATA_FIELDS
 from chorais.providers.models import ProviderSignal
-from chorais.execution.x9_enforcement_runtime import run_x9_gate_with_session_log
+from chorais.execution.admission_runtime import run_admission_gate_with_decision_log
 from chorais.runtime.errors import (
     PersonaExecutionError,
     PersonaMemoryError,
@@ -380,22 +380,22 @@ class PersonaExecutor:
         *,
         persona_ir: PersonaIR | PersonaEffectiveIR | None = None,
     ) -> ProviderResponse:
-        x9_result = run_x9_gate_with_session_log(
+        admission_result = run_admission_gate_with_decision_log(
             call_site="persona",
             category="providers",
             entry_name=provider_name,
-            metadata=self._build_x9_persona_provider_metadata(context),
+            metadata=self._build_admission_persona_provider_metadata(context),
             extra_context={
                 "persona_id": str(getattr(context, "persona_id", "") or ""),
                 "requested_provider": provider_name,
             },
         )
-        if not x9_result.allowed:
-            self.compatibility_diagnostics.extend(list(x9_result.diagnostics))
+        if not admission_result.allowed:
+            self.compatibility_diagnostics.extend(list(admission_result.diagnostics))
             raise PersonaProviderError(
                 provider_name,
                 model_name,
-                f"X.9 enforcement blocked provider invocation: {x9_result.reason}",
+                f"admission gate blocked provider invocation: {admission_result.reason}",
                 context_snapshot=context_snapshot_from_context(context),
             )
 
@@ -494,7 +494,7 @@ class PersonaExecutor:
     # ADR-0092 delegation seam (M.4.4 S3; rulings DR-S3, D-1..D-5, R4, R5)
     #
     # Chorais orchestrates; Cognition executes cognition. This seam is
-    # persona-gated (D-1): the X.9 gate runs first (order preserved), then
+    # persona-gated (D-1): the admission gate runs first (order preserved), then
     # the DelegationProfile decides whether the bridge crossing is
     # authorised. Default profile (no authored delegation rules) stays on
     # the in-process provider path — delegation engages only when
@@ -742,7 +742,7 @@ class PersonaExecutor:
             },
             # D-5: read-only governance envelope, same derivation the X.9
             # gate consumes (single governance derivation, two consumers).
-            governance_metadata=self._build_x9_persona_provider_metadata(context),
+            governance_metadata=self._build_admission_persona_provider_metadata(context),
             memory_references=memory_references,
             execution_parameters=execution_parameters,
         )
@@ -1043,7 +1043,7 @@ class PersonaExecutor:
         )
 
     @staticmethod
-    def _build_x9_persona_provider_metadata(context: Any) -> dict[str, Any]:
+    def _build_admission_persona_provider_metadata(context: Any) -> dict[str, Any]:
         if not isinstance(getattr(context, "metadata", None), dict):
             return {}
         context_metadata = dict(getattr(context, "metadata", {}))

@@ -1,4 +1,16 @@
 {
+  "admission_conformance_report": {
+    "decision_count": null,
+    "fingerprint": "6677518a48ed8d8215e79f3fe731bc7e892b414c82afa1081241c5cbf4f27b1c",
+    "schema_version": "x9.enforcement.conformance.1",
+    "status": null
+  },
+  "admission_replay_log": {
+    "decision_codes": [],
+    "decision_count": 0,
+    "diagnostic_count": 0,
+    "fingerprint": "fbd796a311398e8200b147f763dec4723339c1df2a56cc0bd2b33966eed1504d"
+  },
   "canonical_scena": {
     "fingerprint": "2120313f47202e336480a434419e82ab2abff37a2d2ca65f9b1ed89bf4334b44",
     "hash": "e08412731f8c4e68eda82633737b1fbcf7e3e5360d0d208ff7232f81ecfa1dd1",
@@ -71,17 +83,5 @@
     "section": "Canonical Conformance Report",
     "status": "pass",
     "summary_hash": null
-  },
-  "x9_conformance_report": {
-    "decision_count": null,
-    "fingerprint": "6677518a48ed8d8215e79f3fe731bc7e892b414c82afa1081241c5cbf4f27b1c",
-    "schema_version": "x9.enforcement.conformance.1",
-    "status": null
-  },
-  "x9_replay_log": {
-    "decision_codes": [],
-    "decision_count": 0,
-    "diagnostic_count": 0,
-    "fingerprint": "fbd796a311398e8200b147f763dec4723339c1df2a56cc0bd2b33966eed1504d"
   }
 }

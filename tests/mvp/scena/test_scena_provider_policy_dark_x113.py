@@ -38,7 +38,7 @@ class TestScenaProviderPolicyDarkX113(unittest.TestCase):
         with patch("chorais.runtime.scena_invocation.select_provider", return_value="provider.context"):
             with patch(
                 "chorais.runtime.scena_invocation.invoke_provider",
-                side_effect=ProviderInvocationRuntimeError("X.9 enforcement blocked provider 'provider.context'"),
+                side_effect=ProviderInvocationRuntimeError("admission gate blocked provider 'provider.context'"),
             ) as mock_invoke:
                 with self.assertRaises(ProviderInvocationRuntimeError):
                     engine.invoke(
@@ -75,7 +75,7 @@ class TestScenaProviderPolicyDarkX113(unittest.TestCase):
             ):
                 with patch(
                     "chorais.runtime.scena_invocation.fallback_to_next_provider",
-                    side_effect=ProviderInvocationRuntimeError("X.9 enforcement blocked provider 'provider.fallback'"),
+                    side_effect=ProviderInvocationRuntimeError("admission gate blocked provider 'provider.fallback'"),
                 ):
                     with self.assertRaises(ProviderPolicyError):
                         engine.invoke(

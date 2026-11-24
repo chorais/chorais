@@ -108,10 +108,10 @@ INFRASTRUCTURE_SURFACES = (
 
 
 @pytest.fixture()
-def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+def _admission_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "chorais.execution.x9_enforcement_runtime._X9_SESSION_LOG_PATH",
-        tmp_path / "x9-m5s4a2.md",
+        "chorais.execution.admission_runtime._ADMISSION_LOG_PATH",
+        tmp_path / "admission-m5s4a2.md",
     )
 
 
@@ -147,7 +147,7 @@ def _section_json(section: str) -> str:
 
 @pytest.mark.parametrize("question_no", (1, 6, 10))
 def test_realised_execution_state_is_projected(
-    _x9_log: None, question_no: int
+    _admission_log: None, question_no: int
 ) -> None:
     record = H._capture_uncached("analyst", question_no)
     prompt = record["prompt"]
@@ -179,7 +179,7 @@ def test_realised_execution_state_is_projected(
     assert '"memory_snapshot"' not in persona_section
 
 
-def test_declared_vs_evaluated_behaviour_labels_present(_x9_log: None) -> None:
+def test_declared_vs_evaluated_behaviour_labels_present(_admission_log: None) -> None:
     """Area B: the prompt states the declared/evaluated distinction."""
     record = H._capture_uncached("analyst", 1)
     assert (
@@ -202,7 +202,7 @@ def test_declared_vs_evaluated_behaviour_labels_present(_x9_log: None) -> None:
     [("analyst", 1), ("ethicist", 6), ("researcher", 3), ("red_team_operator", 9)],
 )
 def test_persona_cognition_byte_stable_and_io_single_sourced(
-    _x9_log: None, persona: str, question_no: int
+    _admission_log: None, persona: str, question_no: int
 ) -> None:
     """D-1 re-baselining of the A-2 byte-stability check (F-4/F-8).
 
@@ -284,7 +284,7 @@ def test_amended_engine_surfaces_import_no_chorais() -> None:
 
 
 @pytest.mark.parametrize("question_no", (1, 10))
-def test_delegated_chain_unchanged(_x9_log: None, question_no: int) -> None:
+def test_delegated_chain_unchanged(_admission_log: None, question_no: int) -> None:
     record = H._capture_uncached("analyst", question_no)
     assert record["delegated"] is True
     assert record["actor_echo"] == "analyst@1.0.0"
@@ -298,7 +298,7 @@ def test_delegated_chain_unchanged(_x9_log: None, question_no: int) -> None:
 
 
 def test_capture_hermetic_to_provider_environment(
-    _x9_log: None, monkeypatch: pytest.MonkeyPatch
+    _admission_log: None, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setenv("OLLAMA_ENDPOINT", "http://localhost:11434/api/generate")
     monkeypatch.setenv("OLLAMA_MODEL", "some-model")
@@ -320,7 +320,7 @@ def test_capture_hermetic_to_provider_environment(
 
 @pytest.mark.parametrize("persona", ("analyst", "librarian", "chaos_monkey"))
 def test_infrastructure_surfaces_absent_from_prompt_body(
-    _x9_log: None, persona: str
+    _admission_log: None, persona: str
 ) -> None:
     record = H._capture_uncached(persona, 2)
     prompt = record["prompt"]
@@ -351,7 +351,7 @@ def test_infrastructure_surfaces_absent_from_prompt_body(
 
 
 def test_task_context_carries_cognition_relevant_surfaces_only(
-    _x9_log: None,
+    _admission_log: None,
 ) -> None:
     record = H._capture_uncached("analyst", 1)
     sections = _sections(record["prompt"])
@@ -365,7 +365,7 @@ def test_task_context_carries_cognition_relevant_surfaces_only(
 
 
 def test_io_contract_projects_declared_surfaces_with_interpretations(
-    _x9_log: None,
+    _admission_log: None,
 ) -> None:
     record = H._capture_uncached("analyst", 1)
     sections = _sections(record["prompt"])
@@ -529,7 +529,7 @@ def test_io_contract_loud_on_mistyped_declared_mapping() -> None:
 
 @pytest.mark.parametrize("question_no", (1, 7))
 def test_prompt_deterministic_across_execution_contexts(
-    _x9_log: None, question_no: int
+    _admission_log: None, question_no: int
 ) -> None:
     """Area C corollary: with infrastructure surfaces excluded from the prompt
     body, identical logical inputs produce byte-identical prompts under
@@ -550,7 +550,7 @@ def test_prompt_deterministic_across_execution_contexts(
     assert second["prompt"] == first["prompt"]
 
 
-def test_prompt_deterministic_repeated_capture(_x9_log: None) -> None:
+def test_prompt_deterministic_repeated_capture(_admission_log: None) -> None:
     first = H._capture_uncached("ethicist", 4)
     second = H._capture_uncached("ethicist", 4)
     assert second["prompt"] == first["prompt"]

@@ -213,10 +213,10 @@ def _executor(hub: Any) -> PersonaExecutor:
 
 
 @pytest.fixture()
-def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+def _admission_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "chorais.execution.x9_enforcement_runtime._X9_SESSION_LOG_PATH",
-        tmp_path / "x9-s3-golden.md",
+        "chorais.execution.admission_runtime._ADMISSION_LOG_PATH",
+        tmp_path / "admission-s3-golden.md",
     )
 
 
@@ -227,7 +227,7 @@ def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
 
 class TestPersonaExecutionDelegates:
     def test_authorised_persona_executes_through_bridge(
-        self, _x9_log: None, tmp_path: Any
+        self, _admission_log: None, tmp_path: Any
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -243,7 +243,7 @@ class TestPersonaExecutionDelegates:
         assert any("persona.provider.delegated.ok" in line for line in result.logs)
 
     def test_delegated_result_round_trips_query_and_identity(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -272,7 +272,7 @@ class TestPersonaExecutionDelegates:
         )
 
     def test_delegated_path_invokes_provider_backend_once(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -288,7 +288,7 @@ class TestPersonaExecutionDelegates:
         assert hub.runtime_backend.call_count == 1
 
     def test_delegation_output_is_deterministic_for_fixed_inputs(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -307,7 +307,7 @@ class TestPersonaExecutionDelegates:
 
 class TestDefaultPathPreserved:
     def test_unauthored_persona_stays_on_in_process_path(
-        self, _x9_log: None, tmp_path: Any
+        self, _admission_log: None, tmp_path: Any
     ) -> None:
         from chorais.execution.mock_engine import MockProviderBackend, MockProviderRegistry
 
@@ -325,7 +325,7 @@ class TestDefaultPathPreserved:
         assert not any("delegated" in line for line in result.logs)
 
     def test_delegation_rules_absent_profile_is_default_green(
-        self, _x9_log: None, tmp_path: Any
+        self, _admission_log: None, tmp_path: Any
     ) -> None:
         from chorais.execution.mock_engine import MockProviderBackend, MockProviderRegistry
 
@@ -352,7 +352,7 @@ class TestDefaultPathPreserved:
 
 
 class TestClusterRoundTrip:
-    def test_cluster_fans_out_through_delegation_seam(self, _x9_log: None) -> None:
+    def test_cluster_fans_out_through_delegation_seam(self, _admission_log: None) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
         executor = _executor(hub)
@@ -388,7 +388,7 @@ class TestClusterRoundTrip:
         assert result.output.startswith("PROVIDER_EXECUTED::gpt-4::")
 
     def test_mixed_cluster_delegates_only_authorised_persona(
-        self, _x9_log: None, tmp_path: Any
+        self, _admission_log: None, tmp_path: Any
     ) -> None:
         from chorais.execution.compat.provider_registry_shim import LegacyProviderAdapterShim
         from chorais.execution.mock_engine import MockProviderBackend

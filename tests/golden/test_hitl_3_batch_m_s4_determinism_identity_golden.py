@@ -207,10 +207,10 @@ def _executor(hub: Any) -> PersonaExecutor:
 
 
 @pytest.fixture()
-def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+def _admission_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "chorais.execution.x9_enforcement_runtime._X9_SESSION_LOG_PATH",
-        tmp_path / "x9-s4-golden.md",
+        "chorais.execution.admission_runtime._ADMISSION_LOG_PATH",
+        tmp_path / "admission-s4-golden.md",
     )
 
 
@@ -250,7 +250,7 @@ class _EnvelopeCapture:
 
 class TestFreshHubIdentityGuard:
     def test_two_fresh_hubs_identical_logical_inputs_identical_identity(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         capture = _EnvelopeCapture()
         capture.install(monkeypatch)
@@ -278,7 +278,7 @@ class TestFreshHubIdentityGuard:
         assert capture.responses[1]["id"] == f"delegation-response-{second_identity}"
 
     def test_guard_is_not_vacuous_across_fresh_hubs(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         capture = _EnvelopeCapture()
         capture.install(monkeypatch)
@@ -303,7 +303,7 @@ class TestFreshHubIdentityGuard:
 
 class TestDelegationCounterOrdering:
     def test_repeat_delegations_ordered_per_execution_context(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         capture = _EnvelopeCapture()
         capture.install(monkeypatch)
@@ -329,7 +329,7 @@ class TestDelegationCounterOrdering:
         assert capture.requests[1]["id"] == f"delegation-request-{identities[1]}"
 
     def test_fresh_execution_context_restarts_counter(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         capture = _EnvelopeCapture()
         capture.install(monkeypatch)
@@ -352,7 +352,7 @@ class TestDelegationCounterOrdering:
 
 class TestResponseReplayMetadataEcho:
     def test_facade_echoes_counter_and_identity_verbatim(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         capture = _EnvelopeCapture()
         capture.install(monkeypatch)
@@ -369,7 +369,7 @@ class TestResponseReplayMetadataEcho:
         }
 
     def test_response_envelope_id_derives_from_echoed_identity(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         capture = _EnvelopeCapture()
         capture.install(monkeypatch)
@@ -388,7 +388,7 @@ class TestResponseReplayMetadataEcho:
 
 class TestDelegatedOutputDeterminism:
     def test_delegated_output_deterministic_across_fresh_hubs(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         first = _delegating_executor().execute(
             _persona_ir(), {"query": QUERY}, _runtime_context()
@@ -400,7 +400,7 @@ class TestDelegatedOutputDeterminism:
         assert first.logs == second.logs
 
     def test_default_green_path_untouched_by_counter_machinery(
-        self, _x9_log: None, tmp_path: Any
+        self, _admission_log: None, tmp_path: Any
     ) -> None:
         from chorais.execution.mock_engine import MockProviderBackend, MockProviderRegistry
 

@@ -1,23 +1,21 @@
 # chord visualise
 
-Generate Mermaid diagrams from Chord artifacts to visualize scena, IR, effective-IR, and runtime structure.
+Generate Mermaid diagrams from Chord artifacts to visualize the canonical execution plan, scena structure, and IR/runtime artifacts.
 
 ## Synopsis
 
 ```bash
-chord visualise <file> [--type {scena|ir|effective-ir|runtime|auto}] [--output <file>] [OPTIONS]
+chord visualise <file> [--type {plan|scena|ir|runtime|auto}] [--output <file>] [--encoding <ENCODING>]
 ```
 
 ## Description
 
-`chord visualise` generates deterministic Mermaid diagrams from Chord program artifacts. It automatically detects the artifact type (scena, IR, effective IR, or runtime) from the JSON structure, or you can specify the type explicitly.
+`chord visualise` generates deterministic Mermaid diagrams from Chord program artifacts.
 
-This command:
-- Reads a `.chord` source file or JSON artifact
-- Parses and builds the appropriate artifact stage
-- Generates a Mermaid diagram representing the structure
-- Outputs as Mermaid syntax (`.mmd` format) or directly as SVG/PNG (if conversion tools available)
-- Supports filtering and metadata inclusion for complex diagrams
+- For a `.chord` source file, the default view (`--type plan`) is the **canonical execution plan** — the same lowered graph the runtime would execute (E-3A, AD-DEMO-AL2-COMPOSITE-01-A1). The `scena` view is a distinct, unvalidated structural authoring aid.
+- For an exported JSON artifact, the artifact type (`scena`, `ir`, `runtime`) is auto-detected from the JSON structure, or you can specify it explicitly.
+
+The diagram is emitted as Mermaid syntax (`.mmd` format). Rendering to images is done by external tools (e.g. Mermaid CLI) — `chord visualise` itself only produces Mermaid text.
 
 ## Arguments
 
@@ -25,35 +23,20 @@ This command:
 
 ## Options
 
-### Visualization Options
-
-- `--type {scena|ir|effective-ir|runtime|auto}` — Artifact type to visualize. `auto` (default) detects from file structure.
-- `--output <FILE>` — Output file for the Mermaid diagram (default: stdout). Use `.mmd` extension.
-- `--format {mermaid|svg|png}` — Output format (default: `mermaid`). SVG/PNG require external converters.
-- `--include-metadata` — Include metadata annotations in the diagram.
-- `--detailed` — Include detailed node information (types, line numbers, etc).
-- `--compact` — Minimal visualization (only essential nodes).
-
-### Input Options
-
+- `--type {plan|scena|ir|runtime|auto}` — View to render. For `.chord` input: `plan` (default — canonical execution plan) or `scena` (structural authoring aid); `ir` and `runtime` do not apply to `.chord` input and fail with an error. For JSON input: `scena`, `ir`, or `runtime` (auto-detected if not specified); `plan` requires `.chord` source.
+- `--output <FILE>` — Output file for the Mermaid diagram (default: stdout). Use a `.mmd` extension so tools recognize the format.
 - `--encoding <ENCODING>` — File encoding for reading source (default: `utf-8`)
-- `--no-color` — Disable ANSI color output
-
-### Output Formatting
-
-- `--max-depth <N>` — Limit diagram depth to N levels (default: unlimited)
-- `--filter <PATTERN>` — Only include nodes matching pattern (regex)
-- `--exclude <PATTERN>` — Exclude nodes matching pattern (regex)
 
 ## Examples
 
-### Basic visualization - auto-detect type
+### Visualize the canonical execution plan (default)
 
 ```bash
 chord visualise program.chord
 ```
 
-Output: Mermaid diagram to stdout
+Output: Mermaid diagram of the execution plan to stdout.
+
 ```mermaid
 graph TD
     A["Scena"]
@@ -65,80 +48,49 @@ graph TD
 ### Save as Mermaid file
 
 ```bash
-chord visualise program.chord --output diagram.mmd
+chord visualise program.chord --output plan.mmd
 ```
 
-Creates `diagram.mmd` containing the Mermaid syntax that can be rendered with tools like Mermaid CLI, Obsidian, or GitHub.
+Prints a confirmation and creates `plan.mmd` containing the Mermaid syntax, which can be rendered with tools like Mermaid CLI, Obsidian, or GitHub:
 
-### Visualize specific artifact type
+```
+[ok] Diagram written to: plan.mmd
+```
+
+### Visualize the scena authoring aid
 
 ```bash
-chord visualise program.chord --type ir --output ir_diagram.mmd
+chord visualise program.chord --type scena
 ```
 
-### Include detailed metadata
+Shows the structural scena view (states and transitions) rather than the canonical execution plan.
+
+### Visualize an exported JSON artifact
 
 ```bash
-chord visualise program.chord --type scena --detailed --include-metadata
+chord visualise ir.json
+chord visualise scena.json --type scena --output scena.mmd
 ```
 
-Output includes origin tracking, inheritance information, and type annotations.
+For JSON artifacts the type is auto-detected from the JSON structure; use `--type` when you want to force a specific interpretation.
 
-### Convert to SVG (if mmdc installed)
+### Render to an image (external tools)
 
 ```bash
-chord visualise program.chord --output diagram.mmd
-mmdc -i diagram.mmd -o diagram.svg
+chord visualise program.chord --output plan.mmd
+mmdc -i plan.mmd -o plan.svg
 ```
 
-Or directly:
-```bash
-chord visualise program.chord --format svg --output diagram.svg
-```
+`.mmd` files can be rendered with:
 
-### Compact visualization
-
-```bash
-chord visualise program.chord --compact
-```
-
-Shows only essential structure without type details or metadata.
-
-### Filter diagram to specific nodes
-
-```bash
-chord visualise program.chord --filter "state_.*" --type scena
-```
-
-Only includes nodes matching the regex `state_.*`.
-
-### Exclude certain patterns
-
-```bash
-chord visualise program.chord --exclude "metadata|internal" --type ir
-```
-
-Hides metadata and internal nodes from the diagram.
-
-### Visualize with depth limit
-
-```bash
-chord visualise program.chord --type effective-ir --max-depth 3
-```
-
-Limits expansion to 3 levels of nesting to avoid overwhelming large programs.
-
-### Full diagnostic visualization
-
-```bash
-chord visualise program.chord --type scena --detailed --include-metadata --output full_diagram.mmd
-```
-
-Generates comprehensive diagram with all available information for detailed analysis.
+- [Mermaid Live](https://mermaid.live)
+- GitHub/GitLab markdown rendering
+- [Mermaid CLI](https://github.com/mermaid-js/mermaid-cli)
+- Obsidian, Notion, and other tools with Mermaid support
 
 ## Output Format
 
-### Mermaid Format (default)
+### Mermaid Format
 
 ```mermaid
 graph TD
@@ -151,52 +103,16 @@ graph TD
     F --> G["s0->a1"]
 ```
 
-When saved to `.mmd` file, can be rendered with:
-- [Mermaid Live](https://mermaid.live)
-- GitHub/GitLab markdown rendering
-- [Mermaid CLI](https://github.com/mermaid-js/mermaid-cli)
-- Obsidian, Notion, and other tools with Mermaid support
+## Errors
 
-### SVG Format (with converter)
+All failures exit with code `1` and print an `[error]` message to stderr:
 
-```bash
-chord visualise program.chord --format svg --output diagram.svg
-```
+- `--type ir` or `--type runtime` given a `.chord` file — these views apply to exported JSON artifacts only; use `--type plan` (default) or `--type scena` for `.chord` input.
+- `--type plan` given a JSON artifact — the plan view requires `.chord` source.
+- Unsupported file format — expected `.chord` or `.json`.
+- Diagram generation failed (for example an invalid artifact).
 
-Produces an SVG file ready for embedding in documentation or web pages.
-
-### PNG Format (with converter)
-
-```bash
-chord visualise program.chord --format png --output diagram.png
-```
-
-Produces a PNG image file suitable for presentations and reports.
-
-### Detailed Metadata Example
-
-```mermaid
-graph TD
-    A["Scena<br/>line: 1<br/>origin: stdlib/core"]
-    A --> B["state: Initial<br/>type: State<br/>inherited: false"]
-    A --> C["state: Active<br/>type: State<br/>inherited: true<br/>from: Base.Active"]
-```
-
-## Environment Variables
-
-- `CHORAIS_OUTPUT_FORMAT` — Default output format (ignored for visualise; uses `--format`)
-- `NO_COLOR` — Disable ANSI colors when set
-- `MERMAID_OUTPUT_FORMAT` — Default Mermaid format (mermaid, svg, png)
-
-## Error Codes
-
-- `0` — Success
-- `1` — Syntax error in source file
-- `2` — Invalid artifact type specified
-- `3` — Output file not writable
-- `4` — Diagram generation failed
-- `5` — File not found
-- `6` — Converter not installed (for SVG/PNG output)
+Ingestion failures surface loudly as errors, never as empty or placeholder diagrams; a generated diagram always contains at least one node.
 
 ## Related Commands
 

@@ -87,7 +87,7 @@ def execute_delegated_provider_request(
     # (require_governance_carriage) — the host persona path pins it True;
     # the CLI Mode B transport passes False under AD-ECOS-D-5-CS-01, where
     # the explicit operator-facing --provider invocation is the authorisation
-    # and the X.9 gate remains the enforcement instrument.
+    # and the admission gate remains the enforcement instrument.
     governance = artefact_metadata.get("governance")
     governance_contract = (
         governance.get("governance_contract") if isinstance(governance, Mapping) else None

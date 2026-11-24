@@ -169,9 +169,9 @@ _EXPORT_MAP: dict[str, tuple[str, str]] = {
     "validate_replay_posture": (".runtime_replay", "validate_replay_posture"),
     "validate_replay_provenance": (".runtime_replay", "validate_replay_provenance"),
     "validate_replay_federation": (".runtime_replay", "validate_replay_federation"),
-    "generate_x9_enforcement_conformance_report": (
-        ".x9_enforcement_conformance_report",
-        "generate_x9_enforcement_conformance_report",
+    "generate_admission_conformance_report": (
+        ".admission_conformance_report",
+        "generate_admission_conformance_report",
     ),
     "validate_replay_to_golden_continuity": (".runtime_replay", "validate_replay_to_golden_continuity"),
     "build_replay_golden_handoff": (".runtime_replay", "build_replay_golden_handoff"),

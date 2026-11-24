@@ -37,12 +37,15 @@ from .governance import GovernanceSurface, evidence_map
 from .performance import build_performance_evidence
 from .telemetry import build_telemetry_summary
 from .topology import build_topology
-from .websocket_handlers import (
-    PresenceWebSocketHandler,
-    ObservabilityWebSocketHandler,
-    RegistryWebSocketHandler,
-    ClusterWebSocketHandler,
-)
+
+# AL3-WP-2 (DEMO-AL:3, A-2): the four HITL-2 WebSocket channels
+# (/ws/presence, /ws/observability, /ws/registry, /ws/cluster) and their
+# handler module (sutarti/web/websocket_handlers.py) were ARCHIVED under
+# Q1 (AD-AL3-WP1-REVIEW-01): no runtime producer and no strategic consumer
+# existed. Estate: archive/DEMO-ALIGNMENT/sutarti/web/websocket_handlers.py
+# (restoration instructions in AL3-WP2-ARCHIVE-REGISTER.md). /ws/live — the
+# governed live channel with real runtime producers and subscription RBAC —
+# is retained.
 
 
 # ========== Actor catalogs (Presence ask surface) ==========
@@ -760,8 +763,12 @@ def create_sutarti_api(
         dependencies=[Depends(require_permission(Permission.READ))],
     )
     async def get_presence() -> PresenceResponse:
-        """Get this node's presence information."""
-        runtime.presence.last_heartbeat = datetime.utcnow().isoformat()
+        """Get this node's presence information.
+
+        AL3-WP-2 (DEMO-AL:3, B-2/R-11): this GET previously mutated
+        ``runtime.presence.last_heartbeat`` as a read side effect. Reads no
+        mutate; the heartbeat field reflects whatever the runtime last
+        recorded (None until a producer writes it)."""
         return PresenceResponse(**runtime.presence.to_dict())
     
     @app.get(
@@ -873,13 +880,32 @@ def create_sutarti_api(
             if not peer_endpoint:
                 raise HTTPException(status_code=404, detail=f"Peer node {peer_node_id} not found")
             
+            # AL3-WP-2 (DEMO-AL:3, A-3/R-03): the proxy previously forwarded
+            # no authentication material, so a proxied request arrived at the
+            # peer as an unauthenticated request — an authority-path bypass
+            # (the caller's EXECUTE permission was enforced here but not at
+            # the peer). The operator's session cookie and CSRF header are
+            # now forwarded so the peer enforces its own WS-3 posture.
+            forward_headers: dict[str, str] = {}
+            cookie = request.headers.get("cookie")
+            if cookie:
+                forward_headers["cookie"] = cookie
+            csrf = request.headers.get("x-csrf-token")
+            if csrf:
+                forward_headers["x-csrf-token"] = csrf
+            if not forward_headers:
+                raise HTTPException(
+                    status_code=401,
+                    detail="Proxy requires operator authentication material to forward",
+                )
+            
             # Make proxy request
             import httpx
             async with httpx.AsyncClient() as client:
                 if method == "GET":
-                    resp = await client.get(f"{peer_endpoint}{path}")
+                    resp = await client.get(f"{peer_endpoint}{path}", headers=forward_headers)
                 elif method == "POST":
-                    resp = await client.post(f"{peer_endpoint}{path}", json=data)
+                    resp = await client.post(f"{peer_endpoint}{path}", json=data, headers=forward_headers)
                 else:
                     raise HTTPException(status_code=400, detail=f"Unsupported method: {method}")
                 
@@ -890,6 +916,11 @@ def create_sutarti_api(
                     "response": resp.json(),
                     "timestamp": datetime.utcnow().isoformat(),
                 }
+        except HTTPException:
+            # AL3-WP-2 (DEMO-AL:3, B-4/R-13): deliberate 4xx responses raised
+            # inside the try are re-raised verbatim; previously the blanket
+            # handler rewrapped them as 500, destroying response fidelity.
+            raise
         except Exception as e:
             raise HTTPException(status_code=500, detail=str(e))
     
@@ -931,69 +962,20 @@ def create_sutarti_api(
             "registry_convergence": runtime.distributed_registry.get_convergence_status(),
         }
     
-    # ========== WebSocket Endpoints (HITL-2) ==========
-    
-    # Initialize WebSocket handlers
-    presence_ws = PresenceWebSocketHandler()
-    observability_ws = ObservabilityWebSocketHandler()
-    registry_ws = RegistryWebSocketHandler()
-    cluster_ws = ClusterWebSocketHandler()
-    
-    # WS-1: every /ws/* handshake requires an authenticated operator session
-    # (BaseHTTPMiddleware does not cover websocket scopes; the gate is explicit
-    # and precedes accept()). Unauthenticated handshakes are rejected 1008.
+    # ========== WebSocket Endpoints ==========
 
-    @app.websocket("/ws/presence")
-    async def websocket_presence(websocket: WebSocket) -> None:
-        """WebSocket endpoint for presence live updates."""
-        if authenticate_websocket(websocket, store, policy) is None:
-            await websocket.close(code=1008)
-            return
-        await websocket.accept()
-        connection_id = str(uuid.uuid4())
-        try:
-            await presence_ws.accept_connection(websocket, connection_id)
-        except WebSocketDisconnect:
-            pass
-    
-    @app.websocket("/ws/observability")
-    async def websocket_observability(websocket: WebSocket) -> None:
-        """WebSocket endpoint for observability live updates."""
-        if authenticate_websocket(websocket, store, policy) is None:
-            await websocket.close(code=1008)
-            return
-        await websocket.accept()
-        connection_id = str(uuid.uuid4())
-        try:
-            await observability_ws.accept_connection(websocket, connection_id)
-        except WebSocketDisconnect:
-            pass
-    
-    @app.websocket("/ws/registry")
-    async def websocket_registry(websocket: WebSocket) -> None:
-        """WebSocket endpoint for distributed registry updates."""
-        if authenticate_websocket(websocket, store, policy) is None:
-            await websocket.close(code=1008)
-            return
-        await websocket.accept()
-        connection_id = str(uuid.uuid4())
-        try:
-            await registry_ws.accept_connection(websocket, connection_id)
-        except WebSocketDisconnect:
-            pass
-    
-    @app.websocket("/ws/cluster")
-    async def websocket_cluster(websocket: WebSocket) -> None:
-        """WebSocket endpoint for mesh cluster updates."""
-        if authenticate_websocket(websocket, store, policy) is None:
-            await websocket.close(code=1008)
-            return
-        await websocket.accept()
-        connection_id = str(uuid.uuid4())
-        try:
-            await cluster_ws.accept_connection(websocket, connection_id)
-        except WebSocketDisconnect:
-            pass
+    # AL3-WP-2 (DEMO-AL:3, A-2): the four HITL-2 WebSocket endpoints were
+    # archived under Q1 (AD-AL3-WP1-REVIEW-01) — no runtime producer and no
+    # strategic consumer existed, so the classify-or-archive ruling resolves
+    # to ARCHIVE (AL3-P7/AL3-P13 compliant). The removed registration block
+    # is preserved verbatim in AL3-WP2-ARCHIVE-REGISTER.md for restoration.
+    # /ws/live remains: it is classified (("WS", "/ws/live") -> READ),
+    # session-gated, RBAC-checked per subscription, and backed by real
+    # runtime producers via the live manager.
+    #
+    # WS-1 invariant unchanged: any future /ws/* handshake must require an
+    # authenticated operator session (BaseHTTPMiddleware does not cover
+    # websocket scopes; the gate is explicit and precedes accept()).
     
     # ========== Presence REST API Endpoints (HITL-2) ==========
     
@@ -1002,17 +984,21 @@ def create_sutarti_api(
         dependencies=[Depends(require_permission(Permission.READ))],
     )
     async def get_presence_nodes() -> dict[str, Any]:
-        """Get all node presence data."""
+        """Get all node presence data.
+
+        AL3-WP-2 (DEMO-AL:3, B-1/R-12): every field is the recorded runtime
+        value or None — no fabricated health defaults, no invented
+        heartbeat timestamps, no empty-dict stubs presented as state."""
         return {
             "node_id": runtime.node_id,
             "nodes": {
                 pid: {
                     "node_id": pid,
-                    "node_health": peer.health_status if hasattr(peer, 'health_status') else "healthy",
-                    "node_runtime_state": getattr(peer, 'runtime_state', {}),
-                    "node_registry_state": getattr(peer, 'registry_state', {}),
-                    "node_observability_state": getattr(peer, 'observability_state', {}),
-                    "last_heartbeat": getattr(peer, 'last_heartbeat', datetime.utcnow().isoformat()),
+                    "node_health": peer.health_status,
+                    "node_runtime_state": getattr(peer, 'runtime_state', None),
+                    "node_registry_state": getattr(peer, 'registry_state', None),
+                    "node_observability_state": getattr(peer, 'observability_state', None),
+                    "last_heartbeat": peer.last_heartbeat,
                     "timestamp": datetime.utcnow().isoformat(),
                 }
                 for pid, peer in runtime.mesh_peers.items()
@@ -1025,27 +1011,40 @@ def create_sutarti_api(
         dependencies=[Depends(require_permission(Permission.READ))],
     )
     async def get_presence_node(node_id: str) -> dict[str, Any]:
-        """Get specific node presence data."""
+        """Get specific node presence data.
+
+        AL3-WP-2 (DEMO-AL:3, B-1/R-12): the local node reports its real
+        runtime health, real heartbeat field and real state summaries; the
+        previous hardcoded-healthy stub with an invented timestamp and
+        empty-dict state is removed. Unknown remains where no producer
+        exists (peers joined without a heartbeat exchange render None)."""
         if node_id == runtime.node_id:
-            # Local node
+            # Local node — real runtime state, no stubs.
             return {
                 "node_id": runtime.node_id,
-                "node_health": "healthy",
-                "node_runtime_state": {},
-                "node_registry_state": {},
-                "node_observability_state": {},
-                "last_heartbeat": datetime.utcnow().isoformat(),
+                "node_health": runtime.health_status.value,
+                "node_runtime_state": {
+                    "runtime_mode": runtime.runtime_mode.value,
+                    "active_executions": len(runtime.active_executions),
+                },
+                "node_registry_state": {
+                    "distributed_families": sorted(runtime.distributed_registry.distributed_entries),
+                },
+                "node_observability_state": {
+                    "event_count": len(runtime.observability_log),
+                },
+                "last_heartbeat": runtime.presence.last_heartbeat,
                 "timestamp": datetime.utcnow().isoformat(),
             }
         elif node_id in runtime.mesh_peers:
             peer = runtime.mesh_peers[node_id]
             return {
                 "node_id": node_id,
-                "node_health": getattr(peer, 'health_status', 'healthy'),
-                "node_runtime_state": getattr(peer, 'runtime_state', {}),
-                "node_registry_state": getattr(peer, 'registry_state', {}),
-                "node_observability_state": getattr(peer, 'observability_state', {}),
-                "last_heartbeat": getattr(peer, 'last_heartbeat', datetime.utcnow().isoformat()),
+                "node_health": peer.health_status,
+                "node_runtime_state": getattr(peer, 'runtime_state', None),
+                "node_registry_state": getattr(peer, 'registry_state', None),
+                "node_observability_state": getattr(peer, 'observability_state', None),
+                "last_heartbeat": peer.last_heartbeat,
                 "timestamp": datetime.utcnow().isoformat(),
             }
         else:
@@ -1065,21 +1064,38 @@ def create_sutarti_api(
         """
         nodes = runtime.cluster_membership | {runtime.node_id}
         peers = {p.node_id: p for p in runtime.mesh_peers.values()}
+
+        # AL3-WP-2 (DEMO-AL:3, B-1/R-12): nodes are bucketed by their real
+        # health value. Health states without a HEALTHY/DEGRADED/UNHEALTHY
+        # producer value (e.g. peers joined but never observed, value
+        # "unknown", or local INITIALISING/SHUTTING_DOWN) are reported
+        # truthfully as unknown_nodes — never folded into degraded or
+        # unhealthy, and never assumed healthy.
         healthy_count = 0
+        degraded_count = 0
+        unhealthy_count = 0
+        unknown_count = 0
         for node_id in nodes:
             if node_id == runtime.node_id:
-                if runtime.health_status.value == "healthy":
-                    healthy_count += 1
+                health_value: str | None = runtime.health_status.value
             else:
                 peer = peers.get(node_id)
-                if peer is not None and peer.health_status == "healthy":
-                    healthy_count += 1
+                health_value = peer.health_status if peer is not None else None
+            if health_value == "healthy":
+                healthy_count += 1
+            elif health_value == "degraded":
+                degraded_count += 1
+            elif health_value == "unhealthy":
+                unhealthy_count += 1
+            else:
+                unknown_count += 1
 
         return {
             "total_nodes": len(nodes),
             "healthy_nodes": healthy_count,
-            "degraded_nodes": 0,
-            "unhealthy_nodes": len(nodes) - healthy_count,
+            "degraded_nodes": degraded_count,
+            "unhealthy_nodes": unhealthy_count,
+            "unknown_nodes": unknown_count,
             "last_update": datetime.utcnow().isoformat(),
         }
     

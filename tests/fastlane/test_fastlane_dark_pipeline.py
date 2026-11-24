@@ -4,14 +4,14 @@ from typing import Any
 
 import pytest
 
-from tests.fastlane._fastlane_helpers import run_x9_dark_bundle
-from tests.x9.suite._x9_suite_helpers import bind_temp_log
+from tests.fastlane._fastlane_helpers import run_admission_dark_bundle
+from tests.admission.suite._admission_suite_helpers import bind_temp_log
 
 
 @pytest.mark.parametrize("code", ["X9.E001", "X9.E002", "X9.E003", "X9.E004", "X9.E005"])
 def test_fastlane_dark_pipeline_rejects_at_expected_hook(code: str, monkeypatch: Any, tmp_path: Any) -> None:
     bind_temp_log(monkeypatch, tmp_path, filename="fastlane-dark.log")
-    bundle = run_x9_dark_bundle(code)
+    bundle = run_admission_dark_bundle(code)
 
     decision = bundle.payload["enforcement_decisions"][0]
     diagnostic = bundle.payload["enforcement_diagnostics"][0]
@@ -27,8 +27,8 @@ def test_fastlane_dark_pipeline_rejects_at_expected_hook(code: str, monkeypatch:
 def test_fastlane_dark_pipeline_no_drift_and_log_written(monkeypatch: Any, tmp_path: Any) -> None:
     bind_temp_log(monkeypatch, tmp_path, filename="fastlane-dark-drift.log")
 
-    first = run_x9_dark_bundle("X9.E004")
-    second = run_x9_dark_bundle("X9.E004")
+    first = run_admission_dark_bundle("X9.E004")
+    second = run_admission_dark_bundle("X9.E004")
 
     assert first.payload == second.payload
     assert first.replay == second.replay

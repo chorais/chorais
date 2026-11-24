@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import Any
 
 from tests.fastlane._fastlane_helpers import drift_fingerprints_from_bundle, run_golden_bundle
-from tests.x9.suite._x9_suite_helpers import bind_temp_log
+from tests.admission.suite._admission_suite_helpers import bind_temp_log
 
 
 def test_fastlane_golden_pipeline_end_to_end(monkeypatch: Any, tmp_path: Any) -> None:
@@ -14,8 +14,8 @@ def test_fastlane_golden_pipeline_end_to_end(monkeypatch: Any, tmp_path: Any) ->
     assert bundle.enforcement_payload["enforcement_diagnostics"] == []
     assert bundle.replay_payload["replay_matches_trace"] is True
     assert bundle.replay_payload["replay_matches_enforcement"] is True
-    assert bundle.x9_report["enforcement_summary"]["rejected"] == 0
-    assert bundle.x9_report["determinism"]["deterministic"] is True
+    assert bundle.admission_report["enforcement_summary"]["rejected"] == 0
+    assert bundle.admission_report["determinism"]["deterministic"] is True
     assert bundle.envelope_payload["enforcement_diagnostics"] == []
 
     assert bundle.x8_report["section"] == "Canonical Conformance Report"
@@ -30,7 +30,7 @@ def test_fastlane_golden_pipeline_no_ir_or_metadata_drift(monkeypatch: Any, tmp_
 
     assert first.chord == second.chord
     assert first.x8_report == second.x8_report
-    assert first.x9_report == second.x9_report
+    assert first.admission_report == second.admission_report
     assert first.enforcement_payload == second.enforcement_payload
 
     assert drift_fingerprints_from_bundle(first) == drift_fingerprints_from_bundle(second)

@@ -104,7 +104,7 @@ from chorais.execution.federation_metadata_bridge import (
     record_federation_diagnostics,
     validate_federation_metadata,
 )
-from chorais.execution.x9_enforcement_runtime import run_x9_gate_with_session_log
+from chorais.execution.admission_runtime import run_admission_gate_with_decision_log
 from chorais.runtime.governance_defaults import (
     build_default_governance_contract,
     runtime_governance_defaults_from_mapping,
@@ -177,14 +177,6 @@ _CANONICAL_CATEGORY_ALIASES: dict[str, str] = {
     "scenas": "scenas",
     "scena": "scenas",
 }
-
-_X9_SESSION_LOG_PATH = (
-    Path(__file__).resolve().parents[2]
-    / "fugue_docs"
-    / "session_logs"
-    / "tranche-X.9"
-    / "2026-05-29-branch-0-x9-session-log.md"
-)
 
 
 class RuntimeRegistryHub:
@@ -425,30 +417,30 @@ class RuntimeRegistryHub:
         X.8.6+: shim lifecycle
         X.8.7+: federation trust
         """
-        # X.9 enforcement: first authoritative gate for deterministic governance schema checks.
-        x9_result = run_x9_gate_with_session_log(
+        # admission enforcement: first authoritative gate for deterministic governance schema checks.
+        admission_result = run_admission_gate_with_decision_log(
             call_site="hub",
             category=category,
             entry_name=name,
             metadata=entry.metadata_extensions,
         )
-        if not x9_result.allowed:
+        if not admission_result.allowed:
             sink = object.__getattribute__(self, "boundary_diagnostics")
-            for diagnostic in x9_result.diagnostics:
+            for diagnostic in admission_result.diagnostics:
                 sink.append(
                     {
                         "code": str(diagnostic.get("code") or "X9.E001"),
                         "severity": str(diagnostic.get("severity") or "block"),
-                        "boundary": "runtime_hub_x9_enforcement",
+                        "boundary": "runtime_hub_admission",
                         "category": category,
                         "entry_id": name,
-                        "message": str(diagnostic.get("message") or x9_result.reason),
+                        "message": str(diagnostic.get("message") or admission_result.reason),
                         "details": self._as_mapping(diagnostic),
                     }
                 )
             raise PermissionError(
-                f"X.9 enforcement blocked {category}:{name} ({x9_result.enforcement_code}) "
-                f"reason={x9_result.reason}"
+                f"admission gate blocked {category}:{name} ({admission_result.enforcement_code}) "
+                f"reason={admission_result.reason}"
             )
 
         self._enforce_entry_governance(category=category, name=name, entry=entry)
@@ -1655,7 +1647,7 @@ class RuntimeRegistryHub:
         return {}
 
     @staticmethod
-    def _x9_safe_metadata_snapshot(metadata: Mapping[str, Any]) -> dict[str, Any]:
+    def _admission_safe_metadata_snapshot(metadata: Mapping[str, Any]) -> dict[str, Any]:
         metadata_map = dict(metadata) if isinstance(metadata, Mapping) else {}
         governance_contract = (
             dict(metadata_map.get("governance_contract"))
@@ -1677,32 +1669,6 @@ class RuntimeRegistryHub:
             "has_governance_contract": bool(governance_contract),
             "metadata_domains": sorted(str(key) for key in metadata_map.keys()),
         }
-
-    @staticmethod
-    def _append_x9_session_log_decision(
-        *,
-        category: str,
-        name: str,
-        allowed: bool,
-        reason: str,
-        enforcement_code: str,
-        metadata_snapshot: Mapping[str, Any],
-    ) -> None:
-        timestamp = datetime.now(timezone.utc).isoformat()
-        decision = "allowed" if allowed else "rejected"
-        payload = {
-            "category": category,
-            "entry_name": name,
-            "metadata": dict(metadata_snapshot),
-        }
-        line = (
-            f"- {timestamp} | enforcement_code={enforcement_code} | decision={decision} "
-            f"| reason={reason} | call_site=hub | metadata_snapshot="
-            f"{json.dumps(payload, sort_keys=True, separators=(',', ':'))}\n"
-        )
-        _X9_SESSION_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-        with _X9_SESSION_LOG_PATH.open("a", encoding="utf-8") as handle:
-            handle.write(line)
 
     @staticmethod
     def _workspace_id_from_source_id(source_id: Any) -> str:

@@ -18,4 +18,4 @@ def test_fastlane_determinism_hashes_match() -> None:
     assert digest(first.enforcement_payload) == digest(second.enforcement_payload)
     assert digest(first.replay_payload) == digest(second.replay_payload)
     assert digest(first.x8_report) == digest(second.x8_report)
-    assert digest(first.x9_report) == digest(second.x9_report)
+    assert digest(first.admission_report) == digest(second.admission_report)

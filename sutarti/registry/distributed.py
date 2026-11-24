@@ -123,7 +123,11 @@ class DistributedRegistryTier:
         # Propagation tracking
         self.propagation_log: list[RegistryPropagationEvent] = []
         self.last_sync_timestamp: str | None = None
-        self.peer_sync_state: dict[str, str] = {}  # node_id -> last_sync_timestamp
+        # AL3-WP-2 (DEMO-AL:3, B-3/R-08): node_id -> content_hash of the last
+        # snapshot merged from that peer. Previously this stored snapshot
+        # TIMESTAMPS while get_convergence_status compared them against the
+        # local content hash — a comparison that could never be meaningful.
+        self.peer_sync_state: dict[str, str] = {}  # node_id -> peer content_hash
         
     def export_local_to_distributed(self, family: str, entry_id: str, governance: GovernanceMetadata) -> bool:
         """
@@ -246,7 +250,11 @@ class DistributedRegistryTier:
                     self.distributed_entries[family][entry_id] = merged
                     merged_count += 1
         
-        self.peer_sync_state[peer_snapshot.node_id] = peer_snapshot.snapshot_timestamp
+        # AL3-WP-2 (DEMO-AL:3, B-3/R-08): record the peer's actual content
+        # hash and the snapshot's own timestamp — real producers for
+        # convergence comparison and last_sync. No fabricated values.
+        self.peer_sync_state[peer_snapshot.node_id] = peer_snapshot.content_hash
+        self.last_sync_timestamp = peer_snapshot.snapshot_timestamp
         return merged_count
     
     def create_snapshot(self) -> DistributedRegistrySnapshot:
@@ -263,16 +271,25 @@ class DistributedRegistryTier:
     def get_convergence_status(self) -> dict[str, Any]:
         """
         Check if all nodes have converged to same distributed registry state.
-        
-        Returns status dict with convergence details.
+
+        AL3-WP-2 (DEMO-AL:3, B-3/R-08): ``converged`` compares recorded peer
+        content hashes against the local hash. With no peer evidence recorded
+        it reports ``None`` (unknown) — never the vacuous ``True`` the
+        previous no-evidence comparison produced. Every hash in
+        ``peer_hashes`` originates from a snapshot actually merged from that
+        peer; ``last_sync`` is the most recent merged snapshot's timestamp
+        (previously declared but never written).
         """
         current_hash = self.create_snapshot().content_hash
-        
-        converged = all(
-            peer_hash == current_hash
-            for peer_hash in self.peer_sync_state.values()
-        )
-        
+
+        if not self.peer_sync_state:
+            converged: bool | None = None  # no peer evidence — unknown
+        else:
+            converged = all(
+                peer_hash == current_hash
+                for peer_hash in self.peer_sync_state.values()
+            )
+
         return {
             "converged": converged,
             "local_hash": current_hash,

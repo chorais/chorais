@@ -12,7 +12,7 @@ sutarti exec <file> [--persona <NAME>] [--scenario <NAME>] [--query <TEXT>] [OPT
 
 `sutarti exec` sends a Chord file to the running Sutarti server for execution. It targets the active endpoint (the one saved by the last `sutarti start`, or the global `--endpoint` if provided). If no server is running, the command reports an error and suggests running `sutarti start`.
 
-Execution can be customized with an optional persona, scenario, and query.
+The execution runs the Chord file with the optional query. `--persona` and `--scenario` are accepted and recorded (echoed) in the execution result, but the current execution pathway does not yet consume persona or scenario selection; supplying them does not change how the Chord file executes. See the [authentication note](./index.md#authentication) — governed commands require an authenticated session with the server.
 
 ## Arguments
 
@@ -20,9 +20,9 @@ Execution can be customized with an optional persona, scenario, and query.
 
 ## Options
 
-- `--persona <NAME>` — Persona to use for execution
-- `--scenario <NAME>` — Scenario/scena to use
-- `--query <TEXT>` — Query or input for execution
+- `--persona <NAME>` — Persona to record for the execution (echoed in the result; not yet consumed by the runtime execution pathway)
+- `--scenario <NAME>` — Scenario/scena to record for the execution (echoed in the result; not yet consumed by the runtime execution pathway)
+- `--query <TEXT>` — Query or input for execution (passed to the executed Chord program)
 
 ## Examples
 
@@ -32,23 +32,19 @@ Execution can be customized with an optional persona, scenario, and query.
 sutarti exec program.chord
 ```
 
-### Execute with a persona
-
-```bash
-sutarti exec program.chord --persona support-agent
-```
-
-### Execute with a scenario
-
-```bash
-sutarti exec program.chord --scenario onboarding
-```
-
 ### Execute with a query
 
 ```bash
 sutarti exec program.chord --query "summarize the latest report"
 ```
+
+### Record a persona and scenario alongside the execution
+
+```bash
+sutarti exec program.chord --persona support-agent --scenario onboarding
+```
+
+The persona and scenario values are echoed back in the execution result. The execution itself runs the Chord file with the query only; persona/scenario selection is not yet consumed by the runtime execution pathway.
 
 ### Execute on a custom endpoint
 

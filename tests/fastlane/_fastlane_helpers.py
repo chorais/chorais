@@ -12,15 +12,15 @@ from chorais.execution.registry_contract_matrix_runner import (
     assemble_canonical_conformance_report,
     run_contract_matrix,
 )
-from chorais.execution.x9_enforcement_conformance_report import (
-    generate_x9_enforcement_conformance_report,
+from chorais.execution.admission_conformance_report import (
+    generate_admission_conformance_report,
 )
-from chorais.execution.x9_enforcement_runtime import validate_x9_replay_oracle
+from chorais.execution.admission_runtime import validate_admission_replay_oracle
 from chorais.runtime.context_builder import build_runtime_context
 from chorais.runtime.replay_contract import canonical_hash
 from chorais.runtime.runtime_classes import to_canonical_dict
 
-from tests.x9.suite._x9_suite_helpers import (
+from tests.admission.suite._admission_suite_helpers import (
     build_envelope,
     build_execution_context,
     dark_cases,
@@ -41,7 +41,7 @@ _GOLDEN_INPUT = Path(__file__).resolve().parents[1] / "golden" / "simple" / "inp
 class GoldenBundle:
     chord: dict[str, Any]
     x8_report: dict[str, Any]
-    x9_report: dict[str, Any]
+    admission_report: dict[str, Any]
     enforcement_payload: dict[str, Any]
     replay_payload: dict[str, Any]
     envelope_payload: dict[str, Any]
@@ -87,20 +87,20 @@ def run_x8_conformance_report() -> dict[str, Any]:
     return stable(report)
 
 
-def run_x9_golden_report() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+def run_admission_golden_report() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     snapshot = execute_coverage_trace()
     payload = trace_payload(snapshot)
     decisions = [dict(item) for item in payload["enforcement_decisions"]]
     replay = replay_result_for(decisions)
-    validate_x9_replay_oracle(
+    validate_admission_replay_oracle(
         enforcement_decisions=payload["enforcement_decisions"],
         enforcement_diagnostics=payload["enforcement_diagnostics"],
     )
-    report = generate_x9_enforcement_conformance_report(payload, replay, decisions)
+    report = generate_admission_conformance_report(payload, replay, decisions)
     return stable(payload), stable(replay), stable(report)
 
 
-def run_x9_dark_bundle(code: str) -> DarkBundle:
+def run_admission_dark_bundle(code: str) -> DarkBundle:
     case = next(item for item in dark_cases() if item.code == code)
     snapshot = execute_traced_decision(
         call_site=case.call_site,
@@ -113,18 +113,18 @@ def run_x9_dark_bundle(code: str) -> DarkBundle:
     payload = trace_payload(snapshot)
     decisions = [dict(item) for item in payload["enforcement_decisions"]]
     replay = replay_result_for(decisions)
-    validate_x9_replay_oracle(
+    validate_admission_replay_oracle(
         enforcement_decisions=payload["enforcement_decisions"],
         enforcement_diagnostics=payload["enforcement_diagnostics"],
     )
-    report = generate_x9_enforcement_conformance_report(payload, replay, decisions)
+    report = generate_admission_conformance_report(payload, replay, decisions)
     return DarkBundle(code=code, payload=stable(payload), replay=stable(replay), report=stable(report))
 
 
 def run_golden_bundle() -> GoldenBundle:
     chord = run_chord_pipeline_golden()
     x8_report = run_x8_conformance_report()
-    x9_payload, x9_replay, x9_report = run_x9_golden_report()
+    admission_payload, admission_replay, admission_report = run_admission_golden_report()
     envelope = build_envelope(run_id="run-fastlane-golden")
     envelope_payload = {
         "enforcement_decisions": [dict(item) for item in envelope.enforcement_decisions],
@@ -134,9 +134,9 @@ def run_golden_bundle() -> GoldenBundle:
     return GoldenBundle(
         chord=stable(chord),
         x8_report=x8_report,
-        x9_report=x9_report,
-        enforcement_payload=x9_payload,
-        replay_payload=x9_replay,
+        admission_report=admission_report,
+        enforcement_payload=admission_payload,
+        replay_payload=admission_replay,
         envelope_payload=stable(envelope_payload),
     )
 
@@ -205,7 +205,7 @@ def drift_fingerprints_from_bundle(bundle: GoldenBundle) -> dict[str, str]:
     return {
         "chord": digest(bundle.chord),
         "x8": digest(bundle.x8_report),
-        "x9": digest(bundle.x9_report),
+        "admission": digest(bundle.admission_report),
         "enforcement_payload": digest(bundle.enforcement_payload),
         "replay": digest(bundle.replay_payload),
         "envelope": digest(bundle.envelope_payload),

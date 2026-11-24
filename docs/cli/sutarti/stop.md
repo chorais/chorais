@@ -12,6 +12,12 @@ sutarti stop [OPTIONS]
 
 `sutarti stop` connects to the running Sutarti server and issues a graceful shutdown request. It targets the active endpoint (the one saved by the last `sutarti start`, or the global `--endpoint` if provided). If no server is running, the command reports an error.
 
+Shutdown is an administrative action on the server (`POST /api/shutdown`, permission `ADMIN_ACTION` under WS-3 route authorisation). See the [authentication note](./index.md#authentication) — governed commands require an authenticated session with the server.
+
+### Shutdown semantics
+
+The shutdown request triggers a graceful runtime shutdown: active executions are stopped, observability is flushed, a mesh departure is announced (mesh mode), and the runtime health becomes `shutting_down`. The response reports `status: "shutting_down"`. The HTTP server process itself is not terminated by the request — stop the process to fully shut down the node.
+
 `sutarti stop` takes no command-specific options; it uses the global options for endpoint selection and output formatting.
 
 ## Options

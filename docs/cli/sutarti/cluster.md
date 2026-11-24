@@ -12,6 +12,12 @@ sutarti cluster <subcommand> [OPTIONS]
 
 `sutarti cluster` manages membership in a Sutarti mesh cluster. All subcommands operate against the running Sutarti server (the active endpoint, or the global `--endpoint` if provided). If no server is running, the command reports an error and suggests running `sutarti start`.
 
+See the [authentication note](./index.md#authentication) — governed commands require an authenticated session with the server.
+
+### Join semantics
+
+`sutarti cluster join` records the peer in the local runtime's mesh membership (`mesh_peers` and `cluster_membership`) with a truthful `unknown` health state until real presence data arrives from the peer. It does not perform a multi-step join handshake with the peer node. The join result reports `status`, `peer_node_id`, `cluster_size`, and `timestamp`.
+
 ## Subcommands
 
 ### list
@@ -45,6 +51,8 @@ sutarti cluster join <peer_node> <peer_endpoint>
 ```bash
 sutarti cluster join node2 http://127.0.0.1:9090
 ```
+
+The join records the peer locally; peer health renders as `unknown` until the runtime observes real presence data from the peer.
 
 ---
 

@@ -211,10 +211,10 @@ def _executor(hub: Any) -> PersonaExecutor:
 
 
 @pytest.fixture()
-def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+def _admission_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "chorais.execution.x9_enforcement_runtime._X9_SESSION_LOG_PATH",
-        tmp_path / "x9-s4-integration.md",
+        "chorais.execution.admission_runtime._ADMISSION_LOG_PATH",
+        tmp_path / "admission-s4-integration.md",
     )
 
 
@@ -254,7 +254,7 @@ class _EnvelopeCapture:
 
 class TestEndToEndIdentityCarriage:
     def test_replay_metadata_carries_counter_and_identity(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         capture = _EnvelopeCapture()
         capture.install(monkeypatch)
@@ -273,7 +273,7 @@ class TestEndToEndIdentityCarriage:
         assert re.fullmatch(r"[0-9a-f]{64}", response["replay_metadata"]["delegation_identity"])
 
     def test_counter_and_identity_do_not_leak_into_result_metadata(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         capture = _EnvelopeCapture()
         capture.install(monkeypatch)
@@ -295,7 +295,7 @@ class TestEndToEndIdentityCarriage:
         assert "delegation_counter" not in result.output
 
     def test_replay_metadata_survives_json_persistence_round_trip(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         # §9.4 persistence expectation: the response recording round-trips
         # through canonical JSON without losing the D-8 pair.
@@ -319,7 +319,7 @@ class TestEndToEndIdentityCarriage:
 
 class TestFreshHubGuardIntegrated:
     def test_identity_and_envelope_ids_stable_across_fresh_hub_runs(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         capture = _EnvelopeCapture()
         capture.install(monkeypatch)
@@ -347,7 +347,7 @@ class TestFreshHubGuardIntegrated:
 
 class TestReplayConsumesRecordedArtefact:
     def test_recording_validates_without_redelegation(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         capture = _EnvelopeCapture()
         capture.install(monkeypatch)
@@ -375,7 +375,7 @@ class TestReplayConsumesRecordedArtefact:
         assert consumed.replay_metadata["delegation_counter"] == 1
 
     def test_recorded_artefact_locatable_by_recomputed_identity(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         # Identity-stable lookup (design §10): identical logical inputs ⇒
         # identical identity ⇒ the artefact recorded from one run is the
@@ -404,7 +404,7 @@ class TestReplayConsumesRecordedArtefact:
         )
 
     def test_provider_response_records_delegation_artefact(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         # The Chorais-side recording (persisted by Chorais per design §10):
         # the ProviderResponse raw_output carries the complete delegation
@@ -446,7 +446,7 @@ class TestReplayConsumesRecordedArtefact:
 
 class TestCounterScopingSequentialExecutions:
     def test_shared_context_counters_advance_across_personas(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         # Per DR-1 the counter scope is per scena execution: one shared
         # execution context across sequential persona nodes advances the

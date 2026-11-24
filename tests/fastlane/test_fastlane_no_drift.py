@@ -3,7 +3,7 @@ from __future__ import annotations
 from copy import deepcopy
 
 from tests.fastlane._fastlane_helpers import digest, run_golden_bundle
-from tests.x9.suite._x9_suite_helpers import governed_metadata, ungoverned_metadata
+from tests.admission.suite._admission_suite_helpers import governed_metadata, ungoverned_metadata
 
 
 def test_fastlane_no_ir_drift() -> None:

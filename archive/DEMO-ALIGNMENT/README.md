@@ -112,3 +112,33 @@ in the same pass (import, two scenario blocks, and the
 The `story_mode.py` orphan export surface remains recorded as a candidate
 for DEMO-AL:4 intake (Q2 ruling); reinstatement would additionally
 require satisfaction of the P7-WP-7 §4 preconditions above.
+
+## AL:3 additions (2026-11-24, AL3-WP-2 Runtime Alignment Corrections)
+
+The following estates were archived under DEMO-AL:3 Runtime Alignment
+(AL3-WP-2, Track A/D). The same archive-in-full rule applies (AL3-P7,
+AL3-P13): every archive preserves provenance, authority chain, file
+history, design intent and recovery possibility; reinstatement remains a
+governance act requiring an authority determination.
+
+| Estate | Disposition | Authority basis | Archived here |
+|---|---|---|---|
+| `sutarti/web/websocket_handlers.py` | ARCHIVE (Q1 classify-or-archive: no runtime producer and no strategic consumer for the 4 HITL-2 channels; `/ws/live` retained) | AD-AL3-WP1-REVIEW-01 Q1; AL3-WP2-COMMISSION-01 Track A (A-2) | `sutarti/web/websocket_handlers.py` |
+| `presence/src/lib/api/presence.ts` | ARCHIVE (dormant client module; zero importers in live tree) | AL3-WP2-COMMISSION-01 Track D (R-20) | `presence/src/lib/api/presence.ts` |
+| `presence/src/lib/live/presence_ws.ts` | ARCHIVE (dormant WebSocket client for archived `/ws/presence` channel) | AL3-WP2-COMMISSION-01 Track D (R-20) | `presence/src/lib/live/presence_ws.ts` |
+| `presence/src/lib/live/cluster_ws.ts` | ARCHIVE (dormant WebSocket client for archived `/ws/cluster` channel) | AL3-WP2-COMMISSION-01 Track D (R-20) | `presence/src/lib/live/cluster_ws.ts` |
+| `presence/src/lib/live/observability_ws.ts` | ARCHIVE (dormant WebSocket client for archived `/ws/observability` channel) | AL3-WP2-COMMISSION-01 Track D (R-20) | `presence/src/lib/live/observability_ws.ts` |
+| `presence/src/lib/live/registry_ws.ts` | ARCHIVE (dormant WebSocket client for archived `/ws/registry` channel) | AL3-WP2-COMMISSION-01 Track D (R-20) | `presence/src/lib/live/registry_ws.ts` |
+| `presence/src/lib/security/certification.ts` | ARCHIVE (dormant surface; its only importer `presence/tests/certification.spec.ts` archived atomically) | AL3-WP2-COMMISSION-01 Track D (R-20) | `presence/src/lib/security/certification.ts` |
+| `presence/src/lib/security/envelope.ts` | ARCHIVE (dormant surface; zero importers in live tree) | AL3-WP2-COMMISSION-01 Track D (R-20) | `presence/src/lib/security/envelope.ts` |
+| `presence/tests/certification.spec.ts` | ARCHIVED WITH ESTATE (atomic with `certification.ts`) | AL3-WP2-COMMISSION-01 Track D (R-20) | `presence/tests/certification.spec.ts` |
+
+Notes: all AL:3 archives were moved verbatim (no content edits).
+`presence/src/lib/live/mesh_ws.ts` was assessed and **retained in the
+live tree** — it is wired to `presence/src/routes/mesh/live/+page.svelte`.
+Full per-estate P13 records (original location, ownership history,
+authority chain, disposition rationale, restoration instructions,
+capability impact) are held in
+`tests/results/DEMO-ALIGNMENT/DEMO-AL-3/AL3-WP-2/AL3-WP2-ARCHIVE-REGISTER.md`.
+`ws_error_formatter.py` was assessed and retained: it is imported by two
+retained test files and is not handler-coupled.

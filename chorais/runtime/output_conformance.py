@@ -23,7 +23,7 @@ Posture (evidence-derived; work unit
   loud enforcement authority.
 - Governance metadata conformance: ``check_governance_envelope`` reports
   carriage conformance against the canonical X.9 context envelope family
-  (``chorais/governance_metadata_family.py`` ``X9_CONTEXT_ENVELOPE_FIELDS``
+  (``chorais/governance_metadata_family.py`` ``ADMISSION_CONTEXT_ENVELOPE_FIELDS``
   L65-70): every present field non-legacy, and an authored envelope carries an
   authoritative ``governance_schema_version``. Legacy-field detection is
   delegated to the family module's own authority
@@ -55,7 +55,7 @@ from typing import Any
 
 from chorais.governance_metadata_family import (
     CANONICAL_GOVERNANCE_SCHEMA_VERSION,
-    X9_CONTEXT_ENVELOPE_FIELDS,
+    ADMISSION_CONTEXT_ENVELOPE_FIELDS,
     find_legacy_governance_fields,
 )
 from chorais.runtime.structured_consumption import (
@@ -93,7 +93,7 @@ DM53_PROVIDER_FIELDS = ("provider_name", "model_name", "metadata")
 
 # Canonical X.9 context envelope family (alias of the family module's tuple —
 # same object, no drift).
-GOVERNANCE_ENVELOPE_FIELDS = X9_CONTEXT_ENVELOPE_FIELDS
+GOVERNANCE_ENVELOPE_FIELDS = ADMISSION_CONTEXT_ENVELOPE_FIELDS
 
 
 def normalise_output(response: Any) -> str:
@@ -204,7 +204,7 @@ def check_governance_envelope(metadata: Mapping[str, Any] | None) -> EnvelopeRep
     """
     mapping = dict(metadata) if isinstance(metadata, Mapping) else {}
     governed = bool(mapping)
-    present = tuple(f for f in X9_CONTEXT_ENVELOPE_FIELDS if mapping.get(f))
+    present = tuple(f for f in ADMISSION_CONTEXT_ENVELOPE_FIELDS if mapping.get(f))
     legacy = tuple(find_legacy_governance_fields(mapping))
     schema_version = mapping.get("governance_schema_version")
     schema_present = isinstance(schema_version, str) and bool(schema_version.strip())

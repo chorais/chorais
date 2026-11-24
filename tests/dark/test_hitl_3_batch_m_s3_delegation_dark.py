@@ -218,10 +218,10 @@ def _executor(hub: Any) -> PersonaExecutor:
 
 
 @pytest.fixture()
-def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+def _admission_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "chorais.execution.x9_enforcement_runtime._X9_SESSION_LOG_PATH",
-        tmp_path / "x9-s3-dark.md",
+        "chorais.execution.admission_runtime._ADMISSION_LOG_PATH",
+        tmp_path / "admission-s3-dark.md",
     )
 
 
@@ -244,15 +244,15 @@ def _facade_never_called(monkeypatch: pytest.MonkeyPatch) -> list[int]:
 
 
 class TestGatePrecedence:
-    def test_x9_refusal_precedes_delegation_when_authorised(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+    def test_admission_refusal_precedes_delegation_when_authorised(
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         calls = _facade_never_called(monkeypatch)
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
         executor = _executor(hub)
 
-        with pytest.raises(PersonaProviderError, match="X.9 enforcement blocked"):
+        with pytest.raises(PersonaProviderError, match="admission gate blocked"):
             executor.execute(
                 _persona_ir(),
                 {"query": QUERY},
@@ -261,8 +261,8 @@ class TestGatePrecedence:
 
         assert calls[0] == 0
 
-    def test_x9_refusal_records_diagnostics(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+    def test_admission_refusal_records_diagnostics(
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         _facade_never_called(monkeypatch)
         hub = _DelegationHub()
@@ -304,7 +304,7 @@ def _in_process_executors(monkeypatch: pytest.MonkeyPatch, rules: MapIR | None):
 
 class TestUnauthorisedFallThrough:
     def test_max_depth_zero_stays_in_process(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         executor, backend, ir = _in_process_executors(
             monkeypatch, _rules_ir(max_depth=0)
@@ -315,7 +315,7 @@ class TestUnauthorisedFallThrough:
         assert "delegated" not in result.provider_metadata
 
     def test_forbidden_target_stays_in_process(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         executor, backend, ir = _in_process_executors(
             monkeypatch, _rules_ir(forbidden=(ACTOR,))
@@ -325,7 +325,7 @@ class TestUnauthorisedFallThrough:
         assert "delegated" not in result.provider_metadata
 
     def test_allowed_non_match_stays_in_process(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         executor, backend, ir = _in_process_executors(
             monkeypatch, _rules_ir(allowed=("SomeoneElse@1.0",))
@@ -335,7 +335,7 @@ class TestUnauthorisedFallThrough:
         assert "delegated" not in result.provider_metadata
 
     def test_require_explicit_without_flag_stays_in_process(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         executor, backend, ir = _in_process_executors(
             monkeypatch, _rules_ir(require_explicit=True)
@@ -345,7 +345,7 @@ class TestUnauthorisedFallThrough:
         assert "delegated" not in result.provider_metadata
 
     def test_require_explicit_with_flag_delegates(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -370,7 +370,7 @@ class TestUnauthorisedFallThrough:
 
 class TestMalformedAuthoredRules:
     def test_non_mapping_delegation_value_fails_loudly(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         executor, backend, _ = _in_process_executors(monkeypatch, None)
         bad_ir = PersonaEffectiveIR(
@@ -384,7 +384,7 @@ class TestMalformedAuthoredRules:
         assert backend.call_count == 0
 
     def test_malformed_max_depth_fails_loudly(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         executor, backend, _ = _in_process_executors(monkeypatch, None)
         rules = MapIR(
@@ -400,7 +400,7 @@ class TestMalformedAuthoredRules:
         assert backend.call_count == 0
 
     def test_negative_max_depth_fails_loudly(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         executor, backend, _ = _in_process_executors(monkeypatch, None)
         with pytest.raises(ValueError, match="max_depth must be >= 0"):
@@ -419,7 +419,7 @@ class TestMalformedAuthoredRules:
 
 class TestBridgeFailureSurfacing:
     def test_facade_failure_wraps_in_persona_execution_error(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -436,7 +436,7 @@ class TestBridgeFailureSurfacing:
         assert isinstance(excinfo.value.__cause__, OrchestrationError)
 
     def test_response_wrong_envelope_kind_wraps_loudly(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch, tmp_path: Any
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch, tmp_path: Any
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -456,7 +456,7 @@ class TestBridgeFailureSurfacing:
             executor.execute(_persona_ir(), {"query": QUERY}, _runtime_context())
 
     def test_response_identity_drift_wraps_loudly(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -485,7 +485,7 @@ class TestBridgeFailureSurfacing:
             executor.execute(_persona_ir(), {"query": QUERY}, _runtime_context())
 
     def test_unresolvable_actor_wraps_loudly(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         hub = _DelegationHub()
         executor = _executor(hub)
@@ -502,7 +502,7 @@ class TestBridgeFailureSurfacing:
         assert excinfo.value.__cause__ is not None
 
     def test_empty_query_fails_loudly(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -511,7 +511,7 @@ class TestBridgeFailureSurfacing:
             executor.execute(_persona_ir(), {"query": ""}, _runtime_context())
 
     def test_whitespace_query_fails_loudly(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())

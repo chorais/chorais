@@ -47,11 +47,11 @@ import pytest
 from chord.ir.types import BooleanIR, ListIR, MapIR, NumberIR, PersonaEffectiveIR, StringIR
 from cognition.engine.contracts import PersonaModel as EnginePersonaModel
 from chorais.execution.provider.execution_runtime import ProviderExecutionRuntime
-from chorais.execution.x9_enforcement_contract import X9_AUTHORIZATION_CODE
-from chorais.execution.x9_enforcement_runtime import (
-    begin_x9_trace_collection,
-    end_x9_trace_collection,
-    get_x9_trace_snapshot,
+from chorais.execution.admission_contract import ADMISSION_AUTHORIZATION_CODE
+from chorais.execution.admission_runtime import (
+    begin_admission_trace_collection,
+    end_admission_trace_collection,
+    get_admission_trace_snapshot,
 )
 from chorais.governance_metadata_family import CANONICAL_GOVERNANCE_SCHEMA_VERSION
 from chorais.provider.backend.interface import assert_provider_backend_conformance
@@ -287,10 +287,10 @@ def _wired_hub_with_production_backend(
 
 
 @pytest.fixture()
-def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+def _admission_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "chorais.execution.x9_enforcement_runtime._X9_SESSION_LOG_PATH",
-        tmp_path / "x9-n1-production-transport.md",
+        "chorais.execution.admission_runtime._ADMISSION_LOG_PATH",
+        tmp_path / "admission-n1-production-transport.md",
     )
 
 
@@ -470,19 +470,19 @@ def _minimal_provider_request() -> Any:
 
 class TestDelegatedChainGolden:
     def test_governed_delegated_crossing_through_production_transport(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub, wrapper, wire_calls = _wired_hub_with_production_backend(INERT_ENDPOINT)
         hub.personas.register(ACTOR, _engine_persona_model())
         executor = _executor(hub)
         context = _runtime_context()
 
-        begin_x9_trace_collection(trace_envelope_ref="trace:n1:golden")
+        begin_admission_trace_collection(trace_envelope_ref="trace:n1:golden")
         try:
             result = executor.execute(_governed_persona_ir(), {"query": QUERY}, context)
         finally:
-            snapshot = get_x9_trace_snapshot()
-            end_x9_trace_collection()
+            snapshot = get_admission_trace_snapshot()
+            end_admission_trace_collection()
 
         # Delegated crossing succeeded through the production transport.
         assert result.provider_metadata["delegated"] is True
@@ -520,7 +520,7 @@ class TestDelegatedChainGolden:
         assert context.provider_info["model"] == MODEL
 
     def test_persona_field_budget_reaches_wire_as_num_predict(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         # F-1: the completion budget is configuration-driven — persona
         # expansion config, persona fields, provider-context config, then the
@@ -548,7 +548,7 @@ class TestDelegatedChainGolden:
 
 class TestDarkProductionTransport:
     def test_ungoverned_delegated_execution_refuses_with_zero_transport_calls(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub, _wrapper, wire_calls = _wired_hub_with_production_backend(INERT_ENDPOINT)
         hub.personas.register("SchemalessTransport@1.0.0", _engine_persona_model("SchemalessTransport@1.0.0"))
@@ -560,7 +560,7 @@ class TestDarkProductionTransport:
         assert wire_calls == []
 
     def test_allowlist_blocks_provider_before_any_transport_call(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub, _wrapper, wire_calls = _wired_hub_with_production_backend(INERT_ENDPOINT)
         hub.personas.register("RestrictedTransport@1.0.0", _engine_persona_model("RestrictedTransport@1.0.0"))
@@ -571,7 +571,7 @@ class TestDarkProductionTransport:
 
         assert wire_calls == []
 
-    def test_missing_backend_registration_fails_loudly(self, _x9_log: None) -> None:
+    def test_missing_backend_registration_fails_loudly(self, _admission_log: None) -> None:
         registry = ProviderRegistry()  # nothing registered
         hub = _DelegationHub(registry)
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -581,7 +581,7 @@ class TestDarkProductionTransport:
             executor.execute(_governed_persona_ir(), {"query": QUERY}, _runtime_context())
         assert excinfo.value.__cause__ is not None
 
-    def test_transport_failure_is_loud_never_fabricated(self, _x9_log: None) -> None:
+    def test_transport_failure_is_loud_never_fabricated(self, _admission_log: None) -> None:
         def _boom(body: dict[str, Any]) -> dict[str, Any]:
             raise RuntimeError("connection refused")
 
@@ -611,7 +611,7 @@ class TestDarkProductionTransport:
     ),
 )
 class TestLiveProviderValidation:
-    def test_live_delegated_crossing_real_ollama(self, _x9_log: None) -> None:
+    def test_live_delegated_crossing_real_ollama(self, _admission_log: None) -> None:
         registry = ProviderRegistry()
         transport = _RecordingNetworkTransport(LIVE_ENDPOINT, timeout_seconds=600.0)
         inner = OllamaLLMProviderBackend(transport=transport)
@@ -623,14 +623,14 @@ class TestLiveProviderValidation:
         executor = _executor(hub)
         context = _runtime_context()
 
-        begin_x9_trace_collection(trace_envelope_ref="trace:n1:live")
+        begin_admission_trace_collection(trace_envelope_ref="trace:n1:live")
         try:
             result = executor.execute(
                 _governed_persona_ir(max_tokens=128), {"query": QUERY}, context
             )
         finally:
-            snapshot = get_x9_trace_snapshot()
-            end_x9_trace_collection()
+            snapshot = get_admission_trace_snapshot()
+            end_admission_trace_collection()
 
         # One real backend call; the wire body carries the ratified pattern.
         assert len(wrapper.requests) == 1

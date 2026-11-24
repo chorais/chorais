@@ -401,7 +401,10 @@ def _session_cookie(client: TestClient) -> str:
     return f"session_id={value}"
 
 
-@pytest.mark.parametrize("path", ["/ws/live", "/ws/presence", "/ws/cluster"])
+# AL3-WP-2 (DEMO-AL:3, A-2): the HITL-2 channels (/ws/presence, /ws/cluster,
+# /ws/observability, /ws/registry) were archived under Q1 — /ws/live is the
+# retained governed live channel and carries the WS-1 handshake invariant.
+@pytest.mark.parametrize("path", ["/ws/live"])
 def test_websocket_requires_session(client: TestClient, path: str) -> None:
     with pytest.raises(WebSocketDisconnect):
         with client.websocket_connect(path):
@@ -411,7 +414,7 @@ def test_websocket_requires_session(client: TestClient, path: str) -> None:
 def test_websocket_accepts_authenticated_session(client: TestClient) -> None:
     _login(client)
     with client.websocket_connect(
-        "/ws/presence", headers={"cookie": _session_cookie(client)}
+        "/ws/live", headers={"cookie": _session_cookie(client)}
     ):
         pass  # handshake accepted; context exit closes the session cleanly
 

@@ -99,10 +99,10 @@ IO_SURFACE_JSON = tuple(f'"{name}"' for name in IO_SURFACE_NAMES)
 
 
 @pytest.fixture()
-def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+def _admission_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "chorais.execution.x9_enforcement_runtime._X9_SESSION_LOG_PATH",
-        tmp_path / "x9-m5s4d1.md",
+        "chorais.execution.admission_runtime._ADMISSION_LOG_PATH",
+        tmp_path / "admission-m5s4d1.md",
     )
 
 
@@ -194,7 +194,7 @@ def _expected_metadata_union(
 
 @pytest.mark.parametrize("persona", PERSONAS)
 def test_spec_io_free_and_contract_present_corpus_wide(
-    _x9_log: None, persona: str
+    _admission_log: None, persona: str
 ) -> None:
     """F-8 dedup: the specification config view carries no IO surface and
     the IO CONTRACT section is present for every corpus persona (all 16
@@ -233,7 +233,7 @@ def test_spec_io_free_and_contract_present_corpus_wide(
 
 
 @pytest.mark.parametrize("persona", PERSONAS)
-def test_contract_superset_of_a2_contract(_x9_log: None, persona: str) -> None:
+def test_contract_superset_of_a2_contract(_admission_log: None, persona: str) -> None:
     """Every key the accepted A-2 contract carried is carried identically by
     the D-1 contract; D-1 may only ADD repaired carriage (F-4/F-8)."""
     a2 = _a2_artefact(persona)["io_contract"]
@@ -269,7 +269,7 @@ def test_contract_superset_of_a2_contract(_x9_log: None, persona: str) -> None:
 
 @pytest.mark.parametrize("persona", PERSONAS)
 def test_metadata_union_matches_declared_surfaces(
-    _x9_log: None, persona: str
+    _admission_log: None, persona: str
 ) -> None:
     """F-4 repair: ONE metadata expectation object, equal to the reference
     union of io_schema.outputs.metadata (wins shared keys) and
@@ -291,7 +291,7 @@ def test_metadata_union_matches_declared_surfaces(
 
 @pytest.mark.parametrize("persona", PERSONAS)
 def test_metadata_requirements_only_keys_recovered(
-    _x9_log: None, persona: str
+    _admission_log: None, persona: str
 ) -> None:
     """F-4 repair record: keys declared ONLY in metadata_requirements (absent
     from io_schema.outputs.metadata) — silently dropped by the A-2
@@ -317,7 +317,7 @@ def test_metadata_requirements_only_keys_recovered(
         )
 
 
-def test_a2_metadata_drop_is_real_corpus_evidence(_x9_log: None) -> None:
+def test_a2_metadata_drop_is_real_corpus_evidence(_admission_log: None) -> None:
     """Grounds the F-4 repair: the ACCEPTED A-2 contract demonstrably lacked
     analyst's include_argument_weights/include_contradiction_map, which the
     declared metadata_requirements carried."""
@@ -335,7 +335,7 @@ def test_a2_metadata_drop_is_real_corpus_evidence(_x9_log: None) -> None:
     assert d1_meta["include_contradiction_map"] is False
 
 
-def test_required_output_fields_repair_record(_x9_log: None) -> None:
+def test_required_output_fields_repair_record(_admission_log: None) -> None:
     """F-8 repair record: required_output_fields had NO contract carriage in
     the accepted A-2 corpus (verbatim spec carriage only). D-1 carries it
     exactly once, in the contract, matching the declaration."""
@@ -349,7 +349,7 @@ def test_required_output_fields_repair_record(_x9_log: None) -> None:
 
 @pytest.mark.parametrize("persona", PERSONAS)
 def test_required_output_fields_preserved_corpus_wide(
-    _x9_log: None, persona: str
+    _admission_log: None, persona: str
 ) -> None:
     """The declared required_output_fields list survives single-sourcing
     (canonical sorted projection) for every corpus persona."""
@@ -359,7 +359,7 @@ def test_required_output_fields_preserved_corpus_wide(
     )
 
 
-def test_metadata_declaration_value_conflict_scan(_x9_log: None) -> None:
+def test_metadata_declaration_value_conflict_scan(_admission_log: None) -> None:
     """Corpus-wide loud scan: no persona declares a metadata key with
     CONFLICTING values across io_schema.outputs.metadata and
     metadata_requirements (the union rule gives schema precedence; a
@@ -387,7 +387,7 @@ def test_metadata_declaration_value_conflict_scan(_x9_log: None) -> None:
     )
 
 
-def test_extra_declarations_lossless_synthetic(_x9_log: None) -> None:
+def test_extra_declarations_lossless_synthetic(_admission_log: None) -> None:
     """D-1 losslessness: declarations outside the interpreted vocabulary are
     carried verbatim under extra_declarations (nested inputs/outputs/
     io_multiplicity level AND io_schema top level) instead of being dropped
@@ -496,7 +496,7 @@ def test_extra_declarations_lossless_synthetic(_x9_log: None) -> None:
     assert '"multiplicity_notes"' in io_text
 
 
-def test_partial_io_declaration_single_sourcing(_x9_log: None) -> None:
+def test_partial_io_declaration_single_sourcing(_admission_log: None) -> None:
     """A persona declaring a SUBSET of the IO surfaces keeps non-IO config
     verbatim and carries only what it declared."""
     context = EngineExecutionContext(
@@ -562,7 +562,7 @@ def test_partial_io_declaration_single_sourcing(_x9_log: None) -> None:
     assert prompt2["persona"]["config"] == {"temperature": 0.5}
 
 
-def test_no_io_persona_config_view_verbatim(_x9_log: None) -> None:
+def test_no_io_persona_config_view_verbatim(_admission_log: None) -> None:
     """No IO contract derived -> the specification config view is the
     declared config verbatim (nothing dropped)."""
     context = EngineExecutionContext(
@@ -604,7 +604,7 @@ def test_no_io_persona_config_view_verbatim(_x9_log: None) -> None:
 
 @pytest.mark.parametrize("persona", ("analyst", "ethicist"))
 def test_prompt_deterministic_repeated_and_alt_context(
-    _x9_log: None, persona: str
+    _admission_log: None, persona: str
 ) -> None:
     first = H._capture_uncached(persona, 1)
     second = H._capture_uncached(persona, 1)
@@ -647,7 +647,7 @@ def test_chord_grammar_unchanged_and_surface_tuple_complete() -> None:
     assert PersonaPromptBuilder._IO_CONTRACT_SURFACES == IO_SURFACE_NAMES
 
 
-def test_delegated_chain_unchanged(_x9_log: None) -> None:
+def test_delegated_chain_unchanged(_admission_log: None) -> None:
     record = _capture("analyst", 1)
     assert record["delegated"] is True
     assert record["actor_echo"] == "analyst@1.0.0"
@@ -656,7 +656,7 @@ def test_delegated_chain_unchanged(_x9_log: None) -> None:
 
 
 def test_capture_hermetic_to_provider_environment(
-    _x9_log: None, monkeypatch: pytest.MonkeyPatch
+    _admission_log: None, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setenv("OLLAMA_ENDPOINT", "http://localhost:11434/api/generate")
     monkeypatch.setenv("OLLAMA_MODEL", "some-model")
@@ -671,7 +671,7 @@ def test_capture_hermetic_to_provider_environment(
     assert hermetic_capture["prompt"] == baseline_capture["prompt"]
 
 
-def test_infrastructure_surfaces_absent_from_prompt_body(_x9_log: None) -> None:
+def test_infrastructure_surfaces_absent_from_prompt_body(_admission_log: None) -> None:
     record = _capture("analyst", 2)
     prompt = record["prompt"]
     for surface in ('"execution_id"', '"request_id"', '"routing_metadata"'):

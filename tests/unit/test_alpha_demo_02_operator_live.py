@@ -375,18 +375,29 @@ def test_ws_subscription_delivers_real_started_event(operator_env) -> None:
 
 def test_presence_health_derived_from_real_state(operator_env) -> None:
     """WP3.3: node health counts derive from actual health status; the
-    fabricated avg_response_time_ms constant is gone."""
+    fabricated avg_response_time_ms constant is gone.
+
+    AL3-WP-2 (B-1/R-12): health values without a HEALTHY/DEGRADED/
+    UNHEALTHY producer (e.g. a fresh runtime still INITIALIZING) are
+    bucketed as unknown_nodes — never folded into unhealthy."""
     client, runtime, _ = operator_env
     response = client.get("/api/presence/health")
     assert response.status_code == 200
     body = response.json()
     assert "avg_response_time_ms" not in body
     assert body["total_nodes"] == len(runtime.cluster_membership)
-    # Single-node standalone runtime with a non-started health state:
-    # the local node is healthy only if the runtime health says so.
-    expected_healthy = 1 if runtime.health_status.value == "healthy" else 0
-    assert body["healthy_nodes"] == expected_healthy
-    assert body["unhealthy_nodes"] == body["total_nodes"] - expected_healthy
+    # Single-node standalone runtime: exactly one bucket is occupied by the
+    # real local health value; the rest are zero. Unknown stays unknown.
+    health = runtime.health_status.value
+    expected = {
+        "healthy_nodes": 1 if health == "healthy" else 0,
+        "degraded_nodes": 1 if health == "degraded" else 0,
+        "unhealthy_nodes": 1 if health == "unhealthy" else 0,
+    }
+    for key, value in expected.items():
+        assert body[key] == value
+    assert body["unknown_nodes"] == 1 - sum(expected.values())
+    assert sum(expected.values()) + body["unknown_nodes"] == body["total_nodes"]
 
 
 def test_presence_observability_drops_fabricated_metrics(operator_env) -> None:

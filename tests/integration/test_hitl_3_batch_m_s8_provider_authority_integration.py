@@ -8,7 +8,7 @@ provider-invoker authority retirement the system still works as a whole:
   delegation response envelope) — re-proven post-retirement;
 - the authoritative X.9-gated provider path
   (``chorais.runtime.provider_runtime.invoke_provider``) remains functional
-  and stable post-retirement, and the X.9 gate still blocks unauthorised
+  and stable post-retirement, and the admission gate still blocks unauthorised
   providers loudly;
 - the live provider-consumer chain (``ProviderInvocationEngine``) imports
   cleanly;
@@ -31,7 +31,7 @@ from chorais.cli.main import main
 from chorais.runtime.errors import ProviderInvocationRuntimeError
 from chorais.runtime.provider_runtime import invoke_provider
 
-from tests.x9.suite._x9_suite_helpers import build_execution_context
+from tests.admission.suite._admission_suite_helpers import build_execution_context
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -143,7 +143,7 @@ class TestBridgeEndToEndPostRetirement:
 
 
 class TestAuthoritativeProviderPathFunctional:
-    def test_x9_gated_invoke_provider_happy_path_is_stable(
+    def test_admission_gated_invoke_provider_happy_path_is_stable(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         monkeypatch.setattr(
@@ -166,7 +166,7 @@ class TestAuthoritativeProviderPathFunctional:
 
         assert outputs[0] == outputs[1] == "ok"
 
-    def test_x9_gate_blocks_unauthorised_providers_loudly(self) -> None:
+    def test_admission_gate_blocks_unauthorised_providers_loudly(self) -> None:
         context = build_execution_context(
             provider_name="blocked-provider", allowlist=["allowed-provider"]
         )
@@ -174,7 +174,7 @@ class TestAuthoritativeProviderPathFunctional:
 
         with pytest.raises(
             ProviderInvocationRuntimeError,
-            match=r"X\.9 enforcement blocked provider",
+            match=r"admission gate blocked provider",
         ):
             invoke_provider(
                 context, "blocked-provider", {"model": "m", "prompt": "hello"}

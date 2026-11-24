@@ -64,7 +64,7 @@ from typing import TYPE_CHECKING, Any, Callable, Iterable, Literal
 
 import bcrypt
 import yaml
-from fastapi import APIRouter, HTTPException, Request, WebSocket
+from fastapi import APIRouter, Depends, HTTPException, Request, WebSocket
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -900,6 +900,11 @@ def build_auth_router(
     between login-endpoint and middleware cookie flags in the source estate
     is structurally impossible here because both read the same policy."""
 
+    # AL3-WP-2 (DEMO-AL:3, A-1): /auth/me declares its permission from the
+    # canonical map (same constants, WS3-AC-1 parity). Local import keeps
+    # the module import graph unchanged for login/logout mechanics.
+    from .authorisation import Permission, require_permission
+
     router = APIRouter(prefix="/auth")
     sp = policy.session
 
@@ -969,7 +974,15 @@ def build_auth_router(
         response.delete_cookie(key=sp.csrf_cookie_name, path="/")
         return response
 
-    @router.get("/me", response_model=MeResponse)
+    @router.get(
+        "/me",
+        response_model=MeResponse,
+        # AL3-WP-2 (DEMO-AL:3, A-1): declared from the SAME published map as
+        # every other operator route (WS3-AC-1/AC-5 parity). The map entry
+        # ("GET", "/auth/me") -> READ is authoritative; this dependency makes
+        # the enforcement inspectable alongside the classification.
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
     async def me(request: Request) -> MeResponse:
         session = getattr(request.state, "session", None)
         if session is None:

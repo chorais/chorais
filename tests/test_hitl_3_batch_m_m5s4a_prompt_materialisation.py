@@ -352,10 +352,10 @@ def _recapture(persona: str, question_no: int) -> dict[str, Any]:
 
 
 @pytest.fixture()
-def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+def _admission_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "chorais.execution.x9_enforcement_runtime._X9_SESSION_LOG_PATH",
-        tmp_path / "x9-m5s4a.md",
+        "chorais.execution.admission_runtime._ADMISSION_LOG_PATH",
+        tmp_path / "admission-m5s4a.md",
     )
 
 
@@ -388,7 +388,7 @@ def test_audit_corpus_matches_standard_library() -> None:
 @pytest.mark.parametrize("persona", sorted(EXPECTED_PERSONAS))
 @pytest.mark.parametrize("question_no", BASELINE_QUESTIONS)
 def test_prompt_capture_materialises_and_carries_lineage(
-    _x9_log: None, persona: str, question_no: int
+    _admission_log: None, persona: str, question_no: int
 ) -> None:
     """AC-A1/A2/A3/A5 + carriage evidence for one (persona, question) pair."""
     record = _capture(persona, question_no)
@@ -426,7 +426,7 @@ def test_prompt_capture_materialises_and_carries_lineage(
 
 @pytest.mark.parametrize("question_no", BASELINE_QUESTIONS)
 def test_prompt_capture_determinism_representative(
-    _x9_log: None, question_no: int
+    _admission_log: None, question_no: int
 ) -> None:
     """AC-A4 (representative): repeated capture yields byte-identical prompts.
 
@@ -456,7 +456,7 @@ def test_prompt_capture_determinism_representative(
 
 
 def test_capture_hermetic_to_provider_environment(
-    _x9_log: None, monkeypatch: pytest.MonkeyPatch
+    _admission_log: None, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """AC-A10: provider environment variables cannot influence materialisation.
 
@@ -472,7 +472,7 @@ def test_capture_hermetic_to_provider_environment(
     assert hermetic["prompt"] == canonical["prompt"]
 
 
-def test_query_lineage_canonical_chain(_x9_log: None) -> None:
+def test_query_lineage_canonical_chain(_admission_log: None) -> None:
     """AC-A5: query -> user_intent -> builder query -> rendered query."""
     question = QUESTIONS[2]
     record = _capture("analyst", 2)

@@ -13,7 +13,7 @@ from chorais.providers.adapter import (
     ProviderResponse,
 )
 from chorais.providers.models import ProviderSignal
-from chorais.execution.x9_enforcement_runtime import run_x9_gate_with_session_log
+from chorais.execution.admission_runtime import run_admission_gate_with_decision_log
 from chorais.runtime.context import ExecutionContext, declaration_aliases_for, declaration_config_for
 from chorais.runtime.errors import (
     TypedProviderError,
@@ -30,7 +30,7 @@ def _as_mapping(value: Any) -> dict[str, Any]:
     return value if isinstance(value, dict) else {}
 
 
-def _build_x9_provider_metadata(context: ExecutionContext, request: dict[str, Any]) -> dict[str, Any]:
+def _build_admission_provider_metadata(context: ExecutionContext, request: dict[str, Any]) -> dict[str, Any]:
     metadata: dict[str, Any] = {}
     context_metadata = _as_mapping(getattr(context, "metadata", {}))
     governance_metadata = _as_mapping(context_metadata.get("governanceMetadata"))
@@ -287,22 +287,22 @@ def invoke_provider(context: ExecutionContext, provider: str, request: dict[str,
             context_snapshot=context_snapshot_from_context(context),
         )
 
-    x9_result = run_x9_gate_with_session_log(
+    admission_result = run_admission_gate_with_decision_log(
         call_site="provider",
         category="providers",
         entry_name=provider,
-        metadata=_build_x9_provider_metadata(context, request),
+        metadata=_build_admission_provider_metadata(context, request),
         extra_context={
             "persona_id": str(context.persona_id or ""),
             "requested_provider": provider,
         },
     )
-    if not x9_result.allowed:
-        context.provider_info.setdefault("x9_enforcement_diagnostics", []).extend(
-            list(x9_result.diagnostics)
+    if not admission_result.allowed:
+        context.provider_info.setdefault("admission_enforcement_diagnostics", []).extend(
+            list(admission_result.diagnostics)
         )
         raise ProviderInvocationRuntimeError(
-            f"X.9 enforcement blocked provider '{provider}': {x9_result.reason}",
+            f"admission gate blocked provider '{provider}': {admission_result.reason}",
             context_snapshot=context_snapshot_from_context(context),
         )
 

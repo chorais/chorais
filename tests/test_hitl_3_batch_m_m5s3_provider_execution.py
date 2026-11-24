@@ -223,10 +223,10 @@ def _executor(hub: Any) -> PersonaExecutor:
 
 
 @pytest.fixture()
-def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+def _admission_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "chorais.execution.x9_enforcement_runtime._X9_SESSION_LOG_PATH",
-        tmp_path / "x9-m5s3.md",
+        "chorais.execution.admission_runtime._ADMISSION_LOG_PATH",
+        tmp_path / "admission-m5s3.md",
     )
 
 
@@ -319,7 +319,7 @@ class TestProviderTransportUnit:
         )
 
     def test_transport_builds_canonical_provider_request(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -381,7 +381,7 @@ class TestProviderTransportUnit:
         }
 
     def test_transport_response_is_isolated_from_provider_response(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -414,7 +414,7 @@ class TestProviderTransportUnit:
         assert result["metadata"] == {"m": {"inner": 1}}
 
     def test_cr08_gate_refuses_ungoverned_artefact_before_execution(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -439,7 +439,7 @@ class TestProviderTransportUnit:
             transport(artefact)
 
     def test_routing_drift_fails_loudly_before_execution(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -464,7 +464,7 @@ class TestProviderTransportUnit:
             transport(artefact)
 
     def test_replay_echo_drift_fails_loudly_before_execution(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -548,7 +548,7 @@ class TestResponseInterpretationUnit:
 
 class TestGoldenProviderBackedDelegation:
     def test_full_chain_returns_real_provider_mediated_response(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         capture = _EnvelopeCapture()
         capture.install(monkeypatch)
@@ -583,7 +583,7 @@ class TestGoldenProviderBackedDelegation:
         assert response_payload["outputs"]["output"] == result.output
 
     def test_delegated_execution_records_host_provider_info(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -601,7 +601,7 @@ class TestGoldenProviderBackedDelegation:
         assert context.provider_info["last_response_metadata"] == {"deterministic": True}
 
     def test_in_process_adapter_authority_untouched_by_delegation(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -621,7 +621,7 @@ class TestGoldenProviderBackedDelegation:
         assert hub.runtime_backend.call_count == 1
 
     def test_response_envelope_deterministic_for_fixed_inputs(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         capture = _EnvelopeCapture()
         capture.install(monkeypatch)
@@ -645,7 +645,7 @@ class TestGoldenProviderBackedDelegation:
 
     @pytest.mark.parametrize("stdlib_persona", ["analyst", "creative", "strategist"])
     def test_stdlib_personas_execute_end_to_end(
-        self, _x9_log: None, stdlib_persona: str
+        self, _admission_log: None, stdlib_persona: str
     ) -> None:
         # AC-9: representative standard-library personas materialise through
         # the stdlib resolver (empty hub personas -> stdlib fallback) and
@@ -670,7 +670,7 @@ class TestGoldenProviderBackedDelegation:
 
 class TestModeBStubPath:
     def test_transportless_delegation_keeps_prompt_producing_stub(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -703,7 +703,7 @@ class TestModeBStubPath:
 
 class TestDarkProviderExecution:
     def test_provider_absence_fails_loudly(
-        self, _x9_log: None, tmp_path: Any
+        self, _admission_log: None, tmp_path: Any
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -715,7 +715,7 @@ class TestDarkProviderExecution:
         assert excinfo.value.__cause__ is not None
 
     def test_backend_failure_surfaces_loudly(
-        self, _x9_log: None, tmp_path: Any
+        self, _admission_log: None, tmp_path: Any
     ) -> None:
         class _FailingBackend:
             def capabilities(self) -> Any:
@@ -735,7 +735,7 @@ class TestDarkProviderExecution:
         assert excinfo.value.__cause__ is not None
 
     def test_malformed_provider_response_fails_loudly(
-        self, _x9_log: None, tmp_path: Any
+        self, _admission_log: None, tmp_path: Any
     ) -> None:
         class _DictReturningBackend:
             """Backend violating the typed contract (strict_response gate)."""
@@ -757,7 +757,7 @@ class TestDarkProviderExecution:
         assert excinfo.value.__cause__ is not None
 
     def test_ungoverned_context_refuses_delegated_provider_execution(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -774,7 +774,7 @@ class TestDarkProviderExecution:
         assert hub.runtime_backend.call_count == 0
 
     def test_governance_allowlist_mismatch_blocks_before_provider(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -791,7 +791,7 @@ class TestDarkProviderExecution:
 
         from chorais.runtime.errors import PersonaProviderError
 
-        with pytest.raises(PersonaProviderError, match="X.9 enforcement blocked"):
+        with pytest.raises(PersonaProviderError, match="admission gate blocked"):
             executor.execute(_persona_ir(), {"query": QUERY}, blocked)
 
         assert hub.runtime_backend.call_count == 0

@@ -58,11 +58,11 @@ def ensure_canonical_governance_metadata(payload: Mapping[str, Any], *, context:
     }
 
 
-# Fields the X.9 execution-context governance envelope consumes on the runtime
+# Fields the admission execution-context governance envelope consumes on the runtime
 # provider seams — both derivation sites mirror this tuple
-# (runtime/persona_executor.py::_build_x9_persona_provider_metadata and
-# runtime/provider_runtime.py::_build_x9_provider_metadata).
-X9_CONTEXT_ENVELOPE_FIELDS: tuple[str, ...] = (
+# (runtime/persona_executor.py::_build_admission_persona_provider_metadata and
+# runtime/provider_runtime.py::_build_admission_provider_metadata).
+ADMISSION_CONTEXT_ENVELOPE_FIELDS: tuple[str, ...] = (
     "governance_schema_version",
     "governanceId",
     "governance_profile_id",
@@ -74,7 +74,7 @@ def build_context_governance_envelope(
     governance_decoration: Mapping[str, Any],
 ) -> dict[str, Any] | None:
     """N2 production governance ingress: project an authored governance
-    decoration onto the X.9 execution-context envelope shape.
+    decoration onto the admission execution-context envelope shape.
 
     Batch N ruling (2026-10-06): authoring is opt-in at the
     production-decorated seam — the delegated execution path, which already
@@ -82,11 +82,11 @@ def build_context_governance_envelope(
     names (never legacy governance fields) and requires an authoritative
     ``governance_schema_version``; without one it returns None (no authoring)
     so the CR-08 refusal for ungoverned artefacts stays loud. Enforcement
-    itself remains with the X.9 gate (single enforcement authority) — this
+    itself remains with the admission gate (single enforcement authority) — this
     builder never upgrades or invents governance content.
     """
     envelope: dict[str, Any] = {}
-    for field in X9_CONTEXT_ENVELOPE_FIELDS:
+    for field in ADMISSION_CONTEXT_ENVELOPE_FIELDS:
         value = governance_decoration.get(field)
         if value is not None and str(value).strip():
             envelope[field] = str(value).strip()

@@ -99,11 +99,11 @@ class RuntimeExecutionContract:
     entrypointRequiresCanonicalRuntimeSteps: bool = True
     personaClusterTransitionsDeclarativeOnly: bool = True
     providerPipeRefsOpaqueExecutionEdges: bool = True
-    enforcementDeferredToX9: bool = True
+    enforcementDeferredToAdmission: bool = True
 
 
 class RuntimeExecutionContractProtocol(Protocol):
-    """X.8.18 protocol placeholder for future X.9.x contract consumers."""
+    """X.8.18 protocol placeholder for future admission contract consumers."""
 
     executionSpec: StepExecutionSpec
     errorSpec: RuntimeErrorPropagationSpec

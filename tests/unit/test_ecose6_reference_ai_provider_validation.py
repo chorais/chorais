@@ -377,27 +377,27 @@ class TestDV4LiveInvocation:
 # ---------------------------------------------------------------------------
 
 
-class TestX9GovernanceGate:
-    def test_x9_blocks_provider_outside_persona_allowlist(self) -> None:
+class TestAdmissionGovernanceGate:
+    def test_admission_blocks_provider_outside_persona_allowlist(self) -> None:
         hub = build_runtime_hub()
         hub.providers.register(MOCK_PROVIDER, MockProviderAdapter(default_output="x"))
-        context = _context(hub, "exec-ecose6-x9-1")
+        context = _context(hub, "exec-ecose6-admission-1")
         context.metadata["governanceMetadata"] = {
             "governance_schema_version": "chorais-governance:1.0.0",
             "governanceId": "ecose6-gov-1",
             "provider_allowlist": ["some-other-provider"],
         }
-        with pytest.raises(ProviderInvocationRuntimeError, match="X.9 enforcement blocked"):
+        with pytest.raises(ProviderInvocationRuntimeError, match="admission gate blocked"):
             invoke_provider(
                 context, MOCK_PROVIDER, _request(MOCK_PROVIDER, "mock-model", LIVE_PROMPT)
             )
 
-    def test_x9_allows_provider_inside_persona_allowlist(self) -> None:
+    def test_admission_allows_provider_inside_persona_allowlist(self) -> None:
         hub = build_runtime_hub()
         hub.providers.register(
             MOCK_PROVIDER, MockProviderAdapter(default_output="allowlisted")
         )
-        context = _context(hub, "exec-ecose6-x9-2")
+        context = _context(hub, "exec-ecose6-admission-2")
         context.metadata["governanceMetadata"] = {
             "governance_schema_version": "chorais-governance:1.0.0",
             "governanceId": "ecose6-gov-2",

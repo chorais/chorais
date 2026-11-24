@@ -76,10 +76,10 @@ DIRECTIVE_TEXT: dict[int, str] = {
 
 
 @pytest.fixture()
-def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+def _admission_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "chorais.execution.x9_enforcement_runtime._X9_SESSION_LOG_PATH",
-        tmp_path / "x9-m5s4a-ext.md",
+        "chorais.execution.admission_runtime._ADMISSION_LOG_PATH",
+        tmp_path / "admission-m5s4a-ext.md",
     )
 
 
@@ -97,7 +97,7 @@ def test_extension_corpus_matches_directive() -> None:
 @pytest.mark.parametrize("persona", PERSONAS)
 @pytest.mark.parametrize("question_no", EXTENSION_QUESTIONS)
 def test_prompt_capture_materialises_and_carries_lineage(
-    _x9_log: None, persona: str, question_no: int
+    _admission_log: None, persona: str, question_no: int
 ) -> None:
     """AC-Q6-1/2 + carriage evidence for one (persona, extension question)."""
     record = H._capture(persona, question_no)
@@ -126,7 +126,7 @@ def test_prompt_capture_materialises_and_carries_lineage(
 
 @pytest.mark.parametrize("question_no", EXTENSION_QUESTIONS)
 def test_prompt_capture_determinism_representative(
-    _x9_log: None, question_no: int
+    _admission_log: None, question_no: int
 ) -> None:
     """AC-Q6-3 (representative): repeated capture is byte-identical.
 
@@ -154,7 +154,7 @@ def test_prompt_capture_determinism_representative(
 
 
 def test_capture_hermetic_to_provider_environment(
-    _x9_log: None, monkeypatch: pytest.MonkeyPatch
+    _admission_log: None, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """AC-Q6-8: provider environment variables cannot influence materialisation."""
     monkeypatch.setenv("OLLAMA_ENDPOINT", "http://localhost:11434/api/generate")
@@ -165,7 +165,7 @@ def test_capture_hermetic_to_provider_environment(
     assert hermetic["prompt"] == canonical["prompt"]
 
 
-def test_query_lineage_canonical_chain(_x9_log: None) -> None:
+def test_query_lineage_canonical_chain(_admission_log: None) -> None:
     """AC-Q6-7 corollary: query -> user_intent -> builder query -> rendered query."""
     question = QUESTIONS[7]
     record = H._capture("analyst", 7)

@@ -548,8 +548,8 @@ class TestDelegatedEnvelopeIntegration:
         assertions below are unchanged.
         """
         monkeypatch.setattr(
-            "chorais.execution.x9_enforcement_runtime._X9_SESSION_LOG_PATH",
-            tmp_path / "x9-m5s2.md",
+            "chorais.execution.admission_runtime._ADMISSION_LOG_PATH",
+            tmp_path / "admission-m5s2.md",
         )
         hub = _DelegationHub()
         hub.personas.register("DelegatedAnalyst@1.0.0", _hub_persona())

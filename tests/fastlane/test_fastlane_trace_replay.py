@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from tests.fastlane._fastlane_helpers import run_golden_bundle, run_x9_dark_bundle
+from tests.fastlane._fastlane_helpers import run_golden_bundle, run_admission_dark_bundle
 
 
 def test_fastlane_trace_order_and_replay_alignment() -> None:
@@ -13,7 +13,7 @@ def test_fastlane_trace_order_and_replay_alignment() -> None:
 
 
 def test_fastlane_trace_contains_enforcement_and_legacy_diagnostics() -> None:
-    dark = run_x9_dark_bundle("X9.E003")
+    dark = run_admission_dark_bundle("X9.E003")
 
     assert dark.payload["enforcement_decisions"][0]["enforcement_code"] == "X9.E003"
     assert dark.payload["enforcement_diagnostics"][0]["code"] == "X9.E003"

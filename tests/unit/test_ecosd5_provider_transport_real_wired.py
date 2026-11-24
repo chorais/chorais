@@ -202,7 +202,7 @@ class TestECOSD5RealWiredProviderPath:
             == payload["replay_metadata"]["delegation_identity"]
         )
         # CLI D-5 posture: the empty governance contract is carried as-is;
-        # the X.9 gate (ungoverned metadata → allowed) remained the
+        # the admission gate (ungoverned metadata → allowed) remained the
         # enforcement instrument inside invoke_provider.
         assert call_metadata["governance_contract"] == {}
 
@@ -419,7 +419,7 @@ class TestECOSD5SubstrateGates:
     def test_cli_transport_executes_without_governance_carriage_requirement(self) -> None:
         # CLI Mode B posture (AD-ECOS-D-5-CS-01): the explicit operator-facing
         # --provider invocation is the authorisation; the empty contract is
-        # carried as-is and the X.9 gate remains the enforcement instrument.
+        # carried as-is and the admission gate remains the enforcement instrument.
         # Execution proceeds through the REAL pipeline (real hub → real
         # registered adapter → real invoke_provider).
         hub, adapter = _real_hub_with_mock()

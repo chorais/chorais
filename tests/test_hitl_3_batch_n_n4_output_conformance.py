@@ -226,10 +226,10 @@ def _executor(hub: Any) -> PersonaExecutor:
 
 
 @pytest.fixture()
-def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+def _admission_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "chorais.execution.x9_enforcement_runtime._X9_SESSION_LOG_PATH",
-        tmp_path / "x9-n4-conformance.md",
+        "chorais.execution.admission_runtime._ADMISSION_LOG_PATH",
+        tmp_path / "admission-n4-conformance.md",
     )
 
 
@@ -426,7 +426,7 @@ class TestGovernanceEnvelopeUnit:
 
 
 class TestGovernanceCarriageConformance:
-    def test_delegated_carriage_conforms_end_to_end(self, _x9_log: None) -> None:
+    def test_delegated_carriage_conforms_end_to_end(self, _admission_log: None) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
         executor = _executor(hub)
@@ -461,7 +461,7 @@ class TestGovernanceCarriageConformance:
 
 
 class TestDarkMalformedResponseHandling:
-    def test_malformed_provider_backend_fails_loudly(self, _x9_log: None) -> None:
+    def test_malformed_provider_backend_fails_loudly(self, _admission_log: None) -> None:
         # m5s3 TestDarkProviderExecution precedent (L722-742), replayed on the
         # current (post-N1/N2) production path: a backend violating the typed
         # contract fails loudly through the delegated seam.

@@ -36,11 +36,11 @@ from unittest.mock import patch
 import pytest
 from chord.ir.types import BooleanIR, ListIR, MapIR, NumberIR, PersonaEffectiveIR, StringIR
 from cognition.engine.contracts import PersonaModel as EnginePersonaModel
-from chorais.execution.x9_enforcement_contract import X9_AUTHORIZATION_CODE
-from chorais.execution.x9_enforcement_runtime import (
-    begin_x9_trace_collection,
-    end_x9_trace_collection,
-    get_x9_trace_snapshot,
+from chorais.execution.admission_contract import ADMISSION_AUTHORIZATION_CODE
+from chorais.execution.admission_runtime import (
+    begin_admission_trace_collection,
+    end_admission_trace_collection,
+    get_admission_trace_snapshot,
 )
 from chorais.governance_metadata_family import (
     CANONICAL_GOVERNANCE_SCHEMA_VERSION,
@@ -234,10 +234,10 @@ def _executor(hub: Any) -> PersonaExecutor:
 
 
 @pytest.fixture()
-def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+def _admission_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "chorais.execution.x9_enforcement_runtime._X9_SESSION_LOG_PATH",
-        tmp_path / "x9-n2-ingress.md",
+        "chorais.execution.admission_runtime._ADMISSION_LOG_PATH",
+        tmp_path / "admission-n2-ingress.md",
     )
 
 
@@ -256,19 +256,19 @@ def _provider_decisions(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
 
 class TestIngressAuthoring:
     def test_decorated_persona_authors_context_governance_envelope(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
         executor = _executor(hub)
         context = _runtime_context()
 
-        begin_x9_trace_collection(trace_envelope_ref="trace:n2:ingress-authoring")
+        begin_admission_trace_collection(trace_envelope_ref="trace:n2:ingress-authoring")
         try:
             result = executor.execute(_governed_persona_ir(), {"query": QUERY}, context)
         finally:
-            snapshot = get_x9_trace_snapshot()
-            end_x9_trace_collection()
+            snapshot = get_admission_trace_snapshot()
+            end_admission_trace_collection()
 
         assert result.provider_metadata["delegated"] is True
 
@@ -312,7 +312,7 @@ class TestIngressAuthoring:
 
 
 class TestIngressPreservation:
-    def test_pre_existing_governance_metadata_is_preserved(self, _x9_log: None) -> None:
+    def test_pre_existing_governance_metadata_is_preserved(self, _admission_log: None) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
         executor = _executor(hub)
@@ -335,7 +335,7 @@ class TestIngressPreservation:
 
 class TestIngressFidelity:
     def test_schemaless_decoration_authors_nothing_and_cr08_stays_loud(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register("SchemalessDelegated@1.0.0", _engine_persona_model("SchemalessDelegated@1.0.0"))
@@ -351,7 +351,7 @@ class TestIngressFidelity:
         assert hub.runtime_backend.call_count == 0
 
     def test_undecorated_persona_stays_in_process_and_authors_nothing(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         from chorais.execution.mock_engine import MockProviderBackend, MockProviderRegistry
 
@@ -378,20 +378,20 @@ class TestIngressFidelity:
 
 class TestIngressEnforcement:
     def test_allowlist_blocks_unauthorised_provider_at_provider_gate(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register("RestrictedIngress@1.0.0", _engine_persona_model("RestrictedIngress@1.0.0"))
         executor = _executor(hub)
         context = _runtime_context()
 
-        begin_x9_trace_collection(trace_envelope_ref="trace:n2:allowlist-block")
+        begin_admission_trace_collection(trace_envelope_ref="trace:n2:allowlist-block")
         try:
             with pytest.raises(PersonaExecutionError) as excinfo:
                 executor.execute(_blocked_allowlist_persona_ir(), {"query": QUERY}, context)
         finally:
-            snapshot = get_x9_trace_snapshot()
-            end_x9_trace_collection()
+            snapshot = get_admission_trace_snapshot()
+            end_admission_trace_collection()
 
         # The ingress authored the envelope (schema authorised), then the
         # provider gate enforced the allowlist loudly — ungoverned-default
@@ -399,12 +399,12 @@ class TestIngressEnforcement:
         assert context.metadata["governanceMetadata"]["governanceId"] == "gov-n2-restricted"
         assert "Persona not authorised for provider" in str(excinfo.value)
         assert hub.runtime_backend.call_count == 0
-        diagnostics = context.provider_info.get("x9_enforcement_diagnostics") or []
-        assert any(d.get("code") == X9_AUTHORIZATION_CODE for d in diagnostics)
+        diagnostics = context.provider_info.get("admission_enforcement_diagnostics") or []
+        assert any(d.get("code") == ADMISSION_AUTHORIZATION_CODE for d in diagnostics)
         provider_decisions = _provider_decisions(snapshot)
         assert provider_decisions
         assert provider_decisions[-1]["allowed"] is False
-        assert provider_decisions[-1]["diagnostic_code"] == X9_AUTHORIZATION_CODE
+        assert provider_decisions[-1]["diagnostic_code"] == ADMISSION_AUTHORIZATION_CODE
 
 
 # ---------------------------------------------------------------------------
@@ -414,7 +414,7 @@ class TestIngressEnforcement:
 
 class TestIngressPersistence:
     def test_governance_persists_and_next_persona_gate_is_governed(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -425,12 +425,12 @@ class TestIngressPersistence:
         assert first.provider_metadata["delegated"] is True
         assert hub.runtime_backend.call_count == 1
 
-        begin_x9_trace_collection(trace_envelope_ref="trace:n2:persistence")
+        begin_admission_trace_collection(trace_envelope_ref="trace:n2:persistence")
         try:
             second = executor.execute(_governed_persona_ir(), {"query": QUERY}, context)
         finally:
-            snapshot = get_x9_trace_snapshot()
-            end_x9_trace_collection()
+            snapshot = get_admission_trace_snapshot()
+            end_admission_trace_collection()
 
         # O3 — the authored envelope persisted on the shared context.
         assert context.metadata["governanceMetadata"]["governanceId"] == GOV_ID

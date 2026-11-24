@@ -94,7 +94,7 @@ from chorais.execution.federation_metadata_bridge import (
     record_federation_diagnostics,
     validate_federation_metadata,
 )
-from chorais.execution.x9_enforcement_runtime import run_x9_gate_with_session_log
+from chorais.execution.admission_runtime import run_admission_gate_with_decision_log
 from chorais.core_identity import (
     build_identity_contract,
     compute_identity_hash,
@@ -375,31 +375,31 @@ class RegistryExtensionLoader:
 
             obj = ep.load()
 
-            x9_metadata = _build_x9_discovery_metadata(gate_payload, ep)
-            x9_result = run_x9_gate_with_session_log(
+            admission_metadata = _build_admission_discovery_metadata(gate_payload, ep)
+            admission_result = run_admission_gate_with_decision_log(
                 call_site="discovery",
                 category=category,
                 entry_name=ep.name,
-                metadata=x9_metadata,
+                metadata=admission_metadata,
                 extra_context={"source_type": "entry_point"},
             )
-            if not x9_result.allowed:
+            if not admission_result.allowed:
                 primary = (
-                    dict(x9_result.diagnostics[0])
-                    if x9_result.diagnostics and isinstance(x9_result.diagnostics[0], Mapping)
+                    dict(admission_result.diagnostics[0])
+                    if admission_result.diagnostics and isinstance(admission_result.diagnostics[0], Mapping)
                     else {}
                 )
                 self._boundary_diagnostics.append(
                     {
-                        "code": x9_result.enforcement_code,
+                        "code": admission_result.enforcement_code,
                         "severity": "error",
                         "boundary": "discovery_ingestion",
                         "category": category,
                         "entry_id": ep.name,
-                        "message": str(primary.get("message") or x9_result.reason),
+                        "message": str(primary.get("message") or admission_result.reason),
                         "details": {
-                            "x9_diagnostic": primary,
-                            "x9_diagnostics": list(x9_result.diagnostics),
+                            "admission_diagnostic": primary,
+                            "admission_diagnostics": list(admission_result.diagnostics),
                         },
                     }
                 )
@@ -414,7 +414,7 @@ class RegistryExtensionLoader:
                     RegistryDiscoveryError(
                         entry_point=ep.name,
                         category=category,
-                        cause=RuntimeError(x9_result.reason),
+                        cause=RuntimeError(admission_result.reason),
                     )
                 )
                 return
@@ -740,24 +740,24 @@ class RegistryCategoryLoader:
                 if not isinstance(category, str) or not category:
                     raise TypeError("RegistryProvider.category_name must be a non-empty string")
 
-                x9_metadata = _build_x9_registry_provider_metadata(ep)
-                x9_result = run_x9_gate_with_session_log(
+                admission_metadata = _build_admission_registry_provider_metadata(ep)
+                admission_result = run_admission_gate_with_decision_log(
                     call_site="discovery",
                     category=category,
                     entry_name=ep.name,
-                    metadata=x9_metadata,
+                    metadata=admission_metadata,
                     extra_context={"source_type": "registry_provider"},
                 )
-                if not x9_result.allowed:
+                if not admission_result.allowed:
                     self._boundary_diagnostics.append(
                         {
-                            "code": x9_result.enforcement_code,
+                            "code": admission_result.enforcement_code,
                             "severity": "error",
                             "boundary": "discovery_ingestion",
                             "category": category,
                             "entry_id": ep.name,
-                            "message": x9_result.reason,
-                            "details": {"x9_diagnostics": list(x9_result.diagnostics)},
+                            "message": admission_result.reason,
+                            "details": {"admission_diagnostics": list(admission_result.diagnostics)},
                         }
                     )
                     self._boundary_diagnostics.sort(
@@ -771,7 +771,7 @@ class RegistryCategoryLoader:
                         RegistryDiscoveryError(
                             entry_point=ep.name,
                             category="registry_providers",
-                            cause=RuntimeError(x9_result.reason),
+                            cause=RuntimeError(admission_result.reason),
                         )
                     )
                     continue
@@ -3252,7 +3252,7 @@ def _extract_explicit_governance_metadata(payload: Mapping[str, Any]) -> dict[st
     return dict(ensure_canonical_governance_metadata(raw, context="registry_autodiscovery"))
 
 
-def _build_x9_discovery_metadata(gate_payload: Mapping[str, Any], ep: Any) -> dict[str, Any]:
+def _build_admission_discovery_metadata(gate_payload: Mapping[str, Any], ep: Any) -> dict[str, Any]:
     metadata: dict[str, Any] = {}
     gate_metadata = gate_payload.get("metadata")
     if isinstance(gate_metadata, Mapping):
@@ -3275,7 +3275,7 @@ def _build_x9_discovery_metadata(gate_payload: Mapping[str, Any], ep: Any) -> di
     # Autodiscovery compatibility: only synthesize canonical governance schema
     # metadata for payloads that provide no explicit governance fields at all.
     # If a plugin declares partial governance (for example governanceId without
-    # schema), preserve that payload so X9 dark-path enforcement can reject it.
+    # schema), preserve that payload so admission dark-path enforcement can reject it.
     if not governance_contract:
         governance_contract = {
             "governance_schema_version": CANONICAL_GOVERNANCE_SCHEMA_VERSION,
@@ -3289,8 +3289,8 @@ def _build_x9_discovery_metadata(gate_payload: Mapping[str, Any], ep: Any) -> di
     return metadata
 
 
-def _build_x9_registry_provider_metadata(ep: Any) -> dict[str, Any]:
-    metadata = _build_x9_discovery_metadata({}, ep)
+def _build_admission_registry_provider_metadata(ep: Any) -> dict[str, Any]:
+    metadata = _build_admission_discovery_metadata({}, ep)
     source_uri = str(getattr(ep, "value", "") or "")
     if source_uri:
         metadata.setdefault("source_uri", source_uri)

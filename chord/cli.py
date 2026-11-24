@@ -83,7 +83,14 @@ def _build_parser() -> argparse.ArgumentParser:
             "\n"
             "Environment Variables:\n"
             "  CHORAIS_OUTPUT_FORMAT  Set default output format (text, json, yaml).\n"
-            "                         CLI --output flag takes precedence."
+            "                         A command's --output flag takes precedence.\n"
+            "                         Note: chord run and chord test do not consume\n"
+            "                         --output / CHORAIS_OUTPUT_FORMAT (run emits\n"
+            "                         canonical runtime JSON; test reports are fixed).\n"
+            "                         The global --envelope-version / --namespace /\n"
+            "                         --output-format flags are shared with the\n"
+            "                         chorais CLI; within chord commands they are\n"
+            "                         accepted but not consumed."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -116,7 +123,10 @@ def _build_parser() -> argparse.ArgumentParser:
     run_parser.add_argument(
         "--output",
         choices=["text", "json", "yaml"],
-        help="Output format (text, json, yaml). Overrides CHORAIS_OUTPUT_FORMAT.",
+        help=(
+            "Reserved. Not consumed by chord run — run output is canonical "
+            "runtime JSON."
+        ),
     )
 
     # Test command
@@ -167,7 +177,10 @@ def _build_parser() -> argparse.ArgumentParser:
     test_parser.add_argument(
         "--output",
         choices=["text", "json", "yaml"],
-        help="Output format (text, json, yaml). Overrides CHORAIS_OUTPUT_FORMAT.",
+        help=(
+            "Reserved. Not consumed by chord test — the test-runner report "
+            "format is fixed."
+        ),
     )
 
     # Visualise command (NEW)

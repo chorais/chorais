@@ -52,10 +52,10 @@ from unittest.mock import patch
 import pytest
 from chord.ir.types import BooleanIR, ListIR, MapIR, NumberIR, PersonaEffectiveIR, StringIR
 from cognition.engine.contracts import PersonaModel as EnginePersonaModel
-from chorais.execution.x9_enforcement_runtime import (
-    begin_x9_trace_collection,
-    end_x9_trace_collection,
-    get_x9_trace_snapshot,
+from chorais.execution.admission_runtime import (
+    begin_admission_trace_collection,
+    end_admission_trace_collection,
+    get_admission_trace_snapshot,
 )
 from chorais.governance_metadata_family import CANONICAL_GOVERNANCE_SCHEMA_VERSION
 from chorais.providers.completion_handoff import (
@@ -286,10 +286,10 @@ def _executor(hub: Any) -> PersonaExecutor:
 
 
 @pytest.fixture()
-def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+def _admission_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "chorais.execution.x9_enforcement_runtime._X9_SESSION_LOG_PATH",
-        tmp_path / "x9-n6-handoff-contract.md",
+        "chorais.execution.admission_runtime._ADMISSION_LOG_PATH",
+        tmp_path / "admission-n6-handoff-contract.md",
     )
 
 
@@ -505,19 +505,19 @@ class TestBridgeCarriage:
 
 class TestDelegatedChainGolden:
     def test_governed_delegated_crossing_carries_full_family(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub, wrapper, wire_calls = _wired_hub_with_production_backend(INERT_ENDPOINT)
         hub.personas.register(ACTOR, _engine_persona_model())
         executor = _executor(hub)
         context = _runtime_context()
 
-        begin_x9_trace_collection(trace_envelope_ref="trace:n6:golden")
+        begin_admission_trace_collection(trace_envelope_ref="trace:n6:golden")
         try:
             result = executor.execute(_governed_persona_ir(max_tokens=128), {"query": QUERY}, context)
         finally:
-            snapshot = get_x9_trace_snapshot()
-            end_x9_trace_collection()
+            snapshot = get_admission_trace_snapshot()
+            end_admission_trace_collection()
 
         # Delegated crossing succeeded through the production transport.
         assert result.provider_metadata["delegated"] is True
@@ -558,7 +558,7 @@ class TestDelegatedChainGolden:
         )
 
     def test_complete_crossing_carries_complete_status(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         calls: list[dict[str, Any]] = []
         poster = _n6_poster(
@@ -634,7 +634,7 @@ class _StubDelegationHub:
 
 
 class TestAbsenceSemantics:
-    def test_source_less_crossing_carries_no_completion_fields(self, _x9_log: None) -> None:
+    def test_source_less_crossing_carries_no_completion_fields(self, _admission_log: None) -> None:
         hub = _StubDelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
         executor = _executor(hub)
@@ -648,7 +648,7 @@ class TestAbsenceSemantics:
         assert family_present == set()
 
     def test_s4_integration_exact_shape_is_preserved_for_stub_backends(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         # Positive guard for the S4 integration exact-shape assertion
         # (tests/integration/test_hitl_3_batch_m_s4_determinism_identity_integration.py
@@ -745,7 +745,7 @@ class TestConsumerProducerContract:
 
 
 class TestDarkHandoff:
-    def test_transport_failure_is_loud_never_fabricated(self, _x9_log: None) -> None:
+    def test_transport_failure_is_loud_never_fabricated(self, _admission_log: None) -> None:
         def _boom(body: dict[str, Any]) -> dict[str, Any]:
             raise RuntimeError("connection refused")
 
@@ -784,7 +784,7 @@ def _remote_reachable() -> bool:
 )
 class TestLiveProviderValidation:
     def test_live_delegated_crossing_carries_real_completion_state(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         registry = ProviderRegistry()
         transport = _RecordingNetworkTransport(LIVE_ENDPOINT, timeout_seconds=600.0)
@@ -797,13 +797,13 @@ class TestLiveProviderValidation:
         executor = _executor(hub)
         context = _runtime_context()
 
-        begin_x9_trace_collection(trace_envelope_ref="trace:n6:live")
+        begin_admission_trace_collection(trace_envelope_ref="trace:n6:live")
         try:
             result = executor.execute(
                 _governed_persona_ir(max_tokens=128), {"query": QUERY}, context
             )
         finally:
-            end_x9_trace_collection()
+            end_admission_trace_collection()
 
         # One real backend call; the wire body carries the ratified pattern.
         assert len(wrapper.requests) == 1

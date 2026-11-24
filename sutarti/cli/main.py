@@ -145,15 +145,21 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     exec_parser.add_argument(
         "--persona",
-        help="Persona to use for execution",
+        help=(
+            "Persona to record for the execution (echoed in the result; "
+            "not yet consumed by the runtime execution pathway)"
+        ),
     )
     exec_parser.add_argument(
         "--scenario",
-        help="Scenario/scena to use",
+        help=(
+            "Scenario/scena to record for the execution (echoed in the "
+            "result; not yet consumed by the runtime execution pathway)"
+        ),
     )
     exec_parser.add_argument(
         "--query",
-        help="Query or input for execution",
+        help="Query or input for execution (passed to the executed Chord program)",
     )
     
     # 5. sutarti registry snapshot

@@ -40,7 +40,7 @@ from chorais.scena.ast import ScenaAST
 from chorais.scena.canonicalisation.api import canonicalise
 from chorais.scena.expansion.api import expand_scena
 from chorais.scena.validation.api import validate_scena
-from tests.fastlane._fastlane_helpers import digest, run_x8_conformance_report, run_x9_golden_report
+from tests.fastlane._fastlane_helpers import digest, run_x8_conformance_report, run_admission_golden_report
 
 ROOT = Path(__file__).resolve().parents[2]
 GOLDEN_ROOT = ROOT / "tests" / "golden"
@@ -121,7 +121,7 @@ def _project_artifacts() -> dict[str, object]:
     pipeline = _run_unified_pipeline(source, filename=str(source_path))
 
     x8 = run_x8_conformance_report()
-    _x9_payload, x9_replay, x9_report = run_x9_golden_report()
+    _admission_payload, admission_replay, admission_report = run_admission_golden_report()
 
     return {
         "canonical_scena": {
@@ -169,19 +169,19 @@ def _project_artifacts() -> dict[str, object]:
             "summary_hash": x8.get("summary_hash"),
             "fingerprint": digest(x8),
         },
-        "x9_replay_log": {
-            "decision_count": len(x9_replay.get("enforcement_decisions") or []),
-            "diagnostic_count": len(x9_replay.get("enforcement_diagnostics") or []),
+        "admission_replay_log": {
+            "decision_count": len(admission_replay.get("enforcement_decisions") or []),
+            "diagnostic_count": len(admission_replay.get("enforcement_diagnostics") or []),
             "decision_codes": sorted(
-                {item.get("enforcement_code") for item in (x9_replay.get("enforcement_decisions") or [])}
+                {item.get("enforcement_code") for item in (admission_replay.get("enforcement_decisions") or [])}
             ),
-            "fingerprint": digest(x9_replay),
+            "fingerprint": digest(admission_replay),
         },
-        "x9_conformance_report": {
-            "schema_version": x9_report.get("schema_version"),
-            "decision_count": x9_report.get("decision_count"),
-            "status": x9_report.get("status"),
-            "fingerprint": digest(x9_report),
+        "admission_conformance_report": {
+            "schema_version": admission_report.get("schema_version"),
+            "decision_count": admission_report.get("decision_count"),
+            "status": admission_report.get("status"),
+            "fingerprint": digest(admission_report),
         },
     }
 
@@ -307,8 +307,8 @@ class TestXM7Determinism(unittest.TestCase):
         x8_second = run_x8_conformance_report()
         self.assertEqual(digest(x8_first), digest(x8_second))
 
-        _, replay_first, report_first = run_x9_golden_report()
-        _, replay_second, report_second = run_x9_golden_report()
+        _, replay_first, report_first = run_admission_golden_report()
+        _, replay_second, report_second = run_admission_golden_report()
         self.assertEqual(digest(replay_first), digest(replay_second))
         self.assertEqual(digest(report_first), digest(report_second))
 

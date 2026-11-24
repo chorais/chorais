@@ -17,7 +17,10 @@ Key features:
 - Initializes the runtime with Chorais registries
 - Supports HTTPS via provided or auto-generated certificates
 - Saves the active endpoint for client discovery
+- Enforces session-based authentication and WS-3 route-level authorisation for governed routes
 - Honors the global `--mode`, `--node-id`, `--mesh-id`, and `--endpoint` options
+
+Operator sessions are established with `POST /auth/login` (cookie `session_id`, plus `X-CSRF-Token` for mutating requests). See the [authentication note](./index.md#authentication) regarding CLI credential acquisition.
 
 ## Options
 

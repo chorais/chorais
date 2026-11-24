@@ -5,11 +5,14 @@ Generating Mermaid diagrams from Chord artifacts to visualize scena, IR, and run
 ## Quick Start
 
 ```bash
+# Visualize a .chord program's canonical execution plan to stdout
+chord visualise program.chord
+
 # Visualize a JSON artifact (scena, IR, or runtime) to stdout
 chord visualise artifact.json
 
 # Save the diagram to a .mmd file
-chord visualise artifact.json --output ir.mmd
+chord visualise program.chord --output plan.mmd
 
 # Visualize a specific artifact type
 chord visualise artifact.json --type ir --output ir.mmd
@@ -21,14 +24,15 @@ chord visualise artifact.json --type ir --output ir.mmd
 
 The command reads a **Chord artifact** and produces a Mermaid diagram:
 
-- **Scena** — the canonical state machine: states and transitions.
-- **IR** — the intermediate representation: the compiled structure of the program.
-- **Runtime** — the executed structure.
-- **Auto** — detect the artifact type from the JSON structure (the default).
+- **Plan** — the canonical execution plan: the same lowered graph the runtime would execute (E-3A, AD-DEMO-AL2-COMPOSITE-01-A1). This is the default view for `.chord` source.
+- **Scena** — the canonical state machine: states and transitions (available for both `.chord` source and JSON artifacts).
+- **IR** — the intermediate representation: the compiled structure of the program (JSON artifacts).
+- **Runtime** — the executed structure (JSON artifacts).
+- **Auto** — for JSON artifacts, detect the artifact type from the JSON structure; for `.chord` source, render the execution plan.
 
 The diagram is emitted as Mermaid syntax (`.mmd`), which you can render with tools like Mermaid Live, GitHub/GitLab markdown, Mermaid CLI, Obsidian, or Notion.
 
-> **Note on `.chord` files:** `chord visualise` currently generates diagrams from **JSON artifacts**, not directly from `.chord` source. When given a `.chord` file, it prints an informational message telling you to first export the IR/scena to JSON, then visualize the JSON. See the workflow below.
+> **Note on `.chord` files:** `chord visualise` renders `.chord` source directly — the `plan` view (default) shows the canonical execution plan and the `scena` view shows the structural authoring aid. The `ir` and `runtime` views apply to exported JSON artifacts only and fail with an error when given `.chord` input.
 
 ## Prerequisites
 
@@ -38,9 +42,9 @@ The diagram is emitted as Mermaid syntax (`.mmd`), which you can render with too
 
 ## Step-by-Step Workflow
 
-### 1. Export a Chord artifact to JSON
+### 1. Choose the artifact to visualize
 
-Because `chord visualise` reads JSON artifacts, first export the scena or IR of your program. Use `chord inspect` to produce the artifact:
+`chord visualise` renders `.chord` source directly (plan and scena views). If you also want the IR or runtime views, first export those artifacts to JSON with `chord inspect`:
 
 ```bash
 chord inspect scena program.chord --output json > scena.json
@@ -61,7 +65,7 @@ This prints the Mermaid diagram to stdout. The artifact type is auto-detected fr
 chord visualise ir.json --type ir
 ```
 
-Use `--type` when auto-detection is ambiguous or you want to force a specific interpretation. Valid values are `scena`, `ir`, `runtime`, and `auto`.
+Use `--type` when auto-detection is ambiguous or you want to force a specific interpretation. Valid values are `plan`, `scena`, `ir`, `runtime`, and `auto`: `plan` and `scena` apply to `.chord` source (plan is the default), `scena`/`ir`/`runtime` apply to JSON artifacts, and `auto` detects the artifact type from the JSON structure.
 
 ### 4. Save the diagram to a file
 
@@ -112,8 +116,8 @@ graph TD
 
 ## Best Practices
 
-- **Export artifacts to JSON first** — `chord visualise` reads JSON artifacts, not `.chord` source directly.
-- **Use `--type` when auto-detection is ambiguous** — be explicit about scena, IR, or runtime.
+- **Visualize `.chord` source directly** — the `plan` view (default) shows the canonical execution plan without an export step.
+- **Use `--type` when auto-detection is ambiguous** — be explicit about plan, scena, IR, or runtime.
 - **Save diagrams with `--output`** — use a `.mmd` extension so tools recognize the format.
 - **Keep diagrams in version control** — they document the structure of your program.
 - **Render with a Mermaid-aware tool** — Mermaid Live, GitHub, Obsidian, and Notion all render `.mmd` files.
@@ -122,7 +126,8 @@ graph TD
 
 | Problem | Solution |
 |---------|----------|
-| "To visualize a .chord file, first export its IR/scena to JSON" | Export the artifact with `chord inspect ... --output json`, then visualize the JSON |
+| "--type ir/runtime applies to exported JSON artifacts only" | For `.chord` input use `--type plan` (default) or `--type scena`; export the artifact with `chord inspect ... --output json` to use the ir/runtime views |
+| "--type plan requires .chord source" | The plan view applies to `.chord` files; JSON artifacts render scena, ir, or runtime |
 | "Unsupported file format" | `chord visualise` expects `.chord` or `.json` files |
 | "Failed to generate diagram" | Verify the JSON is a valid Chord artifact (scena, IR, or runtime) |
 | Diagram looks wrong | Specify the artifact type explicitly with `--type` |

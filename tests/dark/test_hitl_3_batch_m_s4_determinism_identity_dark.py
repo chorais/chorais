@@ -219,10 +219,10 @@ def _executor(hub: Any) -> PersonaExecutor:
 
 
 @pytest.fixture()
-def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+def _admission_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "chorais.execution.x9_enforcement_runtime._X9_SESSION_LOG_PATH",
-        tmp_path / "x9-s4-dark.md",
+        "chorais.execution.admission_runtime._ADMISSION_LOG_PATH",
+        tmp_path / "admission-s4-dark.md",
     )
 
 
@@ -289,7 +289,7 @@ class TestReplayEchoEnforcement:
         )
 
     def test_response_counter_drift_wraps_loudly(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         self._counter_drift(monkeypatch, {"delegation_counter": 99})
         executor = _executor(_DelegationHub())
@@ -297,7 +297,7 @@ class TestReplayEchoEnforcement:
             executor.execute(_persona_ir(), {"query": QUERY}, _runtime_context())
 
     def test_response_identity_drift_wraps_loudly(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         self._counter_drift(monkeypatch, {"delegation_identity": "0" * 64})
         executor = _executor(_DelegationHub())
@@ -305,7 +305,7 @@ class TestReplayEchoEnforcement:
             executor.execute(_persona_ir(), {"query": QUERY}, _runtime_context())
 
     def test_missing_replay_echo_wraps_loudly(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         # The pre-S4 facade shape (empty replay_metadata) must be rejected
         # now that the seam carries the D-8 pair — regression guard.
@@ -321,7 +321,7 @@ class TestReplayEchoEnforcement:
             executor.execute(_persona_ir(), {"query": QUERY}, _runtime_context())
 
     def test_dropped_counter_in_echo_wraps_loudly(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         def _partial_echo(facade: Any, envelope: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
             payload = dict(envelope["payload"])
@@ -345,7 +345,7 @@ class TestReplayEchoEnforcement:
 
 class TestLoudFailureSemantics:
     def test_corrupt_counter_type_fails_loudly_through_execute(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         monkeypatch.setattr(
             "cognition.engine.runtime.CognitionEngineRuntime.execute_delegation",
@@ -366,7 +366,7 @@ class TestLoudFailureSemantics:
             executor.execute(_persona_ir(), {"query": QUERY}, context)
 
     def test_bool_counter_fails_loudly_through_execute(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         monkeypatch.setattr(
             "cognition.engine.runtime.CognitionEngineRuntime.execute_delegation",
@@ -387,7 +387,7 @@ class TestLoudFailureSemantics:
             executor.execute(_persona_ir(), {"query": QUERY}, context)
 
     def test_missing_delegation_identity_at_materialisation_fails_loudly(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         # A tampered request (identity stripped after computation) must fail
         # at materialisation — no silent fallback envelope id (§9.6).
@@ -429,8 +429,8 @@ class TestLoudFailureSemantics:
 
 
 class TestCounterIntegrityUnderAdversity:
-    def test_x9_blocked_execution_never_consumes_counter(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+    def test_admission_blocked_execution_never_consumes_counter(
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         calls = [0]
 
@@ -443,14 +443,14 @@ class TestCounterIntegrityUnderAdversity:
         )
         executor = _executor(_DelegationHub())
         context = _runtime_context(allow_provider="other-provider")
-        with pytest.raises(PersonaProviderError, match="X.9 enforcement blocked"):
+        with pytest.raises(PersonaProviderError, match="admission gate blocked"):
             executor.execute(_persona_ir(), {"query": QUERY}, context)
         metadata = executor._ensure_metadata(context)
         assert "delegation_counter" not in metadata
         assert calls[0] == 0
 
     def test_failed_delegation_build_does_not_consume_counter(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         executor = _executor(_DelegationHub())
         # Missing execution identity fails BEFORE counter assignment (§9.6).
@@ -461,7 +461,7 @@ class TestCounterIntegrityUnderAdversity:
         assert "delegation_counter" not in metadata
 
     def test_failed_crossing_consumes_its_ordinal_and_retry_advances(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         # The ratified analog (tool_invocation_counter) is per-ATTEMPT: the
         # counter increments when the delegation is issued (assigned at

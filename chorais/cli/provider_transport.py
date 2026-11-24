@@ -227,7 +227,7 @@ def build_cli_provider_transport(
     delegated-provider execution mechanism with
     ``require_governance_carriage=False`` — the explicit operator-facing
     ``--provider`` invocation is the authorisation; the governance contract
-    is carried as-is and the X.9 gate inside ``invoke_provider`` remains the
+    is carried as-is and the admission gate inside ``invoke_provider`` remains the
     enforcement instrument (recorded ECOS-D:5 §12 design decision; DP-7
     claim boundary).
 

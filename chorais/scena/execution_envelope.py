@@ -36,12 +36,12 @@ from chorais.execution.runtime_cache import (
 )
 from chorais.execution.runtime_security_enforcement import enforce_security_posture
 from chorais.execution.security_diagnostics import project_to_security_diagnostics
-from chorais.execution.x9_enforcement_runtime import run_x9_gate_with_session_log
-from chorais.execution.x9_enforcement_runtime import (
-    begin_x9_trace_collection,
-    end_x9_trace_collection,
-    get_x9_trace_snapshot,
-    validate_x9_replay_oracle,
+from chorais.execution.admission_runtime import run_admission_gate_with_decision_log
+from chorais.execution.admission_runtime import (
+    begin_admission_trace_collection,
+    end_admission_trace_collection,
+    get_admission_trace_snapshot,
+    validate_admission_replay_oracle,
 )
 from chorais.governance_metadata_family import ensure_canonical_governance_metadata, find_legacy_governance_fields
 from chorais.runtime.governance_provider_pipe_contract import (
@@ -309,7 +309,7 @@ def build_scena_execution_envelope(run_id: str, *, binding_context: RuntimeBindi
     Raises:
         ScenaExecutionEnvelopeError on any hard violation.
     """
-    begin_x9_trace_collection(trace_envelope_ref=f"trace:scena:{run_id}")
+    begin_admission_trace_collection(trace_envelope_ref=f"trace:scena:{run_id}")
     hub = binding_context.hub
     try:
         scena_entry = _safe_get_entry(hub, "scenas", run_id, binding_context)
@@ -326,7 +326,7 @@ def build_scena_execution_envelope(run_id: str, *, binding_context: RuntimeBindi
             )
             raise ScenaExecutionEnvelopeError(f"Scena '{run_id}' is not bound to ScenaConfig (X7C60)")
 
-        _run_x9_enforcement_for_envelope(
+        _run_admission_for_envelope(
             run_id=run_id,
             binding_context=binding_context,
             metadata_extensions=dict(scena_entry.metadata_extensions),
@@ -584,12 +584,12 @@ def build_scena_execution_envelope(run_id: str, *, binding_context: RuntimeBindi
         runtime_metadata_payload = runtime_metadata.canonical_payload()
         runtime_context_payload = runtime_context.canonical_payload()
 
-        x9_trace_snapshot = get_x9_trace_snapshot()
+        admission_trace_snapshot = get_admission_trace_snapshot()
         enforcement_decisions = tuple(
-            dict(item) for item in list(x9_trace_snapshot.get("enforcement_decisions") or [])
+            dict(item) for item in list(admission_trace_snapshot.get("enforcement_decisions") or [])
         )
         enforcement_diagnostics = tuple(
-            dict(item) for item in list(x9_trace_snapshot.get("enforcement_diagnostics") or [])
+            dict(item) for item in list(admission_trace_snapshot.get("enforcement_diagnostics") or [])
         )
         runtime_metadata_payload["enforcement_decisions"] = [
             _stable_meta(item) for item in enforcement_decisions
@@ -837,7 +837,7 @@ def build_scena_execution_envelope(run_id: str, *, binding_context: RuntimeBindi
             _sync_runtime_envelope_cache(runtime_cache, envelope)
         return envelope
     finally:
-        end_x9_trace_collection()
+        end_admission_trace_collection()
 
 
 def seal_execution_envelope(envelope: ScenaExecutionEnvelope) -> ExecutionEnvelopeSeal:
@@ -950,7 +950,7 @@ def validate_replay_envelope(
     if replay_enforcement.blocked:
         raise ScenaExecutionEnvelopeError("Replay divergence: security posture enforcement blocked envelope")
 
-    _validate_x9_enforcement_replay(envelope)
+    _validate_admission_replay(envelope)
 
     if cache_store is not None:
         _sync_runtime_replay_cache(cache_store, envelope)
@@ -986,9 +986,9 @@ def validate_runtime_determinism(envelope: ScenaExecutionEnvelope) -> None:
             raise ScenaExecutionEnvelopeError(
                 "Determinism violation: federated mode requires federated_node"
             )
-    x9_decisions = list(envelope.enforcement_decisions)
-    x9_diagnostics = list(envelope.enforcement_diagnostics)
-    if not x9_decisions:
+    admission_decisions = list(envelope.enforcement_decisions)
+    admission_diagnostics = list(envelope.enforcement_diagnostics)
+    if not admission_decisions:
         raise ScenaExecutionEnvelopeError(
             "Determinism violation: enforcement decisions are required in trace envelope"
         )
@@ -997,8 +997,8 @@ def validate_runtime_determinism(envelope: ScenaExecutionEnvelope) -> None:
     ).strip()
     computed_trace_hash = canonical_hash(
         {
-            "enforcement_decisions": [_stable_meta(item) for item in x9_decisions],
-            "enforcement_diagnostics": [_stable_meta(item) for item in x9_diagnostics],
+            "enforcement_decisions": [_stable_meta(item) for item in admission_decisions],
+            "enforcement_diagnostics": [_stable_meta(item) for item in admission_diagnostics],
         }
     )
     if recorded_trace_hash != computed_trace_hash:
@@ -1623,7 +1623,7 @@ def _stable_value(value: Any) -> Any:
 
     Lifecycle-stamped governance dataclasses also reach deterministic identity
     nested inside dict values (e.g. enforcement_decisions[*].replay_metadata
-    .governance_contract from the X9 trace snapshot); the original shallow
+    .governance_contract from the admission trace snapshot); the original shallow
     Mapping branch let them pass at depth. Lifecycle-stamp normalisation now
     applies at every level.
     """
@@ -2156,13 +2156,13 @@ def _emit_diag(
     )
 
 
-def _run_x9_enforcement_for_envelope(
+def _run_admission_for_envelope(
     *,
     run_id: str,
     binding_context: RuntimeBindingContext,
     metadata_extensions: Mapping[str, Any],
 ) -> None:
-    x9_result = run_x9_gate_with_session_log(
+    admission_result = run_admission_gate_with_decision_log(
         call_site="envelope",
         category="scenas",
         entry_name=run_id,
@@ -2171,28 +2171,28 @@ def _run_x9_enforcement_for_envelope(
             "workspace_id": binding_context.workspace_id,
         },
     )
-    if x9_result.allowed:
+    if admission_result.allowed:
         return
 
-    for diagnostic in x9_result.diagnostics:
+    for diagnostic in admission_result.diagnostics:
         _emit_diag(
             binding_context,
-            code=str(diagnostic.get("code") or x9_result.enforcement_code),
+            code=str(diagnostic.get("code") or admission_result.enforcement_code),
             severity=str(diagnostic.get("severity") or "block"),
-            boundary="runtime_x9_enforcement",
+            boundary="runtime_admission",
             entry_id=run_id,
-            message=str(diagnostic.get("message") or x9_result.reason),
+            message=str(diagnostic.get("message") or admission_result.reason),
             details=dict(_as_mapping(diagnostic)),
         )
 
     raise ScenaExecutionEnvelopeError(
-        f"X.9 enforcement blocked scena execution ({x9_result.enforcement_code}) reason={x9_result.reason}"
+        f"admission gate blocked scena execution ({admission_result.enforcement_code}) reason={admission_result.reason}"
     )
 
 
-def _validate_x9_enforcement_replay(envelope: ScenaExecutionEnvelope) -> None:
+def _validate_admission_replay(envelope: ScenaExecutionEnvelope) -> None:
     try:
-        validate_x9_replay_oracle(
+        validate_admission_replay_oracle(
             enforcement_decisions=list(envelope.enforcement_decisions),
             enforcement_diagnostics=list(envelope.enforcement_diagnostics),
         )

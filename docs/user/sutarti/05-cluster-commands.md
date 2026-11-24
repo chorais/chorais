@@ -4,16 +4,18 @@ This guide covers cluster management commands: `cluster join` and `cluster leave
 
 ## Overview
 
-Sutarti's mesh clustering allows multiple nodes to coordinate and share registry state. The cluster commands manage node membership in the mesh.
+Sutarti's mesh clustering lets a node record membership of a mesh cluster and track its peers. The cluster commands manage node membership in the mesh.
 
-- **`cluster join`**: Add this node to an existing mesh cluster
-- **`cluster leave`**: Remove this node from the mesh cluster
+- **`cluster join`**: Record a peer node in this node's mesh membership
+- **`cluster leave`**: Clear mesh membership and return to a single-node membership
+
+> **Authentication:** governed commands require an authenticated session with the server (`POST /auth/login`). The `sutarti` CLI does not currently acquire or attach credentials — see [CLI authentication](../../cli/sutarti/index.md#authentication).
 
 ---
 
 ## `sutarti cluster join` - Join Mesh Cluster
 
-Joins an existing mesh cluster by connecting to a peer node.
+Records a peer node in this node's mesh membership. The join is recorded locally: the peer is added to the node's `mesh_peers` registry and `cluster_membership` set, with a truthful `unknown` health state until real presence data is observed from the peer.
 
 ### Synopsis
 
@@ -30,53 +32,51 @@ sutarti [GLOBAL_OPTIONS] cluster join PEER_NODE PEER_ENDPOINT
 
 ### Global Options
 
-Must include `--mode mesh` and `--mesh-id` to work properly:
+The node must be running in mesh mode:
 - `--mode` (must be `mesh`)
-- `--mesh-id` (cluster ID to join)
+- `--mesh-id` (cluster ID)
 - `--node-id` (optional, auto-generated if not provided)
 - `--output` (text|json|yaml)
 
 ### Return Value (JSON)
 
+The join result reports the join status, the peer recorded, and the resulting local cluster size:
+
 ```json
 {
   "status": "joined",
-  "node_id": "node-abc123",
   "peer_node_id": "node-xyz789",
-  "peer_endpoint": "http://192.168.1.100:8000",
-  "mesh_id": "production-cluster",
-  "cluster_members": 3,
-  "join_timestamp": "2026-08-26T10:40:00.123456Z",
-  "registry_sync": {
-    "entries_imported": 12,
-    "sync_duration_ms": 456
-  },
-  "presence": {
-    "node_id": "node-abc123",
-    "health_status": "HEALTHY",
-    "heartbeat_interval_seconds": 5
-  }
+  "cluster_size": 2,
+  "timestamp": "2026-08-26T10:40:00.123456"
 }
 ```
 
+The peer's health is recorded as `unknown` until the runtime observes real presence data from the peer.
+
+### What join does and does not do
+
+The current join pathway records the peer locally. It does **not**:
+
+- contact the peer node or perform a join handshake;
+- automatically synchronise registry entries with the peer;
+- publish presence to the peer.
+
+Registry sharing between nodes is performed explicitly with the registry commands (`registry snapshot`, `registry merge`, `registry export`) — see [Registry Commands](04-registry-commands.md).
+
 ### Examples
 
-#### Example 1: Join Mesh Cluster (Basic)
+#### Join a mesh cluster
 
 ```bash
 $ sutarti --mode mesh --mesh-id production-cluster --node-id node-2 cluster join node-1 http://192.168.1.100:8000
 ```
 
-**Prerequisites**:
-- Peer node (node-1) must be running in mesh mode
-- Both nodes must specify the same `--mesh-id`
-
 **Output**:
 ```
-{'status': 'joined', 'node_id': 'node-2', 'peer_node_id': 'node-1', 'peer_endpoint': 'http://192.168.1.100:8000', 'mesh_id': 'production-cluster', 'cluster_members': 2, 'join_timestamp': '2026-08-26T10:40:00.123456Z', 'registry_sync': {'entries_imported': 12, 'sync_duration_ms': 456}, 'presence': {'node_id': 'node-2', 'health_status': 'HEALTHY', 'heartbeat_interval_seconds': 5}}
+{'status': 'joined', 'peer_node_id': 'node-1', 'cluster_size': 2, 'timestamp': '2026-08-26T10:40:00.123456'}
 ```
 
-#### Example 2: Join Mesh Cluster (JSON Output)
+#### Join (JSON output)
 
 ```bash
 $ sutarti --mode mesh --mesh-id production-cluster --node-id worker-2 --output json cluster join worker-1 http://node1.example.com:9000
@@ -85,116 +85,25 @@ $ sutarti --mode mesh --mesh-id production-cluster --node-id worker-2 --output j
 **Output**:
 ```json
 {
-  "cluster_members": 2,
-  "join_timestamp": "2026-08-26T10:40:00.123456Z",
-  "mesh_id": "production-cluster",
-  "node_id": "worker-2",
-  "peer_endpoint": "http://node1.example.com:9000",
+  "status": "joined",
   "peer_node_id": "worker-1",
-  "presence": {
-    "health_status": "HEALTHY",
-    "heartbeat_interval_seconds": 5,
-    "node_id": "worker-2"
-  },
-  "registry_sync": {
-    "entries_imported": 12,
-    "sync_duration_ms": 456
-  },
-  "status": "joined"
+  "cluster_size": 2,
+  "timestamp": "2026-08-26T10:40:00.123456"
 }
 ```
-
-#### Example 3: Join Existing 3-Node Cluster
-
-```bash
-$ sutarti --mode mesh --mesh-id production-cluster --node-id worker-3 --endpoint http://worker3.internal:9000 --output json cluster join worker-1 http://worker1.internal:9000
-```
-
-**Output**:
-```json
-{
-  "cluster_members": 3,
-  "join_timestamp": "2026-08-26T10:40:15.234567Z",
-  "mesh_id": "production-cluster",
-  "node_id": "worker-3",
-  "peer_endpoint": "http://worker1.internal:9000",
-  "peer_node_id": "worker-1",
-  "peer_discovery": {
-    "discovered_peers": [
-      {
-        "health_status": "HEALTHY",
-        "node_id": "worker-1",
-        "last_heartbeat": "2026-08-26T10:40:14.000000Z"
-      },
-      {
-        "health_status": "HEALTHY",
-        "node_id": "worker-2",
-        "last_heartbeat": "2026-08-26T10:40:13.500000Z"
-      }
-    ],
-    "discovery_timestamp": "2026-08-26T10:40:15.100000Z"
-  },
-  "presence": {
-    "health_status": "HEALTHY",
-    "heartbeat_interval_seconds": 5,
-    "node_id": "worker-3"
-  },
-  "registry_sync": {
-    "entries_imported": 47,
-    "sync_duration_ms": 1230
-  },
-  "status": "joined"
-}
-```
-
-#### Example 4: Join with Custom Endpoint (YAML)
-
-```bash
-$ sutarti --mode mesh --mesh-id staging-cluster --node-id staging-worker-1 --endpoint http://staging-worker1.internal:8000 --output yaml cluster join bootstrap-node http://bootstrap-node.internal:8000
-```
-
-**Output**:
-```yaml
-cluster_members: 2
-join_timestamp: 2026-08-26T10:40:00.123456Z
-mesh_id: staging-cluster
-node_id: staging-worker-1
-peer_endpoint: http://bootstrap-node.internal:8000
-peer_node_id: bootstrap-node
-presence:
-  health_status: HEALTHY
-  heartbeat_interval_seconds: 5
-  node_id: staging-worker-1
-registry_sync:
-  entries_imported: 8
-  sync_duration_ms: 234
-status: joined
-```
-
-### Join Process
-
-1. **Handshake**: Establish connection with peer node
-2. **Validation**: Verify mesh ID matches
-3. **Discovery**: Get list of other cluster members
-4. **Registry Sync**: Import registry entries from peer
-5. **Presence Publication**: Announce self to cluster
-6. **Convergence**: Wait for registry to converge
 
 ### Error Cases
 
 | Error | Cause | Resolution |
 |-------|-------|-----------|
-| `--mode mesh not specified` | Not in mesh mode | Use `--mode mesh` when joining |
-| `--mesh-id not provided` | Mesh ID missing | Provide `--mesh-id cluster-name` |
-| `Connection refused to peer_endpoint` | Peer not reachable | Verify peer is running and endpoint is correct |
-| `Mesh ID mismatch` | Peer has different mesh ID | Ensure both nodes use same `--mesh-id` |
-| `Error joining cluster: Timeout` | Sync took too long | Check network connectivity and peer health |
+| `Runtime not running` | No server at the target endpoint | Start the server with `sutarti start` |
+| `Not in mesh mode` (`status: error`) | Node not started in mesh mode | Start with `--mode mesh` and a `--mesh-id` |
 
 ---
 
 ## `sutarti cluster leave` - Leave Mesh Cluster
 
-Removes this node from the mesh cluster gracefully.
+Clears this node's mesh membership: recorded peers are removed and the membership returns to this node only.
 
 ### Synopsis
 
@@ -208,7 +117,7 @@ None (command-specific options)
 
 ### Global Options
 
-Supports `--output` (text|json|yaml) for output format. Node must be in mesh mode and currently in cluster.
+Supports `--output` (text|json|yaml) for output format. The node must be in mesh mode.
 
 ### Return Value (JSON)
 
@@ -216,20 +125,17 @@ Supports `--output` (text|json|yaml) for output format. Node must be in mesh mod
 {
   "status": "left",
   "node_id": "node-abc123",
-  "mesh_id": "production-cluster",
-  "remaining_cluster_members": 2,
-  "leave_timestamp": "2026-08-26T10:45:30.123456Z",
-  "departure_announcement": "node-abc123 left cluster production-cluster",
-  "registry_state": {
-    "local_entries": 47,
-    "distributed_entries": 47
-  }
+  "timestamp": "2026-08-26T10:45:30.123456"
 }
 ```
 
+### What leave does and does not do
+
+The current leave pathway clears local membership state. It does not broadcast a departure announcement to peers — peers retain their own recorded membership until they observe real departure (or their operators issue `cluster leave` / registry reconciliation).
+
 ### Examples
 
-#### Example 1: Leave Mesh Cluster (Text)
+#### Leave the mesh cluster
 
 ```bash
 $ sutarti --mode mesh --node-id worker-1 cluster leave
@@ -237,76 +143,21 @@ $ sutarti --mode mesh --node-id worker-1 cluster leave
 
 **Output**:
 ```
-{'status': 'left', 'node_id': 'worker-1', 'mesh_id': 'production-cluster', 'remaining_cluster_members': 2, 'leave_timestamp': '2026-08-26T10:45:30.123456Z', 'departure_announcement': 'worker-1 left cluster production-cluster', 'registry_state': {'local_entries': 47, 'distributed_entries': 47}}
+{'status': 'left', 'node_id': 'worker-1', 'timestamp': '2026-08-26T10:45:30.123456'}
 ```
 
-#### Example 2: Leave Mesh Cluster (JSON)
-
-```bash
-$ sutarti --mode mesh --node-id worker-1 --output json cluster leave
-```
-
-**Output**:
-```json
-{
-  "departure_announcement": "worker-1 left cluster production-cluster",
-  "leave_timestamp": "2026-08-26T10:45:30.123456Z",
-  "mesh_id": "production-cluster",
-  "node_id": "worker-1",
-  "registry_state": {
-    "distributed_entries": 47,
-    "local_entries": 47
-  },
-  "remaining_cluster_members": 2,
-  "status": "left"
-}
-```
-
-#### Example 3: Leave Mesh Cluster (YAML)
-
-```bash
-$ sutarti --mode mesh --node-id worker-2 --output yaml cluster leave
-```
-
-**Output**:
-```yaml
-departure_announcement: worker-2 left cluster production-cluster
-leave_timestamp: 2026-08-26T10:45:35.654321Z
-mesh_id: production-cluster
-node_id: worker-2
-registry_state:
-  distributed_entries: 47
-  local_entries: 47
-remaining_cluster_members: 1
-status: left
-```
-
-#### Example 4: Leave and Immediately Stop
+#### Leave and immediately stop
 
 ```bash
 $ sutarti --mode mesh --node-id worker-3 cluster leave && sutarti stop
 ```
 
-**Output**:
-```
-{'status': 'left', ...}
-{'status': 'stopped', ...}
-```
-
-### Leave Process
-
-1. **Announcement**: Broadcast departure to cluster
-2. **Cleanup**: Clear distributed registry entries (optional)
-3. **Shutdown**: Disconnect from mesh
-4. **Confirmation**: Return status
-
 ### Error Cases
 
 | Error | Cause | Resolution |
 |-------|-------|-----------|
-| `Runtime not in mesh mode` | Node not in mesh | Must start with `--mode mesh` |
-| `Not currently in cluster` | Node not joined to any cluster | Join cluster first with `cluster join` |
-| `Error leaving cluster: Timeout` | Announcement didn't complete | Wait a moment and try again |
+| `Runtime not running` | No server at the target endpoint | Start the server with `sutarti start` |
+| `Not in mesh mode` (`status: error`) | Node not started in mesh mode | Start with `--mode mesh` and a `--mesh-id` |
 
 ---
 
@@ -322,23 +173,20 @@ echo "Starting bootstrap node..."
 sutarti --mode mesh --mesh-id my-cluster --node-id bootstrap \
   --endpoint http://bootstrap.internal:8000 start
 
-# Node 2: Join the cluster
+# Node 2: Start and record membership of the bootstrap node
 echo "Starting worker node 1..."
 sutarti --mode mesh --mesh-id my-cluster --node-id worker-1 \
   --endpoint http://worker1.internal:8000 start
 sutarti --mode mesh --node-id worker-1 \
   cluster join bootstrap http://bootstrap.internal:8000
 
-# Node 3: Join the cluster
-echo "Starting worker node 2..."
-sutarti --mode mesh --mesh-id my-cluster --node-id worker-2 \
-  --endpoint http://worker2.internal:8000 start
-sutarti --mode mesh --node-id worker-2 \
-  cluster join bootstrap http://bootstrap.internal:8000
+# Share registry state explicitly (registry sharing is a separate step)
+sutarti --mode mesh --node-id bootstrap registry snapshot --output-file bootstrap-snap.json
+sutarti --mode mesh --node-id worker-1 registry merge bootstrap-snap.json
 
-# Verify convergence
+# Verify cluster status
 echo "Checking cluster status..."
-for node in bootstrap worker-1 worker-2; do
+for node in bootstrap worker-1; do
   echo "=== $node ==="
   sutarti --mode mesh --node-id $node status
 done
@@ -371,8 +219,6 @@ for NODE in "${NODES[@]}"; do
   sutarti --mode mesh --node-id $NODE \
     cluster join worker-1 http://worker-1.internal:8000
   
-  # Wait for convergence
-  sleep 5
   sutarti --node-id $NODE status
 done
 ```
@@ -382,7 +228,6 @@ done
 ```bash
 #!/bin/bash
 
-CLUSTER_ID="staging-cluster"
 NODES=("stage-1" "stage-2" "stage-3")
 
 # Gracefully shut down each node
@@ -396,30 +241,6 @@ done
 echo "Cluster decommissioned"
 ```
 
-### Workflow 4: Dynamic Node Discovery
-
-```bash
-#!/bin/bash
-
-# Start first node
-node1="node-1"
-ep1="http://node-1.internal:8000"
-
-sutarti --mode mesh --mesh-id prod --node-id $node1 \
-  --endpoint $ep1 start
-
-# Join with second node
-node2="node-2"
-ep2="http://node-2.internal:8000"
-
-sutarti --mode mesh --mesh-id prod --node-id $node2 \
-  --endpoint $ep2 start
-sutarti --mode mesh --node-id $node2 cluster join $node1 $ep1
-
-# Check what nodes discovered
-sutarti --mode mesh --node-id $node2 status | grep peer_nodes
-```
-
 ---
 
 ## Cluster Monitoring
@@ -428,14 +249,14 @@ sutarti --mode mesh --node-id $node2 status | grep peer_nodes
 
 ```bash
 # From any node in cluster
-$ sutarti status | grep -A 10 '"mesh"'
+$ sutarti status
 ```
 
-### Monitor Heartbeat
+### Observe Mesh Events
 
 ```bash
-# Observe heartbeat events
-$ sutarti observe --filter "heartbeat" --tail 20
+# Observe mesh events (joins and departures are recorded as events)
+$ sutarti observe --filter "mesh" --tail 20
 ```
 
 ### Verify Registry Convergence

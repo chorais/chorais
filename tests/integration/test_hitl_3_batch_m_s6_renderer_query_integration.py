@@ -217,10 +217,10 @@ def _executor(hub: Any) -> PersonaExecutor:
 
 
 @pytest.fixture()
-def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+def _admission_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "chorais.execution.x9_enforcement_runtime._X9_SESSION_LOG_PATH",
-        tmp_path / "x9-s6-integration.md",
+        "chorais.execution.admission_runtime._ADMISSION_LOG_PATH",
+        tmp_path / "admission-s6-integration.md",
     )
 
 
@@ -241,7 +241,7 @@ def _delegated_provider_prompt(hub: Any) -> str:
 
 class TestDelegationQueryLineage:
     def test_delegation_query_projects_to_renderer_user_section(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -255,7 +255,7 @@ class TestDelegationQueryLineage:
         rendered = _delegated_provider_prompt(hub)
         assert _user_section(rendered) == QUERY
 
-    def test_lineage_is_verbatim_never_stripped(self, _x9_log: None) -> None:
+    def test_lineage_is_verbatim_never_stripped(self, _admission_log: None) -> None:
         # The S1 contract stores query verbatim (strip is validation-only);
         # the projection must preserve that verbatim carriage end to end.
         padded = "  Summarise the incident  "
@@ -268,7 +268,7 @@ class TestDelegationQueryLineage:
         assert _user_section(_delegated_provider_prompt(hub)) == padded
 
     def test_lineage_holds_for_every_prompt_the_engine_builds(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -293,7 +293,7 @@ class TestDelegationQueryLineage:
 
 
 class TestDefaultPathPreserved:
-    def test_in_process_path_unchanged_by_repair(self, _x9_log: None) -> None:
+    def test_in_process_path_unchanged_by_repair(self, _admission_log: None) -> None:
         backend = MockProviderBackend(response={"text": "in-process-ok"})
         registry = MockProviderRegistry()
         registry.register_backend("openai", backend)

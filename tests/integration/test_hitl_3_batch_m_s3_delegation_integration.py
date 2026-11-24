@@ -213,10 +213,10 @@ def _executor(hub: Any) -> PersonaExecutor:
 
 
 @pytest.fixture()
-def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+def _admission_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "chorais.execution.x9_enforcement_runtime._X9_SESSION_LOG_PATH",
-        tmp_path / "x9-s3-integration.md",
+        "chorais.execution.admission_runtime._ADMISSION_LOG_PATH",
+        tmp_path / "admission-s3-integration.md",
     )
 
 
@@ -227,7 +227,7 @@ def _x9_log(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
 
 class TestR5HubActivation:
     def test_hub_registered_engine_model_resolves_and_delegates(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -243,7 +243,7 @@ class TestR5HubActivation:
         assert result.provider_metadata["actor_reference"] == ACTOR
 
     def test_hub_registered_chord_persona_ir_materialises(
-        self, _x9_log: None
+        self, _admission_log: None
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(
@@ -263,7 +263,7 @@ class TestR5HubActivation:
         assert result.output.startswith("PROVIDER_EXECUTED::gpt-4::")
         assert result.provider_metadata["actor_reference"] == ACTOR
 
-    def test_unregistered_actor_fails_loudly(self, _x9_log: None) -> None:
+    def test_unregistered_actor_fails_loudly(self, _admission_log: None) -> None:
         hub = _DelegationHub()
         executor = _executor(hub)
 
@@ -294,7 +294,7 @@ class TestR5HubActivation:
 
 class TestEnvelopeCrossingFidelity:
     def test_real_bridge_envelopes_hydrate_faithfully(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -332,7 +332,7 @@ class TestEnvelopeCrossingFidelity:
         assert response_hydrated.payload["execution_id"] == "exec-s3-1"
         assert response_hydrated.payload["actor_reference"] == ACTOR
 
-    def test_envelopes_round_trip_through_json(self, _x9_log: None) -> None:
+    def test_envelopes_round_trip_through_json(self, _admission_log: None) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
         executor = _executor(hub)
@@ -393,8 +393,8 @@ class TestEnvelopeCrossingFidelity:
 
 
 class TestIntegratedGateAndArbitration:
-    def test_x9_refusal_through_full_execute(
-        self, _x9_log: None, monkeypatch: pytest.MonkeyPatch
+    def test_admission_refusal_through_full_execute(
+        self, _admission_log: None, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -409,11 +409,11 @@ class TestIntegratedGateAndArbitration:
                 }
             }
         )
-        with pytest.raises(PersonaProviderError, match="X.9 enforcement blocked"):
+        with pytest.raises(PersonaProviderError, match="admission gate blocked"):
             executor.execute(_persona_ir(), {"query": QUERY}, blocked_context)
 
     def test_cluster_arbitration_shape_unchanged(
-        self, _x9_log: None, tmp_path: Any
+        self, _admission_log: None, tmp_path: Any
     ) -> None:
         hub = _DelegationHub()
         hub.personas.register(ACTOR, _engine_persona_model())
@@ -447,7 +447,7 @@ class TestIntegratedGateAndArbitration:
         assert result.safety_violations == []
 
     def test_default_path_repeat_runs_identical(
-        self, _x9_log: None, tmp_path: Any
+        self, _admission_log: None, tmp_path: Any
     ) -> None:
         backend = MockProviderBackend(response={"text": "stable"})
         registry = MockProviderRegistry()

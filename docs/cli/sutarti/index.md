@@ -20,6 +20,18 @@ Key features:
 - Health monitoring and diagnostics
 - Execution observation
 
+## Authentication
+
+The Sutarti server enforces session-based authentication and route-level
+authorisation (WS-3). Governed HTTP routes require an authenticated operator
+session: authenticate with `POST /auth/login` (the server issues a `session_id`
+cookie plus an `X-CSRF-Token` header value for mutating requests).
+
+The `sutarti` CLI does not currently acquire or attach operator credentials;
+CLI credential acquisition is a recognised successor capability candidate
+(AD-AL3-WP1-REVIEW-01 Q3). Deployments with authentication enforcement should
+exercise governed commands through an authenticated client in the interim.
+
 ## Commands
 
 ### start
@@ -101,13 +113,13 @@ sutarti exec <file> [--persona <NAME>] [--scenario <NAME>] [--query <TEXT>]
 - `<file>` — Path to the `.chord` file to execute (required)
 
 **Options:**
-- `--persona <NAME>` — Persona to use for execution
-- `--scenario <NAME>` — Scenario/scena to use
-- `--query <TEXT>` — Query or input for execution
+- `--persona <NAME>` — Persona to record for the execution (accepted and echoed in the result; not yet consumed by the runtime execution pathway)
+- `--scenario <NAME>` — Scenario/scena to record for the execution (accepted and echoed in the result; not yet consumed by the runtime execution pathway)
+- `--query <TEXT>` — Query or input for execution (passed to the executed Chord program)
 
 **Example:**
 ```bash
-sutarti exec program.chord --persona support-agent
+sutarti exec program.chord --query "summarize the report"
 ```
 
 See [exec](./exec.md) for details.
@@ -227,7 +239,7 @@ sutarti status --output json
 ### Execute a program on the running server
 
 ```bash
-sutarti exec program.chord --persona support-agent --query "summarize the report"
+sutarti exec program.chord --query "summarize the report"
 ```
 
 ### Snapshot and merge the registry

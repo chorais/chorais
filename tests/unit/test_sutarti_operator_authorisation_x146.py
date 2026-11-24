@@ -39,7 +39,12 @@ from sutarti.web.security import describe_security_mechanisms
 PASSWORD = "ws3-operator-pass-123"
 CSRF_HEADER = "X-CSRF-Token"
 
-EXEMPT_ROUTES = {"/api/health", "/api/ready"}
+# AL3-WP-2 (DEMO-AL:3, A-1): the identity plane is classified alongside the
+# operator capability plane. /auth/me is a READ capability; /auth/login and
+# /auth/logout are authentication mechanics (credential exchange / session
+# teardown), not operator capability, and stay deliberately unclassified.
+EXEMPT_ROUTES = {"/api/health", "/api/ready", "/auth/login", "/auth/logout"}
+CLASSIFIED_PREFIXES = ("/api/", "/auth/")
 
 
 # ---------------------------------------------------------------------------
@@ -100,12 +105,22 @@ def _session_cookie(client: TestClient) -> str:
 
 
 def _http_routes(client: TestClient) -> dict[tuple[str, str], APIRoute]:
+    # AL3-WP-2 (DEMO-AL:3, A-1): the /auth router mounts as a nested
+    # _IncludedRouter (original_router), not as top-level APIRoutes — the
+    # walker must recurse into it so the identity plane is observable by
+    # the same parity checks as the /api plane.
     routes: dict[tuple[str, str], APIRoute] = {}
-    for route in client.app.router.routes:
-        if isinstance(route, APIRoute):
-            for method in ("GET", "POST", "PUT", "PATCH", "DELETE"):
-                if method in route.methods:
-                    routes[(method, route.path)] = route
+
+    def _collect(route_list) -> None:
+        for route in route_list:
+            if isinstance(route, APIRoute):
+                for method in ("GET", "POST", "PUT", "PATCH", "DELETE"):
+                    if method in route.methods:
+                        routes[(method, route.path)] = route
+            elif type(route).__name__ == "_IncludedRouter":
+                _collect(route.original_router.routes)
+
+    _collect(client.app.router.routes)
     return routes
 
 
@@ -128,16 +143,18 @@ class TestOneAuthority:
         assert "WS3-EVIDENCE" in entry["evidence"]
 
     def test_no_unclassified_operator_route(self, client: TestClient) -> None:
-        # Every non-exempt /api route on the origin carries a published
-        # permission classification; the exemption list is exactly the two
-        # unauthenticated reachability probes.
+        # Every non-exempt /api and /auth route on the origin carries a
+        # published permission classification (AL3-WP-2 A-1: the identity
+        # plane is classified; the exemption list is exactly the two
+        # unauthenticated reachability probes plus the two authentication
+        # mechanics routes).
         http_map = {
             (m, p): perm for (m, p), perm in ROUTE_PERMISSIONS.items() if m != "WS"
         }
         observed = {
             (m, p)
             for (m, p) in _http_routes(client)
-            if p.startswith("/api/") and p not in EXEMPT_ROUTES
+            if p.startswith(CLASSIFIED_PREFIXES) and p not in EXEMPT_ROUTES
         }
         assert observed == set(http_map)
 

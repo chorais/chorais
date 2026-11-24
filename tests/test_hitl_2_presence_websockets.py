@@ -155,47 +155,14 @@ class TestPresenceAPI:
 
 
 # ============================================================
-# Test 3: WebSocket Endpoints
+# Test 3 (removed AL3-WP-2, A-2/Q1): the WebSocket handler estate
+# (sutarti/web/websocket_handlers.py) was archived to
+# archive/DEMO-ALIGNMENT/sutarti/web/websocket_handlers.py under
+# AD-AL3-WP1-REVIEW-01 Q1 (no producer, no strategic consumer). The
+# TestWebSocketEndpoints class that imported the handler module was
+# withdrawn with it; its verbatim text is preserved in
+# AL3-WP2-ARCHIVE-REGISTER.md for restoration with the estate.
 # ============================================================
-
-class TestWebSocketEndpoints:
-    """Tests for WebSocket endpoints."""
-    
-    def test_presence_websocket_handler_initialization(self):
-        """WebSocket handlers must initialize correctly."""
-        from sutarti.web.websocket_handlers import (
-            PresenceWebSocketHandler,
-            ObservabilityWebSocketHandler,
-            RegistryWebSocketHandler,
-            ClusterWebSocketHandler,
-        )
-        
-        handlers = [
-            PresenceWebSocketHandler(),
-            ObservabilityWebSocketHandler(),
-            RegistryWebSocketHandler(),
-            ClusterWebSocketHandler(),
-        ]
-        
-        for handler in handlers:
-            assert handler is not None
-            assert hasattr(handler, 'connections')
-            assert hasattr(handler, 'heartbeat_interval')
-    
-    def test_websocket_message_subscription(self):
-        """WebSocket handlers must support subscription messages."""
-        from sutarti.web.websocket_handlers import PresenceWebSocketHandler
-        
-        handler = PresenceWebSocketHandler()
-        
-        # Real message surface: connections register via accept_connection and
-        # events broadcast to subscribed channels via broadcast_presence_event;
-        # inbound message handling lives in the resilience layer, so the old
-        # private _handle_message/_send_heartbeat hooks no longer exist.
-        assert hasattr(handler, 'accept_connection')
-        assert hasattr(handler, 'broadcast_presence_event')
-        assert hasattr(handler, 'connections')
-        assert handler.heartbeat_interval > 0
 
 
 # ============================================================
