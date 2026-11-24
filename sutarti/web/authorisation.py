@@ -108,6 +108,11 @@ ROUTE_PERMISSIONS: dict[tuple[str, str], Permission] = {
     ("GET", "/api/governance/evidence-map"): Permission.READ,
     ("GET", "/api/provenance/traces"): Permission.READ,
     ("GET", "/api/provenance/traces/{trace_id}"): Permission.READ,
+    # AL4-WP-1 (DEMO-AL:4): truthful telemetry aggregation from runtime
+    # state only. GET-only, no mutation pathway; unobservable values render
+    # as unknown and engine telemetry is reported not-wired, never invented
+    # (AL4-T1..T5, DA-P1).
+    ("GET", "/api/telemetry/summary"): Permission.READ,
     # EXECUTE — runtime execution, operator actions
     ("POST", "/api/execute"): Permission.EXECUTE,
     ("POST", "/api/cluster/proxy"): Permission.EXECUTE,

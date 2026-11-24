@@ -503,3 +503,23 @@ the record id's root label.
   DPI-AC-1..9 recorded PASS in `DPI-WP-1-ACCEPTANCE.md`.
 
 ---
+
+## §7 — AD-DPI-WP1-CLOSE-AND-AL4-OPEN-01 Receipt (2026-11-24)
+
+Authority determination AD-DPI-WP1-CLOSE-AND-AL4-OPEN-01 was issued by
+Programme Authority and entered verbatim into the programme record as
+`.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-DPI-WP1-CLOSE-AND-AL4-OPEN-01.md`.
+
+Disposition recorded:
+
+- DPI-WP-1 CLOSED; all nine acceptance criteria ratified PASS; no variance.
+- DEMO-AL:4 (Capability Alignment) OPENED.
+- AL4-WP-1 (Telemetry & Monitoring Recovery) COMMISSIONED as the first
+  work stream; acceptance criteria AL4-T1..T6 binding.
+- Mesh, Chaos, Stress and Performance recovery remain non-scope until
+  telemetry completes.
+
+Execution of AL4-WP-1 proceeds under the DEMO-AL:4 session log
+(`.fugue/history/DEMO-ALIGNMENT/DEMO-AL-4/session-log.md`).
+
+---

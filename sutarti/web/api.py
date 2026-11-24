@@ -10,6 +10,7 @@ Provides:
 - /api/registry/export - Export registry
 - /api/registry/merge - Merge registry from peer
 - /api/observe - Observability events
+- /api/telemetry/summary - Truthful telemetry aggregation from runtime state
 - /api/presence - Mesh node presence
 - /api/cluster/join - Join mesh
 - /api/cluster/leave - Leave mesh
@@ -31,6 +32,7 @@ import uuid
 
 from ..runtime.core import SutartiRuntime, RuntimeMode, HealthStatus
 from .governance import GovernanceSurface, evidence_map
+from .telemetry import build_telemetry_summary
 from .websocket_handlers import (
     PresenceWebSocketHandler,
     ObservabilityWebSocketHandler,
@@ -395,6 +397,20 @@ def create_sutarti_api(
         if payload is None:
             return Response(status_code=204)
         return Response(content=payload, media_type="application/json")
+
+    @app.get(
+        "/api/telemetry/summary",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
+    async def telemetry_summary() -> dict[str, Any]:
+        """Truthful telemetry aggregation from real runtime state (AL4-WP-1).
+
+        Counts are derived exclusively from the serving runtime's
+        observability log and execution state; unobservable values render
+        as ``unknown`` and the unmounted engine telemetry estate is
+        reported as not-wired rather than substituted (AL4-T1/T2/T5).
+        """
+        return build_telemetry_summary(runtime)
 
     @app.get(
         "/api/runtime/summary",
