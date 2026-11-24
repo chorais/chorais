@@ -11,6 +11,7 @@ Provides:
 - /api/registry/merge - Merge registry from peer
 - /api/observe - Observability events
 - /api/telemetry/summary - Truthful telemetry aggregation from runtime state
+- /api/mesh/topology - Runtime-derived truthful topology (AL4-WP-4)
 - /api/presence - Mesh node presence
 - /api/cluster/join - Join mesh
 - /api/cluster/leave - Leave mesh
@@ -33,6 +34,7 @@ import uuid
 from ..runtime.core import SutartiRuntime, RuntimeMode, HealthStatus
 from .governance import GovernanceSurface, evidence_map
 from .telemetry import build_telemetry_summary
+from .topology import build_topology
 from .websocket_handlers import (
     PresenceWebSocketHandler,
     ObservabilityWebSocketHandler,
@@ -411,6 +413,24 @@ def create_sutarti_api(
         reported as not-wired rather than substituted (AL4-T1/T2/T5).
         """
         return build_telemetry_summary(runtime)
+
+    @app.get(
+        "/api/mesh/topology",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
+    async def mesh_topology() -> dict[str, Any]:
+        """Runtime-derived truthful topology (AL4-WP-4).
+
+        The topology authority is the serving ``SutartiRuntime`` itself
+        (AD-AL4-WP2-REVIEW-01 R-3): nodes, membership, manifests and
+        convergence derive exclusively from runtime state; values without
+        producers render as ``unknown`` and are never invented. GET-only —
+        no mutation pathway exists (MP-1..MP-6, AL4-FABRIC-AC-1..9). The
+        route path is shared with the archived mesh estate, but no archived
+        implementation, POST surface, or caller-posted topology is revived.
+        """
+        return build_topology(runtime)
+
 
     @app.get(
         "/api/runtime/summary",

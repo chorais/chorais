@@ -113,6 +113,11 @@ ROUTE_PERMISSIONS: dict[tuple[str, str], Permission] = {
     # as unknown and engine telemetry is reported not-wired, never invented
     # (AL4-T1..T5, DA-P1).
     ("GET", "/api/telemetry/summary"): Permission.READ,
+    # AL4-WP-4 (DEMO-AL:4): runtime-derived truthful topology surface. The
+    # SutartiRuntime is the sole topology authority (R-3); GET-only, no
+    # mutation pathway, no archived skin or authorisation model revived
+    # (MP-1..MP-6, AL4-FABRIC-AC-1..9, DA-P1).
+    ("GET", "/api/mesh/topology"): Permission.READ,
     # EXECUTE — runtime execution, operator actions
     ("POST", "/api/execute"): Permission.EXECUTE,
     ("POST", "/api/cluster/proxy"): Permission.EXECUTE,

@@ -283,8 +283,12 @@ class TestTruthfulUnknownPaths:
         "path",
         [
             "/api/runtime/background",  # D-1: no background-job runtime surface
-            "/api/mesh/topology",  # D-4: mesh is a DEMO-AL:4 surface
-            "/api/mesh/chaos/stats",  # D-4: chaos is a DEMO-AL:4 surface
+            # D-4 mesh/topology superseded by AL4-WP-4 (DEMO-AL:4): the
+            # runtime-derived fabric surface now serves this path truthfully
+            # (READ-governed, SutartiRuntime authority — see
+            # tests/unit/test_sutarti_fabric_surface_al4wp4.py). Chaos
+            # remains a deferred DEMO-AL:4 surface.
+            "/api/mesh/chaos/stats",
         ],
     )
     def test_absent_capabilities_are_not_served(

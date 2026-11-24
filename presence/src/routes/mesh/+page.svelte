@@ -91,7 +91,7 @@
     <SurfaceUnknown
       title="Mesh topology"
       reason={unknownReason}
-      detail="Mesh capability is scheduled for DEMO-AL:4 (Capability Alignment) and is not served by the operator origin. No topology is invented here."
+      detail="Topology is derived from runtime state (AL4-WP-4, authority: SutartiRuntime). If the operator origin cannot serve it, no topology is invented here."
     />
   {:else if error}
     <div class="alert alert-error mb-6">
@@ -120,6 +120,15 @@
           <div class="stat-title">Unhealthy</div>
           <div class="stat-value text-error">
             {topology.nodes.filter(n => n.node_health === NodeHealth.UNHEALTHY).length}
+          </div>
+        </div>
+        <div class="stat">
+          <!-- AL4-WP-4: unknown-health nodes are real nodes whose health is
+               not observable; they are counted so health stats reconcile
+               with the total rather than silently disappearing. -->
+          <div class="stat-title">Unknown</div>
+          <div class="stat-value text-neutral">
+            {topology.nodes.filter(n => n.node_health === NodeHealth.UNKNOWN).length}
           </div>
         </div>
       </div>
