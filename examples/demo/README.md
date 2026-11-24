@@ -92,7 +92,7 @@ Demo commands:
 .venv/bin/chord lint examples/demo/typo/typo_stage.chord   # exit 1 — unknown stage 'Complete'
 .venv/bin/chord lint examples/demo/typo/typo_kw.chord      # exit 1 — parse error line 28 'stge'
 .venv/bin/chord lint examples/chord/basic.chord            # clean (show the warning too)
-.venv/bin/chord visualise examples/chord/basic.chord       # compiler explains itself
+.venv/bin/chord visualise examples/chord/basic.chord       # canonical execution plan (plan-only, not an execution record — E-3A default view)
 ```
 
 Note: the CLI has no `chord validate` subcommand — the beat command is `chord lint`
