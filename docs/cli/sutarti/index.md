@@ -22,15 +22,23 @@ Key features:
 
 ## Authentication
 
-The Sutarti server enforces session-based authentication and route-level
-authorisation (WS-3). Governed HTTP routes require an authenticated operator
-session: authenticate with `POST /auth/login` (the server issues a `session_id`
-cookie plus an `X-CSRF-Token` header value for mutating requests).
+The Sutarti server enforces authentication and route-level authorisation
+(WS-3). Governed HTTP routes require an authenticated operator.
 
-The `sutarti` CLI does not currently acquire or attach operator credentials;
-CLI credential acquisition is a recognised successor capability candidate
-(AD-AL3-WP1-REVIEW-01 Q3). Deployments with authentication enforcement should
-exercise governed commands through an authenticated client in the interim.
+Two governed credential paths exist:
+
+- **Browser session** — `POST /auth/login` issues a `session_id` cookie plus
+  an `X-CSRF-Token` header value for mutating requests.
+- **CLI API token** (AL3-WP-3 Stream A) — `sutarti login` exchanges operator
+  credentials for a governed API token (`POST /auth/token`), stores it at
+  `~/.sutarti/token` with owner-only permissions, and presents it as an
+  `Authorization: Bearer` credential on subsequent commands. Roles are
+  resolved once at issuance (Session Authority Principle) and RBAC is
+  enforced identically for tokens and sessions.
+
+The token can also be supplied via the `SUTARTI_TOKEN` environment variable,
+which takes precedence over the stored token file. `sutarti logout` revokes
+the token server-side and removes the local credential.
 
 ## Commands
 
@@ -209,6 +217,48 @@ sutarti observe --tail 100 --filter execution
 ```
 
 See [observe](./observe.md) for details.
+
+---
+
+### login
+
+Authenticate and store a governed API token (AL3-WP-3 Stream A).
+
+```bash
+sutarti login [--username <USER>] [--password <PASS>]
+```
+
+**Options:**
+- `--username <USER>` — Operator username (default: `admin`)
+- `--password <PASS>` — Operator password (prompted interactively if omitted)
+
+**Behaviour:**
+- Exchanges credentials via `POST /auth/token` (the same authentication
+  authority as `POST /auth/login` — no second identity plane)
+- Stores the token at `~/.sutarti/token` with owner-only permissions (`0600`)
+- Subsequent governed commands present the token as an
+  `Authorization: Bearer` credential; RBAC is enforced identically to sessions
+
+**Example:**
+```bash
+sutarti login
+sutarti login --username admin
+```
+
+---
+
+### logout
+
+Revoke the stored governed API token.
+
+```bash
+sutarti logout
+```
+
+Revokes the token server-side (`POST /auth/token/revoke`) and removes the
+local credential at `~/.sutarti/token`. The local credential is removed
+even if the server reports the token as already invalid — a stale local
+token never outlives a logout attempt.
 
 ---
 

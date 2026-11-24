@@ -18,6 +18,7 @@ from .diagnostics import collect_scena_dump
 from .diagnostics import DiagnosticsReporter
 
 from . import effective_ir_adapter
+from . import evidence
 from . import golden_file
 from . import ir_adapter
 from . import loader
@@ -175,6 +176,18 @@ def run_pipeline(
             reporter.success("pipeline completed")
         else:
             reporter.report_run_result(canonical_runtime)
+            # Run-evidence persistence (AL3-WP-3 Stream B): chord run now
+            # terminates in persisted evidence, not stdout alone. Silent
+            # side-channel file — the stdout determinism contract is locked;
+            # evidence of a failed run is still evidence, so persistence is
+            # attempted before the status-based exit decision.
+            try:
+                evidence.persist_run_evidence(runtime_result, source_path=loaded.path)
+            except Exception as evidence_error:
+                print(
+                    f"warning: run evidence could not be persisted: {evidence_error}",
+                    file=sys.stderr,
+                )
             # Truthful run-mode exit (ALPHA-DEMO:4 FAT-1): a runtime result
             # whose status is error must fail the command, not exit 0.
             # execute_runtime may return either the RuntimeResult mapping or

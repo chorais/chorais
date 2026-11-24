@@ -13,19 +13,51 @@ from pathlib import Path
 import json
 
 
+def _error_payload(e: Exception) -> dict[str, Any]:
+    """Build a structured error payload from an exception.
+
+    HTTP status errors preserve the status code and server detail so CLI
+    callers can surface authority denials (401/403) truthfully.
+    """
+    if isinstance(e, httpx.HTTPStatusError):
+        response = e.response
+        try:
+            detail = response.json().get("detail")
+        except Exception:
+            detail = None
+        if detail is None:
+            detail = (response.text or "")[:200]
+        return {
+            "error": f"HTTP {response.status_code}",
+            "status_code": response.status_code,
+            "detail": detail,
+        }
+    return _error_payload(e)
+
+
 class SutartiClient:
     """HTTP client for Sutarti runtime."""
     
-    def __init__(self, endpoint: str = "http://127.0.0.1:8080", insecure: bool = False):
+    def __init__(
+        self,
+        endpoint: str = "http://127.0.0.1:8080",
+        insecure: bool = False,
+        token: str | None = None,
+        transport: httpx.BaseTransport | None = None,
+    ):
         """
         Initialize client.
         
         Args:
             endpoint: Base URL of Sutarti server
             insecure: Skip SSL certificate verification (for self-signed certs)
+            token: Governed API token (AL3-WP-3 Stream A) presented as a
+                Bearer credential on every request
+            transport: Optional httpx transport override (test seam)
         """
         self.endpoint = endpoint
         self.insecure = insecure
+        self.token = token
         
         # Configure SSL verification
         verify_ssl = not insecure
@@ -34,7 +66,10 @@ class SutartiClient:
             base_url=endpoint,
             timeout=10.0,
             verify=verify_ssl,
+            transport=transport,
         )
+        if token:
+            self.client.headers["Authorization"] = f"Bearer {token}"
     
     def is_server_running(self) -> bool:
         """Check if server is running."""
@@ -53,7 +88,7 @@ class SutartiClient:
         except httpx.ConnectError:
             return {"error": "Could not connect to Sutarti server"}
         except Exception as e:
-            return {"error": str(e)}
+            return _error_payload(e)
     
     def execute(self, file: str, persona: str | None = None, scenario: str | None = None, query: str | None = None) -> dict[str, Any]:
         """Execute a Chord file."""
@@ -72,7 +107,7 @@ class SutartiClient:
         except httpx.ConnectError:
             return {"error": "Could not connect to Sutarti server"}
         except Exception as e:
-            return {"error": str(e)}
+            return _error_payload(e)
     
     def get_status(self) -> dict[str, Any]:
         """Get runtime status."""
@@ -83,7 +118,7 @@ class SutartiClient:
         except httpx.ConnectError:
             return {"error": "Could not connect to Sutarti server"}
         except Exception as e:
-            return {"error": str(e)}
+            return _error_payload(e)
     
     def registry_snapshot(self, output_file: str | None = None) -> dict[str, Any]:
         """Get registry snapshot."""
@@ -101,7 +136,7 @@ class SutartiClient:
         except httpx.ConnectError:
             return {"error": "Could not connect to Sutarti server"}
         except Exception as e:
-            return {"error": str(e)}
+            return _error_payload(e)
     
     def registry_merge(self, snapshot_file: str) -> dict[str, Any]:
         """Merge registry snapshot."""
@@ -120,7 +155,7 @@ class SutartiClient:
         except httpx.ConnectError:
             return {"error": "Could not connect to Sutarti server"}
         except Exception as e:
-            return {"error": str(e)}
+            return _error_payload(e)
     
     def registry_export(self, object_type: str | None = None) -> dict[str, Any]:
         """Export registry."""
@@ -134,7 +169,7 @@ class SutartiClient:
         except httpx.ConnectError:
             return {"error": "Could not connect to Sutarti server"}
         except Exception as e:
-            return {"error": str(e)}
+            return _error_payload(e)
     
     def cluster_list(self) -> dict[str, Any]:
         """List cluster members."""
@@ -145,7 +180,7 @@ class SutartiClient:
         except httpx.ConnectError:
             return {"error": "Could not connect to Sutarti server"}
         except Exception as e:
-            return {"error": str(e)}
+            return _error_payload(e)
     
     def cluster_join(self, peer_node_id: str, peer_endpoint: str) -> dict[str, Any]:
         """Join mesh cluster."""
@@ -162,7 +197,7 @@ class SutartiClient:
         except httpx.ConnectError:
             return {"error": "Could not connect to Sutarti server"}
         except Exception as e:
-            return {"error": str(e)}
+            return _error_payload(e)
     
     def cluster_leave(self) -> dict[str, Any]:
         """Leave mesh cluster."""
@@ -173,7 +208,7 @@ class SutartiClient:
         except httpx.ConnectError:
             return {"error": "Could not connect to Sutarti server"}
         except Exception as e:
-            return {"error": str(e)}
+            return _error_payload(e)
     
     def health_check(self) -> dict[str, Any]:
         """Get full health report."""
@@ -184,7 +219,7 @@ class SutartiClient:
         except httpx.ConnectError:
             return {"error": "Could not connect to Sutarti server"}
         except Exception as e:
-            return {"error": str(e)}
+            return _error_payload(e)
     
     def observe(self, tail: int = 50, filter_type: str | None = None) -> dict[str, Any]:
         """Get observability events."""
@@ -199,7 +234,7 @@ class SutartiClient:
         except httpx.ConnectError:
             return {"error": "Could not connect to Sutarti server"}
         except Exception as e:
-            return {"error": str(e)}
+            return _error_payload(e)
     
     def proxy_request(self, peer_node_id: str, method: str, path: str, data: dict[str, Any] | None = None) -> dict[str, Any]:
         """Proxy request to another node."""
@@ -218,7 +253,32 @@ class SutartiClient:
         except httpx.ConnectError:
             return {"error": "Could not connect to Sutarti server"}
         except Exception as e:
-            return {"error": str(e)}
+            return _error_payload(e)
+    
+    def issue_token(self, username: str, password: str) -> dict[str, Any]:
+        """Exchange operator credentials for a governed API token."""
+        try:
+            response = self.client.post(
+                "/auth/token",
+                json={"username": username, "password": password},
+            )
+            response.raise_for_status()
+            return response.json()
+        except httpx.ConnectError:
+            return {"error": "Could not connect to Sutarti server"}
+        except Exception as e:
+            return _error_payload(e)
+    
+    def revoke_token(self) -> dict[str, Any]:
+        """Revoke the presented API token (server-side)."""
+        try:
+            response = self.client.post("/auth/token/revoke")
+            response.raise_for_status()
+            return response.json()
+        except httpx.ConnectError:
+            return {"error": "Could not connect to Sutarti server"}
+        except Exception as e:
+            return _error_payload(e)
     
     def close(self):
         """Close client connection."""

@@ -51,6 +51,7 @@ match the chorais-web contract the Presence login flow was built against.
 from __future__ import annotations
 
 import hashlib
+import hmac
 import json
 import logging
 import os
@@ -117,6 +118,8 @@ class AuthPolicy:
     admin_user_id: str = "admin"
     admin_email: str = "admin@localhost"
     roles_file: Path = Path.home() / ".chorais" / "roles.yaml"
+    # AL3-WP-3 Stream A: governed CLI API-token store (hashes only; 0o600).
+    api_tokens_file: Path = Path.home() / ".chorais" / "api_tokens.json"
 
 
 @dataclass(frozen=True)
@@ -180,7 +183,14 @@ class SecurityPolicy:
     # additionally require a valid CSRF token. Static SPA paths (anything
     # else) are reachable with safe methods so the login screen can serve.
     exempt_paths: frozenset[str] = frozenset(
-        {"/auth/login", "/auth/logout", "/api/health", "/api/ready"}
+        {
+            "/auth/login",
+            "/auth/logout",
+            "/auth/token",
+            "/auth/token/revoke",
+            "/api/health",
+            "/api/ready",
+        }
     )
 
     def to_dict(self) -> dict[str, Any]:
@@ -188,6 +198,7 @@ class SecurityPolicy:
         data = asdict(self)
         data["auth"]["admin_password_file"] = str(self.auth.admin_password_file)
         data["auth"]["roles_file"] = str(self.auth.roles_file)
+        data["auth"]["api_tokens_file"] = str(self.auth.api_tokens_file)
         data["csrf"]["protected_methods"] = sorted(self.csrf.protected_methods)
         data["rate_limit"]["exempt_paths"] = sorted(self.rate_limit.exempt_paths)
         data["exempt_paths"] = sorted(self.exempt_paths)
@@ -260,6 +271,9 @@ def load_security_policy(
             if key == "auth" and "roles_file" in value:
                 value = dict(value)
                 value["roles_file"] = Path(str(value["roles_file"])).expanduser()
+            if key == "auth" and "api_tokens_file" in value:
+                value = dict(value)
+                value["api_tokens_file"] = Path(str(value["api_tokens_file"])).expanduser()
             if key == "cors" and "allow_origins" in value:
                 value = dict(value)
                 value["allow_origins"] = tuple(value["allow_origins"])
@@ -297,6 +311,18 @@ def load_security_policy(
         policy = replace(
             policy,
             auth=replace(policy.auth, roles_file=Path(env_roles_file).expanduser()),
+        )
+
+    # Environment override: governed API-token store location (hermetic tests
+    # and isolated deployments; default remains ~/.chorais/api_tokens.json).
+    # AL3-WP-3 Stream A.
+    env_tokens_file = env.get("SUTARTI_API_TOKENS_FILE")
+    if env_tokens_file:
+        policy = replace(
+            policy,
+            auth=replace(
+                policy.auth, api_tokens_file=Path(env_tokens_file).expanduser()
+            ),
         )
 
     # Environment override (compat with the pre-consolidation demonstration
@@ -562,6 +588,161 @@ class OperatorAuthService:
         )
 
 
+class ApiTokenRecord:
+    """Stored authority record for one governed API token (AL3-WP-3 Stream A).
+
+    Carries the SAME role snapshot a session does (Session Authority
+    Principle): roles resolve exactly once at issuance via the single
+    authentication authority; nothing re-reads the role store per
+    authorisation decision. Only the SHA-256 hash of the token is persisted —
+    the plaintext is shown once at issuance and never stored or logged."""
+
+    __slots__ = ("token_hash", "user_id", "email", "roles", "created_at")
+
+    def __init__(
+        self,
+        token_hash: str,
+        user_id: str,
+        email: str,
+        roles: list[str],
+        created_at: float,
+    ):
+        self.token_hash = token_hash
+        self.user_id = user_id
+        self.email = email
+        self.roles = roles
+        self.created_at = created_at
+
+    def to_storage(self) -> dict[str, Any]:
+        return {
+            "token_hash": self.token_hash,
+            "user_id": self.user_id,
+            "email": self.email,
+            "roles": list(self.roles),
+            "created_at": self.created_at,
+        }
+
+    @classmethod
+    def from_storage(cls, data: dict[str, Any]) -> "ApiTokenRecord":
+        return cls(
+            token_hash=data["token_hash"],
+            user_id=data["user_id"],
+            email=data["email"],
+            roles=list(data.get("roles", [])),
+            created_at=float(data.get("created_at", 0.0)),
+        )
+
+
+def hash_api_token(token: str) -> str:
+    """SHA-256 of the plaintext token (storage key only — never reversible
+    for high-entropy random tokens; the plaintext is never persisted)."""
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
+def bearer_token_from_headers(headers: Any, scheme: str = "bearer") -> str | None:
+    """Extract an API token from an ``Authorization: Bearer <token>`` header.
+
+    Returns ``None`` when the header is absent or uses another scheme — the
+    caller cannot distinguish those, which is truthful: neither constitutes
+    a presented token."""
+    value = headers.get("authorization")
+    if not value:
+        return None
+    parts = value.strip().split(None, 1)
+    if len(parts) != 2 or parts[0].lower() != scheme:
+        return None
+    token = parts[1].strip()
+    return token or None
+
+
+class ApiTokenStore:
+    """Governed CLI API-token store (AL3-WP-3 Stream A).
+
+    ONE credential-exchange authority: tokens are minted ONLY by
+    ``POST /auth/token``, which verifies credentials through the SAME
+    ``OperatorAuthService.authenticate`` path as ``/auth/login`` and
+    snapshots the resolved roles exactly once. Resolution of a presented
+    token synthesises a session-shaped authority object, so
+    ``require_permission`` and the ROUTE_PERMISSIONS map enforce RBAC
+    unchanged — the token never bypasses the authorisation model.
+
+    Storage: hashes only, file-backed at ``auth.api_tokens_file`` (0o600),
+    mirroring ``AdminPasswordFile``. Lazy load: app construction must not
+    create credential material (WS-1 invariant)."""
+
+    def __init__(self, path: Path):
+        self.path = path
+        self._records: dict[str, ApiTokenRecord] | None = None
+
+    def _load(self) -> dict[str, ApiTokenRecord]:
+        if self._records is None:
+            self._records = {}
+            if self.path.exists():
+                data = json.loads(self.path.read_text(encoding="utf-8"))
+                if not isinstance(data, list):
+                    raise ValueError(f"{self.path}: API token store must be a JSON list")
+                for entry in data:
+                    record = ApiTokenRecord.from_storage(entry)
+                    self._records[record.token_hash] = record
+        return self._records
+
+    def _save(self) -> None:
+        records = self._records or {}
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text(
+            json.dumps([r.to_storage() for r in records.values()], indent=2),
+            encoding="utf-8",
+        )
+        self.path.chmod(0o600)
+
+    def issue(self, user_id: str, email: str, roles: list[str]) -> str:
+        """Mint a new token for an already-authenticated subject and persist
+        its hash. Returns the plaintext exactly once."""
+        token = secrets.token_urlsafe(32)
+        record = ApiTokenRecord(
+            token_hash=hash_api_token(token),
+            user_id=user_id,
+            email=email,
+            roles=list(roles),
+            created_at=time.time(),
+        )
+        self._load()[record.token_hash] = record
+        self._save()
+        return token
+
+    def resolve(self, token: str) -> ApiTokenRecord | None:
+        """Resolve a presented plaintext token to its stored authority
+        record, or ``None`` (unknown tokens are absent authority, not hidden
+        authority)."""
+        records = self._load()
+        token_hash = hash_api_token(token)
+        record = records.get(token_hash)
+        if record is None:
+            return None
+        if not hmac.compare_digest(record.token_hash, token_hash):
+            return None
+        return record
+
+    def revoke_token(self, token: str) -> bool:
+        """Revoke by plaintext token (the presented credential is the
+        credential revoked). Returns whether a live token was revoked."""
+        records = self._load()
+        token_hash = hash_api_token(token)
+        if records.pop(token_hash, None) is None:
+            return False
+        self._save()
+        return True
+
+    def describe(self) -> dict[str, Any]:
+        """Configuration-evidence view (no token material)."""
+        records = self._load()
+        return {
+            "path": str(self.path),
+            "exists": self.path.exists(),
+            "active_tokens": len(records),
+        }
+
+
 # =====================================================================
 # ONE rate-limit engine (algorithm = policy choice)
 # =====================================================================
@@ -697,11 +878,19 @@ class OperatorAuthMiddleware(BaseHTTPMiddleware):
         policy: SecurityPolicy,
         store: OperatorSessionStore,
         limiter: RateLimitEngine,
+        token_store: ApiTokenStore | None = None,
     ):
         super().__init__(app)
         self.policy = policy
         self.store = store
         self.limiter = limiter
+        # AL3-WP-3 Stream A: governed API-token authority (CLI path). Optional
+        # so no token authority exists unless one is configured — absence is
+        # truthful, never a silently active credential path.
+        self.token_store = token_store
+
+    def _bearer_token(self, request: Request) -> str | None:
+        return bearer_token_from_headers(request.headers)
 
     # -- helpers ------------------------------------------------------
 
@@ -773,13 +962,35 @@ class OperatorAuthMiddleware(BaseHTTPMiddleware):
             if not allowed:
                 return _rate_limit_response(info)
 
-        # 2. Session load (one session model).
+        # 2. Session load (one session model) — cookie first (browser path),
+        #    then the governed API-token bearer (CLI path; AL3-WP-3 Stream A).
+        #    A presented token synthesises a session-shaped authority object
+        #    from its issued role snapshot, so every downstream enforcement
+        #    point (require_permission, ROUTE_PERMISSIONS) is unchanged.
         session: OperatorSession | None = None
+        auth_via = "none"
         raw_session_id = self._session_cookie(request)
         if raw_session_id:
             session = self.store.get(raw_session_id, client_fingerprint=self._client_fingerprint(request))
+            if session is not None:
+                auth_via = "session"
+        bearer_token = self._bearer_token(request)
+        if session is None and bearer_token and self.token_store is not None:
+            record = self.token_store.resolve(bearer_token)
+            if record is not None:
+                session = OperatorSession(
+                    session_id=f"api-token:{record.token_hash[:12]}",
+                    csrf_token="",  # header-borne credential: not CSRF-protected
+                    user_id=record.user_id,
+                    email=record.email,
+                    roles=list(record.roles),
+                    created_at=record.created_at,
+                    last_seen=time.time(),
+                )
+                auth_via = "api_token"
         request.state.session = session
         request.state.user = session.to_user() if session else None
+        request.state.auth_via = auth_via
 
         # 3. Authorisation decision.
         protected = path.startswith(_PROTECTED_PREFIXES)
@@ -789,7 +1000,11 @@ class OperatorAuthMiddleware(BaseHTTPMiddleware):
         if protected and not exempt:
             if session is None:
                 return self._auth_required_response()
-            if mutating:
+            if mutating and auth_via == "session":
+                # CSRF protects ambient (cookie-borne) credentials. A bearer
+                # token is presented explicitly per request and cannot be
+                # cross-site relayed — the synchronizer token does not apply
+                # (documented in describe_security_mechanisms).
                 failure = self._validate_csrf(request, session)
                 if failure is not None:
                     return failure
@@ -798,9 +1013,10 @@ class OperatorAuthMiddleware(BaseHTTPMiddleware):
             # an authenticated, CSRF-validated operator.
             if session is None:
                 return self._auth_required_response()
-            failure = self._validate_csrf(request, session)
-            if failure is not None:
-                return failure
+            if auth_via == "session":
+                failure = self._validate_csrf(request, session)
+                if failure is not None:
+                    return failure
 
         # 4. Session-tier rate limit for authenticated traffic.
         if (
@@ -815,7 +1031,10 @@ class OperatorAuthMiddleware(BaseHTTPMiddleware):
         response = await call_next(request)
 
         # 5. Cookie refresh (single flag policy — no endpoint drift) + headers.
-        if session is not None and hasattr(response, "set_cookie"):
+        #    Bearer-authenticated requests never receive session cookies: the
+        #    synthetic session is not a store member, and minting cookies for
+        #    a header-borne credential would fabricate a session.
+        if session is not None and auth_via == "session" and hasattr(response, "set_cookie"):
             self._refresh_cookies(response, session)
         self._apply_headers(response, request)
         return response
@@ -878,6 +1097,19 @@ class LogoutResponse(BaseModel):
     status: str
 
 
+class TokenIssueResponse(BaseModel):
+    """Governed API-token exchange response (AL3-WP-3 Stream A)."""
+
+    status: str
+    token: str
+    user: dict
+
+
+class TokenRevokeResponse(BaseModel):
+    status: str
+    revoked: bool
+
+
 class UserInfo(BaseModel):
     user_id: str
     email: str
@@ -893,6 +1125,7 @@ def build_auth_router(
     policy: SecurityPolicy,
     store: OperatorSessionStore,
     auth_service: OperatorAuthService,
+    token_store: ApiTokenStore | None = None,
 ) -> APIRouter:
     """Build the ``/auth`` router with explicit dependency injection.
 
@@ -973,6 +1206,61 @@ def build_auth_router(
         response.delete_cookie(key=sp.cookie_name, path="/")
         response.delete_cookie(key=sp.csrf_cookie_name, path="/")
         return response
+
+    # AL3-WP-3 Stream A: governed CLI token exchange. Credential verification
+    # and role resolution use the SAME authentication authority as /auth/login
+    # (no second identity plane); the token record snapshots the resolved
+    # roles exactly once (Session Authority Principle). No cookies are set —
+    # the token is presented explicitly via Authorization: Bearer.
+    @router.post("/token", response_model=TokenIssueResponse)
+    async def issue_token(data: LoginRequest) -> JSONResponse:
+        if token_store is None:
+            raise HTTPException(status_code=404, detail="API-token authority not configured")
+        try:
+            session = auth_service.authenticate(data.username, data.password)
+        except PermissionError:
+            raise HTTPException(
+                status_code=403,
+                detail="Credential verified but subject has no assigned authority",
+            )
+        if session is None:
+            raise HTTPException(status_code=401, detail="Invalid credentials")
+        token = token_store.issue(
+            user_id=session.user_id,
+            email=session.email,
+            roles=list(session.roles),
+        )
+        logger.info(
+            "API token issued for %r (roles resolved at issuance: %s)",
+            session.user_id,
+            session.roles,
+        )
+        return JSONResponse(
+            status_code=200,
+            content={
+                "status": "ok",
+                "token": token,
+                "user": {
+                    "email": session.email,
+                    "roles": session.roles,
+                    "user_id": session.user_id,
+                },
+            },
+        )
+
+    @router.post("/token/revoke", response_model=TokenRevokeResponse)
+    async def revoke_token(request: Request) -> JSONResponse:
+        if token_store is None:
+            raise HTTPException(status_code=404, detail="API-token authority not configured")
+        token = bearer_token_from_headers(request.headers)
+        if token is None:
+            # The presented credential is the credential revoked; a cookie
+            # session cannot revoke a bearer token it does not possess.
+            raise HTTPException(status_code=401, detail="Bearer token required")
+        revoked = token_store.revoke_token(token)
+        if not revoked:
+            raise HTTPException(status_code=401, detail="Invalid or already-revoked token")
+        return JSONResponse(status_code=200, content={"status": "ok", "revoked": True})
 
     @router.get(
         "/me",
@@ -1067,5 +1355,13 @@ def describe_security_mechanisms() -> list[dict[str, str]]:
             "runtime": "require_permission dependencies (sutarti/web/authorisation.py ROUTE_PERMISSIONS) + /ws/live subscription check via chorais.web.rbac (permissions_for_role_strings)",
             "policy": "auth.roles_file (RoleManager store, deny-by-default); route classification published at GET /api/security/policy as route_permissions",
             "evidence": "tests/results/DEMO-ALIGNMENT/DEMO-AL-1/WS3-EVIDENCE.md WS3-AC-1..AC-7; tests/unit/test_sutarti_operator_authorisation_x146.py",
+        },
+        # AL3-WP-3 Stream A: governed CLI API-token exchange. Header-borne
+        # credential; CSRF does not apply to explicitly presented tokens.
+        {
+            "mechanism": "api_token",
+            "runtime": "POST /auth/token (credential exchange via OperatorAuthService.authenticate) + ApiTokenStore.resolve inside OperatorAuthMiddleware.dispatch (bearer branch synthesises a session-shaped authority object; require_permission enforces RBAC unchanged)",
+            "policy": "auth.api_tokens_file (hash-only store, 0o600); exempt_paths /auth/token + /auth/token/revoke (authentication mechanics); csrf skipped for bearer-presented credentials",
+            "evidence": "tests/unit/test_sutarti_cli_token_mechanism_al3wp3.py; tests/results/DEMO-ALIGNMENT/DEMO-AL-3/AL3-WP-3/AL3-WP3-TOKEN-MECHANISM.md",
         },
     ]

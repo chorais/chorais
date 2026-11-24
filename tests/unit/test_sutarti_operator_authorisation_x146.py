@@ -43,7 +43,17 @@ CSRF_HEADER = "X-CSRF-Token"
 # operator capability plane. /auth/me is a READ capability; /auth/login and
 # /auth/logout are authentication mechanics (credential exchange / session
 # teardown), not operator capability, and stay deliberately unclassified.
-EXEMPT_ROUTES = {"/api/health", "/api/ready", "/auth/login", "/auth/logout"}
+# AL3-WP-3 Stream A: /auth/token (CLI credential exchange) and
+# /auth/token/revoke (token teardown) are authentication mechanics of the
+# same kind and stay deliberately unclassified.
+EXEMPT_ROUTES = {
+    "/api/health",
+    "/api/ready",
+    "/auth/login",
+    "/auth/logout",
+    "/auth/token",
+    "/auth/token/revoke",
+}
 CLASSIFIED_PREFIXES = ("/api/", "/auth/")
 
 

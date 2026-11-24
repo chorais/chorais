@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import argparse
+import getpass
 import json
+import os
 import sys
 from typing import Sequence, Any
 from pathlib import Path
@@ -52,6 +54,53 @@ def _load_active_endpoint() -> str | None:
     if config_path.exists():
         return config_path.read_text().strip()
     return None
+
+
+def _get_token_config_path() -> Path:
+    """Get path to the stored governed API token (AL3-WP-3 Stream A)."""
+    return Path.home() / ".sutarti" / "token"
+
+
+def _save_token(token: str) -> None:
+    """Store the governed API token with owner-only file permissions."""
+    token_path = _get_token_config_path()
+    token_path.parent.mkdir(parents=True, exist_ok=True)
+    token_path.write_text(token)
+    token_path.chmod(0o600)
+
+
+def _load_token() -> str | None:
+    """Load the governed API token.
+
+    The SUTARTI_TOKEN environment variable takes precedence over the
+    stored token file, mirroring the CHORAIS_/SUTARTI_ env-override
+    pattern used elsewhere in the CLI.
+    """
+    env_token = os.environ.get("SUTARTI_TOKEN")
+    if env_token:
+        return env_token.strip()
+    token_path = _get_token_config_path()
+    if token_path.exists():
+        token = token_path.read_text().strip()
+        return token or None
+    return None
+
+
+def _clear_token() -> None:
+    """Remove the stored governed API token, if present."""
+    token_path = _get_token_config_path()
+    if token_path.exists():
+        token_path.unlink()
+
+
+def _authed_client(args: argparse.Namespace) -> SutartiClient:
+    """Build a SutartiClient carrying the governed token, if one is configured."""
+    insecure = getattr(args, "insecure", False)
+    return SutartiClient(
+        _get_server_endpoint(args),
+        insecure=insecure,
+        token=_load_token(),
+    )
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -251,6 +300,38 @@ def _build_parser() -> argparse.ArgumentParser:
     observe_parser.add_argument(
         "--filter",
         help="Filter events by type (startup, execution, mesh, etc.)",
+    )
+    
+    # 12. sutarti login
+    login_parser = subparsers.add_parser(
+        "login",
+        help="Authenticate and store a governed API token",
+        description=(
+            "Exchange operator credentials for a governed API token "
+            "(AL3-WP-3 Stream A). The token is stored at ~/.sutarti/token "
+            "with owner-only permissions and presented as a Bearer "
+            "credential by subsequent commands."
+        ),
+    )
+    login_parser.add_argument(
+        "--username",
+        default="admin",
+        help="Operator username (default: admin)",
+    )
+    login_parser.add_argument(
+        "--password",
+        default=None,
+        help="Operator password (prompted interactively if omitted)",
+    )
+    
+    # 13. sutarti logout
+    subparsers.add_parser(
+        "logout",
+        help="Revoke and remove the stored governed API token",
+        description=(
+            "Revoke the governed API token server-side and remove the "
+            "locally stored credential."
+        ),
     )
     
     return parser
@@ -546,10 +627,58 @@ def _cmd_start(args: argparse.Namespace) -> int:
         return 1
 
 
+def _cmd_login(args: argparse.Namespace) -> int:
+    """Handle 'sutarti login' - exchange credentials for a governed API token."""
+    password = args.password
+    if password is None:
+        password = getpass.getpass(f"Password for {args.username}: ")
+    
+    client = SutartiClient(_get_server_endpoint(args), insecure=getattr(args, "insecure", False))
+    try:
+        result = client.issue_token(args.username, password)
+    finally:
+        client.close()
+    
+    if "token" not in result:
+        detail = result.get("detail") or result.get("error") or "authentication failed"
+        print(f"❌ Login failed: {detail}", file=sys.stderr)
+        return 1
+    
+    _save_token(result["token"])
+    user = result.get("user") or {}
+    print(f"✅ Authenticated as {user.get('username') or args.username}")
+    print(f"   Token stored: {_get_token_config_path()}")
+    return 0
+
+
+def _cmd_logout(args: argparse.Namespace) -> int:
+    """Handle 'sutarti logout' - revoke the governed API token."""
+    token = _load_token()
+    if token is None:
+        print("ℹ️  No stored token — nothing to revoke.")
+        return 0
+    
+    client = SutartiClient(_get_server_endpoint(args), insecure=getattr(args, "insecure", False), token=token)
+    try:
+        result = client.revoke_token()
+    finally:
+        client.close()
+    
+    # Clear the local credential regardless of server outcome: the local
+    # copy must never outlive a logout attempt.
+    _clear_token()
+    
+    if "error" in result:
+        print(f"⚠️  Server revocation reported: {result.get('detail') or result['error']}")
+        print("   Local token removed regardless.")
+    else:
+        print("✅ Token revoked and local credential removed.")
+    return 0
+
+
 def _cmd_stop(args: argparse.Namespace) -> int:
     """Handle 'sutarti stop' command - stops running server."""
-    insecure = getattr(args, "insecure", False)
-    client = SutartiClient(_get_server_endpoint(args), insecure=insecure)
+    client = _authed_client(args)
     
     if not client.is_server_running():
         print("❌ Runtime not running", file=sys.stderr)
@@ -574,8 +703,7 @@ def _cmd_stop(args: argparse.Namespace) -> int:
 
 def _cmd_status(args: argparse.Namespace) -> int:
     """Handle 'sutarti status' command - queries running server."""
-    insecure = getattr(args, "insecure", False)
-    client = SutartiClient(_get_server_endpoint(args), insecure=insecure)
+    client = _authed_client(args)
     
     if not client.is_server_running():
         print("❌ Runtime not running", file=sys.stderr)
@@ -596,8 +724,7 @@ def _cmd_status(args: argparse.Namespace) -> int:
 
 def _cmd_exec(args: argparse.Namespace) -> int:
     """Handle 'sutarti exec' command - executes on running server."""
-    insecure = getattr(args, "insecure", False)
-    client = SutartiClient(_get_server_endpoint(args), insecure=insecure)
+    client = _authed_client(args)
     
     if not client.is_server_running():
         print("❌ Runtime not running. Start with: sutarti start", file=sys.stderr)
@@ -623,8 +750,7 @@ def _cmd_exec(args: argparse.Namespace) -> int:
 
 def _cmd_registry(args: argparse.Namespace) -> int:
     """Handle 'sutarti registry' subcommands."""
-    insecure = getattr(args, "insecure", False)
-    client = SutartiClient(_get_server_endpoint(args), insecure=insecure)
+    client = _authed_client(args)
     
     if not client.is_server_running():
         print("❌ Runtime not running. Start with: sutarti start", file=sys.stderr)
@@ -655,8 +781,7 @@ def _cmd_registry(args: argparse.Namespace) -> int:
 
 def _cmd_cluster(args: argparse.Namespace) -> int:
     """Handle 'sutarti cluster' subcommands."""
-    insecure = getattr(args, "insecure", False)
-    client = SutartiClient(_get_server_endpoint(args), insecure=insecure)
+    client = _authed_client(args)
     
     if not client.is_server_running():
         print("❌ Runtime not running. Start with: sutarti start", file=sys.stderr)
@@ -692,8 +817,7 @@ def _cmd_cluster(args: argparse.Namespace) -> int:
 
 def _cmd_health(args: argparse.Namespace) -> int:
     """Handle 'sutarti health' command."""
-    insecure = getattr(args, "insecure", False)
-    client = SutartiClient(_get_server_endpoint(args), insecure=insecure)
+    client = _authed_client(args)
     
     if not client.is_server_running():
         print("❌ Runtime not running", file=sys.stderr)
@@ -714,8 +838,7 @@ def _cmd_health(args: argparse.Namespace) -> int:
 
 def _cmd_observe(args: argparse.Namespace) -> int:
     """Handle 'sutarti observe' command."""
-    insecure = getattr(args, "insecure", False)
-    client = SutartiClient(_get_server_endpoint(args), insecure=insecure)
+    client = _authed_client(args)
     
     if not client.is_server_running():
         print("❌ Runtime not running", file=sys.stderr)
@@ -760,6 +883,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _cmd_health(args)
     elif args.command == "observe":
         return _cmd_observe(args)
+    elif args.command == "login":
+        return _cmd_login(args)
+    elif args.command == "logout":
+        return _cmd_logout(args)
     else:
         parser.print_help()
         return 0

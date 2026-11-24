@@ -185,6 +185,7 @@ class TestAuthenticationPlane:
             "destructive_endpoint_protection",
             "websocket_handshake_auth",
             "authorisation",  # WS-3: unified authorisation layer (P3)
+            "api_token",  # AL3-WP-3 Stream A: governed CLI token exchange
         }
         for mechanism in body["mechanisms"]:
             assert mechanism["runtime"] and mechanism["policy"] and mechanism["evidence"]

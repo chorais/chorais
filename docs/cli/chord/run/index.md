@@ -19,6 +19,7 @@ This command:
 - Applies expansion passes (defaults, inheritance, resolution)
 - Generates the EffectiveIR
 - Executes the program
+- Persists run evidence (see [Run Evidence](#run-evidence))
 - Outputs canonical JSON representation
 
 ## Arguments
@@ -27,27 +28,28 @@ This command:
 
 ## Options
 
-### Input/Output
-
 - `--encoding <ENCODING>` — File encoding for reading source (default: `utf-8`)
-- `--output-format {text|json|yaml}` — Output format
 - `--no-color` — Disable ANSI color output
+- `--output {text|json|yaml}` — Reserved. Not consumed by `chord run` — run output is canonical runtime JSON
 
-### Execution
+Global options (see [`chord`](../index.md)) also apply: `--envelope-version`, `--namespace`, `--output-format`.
 
-- `--timeout <SECONDS>` — Maximum execution time in seconds (optional)
-- `--dry-run` — Parse and validate without executing
+## Run Evidence
 
-### Debugging
+Every `chord run` persists a DPI-aligned evidence artefact (AL3-WP-3 Stream B) to the shared trace corpus:
 
-- `--verbose` — Enable verbose output
-- `--debug` — Enable debug mode with additional logging
-- `--trace` — Enable execution tracing
+```text
+outputs/traces/<execution_id>.json
+```
 
-### Envelope & Versioning
+The artefact records:
 
-- `--envelope-version {1,2}` — NatosEnvelope version (1=legacy, 2=namespace-aware)
-- `--namespace <STR>` — Abyss namespace for versioned storage
+- `artefact_kind: chord_run_trace`, `execution_id`, `created_at`
+- `actor_type: chord_program`, `actor_reference` (the executed source file)
+- `trace_hashes.runtime_canonical_digest` — SHA-256 over the canonicalised runtime result (the same digest the replay stage computes)
+- the full canonical runtime result, including the runtime trace event list
+
+Artefacts in this corpus are exposed through the governance provenance surfaces (`/api/provenance/traces`), so chord execution evidence is inspectable alongside cognition run traces. A run whose status is `error` still persists evidence — evidence of failure is evidence. If the artefact cannot be written, a warning is emitted to stderr and the run outcome is unchanged.
 
 ## Examples
 
@@ -57,36 +59,12 @@ This command:
 chord run program.chord
 ```
 
-Output: Canonical JSON representation of the program
+Output: canonical JSON representation of the program
 
 ### Custom encoding
 
 ```bash
 chord run program.chord --encoding iso-8859-1
-```
-
-### JSON output with no colors
-
-```bash
-chord run program.chord --output-format json --no-color
-```
-
-### Dry-run (validate without executing)
-
-```bash
-chord run program.chord --dry-run
-```
-
-### Verbose debugging
-
-```bash
-chord run program.chord --verbose --debug
-```
-
-### With timeout
-
-```bash
-chord run program.chord --timeout 30
 ```
 
 ### Using Abyss namespace
@@ -97,56 +75,18 @@ chord run program.chord --namespace team/project --envelope-version 2
 
 ## Output Format
 
-### Default (JSON)
-
-```json
-{
-  "execution_id": "...",
-  "scena": "DefaultScena",
-  "status": "success",
-  "output": {...},
-  "metadata": {...}
-}
-```
-
-### YAML
-
-```yaml
-execution_id: "..."
-scena: "DefaultScena"
-status: "success"
-output: {...}
-metadata: {...}
-```
-
-### Text
-
-Human-readable summary of execution result.
+The default output is the canonical runtime JSON result (status, final stage, accumulated outputs, trace summary and metadata), rendered by the configured output format (`--output-format` / `CHORAIS_OUTPUT_FORMAT`).
 
 ## Environment Variables
 
 - `CHORAIS_OUTPUT_FORMAT` — Default output format (text, json, yaml)
 - `NO_COLOR` — Disable ANSI colors when set
-- `CHORD_TIMEOUT` — Default timeout in seconds
 
 ## Error Codes
 
 - `0` — Success
-- `1` — Syntax error
-- `2` — Runtime error
-- `3` — Validation error
-- `4` — Timeout
-- `5` — File not found
+- `1` — Execution error (parse, validation, or runtime error)
 
 ## Related Commands
 
-- [`chord test`](../test/index.md) — Run tests with golden file comparison
-- [`chord inspect`](../inspect/index.md) — Analyze artifacts
-- [`chord visualise`](../visualise/index.md) — Generate diagrams
-- [`chord explain`](../explain/index.md) — Show diagnostics
-
-## See Also
-
-- [Chord Language Guide](../../../user/chord/01-getting-started.md)
-- [Error Handling](../../../runtime/errors.md)
-- [Runtime Execution](../../../runtime/overview.md)
+- [`chord test`](../test/index.md) — Validation pipeline with golden-file comparison

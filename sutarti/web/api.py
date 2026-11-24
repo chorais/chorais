@@ -286,6 +286,7 @@ def create_sutarti_api(
     # unauthenticated (WS1-AC-1), and /api/shutdown + /api/cluster/proxy are
     # reachable only through the governed path (WS1-AC-2).
     from .security import (
+        ApiTokenStore,
         OperatorAuthMiddleware,
         OperatorAuthService,
         OperatorSessionStore,
@@ -306,14 +307,23 @@ def create_sutarti_api(
     store = OperatorSessionStore(policy)
     auth_service = OperatorAuthService(policy)
     limiter = RateLimitEngine(policy.rate_limit)
+    # AL3-WP-3 Stream A: governed CLI API-token authority. Lazily loaded from
+    # auth.api_tokens_file — app construction creates no credential material.
+    token_store = ApiTokenStore(policy.auth.api_tokens_file)
 
     # Middleware order: the LAST add_middleware call is outermost. CORS is
     # added after the auth middleware so the browser's OPTIONS preflight is
     # answered by CORS before it can reach the auth gate.
     app.add_middleware(
-        OperatorAuthMiddleware, policy=policy, store=store, limiter=limiter
+        OperatorAuthMiddleware,
+        policy=policy,
+        store=store,
+        limiter=limiter,
+        token_store=token_store,
     )
-    app.include_router(build_auth_router(policy, store, auth_service))
+    app.include_router(
+        build_auth_router(policy, store, auth_service, token_store=token_store)
+    )
 
     # AD2-WP3 / D1 (ALPHA-DEMO:2) inheritance: the Presence UI calls this API
     # cross-origin in development mode; origins/credentials are policy, and a

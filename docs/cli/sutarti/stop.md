@@ -12,7 +12,7 @@ sutarti stop [OPTIONS]
 
 `sutarti stop` connects to the running Sutarti server and issues a graceful shutdown request. It targets the active endpoint (the one saved by the last `sutarti start`, or the global `--endpoint` if provided). If no server is running, the command reports an error.
 
-Shutdown is an administrative action on the server (`POST /api/shutdown`, permission `ADMIN_ACTION` under WS-3 route authorisation). See the [authentication note](./index.md#authentication) — governed commands require an authenticated session with the server.
+Shutdown is an administrative action on the server (`POST /api/shutdown`, permission `ADMIN_ACTION` under WS-3 route authorisation). See the [authentication note](./index.md#authentication) — governed commands require an authenticated operator (session or `sutarti login` API token).
 
 ### Shutdown semantics
 

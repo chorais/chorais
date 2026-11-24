@@ -10,13 +10,11 @@ chord test <file> [OPTIONS]
 
 ## Description
 
-`chord test` executes Chord source files through the validation pipeline and compares output against golden files. This is used for regression testing and CI/CD pipelines.
+`chord test` executes Chord source files through the staged validation pipeline and compares output against golden files. This is used for regression testing and CI/CD pipelines.
 
 Features:
 - Golden file generation and comparison
-- Deterministic output validation
-- Batch test execution
-- JSON report generation
+- Deterministic output validation (replay digest)
 - Automatic update mode for legitimate changes
 
 ## Arguments
@@ -27,27 +25,17 @@ Features:
 
 ### Golden Files
 
-- `--generate-golden` — Generate golden files (use only when output is verified as correct)
-- `--update-golden` — Update golden files (dangerous - use carefully)
-- `--golden-dir <DIR>` — Directory for golden files (default: same as source)
-- `--golden-extension <EXT>` — Golden file extension (default: `.golden`)
+- `--generate-golden` — Auto-create golden files when missing (use only when output is verified as correct)
+- `--update-golden` — Update golden output file instead of validating it (dangerous - use carefully)
+- `--no-golden-warning` — Suppress warnings when golden files are missing
 
-### Validation
+### Input/Output
 
-- `--strict` — Treat warnings as errors
-- `--compare-exact` — Exact byte comparison (default: semantic comparison)
-- `--ignore-metadata` — Ignore metadata fields in comparison
-
-### Output
-
-- `--output-format {text|json|yaml}` — Output format
+- `--encoding <ENCODING>` — File encoding for reading source (default: `utf-8`)
 - `--no-color` — Disable ANSI colors
-- `--json-report <FILE>` — Write detailed JSON report
+- `--output {text|json|yaml}` — Reserved. Not consumed by `chord test` — the test-runner report format is fixed
 
-### Behavior
-
-- `--fail-fast` — Stop on first failure
-- `--verbose` — Verbose output
+Global options (see [`chord`](../index.md)) also apply: `--envelope-version`, `--namespace`, `--output-format`.
 
 ## Examples
 
@@ -69,72 +57,29 @@ chord test program.chord --generate-golden
 chord test program.chord --update-golden
 ```
 
-### Strict validation
-
-```bash
-chord test program.chord --strict
-```
-
-### JSON report
-
-```bash
-chord test program.chord --output-format json > report.json
-```
-
-### Custom golden file directory
-
-```bash
-chord test program.chord --golden-dir ./golden-files
-```
-
 ## Output Format
 
-### Success
+The test-runner report is a staged pipeline report. Each stage is announced, and stage completions (including the replay digest) are reported as they complete:
 
-```
-✓ program.chord
-  Execution: PASS
-  Output: PASS
-  Metadata: PASS
-```
-
-### Failure
-
-```
-✗ program.chord
-  Execution: FAIL (12 differences)
-  Output: PASS
-  Metadata: PASS
+```text
+[stage] load
+[info] loaded source: program.chord
+[stage] scena_adapter
+[ok] canonical scena built
+...
+[stage] replay
+[ok] replay hash: <digest>
+[stage] golden
+[ok] golden file matched: program.chord.golden
+[ok] pipeline completed
 ```
 
-### JSON Report
-
-```json
-{
-  "file": "program.chord",
-  "status": "pass",
-  "execution": {
-    "status": "pass",
-    "duration_ms": 142
-  },
-  "output": {
-    "status": "pass",
-    "expected": {...},
-    "actual": {...},
-    "differences": []
-  },
-  "metadata": {
-    "status": "pass"
-  }
-}
-```
+A stage failure aborts the pipeline with a non-zero exit code and reports the failing stage.
 
 ## Error Codes
 
-- `0` — All tests passed
-- `1` — Some tests failed
-- `2` — Golden file not found
-- `3` — Validation error
+- `0` — Pipeline completed
+- `1` — Stage failure (parse, validation, runtime, replay, or golden mismatch)
 
 ## Related Commands
 

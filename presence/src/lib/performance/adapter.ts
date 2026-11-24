@@ -3,7 +3,6 @@
  * TypeScript client for performance metrics API
  */
 
-import { apiFetch } from '../api/csrf';
 import { SurfaceHttpError } from '$lib/api/surface';
 
 export interface PerformanceMetric {
@@ -49,6 +48,77 @@ export interface PerformanceDashboard {
 export interface SubsystemInfo {
   subsystems: string[];
   metric_types: string[];
+}
+
+/**
+ * Evidence-based performance payload (AL4-WP-5) served at
+ * `/api/performance/summary` (sutarti/web/performance.py). Every displayed
+ * metric derives from recorded runtime evidence; fields without real
+ * producers are declared in the `unavailable` register and never invented.
+ */
+export interface PerformanceExecutions {
+  source: string;
+  started_total: number | 'unknown';
+  by_status: Record<string, number>;
+  active: number;
+  durations: Record<string, number | string>;
+}
+
+export interface PerformanceObservabilityTiming {
+  source: string;
+  events_total: number;
+  first_event_at: string | null;
+  last_event_at: string | null;
+  events_last_hour: number;
+  events_last_hour_derivation: string;
+  event_rate_per_minute_over_uptime: number | 'unknown';
+  event_rate_derivation: string;
+}
+
+export interface PerformanceTraceCorpus {
+  available: boolean;
+  total_traces: number | 'unknown';
+  newest_created_at: string;
+  note?: string;
+}
+
+export interface UnavailableMetric {
+  metric: string;
+  reason: string;
+}
+
+export interface PerformanceEvidence {
+  source: string;
+  node_id: string;
+  uptime_seconds: number | 'unknown';
+  executions: PerformanceExecutions;
+  observability_timing: PerformanceObservabilityTiming;
+  trace_corpus: PerformanceTraceCorpus;
+  registry_convergence_freshness: string;
+  unavailable: UnavailableMetric[];
+  timestamp: string;
+}
+
+/** Render a truthful runtime value; absent values render the literal Unknown. */
+export function renderEvidenceValue(value: number | string | null | undefined): string {
+  if (value === null || value === undefined || value === 'unknown') {
+    return 'Unknown';
+  }
+  return String(value);
+}
+
+/** Format uptime seconds as a human duration; unknown stays truthful. */
+export function formatEvidenceUptime(seconds: number | 'unknown'): string {
+  if (seconds === 'unknown' || !Number.isFinite(seconds) || seconds < 0) {
+    return 'Unknown';
+  }
+  const days = Math.floor(seconds / 86400);
+  const hours = Math.floor((seconds % 86400) / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  if (days > 0) return `${days}d ${hours}h ${minutes}m`;
+  if (hours > 0) return `${hours}h ${minutes}m`;
+  if (minutes > 0) return `${minutes}m`;
+  return `${seconds}s`;
 }
 
 /**
@@ -99,32 +169,10 @@ export class PerformanceAdapter {
     return response.json();
   }
 
-  static async recordMetric(metric: Partial<PerformanceMetric>): Promise<{ status: string }> {
-    const response = await apiFetch('/api/mesh/performance/metrics', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(metric),
-    });
-    if (!response.ok) {
-      throw new Error(`Failed to record metric: ${response.statusText}`);
-    }
-    return response.json();
-  }
-
   static async listSubsystems(): Promise<SubsystemInfo> {
     const response = await fetch('/api/mesh/performance/subsystems');
     if (!response.ok) {
       throw new SurfaceHttpError(response.status, `Failed to fetch subsystems: ${response.statusText}`);
-    }
-    return response.json();
-  }
-
-  static async clearMetrics(): Promise<{ status: string }> {
-    const response = await apiFetch('/api/mesh/performance/metrics', {
-      method: 'DELETE',
-    });
-    if (!response.ok) {
-      throw new Error(`Failed to clear metrics: ${response.statusText}`);
     }
     return response.json();
   }

@@ -172,55 +172,24 @@ chord config edit --no-backup
 
 ### chord config reset
 
-Reset configuration to default values.
+Reset configuration to built-in defaults.
 
 ```bash
-chord config reset [--profile <PROFILE>] [--dry-run] [--backup]
+chord config reset [--force]
 ```
 
 #### Options
 
-- `--profile {default|development|production|minimal}` — Which profile to reset to
-  - `default` — Standard configuration
-  - `development` — Development mode (verbose, no optimizations)
-  - `production` — Production mode (optimized, minimal logging)
-  - `minimal` — Minimal configuration
-- `--dry-run` — Show what would be changed without applying
-- `--backup` — Create backup of current config before reset
+- `--force` — Skip the confirmation prompt
 
 #### Examples
 
 ```bash
-# Reset to defaults
+# Reset to defaults (prompts for confirmation)
 chord config reset
 
-# Show what would change
-chord config reset --dry-run
-
-# Reset to production profile with backup
-chord config reset --profile production --backup
-
-# Reset to minimal config
-chord config reset --profile minimal
-```
-
-#### Output (with --dry-run)
-
-```
-Configuration Reset - Dry Run
-==============================
-
-Would reset to profile: 'default'
-Current config: /home/user/.chord/config.yaml
-Backup would be created at: /home/user/.chord/config.yaml.bak
-
-Changes:
-  execution.timeout: 30s → 60s
-  output.verbosity: verbose → normal
-  runtime.workers: 2 → 4
-  optimization.dead_code_elimination: false → true
-
-✓ Preview complete. Run without --dry-run to apply.
+# Reset to defaults without prompting
+chord config reset --force
 ```
 
 ## Arguments

@@ -9,7 +9,7 @@ Sutarti's mesh clustering lets a node record membership of a mesh cluster and tr
 - **`cluster join`**: Record a peer node in this node's mesh membership
 - **`cluster leave`**: Clear mesh membership and return to a single-node membership
 
-> **Authentication:** governed commands require an authenticated session with the server (`POST /auth/login`). The `sutarti` CLI does not currently acquire or attach credentials — see [CLI authentication](../../cli/sutarti/index.md#authentication).
+> **Authentication:** governed commands require an authenticated operator with the server — either a browser session (`POST /auth/login`) or a CLI API token acquired with `sutarti login` (see [CLI authentication](../../cli/sutarti/index.md#authentication)).
 
 ---
 

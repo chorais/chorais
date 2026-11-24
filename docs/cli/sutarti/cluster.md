@@ -12,7 +12,7 @@ sutarti cluster <subcommand> [OPTIONS]
 
 `sutarti cluster` manages membership in a Sutarti mesh cluster. All subcommands operate against the running Sutarti server (the active endpoint, or the global `--endpoint` if provided). If no server is running, the command reports an error and suggests running `sutarti start`.
 
-See the [authentication note](./index.md#authentication) — governed commands require an authenticated session with the server.
+See the [authentication note](./index.md#authentication) — governed commands require an authenticated operator (session or `sutarti login` API token).
 
 ### Join semantics
 

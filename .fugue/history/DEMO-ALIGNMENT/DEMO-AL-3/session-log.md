@@ -350,3 +350,74 @@ plus residual disposition of the unwired MeshPropagation estate.
 **NEXT AUTHORITY EVENT:** Successor Capability Completion Determination.
 
 ---
+
+## §7 — Commission: AD-AL3-SCCD-01 / AL3-WP-3-COMMISSION-01 (recorded verbatim)
+
+**Source:** Programme Authority, issued in-session.
+**Recorded at:** `.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-AL3-SCCD-01.md`.
+
+### Determination Summary
+
+- Runtime Alignment Discovery / Correction / Preservation all COMPLETE.
+- Finding E RECAST from Residual Concern to Capability Completion Intake.
+- Four capability candidates ratified: CC-1 Governed Token Mechanism, CC-2 Chord Evidence Parity, CC-3 AL4 Presentation Consumers, CC-4 MeshPropagation Disposition.
+
+### Commission
+
+```text
+AL3-WP-3 Capability Completion = OPEN
+```
+
+Four streams: A (token mechanism), B (chord evidence parity), C (AL4 presentation consumers), D (MeshPropagation disposition). Permitted outcomes for D: Wire / Archive / Retain — DELETE prohibited. AL3-P12 ledger mandatory per stream; REDUCED suspends delegated completion.
+
+### Executor Actions
+
+- Authority record filed.
+- Execution beginning under FM-M7 (delegated completion, exception-only escalation).
+
+**NEXT AUTHORITY EVENT:** AL3-WP-3 Completion Review.
+
+---
+
+## §8 — AL3-WP-3 Execution & Completion (2026-11-24)
+
+**Commission:** AD-AL3-SCCD-01 / AL3-WP-3-COMMISSION-01.
+**Mode:** FM-M7 delegated completion; exception-only escalation.
+
+### Stream A — Governed Token Mechanism (IMPLEMENTED)
+
+- `sutarti/web/security.py`: `auth.api_tokens_file` policy (`~/.chorais/api_tokens.json`, `SUTARTI_API_TOKENS_FILE`); `/auth/token` + `/auth/token/revoke` exempt routes; `ApiTokenRecord`/`hash_api_token`/`bearer_token_from_headers`/`ApiTokenStore` (SHA-256 hash-only, 0o600, lazy load); middleware bearer branch synthesises a session-shaped authority object (`auth_via="api_token"`), CSRF skipped only for bearer, no cookie refresh for bearer; truthful 401/403/404 on token routes; `api_token` added to the mechanism catalog (10 mechanisms); store constructed at `sutarti/web/api.py:312`.
+- CLI: `sutarti/cli/client.py` token/transport params, structured 401/403 error payloads, `issue_token`/`revoke_token`; `sutarti/cli/main.py` `~/.sutarti/token` helpers (0o600, `SUTARTI_TOKEN` env), `_authed_client` on all 7 governed commands, `sutarti login`/`logout` wired.
+- Tests: 17 unit tests pass (`tests/unit/test_sutarti_cli_token_mechanism_al3wp3.py`). Docs: `docs/cli/sutarti/*`, `docs/user/sutarti/05-cluster-commands.md`.
+- Deliverable: `AL3-WP3-TOKEN-MECHANISM.md`.
+
+### Stream B — Chord Evidence Parity (IMPLEMENTED)
+
+- `chord/test_runner/evidence.py` (NEW): `persist_run_evidence` writes a DPI-aligned artefact (`chord_run_trace`, canonical runtime digest matching `replay_validator.validate_replay`) to `outputs/traces`; engine/envelope hashes omitted so DPI renders "Unavailable" truthfully.
+- `chord/test_runner/cli.py:181-191`: wired default-on for run mode, before the exit-status decision, silent side-channel (stdout determinism contract preserved).
+- Tests: 10 unit tests pass (`tests/unit/test_chord_run_evidence_al3wp3.py`, incl. DPI surface integration); 7 fastlane tests pass. Docs: `docs/cli/chord/run|test|config` ghost flags removed.
+- Deliverable: `AL3-WP3-CHORD-EVIDENCE-PARITY.md`.
+
+### Stream C — AL4 Presentation Consumers (IMPLEMENTED)
+
+- `presence/src/lib/telemetry/adapter.ts` (NEW) + `presence/src/routes/telemetry/+page.svelte` (NEW): consumer of READ-governed `/api/telemetry/summary`; engine telemetry rendered as truthful UNKNOWN with the origin's reason and authority; 404 → `SurfaceUnknown`.
+- `presence/src/routes/performance/+page.svelte` (REWRITTEN): re-wired from the dead `/api/mesh/performance/dashboard` to the runtime-evidence `/api/performance/summary`; unavailable-metric register rendered visibly. `presence/src/lib/performance/adapter.ts`: evidence payload model added; dead zero-caller write methods `recordMetric`/`clearMetrics` removed under the AL3-P8 preservation test (ledger L-C2 = UNCHANGED). `Sidebar.svelte`: Telemetry nav link added.
+- Validation: presence `npm run build` PASS (committed `_app` bundle regenerated); editor diagnostics clean.
+- Deliverable: `AL3-WP3-PRESENTATION-CONSUMERS.md`.
+
+### Stream D — MeshPropagation Disposition (RETAINED)
+
+- `sutarti/mesh/clustering.py::MeshPropagation` estate retained in place; provenance recorded; AL3-P6/P12/P14 honoured.
+- Deliverable: `AL3-WP3-MESHPROPAGATION-DISPOSITION.md`.
+
+### Completion
+
+- Acceptance AC-1..AC-10: all PASS (`AL3-WP3-ACCEPTANCE.md`).
+- Capability ledger (AL3-P12): 3 IMPROVED, 2 UNCHANGED, 0 REDUCED (`AL3-WP3-CAPABILITY-LEDGER.md`). Escalation rule not triggered.
+- Final validation run: 200 passed (WP-3 suites + x146 parity/x146 security/RBAC x27/DPI/fabric/telemetry/performance/P6 guards) + 7 fastlane.
+- `AL3-WP-3 STATUS = COMPLETE` recorded under delegated authority (commission §11). No exception trigger fired.
+- No commit performed (awaiting explicit instruction).
+
+**NEXT AUTHORITY EVENT:** AL3-WP-3 Completion Review.
+
+---

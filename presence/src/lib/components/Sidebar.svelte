@@ -20,6 +20,7 @@
         { href: '/personas', label: 'Personas' },
         { href: '/operator', label: 'Operator' },
         { href: '/runtime', label: 'Dashboard' },
+        { href: '/telemetry', label: 'Telemetry' },
         { href: '/background', label: 'Background Jobs' }
       ]
     },
