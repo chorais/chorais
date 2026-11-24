@@ -88,14 +88,14 @@
 <style lang="scss">
   
   .panel {
-    background-color: $color-white;
+    background: $color-surface;
+    backdrop-filter: blur(20px);
     border: 1px solid $color-border;
-    border-radius: $radius-md;
+    border-radius: $radius-xl;
     padding: $spacing-lg;
     margin-bottom: $spacing-lg;
-    box-shadow: $shadow-sm;
   }
-  
+
   .panel-header {
     display: flex;
     justify-content: space-between;
@@ -103,12 +103,12 @@
     margin-bottom: $spacing-md;
     padding-bottom: $spacing-md;
     border-bottom: 1px solid $color-border;
-    
+
     h2 {
       margin: 0;
     }
   }
-  
+
   .panel-body {
     &.loading {
       display: flex;
@@ -116,63 +116,66 @@
       align-items: center;
       min-height: 200px;
     }
-    
+
     &.error {
-      background-color: rgba(239, 68, 68, 0.05);
-      border-left: 4px solid #ef4444;
+      border: 1px solid rgba($color-danger, 0.4);
+      background: rgba($color-danger, 0.06);
       padding: $spacing-md;
       border-radius: $radius-md;
-      color: #ef4444;
+      color: $color-danger;
     }
-    
+
     &.empty {
       text-align: center;
       padding: $spacing-2xl $spacing-lg;
       color: $color-text-muted;
     }
   }
-  
+
   .spinner {
-    width: 40px;
-    height: 40px;
-    border: 4px solid $color-border;
-    border-top-color: $color-primary;
+    width: 32px;
+    height: 32px;
+    border: 2px solid $color-border;
+    border-top-color: $color-interactive;
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
   }
-  
+
   @keyframes spin {
     to {
       transform: rotate(360deg);
     }
   }
-  
+
   .summary-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: $spacing-lg;
   }
-  
+
   .summary-item {
-    background-color: $color-background;
+    background: rgba($color-background, 0.5);
     border: 1px solid $color-border;
     border-radius: $radius-md;
     padding: $spacing-md;
     text-align: center;
-    
+
     .label {
-      font-size: 0.875rem;
+      font-family: $font-family-mono;
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
       color: $color-text-muted;
       margin-bottom: $spacing-xs;
     }
-    
+
     .value {
-      font-size: 1.25rem;
+      font-size: 1.125rem;
       font-weight: 600;
-      color: $color-primary;
+      color: $color-text;
     }
   }
-  
+
   .error-message {
     padding: $spacing-md;
   }

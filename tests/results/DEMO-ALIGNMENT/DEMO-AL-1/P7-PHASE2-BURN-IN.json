@@ -1,0 +1,26 @@
+{
+  "authority": "AD-P7-REVIEW-01 ruling D-D (2026-11-24)",
+  "phase": "P7 Phase 2 \u2014 truthfulness correction",
+  "port": 8797,
+  "result": "3/3",
+  "checks": [
+    {
+      "check": "P7D2-1",
+      "expected": "HTTP 501 with structured not_implemented signal",
+      "observed": "HTTP 501; error=not_implemented; implemented=False; authority=AD-P7-REVIEW-01 ruling D-D (2026-11-24)",
+      "passed": true
+    },
+    {
+      "check": "P7D2-2",
+      "expected": "HTTP 401 for unauthenticated subject",
+      "observed": "HTTP 401",
+      "passed": true
+    },
+    {
+      "check": "P7D2-3",
+      "expected": "/api/registry/local present in security policy visibility",
+      "observed": "HTTP 200; registry/local in policy=True",
+      "passed": true
+    }
+  ]
+}

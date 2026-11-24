@@ -861,27 +861,34 @@ class RuntimeHydrationLayer:
                 # canonical authored representation. ``provider`` names the
                 # backend; residual keys are carried as the instance's runtime
                 # config so map-form semantics are fully preserved.
-                if "provider" not in python_value:
+                # ALPHA-DEMO:4 (AC-8 replay alignment): chord-authored scena
+                # sources name the backend with the ``backend`` key (see
+                # tests/fixtures/breakthrough/sky_blue.chord); the ratified
+                # Batch M R-C contract names it ``provider``. Both spellings
+                # are accepted here; absence of both remains fail-closed.
+                backend_key = next(
+                    (
+                        key
+                        for key in ("provider", "backend")
+                        if isinstance(python_value.get(key), str)
+                        and python_value.get(key)
+                    ),
+                    None,
+                )
+                if backend_key is None:
                     raise ProviderHydrationError(
                         provider=alias,
                         message=(
                             f"provider '{alias}' map form requires a "
-                            "'provider' key naming the backend"
+                            "'provider' (or chord-authored 'backend') key "
+                            "naming the backend"
                         ),
                     )
-                backend_name = python_value["provider"]
-                if not isinstance(backend_name, str) or not backend_name:
-                    raise ProviderHydrationError(
-                        provider=alias,
-                        message=(
-                            f"provider '{alias}' 'provider' key must be a "
-                            "non-empty string"
-                        ),
-                    )
+                backend_name = python_value[backend_key]
                 config = {
                     key: value
                     for key, value in python_value.items()
-                    if key != "provider"
+                    if key != backend_key
                 }
             elif isinstance(python_value, str) and python_value:
                 # Row-12 R-C compatibility pathway: the legacy string form is

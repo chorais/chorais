@@ -507,3 +507,31 @@ F-2 status recorded in v1.0 §6 per the Authority disposition: observe; defer wi
 - **No implementation, demonstration or presentation work performed.** Commit authority exercised solely because the Pre-Closure Determination explicitly directs the executor to satisfy C-1.
 
 **Programme posture:** **ALPHA-DEMO:3 Eligible For Closure Determination (FM-M7); ALPHA-DEMO Eligible For Programme Success Assessment.** The tranche is returned to the Authority; closure and programme success assessment remain reserved Authority acts.
+
+## 7. Tranche Closure (2026-11-23)
+
+**ALPHA-DEMO:3 CLOSED · PASS · OBJECTIVE ACHIEVED** — FM-M7 Fast-Fugue Closure Act (authority-verbatim: `AUTHORITY-CLOSURE-ALPHA-03.md`, this directory; the same act carries the Programme Success Assessment).
+
+Acceptance findings AF-3.1…AF-3.6 all PASS. The Authority accepted: the narrative objective (WP6 — NARRATIVE OBJECTIVE ACHIEVED; "why Chorais matters", not merely "what Chorais does"); repeatability (E2E record — 2× consecutive full-spine PASS, zero unrehearsed fallbacks, BAR MET); the three-perspective demonstration (plus Strategic observer); the Governed Discovery Fabric Lattice position and its closing proposition ("The fabric shows you the boundary, and the boundary is what lets knowledge grow beyond any single store."); the FM-M3 rankings confirmed without revision (Most Memorable: Denied Before The Model · Most Trust-Building: Same Source, Same Hash · Most Distinctive: Governed Congregation · Strongest Closing: Governed Discovery Fabric); and the resolution of all governance closure conditions (F-2 Option A posture; C-2 runbook amendments; C-1 ALPHA-D3 baseline preservation — chorais `415e85ce`→`895885da`, lattice `f46fc39`, pushed and origin/main-verified per `AD3-CLOSURE-READINESS-NOTE.md`).
+
+**Strategic determination adopted:** "Chorais now possesses a repeatable, evidence-backed Alpha demonstration capable of communicating its core differentiators to technical, operational, end-user and strategic audiences." The programme's defining message is determined to be: **"Governed determinism you can watch."**
+
+**Programme Success Assessment (same act):** ALPHA-DEMO reviewed across :1, :2, :3 — all eight mandate objectives ACHIEVED. **ALPHA-DEMO — STATUS: COMPLETE · RESULT: SUCCESS · METHOD: FM-M7 FAST-FUGUE · PROGRAMME OUTCOME: ACHIEVED.** Final determination: "The programme has achieved its charter objective: transforming the completed ECOS implementation baseline into a compelling, truthful, repeatable Alpha demonstration of the Chorais ecosystem."
+
+**Successor considerations:** any future work is independent follow-on activity, not continuation of ALPHA-DEMO. Candidate domains recorded in the act: Demonstration Validation and External Delivery; DX Maturation; Presence Experience Expansion; Lattice Distributed-Fabric Evolution; ECOS Reactivation Decisions. None required for ALPHA-DEMO success.
+
+**State reconciliation executed (reconciliations only, per CT-1 doctrine):** working state archived verbatim to `state/` (active-tranche, tranche-decor, tranche-map); `active-tranche.md` → Status: NONE — NO ACTIVE TRANCHE; `prior-tranche.md` → :3 closure frame (supersedes :2 frame); `tranche-decor.md` → CLOSED; `tranche-map.md` → :3 CLOSED row + programme COMPLETE · SUCCESS; `programme-map.md` → Status: COMPLETE · SUCCESS, progression reconciled, successor expectation resolved. `programme-charter.md` and `programme-debt-register.md` untouched (authority-verbatim / standing ownership unchanged per close summary). All standing pauses carried unlifted, attaching to the closed programme posture.
+
+Close summary: `TRANCHE_CLOSE_SUMMARY.md` (this directory). Evidence directory: `tests/results/ALPHA-DEMO/ALPHA-03/`.
+
+**ALPHA-DEMO:3 — STATUS: CLOSED (PASS). ALPHA-DEMO — STATUS: COMPLETE (SUCCESS). Session log end.**
+
+---
+
+## Postscript — Programme Closure (2026-11-23)
+
+Following this tranche's closure, the Authority issued the **ALPHA-DEMO Programme Closure Act** (FM-M7 Fast-Fugue; authority-verbatim: `../programme-history/AUTHORITY-PROGRAMME-CLOSURE-ALPHA-DEMO.md`): all three tranches CLOSED · PASS; findings PF-1…PF-4 and the FM-M3 moments adopted as programme findings; programme message "Governed determinism you can watch." adopted; **ALPHA-DEMO — STATUS: CLOSED · RESULT: SUCCESS · OUTCOME: ACHIEVED · NO SUCCESSOR REQUIRED**; archival determination: the programme is transferred to permanent programme history.
+
+`programme-close` executed 2026-11-23: closure eligibility verified (PC-1…PC-4 all PASS, no blockers); final programme state frozen at `../programme-state/` (9 artefacts incl. `programme-summary.md` and `closure-checklist.md`); `programme-history/` holds the closure act (verbatim) and `programme-closure-record.md`; all six `.fugue/state/ALPHA-DEMO/` operational artefacts retired with banners pointing to the archive (none presents the programme as ACTIVE/OPEN/CURRENT). Working-state close checklist/report: `.fugue/state/programme-close-checklist-ALPHA-DEMO.md` / `.fugue/state/programme-close-report-ALPHA-DEMO.md` (programme-scoped names; the unscoped paths hold HITL-3's preserved archival copies). Working state contains no uncommitted ALPHA-DEMO changes beyond these closure records at time of writing.
+
+**ALPHA-DEMO — PROGRAMME CLOSED (SUCCESS). Archive: `.fugue/history/ALPHA-DEMO/`.**

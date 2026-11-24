@@ -47,6 +47,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+import bcrypt
 import pytest
 from fastapi.testclient import TestClient
 
@@ -65,6 +66,31 @@ PROVIDER = "ecosd5-mock"
 MODEL = "mock-model"
 MOCK_OUTPUT = "alpha-demo-02-operator-live-mock-output"
 PERSONA = "analyst@1.0.0"
+OPERATOR_PASSWORD = "operator-pass-123"
+
+
+class _OperatorClient(TestClient):
+    """Operator-session TestClient (WS-1 alignment, DEMO-AL:1): the sutarti
+    operator origin is governed, so the fixture authenticates once and this
+    subclass carries the session — CSRF header on mutating requests, session
+    cookie on WS handshakes (middleware cannot see websocket scopes)."""
+
+    def set_operator(self, csrf_token: str) -> None:
+        self._operator_csrf = csrf_token
+
+    def post(self, url: str, **kwargs: Any):  # type: ignore[override]
+        headers = dict(kwargs.get("headers") or {})
+        headers.setdefault("X-CSRF-Token", getattr(self, "_operator_csrf", ""))
+        kwargs["headers"] = headers
+        return super().post(url, **kwargs)
+
+    def websocket_connect(self, *args: Any, **kwargs: Any):  # type: ignore[override]
+        headers = dict(kwargs.get("headers") or {})
+        session_id = self.cookies.get("session_id")
+        if session_id:
+            headers.setdefault("cookie", f"session_id={session_id}")
+        kwargs["headers"] = headers
+        return super().websocket_connect(*args, **kwargs)
 
 
 # ---------------------------------------------------------------------------
@@ -104,9 +130,21 @@ def operator_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         cognition_integration_module, "persist_run_trace_artefact", _persist_to_tmp
     )
 
+    # Hermetic governed estate: credential material at tmp, never ~/.chorais.
+    monkeypatch.setenv("SUTARTI_ADMIN_PASSWORD_FILE", str(tmp_path / "admin.pass"))
+    monkeypatch.setenv("SUTARTI_SECURITY_POLICY", str(tmp_path / "security.yaml"))
+    (tmp_path / "admin.pass").write_bytes(
+        bcrypt.hashpw(OPERATOR_PASSWORD.encode("utf-8"), bcrypt.gensalt())
+    )
+
     runtime = SutartiRuntime(node_id="sutarti-alpha02-ops")
     app = create_sutarti_api(runtime, artifacts_dir=tmp_path)
-    with TestClient(app) as client:  # context manager -> startup publishes real initial state
+    with _OperatorClient(app) as client:  # context manager -> startup publishes real initial state
+        login = client.post(
+            "/auth/login", json={"username": "admin", "password": OPERATOR_PASSWORD}
+        )
+        assert login.status_code == 200
+        client.set_operator(login.json()["csrf_token"])
         yield client, runtime, tmp_path
 
     reset_manager()
@@ -323,16 +361,11 @@ def test_ws_subscription_delivers_real_started_event(operator_env) -> None:
 
 
 # ---------------------------------------------------------------------------
-# 5. Web-app live router (W6 closure) — registered paths.
+# 5. Web-app live router (W6 closure) — RETIRED under AD-P7-PHASE4-COMPOSITE-01
+# Stage 4B: web.live.routes archived to archive/DEMO-ALIGNMENT (demo-al:1
+# surface retirement). Live-channel paths are exercised against the sutarti
+# origin by tests 1–4 above, which supersede the router-introspection check.
 # ---------------------------------------------------------------------------
-
-
-def test_web_app_live_router_paths() -> None:
-    from chorais.web.live.routes import router
-
-    paths = {route.path for route in router.routes}
-    assert "/ws/live" in paths
-    assert "/api/live/{channel}" in paths
 
 
 # ---------------------------------------------------------------------------

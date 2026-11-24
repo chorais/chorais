@@ -3,28 +3,29 @@
   import { getPlugins } from '$lib/api/plugins';
   import { getLiveClient, type LiveEvent } from '$lib/api/live';
   import { getAllPanels, getPluginComponent, getPluginChannels, initializeRegistry } from '$lib/plugins/registry';
+  import SurfaceUnknown from '$lib/components/SurfaceUnknown.svelte';
+  import type { SurfaceState } from '$lib/api/surface';
+  import type { RegistryPlugin } from '$lib/api/plugins';
   import type { PluginPanel } from '$lib/plugins/types';
   import type { SvelteComponent } from 'svelte';
   
   export let isLive = false;
   
-  interface Plugin {
-    id: string;
-    name: string;
-    version: string;
-    enabled: boolean;
-    dashboard_url?: string;
-  }
-  
-  let plugins: Plugin[] = [];
+  // P6 D-2: catalogue entries are Registry State. Runtime state (enabled/
+  // disabled, health, dashboard) does not exist on the origin and is never
+  // asserted — the catalogue list shows provenance instead.
+  let state: SurfaceState<RegistryPlugin[]> = { kind: 'unknown', reason: '' };
   let loading = true;
   let error: string | null = null;
   let pluginPanels: PluginPanel[] = [];
   let loadedPanelComponents: Map<string, SvelteComponent> = new Map();
   
+  $: plugins = state.kind === 'data' ? state.data : [];
+  $: unknownReason = state.kind === 'unknown' ? state.reason : '';
+  
   onMount(async () => {
     try {
-      // Initialize plugin registry
+      // Initialize plugin registry (catalogue-only on this origin)
       await initializeRegistry();
       
       // Load plugin panels
@@ -39,7 +40,7 @@
         }
       }
       
-      plugins = await getPlugins();
+      state = await getPlugins();
     } catch (err) {
       error = err instanceof Error ? err.message : 'Failed to load plugins';
     } finally {
@@ -51,7 +52,8 @@
       const client = getLiveClient();
       const handleLiveUpdate = (event: LiveEvent) => {
         if (event.type === 'plugins') {
-          plugins = event.data.plugins || [];
+          const incoming = (event.data?.plugins ?? []) as RegistryPlugin[];
+          state = { kind: 'data', data: incoming };
           error = null;
         }
       };
@@ -70,27 +72,32 @@
     <h2>Plugins</h2>
   </div>
   
-  <div class="panel-body" class:loading class:error={!!error} class:empty={plugins.length === 0 && !loading}>
+  <div class="panel-body" class:loading class:error={!!error} class:empty={state.kind === 'data' && plugins.length === 0 && !loading}>
     {#if loading}
       <div class="spinner"></div>
     {:else if error}
       <div class="error-message">{error}</div>
+    {:else if state.kind === 'unknown'}
+      <SurfaceUnknown title="Plugin catalogue unknown" reason={unknownReason} />
     {:else if plugins.length > 0}
       <ul class="plugin-list">
-        {#each plugins as plugin}
+        {#each plugins as plugin (plugin.key)}
           <li>
             <div class="plugin-info">
-              <span class="plugin-name">{plugin.name}</span>
+              <a class="plugin-name" href={`/plugins/${encodeURIComponent(plugin.name)}`}>{plugin.name}</a>
               <span class="plugin-version">v{plugin.version}</span>
+              {#if plugin.governance_posture && plugin.governance_posture !== 'default'}
+                <span class="plugin-posture">{plugin.governance_posture}</span>
+              {/if}
             </div>
-            <span class="status-badge" class:enabled={plugin.enabled} class:disabled={!plugin.enabled}>
-              {plugin.enabled ? 'Enabled' : 'Disabled'}
-            </span>
+            <!-- Runtime state (enabled/health) is NOT served by the origin:
+                 asserted nowhere, fabricated never. -->
+            <span class="status-badge disabled">catalogue</span>
           </li>
         {/each}
       </ul>
     {:else}
-      <div class="empty">No plugins available</div>
+      <div class="empty">No plugins registered</div>
     {/if}
   </div>
 </div>
@@ -119,12 +126,12 @@
 <style lang="scss">
   
   .panel {
-    background-color: $color-white;
+    background: $color-surface;
+    backdrop-filter: blur(20px);
     border: 1px solid $color-border;
-    border-radius: $radius-md;
+    border-radius: $radius-xl;
     padding: $spacing-lg;
     margin-bottom: $spacing-lg;
-    box-shadow: $shadow-sm;
   }
   
   .panel-header {
@@ -149,11 +156,11 @@
     }
     
     &.error {
-      background-color: rgba(239, 68, 68, 0.05);
-      border-left: 4px solid #ef4444;
+      background: rgba($color-danger, 0.06);
+      border: 1px solid rgba($color-danger, 0.4);
       padding: $spacing-md;
       border-radius: $radius-md;
-      color: #ef4444;
+      color: $color-danger;
     }
     
     &.empty {
@@ -164,10 +171,10 @@
   }
   
   .spinner {
-    width: 40px;
-    height: 40px;
-    border: 4px solid $color-border;
-    border-top-color: $color-primary;
+    width: 32px;
+    height: 32px;
+    border: 2px solid $color-border;
+    border-top-color: $color-interactive;
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
   }
@@ -204,31 +211,44 @@
   }
   
   .plugin-name {
+    font-family: $font-family-mono;
+    font-size: 0.875rem;
     font-weight: 500;
     color: $color-text;
+    text-decoration: none;
+    transition: color $duration-fast $ease-out-expo;
+
+    &:hover {
+      color: $color-interactive;
+      text-shadow: 0 0 10px rgba($color-interactive, 0.4);
+    }
   }
-  
+
   .plugin-version {
-    font-size: 0.875rem;
+    font-family: $font-family-mono;
+    font-size: 0.75rem;
     color: $color-text-muted;
   }
-  
+
   .status-badge {
     display: inline-block;
-    padding: $spacing-xs $spacing-sm;
-    border-radius: $radius-sm;
-    font-size: 0.875rem;
+    padding: 0.125rem $spacing-sm;
+    border-radius: 999px;
+    font-family: $font-family-mono;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     font-weight: 500;
     margin-left: $spacing-md;
-    
+
     &.enabled {
-      background-color: rgba(16, 185, 129, 0.1);
-      color: #10b981;
+      background-color: rgba($color-success, 0.1);
+      color: $color-success;
     }
-    
+
     &.disabled {
-      background-color: rgba(107, 114, 128, 0.1);
-      color: #6b7280;
+      background-color: rgba($color-text-muted, 0.1);
+      color: $color-text-muted;
     }
   }
   
@@ -243,12 +263,11 @@
   }
   
   .plugin-panel-container {
-    background-color: $color-white;
+    background: rgba($color-background, 0.5);
     border: 1px solid $color-border;
-    border-radius: $radius-md;
+    border-radius: $radius-xl;
     padding: $spacing-lg;
     margin-bottom: $spacing-lg;
-    box-shadow: $shadow-sm;
   }
   
   .plugin-panel-header {
@@ -266,11 +285,11 @@
   }
   
   .plugin-panel-error {
-    background-color: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    background: rgba($color-danger, 0.06);
+    border: 1px solid rgba($color-danger, 0.4);
     border-radius: $radius-md;
     padding: $spacing-md;
-    color: #ef4444;
+    color: $color-danger;
     margin-bottom: $spacing-lg;
   }
 </style>

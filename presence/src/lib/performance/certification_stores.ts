@@ -6,6 +6,7 @@
 
 import { writable, derived } from 'svelte/store';
 import { performanceAdapter, type CertificationScore, type PerformanceMetric, type PerformanceDashboard } from './certification_adapter';
+import { SurfaceHttpError } from '$lib/api/surface';
 
 /**
  * Store for certification score.
@@ -138,6 +139,12 @@ export async function refreshDashboard(nodeId?: string): Promise<void> {
 		performanceMetrics.set(data.metrics);
 		errorMessage.set(null);
 	} catch (error) {
+		// Truthful Unknown (DEMO-AL:1-P6-OPEN-01): a 404 means the capability
+		// is not served by the operator origin — let the page render UNKNOWN
+		// via <SurfaceUnknown> instead of an error banner.
+		if (error instanceof SurfaceHttpError && error.status === 404) {
+			throw error;
+		}
 		errorMessage.set(`Failed to refresh dashboard: ${error}`);
 	}
 }
@@ -152,6 +159,9 @@ export async function loadProfiles(): Promise<void> {
 		activeProfile.set(active);
 		errorMessage.set(null);
 	} catch (error) {
+		if (error instanceof SurfaceHttpError && error.status === 404) {
+			throw error;
+		}
 		errorMessage.set(`Failed to load profiles: ${error}`);
 	}
 }

@@ -15,6 +15,7 @@ Error surface:
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -40,6 +41,7 @@ from chorais.runtime.stage_executor import StageExecutor, DefaultStageExecutor
 from chorais.runtime.tool_invoker import DefaultToolInvoker
 from chorais.runtime.memory_adapter import DefaultMemoryAdapter, InMemoryBackend
 from chorais.runtime.predicate_evaluator import DefaultPredicateEvaluator
+from chorais.runtime.ollama_workspace_bridge import OllamaWorkspaceBridge
 from chorais.runtime.provider_adapter import DefaultProviderAdapter
 from chorais.runtime.provider_backed_tools import ProviderBackedWorkspaceAdapter
 from chorais.runtime.tool_governance import DefaultToolGovernanceEnforcer
@@ -71,6 +73,8 @@ from chorais.runtime.runtime_classes import (
 )
 from chorais.runtime.runtime_loop import RuntimeResult, DefaultRuntimeLoop
 from chorais.runtime.runtime_loop_observability import RuntimeObservabilityReport
+
+from chord.bootstrap.observability import TraceEventCountingToolObserver
 
 
 class _BootstrapPermissiveGovernorBackend:
@@ -306,6 +310,30 @@ class _GovernedBootstrapTransitionRouter:
         
         if not outgoing:
             return NextStep(kind="terminate_success", termination_reason="normal_no_transitions")
+
+        # Error-result routing guard (ALPHA-DEMO:4 FAT-1): the pinned
+        # DefaultTransitionRouter refuses to progress past an error stage
+        # result unless an error-class transition exists; mirror that refusal
+        # here so bootstrap routing cannot silently continue (and terminal
+        # output bindings cannot execute) after a failed invocation.
+        if str(getattr(stage_result, "status", "")) == "error":
+            error_candidates = tuple(
+                transition
+                for transition in outgoing
+                if bool(getattr(transition, "on_error", False))
+                or str(getattr(getattr(transition, "predicate_ir", None), "kind", "")) == "error"
+            )
+            if not error_candidates:
+                return NextStep(
+                    kind="terminate_error",
+                    termination_reason="unhandled_error",
+                    routing_metadata={
+                        "stage_id": str(state.current_stage_id or ""),
+                        "status": "error",
+                        "message": "Bootstrap routing refused to progress after error stage result (no error-class outgoing transition)",
+                    },
+                )
+            outgoing = error_candidates
         
         # Sort transitions deterministically: first by priority, then by transition_id
         ordered = sorted(
@@ -637,6 +665,27 @@ def run_chord_source(
         # Rebuild runtime context with synthesized stages
         runtime_context = build_runtime_context(canonical_scena, filename=filename)
 
+    # ── WP4 (ALPHA-DEMO:4): explicit, fail-closed Ollama activation ─────────
+    # A scena that declares provider "ollama" gains the ratified production
+    # transport only when CHORAIS_OLLAMA_ENDPOINT is set.  Absent endpoint is a
+    # loud failure: no provider substitution, no fabricated execution (FAT-2).
+    workspace_adapter: ProviderBackedWorkspaceAdapter | OllamaWorkspaceBridge
+    if "ollama" in runtime_context.provider_registry:
+        endpoint = str(os.environ.get("CHORAIS_OLLAMA_ENDPOINT", "")).strip()
+        if not endpoint:
+            raise ChordRuntimeError(
+                "Provider 'ollama' is declared but CHORAIS_OLLAMA_ENDPOINT is "
+                "not set; fail-closed activation requires an explicit endpoint "
+                "(no provider substitution is permitted)",
+                filename=filename,
+            )
+        workspace_adapter = OllamaWorkspaceBridge(
+            inner=ProviderBackedWorkspaceAdapter(),
+            endpoint=endpoint,
+        )
+    else:
+        workspace_adapter = ProviderBackedWorkspaceAdapter()
+
     try:
         persona_context = _to_persona_runtime_context(runtime_context)
     except Exception as exc:
@@ -662,7 +711,6 @@ def run_chord_source(
     
     # Create default stage executor with real tool invocation and memory adapters
     # (all governance gates are enforced by _GovernedBootstrapStageExecutor wrapper)
-    workspace_adapter = ProviderBackedWorkspaceAdapter()
     memory_backend = InMemoryBackend()
     memory_adapter = DefaultMemoryAdapter(backend=memory_backend)
     default_stage_executor = DefaultStageExecutor(
@@ -680,6 +728,7 @@ def run_chord_source(
             stage_executor=default_stage_executor,
         ),
         transition_router=_GovernedBootstrapTransitionRouter(precedence_engine=precedence_engine),
+        observer=TraceEventCountingToolObserver(),
     )
     state = RuntimeState(current_stage_id=str(plan.entry_stage_id or ""))
     runtime_governance: RuntimeGovernanceMetadata | None = None

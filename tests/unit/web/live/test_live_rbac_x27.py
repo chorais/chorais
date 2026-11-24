@@ -3,6 +3,7 @@
 import pytest
 from chorais.web.live.websocket import WebSocketLiveManager
 from chorais.web.auth.rbac import PERMISSIONS
+from chorais.web.rbac import Permission, permissions_for_role_strings
 
 
 class TestRBACChannelMapping:
@@ -71,21 +72,29 @@ class TestRolePermissions:
             assert ws_manager._check_permission(channel, ['admin'])
     
     def test_operator_has_limited_permissions(self, ws_manager):
-        """Test operator role has limited permissions."""
-        # Operator can read runtime and background
+        """Test operator role has limited permissions.
+
+        WS-3 alignment correction: under the unified authorisation layer all
+        live channels are READ-class and operator carries READ, so operator
+        is granted every live read channel (previously routing.read was
+        absent from the legacy operator set and this channel was denied)."""
         assert ws_manager._check_permission('runtime_summary', ['operator'])
         assert ws_manager._check_permission('background_jobs', ['operator'])
-        
-        # Operator cannot access governance/routing
-        assert not ws_manager._check_permission('routing', ['operator'])
+        assert ws_manager._check_permission('routing', ['operator'])
+        # The operator/viewer difference lives in the permission set, not in
+        # the live read channels: operator carries WRITE/EXECUTE, viewer not.
+        assert Permission.WRITE in permissions_for_role_strings(['operator'])
+        assert Permission.WRITE not in permissions_for_role_strings(['viewer'])
     
     def test_viewer_has_read_only_permissions(self, ws_manager):
-        """Test viewer role has read-only permissions."""
-        # Viewer can read runtime
+        """Test viewer role has read-only permissions.
+
+        WS-3 alignment correction: viewer carries the canonical READ
+        permission, so every READ-class live channel is granted — including
+        background_jobs (previously denied via the legacy per-surface
+        matrix). Viewer remains read-only: no WRITE/EXECUTE."""
         assert ws_manager._check_permission('runtime_summary', ['viewer'])
-        
-        # Viewer cannot access background jobs
-        assert not ws_manager._check_permission('background_jobs', ['viewer'])
+        assert ws_manager._check_permission('background_jobs', ['viewer'])
     
     def test_multiple_roles_access(self, ws_manager):
         """Test user with multiple roles."""
@@ -105,18 +114,18 @@ class TestUnauthorizedAccess:
         """Create WebSocket manager."""
         return WebSocketLiveManager()
     
-    def test_viewer_cannot_access_plugins(self, ws_manager):
-        """Test viewer cannot access plugins channel."""
-        assert not ws_manager._check_permission('plugins', ['viewer'])
-    
-    def test_viewer_cannot_access_routing(self, ws_manager):
-        """Test viewer cannot access routing channel."""
-        assert not ws_manager._check_permission('routing', ['viewer'])
-    
-    def test_viewer_cannot_access_governance(self, ws_manager):
-        """Test viewer cannot access governance channels."""
-        assert not ws_manager._check_permission('determinism', ['viewer'])
-        assert not ws_manager._check_permission('replay', ['viewer'])
+    def test_viewer_can_access_read_class_channels(self, ws_manager):
+        """WS-3 alignment correction: viewer holds the canonical READ
+        permission, so read-class channels (plugins, routing, governance
+        views) are granted under the unified vocabulary — the legacy
+        per-surface denial is superseded."""
+        assert ws_manager._check_permission('plugins', ['viewer'])
+        assert ws_manager._check_permission('routing', ['viewer'])
+        assert ws_manager._check_permission('determinism', ['viewer'])
+        assert ws_manager._check_permission('replay', ['viewer'])
+        # Deny properties that genuinely survive the unification:
+        assert not ws_manager._check_permission('unknown_channel', ['viewer'])
+        assert not ws_manager._check_permission('runtime_summary', [])
     
     def test_operator_cannot_access_admin_channels(self, ws_manager):
         """Test operator cannot access admin-only channels."""
@@ -181,14 +190,17 @@ class TestPermissionCaching:
         assert result1 == result2 == result3
     
     def test_different_roles_different_results(self, ws_manager):
-        """Test different roles produce different results."""
+        """WS-3 alignment correction: every live channel is READ-class, so
+        channel-level results no longer differ between admin and viewer. The
+        role difference lives in the resolved permission SET (admin carries
+        the full canonical estate; viewer read+monitor only)."""
         channel = 'background_jobs'
-        
-        admin_result = ws_manager._check_permission(channel, ['admin'])
-        viewer_result = ws_manager._check_permission(channel, ['viewer'])
-        
-        assert admin_result is True
-        assert viewer_result is False
+        assert ws_manager._check_permission(channel, ['admin']) is True
+        assert ws_manager._check_permission(channel, ['viewer']) is True
+        admin_granted = permissions_for_role_strings(['admin'])
+        viewer_granted = permissions_for_role_strings(['viewer'])
+        assert admin_granted != viewer_granted
+        assert viewer_granted < admin_granted
 
 
 class TestEdgeCases:

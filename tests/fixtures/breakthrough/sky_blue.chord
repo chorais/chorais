@@ -1,14 +1,13 @@
 // Breakthrough fixture: single Ollama provider Q&A with memory write
 // Goal: first grammar-valid parser-passing source file for v0.0.1 end-to-end test
-// Runtime status: NOW STRUCTURALLY & STAGE-EXECUTABLE ✅
-//   - Can parse and execute with synthesized stages ✅
-//   - Can route through runtime loop with proper tracing ✅
-//   - Synthesized stages execute with DefaultStageExecutor ✅
-//   - Still blocked on real provider/tool execution (no stage config for tool invocation) ⚠️
-//   - Needs: Tool stage configuration to actually invoke Ollama provider
-//   - Needs: Ollama transport wired into provider registry
-//   - Needs: ChorusExecutor implementation for full choreography
-//   - See: docs/governance/2026-04-10-runtime-system-audit.md
+// Runtime status (ALPHA-DEMO:4 WP5, DP-7-A ratified configuration):
+//   - Assembly graph lowers to governed runtime stages (assembly_lowering v1) ✅
+//   - Executes via `chorais run` through the governed runtime pathway ✅
+//   - Provider 'ollama' requires CHORAIS_OLLAMA_ENDPOINT (fail-closed, FAT-2) ✅
+//   - Ratified demonstration model: gemma4:12b (DP-7-A) — no substitution ✅
+//   - Provenance/truthfulness notes:
+//     * persona "Researcher" is carriage metadata; prompt is the declared literal
+//     * chorus/scena model declarations must match node models (gemma4:12b)
 
 // ── Profile & Governance ─────────────────────────────────────────────────────
 // Declares the default governance posture and compatibility contracts for this
@@ -52,16 +51,17 @@ assembly SkyAnswer@1.0 {
         prompt: "Why is the sky blue?"
       }
       providers {
+       
         primary: "ollama"
       }
       models {
-        primary: "llama3"
+        primary: "gemma4:12b"
       }
     }
   }
 
   output: {
-    sky_answer: "{{ask_ollama.output.response}}"
+    skibidi_answer: "{{ask_ollama.output.response}}"
   }
 }
 
@@ -77,7 +77,7 @@ chorus > SkyExplanation@1.0 {
   providers {
     ollama {
       backend: "ollama"
-      model: "llama3.1:8b"
+      model: "gemma4:12b"
     }
   }
 }
@@ -101,7 +101,7 @@ scena > SkyRun@1.0.0 {
   providers {
     ollama: {
       backend: "ollama"
-      model: "llama3"
+      model: "gemma4:12b"
     }
   }
 

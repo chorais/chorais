@@ -1,0 +1,131 @@
+/*
+ * Tailwind 4 wiring for CHORAIS-UI:01 (Lattice visual language).
+ *
+ * Tailwind was present as a dependency but never compiled (postcss.config.cjs
+ * had no plugins), so utility classes on chaos/mesh/providers/stability pages
+ * were inert and those pages fell back to global styles. This file compiles
+ * Tailwind WITHOUT preflight (preflight would clobber the hand-restyled
+ * pages) and remaps the default palette onto Lattice tokens so legacy
+ * utilities (bg-white, text-gray-900, bg-red-50, border-l-4 border-red-600,
+ * dark:bg-slate-900, ...) resolve to the navy/silver/cyan identity.
+ *
+ * The `dark:` variant is bound to the `.dark` class that darkmode/theme.ts
+ * sets on <html>, not the OS media query.
+ */
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Neutral ramps: navy surfaces, cyan hairlines, silver text */
+  --color-white: #0f2747;
+  --color-black: #061326;
+
+  --color-gray-50: #0f2747;
+  --color-gray-100: #0f2747;
+  --color-gray-200: rgba(85, 216, 255, 0.18);
+  --color-gray-300: rgba(85, 216, 255, 0.3);
+  --color-gray-400: #92a8bd;
+  --color-gray-500: #92a8bd;
+  --color-gray-600: #b4c5d4;
+  --color-gray-700: #dce8f0;
+  --color-gray-800: #dce8f0;
+  --color-gray-900: #dce8f0;
+
+  --color-slate-50: #0f2747;
+  --color-slate-100: #0f2747;
+  --color-slate-200: rgba(85, 216, 255, 0.18);
+  --color-slate-300: rgba(85, 216, 255, 0.3);
+  --color-slate-400: #92a8bd;
+  --color-slate-500: #92a8bd;
+  --color-slate-600: #b4c5d4;
+  --color-slate-700: #dce8f0;
+  --color-slate-800: #0f2747;
+  --color-slate-900: #061326;
+
+  /* Connection layer: cyan for info/links; understanding layer: blue for buttons */
+  --color-blue-50: rgba(85, 216, 255, 0.08);
+  --color-blue-100: rgba(85, 216, 255, 0.15);
+  --color-blue-200: rgba(85, 216, 255, 0.25);
+  --color-blue-300: #55d8ff;
+  --color-blue-400: #55d8ff;
+  --color-blue-500: #55d8ff;
+  --color-blue-600: #3b82f6;
+  --color-blue-700: #3b82f6;
+  --color-blue-800: #2563eb;
+  --color-blue-900: #2563eb;
+
+  --color-indigo-400: #3b82f6;
+  --color-indigo-500: #3b82f6;
+  --color-indigo-600: #3b82f6;
+
+  /* Synthesis layer */
+  --color-violet-400: #8b7dff;
+  --color-violet-500: #8b7dff;
+  --color-violet-600: #8b7dff;
+
+  /* Semantic states */
+  --color-red-50: rgba(255, 91, 110, 0.08);
+  --color-red-100: rgba(255, 91, 110, 0.15);
+  --color-red-200: rgba(255, 91, 110, 0.25);
+  --color-red-300: #ff5b6e;
+  --color-red-400: #ff5b6e;
+  --color-red-500: #ff5b6e;
+  --color-red-600: #ff5b6e;
+  --color-red-700: #ff5b6e;
+  --color-red-800: #ff5b6e;
+  --color-red-900: #ff5b6e;
+
+  --color-green-50: rgba(61, 213, 152, 0.08);
+  --color-green-100: rgba(61, 213, 152, 0.15);
+  --color-green-200: rgba(61, 213, 152, 0.25);
+  --color-green-300: #3dd598;
+  --color-green-400: #3dd598;
+  --color-green-500: #3dd598;
+  --color-green-600: #3dd598;
+  --color-green-700: #3dd598;
+  --color-green-800: #3dd598;
+  --color-green-900: #3dd598;
+
+  --color-emerald-50: rgba(61, 213, 152, 0.08);
+  --color-emerald-100: rgba(61, 213, 152, 0.15);
+  --color-emerald-300: #3dd598;
+  --color-emerald-400: #3dd598;
+  --color-emerald-500: #3dd598;
+  --color-emerald-600: #3dd598;
+  --color-emerald-700: #3dd598;
+  --color-emerald-800: #3dd598;
+
+  --color-amber-50: rgba(245, 166, 35, 0.08);
+  --color-amber-100: rgba(245, 166, 35, 0.15);
+  --color-amber-200: rgba(245, 166, 35, 0.25);
+  --color-amber-300: #f5a623;
+  --color-amber-400: #f5a623;
+  --color-amber-500: #f5a623;
+  --color-amber-600: #f5a623;
+  --color-amber-700: #f5a623;
+  --color-amber-800: #f5a623;
+  --color-amber-900: #f5a623;
+
+  --color-orange-50: rgba(245, 166, 35, 0.08);
+  --color-orange-100: rgba(245, 166, 35, 0.15);
+  --color-orange-400: #f5a623;
+  --color-orange-500: #f5a623;
+  --color-orange-600: #f5a623;
+  --color-orange-700: #f5a623;
+
+  /* Authority: gold, rare (exposed for any utility that needs it) */
+  --color-gold-400: #f5c85a;
+  --color-gold-500: #f5c85a;
+
+  /* Cyan exposed as a first-class token */
+  --color-cyan-50: rgba(85, 216, 255, 0.08);
+  --color-cyan-100: rgba(85, 216, 255, 0.15);
+  --color-cyan-300: #55d8ff;
+  --color-cyan-400: #55d8ff;
+  --color-cyan-500: #55d8ff;
+  --color-cyan-600: #55d8ff;
+  --color-cyan-700: #55d8ff;
+}

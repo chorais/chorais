@@ -1,28 +1,32 @@
+> **RETIRED — PROGRAMME CLOSED (2026-11-23).** ALPHA-DEMO is CLOSED · SUCCESS per the Programme Closure Act (authority-verbatim: `.fugue/history/ALPHA-DEMO/programme-history/AUTHORITY-PROGRAMME-CLOSURE-ALPHA-DEMO.md`). This operational artefact is preserved below as historical evidence only; the frozen authoritative copy is `.fugue/history/ALPHA-DEMO/programme-state/`. It no longer presents ALPHA-DEMO as ACTIVE, OPEN or CURRENT.
+
+---
+
 # Prior Tranche — ALPHA-DEMO
 
 > Authoritative inter-tranche reference (fugue-tranche-closure Phase 13 pattern).
-> Updated 2026-11-23 at ALPHA-DEMO:2 closure (supersedes the 2026-11-22 :1 frame;
-> the :1 record is preserved verbatim in `.fugue/history/ALPHA-DEMO/ALPHA-02/state/`
-> via the archived working copies and in `ALPHA-01/` history).
+> Updated 2026-11-23 at ALPHA-DEMO:3 closure and programme completion (supersedes
+> the 2026-11-23 :2 frame; the :2 frame remains preserved verbatim in
+> `.fugue/history/ALPHA-DEMO/ALPHA-02/` history and the pre-closure :3 working
+> frame in `.fugue/history/ALPHA-DEMO/ALPHA-03/state/`).
 
 | Field | Value |
 |---|---|
-| Tranche identifier | ALPHA-DEMO:2 |
-| Record name | ALPHA-02 |
-| Tranche name | Implementation and Demonstration Integration |
+| Tranche identifier | ALPHA-DEMO:3 |
+| Record name | ALPHA-03 |
+| Tranche name | Demonstration Readiness and Rehearsal |
 | Closure date | 2026-11-23 |
-| Closure authority | ALPHA-DEMO:2 Acceptance Determination — FM-M7 Fast-Fugue Acceptance and Closure Act (verbatim: `.fugue/history/ALPHA-DEMO/ALPHA-02/AUTHORITY-CLOSURE-ALPHA-02.md`) |
-| Final disposition | CLOSED · PASS (AF-1…AF-6 all PASS; objective ACHIEVED) |
-| Closure record location | `.fugue/history/ALPHA-DEMO/ALPHA-02/` (TRANCHE_CLOSE_SUMMARY.md + session-log.md §10) |
-| State evidence archive | `.fugue/history/ALPHA-DEMO/ALPHA-02/state/` (active-tranche, tranche-decor, tranche-map, tranche-open-report — preserved verbatim) |
-| Evidence package | `tests/results/ALPHA-DEMO/ALPHA-02/` — `AD2-AC-POSTURE-ASSESSMENT.md` (AC-1…AC-7 posture), `AD2-WP3-OPS-TRUTHFULNESS-AUDIT.md`, `AD2-WP35-OPS-CERTIFICATION.log` (14/14), `AD2-D2-live-rehearsal.log` + `-trace.json`, validation-suite logs; execution narrative `session-log.md` §9.1–§9.14 |
-| Successor-input location | Commissioning act §Work Packages (AD3-WP1…WP6) + §Acceptance Criteria (AC-3.1…AC-3.7); posture assessment §Commissioning Recommendation |
-| Successor charter | `AUTHORITY-COMMISSIONING-ALPHA-03.md` — ALPHA-DEMO:3 COMMISSIONED (NOT OPENED) |
+| Closure authority | ALPHA-DEMO:3 Closure Determination — FM-M7 Fast-Fugue Closure Act (verbatim: `.fugue/history/ALPHA-DEMO/ALPHA-03/AUTHORITY-CLOSURE-ALPHA-03.md`; same act carries the Programme Success Assessment) |
+| Final disposition | CLOSED · PASS · OBJECTIVE ACHIEVED (AF-3.1…AF-3.6 all PASS) |
+| Closure record location | `.fugue/history/ALPHA-DEMO/ALPHA-03/` (TRANCHE_CLOSE_SUMMARY.md + session-log.md §7) |
+| State evidence archive | `.fugue/history/ALPHA-DEMO/ALPHA-03/state/` (active-tranche, tranche-decor, tranche-map — preserved verbatim) |
+| Evidence package | `tests/results/ALPHA-DEMO/ALPHA-03/` — `AD3-WP1-NARRATIVE-V1.md` (authoritative six-beat narrative + WP1A stage directions + WP1B FM-M3 + WP1C AP-1 notes + WP1D variants), `AD3-WP2-SCENARIO-{A,B,C}-*.md`, `AD3-WP2A-MOMENT-SCORING.md`, `AD3-WP3-LATTICE-NARRATIVE-ASSESSMENT.md`, `AD3-WP4-SCENARIO-4-GOVERNED-DISCOVERY-FABRIC.md`, WP5 suite (operator runbook, presenter guide, fallback matrix, AP-1 checklist, Go/No-Go), `AD3-E2E-REHEARSAL-RECORD.md` (2× PASS, BAR MET), `AD3-AC3X-VALIDATION-REPORT.md` (READY FOR READINESS REVIEW), `AD3-WP6-24H-RECALL-EVALUATION.md` (NARRATIVE OBJECTIVE ACHIEVED), `AD3-READINESS-REVIEW.md` (READY WITH CONDITIONS), `AD3-CLOSURE-READINESS-NOTE.md` (C-1/C-2 evidenced); execution narrative `session-log.md` §6.1–§6.22 |
+| FM-M3 adopted findings | Most Memorable: Denied Before The Model · Most Trust-Building: Same Source, Same Hash · Most Distinctive: Governed Congregation · Strongest Closing: Governed Discovery Fabric (all confirmed without revision) |
+| Closure conditions | C-1 ALPHA-D3 baseline preservation SATISFIED (chorais `415e85ce`→`895885da`, lattice `f46fc39`; pushed, origin/main verified); C-2 runbook amendments SATISFIED; C-3 first-public-delivery FM-M3 confirmations — observational only, non-blocking; F-2 CLOSED (Option A demonstration posture, beat-4 operator window = harness origin 8791) |
 | Standing pauses | Unchanged set, carried unlifted: ADR-RX-01; post-closure cluster gate; O-R10; DP-7 (remote Ollama `gemma4:12b` only); XM8 freeze; HITL-3 sentinels; protected areas; thirteen ECOS-F pauses incl. Lattice DF-B/DF-C; AP-6 baseline preservation (`programme-debt-register.md` §B) |
-| Deferred items | Scenario preparation, rehearsal, presentation, runbook production (:3); Lattice dashboard-integrated presentation decision (AD3-WP3 decision space); debt §A3/§A4 owners/destinations unchanged; ECOS dormancy marker promotion copy; roadmap §13 reconciliation |
-| Capability summary | Delivery tranche — end-user path D1–D4 live and provider-backed (DP-7); operator surfaces certified against real execution state (WP3.5 14/14); AP-1 truthfulness audit clean (9/9 dispositions); developer chain replay-assertion wired; `chord visualise` `.chord` path corrected; arbitration honestly labelled `first_non_empty` (O-R10 respected); Lattice `persist` + `fabric` DOT governance-overlay visualisation with regeneration/certification gates green |
-| Authority strategic determination | "ALPHA-DEMO no longer lacks implementation capability. The primary remaining challenge is demonstration quality, coherence, repeatability and audience communication." — programme transitions from construction into readiness and rehearsal |
-| Programme state after closure | ALPHA-DEMO OPEN · INTER-TRANCHE; successor ALPHA-DEMO:3 "Demonstration Readiness and Rehearsal" COMMISSIONED |
+| Deferred items | FM-M3 first-public-delivery confirmations (observational, attaches to any future delivery activity); debt §A3/§A4 owners/destinations unchanged; ECOS dormancy marker promotion copy; roadmap §13 reconciliation — all outside completed programme scope |
+| Capability summary | Readiness and rehearsal tranche — authoritative six-beat demonstration narrative (Refusal→Determinism→Governance→Congregation→Fabric→Re-verification) with stage directions, AP-1 presenter gates and audience variants; three-perspective scenario suite + Scenario 4 Governed Discovery Fabric; complete operations suite; repeatable delivery proven (2× full-spine PASS, zero unrehearsed fallbacks); NARRATIVE OBJECTIVE ACHIEVED ("why, not merely what") |
+| Programme determination | **ALPHA-DEMO STATUS COMPLETE · RESULT SUCCESS · METHOD FM-M7 FAST-FUGUE · PROGRAMME OUTCOME ACHIEVED.** Defining message: "Governed determinism you can watch." Future work = independent follow-on, not continuation (Successor Considerations in the closure act) |
 
 ---
 

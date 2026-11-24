@@ -3,6 +3,9 @@
  * Handles mesh topology, node details, and live updates.
  */
 
+import { apiFetch } from '../api/csrf';
+import { SurfaceHttpError } from '$lib/api/surface';
+
 export enum NodeHealth {
   HEALTHY = 'healthy',
   DEGRADED = 'degraded',
@@ -161,7 +164,7 @@ export class MeshAdapter {
   static async getTopologyById(topologyId: string): Promise<MeshTopology> {
     const response = await fetch(`/api/mesh/topology/${topologyId}`);
     if (!response.ok) {
-      throw new Error(`Failed to fetch topology ${topologyId}`);
+      throw new SurfaceHttpError(response.status, `Failed to fetch topology ${topologyId}`);
     }
     return response.json();
   }
@@ -182,7 +185,7 @@ export class MeshAdapter {
     const query = params.toString() ? `?${params.toString()}` : '';
     const response = await fetch(`/api/mesh/nodes${query}`);
     if (!response.ok) {
-      throw new Error(`Failed to fetch nodes`);
+      throw new SurfaceHttpError(response.status, `Failed to fetch nodes`);
     }
     return response.json();
   }
@@ -193,7 +196,7 @@ export class MeshAdapter {
   static async getNode(nodeId: string): Promise<MeshNode> {
     const response = await fetch(`/api/mesh/nodes/${nodeId}`);
     if (!response.ok) {
-      throw new Error(`Failed to fetch node ${nodeId}`);
+      throw new SurfaceHttpError(response.status, `Failed to fetch node ${nodeId}`);
     }
     return response.json();
   }
@@ -204,7 +207,7 @@ export class MeshAdapter {
   static async getNodeRouting(nodeId: string): Promise<RoutingInfo> {
     const response = await fetch(`/api/mesh/nodes/${nodeId}/routing`);
     if (!response.ok) {
-      throw new Error(`Failed to fetch routing for node ${nodeId}`);
+      throw new SurfaceHttpError(response.status, `Failed to fetch routing for node ${nodeId}`);
     }
     return response.json();
   }
@@ -218,7 +221,7 @@ export class MeshAdapter {
   }> {
     const response = await fetch(`/api/mesh/nodes/${nodeId}/certification`);
     if (!response.ok) {
-      throw new Error(`Failed to fetch certification for node ${nodeId}`);
+      throw new SurfaceHttpError(response.status, `Failed to fetch certification for node ${nodeId}`);
     }
     return response.json();
   }
@@ -232,7 +235,7 @@ export class MeshAdapter {
   }> {
     const response = await fetch(`/api/mesh/nodes/${nodeId}/provenance`);
     if (!response.ok) {
-      throw new Error(`Failed to fetch provenance for node ${nodeId}`);
+      throw new SurfaceHttpError(response.status, `Failed to fetch provenance for node ${nodeId}`);
     }
     return response.json();
   }
@@ -246,7 +249,7 @@ export class MeshAdapter {
   }> {
     const response = await fetch(`/api/mesh/nodes/${nodeId}/fastlane`);
     if (!response.ok) {
-      throw new Error(`Failed to fetch fastlane for node ${nodeId}`);
+      throw new SurfaceHttpError(response.status, `Failed to fetch fastlane for node ${nodeId}`);
     }
     return response.json();
   }
@@ -261,7 +264,7 @@ export class MeshAdapter {
   }> {
     const response = await fetch(`/api/mesh/nodes/${nodeId}/capabilities`);
     if (!response.ok) {
-      throw new Error(`Failed to fetch capabilities for node ${nodeId}`);
+      throw new SurfaceHttpError(response.status, `Failed to fetch capabilities for node ${nodeId}`);
     }
     return response.json();
   }
@@ -274,7 +277,7 @@ export class MeshAdapter {
     nodes_updated: number;
     topology_hash: string;
   }> {
-    const response = await fetch('/api/mesh/topology', {
+    const response = await apiFetch('/api/mesh/topology', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(topology),

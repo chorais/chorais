@@ -1039,11 +1039,21 @@ def main(argv: Sequence[str] | None = None) -> int:
             
             result = run_chord_file(args.path, encoding=args.encoding)
             result_dict = to_canonical_dict(result)
-            
+
+            # Truthful envelope classification (ALPHA-DEMO:4 FAT-1): a failed
+            # runtime result must be labelled runtime.error and must fail the
+            # command, not exit 0 under a runtime.success envelope.
+            runtime_status = str(result_dict.get("status") or "")
+            envelope_type = (
+                NatosEnvelopeType.RUNTIME_SUCCESS
+                if runtime_status != "error"
+                else NatosEnvelopeType.RUNTIME_ERROR
+            )
+
             # Phase 8B.6: Create NatosEnvelope output with versioning
             envelope_output = {
                 "envelope_version": version_context.envelope_version,
-                "envelope_type": NatosEnvelopeType.RUNTIME_SUCCESS.value,
+                "envelope_type": envelope_type.value,
                 "execution_id": version_context.execution_id,
                 "namespace": version_context.namespace,
                 "trace_id": version_context.trace_id,
@@ -1103,7 +1113,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 }
                 EnvelopeIO.save_envelope(envelope, args.envelope_out)
             
-            return 0
+            return 1 if runtime_status == "error" else 0
 
         if args.command == "workspace-list":
             loader = WorkspaceAssetLoader(workspace_roots=[Path(args.workspace_root).resolve()])

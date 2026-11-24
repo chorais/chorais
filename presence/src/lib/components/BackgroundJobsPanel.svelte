@@ -2,6 +2,8 @@
   import { onMount, onDestroy } from 'svelte';
   import { getBackgroundJobs } from '$lib/api/background';
   import { getLiveClient, type LiveEvent } from '$lib/api/live';
+  import SurfaceUnknown from '$lib/components/SurfaceUnknown.svelte';
+  import type { SurfaceState } from '$lib/api/surface';
   
   export let isLive = false;
   
@@ -14,17 +16,20 @@
     error?: string;
   }
   
-  let jobs: BackgroundJob[] = [];
+  // P6 D-1: the origin serves no background-job state. A 404 resolves to
+  // 'unknown' — rendered as UNKNOWN, never as a placeholder job list.
+  let state: SurfaceState<BackgroundJob[]> = { kind: 'unknown', reason: '' };
   let loading = true;
   let error: string | null = null;
   
+  $: jobs = state.kind === 'data' ? state.data : [];
+  $: unknownReason = state.kind === 'unknown' ? state.reason : '';
+  
   onMount(async () => {
-    try {
-      jobs = await getBackgroundJobs();
-    } catch (err) {
-      error = err instanceof Error ? err.message : 'Failed to load background jobs';
-    } finally {
-      loading = false;
+    state = await getBackgroundJobs();
+    loading = false;
+    if (state.kind === 'error') {
+      error = state.reason;
     }
     
     // Subscribe to live updates if enabled
@@ -55,11 +60,13 @@
     <h2>Background Jobs</h2>
   </div>
   
-  <div class="panel-body" class:loading class:error={!!error} class:empty={jobs.length === 0 && !loading}>
+  <div class="panel-body" class:loading class:error={!!error} class:empty={state.kind === 'data' && jobs.length === 0 && !loading}>
     {#if loading}
       <div class="spinner"></div>
     {:else if error}
       <div class="error-message">{error}</div>
+    {:else if state.kind === 'unknown'}
+      <SurfaceUnknown title="Background job state unknown" reason={unknownReason} />
     {:else if jobs.length > 0}
       <ul class="job-list">
         {#each jobs as job}
@@ -86,12 +93,12 @@
 <style lang="scss">
   
   .panel {
-    background-color: $color-white;
+    background: $color-surface;
+    backdrop-filter: blur(20px);
     border: 1px solid $color-border;
-    border-radius: $radius-md;
+    border-radius: $radius-xl;
     padding: $spacing-lg;
     margin-bottom: $spacing-lg;
-    box-shadow: $shadow-sm;
   }
   
   .panel-header {
@@ -116,11 +123,11 @@
     }
     
     &.error {
-      background-color: rgba(239, 68, 68, 0.05);
-      border-left: 4px solid #ef4444;
+      background: rgba($color-danger, 0.06);
+      border: 1px solid rgba($color-danger, 0.4);
       padding: $spacing-md;
       border-radius: $radius-md;
-      color: #ef4444;
+      color: $color-danger;
     }
     
     &.empty {
@@ -131,10 +138,10 @@
   }
   
   .spinner {
-    width: 40px;
-    height: 40px;
-    border: 4px solid $color-border;
-    border-top-color: $color-primary;
+    width: 32px;
+    height: 32px;
+    border: 2px solid $color-border;
+    border-top-color: $color-interactive;
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
   }
@@ -171,41 +178,47 @@
   }
   
   .job-name {
+    font-family: $font-family-mono;
+    font-size: 0.875rem;
     font-weight: 500;
     color: $color-text;
   }
-  
+
   .job-date {
-    font-size: 0.875rem;
+    font-family: $font-family-mono;
+    font-size: 0.6875rem;
     color: $color-text-muted;
   }
-  
+
   .job-error {
-    font-size: 0.875rem;
-    color: #ef4444;
+    font-size: 0.8125rem;
+    color: $color-danger;
   }
-  
+
   .status-badge {
     display: inline-block;
-    padding: $spacing-xs $spacing-sm;
-    border-radius: $radius-sm;
-    font-size: 0.875rem;
+    padding: 0.125rem $spacing-sm;
+    border-radius: 999px;
+    font-family: $font-family-mono;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     font-weight: 500;
     margin-left: $spacing-md;
-    
+
     &.running {
-      background-color: rgba(59, 130, 246, 0.1);
-      color: #3b82f6;
+      background-color: rgba($color-interactive, 0.08);
+      color: $color-interactive;
     }
-    
+
     &.completed {
-      background-color: rgba(16, 185, 129, 0.1);
-      color: #10b981;
+      background-color: rgba($color-success, 0.1);
+      color: $color-success;
     }
-    
+
     &.failed {
-      background-color: rgba(239, 68, 68, 0.1);
-      color: #ef4444;
+      background-color: rgba($color-danger, 0.1);
+      color: $color-danger;
     }
   }
 </style>

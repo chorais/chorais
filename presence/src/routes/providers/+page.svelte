@@ -1,143 +1,336 @@
 <script lang="ts">
+  // Registry Inspector — the Presence Providers surface now enquires about the
+  // registry exactly as `chorais registry inspect` does, against the proxied
+  // Sutarti instance. Read-only: this surface inspects, it never mutates.
+  //
+  // The backend endpoint (`/api/registry/inspect`) replicates the CLI result
+  // verbatim (registry_type, total_entries, summary, entries_by_namespace), so
+  // what is shown here is the same merged registry view (stdlib + workspace +
+  // plugins) the CLI would print from the same workspace root.
   import { onMount } from 'svelte';
-  
-  interface Provider {
-    provider_id: string;
-    provider_name: string;
-    provider_type: string;
-    health_status: string;
-    registered_at: string;
-    trust_rank: string;
-    compliance_status: string;
+
+  interface RegistryEntry {
+    key: string;
+    category: string;
+    namespace: string;
+    type_name: string;
+    version: string;
+    governance_posture: string;
+    provenance_hash: string;
+    metadata: Record<string, unknown>;
   }
 
-  let providers: Provider[] = [];
+  interface RegistrySummary {
+    total_entries: number;
+    by_namespace: Record<string, number>;
+    by_category: Record<string, number>;
+    by_type: Record<string, number>;
+  }
+
+  interface InspectResult {
+    registry_type: string;
+    total_entries: number;
+    summary: RegistrySummary;
+    entries_by_namespace: Record<string, RegistryEntry[]>;
+    timestamp: string;
+  }
+
+  let result: InspectResult | null = null;
   let loading = true;
-  let error: string | null = null;
+  let errorMessage: string | null = null;
+
+  const NAMESPACE_ORDER = ['stdlib', 'workspace', 'plugins'] as const;
 
   onMount(async () => {
     try {
-      const response = await fetch('/api/providers/external/providers');
-      const data = await response.json();
-      providers = data.providers || [];
+      const response = await fetch('/api/registry/inspect', { credentials: 'include' });
+      if (!response.ok) {
+        const detail = await response.text();
+        throw new Error(`Registry inspect failed (${response.status}): ${detail}`);
+      }
+      result = (await response.json()) as InspectResult;
     } catch (err) {
-      error = err instanceof Error ? err.message : 'Failed to load providers';
+      errorMessage = err instanceof Error ? err.message : 'Failed to load registry';
     } finally {
       loading = false;
     }
   });
 
-  function getTrustBadgeClass(trustRank: string): string {
-    switch (trustRank) {
-      case 'critical':
-        return 'badge-error';
-      case 'high':
-        return 'badge-success';
-      case 'medium':
-        return 'badge-warning';
-      case 'low':
-        return 'badge-info';
-      default:
-        return 'badge-ghost';
-    }
+  $: namespaces = result
+    ? NAMESPACE_ORDER.filter((ns) => (result!.entries_by_namespace[ns]?.length ?? 0) > 0).map(
+        (ns) => [ns, sortedEntries(result!.entries_by_namespace[ns])] as const
+      )
+    : [];
+
+  function sortedEntries(entries: RegistryEntry[] | undefined): RegistryEntry[] {
+    return [...(entries ?? [])].sort((a, b) => a.key.localeCompare(b.key));
   }
 
-  function getHealthBadgeClass(status: string): string {
-    switch (status) {
-      case 'healthy':
-        return 'badge-success';
-      case 'degraded':
-        return 'badge-warning';
-      case 'unhealthy':
-        return 'badge-error';
-      default:
-        return 'badge-ghost';
-    }
+  function summaryEntries(summary: RegistrySummary | undefined): Array<[string, number]> {
+    if (!summary) return [];
+    return [...Object.entries(summary.by_namespace), ...Object.entries(summary.by_category)];
   }
 </script>
 
-<div class="p-6 bg-white rounded-lg shadow-md">
-  <h1 class="text-4xl font-bold text-gray-900 mb-2">🔌 External Providers</h1>
-  <p class="text-gray-600 mb-6">Manage external runtime providers, certification, and governance</p>
-
-  <!-- Statistics -->
-  <div class="grid grid-cols-4 gap-4 mb-8">
-    <div class="stat bg-blue-50 rounded-lg p-4">
-      <div class="stat-title text-sm text-gray-600">Total Providers</div>
-      <div class="stat-value text-2xl font-bold text-blue-600">{providers.length}</div>
-    </div>
-    <div class="stat bg-green-50 rounded-lg p-4">
-      <div class="stat-title text-sm text-gray-600">Healthy</div>
-      <div class="stat-value text-2xl font-bold text-green-600">{providers.filter(p => p.health_status === 'healthy').length}</div>
-    </div>
-    <div class="stat bg-yellow-50 rounded-lg p-4">
-      <div class="stat-title text-sm text-gray-600">Trusted</div>
-      <div class="stat-value text-2xl font-bold text-yellow-600">{providers.filter(p => p.trust_rank === 'high' || p.trust_rank === 'critical').length}</div>
-    </div>
-    <div class="stat bg-purple-50 rounded-lg p-4">
-      <div class="stat-title text-sm text-gray-600">Compliant</div>
-      <div class="stat-value text-2xl font-bold text-purple-600">{providers.filter(p => p.compliance_status === 'compliant').length}</div>
-    </div>
+<div class="registry-page">
+  <div class="page-header">
+    <h1>Registry Inspector</h1>
+    <p class="tagline">
+      Read-only view of the merged Chorais registry — the same inspection
+      <code>chorais registry inspect</code> performs against this workspace.
+    </p>
   </div>
 
-  <!-- Providers List -->
-  <div class="overflow-x-auto">
-    <table class="table table-zebra w-full">
-      <thead>
-        <tr class="bg-gray-100">
-          <th class="text-left">Provider Name</th>
-          <th class="text-left">Type</th>
-          <th class="text-left">Health</th>
-          <th class="text-left">Trust Rank</th>
-          <th class="text-left">Compliance</th>
-          <th class="text-left">Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        {#if loading}
-          <tr>
-            <td colspan="6" class="text-center py-4 text-gray-500">Loading providers...</td>
-          </tr>
-        {:else if providers.length === 0}
-          <tr>
-            <td colspan="6" class="text-center py-4 text-gray-500">No external providers registered</td>
-          </tr>
-        {:else}
-          {#each providers as provider}
-            <tr>
-              <td class="font-bold">{provider.provider_name}</td>
-              <td>{provider.provider_type}</td>
-              <td>
-                <span class="badge {getHealthBadgeClass(provider.health_status)}">
-                  {provider.health_status}
-                </span>
-              </td>
-              <td>
-                <span class="badge {getTrustBadgeClass(provider.trust_rank)}">
-                  {provider.trust_rank}
-                </span>
-              </td>
-              <td>{provider.compliance_status}</td>
-              <td>
-                <div class="flex gap-2">
-                  <a href="/providers/{provider.provider_id}" class="btn btn-sm btn-ghost">
-                    View
-                  </a>
-                  <a href="/providers/{provider.provider_id}/certification" class="btn btn-sm btn-ghost">
-                    Cert
-                  </a>
-                </div>
-              </td>
-            </tr>
-          {/each}
-        {/if}
-      </tbody>
-    </table>
-  </div>
-
-  {#if error}
-    <div class="alert alert-error mt-4">
-      <span>{error}</span>
+  {#if loading}
+    <div class="inspect-panel">
+      <div class="loading">Inspecting registry…</div>
     </div>
+  {:else if errorMessage}
+    <div class="inspect-panel failure-panel">
+      <strong>Registry inspection failed.</strong>
+      <span>{errorMessage}</span>
+    </div>
+  {:else if result}
+    <div class="summary-panel">
+      <div class="stat-block">
+        <span class="stat-label">Entries</span>
+        <span class="stat-value">{result.total_entries}</span>
+      </div>
+      {#each summaryEntries(result.summary) as [label, count] (label)}
+        <div class="stat-block">
+          <span class="stat-label">{label.replace('_', ' ')}</span>
+          <span class="stat-value">{count}</span>
+        </div>
+      {/each}
+      <div class="stat-block">
+        <span class="stat-label">Registry type</span>
+        <span class="stat-value type-value">{result.registry_type}</span>
+      </div>
+    </div>
+
+    {#each namespaces as [namespace, entries] (namespace)}
+      <div class="inspect-panel">
+        <div class="namespace-header">
+          <h2>{namespace}</h2>
+          <span class="namespace-count">{entries.length} entries</span>
+        </div>
+        <div class="entries-scroll">
+          <table class="entries-table">
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Version</th>
+                <th>Governance</th>
+                <th>Provenance</th>
+              </tr>
+            </thead>
+            <tbody>
+              {#each entries as entry (entry.key)}
+                <tr>
+                  <td class="entry-key">{entry.key}</td>
+                  <td>{entry.category}</td>
+                  <td>{entry.type_name}</td>
+                  <td class="mono">{entry.version || '—'}</td>
+                  <td>
+                    <span class="posture-badge" class:canonical={entry.governance_posture === 'canonical'}>
+                      {entry.governance_posture}
+                    </span>
+                  </td>
+                  <td class="mono provenance">{entry.provenance_hash || '—'}</td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {/each}
   {/if}
 </div>
+
+<style lang="scss">
+  .registry-page {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .page-header {
+    margin-bottom: $spacing-xl;
+
+    h1 {
+      font-family: $font-family-display;
+      color: $color-heading;
+      font-size: 1.75rem;
+      margin-bottom: $spacing-sm;
+    }
+
+    .tagline {
+      color: $color-text-muted;
+      font-size: 0.9rem;
+      max-width: 60ch;
+
+      code {
+        font-family: $font-family-mono;
+        font-size: 0.85em;
+      }
+    }
+  }
+
+  .inspect-panel,
+  .summary-panel {
+    background: $color-surface;
+    backdrop-filter: blur(20px);
+    border: 1px solid $color-border;
+    border-radius: $radius-xl;
+    padding: $spacing-lg;
+    margin-bottom: $spacing-lg;
+  }
+
+  .loading {
+    color: $color-text-muted;
+    font-family: $font-family-mono;
+    font-size: 0.85rem;
+  }
+
+  .failure-panel {
+    border-color: rgba(255, 91, 110, 0.4);
+
+    strong {
+      display: block;
+      color: $color-danger;
+      margin-bottom: $spacing-xs;
+    }
+
+    span {
+      font-family: $font-family-mono;
+      font-size: 0.8rem;
+      color: $color-text-muted;
+      word-break: break-all;
+    }
+  }
+
+  .summary-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-lg;
+  }
+
+  .stat-block {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+    min-width: 6rem;
+
+    .stat-label {
+      font-family: $font-family-mono;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: $color-text-muted;
+    }
+
+    .stat-value {
+      font-family: $font-family-display;
+      font-size: 1.4rem;
+      color: $color-interactive;
+    }
+
+    .type-value {
+      font-size: 1rem;
+      padding-top: 0.35rem;
+    }
+  }
+
+  .namespace-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: $spacing-md;
+
+    h2 {
+      font-family: $font-family-display;
+      color: $color-heading;
+      font-size: 1.1rem;
+    }
+
+    .namespace-count {
+      font-family: $font-family-mono;
+      font-size: 0.75rem;
+      color: $color-text-muted;
+    }
+  }
+
+  .entries-scroll {
+    max-height: 26rem;
+    overflow-y: auto;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+  }
+
+  .entries-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+
+    th {
+      position: sticky;
+      top: 0;
+      background: $color-background-alt;
+      font-family: $font-family-mono;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: $color-text-muted;
+      text-align: left;
+      padding: $spacing-sm $spacing-md;
+      border-bottom: 1px solid $color-border;
+    }
+
+    td {
+      padding: $spacing-sm $spacing-md;
+      border-bottom: 1px solid rgba(85, 216, 255, 0.06);
+      color: $color-text;
+
+      &.mono {
+        font-family: $font-family-mono;
+        font-size: 0.8rem;
+      }
+
+      &.entry-key {
+        font-family: $font-family-mono;
+        color: $color-interactive;
+      }
+
+      &.provenance {
+        color: $color-text-muted;
+        max-width: 14rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+
+    tbody tr {
+      transition: $transition-fast;
+
+      &:hover {
+        background: rgba(85, 216, 255, 0.05);
+      }
+    }
+  }
+
+  .posture-badge {
+    font-family: $font-family-mono;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: $radius-sm;
+    border: 1px solid $color-border-strong;
+    color: $color-text-muted;
+
+    &.canonical {
+      color: $color-authority;
+      border-color: rgba(245, 200, 90, 0.4);
+    }
+  }
+</style>

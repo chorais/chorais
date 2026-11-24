@@ -3,6 +3,9 @@
  * Handles chaos scenarios, events, and live updates.
  */
 
+import { apiFetch } from '../api/csrf';
+import { SurfaceHttpError } from '../api/surface';
+
 export enum ChaosSeverity {
   INFO = 'info',
   WARN = 'warn',
@@ -117,11 +120,19 @@ export class ChaosAdapter {
    * Get overview of all chaos scenarios and events.
    */
   static async getOverview(): Promise<ChaosOverview> {
-    const [scenarios, events, stats] = await Promise.all([
-      fetch(`${this.API_BASE}/scenarios`).then(r => r.json()),
-      fetch(`${this.API_BASE}/events`).then(r => r.json()),
-      fetch(`${this.API_BASE}/stats`).then(r => r.json()),
+    const [scenarioResponse, eventResponse, statsResponse] = await Promise.all([
+      fetch(`${this.API_BASE}/scenarios`),
+      fetch(`${this.API_BASE}/events`),
+      fetch(`${this.API_BASE}/stats`),
     ]);
+
+    if (!scenarioResponse.ok) throw new SurfaceHttpError(scenarioResponse.status, 'Failed to fetch chaos scenarios');
+    if (!eventResponse.ok) throw new SurfaceHttpError(eventResponse.status, 'Failed to fetch chaos events');
+    if (!statsResponse.ok) throw new SurfaceHttpError(statsResponse.status, 'Failed to fetch chaos stats');
+
+    const scenarios = await scenarioResponse.json();
+    const events = await eventResponse.json();
+    const stats = await statsResponse.json();
 
     const active_scenarios = scenarios.scenarios.filter(
       (s: ChaosScenario) => s.status === ChaosStatus.RUNNING
@@ -144,6 +155,7 @@ export class ChaosAdapter {
    */
   static async getScenariosByType(chaosType: string): Promise<ChaosScenario[]> {
     const response = await fetch(`${this.API_BASE}/scenarios`);
+    if (!response.ok) throw new SurfaceHttpError(response.status, 'Failed to fetch chaos scenarios');
     const data = await response.json();
     
     return data.scenarios.filter((s: ChaosScenario) => 
@@ -159,7 +171,7 @@ export class ChaosAdapter {
    */
   static async getScenario(scenarioId: string): Promise<ChaosScenario> {
     const response = await fetch(`${this.API_BASE}/scenarios/${scenarioId}`);
-    if (!response.ok) throw new Error('Scenario not found');
+    if (!response.ok) throw new SurfaceHttpError(response.status, 'Scenario not found');
     return response.json();
   }
 
@@ -168,7 +180,7 @@ export class ChaosAdapter {
    */
   static async getResult(scenarioId: string): Promise<ChaosTestResult> {
     const response = await fetch(`${this.API_BASE}/results/${scenarioId}`);
-    if (!response.ok) throw new Error('Result not found');
+    if (!response.ok) throw new SurfaceHttpError(response.status, 'Result not found');
     return response.json();
   }
 
@@ -182,7 +194,7 @@ export class ChaosAdapter {
     durationSeconds: number = 60,
     failureRatePercent: number = 100
   ): Promise<ChaosScenario> {
-    const response = await fetch(`${this.API_BASE}/scenarios/node`, {
+    const response = await apiFetch(`${this.API_BASE}/scenarios/node`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -208,7 +220,7 @@ export class ChaosAdapter {
     corruptionRatePercent: number = 50,
     durationSeconds: number = 60
   ): Promise<ChaosScenario> {
-    const response = await fetch(`${this.API_BASE}/scenarios/routing`, {
+    const response = await apiFetch(`${this.API_BASE}/scenarios/routing`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -234,7 +246,7 @@ export class ChaosAdapter {
     corruptionRatePercent: number = 50,
     durationSeconds: number = 60
   ): Promise<ChaosScenario> {
-    const response = await fetch(`${this.API_BASE}/scenarios/provenance`, {
+    const response = await apiFetch(`${this.API_BASE}/scenarios/provenance`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -261,7 +273,7 @@ export class ChaosAdapter {
     revocationRatePercent: number = 100,
     durationSeconds: number = 60
   ): Promise<ChaosScenario> {
-    const response = await fetch(`${this.API_BASE}/scenarios/certification`, {
+    const response = await apiFetch(`${this.API_BASE}/scenarios/certification`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -287,7 +299,7 @@ export class ChaosAdapter {
     poisonRatePercent: number = 50,
     durationSeconds: number = 60
   ): Promise<ChaosScenario> {
-    const response = await fetch(`${this.API_BASE}/scenarios/fastlane`, {
+    const response = await apiFetch(`${this.API_BASE}/scenarios/fastlane`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -307,7 +319,7 @@ export class ChaosAdapter {
    * Run a chaos scenario.
    */
   static async runScenario(scenarioId: string): Promise<ChaosScenario> {
-    const response = await fetch(`${this.API_BASE}/scenarios/${scenarioId}/run`, {
+    const response = await apiFetch(`${this.API_BASE}/scenarios/${scenarioId}/run`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
     });
@@ -320,6 +332,7 @@ export class ChaosAdapter {
    */
   static async getAllScenarios(): Promise<ChaosScenario[]> {
     const response = await fetch(`${this.API_BASE}/scenarios`);
+    if (!response.ok) throw new SurfaceHttpError(response.status, 'Failed to fetch chaos scenarios');
     const data = await response.json();
     return data.scenarios;
   }
@@ -329,6 +342,7 @@ export class ChaosAdapter {
    */
   static async getAllResults(): Promise<ChaosTestResult[]> {
     const response = await fetch(`${this.API_BASE}/results`);
+    if (!response.ok) throw new SurfaceHttpError(response.status, 'Failed to fetch chaos results');
     const data = await response.json();
     return data.results;
   }
@@ -338,6 +352,7 @@ export class ChaosAdapter {
    */
   static async getStats() {
     const response = await fetch(`${this.API_BASE}/stats`);
+    if (!response.ok) throw new SurfaceHttpError(response.status, 'Failed to fetch chaos stats');
     return response.json();
   }
 
@@ -345,13 +360,13 @@ export class ChaosAdapter {
    * Delete all scenarios.
    */
   static async deleteAllScenarios(): Promise<void> {
-    await fetch(`${this.API_BASE}/scenarios`, { method: 'DELETE' });
+    await apiFetch(`${this.API_BASE}/scenarios`, { method: 'DELETE' });
   }
 
   /**
    * Reset chaos store.
    */
   static async reset(): Promise<void> {
-    await fetch(`${this.API_BASE}/reset`, { method: 'DELETE' });
+    await apiFetch(`${this.API_BASE}/reset`, { method: 'DELETE' });
   }
 }

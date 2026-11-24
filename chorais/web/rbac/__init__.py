@@ -21,6 +21,18 @@ from chorais.web.rbac.enforcer import (
     has_any_role,
     has_all_roles,
 )
+from chorais.web.rbac.roles import (
+    DEFAULT_SUBJECT_ROLES,
+    FileRoleManager,
+    RoleManager,
+    canonical_role_values,
+    permissions_for_role_strings,
+)
+from chorais.web.rbac.vocabulary import (
+    PERMISSION_ALIASES,
+    describe_vocabulary,
+    resolve_permission,
+)
 
 __all__ = [
     "Role",
@@ -33,4 +45,13 @@ __all__ = [
     "enforce_permission",
     "has_any_role",
     "has_all_roles",
+    # WS-3 (CAND-0146 P3): unified role resolution + vocabulary map
+    "DEFAULT_SUBJECT_ROLES",
+    "FileRoleManager",
+    "RoleManager",
+    "canonical_role_values",
+    "permissions_for_role_strings",
+    "PERMISSION_ALIASES",
+    "describe_vocabulary",
+    "resolve_permission",
 ]

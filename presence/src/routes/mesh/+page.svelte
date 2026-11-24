@@ -1,25 +1,41 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { MeshAdapter, NodeHealth, NodePosture, NodeTrustRank, type MeshNode, type MeshTopology } from '$lib/mesh/adapter';
+  import { fetchSurfaceState, type SurfaceState } from '$lib/api/surface';
+  import SurfaceUnknown from '$lib/components/SurfaceUnknown.svelte';
 
   let topology: MeshTopology | null = null;
   let nodes: MeshNode[] = [];
   let loading = true;
   let error: string | null = null;
-  let selectedHealth: string | null = null;
-  let selectedPosture: string | null = null;
-  let selectedTrust: string | null = null;
+  // Truthful-unknown exemplar (P6 D-4, DEMO-AL:1-P6-OPEN-01): mesh is a
+  // DEMO-AL:4 surface — Truthful Unknown only. A 404 from the operator
+  // origin renders UNKNOWN, never synthetic topology.
+  let unknownReason: string | null = null;
 
   onMount(async () => {
     try {
-      topology = await MeshAdapter.getTopology();
-      nodes = topology?.nodes || [];
+      const state: SurfaceState<MeshTopology> = await fetchSurfaceState<MeshTopology>(
+        '/api/mesh/topology',
+        (payload) => payload as MeshTopology
+      );
+      if (state.kind === 'data') {
+        topology = state.data;
+        nodes = topology?.nodes || [];
+      } else if (state.kind === 'unknown') {
+        unknownReason = state.reason;
+      } else {
+        error = state.reason;
+      }
     } catch (err) {
       error = err instanceof Error ? err.message : 'Failed to load topology';
     } finally {
       loading = false;
     }
   });
+  let selectedHealth: string | null = null;
+  let selectedPosture: string | null = null;
+  let selectedTrust: string | null = null;
 
   function filterNodes() {
     if (!topology) return [];
@@ -71,6 +87,12 @@
       <div class="loading loading-spinner loading-lg"></div>
       <p class="mt-4">Loading mesh topology...</p>
     </div>
+  {:else if unknownReason}
+    <SurfaceUnknown
+      title="Mesh topology"
+      reason={unknownReason}
+      detail="Mesh capability is scheduled for DEMO-AL:4 (Capability Alignment) and is not served by the operator origin. No topology is invented here."
+    />
   {:else if error}
     <div class="alert alert-error mb-6">
       <span>{error}</span>

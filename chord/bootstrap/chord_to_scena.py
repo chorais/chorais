@@ -42,6 +42,7 @@ from chorais.scena.validation.api import validate_scena
 from chord.ir.builder import IRBuilder
 from chord.ir.effective_builder import EffectiveIRBuilder
 from chord.ir.types import ScalarIR, ScenaIR, RunChorusIR
+from chord.bootstrap.assembly_lowering import lower_assembly_stages
 from chord.lowering.scena_provenance import build_canonical_provenance
 from chord.parser.ast import parse_chord_text
 
@@ -259,6 +260,14 @@ def canonical_scena_from_file_ir(
     # Provenance is evidence carriage, not canonical form — it never enters
     # to_dict()/serialise() or the canonical structure hash.
     canonical = replace(canonical, provenance=build_canonical_provenance(scena_ir))
+
+    # ── Assembly-graph lowering (ALPHA-DEMO:4 WP1/WP2/WP3) ────────────────
+    # Conservative trigger: only when canonicalisation produced no stages AND
+    # the scena's run directive resolves to an assembly graph with nodes.
+    # Golden fixtures (empty-node assemblies) and host-style scenas are
+    # untouched; the _synthesize_default_stages fallback remains authoritative
+    # for anything lowering does not apply to.
+    canonical = lower_assembly_stages(canonical, file_ir, scena_ir, filename=filename)
 
     return canonical
 

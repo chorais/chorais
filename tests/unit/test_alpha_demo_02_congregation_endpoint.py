@@ -32,6 +32,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+import bcrypt
 import pytest
 from fastapi.testclient import TestClient
 
@@ -46,6 +47,22 @@ PROVIDER = "ecosd5-mock"
 MODEL = "mock-model"
 MOCK_OUTPUT = "alpha-demo-02-congregation-mock-output"
 PERSONA = "analyst@1.0.0"  # DEFAULT_PERSONA_REFERENCE
+OPERATOR_PASSWORD = "operator-pass-123"
+
+
+class _OperatorClient(TestClient):
+    """Operator-session TestClient (WS-1 alignment, DEMO-AL:1): the sutarti
+    operator origin is governed, so the fixture authenticates once and this
+    subclass carries the session — CSRF header on mutating requests."""
+
+    def set_operator(self, csrf_token: str) -> None:
+        self._operator_csrf = csrf_token
+
+    def post(self, url: str, **kwargs: Any):  # type: ignore[override]
+        headers = dict(kwargs.get("headers") or {})
+        headers.setdefault("X-CSRF-Token", getattr(self, "_operator_csrf", ""))
+        kwargs["headers"] = headers
+        return super().post(url, **kwargs)
 
 
 # ---------------------------------------------------------------------------
@@ -82,8 +99,21 @@ def congregation_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         cognition_integration_module, "persist_run_trace_artefact", _persist_to_tmp
     )
 
+    # Hermetic governed estate: credential material at tmp, never ~/.chorais.
+    monkeypatch.setenv("SUTARTI_ADMIN_PASSWORD_FILE", str(tmp_path / "admin.pass"))
+    monkeypatch.setenv("SUTARTI_SECURITY_POLICY", str(tmp_path / "security.yaml"))
+    (tmp_path / "admin.pass").write_bytes(
+        bcrypt.hashpw(OPERATOR_PASSWORD.encode("utf-8"), bcrypt.gensalt())
+    )
+
     runtime = SutartiRuntime(node_id="sutarti-alpha02-test")
-    return TestClient(create_sutarti_api(runtime)), tmp_path
+    client = _OperatorClient(create_sutarti_api(runtime))
+    login = client.post(
+        "/auth/login", json={"username": "admin", "password": OPERATOR_PASSWORD}
+    )
+    assert login.status_code == 200
+    client.set_operator(login.json()["csrf_token"])
+    return client, tmp_path
 
 
 def _congregation_payload(**overrides: Any) -> dict[str, Any]:

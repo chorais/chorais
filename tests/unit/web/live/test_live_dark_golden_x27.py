@@ -128,7 +128,12 @@ class TestUnauthorizedSubscription:
     
     @pytest.mark.asyncio
     async def test_subscribe_without_permission(self):
-        """Dark test: Subscribe to channel without permission."""
+        """Dark test: Subscribe without authority.
+
+        WS-3 alignment correction: viewer carries canonical READ, so a known
+        READ-class channel (routing) is granted to viewer. The unauthorised
+        subscription case that survives is the deny-by-default subject: a
+        session with NO resolved roles grants nothing."""
         reset_websocket_manager()
         manager = WebSocketLiveManager()
         
@@ -137,7 +142,7 @@ class TestUnauthorizedSubscription:
             session_id='test',
             user_id='user-1',
             email='test@example.com',
-            roles=['viewer'],  # No governance access
+            roles=[],  # Unassigned subject: no resolved authority
             csrf_token='test-csrf-token',
             created_at=0,
             expires_at=9999999999,
@@ -145,7 +150,7 @@ class TestUnauthorizedSubscription:
         
         message = {
             'action': 'subscribe',
-            'channel': 'routing',  # requires routing.read
+            'channel': 'routing',  # READ-class; denied only for roleless sessions
         }
         
         ws = AsyncMock()

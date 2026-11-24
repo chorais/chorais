@@ -1,7 +1,10 @@
 """Mesh infrastructure for distributed system visualization (CEIT-2.8.5.1)."""
 
+# P7 Stage 4A (AD-P7-PHASE4-COMPOSITE-01): the mesh endpoint router skin
+# (`endpoints.py`) and its sibling endpoint modules retired as unmounted
+# orphan surfaces. Models/adapter machinery retained as deferred DEMO-AL:4
+# recovery assets (R-4).
 from .adapter import MeshAdapter, get_mesh_adapter
-from .endpoints import router
 from .models import (
     CertificationMetadata,
     CertificationStatus,
@@ -27,7 +30,6 @@ from .models import (
 __all__ = [
     "MeshAdapter",
     "get_mesh_adapter",
-    "router",
     "CertificationMetadata",
     "CertificationStatus",
     "FastlaneMetadata",

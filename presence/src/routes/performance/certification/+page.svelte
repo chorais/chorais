@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { SurfaceHttpError } from '$lib/api/surface';
+	import SurfaceUnknown from '$lib/components/SurfaceUnknown.svelte';
 	import {
 		certificationScore,
 		certificationLevel,
@@ -18,16 +20,41 @@
 	let refreshInterval = 5000;
 	let refreshTimer: NodeJS.Timeout;
 	let selectedNode: string | null = null;
+	// Truthful-unknown (P6, DEMO-AL:1-P6-OPEN-01): certification is a DEMO-AL:4
+	// surface — a 404 from the operator origin renders UNKNOWN, never an error
+	// banner and never fabricated evidence.
+	let unknownReason: string | null = null;
+
+	// The stores rethrow 404s (Truthful Unknown); all other failures stay in
+	// the stores' errorMessage. Catch the 404 here and render UNKNOWN.
+	async function safeRefreshDashboard() {
+		try {
+			await refreshDashboard(selectedNode ?? undefined);
+		} catch (err) {
+			if (err instanceof SurfaceHttpError && err.status === 404) {
+				unknownReason = '/api/performance/dashboard is not served by the operator origin';
+			}
+		}
+	}
 
 	onMount(async () => {
 		// Initial load
-		await refreshDashboard();
-		await loadProfiles();
+		await safeRefreshDashboard();
+		if (!unknownReason) {
+			try {
+				await loadProfiles();
+			} catch (err) {
+				if (err instanceof SurfaceHttpError && err.status === 404) {
+					unknownReason = '/api/performance/profiles is not served by the operator origin';
+				}
+			}
+		}
 
-		// Set up auto-refresh
-		if (autoRefresh) {
+		// Set up auto-refresh (skip pointless polling once the surface is Unknown)
+		if (autoRefresh && !unknownReason) {
 			refreshTimer = setInterval(() => {
-				refreshDashboard(selectedNode ?? undefined);
+				if (unknownReason) return;
+				safeRefreshDashboard();
 			}, refreshInterval);
 		}
 
@@ -37,9 +64,10 @@
 	});
 
 	function handleAutoRefreshChange() {
-		if (autoRefresh) {
+		if (autoRefresh && !unknownReason) {
 			refreshTimer = setInterval(() => {
-				refreshDashboard(selectedNode ?? undefined);
+				if (unknownReason) return;
+				safeRefreshDashboard();
 			}, refreshInterval);
 		} else if (refreshTimer) {
 			clearInterval(refreshTimer);
@@ -48,9 +76,10 @@
 
 	function handleRefreshIntervalChange() {
 		if (refreshTimer) clearInterval(refreshTimer);
-		if (autoRefresh) {
+		if (autoRefresh && !unknownReason) {
 			refreshTimer = setInterval(() => {
-				refreshDashboard(selectedNode ?? undefined);
+				if (unknownReason) return;
+				safeRefreshDashboard();
 			}, refreshInterval);
 		}
 	}
@@ -62,10 +91,10 @@
 	}
 
 	function getScoreColor(score: number): string {
-		if (score >= 90) return '#10b981';
-		if (score >= 70) return '#3b82f6';
-		if (score >= 50) return '#f59e0b';
-		return '#ef4444';
+		if (score >= 90) return '#3DD598';
+		if (score >= 70) return '#3B82F6';
+		if (score >= 50) return '#F5A623';
+		return '#FF5B6E';
 	}
 
 	function getScoreLabel(score: number): string {
@@ -90,10 +119,17 @@
 				<option value={10000}>10s</option>
 				<option value={30000}>30s</option>
 			</select>
-			<button on:click={() => refreshDashboard(selectedNode ?? undefined)}>Refresh Now</button>
+			<button on:click={safeRefreshDashboard}>Refresh Now</button>
 		</div>
 	</div>
 
+	{#if unknownReason}
+		<SurfaceUnknown
+			title="Performance certification"
+			reason={unknownReason}
+			detail="Certification views must derive exclusively from recorded evidence and governed determinations (CAND-0146-D1 D6). No evidence source is served by the operator origin, so this surface renders Unknown."
+		/>
+	{:else}
 	{#if $errorMessage}
 		<div class="error-banner">
 			<div class="error-text">{$errorMessage}</div>
@@ -187,13 +223,12 @@
 	{:else}
 		<div class="loading">Loading certification data...</div>
 	{/if}
+	{/if}
 </div>
 
 <style>
 	.performance-certification {
 		padding: 2rem;
-		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
-			sans-serif;
 	}
 
 	.header {
@@ -201,14 +236,14 @@
 		justify-content: space-between;
 		align-items: center;
 		margin-bottom: 2rem;
-		border-bottom: 2px solid #e5e7eb;
+		border-bottom: 2px solid rgba(85, 216, 255, 0.15);
 		padding-bottom: 1rem;
 	}
 
 	.header h1 {
 		margin: 0;
 		font-size: 2rem;
-		color: #1f2937;
+		color: var(--lattice-silver);
 	}
 
 	.header-controls {
@@ -230,21 +265,21 @@
 
 	.header-controls select {
 		padding: 0.5rem;
-		border: 1px solid #d1d5db;
+		border: 1px solid rgba(85, 216, 255, 0.15);
 		border-radius: 0.375rem;
 	}
 
 	.header-controls button {
 		padding: 0.5rem 1rem;
-		background-color: #3b82f6;
-		color: white;
+		background-color: var(--lattice-blue);
+		color: var(--lattice-silver);
 		border: none;
 		border-radius: 0.375rem;
 		cursor: pointer;
 	}
 
 	.header-controls button:hover {
-		background-color: #2563eb;
+		background-color: var(--lattice-blue);
 	}
 
 	.error-banner {
@@ -252,11 +287,11 @@
 		justify-content: space-between;
 		align-items: center;
 		padding: 1rem;
-		background-color: #fee2e2;
-		border: 1px solid #fecaca;
+		background-color: rgba(255, 91, 110, 0.08);
+		border: 1px solid rgba(255, 91, 110, 0.4);
 		border-radius: 0.375rem;
 		margin-bottom: 1rem;
-		color: #991b1b;
+		color: var(--danger);
 	}
 
 	.close-btn {
@@ -264,7 +299,7 @@
 		border: none;
 		font-size: 1.5rem;
 		cursor: pointer;
-		color: #991b1b;
+		color: var(--danger);
 	}
 
 	.profile-selector {
@@ -276,7 +311,7 @@
 
 	.profile-selector select {
 		padding: 0.5rem;
-		border: 1px solid #d1d5db;
+		border: 1px solid rgba(85, 216, 255, 0.15);
 		border-radius: 0.375rem;
 	}
 
@@ -289,9 +324,9 @@
 		display: flex;
 		gap: 2rem;
 		padding: 2rem;
-		background-color: #f9fafb;
+		background-color: rgba(15, 39, 71, 0.65);
 		border-radius: 0.5rem;
-		border: 1px solid #e5e7eb;
+		border: 1px solid rgba(85, 216, 255, 0.15);
 	}
 
 	.score-circle {
@@ -303,7 +338,7 @@
 		height: 150px;
 		border-radius: 50%;
 		background: linear-gradient(135deg, var(--score-color) 0%, rgba(255, 255, 255, 0.1) 100%);
-		color: white;
+		color: var(--lattice-silver);
 	}
 
 	.score-value {
@@ -331,15 +366,15 @@
 
 	.category-scores {
 		padding: 2rem;
-		background-color: #f9fafb;
+		background-color: rgba(15, 39, 71, 0.65);
 		border-radius: 0.5rem;
-		border: 1px solid #e5e7eb;
+		border: 1px solid rgba(85, 216, 255, 0.15);
 	}
 
 	.category-scores h2 {
 		margin-top: 0;
 		margin-bottom: 1.5rem;
-		color: #1f2937;
+		color: var(--lattice-silver);
 	}
 
 	.scores-grid {
@@ -350,22 +385,22 @@
 
 	.score-card {
 		padding: 1rem;
-		background-color: white;
-		border: 1px solid #e5e7eb;
+		background-color: rgba(6, 19, 38, 0.5);
+		border: 1px solid rgba(85, 216, 255, 0.15);
 		border-radius: 0.375rem;
 	}
 
 	.category-name {
 		font-weight: 600;
 		margin-bottom: 0.5rem;
-		color: #374151;
+		color: var(--lattice-silver);
 		text-transform: capitalize;
 	}
 
 	.score-bar {
 		width: 100%;
 		height: 8px;
-		background-color: #e5e7eb;
+		background-color: rgba(85, 216, 255, 0.15);
 		border-radius: 4px;
 		overflow: hidden;
 		margin-bottom: 0.5rem;
@@ -380,25 +415,25 @@
 		display: flex;
 		justify-content: space-between;
 		font-size: 0.875rem;
-		color: #6b7280;
+		color: var(--structural-steel);
 	}
 
 	.score-number {
 		font-weight: 600;
-		color: #1f2937;
+		color: var(--lattice-silver);
 	}
 
 	.certification-status {
 		padding: 2rem;
-		background-color: #f9fafb;
+		background-color: rgba(15, 39, 71, 0.65);
 		border-radius: 0.5rem;
-		border: 1px solid #e5e7eb;
+		border: 1px solid rgba(85, 216, 255, 0.15);
 	}
 
 	.certification-status h2 {
 		margin-top: 0;
 		margin-bottom: 1rem;
-		color: #1f2937;
+		color: var(--lattice-silver);
 	}
 
 	table {
@@ -407,12 +442,12 @@
 	}
 
 	table tr {
-		border-bottom: 1px solid #e5e7eb;
+		border-bottom: 1px solid rgba(85, 216, 255, 0.15);
 	}
 
 	table td {
 		padding: 0.75rem 0;
-		color: #374151;
+		color: var(--lattice-silver);
 	}
 
 	table tr:last-child {
@@ -422,6 +457,6 @@
 	.loading {
 		text-align: center;
 		padding: 2rem;
-		color: #6b7280;
+		color: var(--structural-steel);
 	}
 </style>

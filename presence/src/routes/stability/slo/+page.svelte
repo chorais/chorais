@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { fetchSurfaceState, type SurfaceState } from '$lib/api/surface';
+	import SurfaceUnknown from '$lib/components/SurfaceUnknown.svelte';
 
 	interface SLOMetrics {
 		totalSlos: number;
@@ -25,6 +27,9 @@
 
 	let sloMetrics: SLOMetrics | null = null;
 	let violations: SLOViolation[] = [];
+	// Truthful-unknown (DEMO-AL:1-P6-OPEN-01): stability is a DEMO-AL:4 surface —
+	// a 404 from the operator origin renders UNKNOWN, never fabricated state.
+	let unknownReason: string | null = null;
 	let selectedCategory = 'all';
 	let selectedSeverity = 'all';
 	let refreshInterval = 5000;
@@ -46,9 +51,16 @@
 	async function fetchSLOMetrics() {
 		try {
 			// Fetch SLO metrics from API
-			const response = await fetch('/api/slo/metrics');
-			if (response.ok) {
-				sloMetrics = await response.json();
+			const state: SurfaceState<SLOMetrics> = await fetchSurfaceState<SLOMetrics>(
+				'/api/slo/metrics',
+				(payload) => payload as SLOMetrics
+			);
+			if (state.kind === 'data') {
+				sloMetrics = state.data;
+			} else if (state.kind === 'unknown') {
+				unknownReason = state.reason;
+			} else {
+				console.error('Failed to fetch SLO metrics:', state.reason);
 			}
 		} catch (error) {
 			console.error('Failed to fetch SLO metrics:', error);
@@ -61,9 +73,16 @@
 			if (selectedSeverity !== 'all') {
 				params.append('severity', selectedSeverity);
 			}
-			const response = await fetch(`/api/slo/violations?${params}`);
-			if (response.ok) {
-				violations = await response.json();
+			const state: SurfaceState<SLOViolation[]> = await fetchSurfaceState<SLOViolation[]>(
+				`/api/slo/violations?${params}`,
+				(payload) => payload as SLOViolation[]
+			);
+			if (state.kind === 'data') {
+				violations = state.data;
+			} else if (state.kind === 'unknown') {
+				// Violations source is also unserved; leave the list empty — nothing invented.
+			} else {
+				console.error('Failed to fetch violations:', state.reason);
 			}
 		} catch (error) {
 			console.error('Failed to fetch violations:', error);
@@ -111,7 +130,13 @@
 		<p class="text-gray-600">Real-time Service Level Objective monitoring and governance</p>
 	</div>
 
-	{#if sloMetrics}
+	{#if unknownReason}
+		<SurfaceUnknown
+			title="SLO enforcement"
+			reason={unknownReason}
+			detail="Stability capability is scheduled for DEMO-AL:4 (Capability Alignment). No stability web layer is served by the operator origin — no envelope, SLO, drift or consistency state is invented here."
+		/>
+	{:else if sloMetrics}
 		<!-- Compliance Summary Cards -->
 		<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
 			<!-- Total SLOs -->
@@ -372,7 +397,5 @@
 
 <style>
 	:global(.slo-dashboard) {
-		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
-			'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
 	}
 </style>

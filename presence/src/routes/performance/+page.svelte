@@ -2,16 +2,26 @@
 	import { onMount } from 'svelte';
 	import type { PerformanceDashboard } from '$lib/performance/adapter';
 	import { PerformanceAdapter } from '$lib/performance/adapter';
+	import { SurfaceHttpError } from '$lib/api/surface';
+	import SurfaceUnknown from '$lib/components/SurfaceUnknown.svelte';
 
 	let dashboard: PerformanceDashboard | null = null;
 	let loading = true;
 	let error: string | null = null;
+	// Truthful-unknown (P6, DEMO-AL:1-P6-OPEN-01): performance is a DEMO-AL:4
+	// surface — a 404 from the operator origin renders UNKNOWN, never an error
+	// banner and never fabricated metrics.
+	let unknownReason: string | null = null;
 
 	onMount(async () => {
 		try {
 			dashboard = await PerformanceAdapter.getDashboard();
 		} catch (e) {
-			error = e instanceof Error ? e.message : 'Failed to load dashboard';
+			if (e instanceof SurfaceHttpError && e.status === 404) {
+				unknownReason = '/api/mesh/performance/dashboard is not served by the operator origin';
+			} else {
+				error = e instanceof Error ? e.message : 'Failed to load dashboard';
+			}
 		} finally {
 			loading = false;
 		}
@@ -24,7 +34,11 @@
 			try {
 				dashboard = await PerformanceAdapter.getDashboard();
 			} catch (e) {
-				error = e instanceof Error ? e.message : 'Failed to load dashboard';
+				if (e instanceof SurfaceHttpError && e.status === 404) {
+					unknownReason = '/api/mesh/performance/dashboard is not served by the operator origin';
+				} else {
+					error = e instanceof Error ? e.message : 'Failed to load dashboard';
+				}
 			} finally {
 				loading = false;
 			}
@@ -47,6 +61,12 @@
 			<div class="inline-block animate-spin">⏳</div>
 			<p class="mt-2 text-gray-600">Loading performance data...</p>
 		</div>
+	{:else if unknownReason}
+		<SurfaceUnknown
+			title="Performance dashboard"
+			reason={unknownReason}
+			detail="Performance capability is scheduled for DEMO-AL:4 (Capability Alignment) and is not served by the operator origin. No metrics are invented here."
+		/>
 	{:else if error}
 		<div class="bg-red-50 border border-red-200 rounded-lg p-4">
 			<p class="text-red-800">Error: {error}</p>

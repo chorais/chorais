@@ -1,3 +1,7 @@
+> **RETIRED — PROGRAMME CLOSED (2026-11-23).** ALPHA-DEMO is CLOSED · SUCCESS per the Programme Closure Act (authority-verbatim: `.fugue/history/ALPHA-DEMO/programme-history/AUTHORITY-PROGRAMME-CLOSURE-ALPHA-DEMO.md`). This operational artefact is preserved below as historical evidence only; the frozen authoritative copy is `.fugue/history/ALPHA-DEMO/programme-state/`. It no longer presents ALPHA-DEMO as ACTIVE, OPEN or CURRENT.
+
+---
+
 # ALPHA-DEMO — Programme Open Report
 
 **Generated:** 2026-11-22 by `programme-open` (Governance Core v1.7 binding)

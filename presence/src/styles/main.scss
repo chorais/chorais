@@ -3,6 +3,25 @@
 @import './layout.scss';
 @import './panels.scss';
 
+// --- Lattice core theme variables (CHORAIS-UI:01) -----------------------------
+:root {
+  --void-navy: #061326;
+  --deep-ocean: #0F2747;
+
+  --lattice-silver: #DCE8F0;
+  --structural-steel: #92A8BD;
+
+  --chorais-cyan: #55D8FF;
+  --lattice-blue: #3B82F6;
+
+  --synthesis-violet: #8B7DFF;
+  --determination-gold: #F5C85A;
+
+  --success: #3DD598;
+  --warning: #F5A623;
+  --danger: #FF5B6E;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -16,25 +35,32 @@ html {
 
 body {
   font-family: $font-family-base;
-  background-color: $color-background;
-  color: $color-text;
-  line-height: 1.5;
+  background-color: var(--void-navy);
+  color: var(--lattice-silver);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(85, 216, 255, 0.25);
+  color: var(--lattice-silver);
 }
 
 a {
-  color: $color-primary;
+  color: var(--chorais-cyan);
   text-decoration: none;
-  transition: color 0.2s ease;
-  
+  transition: color $duration-fast $ease-out-expo;
+
   &:hover {
-    color: $color-primary-dark;
+    color: var(--lattice-silver);
+    text-shadow: 0 0 10px rgba(85, 216, 255, 0.4);
   }
 }
 
 button {
   cursor: pointer;
   font-family: inherit;
-  
+
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
@@ -44,4 +70,71 @@ button {
 input, textarea, select {
   font-family: inherit;
   font-size: inherit;
+  color: var(--lattice-silver);
+  background-color: rgba(6, 19, 38, 0.6);
+  border: 1px solid rgba(146, 168, 189, 0.35);
+  border-radius: $radius-md;
+  padding: $spacing-sm $spacing-md;
+  transition: border-color $duration-fast $ease-out-expo, box-shadow $duration-fast $ease-out-expo;
+
+  &::placeholder {
+    color: rgba(146, 168, 189, 0.65);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--chorais-cyan);
+    box-shadow: 0 0 10px rgba(85, 216, 255, 0.4), 0 0 20px rgba(85, 216, 255, 0.2);
+  }
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2392A8BD' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right $spacing-md center;
+  padding-right: $spacing-xl;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lattice-blue);
+  outline-offset: 2px;
+}
+
+// --- Scrollbars: hairline structural rails ------------------------------------
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(85, 216, 255, 0.25) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(85, 216, 255, 0.25);
+  border-radius: 4px;
+
+  &:hover {
+    background: rgba(85, 216, 255, 0.4);
+  }
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

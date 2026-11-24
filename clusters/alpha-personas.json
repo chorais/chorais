@@ -1,0 +1,25 @@
+{
+  "cluster_id": "alpha_personas",
+  "version": "1.0.0",
+  "description": "Declared multi-persona cluster for the Presence Personas ask surface. Three distinct stdlib personas execute a governed fan-out through the authoritative orchestrator pipeline (member resolution, fan-out, epistemic scoring, consensus aggregation, O-R10). Members resolve through the single resolver path from the standard library core scope.",
+  "cognition": {
+    "purpose": "governed multi-persona deliberation for the Presence end-user surface",
+    "cluster_type": "deliberation"
+  },
+  "config": {
+    "output_type": "cluster_result",
+    "source": "presence.personas-surface.manifest"
+  },
+  "persona_ids": [
+    "analyst@1.0.0",
+    "creative@1.0.0",
+    "ethicist@1.0.0"
+  ],
+  "weights": {
+    "base": 1.0
+  },
+  "metadata": {
+    "source": "alpha-personas",
+    "provenance": "Declared multi-persona cluster for the Presence Personas surface; members are stdlib personas resolved via the single resolver path (AP-1: no fabricated membership)."
+  }
+}

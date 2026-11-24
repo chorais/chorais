@@ -16,7 +16,8 @@ from typing import Optional
 from fastapi import WebSocket, WebSocketDisconnect, status
 from starlette.authentication import UnauthenticatedUser
 
-from chorais.web.auth.rbac import PERMISSIONS
+from chorais.web.rbac import permissions_for_role_strings
+from chorais.web.rbac.vocabulary import resolve_permission
 from chorais.web.auth.sessions import SessionStore, Session
 from .manager import get_live_feed_manager
 from .events import deserialize_event
@@ -121,30 +122,40 @@ class WebSocketLiveManager:
         else:
             logger.warning(f"Unknown action: {action}")
     
+    # WS-3 (CAND-0146 P3, unified authorisation layer): channel requirements
+    # are expressed in the dot vocabulary and resolved to the canonical
+    # Permission enum through the ONE vocabulary map; enforcement is the ONE
+    # role model (chorais.web.rbac), not the legacy per-surface matrix. The
+    # check runs on the operator origin, so its authority MUST be the unified
+    # layer (WS3-AC-1).
+    LIVE_CHANNEL_PERMISSIONS: dict[str, str] = {
+        'runtime_summary': 'runtime.read',
+        'artifacts': 'runtime.read',
+        # The sutarti origin's real execution-event channel (SutartiLiveBridge
+        # publishes started/failed/completed there). Execution state is runtime
+        # state -> READ, consistent with the published HTTP counterpart
+        # GET /api/live/{channel} in sutarti.web.authorisation.ROUTE_PERMISSIONS.
+        'executions': 'runtime.read',
+        'background_jobs': 'background.read',
+        'plugins': 'plugins.read',
+        'determinism': 'governance.read',
+        'replay': 'governance.read',
+        'routing': 'routing.read',
+    }
+
     def _check_permission(self, channel: str, user_roles: list) -> bool:
-        """Check if user has permission to subscribe to channel."""
-        # Extract resource from channel (e.g., 'runtime_summary' -> 'runtime')
-        resource_map = {
-            'runtime_summary': 'runtime.read',
-            'artifacts': 'runtime.read',
-            'background_jobs': 'background.read',
-            'plugins': 'plugins.read',
-            'determinism': 'governance.read',
-            'replay': 'governance.read',
-            'routing': 'routing.read',
-        }
-        
-        required_permission = resource_map.get(channel)
-        if not required_permission:
+        """Check if the session's resolved roles grant the channel permission
+        under the unified role model. Deny-by-default: unknown channel or
+        unresolvable requirement grants nothing."""
+        alias = self.LIVE_CHANNEL_PERMISSIONS.get(channel)
+        if alias is None:
             logger.warning(f"Unknown channel: {channel}")
             return False
-        
-        # Check if any role has the permission
-        for role in user_roles:
-            if required_permission in PERMISSIONS.get(role, []):
-                return True
-        
-        return False
+        required = resolve_permission(alias)
+        if required is None:
+            logger.warning(f"Channel requirement not resolvable: {channel} -> {alias}")
+            return False
+        return required in permissions_for_role_strings(user_roles)
     
     async def _heartbeat(self, websocket: WebSocket, client_id: str) -> None:
         """Send heartbeat ping every 30 seconds."""

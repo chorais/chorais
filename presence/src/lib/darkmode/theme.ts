@@ -40,52 +40,53 @@ export interface ColorPalette {
   severityCritical: string;
 }
 
-// Light mode palette
+// Light mode palette — Lattice identity is single-mode dark; both modes
+// resolve to the same Lattice palette so Tailwind-classed pages stay coherent.
 export const LIGHT_PALETTE: ColorPalette = {
-  background: '#ffffff',
-  foreground: '#1f2937',
-  primary: '#3b82f6',
-  secondary: '#8b5cf6',
-  accent: '#ec4899',
-  success: '#10b981',
-  warning: '#f59e0b',
-  error: '#ef4444',
-  info: '#06b6d4',
-  border: '#e5e7eb',
-  shadow: 'rgba(0, 0, 0, 0.1)',
-  
-  chaosInfo: '#3b82f6',
-  chaosWarn: '#f59e0b',
-  chaosCritical: '#ef4444',
-  
-  severityLow: '#10b981',
-  severityMedium: '#f59e0b',
-  severityHigh: '#ef4444',
-  severityCritical: '#991b1b',
+  background: '#061326',
+  foreground: '#DCE8F0',
+  primary: '#3B82F6',
+  secondary: '#8B7DFF',
+  accent: '#55D8FF',
+  success: '#3DD598',
+  warning: '#F5A623',
+  error: '#FF5B6E',
+  info: '#55D8FF',
+  border: 'rgba(85, 216, 255, 0.15)',
+  shadow: 'rgba(0, 0, 0, 0.4)',
+
+  chaosInfo: '#55D8FF',
+  chaosWarn: '#F5A623',
+  chaosCritical: '#FF5B6E',
+
+  severityLow: '#3DD598',
+  severityMedium: '#F5A623',
+  severityHigh: '#FF5B6E',
+  severityCritical: '#FF5B6E',
 };
 
 // Dark mode palette
 export const DARK_PALETTE: ColorPalette = {
-  background: '#111827',
-  foreground: '#f3f4f6',
-  primary: '#60a5fa',
-  secondary: '#a78bfa',
-  accent: '#f472b6',
-  success: '#34d399',
-  warning: '#fbbf24',
-  error: '#f87171',
-  info: '#22d3ee',
-  border: '#374151',
-  shadow: 'rgba(0, 0, 0, 0.3)',
-  
-  chaosInfo: '#60a5fa',
-  chaosWarn: '#fbbf24',
-  chaosCritical: '#f87171',
-  
-  severityLow: '#34d399',
-  severityMedium: '#fbbf24',
-  severityHigh: '#f87171',
-  severityCritical: '#dc2626',
+  background: '#061326',
+  foreground: '#DCE8F0',
+  primary: '#3B82F6',
+  secondary: '#8B7DFF',
+  accent: '#55D8FF',
+  success: '#3DD598',
+  warning: '#F5A623',
+  error: '#FF5B6E',
+  info: '#55D8FF',
+  border: 'rgba(85, 216, 255, 0.15)',
+  shadow: 'rgba(0, 0, 0, 0.4)',
+
+  chaosInfo: '#55D8FF',
+  chaosWarn: '#F5A623',
+  chaosCritical: '#FF5B6E',
+
+  severityLow: '#3DD598',
+  severityMedium: '#F5A623',
+  severityHigh: '#FF5B6E',
+  severityCritical: '#FF5B6E',
 };
 
 // High contrast dark mode
@@ -161,7 +162,7 @@ export class ThemeManager {
     return {
       name: 'auto',
       colorMode: this.getSystemColorMode(),
-      accentColor: '#ec4899',
+      accentColor: '#55D8FF',
       contrastLevel: 'normal',
       reduceMotion: false,
       fontSize: 'normal',

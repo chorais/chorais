@@ -6,8 +6,12 @@
  */
 
 import { env } from '$env/dynamic/public';
+import { apiFetch } from '../api/csrf';
+import { SurfaceHttpError } from '$lib/api/surface';
 
-const API_BASE = env.PUBLIC_API_BASE || 'http://localhost:8000';
+// Relative base so calls stay same-origin: the Vite dev/preview proxy
+// (vite.config.ts) routes /api to the backend via VITE_API_ENDPOINT.
+const API_BASE = env.PUBLIC_API_BASE || '';
 
 export interface PerformanceMetric {
 	category: string;
@@ -86,7 +90,7 @@ class PerformanceCertificationAdapter {
 	 * Add a performance metric.
 	 */
 	async addMetric(metric: Partial<PerformanceMetric>): Promise<{ status: string; metric_id: string }> {
-		const response = await fetch(`${API_BASE}/api/performance/certification/metrics`, {
+		const response = await apiFetch(`${API_BASE}/api/performance/certification/metrics`, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify(metric),
@@ -119,7 +123,7 @@ class PerformanceCertificationAdapter {
 		);
 
 		if (!response.ok) {
-			throw new Error(`Failed to get metrics: ${response.statusText}`);
+			throw new SurfaceHttpError(response.status, `Failed to get metrics: ${response.statusText}`);
 		}
 
 		return response.json();
@@ -147,7 +151,7 @@ class PerformanceCertificationAdapter {
 		);
 
 		if (!response.ok) {
-			throw new Error(`Failed to get historical metrics: ${response.statusText}`);
+			throw new SurfaceHttpError(response.status, `Failed to get historical metrics: ${response.statusText}`);
 		}
 
 		return response.json();
@@ -159,7 +163,7 @@ class PerformanceCertificationAdapter {
 	async certifyPerformance(nodeId?: string): Promise<CertificationScore> {
 		const params = nodeId ? `?node_id=${nodeId}` : '';
 
-		const response = await fetch(`${API_BASE}/api/performance/certification/certify${params}`, {
+		const response = await apiFetch(`${API_BASE}/api/performance/certification/certify${params}`, {
 			method: 'POST',
 		});
 
@@ -181,7 +185,7 @@ class PerformanceCertificationAdapter {
 		});
 
 		if (!response.ok) {
-			throw new Error(`Failed to get certification score: ${response.statusText}`);
+			throw new SurfaceHttpError(response.status, `Failed to get certification score: ${response.statusText}`);
 		}
 
 		return response.json();
@@ -199,7 +203,7 @@ class PerformanceCertificationAdapter {
 		ramp_down_seconds: number;
 		target_operations: string[];
 	}): Promise<{ test_id: string; scenario_id: string; status: string }> {
-		const response = await fetch(`${API_BASE}/api/performance/load/test`, {
+		const response = await apiFetch(`${API_BASE}/api/performance/load/test`, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify(scenario),
@@ -221,7 +225,7 @@ class PerformanceCertificationAdapter {
 		});
 
 		if (!response.ok) {
-			throw new Error(`Failed to get load test result: ${response.statusText}`);
+			throw new SurfaceHttpError(response.status, `Failed to get load test result: ${response.statusText}`);
 		}
 
 		return response.json();
@@ -234,7 +238,7 @@ class PerformanceCertificationAdapter {
 		stress_types: string[];
 		duration_seconds: number;
 	}): Promise<{ test_id: string; stress_types: string[]; status: string }> {
-		const response = await fetch(`${API_BASE}/api/performance/stress/test`, {
+		const response = await apiFetch(`${API_BASE}/api/performance/stress/test`, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify(request),
@@ -256,7 +260,7 @@ class PerformanceCertificationAdapter {
 		});
 
 		if (!response.ok) {
-			throw new Error(`Failed to get stress test result: ${response.statusText}`);
+			throw new SurfaceHttpError(response.status, `Failed to get stress test result: ${response.statusText}`);
 		}
 
 		return response.json();
@@ -275,7 +279,7 @@ class PerformanceCertificationAdapter {
 		});
 
 		if (!response.ok) {
-			throw new Error(`Failed to get dashboard: ${response.statusText}`);
+			throw new SurfaceHttpError(response.status, `Failed to get dashboard: ${response.statusText}`);
 		}
 
 		return response.json();
@@ -290,7 +294,7 @@ class PerformanceCertificationAdapter {
 		});
 
 		if (!response.ok) {
-			throw new Error(`Failed to list profiles: ${response.statusText}`);
+			throw new SurfaceHttpError(response.status, `Failed to list profiles: ${response.statusText}`);
 		}
 
 		return response.json();
@@ -305,7 +309,7 @@ class PerformanceCertificationAdapter {
 		});
 
 		if (!response.ok) {
-			throw new Error(`Failed to get profile: ${response.statusText}`);
+			throw new SurfaceHttpError(response.status, `Failed to get profile: ${response.statusText}`);
 		}
 
 		return response.json();
@@ -315,7 +319,7 @@ class PerformanceCertificationAdapter {
 	 * Activate performance profile.
 	 */
 	async activateProfile(profileName: string): Promise<{ active: string }> {
-		const response = await fetch(`${API_BASE}/api/performance/profiles/${profileName}/activate`, {
+		const response = await apiFetch(`${API_BASE}/api/performance/profiles/${profileName}/activate`, {
 			method: 'PUT',
 		});
 

@@ -73,7 +73,7 @@
     return hash ? `${hash.slice(0, 12)}…` : '';
   }
 
-  // Presentation-only extraction mirroring the congregation surface (AP-1):
+  // Presentation-only extraction mirroring the personas surface (AP-1):
   // when the real output is a persona JSON container, display its argument;
   // otherwise render the raw output unchanged. Nothing is invented.
   function displayOutput(output: string | null | undefined): string {
@@ -114,7 +114,7 @@
     <div class="empty-panel">
       <p>No execution events observed yet.</p>
       <p class="muted">
-        Execute a governed congregation request (Ask the Congregation) and the
+        Execute a governed persona request (Ask the Personas) and the
         execution lifecycle will appear here as it happens.
       </p>
     </div>
@@ -199,7 +199,7 @@
       border-radius: 999px;
       padding: $spacing-xs $spacing-md;
       font-size: 0.8rem;
-      background: $color-white;
+      background: rgba(15, 39, 71, 0.65);
 
       &.healthy,
       &.connected {
@@ -221,7 +221,7 @@
     }
 
     .empty-panel {
-      background: $color-white;
+      background: rgba(15, 39, 71, 0.65);
       border: 1px dashed $color-border;
       border-radius: 8px;
       padding: $spacing-xl;
@@ -243,7 +243,7 @@
     }
 
     .event-card {
-      background: $color-white;
+      background: rgba(15, 39, 71, 0.65);
       border: 1px solid $color-border;
       border-radius: 8px;
       padding: $spacing-md $spacing-lg;

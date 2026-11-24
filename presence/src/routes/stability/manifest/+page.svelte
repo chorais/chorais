@@ -1,5 +1,7 @@
 <script lang="ts">
 import { onMount } from 'svelte';
+import { fetchSurfaceState, type SurfaceState } from '$lib/api/surface';
+import SurfaceUnknown from '$lib/components/SurfaceUnknown.svelte';
 
 interface ManifestMetadata {
   release_id: string;
@@ -54,6 +56,9 @@ interface ManifestData {
 let manifest: ManifestData | null = null;
 let loading = true;
 let error = '';
+// Truthful-unknown (DEMO-AL:1-P6-OPEN-01): a 404 for the release manifest
+// renders UNKNOWN — no manifest is invented here.
+let unknownReason = '';
 let selectedTab = 'overview';
 let autoRefresh = true;
 let refreshInterval = 5000;
@@ -83,13 +88,21 @@ async function loadManifest() {
   try {
     loading = true;
     error = '';
-    
-    const response = await fetch('/api/release/manifest');
-    if (!response.ok) {
-      throw new Error(`Failed to fetch manifest: ${response.statusText}`);
+    unknownReason = '';
+
+    const state: SurfaceState<ManifestData> = await fetchSurfaceState<ManifestData>(
+      '/api/release/manifest',
+      (payload) => payload as ManifestData
+    );
+    if (state.kind === 'data') {
+      manifest = state.data;
+    } else if (state.kind === 'unknown') {
+      unknownReason = state.reason;
+      manifest = null;
+    } else {
+      error = state.reason;
+      manifest = null;
     }
-    
-    manifest = await response.json();
   } catch (err) {
     error = err instanceof Error ? err.message : 'Unknown error';
     manifest = null;
@@ -129,7 +142,13 @@ onMount(() => {
 </script>
 
 <div class="p-6 bg-gray-50 min-h-screen">
-  {#if error}
+  {#if unknownReason}
+    <SurfaceUnknown
+      title="Release manifest"
+      reason={unknownReason}
+      detail="No release manifest evidence source is served by the operator origin. No manifest is invented here."
+    />
+  {:else if error}
     <div class="mb-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
       <p class="font-bold">Error Loading Manifest</p>
       <p>{error}</p>
@@ -540,7 +559,7 @@ onMount(() => {
         Refresh Now
       </button>
     </div>
-  {:else}
+  {:else if !(error || unknownReason)}
     <div class="text-center p-8">
       <p class="text-gray-600">No manifest data available</p>
       <button

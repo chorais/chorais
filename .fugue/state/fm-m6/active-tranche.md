@@ -3,7 +3,8 @@
 ```text
 Programme:      FM-M6 — DECOR Model Conformance (methodology programme)
 Tranche:        FM-M6-T1 — DECOR Model Conformance
-Status:         ACTIVE (2026-11-19)
+Status:         CLOSED (2026-11-19; marker reconciled 2026-11-24 against
+                FM-M6-T1 Closure Act — authority-approved stale-state remediation)
 DECOR anchor:   DECOR-FM-M6.1 (DECOR Conformance Tranche Activation)
 Authority:      FM-M6-T1 Authority Record (user grant, verbatim, 2026-11-19)
 Location:       .fugue/history/governance/FM-M6/FM-M6-T1/

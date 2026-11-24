@@ -2,10 +2,15 @@
   import { page } from '$app/stores';
   import { onMount } from 'svelte';
   import { MeshAdapter, type MeshNode, CertificationStatus } from '$lib/mesh/adapter';
+  import { SurfaceHttpError } from '$lib/api/surface';
+  import SurfaceUnknown from '$lib/components/SurfaceUnknown.svelte';
 
   let node: MeshNode | null = null;
   let loading = true;
   let error: string | null = null;
+  // Truthful-unknown (P6, DEMO-AL:1-P6-OPEN-01): mesh is a DEMO-AL:4 surface —
+  // a 404 from the operator origin renders UNKNOWN, never synthetic node detail.
+  let unknownReason: string | null = null;
   let activeTab: 'routing' | 'certification' | 'fastlane' | 'provenance' | 'capabilities' = 'routing';
 
   onMount(async () => {
@@ -13,7 +18,11 @@
       const nodeId = $page.params.node;
       node = await MeshAdapter.getNode(nodeId);
     } catch (err) {
-      error = err instanceof Error ? err.message : 'Failed to load node';
+      if (err instanceof SurfaceHttpError && err.status === 404) {
+        unknownReason = `/api/mesh/nodes/${nodeId} is not served by the operator origin`;
+      } else {
+        error = err instanceof Error ? err.message : 'Failed to load node';
+      }
     } finally {
       loading = false;
     }
@@ -57,6 +66,12 @@
     <div class="text-center py-8">
       <div class="loading loading-spinner loading-lg"></div>
     </div>
+  {:else if unknownReason}
+    <SurfaceUnknown
+      title="Mesh node"
+      reason={unknownReason}
+      detail="Mesh capability is scheduled for DEMO-AL:4 (Capability Alignment) and is not served by the operator origin. No node detail is invented here."
+    />
   {:else if error}
     <div class="alert alert-error">
       <span>{error}</span>

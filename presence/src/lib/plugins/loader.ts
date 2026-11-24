@@ -81,6 +81,16 @@ class PluginLoader {
       // Load each plugin
       for (const pluginData of sortedPlugins) {
         try {
+          // Registry-derived catalogue entries carry no `ui` capability
+          // (P6 D-2, DEMO-AL:1-P6-OPEN-01). Register them truthfully as
+          // catalogue-only metadata: no component loading, no hot-reload,
+          // no validation against the richer UI-plugin schema. Per-plugin
+          // detail surfaces render UNKNOWN, never simulated.
+          if (!pluginData.ui) {
+            this.registerCatalogueOnly(pluginData);
+            continue;
+          }
+
           const metadata = this.validatePluginMetadata(pluginData);
           this.loadedPlugins.set(metadata.name, metadata);
           this.pluginMetadataCache.set(metadata.name, {
@@ -112,6 +122,37 @@ class PluginLoader {
     } finally {
       this.isLoading = false;
     }
+  }
+
+  /**
+   * Register a registry-derived catalogue entry as catalogue-only plugin
+   * metadata. The operator origin serves no plugin-UI service, so the
+   * registered capability surface is genuinely empty — not a placeholder.
+   */
+  private registerCatalogueOnly(pluginData: any): PluginMetadata {
+    const key = String(pluginData.key ?? pluginData.name ?? '');
+    const name = key.includes('@') ? key.slice(0, key.lastIndexOf('@')) : key;
+    const version =
+      String(pluginData.version ?? '') ||
+      (key.includes('@') ? key.slice(key.lastIndexOf('@') + 1) : '');
+
+    const metadata: PluginMetadata = {
+      name: name || key,
+      version,
+      description: '',
+      roles: [],
+      ui: { pages: [], panels: [], widgets: [] },
+      live: { channels: [] },
+    };
+
+    this.loadedPlugins.set(metadata.name, metadata);
+    this.pluginMetadataCache.set(metadata.name, {
+      metadata,
+      loadedAt: Date.now(),
+      ttl: this.METADATA_CACHE_TTL_MS,
+    });
+    this.loadOrder.push(metadata.name);
+    return metadata;
   }
 
   /**

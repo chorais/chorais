@@ -1,10 +1,14 @@
+> **RETIRED — PROGRAMME CLOSED (2026-11-23).** ALPHA-DEMO is CLOSED · SUCCESS per the Programme Closure Act (authority-verbatim: `.fugue/history/ALPHA-DEMO/programme-history/AUTHORITY-PROGRAMME-CLOSURE-ALPHA-DEMO.md`). This operational artefact is preserved below as historical evidence only; the frozen authoritative copy is `.fugue/history/ALPHA-DEMO/programme-state/`. It no longer presents ALPHA-DEMO as ACTIVE, OPEN or CURRENT.
+
+---
+
 # Tranche DECOR — ALPHA-DEMO:3
 
 > Authoritative promoted copy of `.fugue/state/ALPHA-DEMO/tranche-decor.md`
 > (working-state staging mirror). Mutable while ALPHA-DEMO:3 is open;
 > protected on ratification/closure.
 
-Status: ACTIVE
+Status: CLOSED (2026-11-23 — ALPHA-DEMO:3 Closure Determination, FM-M7; verbatim: `.fugue/history/ALPHA-DEMO/ALPHA-03/AUTHORITY-CLOSURE-ALPHA-03.md`. Rulings below are preserved as historical binding record of the tranche; no ruling remains operationally active.)
 DECOR anchor: DECOR-ALPHA-DEMO.3 (Demonstration Readiness and Rehearsal) — activated 2026-11-23 by Programme Authority (Authority Opening Confirmation — ALPHA-DEMO:3)
 Charter provenance: TIER-2 (authority-verbatim commissioning act + opening confirmation act)
 Structure: five sections per fugue-governance/decor-model.md §3

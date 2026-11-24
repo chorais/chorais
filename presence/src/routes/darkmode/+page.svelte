@@ -229,9 +229,6 @@
 
     <!-- Navigation -->
     <div class="mt-8 flex gap-4">
-      <a href="/darkmode/settings" class="btn btn-primary">
-        ⚙️ Advanced Settings
-      </a>
       <a href="/darkmode/runtime" class="btn btn-secondary">
         🎮 Runtime Chaos View
       </a>

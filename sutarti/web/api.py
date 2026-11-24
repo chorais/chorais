@@ -20,16 +20,14 @@ from __future__ import annotations
 import asyncio
 from pathlib import Path
 from typing import Any
-from fastapi import FastAPI, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
+from fastapi import Depends, FastAPI, HTTPException, Request, Response, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from sutarti.web.error_formatter import raise_api_error
 from pydantic import BaseModel
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 import uuid
-
-import os
 
 from ..runtime.core import SutartiRuntime, RuntimeMode, HealthStatus
 from .websocket_handlers import (
@@ -38,6 +36,119 @@ from .websocket_handlers import (
     RegistryWebSocketHandler,
     ClusterWebSocketHandler,
 )
+
+
+# ========== Actor catalogs (Presence ask surface) ==========
+
+def list_stdlib_personas() -> list[dict[str, Any]]:
+    """Enumerate the stdlib persona catalog for the Personas ask surface.
+
+    Uses the same stdlib registry loader the single resolver path (R5) uses,
+    so every listed reference is resolvable by ``/api/execute`` — the catalog
+    is never broader than what execution can actually delegate (AP-1).
+    """
+    from cognition.registry.resolve import _load_stdlib_registry
+    from chorais.cli.cognition_integration import REPO_ROOT
+
+    registry = _load_stdlib_registry(repo_root=REPO_ROOT)
+    entries: list[dict[str, Any]] = []
+    for key in sorted(registry.personas):
+        artifact = registry.get_persona(key)
+        name_part, _, version_part = key.rpartition("@")
+        namespace, _, _local = name_part.partition(".")
+        display = getattr(artifact, "name", None) or _local
+        entries.append(
+            {
+                "reference": key,
+                "name": str(display),
+                "namespace": namespace,
+                "version": version_part,
+            }
+        )
+    return entries
+
+
+def registry_inspect() -> dict[str, Any]:
+    """Replicate ``chorais registry inspect`` output against the running workspace.
+
+    Sutarti runs with cwd at the repo root, so loading with workspace_roots=[cwd]
+    yields exactly the CLI's view of the merged registry (stdlib + workspace +
+    plugins). Keys match the CLI result verbatim for drop-in equivalence.
+    """
+    from pathlib import Path
+
+    from chorais.cli.registry_loader import load_registry
+
+    loader = load_registry(workspace_roots=[str(Path.cwd())])
+    entries_by_namespace: dict[str, list[dict[str, Any]]] = {}
+    for namespace in ("stdlib", "workspace", "plugins"):
+        ns_entries = loader.get_entries_by_namespace(namespace)
+        if ns_entries:
+            entries_by_namespace[namespace] = [e.to_dict() for e in ns_entries]
+    return {
+        "registry_type": "local",
+        "total_entries": len(loader.get_all_entries()),
+        "summary": loader.get_summary(),
+        "entries_by_namespace": entries_by_namespace,
+    }
+
+
+def plugin_catalogue() -> dict[str, Any]:
+    """Registry-derived plugin catalogue (DEMO-AL:1-P6-OPEN-01 D-2).
+
+    Derived exclusively from the merged registry's ``plugins`` namespace —
+    the same load that powers ``/api/registry/inspect`` (Registry State,
+    P6-AC-1). The origin has NO plugin-runtime state (no UI service, health,
+    or hot-reload surface), so no such field is asserted for any plugin:
+    absent truth is omitted, never synthesised (DA-P1).
+    """
+    from pathlib import Path
+
+    from chorais.cli.registry_loader import load_registry
+
+    loader = load_registry(workspace_roots=[str(Path.cwd())])
+    plugins = [e.to_dict() for e in loader.get_entries_by_namespace("plugins")]
+    return {
+        "source": "registry",
+        "count": len(plugins),
+        "plugins": plugins,
+    }
+
+
+def list_declared_clusters() -> list[dict[str, Any]]:
+    """Enumerate declared cluster manifests with member personas.
+
+    Only manifests declaring non-empty ``persona_ids`` are listed: stdlib
+    clusters declare no membership and fail loudly at member resolution, so
+    they are not offered as runnable. Scanned cwd-rooted ``clusters/`` (the
+    workspace-overlay convention matching ``build_runtime_hub``).
+    """
+    entries: list[dict[str, Any]] = []
+    base = Path.cwd() / "clusters"
+    if not base.is_dir():
+        return entries
+    for manifest in sorted(base.glob("*.json")):
+        try:
+            payload = json.loads(manifest.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(payload, dict):
+            continue
+        members = payload.get("persona_ids")
+        if not isinstance(members, list) or not members:
+            continue
+        cluster_id = str(payload.get("cluster_id") or manifest.stem)
+        entries.append(
+            {
+                "reference": f"path:clusters/{manifest.name}",
+                "id": cluster_id,
+                "name": cluster_id,
+                "version": str(payload.get("version") or "1.0.0"),
+                "members": [str(member) for member in members],
+                "description": str(payload.get("description") or ""),
+            }
+        )
+    return entries
 
 
 # ========== Request/Response Models ==========
@@ -152,20 +263,77 @@ def create_sutarti_api(
         version="1.0.0",
     )
 
-    # AD2-WP3 / D1 (ALPHA-DEMO:2): the end-user demonstration surface (Presence
-    # UI) calls this API cross-origin in development mode (UI dev server and
-    # runtime endpoint are different origins). Without CORS the browser blocks
-    # the preflighted POST /api/execute — the missing interoperability layer
-    # behind the D1 "UI <-> backend addressing" wiring gap. Origins are
-    # env-configurable (comma-separated); the permissive default is an explicit
-    # demonstration posture, not a production claim (AP-1).
+    # WS-1 (DEMO-AL:1, CAND-0146 P1+P2): the governed security estate. ONE
+    # session model, ONE CSRF model, ONE authentication authority, ONE
+    # rate-limit engine, ONE middleware — all policy-driven from
+    # ``sutarti.web.security`` (defaults <- ~/.chorais/security.yaml <-
+    # SUTARTI_CORS_ORIGINS env). This replaces the pre-consolidation CORS-only
+    # posture (AD2-WP3): the operator origin is no longer authoritative when
+    # unauthenticated (WS1-AC-1), and /api/shutdown + /api/cluster/proxy are
+    # reachable only through the governed path (WS1-AC-2).
+    from .security import (
+        OperatorAuthMiddleware,
+        OperatorAuthService,
+        OperatorSessionStore,
+        RateLimitEngine,
+        authenticate_websocket,
+        build_auth_router,
+        describe_security_mechanisms,
+        load_security_policy,
+    )
+    # WS-3 (CAND-0146 P3): the unified authorisation layer. Enforcement is
+    # declared per-route from the SAME published classification
+    # (ROUTE_PERMISSIONS) so the surface's authorisation posture is one
+    # inspectable artefact (WS3-AC-1/AC-5).
+    from .authorisation import ROUTE_PERMISSIONS, require_permission
+    from chorais.web.rbac import Permission
+
+    policy = load_security_policy()
+    store = OperatorSessionStore(policy)
+    auth_service = OperatorAuthService(policy)
+    limiter = RateLimitEngine(policy.rate_limit)
+
+    # Middleware order: the LAST add_middleware call is outermost. CORS is
+    # added after the auth middleware so the browser's OPTIONS preflight is
+    # answered by CORS before it can reach the auth gate.
+    app.add_middleware(
+        OperatorAuthMiddleware, policy=policy, store=store, limiter=limiter
+    )
+    app.include_router(build_auth_router(policy, store, auth_service))
+
+    # AD2-WP3 / D1 (ALPHA-DEMO:2) inheritance: the Presence UI calls this API
+    # cross-origin in development mode; origins/credentials are policy, and a
+    # wildcard origin force-disables credentials (never a fabricated security
+    # claim — AP-1).
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=os.environ.get("SUTARTI_CORS_ORIGINS", "*").split(","),
-        allow_credentials=False,
-        allow_methods=["*"],
-        allow_headers=["*"],
+        allow_origins=list(policy.cors.allow_origins),
+        allow_credentials=policy.cors.allow_credentials,
+        allow_methods=list(policy.cors.allow_methods),
+        allow_headers=list(policy.cors.allow_headers),
     )
+
+    @app.get(
+        "/api/security/policy",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
+    async def security_policy_view() -> dict[str, Any]:
+        """Effective security posture (Configuration Evidence surface, WS1-AC-6).
+
+        Auth-gated: /api/ is protected and this path is not exempt, so only an
+        authenticated operator can inspect the mechanisms that govern them.
+        WS-3: also publishes the route -> permission classification and the
+        role-store posture (WS3-AC-5)."""
+        return {
+            "policy": policy.to_dict(),
+            "mechanisms": describe_security_mechanisms(),
+            "route_permissions": {
+                f"{method} {path}": permission.value
+                for (method, path), permission in sorted(ROUTE_PERMISSIONS.items())
+            },
+            "role_store": auth_service.role_manager.describe(),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+        }
 
     # ========== AD2-WP3-OPS: Live operator surfaces (ALPHA-DEMO:2) ==========
     # The operator demonstration backend is this sutarti process: real
@@ -191,18 +359,28 @@ def create_sutarti_api(
     async def live_websocket(websocket: WebSocket) -> None:
         """Live data WebSocket (shared machinery, demonstration posture).
 
-        session=None skips the RBAC subscription check by design: the
-        sutarti demonstration origin carries no auth sessions. This is an
-        explicit demonstration posture (AP-1 truthfulness applies to
-        *content*; the posture is documented, not disguised as production)."""
+        Handshake requires an authenticated operator session (WS-1: BaseHTTP
+        middleware does not cover websocket scopes, so the gate is explicit).
+        WS-3 (WS3-AC-4): the authenticated session is passed through, closing
+        the former session=None posture — subscription authorisation now
+        runs in the live manager through the unified layer
+        (chorais.web.rbac) against the session's resolved roles.
+        Deny-by-default: unknown channels grant nothing."""
+        session = authenticate_websocket(websocket, store, policy)
+        if session is None:
+            await websocket.close(code=1008)
+            return
         client_id = websocket.query_params.get("client_id") or (
             f"sutarti-{uuid.uuid4().hex[:12]}"
         )
         await get_websocket_live_manager().handle_connection(
-            websocket, client_id, session=None
+            websocket, client_id, session=session
         )
 
-    @app.get("/api/live/{channel}")
+    @app.get(
+        "/api/live/{channel}",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
     async def live_poll(channel: str) -> Response:
         """Polling fallback: last real event on the channel.
 
@@ -213,7 +391,10 @@ def create_sutarti_api(
             return Response(status_code=204)
         return Response(content=payload, media_type="application/json")
 
-    @app.get("/api/runtime/summary")
+    @app.get(
+        "/api/runtime/summary",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
     async def runtime_summary() -> dict[str, Any]:
         """Real runtime summary (health-derived) for the operator dashboard."""
         summary = bridge.build_runtime_summary().to_dict()["data"]
@@ -221,11 +402,56 @@ def create_sutarti_api(
         summary["active_executions"] = len(runtime.active_executions)
         return summary
 
-    @app.get("/api/runtime/artifacts")
+    @app.get(
+        "/api/runtime/artifacts",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
     async def runtime_artifacts() -> dict[str, Any]:
         """Real trace-artefact listing for the operator dashboard."""
         return {
             "artifacts": bridge.list_artifacts(),
+            "timestamp": now_iso(),
+        }
+
+    @app.get(
+        "/api/personas",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
+    async def personas_catalog() -> dict[str, Any]:
+        """Stdlib persona catalog for the Personas ask surface."""
+        try:
+            return {
+                "personas": list_stdlib_personas(),
+                "timestamp": now_iso(),
+            }
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=str(e))
+
+    @app.get(
+        "/api/clusters",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
+    async def clusters_catalog() -> dict[str, Any]:
+        """Declared cluster manifests with member personas for cluster runs."""
+        try:
+            return {
+                "clusters": list_declared_clusters(),
+                "timestamp": now_iso(),
+            }
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=str(e))
+
+    @app.get(
+        "/api/runtime/artifacts/{name}",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
+    async def runtime_artifact_content(name: str) -> dict[str, Any]:
+        """Real content of a single trace artefact for drill-down."""
+        artifact = bridge.get_artifact(name)
+        if artifact is None:
+            raise HTTPException(status_code=404, detail="Artifact not found")
+        return {
+            "artifact": artifact,
             "timestamp": now_iso(),
         }
 
@@ -247,7 +473,10 @@ def create_sutarti_api(
     
     # ========== Execution Endpoints ==========
     
-    @app.post("/api/execute")
+    @app.post(
+        "/api/execute",
+        dependencies=[Depends(require_permission(Permission.EXECUTE))],
+    )
     async def execute(request: ExecuteRequest) -> ExecuteResponse:
         """Execute a Chord file or persona-based execution."""
         # AD2-WP3-OPS (ALPHA-DEMO:2): the runtime call is blocking (real
@@ -289,27 +518,74 @@ def create_sutarti_api(
         )
     
     # ========== Registry Endpoints - Local ==========
-    
-    @app.get("/api/registry/local")
-    async def get_local_registry() -> dict[str, Any]:
-        """Get local registry state."""
+
+    @app.get(
+        "/api/registry/inspect",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
+    async def registry_inspect_endpoint() -> dict[str, Any]:
+        """``chorais registry inspect`` equivalent for the Providers surface."""
         try:
-            # Would access via runtime.chorais_runtime_hub if available
-            return {
+            result = registry_inspect()
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=str(e))
+        result["timestamp"] = now_iso()
+        return result
+
+    @app.get(
+        "/api/runtime/plugins",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
+    async def list_runtime_plugins() -> dict[str, Any]:
+        """Registry-derived plugin catalogue (P6 D-2, Registry State).
+
+        Per-plugin runtime detail (UI service, health, hot-reload state) does
+        not exist on the operator origin and is not synthesised: clients
+        render Unknown for anything beyond the catalogue entries.
+        """
+        try:
+            result = plugin_catalogue()
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=str(e))
+        result["timestamp"] = now_iso()
+        return result
+
+    @app.get(
+        "/api/registry/local",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
+    async def get_local_registry() -> dict[str, Any]:
+        """Explicit unimplemented signal (AD-P7-REVIEW-01 ruling D-D).
+
+        No truthful runtime source exists for local registry family
+        enumeration on the operator origin in DEMO-AL:1. Truthful absence
+        is preferred to placeholder behaviour: this surface reports 501
+        with a structured signal rather than a fabricated empty payload.
+        """
+        raise HTTPException(
+            status_code=501,
+            detail={
+                "error": "not_implemented",
+                "endpoint": "/api/registry/local",
+                "implemented": False,
                 "node_id": runtime.node_id,
                 "registry_type": "local",
-                "families": {},  # Would populate from local registry
-            }
-        except Exception as e:
-            raise_api_error(
-                e,
-                stage_id="web.api.registry",
-                context={"endpoint": "/api/registry/local", "error_type": type(e).__name__}
-            )
+                "reason": (
+                    "Local registry family enumeration is not implemented on "
+                    "the operator origin. No truthful runtime source exists "
+                    "for this surface in DEMO-AL:1; truthful absence is "
+                    "preferred to placeholder behaviour."
+                ),
+                "authority": "AD-P7-REVIEW-01 ruling D-D (2026-11-24)",
+            },
+        )
     
     # ========== Registry Endpoints - Distributed ==========
     
-    @app.get("/api/registry/distributed")
+    @app.get(
+        "/api/registry/distributed",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
     async def get_distributed_registry() -> RegistrySnapshotResponse:
         """Get distributed registry snapshot."""
         try:
@@ -323,38 +599,81 @@ def create_sutarti_api(
         except Exception as e:
             raise HTTPException(status_code=500, detail=str(e))
     
-    @app.post("/api/registry/export")
+    @app.post(
+        "/api/registry/export",
+        dependencies=[Depends(require_permission(Permission.CONFIGURE))],
+    )
     async def export_registry(request: RegistryExportRequest) -> dict[str, Any]:
-        """Export local registry to distributed tier."""
-        try:
-            # Would iterate through local registry and export objects
-            # based on governance metadata
-            return {
-                "status": "exported",
+        """Explicit unimplemented signal (AD-DEMO-AL2-COMPOSITE-01 ruling Q4).
+
+        No truthful export implementation exists on the operator origin.
+        The prior response claimed ``status: exported`` without any export
+        work being performed — a fabricated-success claim inconsistent with
+        DA-P1. The claim is removed: this surface reports 501 with a
+        structured signal, matching the ``/api/registry/local`` posture
+        (AD-P7-REVIEW-01 ruling D-D). A2-lineage re-route recorded via Q4.
+        """
+        raise HTTPException(
+            status_code=501,
+            detail={
+                "error": "not_implemented",
+                "endpoint": "/api/registry/export",
+                "implemented": False,
                 "node_id": runtime.node_id,
                 "object_type": request.object_type,
-                "timestamp": datetime.utcnow().isoformat(),
-            }
-        except Exception as e:
-            raise HTTPException(status_code=500, detail=str(e))
+                "reason": (
+                    "Registry export is not implemented on the operator "
+                    "origin. No truthful runtime source exists for this "
+                    "surface; the prior fabricated success response was "
+                    "removed under AD-DEMO-AL2-COMPOSITE-01 ruling Q4 "
+                    "(DA-P1: success must never be claimed without work "
+                    "performed). Truthful absence is preferred to "
+                    "placeholder behaviour."
+                ),
+                "authority": "AD-DEMO-AL2-COMPOSITE-01 ruling Q4 (2026-11-24)",
+            },
+        )
     
-    @app.post("/api/registry/merge")
+    @app.post(
+        "/api/registry/merge",
+        dependencies=[Depends(require_permission(Permission.CONFIGURE))],
+    )
     async def merge_registry(request: RegistryMergeRequest) -> dict[str, Any]:
-        """Merge distributed registry snapshot from peer."""
-        try:
-            # Deserialize and merge snapshot
-            # This would use DistributedRegistrySnapshot.from_dict() in real implementation
-            return {
-                "status": "merged",
+        """Explicit unimplemented signal (AD-DEMO-AL2-COMPOSITE-01 ruling Q4).
+
+        No truthful merge implementation exists on the operator origin.
+        The prior response claimed ``status: merged`` without any merge
+        work being performed — a fabricated-success claim inconsistent with
+        DA-P1. The claim is removed: this surface reports 501 with a
+        structured signal, matching the ``/api/registry/local`` posture
+        (AD-P7-REVIEW-01 ruling D-D). A2-lineage re-route recorded via Q4.
+        """
+        raise HTTPException(
+            status_code=501,
+            detail={
+                "error": "not_implemented",
+                "endpoint": "/api/registry/merge",
+                "implemented": False,
                 "node_id": runtime.node_id,
-                "timestamp": datetime.utcnow().isoformat(),
-            }
-        except Exception as e:
-            raise HTTPException(status_code=500, detail=str(e))
+                "reason": (
+                    "Registry merge is not implemented on the operator "
+                    "origin. No truthful runtime source exists for this "
+                    "surface; the prior fabricated success response was "
+                    "removed under AD-DEMO-AL2-COMPOSITE-01 ruling Q4 "
+                    "(DA-P1: success must never be claimed without work "
+                    "performed). Truthful absence is preferred to "
+                    "placeholder behaviour."
+                ),
+                "authority": "AD-DEMO-AL2-COMPOSITE-01 ruling Q4 (2026-11-24)",
+            },
+        )
     
     # ========== Observability Endpoints ==========
     
-    @app.get("/api/observe")
+    @app.get(
+        "/api/observe",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
     async def get_observability(
         tail: int = 50,
         filter_type: str | None = None,
@@ -380,13 +699,19 @@ def create_sutarti_api(
     
     # ========== Presence Endpoints ==========
     
-    @app.get("/api/presence")
+    @app.get(
+        "/api/presence",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
     async def get_presence() -> PresenceResponse:
         """Get this node's presence information."""
         runtime.presence.last_heartbeat = datetime.utcnow().isoformat()
         return PresenceResponse(**runtime.presence.to_dict())
     
-    @app.get("/api/presence/cluster")
+    @app.get(
+        "/api/presence/cluster",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
     async def get_cluster_presence() -> dict[str, Any]:
         """Get presence of all nodes in cluster."""
         return {
@@ -402,7 +727,10 @@ def create_sutarti_api(
     
     # ========== Cluster (Mesh) Endpoints ==========
     
-    @app.post("/api/cluster/join")
+    @app.post(
+        "/api/cluster/join",
+        dependencies=[Depends(require_permission(Permission.CONFIGURE))],
+    )
     async def join_cluster(request: MeshJoinRequest) -> MeshJoinResponse:
         """Join mesh cluster."""
         try:
@@ -417,7 +745,10 @@ def create_sutarti_api(
         except Exception as e:
             raise HTTPException(status_code=500, detail=str(e))
     
-    @app.post("/api/cluster/leave")
+    @app.post(
+        "/api/cluster/leave",
+        dependencies=[Depends(require_permission(Permission.CONFIGURE))],
+    )
     async def leave_cluster() -> MeshLeaveResponse:
         """Leave mesh cluster."""
         try:
@@ -426,7 +757,10 @@ def create_sutarti_api(
         except Exception as e:
             raise HTTPException(status_code=500, detail=str(e))
     
-    @app.get("/api/cluster/list")
+    @app.get(
+        "/api/cluster/list",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
     async def list_cluster_members() -> dict[str, Any]:
         """List all cluster members with their presence info."""
         members = []
@@ -460,7 +794,10 @@ def create_sutarti_api(
             "timestamp": datetime.utcnow().isoformat(),
         }
     
-    @app.post("/api/cluster/proxy")
+    @app.post(
+        "/api/cluster/proxy",
+        dependencies=[Depends(require_permission(Permission.EXECUTE))],
+    )
     async def proxy_request(request: Request) -> dict[str, Any]:
         """Proxy a request to another cluster node."""
         try:
@@ -500,7 +837,10 @@ def create_sutarti_api(
         except Exception as e:
             raise HTTPException(status_code=500, detail=str(e))
     
-    @app.post("/api/shutdown")
+    @app.post(
+        "/api/shutdown",
+        dependencies=[Depends(require_permission(Permission.ADMIN_ACTION))],
+    )
     async def shutdown() -> dict[str, Any]:
         """Shutdown the runtime server."""
         try:
@@ -516,7 +856,10 @@ def create_sutarti_api(
     
     # ========== Diagnostics Endpoints ==========
     
-    @app.get("/api/diagnostics")
+    @app.get(
+        "/api/diagnostics",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
     async def get_diagnostics() -> dict[str, Any]:
         """Get detailed diagnostics."""
         return {
@@ -540,9 +883,16 @@ def create_sutarti_api(
     registry_ws = RegistryWebSocketHandler()
     cluster_ws = ClusterWebSocketHandler()
     
+    # WS-1: every /ws/* handshake requires an authenticated operator session
+    # (BaseHTTPMiddleware does not cover websocket scopes; the gate is explicit
+    # and precedes accept()). Unauthenticated handshakes are rejected 1008.
+
     @app.websocket("/ws/presence")
     async def websocket_presence(websocket: WebSocket) -> None:
         """WebSocket endpoint for presence live updates."""
+        if authenticate_websocket(websocket, store, policy) is None:
+            await websocket.close(code=1008)
+            return
         await websocket.accept()
         connection_id = str(uuid.uuid4())
         try:
@@ -553,6 +903,9 @@ def create_sutarti_api(
     @app.websocket("/ws/observability")
     async def websocket_observability(websocket: WebSocket) -> None:
         """WebSocket endpoint for observability live updates."""
+        if authenticate_websocket(websocket, store, policy) is None:
+            await websocket.close(code=1008)
+            return
         await websocket.accept()
         connection_id = str(uuid.uuid4())
         try:
@@ -563,6 +916,9 @@ def create_sutarti_api(
     @app.websocket("/ws/registry")
     async def websocket_registry(websocket: WebSocket) -> None:
         """WebSocket endpoint for distributed registry updates."""
+        if authenticate_websocket(websocket, store, policy) is None:
+            await websocket.close(code=1008)
+            return
         await websocket.accept()
         connection_id = str(uuid.uuid4())
         try:
@@ -573,6 +929,9 @@ def create_sutarti_api(
     @app.websocket("/ws/cluster")
     async def websocket_cluster(websocket: WebSocket) -> None:
         """WebSocket endpoint for mesh cluster updates."""
+        if authenticate_websocket(websocket, store, policy) is None:
+            await websocket.close(code=1008)
+            return
         await websocket.accept()
         connection_id = str(uuid.uuid4())
         try:
@@ -582,7 +941,10 @@ def create_sutarti_api(
     
     # ========== Presence REST API Endpoints (HITL-2) ==========
     
-    @app.get("/api/presence/nodes")
+    @app.get(
+        "/api/presence/nodes",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
     async def get_presence_nodes() -> dict[str, Any]:
         """Get all node presence data."""
         return {
@@ -602,7 +964,10 @@ def create_sutarti_api(
             "timestamp": datetime.utcnow().isoformat(),
         }
     
-    @app.get("/api/presence/nodes/{node_id}")
+    @app.get(
+        "/api/presence/nodes/{node_id}",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
     async def get_presence_node(node_id: str) -> dict[str, Any]:
         """Get specific node presence data."""
         if node_id == runtime.node_id:
@@ -630,32 +995,10 @@ def create_sutarti_api(
         else:
             raise HTTPException(status_code=404, detail=f"Node not found: {node_id}")
     
-    @app.get("/api/presence/cluster")
-    async def get_presence_cluster() -> dict[str, Any]:
-        """Get cluster presence data."""
-        return {
-            "mesh_id": runtime.mesh_id or "unknown",
-            "cluster_size": len(runtime.cluster_membership) + 1,  # +1 for self
-            "nodes": [
-                {
-                    "node_id": runtime.node_id,
-                    "node_health": "healthy",
-                    "endpoint": getattr(runtime, 'endpoint', 'unknown'),
-                    "last_heartbeat": datetime.utcnow().isoformat(),
-                }
-            ] + [
-                {
-                    "node_id": pid,
-                    "node_health": getattr(peer, 'health_status', 'healthy'),
-                    "endpoint": getattr(peer, 'endpoint', 'unknown'),
-                    "last_heartbeat": getattr(peer, 'last_heartbeat', datetime.utcnow().isoformat()),
-                }
-                for pid, peer in runtime.mesh_peers.items()
-            ],
-            "timestamp": datetime.utcnow().isoformat(),
-        }
-    
-    @app.get("/api/presence/health")
+    @app.get(
+        "/api/presence/health",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
     async def get_presence_health() -> dict[str, Any]:
         """Get presence health summary.
 
@@ -684,7 +1027,10 @@ def create_sutarti_api(
             "last_update": datetime.utcnow().isoformat(),
         }
     
-    @app.get("/api/presence/observability")
+    @app.get(
+        "/api/presence/observability",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
     async def get_presence_observability() -> dict[str, Any]:
         """Get presence observability summary.
 

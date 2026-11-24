@@ -1,0 +1,201 @@
+{
+  "harness": "WS1-BURN-IN.py",
+  "run_at": "2026-11-24T10:26:00.861738+00:00",
+  "origin": "http://127.0.0.1:8792",
+  "checks": [
+    {
+      "check": "B-EXEMPT-HEALTH",
+      "criterion": "WS1-AC-1 (exempt probe paths stay reachable)",
+      "expected": "200 unauthenticated on /api/health",
+      "observed": "GET /api/health -> 200",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.234698+00:00"
+    },
+    {
+      "check": "AC1-API-401",
+      "criterion": "WS1-AC-1",
+      "expected": "401 with governed detail on unauthenticated /api/*",
+      "observed": "GET /api/runtime/summary -> 401 {\"detail\":\"Authentication required\"}",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.235097+00:00"
+    },
+    {
+      "check": "AC1-POLICY-401",
+      "criterion": "WS1-AC-1",
+      "expected": "401 on unauthenticated /api/security/policy",
+      "observed": "GET /api/security/policy -> 401",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.235443+00:00"
+    },
+    {
+      "check": "AC1-LIVE-401",
+      "criterion": "WS1-AC-1",
+      "expected": "401 on unauthenticated polling fallback",
+      "observed": "GET /api/live/runtime_summary -> 401",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.235752+00:00"
+    },
+    {
+      "check": "AC2-SHUTDOWN-401",
+      "criterion": "WS1-AC-2",
+      "expected": "401 unauthenticated POST /api/shutdown",
+      "observed": "POST /api/shutdown -> 401",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.236073+00:00"
+    },
+    {
+      "check": "AC2-PROXY-401",
+      "criterion": "WS1-AC-2",
+      "expected": "401 unauthenticated POST /api/cluster/proxy",
+      "observed": "POST /api/cluster/proxy -> 401",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.236386+00:00"
+    },
+    {
+      "check": "AC5-BAD-CRED-401",
+      "criterion": "WS1-AC-5",
+      "expected": "401 on invalid credentials",
+      "observed": "POST /auth/login (wrong password) -> 401",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.410152+00:00"
+    },
+    {
+      "check": "AC5-LOGIN-200",
+      "criterion": "WS1-AC-5 + Presence wire contract",
+      "expected": "200 {status: ok, user(admin), csrf_token}; HttpOnly session_id cookie + JS-readable csrf_token cookie",
+      "observed": "POST /auth/login -> 200; cookies=['csrf_token', 'session_id']; session HttpOnly=True; csrf readable=True",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.577107+00:00"
+    },
+    {
+      "check": "AC3-ME-200",
+      "criterion": "WS1-AC-3",
+      "expected": "200 /auth/me with admin identity from the session cookie",
+      "observed": "GET /auth/me -> 200 {\"status\":\"ok\",\"user\":{\"user_id\":\"admin\",\"email\":\"admin@localhost\",\"roles\":[\"adm",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.577852+00:00"
+    },
+    {
+      "check": "AC3-COOKIE-MODEL",
+      "criterion": "WS1-AC-3 (ONE cookie model)",
+      "expected": "exactly {session_id, csrf_token} cookies issued by the origin",
+      "observed": "cookies observed: ['csrf_token', 'session_id']",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.577866+00:00"
+    },
+    {
+      "check": "AC4-CSRF-403",
+      "criterion": "WS1-AC-4",
+      "expected": "403 'Missing CSRF token in header' for mutating call without header",
+      "observed": "POST /api/cluster/join (no CSRF) -> 403 {\"detail\":\"Missing CSRF token in header\"}",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.578221+00:00"
+    },
+    {
+      "check": "AC4-CSRF-FORGED-403",
+      "criterion": "WS1-AC-4",
+      "expected": "403 for forged CSRF header",
+      "observed": "POST /api/cluster/join (forged token) -> 403",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.578562+00:00"
+    },
+    {
+      "check": "AC4-CSRF-VALID-PASSES",
+      "criterion": "WS1-AC-4",
+      "expected": "valid CSRF passes the gate (outcome is runtime behaviour, not 401/403)",
+      "observed": "POST /api/cluster/join (valid CSRF) -> 500",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.579190+00:00"
+    },
+    {
+      "check": "AC2-SHUTDOWN-GOVERNED",
+      "criterion": "WS1-AC-2",
+      "expected": "authenticated + CSRF-validated POST /api/shutdown passes the gate",
+      "observed": "POST /api/shutdown (governed) -> 200",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.579708+00:00"
+    },
+    {
+      "check": "AC2-PROXY-GOVERNED",
+      "criterion": "WS1-AC-2",
+      "expected": "authenticated + CSRF-validated POST /api/cluster/proxy passes the gate",
+      "observed": "POST /api/cluster/proxy (governed, unknown peer) -> 500",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.580363+00:00"
+    },
+    {
+      "check": "AC6-MECH-TRACE",
+      "criterion": "WS1-AC-6",
+      "expected": "/api/security/policy serves every mechanism with runtime+policy+evidence trace",
+      "observed": "GET /api/security/policy -> 200; mechanisms=8; all traced=True",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.580916+00:00"
+    },
+    {
+      "check": "AC6-POLICY-DATA",
+      "criterion": "WS1-AC-6 (Configuration Evidence)",
+      "expected": "effective policy served as data at runtime",
+      "observed": "policy.session.cookie_name=session_id",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.580951+00:00"
+    },
+    {
+      "check": "HDRS-LIVE",
+      "criterion": "HeadersPolicy",
+      "expected": "X-Content-Type-Options / X-Frame-Options / Referrer-Policy on live response",
+      "observed": "GET /api/runtime/summary -> 200; xcto=nosniff; xfo=SAMEORIGIN; rp=no-referrer-when-downgrade",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.581443+00:00"
+    },
+    {
+      "check": "CORS-PREFLIGHT",
+      "criterion": "CorsPolicy (middleware ordering)",
+      "expected": "200 preflight with allow-origin + allow-credentials, answered before the auth gate",
+      "observed": "OPTIONS /api/execute -> 200; aco=http://127.0.0.1:5173; acac=true",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.581722+00:00"
+    },
+    {
+      "check": "WS-REJECT",
+      "criterion": "WS1-AC-1 (websocket scopes)",
+      "expected": "unauthenticated /ws/live handshake rejected (403)",
+      "observed": "ws://.../ws/live (no cookie) -> rejected 403",
+      "passed": true,
+      "at": "2026-11-24T10:25:52.582725+00:00"
+    },
+    {
+      "check": "WS-ACCEPT",
+      "criterion": "WS1-AC-1/AC-3 (websocket scopes)",
+      "expected": "authenticated /ws/live handshake accepted with the session cookie",
+      "observed": "ws://.../ws/live (cookie) -> connected; no frame within 8s window",
+      "passed": true,
+      "at": "2026-11-24T10:26:00.588406+00:00"
+    },
+    {
+      "check": "AC3-LOGOUT-REVOKE",
+      "criterion": "WS1-AC-3/AC-5",
+      "expected": "logout revokes the session; /auth/me then 401",
+      "observed": "POST /auth/logout -> 200; GET /auth/me after -> 401",
+      "passed": true,
+      "at": "2026-11-24T10:26:00.590657+00:00"
+    },
+    {
+      "check": "AC6-RL-429",
+      "criterion": "WS1-AC-6 (one rate-limit engine)",
+      "expected": "429 with Retry-After + X-RateLimit-* once the IP window is exhausted (effective limit = 300 x burst 1.5 = 450)",
+      "observed": "429 after 434 unauthenticated requests; Retry-After=52; limit=450; remaining=0",
+      "passed": true,
+      "at": "2026-11-24T10:26:00.676909+00:00"
+    },
+    {
+      "check": "AC6-RL-EXEMPT",
+      "criterion": "WS1-AC-6 (one rate-limit engine)",
+      "expected": "exempt /api/health stays probeable while the IP tier is limited",
+      "observed": "GET /api/health (limited IP) -> 200",
+      "passed": true,
+      "at": "2026-11-24T10:26:00.677475+00:00"
+    }
+  ],
+  "passed": 24,
+  "total": 24
+}

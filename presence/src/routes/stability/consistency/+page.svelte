@@ -1,10 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { fetchSurfaceState, type SurfaceState } from '$lib/api/surface';
+	import SurfaceUnknown from '$lib/components/SurfaceUnknown.svelte';
 
 	interface PartitionStatus {
 		partition_id: string;
 		node_count: number;
-		consistency_score: float;
+		consistency_score: number;
 		status: 'healthy' | 'degraded' | 'failed';
 		last_check: string;
 		violations: number;
@@ -20,7 +22,7 @@
 
 	interface DistributedConsistencyDashboard {
 		cluster_status: 'healthy' | 'degraded' | 'critical';
-		global_consistency_score: float;
+		global_consistency_score: number;
 		total_violations: number;
 		partitions: PartitionStatus[];
 		recent_events: ConsistencyEvent[];
@@ -33,6 +35,9 @@
 	let dashboard: DistributedConsistencyDashboard | null = null;
 	let loading = true;
 	let error: string | null = null;
+	// Truthful-unknown (DEMO-AL:1-P6-OPEN-01): stability is a DEMO-AL:4 surface —
+	// a 404 from the operator origin renders UNKNOWN, never fabricated state.
+	let unknownReason: string | null = null;
 
 	const statusColors = {
 		healthy: 'text-green-600 bg-green-50',
@@ -58,11 +63,18 @@
 	async function loadDashboard() {
 		try {
 			loading = true;
-			const response = await fetch('/api/stability/distributed-consistency');
-			if (response.ok) {
-				dashboard = await response.json();
+			unknownReason = null;
+			const state: SurfaceState<DistributedConsistencyDashboard> =
+				await fetchSurfaceState<DistributedConsistencyDashboard>(
+					'/api/stability/distributed-consistency',
+					(payload) => payload as DistributedConsistencyDashboard
+				);
+			if (state.kind === 'data') {
+				dashboard = state.data;
+			} else if (state.kind === 'unknown') {
+				unknownReason = state.reason;
 			} else {
-				error = 'Failed to load consistency dashboard';
+				error = state.reason;
 			}
 		} catch (e) {
 			error = `Error: ${e}`;
@@ -104,6 +116,12 @@
 
 	{#if loading}
 		<div class="loading">Loading consistency data...</div>
+	{:else if unknownReason}
+		<SurfaceUnknown
+			title="Distributed consistency"
+			reason={unknownReason}
+			detail="Stability capability is scheduled for DEMO-AL:4 (Capability Alignment). No stability web layer is served by the operator origin — no envelope, SLO, drift or consistency state is invented here."
+		/>
 	{:else if error}
 		<div class="error">{error}</div>
 	{:else if dashboard}
@@ -226,8 +244,6 @@
 <style>
 	.consistency-dashboard {
 		padding: 20px;
-		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
-			Cantarell, sans-serif;
 		max-width: 1400px;
 		margin: 0 auto;
 	}
@@ -237,20 +253,20 @@
 		justify-content: space-between;
 		align-items: center;
 		margin-bottom: 20px;
-		border-bottom: 2px solid #e0e0e0;
+		border-bottom: 2px solid rgba(85, 216, 255, 0.15);
 		padding-bottom: 10px;
 	}
 
 	.header h1 {
 		margin: 0;
-		color: #333;
+		color: var(--lattice-silver);
 		font-size: 28px;
 	}
 
 	.refresh-btn {
 		padding: 8px 16px;
-		background: #0066cc;
-		color: white;
+		background: var(--lattice-blue);
+		color: var(--lattice-silver);
 		border: none;
 		border-radius: 4px;
 		cursor: pointer;
@@ -258,7 +274,8 @@
 	}
 
 	.refresh-btn:hover {
-		background: #0052a3;
+		background: var(--lattice-blue);
+		filter: brightness(1.15);
 	}
 
 	.loading,
@@ -270,21 +287,21 @@
 	}
 
 	.loading {
-		background: #f0f0f0;
-		color: #666;
+		background: rgba(15, 39, 71, 0.65);
+		color: var(--structural-steel);
 	}
 
 	.error {
-		background: #fee;
-		color: #c00;
+		background: rgba(255, 91, 110, 0.08);
+		color: var(--danger);
 	}
 
 	.status-card {
-		background: white;
+		background: rgba(15, 39, 71, 0.65);
 		border-radius: 8px;
 		padding: 20px;
 		margin-bottom: 20px;
-		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: 20px;
@@ -333,13 +350,13 @@
 	.stat {
 		text-align: center;
 		padding: 15px;
-		background: #f9f9f9;
+		background: rgba(6, 19, 38, 0.5);
 		border-radius: 6px;
 	}
 
 	.stat .label {
 		font-size: 12px;
-		color: #666;
+		color: var(--structural-steel);
 		margin-bottom: 8px;
 		display: block;
 	}
@@ -347,7 +364,7 @@
 	.stat .value {
 		font-size: 24px;
 		font-weight: bold;
-		color: #333;
+		color: var(--lattice-silver);
 	}
 
 	.severity-grid {
@@ -361,23 +378,23 @@
 		border-radius: 8px;
 		padding: 20px;
 		text-align: center;
-		color: white;
+		color: var(--lattice-silver);
 	}
 
 	.severity-card.info {
-		background: #0066cc;
+		background: rgba(85, 216, 255, 0.12);
 	}
 
 	.severity-card.warn {
-		background: #ff9900;
+		background: rgba(245, 166, 35, 0.12);
 	}
 
 	.severity-card.error {
-		background: #ff6600;
+		background: rgba(255, 91, 110, 0.12);
 	}
 
 	.severity-card.critical {
-		background: #cc0000;
+		background: rgba(255, 91, 110, 0.12);
 	}
 
 	.severity-card .label {
@@ -401,9 +418,9 @@
 	.events-section h2,
 	.subsystem-summary h2 {
 		margin: 0 0 15px 0;
-		color: #333;
+		color: var(--lattice-silver);
 		font-size: 18px;
-		border-bottom: 2px solid #e0e0e0;
+		border-bottom: 2px solid rgba(85, 216, 255, 0.15);
 		padding-bottom: 10px;
 	}
 
@@ -416,7 +433,7 @@
 	.partition-card {
 		border-radius: 8px;
 		padding: 15px;
-		border-left: 4px solid currentColor;
+		border: 1px solid rgba(85, 216, 255, 0.15);
 	}
 
 	.partition-header {
@@ -433,7 +450,7 @@
 		justify-content: space-between;
 		padding: 8px 0;
 		font-size: 13px;
-		border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+		border-bottom: 1px solid rgba(85, 216, 255, 0.15);
 	}
 
 	.partition-body .stat:last-child {
@@ -448,7 +465,7 @@
 	.event-item {
 		border-radius: 6px;
 		padding: 12px;
-		border-left: 4px solid currentColor;
+		border: 1px solid rgba(85, 216, 255, 0.15);
 	}
 
 	.event-header {
@@ -478,7 +495,7 @@
 	.status-badge {
 		display: inline-block;
 		padding: 4px 8px;
-		background: rgba(0, 0, 0, 0.1);
+		background: rgba(6, 19, 38, 0.5);
 		border-radius: 3px;
 		font-weight: 600;
 		margin-bottom: 8px;
@@ -497,30 +514,30 @@
 	}
 
 	.subsystem-card {
-		background: white;
+		background: rgba(15, 39, 71, 0.65);
 		border-radius: 8px;
 		padding: 15px;
 		text-align: center;
-		border: 1px solid #e0e0e0;
+		border: 1px solid rgba(85, 216, 255, 0.15);
 	}
 
 	.subsystem-name {
 		font-weight: 600;
 		font-size: 14px;
 		margin-bottom: 10px;
-		color: #333;
+		color: var(--lattice-silver);
 		text-transform: capitalize;
 	}
 
 	.violation-count {
 		font-size: 28px;
 		font-weight: bold;
-		color: #0066cc;
+		color: var(--chorais-cyan);
 		margin-bottom: 5px;
 	}
 
 	.subsystem-label {
 		font-size: 12px;
-		color: #666;
+		color: var(--structural-steel);
 	}
 </style>

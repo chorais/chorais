@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" fill="none">
+  <!-- Faint Wave Lattice field behind the app surface -->
+  <defs>
+    <radialGradient id="field-depth" cx="70%" cy="10%" r="70%">
+      <stop offset="0%" stop-color="#55D8FF" stop-opacity="0.05"/>
+      <stop offset="60%" stop-color="#3B82F6" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#061326" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="500" fill="url(#field-depth)"/>
+  <path d="M-50 180 C 320 90, 640 260, 1000 150 S 1500 40, 1700 120" stroke="#55D8FF" stroke-opacity="0.10" stroke-width="1.2"/>
+  <path d="M-50 260 C 340 170, 680 330, 1040 220 S 1520 110, 1700 190" stroke="#3B82F6" stroke-opacity="0.07" stroke-width="1"/>
+  <path d="M-50 340 C 360 260, 700 400, 1060 300 S 1540 200, 1700 270" stroke="#8B7DFF" stroke-opacity="0.06" stroke-width="1"/>
+  <g stroke="#55D8FF" stroke-opacity="0.06" stroke-width="0.7">
+    <path d="M300 210 L 520 160 L 760 230 L 1010 150 L 1260 210"/>
+    <path d="M520 160 L 540 300 M 760 230 L 780 330 M 1010 150 L 1030 290"/>
+  </g>
+  <g fill="#55D8FF">
+    <circle cx="520" cy="160" r="1.6" opacity="0.28"/>
+    <circle cx="1010" cy="150" r="2" opacity="0.35"/>
+    <circle cx="760" cy="230" r="1.4" opacity="0.22"/>
+  </g>
+  <g fill="#8B7DFF">
+    <circle cx="1260" cy="210" r="1.5" opacity="0.25"/>
+  </g>
+</svg>

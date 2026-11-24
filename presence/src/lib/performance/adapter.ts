@@ -3,6 +3,9 @@
  * TypeScript client for performance metrics API
  */
 
+import { apiFetch } from '../api/csrf';
+import { SurfaceHttpError } from '$lib/api/surface';
+
 export interface PerformanceMetric {
   metric_type: 'latency' | 'throughput' | 'validation_time' | 'cache_hit_rate' | 'error_rate';
   node_id: string;
@@ -55,7 +58,7 @@ export class PerformanceAdapter {
   static async getDashboard(): Promise<PerformanceDashboard> {
     const response = await fetch('/api/mesh/performance/dashboard');
     if (!response.ok) {
-      throw new Error(`Failed to fetch dashboard: ${response.statusText}`);
+      throw new SurfaceHttpError(response.status, `Failed to fetch dashboard: ${response.statusText}`);
     }
     return response.json();
   }
@@ -63,7 +66,7 @@ export class PerformanceAdapter {
   static async getNodePerformance(nodeId: string): Promise<NodePerformanceSummary> {
     const response = await fetch(`/api/mesh/performance/dashboard/node/${nodeId}`);
     if (!response.ok) {
-      throw new Error(`Failed to fetch node performance: ${response.statusText}`);
+      throw new SurfaceHttpError(response.status, `Failed to fetch node performance: ${response.statusText}`);
     }
     return response.json();
   }
@@ -91,13 +94,13 @@ export class PerformanceAdapter {
       `/api/mesh/performance/dashboard/node/${nodeId}/metrics?${params.toString()}`
     );
     if (!response.ok) {
-      throw new Error(`Failed to fetch node metrics: ${response.statusText}`);
+      throw new SurfaceHttpError(response.status, `Failed to fetch node metrics: ${response.statusText}`);
     }
     return response.json();
   }
 
   static async recordMetric(metric: Partial<PerformanceMetric>): Promise<{ status: string }> {
-    const response = await fetch('/api/mesh/performance/metrics', {
+    const response = await apiFetch('/api/mesh/performance/metrics', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(metric),
@@ -111,13 +114,13 @@ export class PerformanceAdapter {
   static async listSubsystems(): Promise<SubsystemInfo> {
     const response = await fetch('/api/mesh/performance/subsystems');
     if (!response.ok) {
-      throw new Error(`Failed to fetch subsystems: ${response.statusText}`);
+      throw new SurfaceHttpError(response.status, `Failed to fetch subsystems: ${response.statusText}`);
     }
     return response.json();
   }
 
   static async clearMetrics(): Promise<{ status: string }> {
-    const response = await fetch('/api/mesh/performance/metrics', {
+    const response = await apiFetch('/api/mesh/performance/metrics', {
       method: 'DELETE',
     });
     if (!response.ok) {

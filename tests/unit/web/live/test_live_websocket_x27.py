@@ -159,13 +159,18 @@ class TestRBACEnforcement:
     """Test RBAC permission checking."""
     
     def test_check_permission_viewer_read_only(self, manager):
-        """Test viewer can read but not write."""
+        """WS-3 alignment correction: all live channels are READ-class and
+        viewer carries canonical READ, so every classified channel is granted
+        to viewer. Viewer remains read-only by permission-set, not by channel
+        denial (no live channel requires WRITE)."""
         user_roles = ['viewer']
         
-        # Viewer can read runtime
+        # Viewer can read runtime and the governance-view channels
         assert manager._check_permission('runtime_summary', user_roles)
-        # Viewer cannot access governance channels
-        assert not manager._check_permission('replay', user_roles)
+        assert manager._check_permission('replay', user_roles)
+        # And the read-only property holds at the permission-set level:
+        from chorais.web.rbac import Permission, permissions_for_role_strings
+        assert Permission.WRITE not in permissions_for_role_strings(user_roles)
     
     def test_check_permission_operator(self, manager):
         """Test operator permissions."""
@@ -189,11 +194,13 @@ class TestRBACEnforcement:
         assert not manager._check_permission('unknown_channel', user_roles)
     
     def test_check_permission_unauthorized(self, manager):
-        """Test unauthorized access is denied."""
-        user_roles = ['viewer']
-        
-        # Viewer cannot access routing
-        assert not manager._check_permission('routing', user_roles)
+        """WS-3 alignment correction: viewer holds READ, so routing (a
+        READ-class channel) is granted. Deny-by-default denials survive for
+        subjects with NO resolved authority: empty roles and unknown role
+        names grant nothing."""
+        assert manager._check_permission('routing', ['viewer'])
+        assert not manager._check_permission('routing', [])
+        assert not manager._check_permission('routing', ['unknown_role'])
     
     @pytest.mark.asyncio
     async def test_unauthorized_subscription_rejected(self, manager, session):

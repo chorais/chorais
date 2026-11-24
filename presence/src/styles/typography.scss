@@ -1,13 +1,18 @@
 @import './variables.scss';
 
 h1, h2, h3, h4, h5, h6 {
+  font-family: $font-family-display;
   font-weight: 600;
-  line-height: 1.25;
+  color: $color-heading;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
   margin-bottom: $spacing-md;
+  text-wrap: balance;
 }
 
 h1 {
   font-size: 2rem;
+  letter-spacing: -0.02em;
 }
 
 h2 {
@@ -32,7 +37,7 @@ h6 {
 
 p {
   margin-bottom: $spacing-md;
-  
+
   &:last-child {
     margin-bottom: 0;
   }
@@ -40,6 +45,7 @@ p {
 
 strong {
   font-weight: 600;
+  color: $color-text;
 }
 
 em {
@@ -49,20 +55,24 @@ em {
 code {
   font-family: $font-family-mono;
   font-size: 0.875em;
-  background-color: $color-background-alt;
+  background-color: rgba(6, 19, 38, 0.7);
+  border: 1px solid rgba(85, 216, 255, 0.15);
+  color: var(--chorais-cyan);
   padding: $spacing-xs $spacing-sm;
   border-radius: $radius-sm;
 }
 
 pre {
-  background-color: $color-background-alt;
+  background-color: rgba(6, 19, 38, 0.7);
+  border: 1px solid rgba(85, 216, 255, 0.15);
   padding: $spacing-md;
   border-radius: $radius-md;
   overflow-x: auto;
   margin-bottom: $spacing-md;
-  
+
   code {
     background-color: transparent;
+    border: none;
     padding: 0;
   }
 }

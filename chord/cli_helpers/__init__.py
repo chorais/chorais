@@ -22,6 +22,7 @@ from .trace import (
     TraceEntry,
 )
 from .visualiser import (
+    generate_execution_plan_mermaid,
     generate_mermaid_from_json,
     MermaidDiagramGenerator,
 )
@@ -32,6 +33,7 @@ __all__ = [
     "CliOutputFormatter",
     "ExecutionTrace",
     "format_chord_source",
+    "generate_execution_plan_mermaid",
     "generate_mermaid_from_json",
     "inspect_scena_metadata",
     "is_global_no_color",

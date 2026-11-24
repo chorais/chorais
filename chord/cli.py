@@ -20,7 +20,11 @@ from chord.cli_helpers import (
     UnifiedOutputFormatter,
     OutputFormat,
 )
-from chord.cli_helpers.visualiser import generate_mermaid_from_chord
+from chord.cli_helpers.visualiser import (
+    ensure_render_has_nodes,
+    generate_execution_plan_mermaid,
+    generate_mermaid_from_chord,
+)
 from chord.test_runner.cli import run_diagnostics as run_test_runner_diagnostics
 from chord.test_runner.cli import run_pipeline as run_test_runner_pipeline
 
@@ -65,8 +69,8 @@ def _build_parser() -> argparse.ArgumentParser:
             "  # Run tests with golden file generation\n"
             "  chord test program.chord --generate-golden\n"
             "\n"
-            "  # Visualize the IR as a Mermaid diagram\n"
-            "  chord visualise program.chord --output ir.mmd\n"
+            "  # Visualize the canonical execution plan (default view)\n"
+            "  chord visualise program.chord --output plan.mmd\n"
             "\n"
             "  # Explain diagnostics with JSON output\n"
             "  chord explain program.chord --output json\n"
@@ -173,8 +177,11 @@ def _build_parser() -> argparse.ArgumentParser:
         description=(
             "Generate deterministic Mermaid diagrams from Chord artifacts.\n"
             "\n"
-            "Automatically detects artifact type (scena, IR, runtime) from JSON structure.\n"
-            "Can also be used to visualize exported JSON files from previous runs."
+            "For .chord sources the default view is the canonical execution\n"
+            "plan — the same lowered graph the runtime would execute\n"
+            "(AD-DEMO-AL2-COMPOSITE-01-A1). The scena and ir views are\n"
+            "unvalidated structural authoring aids. For exported JSON files,\n"
+            "artifact type (scena, IR, runtime) is auto-detected.\n"
         ),
     )
     visualise_parser.add_argument(
@@ -183,9 +190,13 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     visualise_parser.add_argument(
         "--type",
-        choices=["scena", "ir", "runtime", "auto"],
-        default="auto",
-        help="Artifact type to visualize. Auto-detected if not specified.",
+        choices=["plan", "scena", "ir", "runtime", "auto"],
+        default="plan",
+        help=(
+            "View to render. For .chord: plan (default — canonical execution "
+            "plan), scena/ir (structural authoring aids). For .json: "
+            "scena/ir/runtime (auto-detected if not specified)."
+        ),
     )
     visualise_parser.add_argument(
         "--output",
@@ -566,11 +577,25 @@ def _handle_visualise(args: argparse.Namespace) -> int:
         
         # Try to generate diagram
         if path.suffix == ".chord":
-            # Parse the Chord source through the frozen ingestion contracts and
-            # render its scena transitions directly (ALPHA-DEMO:2 Priority 4 —
-            # the advertised input is no longer refused). Ingestion failures
-            # surface loudly as errors, never as diagrams (AP-1).
-            diagram = generate_mermaid_from_chord(path)
+            # E-3A (AD-DEMO-AL2-COMPOSITE-01-A1): default view is the canonical
+            # execution plan, single-sourced from the run pathway. scena/ir are
+            # distinct unvalidated authoring-aid views. ir/runtime JSON views
+            # do not apply to .chord input and fail loudly (W2 — no silent
+            # equivalence). Ingestion failures surface loudly as errors, never
+            # as diagrams (AP-1).
+            if args.type in ("ir", "runtime"):
+                print(
+                    f"[error] --type {args.type} applies to exported JSON "
+                    "artifacts only. For .chord input use --type plan (default, "
+                    "canonical execution plan) or --type scena (structural "
+                    "authoring aid).",
+                    file=sys.stderr,
+                )
+                return 1
+            if args.type == "scena":
+                diagram = generate_mermaid_from_chord(path)
+            else:  # plan (default) or auto → canonical execution plan
+                diagram = generate_execution_plan_mermaid(path)
 
             # Output result
             if args.output:
@@ -584,7 +609,15 @@ def _handle_visualise(args: argparse.Namespace) -> int:
         
         # For JSON files, generate diagram
         if path.suffix == ".json":
+            if args.type == "plan":
+                print(
+                    "[error] --type plan requires .chord source. JSON artifacts "
+                    "render --type scena, ir, or runtime (auto-detected by default).",
+                    file=sys.stderr,
+                )
+                return 1
             diagram = generate_mermaid_from_json(path, artifact_type=args.type)
+            diagram = ensure_render_has_nodes(diagram, str(path))
             
             # Output result
             if args.output:

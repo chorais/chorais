@@ -6,8 +6,10 @@
 Identifier:   ALPHA-DEMO
 Name:         Chorais Alpha Demonstration Programme
 Type:         Demonstration, Validation and Adoption Programme
-Status:       OPEN
+Status:       COMPLETE · SUCCESS (2026-11-23, Programme Success Assessment;
+              verbatim: ALPHA-03/AUTHORITY-CLOSURE-ALPHA-03.md)
 Opened:       2026-11-22 (Authority Charter Act; recorded verbatim in programme-charter.md)
+Closed:       2026-11-23 (ALPHA-DEMO:3 Closure Determination + Programme Success Assessment)
 State domain: .fugue/state/ALPHA-DEMO/
 History root: .fugue/history/ALPHA-DEMO/
 ```
@@ -34,13 +36,13 @@ History root: .fugue/history/ALPHA-DEMO/
 |---|---|
 | ALPHA-DEMO:1 | CLOSED 2026-11-22 · PASS (FM-M7) — assessment record: `tests/results/ALPHA-DEMO/ALPHA-01/ALPHA-01-GAP-ASSESSMENT.md` |
 | ALPHA-DEMO:2 | CLOSED 2026-11-23 · PASS (FM-M7 Acceptance and Closure Act) — posture: `tests/results/ALPHA-DEMO/ALPHA-02/AD2-AC-POSTURE-ASSESSMENT.md`; authority strategic determination: "ALPHA-DEMO no longer lacks implementation capability…" — construction → readiness and rehearsal |
-| ALPHA-DEMO:3 | COMMISSIONED 2026-11-23, NOT OPENED — Demonstration Readiness and Rehearsal (commissioning act verbatim: `ALPHA-02/AUTHORITY-COMMISSIONING-ALPHA-03.md`) |
+| ALPHA-DEMO:3 | CLOSED 2026-11-23 · PASS · OBJECTIVE ACHIEVED (FM-M7 Closure Act; AF-3.1…AF-3.6 all PASS; verbatim: `ALPHA-03/AUTHORITY-CLOSURE-ALPHA-03.md`) — E2E rehearsal 2× PASS (BAR MET); WP6 NARRATIVE OBJECTIVE ACHIEVED; C-1 ALPHA-D3 baseline commits pushed; C-2 runbook amendments applied |
 
-Post-:3 successor expectation: ALPHA-DEMO Demonstration Validation Review and Programme Closure Determination (commissioning act).
+**Programme Determination (2026-11-23):** ALPHA-DEMO STATUS COMPLETE · RESULT SUCCESS · METHOD FM-M7 FAST-FUGUE · PROGRAMME OUTCOME ACHIEVED. All eight mandate objectives ACHIEVED. Defining message adopted: "Governed determinism you can watch."
 
-## Successor Expectation
+## Successor Expectation (resolved by the Programme Success Assessment)
 
-At closure the Authority determines whether ECOS remains dormant, ECOS is reactivated, GOV is opened, DX is opened, RC preparation begins, or a successor programme is commissioned (charter §10). The retained recorded lineage ECOS → HITL-4 → GOV → RC (AD-1) is the reference frame for that determination.
+**No successor commissioned.** Any future work is independent follow-on activity, not continuation of ALPHA-DEMO (Authority Successor Considerations): Demonstration Validation and External Delivery; DX Maturation; Presence Experience Expansion; Lattice Distributed-Fabric Evolution; ECOS Reactivation Decisions — none required for ALPHA-DEMO success. Whether ECOS remains dormant, ECOS is reactivated, GOV/DX/RC open, or a successor programme is commissioned (charter §10) remains reserved to recorded Authority acts; the retained lineage ECOS → HITL-4 → GOV → RC (AD-1) is the reference frame for that determination.
 
 ## Programme Principles (summary)
 

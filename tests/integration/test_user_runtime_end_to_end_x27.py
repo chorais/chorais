@@ -6,7 +6,6 @@ import pytest
 from chorais.runtime.user_runtime import (
     SummaryGenerator,
     StructuredOutputGenerator,
-    StoryModeGenerator,
     ErrorReporter,
     ArtifactCollector,
     OperatorViewGenerator,
@@ -53,18 +52,7 @@ class TestFullExecutionPipeline:
         
         json_str = output.render()
         assert "test.chord" in json_str
-        
-        # Generate story
-        story_gen = StoryModeGenerator()
-        story_gen.add_load_step(10.0, {"filename": "test.chord"})
-        story_gen.add_parse_step(5.0, {"nodes": 5})
-        story_gen.add_validate_step(15.0, True, {"valid": True})
-        story_gen.add_route_step(20.0, "route-1", 0.95)
-        story_gen.add_execute_step(100.0, {"result": "OK"})
-        
-        story = story_gen.get_story()
-        assert len(story) == 5
-        
+
         # Collect artifacts
         collector = ArtifactCollector()
         artifacts = collector.create_artifacts(
@@ -123,20 +111,7 @@ class TestFullExecutionPipeline:
         )
         
         assert error.code == "chord.validation.missing_run"
-        
-        # Story with error
-        story_gen = StoryModeGenerator()
-        story_gen.add_load_step(10.0, {})
-        story_gen.add_parse_step(5.0, {})
-        story_gen.add_error_step(
-            phase="validate",
-            error_message="Validation failed",
-            duration_ms=5.0,
-        )
-        
-        story = story_gen.get_story()
-        assert any(step.status == "failure" for step in story)
-    
+
     def test_background_execution_flow(self):
         """Test background execution flow."""
         from chorais.runtime.user_runtime.background_status import BackgroundExecutionStatus
@@ -316,17 +291,7 @@ class TestDataSerialization:
         assert "determinism" in json_str
         assert "governance" in json_str
         assert "routing" in json_str
-    
-    def test_story_serialization(self):
-        """Test serializing story."""
-        story_gen = StoryModeGenerator()
-        story_gen.add_load_step(10.0, {})
-        story_gen.add_execute_step(100.0, {})
-        
-        import json
-        data = story_gen.to_dict()
-        json_str = json.dumps(data)
-        
-        assert "steps" in json_str
-        assert "load" in json_str
-        assert "execute" in json_str
+
+    # test_story_serialization removed with the C11 story-mode archive
+    # (AD-DEMO-AL2-FINAL-CYCLE-01 §3; archived at
+    # archive/DEMO-ALIGNMENT/tests/unit/test_user_runtime_story_mode_x27.py)

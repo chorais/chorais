@@ -66,8 +66,9 @@ Total 4:00 against the 6:30–10:30 slot.
 
 ## 5. AP-1 Annotations (binding)
 
-- Persona confidence and dissent: **persona-reported**, always labelled.
-  - **CORRECTED BY LIVE REHEARSAL (2026-11-23, §8 finding F-1):** on the provider cluster path, the container values displayed are pipeline **defaults** (`confidence=0.5, dissent=False` hardcoded in `cognition/engine/orchestrator.py` `execute_personas_via_provider`), not persona self-reports. Presenting them as "persona-reported confidence" would be an AP-1 violation. Until relabelled, the presenter must describe them as "consensus-weighting confidence (epistemic pipeline value)", and the "Recorded dissent" line only as "no dissent recorded in this run". Relabelling is a wiring-gap disposition for the Authority — not implemented during rehearsal.
+- Persona confidence and dissent: labelled per the F-1 relabelling (below).
+  - **CORRECTED BY LIVE REHEARSAL (2026-11-23, §8 finding F-1):** on the provider cluster path, the container values displayed are pipeline **defaults** (`confidence=0.5, dissent=False` hardcoded in `cognition/engine/orchestrator.py` `execute_personas_via_provider`), not persona self-reports. Presenting them as "persona-reported confidence" would be an AP-1 violation.
+  - **RELABELLING APPLIED (2026-11-24, E-4 Narrative Estate Reconciliation, DEMO-AL:2 Final Cycle):** the interim "until relabelled" presenter instruction is **superseded**. The `/personas` surface now labels confidence as "pipeline defaults — not live governance signals" (F-1 relabelling implemented in `presence/src/routes/personas/+page.svelte`; defaults verified at `orchestrator.py` `execute_personas_via_provider` / `runtime.py`). The presenter should describe confidence as "pipeline defaults (epistemic pipeline value, not a live governance signal)" and the "Recorded dissent" line as "no dissent recorded in this run". Relabelling of the underlying default values themselves remains an authority-owned wiring-gap disposition — data preserved, not recalibrated.
 - Arbitration: labelled `first_non_empty`.
 - No fabricated metrics, decisions, confidence values or telemetry anywhere in the demonstrated path (truthfulness audit dispositions; AC-P33-*, AC-P35-*).
 - The operator dashboard shows real execution events only; no fixture-backed surface may appear in the demonstrated path.

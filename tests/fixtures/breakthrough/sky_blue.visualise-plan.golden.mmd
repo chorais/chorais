@@ -1,0 +1,10 @@
+graph LR
+    %% Execution Plan (canonical, via chord_to_scena lowering) — plan only, not an execution record
+    stage_Start["Start [synthesised scaffold]"]:::synthesised
+    stage_ask_ollama["ask_ollama [lowered]"]:::lowered
+    stage_End["End [synthesised scaffold]"]:::synthesised
+    stage_Start --> stage_ask_ollama
+    stage_ask_ollama --> stage_End
+    classDef lowered fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px
+    classDef synthesised fill:#F5F5F5,stroke:#9E9E9E,stroke-dasharray: 5 5
+    classDef authored fill:#E3F2FD,stroke:#1565C0,stroke-width:2px

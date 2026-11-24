@@ -663,7 +663,24 @@ class DefaultStageExecutor:
     ) -> dict[str, Any]:
         scope = str(binding.get("scope") or "")
         key = str(binding.get("key") or "")
-        value = dict(binding.get("value", {})) if isinstance(binding.get("value"), Mapping) else {"value": binding.get("value")}
+        raw_value = binding.get("value")
+        # ALPHA-DEMO:4 WP3: a value that is itself a binding spec (e.g. an
+        # accumulated-outputs reference from lowered assembly output contracts)
+        # is resolved before the write so memory receives the referenced value,
+        # not the literal spec.
+        if isinstance(raw_value, Mapping) and "source" in raw_value:
+            resolved = self._resolve_binding(
+                raw_value,
+                context=context,
+                state=state,
+                stage_id=stage_id,
+                events=events,
+            )
+            if isinstance(resolved, Mapping) and "__binding_error__" in resolved:
+                return resolved
+            value = dict(resolved) if isinstance(resolved, Mapping) else {"value": resolved}
+        else:
+            value = dict(raw_value) if isinstance(raw_value, Mapping) else {"value": raw_value}
         payload = {"key": key, "value": value}
         return self._memory_operation(
             operation="write",

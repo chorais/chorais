@@ -1,0 +1,157 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.1.1, pluggy-1.6.0 -- /Users/calum.shaw-mackay/dev/chorais/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/calum.shaw-mackay/dev/chorais
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 62 items
+
+tests/unit/test_sutarti_p6_surface_truthfulness_x146.py::TestPluginCatalogueAuthorisation::test_route_is_classified_in_the_canonical_map PASSED [  1%]
+tests/unit/test_sutarti_p6_surface_truthfulness_x146.py::TestPluginCatalogueAuthorisation::test_route_is_published_by_the_policy_surface PASSED [  3%]
+tests/unit/test_sutarti_p6_surface_truthfulness_x146.py::TestPluginCatalogueAuthorisation::test_unauthenticated_catalogue_access_is_401 PASSED [  4%]
+tests/unit/test_sutarti_p6_surface_truthfulness_x146.py::TestPluginCatalogueAuthorisation::test_viewer_read_access_is_200 PASSED [  6%]
+tests/unit/test_sutarti_p6_surface_truthfulness_x146.py::TestPluginCatalogueTruthfulness::test_catalogue_is_derived_exclusively_from_the_plugins_namespace PASSED [  8%]
+tests/unit/test_sutarti_p6_surface_truthfulness_x146.py::TestPluginCatalogueTruthfulness::test_catalogue_carries_the_registry_source_marker PASSED [  9%]
+tests/unit/test_sutarti_p6_surface_truthfulness_x146.py::TestPluginCatalogueTruthfulness::test_catalogue_emits_registry_projection_only PASSED [ 11%]
+tests/unit/test_sutarti_p6_surface_truthfulness_x146.py::TestPluginCatalogueTruthfulness::test_catalogue_entries_match_registry_provenance_fields PASSED [ 12%]
+tests/unit/test_sutarti_p6_surface_truthfulness_x146.py::TestPluginCatalogueTruthfulness::test_per_plugin_detail_capability_is_not_served PASSED [ 14%]
+tests/unit/test_sutarti_p6_surface_truthfulness_x146.py::TestTruthfulUnknownPaths::test_absent_capabilities_are_not_served[/api/runtime/background] PASSED [ 16%]
+tests/unit/test_sutarti_p6_surface_truthfulness_x146.py::TestTruthfulUnknownPaths::test_absent_capabilities_are_not_served[/api/mesh/topology] PASSED [ 17%]
+tests/unit/test_sutarti_p6_surface_truthfulness_x146.py::TestTruthfulUnknownPaths::test_absent_capabilities_are_not_served[/api/mesh/chaos/stats] PASSED [ 19%]
+tests/unit/test_sutarti_p6_surface_truthfulness_x146.py::TestTruthfulUnknownPaths::test_absent_capabilities_return_error_detail_not_payload PASSED [ 20%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestOneAuthority::test_authorisation_mechanism_self_describes PASSED [ 22%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestOneAuthority::test_no_unclassified_operator_route PASSED [ 24%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestOneAuthority::test_declared_requirements_match_the_published_map PASSED [ 25%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestOneAuthority::test_role_store_published_as_configuration_evidence PASSED [ 27%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestRoleResolution::test_default_posture_preserves_operator_authority PASSED [ 29%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestRoleResolution::test_roles_come_from_the_store_not_the_code PASSED [ 30%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestRoleResolution::test_unassigned_subject_cannot_obtain_a_session PASSED [ 32%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestRoleResolution::test_session_is_the_runtime_authority_object PASSED [ 33%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate PASSED [ 35%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_reads_available_to_viewer PASSED [ 37%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestNegativeAuthorisation::test_denial_is_401_vs_403_distinct_properties PASSED [ 38%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestNegativeAuthorisation::test_denied_execute_returns_named_permission PASSED [ 40%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestNegativeAuthorisation::test_denied_shutdown_is_admin_action PASSED [ 41%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestNegativeAuthorisation::test_denied_cluster_proxy_is_execute PASSED [ 43%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestNegativeAuthorisation::test_denied_cluster_topology_is_configure PASSED [ 45%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestNegativeAuthorisation::test_denials_record_effective_roles_not_invented_ones PASSED [ 46%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestLiveSubscriptionAuthorisation::test_subscription_check_engages_for_authenticated_session PASSED [ 48%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestLiveSubscriptionAuthorisation::test_unknown_channel_denied_for_any_session PASSED [ 50%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestLiveSubscriptionAuthorisation::test_executions_channel_is_read_class_for_viewer PASSED [ 51%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestLiveSubscriptionAuthorisation::test_read_channel_subscription_allowed_for_viewer PASSED [ 53%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestLiveSubscriptionAuthorisation::test_unauthenticated_handshake_still_rejected PASSED [ 54%]
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestLiveSubscriptionAuthorisation::test_ws_route_is_classified_in_the_published_map PASSED [ 56%]
+tests/unit/test_sutarti_operator_security_x146.py::TestAuthenticationPlane::test_login_and_authenticated_access PASSED [ 58%]
+tests/unit/test_sutarti_operator_security_x146.py::TestAuthenticationPlane::test_unauthenticated_api_rejected PASSED [ 59%]
+tests/unit/test_sutarti_operator_security_x146.py::TestAuthenticationPlane::test_invalid_credentials_rejected PASSED [ 61%]
+tests/unit/test_sutarti_operator_security_x146.py::TestAuthenticationPlane::test_exempt_paths_reachable_unauthenticated PASSED [ 62%]
+tests/unit/test_sutarti_operator_security_x146.py::TestAuthenticationPlane::test_shutdown_and_proxy_require_auth PASSED [ 64%]
+tests/unit/test_sutarti_operator_security_x146.py::TestAuthenticationPlane::test_logout_revokes_session PASSED [ 66%]
+tests/unit/test_sutarti_operator_security_x146.py::TestAuthenticationPlane::test_security_policy_view_is_auth_gated PASSED [ 67%]
+tests/unit/test_sutarti_operator_security_x146.py::TestSessionModel::test_session_sliding_expiry PASSED [ 69%]
+tests/unit/test_sutarti_operator_security_x146.py::TestSessionModel::test_fingerprint_binding PASSED [ 70%]
+tests/unit/test_sutarti_operator_security_x146.py::TestSessionModel::test_single_session_model_on_the_origin PASSED [ 72%]
+tests/unit/test_sutarti_operator_security_x146.py::TestCsrfModel::test_mutating_requires_csrf PASSED [ 74%]
+tests/unit/test_sutarti_operator_security_x146.py::TestCsrfModel::test_mutating_with_valid_csrf_passes_gate PASSED [ 75%]
+tests/unit/test_sutarti_operator_security_x146.py::TestCsrfModel::test_csrf_lockout PASSED [ 77%]
+tests/unit/test_sutarti_operator_security_x146.py::TestRateLimiting::test_rate_limit_429 PASSED [ 79%]
+tests/unit/test_sutarti_operator_security_x146.py::TestRateLimiting::test_rate_limit_policy_algorithms PASSED [ 80%]
+tests/unit/test_sutarti_operator_security_x146.py::TestRateLimiting::test_unknown_algorithm_fails_loudly PASSED [ 82%]
+tests/unit/test_sutarti_operator_security_x146.py::TestCorsPolicy::test_cors_policy_wildcard_disables_credentials PASSED [ 83%]
+tests/unit/test_sutarti_operator_security_x146.py::TestCorsPolicy::test_strict_policy_schema_fails_loudly PASSED [ 85%]
+tests/unit/test_sutarti_operator_security_x146.py::TestCorsPolicy::test_preflight_answered_before_auth_gate PASSED [ 87%]
+tests/unit/test_sutarti_operator_security_x146.py::test_security_headers_applied PASSED [ 88%]
+tests/unit/test_sutarti_operator_security_x146.py::test_websocket_requires_session[/ws/live] PASSED [ 90%]
+tests/unit/test_sutarti_operator_security_x146.py::test_websocket_requires_session[/ws/presence] PASSED [ 91%]
+tests/unit/test_sutarti_operator_security_x146.py::test_websocket_requires_session[/ws/cluster] PASSED [ 93%]
+tests/unit/test_sutarti_operator_security_x146.py::test_websocket_accepts_authenticated_session PASSED [ 95%]
+tests/unit/test_sutarti_operator_security_x146.py::test_websocket_live_accepts_authenticated_session PASSED [ 96%]
+tests/unit/test_sutarti_operator_security_x146.py::test_app_construction_does_not_generate_credentials PASSED [ 98%]
+tests/unit/test_sutarti_operator_security_x146.py::test_mechanism_catalog_is_nonempty PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+.venv/lib/python3.12/site-packages/starlette/testclient.py:53
+  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+tests/unit/test_sutarti_p6_surface_truthfulness_x146.py: 12 warnings
+tests/unit/test_sutarti_operator_authorisation_x146.py: 23 warnings
+tests/unit/test_sutarti_operator_security_x146.py: 21 warnings
+  /Users/calum.shaw-mackay/dev/chorais/sutarti/web/api.py:351: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+tests/unit/test_sutarti_p6_surface_truthfulness_x146.py: 12 warnings
+tests/unit/test_sutarti_operator_authorisation_x146.py: 23 warnings
+tests/unit/test_sutarti_operator_security_x146.py: 21 warnings
+  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/applications.py:4681: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+tests/unit/test_sutarti_p6_surface_truthfulness_x146.py: 5 warnings
+tests/unit/test_sutarti_operator_authorisation_x146.py: 6 warnings
+tests/unit/test_sutarti_operator_security_x146.py: 41 warnings
+  /Users/calum.shaw-mackay/dev/chorais/sutarti/web/live.py:57: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return datetime.utcnow().isoformat() + "Z"
+
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
+tests/unit/test_sutarti_operator_security_x146.py::TestAuthenticationPlane::test_shutdown_and_proxy_require_auth
+tests/unit/test_sutarti_operator_security_x146.py::TestAuthenticationPlane::test_shutdown_and_proxy_require_auth
+tests/unit/test_sutarti_operator_security_x146.py::TestAuthenticationPlane::test_shutdown_and_proxy_require_auth
+  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:452: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    timestamp=datetime.utcnow().isoformat(),
+
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
+  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:282: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "started_at": datetime.utcnow().isoformat(),
+
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
+  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:307: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    execution_context["completed_at"] = datetime.utcnow().isoformat()
+
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
+tests/unit/test_sutarti_operator_security_x146.py::TestAuthenticationPlane::test_shutdown_and_proxy_require_auth
+  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:228: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self.shutdown_time = datetime.utcnow().isoformat()
+
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
+tests/unit/test_sutarti_operator_security_x146.py::TestAuthenticationPlane::test_shutdown_and_proxy_require_auth
+  /Users/calum.shaw-mackay/dev/chorais/sutarti/web/api.py:808: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "timestamp": datetime.utcnow().isoformat(),
+
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
+  /Users/calum.shaw-mackay/dev/chorais/sutarti/web/api.py:605: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "timestamp": datetime.utcnow().isoformat(),
+
+tests/unit/test_sutarti_operator_authorisation_x146.py: 2 warnings
+tests/unit/test_sutarti_operator_security_x146.py: 24 warnings
+  /Users/calum.shaw-mackay/dev/chorais/sutarti/registry/distributed.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    snapshot_timestamp=datetime.utcnow().isoformat(),
+
+tests/unit/test_sutarti_operator_authorisation_x146.py: 1 warning
+tests/unit/test_sutarti_operator_security_x146.py: 24 warnings
+  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:328: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "timestamp": datetime.utcnow().isoformat(),
+
+tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_reads_available_to_viewer
+  /Users/calum.shaw-mackay/dev/chorais/sutarti/web/api.py:750: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "timestamp": datetime.utcnow().isoformat(),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 62 passed, 232 warnings in 49.25s =======================

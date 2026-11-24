@@ -5,7 +5,11 @@
   import { authStore, checkAuth } from '$lib/stores/auth';
   import Header from '$lib/components/Header.svelte';
   import Sidebar from '$lib/components/Sidebar.svelte';
+  import '../tailwind.css';
   import '../styles/main.scss';
+    import '@fontsource-variable/inter';
+    import '@fontsource-variable/space-grotesk';
+    import '@fontsource-variable/jetbrains-mono';
   
   let isInitializing = true;
   let isPublicPage = false;

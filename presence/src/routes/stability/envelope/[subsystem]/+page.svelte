@@ -14,6 +14,8 @@
   import { page } from '$app/stores';
   import { onMount } from 'svelte';
   import { writable } from 'svelte/store';
+  import { fetchSurfaceState } from '$lib/api/surface';
+  import SurfaceUnknown from '$lib/components/SurfaceUnknown.svelte';
 
   let subsystemName = $page.params.subsystem;
   
@@ -29,12 +31,23 @@
 
   let loading = writable(true);
   let error = writable(null);
+  // Truthful-unknown (DEMO-AL:1-P6-OPEN-01): stability is a DEMO-AL:4 surface —
+  // a 404 from the operator origin renders UNKNOWN, never fabricated state.
+  let unknownReason = writable(null);
 
   onMount(async () => {
     try {
-      const response = await fetch(`/api/stability/envelope/subsystem/${subsystemName}`);
-      const data = await response.json();
-      subsystemDetail.set(data);
+      const state = await fetchSurfaceState(
+        `/api/stability/envelope/subsystem/${subsystemName}`,
+        (payload) => payload
+      );
+      if (state.kind === 'data') {
+        subsystemDetail.set(state.data);
+      } else if (state.kind === 'unknown') {
+        unknownReason.set(state.reason);
+      } else {
+        error.set(state.reason);
+      }
     } catch (e) {
       error.set(e.message);
     } finally {
@@ -55,13 +68,13 @@
   function getMetricColor(status) {
     switch (status) {
       case 'OK':
-        return '#4caf50';
+        return 'var(--success)';
       case 'WARN':
-        return '#ff9800';
+        return 'var(--warning)';
       case 'ERROR':
-        return '#f44336';
+        return 'var(--danger)';
       default:
-        return '#999';
+        return 'var(--structural-steel)';
     }
   }
 
@@ -80,6 +93,12 @@
 
   {#if $loading}
     <div class="loading">Loading subsystem details...</div>
+  {:else if $unknownReason}
+    <SurfaceUnknown
+      title="Stability envelope: {subsystemName}"
+      reason={$unknownReason}
+      detail="Stability capability is scheduled for DEMO-AL:4 (Capability Alignment). No stability web layer is served by the operator origin — no envelope, SLO, drift or consistency state is invented here."
+    />
   {:else if $error}
     <div class="error">Error: {$error}</div>
   {:else}
@@ -188,7 +207,7 @@
           <span>{subsystemName}_latency_p99</span>
           <span>500ms</span>
           <span>280ms</span>
-          <span style="color: #4caf50">✓ 100%</span>
+          <span style="color: var(--success)">✓ 100%</span>
         </div>
       </div>
     </section>
@@ -198,7 +217,7 @@
 <style>
   .subsystem-detail {
     padding: 2rem;
-    background: var(--bg-primary, #fff);
+    background: var(--void-navy);
   }
 
   header {
@@ -207,13 +226,13 @@
 
   header h1 {
     margin: 0;
-    color: var(--text-primary, #000);
+    color: var(--lattice-silver);
   }
 
   .profile {
     margin: 0.5rem 0 0 0;
     font-size: 0.9rem;
-    color: var(--text-secondary, #666);
+    color: var(--structural-steel);
   }
 
   .loading,
@@ -224,8 +243,8 @@
   }
 
   .error {
-    background: #fee;
-    color: #c00;
+    background: rgba(255, 91, 110, 0.08);
+    color: var(--danger);
   }
 
   .status-overview {
@@ -239,29 +258,29 @@
     display: flex;
     flex-direction: column;
     padding: 1rem;
-    background: var(--bg-secondary, #f9f9f9);
+    background: rgba(15, 39, 71, 0.65);
     border-radius: 6px;
-    border: 1px solid var(--border-color, #ddd);
+    border: 1px solid rgba(85, 216, 255, 0.15);
   }
 
   .status-item .label {
     font-size: 0.85rem;
-    color: var(--text-secondary, #666);
+    color: var(--structural-steel);
     margin-bottom: 0.5rem;
   }
 
   .status-item .value {
     font-size: 1.3rem;
     font-weight: bold;
-    color: var(--text-primary, #000);
+    color: var(--lattice-silver);
   }
 
   .value.stable {
-    color: #2e7d32;
+    color: var(--success);
   }
 
   .value.converged {
-    color: #2e7d32;
+    color: var(--success);
   }
 
   .metrics-section {
@@ -273,10 +292,10 @@
   }
 
   .metrics-table {
-    border: 1px solid var(--border-color, #ddd);
+    border: 1px solid rgba(85, 216, 255, 0.15);
     border-radius: 6px;
     overflow: hidden;
-    background: var(--bg-secondary, #f9f9f9);
+    background: rgba(15, 39, 71, 0.65);
   }
 
   .table-header {
@@ -284,9 +303,9 @@
     grid-template-columns: 150px 80px 100px 100px 80px 100px 150px;
     gap: 0;
     padding: 1rem;
-    background: var(--bg-tertiary, #f0f0f0);
+    background: rgba(6, 19, 38, 0.5);
     font-weight: bold;
-    border-bottom: 2px solid var(--border-color, #ddd);
+    border-bottom: 2px solid rgba(85, 216, 255, 0.3);
   }
 
   .table-row {
@@ -294,7 +313,7 @@
     grid-template-columns: 150px 80px 100px 100px 80px 100px 150px;
     gap: 0;
     padding: 1rem;
-    border-bottom: 1px solid var(--border-color, #ddd);
+    border-bottom: 1px solid rgba(85, 216, 255, 0.15);
     align-items: center;
   }
 
@@ -304,17 +323,17 @@
 
   .metric-name {
     font-weight: 500;
-    color: var(--text-primary, #000);
+    color: var(--lattice-silver);
   }
 
   .metric-value {
     text-align: right;
-    color: var(--text-secondary, #666);
+    color: var(--structural-steel);
     font-family: monospace;
   }
 
   .metric-value.current {
-    color: var(--text-primary, #000);
+    color: var(--lattice-silver);
     font-weight: bold;
   }
 
@@ -331,23 +350,23 @@
   }
 
   .badge.OK {
-    background: #e8f5e9;
-    color: #2e7d32;
+    background: rgba(61, 213, 152, 0.08);
+    color: var(--success);
   }
 
   .badge.WARN {
-    background: #fff3e0;
-    color: #f57f17;
+    background: rgba(245, 166, 35, 0.08);
+    color: var(--warning);
   }
 
   .badge.ERROR {
-    background: #ffebee;
-    color: #c62828;
+    background: rgba(255, 91, 110, 0.08);
+    color: var(--danger);
   }
 
   .progress-bar {
     height: 6px;
-    background: #e0e0e0;
+    background: rgba(6, 19, 38, 0.5);
     border-radius: 3px;
     overflow: hidden;
   }
@@ -374,23 +393,23 @@
   .breach-record {
     padding: 1rem;
     border-radius: 6px;
-    border-left: 3px solid;
-    background: var(--bg-secondary, #f9f9f9);
+    border: 1px solid rgba(85, 216, 255, 0.15);
+    background: rgba(15, 39, 71, 0.65);
   }
 
   .breach-record.WARN {
-    border-left-color: #f57f17;
-    background: #fff8e1;
+    border-color: rgba(245, 166, 35, 0.3);
+    background: rgba(245, 166, 35, 0.08);
   }
 
   .breach-record.ERROR {
-    border-left-color: #e65100;
-    background: #ffe0b2;
+    border-color: rgba(245, 166, 35, 0.3);
+    background: rgba(245, 166, 35, 0.08);
   }
 
   .breach-record.CRITICAL {
-    border-left-color: #c62828;
-    background: #ffcdd2;
+    border-color: rgba(255, 91, 110, 0.3);
+    background: rgba(255, 91, 110, 0.08);
   }
 
   .breach-header {
@@ -405,12 +424,12 @@
     padding: 0.2rem 0.5rem;
     border-radius: 3px;
     font-size: 0.85rem;
-    background: rgba(0, 0, 0, 0.1);
+    background: rgba(0, 0, 0, 0.3);
   }
 
   .timestamp {
     font-size: 0.85rem;
-    color: var(--text-secondary, #666);
+    color: var(--structural-steel);
     font-weight: normal;
   }
 
@@ -418,7 +437,7 @@
     display: flex;
     gap: 1rem;
     font-size: 0.9rem;
-    color: var(--text-secondary, #666);
+    color: var(--structural-steel);
     margin-bottom: 0.5rem;
     font-family: monospace;
   }
@@ -432,10 +451,10 @@
   .action-tag {
     display: inline-block;
     padding: 0.2rem 0.5rem;
-    background: rgba(0, 0, 0, 0.1);
+    background: rgba(0, 0, 0, 0.3);
     border-radius: 3px;
     font-size: 0.8rem;
-    color: var(--text-secondary, #666);
+    color: var(--structural-steel);
   }
 
   .drift-section,
@@ -451,9 +470,9 @@
   .drift-summary,
   .slo-card {
     padding: 1rem;
-    background: var(--bg-secondary, #f9f9f9);
+    background: rgba(15, 39, 71, 0.65);
     border-radius: 6px;
-    border: 1px solid var(--border-color, #ddd);
+    border: 1px solid rgba(85, 216, 255, 0.15);
   }
 
   .slo-item {
@@ -461,7 +480,7 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
     padding: 1rem 0;
-    border-bottom: 1px solid var(--border-color, #ddd);
+    border-bottom: 1px solid rgba(85, 216, 255, 0.15);
   }
 
   .slo-item:last-child {
@@ -470,6 +489,6 @@
 
   .slo-item .label {
     font-weight: bold;
-    color: var(--text-secondary, #666);
+    color: var(--structural-steel);
   }
 </style>

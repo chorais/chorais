@@ -33,6 +33,7 @@ Real provider latency makes both visible during demonstration.
 from __future__ import annotations
 
 import asyncio
+import json
 import re
 from datetime import datetime
 from pathlib import Path
@@ -129,6 +130,36 @@ class SutartiLiveBridge:
                     }
                 )
         return artifacts
+
+    def get_artifact(self, name: str) -> Optional[dict[str, Any]]:
+        """Load a single persisted trace artefact's content.
+
+        Returns ``None`` when the name is unsafe (path traversal, no
+        ``.json`` suffix) or the file does not exist — never fabricated
+        content (AP-1).
+        """
+        if not name or Path(name).name != name or not name.endswith(".json"):
+            return None
+        path = (self.artifacts_dir / name).resolve()
+        try:
+            path.relative_to(self.artifacts_dir.resolve())
+        except ValueError:
+            return None
+        if not path.is_file():
+            return None
+        try:
+            content = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+        stat = path.stat()
+        return {
+            "id": path.stem,
+            "name": path.name,
+            "created_at": datetime.utcfromtimestamp(stat.st_mtime).isoformat()
+            + "Z",
+            "size": stat.st_size,
+            "content": content,
+        }
 
     async def publish_runtime_summary(self) -> None:
         await self.feed.broadcast_event(

@@ -2,6 +2,7 @@
   import { page } from '$app/stores';
   import { getPlugin, getPluginComponent } from '$lib/plugins/registry';
   import { getLiveClient, type LiveEvent, type ConnectionState } from '$lib/api/live';
+  import SurfaceUnknown from '$lib/components/SurfaceUnknown.svelte';
   import type { SvelteComponent } from 'svelte';
   
   let pluginName: string = '';
@@ -10,6 +11,10 @@
   let isStale = false;
   let staleTimeout: number | null = null;
   let error: string | null = null;
+  // Truthful-unknown detail surface (P6-AC-1/P6-AC-3): catalogue-only plugin
+  // or plugin absent from the registry catalogue. Not an error — the detail
+  // capability is simply not served by the operator origin.
+  let unknownReason: string | null = null;
   
   $: if ($page.params.plugin) {
     pluginName = $page.params.plugin;
@@ -19,18 +24,22 @@
   async function loadPlugin() {
     try {
       error = null;
+      unknownReason = null;
+      pluginComponent = null;
       
       // Get plugin metadata
       const plugin = getPlugin(pluginName);
       if (!plugin) {
-        error = `Plugin not found: ${pluginName}`;
+        unknownReason = `${pluginName} is not present in the operator origin's plugin catalogue`;
         return;
       }
       
       // Find matching page for this plugin
       const pages = plugin.ui.pages || [];
       if (pages.length === 0) {
-        error = `Plugin has no pages defined`;
+        // Registry-derived catalogue entry: registered, but exposes no UI
+        // capability. The detail surface does not exist — none is invented.
+        unknownReason = `${pluginName} is catalogue-only (registry-derived, no UI capability served by the operator origin)`;
         return;
       }
       
@@ -105,7 +114,13 @@
     </div>
   </div>
   
-  {#if error}
+  {#if unknownReason}
+    <SurfaceUnknown
+      title="Plugin detail surface"
+      reason={unknownReason}
+      detail="This plugin is known to the registry but its detail capability is not served by the operator origin. No detail surface exists here — none is invented."
+    />
+  {:else if error}
     <div class="error-panel">
       <div class="error-icon">⚠️</div>
       <div class="error-message">{error}</div>

@@ -38,19 +38,9 @@ export async function getMe() {
   return response.json();
 }
 
-export function getOAuthLoginUrl(provider: 'microsoft' | 'google') {
-  return `/auth/login/${provider}`;
-}
-
-export async function startOAuthFlow(provider: 'microsoft' | 'google') {
-  const response = await fetch(`/auth/login/${provider}`, {
-    credentials: 'include'
-  });
-  
-  if (!response.ok) {
-    throw new Error(`OAuth flow failed: ${response.statusText}`);
-  }
-  
-  const data = await response.json();
-  return data.redirect_url;
-}
+// OAuth front-end residue removed under AD-DEMO-AL2-COMPOSITE-01 ruling Q5
+// (REMOVE USER-FACING RESIDUE / ARCHIVE). The origin does not serve
+// /auth/login/{microsoft|google}; the original client, including the dormant
+// OAuth functions, is archived at
+// archive/DEMO-ALIGNMENT/presence/src/lib/api/auth.ts. Backend OAuth
+// capability is preserved unchanged per AD-P7-REVIEW-01 ruling D-A.

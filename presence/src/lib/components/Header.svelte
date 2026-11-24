@@ -24,11 +24,13 @@
       <img src="/logo.png" alt="Chorais" class="logo" />
       <h1>Chorais</h1>
     </div>
-    
+
     <div class="user-section">
       {#if $authStore.isAuthenticated && $authStore.user}
         <span class="user-email">{$authStore.user.email}</span>
-        <span class="user-roles">({$authStore.user.roles.join(', ')})</span>
+        {#each $authStore.user.roles ?? [] as role}
+          <span class="role-chip" class:authority={role === 'admin'}>{role}</span>
+        {/each}
         <button 
           class="logout-btn"
           on:click={handleLogout}
@@ -44,14 +46,13 @@
 </header>
 
 <style lang="scss">
-  
   header {
-    background-color: $color-white;
+    background-color: rgba($color-background, 0.85);
     border-bottom: 1px solid $color-border;
-    padding: $spacing-md $spacing-lg;
-    box-shadow: $shadow-sm;
+    padding: $spacing-sm $spacing-lg;
+    backdrop-filter: blur(20px);
   }
-  
+
   .header-container {
     display: flex;
     justify-content: space-between;
@@ -59,56 +60,78 @@
     max-width: 100%;
     margin: 0 auto;
   }
-  
+
   .logo-section {
     display: flex;
     align-items: center;
     gap: $spacing-md;
-    
+
     .logo {
-      height: 40px;
+      height: 32px;
       width: auto;
     }
-    
+
     h1 {
       margin: 0;
-      font-size: 1.5rem;
-      color: $color-primary;
+      font-family: $font-family-display;
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: $color-heading;
     }
   }
-  
+
   .user-section {
     display: flex;
     align-items: center;
     gap: $spacing-md;
-    
+
     .user-email {
-      font-weight: 500;
-      color: $color-text;
-    }
-    
-    .user-roles {
-      font-size: 0.875rem;
+      font-family: $font-family-mono;
+      font-size: 0.8125rem;
       color: $color-text-muted;
     }
-  }
-  
-  .logout-btn {
-    background-color: $color-primary;
-    color: $color-white;
-    border: none;
-    padding: $spacing-sm $spacing-md;
-    border-radius: $radius-md;
-    font-size: 0.875rem;
-    cursor: pointer;
-    transition: $transition-base;
-    
-    &:hover:not(:disabled) {
-      background-color: $color-primary-dark;
+
+    .role-chip {
+      font-family: $font-family-mono;
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: $color-interactive;
+      padding: 0.125rem $spacing-sm;
+      border: 1px solid rgba($color-interactive, 0.25);
+      border-radius: 999px;
+      background: rgba($color-interactive, 0.06);
+
+      &.authority {
+        color: $color-authority;
+        border-color: rgba($color-authority, 0.35);
+        background: rgba($color-authority, 0.08);
+      }
     }
-    
+  }
+
+  .logout-btn {
+    background: transparent;
+    color: $color-text-muted;
+    border: 1px solid $color-border;
+    padding: $spacing-xs $spacing-md;
+    border-radius: $radius-md;
+    font-size: 0.8125rem;
+    font-family: $font-family-base;
+    cursor: pointer;
+    transition: color $duration-fast $ease-out-expo,
+                border-color $duration-fast $ease-out-expo,
+                box-shadow $duration-fast $ease-out-expo;
+
+    &:hover:not(:disabled) {
+      color: $color-interactive;
+      border-color: rgba($color-interactive, 0.4);
+      box-shadow: $glow-cyan;
+    }
+
     &:disabled {
-      opacity: 0.6;
+      opacity: 0.5;
       cursor: not-allowed;
     }
   }

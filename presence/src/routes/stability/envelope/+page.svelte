@@ -12,6 +12,8 @@
 <script>
   import { onMount } from 'svelte';
   import { writable } from 'svelte/store';
+  import { fetchSurfaceState } from '$lib/api/surface';
+  import SurfaceUnknown from '$lib/components/SurfaceUnknown.svelte';
 
   let envelopeStatus = writable({
     timestamp: '',
@@ -24,12 +26,23 @@
 
   let loading = writable(true);
   let error = writable(null);
+  // Truthful-unknown (DEMO-AL:1-P6-OPEN-01): stability is a DEMO-AL:4 surface —
+  // a 404 from the operator origin renders UNKNOWN, never fabricated state.
+  let unknownReason = writable(null);
 
   onMount(async () => {
     try {
-      const response = await fetch('/api/stability/envelope/status');
-      const data = await response.json();
-      envelopeStatus.set(data);
+      const state = await fetchSurfaceState(
+        '/api/stability/envelope/status',
+        (payload) => payload
+      );
+      if (state.kind === 'data') {
+        envelopeStatus.set(state.data);
+      } else if (state.kind === 'unknown') {
+        unknownReason.set(state.reason);
+      } else {
+        error.set(state.reason);
+      }
     } catch (e) {
       error.set(e.message);
     } finally {
@@ -78,6 +91,12 @@
 
   {#if $loading}
     <div class="loading">Loading envelope status...</div>
+  {:else if $unknownReason}
+    <SurfaceUnknown
+      title="Stability envelope"
+      reason={$unknownReason}
+      detail="Stability capability is scheduled for DEMO-AL:4 (Capability Alignment). No stability web layer is served by the operator origin — no envelope, SLO, drift or consistency state is invented here."
+    />
   {:else if $error}
     <div class="error">Error: {$error}</div>
   {:else}
@@ -149,7 +168,7 @@
 <style>
   .envelope-dashboard {
     padding: 2rem;
-    background: var(--bg-primary, #fff);
+    background: var(--void-navy);
   }
 
   header {
@@ -158,13 +177,13 @@
 
   header h1 {
     margin: 0;
-    color: var(--text-primary, #000);
+    color: var(--lattice-silver);
   }
 
   .timestamp {
     margin: 0.5rem 0 0 0;
     font-size: 0.9rem;
-    color: var(--text-secondary, #666);
+    color: var(--structural-steel);
   }
 
   .loading,
@@ -175,18 +194,18 @@
   }
 
   .error {
-    background: #fee;
-    color: #c00;
+    background: rgba(255, 91, 110, 0.08);
+    color: var(--danger);
   }
 
   .health-card {
     display: flex;
     gap: 2rem;
     padding: 1.5rem;
-    background: var(--bg-secondary, #f9f9f9);
+    background: rgba(15, 39, 71, 0.65);
     border-radius: 8px;
     margin-bottom: 2rem;
-    border: 2px solid var(--border-color, #ddd);
+    border: 2px solid rgba(85, 216, 255, 0.3);
   }
 
   .health-indicator {
@@ -201,23 +220,23 @@
   }
 
   .health-indicator.OK {
-    background: #e8f5e9;
-    color: #2e7d32;
+    background: rgba(61, 213, 152, 0.08);
+    color: var(--success);
   }
 
   .health-indicator.WARN {
-    background: #fff3e0;
-    color: #f57f17;
+    background: rgba(245, 166, 35, 0.08);
+    color: var(--warning);
   }
 
   .health-indicator.ERROR {
-    background: #ffe0b2;
-    color: #e65100;
+    background: rgba(245, 166, 35, 0.08);
+    color: var(--warning);
   }
 
   .health-indicator.CRITICAL {
-    background: #ffebee;
-    color: #c62828;
+    background: rgba(255, 91, 110, 0.08);
+    color: var(--danger);
   }
 
   .health-indicator .icon {
@@ -242,14 +261,14 @@
 
   .metric .label {
     font-size: 0.9rem;
-    color: var(--text-secondary, #666);
+    color: var(--structural-steel);
     margin-bottom: 0.3rem;
   }
 
   .metric .value {
     font-size: 1.5rem;
     font-weight: bold;
-    color: var(--text-primary, #000);
+    color: var(--lattice-silver);
   }
 
   .subsystems {
@@ -258,7 +277,7 @@
 
   .subsystems h2 {
     margin: 0 0 1rem 0;
-    color: var(--text-primary, #000);
+    color: var(--lattice-silver);
   }
 
   .subsystem-grid {
@@ -270,35 +289,39 @@
   .subsystem-card {
     padding: 1.5rem;
     border-radius: 8px;
-    border: 1px solid var(--border-color, #ddd);
-    background: var(--bg-secondary, #f9f9f9);
+    border: 1px solid rgba(85, 216, 255, 0.15);
+    background: rgba(15, 39, 71, 0.65);
     transition: all 0.2s;
   }
 
   .subsystem-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   }
 
   .subsystem-card h3 {
     margin: 0 0 1rem 0;
-    color: var(--text-primary, #000);
+    color: var(--lattice-silver);
   }
 
   .subsystem-card.OK {
-    border-left: 4px solid #2e7d32;
+    border: 1px solid rgba(61, 213, 152, 0.3);
+    background: rgba(61, 213, 152, 0.08);
   }
 
   .subsystem-card.WARN {
-    border-left: 4px solid #f57f17;
+    border: 1px solid rgba(245, 166, 35, 0.3);
+    background: rgba(245, 166, 35, 0.08);
   }
 
   .subsystem-card.ERROR {
-    border-left: 4px solid #e65100;
+    border: 1px solid rgba(245, 166, 35, 0.3);
+    background: rgba(245, 166, 35, 0.08);
   }
 
   .subsystem-card.CRITICAL {
-    border-left: 4px solid #c62828;
+    border: 1px solid rgba(255, 91, 110, 0.3);
+    background: rgba(255, 91, 110, 0.08);
   }
 
   .status-badge {
@@ -312,13 +335,13 @@
 
   .metrics-mini {
     font-size: 0.9rem;
-    color: var(--text-secondary, #666);
+    color: var(--structural-steel);
     margin-bottom: 1rem;
     line-height: 1.6;
   }
 
   .subsystem-card a {
-    color: var(--accent-color, #1976d2);
+    color: var(--chorais-cyan);
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
@@ -334,7 +357,7 @@
 
   .recent-breaches h2 {
     margin: 0 0 1rem 0;
-    color: var(--text-primary, #000);
+    color: var(--lattice-silver);
   }
 
   .breach-list {
@@ -346,23 +369,23 @@
   .breach-item {
     padding: 1rem;
     border-radius: 6px;
-    border-left: 3px solid;
-    background: var(--bg-secondary, #f9f9f9);
+    border: 1px solid rgba(85, 216, 255, 0.15);
+    background: rgba(15, 39, 71, 0.65);
   }
 
   .breach-item.WARN {
-    border-left-color: #f57f17;
-    background: #fff8e1;
+    border-color: rgba(245, 166, 35, 0.3);
+    background: rgba(245, 166, 35, 0.08);
   }
 
   .breach-item.ERROR {
-    border-left-color: #e65100;
-    background: #ffe0b2;
+    border-color: rgba(245, 166, 35, 0.3);
+    background: rgba(245, 166, 35, 0.08);
   }
 
   .breach-item.CRITICAL {
-    border-left-color: #c62828;
-    background: #ffcdd2;
+    border-color: rgba(255, 91, 110, 0.3);
+    background: rgba(255, 91, 110, 0.08);
   }
 
   .breach-header {
@@ -373,11 +396,11 @@
   }
 
   .breach-header .subsystem {
-    color: var(--text-primary, #000);
+    color: var(--lattice-silver);
   }
 
   .breach-header .metric {
-    color: var(--text-secondary, #666);
+    color: var(--structural-steel);
     font-weight: normal;
   }
 
@@ -385,7 +408,7 @@
     display: flex;
     gap: 1.5rem;
     font-size: 0.9rem;
-    color: var(--text-secondary, #666);
+    color: var(--structural-steel);
   }
 
   .timestamp {

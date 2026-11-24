@@ -7,7 +7,7 @@ import json
 
 import argparse
 import sys
-from typing import Sequence
+from typing import Mapping, Sequence
 
 from chorais.runtime.runtime_classes import to_canonical_dict
 
@@ -175,6 +175,15 @@ def run_pipeline(
             reporter.success("pipeline completed")
         else:
             reporter.report_run_result(canonical_runtime)
+            # Truthful run-mode exit (ALPHA-DEMO:4 FAT-1): a runtime result
+            # whose status is error must fail the command, not exit 0.
+            # execute_runtime may return either the RuntimeResult mapping or
+            # an execution envelope wrapping it under "runtime_result".
+            runtime_payload = canonical_runtime.get("runtime_result")
+            if not isinstance(runtime_payload, Mapping):
+                runtime_payload = canonical_runtime
+            if str(runtime_payload.get("status") or "") == "error":
+                return 1
 
         return 0
     except Exception as exc:

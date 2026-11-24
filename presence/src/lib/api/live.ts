@@ -267,6 +267,13 @@ class LiveClient {
           credentials: 'include'
         });
 
+        if (response.status === 204) {
+          // No real event on the channel yet (AP-1: never fabricated) —
+          // an empty 204 body is not JSON, so don't try to parse it.
+          this.updateStatus(this.statusValue.state, this.statusValue.reconnectAttempts);
+          return;
+        }
+
         if (!response.ok) {
           console.error(`Polling failed for ${channel}: ${response.statusText}`);
           return;

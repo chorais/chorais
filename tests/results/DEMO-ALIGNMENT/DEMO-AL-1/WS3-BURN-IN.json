@@ -1,0 +1,169 @@
+{
+  "directive": "DEMO-AL:1-WS3-BURN-IN-01",
+  "work_stream": "WS-3",
+  "tranche": "DEMO-AL:1",
+  "generated_at": "2026-11-24T11:15:18.051750+00:00",
+  "result": "20/20",
+  "checks": [
+    {
+      "check": "BI3-1-LOGIN-200",
+      "objective": "BI3-1 (positive authorisation path)",
+      "expected": "POST /auth/login -> 200 {status: ok}",
+      "observed": "POST /auth/login -> 200; status=ok",
+      "passed": true,
+      "at": "2026-11-24T11:15:16.859466+00:00"
+    },
+    {
+      "check": "BI3-1-ROLE-RESOLUTION",
+      "objective": "BI3-1 (role resolution)",
+      "expected": "roles resolved from the RoleManager (default store: admin -> [admin])",
+      "observed": "login user.user_id=admin; roles=['admin']",
+      "passed": true,
+      "at": "2026-11-24T11:15:16.859491+00:00"
+    },
+    {
+      "check": "BI3-1-SESSION",
+      "objective": "BI3-1 (session creation evidence)",
+      "expected": "session cookie authenticates /auth/me -> 200; ONE cookie model",
+      "observed": "GET /auth/me -> 200; cookies=['csrf_token', 'session_id']",
+      "passed": true,
+      "at": "2026-11-24T11:15:16.860220+00:00"
+    },
+    {
+      "check": "BI3-1-RUNTIME-ACCESS",
+      "objective": "BI3-1 (authorised runtime access)",
+      "expected": "authenticated session reaches governed READ -> 200",
+      "observed": "GET /api/runtime/summary -> 200",
+      "passed": true,
+      "at": "2026-11-24T11:15:16.860917+00:00"
+    },
+    {
+      "check": "BI3-2-SUMMARY",
+      "objective": "BI3-2 (runtime summary)",
+      "expected": "GET /api/runtime/summary -> 200 (READ)",
+      "observed": "GET /api/runtime/summary -> 200; node_id=sutarti-ws3-burnin-primary",
+      "passed": true,
+      "at": "2026-11-24T11:15:16.861440+00:00"
+    },
+    {
+      "check": "BI3-2-PRESENCE",
+      "objective": "BI3-2 (presence status)",
+      "expected": "GET /api/presence -> 200 (READ)",
+      "observed": "GET /api/presence -> 200",
+      "passed": true,
+      "at": "2026-11-24T11:15:16.862031+00:00"
+    },
+    {
+      "check": "BI3-2-OBSERVABILITY",
+      "objective": "BI3-2 (observability endpoints)",
+      "expected": "GET /api/presence/observability -> 200 (READ)",
+      "observed": "GET /api/presence/observability -> 200",
+      "passed": true,
+      "at": "2026-11-24T11:15:16.862548+00:00"
+    },
+    {
+      "check": "BI3-3-WS-UPGRADE",
+      "objective": "BI3-3 (authenticated connection + successful upgrade)",
+      "expected": "authenticated /ws/live handshake upgraded (101)",
+      "observed": "/ws/live with session cookie -> upgraded",
+      "passed": true,
+      "at": "2026-11-24T11:15:17.096984+00:00"
+    },
+    {
+      "check": "BI3-3-EXEC-EVENT",
+      "objective": "BI3-3 (execution event visibility \u2014 `executions` channel)",
+      "expected": "live frame type=executions with the real execution identity",
+      "observed": "POST /api/execute -> exec_id=exec-0; frame={'type': 'executions', 'data': {'exec_id': 'exec-0', 'phase': 'started', 'node_id': 'sutarti-ws3-burnin-primar",
+      "passed": true,
+      "at": "2026-11-24T11:15:17.097006+00:00"
+    },
+    {
+      "check": "BI3-3-POLL",
+      "objective": "BI3-3 (execution event visibility \u2014 polling fallback)",
+      "expected": "GET /api/live/executions -> 200 with the real completed event (trace hash present)",
+      "observed": "GET /api/live/executions -> 200; phase=completed; exec_id=exec-0; trace_hash=present",
+      "passed": true,
+      "at": "2026-11-24T11:15:17.097694+00:00"
+    },
+    {
+      "check": "BI3-4-POLICY-200",
+      "objective": "BI3-4 (security policy observability)",
+      "expected": "GET /api/security/policy -> 200 for the authenticated operator",
+      "observed": "GET /api/security/policy -> 200",
+      "passed": true,
+      "at": "2026-11-24T11:15:17.098297+00:00"
+    },
+    {
+      "check": "BI3-4-MECH",
+      "objective": "BI3-4 (authentication + authorisation + active mechanisms)",
+      "expected": "mechanisms include authentication AND authorisation; every mechanism traced",
+      "observed": "mechanisms=['authentication', 'authorisation', 'cors', 'csrf', 'destructive_endpoint_protection', 'rate_limiting', 'security_headers', 'session', 'websocket_handshake_auth']; all_traced=True",
+      "passed": true,
+      "at": "2026-11-24T11:15:17.098310+00:00"
+    },
+    {
+      "check": "BI3-4-ROUTE-MAP",
+      "objective": "BI3-4 (permission mapping)",
+      "expected": "published route_permissions classify EXECUTE/CONFIGURE/ADMIN_ACTION per authority Ruling 2",
+      "observed": "POST /api/execute=execute; POST /api/cluster/proxy=execute; POST /api/cluster/join=configure; POST /api/shutdown=admin_action",
+      "passed": true,
+      "at": "2026-11-24T11:15:17.098317+00:00"
+    },
+    {
+      "check": "BI3-4-ROLE-STORE",
+      "objective": "BI3-4 (role posture as data)",
+      "expected": "role_store published with deny_by_default and resolved assignments",
+      "observed": "role_store.deny_by_default=True; assignments={'admin': ['admin']}",
+      "passed": true,
+      "at": "2026-11-24T11:15:17.098325+00:00"
+    },
+    {
+      "check": "BI3-6-RUNTIME-200",
+      "objective": "BI3-6 (WS-1 operational confidence; \u00a714 walkthrough)",
+      "expected": "GET /api/runtime/* -> 200 under the session",
+      "observed": "GET /api/runtime/artifacts -> 200",
+      "passed": true,
+      "at": "2026-11-24T11:15:17.098830+00:00"
+    },
+    {
+      "check": "BI3-5-AUTHENTICATED",
+      "objective": "BI3-5 (authenticated subject exists)",
+      "expected": "test subject authenticates: GET /auth/me -> 200",
+      "observed": "GET /auth/me -> 200",
+      "passed": true,
+      "at": "2026-11-24T11:15:17.849314+00:00"
+    },
+    {
+      "check": "BI3-5-EXECUTE-403",
+      "objective": "BI3-5 + WS3-AC-7 (negative authorisation, EXECUTE)",
+      "expected": "403 with named required permission, granted set and effective roles",
+      "observed": "POST /api/execute (viewer, governed CSRF) -> 403; required=execute; granted=['monitor', 'read']; roles=['viewer']",
+      "passed": true,
+      "at": "2026-11-24T11:15:17.850281+00:00"
+    },
+    {
+      "check": "BI3-5-CONFIGURE-403",
+      "objective": "BI3-5 + WS3-AC-7 (negative authorisation, CONFIGURE)",
+      "expected": "403 naming the `configure` permission for topology mutation",
+      "observed": "POST /api/cluster/join (viewer, governed CSRF) -> 403; required=configure",
+      "passed": true,
+      "at": "2026-11-24T11:15:17.851021+00:00"
+    },
+    {
+      "check": "BI3-5-ADMIN-403",
+      "objective": "BI3-5 + WS3-AC-7 (negative authorisation, ADMIN_ACTION)",
+      "expected": "403 naming the `admin_action` permission for shutdown",
+      "observed": "POST /api/shutdown (viewer, governed CSRF) -> 403; required=admin_action",
+      "passed": true,
+      "at": "2026-11-24T11:15:17.851709+00:00"
+    },
+    {
+      "check": "BI3-5-401-VS-403",
+      "objective": "BI3-5 (property distinction)",
+      "expected": "unauthenticated -> 401 (WS-1); authenticated without authority on an unpermitted class -> 403 (WS-3); permitted READ stays 200",
+      "observed": "GET /api/runtime/summary unauthenticated -> 401; viewer -> 200",
+      "passed": true,
+      "at": "2026-11-24T11:15:17.852584+00:00"
+    }
+  ]
+}

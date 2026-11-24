@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { fetchSurfaceState, type SurfaceState } from '$lib/api/surface';
+	import SurfaceUnknown from '$lib/components/SurfaceUnknown.svelte';
 	
 	interface DriftStat {
 		severity: 'critical' | 'error' | 'warning' | 'info';
@@ -42,6 +44,9 @@
 	let dashboard: DriftDashboardData | null = null;
 	let loading = true;
 	let error: string | null = null;
+	// Truthful-unknown (DEMO-AL:1-P6-OPEN-01): stability is a DEMO-AL:4 surface —
+	// a 404 from the operator origin renders UNKNOWN, never fabricated state.
+	let unknownReason: string | null = null;
 	
 	const severityColors = {
 		critical: 'text-red-600 bg-red-50',
@@ -59,12 +64,20 @@
 	
 	onMount(async () => {
 		try {
-			const response = await fetch('/api/stability/drift/dashboard');
-			if (!response.ok) throw new Error('Failed to fetch drift dashboard');
-			dashboard = await response.json();
-			loading = false;
+			const state: SurfaceState<DriftDashboardData> = await fetchSurfaceState<DriftDashboardData>(
+				'/api/stability/drift/dashboard',
+				(payload) => payload as DriftDashboardData
+			);
+			if (state.kind === 'data') {
+				dashboard = state.data;
+			} else if (state.kind === 'unknown') {
+				unknownReason = state.reason;
+			} else {
+				error = state.reason;
+			}
 		} catch (e) {
 			error = e instanceof Error ? e.message : 'Unknown error';
+		} finally {
 			loading = false;
 		}
 	});
@@ -90,6 +103,12 @@
 		<div class="flex items-center justify-center py-12">
 			<div class="text-gray-500">Loading drift detection data...</div>
 		</div>
+	{:else if unknownReason}
+		<SurfaceUnknown
+			title="Drift detection"
+			reason={unknownReason}
+			detail="Stability capability is scheduled for DEMO-AL:4 (Capability Alignment). No stability web layer is served by the operator origin — no envelope, SLO, drift or consistency state is invented here."
+		/>
 	{:else if error}
 		<div class="bg-red-50 border border-red-200 rounded-lg p-4 text-red-800">
 			<p class="font-semibold">Error</p>
@@ -235,6 +254,6 @@
 
 <style>
 	:global(body) {
-		background-color: #f9fafb;
+		background-color: var(--void-navy);
 	}
 </style>

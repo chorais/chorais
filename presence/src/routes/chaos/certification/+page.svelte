@@ -1,10 +1,15 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { ChaosAdapter, ChaosSeverity, ChaosStatus, type ChaosScenario } from '$lib/chaos/adapter';
+  import { SurfaceHttpError } from '$lib/api/surface';
+  import SurfaceUnknown from '$lib/components/SurfaceUnknown.svelte';
 
   let scenarios: ChaosScenario[] = [];
   let loading = true;
   let error: string | null = null;
+  // Truthful-unknown (DEMO-AL:1-P6-OPEN-01; P6-AC-1, P6-AC-3): chaos is a
+  // DEMO-AL:4 surface — Truthful Unknown only. A 404 renders UNKNOWN.
+  let unknownReason: string | null = null;
   let creating = false;
   let createError: string | null = null;
   let certName = '';
@@ -17,7 +22,11 @@
     try {
       scenarios = await ChaosAdapter.getScenariosByType('certification');
     } catch (err) {
-      error = err instanceof Error ? err.message : 'Failed to load certification chaos scenarios';
+      if (err instanceof SurfaceHttpError && err.status === 404) {
+        unknownReason = '/api/mesh/chaos/scenarios is not served by the operator origin';
+      } else {
+        error = err instanceof Error ? err.message : 'Failed to load certification chaos scenarios';
+      }
     } finally {
       loading = false;
     }
@@ -168,6 +177,12 @@
       <div class="text-center py-12">
         <p class="text-gray-600">Loading certification chaos scenarios...</p>
       </div>
+    {:else if unknownReason}
+      <SurfaceUnknown
+        title="Certification chaos scenarios"
+        reason={unknownReason}
+        detail="Chaos capability is scheduled for DEMO-AL:4 (Capability Alignment) and is not served by the operator origin. No scenarios, results or statistics are invented here."
+      />
     {:else if scenarios.length === 0}
       <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center text-gray-600">
         No certification chaos scenarios yet

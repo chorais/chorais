@@ -119,12 +119,13 @@ These notes exist so that no presenter can accidentally over-claim under live co
 
 ### 4.1 Persona confidence and dissent — PIPELINE DEFAULTS (F-1 disposition: relabel, disclose, preserve)
 
-The explanation panel's confidence and dissent values on the provider congregation path are **pipeline defaults** (`confidence=0.5`, `dissent=False`, hardcoded in `cognition/engine/orchestrator.py` `execute_personas_via_provider`) — **not** persona self-reports and **not** model-calibrated confidence.
+The explanation panel's confidence and dissent values on the provider congregation path are **pipeline defaults** (`confidence=0.5`, `dissent=False`, hardcoded in `cognition/engine/orchestrator.py` — `_execute_personas` (:500) and `execute_personas_via_provider` (:623); the single-persona path carries its own default, `confidence=1.0`, in `cognition/engine/runtime.py` `execute_persona_only` (:150)) — **not** persona self-reports and **not** model-calibrated confidence. *(Locator widened 2026-11-24 under DEMO-AL:2 E-4 after verifying all three hardcoded sites in the repository.)*
 
 - **Never say:** "each persona rated its own confidence" / "the ethicist is 50% confident".
 - **Sanctioned phrasing:** "the consensus weighting the pipeline recorded" and, for dissent: "no dissent was recorded in this run".
 - **The truthful strength of this beat is elsewhere:** the consensus ranking is genuinely derived (deterministic epistemic scores × cluster effective weights) and reproducible — anchor there.
 - No recalibration, redesign or rebuild is authorised in :3 (Authority disposition F-1). The panel relabelling remains a wiring-gap disposition owned by the Authority.
+- **Amendment (2026-11-24, DEMO-AL:2 E-4 under AD-DEMO-AL2-FINAL-CYCLE-01 §5):** the relabel-and-disclose half of this disposition is now applied on the `/personas` operator surface (`presence/src/routes/personas/+page.svelte`) — the fields read "Confidence (pipeline default)" / "Dissent (pipeline default)" with a visible disclosure that they are pipeline defaults, not live governance signals or persona self-reports. Data and behaviour are preserved; only presentation changed. The edit is an uncommitted working-tree change (commit happens under separate authority). Recalibration of the underlying default values remains unauthorised and unimplemented.
 
 ### 4.2 Arbitration — `first_non_empty`, labelled
 
