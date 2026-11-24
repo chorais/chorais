@@ -459,3 +459,114 @@ Closure findings CF-1..CF-6 CONFIRMED (truthfulness, authority alignment, archiv
 **NEXT AUTHORITY EVENT:** DEMO-AL:5 Opening Determination.
 
 ---
+## §10 — Closure Package Execution (2026-11-24)
+
+### Direction
+
+AD-AL3-CLOSE-01 Part I §5 directed the executor to run `fugue-tranche-closure`
+against DEMO-AL:3 to establish parity with previous tranche closure records
+(minimum outputs: closure-record.md, SUCCESSOR_INPUTS.md, reconciliation.md).
+
+### Execution
+
+Closure package assembled under the recorded authority (FM-M7 delegation;
+recording acts only — no new authority created, closure not self-authorised):
+
+```text
+closure-authority-record.md      dual closure authority (WP3-REVIEW §7-11;
+                                 AD-AL3-CLOSE-01 Part I), recorded truthfully
+reconciliation-report.md         declared vs recorded vs reviewed work; contract-
+                                 tension disclosure per AL:1/AL:2 precedent
+ratification-record.md           7-act ratification chain compiled by reference;
+                                 determinations govern
+DEMO-AL3-CAPABILITY-ASSESSMENT.md  no silent promotion; Production Proven: none
+SUCCESSOR_INPUTS.md              SI-1..SI-8 with source/destination/rationale
+SUCCESSOR_TRANCHE_CHARTER.md     DEMO-AL:5 DRAFT / NOT APPROVED (act governs)
+closure-record.md                Phase-10 record, 16 sections
+TRANCHE_CLOSE_SUMMARY.md         FM-M1 informational
+TRANCHE_CLOSURE_REPORT.md        Phase-15 verification — 13/13 PASS, incl.
+                                 Phase-13 state retirement verification
+```
+
+### Contract-Tension Disclosure
+
+DEMO-AL:3 ran under FM-M7 compression: no `fugue-tranche-open` lifecycle run,
+no DECOR, no tranche-local state artefacts (recorded at
+`state/STATE-PRESERVATION-NOTE.md`). Closure authority predates the closure
+package; substance ratification did not depend on it — every work package was
+individually accepted by a verbatim authority determination. Compiled by
+reference; the underlying determinations govern.
+
+### State
+
+- `state/tranche-map.md` snapshot + preservation note placed in the history
+  domain before AL:5 updates (closure-era state preserved as evidence).
+- Phase 13 verified: `.fugue/state/DEMO-ALIGNMENT/` holds no AL:3 tranche-local
+  artefact to retire (none was ever generated) — verified, not assumed.
+- Standing pauses B1–B9 carried unlifted; CAND-0146 unchanged.
+
+**DEMO-AL:3 closure package: COMPLETE.**
+
+---
+
+## §11 — Combined Act Receipt: AD-AL3-CLOSE-01 + AD-DEMO-AL5-OPEN-01 (recorded verbatim)
+
+### Authority Record
+
+The combined act was received and filed verbatim at
+`.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-AL3-CLOSE-01-AND-AD-DEMO-AL5-OPEN-01.md`.
+
+### Part I — DEMO-AL:3 Formal Closure (re-affirmed)
+
+- Closure review, findings table, closure conclusions and closure statement
+  recorded; Finding E CLOSED; `DEMO-AL:3 = COMPLETE / CLOSED` re-affirmed.
+- Closure package direction discharged at §10 above.
+
+### Part II — DEMO-AL:5 Opening
+
+- DEMO-AL:5 **Demonstration Validation** OPENED — tranche active upon issue.
+- Governing principle: `Can we prove it? Can we demonstrate it? Can we trust it?`
+- Non-scope: not a correction/recovery/implementation tranche except where
+  authority determines validation evidence requires it; previously accepted
+  AL:3 correction decisions not reopened except under explicit Authority
+  determination.
+- No `fugue-tranche-open` lifecycle run performed by the executor — the act
+  opened the tranche directly; no lifecycle artefacts fabricated (FM-M7
+  compression precedent consistent with AL:3/AL:4/DPI-WP-1).
+
+### Part III — AL5-WP1 Commission
+
+- AL5-WP1 **Demonstration Validation** commissioned — OPEN.
+- Streams: A operator journeys (Chorais/Chord/Sutarti/Lattice paths where
+  available); B runtime reality; C presentation validation (Telemetry,
+  Performance, Governance, Provenance, Presence); D narrative validation;
+  E confidence assessment (show-and-tell readiness, alpha readiness, operator
+  confidence).
+- Success conditions SC-1..SC-5; validation rules DA-P1 + AL3-P6/P7/P12/P13
+  active; no invention/fabrication/removal/deletion to pass validation.
+- Deliverables: AL5-WP1-VALIDATION-PLAN / OPERATOR-JOURNEYS /
+  DEMONSTRATION-EVIDENCE / CONFIDENCE-ASSESSMENT / ACCEPTANCE / COMPLETION.
+- Acceptance criteria AC-1..AC-8.
+
+### State Updates
+
+- `.fugue/state/DEMO-ALIGNMENT/tranche-map.md`: DEMO-AL:5 row NOT-OPENED →
+  `[ ] OPEN 2026-11-24` (authority AD-DEMO-AL5-OPEN-01; AL5-WP1 commissioned).
+- `.fugue/programmes/INDEX.md` refresh 44: DEMO-ALIGNMENT row moved
+  OPEN · INTER-TRANCHE → OPEN · ACTIVE-TRANCHE per R-2.
+- `prior-tranche.md` remains as the inter-tranche reference consumed by the
+  opening (AL:3 continuity; not restated — AL:5 is the live tranche).
+
+### Programme State
+
+```text
+DEMO-AL:1 CLOSED   DEMO-AL:2 CLOSED   DPI-WP-1 CLOSED
+DEMO-AL:4 CLOSED   DEMO-AL:3 CLOSED
+DEMO-AL:5 OPEN     AL5-WP1 OPEN
+DX-FC-CHAOS-01 / DX-FC-STRESS-01 filed (future concerns)
+CAND-0146 PROMOTION DEFERRED
+```
+
+**NEXT AUTHORITY EVENT:** AL5-WP1 Demonstration Validation Review.
+
+---
