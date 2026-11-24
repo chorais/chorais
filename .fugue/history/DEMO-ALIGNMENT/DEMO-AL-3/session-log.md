@@ -1,0 +1,352 @@
+# DEMO-AL:3 Runtime Alignment — Session Log
+
+**Programme:** DEMO-ALIGNMENT
+**Tranche:** DEMO-AL:3 Runtime Alignment
+**Authority Basis:** AD-DEMO-AL3-OPEN-01 (verbatim at
+`.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-DEMO-AL3-OPEN-01.md`, including
+Addenda A1–A3)
+**Method:** FM-M7 Fugue-Fast (exception-only escalation)
+**Status:** OPEN
+
+---
+
+## §1 — Tranche Opening and AL3-WP-1 Execution (2026-11-24)
+
+DEMO-AL:3 Runtime Alignment was opened by authority determination
+AD-DEMO-AL3-OPEN-01 (with Addenda A1 runtime-path checklist, A2 risk
+register structure, A3 CLI correlation requirement), following closure of
+DEMO-AL:1, DEMO-AL:2, DPI-WP-1 and DEMO-AL:4 (AD-AL4-CLOSE-01).
+
+Tranche mandate: establish truthful execution — correspondence between
+demonstration, narrative, capability and runtime reality. Controlling
+principle: `Demonstrated = Executed`. Non-scope: no new capability, no
+archived-estate recovery, no simulation, no reopening of closed
+dispositions. DX-FC-CHAOS-01 and DX-FC-STRESS-01 excluded per §9.
+
+### AL3-WP-1 Runtime Path Inventory — executed
+
+Method: read-only static analysis across `sutarti/`, `presence/`, `chord/`,
+`chorais/`, the AL:2 narrative estate and the ratified carried baselines
+(WS-1, WS-3, P6, P7, DPI-WP-1, AL4-WP-1/4/5). No server, CLI command or
+workflow was executed; every behavioural claim is grounded in a cited
+file/line locator or explicitly marked UNKNOWN. **AL3-WP1-AC-5 (no
+implementation changes) holds throughout.**
+
+Deliverables produced at
+`tests/results/DEMO-ALIGNMENT/DEMO-AL-3/AL3-WP-1/`:
+
+- `AL3-WP1-CAPABILITY-INVENTORY.md` — 68 capabilities in groups G1–G17,
+  each with the RA-C1..C10 checklist (RA-C3 runtime paths carried in the
+  runtime map per the rendering constraint noted in the inventory).
+- `AL3-WP1-RUNTIME-MAP.md` — canonical governed-origin execution path,
+  per-group RA-C3 hop-named paths, and the Addendum A3 CLI correlation
+  matrix (chord CLI, sutarti CLI, chorais helper commands, plus
+  documented-but-unwired commands) with CLI-1..CLI-6 answers.
+- `AL3-WP1-RISK-REGISTER.md` — 27 risks across all nine RTA categories.
+- `AL3-WP1-AUTHORITY-QUESTIONS.md` — Q1–Q7 with recommendations.
+
+### Headline findings
+
+- Heatmap: **ALIGNED 41 / PARTIAL 17 / MISALIGNED 8 / UNKNOWN 2** of 68.
+- Risks: **0 CRITICAL / 5 HIGH** (R-01 sutarti CLI auth gap; R-02 HITL-2
+  WS channels outside WS-3 classification; R-03 cluster proxy drops
+  session/CSRF; R-04 legacy `chorais/web/app.py` + docker-compose
+  resurrection path; R-05 sutarti docs omit authentication), 14 MEDIUM,
+  6 LOW, 2 INFORMATIONAL.
+- The governed origin, fabric, performance, telemetry and provenance
+  paths remain clean under the runtime-alignment lens; no fabricated
+  success exists on a PROVE-classified governed surface.
+- Principal misalignments: chord run/test execute via `DefaultRuntimeLoop`
+  (not `SutartiRuntime`) and produce no evidence artefact; sutarti
+  governed CLI commands cannot pass origin authentication; four WS
+  channels are unclassified, ungated and producer-less; cluster proxy
+  bypasses session enforcement; presence serves hardcoded presentation
+  values; orphan SPA pages fetch absent WS endpoints; the legacy serving
+  path remains runnable outside the governed origin.
+- UNKNOWN items preserved as Unknown (not inferred): `/auth/me`
+  classification (G5-2) and `sutarti stop` peer resolution (G11-5).
+
+### Register-vs-estate drift recorded (not re-litigated)
+
+- `lib/stability/adapter.ts` removal executed post-AL:2-register (DV-06);
+  archive verified.
+- Story twin / `story_mode.py` archived beyond the register's "no deletion
+  in AL:2" statement; C11 ARCHIVE FINAL (Q2) remains authoritative.
+- AL:2-era line citations against `api.py` have drifted (AL:4 routes
+  added); this WP cites current-estate locators throughout.
+
+### Authority questions posed (awaiting ruling)
+
+Q1 WS + identity-plane classification · Q2 chord-path evidence parity
+(correction vs capability) · Q3 sutarti CLI auth posture · Q4 narrative
+correction batch · Q5 presence presentation defaults · Q6 legacy-path
+ownership confirmation · Q7 SPA presentation for UI-less AL4 surfaces.
+
+No dispositions were executed. No completion record was created — the
+commission lists the four deliverables only; AL3-WP1 completion bundle
+review is the next authority event.
+
+---
+
+## §2 — AL3-WP-1 Acceptance, Closure and AL3-P Controls Recorded (2026-11-24)
+
+Authority determination **AD-AL3-WP1-REVIEW-01** issued (verbatim at
+`.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-AL3-WP1-REVIEW-01.md`).
+
+### Acceptance and closure
+
+All five acceptance criteria ratified PASS (AC-1..AC-5). The four WP-1
+deliverables become the authoritative runtime-alignment baseline.
+
+```text
+AL3-WP-1 STATUS = COMPLETE
+```
+
+### Rulings recorded
+
+- **Q1** — CLASSIFY-OR-ARCHIVE for the four HITL-2 WS channels
+  (`/ws/presence`, `/ws/observability`, `/ws/registry`, `/ws/cluster`):
+  archive to `archive/DEMO-ALIGNMENT/` if no producer/strategic consumer,
+  or classify + gate + RBAC if future value exists; producer creation
+  remains future capability. `/auth/me` SHALL be classified (identity
+  plane is first-class authority surface).
+- **Q2** — chord finding accepted as Evidence Gap, not Capability Gap;
+  narrative correction APPROVED; evidence-parity enhancement recorded as
+  FUTURE CAPABILITY CANDIDATE. No capability reduction authorised.
+- **Q3** — governed token mechanism adopted as target architecture;
+  ruled Capability Required (not a narrative problem). Interim:
+  documentation correction authorised; implementation requires successor
+  commission authority.
+- **Q4** — narrative correction batch APPROVED, objective modified to
+  "reduce narrative inflation, not capability ambition": no future
+  capability shall be declared impossible merely because currently
+  incomplete.
+- **Q5** — truthful-unknown remediation APPROVED; `Unknown > Incorrect`
+  but `Unknown ≠ Permanent` — producers replace unknown rendering when
+  they emerge.
+- **Q6** — legacy-path ownership confirmed outside AL:3; ARCHIVE
+  preferred over destruction; retirement work must preserve provenance,
+  authority, recovery and design history.
+- **Q7** — API-SURFACE PROVE classification adopted for UI-less AL4
+  surfaces; rich presentation classified as Capability Expansion, not
+  Correction.
+
+### Binding controls (AL3-P1..P10)
+
+The determination introduces standing tranche controls binding all
+successor AL:3 work: preservation-first (P1, P3, P5, P9); disposition
+order Align → Correct/Complete → Defer → Archive (P2); retirement ≠
+deletion with `archive/DEMO-ALIGNMENT/` as mandatory destination (P4,
+P7); DELETE = PROHIBITED absent separate determination (P6); capability
+preservation test with burden of proof on retirement (P8); historical
+estate protection for archived chord/chorais/sutarti estates, DX future
+concerns, authority/programme records, recovered AL4 estates and retired
+runtime paths (P10).
+
+### Successor disposition framework
+
+All WP-1 findings route into: Category A Correction (`/auth/me`
+classification, truthful-unknown remediation, documentation defects);
+Category B Capability Completion (CLI authentication, chord evidence
+parity, presentation consumers); Category C Archive (preservation
+disposition, provenance retained); Category D Future Concern.
+
+### Successor direction
+
+AL3-WP-2 shall execute the rulings, priority order: Identity & Authority
+Alignment → Runtime Truthfulness Corrections → Narrative Corrections →
+Capability Completion Candidates. The executor awaits the AL3-WP-2
+commission before implementation activity; Category A corrections are
+effect-ruled but not yet commissioned with deliverables and acceptance
+criteria.
+
+---
+
+## §3 — Standing Controls AL3-P11..P14 Recorded (2026-11-24)
+
+Authority addendum **AD-AL3-WP1-REVIEW-01-A1** issued (verbatim at
+`.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-AL3-WP1-REVIEW-01-A1.md`),
+extending the AL:3 standing controls:
+
+- **AL3-P11** — Supersession does not authorise deletion; default
+  disposition for superseded estates is Superseded → Archived →
+  Referenced; burden of proof on removal.
+- **AL3-P12** — Capability non-regression gate: no AL:3 successor WP may
+  close without demonstrating `Post-tranche Capability >= Pre-tranche
+  Capability` per affected domain, recording Capability Before / After /
+  Net Change (IMPROVED / UNCHANGED / REDUCED). A REDUCED finding requires
+  explicit Authority approval — delegated authority insufficient.
+- **AL3-P13** — Archive restoration guarantee: every archived estate
+  must preserve location, ownership history, authority chain, disposition
+  rationale and restoration instructions; archive without recoverability
+  is non-compliant.
+- **AL3-P14** — Demonstration integrity principle: Align Runtime Upward
+  is always considered before Lower Demonstration Expectations;
+  Completion over Retrenchment, compatible with DA-P1.
+
+Executor operational note: AL3-P12 makes the capability before/after
+ledger a mandatory WP-2 deliverable element for every disposition action
+(including each Q1 WS-channel archive, each narrative correction and any
+Category C routing); AL3-P11 reinforces that the dormant client modules
+(G15-3) and HITL-2 WS channels remain archive candidates, never deletion
+candidates, under AL:3 delegated authority.
+
+---
+
+## §4 — AL3-WP-2 Commission Receipt (2026-11-24)
+
+Commissioning act **AL3-WP-2-COMMISSION-01** received (verbatim at
+`.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AL3-WP2-COMMISSION-01.md`).
+Work package AL3-WP-2 Runtime Alignment Corrections is OPEN.
+
+Four tracks commissioned in parallel: A Identity & Authority Alignment
+(R-01, R-02, R-03, R-17); B Runtime Truthfulness Corrections (R-08,
+R-11, R-12, R-13); C Narrative Alignment Corrections (R-05, R-09, R-10,
+R-16, R-21); D Archive & Preservation Actions (Q1 archive candidates,
+R-20 housekeeping). Seven deliverables specified at
+`tests/results/DEMO-ALIGNMENT/DEMO-AL-3/AL3-WP-2/`; AC-1..AC-11 and
+CC-1..CC-8 binding; completion delegated under FM-M9 — correction, FM-M7
+— gated on the capability ledger: any REDUCED finding suspends delegated
+closure and returns to Authority review.
+
+Non-scope confirmed: CLI governed-token implementation, chord evidence
+parity implementation, new SPA consumers, chaos/stress recovery, runtime
+capability expansion — routed as successor capability candidates
+(CC-5).
+
+---
+## §5 — AL3-WP-2 Execution & Completion (2026-11-24)
+
+All four tracks executed. Seven deliverables recorded at
+`tests/results/DEMO-ALIGNMENT/DEMO-AL-3/AL3-WP-2/`.
+
+### Track A — Identity & Authority Alignment
+
+- **A-1 (R-17):** `/auth/me` classified `(GET) → READ` in
+  `ROUTE_PERMISSIONS` (`sutarti/web/authorisation.py:136-143`) with an
+  enforced `require_permission` dependency on the route
+  (`sutarti/web/security.py:977-995`). Login/logout deliberately remain
+  unclassified authentication mechanics. Discovery correction: the /auth
+  router mounts as a nested `_IncludedRouter`; the WS-3 parity test's route
+  walker was widened to recurse into it so the identity plane is observable
+  by the one-authority checks.
+- **A-2 (Q1, R-01/R-02):** HITL-2 WS estate
+  (`sutarti/web/websocket_handlers.py`; channels /ws/presence,
+  /ws/observability, /ws/registry, /ws/cluster) ARCHIVED verbatim to
+  `archive/DEMO-ALIGNMENT/sutarti/web/websocket_handlers.py`; api.py import
+  and registration blocks replaced with pointer comments; `/ws/live`
+  retained (classified, real producers). Sole-importing test class
+  withdrawn with verbatim preservation; WS parametrizations reduced to
+  `/ws/live`.
+- **A-3 (R-03 + B-4/R-13):** cluster proxy now forwards cookie + CSRF,
+  returns 401 when unauthenticated, and preserves deliberate 4xx fidelity
+  (`sutarti/web/api.py:883-925`).
+
+### Track B — Runtime Truthfulness Corrections
+
+- **B-1 (R-12):** presence nodes/node/health surfaces render verbatim
+  runtime values; truthful `unknown_nodes` bucket replaces invented
+  health/timestamps (`sutarti/web/api.py`).
+- **B-2 (R-11):** presence GET mutation-on-read removed (`api.py:768`);
+  real startup producer retained.
+- **B-3 (R-08):** registry convergence now stores/compares peer
+  content-hash, records `last_sync_timestamp`, and returns
+  `converged: None` when no evidence exists
+  (`sutarti/registry/distributed.py:126,253,275`). Residual recorded:
+  `sutarti/mesh/clustering.py::MeshPropagation` (unwired) deliberately not
+  edited.
+- **B-4 (R-13):** deliberate 4xx no longer rewrapped as 500 in the proxy.
+
+### Track C — Narrative Alignment Corrections
+
+- **R-05:** sutarti CLI authentication documented across
+  index/start/stop/cluster docs; framed as successor capability candidate
+  (Q3 interim doc correction only).
+- **R-09:** join semantics corrected (local record, truthful unknown
+  health, real response fields); `docs/user/sutarti/05-cluster-commands.md`
+  fabricated handshake/response/errors fully rewritten.
+- **R-10:** shutdown semantics corrected (real runtime shutdown scope;
+  server process termination not implied).
+- **R-16:** run/test `--output` help changed to "Reserved — not consumed";
+  epilog precedence claim corrected; visualise docs rewritten to post-E-3A
+  truth (`--type plan|scena|ir|runtime|auto`); mermaid guide
+  ".chord not supported" claim corrected. Ghost commands verified confined
+  to immutable historical records + already-truthful concern registers —
+  no live-surface edit required. Shared global flags retained (chorais CLI
+  consumes them; AL3-P6).
+- **R-21:** exec persona/scenario help + docs corrected to
+  recorded-and-echoed semantics (CLI `sutarti/cli/main.py:146-157`,
+  `docs/cli/sutarti/exec.md`, index).
+
+### Track D — Archive & Preservation
+
+Nine estates archived verbatim to `archive/DEMO-ALIGNMENT/` (WS handler
+estate + 8 dormant presence modules incl. atomic spec); full P13 records +
+verbatim restoration text in `AL3-WP2-ARCHIVE-REGISTER.md`; archive README
+extended with the AL:3 additions table. Assessed-and-retained: `mesh_ws.ts`
+(wired), `ws_error_formatter.py` (test-consumed). No deletion anywhere.
+
+### Verification
+
+- authorisation + security suites: 47 passed
+- operator-live + fabric AL4-WP4 + performance AL4-WP5 + P6 truthfulness: 80 passed
+- HITL-2 websockets: 17 passed
+- broader sweep: 378 sutarti-k unit tests; 40 HITL-3/registry tests
+- presence SPA build: exit 0; `import sutarti.web.api` ok
+- evidence files: `verify-*.txt` in the WP-2 results directory
+
+### Posture
+
+Capability ledger: 11 IMPROVED · 5 UNCHANGED · 0 REDUCED — delegated
+completion authority intact. Acceptance AC-1..AC-11 PASS (no variance);
+Completion CC-1..CC-8 PASS. `AL3-WP-2 = COMPLETE` recorded under FM-M7.
+CC-5 routing: CLI governed-token mechanism, chord evidence parity, SPA
+consumers for AL4 surfaces — routed to successor authority consideration.
+
+**NEXT AUTHORITY EVENT:** AL3-WP-2 Completion Review.
+
+---
+
+## §6 — Authority Review: AD-AL3-WP2-REVIEW-01 (recorded verbatim)
+
+**Source:** Programme Authority, issued in-session.
+**Recorded at:** `.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-AL3-WP2-REVIEW-01.md`.
+
+### Determination Summary
+
+The Authority reviewed the AL3-WP-2 completion bundle and accepted it in full.
+
+- All 12 formal findings SATISFIED (F-01..F-12).
+- All 11 acceptance criteria PASS (AC-1..AC-11).
+- Capability preservation confirmed: 11 IMPROVED / 5 UNCHANGED / 0 REDUCED; AL3-P12 gate satisfied without escalation.
+- Archive governance review passed: AL3-P6 / AL3-P7 / AL3-P13 all honoured; "Archive ≠ Delete" confirmed.
+- Findings A–D CLOSED; Finding E OPEN (residual successor candidates preserved).
+
+### Rulings
+
+```text
+AL3-WP-2 STATUS = ACCEPTED
+AL3-WP-2 STATUS = CLOSED
+```
+
+Results ratified as the authoritative runtime-alignment correction baseline for DEMO-AL:3.
+
+### Successor Direction
+
+Remaining DEMO-AL:3 work is predominantly Capability Completion, not Runtime Alignment Correction. Focus candidates:
+
+1. Governed Token Mechanism (CLI authentication)
+2. Chord Evidence Parity
+3. AL4 Presentation Consumers
+
+plus residual disposition of the unwired MeshPropagation estate.
+
+### Executor Actions
+
+- Authority record filed.
+- No code changes performed (determination is ratification-only).
+- No commit performed (awaiting explicit instruction).
+
+**NEXT AUTHORITY EVENT:** Successor Capability Completion Determination.
+
+---
