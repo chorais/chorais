@@ -33,3 +33,17 @@ Targets: [A13 developer/CLI/editor/example routes](../EVIDENCE-DISPOSITION-CATAL
 Consume identity as information; apply outcome-evidence review only when such
 claims are made, under [TOC-DX-01/02](../tranche-opening-constraints.md#2-trigger-register).
 `DX-T*` is an uncommissioned topic label.
+
+## Routed from DEMO-AL:4 (2026-11-24)
+
+| Concern | Consumption focus |
+|---|---|
+| [DX-FC-CHAOS-01](DX-FC-CHAOS-01-chaos-capability-recovery.md) | Chaos Capability Recovery — reclassified from DEMO-AL:4 deferred candidate to future concern by AD-AL4-CLOSE-01. Estate is unlabelled-simulation chaos on the retired legacy web layer with envelope-body authorisation; recovery = redesign (governed origin, WS-3 authorisation, R-6 simulated/observed/measured labelling, real fault-injection pathways or explicitly-labelled simulation). Dedicated commission required. |
+| [DX-FC-STRESS-01](DX-FC-STRESS-01-stress-capability-recovery.md) | Stress Capability Recovery — reclassified from DEMO-AL:4 deferred candidate to future concern by AD-AL4-CLOSE-01. Estate is fully-synthetic load generation (in-process request simulators) on the retired legacy web layer with envelope-body authorisation; recovery = redesign (governed origin, WS-3 authorisation, R-7 real-load pathways preferred, AL4-WP-5 evidence-chain traceability). Dedicated commission required. |
+
+Shared recovery prerequisites across both concerns: re-home onto the
+governed origin (`sutarti/web/api.py`), WS-3-conformant authorisation,
+truthful-unknown handling, GET-only presentation discipline, P6 pin
+supersession with authority citation where commissioned paths collide
+with pins (`/api/mesh/chaos/stats`). Neither record reopens DEMO-AL:4
+(CLOSED) or authorises delivery work.

@@ -408,3 +408,103 @@ requires own commission — or DEMO-AL:4 completion bundle, at Authority
 discretion.
 
 ---
+
+## §12 — Executor advisory: AD-AL4-CLOSE-OR-EXTEND-01 (2026-11-24)
+
+Determination recorded verbatim at
+`.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-AL4-CLOSE-OR-EXTEND-01.md`.
+The Authority seeks confirmation: Option A (close) vs Option B (extend
+into AL4-WP-6 Chaos / AL4-WP-7 Stress). Provisional view: Option A.
+
+Executor advisory, evidence-backed: **support Option A.**
+
+Evidence gathered against the remaining recovery candidates:
+
+1. **The chaos/stress estate is not recovery-ready.**
+   `chorais/chaos/*` and `chorais/stress/*` are mounted only from
+   `chorais/web/app.py` (lines 84–85) — the legacy duplicate web-surface
+   layer whose `runtime`/`health`/`auth_stub` route modules were retired
+   in P7 Stage 4A/4B. The governed origin (`sutarti/web/api.py`,
+   `create_sutarti_api`) serves no chaos or stress routes; `/api/mesh/chaos/stats`
+   remains P6-pinned ABSENT in `test_sutarti_p6_surface_truthfulness_x146.py`.
+   No active serving entry imports `chorais.web.app`.
+
+2. **Authorisation model competes with WS-3.**
+   Both endpoint modules authorise via body-declared
+   `enforce_permission(envelope, ...)` (14 sites in chaos_endpoints.py,
+   12 in stress_endpoints.py) — the exact pattern the Authority ruled
+   truthfulness-negative for D1 in AD-P7-WP7-REVIEW-01 R-2. Zero use of
+   `require_permission`/`ROUTE_PERMISSIONS` (AL4-MESH-AC-8 would fail
+   without redesign).
+
+3. **Simulation is unlabelled and surfaces are mutating.**
+   `mesh_chaos_engine.py` performs "Node failure simulation" with a
+   module-level scenario store; endpoints are POST scenario-creation
+   surfaces (`POST /api/mesh/chaos/scenarios/*`). R-6 requires visible
+   simulated/observed/measured distinction; the GET-only/read-only
+   demonstration-surface discipline would require a redesign, not a port.
+
+4. **§8 exception test not met.** Alpha success does not demonstrably
+   depend on resilience/fault-recovery/load demonstrations that the
+   existing surfaces cannot communicate: Telemetry → Fabric → Performance
+   now demonstrate Observe/Understand/Trace/Explain/Measure on the
+   governed origin, all truthful-unknown compliant (inherited invariant
+   run: 136 passed).
+
+Conclusion: Option B is two redesigns (new governed surfaces, WS-3
+authorisation, R-6 labelling, real producers), not an extension of
+existing recovery. Chaos/Stress are best routed as future enhancement
+work under a dedicated commission (D7→DPI-WP-1 precedent), with R-6/R-7
+preconditions remaining binding. Await AD-AL4-CLOSE-01.
+
+No estate changes made under this advisory. Session-log §12 and the
+determination record are uncommitted pending Authority instruction.
+
+---
+
+## §13 — AD-AL4-CLOSE-01 executed: DEMO-AL:4 CLOSED; future concerns filed (2026-11-24)
+
+Determination recorded verbatim at
+`.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-AL4-CLOSE-01.md`.
+
+The Authority accepted the §12 advisory (§8 exception threshold not met)
+and closed DEMO-AL:4. Executor direction: file DX-FC-CHAOS-01 and
+DX-FC-STRESS-01 via the standard Fugue future-concern process.
+
+### Future-concern filings
+
+- `.fugue/future/dx/DX-FC-CHAOS-01-chaos-capability-recovery.md` —
+  provenance chain (WP7-D5 DEFER → R-6 → AL4-WP2 MP-1..6 → close-or-extend
+  → AD-AL4-CLOSE-01), original assessment findings (legacy web-layer
+  mounting, P6 pin, orphaned `chorais/runtime/chaos/` estate with zero
+  importers, unlabelled simulation, POST-mutation surfaces), truthfulness
+  concerns, R-6 labelling requirements, WS-3 authorisation redesign
+  requirements, non-admission rationale, 8 recovery prerequisites,
+  non-reopening clause.
+- `.fugue/future/dx/DX-FC-STRESS-01-stress-capability-recovery.md` —
+  provenance chain (WP7-D6 DEFER → R-7 → close-or-extend →
+  AD-AL4-CLOSE-01), original assessment findings (fully-synthetic load
+  generation via in-process request simulators, legacy web-layer mounting,
+  envelope-body authorisation, related R-5-rejected archived performance
+  contract), runtime-vs-simulation concerns, evidence requirements
+  (AL4-WP-5 pattern), authorisation redesign requirements,
+  non-admission rationale, 8 recovery prerequisites, non-reopening
+  clause.
+- `.fugue/future/dx/future-concerns.md` — new "Routed from DEMO-AL:4
+  (2026-11-24)" index section added, mirroring the ECOS-E routing
+  precedent; shared recovery prerequisites recorded.
+
+### Final recovery register (per AD-AL4-CLOSE-01 §7)
+
+Telemetry RECOVERED · Fabric RECOVERED · Performance Evidence RECOVERED ·
+Mesh Authority RATIFIED · Archived Mesh Estate DISPOSITIONED · Distributed
+Estate NOT RECOVERED · Chaos FUTURE CONCERN · Stress FUTURE CONCERN.
+
+### Programme state
+
+DEMO-AL:1 CLOSED · DEMO-AL:2 CLOSED · DPI-WP-1 CLOSED · DEMO-AL:4 CLOSED.
+Next authority event: DEMO-AL:3 (Runtime Alignment) opening determination.
+Session-log §12–§13, both AUTHORITY records, and both DX-FC filings are
+uncommitted pending Authority instruction.
+
+---
