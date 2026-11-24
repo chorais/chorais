@@ -421,3 +421,41 @@ Four streams: A (token mechanism), B (chord evidence parity), C (AL4 presentatio
 **NEXT AUTHORITY EVENT:** AL3-WP-3 Completion Review.
 
 ---
+
+## §9 — Authority Review: AD-AL3-WP3-REVIEW-01 (recorded verbatim)
+
+**Source:** Programme Authority, issued in-session.
+**Recorded at:** `.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-AL3-WP3-REVIEW-01.md`.
+
+### Determination Summary
+
+- AL3-WP-3 ACCEPTED and CLOSED. Findings F-13..F-20 SATISFIED; AC-1..AC-10 PASS.
+- AL3-P12 review: 3 IMPROVED / 2 UNCHANGED / 0 REDUCED; no escalation; Post-WP3 Capability >= Pre-WP3 and Post-WP2 Capability.
+- Finding E (AD-AL3-WP2-REVIEW-01) = CLOSED — no successor-capability intake remains unreviewed or silently deferred.
+- DEMO-AL:3 reviewed as a whole (WP-1 COMPLETE, WP-2 ACCEPTED/CLOSED, WP-3 COMPLETE); all tranche objectives COMPLETE.
+
+### Tranche Closure
+
+```text
+DEMO-AL:3 = COMPLETE
+DEMO-AL:3 = CLOSED
+```
+
+Closure findings CF-1..CF-6 CONFIRMED (truthfulness, authority alignment, archive governance, capability preservation, demonstration readiness).
+
+### Transition
+
+- Programme transitions from Alignment/Correction/Completion to Validation/Demonstration/Confidence Assessment.
+- Estate declared READY FOR DEMO-AL:5 (Demonstration Validation).
+- DEMO-AL:5 opening authorised for preparation; previously accepted AL:3 correction decisions shall not be reopened except under explicit Authority determination.
+
+### Executor Actions
+
+- Authority record filed.
+- WP-3 estate committed at `010f08d0` (governed CLI token mechanism, chord run evidence parity, AL4 presentation consumers, completion bundle, session log).
+- Closure record committed separately upon this determination.
+- No tranche closure act performed by the executor — closure effected solely by this determination.
+
+**NEXT AUTHORITY EVENT:** DEMO-AL:5 Opening Determination.
+
+---

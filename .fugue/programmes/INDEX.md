@@ -53,7 +53,8 @@ R-6  **Ownership attribution is by act.** The Fugue corpus deliberately
 
 | Programme | Active tranche | Opened | Opening authority (act + locator) | Charter / work units | State domain |
 |---|---|---|---|---|---|
-| **DEMO-ALIGNMENT** (demo-alignment) | DEMO-AL:2 Narrative Alignment — ACTIVE (opened 2026-11-24 by AD-DEMO-AL1-CLOSURE-01 §7, FM-M7 compression; operational opening complete via fugue-tranche-open 2026-11-24 — DECOR anchor DECOR-DEMO-AL:2, confidence 65 MEDIUM, records at `.fugue/history/DEMO-ALIGNMENT/DEMO-AL-2/`) | 2026-11-24 (programme-open + tranche chain same day) | Programme Charter Act (verbatim: `.fugue/history/DEMO-ALIGNMENT/AUTHORITY-PROGRAMME-OPEN-DEMO-ALIGNMENT.md`) + determinations AD-DA-01 / AD-DA-02 / AD-DA-03 (same directory); DEMO-AL:2 opening authority: AD-DEMO-AL1-CLOSURE-01 §7 ("DEMO-AL:2 IS HEREBY OPENED"; verbatim `.fugue/history/DEMO-ALIGNMENT/AUTHORITY-DEMO-AL1-CLOSURE-01.md`) | Charter: `.fugue/history/DEMO-ALIGNMENT/programme-charter.md` (completion model, debt register, programme map in same directory); tranche topology DEMO-AL:1–:5 (AD-DA-03 canonical IDs); work units: DEMO-AL:1 CLOSED 2026-11-24 (closure record + preserved state evidence at `.fugue/history/DEMO-ALIGNMENT/DEMO-AL-1/`; WS-1/WS-3/P6 closed, P7 complete); DEMO-AL:2 Narrative Alignment OPEN (audit every demo beat: prove · show · explain · defer · remove); DPI-WP-1 PENDING COMMISSION; DEMO-AL:4 DEFERRED RECOVERY INTAKE | `.fugue/state/DEMO-ALIGNMENT/` (live state incl. `prior-tranche.md`) + `.fugue/history/DEMO-ALIGNMENT/` (charter/authority domain) + per-tranche record directories |
+_(no programme currently in active tranche; DEMO-ALIGNMENT moved to
+OPEN · INTER-TRANCHE at refresh 43 following AD-AL3-WP3-REVIEW-01)_
 _(The ECOS row was restated in the active-tranche schema at
 refresh 40 and moved to OPEN · DORMANT at refresh 41 (2026-11-22) —
 CT-1 Reconciliation Determination, closure position upheld:
@@ -68,6 +69,7 @@ preserved verbatim at
 
 | Programme | Inter-tranche posture | Last tranche closure | Authority (act + locator) | Successor posture | State domain |
 |---|---|---|---|---|---|
+| **DEMO-ALIGNMENT** (demo-alignment) | Programme OPEN · INTER-TRANCHE (2026-11-24, AD-AL3-WP3-REVIEW-01); no active tranche; next: DEMO-AL:5 Demonstration Validation Opening Determination (opening authorised for preparation — AD-AL3-WP3-REVIEW-01 §10) | DEMO-AL:3 Runtime Alignment — CLOSED 2026-11-24 (WP-1 Runtime Discovery COMPLETE · WP-2 Runtime Alignment Corrections ACCEPTED/CLOSED · WP-3 Capability Completion ACCEPTED/CLOSED; Finding E CLOSED; completion bundle `tests/results/DEMO-ALIGNMENT/DEMO-AL-3/AL3-WP-3/`; tranche record `.fugue/history/DEMO-ALIGNMENT/DEMO-AL-3/`) | AD-AL3-WP3-REVIEW-01 (verbatim: `.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-AL3-WP3-REVIEW-01.md`); authority chain AD-DEMO-AL3-OPEN-01 → AD-AL3-WP1-REVIEW-01 → AD-AL3-WP2-REVIEW-01 → AD-AL3-SCCD-01 → AD-AL3-WP3-REVIEW-01; predecessor closures: AD-DEMO-AL1-CLOSURE-01, AD-DEMO-AL2-CLOSURE-01, AD-DPI-WP1-CLOSE-AND-AL4-OPEN-01, AD-AL4-CLOSE-01 (all verbatim in `.fugue/history/DEMO-ALIGNMENT/`) | Successor: DEMO-AL:5 Demonstration Validation — exercise the demonstrated estate; validate operator workflows, narrative-to-runtime consistency, show-and-tell readiness, confidence in the completed estate; previously accepted AL:3 correction decisions shall not be reopened except under explicit Authority determination; Chaos/Stress remain DX future concerns DX-FC-CHAOS-01 / DX-FC-STRESS-01 | `.fugue/state/DEMO-ALIGNMENT/` (live state incl. `prior-tranche.md`) + `.fugue/history/DEMO-ALIGNMENT/` (charter/authority domain) + per-tranche record directories |
 | **ALPHA-DEMO** | Programme OPEN · INTER-TRANCHE (2026-11-22, Authority Charter Act); no tranche opened; next: ALPHA-DEMO:1 Opening Readiness Review and Demonstration Gap Assessment (charter Successor Recommendation). Separate programme — **not** an ECOS successor tranche; established post-ECOS-F from the completed ECOS implementation baseline; ECOS DORMANT | N/A (first tranche not yet opened; predecessor context = post-ECOS-F baseline) | Authority Charter Act (verbatim: `.fugue/history/ALPHA-DEMO/programme-charter.md`) + CT-1-RECONCILIATION-DETERMINATION (same file) + amendment AD-A1 (AP-6 Demonstration Baseline Preservation) | At closure: ECOS remains dormant / ECOS reactivated / GOV opened / DX opened / RC preparation begins / successor programme (charter §10); retained lineage ECOS → HITL-4 → GOV → RC (AD-1) is the reference frame | `.fugue/state/ALPHA-DEMO/` |
 
 ---
@@ -129,6 +131,19 @@ retirement records (2026-10-14) held in place.
 
 ## Refresh log
 
+- **2026-11-24 (refresh 43 — DEMO-ALIGNMENT moved OPEN · ACTIVE-TRANCHE →
+OPEN · INTER-TRANCHE).** Discharged by the state-changing act itself (R-2):
+tranche closure AD-AL3-WP3-REVIEW-01 (verbatim:
+`.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-AL3-WP3-REVIEW-01.md`) —
+AL3-WP-3 ACCEPTED/CLOSED, Finding E CLOSED, DEMO-AL:3 COMPLETE/CLOSED;
+successor DEMO-AL:5 Demonstration Validation authorised for preparation.
+Row restated in the inter-tranche schema and moved to OPEN · INTER-TRANCHE.
+State domain reconciled in the same act: `.fugue/state/DEMO-ALIGNMENT/tranche-map.md`
+(DEMO-AL:3 row closed; DEMO-AL:4 row backfilled per recorded AD-AL4-CLOSE-01;
+DEMO-AL:5 marked opening-authorised) and `.fugue/state/DEMO-ALIGNMENT/prior-tranche.md`
+(restated to DEMO-AL:3 inter-tranche continuity). Registry row had been stale
+since refresh 42 (still showed DEMO-AL:2 active); discrepancy reported and
+repaired here per R-4 — no content lost, prior row superseded by this restatement.
 - **2026-11-24 (refresh 42 — DEMO-ALIGNMENT programme row added OPEN ·
 ACTIVE-TRANCHE; ALPHA-DEMO row storage repaired).** Discharged the parked
 INDEX.md omission per AD-P7-REVIEW-01 ruling D-E (2026-11-24, verbatim:

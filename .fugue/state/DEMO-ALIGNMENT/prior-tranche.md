@@ -1,58 +1,76 @@
 # Prior Tranche — DEMO-ALIGNMENT
 
 **Record class:** Working state — inter-tranche continuity (fugue-tranche-closure Phase 13)
-**Authoritative inter-tranche reference for the successor activities
-(DPI-WP-1 commission; DEMO-AL:4 opening).**
+**Authoritative inter-tranche reference for the successor activity
+(DEMO-AL:5 opening).**
 
 ```text
-Tranche identifier:   DEMO-AL:2 (canonical; filesystem form DEMO-AL-2)
-Tranche name:         Narrative Alignment
+Tranche identifier:   DEMO-AL:3 (canonical; filesystem form DEMO-AL-3)
+Tranche name:         Runtime Alignment
 Closure date:         2026-11-24
-Closure authority:    AD-DEMO-AL2-CLOSURE-01
-                      (.fugue/history/DEMO-ALIGNMENT/AUTHORITY-DEMO-AL2-CLOSURE-01.md;
-                      session-log §13)
-Closure record:       .fugue/history/DEMO-ALIGNMENT/DEMO-AL-2/closure-record.md
-                      (full set: closure-authority-record.md · reconciliation-report.md ·
-                      ratification-record.md · DEMO-AL2-CAPABILITY-ASSESSMENT.md ·
-                      SUCCESSOR_INPUTS.md · SUCCESSOR_TRANCHE_CHARTER.md (DRAFT) ·
-                      TRANCHE_CLOSE_SUMMARY.md · TRANCHE_CLOSURE_REPORT.md ·
-                      state/ preserved evidence · session-log §1–§13 · DECOR.md)
-Successor inputs:     .fugue/history/DEMO-ALIGNMENT/DEMO-AL-2/SUCCESSOR_INPUTS.md
-Final disposition:    CLOSED — mandated objectives achieved (F-1..F-5);
-                      authorised objective YES; programme vision PARTIAL by
-                      design (successor chain recorded)
-Next authority event: DPI-WP-1-COMMISSION-01 (per closure determination §6)
+Closure authority:    AD-AL3-WP3-REVIEW-01
+                      (.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-AL3-WP3-REVIEW-01.md;
+                      session-log §9)
+Work packages:        AL3-WP-1 Runtime Path Inventory — COMPLETE
+                      (AD-AL3-WP1-REVIEW-01)
+                      AL3-WP-2 Runtime Alignment Corrections — ACCEPTED/CLOSED
+                      (AD-AL3-WP2-REVIEW-01)
+                      AL3-WP-3 Capability Completion — ACCEPTED/CLOSED
+                      (AD-AL3-WP3-REVIEW-01; commission AD-AL3-SCCD-01)
+Completion evidence:  tests/results/DEMO-ALIGNMENT/DEMO-AL-3/AL3-WP-3/
+                      (completion bundle: capability-completion, token-mechanism,
+                      chord-evidence-parity, presentation-consumers,
+                      meshpropagation-disposition, capability-ledger,
+                      acceptance, completion)
+Tranche record:       .fugue/history/DEMO-ALIGNMENT/DEMO-AL-3/session-log.md §1–§9
+Final disposition:    CLOSED — tranche objectives COMPLETE (runtime inventory,
+                      classification, truthfulness correction, archive governance,
+                      capability preservation, capability completion,
+                      successor-candidate review); Finding E CLOSED; closure
+                      findings CF-1..CF-6 CONFIRMED
+Next authority event: DEMO-AL:5 Opening Determination (opening authorised for
+                      preparation — AD-AL3-WP3-REVIEW-01 §10)
 ```
 
-## Standing pauses (carried forward unlifted — B1–B9)
+## Standing controls active at closure (AL:3)
 
-Per programme debt register §B (`.fugue/history/DEMO-ALIGNMENT/programme-debt-register.md`):
+- AL3-P1..P14 — alignment-is-not-reduction controls, no-deletion authority,
+  mandatory archive routing, capability non-regression gate (AL3-P12: any
+  REDUCED finding requires explicit Authority approval), demonstration
+  integrity (AL3-P14).
+- Final ledger posture: 3 IMPROVED / 2 UNCHANGED / 0 REDUCED — no escalation
+  fired; `Post-WP3 Capability >= Pre-WP3 Capability` authority-confirmed.
 
-- B1 — ADR-RX-01 standing pause (no implementation; lift is its own authority act)
-- B2 — Post-closure cluster execution/activation + unfencing requires separate recorded authority
-- B3 — O-R10 consensus-before-arbitration
-- B4 — DP-7 provider-validation claim boundary
-- B5 — XM8 freeze discipline
-- B6 — HITL-3 reference corpus sentinels
-- B7 — Protected areas (`docs/adr/`, `docs/design/`, `docs/architecture/` approval-required; `archive/` always protected; `chorais/web/static` served assets and `presence/` wire contract protected per Phase-4 conditions)
-- B8 — Thirteen ECOS-F standing pauses carried unlifted; Lattice DF-B/DF-C uncommissioned (ADR-0142 AD-05)
-- B9 — AP-6 additive baseline discipline; certification evidence additive-only; historical records never edited
+## Deferred items (headline)
 
-## Deferred items (headline — full detail in DEMO-AL-2/SUCCESSOR_INPUTS.md SI-1..SI-14)
+- Chaos / Stress recovery — **NOT** AL:3 or AL:4 unfinished work; filed as
+  DX future concerns `DX-FC-CHAOS-01` / `DX-FC-STRESS-01` (AD-AL4-CLOSE-01 §4–§6);
+  excluded from AL:3 execution and not reopened by AL:3 closure.
+- MeshPropagation estate (`sutarti/mesh/clustering.py`) — dispositioned
+  RETAIN under AL3-WP-3 Stream D (`AL3-WP3-MESHPROPAGATION-DISPOSITION.md`);
+  wire / archive / retire remain future-authority options. DELETE prohibited.
+- `chorais/runtime/distributed_routing_endpoints.py` and dormant presence
+  stability routes — recorded residuals (AD-AL4-WP2-REVIEW-01 R-8), not
+  blockers; disposition remains future-authority work.
+- CAND-0146 promotion — remains DEFERRED (authority-reserved).
 
-- DS-01 duplicate-narrative re-mapping + story-mode export surface + C9-INTAKE
-  package + routed beats (OP-25, OP-26, DV-03, DV-05, IN-03, SP-02) + inherited
-  D2–D6 estates → **DEMO-AL:4** (READY FOR OPENING; binding preconditions)
-- D7 governance & provenance + personas tagline alignment → **DPI-WP-1**
-  (PENDING COMMISSION)
-- Narrative register + five-disposition methodology → **DEMO-AL:5** rehearsal
-- F-1 underlying default-value recalibration → authority-owned
-- Working-tree commit (AL:1 Phase-4 estate + all AL:2 edits + regenerated
-  `chorais/web/static/`) → separate authority act
+## Programme state at closure
 
-## Capability summary (from DEMO-AL2-CAPABILITY-ASSESSMENT.md)
+```text
+DEMO-AL:1 CLOSED   DEMO-AL:2 CLOSED   DPI-WP-1 CLOSED
+DEMO-AL:4 CLOSED   DEMO-AL:3 CLOSED
+DEMO-AL:5 authorised for preparation — NOT OPENED
+```
 
-Operational (governance): five-disposition methodology; narrative register;
-preserve-on-remove archival; C9-INTAKE package. Demonstrated: truthful Chord
-Visualise (plan-as-default + drift goldens); truthful personas labelling;
-beat-inventory instrument. Production proven: none. CAND-0146 remains DRAFT.
+Programme transitions from Alignment/Correction/Completion to
+Validation/Demonstration/Confidence Assessment (AD-AL3-WP3-REVIEW-01 §9).
+Previously accepted AL:3 correction decisions shall not be reopened except
+under explicit Authority determination.
+
+## Standing pauses carried forward
+
+The DEMO-AL:2 standing pauses (B1–B9, programme debt register §B) were the
+recorded carried-forward set at AL:3 opening. AL:3 records do not show any
+pause being lifted during the tranche; authoritative reconciliation of the
+register belongs to the DEMO-AL:5 opening activity (`fugue-tranche-open`).
+See `.fugue/history/DEMO-ALIGNMENT/programme-debt-register.md`.
