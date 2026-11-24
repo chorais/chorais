@@ -201,7 +201,8 @@
     <h1>Ask the Personas</h1>
     <p class="tagline">
       Your question is executed by governed Chorais personas — every answer
-      carries its governance evidence and trace hash.
+      carries its trace hash; governance evidence is shown when the run
+      carries it.
     </p>
   </div>
 

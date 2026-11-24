@@ -99,6 +99,15 @@ ROUTE_PERMISSIONS: dict[tuple[str, str], Permission] = {
     ("GET", "/api/presence/observability"): Permission.READ,
     ("GET", "/api/cluster/list"): Permission.READ,
     ("GET", "/api/diagnostics"): Permission.READ,
+    # DPI-WP-1 (DEMO-ALIGNMENT): read-only governance/provenance surface.
+    # Visibility over evidence that already exists; GET-only, no mutation
+    # pathway, no authority action issuable through it (T-5, DPI-AC-8).
+    ("GET", "/api/governance/index"): Permission.READ,
+    ("GET", "/api/governance/records"): Permission.READ,
+    ("GET", "/api/governance/records/{record_id:path}"): Permission.READ,
+    ("GET", "/api/governance/evidence-map"): Permission.READ,
+    ("GET", "/api/provenance/traces"): Permission.READ,
+    ("GET", "/api/provenance/traces/{trace_id}"): Permission.READ,
     # EXECUTE — runtime execution, operator actions
     ("POST", "/api/execute"): Permission.EXECUTE,
     ("POST", "/api/cluster/proxy"): Permission.EXECUTE,

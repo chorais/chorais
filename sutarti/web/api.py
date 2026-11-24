@@ -30,6 +30,7 @@ from datetime import datetime, timezone
 import uuid
 
 from ..runtime.core import SutartiRuntime, RuntimeMode, HealthStatus
+from .governance import GovernanceSurface, evidence_map
 from .websocket_handlers import (
     PresenceWebSocketHandler,
     ObservabilityWebSocketHandler,
@@ -245,6 +246,7 @@ class RegistryMergeRequest(BaseModel):
 def create_sutarti_api(
     runtime: SutartiRuntime,
     artifacts_dir: str | Path | None = None,
+    governance_dir: str | Path | None = None,
 ) -> FastAPI:
     """
     Create FastAPI app with all Sutarti endpoints.
@@ -253,6 +255,9 @@ def create_sutarti_api(
         runtime: SutartiRuntime instance
         artifacts_dir: trace-artefact directory for the live bridge's
             real artifacts channel (default ``outputs/traces/``)
+        governance_dir: .fugue governance-corpus root for the DPI-WP-1
+            read-only governance/provenance surface (default ``.fugue``
+            resolved against the process working directory)
     
     Returns:
         FastAPI application
@@ -1043,6 +1048,87 @@ def create_sutarti_api(
             "total_events": len(runtime.observability_log),
             "last_update": datetime.utcnow().isoformat(),
         }
+
+    # ========== DPI-WP-1: Demonstration Provenance Integrity surface ==========
+    # Read-only visibility over the allow-listed governance corpus (.fugue)
+    # and the provenance corpus (outputs/traces), plus the recorded evidence
+    # chains (DPI-WP-1-COMMISSION-01). GET-only; every response self-describes
+    # as visibility_only with an empty authority_actions set (DPI-AC-5/AC-8).
+    # Mounted last before the SPA so API routes take precedence.
+    surface = GovernanceSurface.from_defaults(
+        fugue_root=governance_dir,
+        traces_dir=artifacts_dir,
+    )
+
+    @app.get(
+        "/api/governance/index",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
+    async def governance_index() -> dict[str, Any]:
+        """DPI-A corpus overview (DPI-WP-1-COMMISSION-01)."""
+        listing = surface.list_records(limit=1)
+        return {
+            **listing,
+            "record_classes": ["authority", "session-log", "programme", "state", "report"],
+            "allow_listed_roots": ["history", "programmes", "state", "report"],
+            "excluded_roots": ["work", "future"],
+            "description": "Read-only, allow-listed visibility over the governance "
+                           "record corpus. Records are displayed verbatim; nothing is "
+                           "inferred, synthesised, or writable (T-1..T-5).",
+        }
+
+    @app.get(
+        "/api/governance/records",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
+    async def governance_records(
+        record_class: str | None = None,
+        programme: str | None = None,
+        limit: int = 100,
+        offset: int = 0,
+    ) -> dict[str, Any]:
+        """List allow-listed governance records (filterable)."""
+        return surface.list_records(
+            record_class=record_class, programme=programme, limit=limit, offset=offset
+        )
+
+    @app.get(
+        "/api/governance/records/{record_id:path}",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
+    async def governance_record_detail(record_id: str) -> dict[str, Any]:
+        """Read one governance record (immutable corpus, served verbatim)."""
+        body = surface.read_record(record_id)
+        if body.get("error") == "record_not_found":
+            raise HTTPException(status_code=404, detail=body)
+        return body
+
+    @app.get(
+        "/api/governance/evidence-map",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
+    async def governance_evidence_map() -> dict[str, Any]:
+        """DPI-C: recorded Claim -> Evidence -> Artefact -> Authority chains."""
+        return evidence_map(surface)
+
+    @app.get(
+        "/api/provenance/traces",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
+    async def provenance_traces(limit: int = 100, offset: int = 0) -> dict[str, Any]:
+        """DPI-B: index of recorded execution traces (outputs/traces)."""
+        return surface.list_traces(limit=limit, offset=offset)
+
+    @app.get(
+        "/api/provenance/traces/{trace_id}",
+        dependencies=[Depends(require_permission(Permission.READ))],
+    )
+    async def provenance_trace_detail(trace_id: str) -> dict[str, Any]:
+        """DPI-B: one recorded execution trace, rendered verbatim."""
+        body = surface.read_trace(trace_id)
+        if body.get("error") in ("trace_not_found", "trace_unparsable"):
+            raise HTTPException(status_code=404, detail=body)
+        return body
 
     # ========== AD2-WP3.1: Operator surface reachable through the platform ==========
     # Serve the Presence SPA (built into chorais/web/static by the Presence
