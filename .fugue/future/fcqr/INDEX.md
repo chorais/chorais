@@ -194,6 +194,24 @@ Authority direction          = prepare XM8-REFREEZE-REVIEW-01; no other
                                   concern supersedes it
 ```
 
+## FCQR Opening Cycle Record (COMPLETE — pending authority ratification)
+
+The establishment phase of this register is complete. Per
+**AD-FCQR-CYCLE-CLOSE-01** (executor-prepared under FCQR-CYCLE-CLOSE-01;
+effective upon authority ratification — `AUTHORITY-AD-FCQR-CYCLE-CLOSE-01.md`):
+
+```text
+FCQR Opening / FCQR-1 / XM8 Re-Freeze Stream / FCQR Refresh
+    = COMPLETE · HISTORICAL (cited, never deleted)
+FCQR = OPEN · ACTIVE · AUTHORITATIVE (the register itself is not closed)
+Open programmes:  ADR-GOV (OPEN · DORMANT) · ECOS (OPEN · DORMANT)
+Active programmes / tranches / work packages: NONE
+Registry-Architecture readiness: READY (no governance blocker;
+    opening remains a separate authority act)
+```
+
+Cycle review: `FCQR-REFRESH-01-REVIEW.md` (ACCEPTED).
+
 ## Adjacent Records (not register items)
 
 - **DX future concerns** (`.fugue/future/dx/`) — `DX-FC-CHAOS-01` and
@@ -228,9 +246,9 @@ FCQR-1 and the XM8 re-freeze cycle — DA-FC-17 closure formalised
 disposition changes. Current-state briefing:
 `FCQR-CURRENT-STATE.md`.
 
-**NEXT AUTHORITY EVENT:** FCQR Refresh Review (per AD-XM8-REFREEZE-CLOSE-01 —
-refresh record `FCQR-REFRESH-01.md` filed and ready for review)
-→ GOV-DEBT-1 REVIEW (queued) → DA-FC-14 (highest active concern)
+**NEXT AUTHORITY EVENT:** Ratification of AD-FCQR-CYCLE-CLOSE-01
+→ REGISTRY-ARCHITECTURE-01 (or alternative authority opening act)
+→ queued P1 concerns: GOV-DEBT-1 REVIEW → DA-FC-14
 *(Standing recommendation on file, unadopted: REGISTRY-ARCHITECTURE-01
 or ECOS planning — see FCQR-CURRENT-STATE-AUTHORITY-RECEIPT.md V-2.)*
 
