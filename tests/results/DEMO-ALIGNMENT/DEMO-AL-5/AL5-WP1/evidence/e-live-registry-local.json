@@ -1,0 +1,2 @@
+{"detail":{"error":"not_implemented","endpoint":"/api/registry/local","implemented":false,"node_id":"sutarti-local","registry_type":"local","reason":"Local registry family enumeration is not implemented on the operator origin. No truthful runtime source exists for this surface in DEMO-AL:1; truthful absence is preferred to placeholder behaviour.","authority":"AD-P7-REVIEW-01 ruling D-D (2026-11-24)"}}
+HTTP 501

@@ -1,0 +1,2 @@
+{"detail":"Invalid credentials"}
+badpass HTTP 401

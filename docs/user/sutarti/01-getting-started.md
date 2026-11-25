@@ -58,7 +58,7 @@ This starts the runtime in mesh mode, joining a cluster with ID `cluster-1`.
 sutarti stop
 ```
 
-Gracefully shut down the running runtime.
+Gracefully shut down the running runtime: active executions are stopped, the shutdown response is returned, and the server process then exits (AL5-WP2, R-02).
 
 ### Check Runtime Status
 
@@ -155,6 +155,8 @@ sutarti cluster join node-1 http://localhost:8000
 sutarti status
 
 # Node 2: Export registry to cluster
+# (currently reports 501 not_implemented — truthful absence,
+# AD-DEMO-AL2-COMPOSITE-01 Q4; see docs/cli/sutarti/registry.md)
 sutarti registry export
 
 # Node 1: View events
@@ -183,6 +185,8 @@ sutarti stop
 sutarti --node-id node-2 start
 
 # Merge snapshot from first node
+# (currently reports 501 not_implemented — truthful absence,
+# AD-DEMO-AL2-COMPOSITE-01 Q4; see docs/cli/sutarti/registry.md)
 sutarti registry merge snapshot.json
 
 # Verify convergence

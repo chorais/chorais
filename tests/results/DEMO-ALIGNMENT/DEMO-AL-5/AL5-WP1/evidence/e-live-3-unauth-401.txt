@@ -1,0 +1,2 @@
+{"detail":"Authentication required"}
+unauth HTTP 401

@@ -1,0 +1,28 @@
+Scena: BasicIntrinsicScena
+
+Origins:
+  metadata.capability_model      → fragment:0
+  metadata.example               → fragment:0
+  stages.Complete                → fragment:0
+  stages.ReadFile                → fragment:0
+  stages.ValidateAndSplit        → fragment:0
+
+Scena: BasicIntrinsicScena
+
+
+
+Merge Report:
+  Total merged:        0 elements
+  Overrides applied:   0
+  New elements:        0
+  Inherited unchanged: 0
+
+Scena: BasicIntrinsicScena
+
+Conflicts Detected: 0
+
+✓ No inheritance conflicts
+
+Scena: BasicIntrinsicScena
+
+Inheritance Traces: 0

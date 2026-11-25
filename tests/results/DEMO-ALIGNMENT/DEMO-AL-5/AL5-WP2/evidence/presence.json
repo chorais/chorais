@@ -1,0 +1,1 @@
+{"node_id":"sutarti-local","instance_id":"e7fcdc3da03044d69731a2711789bd06","runtime_mode":"standalone","health_status":"healthy","version":"1.0.0","mesh_id":null,"endpoint":"127.0.0.1:18099","last_heartbeat":"2026-11-24T23:57:28.898415","capabilities":["execute","health_check","mesh_join","mesh_leave","observability","registry_export","registry_import","registry_lookup"]}

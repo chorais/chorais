@@ -734,19 +734,71 @@ def handle_cognition_run(
         return 1
 
 
+def _augment_snapshot_with_stdlib_scope(snapshot: Mapping[str, Any], kind: str) -> dict[str, Any]:
+    """Annotate a category snapshot with the stdlib resolution scope (R-06).
+
+    The CLI hub is built from workspace overlays only; actor resolution
+    falls back to the stdlib scope inside the single resolver path at
+    execution time (cognition run resolves e.g. ``analyst@1.0.0`` there).
+    Reporting ``entry_count: 0`` without that scope tells the operator no
+    personas/clusters are resolvable, which contradicts observed execution.
+    The augmentation is additive and truthful: hub entries and stdlib scope
+    entries are reported separately with explicit source labels; nothing is
+    folded together and nothing is invented.
+    """
+    augmented = json.loads(json.dumps(dict(snapshot)))  # deep copy — do not mutate the hub's cached snapshot
+    payload = augmented.get("payload")
+    if not isinstance(payload, dict):
+        return augmented
+    entries: list[dict[str, Any]] = []
+    scope_error: str | None = None
+    try:
+        from cognition.registry.resolve import _load_stdlib_registry
+
+        registry = _load_stdlib_registry(repo_root=REPO_ROOT)
+        pool = registry.personas if kind == "persona" else registry.clusters
+        entries = [
+            {"id": key, "source": "stdlib"} for key in sorted(pool)
+        ]
+    except FileNotFoundError as exc:
+        scope_error = str(exc)
+    except Exception as exc:  # truthful degradation, never fabricated state
+        scope_error = f"{type(exc).__name__}: {exc}"
+    payload["stdlib_scope"] = {
+        "entry_count": len(entries),
+        "entries": entries,
+        **({"error": scope_error} if scope_error else {}),
+    }
+    payload["resolution_note"] = (
+        "entry_count reflects hub-registered entries only. Execution resolves "
+        "actors via the single resolver path (hub first, stdlib fallback); "
+        "stdlib_scope lists the stdlib actors that fallback can resolve."
+    )
+    return augmented
+
+
 def handle_cognition_inspect(args: argparse.Namespace) -> int:
     """Handle ``chorais cognition inspect`` — real registry inspection.
 
     Backed exclusively by the hub's own snapshot surfaces
     (``get_persona_snapshot`` / ``get_cluster_snapshot`` /
     ``get_provider_snapshot``); no fabricated registry data.
+
+    AL5-WP2 (DEMO-AL:5, R-06): personas and clusters are additionally
+    annotated with the stdlib resolution scope that the single resolver
+    path actually uses at execution time, so the inspect surface reflects
+    the executing actor source instead of contradicting it.
     """
     try:
         hub = build_runtime_hub()
         if args.artifact == "personas":
-            snapshot = hub.get_persona_snapshot()
+            snapshot = _augment_snapshot_with_stdlib_scope(
+                hub.get_persona_snapshot(), kind="persona"
+            )
         elif args.artifact == "clusters":
-            snapshot = hub.get_cluster_snapshot()
+            snapshot = _augment_snapshot_with_stdlib_scope(
+                hub.get_cluster_snapshot(), kind="cluster"
+            )
         else:
             snapshot = hub.get_provider_snapshot()
         print(json.dumps(dict(snapshot), sort_keys=True, indent=2))

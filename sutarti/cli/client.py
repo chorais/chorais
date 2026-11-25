@@ -280,6 +280,40 @@ class SutartiClient:
         except Exception as e:
             return _error_payload(e)
     
+    def shutdown(self) -> dict[str, Any]:
+        """Request governed runtime shutdown (AL5-WP2, R-01).
+
+        Posts to the authoritative /api/shutdown surface directly instead of
+        routing through the cluster proxy (which 404s for "local" in
+        standalone mode).
+
+        Error handling is deliberately local: non-HTTP transport failures are
+        reported as a flat error payload rather than funnelled through
+        ``_error_payload`` (R-15 recursion defect is out of WP-2 scope and
+        must not be triggered by the stop journey).
+        """
+        try:
+            response = self.client.post("/api/shutdown")
+            response.raise_for_status()
+            return response.json()
+        except httpx.ConnectError:
+            return {"error": "Could not connect to Sutarti server"}
+        except httpx.HTTPStatusError as e:
+            response = e.response
+            try:
+                detail = response.json().get("detail")
+            except Exception:
+                detail = None
+            if detail is None:
+                detail = (response.text or "")[:200]
+            return {
+                "error": f"HTTP {response.status_code}",
+                "status_code": response.status_code,
+                "detail": detail,
+            }
+        except Exception as e:
+            return {"error": str(e)}
+    
     def close(self):
         """Close client connection."""
         self.client.close()

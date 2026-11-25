@@ -16,7 +16,7 @@ Shutdown is an administrative action on the server (`POST /api/shutdown`, permis
 
 ### Shutdown semantics
 
-The shutdown request triggers a graceful runtime shutdown: active executions are stopped, observability is flushed, a mesh departure is announced (mesh mode), and the runtime health becomes `shutting_down`. The response reports `status: "shutting_down"`. The HTTP server process itself is not terminated by the request — stop the process to fully shut down the node.
+The shutdown request triggers a graceful runtime shutdown: active executions are stopped, observability is flushed, a mesh departure is announced (mesh mode), and the runtime health becomes `shutting_down`. The response reports `status: "shutting_down"`. The server then terminates gracefully: the HTTP server finishes the in-flight shutdown response and exits, so `sutarti stop` fully shuts down the node (AL5-WP2, R-02).
 
 `sutarti stop` takes no command-specific options; it uses the global options for endpoint selection and output formatting.
 
@@ -38,8 +38,10 @@ sutarti stop
 
 ### Stop a server on a custom endpoint
 
+`--endpoint` is a global option and must precede the subcommand:
+
 ```bash
-sutarti stop --endpoint http://127.0.0.1:9090
+sutarti --endpoint http://127.0.0.1:9090 stop
 ```
 
 ### Stop an HTTPS server with a self-signed certificate

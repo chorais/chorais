@@ -606,7 +606,7 @@ def _cmd_start(args: argparse.Namespace) -> int:
         
         app = create_sutarti_api(runtime)
         
-        # Prepare Uvicorn kwargs
+        # Prepare Uvicorn config kwargs
         uvicorn_kwargs = {
             "host": host,
             "port": port,
@@ -618,8 +618,17 @@ def _cmd_start(args: argparse.Namespace) -> int:
             uvicorn_kwargs["ssl_certfile"] = str(cert_file)
             uvicorn_kwargs["ssl_keyfile"] = str(key_file)
         
-        # Run server (blocking)
-        uvicorn.run(app, **uvicorn_kwargs)
+        # AL5-WP2 (R-02): run an explicit uvicorn.Server so the governed
+        # /api/shutdown surface can terminate the process. The server handle
+        # is exposed on app.state; the shutdown handler sets should_exit and
+        # uvicorn completes the in-flight response, then exits gracefully.
+        # TestClient-constructed apps (no server handle) are unaffected.
+        config = uvicorn.Config(app, **uvicorn_kwargs)
+        server = uvicorn.Server(config)
+        app.state.uvicorn_server = server
+        
+        # Run server (blocking until shutdown or interrupt)
+        server.run()
         return 0
         
     except Exception as e:
@@ -686,14 +695,17 @@ def _cmd_stop(args: argparse.Namespace) -> int:
         return 1
     
     try:
-        result = client.proxy_request(
-            peer_node_id="local",
-            method="POST",
-            path="/api/shutdown",
-        )
+        # AL5-WP2 (R-01/R-02): the stop journey calls the authoritative
+        # /api/shutdown surface directly — the previous cluster-proxy route
+        # 404'd for peer "local" in standalone mode. A structured error
+        # payload fails the command (exit 1) instead of exiting 0 (R-05
+        # truthfulness convention).
+        result = client.shutdown()
         output = _format_output(result, args.output)
         print(output)
         client.close()
+        if isinstance(result, dict) and "error" in result:
+            return 1
         return 0
     except Exception as e:
         print(f"❌ Error stopping runtime: {e}", file=sys.stderr)
@@ -772,6 +784,12 @@ def _cmd_registry(args: argparse.Namespace) -> int:
         output = _format_output(result, args.output)
         print(output)
         client.close()
+        # AL5-WP2 (R-05): structured error payloads (e.g. the truthful 501
+        # signals from /api/registry/export and /api/registry/merge under
+        # AD-DEMO-AL2-COMPOSITE-01 Q4) fail the command with exit 1 instead
+        # of exiting 0 after printing the error.
+        if isinstance(result, dict) and "error" in result:
+            return 1
         return 0
     except Exception as e:
         print(f"❌ Error with registry command: {e}", file=sys.stderr)

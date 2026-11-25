@@ -1,0 +1,12 @@
+{
+  "payload": {
+    "category": "personas",
+    "entries": [],
+    "entry_count": 0,
+    "evaluator_results": {}
+  },
+  "run_id": null,
+  "snapshot_id": "snapshot:persona:00000001",
+  "snapshot_kind": "persona",
+  "timestamp": "2026-11-24T23:42:06.909930+00:00"
+}

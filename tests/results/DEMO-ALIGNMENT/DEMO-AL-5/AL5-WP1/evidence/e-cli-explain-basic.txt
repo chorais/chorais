@@ -1,0 +1,1278 @@
+[1m[36m[diag] explain[0m
+{
+  "artifacts": {
+    "effective_ir": {
+      "allow": {
+        "patterns": {}
+      },
+      "artifact_graph": {
+        "assemblies": [
+          "Main@1.0.0"
+        ],
+        "choruses": [
+          "BasicSuite@1.0.0"
+        ],
+        "clusters": [
+          "BasicCluster@1.0.0"
+        ],
+        "personas": [
+          "BasicWorker@1.0.0"
+        ]
+      },
+      "concurrency_determinism": {
+        "determinism_score": 1.0,
+        "expected_runs": 1,
+        "expected_unique_hashes": 1,
+        "violations": []
+      },
+      "conflicts": [],
+      "deny": {
+        "patterns": {}
+      },
+      "entry_stage": "readfile__0",
+      "extends": null,
+      "governance_envelope": {
+        "behavioral": {},
+        "compatibility": {
+          "postures": {
+            "items": [
+              {
+                "provenance": "authored",
+                "value": "chorais@1.0.0"
+              }
+            ],
+            "provenance": "derived"
+          }
+        },
+        "ethics": {},
+        "forensics": {},
+        "governance": {},
+        "identity": {},
+        "lifecycle": {},
+        "metadata": {},
+        "posture_ref": null,
+        "profiles": [
+          "chorais@1.0"
+        ]
+      },
+      "ingress": {
+        "entries": {}
+      },
+      "inheritance_traces": [],
+      "memory": {
+        "values": {}
+      },
+      "merge_report": {
+        "fragment_order": [
+          "fragment:0"
+        ],
+        "override_map": {},
+        "parent_chain": []
+      },
+      "metadata": {
+        "capability_model": {
+          "provenance": "authored",
+          "value": "file_read+json_validate+text_split"
+        },
+        "example": {
+          "provenance": "authored",
+          "value": "x14.2A"
+        }
+      },
+      "name": "BasicIntrinsicScena",
+      "origins": {
+        "metadata.capability_model": "fragment:0",
+        "metadata.example": "fragment:0",
+        "stages.Complete": "fragment:0",
+        "stages.ReadFile": "fragment:0",
+        "stages.ValidateAndSplit": "fragment:0"
+      },
+      "providers": {
+        "values": {}
+      },
+      "registry": {
+        "entries": {}
+      },
+      "replay_metadata": {
+        "determinism_score": {
+          "provenance": "authored",
+          "value": 1.0
+        },
+        "has_barrier": {
+          "provenance": "authored",
+          "value": false
+        },
+        "has_deterministic": {
+          "provenance": "authored",
+          "value": false
+        },
+        "has_parallel": {
+          "provenance": "authored",
+          "value": false
+        },
+        "stage_order": {
+          "items": [
+            {
+              "provenance": "authored",
+              "value": "readfile__0"
+            },
+            {
+              "provenance": "authored",
+              "value": "validateandsplit__1"
+            },
+            {
+              "provenance": "authored",
+              "value": "complete__2"
+            }
+          ],
+          "provenance": "authored"
+        }
+      },
+      "resources": {
+        "categories": {}
+      },
+      "run": {
+        "name": "BasicSuite",
+        "version": "1.0.0"
+      },
+      "safety": {
+        "values": {}
+      },
+      "stage_order": [
+        "readfile__0",
+        "validateandsplit__1",
+        "complete__2"
+      ],
+      "stages": {
+        "complete__2": {
+          "aggregate_mode": false,
+          "barrier_stages": [],
+          "canonical_order": 2,
+          "dependency_edges": [],
+          "deterministic": false,
+          "governance": null,
+          "id": "complete__2",
+          "implicit_error_fallback": true,
+          "implicit_next": false,
+          "implicit_self_loop": false,
+          "implicit_when_true": false,
+          "invocations": [],
+          "logical_tick": 0,
+          "name": "Complete",
+          "origin": "fragment:0",
+          "original_transitions_count": 0,
+          "parallel_actions": [],
+          "parallel_mode": false,
+          "parallel_strategy": null,
+          "replay_metadata": {},
+          "seq": 2,
+          "source_order": 2,
+          "stage_type": "custom",
+          "timeout_mode": null,
+          "timeout_ms": null,
+          "transitions": [],
+          "wait_for": [],
+          "with_blocks": []
+        },
+        "readfile__0": {
+          "aggregate_mode": false,
+          "barrier_stages": [],
+          "canonical_order": 0,
+          "dependency_edges": [],
+          "deterministic": false,
+          "governance": null,
+          "id": "readfile__0",
+          "implicit_error_fallback": true,
+          "implicit_next": false,
+          "implicit_self_loop": false,
+          "implicit_when_true": false,
+          "invocations": [
+            {
+              "arguments": {
+                "path": {
+                  "provenance": "authored",
+                  "value": "tests/fixtures/scena/minimal.chord"
+                },
+                "provider_id": {
+                  "provenance": "authored",
+                  "value": "intrinsic.local"
+                }
+              },
+              "dsl_name": "FileRead",
+              "kind": "tool",
+              "logical_tick": 0,
+              "seq": 0,
+              "source_order": 0,
+              "target": "file_read"
+            }
+          ],
+          "logical_tick": 0,
+          "name": "ReadFile",
+          "origin": "fragment:0",
+          "original_transitions_count": 1,
+          "parallel_actions": [],
+          "parallel_mode": false,
+          "parallel_strategy": null,
+          "replay_metadata": {},
+          "seq": 0,
+          "source_order": 0,
+          "stage_type": "custom",
+          "timeout_mode": null,
+          "timeout_ms": null,
+          "transitions": [
+            {
+              "kind": "goto",
+              "origin": "fragment:0",
+              "predicate": null,
+              "source_order": 0,
+              "target_stage": "validateandsplit__1"
+            }
+          ],
+          "wait_for": [],
+          "with_blocks": []
+        },
+        "validateandsplit__1": {
+          "aggregate_mode": false,
+          "barrier_stages": [],
+          "canonical_order": 1,
+          "dependency_edges": [],
+          "deterministic": false,
+          "governance": null,
+          "id": "validateandsplit__1",
+          "implicit_error_fallback": false,
+          "implicit_next": false,
+          "implicit_self_loop": false,
+          "implicit_when_true": false,
+          "invocations": [
+            {
+              "arguments": {
+                "json_text": {
+                  "provenance": "authored",
+                  "value": "{\"alpha\":1}"
+                },
+                "provider_id": {
+                  "provenance": "authored",
+                  "value": "intrinsic.local"
+                }
+              },
+              "dsl_name": "JsonValidate",
+              "kind": "tool",
+              "logical_tick": 0,
+              "seq": 0,
+              "source_order": 0,
+              "target": "json_validate"
+            },
+            {
+              "arguments": {
+                "provider_id": {
+                  "provenance": "authored",
+                  "value": "intrinsic.local"
+                },
+                "text": {
+                  "provenance": "authored",
+                  "value": "alpha beta gamma"
+                }
+              },
+              "dsl_name": "TextSplit",
+              "kind": "tool",
+              "logical_tick": 0,
+              "seq": 0,
+              "source_order": 1,
+              "target": "text_split"
+            }
+          ],
+          "logical_tick": 0,
+          "name": "ValidateAndSplit",
+          "origin": "fragment:0",
+          "original_transitions_count": 1,
+          "parallel_actions": [],
+          "parallel_mode": false,
+          "parallel_strategy": null,
+          "replay_metadata": {},
+          "seq": 1,
+          "source_order": 1,
+          "stage_type": "custom",
+          "timeout_mode": null,
+          "timeout_ms": null,
+          "transitions": [
+            {
+              "kind": "on_error",
+              "origin": "fragment:0",
+              "predicate": null,
+              "source_order": 0,
+              "target_stage": "complete__2"
+            }
+          ],
+          "wait_for": [],
+          "with_blocks": []
+        }
+      },
+      "uses": [],
+      "version": "1.0.0"
+    },
+    "ir": {
+      "assemblies": {
+        "Main@1.0.0": {
+          "compatibility": {},
+          "conflicts": [],
+          "description": "basic intrinsic assembly",
+          "extends": null,
+          "governance": {},
+          "graph": {
+            "directives": [],
+            "edges": [],
+            "error_routes": [],
+            "event_routes": [],
+            "nodes": {}
+          },
+          "hooks": {},
+          "identity": {},
+          "inheritance_traces": [],
+          "inputs": {},
+          "memory": {},
+          "merge_report": {
+            "fragment_order": [],
+            "override_map": {},
+            "parent_chain": []
+          },
+          "metadata": {},
+          "name": "Main",
+          "nodes": {},
+          "origins": {},
+          "outputs": {},
+          "overrides": [],
+          "profile": "chorais@1.0",
+          "profile_refs": [],
+          "signals": {},
+          "uses": [],
+          "version": "1.0.0"
+        }
+      },
+      "choruses": {
+        "BasicSuite@1.0.0": {
+          "assemblies": {
+            "main": {
+              "alias": "main",
+              "name": "Main",
+              "version": "1.0.0"
+            }
+          },
+          "compatibility": {},
+          "concurrency_determinism": {
+            "determinism_score": 1.0,
+            "expected_runs": 0,
+            "expected_unique_hashes": 1,
+            "violations": []
+          },
+          "execution": null,
+          "governance": {},
+          "identity": {},
+          "memory": null,
+          "metadata": null,
+          "name": "BasicSuite",
+          "profile_refs": [],
+          "providers": null,
+          "routing": null,
+          "safety": null,
+          "uses": [],
+          "version": "1.0.0"
+        }
+      },
+      "clusters": {
+        "BasicCluster@1.0.0": {
+          "capabilities": {},
+          "cognition": {
+            "description": {
+              "provenance": "authored",
+              "value": "basic intrinsic cluster"
+            }
+          },
+          "compatibility": {},
+          "config": {},
+          "governance": {},
+          "identity": {},
+          "imports": {},
+          "inheritance": {},
+          "name": "BasicCluster",
+          "overrides": {},
+          "profile": "chorais@1.0",
+          "profile_refs": [],
+          "version": "1.0.0",
+          "visibility": {}
+        }
+      },
+      "expansions": {},
+      "personas": {
+        "BasicWorker@1.0.0": {
+          "capabilities": {},
+          "cognition": {
+            "description": {
+              "provenance": "authored",
+              "value": "basic intrinsic persona"
+            }
+          },
+          "compatibility": {},
+          "config": {},
+          "governance": {},
+          "identity": {},
+          "imports": {},
+          "inheritance": {},
+          "name": "BasicWorker",
+          "overrides": {},
+          "profile": "chorais@1.0",
+          "profile_refs": [],
+          "version": "1.0.0",
+          "visibility": {}
+        }
+      },
+      "postures": {},
+      "profiles": {
+        "chorais@1.0": {
+          "compatibility": {
+            "postures": {
+              "items": [
+                {
+                  "provenance": "authored",
+                  "value": "chorais@1.0.0"
+                }
+              ],
+              "provenance": "authored"
+            }
+          },
+          "governance": {},
+          "identity": {},
+          "metadata": {
+            "posture": {
+              "provenance": "authored",
+              "value": "chorais@1.0.0"
+            }
+          },
+          "name": "chorais",
+          "posture": null,
+          "version": "1.0"
+        }
+      },
+      "scenas": {
+        "BasicIntrinsicScena@1.0.0": {
+          "allow": {
+            "patterns": {}
+          },
+          "block_presence": {
+            "allow": "implicit",
+            "compatibility": "implicit",
+            "deny": "implicit",
+            "governance": "implicit",
+            "identity": "implicit",
+            "ingress": "implicit",
+            "memory": "implicit",
+            "metadata": "explicit",
+            "providers": "implicit",
+            "registry": "implicit",
+            "resources": "implicit",
+            "run": "explicit",
+            "safety": "implicit",
+            "uses": "implicit"
+          },
+          "compatibility": {},
+          "concurrency_determinism": {
+            "determinism_score": 1.0,
+            "expected_runs": 1,
+            "expected_unique_hashes": 1,
+            "violations": []
+          },
+          "conflicts": [],
+          "deny": {
+            "patterns": {}
+          },
+          "entry_stage": "readfile__0",
+          "extends": null,
+          "governance": {},
+          "identity": {},
+          "implicit_entry": true,
+          "ingress": {
+            "entries": {}
+          },
+          "inheritance_traces": [],
+          "memory": {
+            "values": {}
+          },
+          "merge_report": {
+            "fragment_order": [
+              "fragment:0"
+            ],
+            "override_map": {},
+            "parent_chain": []
+          },
+          "metadata": {
+            "values": {
+              "capability_model": {
+                "provenance": "authored",
+                "value": "file_read+json_validate+text_split"
+              },
+              "example": {
+                "provenance": "authored",
+                "value": "x14.2A"
+              }
+            }
+          },
+          "name": "BasicIntrinsicScena",
+          "origins": {
+            "metadata.capability_model": "fragment:0",
+            "metadata.example": "fragment:0",
+            "stages.Complete": "fragment:0",
+            "stages.ReadFile": "fragment:0",
+            "stages.ValidateAndSplit": "fragment:0"
+          },
+          "profile_refs": [],
+          "providers": {
+            "values": {}
+          },
+          "registry": {
+            "entries": {}
+          },
+          "replay_metadata": {
+            "determinism_score": {
+              "provenance": "authored",
+              "value": 1.0
+            },
+            "has_barrier": {
+              "provenance": "authored",
+              "value": false
+            },
+            "has_deterministic": {
+              "provenance": "authored",
+              "value": false
+            },
+            "has_parallel": {
+              "provenance": "authored",
+              "value": false
+            },
+            "stage_order": {
+              "items": [
+                {
+                  "provenance": "authored",
+                  "value": "readfile__0"
+                },
+                {
+                  "provenance": "authored",
+                  "value": "validateandsplit__1"
+                },
+                {
+                  "provenance": "authored",
+                  "value": "complete__2"
+                }
+              ],
+              "provenance": "authored"
+            }
+          },
+          "resources": {
+            "categories": {}
+          },
+          "run": {
+            "name": "BasicSuite",
+            "version": "1.0.0"
+          },
+          "safety": {
+            "values": {}
+          },
+          "stage_order": [
+            "readfile__0",
+            "validateandsplit__1",
+            "complete__2"
+          ],
+          "stages": {
+            "complete__2": {
+              "aggregate_mode": false,
+              "barrier_stages": [],
+              "canonical_order": 2,
+              "dependency_edges": [],
+              "deterministic": false,
+              "governance": null,
+              "id": "complete__2",
+              "implicit_error_fallback": true,
+              "implicit_next": false,
+              "implicit_self_loop": false,
+              "implicit_when_true": false,
+              "invocations": [],
+              "logical_tick": 0,
+              "name": "Complete",
+              "origin": "fragment:0",
+              "original_transitions_count": 0,
+              "parallel_actions": [],
+              "parallel_mode": false,
+              "parallel_strategy": null,
+              "replay_metadata": {},
+              "seq": 2,
+              "source_order": 2,
+              "stage_type": "custom",
+              "timeout_mode": null,
+              "timeout_ms": null,
+              "transitions": [],
+              "wait_for": [],
+              "with_blocks": []
+            },
+            "readfile__0": {
+              "aggregate_mode": false,
+              "barrier_stages": [],
+              "canonical_order": 0,
+              "dependency_edges": [],
+              "deterministic": false,
+              "governance": null,
+              "id": "readfile__0",
+              "implicit_error_fallback": true,
+              "implicit_next": false,
+              "implicit_self_loop": false,
+              "implicit_when_true": false,
+              "invocations": [
+                {
+                  "arguments": {
+                    "path": {
+                      "provenance": "authored",
+                      "value": "tests/fixtures/scena/minimal.chord"
+                    },
+                    "provider_id": {
+                      "provenance": "authored",
+                      "value": "intrinsic.local"
+                    }
+                  },
+                  "dsl_name": "FileRead",
+                  "kind": "tool",
+                  "logical_tick": 0,
+                  "seq": 0,
+                  "source_order": 0,
+                  "target": "file_read"
+                }
+              ],
+              "logical_tick": 0,
+              "name": "ReadFile",
+              "origin": "fragment:0",
+              "original_transitions_count": 1,
+              "parallel_actions": [],
+              "parallel_mode": false,
+              "parallel_strategy": null,
+              "replay_metadata": {},
+              "seq": 0,
+              "source_order": 0,
+              "stage_type": "custom",
+              "timeout_mode": null,
+              "timeout_ms": null,
+              "transitions": [
+                {
+                  "kind": "goto",
+                  "origin": "fragment:0",
+                  "predicate": null,
+                  "source_order": 0,
+                  "target_stage": "validateandsplit__1"
+                }
+              ],
+              "wait_for": [],
+              "with_blocks": []
+            },
+            "validateandsplit__1": {
+              "aggregate_mode": false,
+              "barrier_stages": [],
+              "canonical_order": 1,
+              "dependency_edges": [],
+              "deterministic": false,
+              "governance": null,
+              "id": "validateandsplit__1",
+              "implicit_error_fallback": false,
+              "implicit_next": false,
+              "implicit_self_loop": false,
+              "implicit_when_true": false,
+              "invocations": [
+                {
+                  "arguments": {
+                    "json_text": {
+                      "provenance": "authored",
+                      "value": "{\"alpha\":1}"
+                    },
+                    "provider_id": {
+                      "provenance": "authored",
+                      "value": "intrinsic.local"
+                    }
+                  },
+                  "dsl_name": "JsonValidate",
+                  "kind": "tool",
+                  "logical_tick": 0,
+                  "seq": 0,
+                  "source_order": 0,
+                  "target": "json_validate"
+                },
+                {
+                  "arguments": {
+                    "provider_id": {
+                      "provenance": "authored",
+                      "value": "intrinsic.local"
+                    },
+                    "text": {
+                      "provenance": "authored",
+                      "value": "alpha beta gamma"
+                    }
+                  },
+                  "dsl_name": "TextSplit",
+                  "kind": "tool",
+                  "logical_tick": 0,
+                  "seq": 0,
+                  "source_order": 1,
+                  "target": "text_split"
+                }
+              ],
+              "logical_tick": 0,
+              "name": "ValidateAndSplit",
+              "origin": "fragment:0",
+              "original_transitions_count": 1,
+              "parallel_actions": [],
+              "parallel_mode": false,
+              "parallel_strategy": null,
+              "replay_metadata": {},
+              "seq": 1,
+              "source_order": 1,
+              "stage_type": "custom",
+              "timeout_mode": null,
+              "timeout_ms": null,
+              "transitions": [
+                {
+                  "kind": "on_error",
+                  "origin": "fragment:0",
+                  "predicate": null,
+                  "source_order": 0,
+                  "target_stage": "complete__2"
+                }
+              ],
+              "wait_for": [],
+              "with_blocks": []
+            }
+          },
+          "uses": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "scena": {
+      "entry_stage": "stage_ReadFile",
+      "errors": [
+        {
+          "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+          "details": {
+            "category": "metadata",
+            "group": "metadata",
+            "semantic_path": "scena.metadata"
+          },
+          "message": "Scena metadata schema was not found",
+          "severity": "error"
+        },
+        {
+          "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+          "details": {
+            "category": "metadata",
+            "group": "metadata",
+            "semantic_path": "stages.Complete.metadata"
+          },
+          "message": "Stage metadata schema was not found for 'Complete'",
+          "severity": "error"
+        },
+        {
+          "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+          "details": {
+            "category": "metadata",
+            "group": "metadata",
+            "semantic_path": "stages.ReadFile.metadata"
+          },
+          "message": "Stage metadata schema was not found for 'ReadFile'",
+          "severity": "error"
+        },
+        {
+          "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+          "details": {
+            "category": "metadata",
+            "group": "metadata",
+            "semantic_path": "stages.ValidateAndSplit.metadata"
+          },
+          "message": "Stage metadata schema was not found for 'ValidateAndSplit'",
+          "severity": "error"
+        },
+        {
+          "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+          "details": {
+            "category": "metadata",
+            "group": "metadata",
+            "semantic_path": "transitions.ReadFile->ValidateAndSplit.metadata"
+          },
+          "message": "Transition metadata schema was not found for 'ReadFile->ValidateAndSplit'",
+          "severity": "error"
+        },
+        {
+          "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+          "details": {
+            "category": "metadata",
+            "group": "metadata",
+            "semantic_path": "transitions.ValidateAndSplit->Complete.metadata"
+          },
+          "message": "Transition metadata schema was not found for 'ValidateAndSplit->Complete'",
+          "severity": "error"
+        }
+      ],
+      "hash": "8b18be7afa5eae57387c426c0204613d4b805a820ccc0dd9ffcd9815f42077dd",
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {
+          "capability_model": "file_read+json_validate+text_split",
+          "example": "x14.2A"
+        }
+      },
+      "name": "BasicIntrinsicScena",
+      "provenance": {
+        "conflicts": [],
+        "inheritance_traces": [],
+        "merge_report": {
+          "fragment_order": [
+            "fragment:0"
+          ],
+          "override_map": {},
+          "parent_chain": []
+        },
+        "origins": {
+          "metadata.capability_model": "fragment:0",
+          "metadata.example": "fragment:0",
+          "stages.Complete": "fragment:0",
+          "stages.ReadFile": "fragment:0",
+          "stages.ValidateAndSplit": "fragment:0"
+        },
+        "projection_records": [
+          {
+            "digest_of_l1_form": "989acc2245a7f9584a5c581a5ba7fe4d883a9f6591cee01bb123f2cca039e702",
+            "field": "concurrency_determinism",
+            "reason": "not_representable_in_L2_canonical_form"
+          },
+          {
+            "digest_of_l1_form": "9ea4c7adf2fc50e90cb4eb3ff81754172b868402ebb471ceda5e3471a77fbdc0",
+            "field": "replay_metadata",
+            "reason": "not_representable_in_L2_canonical_form"
+          }
+        ]
+      },
+      "scena_id": "",
+      "schema_version": "2.0.0",
+      "stages": [
+        {
+          "config": {
+            "invocations": [
+              {
+                "arguments": {
+                  "path": "tests/fixtures/scena/minimal.chord",
+                  "provider_id": "intrinsic.local"
+                },
+                "kind": "tool",
+                "source_order": 0,
+                "target": "file_read"
+              }
+            ],
+            "kind": "custom",
+            "source_order": 0,
+            "stage_id": "readfile__0",
+            "transitions": [
+              {
+                "kind": "goto",
+                "predicate": null,
+                "source_order": 0,
+                "target_stage": "ValidateAndSplit"
+              }
+            ]
+          },
+          "id": "stage_ReadFile",
+          "index": 0,
+          "inputs": [],
+          "metadata": {
+            "errors": [],
+            "schema": null,
+            "values": {
+              "capability_model": "file_read+json_validate+text_split",
+              "example": "x14.2A"
+            }
+          },
+          "name": "ReadFile",
+          "origin": {
+            "path": "stages.ReadFile",
+            "source_name": null,
+            "source_type": "ast"
+          },
+          "outputs": [],
+          "type": "custom"
+        },
+        {
+          "config": {
+            "invocations": [
+              {
+                "arguments": {
+                  "json_text": "{\"alpha\":1}",
+                  "provider_id": "intrinsic.local"
+                },
+                "kind": "tool",
+                "source_order": 0,
+                "target": "json_validate"
+              },
+              {
+                "arguments": {
+                  "provider_id": "intrinsic.local",
+                  "text": "alpha beta gamma"
+                },
+                "kind": "tool",
+                "source_order": 1,
+                "target": "text_split"
+              }
+            ],
+            "kind": "custom",
+            "source_order": 1,
+            "stage_id": "validateandsplit__1",
+            "transitions": [
+              {
+                "kind": "on_error",
+                "predicate": null,
+                "source_order": 0,
+                "target_stage": "Complete"
+              }
+            ]
+          },
+          "id": "stage_ValidateAndSplit",
+          "index": 1,
+          "inputs": [],
+          "metadata": {
+            "errors": [],
+            "schema": null,
+            "values": {
+              "capability_model": "file_read+json_validate+text_split",
+              "example": "x14.2A"
+            }
+          },
+          "name": "ValidateAndSplit",
+          "origin": {
+            "path": "stages.ValidateAndSplit",
+            "source_name": null,
+            "source_type": "ast"
+          },
+          "outputs": [],
+          "type": "custom"
+        },
+        {
+          "config": {
+            "invocations": [],
+            "kind": "custom",
+            "source_order": 2,
+            "stage_id": "complete__2",
+            "transitions": []
+          },
+          "id": "stage_Complete",
+          "index": 2,
+          "inputs": [],
+          "metadata": {
+            "errors": [],
+            "schema": null,
+            "values": {
+              "capability_model": "file_read+json_validate+text_split",
+              "example": "x14.2A"
+            }
+          },
+          "name": "Complete",
+          "origin": {
+            "path": "stages.Complete",
+            "source_name": null,
+            "source_type": "ast"
+          },
+          "outputs": [],
+          "type": "custom"
+        }
+      ],
+      "trace": [
+        {
+          "details": {
+            "ast_path": "stages[2]",
+            "expansion_name": null,
+            "final_keys": [
+              "capability_model",
+              "example"
+            ],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [],
+              "inherited_from": [],
+              "metadata_keys": [
+                "capability_model",
+                "example"
+              ],
+              "name": "Complete",
+              "overlays": [],
+              "stage_type": "custom"
+            },
+            "sources": [
+              "stage.explicit"
+            ],
+            "target_path": "stages.Complete",
+            "target_stage": null,
+            "to_path": null
+          },
+          "event": "metadata_resolution",
+          "stage_id": "stage_Complete",
+          "timestamp": "1970-01-01T00:00:00.000Z"
+        },
+        {
+          "details": {
+            "ast_path": "stages[0]",
+            "expansion_name": null,
+            "final_keys": [
+              "capability_model",
+              "example"
+            ],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [],
+              "inherited_from": [],
+              "metadata_keys": [
+                "capability_model",
+                "example"
+              ],
+              "name": "ReadFile",
+              "overlays": [],
+              "stage_type": "custom"
+            },
+            "sources": [
+              "stage.explicit"
+            ],
+            "target_path": "stages.ReadFile",
+            "target_stage": null,
+            "to_path": null
+          },
+          "event": "metadata_resolution",
+          "stage_id": "stage_ReadFile",
+          "timestamp": "1970-01-01T00:00:00.000Z"
+        },
+        {
+          "details": {
+            "ast_path": "stages[1]",
+            "expansion_name": null,
+            "final_keys": [
+              "capability_model",
+              "example"
+            ],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "stage",
+              "expansions": [],
+              "inherited_from": [],
+              "metadata_keys": [
+                "capability_model",
+                "example"
+              ],
+              "name": "ValidateAndSplit",
+              "overlays": [],
+              "stage_type": "custom"
+            },
+            "sources": [
+              "stage.explicit"
+            ],
+            "target_path": "stages.ValidateAndSplit",
+            "target_stage": null,
+            "to_path": null
+          },
+          "event": "metadata_resolution",
+          "stage_id": "stage_ValidateAndSplit",
+          "timestamp": "1970-01-01T00:00:00.000Z"
+        },
+        {
+          "details": {
+            "ast_path": null,
+            "expansion_name": null,
+            "final_keys": [
+              "capability_model",
+              "example"
+            ],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "scena",
+              "metadata_keys": [
+                "capability_model",
+                "example"
+              ],
+              "name": "BasicIntrinsicScena"
+            },
+            "sources": [
+              "scena.explicit"
+            ],
+            "target_path": "scena.metadata",
+            "target_stage": null,
+            "to_path": null
+          },
+          "event": "metadata_resolution",
+          "stage_id": "stage_unknown",
+          "timestamp": "1970-01-01T00:00:00.000Z"
+        },
+        {
+          "details": {
+            "ast_path": "transitions[0]",
+            "expansion_name": null,
+            "final_keys": [
+              "capability_model",
+              "example",
+              "kind",
+              "source_order"
+            ],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "transition",
+              "expansions": [],
+              "from": "ReadFile",
+              "inherited_from": [],
+              "metadata_keys": [
+                "capability_model",
+                "example",
+                "kind",
+                "source_order"
+              ],
+              "overlays": [],
+              "to": "ValidateAndSplit"
+            },
+            "sources": [
+              "transition.explicit"
+            ],
+            "target_path": "transitions.ReadFile->ValidateAndSplit",
+            "target_stage": null,
+            "to_path": null
+          },
+          "event": "metadata_resolution",
+          "stage_id": "stage_unknown",
+          "timestamp": "1970-01-01T00:00:00.000Z"
+        },
+        {
+          "details": {
+            "ast_path": "transitions[1]",
+            "expansion_name": null,
+            "final_keys": [
+              "capability_model",
+              "example",
+              "kind",
+              "source_order"
+            ],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "transition",
+              "expansions": [],
+              "from": "ValidateAndSplit",
+              "inherited_from": [],
+              "metadata_keys": [
+                "capability_model",
+                "example",
+                "kind",
+                "source_order"
+              ],
+              "overlays": [],
+              "to": "Complete"
+            },
+            "sources": [
+              "transition.explicit"
+            ],
+            "target_path": "transitions.ValidateAndSplit->Complete",
+            "target_stage": null,
+            "to_path": null
+          },
+          "event": "metadata_resolution",
+          "stage_id": "stage_unknown",
+          "timestamp": "1970-01-01T00:00:00.000Z"
+        }
+      ],
+      "transitions": [
+        {
+          "condition": null,
+          "from_": "ReadFile",
+          "index": 0,
+          "metadata": {
+            "errors": [],
+            "schema": null,
+            "values": {
+              "capability_model": "file_read+json_validate+text_split",
+              "example": "x14.2A",
+              "kind": "goto",
+              "source_order": 0
+            }
+          },
+          "origin": {
+            "path": "transitions.ReadFile->ValidateAndSplit",
+            "source_name": null,
+            "source_type": "ast"
+          },
+          "to": "ValidateAndSplit",
+          "type": "always"
+        },
+        {
+          "condition": null,
+          "from_": "ValidateAndSplit",
+          "index": 1,
+          "metadata": {
+            "errors": [],
+            "schema": null,
+            "values": {
+              "capability_model": "file_read+json_validate+text_split",
+              "example": "x14.2A",
+              "kind": "on_error",
+              "source_order": 0
+            }
+          },
+          "origin": {
+            "path": "transitions.ValidateAndSplit->Complete",
+            "source_name": null,
+            "source_type": "ast"
+          },
+          "to": "Complete",
+          "type": "error"
+        }
+      ],
+      "version": {
+        "major": 1,
+        "minor": 0,
+        "patch": 0
+      }
+    }
+  },
+  "command": "explain",
+  "file": "/Users/calum.shaw-mackay/dev/chorais/examples/chord/basic.chord",
+  "stages": {
+    "effective_ir_adapter": {
+      "scena_key": "BasicIntrinsicScena@1.0.0",
+      "status": "ok"
+    },
+    "ir_adapter": {
+      "chorus_count": 1,
+      "scena_count": 1,
+      "status": "ok"
+    },
+    "load": {
+      "status": "ok",
+      "stdlib_records": 21
+    },
+    "scena_adapter": {
+      "scena_name": "BasicIntrinsicScena",
+      "stage_count": 3,
+      "status": "ok"
+    }
+  }
+}

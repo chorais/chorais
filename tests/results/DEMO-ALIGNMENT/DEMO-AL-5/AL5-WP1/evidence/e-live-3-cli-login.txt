@@ -1,0 +1,2 @@
+✅ Authenticated as admin
+   Token stored: /tmp/al5wp1/home/.sutarti/token

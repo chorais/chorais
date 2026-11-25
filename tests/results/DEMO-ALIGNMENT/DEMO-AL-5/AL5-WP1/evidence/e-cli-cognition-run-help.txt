@@ -1,0 +1,25 @@
+usage: chorais cognition run [-h] [--persona PERSONA | --cluster CLUSTER]
+                             [--provider PROVIDER] [--model MODEL]
+                             [--trace-out TRACE_OUT]
+                             query
+
+Build a runtime-backed delegation request (Chorais-side identity), cross the
+ADR-0092 bridge to the cognition engine, and emit the real delegation response
+envelope.
+
+positional arguments:
+  query                 Canonical task query for the delegated actor
+
+options:
+  -h, --help            show this help message and exit
+  --persona PERSONA     Persona actor reference (name@version; default
+                        analyst@1.0.0). One actor per delegation.
+  --cluster CLUSTER     Cluster actor reference (name@version or
+                        path:manifest; Batch O O4 entry wiring / O1 route
+                        materialisation — accepted at the delegation entry and
+                        executed through the materialised cluster route;
+                        stdlib clusters declare no member personas and fail
+                        loudly at member resolution). Mutually exclusive with
+                        --persona.
+  --provider PROVIDER   Requested provider name (carried as an execution
+                        parameter)

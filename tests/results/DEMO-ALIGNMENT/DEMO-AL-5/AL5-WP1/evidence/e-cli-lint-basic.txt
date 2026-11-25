@@ -1,0 +1,17 @@
+{
+  "diagnostics": [
+    {
+      "ast_path": [
+        "scena",
+        "version",
+        "compatibility"
+      ],
+      "code": "SCENA_VERSION_DEPRECATED",
+      "message": "Version '1.0.0' is deprecated (recommended >= 1.1.0)",
+      "semantic_path": "scena.version.compatibility",
+      "severity": "warning",
+      "stage": "validation"
+    }
+  ],
+  "status": "ok"
+}

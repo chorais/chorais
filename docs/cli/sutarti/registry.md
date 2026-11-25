@@ -50,6 +50,11 @@ sutarti registry merge <snapshot_file>
 sutarti registry merge /tmp/registry.json
 ```
 
+> **Runtime status (truthful absence):** `merge` currently reports
+> `501 not_implemented` — no truthful runtime source exists for registry
+> merge on the operator origin (AD-DEMO-AL2-COMPOSITE-01 ruling Q4). The
+> command prints the structured signal and exits `1`.
+
 ---
 
 ### export
@@ -68,6 +73,11 @@ sutarti registry export [--object-type <TYPE>]
 sutarti registry export --object-type personas
 ```
 
+> **Runtime status (truthful absence):** `export` currently reports
+> `501 not_implemented` — no truthful runtime source exists for registry
+> export on the operator origin (AD-DEMO-AL2-COMPOSITE-01 ruling Q4). The
+> command prints the structured signal and exits `1`.
+
 ## Output Format
 
 The result of each subcommand is printed in the format selected by `--output` (text, JSON, or YAML).
@@ -75,6 +85,12 @@ The result of each subcommand is printed in the format selected by `--output` (t
 ## Environment Variables
 
 - `NO_COLOR` — Disable ANSI color output
+
+## Runtime Status Summary
+
+- `snapshot` — Operational: returns the distributed registry snapshot (or writes it to `--output-file`).
+- `merge` — Truthful absence: reports `501 not_implemented` and exits `1`.
+- `export` — Truthful absence: reports `501 not_implemented` and exits `1`.
 
 ## Error Codes
 

@@ -1,0 +1,4 @@
+{"node_id":"sutarti-local","instance_id":"bba8a1cfa452472cbedb0e2ffe6b7034","health_status":"healthy","timestamp":"2026-11-24T23:39:49.108471","health_checks":{"chorais_runtime_available":true,"registry_initialized":true,"observability_enabled":true},"mesh_connectivity":{"mode":"standalone","peers":[],"cluster_membership":["sutarti-local"]},"registry_convergence":{"converged":null,"local_hash":"ac56d76a31d0fc0a0b290944b97badb239f0138b02ef13e1057c925bf01df042","peer_hashes":{},"last_sync":null,"propagation_events":0},"active_executions":0}
+health HTTP 200
+{"status":"ready"}
+ready HTTP 200

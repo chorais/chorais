@@ -315,6 +315,22 @@ class SutartiRuntime:
                 self.active_executions[exec_id]["error"] = str(e)
             raise
     
+    def active_execution_count(self) -> int:
+        """Count genuinely running executions (AL5-WP2, R-04).
+
+        ``active_executions`` retains completed/failed/stopped execution
+        records because the AL4 performance surface derives execution
+        evidence from them (sutarti/web/performance.py). The "active"
+        metric reported by health/diagnostics/presence/telemetry must
+        therefore count only records whose status is still ``running`` —
+        not the size of the retained record corpus.
+        """
+        return sum(
+            1
+            for context in self.active_executions.values()
+            if isinstance(context, dict) and context.get("status") == "running"
+        )
+    
     def get_health(self) -> dict[str, Any]:
         """Get current runtime health status."""
         health_checks = self._validate_health_gates()
@@ -333,7 +349,7 @@ class SutartiRuntime:
                 "cluster_membership": sorted(self.cluster_membership),
             },
             "registry_convergence": convergence_status,
-            "active_executions": len(self.active_executions),
+            "active_executions": self.active_execution_count(),
         }
     
     def join_mesh(self, peer_node_id: str, peer_endpoint: str) -> dict[str, Any]:
@@ -499,12 +515,35 @@ class SutartiRuntime:
             # Execute the chord file with query parameter
             result = run_chord_file(chord_file, query=query)
             
+            # AL5-WP2 (R-03, Runtime Evidence Parity): persist the same
+            # chord_run_trace evidence artefact the CLI ``chord run`` path
+            # persists (chord/test_runner/evidence.py persist_run_evidence),
+            # so runtime-mediated execution produces evidence equivalent to
+            # the CLI path in the shared trace corpus (outputs/traces) served
+            # by /api/provenance/traces. Persistence failure is recorded and
+            # reported truthfully (trace_artefact: None) — it never fails the
+            # execution and never fabricates an artefact path.
+            trace_artefact: str | None = None
+            try:
+                from chord.test_runner import evidence as chord_evidence
+                
+                artefact_path = chord_evidence.persist_run_evidence(
+                    result, source_path=chord_path
+                )
+                trace_artefact = str(artefact_path)
+            except Exception as evidence_error:
+                self._log_event(
+                    "execution", "runtime", "warning",
+                    f"Run evidence could not be persisted: {evidence_error}",
+                )
+            
             # Format the result
             return {
                 "exec_id": execution_context["exec_id"],
                 "node_id": self.node_id,
                 "status": "completed",
                 "output": result,
+                "trace_artefact": trace_artefact,
                 "query": query,
                 "persona": persona,
                 "scenario": scenario,

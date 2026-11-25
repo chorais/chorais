@@ -1,0 +1,2 @@
+{"status":"shutting_down","node_id":"sutarti-local","timestamp":"2026-11-24T23:41:31.547561"}
+HTTP 200

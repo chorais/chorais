@@ -44,11 +44,14 @@ def _counts(events: list[Any], key: str) -> dict[str, int]:
 def _execution_state(runtime: SutartiRuntime) -> dict[str, Any]:
     """Execution activity from direct runtime state — no message parsing."""
     started = getattr(runtime, "execution_counter", None)
-    active = getattr(runtime, "active_executions", None)
+    # AL5-WP2 (R-04): "active" means genuinely running executions. Completed
+    # records are retained in ``active_executions`` as performance evidence,
+    # so the retained-corpus length would overstate activity.
+    active = getattr(runtime, "active_execution_count", None)
     return {
         "source": "runtime_state",
         "started_total": int(started) if isinstance(started, int) else "unknown",
-        "active": len(active) if isinstance(active, dict) else "unknown",
+        "active": active() if callable(active) else "unknown",
     }
 
 

@@ -1,0 +1,10 @@
+usage: sutarti login [-h] [--username USERNAME] [--password PASSWORD]
+
+Exchange operator credentials for a governed API token (AL3-WP-3 Stream A).
+The token is stored at ~/.sutarti/token with owner-only permissions and
+presented as a Bearer credential by subsequent commands.
+
+options:
+  -h, --help           show this help message and exit
+  --username USERNAME  Operator username (default: admin)
+  --password PASSWORD  Operator password (prompted interactively if omitted)

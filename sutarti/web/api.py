@@ -468,7 +468,9 @@ def create_sutarti_api(
         """Real runtime summary (health-derived) for the operator dashboard."""
         summary = bridge.build_runtime_summary().to_dict()["data"]
         summary["node_id"] = runtime.node_id
-        summary["active_executions"] = len(runtime.active_executions)
+        # AL5-WP2 (R-04): genuinely running executions, not the retained
+        # record corpus.
+        summary["active_executions"] = runtime.active_execution_count()
         return summary
 
     @app.get(
@@ -778,8 +780,16 @@ def create_sutarti_api(
         AL3-WP-2 (DEMO-AL:3, B-2/R-11): this GET previously mutated
         ``runtime.presence.last_heartbeat`` as a read side effect. Reads no
         mutate; the heartbeat field reflects whatever the runtime last
-        recorded (None until a producer writes it)."""
-        return PresenceResponse(**runtime.presence.to_dict())
+        recorded (None until a producer writes it).
+
+        AL5-WP2 (DEMO-AL:5, R-07): health_status is taken from the live
+        runtime state, not the presence snapshot. The stored RuntimePresence
+        is captured during startup before health_status reaches HEALTHY, so
+        presenting it verbatim rendered a permanent "initializing" state
+        while /api/health reported healthy."""
+        presence = dict(runtime.presence.to_dict())
+        presence["health_status"] = runtime.health_status.value
+        return PresenceResponse(**presence)
     
     @app.get(
         "/api/presence/cluster",
@@ -939,10 +949,20 @@ def create_sutarti_api(
         dependencies=[Depends(require_permission(Permission.ADMIN_ACTION))],
     )
     async def shutdown() -> dict[str, Any]:
-        """Shutdown the runtime server."""
+        """Shutdown the runtime server.
+
+        AL5-WP2 (R-02): after the runtime teardown completes, the uvicorn
+        server handle (installed on app.state by ``sutarti start``) is
+        signalled to exit, so the process actually terminates. Uvicorn
+        finishes serving this in-flight response first, then shuts down
+        gracefully. Apps constructed without a server handle (TestClient
+        suites) are unaffected — the signal is a no-op there.
+        """
         try:
             result = runtime.shutdown()
-            # Note: In a real implementation, we'd use a background task to shutdown the server
+            server = getattr(app.state, "uvicorn_server", None)
+            if server is not None:
+                server.should_exit = True
             return {
                 "status": "shutting_down",
                 "node_id": runtime.node_id,
@@ -967,7 +987,8 @@ def create_sutarti_api(
             "mesh_id": runtime.mesh_id,
             "startup_time": runtime.startup_time,
             "cluster_members": sorted(runtime.cluster_membership),
-            "active_executions": len(runtime.active_executions),
+            # AL5-WP2 (R-04): genuinely running executions.
+            "active_executions": runtime.active_execution_count(),
             "observability_events": len(runtime.observability_log),
             "registry_convergence": runtime.distributed_registry.get_convergence_status(),
         }
@@ -1035,7 +1056,8 @@ def create_sutarti_api(
                 "node_health": runtime.health_status.value,
                 "node_runtime_state": {
                     "runtime_mode": runtime.runtime_mode.value,
-                    "active_executions": len(runtime.active_executions),
+                    # AL5-WP2 (R-04): genuinely running executions.
+                    "active_executions": runtime.active_execution_count(),
                 },
                 "node_registry_state": {
                     "distributed_families": sorted(runtime.distributed_registry.distributed_entries),

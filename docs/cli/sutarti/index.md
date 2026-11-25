@@ -144,13 +144,12 @@ sutarti registry <subcommand> [OPTIONS]
 
 **Subcommands:**
 - `snapshot [--output-file <FILE>]` — Export a registry snapshot
-- `merge <snapshot_file>` — Merge a distributed registry snapshot from a peer
-- `export [--object-type <TYPE>]` — Export the registry to distributed peers
+- `merge <snapshot_file>` — Merge a distributed registry snapshot from a peer (currently reports `501 not_implemented`)
+- `export [--object-type <TYPE>]` — Export the registry to distributed peers (currently reports `501 not_implemented`)
 
 **Example:**
 ```bash
 sutarti registry snapshot --output-file /tmp/registry.json
-sutarti registry export --object-type personas
 ```
 
 See [registry](./registry.md) for details.
@@ -292,12 +291,15 @@ sutarti status --output json
 sutarti exec program.chord --query "summarize the report"
 ```
 
-### Snapshot and merge the registry
+### Snapshot the registry
 
 ```bash
 sutarti registry snapshot --output-file /tmp/registry.json
-sutarti registry merge /tmp/registry.json
 ```
+
+`registry merge` and `registry export` currently report a truthful
+`501 not_implemented` on the operator origin — see
+[registry](./registry.md#runtime-status-summary).
 
 ### Manage cluster membership
 
