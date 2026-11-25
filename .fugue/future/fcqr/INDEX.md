@@ -80,7 +80,7 @@ register rather than reopening either programme.
 | DA-FC-10 | OQ | AL:2 | SP-03/SP-04 disposition approvals | Low | Governance Decision Board | DEMO-ALIGNMENT-PROGRAMME-REVIEW.md §7 |
 | DA-FC-11 | OQ | AL:2 | Default-value recalibration | Low | Governance Decision Board | DEMO-ALIGNMENT-PROGRAMME-REVIEW.md §7 (F-1 recalibration) |
 | DA-FC-12 | OQ | AL:2 | DS-01 defining-message disposition | Low | Governance Decision Board | DEMO-ALIGNMENT-PROGRAMME-REVIEW.md §7 (DS-01 intake gap) |
-| DA-FC-13 | OQ | AL:2 | OP-10 / US-04 closure confirmation | Low | Governance Decision Board | DEMO-ALIGNMENT-PROGRAMME-REVIEW.md §7 |
+| DA-FC-13 | OQ | AL:2 | OP-10 / US-04 closure confirmation | Low | Governance Decision Board | DEMO-ALIGNMENT-PROGRAMME-REVIEW.md §7 — **CLOSED 2026-11-25** (AD-FCQR-1-REVIEW-01 §4; substantive verification supplied by AL5-WP2 R-06, AD-AL5-WP2-REVIEW-01 AC-7; removed from future FCQR cycles) |
 
 ## Stream D — Technical Debt
 
@@ -94,7 +94,7 @@ register rather than reopening either programme.
 
 | ID | Type | Origin | Description | Priority | Destination | Underlying record |
 |---|---|---|---|---|---|---|
-| DA-FC-17 | EX | XM8 | Re-freeze authority event | **High** | XM8 Authority | XM8 re-freeze finding A4; P1 queue |
+| DA-FC-17 | EX | XM8 | Re-freeze authority event | ~~High~~ — **CLOSED 2026-11-25** | XM8 Authority | **CLOSED** — Outcome A REFREEZE NOW executed: `XM8-REFREEZE-EXECUTION-01.md` (this directory) under `AUTHORITY-AD-XM8-REFREEZE-01.md`; review `XM8-REFREEZE-REVIEW.md`; new authoritative frozen digest `c9561e0689b82006fadd70ec863b4a8bf1117c7158444e64d75690e9fead8893` (historical digest `72586f2b…8c6` preserved; supersession by citation) |
 | DA-FC-18 | EX | AL:1 | CAND-0146 ADR promotion | Medium | Architecture Authority | AD-DA-01 (pre-promotion execution authority — promotion itself authority-reserved) |
 | A2 | EX | Inherited | Cross-node stub disposition | Medium | Successor Architecture Review | programme-debt-register §A |
 | A3 | EX | Inherited | Suite-green destination activity | Medium | Successor Architecture Review | programme-debt-register §A |
@@ -124,15 +124,71 @@ register rather than reopening either programme.
 | **P2** | Distributed Runtime (DA-FC-03) · MeshPropagation (DA-FC-04) · Chaos (AD-FC-01) · Stress (AD-FC-02) · CAND-0146 (DA-FC-18) |
 | **P3** | Authority Calls (Stream C OQs) · Housekeeping (DA-FC-08 + FC-8/FC-9) · Narrative Monitoring (DA-FC-16) |
 
+## Disposition Log
+
+Dispositions are recorded here — never silently removed from the streams.
+
+| Date | Item | Disposition | Authority | Citation |
+|---|---|---|---|---|
+| 2026-11-25 | DA-FC-13 | **CLOSED** — OP-10/US-04 closure confirmation granted on citation; substantive verification already supplied by AL5-WP2 R-06 (tagline live re-verification, AD-AL5-WP2-REVIEW-01 AC-7); removed from future FCQR review cycles | AD-FCQR-1-REVIEW-01 §4/§6/§9; **re-affirmed by AD-GOVERNANCE-BATCH-01** | `AUTHORITY-AD-FCQR-1-REVIEW-01.md`; `AUTHORITY-AD-GOVERNANCE-BATCH-01.md` (this directory) |
+| 2026-11-25 | DA-FC-17 | **CLOSED** — Outcome A REFREEZE NOW executed: 92 files re-pinned, 5 deleted-pinned entries pruned with recorded reasons, membership 403 → 398, post-freeze lockdown green (3 passed, 404 subtests); XM8 authoritative | AD-XM8-REFREEZE-01; XM8-REFREEZE-REVIEW-01 | `XM8-REFREEZE-EXECUTION-01.md`; `AUTHORITY-AD-XM8-REFREEZE-01.md` (this directory); evidence `tests/results/FCQR/XM8-REFREEZE-EXECUTION-01/` |
+| 2026-11-25 | GOV-DEBT-1 | **ESTABLISHED** — Governance Debt Board bundle created for DA-FC-08 · DA-FC-09 · DA-FC-10 · DA-FC-11 · DA-FC-12 · FC-8 · FC-9 (Stream C residuals assessed together at a future Governance Debt Review, not individually) | AD-GOVERNANCE-BATCH-01 | `AUTHORITY-AD-GOVERNANCE-BATCH-01.md` (this directory) |
+
+## Successor Initiatives (SI) — recognised at FCQR-1
+
+Valid successor groupings recognised by AD-FCQR-1-REVIEW-01 §5 (F-3). Scope
+as determined; commissioning each initiative remains a separate authority act.
+
+| ID | Initiative | Scope (determined) | Source grouping |
+|---|---|---|---|
+| SI-1 | Distributed Runtime | DA-FC-03 · DA-FC-04 · A2 | G-1 |
+| SI-2 | Demonstration Evolution | DA-FC-15 · R-11 · R-12 | G-2 |
+| SI-3 | Governance Debt | DA-FC-08 · DA-FC-09 · DA-FC-10 · DA-FC-11 · DA-FC-12 · FC-8 · FC-9 | G-3 |
+| SI-4 | DX Evolution | AD-FC-01 · AD-FC-02 · FC-4 | G-6 |
+
+Also determined (F-4/F-5): **G-5 Lattice Evolution = Roadmap Candidate** (not an
+active programme); **G-7 ECOS Reactivation = INVALID AS WORK GROUPING** until a
+future authority act explicitly consumes the dormancy record.
+
 ## Register Summary
 
 ```text
 Streams:        A–F (6)
 Items:          31 numbered + §B-1..9 constraint family
-Class mix:      FC 19 · OQ 5 · TD 3 · EX 4 (+ §B family)
-Highest:        DA-FC-17 (XM8 re-freeze) — sole HIGH-priority item
+                (29 OPEN · 2 CLOSED — DA-FC-13, DA-FC-17, 2026-11-25)
+Class mix:      FC 19 · OQ 3 OPEN (1 CLOSED) · TD 3 · EX 3 OPEN
+                (1 CLOSED) (+ §B family)
+Highest:        DA-FC-14 (_error_payload recursion defect) — highest-ranked
+                active concern upon DA-FC-17 closure (AD-XM8-REFREEZE-01 §6)
+Governance:     GOV-DEBT-1 bundle established (AD-GOVERNANCE-BATCH-01)
 Successor rule: successor programme work draws from this register;
                 ALPHA-DEMO and DEMO-ALIGNMENT shall not be reopened
+```
+
+## FCQR-1 Cycle Record (COMPLETE)
+
+Cycle FCQR-1 closed by **AD-FCQR-1-REVIEW-01** (2026-11-25; verbatim receipt:
+`AUTHORITY-AD-FCQR-1-REVIEW-01.md`; review deliverable:
+`FCQR-1-PRIORITISATION-REVIEW.md`):
+
+```text
+FCQR-1                       = COMPLETE
+Priority 0                   = DA-FC-17 (XM8 re-freeze) — next authority action
+Priority 1 (adopted, sequenced) = 1 DA-FC-17 · 2 DA-FC-13 · 3 DA-FC-14 ·
+                                  4 DA-FC-18 · 5 DA-FC-15 package
+Successor groupings          = APPROVED (SI-1..SI-4; G-5 roadmap candidate;
+                                  G-7 invalid as work grouping)
+DA-FC-13                     = CLOSED (AL5-WP2 R-06 citation)
+Stream C residual            = DA-FC-09/10/11/12 remain OPEN pending a
+                                  future Governance Debt review
+Roadmap (amended, adopted)   = Near: XM8 re-freeze · runtime hardening ·
+                                  CAND-0146 promotion · networked demo package
+                                  Mid: distributed runtime · governance debt ·
+                                  presence expansion
+                                  Long: lattice evolution · DX evolution ·
+                                  ECOS planning
+Authority direction          = prepare XM8-REFREEZE-REVIEW-01; no other
+                                  concern supersedes it
 ```
 
 ## Adjacent Records (not register items)
@@ -148,6 +204,15 @@ Successor rule: successor programme work draws from this register;
 
 ---
 
-**NEXT AUTHORITY EVENT:** FCQR-1 Prioritisation Review
+**XM8 Re-Freeze Event Record (2026-11-25):** P0 concern DA-FC-17 executed
+to closure — review (`XM8-REFREEZE-REVIEW.md`), determination
+(`AUTHORITY-AD-XM8-REFREEZE-01.md`), execution record
+(`XM8-REFREEZE-EXECUTION-01.md`), evidence
+(`tests/results/FCQR/XM8-REFREEZE-EXECUTION-01/`). The authoritative
+frozen digest is now `c9561e0689b82006fadd70ec863b4a8bf1117c7158444e64d75690e9fead8893`;
+all governance records citing `72586f2b…8c6` are superseded by citation.
+
+**NEXT AUTHORITY EVENT:** AD-FCQR-PUSH-01 (push per AD-FCQR-COMMIT-02)
+→ GOV-DEBT-1 REVIEW (queued) → DA-FC-14 (highest active concern)
 
 *End of register.*

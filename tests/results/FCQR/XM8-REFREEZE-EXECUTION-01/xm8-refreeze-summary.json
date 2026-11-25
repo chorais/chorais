@@ -1,0 +1,388 @@
+{
+  "membership_before": 403,
+  "membership_after": 398,
+  "pruned_deleted_pinned": [
+    "chorais/execution/x9_enforcement_conformance_report.py",
+    "chorais/execution/x9_enforcement_contract.py",
+    "chorais/execution/x9_enforcement_runtime.py",
+    "chorais/scena/compiled.py",
+    "chorais/scena/expanded.py"
+  ],
+  "re_pinned_count": 92,
+  "re_pinned": {
+    "chorais/discovery_security_gate.py": {
+      "from": "4f85634f48a502c708a21d0f1eb3f78617fc35d1fd8ec6dee24eae46a04d3d36",
+      "to": "7ddc02399f54fa0f919ea9513b6c1dfc25aa7e046b5a0390a85e770dbb543268"
+    },
+    "chorais/execution/__init__.py": {
+      "from": "4340b8e6906045b08a2d5c3e23f37431dbda4d1ca50d13a28320d638bbaca89f",
+      "to": "55f22e7b0729cc79556671dfaef34828c7eafef754bcf7de0799fddde53ff408"
+    },
+    "chorais/execution/discovery.py": {
+      "from": "f1f4655821c89459e973d729921e2648d75dc3ef4082bf1c0e781370ea4454d9",
+      "to": "7b92058ae13261e7445d6de57ebe30a6542108a13df0201327e9075cf5095f0a"
+    },
+    "chorais/execution/evaluators/__init__.py": {
+      "from": "bb29da1b69a1eac2de6bc63580a8f770541dbf2e5376b6bbcbb7def8ba349ea5",
+      "to": "56e7e62ec3777afcba89cb9dd66249e6c559f53308a1aa78663298e101e4633f"
+    },
+    "chorais/execution/hub.py": {
+      "from": "2f90426a36954b6fc26c23a39068f0cf7819ebc2e4231d16565ad138f546d29d",
+      "to": "6b175cb45334e54d39b7272f8999a6578172c9a579b9b69e2c6b5763c79ba5ce"
+    },
+    "chorais/execution/orchestrator/clock.py": {
+      "from": "15521a7221a6f156ffd494987e56e2ca6bea2ae5cff619aa23fab425753049b4",
+      "to": "266f406a542eae380e250a0523c8145f8a4756e6d8a49780b76dfa6554ab1458"
+    },
+    "chorais/execution/orchestrator/error_handler.py": {
+      "from": "6ec6775eae6cbaef97436e2b7a3911fc4f5dd4539f7f902ce9a4521eb5e2d03a",
+      "to": "e16a4e456ed6981bdf08aa143b740d7b9aa1a9cb156930da741dff2eef34686a"
+    },
+    "chorais/execution/orchestrator/finalization_runtime.py": {
+      "from": "8578c75660b8388a2033b4db6ceafb3ce33550f98bec1b124db0622a00bdbeab",
+      "to": "a27db453b21bc67dc2b008e408d0de0651e96e173ee370dffaa1b81618e39ebd"
+    },
+    "chorais/execution/orchestrator/runtime.py": {
+      "from": "e320dfe35ff86dc22b642ce7c88142f99c80516997d4bc759b50a99e69552205",
+      "to": "0b038676d1ebbda1e0d41782d1e4e88c4ff91b63c030d28624ba3eaa411e48de"
+    },
+    "chorais/execution/orchestrator/stage_coordinator.py": {
+      "from": "64c2662e70d8c95cd80d46e4200223ff8d9a6b1107867bef8b61766a84f2fe4b",
+      "to": "8dc4831e355db35d033f42d41821714dbdd488842bbe35d420434e8079b8a555"
+    },
+    "chorais/execution/runtime_evaluator_invocation.py": {
+      "from": "be805313e3ba14117048a5915005ad2506c1e23a837d8d7298d249d2b59d1d3d",
+      "to": "94dbc6a92e87183c3f0cf1a278da47782665c4f1269ffd26147a4bf63cff492c"
+    },
+    "chorais/governance_metadata_family.py": {
+      "from": "b0083a2a3d69078a763a5bfed09ee42def08060414fc8253387fa746864ace7f",
+      "to": "26ea4f7c810b28ba46762fc65c3cabc7efe0c06e4b0f7889e383dbea90f0e73a"
+    },
+    "chorais/memory/memory_runtime.py": {
+      "from": "db0d41c35e5e95ad7f4b4888fec070cb13884da71aa83fb8bce6f9a082832db1",
+      "to": "4f9c10ae84806dbf61331e3a87b39100ddd58709e54608aa3c39f6a2d2f5ff6c"
+    },
+    "chorais/memory/registry.py": {
+      "from": "132932ba9c40100427888681fbbca4f3c39cf44c190dbd42786a138ef28377c2",
+      "to": "423ee0bc14ee466dd88bd3aa05b894a259acd81b6c8542590e25d87fd0c7b237"
+    },
+    "chorais/memory/runtime.py": {
+      "from": "1daca24242152924cb4883b28b4f62163054a97ec253785a9d565c7204d183e3",
+      "to": "77ed857b89364c65a2afc06ba1fd8f4aef9422e7ef8a636f317bc2b8f7f3d486"
+    },
+    "chorais/orchestrator/__init__.py": {
+      "from": "f42f7db4e863e7b0801ec537ea4988c167bac85705a397e5fd6e50eb78fa691f",
+      "to": "bbab8221445eccfdb59a6cba7a2833ed7d58e755763a935489165a6565d99dc9"
+    },
+    "chorais/orchestrator/models.py": {
+      "from": "371ed6142bc3a3eccbda333e76fa95f17a21001855199704d5ca1e0056270d91",
+      "to": "17d51efea13a0621b26ffaef7d6fdd154beaa17271b86e185ce5d481930c8bab"
+    },
+    "chorais/persona/__init__.py": {
+      "from": "538b862b5349cbc47a5678ba15d125c2b245ab2ea9bb2dc37b4a4a4ad094589b",
+      "to": "bcf0dfb9c5cd3274e2be5abe8822145884afbd357f84ff0d3cd2df32a5261456"
+    },
+    "chorais/providers/registry.py": {
+      "from": "e5804773d416312afb787af478c93a8a89a2534b461b0911ad5a46586ec4800b",
+      "to": "e4afc1d9bbf47a95628a4fe5b123e7867bcc10a43b6c2a1609702036c93aafe4"
+    },
+    "chorais/registry/base_registry.py": {
+      "from": "31138a943379338ffec21d40868a6c30585cb1a447efc7af6de183d5bb899492",
+      "to": "24813ba582e4e62ffec4c7f04835af2a14ac74a7024c80e356fb1c12ac2a55b4"
+    },
+    "chorais/registry_entry_boundary_adapter.py": {
+      "from": "8cc0826dc778357c8d89f04231c4c0ff62aa85b19f20153227b8e0f9e26b7a10",
+      "to": "1a8b5898586778674b40ae20f5b0ed0a926ebc154d19c76a729436fc24cb3e23"
+    },
+    "chorais/runtime/__init__.py": {
+      "from": "5780d65eb6f4ba04508a2e95bddeb6e8827f1c770de99b8cdff82c77e26628c2",
+      "to": "7a26d3413f6fbe7ea79cf5130e00c2732829f00f9608ba173e6a396f1e4cb17f"
+    },
+    "chorais/runtime/admissibility.py": {
+      "from": "d50878ce2517ea56f4edca795d52028b6529890d2724b454bf50901eae15e708",
+      "to": "ed242a1325051dbeed22d37a2dbd4aa446726814d6b644e8dc3f3145dde17aee"
+    },
+    "chorais/runtime/cluster_executor.py": {
+      "from": "04f83d229bc2d2e65f715eaf0cfc50ea9a9a611b35f21b43745a2a56bd6968c7",
+      "to": "353c27f340841e6bd39d5d7148a7a3c4fbd305fa29ce1f0284968d10383672b8"
+    },
+    "chorais/runtime/context.py": {
+      "from": "3d5a6b634eb7f92f6f7ce5d3ee88af527da54e9a4e6b838b786247dcb99b9753",
+      "to": "865b1cb30827907e31cdece2acf0edce22262fcb2164ff372d37326ada7ccc3f"
+    },
+    "chorais/runtime/executable_plan.py": {
+      "from": "d6a9d97f12c91694f951710632968e5e72ca885a18492945078183657ece41b1",
+      "to": "54d3257b5b77c18e79f5688294d24acd068aa5667773020fd401aecb86915337"
+    },
+    "chorais/runtime/orchestration/__init__.py": {
+      "from": "c28045ff8bf1198ceec44e1bfca58a57127b0b1acd43c12c03f85bfd0f33598b",
+      "to": "278e6ee1203adffb980c859c44fab9a4544fa2772db4e73a864c3901c8928670"
+    },
+    "chorais/runtime/orchestration/chorus_core.py": {
+      "from": "12623156983a6cb8f68b4ab7a59dd714ba0bc13c8f8a5588d208e85b2c82e5d1",
+      "to": "a33195b98fa2fcae279691c9aed535031e108c9a82ef712b44e4172e6604771c"
+    },
+    "chorais/runtime/orchestration/chorus_metadata.py": {
+      "from": "f0fc14ce4e8b32f39a2b4ebf8d1163bb1950a669c53b2efc10feb3e55780c8ff",
+      "to": "0236b2ca75993751b599a44db95deada1a5660e184f3fe24a966c871df39076a"
+    },
+    "chorais/runtime/orchestration/chorus_observability.py": {
+      "from": "5c30e346504231d5b2c155b89ed04f6cf4e3167b0336e5f9e919fc2a93939bc5",
+      "to": "19bfa6d1abf3a9fa10a62b8cdf5a0d442225540ccb8e8b86ab1305a42e4d27a5"
+    },
+    "chorais/runtime/orchestration/chorus_policy.py": {
+      "from": "6312f4549be200cd14d90bc428e99884a3f92121557c05113495d0f50092a10b",
+      "to": "d0a52a6b1feb531cb3c225bc000a8c6fcce481696d6aee337b0a107e27dbe4af"
+    },
+    "chorais/runtime/orchestration/cluster.py": {
+      "from": "f6df912a9156f0bf60ec472b1020f6f538f8a20be20acd7efbba510e276bcf8e",
+      "to": "64b3acb50376e409f7d58eefe14bfedd0d7a2ea1320a490d6017b96074e5c25f"
+    },
+    "chorais/runtime/orchestration/persona.py": {
+      "from": "10c55df4fee32dbe5975f22843592a682b7caf0329f7431505509347253a8716",
+      "to": "798a014656ee511e8442d88c47fb8fcbd7ab867d90ecaecbca568ca7876edaf8"
+    },
+    "chorais/runtime/persona_executor.py": {
+      "from": "973eb2d8ef1943c6ac292193650f81880dbc32f3500fb13632f5169802c0d9bd",
+      "to": "f0588c9193326b9155fc6c532bd86e4524574c215e3109fc61609bb666562b66"
+    },
+    "chorais/runtime/predicate_evaluator.py": {
+      "from": "b4627d63ec99cb7d4f705dc54d3a46b918f78b211507b72ecf78b92cae0f6254",
+      "to": "9565e390c3e84f1b14df3485555f678660123717c31ebe6b7235ff8c42798c72"
+    },
+    "chorais/runtime/provider_adapter.py": {
+      "from": "7acaab45192c27bafd05a6f3999997b6cb047f402a23698840e99cb602dee524",
+      "to": "db474001e6c6c1e5ef7d1fd8485cf7bebfc0e65bff2d9591d0bbec27646054ed"
+    },
+    "chorais/runtime/provider_runtime.py": {
+      "from": "f479bbd4c07b748b214449e40e4acaf01848b297b27f5367ec54c91604097e90",
+      "to": "e3527f4acd37de5f443bb68862fb24e183d1840d6aced169a6cb6ef53e6a474b"
+    },
+    "chorais/runtime/runtime_classes.py": {
+      "from": "6e817d40c67240f497dc1e7e89972e7817fe9398c214ecb81b856fb7e99f8993",
+      "to": "9891005acdb9c1215ee901cdefec62806e0fb52997c4e88227a1ca292c1643bc"
+    },
+    "chorais/runtime/runtime_loop.py": {
+      "from": "1a10b5e01c03b365b56e187a92855ee0793ac6fabacae0e1a71781d7ee805f00",
+      "to": "ce81f2a15e8cb68b01a39e4bc916c2ec4eecf26aa4e17587260ba6e59c9e3b01"
+    },
+    "chorais/runtime/stage_executor.py": {
+      "from": "0fdf292da75bda5d146fc150337debb73031a982de945258c0069a3a8dc42732",
+      "to": "40355060e8830cbff2d152d92d970b62c6d1c145ba51ff0f3dcc1c503957f349"
+    },
+    "chorais/runtime/tool_invoker.py": {
+      "from": "4f6ec66a5ec9ef4f599f9eece18db16817d3cbe693fcabd4e39c5dd2ad0a5f24",
+      "to": "4658f7762c51d844c8944b74111632e3abf1783ec3446f9b8449f33ab22fd7cf"
+    },
+    "chorais/runtime/transition_router.py": {
+      "from": "6d6b2bff46037a7a103da8248fc79dfe60c7de0ef62e3cdc6b91c95b9da40f01",
+      "to": "dbb6bda9e759efdb7f41447fff4211ff31656dc9dc4ee66ae56a45d4c903dcdc"
+    },
+    "chorais/scena/__init__.py": {
+      "from": "5ec91eeb43e29fb28259c8386140a0ab347472a4d59eb29cd2f5822387f1fd49",
+      "to": "9ca76715ce3a6b5192ae70cfd8683e348913121bd6b0b62cc6c8087709d36578"
+    },
+    "chorais/scena/ast.py": {
+      "from": "7ee6d62f699ace5dd0c0b05e68f77bfc684dbec79074a1c9877586a750e9a2b2",
+      "to": "19844e11ae24e312c701821ef38e65ae5331048035b460ebabf49012f9310fd2"
+    },
+    "chorais/scena/canonical.py": {
+      "from": "1694271126696e32df603d148779eaa7de8b6f46b31ecbc059915b6b9cf4a19c",
+      "to": "e1c3bce6c74711381033231a69b868e5a3211dd771b02af24ee8f8375f27a642"
+    },
+    "chorais/scena/canonicalisation/drift_guard.py": {
+      "from": "2df95a166a0e7c40981829741ffd52c49878e54c50f7cea0de4255505b3d8729",
+      "to": "10ad9ab2aa389e249d3582cee85cd2f9169b85bc52642048479087ca3d6b39fe"
+    },
+    "chorais/scena/canonicalisation/engine.py": {
+      "from": "0f8f7b8124d749a3c81930c1ef150c744ac84d0472ebeac524091869703fa7b4",
+      "to": "f3d527fe97fb6a5e26b086731e122dbc91254cd72cd6b99e46dd21f831c5491e"
+    },
+    "chorais/scena/canonicalisation/ordering.py": {
+      "from": "c220e767d4888ba69765f320ebc1241cd8d069dbf1a5385dcce0729a948dc29b",
+      "to": "367da393bcb6a177d77b49a3145be5f429b9eaeb7fa74ca78ce055bdfaa8e183"
+    },
+    "chorais/scena/canonicalisation/passes/hashing.py": {
+      "from": "127cc9cdf0c65e3c8e983e2fcaf040d779d143106f63a24d483776cea4b770e0",
+      "to": "d58f774099459e65a3bbdbddd076225afacc1db0a048bbdf45fe0395f9962b6d"
+    },
+    "chorais/scena/canonicalisation/passes/serialisation.py": {
+      "from": "2139ec44aed13dd9b89c0d59b69aa18d109518bc4f18349ff21bc6b96eca6f6a",
+      "to": "de081e13907c49de20596323218b09b8d11c839ca6f06dfeca25d5b44dfc6b90"
+    },
+    "chorais/scena/canonicalisation/passes/stage_normalisation.py": {
+      "from": "fcf4b186d5a1fc82d96c0e515edb66b1052363394d8f93a94a75c710ae658aaf",
+      "to": "00893c844db15234f176754a76b115df7dade147d551d66e66d48690dc7a9942"
+    },
+    "chorais/scena/canonicalisation/passes/transition_normalisation.py": {
+      "from": "f9073cadf17cd8e3dd6b2625aea63450fe8d2f8212998a8f3fa9ea8d4abb6a3a",
+      "to": "586722e5a0ab1e827877f96e96d003e8aef78f7172a80ad5caadeaaa62bcaaf4"
+    },
+    "chorais/scena/canonicalisation/serialisation.py": {
+      "from": "6e440c72de1b8bb5c7e663691af6c556fedf12e5d56e931044524a63a16e7cb9",
+      "to": "cee52e541d24357382cf618a0a341fa141584927eaaa4c06afa7478b573da57b"
+    },
+    "chorais/scena/execution_envelope.py": {
+      "from": "7a8aaa7ea405ded56c470a5b430c2054e8f1766905e06fc58dd1a372eac8dded",
+      "to": "27eaa8886e536c2b4d2c43782f1318106c5c06db1c5d83ba21150d5625f17bc4"
+    },
+    "chorais/scena/expansion/context.py": {
+      "from": "e03725b20ed7c1f7472dee8fbb58d454d78ce0376b392b27da0021ab68ea46e5",
+      "to": "109b37348d627bcb25f8f7644843ec96d049c33c6cb5c34a0c4e30381570b776"
+    },
+    "chorais/scena/expansion/engine.py": {
+      "from": "ad2b255979796e324093c144e989b508e49ec0f5997c18659bf9cb34cc9f2d2e",
+      "to": "e83bf5102f3f059350ee3df929e9ca8ecb7a91d17ba41836e3cfb90db276326c"
+    },
+    "chorais/scena/expansion/model.py": {
+      "from": "943100269e2a545cb67aa81b39e58022dd36561a6c4629ba1a6a2da5f950551a",
+      "to": "11d9c61c9fee1ba368052d9e1e7916b5f08465d9638c5e96b6c6fc290cc741a4"
+    },
+    "chorais/scena/expansion/passes/determinism.py": {
+      "from": "d06bef0a1b23424187cb3cf10165f5cb7762f798532c5dd007d6cfc50004acc7",
+      "to": "7ffdbee098e47158608518829731ea440e64f09966f6503f564beea34b052f3f"
+    },
+    "chorais/scena/expansion/passes/expansion_application.py": {
+      "from": "71ee298c1f23ccd01dc6b7917d19b93388eeeaea7cec336e336e1f5fb3cf72fb",
+      "to": "20e4db7ab1d6136c781e736c73feb0b69798d2e01a2a0f1960ec062e00f6f8d4"
+    },
+    "chorais/scena/expansion/passes/inheritance_resolution.py": {
+      "from": "b96e1d1e5e9ed39db1c07904bd763823e951cf8a62fc1abf2f1f85c1068eaf1b",
+      "to": "850cad1e0bc7eea5d9067f9fe067914323c5d66f935e9ad2a97c57f3a31a8e16"
+    },
+    "chorais/scena/expansion/passes/metadata_resolution.py": {
+      "from": "466c996dd29c936ac1a718fb556cc915440cc04e34052d528d0ca3fa1efd5136",
+      "to": "e14d9537b8e18e798424d480dac4bdc00efde31a467da728ce9c0060a0bdaeb7"
+    },
+    "chorais/scena/expansion/passes/overlay_application.py": {
+      "from": "ad145f42eebee7407e9121f3d4acbf5a1effc81beb0989b89d4e70e7716785d1",
+      "to": "2ba0d51e5889c5c0947eae401d78539d3135e4fb988fbb40b2f9d0c9a80d0a42"
+    },
+    "chorais/scena/types.py": {
+      "from": "41e3128c66b4781691631a71fc3390ea130788f29407282fb3d4ac0bb24b03bd",
+      "to": "82be6fc712910b3cd5f1ba7fd4fa53fbaef1b6f7a0b266f3769da5913943eab2"
+    },
+    "chorais/scena/validated.py": {
+      "from": "49298fc00a05a6d9ecc872e8d03aae0deb404471ba57380e11cf2048cda44c8d",
+      "to": "7383b2c46c430c662b1bd3fdcd7c35067a7772abe6e43e72a44d734249ef4eb3"
+    },
+    "chorais/scena/validation/engine.py": {
+      "from": "0eead07d8c5f64c47a35e9f1a50938d00f13b4d571a85c3382dad98fb1435556",
+      "to": "912767a3cbf60bf4195d24969682c315d745a2e52e58c20424387b404e321a17"
+    },
+    "chorais/scena/validation/passes/determinism_validation.py": {
+      "from": "621795228c182367df03cf022990ee5a4e4576e89577fa78e82047462285c11a",
+      "to": "bd95ab04e7d3a74f3ab57f115cc6100878eb1dc15faea0521b569c1c571d10ac"
+    },
+    "chorais/scena/validation/passes/metadata_validation.py": {
+      "from": "ffd67f1a6e22b6e5d355309b819af92a510bc3fa9c73b85962f1b873312c5cdc",
+      "to": "d01bc7b2dc37b0f58006d851c291793ae5c0297d0572f3c6c00d61446d816323"
+    },
+    "chorais/scena/validation/passes/stage_validation.py": {
+      "from": "73ba7cdf2d842155c47a6a5339d08961931789fba92e3c5ac80912ca43b8e8f5",
+      "to": "a69f4125366f370f85fad46f85083bf2e37b7f5164787eb23b05ec0375b10594"
+    },
+    "chorais/scena/validation/passes/transition_validation.py": {
+      "from": "d5b8ac5e28a24708af7907309029abe35ce9e0b2b36656fae413acf409e97205",
+      "to": "8b6c373649e5125b9bbe7552b87d0f98000bead7027eae58d1b10461efb11eae"
+    },
+    "chorais/scena/validation/utils.py": {
+      "from": "610ccef951ef095352b7c6d6c625a87ba278b64c44ef458c095916e05f3291a3",
+      "to": "7811209e6f8d9bf1667ef96daf53a52feab1b26d2650ad6688c9473b78477535"
+    },
+    "chord/bootstrap/chord_to_scena.py": {
+      "from": "f31423dfcd71fb022ef6982f1f1595e46ac17e3b14736fd7b977f1b22de2e72d",
+      "to": "75c3a29b02507eb9b3cf0faf389a1a8688582e04244f5e9b896ca60d99705719"
+    },
+    "chord/bootstrap/run_chord.py": {
+      "from": "aa28d5db28ce0427a43e13d06f052a6927e146bcafb0a5ea2f59c6ac9395dc4a",
+      "to": "2feeb1559aff37c4a3fd8184dc9ed6161d0bcbcb070dd6e200223c49ae19de48"
+    },
+    "chord/cli.py": {
+      "from": "98e5a1f70d05de3dc2d991bd0b3dc4ce1e1b26ad05577d82f6cc045a4e9881e5",
+      "to": "f55215eca71061011a301e91303ac1bfccb92d0178ac3fb4e0c95e5b05152725"
+    },
+    "chord/ir/builder.py": {
+      "from": "0dcbd198e4c5077c116624006410550c9fc68d2d1c615689bab5b21eb68575f7",
+      "to": "55d51be53e4669f0b5c9454765c8cd34c291c6d9db353449fca27efccc414d4b"
+    },
+    "tests/fixtures/mvp/golden_artifact_fingerprints.json": {
+      "from": "303ea749df0ebc23c9b719f67f0fde757f808aaecfcfdb6dcee96151e7b5469d",
+      "to": "b87107dc707aa2b0e8fe41984bbeed68de10c391692cf153294c47d87484a417"
+    },
+    "tests/golden/expansions/canonical_scena.json": {
+      "from": "cf87899ff22d1db04b2c46e631d041bf2d60ca36577360be4adf7be331f4cf1b",
+      "to": "7a228d54b12f6feb6a7cdebce45373b3591eed3457b5dbbcdbe3ebe489eaab18"
+    },
+    "tests/golden/expansions/runtime_context.json": {
+      "from": "9b97f5d8bb75a8ca29bf479bf6922a577446343be8a8957444cf4d9ef5c79cd8",
+      "to": "9e79b61270e87ddd30004cb6867294c906e139b9dce05952c0422e247d6c5616"
+    },
+    "tests/golden/expansions/runtime_result.json": {
+      "from": "d0e330cfcac95e6e90fffaf788e9d01008c90c3049fbf28fbd7d53f5b736ca97",
+      "to": "a951285bc9f135c5bd7b96940c5e95125d773130c0d5bf939682e561f1e9be9d"
+    },
+    "tests/golden/governance/canonical_scena.json": {
+      "from": "e0fbb2e0e7894c1ebf2733f0a0b6240ea91388a9bbe2c0602a5902d7a3908207",
+      "to": "47953d4e9bb19a48d9a48b35826aa860bb809188a1f12561b38a4bf16833c0b3"
+    },
+    "tests/golden/governance/runtime_result.json": {
+      "from": "9387847ff2f5cb9b7a6b82387ce3074aeba24559387d5784e357a19a7e270f28",
+      "to": "48388189094a70f0c8f109369d3364e568bed2d1b890fd78ccef8c92452d0d7d"
+    },
+    "tests/golden/host_style/canonical_scena.json": {
+      "from": "70962e3abfd3e49dc397ec23d252283737371211894b6c5fd1aa971b3c767a31",
+      "to": "134df5e434db32471223b5ff2895004e3c5c7a0c4c180f37e3443c9201a2e7eb"
+    },
+    "tests/golden/host_style/runtime_result.json": {
+      "from": "388d59bc9e6357df718de2f85bb9c06b3ff109a6ab9a305a539c86c421ff8200",
+      "to": "51ceb957e45a03d82c957fa050063dc8c09de54431b19f8be653120e6f4338ca"
+    },
+    "tests/golden/invocations/canonical_scena.json": {
+      "from": "6e2552a7b07f049d7cbcdcf91b1dba8f3f07f58c0a2f51ff2971fee9177eeb13",
+      "to": "6271c72c45c7589a3c318b6b871a8b7c60e2754c5f2a8fa1675f4f4ec39d766b"
+    },
+    "tests/golden/invocations/runtime_context.json": {
+      "from": "9ee20c3958404362868f37f50f7c8a04c9cbfa4b9b7beff696c2bf607be75c13",
+      "to": "c37674f7a56c634d342c7eabbfbc0ab0e42a5f657b1f367a5a50926c01f9b81f"
+    },
+    "tests/golden/invocations/runtime_result.json": {
+      "from": "55f53145107e15f8f7e461060e246b01288ff2def9d7a57f2270e632336ee748",
+      "to": "8002bdd6ed84bd55ec21d094117d4150a6f859b8775024bd5b9f11d9964eda21"
+    },
+    "tests/golden/multi_stage/canonical_scena.json": {
+      "from": "5864c31b9cddfd65d0e0d6186c933d32119808dde753bbf5784b4ccb3393a050",
+      "to": "4f0600fea183c92d9267b7ed0bb43e5344208dfee325cda3f406757da7a1eacf"
+    },
+    "tests/golden/multi_stage/runtime_context.json": {
+      "from": "48846f23b0f2add17b8b8caadb3687db0d326b8213a99d2b7900f324a0969edf",
+      "to": "9bf3de3e7212503e3c0f50b4112d7b935c154f6e1bcc9718d395268757bdce78"
+    },
+    "tests/golden/multi_stage/runtime_result.json": {
+      "from": "d1aeb8ffa57ca59a2faf83a942d2d88aa4d6cc010dbb63eb5516fbe1d128dfa9",
+      "to": "2664f34f3309e683adbb381fb63c4ea981ee187876c213c4af26ecae35b3248a"
+    },
+    "tests/golden/simple/canonical_scena.json": {
+      "from": "6357826223c36cf8228331cd5f4b9a80f3894077759b8cae9af915191fa52ab0",
+      "to": "4f7616311b0af95f7cb946336e06c5266995983055a6218ce2075006e4ee80dd"
+    },
+    "tests/golden/simple/runtime_result.json": {
+      "from": "a27284af7197e9e268a21265ee95c0021c9c480ec03777bb7ca34600ee894c99",
+      "to": "0273406e2b30c9bc6f57e71b0489e8171161fffba6f52aeda7f0de4dee0e6193"
+    },
+    "tests/golden/transitions/canonical_scena.json": {
+      "from": "9ba88dc8c5c5a52ef874dafdabdcb516b6c1fd640f1954d200bbc850dd7c3557",
+      "to": "18e59d0725e025b4cf7bf776d47f7942698e8e6be919401135769c74096df129"
+    },
+    "tests/golden/transitions/runtime_result.json": {
+      "from": "8d2d4310b66ae1dfcae6d69e694af863aaf7f531ed656a0aad2f6dfe53db054d",
+      "to": "44cf6fbf979acf616c502d14dd45c903a36b436c05051471b7f744969adbb93b"
+    }
+  },
+  "manifest_digest_before": "72586f2b8f29d366dfcd8aa7b3124073ee8faaf4d2ca0a16b8642acaada328c6",
+  "manifest_digest_after": "c9561e0689b82006fadd70ec863b4a8bf1117c7158444e64d75690e9fead8893",
+  "digest_stable_on_reread": true,
+  "live_hash_snapshots_stable": true,
+  "epochs_unchanged": true,
+  "membership_never_expanded": true
+}
