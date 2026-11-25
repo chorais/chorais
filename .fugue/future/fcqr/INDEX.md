@@ -133,7 +133,7 @@ Dispositions are recorded here — never silently removed from the streams.
 | 2026-11-25 | DA-FC-13 | **CLOSED** — OP-10/US-04 closure confirmation granted on citation; substantive verification already supplied by AL5-WP2 R-06 (tagline live re-verification, AD-AL5-WP2-REVIEW-01 AC-7); removed from future FCQR review cycles | AD-FCQR-1-REVIEW-01 §4/§6/§9; **re-affirmed by AD-GOVERNANCE-BATCH-01** | `AUTHORITY-AD-FCQR-1-REVIEW-01.md`; `AUTHORITY-AD-GOVERNANCE-BATCH-01.md` (this directory) |
 | 2026-11-25 | DA-FC-17 | **CLOSED** — Outcome A REFREEZE NOW executed: 92 files re-pinned, 5 deleted-pinned entries pruned with recorded reasons, membership 403 → 398, post-freeze lockdown green (3 passed, 404 subtests); XM8 authoritative | AD-XM8-REFREEZE-01; XM8-REFREEZE-REVIEW-01 | `XM8-REFREEZE-EXECUTION-01.md`; `AUTHORITY-AD-XM8-REFREEZE-01.md` (this directory); evidence `tests/results/FCQR/XM8-REFREEZE-EXECUTION-01/` |
 | 2026-11-25 | GOV-DEBT-1 | **ESTABLISHED** — Governance Debt Board bundle created for DA-FC-08 · DA-FC-09 · DA-FC-10 · DA-FC-11 · DA-FC-12 · FC-8 · FC-9 (Stream C residuals assessed together at a future Governance Debt Review, not individually) | AD-GOVERNANCE-BATCH-01 | `AUTHORITY-AD-GOVERNANCE-BATCH-01.md` (this directory) |
-| 2026-11-25 | DA-FC-17 | **CLOSED (formalised)** — `CLOSING` posture of AD-XM8-REFREEZE-01 §3 resolved to CLOSED; closure preconditions (freeze completed, validation passed, execution recorded) verified on evidence | AUTHORITY-AD-XM8-REFREEZE-CLOSE-01 (under FCQR-REFRESH-01) | `AUTHORITY-AD-XM8-REFREEZE-CLOSE-01.md`; `FCQR-REFRESH-01.md`; `FCQR-CURRENT-STATE.md` (this directory) |
+| 2026-11-25 | DA-FC-17 | **CLOSED (formalised)** — `CLOSING` posture of AD-XM8-REFREEZE-01 §3 resolved to CLOSED; closure preconditions (freeze completed, validation passed, execution recorded) verified on evidence | AUTHORITY-AD-XM8-REFREEZE-CLOSE-01 (under FCQR-REFRESH-01) | `AUTHORITY-AD-XM8-REFREEZE-CLOSE-01.md` (verbatim receipt; supersedes executor draft by citation); `FCQR-REFRESH-01.md`; `FCQR-CURRENT-STATE.md` (this directory) |
 
 ## Successor Initiatives (SI) — recognised at FCQR-1
 
@@ -204,6 +204,12 @@ Authority direction          = prepare XM8-REFREEZE-REVIEW-01; no other
   `future-concern-register.md`, ED-*) — conditional constitutional-evidence
   consumption guidance from the closed Strategic Review Programme; a
   separate record family, not superseded by the FCQR.
+- **Current-state position receipt** (`FCQR-CURRENT-STATE-AUTHORITY-RECEIPT.md`,
+  2026-11-25) — authority current-state report filed verbatim with executor
+  verification. Notes: ADR-GOV and ECOS remain **OPEN · DORMANT** (dormancy
+  markers authoritative); report's REGISTRY-ARCHITECTURE-01 / ECOS-planning
+  next-step recommendation is recorded, not adopted — queued events
+  (FCQR Refresh Review → GOV-DEBT-1 → DA-FC-14) stand.
 
 ---
 
@@ -222,7 +228,10 @@ FCQR-1 and the XM8 re-freeze cycle — DA-FC-17 closure formalised
 disposition changes. Current-state briefing:
 `FCQR-CURRENT-STATE.md`.
 
-**NEXT AUTHORITY EVENT:** Review of FCQR-REFRESH-01
+**NEXT AUTHORITY EVENT:** FCQR Refresh Review (per AD-XM8-REFREEZE-CLOSE-01 —
+refresh record `FCQR-REFRESH-01.md` filed and ready for review)
 → GOV-DEBT-1 REVIEW (queued) → DA-FC-14 (highest active concern)
+*(Standing recommendation on file, unadopted: REGISTRY-ARCHITECTURE-01
+or ECOS planning — see FCQR-CURRENT-STATE-AUTHORITY-RECEIPT.md V-2.)*
 
 *End of register.*
