@@ -206,3 +206,94 @@ sits uncommitted in the working tree awaiting Authority instruction.
 **NEXT AUTHORITY EVENT:** AL5-WP2 Completion Review.
 
 ---
+
+## §4 — Closure and Programme Review (2026-11-25)
+
+### AL5-WP1 Review (AD-AL5-WP1-REVIEW-01, 2026-11-25)
+
+Issued in-session; filed verbatim 2026-11-25 at
+`.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-AL5-WP1-REVIEW-01.md`
+(filing executed under AD-DEMO-ALIGNMENT-PROGRAMME-REVIEW-01 RN-1; the
+ruling was issued 2026-11-25 but not filed at issue — gap recorded in
+`DEMO-ALIGNMENT-PROGRAMME-REVIEW.md` §8.1).
+
+```text
+AL5-WP1 = ACCEPTED, CLOSED
+AC-1..AC-12 = PASS without variance
+ALPHA READINESS = READY WITH RISKS
+DEMO-AL:5 = REMAINS OPEN
+Commit restriction: NO COMMIT for the AL5-WP1 estate (§8)
+Successor direction: AL5-WP2 Demonstration Readiness Corrections
+```
+
+Four HIGH findings confirmed VALID and routed to corrective execution:
+R-01, R-02, R-03, R-08.
+
+### AL5-WP2 Review (AD-AL5-WP2-REVIEW-01, 2026-11-25)
+
+Issued in-session; filed verbatim 2026-11-25 at
+`.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-AL5-WP2-REVIEW-01.md`
+(same RN-1 filing).
+
+```text
+AL5-WP2 = ACCEPTED, CLOSED
+F-29..F-36 = SATISFIED (8/8)
+AC-1..AC-8 = PASS (8/8)
+Q-1..Q-7 = YES (7/7)
+Capability ledger: 7 IMPROVED / 3 UNCHANGED / 0 REDUCED — AL3-P12
+satisfied without escalation
+R-15 = CARRIED RISK (bounded, non-blocking)
+DEMONSTRATION READINESS GATE = PASSED
+ALPHA READINESS = READY
+DEMO-AL:5 = COMPLETE, CLOSED
+Commit restriction (AD-AL5-WP1-REVIEW-01 §8) = LIFTED; COMMIT AUTHORISED
+```
+
+### AL5 Closure
+
+DEMO-AL:5 closed by AD-AL5-WP2-REVIEW-01 §10 with the tranche
+objectives (Validation · Confidence Assessment · Corrective Execution ·
+Readiness Establishment) complete and no outstanding tranche objective.
+Formal closure re-affirmed by the combined act AD-AL3-CLOSE-01 +
+AD-DEMO-AL5-OPEN-01 Part I posture and, at programme level, by
+AD-DEMO-ALIGNMENT-PROGRAMME-REVIEW-01 §5 (DEMO-AL:5 = COMPLETE).
+
+### Commit Receipt
+
+Commit restriction lifted by AD-AL5-WP2-REVIEW-01 §11; commit executed
+under delegated authority per the standing commit-control posture:
+
+```text
+Commit:   b3bdfc2c  "Close DEMO-AL:5: AL5-WP2 demonstration readiness corrections"
+Scope:    AL5-WP1 estate + AL5-WP2 estate + corrective code/docs
+          + proving tests + session records (103 files)
+Excluded: chorais/web/static/ build churn (AD-AL5-WP2-REVIEW-01 §11)
+          and the standing noise-file list (§11)
+Push:     NOT PERFORMED — push authority reserved; origin remained at
+          ae6b8135 ("Open DEMO-AL:5 demonstration validation tranche")
+          at receipt of AD-DEMO-ALIGNMENT-PROGRAMME-REVIEW-01
+```
+
+### Programme Review Reference
+
+Programme-level closure readiness review executed under
+PROGRAMME-REVIEW-DEMO-ALIGNMENT-01; deliverable
+`.fugue/history/DEMO-ALIGNMENT/DEMO-ALIGNMENT-PROGRAMME-REVIEW.md`
+(D-1…D-9; closure recommendation YES WITH FUTURE CONCERNS). The
+Authority issued **AD-DEMO-ALIGNMENT-PROGRAMME-REVIEW-01** (2026-11-25,
+verbatim: `.fugue/history/DEMO-ALIGNMENT/programme-history/AUTHORITY-AD-DEMO-ALIGNMENT-PROGRAMME-REVIEW-01.md`):
+
+```text
+MISSION ACHIEVED · O-1..O-6 ACHIEVED · CC-1..CC-7 SATISFIED
+ALPHA READINESS = READY (adopted as programme terminal state)
+DEMO-ALIGNMENT = COMPLETE · CLOSED · HISTORICAL
+RN-1..RN-8 normalisation DIRECTED (this §4 records RN-2)
+DA-FC-01..19 → Future Concerns & Open Questions Register
+```
+
+**NEXT AUTHORITY EVENT:** Future Concerns & Open Questions Register
+Opening Determination.
+
+---
+
+*End of session log — DEMO-AL:5 Demonstration Validation.*

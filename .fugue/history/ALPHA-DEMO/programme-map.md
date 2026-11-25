@@ -8,6 +8,10 @@ Name:         Chorais Alpha Demonstration Programme
 Type:         Demonstration, Validation and Adoption Programme
 Status:       COMPLETE · SUCCESS (2026-11-23, Programme Success Assessment;
               verbatim: ALPHA-03/AUTHORITY-CLOSURE-ALPHA-03.md)
+              HISTORICAL (2026-11-25, Programme Review Determination
+              AD-ALPHA-DEMO-PROGRAMME-REVIEW-01; verbatim:
+              programme-history/AUTHORITY-PROGRAMME-REVIEW-ALPHA-DEMO-01.md;
+              retirement marker: .fugue/state/ALPHA-DEMO/programme-retired.md)
 Opened:       2026-11-22 (Authority Charter Act; recorded verbatim in programme-charter.md)
 Closed:       2026-11-23 (ALPHA-DEMO:3 Closure Determination + Programme Success Assessment)
 State domain: .fugue/state/ALPHA-DEMO/
@@ -37,8 +41,11 @@ History root: .fugue/history/ALPHA-DEMO/
 | ALPHA-DEMO:1 | CLOSED 2026-11-22 · PASS (FM-M7) — assessment record: `tests/results/ALPHA-DEMO/ALPHA-01/ALPHA-01-GAP-ASSESSMENT.md` |
 | ALPHA-DEMO:2 | CLOSED 2026-11-23 · PASS (FM-M7 Acceptance and Closure Act) — posture: `tests/results/ALPHA-DEMO/ALPHA-02/AD2-AC-POSTURE-ASSESSMENT.md`; authority strategic determination: "ALPHA-DEMO no longer lacks implementation capability…" — construction → readiness and rehearsal |
 | ALPHA-DEMO:3 | CLOSED 2026-11-23 · PASS · OBJECTIVE ACHIEVED (FM-M7 Closure Act; AF-3.1…AF-3.6 all PASS; verbatim: `ALPHA-03/AUTHORITY-CLOSURE-ALPHA-03.md`) — E2E rehearsal 2× PASS (BAR MET); WP6 NARRATIVE OBJECTIVE ACHIEVED; C-1 ALPHA-D3 baseline commits pushed; C-2 runbook amendments applied |
+| ALPHA-DEMO:4 | **POST-CLOSURE COMMISSIONED — ACCEPTED 2026-11-25** (`AUTHORITY-ALPHA-DEMO-4-REVIEW-01.md`; review: `ALPHA-DEMO-4-REVIEW.md`) — Chord Assembly Graph Runtime Execution Enablement (2026-11-24); AC-1…AC-8 + FAT-1…FAT-3 SATISFIED; evidence `tests/results/ALPHA-DEMO/ALPHA-04/` (commit `975f6c7e`); residuals F-1/F-2/F-5 carried with recorded destinations |
 
 **Programme Determination (2026-11-23):** ALPHA-DEMO STATUS COMPLETE · RESULT SUCCESS · METHOD FM-M7 FAST-FUGUE · PROGRAMME OUTCOME ACHIEVED. All eight mandate objectives ACHIEVED. Defining message adopted: "Governed determinism you can watch."
+
+**Programme Review Determination (2026-11-25, AD-ALPHA-DEMO-PROGRAMME-REVIEW-01):** MISSION ACHIEVED · 9/9 deliverable domains DELIVERED · tranches 1–3 CLOSED confirmed · ALPHA-DEMO:4 (post-closure commissioned) ACCEPTED, OI-1 CLOSED · successor obligations SATISFIED (DEMO-ALIGNMENT enabled; ALPHA READINESS = READY) · no open acceptance conditions, obligations or blockers · 2026-11-23 closure upheld · **ALPHA-DEMO = COMPLETE · CLOSED · HISTORICAL**. FC-1…FC-9 routed to the forthcoming Future Concerns & Open Questions Register (§7/§11).
 
 ## Successor Expectation (resolved by the Programme Success Assessment)
 

@@ -53,10 +53,12 @@ R-6  **Ownership attribution is by act.** The Fugue corpus deliberately
 
 | Programme | Active tranche | Opened | Opening authority (act + locator) | Charter / work units | State domain |
 |---|---|---|---|---|---|
-| **DEMO-ALIGNMENT** (demo-alignment) | DEMO-AL:5 Demonstration Validation — OPENED 2026-11-24 (tranche active upon issue); AL5-WP1 Demonstration Validation commissioned and OPEN (Streams A–E; SC-1..SC-5; AC-1..AC-8) | 2026-11-24 | Combined act AD-AL3-CLOSE-01 + AD-DEMO-AL5-OPEN-01 Part II/III (verbatim: `.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-AL3-CLOSE-01-AND-AD-DEMO-AL5-OPEN-01.md`); no fugue-tranche-open lifecycle run — FM-M7 compression, consistent with AL:3/AL:4/DPI-WP-1 precedent; no lifecycle artefacts fabricated | Entry inventory: AL:3 runtime-alignment baseline (68 capabilities, runtime map, risk register — DEMO-AL-3/SUCCESSOR_INPUTS.md SI-1); validation rules DA-P1 + AL3-P6/P7/P12/P13; deliverables AL5-WP1-VALIDATION-PLAN / OPERATOR-JOURNEYS / DEMONSTRATION-EVIDENCE / CONFIDENCE-ASSESSMENT / ACCEPTANCE / COMPLETION | `.fugue/state/DEMO-ALIGNMENT/` + `.fugue/history/DEMO-ALIGNMENT/` |
+| _None. No programme is currently in an active tranche._ | | | | | |
 _(DEMO-ALIGNMENT moved to OPEN · ACTIVE-TRANCHE at refresh 44 per the combined
 act; it had moved to OPEN · INTER-TRANCHE at refresh 43 following
-AD-AL3-WP3-REVIEW-01)_
+AD-AL3-WP3-REVIEW-01. It moved to CLOSED · RETIRED at refresh 46 — see
+that section; the refresh-44 row's by-reference content is preserved in
+the retired row's authority/state columns.)_
 _(The ECOS row was restated in the active-tranche schema at
 refresh 40 and moved to OPEN · DORMANT at refresh 41 (2026-11-22) —
 CT-1 Reconciliation Determination, closure position upheld:
@@ -71,8 +73,12 @@ preserved verbatim at
 
 | Programme | Inter-tranche posture | Last tranche closure | Authority (act + locator) | Successor posture | State domain |
 |---|---|---|---|---|---|
-| **DEMO-ALIGNMENT** (demo-alignment) | Programme OPEN · ACTIVE-TRANCHE (2026-11-24, combined act AD-AL3-CLOSE-01 + AD-DEMO-AL5-OPEN-01 Part II — DEMO-AL:5 Demonstration Validation OPENED, tranche active upon issue; AL5-WP1 Demonstration Validation commissioned and OPEN, Part III: Streams A–E, SC-1..SC-5, AC-1..AC-8; rules DA-P1 + AL3-P6/P7/P12/P13 active) | DEMO-AL:3 Runtime Alignment — CLOSED 2026-11-24 (WP-1 Runtime Discovery COMPLETE · WP-2 Runtime Alignment Corrections ACCEPTED/CLOSED · WP-3 Capability Completion ACCEPTED/CLOSED; Finding E CLOSED; completion bundle `tests/results/DEMO-ALIGNMENT/DEMO-AL-3/AL3-WP-3/`; closure package `.fugue/history/DEMO-ALIGNMENT/DEMO-AL-3/` incl. reconciliation, ratification, capability assessment, closure record; session-log §1–§11) | AD-AL3-CLOSE-01 + AD-DEMO-AL5-OPEN-01 (verbatim: `.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-AL3-CLOSE-01-AND-AD-DEMO-AL5-OPEN-01.md`); closure authority AD-AL3-WP3-REVIEW-01 §7–§11 (verbatim, same directory); full chain AD-DEMO-AL3-OPEN-01 → AD-AL3-WP1-REVIEW-01 → AD-AL3-WP2-REVIEW-01 → AD-AL3-SCCD-01 → AD-AL3-WP3-REVIEW-01 → AD-AL3-CLOSE-01 | Active: AL5-WP1 Demonstration Validation — validate operator workflows (Chorais/Chord/Sutarti/Lattice paths), runtime reality, presentation surfaces (Telemetry/Performance/Governance/Provenance/Presence), narrative-to-observation consistency, and show-and-tell/alpha confidence; entry inventory = AL:3 runtime-alignment baseline (68 capabilities + risk register, DEMO-AL-3/SUCCESSOR_INPUTS.md SI-1); no reopening of accepted AL:3 corrections except under explicit Authority determination; Chaos/Stress remain DX future concerns DX-FC-CHAOS-01 / DX-FC-STRESS-01 | `.fugue/state/DEMO-ALIGNMENT/` (live state incl. `prior-tranche.md` inter-tranche reference) + `.fugue/history/DEMO-ALIGNMENT/` (charter/authority domain) + per-tranche record directories |
-| **ALPHA-DEMO** | Programme OPEN · INTER-TRANCHE (2026-11-22, Authority Charter Act); no tranche opened; next: ALPHA-DEMO:1 Opening Readiness Review and Demonstration Gap Assessment (charter Successor Recommendation). Separate programme — **not** an ECOS successor tranche; established post-ECOS-F from the completed ECOS implementation baseline; ECOS DORMANT | N/A (first tranche not yet opened; predecessor context = post-ECOS-F baseline) | Authority Charter Act (verbatim: `.fugue/history/ALPHA-DEMO/programme-charter.md`) + CT-1-RECONCILIATION-DETERMINATION (same file) + amendment AD-A1 (AP-6 Demonstration Baseline Preservation) | At closure: ECOS remains dormant / ECOS reactivated / GOV opened / DX opened / RC preparation begins / successor programme (charter §10); retained lineage ECOS → HITL-4 → GOV → RC (AD-1) is the reference frame | `.fugue/state/ALPHA-DEMO/` |
+| _None. No programme is currently inter-tranche._ | | | | | |
+_(ALPHA-DEMO moved to CLOSED · RETIRED at refresh 45 (2026-11-25,
+AD-ALPHA-DEMO-PROGRAMME-REVIEW-01). The 2026-11-22 inter-tranche row —
+seeded pre-tranche and stale through the programme's full life — was
+replaced; its by-reference content is preserved in the refreshed history
+row below.)_
 
 ---
 
@@ -89,6 +95,8 @@ preserved verbatim at
 
 | Programme | Closure decision | Authority (act + locator) | Notes |
 |---|---|---|---|
+| **DEMO-ALIGNMENT** (demo-alignment) | Programme Review Determination 2026-11-25: **MISSION ACHIEVED** · DEMO-ALIGNMENT = COMPLETE · CLOSED · **HISTORICAL**; O-1…O-6 all ACHIEVED; CC-1…CC-7 all SATISFIED; tranches DEMO-AL:1/:2/:3/:4/:5 + predecessor DPI-WP-1 all COMPLETE with recorded closure determinations; ALPHA READINESS = READY adopted as the formal programme terminal state (per AD-AL5-WP2-REVIEW-01, after AL5-WP1 validation 304 tests/63 captures → AL5-WP2 corrections of R-01/R-02/R-03/R-08, ledger 7 IMPROVED/3 UNCHANGED/0 REDUCED, R-15 CARRIED RISK); AL3-P12 satisfied programme-wide (REDUCED = 0, 0 escalations); no open programme obligations, findings or blockers | AD-DEMO-ALIGNMENT-PROGRAMME-REVIEW-01 (verbatim: `.fugue/history/DEMO-ALIGNMENT/programme-history/AUTHORITY-AD-DEMO-ALIGNMENT-PROGRAMME-REVIEW-01.md`) consuming the programme review deliverable `DEMO-ALIGNMENT-PROGRAMME-REVIEW.md` (recommendation YES WITH FUTURE CONCERNS, accepted); AL:5 closure chain: AL5-WP1-COMMISSION-01 → AD-AL5-WP1-REVIEW-01 → AL5-WP2-COMMISSION-01 → AD-AL5-WP2-REVIEW-01 (AL:5 rulings filed verbatim at `.fugue/history/DEMO-ALIGNMENT/AUTHORITY-AD-AL5-WP1-REVIEW-01.md` / `AUTHORITY-AD-AL5-WP2-REVIEW-01.md` under RN-1); commit receipt b3bdfc2c (unpushed — push authority reserved) | Retired in place (RN-1…RN-8 executed 2026-11-25): working domain `.fugue/state/DEMO-ALIGNMENT/` held with retirement marker `programme-retired.md` (tranche-map + prior-tranche refreshed to final posture); authoritative history `.fugue/history/DEMO-ALIGNMENT/` (programme map → HISTORICAL; completion model CC record; AL:5 session-log §4 closure entry); programme review addendum records determination receipt (RN-8); deferred risks (R-15 `_error_payload` recursion `sutarti/cli/client.py:35` — carried, never trigger without authority; R-11/R-12; XM8 re-freeze A4; CAND-0146 promotion) and pending authority calls are future-concern candidates **DA-FC-01…19**, routed with ALPHA-DEMO FC-1…9 to the forthcoming Future Concerns & Open Questions Register (determination §11/§15) |
+| **ALPHA-DEMO** (alpha-demo) | Programme Review Determination 2026-11-25: **MISSION ACHIEVED** · ALPHA-DEMO = COMPLETE · CLOSED · **HISTORICAL**; 2026-11-23 closure upheld (not reopened, invalidated or superseded); tranches 1–3 CLOSED confirmed; post-closure commissioned activity **ALPHA-DEMO:4** (Chord Assembly Graph Runtime Execution Enablement, 2026-11-24) **ACCEPTED**; OI-1 CLOSED; 9/9 deliverable domains DELIVERED; no open acceptance conditions, obligations or blockers | AD-ALPHA-DEMO-PROGRAMME-REVIEW-01 (verbatim: `.fugue/history/ALPHA-DEMO/programme-history/AUTHORITY-PROGRAMME-REVIEW-ALPHA-DEMO-01.md`), incorporating AUTHORITY-ALPHA-DEMO-4-REVIEW-01 (verbatim: `.fugue/history/ALPHA-DEMO/AUTHORITY-ALPHA-DEMO-4-REVIEW-01.md`; review deliverable `ALPHA-DEMO-4-REVIEW.md`); original closure: Programme Closure Act (`programme-history/AUTHORITY-PROGRAMME-CLOSURE-ALPHA-DEMO.md`) | Retired in place: working domain `.fugue/state/ALPHA-DEMO/` held with retirement marker `programme-retired.md`; authoritative history `.fugue/history/ALPHA-DEMO/` (programme map updated to HISTORICAL); succession DEMO-ALIGNMENT completed independently within the recorded candidate frame (ALPHA READINESS = READY per AD-AL5-WP2-REVIEW-01); FC-1…FC-9 routed to the forthcoming Future Concerns & Open Questions Register (determination §7/§11) |
 | **HITL-3** | PROGRAMME CLOSED · SUCCESSOR AUTHORISED: ECOS — retired 2026-10-14; completion authority AUTHORISED_COMPLETE_WITH_ROUTED_DEBT | Tech Lead programme-close directive 2026-10-14 — working report: `.fugue/state/programme-close-report.md`; authoritative closure record in the archive (`programme-history/programme-closure-record.md`) | Retired via the existing programme-close path; D-1 precedent — completion-determined programmes retire, they do not become dormant. **Successor ECOS opened 2026-10-15 (see OPEN · INTER-TRANCHE)** |
 | **FM-M5** | FM-M5-PROGRAMME-CLOSE-01 (2026-11-03) — determination **COMPLETE**; capability (DORMANT / PROGRAMME-DORMANCY-01 / PROGRAMME-RESTART-01 / two transitions / D-1) and programme registry remain **ADOPTED · APPLIED · VALIDATED BY CONSUMPTION** and active for all consumers | FM-M5-PROGRAMME-CLOSE-01 Programme Closure Act (authorised; Tech Lead, 2026-11-03) — closure record: `.fugue/history/governance/FM-M5/programme-history/programme-closure-record.md`; determination record: `.fugue/history/governance/FM-M5/FM-M5-EVIDENCE-REVIEW-01.md` | Retired via the programme-close path; D-1 consistent — completion-determined programmes retire, they do not become dormant. Single tranche M5-T1 CLOSED 2026-11-03 (M5-T1-CLOSURE-01). Frozen operational state: `.fugue/history/governance/FM-M5/programme-state/`; retired working domain held in place at `.fugue/state/fm-m5/`. Carry-forwards: CF-01 ADR-GOV (OPEN · DORMANT, ADR-GOV authority), CF-02 global skill promotion (separate authority decision), CF-03 future consumers (programme-specific authority acts) |
 | **ADR-SKILLS** | ADR-SKILLS-CLOSE-01 (2026-11-04) — Programme Closure Record, Status: CLOSED; determination **COMPLETE** (PC-1 determination basis: AS-T2-RC1 reconciliation accepted by the Programme Authority; completion-model CC conditions evidenced, AC-1…AC-7 demonstrated by D7). Delivered: eight operational project-local ADR skills (8/8 implemented, 8/8 validated — SC-01…SC-07 PASS), candidate ADR model (`.fugue/work/adr-candidates/`, next number 0109), validation evidence archive (`.fugue/history/governance/ADR-SKILLS/AS-T2/validation/`). Capability disposition: Operational Transfer — Implemented · Validated · Operational · Available For Use; ownership passed to Repository Operational Use | ADR-SKILLS-CLOSE-01 Programme Closure Act (authorised; Programme Authority, 2026-11-04; Closure Basis: AS-T1-CLOSE-01 · AS-T2-CLOSE-01 · AS-T2-RC1) — closure record: `.fugue/history/governance/ADR-SKILLS/programme-history/programme-closure-record.md`; retirement marker: `.fugue/state/adr-skills/programme-retired.md`; close report: `.fugue/state/adr-skills/programme-close-report.md` | Retired via the programme-close path; frozen operational state: `.fugue/history/governance/ADR-SKILLS/programme-state/` (13 artefacts + programme summary); retired working domain held in place at `.fugue/state/adr-skills/`. No successor programme (Operational Transfer); next authorised direction: Return to ECOS. Future items recorded, not owned: FM-M6 project-scope concern (`.fugue/future/`); RC-F4 global `~/.agents/skills/` alignment (separate authority act) |
@@ -128,11 +136,38 @@ retirement records (2026-10-14) held in place.
 ## Programme count and last registry verification
 
 - Programmes tracked: 9 (ADR-GOV, ALPHA-DEMO, DEMO-ALIGNMENT, FM-M5, FM-M6, ECOS, HITL-3, Strategic Review Programme, ADR-SKILLS)
-- Seeded / verified against state domains: 2026-11-03 (FM-M5-APPLICATION-02); ECOS row re-verified 2026-11-22 (refresh 40 — REG-2026-11-R1) and moved to OPEN · DORMANT at refresh 41 (2026-11-22, CT-1 reconciliation; dormancy marker `.fugue/state/ecos/programme-dormancy.md`); ALPHA-DEMO seeded from `.fugue/state/ALPHA-DEMO/` 2026-11-22 (refresh 41)
+- Seeded / verified against state domains: 2026-11-03 (FM-M5-APPLICATION-02); ECOS row re-verified 2026-11-22 (refresh 40 — REG-2026-11-R1) and moved to OPEN · DORMANT at refresh 41 (2026-11-22, CT-1 reconciliation; dormancy marker `.fugue/state/ecos/programme-dormancy.md`); ALPHA-DEMO seeded from `.fugue/state/ALPHA-DEMO/` 2026-11-22 (refresh 41); DEMO-ALIGNMENT row re-verified against its state domain and moved to CLOSED · RETIRED 2026-11-25 (refresh 46 — AD-DEMO-ALIGNMENT-PROGRAMME-REVIEW-01)
 - Refresh triggers: any act under R-2; any consumer-flagged contradiction (R-4)
 
 ## Refresh log
 
+- **2026-11-25 (refresh 46 — DEMO-ALIGNMENT moved OPEN · ACTIVE-TRANCHE →
+CLOSED · RETIRED).** Discharged by the state-changing act itself (R-2):
+programme review determination **AD-DEMO-ALIGNMENT-PROGRAMME-REVIEW-01**
+(verbatim: `.fugue/history/DEMO-ALIGNMENT/programme-history/AUTHORITY-AD-DEMO-ALIGNMENT-PROGRAMME-REVIEW-01.md`)
+— MISSION ACHIEVED; O-1…O-6 ACHIEVED; CC-1…CC-7 SATISFIED; ALPHA READINESS
+= READY adopted as terminal state; programme status HISTORICAL; normalisation
+RN-1…RN-8 executed (AL:5 rulings filed verbatim; AL:5 session-log §4;
+state-domain tranche-map/prior-tranche refreshed; completion-model CC record;
+programme map → HISTORICAL; retirement marker
+`.fugue/state/DEMO-ALIGNMENT/programme-retired.md`; review receipt addendum).
+The replaced active-tranche row (refresh 44) was superseded by this
+restatement per R-4 — no content lost (closure chain preserved in the retired
+row's authority column). DA-FC-01…19 routed to the forthcoming Future Concerns
+& Open Questions Register. Commit receipt b3bdfc2c recorded (unpushed — push
+authority reserved).
+- **2026-11-25 (refresh 45 — ALPHA-DEMO moved OPEN · INTER-TRANCHE →
+CLOSED · RETIRED).** Discharged by the state-changing act itself (R-2):
+programme review determination **AD-ALPHA-DEMO-PROGRAMME-REVIEW-01**
+(verbatim: `.fugue/history/ALPHA-DEMO/programme-history/AUTHORITY-PROGRAMME-REVIEW-ALPHA-DEMO-01.md`)
+— MISSION ACHIEVED; 2026-11-23 closure upheld; ALPHA-DEMO:4 ACCEPTED
+(incorporating AUTHORITY-ALPHA-DEMO-4-REVIEW-01; review deliverable
+`ALPHA-DEMO-4-REVIEW.md`); OI-1 CLOSED; programme status HISTORICAL;
+retirement marker `.fugue/state/ALPHA-DEMO/programme-retired.md`;
+FC-1…FC-9 routed to the forthcoming Future Concerns & Open Questions
+Register. The replaced inter-tranche row was stale (seeded 2026-11-22,
+pre-tranche); its by-reference content is preserved in the new history
+row.
 - **2026-11-24 (refresh 44 — DEMO-ALIGNMENT moved OPEN · INTER-TRANCHE →
 OPEN · ACTIVE-TRANCHE).** Discharged by the state-changing act itself (R-2):
 combined authority act **AD-AL3-CLOSE-01 + AD-DEMO-AL5-OPEN-01** (verbatim:
