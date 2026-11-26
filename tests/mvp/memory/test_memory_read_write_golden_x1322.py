@@ -28,13 +28,13 @@ class TestMemoryReadWriteGoldenX1322(unittest.TestCase):
             "memory.in_memory",
             InMemoryMemoryBackend(),
             capabilities=MemoryCapabilities(supports_embedding=True, supports_persistence=False),
-        )
+         identity_version="1.0")
         with tempfile.NamedTemporaryFile(suffix=".db") as tmp:
             registry.register_durable_backend(
                 "memory.sqlite",
                 SQLiteMemoryBackend(tmp.name),
                 capabilities=MemoryCapabilities(supports_embedding=True, supports_persistence=True),
-            )
+             identity_version="1.0")
 
             hub = _hub_with_registry(registry)
             runtime = MemoryRuntime(hub)

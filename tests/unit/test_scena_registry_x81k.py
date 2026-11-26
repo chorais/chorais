@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.scena.registry import (
     ScenaCapabilityContract,
     ScenaConfig,
@@ -166,9 +166,9 @@ class TestScenaRegistryIntegrationX81K(unittest.TestCase):
     def test_builder_populates_scena_registry_and_hub_get_scena(self) -> None:
         hub = (
             RuntimeRegistryHubBuilder()
-            .with_provider("prov", object())
-            .with_memory("mem", object())
-            .with_safety("safe", object())
+            .with_provider("prov", object(), identity_version="1.0")
+            .with_memory("mem", object(), identity_version="1.0")
+            .with_safety("safe", object(), identity_version="1.0")
             .with_scena_entry(
                 "run-101",
                 _scena_config("run-101"),
@@ -187,9 +187,9 @@ class TestScenaRegistryIntegrationX81K(unittest.TestCase):
     def test_scenas_are_listed_via_hub_category_surface(self) -> None:
         hub = (
             RuntimeRegistryHubBuilder()
-            .with_provider("prov", object())
-            .with_memory("mem", object())
-            .with_safety("safe", object())
+            .with_provider("prov", object(), identity_version="1.0")
+            .with_memory("mem", object(), identity_version="1.0")
+            .with_safety("safe", object(), identity_version="1.0")
             .with_scena_entry(
                 "run-102",
                 _scena_config("run-102"),

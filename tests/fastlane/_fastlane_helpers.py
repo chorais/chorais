@@ -7,7 +7,7 @@ from typing import Any
 
 from chord.bootstrap.chord_to_scena import chord_to_scena
 from chord.bootstrap.run_chord import _build_executable_plan, run_chord_source
-from chorais.discovery_security_gate import run_loader_discovery_security_gate_authoritative
+from chorais.admission_security_gate import run_loader_admission_security_gate_authoritative
 from chorais.execution.registry_contract_matrix_runner import (
     assemble_canonical_conformance_report,
     run_contract_matrix,
@@ -162,8 +162,8 @@ def governed_vs_ungoverned_snapshots() -> dict[str, Any]:
     }
 
 
-def loader_discovery_results() -> dict[str, Any]:
-    loader = run_loader_discovery_security_gate_authoritative(
+def loader_admission_results() -> dict[str, Any]:
+    loader = run_loader_admission_security_gate_authoritative(
         "fastlane-loader-dark",
         "providers",
         payload={

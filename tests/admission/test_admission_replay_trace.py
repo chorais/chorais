@@ -37,10 +37,19 @@ class _FakeCategoryRegistry:
         self._namespace = namespace
         self._adapters: dict[str, Any] = {}
         self._metadata: dict[str, dict[str, Any]] = {}
+        self._versions: dict[str, str | None] = {}
 
-    def register(self, name: str, adapter: Any, *, metadata_extensions: dict[str, Any]) -> None:
+    def register(
+        self,
+        name: str,
+        adapter: Any,
+        *,
+        metadata_extensions: dict[str, Any],
+        identity_version: str | None = None,
+    ) -> None:
         self._adapters[name] = adapter
         self._metadata[name] = dict(metadata_extensions)
+        self._versions[name] = identity_version
 
     def get_entry(self, name: str) -> RegistryEntry:
         adapter = self._adapters[name]
@@ -51,7 +60,7 @@ class _FakeCategoryRegistry:
             "pipes": "ingress",
         }.get(self._category, "workspace")
         entry = construct_registry_entry(
-            {"name": name, "version": "1.0.0", "adapter": adapter},
+            {"name": name, "version": self._versions.get(name) or "1.0.0", "adapter": adapter},
             BoundaryContext(
                 boundary="admission_test_registry",
                 category=category_token,
@@ -143,9 +152,9 @@ def _build_hub() -> tuple[_FakeRuntimeHub, str]:
     personas = _FakeCategoryRegistry(category="personas")
     pipes = _FakeCategoryRegistry(category="pipes")
 
-    providers.register("openai", _StubProvider(), metadata_extensions=_asset_meta())
+    providers.register("openai", _StubProvider(), metadata_extensions=_asset_meta(), identity_version="1.0")
     personas.register("analyst@1.0", {"name": "analyst"}, metadata_extensions=_asset_meta())
-    pipes.register("sanitize", _StubPipe(), metadata_extensions=_asset_meta())
+    pipes.register("sanitize", _StubPipe(), metadata_extensions=_asset_meta(), identity_version="1.0")
 
     scenas = ScenaRegistry()
     run_id = "run-x94-001"
@@ -249,7 +258,7 @@ def test_x94_golden_trace_replay_and_determinism() -> None:
         ),
         (
             "X9.E003",
-            "discovery",
+            "admission",
             "providers",
             "entry-e003",
             {

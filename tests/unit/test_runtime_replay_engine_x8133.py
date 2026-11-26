@@ -19,7 +19,7 @@ from chorais.execution import (
     RuntimeReplayDivergenceError,
     RuntimeReplayEngine,
 )
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.scena.execution_envelope import RuntimeBindingContext
 from chorais.scena.registry import ScenaCapabilityContract, ScenaConfig
 
@@ -86,9 +86,9 @@ _SCENA_METADATA_EXTENSIONS = {
 def _build_hub() -> object:
     return (
         RuntimeRegistryHubBuilder()
-        .with_provider("openai", _StubProvider())
+        .with_provider("openai", _StubProvider(), identity_version="1.0")
         .with_persona("analyst@1.0", {"name": "analyst"})
-        .with_pipe("sanitize", _StubPipe())
+        .with_pipe("sanitize", _StubPipe(), identity_version="1.0")
         .with_scena_entry(
             "run-x8133-env",
             ScenaConfig(

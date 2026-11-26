@@ -68,10 +68,10 @@ def build_integration_hub(
     default_governance_schema_version: str | None = None,
 ) -> RuntimeRegistryHub:
     providers = ProviderRegistry()
-    providers.register_backend("provider.integration", _IntegrationProviderBackend())
+    providers.register_backend("provider.integration", _IntegrationProviderBackend(), identity_version="1.0")
 
     memory = MemoryRegistry()
-    memory.register("default", _IntegrationMemoryBackend())
+    memory.register("default", _IntegrationMemoryBackend(), identity_version="1.0")
 
     return RuntimeRegistryHub(
         providers=providers,

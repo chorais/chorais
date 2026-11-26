@@ -36,6 +36,7 @@ from chorais.execution.runtime_cache import (
 )
 from chorais.execution.runtime_security_enforcement import enforce_security_posture
 from chorais.execution.security_diagnostics import project_to_security_diagnostics
+from chorais.designation import LEGACY_BOOTSTRAP_DESIGNATION_TOKENS
 from chorais.execution.admission_runtime import run_admission_gate_with_decision_log
 from chorais.execution.admission_runtime import (
     begin_admission_trace_collection,
@@ -1554,7 +1555,7 @@ def _compute_registry_hash(
                 "id": entry.id,
                 "category": getattr(entry.category, "value", str(entry.category)),
                 "namespace": entry.namespace,
-                "version": f"{entry.version.major}.{entry.version.minor}.{entry.version.patch}",
+                "version": str(entry.version),
                 "entry_hash": _entry_hash(entry),
             }
             for key, entry in sorted(bound_entries.items())
@@ -1568,7 +1569,7 @@ def _entry_hash(entry: Any) -> str:
         "id": entry.id,
         "category": getattr(entry.category, "value", str(entry.category)),
         "namespace": entry.namespace,
-        "version": f"{entry.version.major}.{entry.version.minor}.{entry.version.patch}",
+        "version": str(entry.version),
         "adapter_keys": sorted(entry.adapter_config.keys()),
         "metadata": _stable_meta(entry.metadata_extensions),
     }
@@ -1676,7 +1677,11 @@ def _build_runtime_binding_metadata(entry: Any) -> dict[str, Any]:
     }
 
 
-_TRUSTED_AUTHORITIES = frozenset({"chorus-stdlib", "chorus-runtime", "workspace-root", "registry-hub"})
+# PC-4 reconciliation (determination V-C3/U-4): declared legacy-bootstrap
+# designations (chorais.designation). Designation grants nothing; the binding
+# trust assessment below is unchanged — only the token set's declared source is
+# aligned. Trust classification outcomes are byte-identical (REAL-CHO-04).
+_TRUSTED_AUTHORITIES = LEGACY_BOOTSTRAP_DESIGNATION_TOKENS
 _GUEST_AUTHORITIES = frozenset({"guest-ca", "external-ca", "third-party-ca"})
 _TRUST_VERSION_PATTERN = re.compile(r"^\d+\.\d+\.\d+$")
 _KNOWN_SIGNATURE = frozenset({"verified", "missing", "invalid", "unverified"})

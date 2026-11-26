@@ -8,7 +8,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 from chorais.cli.main import main as core_cli_main
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from ensemble.cli.main import main as ecosystem_cli_main
 from ensemble.lsp import build_ecosystem_hub_snapshot
 from ensemble.lsp.server import ChoraisLSPServer

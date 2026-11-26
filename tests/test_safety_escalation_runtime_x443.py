@@ -66,7 +66,7 @@ def _make_hub() -> RuntimeRegistryHub:
     providers = ProviderRegistry()
     memory = MemoryRegistry()
     safety = SafetyRegistry()
-    safety.register("mock_backend", _PassthroughMockBackend())
+    safety.register("mock_backend", _PassthroughMockBackend(), identity_version="1.0")
     return RuntimeRegistryHub(providers=providers, memory=memory, safety=safety)
 
 

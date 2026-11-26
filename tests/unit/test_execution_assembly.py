@@ -93,7 +93,7 @@ class TestExecutionAssemblyRegression(unittest.TestCase):
             should_fail=should_fail,
             failure_message="node failed",
         )
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
         persona_executor = PersonaExecutor(registry)
         return AssemblyExecutor(persona_executor, ClusterExecutor(persona_executor))
 

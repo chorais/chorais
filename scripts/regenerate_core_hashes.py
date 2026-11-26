@@ -18,6 +18,7 @@ from typing import Any, Mapping
 from chorais.cluster.registry import ClusterRegistry
 from chorais.core_identity import (
     build_identity_contract,
+    compute_identity_hash,
     normalize_protection_contract,
     protection_class_for_entry,
     protected_core_catalog,
@@ -34,7 +35,7 @@ from chorais.pipes.registry import PipeRegistry
 from chorais.provider.backend.interface import ProviderBackend
 from chorais.providers.models import ProviderBackendCapabilities, ProviderRequest, ProviderResponse
 from chorais.providers.registry import ProviderRegistry
-from chorais.runtime.replay_contract import canonical_hash
+
 from chorais.safety.registry import SafetyRegistry
 from chorais.scena.registry import ScenaRegistry
 from chorais.workspace.registry import WorkspaceRegistry
@@ -268,9 +269,13 @@ def _enumerate_protected_core_from_registries(hub: RuntimeRegistryHub) -> dict[s
                 version=version,
             )
             artefact_key = f"{category}/{base_name}@{version}"
+            # The core hash spec is enforced via compute_identity_hash
+            # (serialize_identity) across the wrapper script, tamper-detection
+            # and spec-drift tests; canonical_hash is a different replay-facing
+            # function and must not be mixed into this spec.
             artefacts[artefact_key] = {
                 "identity": identity,
-                "sha256": canonical_hash(identity),
+                "sha256": compute_identity_hash(identity),
             }
 
     return dict(sorted(artefacts.items(), key=lambda item: item[0]))
@@ -311,7 +316,7 @@ def _validate_spec(spec: Mapping[str, Any], expected_artefacts: dict[str, dict[s
             continue
         identity = node.get("identity")
         declared = str(node.get("sha256") or "")
-        recomputed = canonical_hash(identity)
+        recomputed = compute_identity_hash(identity)
         if declared != recomputed:
             errors.append(f"hash mismatch for '{key}'")
 

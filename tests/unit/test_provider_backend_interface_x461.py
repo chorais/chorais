@@ -121,12 +121,12 @@ class TestProviderBackendProtocolX461(unittest.TestCase):
     def test_registry_register_backend_and_get(self) -> None:
         registry = ProviderRegistry()
         backend = _DeterministicBackend()
-        registry.register_backend("mock", backend)
+        registry.register_backend("mock", backend, identity_version="1.0")
         self.assertIs(registry.get("mock"), backend)
 
     def test_registry_capabilities_from_backend(self) -> None:
         registry = ProviderRegistry()
-        registry.register_backend("mock", _DeterministicBackend())
+        registry.register_backend("mock", _DeterministicBackend(), identity_version="1.0")
         caps = registry.get_capabilities("mock")
         self.assertEqual(caps.supported_models, ("gpt-4",))
         self.assertEqual(caps.metadata["tier"], "test")

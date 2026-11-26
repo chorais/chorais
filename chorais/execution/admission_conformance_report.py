@@ -104,7 +104,7 @@ def generate_admission_conformance_report(
         "pipeline_coverage": {
             "hub": _surface_seen(effective_decisions, "hub"),
             "envelope": _surface_seen(effective_decisions, "envelope"),
-            "discovery": _surface_seen(effective_decisions, "discovery"),
+            "admission": _surface_seen(effective_decisions, "admission"),
             "loader": _surface_seen(effective_decisions, "loader"),
             "persona_provider": _surface_seen(effective_decisions, "persona", "provider"),
         },

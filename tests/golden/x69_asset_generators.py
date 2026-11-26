@@ -19,7 +19,7 @@ def render_architecture_diagrams() -> str:
 
         ```mermaid
         graph TD
-            L[Loader and Discovery] --> H[Runtime Registry Hub]
+            L[Loader and Admission] --> H[Runtime Registry Hub]
             H --> CatP[Provider Registry]
             H --> CatR[Persona Registry]
             H --> CatC[Cluster Registry]
@@ -89,7 +89,7 @@ def render_architecture_diagrams() -> str:
             P1[Runtime Registry Hub] --> P2[Workspace Overlays]
             P2 --> P3[Scena Overlays]
             P3 --> P4[Plugin Overrides]
-            P4 --> P5[Loader and Discovery]
+            P4 --> P5[Loader and Admission]
             P5 --> P6[Stdlib Defaults]
         ```
 
@@ -202,7 +202,7 @@ def render_governance_policies() -> dict[str, str]:
             - remote compatibility overrides
 
             ## Lifecycle Rules
-            - evaluate at load and discovery
+            - evaluate at load and admission
             - enforce deprecation stage transitions
             - apply policy-bound overrides only
             """
@@ -390,7 +390,7 @@ def render_x710_contract_wiring_snapshot() -> str:
     from chord.ir.effective_builder import EffectiveIRBuilder
     from chord.ir.types import ChordFileIR
     from chord.stdlib.loader import StdlibRegistry
-    from chorais.execution.discovery import RegistryExtensionLoader, RuntimeRegistryHubBuilder
+    from chorais.execution.admission import RegistryExtensionLoader, RuntimeRegistryHubBuilder
     from chorais.registry_entry_boundary_adapter import (
         BoundaryContext,
         attach_boundary_metadata,
@@ -415,6 +415,7 @@ def render_x710_contract_wiring_snapshot() -> str:
         def __init__(self, name: str, value: str) -> None:
             self.name = name
             self.value = value
+            self.version = "1.0.0"
             self.provenance_chain = ["workspace", "entry_point_scan"]
             self.signature_status = "signed"
             self.signature_authority = "registry-hub"
@@ -454,17 +455,17 @@ def render_x710_contract_wiring_snapshot() -> str:
     )
     boundary_diags = validate_registry_entry(boundary_entry)
 
-    discovery_loader = RegistryExtensionLoader()
-    discovery_loader._load_entry_point(
+    admission_loader = RegistryExtensionLoader()
+    admission_loader._load_entry_point(
         _FakeEntryPoint("demo-provider", "demo.module:Adapter"),
         "provider",
         "_providers",
     )
 
     builder = RuntimeRegistryHubBuilder()
-    builder.with_provider("openai", object())
-    builder.with_memory("vector", object())
-    builder.with_safety("content_filter", object())
+    builder.with_provider("openai", object(), identity_version="1.0")
+    builder.with_memory("vector", object(), identity_version="1.0")
+    builder.with_safety("content_filter", object(), identity_version="1.0")
     builder.with_persona("Analyst@1.0", {"provider": "openai", "model": "gpt-4.1"})
     builder.with_cluster("Review@1.0", {"personas": ["Analyst@1.0"]})
     builder.with_registry("tools", _SimpleRuntimeRegistry({"spellcheck": {"kind": "tool"}}))
@@ -508,12 +509,12 @@ def render_x710_contract_wiring_snapshot() -> str:
             "metadata_extension_keys": sorted(boundary_entry.metadata_extensions),
             "diagnostic_codes": _diag_codes(boundary_diags),
         },
-        "discovery_ingestion": {
-            "discovered_names": sorted(discovery_loader.providers),
-            "boundary_codes": _diag_codes(discovery_loader.boundary_diagnostics),
-            "governance_codes": _diag_codes(discovery_loader.governance_diagnostics),
-            "shim_codes": _diag_codes(discovery_loader.shim_diagnostics),
-            "federation_codes": _diag_codes(discovery_loader.federation_diagnostics),
+        "admission_ingestion": {
+            "admitted_names": sorted(admission_loader.providers),
+            "boundary_codes": _diag_codes(admission_loader.boundary_diagnostics),
+            "governance_codes": _diag_codes(admission_loader.governance_diagnostics),
+            "shim_codes": _diag_codes(admission_loader.shim_diagnostics),
+            "federation_codes": _diag_codes(admission_loader.federation_diagnostics),
         },
         "runtime_hub": {
             "categories": hub.categories(),
@@ -651,7 +652,7 @@ def render_x710_evaluator_shadow_mode_snapshot() -> str:
     Shadow precedence removed in X.8.8.6; shim shadow removed in X.8.8.11.
     """
     from chorais.compatibility_gate import evaluate_compatibility_for_resolution
-    from chorais.discovery_security_gate import run_loader_discovery_security_gate_authoritative
+    from chorais.admission_security_gate import run_loader_admission_security_gate_authoritative
     from chorais.execution.federation_metadata_bridge import (
         FederationContext,
         attach_federation_metadata,
@@ -674,12 +675,12 @@ def render_x710_evaluator_shadow_mode_snapshot() -> str:
         "persona",
         required_version="1.3.0",
     )
-    security_result = run_loader_discovery_security_gate_authoritative(
+    security_result = run_loader_admission_security_gate_authoritative(
         "legacy_provider",
         "provider",
         payload={
             "source_type": "shim",
-            "discovery_mechanism": "shim_coercion",
+            "admission_mechanism": "shim_coercion",
             "loader_layer": "compat_shim",
         },
     )
@@ -778,7 +779,7 @@ def render_x8132_runtime_golden_regeneration_snapshot() -> str:
     from datetime import datetime, timezone
 
     from chorais.execution import run_runtime_golden_regeneration
-    from chorais.execution.discovery import RuntimeRegistryHubBuilder
+    from chorais.execution.admission import RuntimeRegistryHubBuilder
     from chorais.scena.execution_envelope import RuntimeBindingContext, build_scena_execution_envelope
     from chorais.scena.registry import ScenaCapabilityContract, ScenaConfig
 
@@ -831,9 +832,9 @@ def render_x8132_runtime_golden_regeneration_snapshot() -> str:
 
     hub = (
         RuntimeRegistryHubBuilder()
-        .with_provider("openai", _StubProvider())
+        .with_provider("openai", _StubProvider(), identity_version="1.0")
         .with_persona("analyst@1.0", {"name": "analyst"})
-        .with_pipe("sanitize", _StubPipe())
+        .with_pipe("sanitize", _StubPipe(), identity_version="1.0")
         .with_scena_entry(
             "run-x8132-env",
             ScenaConfig(
@@ -1304,23 +1305,23 @@ def render_x710_contract_integration_summary() -> str:
         "Status: Authoritative Conformance",
         "",
         "## Integration Posture",
-        "- Canonical boundary objects are constructed at loader, discovery, runtime hub, effective builder, and compat shim boundaries.",
+        "- Canonical boundary objects are constructed at loader, admission, runtime hub, effective builder, and compat shim boundaries.",
         "- Governance, precedence, shim lifecycle, and federation metadata are attached and enforced on runtime surfaces.",
         "- Runtime precedence and shim lifecycle surfaces execute through authoritative evaluators with structured diagnostics.",
         "",
         "## Boundary Wiring",
         "- Loader ingestion uses `construct_registry_entry(...)` plus boundary/governance/shim/federation attachment in `StdlibRegistry._authoritative_boundary_validate(...)`.",
-        "- Discovery ingestion uses `RegistryExtensionLoader` and `RegistryCategoryLoader` to construct boundary entries and emit deterministic diagnostics.",
+        "- Admission ingestion uses `RegistryExtensionLoader` and `RegistryCategoryLoader` to construct boundary entries and emit deterministic diagnostics.",
         "- Runtime hub construction materializes category registries and enforces authoritative precedence arbitration.",
         "- Effective IR merge surfaces capture boundary entries and emit authoritative diagnostics in `EffectiveIRBuilder._capture_boundary_diagnostics(...)`.",
         "- Compat shim coercion executes authoritative precedence/governance/lifecycle checks during `coerce_runtime_registry_hub(...)`.",
         "",
         "## Evaluator Wiring",
-        "- Precedence arbitration is integrated across loader overlays, discovery merge, runtime hub construction, effective IR merge, and compat shim paths.",
+        "- Precedence arbitration is integrated across loader overlays, admission merge, runtime hub construction, effective IR merge, and compat shim paths.",
         "- Governance metadata validation is integrated at boundary attachment points and persisted in runtime-visible diagnostic buckets.",
         "- Shim lifecycle and federation metadata validation are active on real surfaces under authoritative mode.",
         "- Compatibility diagnostics remain visible, while precedence/governance/lifecycle enforcement surfaces are authoritative.",
-        "- Discovery security evaluation executes authoritative gate validation via `run_loader_discovery_security_gate_authoritative(...)`.",
+        "- Admission security evaluation executes authoritative gate validation via `run_loader_admission_security_gate_authoritative(...)`.",
         "",
         "## Conformance Notes",
         "- X.8.8 closes precedence/lifecycle shadow and fallback paths on active runtime surfaces.",
@@ -1345,7 +1346,7 @@ def render_x710_updated_architecture_diagrams() -> str:
         ```mermaid
         graph TD
             L[Stdlib Loader] --> BE[Boundary Entry Adapter]
-            D[Discovery Loaders] --> BE
+            D[Admission Loaders] --> BE
             H[Runtime Registry Hub] --> BE
             E[EffectiveIR Builder] --> BE
             C[Compat Shim] --> BE
@@ -1435,7 +1436,7 @@ def render_x710_x8_conformance_report() -> str:
         "- provenance conformance: attached and validated",
         "- compatibility conformance: diagnostics-active",
         "- security conformance: authoritative gate-active",
-        "- precedence conformance: authoritative across loader/discovery/hub/effective builder/bootstrap",
+        "- precedence conformance: authoritative across loader/admission/hub/effective builder/bootstrap",
         "- shim lifecycle conformance: authoritative and diagnostics-active",
         "- federation readiness conformance: local metadata attached and merged, no remote sync",
         "",

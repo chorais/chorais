@@ -118,7 +118,7 @@ class TestMemoryRuntimeConstruction(unittest.TestCase):
     ) -> ExecutionContext:
         """Create a minimal ExecutionContext for testing."""
         registry = MemoryRegistry()
-        registry.register("default", _TestMemoryAdapter())
+        registry.register("default", _TestMemoryAdapter(), identity_version="1.0")
         hub = RuntimeRegistryHub(
             providers=ProviderRegistry(),
             memory=registry,
@@ -187,7 +187,7 @@ class TestBackendResolution(unittest.TestCase):
     ) -> ExecutionContext:
         """Create context with registered backend."""
         registry = MemoryRegistry()
-        registry.register("store", _TestMemoryAdapter())
+        registry.register("store", _TestMemoryAdapter(), identity_version="1.0")
         hub = RuntimeRegistryHub(
             providers=ProviderRegistry(),
             memory=registry,
@@ -226,7 +226,7 @@ class TestBackendResolution(unittest.TestCase):
     def test_fallback_from_legacy_memory_backend_string(self) -> None:
         """If active_backend_name is None, fall back to memory_backend if it's a string."""
         registry = MemoryRegistry()
-        registry.register("legacy_store", _TestMemoryAdapter())
+        registry.register("legacy_store", _TestMemoryAdapter(), identity_version="1.0")
         hub = RuntimeRegistryHub(
             providers=ProviderRegistry(),
             memory=registry,
@@ -265,7 +265,7 @@ class TestRetrievalOrchestration(unittest.TestCase):
             backend.stored = list(entries)
 
         registry = MemoryRegistry()
-        registry.register("store", backend)
+        registry.register("store", backend, identity_version="1.0")
         hub = RuntimeRegistryHub(
             providers=ProviderRegistry(),
             memory=registry,
@@ -327,7 +327,7 @@ class TestWriteOrchestration(unittest.TestCase):
         """Create context for write operations."""
         backend = _TestMemoryAdapter()
         registry = MemoryRegistry()
-        registry.register("store", backend)
+        registry.register("store", backend, identity_version="1.0")
         hub = RuntimeRegistryHub(
             providers=ProviderRegistry(),
             memory=registry,
@@ -389,7 +389,7 @@ class TestEmbeddingCaching(unittest.TestCase):
     def _make_context(self) -> tuple[ExecutionContext, _TestMemoryAdapter]:
         backend = _TestMemoryAdapter()
         registry = MemoryRegistry()
-        registry.register("store", backend)
+        registry.register("store", backend, identity_version="1.0")
         hub = RuntimeRegistryHub(
             providers=ProviderRegistry(),
             memory=registry,
@@ -466,7 +466,7 @@ class TestScenaDenyPatterns(unittest.TestCase):
         ]
 
         registry = MemoryRegistry()
-        registry.register("store", backend)
+        registry.register("store", backend, identity_version="1.0")
         hub = RuntimeRegistryHub(
             providers=ProviderRegistry(),
             memory=registry,

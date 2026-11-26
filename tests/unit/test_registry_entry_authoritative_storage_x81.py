@@ -18,7 +18,8 @@ from chorais.execution.governance_metadata_bridge import (
     project_governance_metadata,
     validate_governance_metadata_authoritative,
 )
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
+from chorais.registry_errors import RegistryIdentityVersionError
 from chorais.execution.hub import RuntimeRegistryHub
 from chorais.execution.shim_lifecycle_bridge import (
     RegistryShimMetadata,
@@ -61,7 +62,7 @@ class TestX81AuthoritativeStorageRegistries(unittest.TestCase):
         registry = ProviderRegistry()
         adapter = _ProviderAdapter()
 
-        registry.register("openai", adapter)
+        registry.register("openai", adapter, identity_version="1.0")
 
         self.assertIs(registry.get("openai"), adapter)
         entry = registry.get_entry("openai")
@@ -80,7 +81,7 @@ class TestX81AuthoritativeStorageRegistries(unittest.TestCase):
             "version_contract": {"schema_version": "1.0.0"},
         }
 
-        registry.register("openai", adapter, metadata_extensions=metadata)
+        registry.register("openai", adapter, metadata_extensions=metadata, identity_version="1.0")
         metadata["security_contract"]["trust_level"] = "tampered"
 
         self.assertEqual(
@@ -95,7 +96,7 @@ class TestX81AuthoritativeStorageRegistries(unittest.TestCase):
                 "openai",
                 _ProviderAdapter(),
                 metadata_extensions={"security_contract": "not-a-mapping"},
-            )
+             identity_version="1.0")
 
     def test_registry_preserves_canonical_metadata_contract_keys(self) -> None:
         # B-category test retirement: legacy side-channel normalization assertions are obsolete post-P02.
@@ -120,7 +121,7 @@ class TestX81AuthoritativeStorageRegistries(unittest.TestCase):
                 },
                 "version_contract": {"schema_version": "1.0.0"},
             },
-        )
+         identity_version="1.0")
 
         metadata = registry.get_entry("openai").metadata_extensions
         self.assertIn("security_contract", metadata)
@@ -165,7 +166,7 @@ class TestX81AuthoritativeStorageRegistries(unittest.TestCase):
         adapter = _ProviderAdapter()
         caps = ProviderCapabilities(supports_streaming=True, supports_tools=True)
 
-        registry.register("openai", adapter, capabilities=caps)
+        registry.register("openai", adapter, capabilities=caps, identity_version="1.0")
 
         self.assertIs(registry.get_capabilities("openai"), caps)
         self.assertIs(
@@ -184,8 +185,8 @@ class TestX81AuthoritativeStorageRegistries(unittest.TestCase):
         persona_caps = PersonaCapabilities(supports_provider_mapping=True)
         cluster_caps = ClusterCapabilities(supports_persona_routing=True)
 
-        memory.register("vec", _MemoryAdapter(), capabilities=memory_caps)
-        safety.register("safe", _SafetyAdapter(), capabilities=safety_caps)
+        memory.register("vec", _MemoryAdapter(), capabilities=memory_caps, identity_version="1.0")
+        safety.register("safe", _SafetyAdapter(), capabilities=safety_caps, identity_version="1.0")
         persona.register("Analyst@1.0", {"provider": "openai"}, capabilities=persona_caps)
         cluster.register("Review@1.0", {"personas": ["Analyst@1.0"]}, capabilities=cluster_caps)
 
@@ -207,11 +208,11 @@ class TestX81AuthoritativeStorageRegistries(unittest.TestCase):
 
     def test_validate_capabilities_rejects_wrong_types(self) -> None:
         with self.assertRaises(ProviderCapabilityError):
-            ProviderRegistry().register("openai", _ProviderAdapter(), capabilities="bad")  # type: ignore[arg-type]
+            ProviderRegistry().register("openai", _ProviderAdapter(), capabilities="bad", identity_version="1.0")  # type: ignore[arg-type]
         with self.assertRaises(MemoryCapabilityError):
-            MemoryRegistry().register("vec", _MemoryAdapter(), capabilities="bad")  # type: ignore[arg-type]
+            MemoryRegistry().register("vec", _MemoryAdapter(), capabilities="bad", identity_version="1.0")  # type: ignore[arg-type]
         with self.assertRaises(SafetyCapabilityError):
-            SafetyRegistry().register("safe", _SafetyAdapter(), capabilities="bad")  # type: ignore[arg-type]
+            SafetyRegistry().register("safe", _SafetyAdapter(), capabilities="bad", identity_version="1.0")  # type: ignore[arg-type]
         with self.assertRaises(PersonaCapabilityError):
             PersonaRegistry().register("Analyst@1.0", {}, capabilities="bad")  # type: ignore[arg-type]
         with self.assertRaises(ClusterCapabilityError):
@@ -228,9 +229,9 @@ class TestX81AuthoritativeStorageHubIntegration(unittest.TestCase):
         memory_adapter = _MemoryAdapter()
         safety_adapter = _SafetyAdapter()
 
-        providers.register("openai", provider_adapter)
-        memory.register("vector", memory_adapter)
-        safety.register("content_filter", safety_adapter)
+        providers.register("openai", provider_adapter, identity_version="1.0")
+        memory.register("vector", memory_adapter, identity_version="1.0")
+        safety.register("content_filter", safety_adapter, identity_version="1.0")
 
         hub = RuntimeRegistryHub(
             providers=providers,
@@ -275,7 +276,7 @@ class TestX81AuthoritativeStorageHubIntegration(unittest.TestCase):
                     "federation_precedence": None,
                 },
             },
-        )
+         identity_version="1.0")
 
         hub = RuntimeRegistryHub(
             providers=providers,
@@ -295,7 +296,7 @@ class TestX81AuthoritativeStorageHubIntegration(unittest.TestCase):
     def test_hub_get_capabilities_accessor_returns_registry_capabilities_contract(self) -> None:
         providers = ProviderRegistry()
         caps = ProviderCapabilities(supports_streaming=True)
-        providers.register("openai", _ProviderAdapter(), capabilities=caps)
+        providers.register("openai", _ProviderAdapter(), capabilities=caps, identity_version="1.0")
 
         hub = RuntimeRegistryHub(
             providers=providers,
@@ -311,7 +312,7 @@ class TestX81AuthoritativeStorageHubIntegration(unittest.TestCase):
 
         hub = (
             RuntimeRegistryHubBuilder()
-            .with_provider("openai", provider_adapter)
+            .with_provider("openai", provider_adapter, identity_version="1.0")
             .with_persona("Analyst@1.0", {"provider": "openai", "model": "gpt-4"})
             .with_cluster("Review@1.0", {"personas": ["Analyst@1.0"]})
             .build()
@@ -339,8 +340,8 @@ class TestX81AuthoritativeStorageHubIntegration(unittest.TestCase):
 
     def test_iter_entries_returns_registered_entries(self) -> None:
         providers = ProviderRegistry()
-        providers.register("openai", _ProviderAdapter())
-        providers.register("anthropic", _ProviderAdapter())
+        providers.register("openai", _ProviderAdapter(), identity_version="1.0")
+        providers.register("anthropic", _ProviderAdapter(), identity_version="1.0")
 
         ids = sorted(entry.id for entry in providers.iter_entries())
         self.assertEqual(ids, ["anthropic", "openai"])
@@ -350,8 +351,8 @@ class TestX81AuthoritativeStorageHubIntegration(unittest.TestCase):
         memory = MemoryRegistry()
         safety = SafetyRegistry()
 
-        providers.register("openai", _ProviderAdapter())
-        providers.register("anthropic", _ProviderAdapter())
+        providers.register("openai", _ProviderAdapter(), identity_version="1.0")
+        providers.register("anthropic", _ProviderAdapter(), identity_version="1.0")
 
         hub = RuntimeRegistryHub(providers=providers, memory=memory, safety=safety)
         self.assertIn("providers", hub.list_registries())
@@ -362,7 +363,7 @@ class TestX81AuthoritativeStorageHubIntegration(unittest.TestCase):
         providers = ProviderRegistry()
         memory = MemoryRegistry()
         safety = SafetyRegistry()
-        providers.register("openai", _ProviderAdapter())
+        providers.register("openai", _ProviderAdapter(), identity_version="1.0")
         hub = RuntimeRegistryHub(providers=providers, memory=memory, safety=safety)
 
         self.assertIsInstance(hub.get_entry("provider", "openai"), RegistryEntry)
@@ -418,12 +419,26 @@ class TestX81StdlibCanonicalEntries(unittest.TestCase):
 
     def test_stdlib_overlay_materialization_returns_registry_entries(self) -> None:
         registry = StdlibRegistry()
-        registry.replace_registry_overlay("standard_library", {"default_profile": StringIR("chorais@1.0")})
+        registry.replace_registry_overlay(
+            "standard_library",
+            {"default_profile": StringIR("chorais@1.0")},
+            identity_version="1.0.0",
+        )
 
         merged = registry.merged_registry_entries()
         self.assertIn("default_profile", merged)
         self.assertIsInstance(merged["default_profile"], RegistryEntry)
         self.assertIn("precedence_contract", merged["default_profile"].metadata_extensions)
+
+    def test_stdlib_overlay_materialization_fails_closed_without_declared_version(self) -> None:
+        # SF-2 REMOVED (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §6): a non-empty
+        # overlay written without a declared identity version fails closed
+        # instead of materializing a fabricated "1.0.0" (ADR-0151).
+        registry = StdlibRegistry()
+        with self.assertRaises(RegistryIdentityVersionError):
+            registry.replace_registry_overlay("standard_library", {"default_profile": StringIR("chorais@1.0")})
+        with self.assertRaises(RegistryIdentityVersionError):
+            registry.merge_registry_overlay("workspace", {"default_profile": StringIR("workspace@1.0")})
 
 
 class TestX81MetadataBridgeConsolidation(unittest.TestCase):

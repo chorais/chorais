@@ -13,6 +13,7 @@ from typing import Any, ClassVar, Mapping
 from chorais.safety.models import SafetyBackendCapabilities, SafetyPipelineConfig
 from chorais.safety.adapter import SafetyAdapter, SafetyPipelineNotFoundError
 from chorais.registry.base_registry import BaseCategoryRegistry
+from chorais.registry_constants import DEFAULT_WORKSPACE_NAMESPACE
 from chorais.registry_entry_boundary_adapter import (
     BoundaryContext,
     RegistryEntry,
@@ -64,8 +65,9 @@ class SafetyRegistry(BaseCategoryRegistry[SafetyAdapter, SafetyCapabilities]):
         capabilities: SafetyCapabilities | None = None,
         boundary: str = "runtime_registry_registration",
         source: str = "runtime_registry",
-        namespace: str = "workspace",
+        namespace: str = DEFAULT_WORKSPACE_NAMESPACE,
         metadata_extensions: dict[str, Any] | None = None,
+        identity_version: str | None = None,
     ) -> None:
         super().register(
             name,
@@ -75,6 +77,7 @@ class SafetyRegistry(BaseCategoryRegistry[SafetyAdapter, SafetyCapabilities]):
             boundary=boundary,
             source=source,
             namespace=namespace,
+            identity_version=identity_version,
         )
 
     def register_backend(
@@ -85,8 +88,9 @@ class SafetyRegistry(BaseCategoryRegistry[SafetyAdapter, SafetyCapabilities]):
         capabilities: SafetyCapabilities | None = None,
         boundary: str = "runtime_registry_registration",
         source: str = "runtime_registry",
-        namespace: str = "workspace",
+        namespace: str = DEFAULT_WORKSPACE_NAMESPACE,
         metadata_extensions: dict[str, Any] | None = None,
+        identity_version: str | None = None,
     ) -> None:
         """
         Register a safety backend under a given name.
@@ -101,6 +105,7 @@ class SafetyRegistry(BaseCategoryRegistry[SafetyAdapter, SafetyCapabilities]):
             source=source,
             namespace=namespace,
             metadata_extensions=metadata_extensions,
+            identity_version=identity_version,
         )
 
     def register_capabilities(
@@ -201,10 +206,11 @@ class SafetyRegistry(BaseCategoryRegistry[SafetyAdapter, SafetyCapabilities]):
         source: str,
         namespace: str,
         metadata_extensions: dict[str, Any],
+        identity_version: str,
     ) -> RegistryEntry:
         del capabilities
         entry = construct_registry_entry(
-            {"name": name, "version": "1.0.0", "adapter": adapter},
+            {"name": name, "version": identity_version, "adapter": adapter},
             BoundaryContext(
                 boundary=boundary,
                 category=self._entry_category,

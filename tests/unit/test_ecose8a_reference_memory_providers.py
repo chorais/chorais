@@ -177,6 +177,7 @@ class TestA1Registration:
         register(
             name,
             backend,
+            identity_version="1.0",
             capabilities=capabilities,
             metadata_extensions=_memory_metadata(
                 configuration_requirements=requirements,
@@ -270,7 +271,7 @@ class TestA2Admission:
                 metadata_extensions=_memory_metadata(
                     configuration_requirements={"required": ["host"], "optional": []},
                 ),
-            )
+             identity_version="1.0")
         assert "ecose8a-redis-incomplete" not in hub.memory.list_backends()
 
     def test_qdrant_missing_required_collection_rejects(self) -> None:
@@ -285,7 +286,7 @@ class TestA2Admission:
                         "optional": [],
                     },
                 ),
-            )
+             identity_version="1.0")
         assert "ecose8a-qdrant-incomplete" not in hub.memory.list_backends()
 
     def test_sqlite_missing_required_db_path_rejects(self) -> None:
@@ -297,7 +298,7 @@ class TestA2Admission:
                 metadata_extensions=_memory_metadata(
                     configuration_requirements={"required": ["db_path"], "optional": []},
                 ),
-            )
+             identity_version="1.0")
 
     def test_malformed_requirements_reject_loudly(self) -> None:
         with pytest.raises(MemoryMetadataError, match="unsupported keys"):
@@ -317,7 +318,7 @@ class TestA2Admission:
             metadata_extensions=_memory_metadata(
                 configuration_requirements={"required": ["host"], "optional": []},
             ),
-        )
+         identity_version="1.0")
         admission = _entry_metadata(hub.memory, "ecose8a-redis-undeclared")[
             "configuration_admission"
         ]
@@ -338,6 +339,7 @@ class TestA2Admission:
         hub.memory.register_vector_backend(
             name,
             QdrantMemoryBackend(QDRANT_ENDPOINT, QDRANT_COLLECTION),
+            identity_version="1.0",
             capabilities=MemoryCapabilities(supports_embedding=True),
             metadata_extensions=_memory_metadata(
                 configuration_requirements={
@@ -398,6 +400,7 @@ class TestA3SqliteConsumption(_ConsumptionBase):
             hub.memory.register_durable_backend(
                 self.backend_name,
                 backend,
+                identity_version="1.0",
                 capabilities=MemoryCapabilities(supports_persistence=True),
                 metadata_extensions=self._admission_for(
                     {"required": ["db_path"], "optional": ["top_k"]}
@@ -556,7 +559,7 @@ class TestA5Observation:
                         "trust_level": "trusted",
                     },
                 ),
-            )
+             identity_version="1.0")
             _, logs = _retrieve_via_runtime(hub, "ecose8a-sqlite-obs", {"top_k": 1})
             assert any("memory.retrieve" in line for line in logs)
             entry = _entry_metadata(hub.memory, "ecose8a-sqlite-obs")
@@ -577,7 +580,7 @@ class TestA5Observation:
             metadata_extensions=_memory_metadata(
                 configuration_requirements={"required": ["host"], "optional": ["port", "prefix"]},
             ),
-        )
+         identity_version="1.0")
         _, logs = _retrieve_via_runtime(hub, "ecose8a-redis-obs", {"top_k": 1})
         assert any("config_source=declaration:journal" in line for line in logs)
         serialized = json.dumps(_entry_metadata(hub.memory, "ecose8a-redis-obs"), default=str)

@@ -50,12 +50,12 @@ def _provider_context(provider_registry: ProviderRegistry, hub: RuntimeRegistryH
 class TestFastlaneX13ProviderMinimal(unittest.TestCase):
     def test_minimal_cloud_local_embedding_path_runs_under_2_seconds(self) -> None:
         provider_registry = ProviderRegistry()
-        provider_registry.register_llm_backend("openai.llm", OpenAILLMProviderBackend(transport=openai_llm_success_transport))
-        provider_registry.register_llm_backend("ollama.llm", OllamaLLMProviderBackend(transport=ollama_llm_success_transport))
+        provider_registry.register_llm_backend("openai.llm", OpenAILLMProviderBackend(transport=openai_llm_success_transport), identity_version="1.0")
+        provider_registry.register_llm_backend("ollama.llm", OllamaLLMProviderBackend(transport=ollama_llm_success_transport), identity_version="1.0")
         provider_registry.register_embeddings_backend(
             "ollama.embeddings",
             OllamaEmbeddingsProviderBackend(transport=ollama_embeddings_success_transport),
-        )
+         identity_version="1.0")
 
         runtime_hub = _build_runtime_hub(provider_registry)
         ctx = _provider_context(provider_registry, runtime_hub)

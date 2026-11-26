@@ -218,6 +218,11 @@ class GovernorRuntime:
             )
 
         try:
+            # Hub facade preferred; fallback preserves duck-typed registry
+            # surfaces that expose only the category registry.
+            resolver = getattr(registry, "resolve_governor_backend", None)
+            if callable(resolver):
+                return resolver(backend_name)
             return registry.governors.get(backend_name)
         except Exception as exc:
             raise GovernorEscalationError(

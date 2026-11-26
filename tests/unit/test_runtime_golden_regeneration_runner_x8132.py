@@ -20,7 +20,7 @@ from chorais.execution import (
     run_replay_canonicalization_stage,
     run_runtime_golden_regeneration,
 )
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.scena.execution_envelope import RuntimeBindingContext, build_scena_execution_envelope
 from chorais.scena.registry import ScenaCapabilityContract, ScenaConfig
 
@@ -67,9 +67,9 @@ _SCENA_METADATA_EXTENSIONS = {
 def _build_hub() -> object:
     return (
         RuntimeRegistryHubBuilder()
-        .with_provider("openai", _StubProvider())
+        .with_provider("openai", _StubProvider(), identity_version="1.0")
         .with_persona("analyst@1.0", {"name": "analyst"})
-        .with_pipe("sanitize", _StubPipe())
+        .with_pipe("sanitize", _StubPipe(), identity_version="1.0")
         .with_scena_entry(
             "run-x8132-env",
             ScenaConfig(

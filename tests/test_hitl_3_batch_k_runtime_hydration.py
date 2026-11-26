@@ -283,13 +283,13 @@ def build_k4_hub() -> RuntimeRegistryHub:
         providers.register_backend(name, _FakeProviderBackend())
 
     memory = MemoryRegistry()
-    memory.register("default", _FakeMemoryBackend())
+    memory.register("default", _FakeMemoryBackend(), identity_version="1.0")
 
     personas = PersonaRegistry()
     personas.register("Analyst@1.0", {"name": "Analyst", "version": "1.0"})
 
     safety = SafetyRegistry()
-    safety.register("default", _FakeSafetyAdapter())
+    safety.register("default", _FakeSafetyAdapter(), identity_version="1.0")
 
     return RuntimeRegistryHub(
         providers=providers,

@@ -75,7 +75,7 @@ class TestProviderRegistry(unittest.TestCase):
     def test_register_and_get_adapter(self):
         registry = ProviderRegistry()
         adapter = MockProviderAdapter(default_output="ok")
-        registry.register("mock", adapter)
+        registry.register("mock", adapter, identity_version="1.0")
 
         resolved = registry.get("mock")
         self.assertIs(resolved, adapter)
@@ -145,7 +145,7 @@ class TestPersonaExecutorProviderIntegration(unittest.TestCase):
     def test_persona_executor_invokes_provider_adapter(self):
         registry = ProviderRegistry()
         adapter = MockProviderAdapter(model_outputs={"gpt-4": "adapter-ok"})
-        registry.register("openai", adapter)
+        registry.register("openai", adapter, identity_version="1.0")
 
         persona = _persona(provider="openai", model="gpt-4")
         context = ExecutionContextBuilder().from_ir(persona)
@@ -160,8 +160,8 @@ class TestPersonaExecutorProviderIntegration(unittest.TestCase):
         registry = ProviderRegistry()
         primary = MockProviderAdapter(model_outputs={"gpt-4": "primary"})
         override = MockProviderAdapter(model_outputs={"gpt-4o": "override"})
-        registry.register("openai", primary)
-        registry.register("azure", override)
+        registry.register("openai", primary, identity_version="1.0")
+        registry.register("azure", override, identity_version="1.0")
 
         persona = _persona(provider="openai", model="gpt-4")
         context = ExecutionContextBuilder().from_ir(persona)
@@ -201,7 +201,7 @@ class TestPersonaExecutorProviderIntegration(unittest.TestCase):
                 return {"raw": {"broken": True}}
 
         registry = ProviderRegistry()
-        registry.register("openai", BadAdapter())
+        registry.register("openai", BadAdapter(), identity_version="1.0")
 
         persona = _persona(provider="openai", model="gpt-4")
         context = ExecutionContextBuilder().from_ir(persona)

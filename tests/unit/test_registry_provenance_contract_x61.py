@@ -42,7 +42,7 @@ class TestRegistryProvenanceDeterminism(unittest.TestCase):
             tamper_status=RegistryProvenanceTamperStatus.CLEAR,
             timestamp=now,
             loader_context={"loader": "stdlib"},
-            discovery_context={"plugin_count": 0},
+            admission_context={"plugin_count": 0},
         )
         b = RegistryProvenance(
             source="workspace",
@@ -55,7 +55,7 @@ class TestRegistryProvenanceDeterminism(unittest.TestCase):
             tamper_status=RegistryProvenanceTamperStatus.CLEAR,
             timestamp=now,
             loader_context={"loader": "stdlib"},
-            discovery_context={"plugin_count": 0},
+            admission_context={"plugin_count": 0},
         )
 
         self.assertEqual(a.canonical_hash(), b.canonical_hash())

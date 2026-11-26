@@ -357,7 +357,7 @@ class TestIngressFidelity:
 
         backend = MockProviderBackend(response={"text": "in-process-ok"})
         registry = MockProviderRegistry()
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
         executor = PersonaExecutor(registry)
         context = _runtime_context()
 

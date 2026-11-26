@@ -21,7 +21,7 @@ class RegistryPrecedenceLayer(str, Enum):
     WORKSPACE_OVERLAY = "workspace_overlay"
     SCENA_OVERLAY = "scena_overlay"
     PLUGIN_OVERRIDE = "plugin_override"
-    LOADER_DISCOVERY = "loader_discovery_source"
+    LOADER_ADMISSION = "loader_admission_source"
     STDLIB_DEFAULT = "stdlib_default"
 
 
@@ -54,7 +54,7 @@ class RegistryPrecedenceRule:
             RegistryPrecedenceLayer.WORKSPACE_OVERLAY,
             RegistryPrecedenceLayer.SCENA_OVERLAY,
             RegistryPrecedenceLayer.PLUGIN_OVERRIDE,
-            RegistryPrecedenceLayer.LOADER_DISCOVERY,
+            RegistryPrecedenceLayer.LOADER_ADMISSION,
             RegistryPrecedenceLayer.STDLIB_DEFAULT,
         )
     )
@@ -309,7 +309,7 @@ def validate_precedence_contract(
         RegistryPrecedenceLayer.WORKSPACE_OVERLAY,
         RegistryPrecedenceLayer.SCENA_OVERLAY,
         RegistryPrecedenceLayer.PLUGIN_OVERRIDE,
-        RegistryPrecedenceLayer.LOADER_DISCOVERY,
+        RegistryPrecedenceLayer.LOADER_ADMISSION,
         RegistryPrecedenceLayer.STDLIB_DEFAULT,
     )
     if rule.layer_order != expected_order:

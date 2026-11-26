@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import unittest
 
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.execution.hub import RuntimeRegistryHub
 from chorais.memory.registry import MemoryRegistry
 from chorais.pipes.adapter import PipeAdapter, PipeContext, PipeNotFoundError
@@ -164,7 +164,7 @@ class TestPipeRegistryRegistration(unittest.TestCase):
         self.pipe = _PipeImpl()
 
     def test_register_and_get(self) -> None:
-        self.reg.register("my_pipe", self.pipe)
+        self.reg.register("my_pipe", self.pipe, identity_version="1.0")
         result = self.reg.get("my_pipe")
         self.assertIs(result, self.pipe)
 
@@ -173,21 +173,21 @@ class TestPipeRegistryRegistration(unittest.TestCase):
             self.reg.get("nonexistent")
 
     def test_list_pipes_returns_sorted(self) -> None:
-        self.reg.register("zzz", _PipeImpl())
-        self.reg.register("aaa", _PipeImpl())
+        self.reg.register("zzz", _PipeImpl(), identity_version="1.0")
+        self.reg.register("aaa", _PipeImpl(), identity_version="1.0")
         names = self.reg.list_pipes()
         self.assertEqual(names, sorted(names))
         self.assertIn("zzz", names)
         self.assertIn("aaa", names)
 
     def test_list_is_alias_for_list_pipes(self) -> None:
-        self.reg.register("p1", _PipeImpl())
+        self.reg.register("p1", _PipeImpl(), identity_version="1.0")
         self.assertEqual(self.reg.list(), self.reg.list_pipes())
 
     def test_get_entry_returns_registry_entry(self) -> None:
         from chorais.registry_entry_boundary_adapter import RegistryEntry
 
-        self.reg.register("my_pipe", self.pipe)
+        self.reg.register("my_pipe", self.pipe, identity_version="1.0")
         entry = self.reg.get_entry("my_pipe")
         self.assertIsInstance(entry, RegistryEntry)
 
@@ -207,19 +207,19 @@ class TestPipeRegistryCapabilities(unittest.TestCase):
         self.pipe = _PipeImpl()
 
     def test_get_capabilities_with_none_registered(self) -> None:
-        self.reg.register("p1", self.pipe)
+        self.reg.register("p1", self.pipe, identity_version="1.0")
         result = self.reg.get_capabilities("p1")
         self.assertIsNone(result)
 
     def test_register_then_get_capabilities(self) -> None:
         caps = PipeCapabilityContract(supports_streaming=True)
-        self.reg.register("p1", self.pipe, capabilities=caps)
+        self.reg.register("p1", self.pipe, capabilities=caps, identity_version="1.0")
         result = self.reg.get_capabilities("p1")
         self.assertIsInstance(result, PipeCapabilityContract)
         self.assertTrue(result.supports_streaming)
 
     def test_register_capabilities_after_registration(self) -> None:
-        self.reg.register("p1", self.pipe)
+        self.reg.register("p1", self.pipe, identity_version="1.0")
         caps = PipeCapabilityContract(tags={"enrich"})
         self.reg.register_capabilities("p1", caps)
         result = self.reg.get_capabilities("p1")
@@ -228,12 +228,12 @@ class TestPipeRegistryCapabilities(unittest.TestCase):
 
     def test_capabilities_alias_matches_get_capabilities(self) -> None:
         caps = PipeCapabilityContract(side_effects=["io:disk"])
-        self.reg.register("p1", self.pipe, capabilities=caps)
+        self.reg.register("p1", self.pipe, capabilities=caps, identity_version="1.0")
         self.assertEqual(self.reg.capabilities("p1"), self.reg.get_capabilities("p1"))
 
     def test_validate_capabilities_wrong_type_raises(self) -> None:
         with self.assertRaises(PipeCapabilityError):
-            self.reg.register("p1", self.pipe, capabilities="not_a_contract")  # type: ignore[arg-type]
+            self.reg.register("p1", self.pipe, capabilities="not_a_contract", identity_version="1.0")  # type: ignore[arg-type]
 
 
 # ---------------------------------------------------------------------------
@@ -248,13 +248,13 @@ class TestPipeRegistryDiagnostics(unittest.TestCase):
 
     def test_missing_security_contract_emits_warning(self) -> None:
         reg = PipeRegistry()
-        reg.register("p1", _PipeImpl(), metadata_extensions={"provenance_contract": {"source": "test"}})
+        reg.register("p1", _PipeImpl(), metadata_extensions={"provenance_contract": {"source": "test"}}, identity_version="1.0")
         codes = [d.code for d in reg.boundary_diagnostics]
         self.assertTrue(any(c.startswith("X7B") for c in codes))
 
     def test_missing_provenance_contract_emits_warning(self) -> None:
         reg = PipeRegistry()
-        reg.register("p1", _PipeImpl(), metadata_extensions={"security_contract": {"trust_level": "authorized"}})
+        reg.register("p1", _PipeImpl(), metadata_extensions={"security_contract": {"trust_level": "authorized"}}, identity_version="1.0")
         codes = [d.code for d in reg.boundary_diagnostics]
         self.assertTrue(any(c.startswith("X7B") for c in codes))
 
@@ -267,7 +267,7 @@ class TestPipeRegistryDiagnostics(unittest.TestCase):
                 "security_contract": {"trust_level": "authorized"},
                 "provenance_contract": {"source": "test"},
             },
-        )
+         identity_version="1.0")
         x7b_missing_domain = [
             d for d in reg.boundary_diagnostics
             if d.code == "X7B01"
@@ -276,14 +276,14 @@ class TestPipeRegistryDiagnostics(unittest.TestCase):
 
     def test_diagnostics_are_boundary_diagnostic_objects(self) -> None:
         reg = PipeRegistry()
-        reg.register("p1", _PipeImpl())
+        reg.register("p1", _PipeImpl(), identity_version="1.0")
         for d in reg.boundary_diagnostics:
             self.assertIsInstance(d, BoundaryDiagnostic)
 
     def test_code_space_is_distinct_from_safety(self) -> None:
         # Pipe diagnostics must use X7Bxx, not X79xx (safety's space)
         reg = PipeRegistry()
-        reg.register("p1", _PipeImpl())
+        reg.register("p1", _PipeImpl(), identity_version="1.0")
         for d in reg.boundary_diagnostics:
             if d.code.startswith("X79"):
                 self.fail("Pipe registry emitted a safety (X79) diagnostic code")
@@ -298,12 +298,12 @@ class TestPipeRegistryMetadataValidation(unittest.TestCase):
     def test_invalid_metadata_extensions_not_dict_raises(self) -> None:
         reg = PipeRegistry()
         with self.assertRaises((PipeMetadataError, ValueError, TypeError)):
-            reg.register("p1", _PipeImpl(), metadata_extensions="bad")  # type: ignore[arg-type]
+            reg.register("p1", _PipeImpl(), metadata_extensions="bad", identity_version="1.0")  # type: ignore[arg-type]
 
     def test_non_string_metadata_key_raises(self) -> None:
         reg = PipeRegistry()
         with self.assertRaises(PipeMetadataError):
-            reg.register("p1", _PipeImpl(), metadata_extensions={123: "value"})  # type: ignore[arg-type]
+            reg.register("p1", _PipeImpl(), metadata_extensions={123: "value"}, identity_version="1.0")  # type: ignore[arg-type]
 
     def test_security_contract_without_trust_level_raises(self) -> None:
         reg = PipeRegistry()
@@ -312,7 +312,7 @@ class TestPipeRegistryMetadataValidation(unittest.TestCase):
                 "p1",
                 _PipeImpl(),
                 metadata_extensions={"security_contract": {"no_trust_level": True}},
-            )
+             identity_version="1.0")
 
     def test_security_contract_with_trust_level_accepted(self) -> None:
         reg = PipeRegistry()
@@ -321,7 +321,7 @@ class TestPipeRegistryMetadataValidation(unittest.TestCase):
             "p1",
             _PipeImpl(),
             metadata_extensions={"security_contract": {"trust_level": "authorized"}},
-        )
+         identity_version="1.0")
 
     def test_metadata_domain_not_mapping_raises(self) -> None:
         reg = PipeRegistry()
@@ -330,7 +330,7 @@ class TestPipeRegistryMetadataValidation(unittest.TestCase):
                 "p1",
                 _PipeImpl(),
                 metadata_extensions={"my_domain": "flat_string"},
-            )
+             identity_version="1.0")
 
 
 # ---------------------------------------------------------------------------
@@ -341,7 +341,7 @@ class TestPipeRegistryMetadataValidation(unittest.TestCase):
 class TestHubPipeIntegration(unittest.TestCase):
     def _make_pipe_registry(self) -> PipeRegistry:
         reg = PipeRegistry()
-        reg.register("echo", _PipeImpl())
+        reg.register("echo", _PipeImpl(), identity_version="1.0")
         return reg
 
     def test_hub_pipes_property_returns_registry(self) -> None:
@@ -357,7 +357,7 @@ class TestHubPipeIntegration(unittest.TestCase):
     def test_hub_get_pipe_returns_adapter(self) -> None:
         pipe = _PipeImpl()
         reg = PipeRegistry()
-        reg.register("echo", pipe)
+        reg.register("echo", pipe, identity_version="1.0")
         hub = _make_hub(pipes=reg)
         result = hub.get_pipe("echo")
         self.assertIs(result, pipe)
@@ -371,7 +371,7 @@ class TestHubPipeIntegration(unittest.TestCase):
         pipe = _PipeImpl()
         caps = PipeCapabilityContract(supports_streaming=True)
         reg = PipeRegistry()
-        reg.register("echo", pipe, capabilities=caps)
+        reg.register("echo", pipe, capabilities=caps, identity_version="1.0")
         hub = _make_hub(pipes=reg)
         result = hub.get_pipe_capabilities("echo")
         self.assertIsInstance(result, PipeCapabilityContract)
@@ -379,14 +379,14 @@ class TestHubPipeIntegration(unittest.TestCase):
 
     def test_hub_get_pipe_capabilities_no_caps_returns_none(self) -> None:
         reg = PipeRegistry()
-        reg.register("echo", _PipeImpl())
+        reg.register("echo", _PipeImpl(), identity_version="1.0")
         hub = _make_hub(pipes=reg)
         result = hub.get_pipe_capabilities("echo")
         self.assertIsNone(result)
 
     def test_hub_collect_boundary_diagnostics_includes_pipe_diags(self) -> None:
         reg = PipeRegistry()
-        reg.register("p1", _PipeImpl())  # will emit X7B01 warnings
+        reg.register("p1", _PipeImpl(), identity_version="1.0")  # will emit X7B01 warnings
         hub = _make_hub(pipes=reg)
         all_diags = hub.collect_boundary_diagnostics()
         pipe_diags = [d for d in all_diags if d.code.startswith("X7B")]
@@ -394,8 +394,8 @@ class TestHubPipeIntegration(unittest.TestCase):
 
     def test_hub_list_entries_for_pipes(self) -> None:
         reg = PipeRegistry()
-        reg.register("alpha", _PipeImpl())
-        reg.register("beta", _PipeImpl())
+        reg.register("alpha", _PipeImpl(), identity_version="1.0")
+        reg.register("beta", _PipeImpl(), identity_version="1.0")
         hub = _make_hub(pipes=reg)
         entries = hub.list_entries("pipes")
         names = [e.adapter_config.get("name") for e in entries]
@@ -417,13 +417,16 @@ class TestBuilderPipeIntegration(unittest.TestCase):
         # Minimal adapters required by the builder
         builder = RuntimeRegistryHubBuilder()
         builder._providers["p1"] = _ProviderAdapter()  # type: ignore[assignment]
+        builder._provider_versions["p1"] = "1.0"
         builder._memory["m1"] = _MemoryAdapter()  # type: ignore[assignment]
+        builder._memory_versions["m1"] = "1.0"
         builder._safety["s1"] = _SafetyAdapter()  # type: ignore[assignment]
+        builder._safety_versions["s1"] = "1.0"
         return builder
 
     def test_with_pipe_returns_builder(self) -> None:
         b = RuntimeRegistryHubBuilder()
-        result = b.with_pipe("echo", _PipeImpl())
+        result = b.with_pipe("echo", _PipeImpl(), identity_version="1.0")
         self.assertIs(result, b)
 
     def test_with_pipe_capabilities_returns_builder(self) -> None:
@@ -434,7 +437,7 @@ class TestBuilderPipeIntegration(unittest.TestCase):
     def test_build_includes_registered_pipe(self) -> None:
         pipe = _PipeImpl()
         builder = self._base_builder()
-        builder.with_pipe("transform", pipe)
+        builder.with_pipe("transform", pipe, identity_version="1.0")
         hub = builder.build()
         result = hub.get_pipe("transform")
         self.assertIs(result, pipe)
@@ -443,7 +446,7 @@ class TestBuilderPipeIntegration(unittest.TestCase):
         pipe = _PipeImpl()
         caps = PipeCapabilityContract(supports_streaming=True)
         builder = self._base_builder()
-        builder.with_pipe("transform", pipe).with_pipe_capabilities("transform", caps)
+        builder.with_pipe("transform", pipe, identity_version="1.0").with_pipe_capabilities("transform", caps)
         hub = builder.build()
         result = hub.get_pipe_capabilities("transform")
         self.assertIsNotNone(result)
@@ -453,7 +456,7 @@ class TestBuilderPipeIntegration(unittest.TestCase):
         # A pipe with no recommended metadata domains triggers X7B01 warnings
         # Those should appear in builder.boundary_diagnostics after build()
         builder = self._base_builder()
-        builder.with_pipe("noisy_pipe", _PipeImpl())
+        builder.with_pipe("noisy_pipe", _PipeImpl(), identity_version="1.0")
         builder.build()
         codes = [d.get("code", "") for d in builder.boundary_diagnostics]
         self.assertTrue(any(c.startswith("X7B") for c in codes))
@@ -474,9 +477,9 @@ class TestPipeCodeSpacePosture(unittest.TestCase):
         from chorais.providers.registry import ProviderRegistry
 
         pipe_reg = PipeRegistry()
-        pipe_reg.register("p1", _PipeImpl())
+        pipe_reg.register("p1", _PipeImpl(), identity_version="1.0")
         prov_reg = ProviderRegistry()
-        prov_reg.register("prov1", _ProviderAdapter())  # type: ignore[arg-type]
+        prov_reg.register("prov1", _ProviderAdapter(), identity_version="1.0")  # type: ignore[arg-type]
 
         pipe_codes = {d.code for d in pipe_reg.boundary_diagnostics}
         prov_codes = {d.code for d in prov_reg.boundary_diagnostics}

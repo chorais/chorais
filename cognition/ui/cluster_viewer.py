@@ -43,6 +43,9 @@ def resolve_cluster_path(cluster_ref: str, repo_root: Path) -> Path:
 
 
 def _adapt_cluster(raw: dict[str, Any]) -> dict[str, Any]:
+    # SF-13 (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §6, RECLASSIFIED): the
+    # version fallback below is a display-only adaptation default for this
+    # viewer surface — Operational Metadata, not canonical registry identity.
     personas = raw.get("personas", [])
     persona_ids: list[str] = []
     if isinstance(personas, list):

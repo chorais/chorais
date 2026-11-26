@@ -124,7 +124,7 @@ class TestProviderExecutionRuntimeX462(unittest.TestCase):
     def test_invoke_constructs_signal_and_request(self) -> None:
         providers = ProviderRegistry()
         backend = _RecordingBackend(output="constructed")
-        providers.register_backend("openai", backend)
+        providers.register_backend("openai", backend, identity_version="1.0")
         context = _context(
             providers,
             {
@@ -151,7 +151,7 @@ class TestProviderExecutionRuntimeX462(unittest.TestCase):
     def test_invoke_request_uses_registry_providers_get(self) -> None:
         providers = _TrackingProviderRegistry()
         backend = _RecordingBackend(output="registry")
-        providers.register_backend("openai", backend)
+        providers.register_backend("openai", backend, identity_version="1.0")
         context = _context(providers, {"provider": "openai", "model": "gpt-4"})
 
         request = ProviderRequest(
@@ -171,7 +171,7 @@ class TestProviderExecutionRuntimeX462(unittest.TestCase):
     def test_retry_policy_applied_with_deterministic_backoff_record(self) -> None:
         providers = ProviderRegistry()
         flaky = _FlakyBackend(failures=2, message="rate limit exceeded")
-        providers.register_backend("openai", flaky)
+        providers.register_backend("openai", flaky, identity_version="1.0")
         context = _context(
             providers,
             {
@@ -201,8 +201,8 @@ class TestProviderExecutionRuntimeX462(unittest.TestCase):
         providers = ProviderRegistry()
         primary = _FailingBackend("backend failure")
         backup = _RecordingBackend(output="fallback-ok")
-        providers.register_backend("primary", primary)
-        providers.register_backend("backup", backup)
+        providers.register_backend("primary", primary, identity_version="1.0")
+        providers.register_backend("backup", backup, identity_version="1.0")
         context = _context(
             providers,
             {
@@ -236,7 +236,7 @@ class TestProviderExecutionRuntimeX462(unittest.TestCase):
 
     def test_failure_path_records_provider_error_model(self) -> None:
         providers = ProviderRegistry()
-        providers.register_backend("openai", _FailingBackend("rate limit hard fail"))
+        providers.register_backend("openai", _FailingBackend("rate limit hard fail"), identity_version="1.0")
         context = _context(
             providers,
             {
@@ -267,7 +267,7 @@ class TestProviderExecutionRuntimeX462(unittest.TestCase):
     def test_invoke_request_does_not_mutate_prebuilt_request(self) -> None:
         providers = ProviderRegistry()
         backend = _RecordingBackend(output="immutable")
-        providers.register_backend("openai", backend)
+        providers.register_backend("openai", backend, identity_version="1.0")
         context = _context(providers, {"provider": "openai", "model": "gpt-4"})
 
         request = ProviderRequest(
@@ -286,7 +286,7 @@ class TestProviderExecutionRuntimeX462(unittest.TestCase):
 
     def test_metadata_contains_required_execution_fields(self) -> None:
         providers = ProviderRegistry()
-        providers.register_backend("openai", _RecordingBackend(output="meta"))
+        providers.register_backend("openai", _RecordingBackend(output="meta"), identity_version="1.0")
         context = _context(providers, {"provider": "openai", "model": "gpt-4"})
 
         runtime = ProviderExecutionRuntime()
@@ -303,7 +303,7 @@ class TestProviderExecutionRuntimeX462(unittest.TestCase):
 
     def test_deterministic_output_for_identical_request(self) -> None:
         providers = ProviderRegistry()
-        providers.register_backend("openai", _RecordingBackend(output="stable"))
+        providers.register_backend("openai", _RecordingBackend(output="stable"), identity_version="1.0")
         context = _context(providers, {"provider": "openai", "model": "gpt-4"})
         request = ProviderRequest(
             provider_name="openai",

@@ -161,7 +161,7 @@ def _make_hub(*backends: tuple[str, _FullBackend]) -> RuntimeRegistryHub:
     """Create a minimal RuntimeRegistryHub with named memory backends."""
     memory = MemoryRegistry()
     for name, backend in backends:
-        memory.register(name, backend)
+        memory.register(name, backend, identity_version="1.0")
     return RuntimeRegistryHub(
         providers=ProviderRegistry(),
         memory=memory,
@@ -211,7 +211,7 @@ class TestMemoryRuntimeEmbed(unittest.TestCase):
 
     def test_embed_non_conformant_backend_raises(self) -> None:
         memory = MemoryRegistry()
-        memory.register("bad", _NoScoreMethod())  # type: ignore[arg-type]
+        memory.register("bad", _NoScoreMethod(), identity_version="1.0")  # type: ignore[arg-type]
         hub = RuntimeRegistryHub(
             providers=ProviderRegistry(),
             memory=memory,
@@ -346,7 +346,7 @@ class TestMemoryRuntimeWrite(unittest.TestCase):
 
     def test_write_non_conformant_backend_raises(self) -> None:
         memory = MemoryRegistry()
-        memory.register("bad", _NoScoreMethod())  # type: ignore[arg-type]
+        memory.register("bad", _NoScoreMethod(), identity_version="1.0")  # type: ignore[arg-type]
         hub = RuntimeRegistryHub(
             providers=ProviderRegistry(),
             memory=memory,

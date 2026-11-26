@@ -119,7 +119,7 @@ def setup_cognition_commands(parent_parser: argparse._SubParsersAction) -> None:
     )
     run_parser.add_argument(
         "--persona",
-        default="analyst@1.0.0",
+        default="Analyst@1.0",
         help="Persona actor reference (one actor per delegation)",
     )
     run_parser.add_argument(

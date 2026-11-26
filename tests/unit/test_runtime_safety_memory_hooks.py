@@ -65,7 +65,7 @@ def _persona() -> PersonaIR:
 def _executor(output: str = "safe-output") -> tuple[PersonaExecutor, MockProviderAdapter]:
     registry = ProviderRegistry()
     adapter = MockProviderAdapter(default_output=output)
-    registry.register("openai", adapter)
+    registry.register("openai", adapter, identity_version="1.0")
     return PersonaExecutor(registry), adapter
 
 
@@ -175,7 +175,7 @@ class TestMemoryHooks(unittest.TestCase):
         context = ExecutionContextBuilder().from_ir(persona)
         hub = _hub()
         backend = _MemoryBackend()
-        hub.memory.register("memory-backend", backend)
+        hub.memory.register("memory-backend", backend, identity_version="1.0")
         context.registry_hub = hub
         context.memory_context.memory_backend = "memory-backend"
         context.metadata["runtime"] = {"memory_query": "hello"}
@@ -189,7 +189,7 @@ class TestMemoryHooks(unittest.TestCase):
         context = ExecutionContextBuilder().from_ir(persona)
         hub = _hub()
         backend = _MemoryBackend()
-        hub.memory.register("memory-backend", backend)
+        hub.memory.register("memory-backend", backend, identity_version="1.0")
         context.registry_hub = hub
         context.memory_context.memory_backend = "memory-backend"
         context.metadata["expansions"] = [{"memory": {"writeback_enabled": True, "mode": "ephemeral"}}]
@@ -205,7 +205,7 @@ class TestSafetyPipelineHooks(unittest.TestCase):
         context = ExecutionContextBuilder().from_ir(persona)
         hub = _hub()
         pipeline = _SafetyPipeline()
-        hub.safety.register("pipeline", pipeline)
+        hub.safety.register("pipeline", pipeline, identity_version="1.0")
         context.registry_hub = hub
         context.safety_context["pipeline"] = "pipeline"
 
@@ -218,7 +218,7 @@ class TestSafetyPipelineHooks(unittest.TestCase):
         context = ExecutionContextBuilder().from_ir(persona)
         hub = _hub()
         pipeline = _SafetyPipeline()
-        hub.safety.register("pipeline", pipeline)
+        hub.safety.register("pipeline", pipeline, identity_version="1.0")
         context.registry_hub = hub
         context.safety_context["pipeline"] = "pipeline"
 

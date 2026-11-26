@@ -313,7 +313,7 @@ class TestDefaultPathPreserved:
 
         backend = MockProviderBackend(response={"text": "in-process-ok"})
         registry = MockProviderRegistry()
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
         executor = PersonaExecutor(registry)
 
         result = executor.execute(_plain_persona_ir(), {"query": QUERY}, _runtime_context())
@@ -331,7 +331,7 @@ class TestDefaultPathPreserved:
 
         backend = MockProviderBackend(response={"text": "plain"})
         registry = MockProviderRegistry()
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
         executor = PersonaExecutor(registry)
 
         governance_only = PersonaEffectiveIR(

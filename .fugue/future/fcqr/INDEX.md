@@ -194,11 +194,13 @@ Authority direction          = prepare XM8-REFREEZE-REVIEW-01; no other
                                   concern supersedes it
 ```
 
-## FCQR Opening Cycle Record (COMPLETE — pending authority ratification)
+## FCQR Opening Cycle Record (COMPLETE — RATIFIED)
 
-The establishment phase of this register is complete. Per
-**AD-FCQR-CYCLE-CLOSE-01** (executor-prepared under FCQR-CYCLE-CLOSE-01;
-effective upon authority ratification — `AUTHORITY-AD-FCQR-CYCLE-CLOSE-01.md`):
+The establishment phase of this register is complete and **ratified by
+the Authority** (AD-FCQR-CYCLE-CLOSE-01, verbatim receipt:
+`AUTHORITY-AD-FCQR-CYCLE-CLOSE-01.md`, EFFECTUAL 2026-11-25 — the
+executor-prepared act committed at `8cd5654b` is superseded by
+citation):
 
 ```text
 FCQR Opening / FCQR-1 / XM8 Re-Freeze Stream / FCQR Refresh
@@ -246,9 +248,10 @@ FCQR-1 and the XM8 re-freeze cycle — DA-FC-17 closure formalised
 disposition changes. Current-state briefing:
 `FCQR-CURRENT-STATE.md`.
 
-**NEXT AUTHORITY EVENT:** Ratification of AD-FCQR-CYCLE-CLOSE-01
-→ REGISTRY-ARCHITECTURE-01 (or alternative authority opening act)
-→ queued P1 concerns: GOV-DEBT-1 REVIEW → DA-FC-14
+**NEXT AUTHORITY EVENT:** REGISTRY-ARCHITECTURE-01 (or an explicit
+alternative authority opening act) — readiness READY, no blocker
+(ratified AD-FCQR-CYCLE-CLOSE-01) → queued P1 concerns:
+GOV-DEBT-1 REVIEW → DA-FC-14
 *(Standing recommendation on file, unadopted: REGISTRY-ARCHITECTURE-01
 or ECOS planning — see FCQR-CURRENT-STATE-AUTHORITY-RECEIPT.md V-2.)*
 

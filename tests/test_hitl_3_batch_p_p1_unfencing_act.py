@@ -68,7 +68,7 @@ from cognition.delegation import ActorType, DelegationRequest
 from cognition.engine.runtime import CognitionEngineRuntime
 
 from chorais.cli.cognition_integration import CLI_STAGE_ID
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.execution.factory import ExecutionEngineFactory
 from chorais.natos.execution_identity import compute_delegation_identity
 from chorais.runtime.chorus_executor import ChorusExecutor
@@ -223,7 +223,7 @@ class TestP1RetainedFences:
                 {}, node_id="node-1"
             )
         assert ctx.value.surface == "RuntimeRegistryHubBuilder"
-        assert ctx.value.code == "runtime.discovery.unsupported_mode"
+        assert ctx.value.code == "runtime.admission.unsupported_mode"
         assert ctx.value.details["node_id"] == "node-1"
 
 

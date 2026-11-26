@@ -50,7 +50,7 @@ def test_loader_ingestion_surface_stdlib() -> None:
     assert not any(d["code"] == "X8830" for d in diags)
 
 
-def test_discovery_ingestion_surface_entry_point() -> None:
+def test_admission_ingestion_surface_entry_point() -> None:
     metadata = project_governance_metadata(
         {
             "governance": {"governance_override_semantics": ["explicit_only"]},
@@ -60,7 +60,7 @@ def test_discovery_ingestion_surface_entry_point() -> None:
             category="provider",
             entry_name="openai",
             source_type="entry_point",
-            layer="loader_discovery",
+            layer="loader_admission",
         ),
     )
     diags = validate_governance_metadata_authoritative(metadata, diagnostic_mode=True)
@@ -96,7 +96,7 @@ def test_shim_surface_governance_warning() -> None:
             category="governor",
             entry_name="coerce_runtime_registry_hub",
             source_type="shim",
-            layer="loader_discovery",
+            layer="loader_admission",
         ),
     )
     diags = validate_governance_metadata_authoritative(metadata, diagnostic_mode=True)

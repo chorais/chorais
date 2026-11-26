@@ -25,7 +25,7 @@ from chorais.cli.exec_scena import (
 from chorais.cli.cognition_integration import register_cognition_subcommand
 from chorais.cli.error_formatter import format_cli_error_output, format_cli_error_dict
 from chorais.cli.debug_cli import run_debug_cli
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.observability import (
     DeterminismVisualiserV1,
     DistributedVisualiserV1,

@@ -67,7 +67,7 @@ class _ExecutorSnapshotHub:
     def get_scena(self, run_id: str) -> ScenaConfig:
         if run_id != self._run_id:
             raise KeyError(run_id)
-        return ScenaConfig(run_id=run_id, assembly_id="assembly.x117", parameters_hash="sha256:x117")
+        return ScenaConfig(run_id=run_id, assembly_id="assembly.x117", parameters_hash="sha256:x117", version="1.0.0")
 
     def get_registry(self, category: str) -> Any:
         if category != "scenas":
@@ -178,12 +178,12 @@ class TestHubSnapshotGoldenX117(unittest.TestCase):
         safety = SafetyRegistry()
         scenas = ScenaRegistry()
 
-        providers.register("provider.alpha", object(), metadata_extensions={})
-        memory.register("default", object(), metadata_extensions={})
-        safety.register("safety.default", object(), metadata_extensions={})
+        providers.register("provider.alpha", object(), metadata_extensions={}, identity_version="1.0")
+        memory.register("default", object(), metadata_extensions={}, identity_version="1.0")
+        safety.register("safety.default", object(), metadata_extensions={}, identity_version="1.0")
         scenas.register(
             "run-x117",
-            ScenaConfig(run_id="run-x117", assembly_id="assembly.x117", parameters_hash="sha256:x117"),
+            ScenaConfig(run_id="run-x117", assembly_id="assembly.x117", parameters_hash="sha256:x117", version="1.0.0"),
             metadata_extensions={
                 "governance_contract": {},
                 "security_contract": {"trust_level": "trusted", "workspace_id": "ws-x117"},
@@ -192,6 +192,7 @@ class TestHubSnapshotGoldenX117(unittest.TestCase):
                 "precedence_contract": {},
                 "scena_lifecycle_contract": {"state": "PENDING", "storage_tier": "HOT"},
             },
+            identity_version="1.0.0",
         )
         return RuntimeRegistryHub(
             providers=providers,

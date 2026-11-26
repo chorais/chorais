@@ -71,7 +71,7 @@ def test_golden_shim_anomaly_diagnostic_presence() -> None:
             category="governor",
             entry_name="coerce_runtime_registry_hub",
             source_type="compat_shim",
-            layer="loader_discovery",
+            layer="loader_admission",
         ),
     )
     diags = validate_governance_metadata_authoritative(metadata, diagnostic_mode=True)
@@ -103,7 +103,7 @@ def test_golden_projection_reproducible() -> None:
                 category="provider",
                 entry_name="openai",
                 source_type="entry_point",
-                layer="loader_discovery",
+                layer="loader_admission",
             ),
         ).canonical_payload()
 

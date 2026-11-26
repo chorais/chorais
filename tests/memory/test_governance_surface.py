@@ -515,6 +515,7 @@ class TestMemoryRegistryProjection:
             projectable,
             capabilities=MemoryCapabilities(supports_persistence=True),
             metadata_extensions=_registry_extensions(),
+            identity_version="1.0.0",
         )
         before_list = registry.list_backends()
         before_caps = registry.get_capabilities("projectable-backend")
@@ -556,6 +557,7 @@ class TestMemoryRegistryProjection:
                 metadata={"backend_kind": "ephemeral"},
             ),
             metadata_extensions=_registry_extensions(),
+            identity_version="1.0.0",
         )
         catalogue = MemoryRegistryProjection(registry).project()
         descriptor = next(
@@ -585,6 +587,7 @@ class TestMemoryRegistryProjection:
             _ProjectableAdapter(),
             capabilities=MemoryCapabilities(supports_persistence=True),
             metadata_extensions=_registry_extensions(),
+            identity_version="1.0.0",
         )
         catalogue = MemoryRegistryProjection(registry).project()
         payload = catalogue.to_dict()

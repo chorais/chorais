@@ -33,6 +33,14 @@ class ScenaLibraryLoader:
         self._templates_by_id: dict[str, TemplateMetadata] = {}
         self._macros_by_id: dict[str, MacroMetadata] = {}
         self._library_ids: tuple[str, ...] = ()
+        # A3-C RECLASSIFIED (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §5):
+        # templates/macros carry no version of their own; identity versioning
+        # (ADR-0151) propagates the enclosing library's declared version.
+        # This propagation is implementation metadata — templates/macros are
+        # bundle-selection/rendering content, not canonical registry entries —
+        # until a future per-member version-carrying mechanism exists.
+        self._template_identity_versions: dict[str, str] = {}
+        self._macro_identity_versions: dict[str, str] = {}
 
     def discover_metadata_files(self) -> list[Path]:
         discovered: list[Path] = []
@@ -48,6 +56,8 @@ class ScenaLibraryLoader:
         libraries: dict[str, ScenaLibraryRecord] = {}
         templates: dict[str, TemplateMetadata] = {}
         macros: dict[str, MacroMetadata] = {}
+        template_versions: dict[str, str] = {}
+        macro_versions: dict[str, str] = {}
 
         for path in self.discover_metadata_files():
             payload = json.loads(path.read_text(encoding="utf-8"))
@@ -66,6 +76,7 @@ class ScenaLibraryLoader:
                         f"duplicate template_id discovered: {template.template_id}"
                     )
                 templates[template.template_id] = template
+                template_versions[template.template_id] = metadata.version
 
             for macro in metadata.macros:
                 if macro.macro_id in macros:
@@ -73,10 +84,13 @@ class ScenaLibraryLoader:
                         f"duplicate macro_id discovered: {macro.macro_id}"
                     )
                 macros[macro.macro_id] = macro
+                macro_versions[macro.macro_id] = metadata.version
 
         self._libraries_by_id = dict(sorted(libraries.items(), key=lambda item: item[0]))
         self._templates_by_id = dict(sorted(templates.items(), key=lambda item: item[0]))
         self._macros_by_id = dict(sorted(macros.items(), key=lambda item: item[0]))
+        self._template_identity_versions = dict(sorted(template_versions.items(), key=lambda item: item[0]))
+        self._macro_identity_versions = dict(sorted(macro_versions.items(), key=lambda item: item[0]))
         self._library_ids = tuple(self._libraries_by_id.keys())
 
     def list_library_ids(self) -> tuple[str, ...]:
@@ -99,6 +113,18 @@ class ScenaLibraryLoader:
         if macro is None:
             raise ScenaLibraryValidationError(f"unknown macro_id: {macro_id}")
         return macro
+
+    def template_identity_version(self, template_id: str) -> str:
+        version = self._template_identity_versions.get(template_id)
+        if version is None:
+            raise ScenaLibraryValidationError(f"unknown template_id: {template_id}")
+        return version
+
+    def macro_identity_version(self, macro_id: str) -> str:
+        version = self._macro_identity_versions.get(macro_id)
+        if version is None:
+            raise ScenaLibraryValidationError(f"unknown macro_id: {macro_id}")
+        return version
 
     def select_template(self, *, compatibility_target: str | None = None) -> str:
         if not self._templates_by_id:

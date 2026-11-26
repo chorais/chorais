@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.pipes.adapter import PipeSecurityError
 from chorais.pipes.registry import PipeCapabilityContract
 from chorais.workspace.registry import WorkspaceMetadataError, WorkspaceRegistry
@@ -55,7 +55,7 @@ class TestWorkspaceRegistryUnitX81J(unittest.TestCase):
             capabilities=caps,
             metadata_extensions=meta,
             workspace_category="pipes",
-        )
+         identity_version="1.0")
 
         entry = reg.get_entry("workspace.pipe")
         self.assertEqual(entry.id, "workspace.pipe")
@@ -75,7 +75,7 @@ class TestWorkspaceRegistryUnitX81J(unittest.TestCase):
             {"name": "Analyst"},
             metadata_extensions=meta_persona,
             workspace_category="personas",
-        )
+         identity_version="1.0")
 
         meta_cluster = _workspace_metadata()
         meta_cluster["workspace_category"] = "clusters"
@@ -84,7 +84,7 @@ class TestWorkspaceRegistryUnitX81J(unittest.TestCase):
             {"name": "Review"},
             metadata_extensions=meta_cluster,
             workspace_category="clusters",
-        )
+         identity_version="1.0")
 
         self.assertEqual(sorted(reg.list()), ["workspace.cluster", "workspace.persona"])
 
@@ -98,7 +98,7 @@ class TestWorkspaceRegistryUnitX81J(unittest.TestCase):
                 _Pipe(),
                 metadata_extensions=meta,
                 workspace_category="",
-            )
+             identity_version="1.0")
 
     def test_validate_metadata_enforces_required_domains(self) -> None:
         reg = WorkspaceRegistry()
@@ -107,7 +107,7 @@ class TestWorkspaceRegistryUnitX81J(unittest.TestCase):
             _Pipe(),
             metadata_extensions={"workspace_category": "pipes", "security_contract": {"trust_level": "authorized"}},
             workspace_category="pipes",
-        )
+         identity_version="1.0")
         codes = [d.code for d in reg.boundary_diagnostics]
         self.assertTrue(any(code.startswith("X7W") for code in codes))
 
@@ -118,6 +118,7 @@ class TestWorkspaceRegistryIntegrationX81J(unittest.TestCase):
             "pipes": [
                 {
                     "name": "project.clean_markdown",
+                    "version": "1.0",
                     "module": "tests.unit.test_workspace_registry_x81j",
                     "factory": "_Pipe",
                     "capabilities": {"input_schema": "text", "output_schema": "text"},
@@ -133,6 +134,7 @@ class TestWorkspaceRegistryIntegrationX81J(unittest.TestCase):
             "pipes": [
                 {
                     "name": "project.clean_markdown",
+                    "version": "1.0",
                     "module": "tests.unit.test_workspace_registry_x81j",
                     "factory": "_Pipe",
                 }
@@ -149,6 +151,7 @@ class TestWorkspaceRegistryIntegrationX81J(unittest.TestCase):
             "pipes": [
                 {
                     "name": "text.normalize_whitespace",
+                    "version": "1.0",
                     "module": "tests.unit.test_workspace_registry_x81j",
                     "factory": "_stdlib_pipe",
                 }
@@ -158,6 +161,7 @@ class TestWorkspaceRegistryIntegrationX81J(unittest.TestCase):
             "pipes": [
                 {
                     "name": "text.normalize_whitespace",
+                    "version": "1.0",
                     "module": "tests.unit.test_workspace_registry_x81j",
                     "factory": "_workspace_pipe",
                 }
@@ -189,6 +193,7 @@ class TestWorkspaceRegistryIntegrationX81J(unittest.TestCase):
                 "workspace.restricted_pipe",
                 workspace_category="pipes",
                 adapter=_Pipe(),
+                identity_version="1.0",
                 capabilities=PipeCapabilityContract(input_schema="x", output_schema="x"),
                 metadata_extensions=meta,
                 source="workspace_manifest",

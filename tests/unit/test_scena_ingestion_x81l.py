@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
-from chorais.execution.discovery import _build_scena_metadata_extensions
+from chorais.execution.admission import RuntimeRegistryHubBuilder
+from chorais.execution.admission import _build_scena_metadata_extensions
 from chorais.runtime.surface_fence import UnsupportedRuntimeSurfaceError
 from chorais.scena.ingestion import GovernanceContext, create_scena, ingest_scena_payload
 from chorais.scena.registry import (
@@ -42,6 +42,7 @@ class TestScenaCreationApiX81L(unittest.TestCase):
             {"temperature": 0.1},
             owner="user:a",
             workspace_id="ws-a",
+            version="1.0",
             governance_context=ctx,
         )
         run_b = create_scena(
@@ -49,6 +50,7 @@ class TestScenaCreationApiX81L(unittest.TestCase):
             {"temperature": 0.1},
             owner="user:a",
             workspace_id="ws-a",
+            version="1.0",
             governance_context=ctx,
         )
 
@@ -83,6 +85,7 @@ class TestScenaCreationApiX81L(unittest.TestCase):
                 {"x": 1},
                 owner="user:a",
                 workspace_id="ws-a",
+                version="1.0",
                 governance_context=ctx,
             )
 
@@ -95,6 +98,7 @@ class TestScenaIngestionPipelineX81L(unittest.TestCase):
             "scenas": [
                 {
                     "run_id": "ws-run-1",
+                    "version": "1.0",
                     "assembly_id": "assembly.workspace",
                     "owner": "workspace-user",
                     "parameters": {"a": 1},
@@ -106,6 +110,7 @@ class TestScenaIngestionPipelineX81L(unittest.TestCase):
             "scenas": [
                 {
                     "run_id": "std-run-1",
+                    "version": "1.0",
                     "assembly_id": "assembly.stdlib",
                     "owner": "stdlib",
                     "parameters": {"b": 2},
@@ -116,6 +121,7 @@ class TestScenaIngestionPipelineX81L(unittest.TestCase):
             "scenas": [
                 {
                     "run_id": "plugin-run-1",
+                    "version": "1.0",
                     "assembly_id": "assembly.plugin",
                     "owner": "plugin",
                     "parameters": {"c": 3},
@@ -135,9 +141,9 @@ class TestScenaIngestionPipelineX81L(unittest.TestCase):
 
         hub = (
             RuntimeRegistryHubBuilder()
-            .with_provider("prov", object())
-            .with_memory("mem", object())
-            .with_safety("safe", object())
+            .with_provider("prov", object(), identity_version="1.0")
+            .with_memory("mem", object(), identity_version="1.0")
+            .with_safety("safe", object(), identity_version="1.0")
             .with_workspace_scena_manifest(ws_manifest, workspace_id="ws-a")
             .with_stdlib_scena_manifest(std_manifest)
             .with_plugin_scena_manifest(plugin_manifest, plugin_id="plugin-a")
@@ -215,6 +221,7 @@ class TestScenaIngestionPipelineX81L(unittest.TestCase):
         run_id = ingest_scena_payload(
             {
                 "run_id": "ws-run-2",
+                "version": "1.0",
                 "assembly_id": "assembly.ingest",
                 "owner": "u",
                 "parameters": {"k": "v"},
@@ -243,7 +250,7 @@ class TestScenaIngestionPipelineX81L(unittest.TestCase):
 class TestScenaMaterializationRulesX81L(unittest.TestCase):
     def test_archived_scena_is_not_materialized_hot(self) -> None:
         reg = ScenaRegistry()
-        cfg = ScenaConfig(run_id="arch-1", assembly_id="assembly.a", parameters_hash="sha256:x")
+        cfg = ScenaConfig(run_id="arch-1", version="1.0", assembly_id="assembly.a", parameters_hash="sha256:x")
         tier = reg.ingest_scena(
             "arch-1",
             cfg,
@@ -264,7 +271,7 @@ class TestScenaMaterializationRulesX81L(unittest.TestCase):
     def test_pending_and_active_materialize_hot(self) -> None:
         reg = ScenaRegistry()
         for run_id, state in (("p-1", "PENDING"), ("a-1", "ACTIVE")):
-            cfg = ScenaConfig(run_id=run_id, assembly_id="assembly.h", parameters_hash="sha256:y")
+            cfg = ScenaConfig(run_id=run_id, version="1.0", assembly_id="assembly.h", parameters_hash="sha256:y")
             tier = reg.ingest_scena(
                 run_id,
                 cfg,
@@ -283,7 +290,7 @@ class TestScenaMaterializationRulesX81L(unittest.TestCase):
 
     def test_promotion_from_cold_materializes_hot(self) -> None:
         reg = ScenaRegistry()
-        cfg = ScenaConfig(run_id="cold-1", assembly_id="assembly.c", parameters_hash="sha256:z")
+        cfg = ScenaConfig(run_id="cold-1", version="1.0", assembly_id="assembly.c", parameters_hash="sha256:z")
         reg.ingest_scena(
             "cold-1",
             cfg,
@@ -303,7 +310,7 @@ class TestScenaMaterializationRulesX81L(unittest.TestCase):
 
     def test_invalid_promotion_state_raises(self) -> None:
         reg = ScenaRegistry()
-        cfg = ScenaConfig(run_id="bad-promote", assembly_id="assembly.b", parameters_hash="sha256:q")
+        cfg = ScenaConfig(run_id="bad-promote", version="1.0", assembly_id="assembly.b", parameters_hash="sha256:q")
         reg.ingest_scena(
             "bad-promote",
             cfg,

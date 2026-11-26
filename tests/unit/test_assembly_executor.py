@@ -103,7 +103,7 @@ def _executor(response_text: str = "mock-response") -> AssemblyExecutor:
     """Build an AssemblyExecutor backed by a mock provider."""
     backend = MockProviderBackend(response={"text": response_text})
     registry = MockProviderRegistry()
-    registry.register_backend("openai", backend)
+    registry.register_backend("openai", backend, identity_version="1.0")
     persona_executor = PersonaExecutor(registry)
     cluster_executor = ClusterExecutor(persona_executor)
     return AssemblyExecutor(persona_executor, cluster_executor)
@@ -154,7 +154,7 @@ class TestAssemblyExecutorLinear(unittest.TestCase):
         from chorais.execution.registry import ProviderRegistry
 
         registry = MockProviderRegistry()
-        registry.register_backend("openai", _TrackingBackend())
+        registry.register_backend("openai", _TrackingBackend(), identity_version="1.0")
         executor = AssemblyExecutor(PersonaExecutor(registry))
 
         result = executor.execute(assembly, "initial", _context())
@@ -235,7 +235,7 @@ class TestAssemblyExecutorBranching(unittest.TestCase):
                 return {"output": f"out-{model}"}
 
         registry = MockProviderRegistry()
-        registry.register_backend("openai", _TrackingBackend())
+        registry.register_backend("openai", _TrackingBackend(), identity_version="1.0")
         executor = AssemblyExecutor(PersonaExecutor(registry))
 
         result = executor.execute(assembly, "in", _context())
@@ -389,7 +389,7 @@ class TestAssemblyExecutorInvalidGraphs(unittest.TestCase):
                 raise RuntimeError("provider exploded")
 
         registry = MockProviderRegistry()
-        registry.register_backend("openai", _BrokenBackend())
+        registry.register_backend("openai", _BrokenBackend(), identity_version="1.0")
         executor = AssemblyExecutor(PersonaExecutor(registry))
 
         nodes = {"n1": _make_node("n1")}
@@ -467,7 +467,7 @@ class TestAssemblyExecutorLogsAndSafety(unittest.TestCase):
 
         backend = MockProviderBackend(response={"text": "bad-content"})
         registry = MockProviderRegistry()
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
         persona_executor = PersonaExecutor(registry, safety_hook=_RejectOutputSafety())
         executor = AssemblyExecutor(persona_executor)
 
@@ -488,7 +488,7 @@ class TestAssemblyExecutorEngineIntegration(unittest.TestCase):
 
         backend = MockProviderBackend(response={"text": "engine-assembly"})
         registry = MockProviderRegistry()
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
 
         engine = ExecutionEngine(registry)
         result = engine.execute_assembly(assembly, "in")

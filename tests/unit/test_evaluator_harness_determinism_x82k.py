@@ -29,7 +29,7 @@ from chorais.execution.evaluators.pipeline import (
 from chorais.execution.evaluators.precedence import PrecedenceEvaluator
 from chorais.execution.evaluators.replay_sealing import ReplaySealingEvaluator
 from chorais.execution.evaluators.security import SecurityEvaluator
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.scena.execution_envelope import RuntimeBindingContext, build_scena_execution_envelope
 from chorais.scena.persistence import (
     InMemoryScenaPersistenceStore,
@@ -316,9 +316,9 @@ def test_pipeline_replay_is_deterministic() -> None:
 def test_scena_replay_hashes_stable_across_ingest_persist_retrieve_execute() -> None:
     hub = (
         RuntimeRegistryHubBuilder()
-        .with_provider("openai", object())
+        .with_provider("openai", object(), identity_version="1.0")
         .with_persona("analyst@1.0", {"name": "analyst"})
-        .with_pipe("sanitize", lambda x, context=None: x)
+        .with_pipe("sanitize", lambda x, context=None: x, identity_version="1.0")
         .build()
     )
 

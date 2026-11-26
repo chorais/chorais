@@ -30,7 +30,7 @@ from chorais.scena.execution_envelope import (
     build_scena_execution_envelope,
 )
 from chorais.scena.registry import ScenaCapabilityContract, ScenaConfig
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 
 
 @dataclass(frozen=True, slots=True)
@@ -1053,9 +1053,9 @@ def build_default_replay_engine_request() -> ReplayEngineRequest:
 
     hub = (
         RuntimeRegistryHubBuilder()
-        .with_provider("openai", _StubProvider())
+        .with_provider("openai", _StubProvider(), identity_version="1.0")
         .with_persona("analyst@1.0", {"name": "analyst"})
-        .with_pipe("sanitize", _StubPipe())
+        .with_pipe("sanitize", _StubPipe(), identity_version="1.0")
         .with_scena_entry(
             "run-x8133-env",
             ScenaConfig(

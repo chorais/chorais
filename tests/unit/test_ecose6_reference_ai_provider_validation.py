@@ -148,8 +148,8 @@ class TestDV1Discovery:
     def test_registry_discovery_surface_projects_real_capabilities(self) -> None:
         hub = build_runtime_hub()
         registered = register_ollama_production_provider(
-            hub.providers, PROVIDER, OLLAMA_ENDPOINT
-        )
+            hub.providers, PROVIDER, OLLAMA_ENDPOINT,
+    identity_version="1.0",)
         assert isinstance(registered, OllamaLLMProviderBackend)
         assert PROVIDER in hub.providers.list_providers()
         assert hub.providers.backend_kind(PROVIDER) == "llm"
@@ -172,7 +172,8 @@ class TestDV1Discovery:
 
     def test_discovery_surfaces_are_disjoint(self) -> None:
         hub = build_runtime_hub()
-        register_ollama_production_provider(hub.providers, PROVIDER, OLLAMA_ENDPOINT)
+        register_ollama_production_provider(hub.providers, PROVIDER, OLLAMA_ENDPOINT,
+    identity_version="1.0",)
 
         from ensemble.providers.loader import ProviderBundleLoader
 
@@ -200,12 +201,12 @@ class TestDV2Admission:
         hub = build_runtime_hub()
         # Conformant backend is admitted through the conformance-checked path.
         backend = build_ollama_provider_backend(OLLAMA_ENDPOINT)
-        hub.providers.register_backend("ecose6-conformant", backend)
+        hub.providers.register_backend("ecose6-conformant", backend, identity_version="1.0")
         assert "ecose6-conformant" in hub.providers.list_providers()
 
         # Non-conformant object fails loudly (interface.py:62-68).
         with pytest.raises(ProviderBackendConformanceError):
-            hub.providers.register_backend("ecose6-nonconformant", object())
+            hub.providers.register_backend("ecose6-nonconformant", object(), identity_version="1.0")
 
     def test_admission_does_not_require_certification(self) -> None:
         # The certification engine exists (chorais/providers/certification.py)
@@ -219,7 +220,7 @@ class TestDV2Admission:
         assert isinstance(engine, ProviderCertificationEngine)
 
         hub = build_runtime_hub()
-        hub.providers.register_backend("ecose6-uncertified", build_ollama_provider_backend(OLLAMA_ENDPOINT))
+        hub.providers.register_backend("ecose6-uncertified", build_ollama_provider_backend(OLLAMA_ENDPOINT), identity_version="1.0")
         assert "ecose6-uncertified" in hub.providers.list_providers()
 
     def test_register_path_admits_adapter_without_backend_conformance(self) -> None:
@@ -228,7 +229,7 @@ class TestDV2Admission:
         # backend protocol conformance assert used by register_backend().
         hub = build_runtime_hub()
         adapter = MockProviderAdapter(default_output="admission-evidence")
-        hub.providers.register(MOCK_PROVIDER, adapter)
+        hub.providers.register(MOCK_PROVIDER, adapter, identity_version="1.0")
         assert MOCK_PROVIDER in hub.providers.list_providers()
 
 
@@ -240,8 +241,9 @@ class TestDV2Admission:
 class TestDV3Selection:
     def test_selection_is_deterministic_name_and_priority_based(self) -> None:
         hub = build_runtime_hub()
-        register_ollama_production_provider(hub.providers, PROVIDER, OLLAMA_ENDPOINT)
-        hub.providers.register(MOCK_PROVIDER, MockProviderAdapter(default_output="m"))
+        register_ollama_production_provider(hub.providers, PROVIDER, OLLAMA_ENDPOINT,
+    identity_version="1.0",)
+        hub.providers.register(MOCK_PROVIDER, MockProviderAdapter(default_output="m"), identity_version="1.0")
         context = _context(hub, "exec-ecose6-sel-1")
         context.provider_context.provider_config = {
             "priority": [MOCK_PROVIDER, PROVIDER],
@@ -266,7 +268,8 @@ class TestDV3Selection:
         # name-based, with no model-profile or capability-conditional
         # matching (PR-2 evidence at runtime surface).
         hub = build_runtime_hub()
-        register_ollama_production_provider(hub.providers, PROVIDER, OLLAMA_ENDPOINT)
+        register_ollama_production_provider(hub.providers, PROVIDER, OLLAMA_ENDPOINT,
+    identity_version="1.0",)
         context = _context(hub, "exec-ecose6-sel-2")
         declared_models = OllamaLLMProviderBackend().capabilities().supported_models
         assert LIVE_MODEL not in declared_models
@@ -293,7 +296,8 @@ class TestDV3Selection:
 class TestDV4LiveInvocation:
     def test_live_invocation_real_ollama_pipeline_and_observation(self) -> None:
         hub = build_runtime_hub()
-        register_ollama_production_provider(hub.providers, PROVIDER, OLLAMA_ENDPOINT)
+        register_ollama_production_provider(hub.providers, PROVIDER, OLLAMA_ENDPOINT,
+    identity_version="1.0",)
         context = _context(hub, "exec-ecose6-live-1")
 
         response = invoke_provider(context, PROVIDER, _request(PROVIDER, LIVE_MODEL, LIVE_PROMPT))
@@ -324,7 +328,7 @@ class TestDV4LiveInvocation:
 
     def test_streaming_gate_blocks_non_streaming_capability(self) -> None:
         hub = build_runtime_hub()
-        hub.providers.register_backend(NOSTREAM_PROVIDER, _NoStreamBackend())
+        hub.providers.register_backend(NOSTREAM_PROVIDER, _NoStreamBackend(), identity_version="1.0")
         context = _context(hub, "exec-ecose6-stream-1")
         with pytest.raises(ProviderInvocationRuntimeError, match="does not support streaming"):
             invoke_provider(
@@ -343,9 +347,10 @@ class TestDV4LiveInvocation:
             UNREACHABLE_PROVIDER,
             UNREACHABLE_ENDPOINT,
             timeout_seconds=5.0,
-        )
+    identity_version="1.0",
+)
         hub.providers.register(
-            MOCK_PROVIDER, MockProviderAdapter(default_output="fallback-ok")
+            MOCK_PROVIDER, MockProviderAdapter(default_output="fallback-ok"), identity_version="1.0"
         )
         context = _context(hub, "exec-ecose6-fb-1")
         context.provider_context.provider_config = {
@@ -380,7 +385,7 @@ class TestDV4LiveInvocation:
 class TestAdmissionGovernanceGate:
     def test_admission_blocks_provider_outside_persona_allowlist(self) -> None:
         hub = build_runtime_hub()
-        hub.providers.register(MOCK_PROVIDER, MockProviderAdapter(default_output="x"))
+        hub.providers.register(MOCK_PROVIDER, MockProviderAdapter(default_output="x"), identity_version="1.0")
         context = _context(hub, "exec-ecose6-admission-1")
         context.metadata["governanceMetadata"] = {
             "governance_schema_version": "chorais-governance:1.0.0",
@@ -395,7 +400,7 @@ class TestAdmissionGovernanceGate:
     def test_admission_allows_provider_inside_persona_allowlist(self) -> None:
         hub = build_runtime_hub()
         hub.providers.register(
-            MOCK_PROVIDER, MockProviderAdapter(default_output="allowlisted")
+            MOCK_PROVIDER, MockProviderAdapter(default_output="allowlisted"), identity_version="1.0"
         )
         context = _context(hub, "exec-ecose6-admission-2")
         context.metadata["governanceMetadata"] = {

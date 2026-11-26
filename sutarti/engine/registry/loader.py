@@ -107,7 +107,7 @@ class RegistryProjectionLoader:
         for registry_id, versions in loaded.items():
             loaded[registry_id] = sorted(
                 versions,
-                key=lambda item: (str(item.get("registry_version", "0.0.0")), str(item.get("claim_hash", ""))),
+                key=lambda item: (str(item.get("registry_version") or ""), str(item.get("claim_hash", ""))),
             )
         return loaded
 

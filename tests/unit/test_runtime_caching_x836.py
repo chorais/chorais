@@ -17,7 +17,7 @@ from chorais.execution import (
     build_runtime_replay_cache_key,
     canonical_runtime_cache_fingerprint,
 )
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.execution.evaluators.contract import (
     BaseEvaluator,
     EvaluatorContext,
@@ -111,9 +111,9 @@ def _build_runtime_execution_context(hub: object | None = None) -> ExecutionCont
 def _build_envelope_hub() -> object:
     return (
         RuntimeRegistryHubBuilder()
-        .with_provider("openai", _StubProvider())
+        .with_provider("openai", _StubProvider(), identity_version="1.0")
         .with_persona("analyst@1.0", {"name": "analyst"})
-        .with_pipe("sanitize", _StubPipe())
+        .with_pipe("sanitize", _StubPipe(), identity_version="1.0")
         .with_scena_entry(
             "run-x836-env",
             ScenaConfig(

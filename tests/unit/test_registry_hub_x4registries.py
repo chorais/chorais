@@ -110,7 +110,7 @@ class TestX4Registries2ProviderRegistry(unittest.TestCase):
         self.adapter = _StubProviderAdapter()
 
     def test_register_and_get(self) -> None:
-        self.registry.register("openai", self.adapter)
+        self.registry.register("openai", self.adapter, identity_version="1.0")
         result = self.registry.get("openai")
         self.assertIs(result, self.adapter)
 
@@ -121,7 +121,7 @@ class TestX4Registries2ProviderRegistry(unittest.TestCase):
 
     def test_register_capabilities_and_get(self) -> None:
         caps = ProviderCapabilities(supports_streaming=True, supports_tools=True)
-        self.registry.register("openai", self.adapter)
+        self.registry.register("openai", self.adapter, identity_version="1.0")
         self.registry.register_capabilities("openai", caps)
         result = self.registry.get_capabilities("openai")
         self.assertTrue(result.supports_streaming)
@@ -136,15 +136,15 @@ class TestX4Registries2ProviderRegistry(unittest.TestCase):
         self.assertEqual(self.registry.list_providers(), [])
 
     def test_list_providers_sorted(self) -> None:
-        self.registry.register("zebra", self.adapter)
-        self.registry.register("alpha", self.adapter)
-        self.registry.register("mango", self.adapter)
+        self.registry.register("zebra", self.adapter, identity_version="1.0")
+        self.registry.register("alpha", self.adapter, identity_version="1.0")
+        self.registry.register("mango", self.adapter, identity_version="1.0")
         self.assertEqual(self.registry.list_providers(), ["alpha", "mango", "zebra"])
 
     def test_overwrite_registration(self) -> None:
         adapter2 = _StubProviderAdapter()
-        self.registry.register("openai", self.adapter)
-        self.registry.register("openai", adapter2)
+        self.registry.register("openai", self.adapter, identity_version="1.0")
+        self.registry.register("openai", adapter2, identity_version="1.0")
         self.assertIs(self.registry.get("openai"), adapter2)
 
     def test_no_cross_category_knowledge(self) -> None:
@@ -168,7 +168,7 @@ class TestX4Registries2MemoryRegistry(unittest.TestCase):
         self.adapter = _StubMemoryAdapter()
 
     def test_register_and_get(self) -> None:
-        self.registry.register("vector_store", self.adapter)
+        self.registry.register("vector_store", self.adapter, identity_version="1.0")
         result = self.registry.get("vector_store")
         self.assertIs(result, self.adapter)
 
@@ -183,7 +183,7 @@ class TestX4Registries2MemoryRegistry(unittest.TestCase):
             supports_embedding=True,
             supports_persistence=True,
         )
-        self.registry.register("vector_store", self.adapter)
+        self.registry.register("vector_store", self.adapter, identity_version="1.0")
         self.registry.register_capabilities("vector_store", caps)
         result = self.registry.get_capabilities("vector_store")
         self.assertTrue(result.supports_embedding)
@@ -199,13 +199,13 @@ class TestX4Registries2MemoryRegistry(unittest.TestCase):
         self.assertEqual(self.registry.list_backends(), [])
 
     def test_list_backends_sorted(self) -> None:
-        self.registry.register("redis", self.adapter)
-        self.registry.register("chroma", self.adapter)
-        self.registry.register("pinecone", self.adapter)
+        self.registry.register("redis", self.adapter, identity_version="1.0")
+        self.registry.register("chroma", self.adapter, identity_version="1.0")
+        self.registry.register("pinecone", self.adapter, identity_version="1.0")
         self.assertEqual(self.registry.list_backends(), ["chroma", "pinecone", "redis"])
 
     def test_adapter_invoke_via_registry(self) -> None:
-        self.registry.register("ephemeral", self.adapter)
+        self.registry.register("ephemeral", self.adapter, identity_version="1.0")
         adapter = self.registry.get("ephemeral")
         adapter.write({"text": "hello"}, context={})
         results = adapter.retrieve("hello", context={})
@@ -234,7 +234,7 @@ class TestX4Registries2SafetyRegistry(unittest.TestCase):
         self.pipeline = _StubSafetyAdapter()
 
     def test_register_and_get(self) -> None:
-        self.registry.register("content_filter", self.pipeline)
+        self.registry.register("content_filter", self.pipeline, identity_version="1.0")
         result = self.registry.get("content_filter")
         self.assertIs(result, self.pipeline)
 
@@ -250,7 +250,7 @@ class TestX4Registries2SafetyRegistry(unittest.TestCase):
             supports_output_check=True,
             supports_streaming=True,
         )
-        self.registry.register("content_filter", self.pipeline)
+        self.registry.register("content_filter", self.pipeline, identity_version="1.0")
         self.registry.register_capabilities("content_filter", caps)
         result = self.registry.get_capabilities("content_filter")
         self.assertTrue(result.supports_input_check)
@@ -267,16 +267,16 @@ class TestX4Registries2SafetyRegistry(unittest.TestCase):
         self.assertEqual(self.registry.list_pipelines(), [])
 
     def test_list_pipelines_sorted(self) -> None:
-        self.registry.register("toxicity", self.pipeline)
-        self.registry.register("content_filter", self.pipeline)
-        self.registry.register("bias_check", self.pipeline)
+        self.registry.register("toxicity", self.pipeline, identity_version="1.0")
+        self.registry.register("content_filter", self.pipeline, identity_version="1.0")
+        self.registry.register("bias_check", self.pipeline, identity_version="1.0")
         self.assertEqual(
             self.registry.list_pipelines(),
             ["bias_check", "content_filter", "toxicity"],
         )
 
     def test_adapter_invoke_via_registry(self) -> None:
-        self.registry.register("passthrough", self.pipeline)
+        self.registry.register("passthrough", self.pipeline, identity_version="1.0")
         pipeline = self.registry.get("passthrough")
         # Should not raise for a pass-through adapter
         pipeline.check_input("hello world", context={})
@@ -346,9 +346,9 @@ class TestX4Registries1RuntimeRegistryHub(unittest.TestCase):
         self.memory_adapter = _StubMemoryAdapter()
         self.safety_adapter = _StubSafetyAdapter()
 
-        self.providers.register("openai", self.provider_adapter)
-        self.memory.register("vector_store", self.memory_adapter)
-        self.safety.register("content_filter", self.safety_adapter)
+        self.providers.register("openai", self.provider_adapter, identity_version="1.0")
+        self.memory.register("vector_store", self.memory_adapter, identity_version="1.0")
+        self.safety.register("content_filter", self.safety_adapter, identity_version="1.0")
 
         self.hub = RuntimeRegistryHub(
             providers=self.providers,
@@ -428,7 +428,7 @@ class TestX4Registries1RuntimeRegistryHub(unittest.TestCase):
     def test_hub_supports_first_class_governor_registry(self) -> None:
         governors = GovernorRegistry()
         backend = _StubGovernorBackend()
-        governors.register_backend("default_governor", backend)
+        governors.register_backend("default_governor", backend, identity_version="1.0")
 
         hub = RuntimeRegistryHub(
             providers=self.providers,
@@ -453,7 +453,7 @@ class TestX4Registries1RuntimeRegistryHub(unittest.TestCase):
 
     def test_categories_include_governors_when_provided(self) -> None:
         governors = GovernorRegistry()
-        governors.register_backend("default_governor", _StubGovernorBackend())
+        governors.register_backend("default_governor", _StubGovernorBackend(), identity_version="1.0")
         hub = RuntimeRegistryHub(
             providers=self.providers,
             memory=self.memory,

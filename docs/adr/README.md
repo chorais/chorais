@@ -88,6 +88,15 @@ Use ADRs when you need to understand why a design or governance decision exists,
 - [ADR-0130 Federated Discovery Exchange Model](ADR-0130-federated-discovery-exchange-model.md)
 - [ADR-0131 Discovery Analytics Model](ADR-0131-discovery-analytics-model.md)
 - [ADR-0132 Mesh Re-Evaluation and Contradiction Model](ADR-0132-mesh-re-evaluation-and-contradiction-model.md)
+- [ADR-0151 Registry Identity Model](ADR-0151-registry-identity-model.md)
+- [ADR-0152 Registry Addressability Model](ADR-0152-registry-addressability-model.md)
+- [ADR-0153 Registry Resolution Model](ADR-0153-registry-resolution-model.md)
+- [ADR-0154 Resolution Overlay Reconciliation — Declaration Admission Governance](ADR-0154-resolution-overlay-reconciliation.md)
+- [ADR-0155 Federation Architecture Model](ADR-0155-federation-architecture-model.md)
+- [ADR-0156 Registry Discovery Model](ADR-0156-registry-discovery-model.md)
+- [ADR-0157 Registry Trust And Provenance Model](ADR-0157-registry-trust-and-provenance-model.md)
+- [ADR-0158 Registry Family Governance Model](ADR-0158-registry-family-governance-model.md)
+- [ADR-0159 Registry Family Federation Model](ADR-0159-registry-family-federation-model.md)
 
 ## Numbering Notes
 

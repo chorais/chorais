@@ -48,11 +48,11 @@ class TestProviderEmbeddingsGoldenX1311(unittest.TestCase):
         registry.register_embeddings_backend(
             "openai.embeddings",
             OpenAIEmbeddingsProviderBackend(transport=openai_embeddings_success_transport),
-        )
+         identity_version="1.0")
         registry.register_embeddings_backend(
             "ollama.embeddings",
             OllamaEmbeddingsProviderBackend(transport=ollama_embeddings_success_transport),
-        )
+         identity_version="1.0")
 
         hub = _build_hub(registry)
         ctx = _context(registry, hub)

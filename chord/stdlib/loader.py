@@ -57,6 +57,10 @@ from chorais.registry_entry_boundary_adapter import (
     record_boundary_diagnostics,
     validate_registry_entry_canonical,
 )
+from chorais.registry_errors import (
+    RegistryIdentityNamespaceError,
+    RegistryIdentityVersionError,
+)
 from chorais.execution.precedence_engine import (
     EvaluatorSignal,
     PrecedenceArbitrationEngine,
@@ -656,6 +660,13 @@ class StdlibRegistry(BaseCategoryRegistry[object, StdlibCapabilityContract]):
     registry_overlays: dict[str, dict[str, ScalarIR]] = field(
         default_factory=lambda: {layer: {} for layer in _REGISTRY_LAYER_ORDER}
     )
+    # SF-2 (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §6, REMOVED): each overlay
+    # layer carries the identity version DECLARED by the caller when entries
+    # were written; materialization uses it verbatim instead of fabricating
+    # "1.0.0" (ADR-0151 fail-closed versioning).
+    registry_overlay_identity_versions: dict[str, str | None] = field(
+        default_factory=lambda: {layer: None for layer in _REGISTRY_LAYER_ORDER}
+    )
 
     # Internal source-path tracking for duplicate detection
     _persona_sources: dict[str, Path] = field(default_factory=dict, repr=False)
@@ -703,6 +714,7 @@ class StdlibRegistry(BaseCategoryRegistry[object, StdlibCapabilityContract]):
         boundary: str = "stdlib_registry_registration",
         source: str = "stdlib",
         namespace: str = "stdlib",
+        identity_version: str | None = None,
     ) -> None:
         super().register(
             name,
@@ -712,6 +724,7 @@ class StdlibRegistry(BaseCategoryRegistry[object, StdlibCapabilityContract]):
             boundary=boundary,
             source=source,
             namespace=namespace,
+            identity_version=identity_version,
         )
 
     def get(self, name: str) -> object:
@@ -730,10 +743,15 @@ class StdlibRegistry(BaseCategoryRegistry[object, StdlibCapabilityContract]):
         boundary: str,
         source: str,
         namespace: str,
+        identity_version: str,
     ) -> RegistryEntry:
         del capabilities
+        # SF-1 hygiene (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §6): the signature
+        # now matches the base abstract contract (``identity_version`` required)
+        # and the resolved, declared identity version is used verbatim — the
+        # former fabricated "1.0.0" on this path is removed (ADR-0151).
         entry = construct_registry_entry(
-            {"name": name, "version": "1.0.0", "adapter": adapter},
+            {"name": name, "version": identity_version, "adapter": adapter},
             BoundaryContext(
                 boundary=boundary,
                 category="governor",
@@ -823,6 +841,9 @@ class StdlibRegistry(BaseCategoryRegistry[object, StdlibCapabilityContract]):
                 "active": False,
                 "stage": "none",
             },
+            # Declared Built-In Behaviour (AD-REAL-CHO-02 §6, CODIFIED — SF-7):
+            # this schema_version is the stdlib entry-contract epoch inside
+            # entry metadata, not the entry's canonical identity version.
             "version_contract": {
                 "schema_version": "1.0.0",
                 "boundary": boundary,
@@ -896,6 +917,11 @@ class StdlibRegistry(BaseCategoryRegistry[object, StdlibCapabilityContract]):
         posture_key = self._STDLIB_DEFAULT_POSTURE_REF
 
         if posture_key not in self.postures:
+            # Declared Built-In Behaviour (AD-REAL-CHO-02 §6, CODIFIED — SF-8):
+            # the synthesized default posture/profile are estate-supplied
+            # built-in declarations whose @1.0 versions are pinned by the named
+            # refs _STDLIB_DEFAULT_PROFILE_REF / _STDLIB_DEFAULT_POSTURE_REF
+            # above; the literals below agree with those named declarations.
             self.postures[posture_key] = PostureDefinitionIR(
                 name="raise-aligned",
                 version="1.0",
@@ -1204,17 +1230,43 @@ class StdlibRegistry(BaseCategoryRegistry[object, StdlibCapabilityContract]):
         if layer not in self.registry_overlays:
             self.registry_overlays[layer] = {}
 
-    def replace_registry_overlay(self, layer: str, entries: dict[str, ScalarIR]) -> None:
+    def replace_registry_overlay(
+        self,
+        layer: str,
+        entries: dict[str, ScalarIR],
+        *,
+        identity_version: str | None = None,
+    ) -> None:
+        """Replace an overlay layer with declared entries.
+
+        SF-2 REMOVED (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §6): overlay
+        entries must declare their identity version — a non-empty overlay
+        written without a declared version fails closed with
+        :class:`RegistryIdentityVersionError` instead of materializing a
+        fabricated "1.0.0" (ADR-0151 fail-closed versioning). An empty
+        overlay declares nothing and needs no version.
+        """
+        declared = str(identity_version or "").strip()
+        if entries and not declared:
+            raise RegistryIdentityVersionError(
+                f"registry overlay '{layer}' declares no identity version for "
+                f"{len(entries)} overlay entries; overlay entries must declare "
+                "their identity version (fail-closed versioning, ADR-0151; "
+                "AD-REAL-CHO-02 §6 SF-2 REMOVED)"
+            )
         self._ensure_registry_layer(layer)
         previous = copy.deepcopy(self.registry_overlays[layer])
+        previous_version = self.registry_overlay_identity_versions.get(layer)
         self.registry_overlays[layer] = {
             key: copy.deepcopy(entries[key])
             for key in sorted(entries)
         }
+        self.registry_overlay_identity_versions[layer] = declared or None
         try:
             self._apply_default_profile_injection()
         except Exception:
             self.registry_overlays[layer] = previous
+            self.registry_overlay_identity_versions[layer] = previous_version
             self._apply_default_profile_injection()
             raise
         for key in sorted(entries):
@@ -1225,6 +1277,10 @@ class StdlibRegistry(BaseCategoryRegistry[object, StdlibCapabilityContract]):
                 "override_flags": {"replace": True, "merge": False},
                 "precedence_policy": "authoritative",
             }
+            # Operational Metadata (AD-REAL-CHO-02 §6, RECLASSIFIED — SF-3):
+            # this validation payload's version is a boundary-validation
+            # context value, not the entry's canonical identity version; it
+            # does not participate in identity formation.
             self._authoritative_boundary_validate(
                 category="governor",
                 key=key,
@@ -1249,17 +1305,48 @@ class StdlibRegistry(BaseCategoryRegistry[object, StdlibCapabilityContract]):
             category="governor",
         )
 
-    def merge_registry_overlay(self, layer: str, entries: dict[str, ScalarIR]) -> None:
+    def merge_registry_overlay(
+        self,
+        layer: str,
+        entries: dict[str, ScalarIR],
+        *,
+        identity_version: str | None = None,
+    ) -> None:
+        """Merge declared entries into an overlay layer.
+
+        SF-2 REMOVED (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §6): as with
+        :meth:`replace_registry_overlay`, a non-empty merge must declare its
+        identity version, and the declaration must agree with any version
+        already declared for the layer (fail-closed, ADR-0151).
+        """
+        declared = str(identity_version or "").strip()
+        if entries and not declared:
+            raise RegistryIdentityVersionError(
+                f"registry overlay '{layer}' declares no identity version for "
+                f"{len(entries)} overlay entries; overlay entries must declare "
+                "their identity version (fail-closed versioning, ADR-0151; "
+                "AD-REAL-CHO-02 §6 SF-2 REMOVED)"
+            )
         self._ensure_registry_layer(layer)
+        existing_declared = self.registry_overlay_identity_versions.get(layer)
+        if entries and existing_declared and existing_declared != declared:
+            raise RegistryIdentityVersionError(
+                f"registry overlay '{layer}' declares inconsistent identity "
+                f"versions: existing={existing_declared!r} declared={declared!r}; "
+                "versions match exactly (fail-closed versioning, ADR-0151)"
+            )
         previous = copy.deepcopy(self.registry_overlays[layer])
+        previous_version = self.registry_overlay_identity_versions.get(layer)
         merged = dict(self.registry_overlays[layer])
         for key in sorted(entries):
             merged[key] = copy.deepcopy(entries[key])
         self.registry_overlays[layer] = merged
+        self.registry_overlay_identity_versions[layer] = declared or existing_declared
         try:
             self._apply_default_profile_injection()
         except Exception:
             self.registry_overlays[layer] = previous
+            self.registry_overlay_identity_versions[layer] = previous_version
             self._apply_default_profile_injection()
             raise
         for key in sorted(entries):
@@ -1270,6 +1357,9 @@ class StdlibRegistry(BaseCategoryRegistry[object, StdlibCapabilityContract]):
                 "override_flags": {"replace": False, "merge": True},
                 "precedence_policy": "authoritative",
             }
+            # Operational Metadata (AD-REAL-CHO-02 §6, RECLASSIFIED — SF-4):
+            # same validation-payload classification as the replace path
+            # (SF-3); no identity participation.
             self._authoritative_boundary_validate(
                 category="governor",
                 key=key,
@@ -1331,10 +1421,25 @@ class StdlibRegistry(BaseCategoryRegistry[object, StdlibCapabilityContract]):
                         "trust_level": "authorized",
                         "source": layer,
                     },
+                    # Operational Metadata (AD-REAL-CHO-02 §6, RECLASSIFIED):
+                    # this schema_version is the overlay entry-contract epoch,
+                    # not the entry's canonical identity version — it does not
+                    # participate in identity formation (cf. SF-7 class).
                     "version_contract": {"schema_version": "1.0.0"},
                 }
+                # SF-2 REMOVED (AD-REAL-CHO-02 §6): the identity version is the
+                # DECLARED overlay identity version recorded at replace/merge
+                # time; the former fabricated "1.0.0" is removed (ADR-0151).
+                declared_overlay_version = self.registry_overlay_identity_versions.get(layer)
+                if not declared_overlay_version:
+                    raise RegistryIdentityVersionError(
+                        f"registry overlay '{layer}' entry '{key}' has no declared "
+                        "identity version; overlay entries must declare their "
+                        "identity version before materialization (fail-closed "
+                        "versioning, ADR-0151; AD-REAL-CHO-02 §6 SF-2 REMOVED)"
+                    )
                 entry = construct_registry_entry(
-                    {"name": key, "version": "1.0.0", "adapter": scalar_adapter},
+                    {"name": key, "version": declared_overlay_version, "adapter": scalar_adapter},
                     BoundaryContext(
                         boundary="loader_overlay_materialize",
                         category="governor",
@@ -1433,6 +1538,9 @@ class StdlibRegistry(BaseCategoryRegistry[object, StdlibCapabilityContract]):
             category=category,
             namespace=namespace,
             entry_id=key,
+            # Operational Metadata (AD-REAL-CHO-02 §6, RECLASSIFIED — SF-5):
+            # the BoundaryContext version feeds diagnostics/provenance capture,
+            # not canonical identity formation.
             version=str(payload.get("version", "1.0.0")),
             source=namespace,
             source_uri=str(source),
@@ -1584,6 +1692,16 @@ class StdlibRegistry(BaseCategoryRegistry[object, StdlibCapabilityContract]):
 
     @staticmethod
     def _infer_namespace(source: Path, namespace_hint: str | None = None) -> str:
+        """Resolve a namespace from a declared hint or the source path layout.
+
+        AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §4 (A2 CODIFIED, fail-closed
+        rider): resolution runs against declared carriers only — a namespace
+        hint or a recognized path-layout part (``standard_library``,
+        ``plugins``, ``workspace``, ``scena``). When neither carrier resolves,
+        this fails closed instead of silently coercing to the workspace
+        execution context: silent coercion would fabricate a namespace
+        component of the canonical identity triple (ADR-0151).
+        """
         if namespace_hint:
             hint = namespace_hint.lower()
             if hint in {"standard_library", "stdlib"}:
@@ -1600,9 +1718,17 @@ class StdlibRegistry(BaseCategoryRegistry[object, StdlibCapabilityContract]):
             return "stdlib"
         if "plugins" in parts:
             return "plugins"
+        if "workspace" in parts:
+            return "workspace"
         if "scena" in parts:
             return "scena"
-        return "workspace"
+        raise RegistryIdentityNamespaceError(
+            f"source path {str(source)!r} resolves no namespace: expected a "
+            "namespace hint or a path-layout part (standard_library, plugins, "
+            "workspace, scena) — path-failure namespaces fail closed rather "
+            "than coercing to the workspace execution context (fail-closed "
+            "namespace resolution, ADR-0151; AD-REAL-CHO-02 §4)"
+        )
 
     @staticmethod
     def _is_registry_collection_source(source: Path) -> bool:
@@ -1635,6 +1761,9 @@ class StdlibRegistry(BaseCategoryRegistry[object, StdlibCapabilityContract]):
             source_type="loader",
             source_uri=str(source),
             entry_id=key,
+            # Operational Metadata (AD-REAL-CHO-02 §6, RECLASSIFIED — SF-6):
+            # the provenance record's version is a provenance-record field
+            # (schema/provenance epoch), not the entry's identity version.
             version="1.0.0",
             namespace=namespace,
             loader_context={
@@ -1873,6 +2002,12 @@ class StandardLibrary:
             return
 
         merged_entries: dict[str, ScalarIR] = {}
+        # SF-2 REMOVED (AD-REAL-CHO-02 §6): the scena registry overlay's
+        # identity version is DECLARED by the enclosing scena(s) whose registry
+        # blocks contribute entries — the same declared-IR.version carrier as
+        # the primary stdlib path. Divergent declared versions across
+        # contributing scenas fail closed; nothing is fabricated.
+        declared_versions: set[str] = set()
         validator = IRValidator()
 
         for path in cls._discover(scena_root):
@@ -1882,6 +2017,7 @@ class StandardLibrary:
                 for scena_key in sorted(file_ir.scenas):
                     scena_ir = file_ir.scenas[scena_key]
                     validator.validate_scena(scena_ir)
+                    contributed = False
                     for key in sorted(scena_ir.registry.entries):
                         value = scena_ir.registry.entries[key]
                         if not isinstance(value, StringIR):
@@ -1889,10 +2025,32 @@ class StandardLibrary:
                                 f"scena registry entry '{key}' must be a non-empty string path"
                             )
                         merged_entries[key] = copy.deepcopy(value)
+                        contributed = True
+                    if contributed:
+                        declared = str(scena_ir.version).strip()
+                        if not declared:
+                            raise RegistryIdentityVersionError(
+                                f"scena '{scena_key}' in {path} contributes registry "
+                                "overlay entries but declares no identity version "
+                                "(fail-closed versioning, ADR-0151; AD-REAL-CHO-02 §6 SF-2 REMOVED)"
+                            )
+                        declared_versions.add(declared)
             except Exception as exc:
                 raise StdlibLoadError(path, exc) from exc
 
-        registry.replace_registry_overlay("scena", merged_entries)
+        if merged_entries and len(declared_versions) != 1:
+            raise RegistryIdentityVersionError(
+                "scena registry overlay entries declare divergent identity "
+                f"versions {sorted(declared_versions)!r}; a registry overlay "
+                "layer carries exactly one declared identity version "
+                "(fail-closed versioning, ADR-0151; AD-REAL-CHO-02 §6 SF-2 REMOVED)"
+            )
+
+        registry.replace_registry_overlay(
+            "scena",
+            merged_entries,
+            identity_version=next(iter(declared_versions)) if declared_versions else None,
+        )
 
     @classmethod
     def load_all(

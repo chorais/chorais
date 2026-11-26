@@ -19,7 +19,7 @@ class TestMemoryVectorSearchGoldenX1322(unittest.TestCase):
             "memory.vector.faiss",
             FaissVectorMemoryBackend(embedding_fn=deterministic_embedding_fixture),
             capabilities=MemoryCapabilities(supports_embedding=True, supports_persistence=True),
-        )
+         identity_version="1.0")
         hub = RuntimeRegistryHub(
             providers=ProviderRegistry(),
             memory=registry,

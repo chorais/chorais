@@ -12,10 +12,18 @@ from chorais.execution.precedence_engine import PrecedenceResultState
 class TestStdlibBuilderPrecedenceX8888(unittest.TestCase):
     def test_overlay_precedence_allows_construction_when_dominant(self) -> None:
         registry = StdlibRegistry()
-        registry.replace_registry_overlay("standard_library", {"overlay_path": StringIR("overlays/stdlib")})
-        registry.replace_registry_overlay("plugins", {"overlay_path": StringIR("overlays/plugins")})
-        registry.replace_registry_overlay("workspace", {"overlay_path": StringIR("overlays/workspace")})
-        registry.replace_registry_overlay("scena", {"overlay_path": StringIR("overlays/scena")})
+        registry.replace_registry_overlay(
+            "standard_library", {"overlay_path": StringIR("overlays/stdlib")}, identity_version="1.0.0"
+        )
+        registry.replace_registry_overlay(
+            "plugins", {"overlay_path": StringIR("overlays/plugins")}, identity_version="1.0.0"
+        )
+        registry.replace_registry_overlay(
+            "workspace", {"overlay_path": StringIR("overlays/workspace")}, identity_version="1.0.0"
+        )
+        registry.replace_registry_overlay(
+            "scena", {"overlay_path": StringIR("overlays/scena")}, identity_version="1.0.0"
+        )
 
         merged = registry.merged_registry_entries()
         self.assertEqual(
@@ -25,7 +33,9 @@ class TestStdlibBuilderPrecedenceX8888(unittest.TestCase):
 
     def test_overlay_replace_blocks_on_authoritative_precedence_conflict(self) -> None:
         registry = StdlibRegistry()
-        registry.replace_registry_overlay("standard_library", {"overlay_path": StringIR("overlays/stdlib")})
+        registry.replace_registry_overlay(
+            "standard_library", {"overlay_path": StringIR("overlays/stdlib")}, identity_version="1.0.0"
+        )
 
         conflict = SimpleNamespace(
             terminal_state=PrecedenceResultState.ESCALATE,
@@ -34,7 +44,9 @@ class TestStdlibBuilderPrecedenceX8888(unittest.TestCase):
         )
         with patch("chord.stdlib.loader.PrecedenceArbitrationEngine.arbitrate", return_value=conflict):
             with self.assertRaises(RuntimeError) as ctx:
-                registry.replace_registry_overlay("workspace", {"overlay_path": StringIR("overlays/workspace")})
+                registry.replace_registry_overlay(
+            "workspace", {"overlay_path": StringIR("overlays/workspace")}, identity_version="1.0.0"
+        )
 
         self.assertIn("authoritative precedence conflict", str(ctx.exception))
         self.assertIn("loader_overlay_replace", str(ctx.exception))
@@ -42,8 +54,12 @@ class TestStdlibBuilderPrecedenceX8888(unittest.TestCase):
 
     def test_overlay_materialization_blocks_on_authoritative_precedence_conflict(self) -> None:
         registry = StdlibRegistry()
-        registry.replace_registry_overlay("standard_library", {"overlay_path": StringIR("overlays/stdlib")})
-        registry.replace_registry_overlay("workspace", {"overlay_path": StringIR("overlays/workspace")})
+        registry.replace_registry_overlay(
+            "standard_library", {"overlay_path": StringIR("overlays/stdlib")}, identity_version="1.0.0"
+        )
+        registry.replace_registry_overlay(
+            "workspace", {"overlay_path": StringIR("overlays/workspace")}, identity_version="1.0.0"
+        )
 
         conflict = SimpleNamespace(
             terminal_state=PrecedenceResultState.ESCALATE,

@@ -134,14 +134,20 @@ class RegistryHubRuntime:
         for raw in raw_entries:
             if not isinstance(raw, dict):
                 continue
+            # PC-2 fail-closed versioning (ADR-0151): a raw entry without a
+            # non-empty declared registry_version is not a valid claim
+            # candidate; no phantom "0.0.0" is fabricated for it.
+            raw_registry_version = str(raw.get("registry_version") or "").strip()
+            if not raw_registry_version:
+                continue
             raw_metadata = raw.get("metadata", {}) if isinstance(raw.get("metadata", {}), dict) else {}
             raw_visibility = raw_metadata.get("visibility", {}) if isinstance(raw_metadata.get("visibility", {}), dict) else {}
             claim = {
                 "family": canonical_family,
                 "entry_id": str(raw.get("registry_id", entry_id)),
-                "version": str(raw.get("registry_version", "0.0.0")),
+                "version": raw_registry_version,
                 "registry_id": str(raw.get("registry_id", entry_id)),
-                "registry_version": str(raw.get("registry_version", "0.0.0")),
+                "registry_version": raw_registry_version,
                 "instance_id": str(raw.get("instance_id", self.local_instance_id)),
                 "authoritative_rank": int(
                     (raw_metadata.get("precedence", {}) if isinstance(raw_metadata.get("precedence", {}), dict) else {}).get("rank", 0) or 0
@@ -380,7 +386,7 @@ class RegistryHubRuntime:
             claims,
             key=lambda claim: (
                 int(claim.get("authoritative_rank", 0)),
-                str(claim.get("version", "0.0.0")),
+                str(claim.get("version") or ""),
                 str(claim.get("instance_id", "")),
             ),
             reverse=True,

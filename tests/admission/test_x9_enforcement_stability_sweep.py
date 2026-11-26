@@ -8,8 +8,8 @@ from typing import Any
 
 import pytest
 
-from chorais.discovery_security_gate import run_loader_discovery_security_gate_authoritative
-from chorais.execution.discovery import RegistryExtensionLoader
+from chorais.admission_security_gate import run_loader_admission_security_gate_authoritative
+from chorais.execution.admission import RegistryExtensionLoader
 from chorais.execution.admission_conformance_report import (
     generate_admission_conformance_report,
 )
@@ -67,6 +67,7 @@ class _PipelineBundle:
 class _FakeEntryPoint:
     name: str
     value: str
+    version: str = "1.0.0"
     governanceId: str | None = None
     signature_status: str = "verified"
     signature_authority: str = "chorus-runtime"
@@ -381,13 +382,13 @@ def test_x97_persona_provider_stability(monkeypatch: Any) -> None:
     assert denied_results[0]["persona_diag"][0]["code"] == "X9.E002"
 
 
-def test_x97_loader_discovery_envelope_stability() -> None:
+def test_x97_loader_admission_envelope_stability() -> None:
     loader_runs: list[dict[str, Any]] = []
-    discovery_runs: list[dict[str, Any]] = []
+    admission_runs: list[dict[str, Any]] = []
     envelope_runs: list[dict[str, Any]] = []
 
     for _ in range(_RUN_COUNT):
-        loader_result = run_loader_discovery_security_gate_authoritative(
+        loader_result = run_loader_admission_security_gate_authoritative(
             "x97-dark-loader",
             "providers",
             payload={
@@ -406,18 +407,18 @@ def test_x97_loader_discovery_envelope_stability() -> None:
         )
         loader_runs.append(loader_result.as_dict())
 
-        discovery_loader = RegistryExtensionLoader(group_prefix="chorus")
+        admission_loader = RegistryExtensionLoader(group_prefix="chorus")
         entry_point = _FakeEntryPoint(
             name="x97-dark-provider",
             value="pkg.providers:Adapter",
             governanceId="gov-dark",
             provenance_chain=["plugin"],
         )
-        discovery_loader._load_entry_point(entry_point, "providers", "_providers")
-        discovery_runs.append(
+        admission_loader._load_entry_point(entry_point, "providers", "_providers")
+        admission_runs.append(
             {
-                "boundary_diagnostics": [dict(item) for item in discovery_loader.boundary_diagnostics],
-                "load_errors": [str(err) for err in discovery_loader.load_errors],
+                "boundary_diagnostics": [dict(item) for item in admission_loader.boundary_diagnostics],
+                "load_errors": [str(err) for err in admission_loader.load_errors],
             }
         )
 
@@ -436,12 +437,12 @@ def test_x97_loader_discovery_envelope_stability() -> None:
         envelope_runs.append({"diagnostics": envelope_diags})
 
     assert loader_runs[1:] == [loader_runs[0]] * (_RUN_COUNT - 1)
-    assert discovery_runs[1:] == [discovery_runs[0]] * (_RUN_COUNT - 1)
+    assert admission_runs[1:] == [admission_runs[0]] * (_RUN_COUNT - 1)
     assert envelope_runs[1:] == [envelope_runs[0]] * (_RUN_COUNT - 1)
 
     assert loader_runs[0]["accepted"] is False
     assert any(d["code"] == "X9.E004" for d in loader_runs[0]["diagnostics"])
-    assert any(item.get("code") == "X9.E003" for item in discovery_runs[0]["boundary_diagnostics"])
+    assert any(item.get("code") == "X9.E003" for item in admission_runs[0]["boundary_diagnostics"])
     assert envelope_runs[0]["diagnostics"][0]["code"] == "X9.E005"
 
 

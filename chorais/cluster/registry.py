@@ -5,6 +5,7 @@ from typing import Any, ClassVar, Mapping
 
 from chorais.registry_errors import ClusterRegistryError
 from chorais.registry.base_registry import BaseCategoryRegistry
+from chorais.registry_constants import DEFAULT_WORKSPACE_NAMESPACE
 from chorais.registry_entry_boundary_adapter import (
     BoundaryContext,
     RegistryEntry,
@@ -99,8 +100,9 @@ class ClusterRegistry(BaseCategoryRegistry[dict[str, Any], ClusterCapabilities])
         capabilities: ClusterCapabilities | None = None,
         boundary: str = "runtime_registry_registration",
         source: str = "runtime_registry",
-        namespace: str = "workspace",
+        namespace: str = DEFAULT_WORKSPACE_NAMESPACE,
         metadata_extensions: dict[str, Any] | None = None,
+        identity_version: str | None = None,
     ) -> None:
         super().register(
             name,
@@ -110,7 +112,22 @@ class ClusterRegistry(BaseCategoryRegistry[dict[str, Any], ClusterCapabilities])
             boundary=boundary,
             source=source,
             namespace=namespace,
+            identity_version=identity_version,
         )
+
+    def _declared_identity_version(
+        self,
+        *,
+        name: str,
+        adapter: dict[str, Any],
+        metadata_extensions: dict[str, Any],
+    ) -> str | None:
+        del name, metadata_extensions
+        if isinstance(adapter, Mapping):
+            text = str(adapter.get("version") or "").strip()
+            if text:
+                return text
+        return None
 
     def get(self, name: str) -> dict[str, Any]:
         try:
@@ -183,12 +200,13 @@ class ClusterRegistry(BaseCategoryRegistry[dict[str, Any], ClusterCapabilities])
         source: str,
         namespace: str,
         metadata_extensions: dict[str, Any],
+        identity_version: str,
     ) -> RegistryEntry:
         del capabilities
         entry = construct_registry_entry(
             {
                 "name": name,
-                "version": str(adapter.get("version", "1.0.0")),
+                "version": identity_version,
                 "adapter": adapter,
             },
             BoundaryContext(

@@ -137,7 +137,7 @@ class TestRuntimeErrorIntegration(unittest.TestCase):
     def test_persona_error_has_context_snapshot(self):
         registry = MockProviderRegistry()
         backend = MockProviderBackend(should_fail=True, failure_message="provider down")
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
         executor = PersonaExecutor(registry)
         persona = _persona()
         context = {

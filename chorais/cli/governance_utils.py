@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 from typing import Any, Optional
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 
 
 class GovernanceInspector:

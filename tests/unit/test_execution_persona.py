@@ -42,8 +42,8 @@ class TestExecutionPersonaRegression(unittest.TestCase):
 
     def _make_executor(self, adapter: MockProviderAdapter) -> PersonaExecutor:
         registry = ProviderRegistry()
-        registry.register("openai", adapter)
-        registry.register("azure", adapter)
+        registry.register("openai", adapter, identity_version="1.0")
+        registry.register("azure", adapter, identity_version="1.0")
         return PersonaExecutor(registry)
 
     def test_safe_execution(self):

@@ -256,7 +256,7 @@ class TestBackendResolution(unittest.TestCase):
         """SafetyPipelineRuntime resolves backend via registry_hub.safety.get()."""
         context = self._make_context()
         backend = _DeterministicMockSafetyBackend("resolved_backend")
-        context.registry.safety.register("resolved_backend", backend)
+        context.registry.safety.register("resolved_backend", backend, identity_version="1.0")
 
         runtime = SafetyPipelineRuntime(context)
         resolved = runtime._resolve_backend("resolved_backend")
@@ -397,7 +397,7 @@ class TestEvaluateMethod(unittest.TestCase):
         """evaluate() returns a SafetyResult from backend."""
         context = self._make_context()
         backend = _DeterministicMockSafetyBackend()
-        context.registry.safety.register("test_backend", backend)
+        context.registry.safety.register("test_backend", backend, identity_version="1.0")
 
         config = SafetyPipelineConfig(
             pipeline_name="test_pipeline",
@@ -416,7 +416,7 @@ class TestEvaluateMethod(unittest.TestCase):
         """evaluate() returns violations when backend detects them."""
         context = self._make_context()
         backend = _DeterministicMockSafetyBackend()
-        context.registry.safety.register("test_backend", backend)
+        context.registry.safety.register("test_backend", backend, identity_version="1.0")
 
         config = SafetyPipelineConfig(
             pipeline_name="test_pipeline",
@@ -438,7 +438,7 @@ class TestEvaluateMethod(unittest.TestCase):
         """evaluate() attaches safety metadata to ExecutionContext."""
         context = self._make_context()
         backend = _DeterministicMockSafetyBackend()
-        context.registry.safety.register("test_backend", backend)
+        context.registry.safety.register("test_backend", backend, identity_version="1.0")
 
         config = SafetyPipelineConfig(
             pipeline_name="test_pipeline",
@@ -482,7 +482,7 @@ class TestSeverityThresholdFiltering(unittest.TestCase):
         """Severity threshold 'high' filters out 'low' and 'medium' violations."""
         context = self._make_context()
         backend = _DeterministicMockSafetyBackend()
-        context.registry.safety.register("test_backend", backend)
+        context.registry.safety.register("test_backend", backend, identity_version="1.0")
 
         config = SafetyPipelineConfig(
             pipeline_name="test_pipeline",
@@ -503,7 +503,7 @@ class TestSeverityThresholdFiltering(unittest.TestCase):
         """Severity threshold 'medium' filters out 'low' violations."""
         context = self._make_context()
         backend = _DeterministicMockSafetyBackend()
-        context.registry.safety.register("test_backend", backend)
+        context.registry.safety.register("test_backend", backend, identity_version="1.0")
 
         config = SafetyPipelineConfig(
             pipeline_name="test_pipeline",
@@ -545,7 +545,7 @@ class TestAllowDenyFilters(unittest.TestCase):
         """Deny patterns filter out matching violations."""
         context = self._make_context()
         backend = _DeterministicMockSafetyBackend()
-        context.registry.safety.register("test_backend", backend)
+        context.registry.safety.register("test_backend", backend, identity_version="1.0")
 
         config = SafetyPipelineConfig(
             pipeline_name="test_pipeline",
@@ -566,7 +566,7 @@ class TestAllowDenyFilters(unittest.TestCase):
         """Allow patterns keep only violations matching the pattern."""
         context = self._make_context()
         backend = _DeterministicMockSafetyBackend()
-        context.registry.safety.register("test_backend", backend)
+        context.registry.safety.register("test_backend", backend, identity_version="1.0")
 
         config = SafetyPipelineConfig(
             pipeline_name="test_pipeline",
@@ -611,7 +611,7 @@ class TestEscalationPolicies(unittest.TestCase):
         """Escalation policy 'none' does not force gating."""
         context = self._make_context()
         backend = _DeterministicMockSafetyBackend()
-        context.registry.safety.register("test_backend", backend)
+        context.registry.safety.register("test_backend", backend, identity_version="1.0")
 
         config = SafetyPipelineConfig(
             pipeline_name="test_pipeline",
@@ -630,7 +630,7 @@ class TestEscalationPolicies(unittest.TestCase):
         """Escalation policy 'log' records escalation but doesn't block."""
         context = self._make_context()
         backend = _DeterministicMockSafetyBackend()
-        context.registry.safety.register("test_backend", backend)
+        context.registry.safety.register("test_backend", backend, identity_version="1.0")
 
         config = SafetyPipelineConfig(
             pipeline_name="test_pipeline",
@@ -649,7 +649,7 @@ class TestEscalationPolicies(unittest.TestCase):
         """Escalation policy 'block' gates unsafe results."""
         context = self._make_context()
         backend = _DeterministicMockSafetyBackend()
-        context.registry.safety.register("test_backend", backend)
+        context.registry.safety.register("test_backend", backend, identity_version="1.0")
 
         config = SafetyPipelineConfig(
             pipeline_name="test_pipeline",
@@ -691,7 +691,7 @@ class TestGatingDecisions(unittest.TestCase):
         """check_and_gate() blocks (is_safe=False) when violations remain after filtering."""
         context = self._make_context()
         backend = _DeterministicMockSafetyBackend()
-        context.registry.safety.register("test_backend", backend)
+        context.registry.safety.register("test_backend", backend, identity_version="1.0")
 
         config = SafetyPipelineConfig(
             pipeline_name="test_pipeline",
@@ -710,7 +710,7 @@ class TestGatingDecisions(unittest.TestCase):
         """check_and_gate() allows (is_safe=True) when no violations remain."""
         context = self._make_context()
         backend = _DeterministicMockSafetyBackend()
-        context.registry.safety.register("test_backend", backend)
+        context.registry.safety.register("test_backend", backend, identity_version="1.0")
 
         config = SafetyPipelineConfig(
             pipeline_name="test_pipeline",
@@ -810,7 +810,7 @@ class TestDeterministicViolationOrdering(unittest.TestCase):
         """Violations are ordered by severity (desc) then rule_id (asc)."""
         context = self._make_context()
         backend = _DeterministicMockSafetyBackend()
-        context.registry.safety.register("test_backend", backend)
+        context.registry.safety.register("test_backend", backend, identity_version="1.0")
 
         config = SafetyPipelineConfig(
             pipeline_name="test_pipeline",

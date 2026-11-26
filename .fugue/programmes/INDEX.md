@@ -53,7 +53,22 @@ R-6  **Ownership attribution is by act.** The Fugue corpus deliberately
 
 | Programme | Active tranche | Opened | Opening authority (act + locator) | Charter / work units | State domain |
 |---|---|---|---|---|---|
-| _None. No programme is currently in an active tranche._ | | | | | |
+| **REGISTRY-ARCHITECTURE** (registry-architecture) | **RA-TAX:2** — Registry Taxonomy — ACTIVE (DECOR anchor `DECOR-REGISTRY-ARCHITECTURE.RA-TAX-2`; work streams WS-1 Taxonomy Foundations · WS-2 Family Model & Candidate Inventory · WS-3 Type Model & Vocabulary Reconciliation · WS-4 Taxonomy Specification; deliverables D-5 `registry-taxonomy-v1.md` · D-6 `registry-family-v1.md` · D-7 `registry-type-v1.md`) | 2026-11-25 | **RA-TAX-2-COMMISSION-01** (APPROVED TO OPEN, §16; verbatim: `.fugue/history/REGISTRY-ARCHITECTURE/programme-history/AUTHORITY-RA-TAX-2-COMMISSION-01.md`) + Phase 3 interview grants A1 (pause lifts "None Required" — B1–B9 remain in force) / A2 (verbatim adoption of commission §16) / A3 (EP-7 RESOLVED BY DECISION — taxonomy side of T-8 → RA-TAX:2, API side → RA-API:4, relationships → RA-REL:3, federation → RA-FED:5) (verbatim: `.fugue/history/REGISTRY-ARCHITECTURE/programme-history/AUTHORITY-RA-TAX-2-PHASE-3-OPENING-INTERVIEW.md`) | Charter provenance **TIER-1**: `RA-CORE-1/SUCCESSOR_TRANCHE_CHARTER.md` (DRAFT / NOT APPROVED — verified; consumed as planning evidence only; RA-TAX-2-COMMISSION-01 GOVERNS where different); entry preconditions 6 MET + EP-7 resolved-by-decision; transition confidence 75 MEDIUM; Phase 3A context ACX-T2..T6 carried as non-authoritative hypotheses (FM-M3); programme records `.fugue/history/REGISTRY-ARCHITECTURE/RA-TAX-2/` (`session-log.md` · `DECOR.md` · `TRANCHE_OPEN_SUMMARY.md`) | `.fugue/state/REGISTRY-ARCHITECTURE/` (active-tranche.md · tranche-decor.md · tranche-open-report.md · tranche-map.md)
+_(REGISTRY-ARCHITECTURE returned to OPEN · ACTIVE-TRANCHE at refresh 50
+(2026-11-25, `fugue-tranche-open` Phase 7 R-2 write point under
+RA-TAX-2-COMMISSION-01 + Phase 3 interview grants); it had vacated this
+section at refresh 49 (RA-CORE:1 CLOSED). Its refresh-48 active-tranche
+row is preserved in the refresh-48 log entry below.)_
+_(REGISTRY-ARCHITECTURE vacated this section at refresh 49 (2026-11-25 —
+RA-CORE:1 CLOSED; programme → OPEN · INTER-TRANCHE, see that section).
+Its refresh-48 active-tranche row is preserved in the refresh-48 log
+entry below.)_
+_(REGISTRY-ARCHITECTURE moved to OPEN · ACTIVE-TRANCHE at refresh 48
+(2026-11-25, `fugue-tranche-open` Phase 7 R-2 write point under
+RA-1-COMMISSION-01 + Phase 3A confirmation); it had opened as
+OPEN · INTER-TRANCHE at refresh 47 — that row's by-reference content
+is preserved in this row's authority/charter columns and in the
+refresh-47 log entry below.)_
 _(DEMO-ALIGNMENT moved to OPEN · ACTIVE-TRANCHE at refresh 44 per the combined
 act; it had moved to OPEN · INTER-TRANCHE at refresh 43 following
 AD-AL3-WP3-REVIEW-01. It moved to CLOSED · RETIRED at refresh 46 — see
@@ -73,7 +88,15 @@ preserved verbatim at
 
 | Programme | Inter-tranche posture | Last tranche closure | Authority (act + locator) | Successor posture | State domain |
 |---|---|---|---|---|---|
-| _None. No programme is currently inter-tranche._ | | | | | |
+| _None. No programme is currently between tranches._ | | | | | |
+_(REGISTRY-ARCHITECTURE returned to OPEN · INTER-TRANCHE at refresh 49
+(2026-11-25 — RA-CORE:1 closure transition; row written by the
+state-changing act per R-2). It had vacated this section at refresh 48
+(RA-CORE:1 opened); the refresh-47 inter-tranche row is preserved in the
+refresh-47 log entry below. The refresh-49 inter-tranche row was vacated
+at refresh 50 (RA-TAX:2 opened); its by-reference content — closure
+chain, successor posture, ratified-outputs inventory — is preserved in
+the refresh-49 and refresh-50 log entries below.)_
 _(ALPHA-DEMO moved to CLOSED · RETIRED at refresh 45 (2026-11-25,
 AD-ALPHA-DEMO-PROGRAMME-REVIEW-01). The 2026-11-22 inter-tranche row —
 seeded pre-tranche and stale through the programme's full life — was
@@ -135,12 +158,120 @@ retirement records (2026-10-14) held in place.
 
 ## Programme count and last registry verification
 
-- Programmes tracked: 9 (ADR-GOV, ALPHA-DEMO, DEMO-ALIGNMENT, FM-M5, FM-M6, ECOS, HITL-3, Strategic Review Programme, ADR-SKILLS)
-- Seeded / verified against state domains: 2026-11-03 (FM-M5-APPLICATION-02); ECOS row re-verified 2026-11-22 (refresh 40 — REG-2026-11-R1) and moved to OPEN · DORMANT at refresh 41 (2026-11-22, CT-1 reconciliation; dormancy marker `.fugue/state/ecos/programme-dormancy.md`); ALPHA-DEMO seeded from `.fugue/state/ALPHA-DEMO/` 2026-11-22 (refresh 41); DEMO-ALIGNMENT row re-verified against its state domain and moved to CLOSED · RETIRED 2026-11-25 (refresh 46 — AD-DEMO-ALIGNMENT-PROGRAMME-REVIEW-01)
+- Programmes tracked: 10 (ADR-GOV, ALPHA-DEMO, DEMO-ALIGNMENT, FM-M5, FM-M6, ECOS, HITL-3, Strategic Review Programme, ADR-SKILLS, REGISTRY-ARCHITECTURE)
+- Seeded / verified against state domains: 2026-11-03 (FM-M5-APPLICATION-02); ECOS row re-verified 2026-11-22 (refresh 40 — REG-2026-11-R1) and moved to OPEN · DORMANT at refresh 41 (2026-11-22, CT-1 reconciliation; dormancy marker `.fugue/state/ecos/programme-dormancy.md`); ALPHA-DEMO seeded from `.fugue/state/ALPHA-DEMO/` 2026-11-22 (refresh 41); DEMO-ALIGNMENT row re-verified against its state domain and moved to CLOSED · RETIRED 2026-11-25 (refresh 46 — AD-DEMO-ALIGNMENT-PROGRAMME-REVIEW-01); REGISTRY-ARCHITECTURE row re-verified against its state domain and moved to OPEN · ACTIVE-TRANCHE 2026-11-25 (refresh 48 — RA-CORE:1 opened); REGISTRY-ARCHITECTURE row re-verified against its state domain and moved to OPEN · INTER-TRANCHE 2026-11-25 (refresh 49 — RA-CORE:1 closed); REGISTRY-ARCHITECTURE row re-verified against its state domain and moved to OPEN · ACTIVE-TRANCHE 2026-11-25 (refresh 50 — RA-TAX:2 opened)
 - Refresh triggers: any act under R-2; any consumer-flagged contradiction (R-4)
 
 ## Refresh log
 
+- **2026-11-25 (refresh 50 — REGISTRY-ARCHITECTURE → OPEN · ACTIVE-TRANCHE;
+  RA-TAX:2 opened).** RA-TAX:2 (Registry Taxonomy), the second tranche of
+  REGISTRY-ARCHITECTURE, opened under **RA-TAX-2-COMMISSION-01**
+  (APPROVED TO OPEN, §16; verbatim:
+  `.fugue/history/REGISTRY-ARCHITECTURE/programme-history/`
+  `AUTHORITY-RA-TAX-2-COMMISSION-01.md`), confirmed by the RA-TAX:2 Phase 3
+  opening interview response (interview COMPLETE; grants A1 pause lifts
+  "None Required" — B1–B9 remain in force; A2 verbatim adoption of
+  commission §16; A3 EP-7 RESOLVED BY DECISION — taxonomy side of T-8 →
+  RA-TAX:2, API side → RA-API:4, relationships → RA-REL:3, federation →
+  RA-FED:5; rulings R-TAX-1..R-TAX-6 APPROVED; personnel Tech
+  Lead=Authority, Executor=ZED, Mode=REGISTRY-ARCHITECTURE Governance +
+  Corpus Reuse + Taxonomy Specification; verbatim:
+  `AUTHORITY-RA-TAX-2-PHASE-3-OPENING-INTERVIEW.md`, same directory;
+  Phase 3A context ACX-T2..T6 non-authoritative under FM-M3:
+  `AUTHORITY-RA-TAX-2-PHASE-3A-CONTEXT.md`). Opening performed by
+  `fugue-tranche-open` v1.9: charter provenance TIER-1
+  (`RA-CORE-1/SUCCESSOR_TRANCHE_CHARTER.md` DRAFT / NOT APPROVED —
+  verified; planning evidence only; commission governs where different);
+  entry preconditions 6 MET + EP-7 resolved-by-decision; DECOR anchor
+  `DECOR-REGISTRY-ARCHITECTURE.RA-TAX-2` activated with rulings
+  R-TAX-1..R-TAX-6; work streams WS-1..WS-4 (Taxonomy Foundations /
+  Family Model & Candidate Inventory / Type Model & Vocabulary
+  Reconciliation / Taxonomy Specification); deliverables D-5..D-7;
+  transition confidence 75 MEDIUM. Programme records:
+  `.fugue/history/REGISTRY-ARCHITECTURE/RA-TAX-2/` (`session-log.md`,
+  `DECOR.md`, `TRANCHE_OPEN_SUMMARY.md`); working state:
+  `active-tranche.md`, `tranche-decor.md`, `tranche-open-report.md` plus
+  updated `tranche-map.md` (RA-TAX:2 → OPENED); results
+  `tests/results/REGISTRY-ARCHITECTURE/RA-TAX-2/`. Startup artefacts
+  (`startup-report.md`, `initial-decor.md`) session-scoped, untouched.
+  Known drift carried as observation (never silently corrected):
+  `programme-charter.md` §1/§7 and `programme-map.md` still show stale
+  RA-CORE:1 status text. Next authority event: tranche work (WS-1) per
+  the ratified DECOR; first deliverable expected
+  `registry-taxonomy-v1.md` via WS-1..WS-4. Row written by the
+  state-changing act per R-2. Programme count unchanged (10).
+- **2026-11-25 (refresh 49 — REGISTRY-ARCHITECTURE → OPEN · INTER-TRANCHE;
+  RA-CORE:1 closed).** RA-CORE:1 (Registry Core) closed under
+  **AD-RA-CORE-1-REVIEW-01** (EFFECTUAL UPON ISSUE; §7: "RA-CORE:1
+  COMPLETE … The tranche shall move to CLOSED upon closure-transition
+  execution"; verbatim: `programme-history/`
+  `AUTHORITY-AD-RA-CORE-1-REVIEW-01.md`). Closure transition executed by
+  `fugue-tranche-closure` v1.1 after `fugue-reconcile` v1.3
+  (reconciliation: 12 RECORDED / 0 PARTIAL / 0 UNRECORDED / 0 UNDECLARED /
+  15 DEFERRED — all routed to evidence-backed destinations, 0 UNKNOWN;
+  confidence 45 MODERATE, decoupled from closure authority). Closure
+  evidence package: `ratification-record.md` (compilation of AD-WS1 /
+  AD-WS2 / AD-RA-CORE-1-REVIEW-01 acceptance effects),
+  `RA-CORE-1-CAPABILITY-ASSESSMENT.md` (capability DEMONSTRATED — four
+  ratified specifications; nothing Operational / Production Proven),
+  state evidence preserved verbatim (`RA-CORE-1/state/`, 7 artefacts),
+  `closure-record.md` (Authorised Objective YES / Programme Vision
+  PARTIAL — 4 of 12 CC-2 artefacts; CC-3 FOUNDATION ESTABLISHED),
+  `SUCCESSOR_INPUTS.md`, `SUCCESSOR_TRANCHE_CHARTER.md` (DRAFT /
+  NOT APPROVED — proposes RA-TAX:2), `TRANCHE_CLOSE_SUMMARY.md` (FM-M1),
+  `TRANCHE_CLOSURE_REPORT.md`. Session log §1–§13; DECOR.md protected on
+  closure. Working state retired: only `tranche-map.md` (RA-CORE:1 →
+  CLOSED), `prior-tranche.md`, and programme-level artefacts remain in
+  `.fugue/state/REGISTRY-ARCHITECTURE/`. Successor posture: RA-TAX:2
+  READY TO CHARTER (AD-RA-CORE-1-REVIEW-01 §8; §10 directs
+  RA-TAX-2-COMMISSION-01 preparation). Next authority event:
+  RA-TAX-2-COMMISSION-01. Row written by the state-changing act per R-2.
+  Programme count unchanged (10).
+- **2026-11-25 (refresh 48 — REGISTRY-ARCHITECTURE → OPEN · ACTIVE-TRANCHE;
+  RA-CORE:1 opened).** RA-CORE:1 (Registry Core), the first tranche of
+  REGISTRY-ARCHITECTURE, opened under **RA-1-COMMISSION-01** (APPROVED TO
+  OPEN; verbatim:
+  `.fugue/history/REGISTRY-ARCHITECTURE/programme-history/`
+  `AUTHORITY-RA-1-COMMISSION-01.md`), confirmed by the RA-CORE:1 Phase 3A
+  response (interview COMPLETE; personnel Tech Lead=Authority,
+  Executor=ZED, Mode=REGISTRY-ARCHITECTURE Governance + Corpus Review +
+  Architecture Extraction; verbatim:
+  `AUTHORITY-RA-CORE-1-PHASE-3A-CONFIRMATION.md`, same directory). Opening
+  performed by `fugue-tranche-open` v1.9: charter provenance TIER-2
+  (commission + programme-charter.md §7/§9); 12/12 entry preconditions MET
+  (no A1 lifts or A3 decisions required); DECOR anchor
+  `DECOR-REGISTRY-ARCHITECTURE.RA-CORE-1` activated with rulings R-1..R-4;
+  transition confidence 50 (MEDIUM). Programme records:
+  `.fugue/history/REGISTRY-ARCHITECTURE/RA-CORE-1/` (`session-log.md`,
+  `DECOR.md`, `TRANCHE_OPEN_SUMMARY.md`); working state:
+  `active-tranche.md`, `tranche-decor.md`, `tranche-open-report.md` plus
+  updated `tranche-map.md` ([>] ACTIVE); results
+  `tests/results/REGISTRY-ARCHITECTURE/RA-CORE-1/`. Next authority event:
+  RA-CORE:1 Review Determination. Row written by the state-changing act
+  per R-2. Programme count unchanged (10).
+- **2026-11-25 (refresh 47 — REGISTRY-ARCHITECTURE programme open).**
+  REGISTRY-ARCHITECTURE opened as an **architecture specification programme**
+  (canonical registry architecture; no implementation) under the opening
+  authority determination **AD-REGISTRY-ARCHITECTURE-OPEN-01** (APPROVED TO
+  OPEN; verbatim: `.fugue/history/REGISTRY-ARCHITECTURE/programme-history/`
+  `AUTHORITY-AD-REGISTRY-ARCHITECTURE-OPEN-01.md`), consummating the FCQR
+  recorded next authority event (readiness READY per ratified
+  AD-FCQR-CYCLE-CLOSE-01). Phase 7 of `programme-open` approved with
+  amendments by disposition **AD-REGISTRY-ARCHITECTURE-A1** (verbatim:
+  `AUTHORITY-AD-REGISTRY-ARCHITECTURE-A1.md`, same directory): A1 new CC-3
+  (Logical Registry Surface), A2 CC-6 (Registry Families), A3 CC-7
+  (Compliance Model), A4 successor-posture wording, A5 RA-CORE:1 corpus
+  review deliverable, A6 FCQR-not-inherited-debt clarification; plus tranche
+  designators RA-CORE:1..RA-FED:5, tranche artefact lists, REVISED COMPLETION
+  MODEL (CC-1..CC-7, all UNSATISFIED at opening), and the programme guiding
+  statement. Programme records: `programme-charter.md`,
+  `programme-completion-model.md`, `programme-debt-register.md`,
+  `programme-map.md` at `.fugue/history/REGISTRY-ARCHITECTURE/`; working
+  state: `programme-inputs.md`, `tranche-map.md`, `programme-open-report.md`
+  at `.fugue/state/REGISTRY-ARCHITECTURE/`. No tranche opened; next
+  authority event **RA-1 COMMISSION**. Row written by the open itself per
+  R-2. Programme count updated 9 → 10.
 - **2026-11-25 (refresh 46 — DEMO-ALIGNMENT moved OPEN · ACTIVE-TRANCHE →
 CLOSED · RETIRED).** Discharged by the state-changing act itself (R-2):
 programme review determination **AD-DEMO-ALIGNMENT-PROGRAMME-REVIEW-01**

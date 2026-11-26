@@ -60,7 +60,7 @@ def test_canonical_conformance_hash_is_present_and_authoritative() -> None:
 
     assert summary["canonical_conformance_hash_present"] is True
     assert summary["canonical_conformance_hash_status"] == "pass"
-    assert summary["hash"] == "102a06188a0111241394bc2d48d9cb29ed3bdfca39a61967037fe1abe905c566"
+    assert summary["hash"] == "74a32e309426c2bd707cbbb6a758246f2ca92401575fbdff99e1779288f77839"
     assert summary["canonical_conformance_hash"]["conformance_hash"] == "4253aa8c08db15ea315fb522346d292bc60b045aae665145eb2e57a7608344e9"
 
 

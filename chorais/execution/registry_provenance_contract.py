@@ -49,7 +49,7 @@ class RegistryProvenanceSource:
     source_type: str
     source_uri: Optional[str] = None
     loader_context: Mapping[str, Any] = field(default_factory=dict)
-    discovery_context: Mapping[str, Any] = field(default_factory=dict)
+    admission_context: Mapping[str, Any] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -118,7 +118,7 @@ class RegistryProvenance:
     provenance_hash: Optional[str] = None
     timestamp: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
     loader_context: Mapping[str, Any] = field(default_factory=dict)
-    discovery_context: Mapping[str, Any] = field(default_factory=dict)
+    admission_context: Mapping[str, Any] = field(default_factory=dict)
 
     def canonical_payload(self) -> dict[str, Any]:
         """Return canonical payload with deterministic field normalization."""
@@ -157,7 +157,7 @@ class RegistryProvenance:
         source_type: str,
         source_uri: Optional[str] = None,
         loader_context: Optional[Mapping[str, Any]] = None,
-        discovery_context: Optional[Mapping[str, Any]] = None,
+        admission_context: Optional[Mapping[str, Any]] = None,
     ) -> RegistryProvenance:
         """Migration boundary for provenance-less legacy entries."""
 
@@ -171,7 +171,7 @@ class RegistryProvenance:
             signature_status=RegistryProvenanceSignatureStatus.UNSIGNED,
             tamper_status=RegistryProvenanceTamperStatus.CLEAR,
             loader_context=dict(loader_context or {}),
-            discovery_context=dict(discovery_context or {}),
+            admission_context=dict(admission_context or {}),
         )
 
 
@@ -216,7 +216,7 @@ def merge_registry_provenance(
         provenance_hash=None,
         timestamp=overlay.timestamp,
         loader_context={**dict(base.loader_context), **dict(overlay.loader_context)},
-        discovery_context={**dict(base.discovery_context), **dict(overlay.discovery_context)},
+        admission_context={**dict(base.admission_context), **dict(overlay.admission_context)},
     ).with_computed_hash()
 
 

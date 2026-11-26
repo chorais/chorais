@@ -149,6 +149,10 @@ def _generate_default_scena(file_ir) -> ScenaIR:
     chorus_version = chorus_ir.version
     
     # Generate a default scena that delegates to the chorus
+    # SF-9 (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §6, RECLASSIFIED):
+    # this version literal belongs to a generated bootstrap artifact, not a
+    # loaded declaration — it does not participate in canonical registry
+    # identity formation (generated-content metadata).
     default_scena = ScenaIR(
         name="DefaultScena",
         version="1.0",

@@ -27,7 +27,7 @@ RegistryTamperStatus = MODULE.RegistryTamperStatus
 RegistryTrustLevel = MODULE.RegistryTrustLevel
 UnsignedEntryMigrationPolicy = MODULE.UnsignedEntryMigrationPolicy
 
-run_loader_discovery_security_gate = MODULE.run_loader_discovery_security_gate
+run_loader_admission_security_gate = MODULE.run_loader_admission_security_gate
 validate_registry_security_metadata = MODULE.validate_registry_security_metadata
 
 
@@ -121,7 +121,7 @@ class TestSecurityGateContract(unittest.TestCase):
         )
 
     def _run(self, gate_input: RegistrySecurityGateInput, signature_status: RegistrySignatureStatus = RegistrySignatureStatus.VERIFIED):
-        return run_loader_discovery_security_gate(
+        return run_loader_admission_security_gate(
             gate_input=gate_input,
             signature_verifier=_SignatureVerifier(True, signature_status),
             tamper_detector=_TamperDetector(),
@@ -140,7 +140,7 @@ class TestSecurityGateContract(unittest.TestCase):
         self.assertEqual(len(result.security_metadata.verification_chain), 8)
 
     def test_rejects_on_tamper_detected(self) -> None:
-        result = run_loader_discovery_security_gate(
+        result = run_loader_admission_security_gate(
             gate_input=self._default_input(),
             signature_verifier=_SignatureVerifier(True, RegistrySignatureStatus.VERIFIED),
             tamper_detector=_TamperDetector(True, RegistryTamperStatus.DETECTED, "tamper_detection_failure"),
@@ -159,7 +159,7 @@ class TestSecurityGateContract(unittest.TestCase):
         gate_input = RegistrySecurityGateInput(
             **{**gate_input.__dict__, "provenance": {"migration_marker": "x6.3_unsigned_legacy_migration"}}
         )
-        result = run_loader_discovery_security_gate(
+        result = run_loader_admission_security_gate(
             gate_input=gate_input,
             signature_verifier=_SignatureVerifier(False, RegistrySignatureStatus.MISSING, "signature_failure"),
             tamper_detector=_TamperDetector(),

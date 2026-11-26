@@ -1,0 +1,293 @@
+{
+  "entries_by_namespace": {
+    "stdlib": [
+      {
+        "category": "clusters",
+        "governance_posture": "canonical",
+        "key": "Arbiter@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "Arbiter",
+        "version": "1.0"
+      },
+      {
+        "category": "clusters",
+        "governance_posture": "canonical",
+        "key": "DivergentExplorer@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "DivergentExplorer",
+        "version": "1.0"
+      },
+      {
+        "category": "clusters",
+        "governance_posture": "canonical",
+        "key": "Mediator@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "Mediator",
+        "version": "1.0"
+      },
+      {
+        "category": "clusters",
+        "governance_posture": "canonical",
+        "key": "OutcomeReviewer@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "OutcomeReviewer",
+        "version": "1.0"
+      },
+      {
+        "category": "clusters",
+        "governance_posture": "canonical",
+        "key": "Synthesiser@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "Synthesiser",
+        "version": "1.0"
+      },
+      {
+        "category": "personas",
+        "governance_posture": "canonical",
+        "key": "adversarial.AdversarialCritic@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "adversarial.AdversarialCritic",
+        "version": "1.0"
+      },
+      {
+        "category": "personas",
+        "governance_posture": "canonical",
+        "key": "adversarial.ChaosMonkey@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "adversarial.ChaosMonkey",
+        "version": "1.0"
+      },
+      {
+        "category": "personas",
+        "governance_posture": "canonical",
+        "key": "adversarial.DevilsAdvocate@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "adversarial.DevilsAdvocate",
+        "version": "1.0"
+      },
+      {
+        "category": "personas",
+        "governance_posture": "canonical",
+        "key": "adversarial.RedTeamOperator@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "adversarial.RedTeamOperator",
+        "version": "1.0"
+      },
+      {
+        "category": "personas",
+        "governance_posture": "canonical",
+        "key": "core.Analyst@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "core.Analyst",
+        "version": "1.0"
+      },
+      {
+        "category": "personas",
+        "governance_posture": "canonical",
+        "key": "core.Creative@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "core.Creative",
+        "version": "1.0"
+      },
+      {
+        "category": "personas",
+        "governance_posture": "canonical",
+        "key": "core.Ethicist@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "core.Ethicist",
+        "version": "1.0"
+      },
+      {
+        "category": "personas",
+        "governance_posture": "canonical",
+        "key": "core.Researcher@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "core.Researcher",
+        "version": "1.0"
+      },
+      {
+        "category": "personas",
+        "governance_posture": "canonical",
+        "key": "core.SafetyOfficer@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "core.SafetyOfficer",
+        "version": "1.0"
+      },
+      {
+        "category": "personas",
+        "governance_posture": "canonical",
+        "key": "core.Strategist@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "core.Strategist",
+        "version": "1.0"
+      },
+      {
+        "category": "personas",
+        "governance_posture": "canonical",
+        "key": "specialists.Critic@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "specialists.Critic",
+        "version": "1.0"
+      },
+      {
+        "category": "personas",
+        "governance_posture": "canonical",
+        "key": "specialists.Engineer@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "specialists.Engineer",
+        "version": "1.0"
+      },
+      {
+        "category": "personas",
+        "governance_posture": "canonical",
+        "key": "specialists.Historian@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "specialists.Historian",
+        "version": "1.0"
+      },
+      {
+        "category": "personas",
+        "governance_posture": "canonical",
+        "key": "specialists.Librarian@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "specialists.Librarian",
+        "version": "1.0"
+      },
+      {
+        "category": "personas",
+        "governance_posture": "canonical",
+        "key": "specialists.Linguist@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "specialists.Linguist",
+        "version": "1.0"
+      },
+      {
+        "category": "personas",
+        "governance_posture": "canonical",
+        "key": "specialists.Optimiser@1.0",
+        "metadata": {
+          "source": "stdlib"
+        },
+        "namespace": "stdlib",
+        "provenance_hash": "",
+        "type_name": "specialists.Optimiser",
+        "version": "1.0"
+      }
+    ]
+  },
+  "registry_type": "local",
+  "summary": {
+    "by_category": {
+      "clusters": 5,
+      "personas": 16
+    },
+    "by_namespace": {
+      "stdlib": 21
+    },
+    "by_type": {
+      "Arbiter": 1,
+      "DivergentExplorer": 1,
+      "Mediator": 1,
+      "OutcomeReviewer": 1,
+      "Synthesiser": 1,
+      "adversarial.AdversarialCritic": 1,
+      "adversarial.ChaosMonkey": 1,
+      "adversarial.DevilsAdvocate": 1,
+      "adversarial.RedTeamOperator": 1,
+      "core.Analyst": 1,
+      "core.Creative": 1,
+      "core.Ethicist": 1,
+      "core.Researcher": 1,
+      "core.SafetyOfficer": 1,
+      "core.Strategist": 1,
+      "specialists.Critic": 1,
+      "specialists.Engineer": 1,
+      "specialists.Historian": 1,
+      "specialists.Librarian": 1,
+      "specialists.Linguist": 1,
+      "specialists.Optimiser": 1
+    },
+    "total_entries": 21
+  },
+  "total_entries": 21
+}

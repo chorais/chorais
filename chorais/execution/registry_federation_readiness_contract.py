@@ -217,7 +217,7 @@ def build_default_registry_federation_metadata() -> RegistryFederationMetadata:
             "no_local_precedence_bypass",
             "admissibility_must_hold",
             "effective_ir_contract_preserved",
-            "loader_discovery_contract_preserved",
+            "loader_admission_contract_preserved",
         ),
         deterministic_replay_safe=True,
         backward_compatible_non_federated=True,

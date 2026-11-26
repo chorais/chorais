@@ -164,12 +164,16 @@ class TestGovernanceFixtureSemanticsX577(unittest.TestCase):
         registry.profiles["workspace@1.0"] = ProfileDefinitionIR(name="workspace", version="1.0")
         registry.profiles["scena@1.0"] = ProfileDefinitionIR(name="scena", version="1.0")
         persona = file_ir.personas["PersonaDefault@1.0"]
-        registry.register_persona("PersonaDefault@1.0", persona, __import__("pathlib").Path("fixture.chord"))
+        registry.register_persona("PersonaDefault@1.0", persona, __import__("pathlib").Path("workspace/fixture.chord"))
 
-        registry.merge_registry_overlay("workspace", {"default_profile": StringIR("workspace@1.0")})
+        registry.merge_registry_overlay(
+            "workspace", {"default_profile": StringIR("workspace@1.0")}, identity_version="1.0.0"
+        )
         self.assertEqual(registry.personas["PersonaDefault@1.0"].profile_refs, ["workspace@1.0"])
 
-        registry.merge_registry_overlay("scena", {"default_profile": StringIR("scena@1.0")})
+        registry.merge_registry_overlay(
+            "scena", {"default_profile": StringIR("scena@1.0")}, identity_version="1.0.0"
+        )
         self.assertEqual(registry.personas["PersonaDefault@1.0"].profile_refs, ["scena@1.0"])
 
     def test_hard_stop_no_partial_ir_and_no_partial_registry_entry(self) -> None:
@@ -188,7 +192,7 @@ class TestGovernanceFixtureSemanticsX577(unittest.TestCase):
             registry.register_persona(
                 "PersonaDefault@1.0",
                 build_success_file_ir().personas["PersonaDefault@1.0"],
-                __import__("pathlib").Path("fixture.chord"),
+                __import__("pathlib").Path("workspace/fixture.chord"),
             )
         self.assertNotIn("PersonaDefault@1.0", registry.personas)
 

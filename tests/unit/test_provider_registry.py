@@ -215,7 +215,7 @@ class TestProviderRegistry(unittest.TestCase):
 
         registry = MockProviderRegistry()
         backend = MockProviderBackend(response={"executed": True})
-        registry.register_backend("test_provider", backend)
+        registry.register_backend("test_provider", backend, identity_version="1.0")
 
         retrieved = registry.get_backend("test_provider")
         self.assertIs(retrieved, backend)
@@ -246,8 +246,8 @@ class TestProviderRegistry(unittest.TestCase):
         """Test realistic registry scenario."""
 
         registry = MockProviderRegistry()
-        registry.register_backend("openai", MockProviderBackend(side_effect=lambda model, _args, _ctx: {"model": model, "status": "success"}))
-        registry.register_backend("anthropic", MockProviderBackend(side_effect=lambda model, _args, _ctx: {"model": model, "status": "success"}))
+        registry.register_backend("openai", MockProviderBackend(side_effect=lambda model, _args, _ctx: {"model": model, "status": "success"}), identity_version="1.0")
+        registry.register_backend("anthropic", MockProviderBackend(side_effect=lambda model, _args, _ctx: {"model": model, "status": "success"}), identity_version="1.0")
         registry.register_persona_payload("analyst", "v1", {"role": "data-analyst"})
         registry.register_persona_payload("developer", "v1", {"role": "developer"})
         registry.register_cluster_payload("prod", "v1", {"tier": "production"})

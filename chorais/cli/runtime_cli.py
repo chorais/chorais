@@ -150,16 +150,18 @@ def build_runtime_hub() -> RuntimeRegistryHub:
     """
     providers = ProviderRegistry()
     for name in ("openai-gpt4", "google"):
-        providers.register_backend(name, _CliProviderBackend())
+        # PC-2 fail-closed versioning (ADR-0151): CLI-registered backends
+        # declare their identity version explicitly; keys are preserved.
+        providers.register_backend(name, _CliProviderBackend(), identity_version="1.0")
 
     memory = MemoryRegistry()
-    memory.register("default", _CliMemoryBackend())
+    memory.register("default", _CliMemoryBackend(), identity_version="1.0")
 
     personas = PersonaRegistry()
     personas.register("Analyst@1.0", {"name": "Analyst", "version": "1.0"})
 
     safety = SafetyRegistry()
-    safety.register("default", _CliSafetyAdapter())
+    safety.register("default", _CliSafetyAdapter(), identity_version="1.0")
 
     return RuntimeRegistryHub(
         providers=providers,

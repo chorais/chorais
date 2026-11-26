@@ -175,7 +175,7 @@ class TestG1ProviderAdmission:
                 metadata_extensions=_provider_metadata(
                     configuration_requirements={"required": ["base_url"], "optional": ["model"]},
                 ),
-            )
+             identity_version="1.0")
         assert "fc003b-incomplete" not in hub.providers.list_providers()
 
     def test_required_configuration_present_admits_with_redacted_outcome(self) -> None:
@@ -186,7 +186,7 @@ class TestG1ProviderAdmission:
             metadata_extensions=_provider_metadata(
                 configuration_requirements={"required": ["base_url"], "optional": ["model"]},
             ),
-        )
+         identity_version="1.0")
         admission = _entry_metadata(hub.providers, "fc003b-configured")["configuration_admission"]
         assert admission["status"] == "admitted"
         assert admission["required_declared"] == ["base_url"]
@@ -218,7 +218,7 @@ class TestG1ProviderAdmission:
                     "optional": ["model"],
                 },
             ),
-        )
+         identity_version="1.0")
         admission = _entry_metadata(hub.providers, "fc003b-undeclared")["configuration_admission"]
         assert admission["status"] == "admitted_with_warnings"
         assert admission["undeclared_values"] == ["extra_undeclared"]
@@ -245,7 +245,7 @@ class TestG1ProviderAdmission:
             "fc003b-plain",
             _ConfiguredBackend(base_url="http://localhost:9/v1"),
             metadata_extensions=_provider_metadata(),
-        )
+         identity_version="1.0")
         entry = _entry_metadata(hub.providers, "fc003b-plain")
         assert "configuration_admission" not in entry
         assert "configuration_requirements" not in entry
@@ -268,7 +268,7 @@ class TestG1MemoryAdmission:
                     "security_contract": {"trust_level": "low"},
                     "configuration_requirements": {"required": ["db_path"]},
                 },
-            )
+             identity_version="1.0")
         admission = _entry_metadata(hub.memory, "fc003b-sqlite-admitted")["configuration_admission"]
         assert admission["status"] == "admitted"
         assert admission["required_satisfied"] == ["db_path"]
@@ -284,7 +284,7 @@ class TestG1MemoryAdmission:
                     "security_contract": {"trust_level": "low"},
                     "configuration_requirements": {"required": ["db_path"]},
                 },
-            )
+             identity_version="1.0")
         assert "fc003b-sqlite-incomplete" not in hub.memory.list_backends()
 
 
@@ -317,8 +317,8 @@ class TestG2AIConfigurationConsumption:
             return {"response": "fc003b-ok", "done": True}
 
         register_ollama_production_provider(
-            hub.providers, PROVIDER, OLLAMA_ENDPOINT, poster=_recording_poster
-        )
+            hub.providers, PROVIDER, OLLAMA_ENDPOINT, poster=_recording_poster,
+    identity_version="1.0",)
 
         scena, declarations = self._hydrate_declarations(hub)
 
@@ -355,8 +355,8 @@ class TestG2AIConfigurationConsumption:
             return {"response": "fc003b-ok"}
 
         register_ollama_production_provider(
-            hub.providers, PROVIDER, OLLAMA_ENDPOINT, poster=_poster
-        )
+            hub.providers, PROVIDER, OLLAMA_ENDPOINT, poster=_poster,
+    identity_version="1.0",)
         _, declarations_a = self._hydrate_declarations(hub)
         _, declarations_b = self._hydrate_declarations(hub)
         assert declarations_a == declarations_b
@@ -482,7 +482,7 @@ class TestG2MemoryConfigurationConsumption:
                     },
                     "configuration_requirements": {"required": ["db_path"]},
                 },
-            )
+             identity_version="1.0")
 
             executor = ScenaExecutor(hub)
             context = executor._coerce_context(
@@ -545,7 +545,7 @@ class TestG2MemoryConfigurationConsumption:
 
         hub = build_runtime_hub()
         backend = _AdapterStyleBackend()
-        hub.memory.register("fc003b-adapter", backend)
+        hub.memory.register("fc003b-adapter", backend, identity_version="1.0")
 
         executor = ScenaExecutor(hub)
         context = executor._coerce_context({"memory_backend": "fc003b-adapter"})

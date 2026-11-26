@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from chorais.execution.hub import RuntimeRegistryHub
-from chorais.execution.discovery import _build_scena_metadata_extensions
+from chorais.execution.admission import _build_scena_metadata_extensions
 from chorais.governor.models import (
     ConcurrencyLimit,
     GovernorBackendCapabilities,
@@ -189,27 +189,28 @@ def build_deterministic_registry_fixture() -> DeterministicRegistryFixture:
     """Build a deterministic runtime registry hub used across X.4.9 tests."""
 
     providers = ProviderRegistry()
-    providers.register_backend("mock-provider", DeterministicProviderBackend())
+    providers.register_backend("mock-provider", DeterministicProviderBackend(), identity_version="1.0")
     _normalize_registry_entry_timestamps(providers)
 
     memory = MemoryRegistry()
-    memory.register("mock-memory", DeterministicMemoryBackend())
+    memory.register("mock-memory", DeterministicMemoryBackend(), identity_version="1.0")
     _normalize_registry_entry_timestamps(memory)
 
     safety = SafetyRegistry()
-    safety.register_backend("mock-safety", DeterministicSafetyBackend())
+    safety.register_backend("mock-safety", DeterministicSafetyBackend(), identity_version="1.0")
     _normalize_registry_entry_timestamps(safety)
 
     governors = GovernorRegistry()
-    governors.register_backend("mock-governor", DeterministicGovernorBackend())
+    governors.register_backend("mock-governor", DeterministicGovernorBackend(), identity_version="1.0")
 
     ingress = IngressRegistry()
-    ingress.register_backend("mock-ingress", DeterministicIngressBackend())
+    ingress.register_backend("mock-ingress", DeterministicIngressBackend(), identity_version="1.0")
 
     scenas = ScenaRegistry()
     run_id = "MainScena"
     scena_config = ScenaConfig(
         run_id=run_id,
+        version="1.0.0",
         assembly_id="Assembly@Test",
         parameters_hash="deterministic-fixture",
         created_at=datetime(2026, 1, 1, tzinfo=timezone.utc),

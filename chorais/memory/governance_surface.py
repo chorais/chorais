@@ -1229,7 +1229,10 @@ class MemoryRegistryProjection:
         descriptors: list[ProviderDescriptor] = []
         for name in self._registry.list_backends():
             kind = self._registry.backend_kind(name) or "unknown"
-            version = "1.0.0"
+            # PC-2 fail-closed versioning (ADR-0151): the declared version is
+            # used when the entry exists; otherwise the descriptor carries a
+            # labelled "unknown" — no fabricated version string.
+            version = "unknown"
             try:
                 entry = self._registry.get_entry(name)
                 raw_version = getattr(entry, "version", None)
@@ -1240,7 +1243,7 @@ class MemoryRegistryProjection:
                         f"{raw_version.major}.{raw_version.minor}.{raw_version.patch}"
                     )
             except MemoryRegistryError:
-                version = "1.0.0"
+                version = "unknown"
             adapter = self._registry.get(name)
             if hasattr(adapter, "capabilities"):
                 descriptor = describe_provider(

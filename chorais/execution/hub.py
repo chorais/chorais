@@ -69,8 +69,8 @@ from chorais.registry_entry_boundary_adapter import (
     record_boundary_diagnostics,
     validate_registry_entry,
 )
-from chorais.discovery_security_gate import (
-    run_loader_discovery_security_gate_authoritative,
+from chorais.admission_security_gate import (
+    run_loader_admission_security_gate_authoritative,
     record_security_diagnostics,
 )
 from chorais.execution.precedence_engine import (
@@ -478,6 +478,7 @@ class RuntimeRegistryHub:
             category=category,
             name=name,
             namespace=entry.namespace,
+            version=str(entry.version),
             adapter=entry.adapter_config.get("adapter"),
             metadata_extensions=entry.metadata_extensions,
         )
@@ -838,7 +839,7 @@ class RuntimeRegistryHub:
                 and category in {"pipes", "pipe_chains", "scenas", "workspace"}
             ):
                 # P1-Infra provider-adapter + loader/pipe remediation: defer
-                # loader/discovery registry-resolution denies to explicit
+                # loader/admission registry-resolution denies to explicit
                 # category hooks to avoid premature gating drift.
                 return result, trace
             if (
@@ -2402,6 +2403,14 @@ class RuntimeRegistryHub:
     def governors(self) -> RuntimeRegistry:
         return self.get_registry("governors")
 
+    def resolve_ingress_backend(self, name: str) -> Any:
+        """Pure-delegation facade: resolve an ingress backend by name."""
+        return self.ingress.get(name)
+
+    def resolve_governor_backend(self, name: str) -> Any:
+        """Pure-delegation facade: resolve a governor backend by name."""
+        return self.governors.get(name)
+
     def categories(self) -> list[str]:
         """Return all available registry categories, including plugin-injected ones."""
         registries = object.__getattribute__(self, "_registries")
@@ -2874,12 +2883,12 @@ class RuntimeRegistryHub:
                 if isinstance(federation_contract, dict):
                     object.__getattribute__(self, "federation_metadata")[metadata_key] = dict(federation_contract)
 
-                gate_result = run_loader_discovery_security_gate_authoritative(
+                gate_result = run_loader_admission_security_gate_authoritative(
                     name,
                     category,
                     payload={
                         "source_type": "workspace",
-                        "discovery_mechanism": "runtime_hub_construction",
+                        "admission_mechanism": "runtime_hub_construction",
                         "loader_layer": "RuntimeRegistryHub",
                     },
                 )

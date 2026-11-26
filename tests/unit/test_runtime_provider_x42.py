@@ -65,9 +65,9 @@ def _hub(registry: ProviderRegistry) -> RuntimeRegistryHub:
 class TestX421ProviderSelectionEngine(unittest.TestCase):
     def _context(self) -> ExecutionContext:
         registry = ProviderRegistry()
-        registry.register("openai", MockProviderAdapter(default_output="openai"))
-        registry.register("anthropic", MockProviderAdapter(default_output="anthropic"))
-        registry.register("azure", MockProviderAdapter(default_output="azure"))
+        registry.register("openai", MockProviderAdapter(default_output="openai"), identity_version="1.0")
+        registry.register("anthropic", MockProviderAdapter(default_output="anthropic"), identity_version="1.0")
+        registry.register("azure", MockProviderAdapter(default_output="azure"), identity_version="1.0")
         hub = _hub(registry)
         return ExecutionContext(
             request_id="req-select",
@@ -94,7 +94,7 @@ class TestX421ProviderSelectionEngine(unittest.TestCase):
 
     def test_single_provider(self):
         registry = ProviderRegistry()
-        registry.register("openai", MockProviderAdapter(default_output="ok"))
+        registry.register("openai", MockProviderAdapter(default_output="ok"), identity_version="1.0")
         hub = _hub(registry)
         ctx = self._context().shallow_update(
             registry_hub=hub,
@@ -123,7 +123,7 @@ class TestX421ProviderSelectionEngine(unittest.TestCase):
 class TestX422ProviderInvocationRuntime(unittest.TestCase):
     def _context(self, adapter: ProviderAdapter | None = None) -> ExecutionContext:
         registry = ProviderRegistry()
-        registry.register("openai", adapter or MockProviderAdapter(default_output="ok"))
+        registry.register("openai", adapter or MockProviderAdapter(default_output="ok"), identity_version="1.0")
         hub = _hub(registry)
         return ExecutionContext(
             request_id="req-invoke",
@@ -193,9 +193,9 @@ class TestX422ProviderInvocationRuntime(unittest.TestCase):
 class TestX423ProviderFallbackLogic(unittest.TestCase):
     def _context(self) -> ExecutionContext:
         registry = ProviderRegistry()
-        registry.register("primary", MockProviderAdapter(should_fail=True, failure_message="down"))
-        registry.register("secondary", MockProviderAdapter(default_output="recovered"))
-        registry.register("tertiary", MockProviderAdapter(default_output="backup"))
+        registry.register("primary", MockProviderAdapter(should_fail=True, failure_message="down"), identity_version="1.0")
+        registry.register("secondary", MockProviderAdapter(default_output="recovered"), identity_version="1.0")
+        registry.register("tertiary", MockProviderAdapter(default_output="backup"), identity_version="1.0")
         hub = _hub(registry)
         return ExecutionContext(
             request_id="req-fallback",
@@ -259,11 +259,11 @@ class TestX424ProviderTokenAccounting(unittest.TestCase):
         registry.register(
             "openai",
             MockProviderAdapter(default_output="ok", raw_template={"usage": {"prompt_tokens": 5, "completion_tokens": 4}}),
-        )
+         identity_version="1.0")
         registry.register(
             "anthropic",
             MockProviderAdapter(default_output="ok", raw_template={"usage": {"prompt_tokens": 7, "completion_tokens": 3}}),
-        )
+         identity_version="1.0")
         return registry
 
     def _context(self, scena_context: ScenaRuntimeContext) -> ExecutionContext:
@@ -302,7 +302,7 @@ class TestX424ProviderTokenAccounting(unittest.TestCase):
 
     def test_fallback_chain_token_aggregation(self):
         registry = self._registry()
-        registry.register("primary", MockProviderAdapter(should_fail=True, failure_message="down"))
+        registry.register("primary", MockProviderAdapter(should_fail=True, failure_message="down"), identity_version="1.0")
         hub = _hub(registry)
         ctx = ExecutionContext(
             request_id="req-token-fallback",

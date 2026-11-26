@@ -18,6 +18,7 @@ from chorais.core_identity import (
 from chorais.pipes.adapters import PIPES_PACK_V1_ADAPTERS
 from chorais.pipes.adapter import PipeAdapter, PipeNotFoundError
 from chorais.registry.base_registry import BaseCategoryRegistry
+from chorais.registry_constants import DEFAULT_WORKSPACE_NAMESPACE
 from chorais.registry_entry_boundary_adapter import (
     BoundaryContext,
     RegistryEntry,
@@ -43,6 +44,14 @@ class PipeCapabilityError(TypeError):
 
 class PipeMetadataError(ValueError):
     """Raised when pipe metadata extensions are structurally invalid."""
+
+
+# Declared Built-In Behaviour (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §5 A3-B,
+# CODIFIED): the estate-supplied Pipes Pack v1 carries a declared pack version
+# where no external per-member version carrier exists. The pack registration
+# function is the declaration surface: it implies ``@1.0`` for every member and
+# stamps the same declared version into each member's pipe_contract.
+PIPES_PACK_V1_VERSION = "1.0"
 
 
 class PipeRegistry(BaseCategoryRegistry[PipeAdapter, PipeCapabilityContract]):
@@ -75,8 +84,9 @@ class PipeRegistry(BaseCategoryRegistry[PipeAdapter, PipeCapabilityContract]):
         capabilities: PipeCapabilityContract | None = None,
         boundary: str = "runtime_registry_registration",
         source: str = "runtime_registry",
-        namespace: str = "workspace",
+        namespace: str = DEFAULT_WORKSPACE_NAMESPACE,
         metadata_extensions: dict[str, Any] | None = None,
+        identity_version: str | None = None,
     ) -> None:
         super().register(
             name,
@@ -86,7 +96,23 @@ class PipeRegistry(BaseCategoryRegistry[PipeAdapter, PipeCapabilityContract]):
             boundary=boundary,
             source=source,
             namespace=namespace,
+            identity_version=identity_version,
         )
+
+    def _declared_identity_version(
+        self,
+        *,
+        name: str,
+        adapter: PipeAdapter,
+        metadata_extensions: dict[str, Any],
+    ) -> str | None:
+        del name, adapter
+        pipe_contract = metadata_extensions.get("pipe_contract")
+        if isinstance(pipe_contract, Mapping):
+            text = str(pipe_contract.get("version") or "").strip()
+            if text:
+                return text
+        return None
 
     def register_capabilities(self, name: str, capabilities: PipeCapabilityContract) -> None:
         """Associate capability metadata with a named pipe."""
@@ -138,7 +164,7 @@ class PipeRegistry(BaseCategoryRegistry[PipeAdapter, PipeCapabilityContract]):
         self,
         *,
         source: str = "runtime_registry",
-        namespace: str = "workspace",
+        namespace: str = DEFAULT_WORKSPACE_NAMESPACE,
     ) -> None:
         """Register X.13.3 Pipes Pack v1 canonical entries.
 
@@ -148,7 +174,7 @@ class PipeRegistry(BaseCategoryRegistry[PipeAdapter, PipeCapabilityContract]):
         """
         for canonical_name in self._PIPES_PACK_V1:
             adapter_cls = PIPES_PACK_V1_ADAPTERS[canonical_name]
-            registry_name = f"{canonical_name}@1.0"
+            registry_name = f"{canonical_name}@{PIPES_PACK_V1_VERSION}"
             if registry_name in self._entries:
                 continue
             metadata_extensions = self._pack_v1_metadata(canonical_name=canonical_name)
@@ -181,7 +207,7 @@ class PipeRegistry(BaseCategoryRegistry[PipeAdapter, PipeCapabilityContract]):
             "pipe_contract": {
                 "category": "pipe",
                 "name": canonical_name,
-                "version": "1.0",
+                "version": PIPES_PACK_V1_VERSION,
                 "metadata_schema_ref": "docs/design/capabilities/pipes/contracts/pipe-metadata-schema.md",
                 "execution_contract_ref": "docs/design/capabilities/pipes/contracts/pipe-execution-contract.md",
                 "governance_contract_ref": "docs/design/capabilities/pipes/contracts/pipe-governance-contract.md",
@@ -248,10 +274,11 @@ class PipeRegistry(BaseCategoryRegistry[PipeAdapter, PipeCapabilityContract]):
         source: str,
         namespace: str,
         metadata_extensions: dict[str, Any],
+        identity_version: str,
     ) -> RegistryEntry:
         del capabilities
         entry = construct_registry_entry(
-            {"name": name, "version": "1.0.0", "adapter": adapter},
+            {"name": name, "version": identity_version, "adapter": adapter},
             BoundaryContext(
                 boundary=boundary,
                 category=self._entry_category,

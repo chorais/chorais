@@ -226,7 +226,7 @@ def test_eh01_plugin_admission():
 # ---------------------------------------------------------------------------
 
 
-def _discovery_context() -> tuple[PluginManifest, dict, tuple]:
+def _admission_context() -> tuple[PluginManifest, dict, tuple]:
     """Shared admission + hydration context for EH-02 onward."""
     manifest = _load_manifest()
     sink = InMemoryPluginRegistrySink()
@@ -244,7 +244,7 @@ def _discovery_context() -> tuple[PluginManifest, dict, tuple]:
 
 def _capability_discovery():
     """EH-02 stage — discovery over the admitted plugin's hydrated capability."""
-    manifest, hydrated, registry_objects = _discovery_context()
+    manifest, hydrated, registry_objects = _admission_context()
 
     declarations = parse_manifest_capability_declarations(manifest)
     assert_no_implicit_capabilities(

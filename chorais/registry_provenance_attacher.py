@@ -1,7 +1,7 @@
 """X.7.2 Provenance Attachment & Merge Integration.
 
 Self-contained provenance attacher to wire X.6.1 provenance contract into
-loader/discovery/overlay/effective-IR boundaries without import cycles.
+loader/admission/overlay/effective-IR boundaries without import cycles.
 
 Works with provenance as metadata dicts matching RegistryProvenance schema:
 - source: str (stdlib, plugins, workspace, scena, shim, discovery)
@@ -17,7 +17,7 @@ Works with provenance as metadata dicts matching RegistryProvenance schema:
 - provenance_hash: Optional[str] (computed hash or None)
 - timestamp: datetime (creation time)
 - loader_context: dict (namespace, loader_name, etc.)
-- discovery_context: dict (entry_point, package, etc.)
+- admission_context: dict (entry_point, package, etc.)
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ class ProvenanceContext:
     entry_id: str  # Entry identifier
     version: str  # Entry version
     loader_context: dict[str, Any] = field(default_factory=dict)
-    discovery_context: dict[str, Any] = field(default_factory=dict)
+    admission_context: dict[str, Any] = field(default_factory=dict)
     namespace: str = "stdlib"  # default namespace
 
 
@@ -60,7 +60,7 @@ class ProvenanceMetadata:
     provenance_hash: Optional[str] = None
     timestamp: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
     loader_context: dict[str, Any] = field(default_factory=dict)
-    discovery_context: dict[str, Any] = field(default_factory=dict)
+    admission_context: dict[str, Any] = field(default_factory=dict)
     
     def canonical_payload(self) -> dict[str, Any]:
         """Return canonical payload for hashing (deterministic)."""
@@ -108,7 +108,7 @@ def create_provenance_metadata(
     else:
         import_chain = ()
     
-    # Add entry point to import chain (where this entry was discovered/loaded)
+    # Add entry point to import chain (where this entry was admitted/loaded)
     entry_point = f"{context.source}:{context.source_uri}"
     if entry_point not in import_chain:
         import_chain = import_chain + (entry_point,)
@@ -126,7 +126,7 @@ def create_provenance_metadata(
         provenance_version=existing_provenance.get("provenance_version", "1.0.0") if existing_provenance else "1.0.0",
         timestamp=timestamp,
         loader_context=context.loader_context,
-        discovery_context=context.discovery_context,
+        admission_context=context.admission_context,
     )
     
     return asdict(provenance)
@@ -178,9 +178,9 @@ def merge_provenance_metadata(
         **dict(overlay.get("loader_context", {})),
         "merge_point": merge_point,
     }
-    merged_discovery_context = {
-        **dict(base.get("discovery_context", {})),
-        **dict(overlay.get("discovery_context", {})),
+    merged_admission_context = {
+        **dict(base.get("admission_context", {})),
+        **dict(overlay.get("admission_context", {})),
     }
     
     return asdict(ProvenanceMetadata(
@@ -196,7 +196,7 @@ def merge_provenance_metadata(
         provenance_version=overlay.get("provenance_version", "1.0.0"),
         timestamp=datetime.now(timezone.utc),
         loader_context=merged_loader_context,
-        discovery_context=merged_discovery_context,
+        admission_context=merged_admission_context,
     ))
 
 

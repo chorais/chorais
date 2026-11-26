@@ -99,7 +99,7 @@ class TestMockProviderRegistry(unittest.TestCase):
         registry = MockProviderRegistry()
         backend = MockProviderBackend()
 
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
 
         self.assertIs(registry.get_backend("openai"), backend)
 
@@ -131,7 +131,7 @@ class TestMockExecutionEngine(unittest.TestCase):
     def test_uses_provided_mock_registry(self):
         registry = MockProviderRegistry()
         backend = MockProviderBackend(default_response={"result": "ok"})
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
         engine = MockExecutionEngine(registry=registry)
 
         result = engine.run(_create_test_effective_ir(["n1"]))

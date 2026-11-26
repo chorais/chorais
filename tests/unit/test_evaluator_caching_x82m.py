@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any
 
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.execution.evaluators import EvaluatorCacheStore
 from chorais.execution.evaluators.cache import build_evaluator_cache_key
 from chorais.execution.evaluators.contract import EvaluatorContext, EvaluatorMetadata, EvaluatorResult
@@ -300,7 +300,7 @@ def test_cache_invalidation_for_scena_forces_recomputation() -> None:
 
 
 def test_hub_registry_cache_invalidation_on_registry_change() -> None:
-    hub = RuntimeRegistryHubBuilder().with_provider("openai", _StubProvider()).build()
+    hub = RuntimeRegistryHubBuilder().with_provider("openai", _StubProvider(), identity_version="1.0").build()
 
     hub.get_entry("providers", "openai")
     hub.get_entry("providers", "openai")

@@ -368,7 +368,7 @@ class TestMemoryResolution(unittest.TestCase):
         self.assertIn("short_term", ctx.memory_registry)
         self.assertIn("long_term", ctx.memory_registry)
 
-    def test_memory_autodiscovery_when_no_declared_scopes(self) -> None:
+    def test_memory_autoload_when_no_declared_scopes(self) -> None:
         """Memory scopes are auto-discovered from invocations when not declared."""
         scena = CanonicalScena(
             name="AutoMem",

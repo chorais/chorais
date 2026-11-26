@@ -75,7 +75,7 @@ class _PersonasRegistryStub:
     def __init__(self) -> None:
         self._entries: dict[str, Any] = {}
 
-    def register(self, key: str, adapter: Any) -> None:
+    def register(self, key: str, adapter: Any, identity_version: str | None = None) -> None:
         self._entries[key] = _PersonaEntry(adapter)
 
     def get(self, key: str) -> Any:
@@ -114,7 +114,7 @@ def _version_context() -> CLIVersionContext:
 
 def _hub_with_actor() -> _DelegationHub:
     hub = _DelegationHub()
-    hub.personas.register(ACTOR, _engine_persona_model())
+    hub.personas.register(ACTOR, _engine_persona_model(), identity_version="1.0")
     return hub
 
 
@@ -130,7 +130,7 @@ class TestRegisteredCommandSurface:
         assert args.command == "cognition"
         assert args.cognition_command == "run"
         assert args.query == QUERY
-        assert args.persona == "analyst@1.0.0"
+        assert args.persona == "Analyst@1.0"
         assert args.provider == ""
         assert args.output_format == "json"
 

@@ -52,10 +52,19 @@ class FakeCategoryRegistry:
         self._namespace = namespace
         self._adapters: dict[str, Any] = {}
         self._metadata: dict[str, dict[str, Any]] = {}
+        self._versions: dict[str, str | None] = {}
 
-    def register(self, name: str, adapter: Any, *, metadata_extensions: dict[str, Any]) -> None:
+    def register(
+        self,
+        name: str,
+        adapter: Any,
+        *,
+        metadata_extensions: dict[str, Any],
+        identity_version: str | None = None,
+    ) -> None:
         self._adapters[name] = adapter
         self._metadata[name] = dict(metadata_extensions)
+        self._versions[name] = identity_version
 
     def get_entry(self, name: str) -> RegistryEntry:
         adapter = self._adapters[name]
@@ -66,7 +75,7 @@ class FakeCategoryRegistry:
             "pipes": "ingress",
         }.get(self._category, "workspace")
         entry = construct_registry_entry(
-            {"name": name, "version": "1.0.0", "adapter": adapter},
+            {"name": name, "version": self._versions.get(name) or "1.0.0", "adapter": adapter},
             BoundaryContext(
                 boundary="admission_suite_registry",
                 category=category_token,
@@ -184,9 +193,9 @@ def build_hub(*, run_id: str = "run-x96-001") -> tuple[FakeRuntimeHub, str]:
     personas = FakeCategoryRegistry(category="personas")
     pipes = FakeCategoryRegistry(category="pipes")
 
-    providers.register("openai", StubProvider(), metadata_extensions=asset_meta())
+    providers.register("openai", StubProvider(), metadata_extensions=asset_meta(), identity_version="1.0")
     personas.register("analyst@1.0", {"name": "analyst"}, metadata_extensions=asset_meta())
-    pipes.register("sanitize", StubPipe(), metadata_extensions=asset_meta())
+    pipes.register("sanitize", StubPipe(), metadata_extensions=asset_meta(), identity_version="1.0")
 
     scenas = ScenaRegistry()
     scena_config = ScenaConfig(
@@ -275,7 +284,7 @@ def dark_cases() -> list[DarkCase]:
         ),
         DarkCase(
             code="X9.E003",
-            call_site="discovery",
+            call_site="admission",
             category="providers",
             entry_name="entry-e003",
             metadata={
@@ -340,7 +349,7 @@ def execute_coverage_trace() -> dict[str, Any]:
     try:
         run_admission_gate_with_decision_log(call_site="hub", category="providers", entry_name="hub-ok", metadata=governed_metadata())
         run_admission_gate_with_decision_log(call_site="envelope", category="scenas", entry_name="envelope-ok", metadata=governed_metadata())
-        run_admission_gate_with_decision_log(call_site="discovery", category="providers", entry_name="discovery-ok", metadata=governed_metadata())
+        run_admission_gate_with_decision_log(call_site="admission", category="providers", entry_name="discovery-ok", metadata=governed_metadata())
         run_admission_gate_with_decision_log(call_site="loader", category="providers", entry_name="loader-ok", metadata=governed_metadata())
         run_admission_gate_with_decision_log(
             call_site="provider",

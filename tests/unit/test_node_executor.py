@@ -60,7 +60,7 @@ class TestNodeExecutor(unittest.TestCase):
         """NodeExecutor successfully executes a node."""
         node = _create_test_node()
         backend = MockBackend({"result": "success"})
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         result = self.executor.execute_node(node, self.context, self.registry)
 
@@ -72,7 +72,7 @@ class TestNodeExecutor(unittest.TestCase):
         """Node output is recorded in execution context."""
         node = _create_test_node(node_id="n1")
         backend = MockBackend({"output": "test_result"})
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         self.executor.execute_node(node, self.context, self.registry)
 
@@ -84,7 +84,7 @@ class TestNodeExecutor(unittest.TestCase):
         """Execution events are recorded in context."""
         node = _create_test_node()
         backend = MockBackend()
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         self.executor.execute_node(node, self.context, self.registry)
 
@@ -97,7 +97,7 @@ class TestNodeExecutor(unittest.TestCase):
         """Execution logs are recorded in context."""
         node = _create_test_node(node_id="n1")
         backend = MockBackend()
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         self.executor.execute_node(node, self.context, self.registry)
 
@@ -115,7 +115,7 @@ class TestNodeExecutor(unittest.TestCase):
                 raise RuntimeError("Backend execution failed")
 
         backend = FailingBackend()
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         with self.assertRaises(RuntimeError):
             self.executor.execute_node(node, self.context, self.registry)
@@ -134,7 +134,7 @@ class TestNodeExecutor(unittest.TestCase):
             def execute(self, model: str, args: dict, context: ExecutionContext) -> Any:
                 raise RuntimeError("Test error")
 
-        self.registry.register_backend("openai", FailingBackend())
+        self.registry.register_backend("openai", FailingBackend(), identity_version="1.0")
 
         with self.assertRaises(RuntimeError):
             self.executor.execute_node(node, self.context, self.registry)
@@ -151,7 +151,7 @@ class TestNodeExecutor(unittest.TestCase):
             def execute(self, model: str, args: dict, context: ExecutionContext) -> Any:
                 raise RuntimeError("Test error")
 
-        self.registry.register_backend("openai", FailingBackend())
+        self.registry.register_backend("openai", FailingBackend(), identity_version="1.0")
 
         with self.assertRaises(RuntimeError):
             self.executor.execute_node(node, self.context, self.registry)
@@ -170,7 +170,7 @@ class TestNodeExecutor(unittest.TestCase):
                 context.set_memory("backend_accessed", True)
                 return {"success": True}
 
-        self.registry.register_backend("openai", ContextAccessBackend())
+        self.registry.register_backend("openai", ContextAccessBackend(), identity_version="1.0")
         self.executor.execute_node(node, self.context, self.registry)
 
         self.assertTrue(self.context.get_memory("backend_accessed"))
@@ -217,7 +217,7 @@ class TestNodeExecutor(unittest.TestCase):
             signals={},
         )
         backend = MockBackend()
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         with self.assertRaises(ValueError):
             self.executor.execute_node(node, self.context, self.registry)
@@ -228,7 +228,7 @@ class TestNodeExecutor(unittest.TestCase):
         node2 = _create_test_node(node_id="n2")
 
         backend = MockBackend()
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         result1 = self.executor.execute_node(node1, self.context, self.registry)
         result2 = self.executor.execute_node(node2, self.context, self.registry)
@@ -247,8 +247,8 @@ class TestNodeExecutor(unittest.TestCase):
         backend_openai = MockBackend({"provider": "openai"})
         backend_anthropic = MockBackend({"provider": "anthropic"})
 
-        self.registry.register_backend("openai", backend_openai)
-        self.registry.register_backend("anthropic", backend_anthropic)
+        self.registry.register_backend("openai", backend_openai, identity_version="1.0")
+        self.registry.register_backend("anthropic", backend_anthropic, identity_version="1.0")
 
         result1 = self.executor.execute_node(node_openai, self.context, self.registry)
         result2 = self.executor.execute_node(node_anthropic, self.context, self.registry)
@@ -265,7 +265,7 @@ class TestNodeExecutor(unittest.TestCase):
             provider="openai",
         )
         backend = MockBackend()
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         self.executor.execute_node(node, self.context, self.registry)
 
@@ -277,7 +277,7 @@ class TestNodeExecutor(unittest.TestCase):
         """Execution events have timestamps."""
         node = _create_test_node()
         backend = MockBackend()
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         before = datetime.now()
         self.executor.execute_node(node, self.context, self.registry)
@@ -293,7 +293,7 @@ class TestNodeExecutor(unittest.TestCase):
         """Execution logs include metadata."""
         node = _create_test_node(node_id="n_meta")
         backend = MockBackend()
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         self.executor.execute_node(node, self.context, self.registry)
 

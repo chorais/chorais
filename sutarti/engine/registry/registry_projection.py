@@ -198,10 +198,22 @@ class UnifiedRegistryProjection:
                 message="entry missing canonical id/name",
             )
 
-        version = str(getattr(entry, "version", "1.0.0"))
-        if hasattr(getattr(entry, "version", None), "major"):
-            v = getattr(entry, "version")
+        raw_version = getattr(entry, "version", None)
+        if hasattr(raw_version, "major"):
+            v = raw_version
             version = f"{v.major}.{v.minor}.{v.patch}"
+        else:
+            # PC-2 fail-closed versioning (ADR-0151): a projected entry with no
+            # declared version routes through the projection-failure path — no
+            # fabricated "1.0.0".
+            version = str(raw_version or "").strip()
+        if not version:
+            return self._projection_failure(
+                family=family,
+                entry_id=name,
+                code="E-SUT-REG-VERSION",
+                message="projected entry missing declared registry_version",
+            )
 
         identity_contract = metadata_extensions.get("identity_contract", {}) if isinstance(metadata_extensions.get("identity_contract", {}), dict) else {}
         sealing_metadata = metadata_extensions.get("replay_sealing_contract", {}) if isinstance(metadata_extensions.get("replay_sealing_contract", {}), dict) else {}
@@ -379,7 +391,7 @@ class UnifiedRegistryProjection:
         requester_instance: str | None,
         allow_private: bool,
     ) -> bool:
-        if requested_version and not version_is_compatible(str(claim.get("version", "0.0.0")), requested_version):
+        if requested_version and not version_is_compatible(str(claim.get("version") or ""), requested_version):
             return False
 
         if capability and capability not in claim.get("capabilities", []):
@@ -404,7 +416,7 @@ class UnifiedRegistryProjection:
             claims,
             key=lambda claim: (
                 int(claim.get("authoritative_rank", 0)),
-                str(claim.get("version", "0.0.0")),
+                str(claim.get("version") or ""),
                 str(claim.get("instance_id", "")),
                 str(claim.get("entry_id", "")),
             ),

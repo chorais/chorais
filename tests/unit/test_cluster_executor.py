@@ -58,7 +58,7 @@ class TestClusterExecutor(unittest.TestCase):
                 "gpt-4o": {"text": "reviewer output"},
             }
         )
-        self.registry.register_backend("openai", self.backend)
+        self.registry.register_backend("openai", self.backend, identity_version="1.0")
 
     def test_multi_persona_execution_default_broadcast(self):
         persona_executor = PersonaExecutor(self.registry)

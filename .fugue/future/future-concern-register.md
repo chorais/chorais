@@ -779,9 +779,10 @@ amendment. Potential tests are starting points, not passing/complete proofs.
 |---|---|
 | Concern ID | ED-29 |
 | Title | Registry Family Federation Model |
+| Retirement Note | AD-PRR-01-01 §4 (2026-11-25): future-concern status retired; FFM-05 locality, FFM-03 advertisement and federated responsibilities explained by adopted Registry Architecture doctrine (FED-4, DIS-5, AD-1, FED-1); FFM-01/02 governance and lifecycle, FFM-06 sub-lattice and FFM-07 flattening residue transfers to Families ADR scope (ADR-FAM-01, ADR-FAM-02). The concern document (linked below) is a historical source and is not edited |
 | Source Finding | PSU-005 Governance And Core Boundary; ECOS-F pre-concern analyses ([concern document](ED-29-registry-family-federation-model.md)) — outside the CF/EP/UP/SU/SF lineage; see the concern document's Placement Note |
 | Finding Type | Open ecosystem registry federation question |
-| Current Status | FUTURE CONCERN — Unresolved, Not Scheduled |
+| Current Status | RETIRED — SUBSTANTIALLY EXPLAINED (authority AD-PRR-01-01 §4, 2026-11-25; evidence: PRR-01 findings §12 and Stream B, `.fugue/history/REGISTRY-ARCHITECTURE/PRR-01/prr-01-findings-v1.md`; replacement destination: Families ADR scope, ADR-FAM-01/ADR-FAM-02 per ARM-01). Recorded future update per README change rule 5 |
 | Primary Category | ECOS |
 | Destination Programme | ECOS-F Part Two suggested consumer; no assignment |
 | Destination Release | Unassigned; not scheduled work |
@@ -790,15 +791,14 @@ amendment. Potential tests are starting points, not passing/complete proofs.
 | Description | RegistryHub evolves toward a reusable registry-entrypoint implementation inside independently owned Registry Families; the long-term federation model is unresolved |
 | Why It Matters | Cross-system discovery, exchange and registry governance depend on a resolved federation model |
 | Potential Repository Areas | [Concern document](ED-29-registry-family-federation-model.md); [ECOS-F platform-decision analyses](../history/ECOS-ecosystem-expansion/ECOS-F/platform-decisions/) |
-| Potential ADR Areas | Future ADR work only if separately commissioned by the ECOS-F Architecture Authority |
+| Potential ADR Areas | Families ADR scope per AD-PRR-01-01 and ARM-01: ADR-FAM-01 Family Governance; ADR-FAM-02 Family Federation (Wave 3). Previously: future ADR work only if separately commissioned by the ECOS-F Architecture Authority |
 | Potential Runtime Areas | Registry/entrypoint surfaces only as potential consumers of later authorised work |
 | Potential Governance Areas | Registry family governance boundaries; no new ownership created by registration |
 | Potential Tests | None allocated |
-| Potential Evidence Requirements | Trigger-condition assessment per the concern document |
+| Potential Evidence Requirements | PRR-01 findings §12 disposition table; AD-PRR-01-01 §4; adopted doctrine FED-1/FED-4/DIS-5/AD-1/TM-1/FM-7 |
 | Dependencies | F10-OQ1, F10-FC8, F11-FC12, F10-FC3 (ECOS-F concern space, recorded in `../history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/`); supplements them, does not replace them |
 | Blocking Status | Informational Constraint; no execution block |
-| Disposition Rationale | Registered for future pickup; activation governed by the concern's trigger conditions |
-| Future Tranche Candidates | None allocated |
+| Disposition Rationale | Retired by AD-PRR-01-01 §4 (2026-11-25) following PRR-01 findings §12: substantially explained by the completed Registry Architecture; open residue (family governance/lifecycle, sub-lattice specifics, flattening, FFM-08 mechanics) carries into Families ADR scope. Historical finding unchanged |
 
 ## ED-30
 
@@ -806,9 +806,10 @@ amendment. Potential tests are starting points, not passing/complete proofs.
 |---|---|
 | Concern ID | ED-30 |
 | Title | Registry Identity, Addressability And Resolution Semantics |
+| Retirement Note | AD-PRR-01-01 §5 (2026-11-25): future-concern status retired; the Identifier/Locator/Discovery Expression boundary is resolved in substance by adopted doctrine (registry identity grammar `namespace/name@version`, locator discipline, INV-4, DIS-6/DIS-8); KQ-05 identity stability, RIA-10 reference churn repair and contextual-resolution scope transfer to Identity, Addressability and Resolution ADR scope. The concern document (linked below) is a historical source and is not edited |
 | Source Finding | Registry Identity, Addressability And Resolution Semantics Pre-Future Concern Analysis; subsequent Platform Shared Understanding work ([concern document](ED-30-registry-identity-addressability-resolution-semantics.md)) — outside the CF/EP/UP/SU/SF lineage; see the concern document's Placement Note |
 | Finding Type | Open registry identity, addressability and resolution question |
-| Current Status | FUTURE CONCERN — Unresolved, Not Scheduled |
+| Current Status | RETIRED — PARTIALLY RESOLVED (authority AD-PRR-01-01 §5, 2026-11-25; evidence: PRR-01 findings §13 and Stream I, `.fugue/history/REGISTRY-ARCHITECTURE/PRR-01/prr-01-findings-v1.md`; replacement destination: Identity ADR, Addressability ADR and Resolution ADR scope, ADR-ID-01/ADR-ADDR-01/ADR-RES-01 per ARM-01). Recorded future update per README change rule 5 |
 | Primary Category | ECOS |
 | Destination Programme | ECOS-F Part Two suggested consumer; no assignment |
 | Destination Release | Unassigned; not scheduled work |
@@ -817,15 +818,14 @@ amendment. Potential tests are starting points, not passing/complete proofs.
 | Description | The boundary between Identifier, Locator and Discovery Expression is unresolved; registry-family emergence exposes unresolved concern space on identity ownership, addressability and resolution distinct from federation (ED-29) |
 | Why It Matters | Cross-family references, exchange (F11-FC12) and discovery depend on stable identity, addressability and resolution semantics |
 | Potential Repository Areas | [Concern document](ED-30-registry-identity-addressability-resolution-semantics.md); [ECOS-F platform-decision analyses](../history/ECOS-ecosystem-expansion/ECOS-F/platform-decisions/) |
-| Potential ADR Areas | Future ADR work only if separately commissioned by the ECOS-F Architecture Authority |
+| Potential ADR Areas | ADR scope per AD-PRR-01-01 and ARM-01: ADR-ID-01 Registry Identity; ADR-ADDR-01 Registry Addressability; ADR-RES-01 Registry Resolution (all Wave 1). Previously: future ADR work only if separately commissioned by the ECOS-F Architecture Authority |
 | Potential Runtime Areas | Registry/resolution surfaces only as potential consumers of later authorised work |
 | Potential Governance Areas | Registry taxonomy and identity governance boundaries; no new ownership created by registration |
 | Potential Tests | None allocated |
-| Potential Evidence Requirements | Trigger-condition assessment per the concern document |
+| Potential Evidence Requirements | PRR-01 findings §13 disposition table; AD-PRR-01-01 §5; adopted doctrine (identity grammar, locator discipline, INV-4, DIS-8, RL-M, FED-4) |
 | Dependencies | ED-29, F10-OQ1, F10-FC8, F11-FC12 (ECOS-F concern space, recorded in `../history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/`); supplements them, does not replace or supersede them |
 | Blocking Status | Informational Constraint; no execution block |
-| Disposition Rationale | Registered for future pickup; activation governed by the concern's trigger conditions |
-| Future Tranche Candidates | None allocated |
+| Disposition Rationale | Retired by AD-PRR-01-01 §5 (2026-11-25) following PRR-01 findings §13: partially resolved — concept boundary embodied in substance by adopted doctrine; KQ-05, RIA-10 and contextual-resolution scope carry into Identity/Addressability/Resolution ADR scope. Historical finding unchanged |
 
 ## ED-31
 
@@ -879,4 +879,32 @@ amendment. Potential tests are starting points, not passing/complete proofs.
 | Dependencies | ED-31 (supplements, does not replace or supersede); IA-06 Stimulus Surface Contract; Chorais execution model surfaces (`.fugue/codebase-guide.md`); ED-29/ED-30 RegistryHub evolution cited as analogy only — must not be used as proof of convergence |
 | Blocking Status | Informational Constraint; no execution block |
 | Disposition Rationale | Registered for future pickup; records the event-model convergence question without answering it; no assumption of convergence and no changes to IA-06 or existing Chorais execution models |
+| Future Tranche Candidates | None allocated |
+
+## ED-33
+
+| Field | Record |
+|---|---|
+| Concern ID | ED-33 |
+| Title | Registry Precedence-Overlay Reconciliation (AP-M / INV-2) |
+| Retirement Note | AD-ADR-RES-02-SUBMISSION-01 §17 (2026-11-25): ED-33 DISCHARGED — the reconciliation ordered by AD-PRR-01-01 §8 is performed by ADR-0154 (Resolution Overlay Reconciliation / Declaration Admission Governance), promoted from CAND-0154; OB-1..OB-10 dispositioned with no silent migration; the reconciliation outcome is governed doctrine and deferred implementation-alignment items (OB-2 ordering alignment, OB-4 rename, OB-7 retirement, test rework) remain future authority work. The register entry is a historical record and is not edited beyond this retirement note |
+| Source Finding | Authority determination AD-PRR-01-01 §8 (2026-11-25), commissioning a future reconciliation activity; conflict recorded in [PRR-01 findings](../history/REGISTRY-ARCHITECTURE/PRR-01/prr-01-findings-v1.md) §5 A-4 — evidence verified at `ECOS-F/platform-decisions/registryhub-topology-node-vs-implementation-analysis-2026-11.md` L192-194 |
+| Finding Type | Commissioned reconciliation activity — recorded unresolved conflict between RegistryHub precedence-overlay resolution mechanics and adopted Registry Architecture doctrine |
+| Current Status | RETIRED — DISCHARGED (authority AD-ADR-RES-02-SUBMISSION-01 §17, 2026-11-25; evidence: CAND-0154 discovery/analysis packages, `.fugue/work/adr-candidates/`; destination: ADR-0154 Resolution Overlay Reconciliation, `docs/adr/ADR-0154-resolution-overlay-reconciliation.md`). Recorded future update per README change rule 5 |
+| Primary Category | ECOS |
+| Destination Programme | REGISTRY-ARCHITECTURE Architecture Adoption phase or successor; no assignment |
+| Destination Release | Unassigned; not scheduled work |
+| Consumption Stage | Before any RegistryHub migration that realigns resolution mechanics toward AP-M / INV-2 (PRR-01 Stream E condition) |
+| Constitutional Domain | Declared-state exercise semantics (AP-M); exercise-chain integrity and failure posture (INV-2, OC-01B, FR-CAN-1); resolution mechanics |
+| Description | The RegistryHub precedence-overlay chain — runtime_hub > workspace_overlay > scena_overlay > plugin_override > loader_discovery > stdlib_default, a governed coercion funnel terminating in hub construction — stands unreconciled against AP-M (declarations are exercised) and INV-2 (seven-gate chain; failures are conditions, not records; fail-closed). AD-PRR-01-01 §8 determines that reconciliation requires an explicit authority act; no silent migration permitted |
+| Why It Matters | Chorais/RegistryHub migration readiness (PRR-01 Stream E recommendation) is conditional on this reconciliation; proceeding silently would violate the adopted failure doctrine and the Authority's explicit prohibition |
+| Potential Repository Areas | RegistryHub registry/resolution surfaces; [PRR-01 findings](../history/REGISTRY-ARCHITECTURE/PRR-01/prr-01-findings-v1.md) |
+| Potential ADR Areas | Resolution ADR scope (ADR-RES-01, Wave 1) is the natural home; the reconciliation may be executed within or alongside it per authority direction |
+| Potential Runtime Areas | RegistryHub resolution/precedence surfaces only as consumers of later authorised work |
+| Potential Governance Areas | Explicit authority reconciliation required; no silent migration (AD-PRR-01-01 §8) |
+| Potential Tests | `test_registry_precedence_overlay_contract_x64.py` and related overlay/precedence tests encode current mechanics (per PRR-01 Stream E — inference from test names; bodies unread) and are expected to require rework when the reconciliation lands |
+| Potential Evidence Requirements | The recorded conflict in PRR-01 findings §5 A-4; RegistryHub resolution mechanics evidence; INV-2 gate semantics |
+| Dependencies | AP-M, INV-2, OC-01B, FR-CAN-1, INV-4; AD-PRR-01-01; supplements them, does not replace or supersede them |
+| Blocking Status | Informational Constraint with explicit migration gate — migration realignment must not proceed silently ahead of the authority reconciliation |
+| Disposition Rationale | Commissioned by AD-PRR-01-01 §8 as an explicit reconciliation activity; performed by ADR-0154 (CAND-0154) under the commissioned Discover → Analyse → Draft sequence and DISCHARGED by AD-ADR-RES-02-SUBMISSION-01 §17 upon adoption of O-RES2-A Reconciliation By Reclassification; the register entry records the commission and its discharge, does not itself perform the reconciliation |
 | Future Tranche Candidates | None allocated |

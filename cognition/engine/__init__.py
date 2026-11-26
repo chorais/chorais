@@ -254,6 +254,10 @@ def verify_trace_determinism(trace: Trace) -> None:
 
 
 class ContractLoader:
+    # SF-12 (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §6, RECLASSIFIED): the
+    # version defaults in these loading-API signatures are cognition-side
+    # consumption convenience — Operational Metadata for the loading surface,
+    # not canonical registry identity formation.
     def load_persona(self, persona_id: str, version: str = "1.0.0") -> PersonaModel:
         raise NotImplementedError
 

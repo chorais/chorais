@@ -256,7 +256,7 @@ def validate_v2() -> None:
                 "security_contract": {"trust_level": "low"},
                 "configuration_requirements": {"required": ["db_path"]},
             },
-        )
+         identity_version="1.0")
         raise AssertionError("registration should have been rejected")
     except MemoryMetadataError as exc:
         print(f"[admission-negative] real SQLite backend rejected: {exc}")
@@ -276,7 +276,7 @@ def validate_v2() -> None:
             },
             "configuration_requirements": {"required": ["db_path"]},
         },
-    )
+     identity_version="1.0")
     admission = dict(
         hub.memory.get_entry("fc003b-live-sqlite").metadata_extensions["configuration_admission"]
     )
@@ -316,7 +316,7 @@ def validate_v2() -> None:
             },
             "configuration_requirements": {"required": ["db_path"]},
         },
-    )
+     identity_version="1.0")
 
     executor = ScenaExecutor(hub)
     counts: dict[str, int] = {}

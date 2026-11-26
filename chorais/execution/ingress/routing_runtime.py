@@ -183,7 +183,13 @@ class IngressRoutingRuntime:
 
     def _resolve_backend(self, backend_name: str) -> IngressBackend:
         try:
-            backend = self._context.registry.ingress.get(backend_name)
+            # Hub facade preferred; fallback preserves duck-typed registry
+            # surfaces that expose only the category registry.
+            resolver = getattr(self._context.registry, "resolve_ingress_backend", None)
+            if callable(resolver):
+                backend = resolver(backend_name)
+            else:
+                backend = self._context.registry.ingress.get(backend_name)
         except IngressRegistryError as e:
             raise IngressBackendResolutionError(
                 f"Cannot resolve ingress backend '{backend_name}' via registry hub: {e}"

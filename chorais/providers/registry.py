@@ -15,6 +15,7 @@ from chorais.registry.base_registry import (
     parse_configuration_requirements,
     undeclared_configuration_values,
 )
+from chorais.registry_constants import DEFAULT_WORKSPACE_NAMESPACE
 from chorais.registry_entry_boundary_adapter import (
     BoundaryContext,
     RegistryEntry,
@@ -85,8 +86,9 @@ class ProviderRegistry(BaseCategoryRegistry[ProviderBackend, ProviderBackendCapa
         capabilities: ProviderBackendCapabilities | None = None,
         boundary: str = "runtime_registry_registration",
         source: str = "runtime_registry",
-        namespace: str = "workspace",
+        namespace: str = DEFAULT_WORKSPACE_NAMESPACE,
         metadata_extensions: dict[str, Any] | None = None,
+        identity_version: str | None = None,
     ) -> None:
         projected = capabilities
         if projected is None:
@@ -99,6 +101,7 @@ class ProviderRegistry(BaseCategoryRegistry[ProviderBackend, ProviderBackendCapa
             boundary=boundary,
             source=source,
             namespace=namespace,
+            identity_version=identity_version,
         )
 
     def register_backend(
@@ -109,8 +112,9 @@ class ProviderRegistry(BaseCategoryRegistry[ProviderBackend, ProviderBackendCapa
         capabilities: ProviderBackendCapabilities | None = None,
         boundary: str = "runtime_registry_registration",
         source: str = "runtime_registry",
-        namespace: str = "workspace",
+        namespace: str = DEFAULT_WORKSPACE_NAMESPACE,
         metadata_extensions: dict[str, Any] | None = None,
+        identity_version: str | None = None,
     ) -> None:
         """Alias for register() to support backend-oriented runtime paths."""
         assert_provider_backend_conformance(backend)
@@ -122,6 +126,7 @@ class ProviderRegistry(BaseCategoryRegistry[ProviderBackend, ProviderBackendCapa
             source=source,
             namespace=namespace,
             metadata_extensions=metadata_extensions,
+            identity_version=identity_version,
         )
 
     def register_llm_backend(
@@ -132,8 +137,9 @@ class ProviderRegistry(BaseCategoryRegistry[ProviderBackend, ProviderBackendCapa
         capabilities: ProviderBackendCapabilities | None = None,
         boundary: str = "runtime_registry_registration",
         source: str = "runtime_registry",
-        namespace: str = "workspace",
+        namespace: str = DEFAULT_WORKSPACE_NAMESPACE,
         metadata_extensions: dict[str, Any] | None = None,
+        identity_version: str | None = None,
     ) -> None:
         projected = capabilities or self._project_capabilities_from_adapter(backend) or ProviderBackendCapabilities()
         llm_caps = self._with_backend_kind(projected, "llm")
@@ -145,6 +151,7 @@ class ProviderRegistry(BaseCategoryRegistry[ProviderBackend, ProviderBackendCapa
             source=source,
             namespace=namespace,
             metadata_extensions=metadata_extensions,
+            identity_version=identity_version,
         )
 
     def register_embeddings_backend(
@@ -155,8 +162,9 @@ class ProviderRegistry(BaseCategoryRegistry[ProviderBackend, ProviderBackendCapa
         capabilities: ProviderBackendCapabilities | None = None,
         boundary: str = "runtime_registry_registration",
         source: str = "runtime_registry",
-        namespace: str = "workspace",
+        namespace: str = DEFAULT_WORKSPACE_NAMESPACE,
         metadata_extensions: dict[str, Any] | None = None,
+        identity_version: str | None = None,
     ) -> None:
         projected = capabilities or self._project_capabilities_from_adapter(backend) or ProviderBackendCapabilities()
         embedding_caps = self._with_backend_kind(projected, "embeddings")
@@ -168,6 +176,7 @@ class ProviderRegistry(BaseCategoryRegistry[ProviderBackend, ProviderBackendCapa
             source=source,
             namespace=namespace,
             metadata_extensions=metadata_extensions,
+            identity_version=identity_version,
         )
 
     def select_backend(self, name: str, *, backend_kind: str | None = None) -> ProviderBackend:
@@ -259,10 +268,11 @@ class ProviderRegistry(BaseCategoryRegistry[ProviderBackend, ProviderBackendCapa
         source: str,
         namespace: str,
         metadata_extensions: dict[str, Any],
+        identity_version: str,
     ) -> RegistryEntry:
         del capabilities
         entry = construct_registry_entry(
-            {"name": name, "version": "1.0.0", "adapter": adapter},
+            {"name": name, "version": identity_version, "adapter": adapter},
             BoundaryContext(
                 boundary=boundary,
                 category=self._entry_category,

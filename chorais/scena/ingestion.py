@@ -58,8 +58,13 @@ def create_scena(
     owner: str,
     workspace_id: str | None,
     governance_context: GovernanceContext,
+    version: str,
 ) -> str:
-    """Creates a new scena, assigns a run_id, constructs metadata, and registers it."""
+    """Creates a new scena, assigns a run_id, constructs metadata, and registers it.
+
+    PC-2 fail-closed versioning (ADR-0151): the scena version is declared by
+    the caller; there is no silent default.
+    """
     _validate_creation_inputs(
         assembly_id=assembly_id,
         parameters=parameters,
@@ -77,7 +82,7 @@ def create_scena(
         parameters_hash=params_hash,
         created_at=now,
         owner=owner,
-        version="1.0.0",
+        version=version,
         posture=governance_context.posture,
     )
     caps = _build_capabilities(parameters)
@@ -155,7 +160,8 @@ def ingest_scena_payload(
         parameters_hash=_compute_parameters_hash(parameters),
         created_at=created_at,
         owner=owner,
-        version=str(payload.get("version", "1.0.0")),
+        # Fail-closed (ADR-0151): an absent version raises via ScenaConfig.
+        version=str(payload.get("version") or ""),
         posture=str(payload.get("posture", governance_context.posture)),
     )
 

@@ -20,7 +20,7 @@ def test_runtime_registry_hub_determinism():
     hashes = []
     
     for load_num in range(3):
-        # Simulate registry discovery (deterministic)
+        # Simulate registry admission (deterministic)
         registry_data = {
             "provider_ids": ("anthropic", "openai", "vertexai"),  # Sorted
             "persona_ids": ("analyst-core", "operator-guard"),  # Sorted

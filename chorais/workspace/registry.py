@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from typing import Any, ClassVar, Mapping
 
 from chorais.registry.base_registry import BaseCategoryRegistry
+from chorais.registry_constants import DEFAULT_WORKSPACE_NAMESPACE
 from chorais.registry_entry_boundary_adapter import (
     BoundaryContext,
     RegistryEntry,
@@ -77,7 +78,8 @@ class WorkspaceRegistry(BaseCategoryRegistry[Any, Any]):
         workspace_category: str,
         boundary: str = "workspace_registry_registration",
         source: str = "workspace_registry",
-        namespace: str = "workspace",
+        namespace: str = DEFAULT_WORKSPACE_NAMESPACE,
+        identity_version: str | None = None,
     ) -> None:
         metadata = dict(metadata_extensions or {})
         metadata.setdefault("workspace_category", workspace_category)
@@ -89,6 +91,7 @@ class WorkspaceRegistry(BaseCategoryRegistry[Any, Any]):
             boundary=boundary,
             source=source,
             namespace=namespace,
+            identity_version=identity_version,
         )
 
     def get(self, name: str) -> Any:
@@ -148,6 +151,28 @@ class WorkspaceRegistry(BaseCategoryRegistry[Any, Any]):
             grouped[key].sort()
         return dict(sorted(grouped.items(), key=lambda item: item[0]))
 
+    def _declared_identity_version(
+        self,
+        *,
+        name: str,
+        adapter: Any,
+        metadata_extensions: dict[str, Any],
+    ) -> str | None:
+        """Workspace assets declare their version through heterogeneous
+        declaration content; the first non-empty declared source wins."""
+        del name, adapter
+        for candidate in (
+            metadata_extensions.get("version"),
+            (metadata_extensions.get("pipe_contract") or {}).get("version")
+            if isinstance(metadata_extensions.get("pipe_contract"), dict)
+            else None,
+            metadata_extensions.get("chain_version"),
+        ):
+            text = str(candidate or "").strip()
+            if text:
+                return text
+        return None
+
     def _build_entry(
         self,
         *,
@@ -158,13 +183,14 @@ class WorkspaceRegistry(BaseCategoryRegistry[Any, Any]):
         boundary: str,
         source: str,
         namespace: str,
+        identity_version: str,
     ) -> RegistryEntry:
         del capabilities
         workspace_category = str(metadata_extensions.get("workspace_category", "workspace")).strip().lower()
         entry = construct_registry_entry(
             {
                 "name": name,
-                "version": str(metadata_extensions.get("version", "1.0.0")),
+                "version": identity_version,
                 "adapter": WorkspaceStoredAdapter(
                     workspace_category=workspace_category,
                     adapter=adapter,

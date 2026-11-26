@@ -1,26 +1,37 @@
 """ECOS-D real-wired plugin-substrate validation (ECOS-D:1 registration / ECOS-D:4 fallback).
 
 Every other loader test in this suite patches
-``chorais.execution.discovery.entry_points`` — recorded in the ECOS-D:1
+``chorais.execution.admission.entry_points`` — recorded in the ECOS-D:1
 formalisation record as contract gap PG-10 (the plugin registration surface
 was never exercised against a genuinely installed distribution). These tests
-close that gap for the discovery/registration substrate: they install a real
+close that gap for the admission/registration substrate: they install a real
 distribution on ``sys.path`` (on-disk ``.dist-info`` with ``METADATA`` and
 ``entry_points.txt`` plus an importable fixture module) and drive the
 production path through the real ``importlib.metadata.entry_points``
 implementation.
 
 Validated for real, with no entry_points mocking anywhere in this file
-(P-S5 real-wired discipline; DP-7 claim boundary):
+(P-S5 real-wired discipline; DP-7 claim boundary), updated under the
+identity-exceptions dispositions (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §5,
+A3-A REMOVED):
 
-* ``chorus.registry_providers`` entry points are discovered from a real
+* ``chorus.registry_providers`` entry points are loaded from a real
   installed distribution (ECOS-D:1 registration-surface contract).
-* Provider objects pass the discovery X.9 gate and plugin categories are
-  integrated into the hub by ``RuntimeRegistryHubBuilder`` (H1 intake).
-* A plugin category whose registry lacks ``get_entry``/``list`` is refused
-  loudly by ``hub.get_entry``: ADR-0104 §11.5 resolves the ECOS-D:4 contract
-  gap (finding FB-3) in favour of loud failure — the former
-  ``runtime_hub_fallback`` synthesis path is removed. The
+* A real distribution's entry points carry no version attribute and no
+  dist-info version carrier is defined, so admission now refuses them
+  fail-closed (ADR-0151) instead of fabricating a version. The
+  entry-point version carrier for real distributions remains undefined
+  (routed to Authority); until one exists, real distributions register no
+  plugin categories.
+* Versionless provider entry points therefore never reach the hub: the
+  builder integrates no plugin categories, and category lookups for the
+  refused categories fail loudly (KeyError, unknown category).
+* The FB-3 loud-refusal (``RegistryEntrySynthesisForbiddenError``) and
+  U-C4-2 fallback-population characterisations formerly exercised through
+  this fixture's minimal registries remain covered by
+  ``tests/dark/test_ecoscore_resolution_pipeline_dark.py``
+  (``test_dark_hub_get_entry_loudly_refuses_synthesis``), which drives the
+  real ``hub.get_entry`` dispatch. The
   ``FABRICATED_SOURCE_MARKERS`` detection machinery in ``plugin_admission``
   is retained unchanged (ADR-0101 §13.4).
 """
@@ -34,7 +45,7 @@ import tempfile
 import textwrap
 import unittest
 
-from chorais.execution.discovery import RegistryCategoryLoader, RuntimeRegistryHubBuilder
+from chorais.execution.admission import RegistryCategoryLoader, RuntimeRegistryHubBuilder
 from chorais.execution.hub import RuntimeRegistryHub
 
 _FIXTURE_MODULE_NAME = "ecosd1_plugin_fixture"
@@ -132,66 +143,71 @@ class _RealInstalledDistribution:
 
 
 class TestRealWiredRegistrationSurface(unittest.TestCase):
-    """ECOS-D:1 — plugin registration surface against a real installed distribution."""
+    """ECOS-D:1 — plugin registration surface against a real installed distribution.
 
-    def test_registry_provider_entry_points_discovered_from_real_dist_info(self) -> None:
+    Updated under A3-A REMOVED (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §5):
+    admission refuses versionless registry-provider entry points fail-closed,
+    so a real distribution without a version carrier registers nothing.
+    """
+
+    def test_registry_provider_entry_points_without_declared_version_fail_closed(self) -> None:
         with _RealInstalledDistribution():
             loader = RegistryCategoryLoader()
-            loader.scan_entry_points()
+            loader.ingest_entry_points()
 
-        self.assertEqual(loader.load_errors, [])
+        self.assertNotIn("tools", loader.registries)
+        self.assertNotIn("ledgers", loader.registries)
+        self.assertEqual(
+            len(loader.load_errors),
+            2,
+            "both versionless real entry points are refused fail-closed",
+        )
+        for error in loader.load_errors:
+            self.assertIn("declares no version", str(error.cause))
+            self.assertIn("fail-closed versioning", str(error.cause))
         self.assertEqual(
             loader.boundary_diagnostics,
             [],
-            "X.9 discovery gate must accept a benign real entry point",
+            "version refusal precedes the X.9 admission gate, so no boundary diagnostics fire",
         )
-        self.assertIn("tools", loader.registries)
-        self.assertIn("ledgers", loader.registries)
-        self.assertEqual(loader.registries["tools"].list(), ["ecosd1-tool"])
-        self.assertEqual(loader.registries["ledgers"].get("ledger-a")["name"], "ledger-a")
 
-    def test_builder_integrates_real_plugin_categories_into_hub(self) -> None:
+    def test_builder_excludes_versionless_real_plugin_categories(self) -> None:
         with _RealInstalledDistribution():
-            hub = RuntimeRegistryHubBuilder().discover().build()
+            hub = RuntimeRegistryHubBuilder().ingest().build()
 
-        self.assertIn("tools", hub.categories())
-        self.assertIn("ledgers", hub.categories())
-        self.assertEqual(hub.get_registry("tools").list(), ["ecosd1-tool"])
-        self.assertEqual(hub.get_registry("ledgers").get("ledger-a")["name"], "ledger-a")
+        self.assertNotIn("tools", hub.categories())
+        self.assertNotIn("ledgers", hub.categories())
 
 
-class TestRealWiredFallbackPopulation(unittest.TestCase):
-    """ECOS-D:4 — H1 intake → get_entry loud refusal / list_entries population (U-C4-2).
+class TestRealWiredRefusedCategoryLookups(unittest.TestCase):
+    """ECOS-D:4 — refused versionless plugin categories never enter the hub.
 
-    Characterisation updated under ECOS-CORE Stratum 3 (ADR-0104 §11.5, FB-3
-    removal): the former synthesis path is replaced by loud failure.
+    Formerly this class characterised FB-3 loud refusal and the U-C4-2
+    fallback population through the minimal registries the real distribution
+    used to register. Under A3-A REMOVED those categories no longer register
+    at all, so the lookups fail as unknown categories; the FB-3 loud refusal
+    and U-C4-2 population characterisations remain covered by
+    ``tests/dark/test_ecoscore_resolution_pipeline_dark.py``.
     """
 
-    def test_get_entry_loudly_refuses_registry_without_get_entry(self) -> None:
+    def test_get_entry_refuses_category_from_versionless_distribution(self) -> None:
         with _RealInstalledDistribution():
-            hub = RuntimeRegistryHubBuilder().discover().build()
-            with self.assertRaises(RuntimeRegistryHub.RegistryEntrySynthesisForbiddenError) as ctx:
+            hub = RuntimeRegistryHubBuilder().ingest().build()
+            with self.assertRaises(KeyError) as ctx:
                 hub.get_entry("ledgers", "ledger-a")
 
-        message = str(ctx.exception)
-        self.assertIn("ADR-0104 §11.5", message, "loud failure cites the resolving ADR section")
-        self.assertIn("FB-3", message, "loud failure cites the estate finding")
-        self.assertIn(
-            "ledgers",
-            message,
-            "loud failure identifies the category whose registry lacks get_entry",
-        )
+        self.assertIn("ledgers", str(ctx.exception))
 
-    def test_list_entries_empty_for_registry_without_population_surfaces(self) -> None:
+    def test_list_entries_refuses_category_from_versionless_distribution(self) -> None:
         with _RealInstalledDistribution():
-            hub = RuntimeRegistryHubBuilder().discover().build()
+            hub = RuntimeRegistryHubBuilder().ingest().build()
 
-        # Minimal registry (get only): no iter_entries, no list+get_entry pair.
-        self.assertEqual(hub.list_entries("ledgers"), [])
-        # RuntimeRegistry-compliant, but no get_entry/iter_entries: the middle
-        # list_entries stage requires BOTH list and get_entry, so the
-        # population remains fallback-only — the U-C4-2 shape.
-        self.assertEqual(hub.list_entries("tools"), [])
+        with self.assertRaises(KeyError) as ctx:
+            hub.list_entries("ledgers")
+        self.assertIn("ledgers", str(ctx.exception))
+        with self.assertRaises(KeyError) as ctx:
+            hub.list_entries("tools")
+        self.assertIn("tools", str(ctx.exception))
 
 
 if __name__ == "__main__":

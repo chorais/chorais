@@ -11,7 +11,7 @@ Status: Shadow-Wired
 ```mermaid
 graph TD
     L[Stdlib Loader] --> BE[Boundary Entry Adapter]
-    D[Discovery Loaders] --> BE
+    D[Admission Loaders] --> BE
     H[Runtime Registry Hub] --> BE
     E[EffectiveIR Builder] --> BE
     C[Compat Shim] --> BE

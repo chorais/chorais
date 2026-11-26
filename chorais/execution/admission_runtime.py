@@ -22,7 +22,7 @@ from typing import Any, Mapping
 from chorais.execution.admission_contract import AdmissionDecision, run_admission_gate
 
 
-ADMISSION_DISCOVERY_DIAGNOSTIC_CODE = "X9.E003"
+ADMISSION_REJECTED_DIAGNOSTIC_CODE = "X9.E003"
 ADMISSION_LOADER_DIAGNOSTIC_CODE = "X9.E004"
 ADMISSION_ENVELOPE_DIAGNOSTIC_CODE = "X9.E005"
 
@@ -372,8 +372,8 @@ def _canonicalize_admission_result(
 
 
 def _diagnostic_identity(*, call_site: str, base_code: str, reason: str) -> tuple[str, str]:
-    if call_site == "discovery":
-        return (ADMISSION_DISCOVERY_DIAGNOSTIC_CODE, "Discovery rejected due to governed metadata violation")
+    if call_site == "admission":
+        return (ADMISSION_REJECTED_DIAGNOSTIC_CODE, "Admission rejected due to governed metadata violation")
     if call_site == "loader":
         return (ADMISSION_LOADER_DIAGNOSTIC_CODE, "Loader rejected due to governance posture or schema violation")
     if call_site == "envelope":
@@ -545,7 +545,7 @@ def append_admission_log_decision(
 
 
 __all__ = [
-    "ADMISSION_DISCOVERY_DIAGNOSTIC_CODE",
+    "ADMISSION_REJECTED_DIAGNOSTIC_CODE",
     "ADMISSION_ENVELOPE_DIAGNOSTIC_CODE",
     "ADMISSION_LOADER_DIAGNOSTIC_CODE",
     "AdmissionLogSettings",

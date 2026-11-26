@@ -124,12 +124,17 @@ class MockProviderRegistry(ProviderRegistry):
         if backend is not None:
             self.backends[default_provider] = backend
 
-    def register_backend(self, provider: str, backend: ProviderBackend) -> None:
+    def register_backend(
+        self, provider: str, backend: ProviderBackend, *, identity_version: str | None = None
+    ) -> None:
+        del identity_version  # test mock: keyed by provider name only
         self.backends[provider] = backend
 
-    def register(self, provider: str, backend: ProviderBackend) -> None:
+    def register(
+        self, provider: str, backend: ProviderBackend, *, identity_version: str | None = None
+    ) -> None:
         """Compatibility alias used by older tests."""
-        self.register_backend(provider, backend)
+        self.register_backend(provider, backend, identity_version=identity_version)
 
     def register_persona_payload(self, name: str, version: str, payload: dict[str, Any]) -> None:
         self.persona_registry.register_persona_payload(name, version, payload)

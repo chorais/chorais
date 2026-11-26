@@ -304,7 +304,7 @@ class TestIngressRegistryIntegration(unittest.TestCase):
     def test_register_and_get_backend(self) -> None:
         registry = IngressRegistry()
         backend = _DeterministicMockIngressBackend()
-        registry.register_backend("mock", backend)
+        registry.register_backend("mock", backend, identity_version="1.0")
         retrieved = registry.get("mock")
         self.assertIs(retrieved, backend)
 
@@ -315,21 +315,21 @@ class TestIngressRegistryIntegration(unittest.TestCase):
 
     def test_list_registered_backends(self) -> None:
         registry = IngressRegistry()
-        registry.register_backend("b", _DeterministicMockIngressBackend())
-        registry.register_backend("a", _MinimalBackendNoLifecycle())
+        registry.register_backend("b", _DeterministicMockIngressBackend(), identity_version="1.0")
+        registry.register_backend("a", _MinimalBackendNoLifecycle(), identity_version="1.0")
         self.assertEqual(registry.list(), ["a", "b"])
 
     def test_capabilities_derived_from_backend(self) -> None:
         registry = IngressRegistry()
         backend = _DeterministicMockIngressBackend()
-        registry.register_backend("mock", backend)
+        registry.register_backend("mock", backend, identity_version="1.0")
         caps = registry.capabilities("mock")
         self.assertTrue(caps.supports_multi_route)
 
     def test_capabilities_explicit_override(self) -> None:
         registry = IngressRegistry()
         backend = _MinimalBackendNoLifecycle()
-        registry.register_backend("m", backend)
+        registry.register_backend("m", backend, identity_version="1.0")
         override = IngressBackendCapabilities(
             supports_multi_route=True,
             supports_confidence_scores=True,
@@ -341,7 +341,7 @@ class TestIngressRegistryIntegration(unittest.TestCase):
     def test_route_through_registered_backend(self) -> None:
         registry = IngressRegistry()
         backend = _DeterministicMockIngressBackend()
-        registry.register_backend("router", backend)
+        registry.register_backend("router", backend, identity_version="1.0")
 
         retrieved = registry.get("router")
         routes = retrieved.route(_signal("persona test"))

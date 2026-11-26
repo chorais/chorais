@@ -250,7 +250,7 @@ class TestGovernorRegistryIntegrationX471(unittest.TestCase):
     def test_register_backend_and_get(self) -> None:
         registry = GovernorRegistry()
         backend = _DeterministicMockGovernorBackend()
-        registry.register_backend("default_governor", backend)
+        registry.register_backend("default_governor", backend, identity_version="1.0")
         self.assertIs(registry.get("default_governor"), backend)
 
     def test_get_unknown_backend_raises(self) -> None:
@@ -260,13 +260,13 @@ class TestGovernorRegistryIntegrationX471(unittest.TestCase):
 
     def test_list_backends_sorted(self) -> None:
         registry = GovernorRegistry()
-        registry.register_backend("b", _DeterministicMockGovernorBackend())
-        registry.register_backend("a", _DeterministicMockGovernorBackend())
+        registry.register_backend("b", _DeterministicMockGovernorBackend(), identity_version="1.0")
+        registry.register_backend("a", _DeterministicMockGovernorBackend(), identity_version="1.0")
         self.assertEqual(registry.list(), ["a", "b"])
 
     def test_registry_capabilities_from_backend(self) -> None:
         registry = GovernorRegistry()
-        registry.register_backend("default_governor", _DeterministicMockGovernorBackend())
+        registry.register_backend("default_governor", _DeterministicMockGovernorBackend(), identity_version="1.0")
         caps = registry.capabilities("default_governor")
         self.assertTrue(caps.supports_token_tracking)
 

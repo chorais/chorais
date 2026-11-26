@@ -47,9 +47,19 @@ def _resolve_memory_backend(context: Any) -> Any:
     if not isinstance(backend, str):
         return backend
 
+    # PC-2 fail-closed versioning (ADR-0151): the backend is resolved through
+    # the hub first and its declared version is used exactly — no fabricated
+    # default version enters validation. Hub absent → nothing to resolve.
+    registry_hub = getattr(context, "registry_hub", None)
+    if registry_hub is None:
+        return None
+
+    entry = registry_hub.get_registry("memory").get_entry(backend)
+    stored_version = str(entry.version)
+
     validate_registry_entry(
         construct_registry_entry(
-            {"name": backend, "version": "1.0.0"},
+            {"name": backend, "version": stored_version},
             BoundaryContext(
                 boundary="memory_backend_resolution",
                 category="memory",
@@ -59,17 +69,15 @@ def _resolve_memory_backend(context: Any) -> Any:
             ),
         )
     )
-    
-    # X.7.3: Compatibility gate evaluation (shadow mode)
+
+    # X.7.3: Compatibility gate evaluation (shadow mode) — evaluated against
+    # the backend's declared identity version.
     evaluate_compatibility_for_resolution(
         backend,
-        "1.0.0",  # Default version
+        stored_version,
         "memory",
     )
 
-    registry_hub = getattr(context, "registry_hub", None)
-    if registry_hub is None:
-        return None
     return registry_hub.get_memory_backend(backend)
 
 

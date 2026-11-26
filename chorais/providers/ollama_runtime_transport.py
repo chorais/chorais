@@ -178,6 +178,7 @@ def register_ollama_production_provider(
     name: str,
     endpoint: str,
     *,
+    identity_version: str,
     poster: Poster | None = None,
     timeout_seconds: float = 600.0,
     metadata_extensions: dict[str, Any] | None = None,
@@ -186,7 +187,8 @@ def register_ollama_production_provider(
 
     Opt-in configuration seam (Activation Default OFF): the caller decides
     whether a deployment carries a real provider path. Registration goes
-    through the existing conformance-checked ``register_backend`` API.
+    through the existing conformance-checked ``register_backend`` API with a
+    caller-declared identity version (fail-closed versioning, ADR-0151).
     """
     backend = build_ollama_provider_backend(
         endpoint, poster=poster, timeout_seconds=timeout_seconds
@@ -194,6 +196,7 @@ def register_ollama_production_provider(
     registry.register_backend(
         name,
         backend,
+        identity_version=identity_version,
         metadata_extensions=metadata_extensions,
     )
     return backend

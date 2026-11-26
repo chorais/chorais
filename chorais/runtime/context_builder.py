@@ -21,6 +21,7 @@ from dataclasses import dataclass, field
 from types import MappingProxyType
 from typing import Any, Mapping
 
+from chorais.core_identity import split_name_and_version
 from chorais.registry_entry_boundary_adapter import (
     BoundaryContext,
     construct_registry_entry,
@@ -218,7 +219,7 @@ def build_runtime_context(
 
     # ── 8. Memory registry ────────────────────────────────────────────────────
     # Prefer explicit declarations from scena metadata; fall back to
-    # auto-discovery from stage invocations if no declaration exists.
+    # auto-load from stage invocations if no declaration exists.
     raw_memory_scopes = scena_metadata_values.get("memory_scopes", {})
     memory_registry: dict[str, Any] = (
         dict(raw_memory_scopes) if isinstance(raw_memory_scopes, Mapping) else {}
@@ -327,8 +328,19 @@ def _shadow_validate_registry_boundaries(
         ("memory", memory_registry),
     ):
         for key in sorted(registry):
+            # PC-2 fail-closed versioning (ADR-0151): no fabricated default.
+            # A key that declares a version (Name@Version) is probed strictly.
+            # Versionless keys are scena invocation targets — DSL references,
+            # not registry identities; the scena grammar cannot express
+            # Name@Version targets (addressability, out of PC-2 scope), so no
+            # declared version exists to probe and none is fabricated.
+            # (Doctrine question routed to authority: ambiguity A4,
+            # D-REAL-CHO-5.)
+            if "@" not in key:
+                continue
+            key_name, key_version = split_name_and_version(key)
             entry = construct_registry_entry(
-                {"name": key, "version": "1.0.0"},
+                {"name": key_name, "version": key_version},
                 BoundaryContext(
                     boundary="runtime_context_build",
                     category=category,

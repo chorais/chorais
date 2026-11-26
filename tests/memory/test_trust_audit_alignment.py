@@ -461,7 +461,7 @@ class TestReplaySurvivabilityReassessment:
         try:
             registry_a = MemoryRegistry()
             provider_a = FilePersistentMemoryProvider(root)
-            registry_a.register_durable_backend("file_persistent_test", provider_a)
+            registry_a.register_durable_backend("file_persistent_test", provider_a, identity_version="1.0")
             runtime_a = CapabilityAwareMemoryRuntime(
                 registry_a, boundary=MemoryBoundary(clock=lambda: FROZEN_CLOCK)
             )
@@ -481,7 +481,7 @@ class TestReplaySurvivabilityReassessment:
             # Process recreated from persisted state only.
             registry_b = MemoryRegistry()
             provider_b = FilePersistentMemoryProvider(root)
-            registry_b.register_durable_backend("file_persistent_test", provider_b)
+            registry_b.register_durable_backend("file_persistent_test", provider_b, identity_version="1.0")
             runtime_b = CapabilityAwareMemoryRuntime(
                 registry_b, boundary=MemoryBoundary(clock=lambda: FROZEN_CLOCK_LATER)
             )
@@ -558,16 +558,16 @@ class TestRuntimeAlignmentFindings:
         type-level acceptance now matches the runtime reality (no
         type: ignore required)."""
         registry = MemoryRegistry()
-        registry.register("legacy_adapter", _LegacyAdapter())
-        registry.register_ephemeral_backend("backend_style", InMemoryMemoryBackend())
+        registry.register("legacy_adapter", _LegacyAdapter(), identity_version="1.0")
+        registry.register_ephemeral_backend("backend_style", InMemoryMemoryBackend(), identity_version="1.0")
         assert isinstance(registry.get("legacy_adapter"), _LegacyAdapter)
         assert isinstance(registry.get("backend_style"), InMemoryMemoryBackend)
         assert registry.backend_kind("backend_style") == "ephemeral"
 
     def test_fin_1_legacy_adapter_and_backend_share_registry_surface(self):
         registry = MemoryRegistry()
-        registry.register("legacy_adapter", _LegacyAdapter())
-        registry.register_ephemeral_backend("backend_style", InMemoryMemoryBackend())
+        registry.register("legacy_adapter", _LegacyAdapter(), identity_version="1.0")
+        registry.register_ephemeral_backend("backend_style", InMemoryMemoryBackend(), identity_version="1.0")
         for name in ("legacy_adapter", "backend_style"):
             entry = registry.get(name)
             caps_fn = getattr(entry, "capabilities")
@@ -593,7 +593,7 @@ class TestRuntimeAlignmentFindings:
             )
         )
         memory = MemoryRegistry()
-        memory.register("filter_ignoring", backend)
+        memory.register("filter_ignoring", backend, identity_version="1.0")
         hub = RuntimeRegistryHub(
             providers=ProviderRegistry(),
             memory=memory,
@@ -622,7 +622,7 @@ class TestRuntimeAlignmentFindings:
             )
         )
         memory = MemoryRegistry()
-        memory.register("filter_ignoring", backend)
+        memory.register("filter_ignoring", backend, identity_version="1.0")
         hub = RuntimeRegistryHub(
             providers=ProviderRegistry(),
             memory=memory,
@@ -659,7 +659,7 @@ class TestArchitectureProtection:
         try:
             registry = MemoryRegistry()
             provider = FilePersistentMemoryProvider(str(Path(tmp.name)))
-            registry.register_durable_backend("file_persistent_test", provider)
+            registry.register_durable_backend("file_persistent_test", provider, identity_version="1.0")
             runtime = CapabilityAwareMemoryRuntime(
                 registry, boundary=MemoryBoundary(clock=lambda: FROZEN_CLOCK)
             )

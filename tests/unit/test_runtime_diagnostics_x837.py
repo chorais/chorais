@@ -13,7 +13,7 @@ from chorais.execution import (
     RuntimeMetadataBuilder,
     project_runtime_diagnostics,
 )
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.execution.evaluators.contract import (
     BaseEvaluator,
     DiagnosticProvenance,
@@ -168,9 +168,9 @@ def _build_execution_context() -> ExecutionContext:
 def _build_envelope_hub() -> object:
     return (
         RuntimeRegistryHubBuilder()
-        .with_provider("openai", _StubProvider())
+        .with_provider("openai", _StubProvider(), identity_version="1.0")
         .with_persona("analyst@1.0", {"name": "analyst"})
-        .with_pipe("sanitize", _StubPipe())
+        .with_pipe("sanitize", _StubPipe(), identity_version="1.0")
         .with_scena_entry(
             "run-x837-env",
             ScenaConfig(

@@ -3,7 +3,7 @@ from __future__ import annotations
 import unittest
 from unittest.mock import MagicMock, patch
 
-from chorais.execution.discovery import RegistryCategoryLoader, RuntimeRegistryHubBuilder
+from chorais.execution.admission import RegistryCategoryLoader, RuntimeRegistryHubBuilder
 from chorais.execution.runtime_registry import RegistryProvider
 
 
@@ -41,10 +41,10 @@ class TestRegistryCategoryLoader(unittest.TestCase):
     def test_dynamic_registry_provider_discovered(self) -> None:
         ep = _make_ep("tools_provider", _ToolsRegistryProvider)
 
-        with patch("chorais.execution.discovery.entry_points") as mock_eps:
+        with patch("chorais.execution.admission.entry_points") as mock_eps:
             mock_eps.side_effect = lambda group: [ep] if group == "chorus.registry_providers" else []
             loader = RegistryCategoryLoader()
-            loader.scan_entry_points()
+            loader.ingest_entry_points()
 
         self.assertIn("tools", loader.registries)
         self.assertEqual(loader.registries["tools"].get("web")["name"], "web")
@@ -54,10 +54,10 @@ class TestRegistryCategoryLoader(unittest.TestCase):
             pass
 
         ep = _make_ep("bad_provider", _Invalid)
-        with patch("chorais.execution.discovery.entry_points") as mock_eps:
+        with patch("chorais.execution.admission.entry_points") as mock_eps:
             mock_eps.side_effect = lambda group: [ep] if group == "chorus.registry_providers" else []
             loader = RegistryCategoryLoader()
-            loader.scan_entry_points()
+            loader.ingest_entry_points()
 
         self.assertEqual(loader.registries, {})
         self.assertEqual(len(loader.load_errors), 1)
@@ -73,9 +73,9 @@ class TestRuntimeRegistryHubBuilderCategoryPlugins(unittest.TestCase):
 
     def test_discover_injects_new_category_registry(self) -> None:
         ep = _make_ep("tools_provider", _ToolsRegistryProvider)
-        with patch("chorais.execution.discovery.entry_points") as mock_eps:
+        with patch("chorais.execution.admission.entry_points") as mock_eps:
             mock_eps.side_effect = lambda group: [ep] if group == "chorus.registry_providers" else []
-            hub = RuntimeRegistryHubBuilder().discover().build()
+            hub = RuntimeRegistryHubBuilder().ingest().build()
 
         self.assertEqual(hub.get_registry("tools").get("web")["name"], "web")
 
@@ -83,12 +83,12 @@ class TestRuntimeRegistryHubBuilderCategoryPlugins(unittest.TestCase):
         static_tools = _ToolsRegistry({"static": {"name": "static"}})
         ep = _make_ep("tools_provider", _ToolsRegistryProvider)
 
-        with patch("chorais.execution.discovery.entry_points") as mock_eps:
+        with patch("chorais.execution.admission.entry_points") as mock_eps:
             mock_eps.side_effect = lambda group: [ep] if group == "chorus.registry_providers" else []
             hub = (
                 RuntimeRegistryHubBuilder()
                 .with_registry("tools", static_tools)
-                .discover()
+                .ingest()
                 .build()
             )
 
@@ -98,12 +98,12 @@ class TestRuntimeRegistryHubBuilderCategoryPlugins(unittest.TestCase):
         static_tools = _ToolsRegistry({"static": {"name": "static"}})
         ep = _make_ep("tools_provider", _ToolsRegistryProvider)
 
-        with patch("chorais.execution.discovery.entry_points") as mock_eps:
+        with patch("chorais.execution.admission.entry_points") as mock_eps:
             mock_eps.side_effect = lambda group: [ep] if group == "chorus.registry_providers" else []
             hub = (
                 RuntimeRegistryHubBuilder()
                 .with_registry("tools", static_tools)
-                .discover(override_precedence="dynamic")
+                .ingest(override_precedence="dynamic")
                 .build()
             )
 

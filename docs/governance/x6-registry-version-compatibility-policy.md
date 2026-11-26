@@ -24,6 +24,6 @@ Status: Canonical Policy
 - remote compatibility overrides
 
 ## Lifecycle Rules
-- evaluate at load and discovery
+- evaluate at load and admission
 - enforce deprecation stage transitions
 - apply policy-bound overrides only

@@ -23,7 +23,7 @@ from chorais.execution.runtime_replay import (
 from chorais.runtime.replay_contract import canonical_hash
 from chorais.scena.execution_envelope import RuntimeBindingContext, build_scena_execution_envelope
 from chorais.scena.registry import ScenaCapabilityContract, ScenaConfig
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 
 
 @dataclass(frozen=True, slots=True)
@@ -420,9 +420,9 @@ def _build_default_golden_stage_inputs() -> tuple[Any, Any, dict[str, Any], str,
     }
     hub = (
         RuntimeRegistryHubBuilder()
-        .with_provider("openai", _DefaultStageProvider())
+        .with_provider("openai", _DefaultStageProvider(), identity_version="1.0")
         .with_persona("analyst@1.0", {"name": "analyst"})
-        .with_pipe("sanitize", _DefaultStagePipe())
+        .with_pipe("sanitize", _DefaultStagePipe(), identity_version="1.0")
         .with_scena_entry(
             "run-x8134-env",
             ScenaConfig(

@@ -185,7 +185,7 @@ class TestSafetyRegistryIntegration(unittest.TestCase):
     def test_register_backend_and_get(self) -> None:
         reg = SafetyRegistry()
         backend = _DeterministicMockSafetyBackend()
-        reg.register_backend("openai_safety", backend)
+        reg.register_backend("openai_safety", backend, identity_version="1.0")
         fetched = reg.get("openai_safety")
         self.assertIs(fetched, backend)
 
@@ -197,7 +197,7 @@ class TestSafetyRegistryIntegration(unittest.TestCase):
     def test_evaluate_through_registry(self) -> None:
         reg = SafetyRegistry()
         backend = _DeterministicMockSafetyBackend()
-        reg.register_backend("mock", backend)
+        reg.register_backend("mock", backend, identity_version="1.0")
 
         fetched = reg.get("mock")
         assert_safety_backend_conformance(fetched)

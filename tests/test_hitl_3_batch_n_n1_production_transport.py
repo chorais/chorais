@@ -282,7 +282,7 @@ def _wired_hub_with_production_backend(
         poster_callable = poster
     inner = build_ollama_provider_backend(endpoint, poster=poster_callable)
     wrapper = _RecordingProductionBackend(inner)
-    registry.register_backend(PROVIDER, wrapper)
+    registry.register_backend(PROVIDER, wrapper, identity_version="1.0")
     return _DelegationHub(registry), wrapper, calls
 
 
@@ -411,7 +411,11 @@ class TestFactoryAndRegistration:
         registry = ProviderRegistry()
         _, poster = _deterministic_poster()
         backend = register_ollama_production_provider(
-            registry, PROVIDER, INERT_ENDPOINT, poster=poster
+            registry,
+            PROVIDER,
+            INERT_ENDPOINT,
+            identity_version="1.0",
+            poster=poster,
         )
 
         resolved = registry.get(PROVIDER)
@@ -424,7 +428,11 @@ class TestFactoryAndRegistration:
         registry = ProviderRegistry()
         _, poster = _deterministic_poster()
         backend = register_ollama_production_provider(
-            registry, PROVIDER, INERT_ENDPOINT, poster=poster
+            registry,
+            PROVIDER,
+            INERT_ENDPOINT,
+            identity_version="1.0",
+            poster=poster,
         )
 
         # Production shape: context.registry is the hub-like carrier whose
@@ -587,7 +595,7 @@ class TestDarkProductionTransport:
 
         registry = ProviderRegistry()
         inner = build_ollama_provider_backend(INERT_ENDPOINT, poster=_boom)
-        registry.register_backend(PROVIDER, inner)
+        registry.register_backend(PROVIDER, inner, identity_version="1.0")
         hub = _DelegationHub(registry)
         hub.personas.register(ACTOR, _engine_persona_model())
         executor = _executor(hub)
@@ -616,7 +624,7 @@ class TestLiveProviderValidation:
         transport = _RecordingNetworkTransport(LIVE_ENDPOINT, timeout_seconds=600.0)
         inner = OllamaLLMProviderBackend(transport=transport)
         wrapper = _RecordingProductionBackend(inner)
-        registry.register_backend(PROVIDER, wrapper)
+        registry.register_backend(PROVIDER, wrapper, identity_version="1.0")
 
         hub = _DelegationHub(registry)
         hub.personas.register(ACTOR, _engine_persona_model())

@@ -56,8 +56,8 @@ def test_compat_registry_shim_no_legacy_precedence_helpers() -> None:
     assert "x7_shadow_mode" not in src
 
 
-def test_discovery_no_legacy_precedence_helpers() -> None:
-    import chorais.execution.discovery as mod
+def test_admission_no_legacy_precedence_helpers() -> None:
+    import chorais.execution.admission as mod
 
     src = _source(mod)
     assert "PrecedenceArbitrationEngine" in src
@@ -80,10 +80,10 @@ def test_runtime_hub_no_legacy_precedence_helpers() -> None:
 def test_authoritative_precedence_conflicts_include_diagnostics_payload() -> None:
     import chord.ir.effective_builder as effective_builder
     import chorais.execution.compat.provider_registry_shim as compat_shim
-    import chorais.execution.discovery as discovery
+    import chorais.execution.admission as admission
     import chorais.execution.hub as hub
 
     assert "Diagnostics:" in _source(effective_builder)
     assert "Diagnostics:" in _source(compat_shim)
-    assert "Diagnostics:" in _source(discovery)
+    assert "Diagnostics:" in _source(admission)
     assert "Diagnostics:" in _source(hub)

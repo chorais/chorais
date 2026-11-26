@@ -59,7 +59,7 @@ def test_x96_determinism_matrix_same_input_same_report() -> None:
 
 def test_x96_determinism_matrix_diagnostics_stable() -> None:
     snapshot = execute_traced_decision(
-        call_site="discovery",
+        call_site="admission",
         category="providers",
         entry_name="det-diag",
         metadata={
@@ -71,4 +71,4 @@ def test_x96_determinism_matrix_diagnostics_stable() -> None:
     )
     payload = trace_payload(snapshot)
     assert payload["enforcement_diagnostics"][0]["code"] == "X9.E003"
-    assert payload["enforcement_diagnostics"][0]["call_site"] == "discovery"
+    assert payload["enforcement_diagnostics"][0]["call_site"] == "admission"

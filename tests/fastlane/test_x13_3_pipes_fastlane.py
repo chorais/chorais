@@ -59,7 +59,7 @@ class TestX133PipesFastlane(unittest.TestCase):
     def test_namespace_impersonation_rejection(self) -> None:
         reg = PipeRegistry()
         with self.assertRaises(ValueError):
-            reg.register("workspace.pipe", _StubPipe(), namespace="stdlib", source="runtime_registry")
+            reg.register("workspace.pipe", _StubPipe(), namespace="stdlib", source="runtime_registry", identity_version="1.0")
 
     def test_version_gazumping_rejection(self) -> None:
         reg = PipeRegistry()

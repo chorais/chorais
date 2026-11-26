@@ -209,6 +209,7 @@ def activate_ollama_production_backend(hub: Any, *, provider_name: str = "ollama
         providers_registry,
         provider_name,
         endpoint,
+        identity_version="1.0",
         timeout_seconds=timeout_seconds,
         metadata_extensions=dict(OLLAMA_PRODUCTION_METADATA_EXTENSIONS),
     )

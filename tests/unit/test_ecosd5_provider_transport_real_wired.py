@@ -81,7 +81,7 @@ def _register_ecosd5_mock(monkeypatch: pytest.MonkeyPatch) -> MockProviderAdapte
 
     def builder() -> Any:
         hub = real_builder()
-        hub.providers.register(PROVIDER, adapter)
+        hub.providers.register(PROVIDER, adapter, identity_version="1.0")
         return hub
 
     monkeypatch.setattr(cognition_integration_module, "build_runtime_hub", builder)
@@ -95,7 +95,7 @@ def _envelope_from_stdout(capsys: pytest.CaptureFixture[str]) -> dict[str, Any]:
 def _real_hub_with_mock() -> tuple[Any, MockProviderAdapter]:
     hub = cognition_integration_module.build_runtime_hub()
     adapter = MockProviderAdapter(default_output=MOCK_OUTPUT)
-    hub.providers.register(PROVIDER, adapter)
+    hub.providers.register(PROVIDER, adapter, identity_version="1.0")
     return hub, adapter
 
 

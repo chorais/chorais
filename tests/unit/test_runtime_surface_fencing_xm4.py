@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.execution.factory import ExecutionEngineFactory
 from chorais.runtime.surface_fence import UnsupportedRuntimeSurfaceError
 
@@ -36,5 +36,5 @@ class TestRuntimeSurfaceFencingXM4(unittest.TestCase):
             builder.with_distributed_scena_manifest({}, node_id="node-1")
 
         self.assertEqual(ctx.exception.surface, "RuntimeRegistryHubBuilder")
-        self.assertEqual(ctx.exception.code, "runtime.discovery.unsupported_mode")
+        self.assertEqual(ctx.exception.code, "runtime.admission.unsupported_mode")
         self.assertEqual(ctx.exception.details["node_id"], "node-1")

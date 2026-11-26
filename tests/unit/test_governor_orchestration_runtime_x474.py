@@ -108,7 +108,7 @@ def _usage(total: int = 15) -> TokenUsage:
 
 def _context(backend: object) -> SimpleNamespace:
     governors = GovernorRegistry()
-    governors.register_backend("default_governor", backend)
+    governors.register_backend("default_governor", backend, identity_version="1.0")
 
     hub = RuntimeRegistryHub(
         providers=ProviderRegistry(),

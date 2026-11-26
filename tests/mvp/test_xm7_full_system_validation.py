@@ -28,7 +28,7 @@ from chord.ir.effective_builder import EffectiveIRBuilder
 from chord.ir.types import AssemblyRefIR, ChorusIR, RunChorusIR, ScenaIR
 from chord.parser.ast import parse_chord_text
 from chord.stdlib.loader import StandardLibrary, discover_standard_library
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.execution.factory import ExecutionEngineFactory
 from chorais.execution.mock_engine import MockExecutionEngine, MockProviderRegistry
 from chorais.execution.registry import ProviderRegistry
@@ -335,7 +335,7 @@ class TestXM7RuntimeSurfaceValidation(unittest.TestCase):
 
         self.assertEqual(async_ctx.exception.code, "runtime.execution.unsupported_mode")
         self.assertEqual(dist_ctx.exception.code, "runtime.execution.unsupported_mode")
-        self.assertEqual(discovery_ctx.exception.code, "runtime.discovery.unsupported_mode")
+        self.assertEqual(discovery_ctx.exception.code, "runtime.admission.unsupported_mode")
 
 
 class TestXM7ErgonomicsSurfaces(unittest.TestCase):

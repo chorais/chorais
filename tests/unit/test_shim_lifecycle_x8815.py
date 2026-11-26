@@ -122,9 +122,9 @@ class TestNoShadowCallsitesInProductionSurfaces:
         import chord.stdlib.loader as mod
         self._assert_no_shadow_call(mod, "stdlib_loader")
 
-    def test_discovery_no_shadow_calls(self) -> None:
-        import chorais.execution.discovery as mod
-        self._assert_no_shadow_call(mod, "discovery")
+    def test_admission_no_shadow_calls(self) -> None:
+        import chorais.execution.admission as mod
+        self._assert_no_shadow_call(mod, "admission")
 
     def test_hub_no_shadow_calls(self) -> None:
         import chorais.execution.hub as mod
@@ -162,9 +162,9 @@ class TestAuthoritativeCallsitesWired:
         import chord.stdlib.loader as mod
         self._assert_authoritative_call(mod, "stdlib_loader")
 
-    def test_discovery_uses_authoritative(self) -> None:
-        import chorais.execution.discovery as mod
-        self._assert_authoritative_call(mod, "discovery")
+    def test_admission_uses_authoritative(self) -> None:
+        import chorais.execution.admission as mod
+        self._assert_authoritative_call(mod, "admission")
 
     def test_hub_uses_authoritative(self) -> None:
         import chorais.execution.hub as mod

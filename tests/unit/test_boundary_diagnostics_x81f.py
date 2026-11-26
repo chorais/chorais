@@ -116,7 +116,7 @@ class TestBoundaryDiagnosticsTypedList(unittest.TestCase):
     def test_provider_registry_boundary_diagnostics_contains_typed_objects(self) -> None:
         reg = ProviderRegistry()
         adapter = _ProviderAdapter()
-        reg.register("test_provider", adapter)
+        reg.register("test_provider", adapter, identity_version="1.0")
         # All items must be BoundaryDiagnostic, not raw dicts
         for item in reg.boundary_diagnostics:
             self.assertIsInstance(item, BoundaryDiagnostic, msg=f"Expected BoundaryDiagnostic, got {type(item)}")
@@ -124,14 +124,14 @@ class TestBoundaryDiagnosticsTypedList(unittest.TestCase):
     def test_memory_registry_boundary_diagnostics_contains_typed_objects(self) -> None:
         reg = MemoryRegistry()
         adapter = _MemoryAdapter()
-        reg.register("test_mem", adapter)
+        reg.register("test_mem", adapter, identity_version="1.0")
         for item in reg.boundary_diagnostics:
             self.assertIsInstance(item, BoundaryDiagnostic)
 
     def test_safety_registry_boundary_diagnostics_contains_typed_objects(self) -> None:
         reg = SafetyRegistry()
         adapter = _SafetyAdapter()
-        reg.register("test_safety", adapter)
+        reg.register("test_safety", adapter, identity_version="1.0")
         for item in reg.boundary_diagnostics:
             self.assertIsInstance(item, BoundaryDiagnostic)
 
@@ -253,7 +253,7 @@ class TestDiagnosticCodeHooks(unittest.TestCase):
         reg = ProviderRegistry()
         adapter = _ProviderAdapter()
         # Register without security/governance domains to trigger missing-domain diagnostics
-        reg.register("test_provider", adapter)
+        reg.register("test_provider", adapter, identity_version="1.0")
         missing_domain_diags = [
             d for d in reg.boundary_diagnostics
             if "missing" in d.message.lower() or d.code.startswith("X74")
@@ -276,16 +276,16 @@ class TestDiagnosticsOnRegistration(unittest.TestCase):
         """Registration must produce at least one diagnostic per entry."""
         reg = ProviderRegistry()
         before = len(reg.boundary_diagnostics)
-        reg.register("new_provider", _ProviderAdapter())
+        reg.register("new_provider", _ProviderAdapter(), identity_version="1.0")
         after = len(reg.boundary_diagnostics)
         # Shadow validation always runs; at least missing required metadata domains or OK pass
         self.assertGreaterEqual(after, before, msg="Diagnostics must be appended on registration")
 
     def test_multiple_registrations_accumulate_diagnostics(self) -> None:
         reg = MemoryRegistry()
-        reg.register("mem_a", _MemoryAdapter())
+        reg.register("mem_a", _MemoryAdapter(), identity_version="1.0")
         count_after_first = len(reg.boundary_diagnostics)
-        reg.register("mem_b", _MemoryAdapter())
+        reg.register("mem_b", _MemoryAdapter(), identity_version="1.0")
         count_after_second = len(reg.boundary_diagnostics)
         self.assertGreaterEqual(count_after_second, count_after_first)
 
@@ -294,7 +294,7 @@ class TestDiagnosticsOnRegistration(unittest.TestCase):
         adapter = _SafetyAdapter()
         # Register without required domains so missing-domain warnings are emitted.
         # Missing-domain warnings use entry_id='*' by convention.
-        reg.register("my_safety", adapter)
+        reg.register("my_safety", adapter, identity_version="1.0")
         # At minimum we should have missing-domain diagnostics with entry_id='*' OR
         # shadow-validation diagnostics using the real entry name.
         all_entry_ids = {d.entry_id for d in reg.boundary_diagnostics}
@@ -311,13 +311,13 @@ class TestDiagnosticsOnRegistration(unittest.TestCase):
 
 class TestHubCollectBoundaryDiagnostics(unittest.TestCase):
     def _make_hub(self) -> RuntimeRegistryHub:
-        from chorais.execution.discovery import RuntimeRegistryHubBuilder
+        from chorais.execution.admission import RuntimeRegistryHubBuilder
 
         return (
             RuntimeRegistryHubBuilder()
-            .with_provider("prov_a", _ProviderAdapter())
-            .with_memory("mem_b", _MemoryAdapter())
-            .with_safety("safe_c", _SafetyAdapter())
+            .with_provider("prov_a", _ProviderAdapter(), identity_version="1.0")
+            .with_memory("mem_b", _MemoryAdapter(), identity_version="1.0")
+            .with_safety("safe_c", _SafetyAdapter(), identity_version="1.0")
             .build()
         )
 
@@ -374,7 +374,7 @@ class TestDiagnosticPosturePreservation(unittest.TestCase):
             "safety": (SafetyRegistry(), _SafetyAdapter()),
         }
         for category, (reg, adapter) in reg_map.items():
-            reg.register(f"test_{category}", adapter)
+            reg.register(f"test_{category}", adapter, identity_version="1.0")
             self.assertGreater(
                 len(reg.boundary_diagnostics),
                 0,
@@ -384,7 +384,7 @@ class TestDiagnosticPosturePreservation(unittest.TestCase):
     def test_severity_semantics_preserved_per_category(self) -> None:
         """Missing-domain warnings must be WARNING severity, not downgraded to INFO."""
         reg = ProviderRegistry()
-        reg.register("bare_provider", _ProviderAdapter())
+        reg.register("bare_provider", _ProviderAdapter(), identity_version="1.0")
         # missing_domain diagnostics should be WARNING
         for d in reg.boundary_diagnostics:
             if "missing" in d.message.lower():
@@ -398,7 +398,7 @@ class TestDiagnosticPosturePreservation(unittest.TestCase):
         """Once attached, diagnostic objects must be frozen."""
         reg = MemoryRegistry()
         adapter = _MemoryAdapter()
-        reg.register("mem_x", adapter)
+        reg.register("mem_x", adapter, identity_version="1.0")
         for d in reg.boundary_diagnostics:
             with self.assertRaises((FrozenInstanceError, AttributeError)):
                 d.code = "tampered"  # type: ignore[misc]
@@ -442,7 +442,7 @@ class TestDiagnosticPosturePreservation(unittest.TestCase):
             {"name": "C", "version": "1.0"},
         ]
         for reg, adapter in zip(regs, adapters):
-            reg.register("item", adapter)
+            reg.register("item", adapter, identity_version="1.0")
             for item in reg.boundary_diagnostics:
                 self.assertIsInstance(
                     item,

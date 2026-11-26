@@ -2938,6 +2938,10 @@ class EffectiveIRBuilder:
                     "compatibility_status": "compatible",
                 }
             )
+            # SF-10 (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §6, RECLASSIFIED):
+            # these version literals feed boundary diagnostics only — they are
+            # diagnostic context, not canonical registry identity (Operational
+            # Metadata).
             self._capture_boundary_diagnostics(
                 boundary="effective_ir_scena_registry_merge",
                 category="governor",

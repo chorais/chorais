@@ -392,7 +392,7 @@ class TestContextIntegration(unittest.TestCase):
 
         backend = MockProviderBackend(response={"text": "resp"})
         registry = MockProviderRegistry()
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
         executor = PersonaExecutor(registry)
 
         ir = _persona_ir()
@@ -412,7 +412,7 @@ class TestContextIntegration(unittest.TestCase):
 
         backend = MockProviderBackend(response={"text": "resp"})
         registry = MockProviderRegistry()
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
         executor = ClusterExecutor(PersonaExecutor(registry))
 
         cluster_ir = _cluster_ir("MyCluster", "1.0")
@@ -444,7 +444,7 @@ class TestContextIntegration(unittest.TestCase):
 
         backend = MockProviderBackend(response={"text": "asm-resp"})
         registry = MockProviderRegistry()
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
 
         node = NodeIR(
             id="n1",

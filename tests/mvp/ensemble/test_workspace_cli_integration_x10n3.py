@@ -18,11 +18,13 @@ class TestWorkspaceCliIntegrationX10N3(unittest.TestCase):
             (root / "chorais.workspace.json").write_text(
                 json.dumps(
                     {
-                        "personas": [{"persona_id": "workspace-analyst", "description": "A"}],
-                        "providers": [{"provider_id": "workspace-provider"}],
+                        "personas": [
+                            {"persona_id": "workspace-analyst", "description": "A", "version": "1.0.0"}
+                        ],
+                        "providers": [{"provider_id": "workspace-provider", "version": "1.0.0"}],
                         "pipes": [],
-                        "scena_templates": [{"template_id": "workspace-template"}],
-                        "assemblies": [{"assembly_id": "workspace-assembly"}],
+                        "scena_templates": [{"template_id": "workspace-template", "version": "1.0.0"}],
+                        "assemblies": [{"assembly_id": "workspace-assembly", "version": "1.0.0"}],
                     },
                     sort_keys=True,
                 ),

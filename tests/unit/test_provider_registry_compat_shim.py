@@ -28,7 +28,7 @@ class _MetadataBackend(MockProviderBackend):
 class TestLegacyProviderRegistryShim(unittest.TestCase):
     def test_get_returns_adapter_style_wrapper(self) -> None:
         registry = MockProviderRegistry()
-        registry.register_backend("openai", MockProviderBackend(response={"text": "ok"}))
+        registry.register_backend("openai", MockProviderBackend(response={"text": "ok"}), identity_version="1.0")
 
         shim = LegacyProviderRegistryShim(registry)
         adapter = shim.get("openai")
@@ -38,7 +38,7 @@ class TestLegacyProviderRegistryShim(unittest.TestCase):
     def test_adapter_invokes_legacy_backend(self) -> None:
         backend = MockProviderBackend(response={"text": "adapter-ok"})
         registry = MockProviderRegistry()
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
 
         adapter = LegacyProviderRegistryShim(registry).get("openai")
         response = adapter.invoke(
@@ -62,7 +62,7 @@ class TestLegacyProviderRegistryShim(unittest.TestCase):
 
     def test_capabilities_translate_from_legacy_backend_metadata(self) -> None:
         registry = MockProviderRegistry()
-        registry.register_backend("openai", _MetadataBackend())
+        registry.register_backend("openai", _MetadataBackend(), identity_version="1.0")
 
         caps = LegacyProviderRegistryShim(registry).get_capabilities("openai")
 
@@ -72,14 +72,14 @@ class TestLegacyProviderRegistryShim(unittest.TestCase):
 
     def test_list_providers_uses_legacy_backend_map(self) -> None:
         registry = MockProviderRegistry()
-        registry.register_backend("zeta", MockProviderBackend())
-        registry.register_backend("alpha", MockProviderBackend())
+        registry.register_backend("zeta", MockProviderBackend(), identity_version="1.0")
+        registry.register_backend("alpha", MockProviderBackend(), identity_version="1.0")
 
         self.assertEqual(LegacyProviderRegistryShim(registry).list_providers(), ["alpha", "zeta"])
 
     def test_coerce_runtime_registry_hub_wraps_legacy_registry(self) -> None:
         registry = MockProviderRegistry()
-        registry.register_backend("openai", MockProviderBackend())
+        registry.register_backend("openai", MockProviderBackend(), identity_version="1.0")
 
         hub = coerce_runtime_registry_hub(registry)
 

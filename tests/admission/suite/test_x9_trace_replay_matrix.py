@@ -30,7 +30,7 @@ def test_x96_trace_replay_matrix_ordering_preserved() -> None:
     snapshot = execute_coverage_trace()
     payload = trace_payload(snapshot)
     call_sites = [item["call_site"] for item in payload["enforcement_decisions"]]
-    assert call_sites == ["hub", "envelope", "discovery", "loader", "provider"]
+    assert call_sites == ["hub", "envelope", "admission", "loader", "provider"]
 
 
 def test_x96_trace_replay_matrix_golden_replay_matches() -> None:

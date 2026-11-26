@@ -111,13 +111,13 @@ def build_test_hub() -> RuntimeRegistryHub:
         providers.register_backend(name, _FakeProviderBackend())
 
     memory = MemoryRegistry()
-    memory.register("default", _FakeMemoryBackend())
+    memory.register("default", _FakeMemoryBackend(), identity_version="1.0")
 
     personas = PersonaRegistry()
     personas.register("Analyst@1.0", {"name": "Analyst", "version": "1.0"})
 
     safety = SafetyRegistry()
-    safety.register("default", _FakeSafetyAdapter())
+    safety.register("default", _FakeSafetyAdapter(), identity_version="1.0")
 
     return RuntimeRegistryHub(
         providers=providers,
@@ -269,13 +269,13 @@ def test_missing_provider_raises_typed_error():
     # Build a hub that only registers "openai-gpt4" (not "google") so
     # hydration of the "search" provider must fail.
     providers = ProviderRegistry()
-    providers.register_backend("openai-gpt4", _FakeProviderBackend())
+    providers.register_backend("openai-gpt4", _FakeProviderBackend(), identity_version="1.0")
     memory = MemoryRegistry()
-    memory.register("default", _FakeMemoryBackend())
+    memory.register("default", _FakeMemoryBackend(), identity_version="1.0")
     personas = PersonaRegistry()
     personas.register("Analyst@1.0", {"name": "Analyst", "version": "1.0"})
     safety = SafetyRegistry()
-    safety.register("default", _FakeSafetyAdapter())
+    safety.register("default", _FakeSafetyAdapter(), identity_version="1.0")
     hub = RuntimeRegistryHub(
         providers=providers,
         memory=memory,

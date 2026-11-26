@@ -145,7 +145,7 @@ class TestScenaE2EGoldenX1111(unittest.TestCase):
         scena_registry = hub.get_registry("scenas")
         scena_registry.register(
             run_id,
-            ScenaConfig(run_id=run_id, assembly_id="asm.x1111", parameters_hash="sha256:x1111"),
+            ScenaConfig(run_id=run_id, assembly_id="asm.x1111", parameters_hash="sha256:x1111", version="1.0.0"),
             metadata_extensions={
                 "governance_contract": {},
                 "security_contract": {"trust_level": "trusted", "workspace_id": "ws-x1111"},

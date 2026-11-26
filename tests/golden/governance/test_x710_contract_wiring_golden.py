@@ -19,6 +19,17 @@ render_x710_contract_integration_summary = MODULE.render_x710_contract_integrati
 
 
 EXPECTED_SNAPSHOT = """{
+  "admission_ingestion": {
+    "admitted_names": [
+      "demo-provider"
+    ],
+    "boundary_codes": [],
+    "federation_codes": [],
+    "governance_codes": [],
+    "shim_codes": [
+      "X8701"
+    ]
+  },
   "boundary_adapter": {
     "diagnostic_codes": [
       "federation.contract_shape"
@@ -31,17 +42,6 @@ EXPECTED_SNAPSHOT = """{
       "security_contract",
       "shim_contract",
       "version_contract"
-    ]
-  },
-  "discovery_ingestion": {
-    "boundary_codes": [],
-    "discovered_names": [
-      "demo-provider"
-    ],
-    "federation_codes": [],
-    "governance_codes": [],
-    "shim_codes": [
-      "X8701"
     ]
   },
   "effective_builder": {
@@ -106,20 +106,16 @@ EXPECTED_SNAPSHOT = """{
     "extra_category_present": true,
     "federation_keys": [
       "clusters:Review@1.0",
-      "clusters:Review@1.0.0",
       "memory:vector",
       "personas:Analyst@1.0",
-      "personas:Analyst@1.0.0",
       "providers:openai",
       "safety:content_filter",
       "tools:spellcheck"
     ],
     "governance_keys": [
       "clusters:Review@1.0",
-      "clusters:Review@1.0.0",
       "memory:vector",
       "personas:Analyst@1.0",
-      "personas:Analyst@1.0.0",
       "providers:openai",
       "safety:content_filter",
       "tools:spellcheck"

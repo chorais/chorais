@@ -259,7 +259,7 @@ def _identity(correlation_id: str) -> ExecutionIdentity:
 def _file_registry(root, *, name: str = "file_persistent_test"):
     registry = MemoryRegistry()
     provider = FilePersistentMemoryProvider(root)
-    registry.register_durable_backend(name, provider)
+    registry.register_durable_backend(name, provider, identity_version="1.0.0")
     return registry, provider
 
 
@@ -547,8 +547,8 @@ class TestSelection:
 class TestProviderResolution:
     def setup_method(self) -> None:
         self.registry = MemoryRegistry()
-        self.registry.register_durable_backend("cap-full", FullBackend())
-        self.registry.register_ephemeral_backend("cap-readonly", ReadOnlyBackend())
+        self.registry.register_durable_backend("cap-full", FullBackend(), identity_version="1.0.0")
+        self.registry.register_ephemeral_backend("cap-readonly", ReadOnlyBackend(), identity_version="1.0.0")
         self.resolver = ProviderResolver(self.registry)
 
     def test_res_1_unknown_provider_fails_loudly(self):
@@ -669,7 +669,7 @@ class TestProviderResolution:
         # own declared conditions is a compliance/admissibility act this
         # tranche does not own (E:13 explicit non-scope).
         registry = MemoryRegistry()
-        registry.register_durable_backend("conditional", ConditionalBackend())
+        registry.register_durable_backend("conditional", ConditionalBackend(), identity_version="1.0.0")
         resolution = ProviderResolver(registry).resolve("conditional")
         assert resolution.conditions is not None
         unsatisfied = resolution.conditions.unsatisfied()

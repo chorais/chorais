@@ -79,8 +79,19 @@ class ScenaConfig:
     parameters_hash: str
     created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
     owner: str = "system"
-    version: str = "1.0.0"
+    # PC-2 fail-closed versioning (ADR-0151): a scena declares its version;
+    # there is no silent default. The default keeps dataclass field-order
+    # compatibility; construction without an explicit version fails closed.
+    version: str = ""
     posture: str = "default"
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.version, str) or not self.version.strip():
+            raise ScenaMetadataError(
+                f"ScenaConfig '{self.run_id}' declares no version; "
+                "an explicit non-empty version is required "
+                "(fail-closed versioning, ADR-0151)"
+            )
 
 
 # ---------------------------------------------------------------------------
@@ -173,6 +184,7 @@ class ScenaRegistry(BaseCategoryRegistry["ScenaConfig", "ScenaCapabilityContract
         boundary: str = "scena_registry_registration",
         source: str = "scena_registry",
         namespace: str = "scena",
+        identity_version: str | None = None,
     ) -> None:
         if name in self._entries:
             raise ScenaMetadataError(
@@ -192,7 +204,22 @@ class ScenaRegistry(BaseCategoryRegistry["ScenaConfig", "ScenaCapabilityContract
             boundary=boundary,
             source=source,
             namespace=namespace,
+            identity_version=identity_version,
         )
+
+    def _declared_identity_version(
+        self,
+        *,
+        name: str,
+        adapter: ScenaConfig,
+        metadata_extensions: dict[str, Any],
+    ) -> str | None:
+        """Scenas declare their identity version on the ScenaConfig itself;
+        run_id keys stay versionless (see D-REAL-CHO-5 ambiguity A1)."""
+        del name, metadata_extensions
+        if isinstance(adapter, ScenaConfig):
+            return str(adapter.version or "").strip() or None
+        return None
 
     def ingest_scena(
         self,
@@ -477,12 +504,12 @@ class ScenaRegistry(BaseCategoryRegistry["ScenaConfig", "ScenaCapabilityContract
         boundary: str,
         source: str,
         namespace: str,
+        identity_version: str,
     ) -> RegistryEntry:
-        version = adapter.version if isinstance(adapter, ScenaConfig) else "1.0.0"
         entry = construct_registry_entry(
             {
                 "name": name,
-                "version": version,
+                "version": identity_version,
                 "adapter": adapter,
             },
             BoundaryContext(

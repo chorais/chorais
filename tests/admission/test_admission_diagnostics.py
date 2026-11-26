@@ -7,8 +7,8 @@ from typing import Any
 
 import pytest
 
-from chorais.discovery_security_gate import run_loader_discovery_security_gate_authoritative
-from chorais.execution.discovery import RegistryExtensionLoader
+from chorais.admission_security_gate import run_loader_admission_security_gate_authoritative
+from chorais.execution.admission import RegistryExtensionLoader
 from chorais.execution.admission_runtime import run_admission_gate_with_decision_log
 from chorais.runtime.context import ExecutionContext, ProviderContext
 from chorais.runtime.errors import ProviderInvocationRuntimeError
@@ -170,7 +170,7 @@ def test_x93_dark_canonical_codes_e001_to_e005(
         }
     }
     e003 = run_admission_gate_with_decision_log(
-        call_site="discovery",
+        call_site="admission",
         category="providers",
         entry_name="entry-e003",
         metadata=reject_schema,
@@ -188,7 +188,7 @@ def test_x93_dark_canonical_codes_e001_to_e005(
         metadata=reject_schema,
     )
 
-    _assert_canonical_rejection_diag(dict(e003.diagnostics[0]), "X9.E003", "discovery")
+    _assert_canonical_rejection_diag(dict(e003.diagnostics[0]), "X9.E003", "admission")
     _assert_canonical_rejection_diag(dict(e004.diagnostics[0]), "X9.E004", "loader")
     _assert_canonical_rejection_diag(dict(e005.diagnostics[0]), "X9.E005", "envelope")
 
@@ -232,7 +232,7 @@ def test_x93_determinism_and_no_drift(
     assert metadata == baseline
 
 
-def test_x93_sink_routing_discovery_loader_envelope(
+def test_x93_sink_routing_admission_loader_envelope(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Any,
 ) -> None:
@@ -257,11 +257,11 @@ def test_x93_sink_routing_discovery_loader_envelope(
         governanceId="gov-dark",
     )
     loader._load_entry_point(ep, "providers", "_providers")
-    discovery_x9 = [item for item in loader.boundary_diagnostics if item.get("code") == "X9.E003"]
-    assert discovery_x9
-    assert discovery_x9[0].get("details", {}).get("admission_diagnostic", {}).get("call_site") == "discovery"
+    admission_x9 = [item for item in loader.boundary_diagnostics if item.get("code") == "X9.E003"]
+    assert admission_x9
+    assert admission_x9[0].get("details", {}).get("admission_diagnostic", {}).get("call_site") == "admission"
 
-    loader_result = run_loader_discovery_security_gate_authoritative(
+    loader_result = run_loader_admission_security_gate_authoritative(
         "dark-loader",
         "providers",
         payload={

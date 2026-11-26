@@ -34,6 +34,11 @@ class DefaultProfiles:
         "defaults": "default",      # Default namespace itself
     }
     
+    # SF-11 (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §6, RECLASSIFIED): the
+    # "version": "1.0.0" literals stamped into the default scena/chorus/
+    # cluster/assembly scaffolds below are content metadata for generated
+    # expansion artifacts — they do not participate in canonical registry
+    # identity formation (generated-content metadata).
     # Default scena structure
     DEFAULT_SCENA = {
         "name": "default_scena",

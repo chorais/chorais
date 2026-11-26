@@ -86,7 +86,7 @@ class TestPersonaExecutor(unittest.TestCase):
 
     def test_safe_execution_end_to_end(self):
         backend = MockProviderBackend(response={"text": "hello world"})
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
         safety = _AllowAllSafety()
         memory = _MemoryHook()
 
@@ -106,7 +106,7 @@ class TestPersonaExecutor(unittest.TestCase):
 
     def test_unsafe_input_raises_typed_safety_error(self):
         backend = MockProviderBackend(response={"text": "should not run"})
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
         executor = PersonaExecutor(self.registry, safety_hook=_RejectInputSafety())
 
         with self.assertRaises(PersonaSafetyError) as ctx:
@@ -117,7 +117,7 @@ class TestPersonaExecutor(unittest.TestCase):
 
     def test_unsafe_output_raises_typed_safety_error(self):
         backend = MockProviderBackend(response={"text": "unsafe response"})
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
         executor = PersonaExecutor(self.registry, safety_hook=_RejectOutputSafety())
 
         with self.assertRaises(PersonaSafetyError) as ctx:
@@ -128,7 +128,7 @@ class TestPersonaExecutor(unittest.TestCase):
 
     def test_memory_read_write_hooks_invoked(self):
         backend = MockProviderBackend(response={"text": "with memory"})
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
         memory = _MemoryHook()
         executor = PersonaExecutor(self.registry, memory_hook=memory)
 
@@ -142,7 +142,7 @@ class TestPersonaExecutor(unittest.TestCase):
 
     def test_provider_failure_raises_typed_provider_error(self):
         backend = MockProviderBackend(should_fail=True, failure_message="provider unavailable")
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
         executor = PersonaExecutor(self.registry)
 
         with self.assertRaises(PersonaProviderError):
@@ -150,7 +150,7 @@ class TestPersonaExecutor(unittest.TestCase):
 
     def test_memory_failure_raises_typed_memory_error(self):
         backend = MockProviderBackend(response={"text": "not reached"})
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
         executor = PersonaExecutor(self.registry, memory_hook=_BrokenMemoryReadHook())
 
         with self.assertRaises(PersonaMemoryError):
@@ -158,7 +158,7 @@ class TestPersonaExecutor(unittest.TestCase):
 
     def test_deterministic_output(self):
         backend = MockProviderBackend(response={"result": "deterministic"})
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
         executor = PersonaExecutor(self.registry)
 
         result_a = executor.execute(_persona(), {"prompt": "same"}, ExecutionContext())
@@ -169,7 +169,7 @@ class TestPersonaExecutor(unittest.TestCase):
 
     def test_execution_engine_persona_entrypoint(self):
         backend = MockProviderBackend(response={"text": "engine persona"})
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
         engine = ExecutionEngine(self.registry)
 
         result = engine.execute_persona(_persona(), {"prompt": "hello"})

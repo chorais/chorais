@@ -46,7 +46,7 @@ QUERY = "What is the governed congregation position on replay?"
 PROVIDER = "ecosd5-mock"
 MODEL = "mock-model"
 MOCK_OUTPUT = "alpha-demo-02-congregation-mock-output"
-PERSONA = "analyst@1.0.0"  # DEFAULT_PERSONA_REFERENCE
+PERSONA = "Analyst@1.0"  # DEFAULT_PERSONA_REFERENCE
 OPERATOR_PASSWORD = "operator-pass-123"
 
 
@@ -78,7 +78,7 @@ def congregation_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     persistence is real; only its destination is redirected to tmp."""
 
     hub = build_runtime_hub()
-    hub.providers.register(PROVIDER, MockProviderAdapter(default_output=MOCK_OUTPUT))
+    hub.providers.register(PROVIDER, MockProviderAdapter(default_output=MOCK_OUTPUT), identity_version="1.0")
     monkeypatch.setattr(
         SutartiRuntime,
         "_build_chorais_delegation_hub",

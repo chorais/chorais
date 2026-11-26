@@ -52,7 +52,7 @@ EXPECTED_SNAPSHOT = """{
     "message": "Contract X.6.0 conformance status: fail",
     "severity": "warning"
   },
-  "hash": "102a06188a0111241394bc2d48d9cb29ed3bdfca39a61967037fe1abe905c566",
+  "hash": "74a32e309426c2bd707cbbb6a758246f2ca92401575fbdff99e1779288f77839",
   "last_diagnostic": {
     "category": "contract_matrix",
     "code": "X7801",

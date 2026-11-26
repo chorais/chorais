@@ -1,6 +1,6 @@
 """Integration tests for X.8.7 authoritative shim lifecycle enforcement.
 
-Verifies that the three production call sites (discovery, hub, compat shim)
+Verifies that the three production call sites (admission, hub, compat shim)
 correctly use evaluate_shim_lifecycle_authoritative.
 """
 
@@ -20,32 +20,32 @@ from chorais.execution.shim_lifecycle_bridge import (
 # Integration: call sites use authoritative function
 # ---------------------------------------------------------------------------
 
-class TestDiscoveryAuthoritativeIntegration:
-    """Verify discovery.py uses evaluate_shim_lifecycle_authoritative at both call sites."""
+class TestAdmissionAuthoritativeIntegration:
+    """Verify admission.py uses evaluate_shim_lifecycle_authoritative at both call sites."""
 
-    def test_discovery_imports_authoritative(self) -> None:
-        import chorais.execution.discovery as mod
+    def test_admission_imports_authoritative(self) -> None:
+        import chorais.execution.admission as mod
         assert hasattr(mod, "evaluate_shim_lifecycle_authoritative")
 
-    def test_discovery_imports_violation(self) -> None:
-        import chorais.execution.discovery as mod
+    def test_admission_imports_violation(self) -> None:
+        import chorais.execution.admission as mod
         assert hasattr(mod, "ShimLifecycleViolation")
 
-    def test_discovery_does_not_use_shadow_at_call_sites(self) -> None:
+    def test_admission_does_not_use_shadow_at_call_sites(self) -> None:
         """Verify the source does not call evaluate_shim_lifecycle_shadow at call sites.
 
         We check by reading the module source — shadow should NOT appear as a call,
         only as a retained symbol (if at all).
         """
         import inspect
-        import chorais.execution.discovery as mod
+        import chorais.execution.admission as mod
         src = inspect.getsource(mod)
         # Check that no direct calls to evaluate_shim_lifecycle_shadow remain
         assert "evaluate_shim_lifecycle_shadow(" not in src
 
-    def test_discovery_calls_authoritative_at_call_sites(self) -> None:
+    def test_admission_calls_authoritative_at_call_sites(self) -> None:
         import inspect
-        import chorais.execution.discovery as mod
+        import chorais.execution.admission as mod
         src = inspect.getsource(mod)
         assert "evaluate_shim_lifecycle_authoritative(" in src
 

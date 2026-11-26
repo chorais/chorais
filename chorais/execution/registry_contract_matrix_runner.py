@@ -56,9 +56,9 @@ _CONTRACT_GROUP_PATHS: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
     ),
     "X.6.3": (
         ("security_gate", (
-            "tests/unit/test_discovery_security_gate_x74.py",
-            "tests/unit/test_discovery_security_gate_integration_x74.py",
-            "tests/unit/test_discovery_security_gate_golden_x74.py",
+            "tests/unit/test_admission_security_gate_x74.py",
+            "tests/unit/test_admission_security_gate_integration_x74.py",
+            "tests/unit/test_admission_security_gate_golden_x74.py",
         )),
     ),
     "X.6.4": (

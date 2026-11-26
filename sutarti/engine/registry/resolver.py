@@ -78,7 +78,10 @@ class RegistryResolver:
     def _check_version(self, entry: dict[str, Any], requested_version: str | None) -> None:
         if requested_version is None:
             return
-        if not version_is_compatible(str(entry.get("registry_version", "0.0.0")), requested_version):
+        # PC-2 fail-closed versioning (ADR-0151): an entry without a declared
+        # registry_version is incompatible — version_is_compatible raises the
+        # typed E-SUT-REG-VERSION for the absent version.
+        if not version_is_compatible(str(entry.get("registry_version") or ""), requested_version):
             raise RegistryContractError(
                 code="E-SUT-REG-VERSION",
                 message="incompatible registry version",

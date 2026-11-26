@@ -440,8 +440,12 @@ class AssemblyExecutor:
         elif isinstance(using, str) and "@" in using:
             name, version = using.split("@", 1)
         else:
-            name = str(using)
-            version = "1.0"
+            # PC-2 fail-closed versioning (ADR-0151): versionless `using`
+            # references are rejected; no silent default version.
+            raise AssemblyNodeError(
+                f"Node '{node_ir.id}' using reference '{using}' is versionless; "
+                "expected Name@Version"
+            )
 
         # Merge providers/models into config alongside any node args
         config: dict = {}
@@ -469,8 +473,12 @@ class AssemblyExecutor:
         elif isinstance(using, str) and "@" in using:
             name, version = using.split("@", 1)
         else:
-            name = str(using)
-            version = "1.0"
+            # PC-2 fail-closed versioning (ADR-0151): versionless `using`
+            # references are rejected; no silent default version.
+            raise AssemblyNodeError(
+                f"Node '{node_ir.id}' using reference '{using}' is versionless; "
+                "expected Name@Version"
+            )
 
         return ClusterIR(
             name=name,

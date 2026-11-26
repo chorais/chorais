@@ -96,7 +96,7 @@ class TestEndToEndExecution(unittest.TestCase):
         registry.register_backend(
             "openai",
             MockProviderBackend(response={"answer": 42}),
-        )
+         identity_version="1.0")
         engine = SyncExecutionEngine(registry)
 
         nodes = {
@@ -122,7 +122,7 @@ class TestEndToEndExecution(unittest.TestCase):
 
     def test_event_routing_triggers_target_node_execution(self):
         registry = MockProviderRegistry()
-        registry.register_backend("openai", MockProviderBackend(response={"result": "ok"}))
+        registry.register_backend("openai", MockProviderBackend(response={"result": "ok"}), identity_version="1.0")
         engine = SyncExecutionEngine(registry)
 
         nodes = {
@@ -155,8 +155,8 @@ class TestEndToEndExecution(unittest.TestCase):
 
     def test_error_routing_executes_fallback_node(self):
         registry = MockProviderRegistry()
-        registry.register_backend("bad", MockProviderBackend(should_fail=True, fail_message="boom"))
-        registry.register_backend("openai", MockProviderBackend(response={"recovered": True}))
+        registry.register_backend("bad", MockProviderBackend(should_fail=True, fail_message="boom"), identity_version="1.0")
+        registry.register_backend("openai", MockProviderBackend(response={"recovered": True}), identity_version="1.0")
         engine = SyncExecutionEngine(registry, fail_fast=True)
 
         nodes = {
@@ -188,7 +188,7 @@ class TestEndToEndExecution(unittest.TestCase):
         registry.register_backend(
             "openai",
             MockProviderBackend(side_effect=lambda model, args, context: {"model": model}),
-        )
+         identity_version="1.0")
         engine = SyncExecutionEngine(registry)
 
         nodes = {
@@ -213,7 +213,7 @@ class TestEndToEndExecution(unittest.TestCase):
         registry.register_backend(
             "openai",
             MockProviderBackend(response={"result": "ok", "signals": ["ready"]}),
-        )
+         identity_version="1.0")
         engine = SyncExecutionEngine(registry)
 
         nodes = {
@@ -260,7 +260,7 @@ class TestEndToEndExecution(unittest.TestCase):
         backend = MockProviderBackend(
             side_effect=lambda model, args, context: {"echo": args.get("arg_input")}
         )
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
         engine = SyncExecutionEngine(registry)
 
         nodes = {
@@ -290,7 +290,7 @@ class TestEndToEndExecution(unittest.TestCase):
         backend = MockProviderBackend(
             side_effect=lambda model, args, context: {"echo": args.get("arg_input")}
         )
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
         engine = SyncExecutionEngine(registry)
 
         nodes = {

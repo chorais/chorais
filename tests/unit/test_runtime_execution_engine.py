@@ -93,7 +93,7 @@ class TestRuntimeExecutionEngine(unittest.TestCase):
     def _engine(self, response_text: str = "ok") -> tuple[ExecutionEngine, MockProviderRegistry]:
         backend = MockProviderBackend(response={"text": response_text})
         registry = MockProviderRegistry()
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
         return ExecutionEngine(registry), registry
 
     def test_persona_execution_end_to_end(self):

@@ -29,7 +29,7 @@ class RegistryShimBoundaryRule:
     allowed_behavior: tuple[str, ...] = field(default_factory=tuple)
     prohibited_behavior: tuple[str, ...] = field(default_factory=tuple)
     category_interactions: tuple[str, ...] = field(default_factory=tuple)
-    loader_discovery_interactions: tuple[str, ...] = field(default_factory=tuple)
+    loader_admission_interactions: tuple[str, ...] = field(default_factory=tuple)
     runtime_hub_interactions: tuple[str, ...] = field(default_factory=tuple)
     governance_interactions: tuple[str, ...] = field(default_factory=tuple)
     precedence_interactions: tuple[str, ...] = field(default_factory=tuple)

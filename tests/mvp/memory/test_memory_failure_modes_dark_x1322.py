@@ -33,14 +33,14 @@ class _FailReadBackend(InMemoryMemoryBackend):
 class TestMemoryFailureModesDarkX1322(unittest.TestCase):
     def test_typed_memory_and_vector_errors_are_deterministic(self) -> None:
         registry = MemoryRegistry()
-        registry.register_ephemeral_backend("memory.fail.write", _FailWriteBackend())
-        registry.register_ephemeral_backend("memory.fail.read", _FailReadBackend())
+        registry.register_ephemeral_backend("memory.fail.write", _FailWriteBackend(), identity_version="1.0")
+        registry.register_ephemeral_backend("memory.fail.read", _FailReadBackend(), identity_version="1.0")
         vector_backend = FaissVectorMemoryBackend(embedding_fn=deterministic_embedding_fixture)
         registry.register_vector_backend(
             "memory.vector.faiss",
             vector_backend,
             capabilities=MemoryCapabilities(supports_embedding=True, supports_persistence=True),
-        )
+         identity_version="1.0")
 
         hub = RuntimeRegistryHub(
             providers=ProviderRegistry(),

@@ -108,7 +108,7 @@ class TestSyncExecutionEngine(unittest.TestCase):
         """SyncExecutionEngine executes a single node successfully."""
         effective_ir = _create_test_effective_ir(["n1"])
         backend = MockBackend({"result": "success"})
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         engine = SyncExecutionEngine(self.registry)
         result = engine.run(effective_ir)
@@ -121,7 +121,7 @@ class TestSyncExecutionEngine(unittest.TestCase):
         """Nodes execute in topological order."""
         effective_ir = _create_test_effective_ir(["n1", "n2", "n3"])
         backend = MockBackend()
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         engine = SyncExecutionEngine(self.registry)
         result = engine.run(effective_ir)
@@ -134,7 +134,7 @@ class TestSyncExecutionEngine(unittest.TestCase):
         """ExecutionResult contains assembly outputs."""
         effective_ir = _create_test_effective_ir(["n1", "n2"])
         backend = MockBackend()
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         engine = SyncExecutionEngine(self.registry)
         result = engine.run(effective_ir)
@@ -147,7 +147,7 @@ class TestSyncExecutionEngine(unittest.TestCase):
         """Execution events are recorded in result logs."""
         effective_ir = _create_test_effective_ir(["n1"])
         backend = MockBackend()
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         engine = SyncExecutionEngine(self.registry)
         result = engine.run(effective_ir)
@@ -163,7 +163,7 @@ class TestSyncExecutionEngine(unittest.TestCase):
         """Execution logs are recorded in result."""
         effective_ir = _create_test_effective_ir(["n1"])
         backend = MockBackend()
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         engine = SyncExecutionEngine(self.registry)
         result = engine.run(effective_ir)
@@ -190,7 +190,7 @@ class TestSyncExecutionEngine(unittest.TestCase):
                 return {"result": f"node_{self.call_count}"}
 
         failing_backend = SelectiveFailingBackend()
-        self.registry.register_backend("openai", failing_backend)
+        self.registry.register_backend("openai", failing_backend, identity_version="1.0")
 
         engine = SyncExecutionEngine(self.registry)
         result = engine.run(effective_ir)
@@ -202,7 +202,7 @@ class TestSyncExecutionEngine(unittest.TestCase):
         """Node failures are recorded in execution logs with ERROR level."""
         effective_ir = _create_test_effective_ir(["n1", "n2"])
         backend = MockBackend(should_fail=True, failure_message="Test failure")
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         engine = SyncExecutionEngine(self.registry)
         result = engine.run(effective_ir)
@@ -216,7 +216,7 @@ class TestSyncExecutionEngine(unittest.TestCase):
         """Node failures are logged."""
         effective_ir = _create_test_effective_ir(["n1"])
         backend = MockBackend(should_fail=True, failure_message="Execution error")
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         engine = SyncExecutionEngine(self.registry)
         result = engine.run(effective_ir)
@@ -228,7 +228,7 @@ class TestSyncExecutionEngine(unittest.TestCase):
         """Execution metadata includes timing and node counts."""
         effective_ir = _create_test_effective_ir(["n1", "n2", "n3"])
         backend = MockBackend()
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         engine = SyncExecutionEngine(self.registry)
         result = engine.run(effective_ir)
@@ -254,7 +254,7 @@ class TestSyncExecutionEngine(unittest.TestCase):
                 return {"result": f"node_{self.call_count}"}
 
         backend = FailOnSecondBackend()
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         engine = SyncExecutionEngine(self.registry)
         result = engine.run(effective_ir)
@@ -267,7 +267,7 @@ class TestSyncExecutionEngine(unittest.TestCase):
         """ExecutionResult contains all required fields per Task 6.13 contract."""
         effective_ir = _create_test_effective_ir(["n1"])
         backend = MockBackend()
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         engine = SyncExecutionEngine(self.registry)
         result = engine.run(effective_ir)
@@ -347,8 +347,8 @@ class TestSyncExecutionEngine(unittest.TestCase):
         openai_backend = MockBackend({"provider": "openai"})
         anthropic_backend = MockBackend({"provider": "anthropic"})
 
-        self.registry.register_backend("openai", openai_backend)
-        self.registry.register_backend("anthropic", anthropic_backend)
+        self.registry.register_backend("openai", openai_backend, identity_version="1.0")
+        self.registry.register_backend("anthropic", anthropic_backend, identity_version="1.0")
 
         engine = SyncExecutionEngine(self.registry)
         result = engine.run(effective_ir)
@@ -361,7 +361,7 @@ class TestSyncExecutionEngine(unittest.TestCase):
         """Execution duration is tracked and included in metadata."""
         effective_ir = _create_test_effective_ir(["n1"])
         backend = MockBackend()
-        self.registry.register_backend("openai", backend)
+        self.registry.register_backend("openai", backend, identity_version="1.0")
 
         engine = SyncExecutionEngine(self.registry)
         result = engine.run(effective_ir)

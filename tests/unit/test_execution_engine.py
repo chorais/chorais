@@ -171,7 +171,7 @@ class TestRuntimeExecutionEngineRegression(unittest.TestCase):
             failure_message="provider failure",
         )
         registry = MockProviderRegistry()
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
         for persona in self.cluster_fixture["personas"]:
             registry.register_persona_payload(
                 persona["name"],

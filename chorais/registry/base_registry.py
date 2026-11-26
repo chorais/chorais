@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 import copy
-import re
 from typing import Any, Callable, ClassVar, Generic, Mapping, TypeVar
 
 from chorais.core_identity import (
@@ -11,9 +10,12 @@ from chorais.core_identity import (
     compute_identity_hash,
     normalize_protection_contract,
     protection_class_for_entry,
+    resolve_identity_version,
     split_name_and_version,
     validate_declared_identity_hash,
 )
+from chorais.registry_errors import RegistryIdentityVersionError
+from chorais.registry_constants import DEFAULT_WORKSPACE_NAMESPACE
 from chorais.registry_entry_boundary_adapter import (
     BoundaryDiagnostic,
     DiagnosticSeverity,
@@ -118,75 +120,6 @@ def undeclared_configuration_values(
     return sorted(undeclared)
 
 
-def _normalize_semver(version: str) -> str:
-    """Normalize semantic version to 3-part format (1.0 → 1.0.0).
-    
-    Args:
-        version: Version string to normalize (e.g., "1.0" or "1.0.0")
-        
-    Returns:
-        Normalized 3-part version string (e.g., "1.0.0")
-    """
-    if not version or not isinstance(version, str):
-        return version
-    
-    version = version.strip()
-    # Match version pattern with optional prerelease and build metadata
-    match = re.match(r"^(\d+)\.(\d+)(?:\.(\d+))?(.*)$", version)
-    if not match:
-        return version
-    
-    major, minor, patch, rest = match.groups()
-    patch = patch or "0"
-    return f"{major}.{minor}.{patch}{rest or ''}"
-
-
-def _get_version_variants(name_with_version: str) -> list[str]:
-    """Generate possible version variants for lookup.
-    
-    For "researcher@1.0", returns ["researcher@1.0", "researcher@1.0.0"]
-    For "researcher@1.0.0", returns ["researcher@1.0.0", "researcher@1.0"]
-    
-    Args:
-        name_with_version: Name with version (e.g., "researcher@1.0.0")
-        
-    Returns:
-        List of possible variants to try in order
-    """
-    variants = [name_with_version]
-    
-    if "@" not in name_with_version:
-        return variants
-    
-    try:
-        name, version = split_name_and_version(name_with_version)
-        
-        # Extract the base version (without prerelease/build metadata)
-        base_version = version.split("-")[0].split("+")[0]
-        version_parts = base_version.split(".")
-        
-        if len(version_parts) == 2:
-            # 2-part version: add 3-part variant
-            three_part = f"{version_parts[0]}.{version_parts[1]}.0"
-            # Preserve prerelease and build metadata
-            suffix = version[len(base_version):]
-            variant = f"{name}@{three_part}{suffix}"
-            if variant not in variants:
-                variants.append(variant)
-        elif len(version_parts) == 3:
-            # 3-part version: add 2-part variant
-            two_part = f"{version_parts[0]}.{version_parts[1]}"
-            # Preserve prerelease and build metadata
-            suffix = version[len(base_version):]
-            variant = f"{name}@{two_part}{suffix}"
-            if variant not in variants:
-                variants.append(variant)
-    except (ValueError, AttributeError, IndexError):
-        pass
-    
-    return variants
-
-
 class BaseCategoryRegistry(Generic[AdapterT, CapabilityT], ABC):
     """Shared mechanical substrate for runtime category registries.
 
@@ -222,20 +155,35 @@ class BaseCategoryRegistry(Generic[AdapterT, CapabilityT], ABC):
         metadata_extensions: dict[str, Any] | None = None,
         boundary: str = "runtime_registry_registration",
         source: str = "runtime_registry",
-        namespace: str = "workspace",
+        namespace: str = DEFAULT_WORKSPACE_NAMESPACE,
+        identity_version: str | None = None,
     ) -> None:
         self._validate_capabilities(capabilities)
 
         metadata_snapshot = self._normalize_metadata_extensions(
             copy.deepcopy(metadata_extensions or {})
         )
-        self._apply_protection_defaults(name=name, metadata_extensions=metadata_snapshot)
+        # Fail-closed identity versioning (ADR-0151): the identity version must
+        # be declared — in the name, via identity_version, or by the category
+        # hook — and matched exactly. There is no silent default.
+        resolved_version = self._resolve_identity_version(
+            name=name,
+            adapter=adapter,
+            metadata_extensions=metadata_snapshot,
+            identity_version=identity_version,
+        )
+        self._apply_protection_defaults(
+            name=name,
+            metadata_extensions=metadata_snapshot,
+            version=resolved_version,
+        )
         self._enforce_registration_guards(
             name=name,
             adapter=adapter,
             metadata_extensions=metadata_snapshot,
             source=source,
             namespace=namespace,
+            identity_version=resolved_version,
         )
         # FC-003B G-1 admission seam: providers may declare configuration
         # requirements as declaration content; admission validates the declared
@@ -254,6 +202,7 @@ class BaseCategoryRegistry(Generic[AdapterT, CapabilityT], ABC):
             namespace=namespace,
             adapter=adapter,
             metadata_extensions=metadata_snapshot,
+            version=resolved_version,
         )
         identity_contract["hash"] = compute_identity_hash(identity_contract.get("payload", {}))
         metadata_snapshot["identity_contract"] = identity_contract
@@ -267,6 +216,7 @@ class BaseCategoryRegistry(Generic[AdapterT, CapabilityT], ABC):
             boundary=boundary,
             source=source,
             namespace=namespace,
+            identity_version=resolved_version,
         )
 
         self._entries[name] = entry
@@ -277,122 +227,78 @@ class BaseCategoryRegistry(Generic[AdapterT, CapabilityT], ABC):
         # canonical per-entry metadata dictionary.
         self._metadata_extensions[name] = entry.metadata_extensions
         
-        # Register alternate semver format for cross-version compatibility
-        # E.g., if registering "researcher@1.0", also register "researcher@1.0.0"
-        for variant in _get_version_variants(name):
-            if variant != name and variant not in self._entries:
-                self._entries[variant] = entry
-                self._adapters[variant] = adapter
-                if capabilities is not None:
-                    self._capabilities[variant] = capabilities
-                self._metadata_extensions[variant] = entry.metadata_extensions
-
         # Emit authoritative validation diagnostics for the registered entry.
         for diag in validate_registry_entry(entry):
             self.attach_diagnostic(diag)
 
     def get(self, name: str) -> AdapterT:
-        """Get adapter with semver-compatible version lookup.
-        
-        Supports looking up entries across version formats:
-        - researcher@1.0 matches registered researcher@1.0.0
-        - researcher@1.0.0 matches registered researcher@1.0
-        
+        """Get the adapter registered under the exact given identity.
+
+        Versions are matched exactly (ADR-0151): ``researcher@1.0`` only
+        matches an entry registered as ``researcher@1.0`` — no normalisation,
+        no alias resolution.
+
         Args:
-            name: Entry name with version (e.g., "researcher@1.0.0")
-            
+            name: Entry name with version (e.g., "researcher@1.0")
+
         Returns:
             Adapter
-            
+
         Raises:
             KeyError: If no matching entry found
         """
-        # Try exact match first
         if name in self._adapters:
             return self._adapters[name]
-        
-        # Try semver variants
-        for variant in _get_version_variants(name):
-            if variant in self._adapters:
-                return self._adapters[variant]
-        
-        # Not found, raise KeyError with original name
         raise KeyError(name)
 
     def get_entry(self, name: str) -> RegistryEntry:
-        """Get registry entry with semver-compatible version lookup.
-        
-        Supports looking up entries across version formats:
-        - researcher@1.0 matches registered researcher@1.0.0
-        - researcher@1.0.0 matches registered researcher@1.0
-        
+        """Get the registry entry registered under the exact given identity.
+
+        Versions are matched exactly (ADR-0151): no normalisation, no alias
+        resolution, no variant keys.
+
         Args:
-            name: Entry name with version (e.g., "researcher@1.0.0")
-            
+            name: Entry name with version (e.g., "researcher@1.0")
+
         Returns:
             RegistryEntry
-            
+
         Raises:
             KeyError: If no matching entry found
         """
-        # Try exact match first
         if name in self._entries:
             return self._entries[name]
-        
-        # Try semver variants
-        for variant in _get_version_variants(name):
-            if variant in self._entries:
-                return self._entries[variant]
-        
-        # Not found, raise KeyError with original name
         raise KeyError(name)
 
     def iter_entries(self) -> list[RegistryEntry]:
         return list(self._entries.values())
 
     def get_metadata_extensions(self, name: str) -> dict[str, Any]:
-        """Get metadata extensions with semver-compatible version lookup.
-        
+        """Get metadata extensions for the exact given identity.
+
         Args:
-            name: Entry name with version (e.g., "researcher@1.0.0")
-            
+            name: Entry name with version (e.g., "researcher@1.0")
+
         Returns:
             Metadata extensions dict
-            
+
         Raises:
             KeyError: If no matching entry found
         """
-        # Try exact match first
         if name in self._metadata_extensions:
             return self._metadata_extensions[name]
-        
-        # Try semver variants
-        for variant in _get_version_variants(name):
-            if variant in self._metadata_extensions:
-                return self._metadata_extensions[variant]
-        
-        # Not found, raise KeyError
         raise KeyError(name)
 
     def get_capabilities(self, name: str) -> CapabilityT | None:
-        """Get capabilities with semver-compatible version lookup.
-        
+        """Get capabilities for the exact given identity.
+
         Args:
-            name: Entry name with version (e.g., "researcher@1.0.0")
-            
+            name: Entry name with version (e.g., "researcher@1.0")
+
         Returns:
             Capabilities or None
         """
-        # Try exact match first
-        if name in self._capabilities:
-            return self._capabilities[name]
-        
-        # Try semver variants
-        for variant in _get_version_variants(name):
-            if variant in self._capabilities:
-                return self._capabilities[variant]
-        
-        return None
+        return self._capabilities.get(name)
 
     def _set_capabilities(self, name: str, capabilities: CapabilityT) -> None:
         self._validate_capabilities(capabilities)
@@ -428,6 +334,72 @@ class BaseCategoryRegistry(Generic[AdapterT, CapabilityT], ABC):
             key=lambda d: (d.code, d.entry_id, d.message)
         )
 
+    def _declared_identity_version(
+        self,
+        *,
+        name: str,
+        adapter: AdapterT,
+        metadata_extensions: dict[str, Any],
+    ) -> str | None:
+        """Category-declared identity version hook.
+
+        Fail-closed versioning (ADR-0151): the default declares nothing — the
+        identity version must come from the name (``name@version``) or an
+        explicit ``identity_version`` registration argument. Categories whose
+        declaration content carries a version override this hook.
+        """
+        return None
+
+    def _resolve_identity_version(
+        self,
+        *,
+        name: str,
+        adapter: AdapterT,
+        metadata_extensions: dict[str, Any],
+        identity_version: str | None,
+    ) -> str:
+        """Resolve the identity version for a registration, failing closed.
+
+        Resolution order: explicit ``identity_version`` kwarg, version carried
+        in the name (``name@version``, strict), then the category hook. A name
+        that carries a version takes precedence over the hook only when the
+        two agree; any inconsistent declaration raises.
+        """
+        raw = str(name or "").strip()
+        hook_version = str(
+            self._declared_identity_version(
+                name=name,
+                adapter=adapter,
+                metadata_extensions=metadata_extensions,
+            )
+            or ""
+        ).strip()
+        declared = str(identity_version or "").strip()
+        if "@" in raw:
+            name_carried = split_name_and_version(raw)[1]
+            if name_carried and hook_version and name_carried != hook_version:
+                raise RegistryIdentityVersionError(
+                    f"registration '{raw}' for {self.category_name} declares inconsistent "
+                    f"identity versions: name-carried={name_carried!r} "
+                    f"category-declared={hook_version!r}; versions match exactly"
+                )
+            return resolve_identity_version(raw, declared)
+        if declared and hook_version and declared != hook_version:
+            raise RegistryIdentityVersionError(
+                f"registration '{raw}' for {self.category_name} declares inconsistent "
+                f"identity versions: declared={declared!r} "
+                f"category-declared={hook_version!r}; versions match exactly"
+            )
+        if declared:
+            return declared
+        if hook_version:
+            return hook_version
+        raise RegistryIdentityVersionError(
+            f"registration '{raw}' for {self.category_name} declares no identity version; "
+            "expected Name@Version, an explicit identity_version declaration, or a "
+            "category-declared version (fail-closed versioning, ADR-0151)"
+        )
+
     @abstractmethod
     def _build_entry(
         self,
@@ -439,6 +411,7 @@ class BaseCategoryRegistry(Generic[AdapterT, CapabilityT], ABC):
         boundary: str,
         source: str,
         namespace: str,
+        identity_version: str,
     ) -> RegistryEntry:
         """Construct a category-specific canonical RegistryEntry."""
 
@@ -495,10 +468,17 @@ class BaseCategoryRegistry(Generic[AdapterT, CapabilityT], ABC):
             normalized["protection_contract"] = protection_contract
         return normalized
 
-    def _apply_protection_defaults(self, *, name: str, metadata_extensions: dict[str, Any]) -> None:
+    def _apply_protection_defaults(
+        self,
+        *,
+        name: str,
+        metadata_extensions: dict[str, Any],
+        version: str | None = None,
+    ) -> None:
         protection_class = protection_class_for_entry(
             category=self.category_name,
             name=name,
+            version=version,
             metadata_extensions=metadata_extensions,
         )
         metadata_extensions["protection_contract"] = {"class": protection_class}
@@ -511,6 +491,7 @@ class BaseCategoryRegistry(Generic[AdapterT, CapabilityT], ABC):
         metadata_extensions: dict[str, Any],
         source: str,
         namespace: str,
+        identity_version: str,
     ) -> None:
         protection_contract = normalize_protection_contract(metadata_extensions.get("protection_contract"))
         protection_class = str(protection_contract.get("class") or "").strip().lower()
@@ -539,17 +520,17 @@ class BaseCategoryRegistry(Generic[AdapterT, CapabilityT], ABC):
                     f"Protected core overwrite blocked for {self.category_name}:{name}"
                 )
 
-        base_name, version = split_name_and_version(name)
+        base_name = name.partition("@")[0]
         for existing_name, entry in self._entries.items():
-            existing_base, existing_version = split_name_and_version(existing_name)
+            existing_base = existing_name.partition("@")[0]
             if existing_base != base_name:
                 continue
             existing_contract = normalize_protection_contract(entry.metadata_extensions.get("protection_contract"))
             existing_class = str(existing_contract.get("class") or "").strip().lower()
-            if existing_class == PROTECTION_PROTECTED_CORE and existing_version != version:
+            if existing_class == PROTECTION_PROTECTED_CORE and str(entry.version) != str(identity_version):
                 raise ValueError(
                     f"Protected core version gazumping blocked for {self.category_name}:{name}; "
-                    f"existing protected core version is {existing_version}"
+                    f"existing protected core version is {entry.version}"
                 )
 
         valid_identity, declared_hash, expected_hash = validate_declared_identity_hash(
@@ -558,6 +539,7 @@ class BaseCategoryRegistry(Generic[AdapterT, CapabilityT], ABC):
             namespace=namespace,
             adapter=adapter,
             metadata_extensions=metadata_extensions,
+            version=identity_version,
         )
         if not valid_identity:
             raise ValueError(

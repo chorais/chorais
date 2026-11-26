@@ -15,7 +15,7 @@ from chorais.scena.execution_envelope import (
     build_scena_execution_envelope,
 )
 from chorais.scena.registry import ScenaCapabilityContract, ScenaConfig
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 
 
 def _posture_payload(*, security_level: str = "trusted") -> dict[str, Any]:
@@ -165,9 +165,9 @@ class _StubPipe:
 def _build_hub() -> Any:
     return (
         RuntimeRegistryHubBuilder()
-        .with_provider("openai", _StubProvider())
+        .with_provider("openai", _StubProvider(), identity_version="1.0")
         .with_persona("analyst@1.0", {"name": "analyst"})
-        .with_pipe("sanitize", _StubPipe())
+        .with_pipe("sanitize", _StubPipe(), identity_version="1.0")
         .with_scena_entry(
             "run-x844-env",
             ScenaConfig(

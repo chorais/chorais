@@ -50,6 +50,9 @@ def resolve_persona_path(persona_ref: str, repo_root: Path) -> Path:
 
 
 def _adapt_persona(raw: dict[str, Any]) -> dict[str, Any]:
+    # SF-13 (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §6, RECLASSIFIED): the
+    # version fallbacks below are display-only adaptation defaults for viewer
+    # surfaces — Operational Metadata, not canonical registry identity.
     return {
         "persona_id": str(raw.get("persona_id") or raw.get("name", "persona")).lower().replace(" ", "-"),
         "version": str(raw.get("version", "1.0.0")),

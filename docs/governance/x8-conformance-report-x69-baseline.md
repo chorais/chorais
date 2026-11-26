@@ -18,12 +18,12 @@ Status: Authoritative Baseline Recorded
 - provenance conformance: attached and validated
 - compatibility conformance: diagnostics-active
 - security conformance: authoritative gate-active
-- precedence conformance: authoritative across loader/discovery/hub/effective builder/bootstrap
+- precedence conformance: authoritative across loader/admission/hub/effective builder/bootstrap
 - shim lifecycle conformance: authoritative and diagnostics-active
 - federation readiness conformance: local metadata attached and merged, no remote sync
 
 ## Matrix Baseline
-- conformance_hash: 102a06188a0111241394bc2d48d9cb29ed3bdfca39a61967037fe1abe905c566
+- conformance_hash: 74a32e309426c2bd707cbbb6a758246f2ca92401575fbdff99e1779288f77839
 - drift_totals: error=0 warning=8 info=0
 - contracts_recorded: X.6.0, X.6.1, X.6.2, X.6.3, X.6.4, X.6.5, X.6.6, X.6.7, X.6.8, X.6.9
 

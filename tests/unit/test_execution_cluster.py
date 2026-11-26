@@ -63,7 +63,7 @@ class TestExecutionClusterRegression(unittest.TestCase):
                 "gpt-4o": {"text": "reviewer-response"},
             }
         )
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
         return registry
 
     def test_multi_persona_routing(self):

@@ -56,6 +56,7 @@ def _base_policies() -> dict[str, bool]:
 #: All 8 core stages run with no blocking/failure policy overrides.
 HAPPY_PATH_SCENA: Final[dict[str, Any]] = {
     "name": "MainScena",
+    "version": "1.0.0",
     "stages": _core_stages(persona_to="Persona@B", cluster_to="Cluster@B"),
     "transitions": _core_transitions(),
     "entrypoint": "ingress",
@@ -67,6 +68,7 @@ HAPPY_PATH_SCENA: Final[dict[str, Any]] = {
 #: Keeps standard stage graph but sets stable multi-turn transition behavior.
 MULTI_TURN_SCENA: Final[dict[str, Any]] = {
     "name": "MultiTurnScena",
+    "version": "1.0.0",
     "stages": [
         {"name": "ingress", "phase": "ingress"},
         {"name": "safety", "phase": "safety"},
@@ -99,6 +101,7 @@ MULTI_TURN_SCENA: Final[dict[str, Any]] = {
 #: Used in X.4.9.11 stress tests with explicit long-run persona/cluster maps.
 MULTI_TURN_MULTI_PERSONA_CLUSTER_SCENA: Final[dict[str, Any]] = {
     "name": "MultiTurnMultiPersonaClusterScena",
+    "version": "1.0.0",
     "stages": [
         {"name": "ingress", "phase": "ingress"},
         {"name": "safety", "phase": "safety"},
@@ -153,6 +156,7 @@ MULTI_TURN_MULTI_PERSONA_CLUSTER_SCENA: Final[dict[str, Any]] = {
 #: Used in X.4.9.3 to force deterministic safety halt behavior.
 SAFETY_BLOCK_SCENA: Final[dict[str, Any]] = {
     "name": "SafetyBlockScena",
+    "version": "1.0.0",
     "stages": _core_stages(persona_to="Persona@Safe", cluster_to="Cluster@Safe"),
     "transitions": _core_transitions(),
     "entrypoint": "ingress",
@@ -163,6 +167,7 @@ SAFETY_BLOCK_SCENA: Final[dict[str, Any]] = {
 #: Used in X.4.9.4 to force deterministic governor halt behavior.
 GOVERNOR_BLOCK_SCENA: Final[dict[str, Any]] = {
     "name": "GovernorBlockScena",
+    "version": "1.0.0",
     "metadata": {"governor_policy": "strict"},
     "stages": [
         {"name": "ingress", "phase": "ingress"},
@@ -183,6 +188,7 @@ GOVERNOR_BLOCK_SCENA: Final[dict[str, Any]] = {
 #: Used in X.4.9.5 provider failure tests where provider errors halt execution.
 PROVIDER_FAILURE_HALT_SCENA: Final[dict[str, Any]] = {
     "name": "ProviderFailureHaltScena",
+    "version": "1.0.0",
     "provider": {"halt_on_error": True},
     "stages": _core_stages(persona_to="Persona@Fallback", cluster_to="Cluster@Fallback"),
     "transitions": _core_transitions(),
@@ -197,6 +203,7 @@ PROVIDER_FAILURE_HALT_SCENA: Final[dict[str, Any]] = {
 #: Used in X.4.9.5 provider failure tests where provider errors continue.
 PROVIDER_FAILURE_CONTINUE_SCENA: Final[dict[str, Any]] = {
     "name": "ProviderFailureContinueScena",
+    "version": "1.0.0",
     "provider": {"continue_on_error": True},
     "stages": _core_stages(persona_to="Persona@Fallback", cluster_to="Cluster@Fallback"),
     "transitions": _core_transitions(),
@@ -211,6 +218,7 @@ PROVIDER_FAILURE_CONTINUE_SCENA: Final[dict[str, Any]] = {
 #: Used in X.4.9.6 memory failure tests where memory errors halt execution.
 MEMORY_FAILURE_HALT_SCENA: Final[dict[str, Any]] = {
     "name": "MemoryFailureHaltScena",
+    "version": "1.0.0",
     "memory": {"halt_on_error": True},
     "stages": _core_stages(persona_to="Persona@MemoryFallback", cluster_to="Cluster@MemoryFallback"),
     "transitions": _core_transitions(),
@@ -225,6 +233,7 @@ MEMORY_FAILURE_HALT_SCENA: Final[dict[str, Any]] = {
 #: Used in X.4.9.6 memory failure tests where memory errors continue.
 MEMORY_FAILURE_CONTINUE_SCENA: Final[dict[str, Any]] = {
     "name": "MemoryFailureContinueScena",
+    "version": "1.0.0",
     "memory": {"continue_on_error": True},
     "stages": _core_stages(persona_to="Persona@MemoryFallback", cluster_to="Cluster@MemoryFallback"),
     "transitions": _core_transitions(),
@@ -240,6 +249,7 @@ MEMORY_FAILURE_CONTINUE_SCENA: Final[dict[str, Any]] = {
 #: Includes deterministic persona/cluster transition maps.
 PERSONA_CLUSTER_TRANSITION_SCENA: Final[dict[str, Any]] = {
     "name": "PersonaClusterTransitionScena",
+    "version": "1.0.0",
     "persona": {
         "transitions": {
             "default": "Persona@A",
@@ -297,6 +307,7 @@ PERSONA_CLUSTER_TRANSITION_SCENA: Final[dict[str, Any]] = {
 #: Defines deterministic preprocess, analytics, and postprocess ordering.
 CUSTOM_STAGE_SCENA: Final[dict[str, Any]] = {
     "name": "CustomStageIntegrationScena",
+    "version": "1.0.0",
     "custom_stage_ranks": {
         "custom:preprocess": -1,
         "custom:analytics": 4,
@@ -379,6 +390,7 @@ def _build_long_pipeline_scena() -> dict[str, Any]:
 
     return {
         "name": "LongPipelineStressScena",
+        "version": "1.0.0",
         "stages": stages,
         "transitions": transitions,
         "entrypoint": ordered[0][0],
@@ -398,6 +410,7 @@ LONG_PIPELINE_SCENA: Final[dict[str, Any]] = _build_long_pipeline_scena()
 #: Used in X.4.9.9 deterministic replay tests.
 DETERMINISTIC_CORE_SCENA: Final[dict[str, Any]] = {
     "name": "DeterminismCoreScena",
+    "version": "1.0.0",
     "stages": _core_stages(persona_to="Persona@Replay", cluster_to="Cluster@Replay"),
     "transitions": _core_transitions(),
     "entrypoint": "ingress",
@@ -409,6 +422,7 @@ DETERMINISTIC_CORE_SCENA: Final[dict[str, Any]] = {
 #: Core stages remain stable while metadata volume mode is enabled by signal.
 METADATA_VOLUME_SCENA: Final[dict[str, Any]] = {
     "name": "MetadataVolumeScena",
+    "version": "1.0.0",
     "stages": _core_stages(persona_to="Persona@Volume", cluster_to="Cluster@Volume"),
     "transitions": _core_transitions(),
     "entrypoint": "ingress",
@@ -420,6 +434,7 @@ METADATA_VOLUME_SCENA: Final[dict[str, Any]] = {
 #: Defines deterministic failure precedence and halt policies.
 ERROR_STORM_SCENA: Final[dict[str, Any]] = {
     "name": "ErrorStormScena",
+    "version": "1.0.0",
     "metadata": {
         "error_precedence": ["safety", "governor", "provider", "memory", "persona", "cluster"],
     },

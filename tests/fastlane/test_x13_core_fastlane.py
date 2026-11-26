@@ -59,7 +59,7 @@ class TestX13CoreFastlane(unittest.TestCase):
                     **_base_metadata(),
                     "identity_contract": {"hash": "0" * 64},
                 },
-            )
+             identity_version="1.0")
 
         message = str(ctx.exception).lower()
         self.assertTrue(
@@ -78,7 +78,7 @@ class TestX13CoreFastlane(unittest.TestCase):
                 metadata_extensions=_base_metadata(),
                 namespace="stdlib",
                 source="runtime_registry",
-            )
+             identity_version="1.0")
 
         self.assertIn("namespace impersonation", str(ctx.exception).lower())
 

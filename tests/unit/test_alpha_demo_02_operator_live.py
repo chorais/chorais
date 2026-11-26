@@ -65,7 +65,7 @@ QUERY = "What is the governed congregation position on replay?"
 PROVIDER = "ecosd5-mock"
 MODEL = "mock-model"
 MOCK_OUTPUT = "alpha-demo-02-operator-live-mock-output"
-PERSONA = "analyst@1.0.0"
+PERSONA = "Analyst@1.0"
 OPERATOR_PASSWORD = "operator-pass-123"
 
 
@@ -109,7 +109,7 @@ def operator_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     reset_polling_handler()
 
     hub = build_runtime_hub()
-    hub.providers.register(PROVIDER, MockProviderAdapter(default_output=MOCK_OUTPUT))
+    hub.providers.register(PROVIDER, MockProviderAdapter(default_output=MOCK_OUTPUT), identity_version="1.0")
     monkeypatch.setattr(
         SutartiRuntime,
         "_build_chorais_delegation_hub",

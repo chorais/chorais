@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.pipes.adapter import (
     PipeCompatibilityError,
     PipeGovernanceError,
@@ -33,9 +33,9 @@ class _SafetyAdapter:
 
 def _make_hub(pipe_registry: PipeRegistry):
     builder = RuntimeRegistryHubBuilder()
-    builder._providers["prov"] = _ProviderAdapter()  # type: ignore[assignment]
-    builder._memory["mem"] = _MemoryAdapter()  # type: ignore[assignment]
-    builder._safety["safe"] = _SafetyAdapter()  # type: ignore[assignment]
+    builder.with_provider("prov", _ProviderAdapter(), identity_version="1.0")
+    builder.with_memory("mem", _MemoryAdapter(), identity_version="1.0")
+    builder.with_safety("safe", _SafetyAdapter(), identity_version="1.0")
     builder.with_registry("pipes", pipe_registry)
     return builder.build()
 
@@ -77,7 +77,7 @@ class TestPipeGovernanceEnforcementX81I(unittest.TestCase):
         )
         meta = _base_metadata()
         meta["runtime_context"]["posture"] = "strict"
-        reg.register("pipe.strict", _Pipe(), capabilities=caps, metadata_extensions=meta)
+        reg.register("pipe.strict", _Pipe(), capabilities=caps, metadata_extensions=meta, identity_version="1.0")
 
         hub = _make_hub(reg)
         with self.assertRaises(PipeGovernanceError):
@@ -96,7 +96,7 @@ class TestPipeGovernanceEnforcementX81I(unittest.TestCase):
         )
         meta = _base_metadata()
         meta["runtime_context"].update({"environment": "production", "scena_tags": ["production"]})
-        reg.register("pipe.experimental", _Pipe(), capabilities=caps, metadata_extensions=meta)
+        reg.register("pipe.experimental", _Pipe(), capabilities=caps, metadata_extensions=meta, identity_version="1.0")
 
         hub = _make_hub(reg)
         with self.assertRaises(PipeGovernanceError):
@@ -114,7 +114,7 @@ class TestPipeSecurityEnforcementX81I(unittest.TestCase):
         meta["security_contract"]["trust_level"] = "untrusted"
         meta["security_contract"]["high_trust_scena"] = True
         meta["provenance_contract"].update({"source_type": "plugin", "source_id": "plugin:bad"})
-        reg.register("pipe.plugin", _Pipe(), capabilities=caps, metadata_extensions=meta)
+        reg.register("pipe.plugin", _Pipe(), capabilities=caps, metadata_extensions=meta, identity_version="1.0")
 
         hub = _make_hub(reg)
         with self.assertRaises(PipeSecurityError):
@@ -133,7 +133,7 @@ class TestPipeSecurityEnforcementX81I(unittest.TestCase):
         meta = _base_metadata()
         meta["security_contract"]["sandboxed"] = False
         meta["runtime_context"]["execution_environment"] = "restricted"
-        reg.register("pipe.unsandboxed", _Pipe(), capabilities=caps, metadata_extensions=meta)
+        reg.register("pipe.unsandboxed", _Pipe(), capabilities=caps, metadata_extensions=meta, identity_version="1.0")
 
         hub = _make_hub(reg)
         with self.assertRaises(PipeSecurityError):
@@ -149,7 +149,7 @@ class TestPipeCompatibilityEnforcementX81I(unittest.TestCase):
         caps = PipeCapabilityContract(input_schema="schema:a", output_schema="schema:b")
         meta = _base_metadata()
         meta["compatibility_context"] = {"upstream_output_schema": "schema:z"}
-        reg.register("pipe.input_mismatch", _Pipe(), capabilities=caps, metadata_extensions=meta)
+        reg.register("pipe.input_mismatch", _Pipe(), capabilities=caps, metadata_extensions=meta, identity_version="1.0")
 
         hub = _make_hub(reg)
         with self.assertRaises(PipeCompatibilityError):
@@ -163,7 +163,7 @@ class TestPipeCompatibilityEnforcementX81I(unittest.TestCase):
         caps = PipeCapabilityContract(input_schema="schema:a", output_schema="schema:b")
         meta = _base_metadata()
         meta["compatibility_context"] = {"downstream_input_schema": "schema:next"}
-        reg.register("pipe.output_mismatch", _Pipe(), capabilities=caps, metadata_extensions=meta)
+        reg.register("pipe.output_mismatch", _Pipe(), capabilities=caps, metadata_extensions=meta, identity_version="1.0")
 
         hub = _make_hub(reg)
         with self.assertRaises(PipeCompatibilityError):
@@ -177,7 +177,7 @@ class TestPipeCompatibilityEnforcementX81I(unittest.TestCase):
         caps = PipeCapabilityContract(input_schema="schema:a", output_schema="schema:b", supports_streaming=False)
         meta = _base_metadata()
         meta["compatibility_context"] = {"streaming_mode": True}
-        reg.register("pipe.streaming_mismatch", _Pipe(), capabilities=caps, metadata_extensions=meta)
+        reg.register("pipe.streaming_mismatch", _Pipe(), capabilities=caps, metadata_extensions=meta, identity_version="1.0")
 
         hub = _make_hub(reg)
         with self.assertRaises(PipeCompatibilityError):
@@ -191,7 +191,7 @@ class TestNonWeakeningCoverageX81I(unittest.TestCase):
     def test_other_categories_still_resolve(self) -> None:
         reg = PipeRegistry()
         caps = PipeCapabilityContract(input_schema="x", output_schema="x")
-        reg.register("pipe.safe", _Pipe(), capabilities=caps, metadata_extensions=_base_metadata())
+        reg.register("pipe.safe", _Pipe(), capabilities=caps, metadata_extensions=_base_metadata(), identity_version="1.0")
 
         hub = _make_hub(reg)
         provider = hub.get_provider("prov")

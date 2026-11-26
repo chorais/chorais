@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.execution.registry_version_compatibility_contract import (
     RegistryVersion,
     evaluate_protected_core_version_contract,
@@ -34,7 +34,7 @@ def _pipe_metadata() -> dict[str, object]:
 
 def test_protected_core_registration_defaults_contract_and_hash() -> None:
     registry = PipeRegistry()
-    registry.register("sanitize", _EchoPipe(), metadata_extensions=_pipe_metadata())
+    registry.register("sanitize", _EchoPipe(), metadata_extensions=_pipe_metadata(), identity_version="1.0")
 
     entry = registry.get_entry("sanitize")
     protection_contract = dict(entry.metadata_extensions.get("protection_contract") or {})
@@ -47,10 +47,10 @@ def test_protected_core_registration_defaults_contract_and_hash() -> None:
 
 def test_protected_core_overwrite_is_blocked() -> None:
     registry = PipeRegistry()
-    registry.register("sanitize", _EchoPipe(), metadata_extensions=_pipe_metadata())
+    registry.register("sanitize", _EchoPipe(), metadata_extensions=_pipe_metadata(), identity_version="1.0")
 
     with pytest.raises(ValueError, match="Protected core overwrite blocked"):
-        registry.register("sanitize", _EchoPipe(), metadata_extensions=_pipe_metadata())
+        registry.register("sanitize", _EchoPipe(), metadata_extensions=_pipe_metadata(), identity_version="1.0")
 
 
 def test_protected_core_version_gazumping_is_blocked() -> None:
@@ -70,11 +70,11 @@ def test_namespace_impersonation_is_blocked() -> None:
             metadata_extensions=_pipe_metadata(),
             namespace="stdlib",
             source="runtime_registry",
-        )
+         identity_version="1.0")
 
 
 def test_hub_get_entry_blocks_protected_core_identity_mismatch() -> None:
-    hub = RuntimeRegistryHubBuilder().with_pipe_entry("sanitize", _EchoPipe()).build()
+    hub = RuntimeRegistryHubBuilder().with_pipe_entry("sanitize", _EchoPipe(), identity_version="1.0").build()
     entry = hub.get_registry("pipes").get_entry("sanitize")
     entry.metadata_extensions["identity_contract"]["hash"] = "0" * 64
 

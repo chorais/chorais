@@ -18,6 +18,7 @@ from chorais.registry.base_registry import (
     parse_configuration_requirements,
     undeclared_configuration_values,
 )
+from chorais.registry_constants import DEFAULT_WORKSPACE_NAMESPACE
 from chorais.registry_entry_boundary_adapter import (
     BoundaryContext,
     RegistryEntry,
@@ -73,8 +74,9 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapterLike, MemoryCapabilities]
         capabilities: MemoryCapabilities | None = None,
         boundary: str = "runtime_registry_registration",
         source: str = "runtime_registry",
-        namespace: str = "workspace",
+        namespace: str = DEFAULT_WORKSPACE_NAMESPACE,
         metadata_extensions: dict[str, Any] | None = None,
+        identity_version: str | None = None,
     ) -> None:
         self._validate_capabilities(capabilities)
         super().register(
@@ -85,6 +87,7 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapterLike, MemoryCapabilities]
             boundary=boundary,
             source=source,
             namespace=namespace,
+            identity_version=identity_version,
         )
 
     def register_ephemeral_backend(
@@ -96,7 +99,8 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapterLike, MemoryCapabilities]
         metadata_extensions: dict[str, Any] | None = None,
         boundary: str = "runtime_registry_registration",
         source: str = "runtime_registry",
-        namespace: str = "workspace",
+        namespace: str = DEFAULT_WORKSPACE_NAMESPACE,
+        identity_version: str | None = None,
     ) -> None:
         self.register(
             name,
@@ -106,6 +110,7 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapterLike, MemoryCapabilities]
             boundary=boundary,
             source=source,
             namespace=namespace,
+            identity_version=identity_version,
         )
 
     def register_durable_backend(
@@ -117,7 +122,8 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapterLike, MemoryCapabilities]
         metadata_extensions: dict[str, Any] | None = None,
         boundary: str = "runtime_registry_registration",
         source: str = "runtime_registry",
-        namespace: str = "workspace",
+        namespace: str = DEFAULT_WORKSPACE_NAMESPACE,
+        identity_version: str | None = None,
     ) -> None:
         self.register(
             name,
@@ -127,6 +133,7 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapterLike, MemoryCapabilities]
             boundary=boundary,
             source=source,
             namespace=namespace,
+            identity_version=identity_version,
         )
 
     def register_vector_backend(
@@ -138,7 +145,8 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapterLike, MemoryCapabilities]
         metadata_extensions: dict[str, Any] | None = None,
         boundary: str = "runtime_registry_registration",
         source: str = "runtime_registry",
-        namespace: str = "workspace",
+        namespace: str = DEFAULT_WORKSPACE_NAMESPACE,
+        identity_version: str | None = None,
     ) -> None:
         self.register(
             name,
@@ -148,6 +156,7 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapterLike, MemoryCapabilities]
             boundary=boundary,
             source=source,
             namespace=namespace,
+            identity_version=identity_version,
         )
 
     def register_capabilities(self, name: str, capabilities: MemoryCapabilities) -> None:
@@ -249,10 +258,11 @@ class MemoryRegistry(BaseCategoryRegistry[MemoryAdapterLike, MemoryCapabilities]
         source: str,
         namespace: str,
         metadata_extensions: dict[str, Any],
+        identity_version: str,
     ) -> RegistryEntry:
         del capabilities
         entry = construct_registry_entry(
-            {"name": name, "version": "1.0.0", "adapter": adapter},
+            {"name": name, "version": identity_version, "adapter": adapter},
             BoundaryContext(
                 boundary=boundary,
                 category=self._entry_category,

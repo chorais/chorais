@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from types import SimpleNamespace
 import unittest
 
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.execution.orchestrator import FixedClock, ScenaOrchestratorRuntime
 from chorais.orchestrator.models import ExecutionGraph, OrchestratorSignal, OrchestratorStage
 from chorais.providers.models import ProviderResponse
@@ -115,9 +115,9 @@ def _context(*, hub: object | None, run_id: str = "MainScena") -> SimpleNamespac
 def _build_hub(*, run_id: str = "MainScena") -> object:
     return (
         RuntimeRegistryHubBuilder()
-        .with_provider("openai", _StubProviderAdapter())
+        .with_provider("openai", _StubProviderAdapter(), identity_version="1.0")
         .with_persona("analyst@1.0", {"name": "analyst"})
-        .with_pipe("sanitize", _StubPipe())
+        .with_pipe("sanitize", _StubPipe(), identity_version="1.0")
         .with_scena_entry(
             run_id,
             ScenaConfig(

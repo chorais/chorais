@@ -16,6 +16,9 @@ def _load_json(path: Path) -> dict[str, Any]:
 
 
 def _adapt_persona(raw: dict[str, Any]) -> dict[str, Any]:
+    # SF-13 (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §6, RECLASSIFIED): the
+    # version fallbacks in these adapter functions are display-only defaults
+    # for debug tooling — Operational Metadata, not canonical registry identity.
     persona_id = str(raw.get("persona_id") or raw.get("name", "persona")).lower().replace(" ", "-")
     return {
         "persona_id": persona_id,

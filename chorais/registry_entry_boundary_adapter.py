@@ -11,6 +11,12 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Mapping, MutableMapping
 
+from chorais.registry_constants import DEFAULT_WORKSPACE_NAMESPACE
+from chorais.registry_errors import (
+    RegistryIdentityNamespaceError,
+    RegistryIdentityVersionError,
+)
+
 
 class RegistryCategory(str, Enum):
     PROVIDER = "provider"
@@ -54,7 +60,9 @@ class RegistryEntry:
     id: str
     category: RegistryCategory
     namespace: str
-    version: SemanticVersion
+    # Declared identity version, stored exactly as declared (ADR-0151: no
+    # normalisation, no aliasing). Non-empty by construction.
+    version: str
     adapter_config: dict[str, Any] = field(default_factory=dict)
     metadata_extensions: dict[str, Any] = field(default_factory=dict)
     created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
@@ -75,7 +83,10 @@ class RegistryEntry:
 class BoundaryContext:
     boundary: str
     category: str
-    namespace: str = "workspace"
+    # AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §4 (A2 CODIFIED): absent namespace
+    # declares workspace scope as governed Execution Context, not canonical
+    # identity creation — see chorais/registry_constants.py.
+    namespace: str = DEFAULT_WORKSPACE_NAMESPACE
     entry_id: str | None = None
     version: str | None = None
     source: str = "unknown"
@@ -106,7 +117,16 @@ def construct_registry_entry(payload: Any, context: BoundaryContext) -> Registry
     entry_id = context.entry_id or _extract_entry_id(payload)
     category = _coerce_category(context.category)
     namespace = _coerce_namespace(context.namespace)
-    version = _parse_semver(context.version or _extract_version(payload))
+    # Fail-closed identity versioning (ADR-0151): the version must be declared
+    # by the boundary context or the payload — exactly, non-empty. There is no
+    # silent default and no 2-part/3-part aliasing.
+    version = str(context.version or _extract_version(payload) or "").strip()
+    if not version:
+        raise RegistryIdentityVersionError(
+            f"boundary entry '{entry_id}' for {context.category} declares no identity version; "
+            "expected an explicit version in the boundary context or payload "
+            "(fail-closed versioning, ADR-0151)"
+        )
     now = datetime.now(timezone.utc)
     return RegistryEntry(
         id=entry_id,
@@ -266,7 +286,7 @@ def validate_registry_entry_canonical(
     return _sorted_diagnostics(diagnostics)
 
 
-def run_discovery_security_gate_shadow(
+def run_admission_security_gate_shadow(
     *,
     entry_id: str,
     payload: Mapping[str, Any],
@@ -289,7 +309,7 @@ def run_discovery_security_gate_shadow(
     ):
         payload_for_canonical["source_type"] = "shim"
 
-    return run_discovery_security_gate_canonical(
+    return run_admission_security_gate_canonical(
         entry_id=entry_id,
         payload=payload_for_canonical,
         governance_profile_id=None,
@@ -298,7 +318,7 @@ def run_discovery_security_gate_shadow(
     )
 
 
-def run_discovery_security_gate_canonical(
+def run_admission_security_gate_canonical(
     *,
     entry_id: str,
     payload: Mapping[str, Any],
@@ -325,18 +345,18 @@ def run_discovery_security_gate_canonical(
                 security_metadata={},
             )
 
-    from chorais.discovery_security_gate import evaluate_security_canonical
+    from chorais.admission_security_gate import evaluate_security_canonical
 
     category = str((payload or {}).get("category", "unknown")) if isinstance(payload, Mapping) else "unknown"
     source_type = str((payload or {}).get("source_type") or "unknown")
-    discovery_mechanism = str((payload or {}).get("discovery_mechanism") or "unknown")
+    admission_mechanism = str((payload or {}).get("admission_mechanism") or "unknown")
     loader_layer = str((payload or {}).get("loader_layer") or "unknown")
 
     result = evaluate_security_canonical(
         entry_id,
         category,
         source_type=source_type,
-        discovery_mechanism=discovery_mechanism,
+        admission_mechanism=admission_mechanism,
         loader_layer=loader_layer,
         provenance=provenance,
         governanceMetadata=governanceMetadata,
@@ -356,17 +376,17 @@ def run_discovery_security_gate_canonical(
     )
 
 
-def run_discovery_security_gate_authoritative(
+def run_admission_security_gate_authoritative(
     *,
     entry_id: str,
     payload: Mapping[str, Any],
     provenance: Mapping[str, Any] | None = None,
 ) -> SecurityGateShadowResult:
-    """Run authoritative discovery gate and return compatibility result shape."""
-    from chorais.discovery_security_gate import run_loader_discovery_security_gate_authoritative
+    """Run authoritative admission gate and return compatibility result shape."""
+    from chorais.admission_security_gate import run_loader_admission_security_gate_authoritative
 
     category = str((payload or {}).get("category", "unknown")) if isinstance(payload, Mapping) else "unknown"
-    result = run_loader_discovery_security_gate_authoritative(
+    result = run_loader_admission_security_gate_authoritative(
         entry_id,
         category,
         payload=payload,
@@ -440,6 +460,14 @@ def _coerce_category(value: str) -> RegistryCategory:
 
 
 def _coerce_namespace(value: str) -> str:
+    """Resolve a namespace to the closed namespace vocabulary.
+
+    AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §4 (A2 CODIFIED, fail-closed rider):
+    a namespace that is absent or outside the closed vocabulary fails closed
+    instead of silently coercing to the workspace execution context — silent
+    coercion would fabricate a namespace component of the canonical identity
+    triple (ADR-0151).
+    """
     lowered = (value or "").strip().lower()
     if lowered in {"stdlib", "standard_library", "standard-library"}:
         return "stdlib"
@@ -449,20 +477,27 @@ def _coerce_namespace(value: str) -> str:
         return "workspace"
     if lowered in {"scena", "scene"}:
         return "scena"
-    return "workspace"
+    raise RegistryIdentityNamespaceError(
+        f"namespace {value!r} is absent or unrecognized; expected one of "
+        "(stdlib, plugins, workspace, scena) — unrecognized namespaces fail "
+        "closed rather than coercing to the workspace execution context "
+        "(fail-closed namespace resolution, ADR-0151; AD-REAL-CHO-02 §4)"
+    )
 
 
 def _parse_semver(raw: str | None) -> SemanticVersion:
-    value = (raw or "1.0.0").strip()
+    """Legacy strict semver parse (kept for backward-compat imports).
+
+    No longer used by identity construction: :func:`construct_registry_entry`
+    stores the declared version string exactly and fails closed when absent.
+    """
+    value = (raw or "").strip()
     if not value:
-        return SemanticVersion(1, 0, 0)
-    parts = value.split(".")
-    if len(parts) == 2 and all(part.isdigit() for part in parts):
-        return SemanticVersion(int(parts[0]), int(parts[1]), 0)
-    try:
-        return SemanticVersion.parse(value)
-    except Exception:
-        return SemanticVersion(1, 0, 0)
+        raise RegistryIdentityVersionError(
+            "no version declared; expected a non-empty version string "
+            "(fail-closed versioning, ADR-0151)"
+        )
+    return SemanticVersion.parse(value)
 
 
 def _extract_entry_id(payload: Any) -> str:

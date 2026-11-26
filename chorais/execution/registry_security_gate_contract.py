@@ -1,4 +1,4 @@
-"""Loader/Discovery Security Gate Contract (X.6.3).
+"""Loader/Admission Security Gate Contract (X.6.3).
 
 Defines canonical security metadata schema, verification interfaces,
 and deterministic multi-stage security gate semantics for registry loading.
@@ -16,7 +16,7 @@ from chorais.runtime.replay_contract import canonical_json
 
 
 class RegistrySignatureStatus(str, Enum):
-    """Signature verification status for loader/discovery gate."""
+    """Signature verification status for loader/admission gate."""
 
     MISSING = "missing"
     VERIFIED = "verified"
@@ -25,7 +25,7 @@ class RegistrySignatureStatus(str, Enum):
 
 
 class RegistryTamperStatus(str, Enum):
-    """Tamper state for loader/discovery gate."""
+    """Tamper state for loader/admission gate."""
 
     CLEAR = "clear"
     SUSPECTED = "suspected"
@@ -58,11 +58,11 @@ class RegistryVerificationStage(str, Enum):
 class RegistryVerificationContext:
     """Context describing where and why verification happened."""
 
-    environment: str = "loader_discovery"
+    environment: str = "loader_admission"
     request_id: Optional[str] = None
     actor: Optional[str] = None
     source: Optional[str] = None
-    discovery_group: Optional[str] = None
+    admission_group: Optional[str] = None
     extras: Mapping[str, Any] = field(default_factory=dict)
 
 
@@ -126,7 +126,7 @@ class UnsignedEntryMigrationPolicy:
 
 @dataclass(frozen=True)
 class RegistrySecurityGateInput:
-    """Security gate input payload at loader/discovery boundary."""
+    """Security gate input payload at loader/admission boundary."""
 
     entry_id: str
     manifest_hash: Optional[str]
@@ -256,7 +256,7 @@ class ShimBoundaryValidator(Protocol):
         ...
 
 
-def run_loader_discovery_security_gate(
+def run_loader_admission_security_gate(
     *,
     gate_input: RegistrySecurityGateInput,
     signature_verifier: SignatureVerifier,

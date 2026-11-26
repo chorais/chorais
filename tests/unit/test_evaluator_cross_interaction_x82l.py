@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.execution.evaluators.contract import (
     EvaluatorContext,
     EvaluatorDiagnostic,
@@ -326,9 +326,9 @@ def test_cross_interaction_trace_is_deterministic_for_identical_inputs() -> None
 def _hub_with_scena() -> Any:
     return (
         RuntimeRegistryHubBuilder()
-        .with_provider("openai", _StubProvider())
+        .with_provider("openai", _StubProvider(), identity_version="1.0")
         .with_persona("analyst@1.0", {"name": "analyst"})
-        .with_pipe("sanitize", _StubPipe())
+        .with_pipe("sanitize", _StubPipe(), identity_version="1.0")
         .with_scena_entry(
             "run-x82l-env",
             ScenaConfig(
@@ -353,7 +353,7 @@ def _hub_with_scena() -> Any:
 
 
 def test_registry_hub_records_cross_interaction_validation_on_resolution() -> None:
-    hub = RuntimeRegistryHubBuilder().with_provider("openai", _StubProvider()).build()
+    hub = RuntimeRegistryHubBuilder().with_provider("openai", _StubProvider(), identity_version="1.0").build()
 
     _ = hub.get_entry("providers", "openai")
 
@@ -385,7 +385,7 @@ def test_execution_envelope_path_records_cross_interaction_validation() -> None:
 
 
 def test_boundary_diagnostics_preserve_pipeline_order() -> None:
-    hub = RuntimeRegistryHubBuilder().with_provider("openai", _StubProvider()).build()
+    hub = RuntimeRegistryHubBuilder().with_provider("openai", _StubProvider(), identity_version="1.0").build()
     first = EvaluatorDiagnostic(
         code="X7G42",
         severity=EvaluatorSeverity.INFO,

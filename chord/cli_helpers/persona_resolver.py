@@ -1,7 +1,8 @@
-"""Persona SemVer resolution for CLI commands.
+"""Persona reference resolution for CLI commands.
 
-Integrates with cognition.registry.resolve to resolve persona shortnames like
-@1, @1.0 to concrete versions by searching registry in canonical order.
+Integrates with cognition.registry.resolve to resolve persona references
+against the registry. PC-2 (ADR-0151): versions are matched EXACTLY — no
+shortname expansion, no version-candidate aliasing.
 """
 
 from __future__ import annotations
@@ -16,7 +17,6 @@ from cognition.registry.resolve import (
     parse_reference,
     InvalidReferenceError,
     ArtifactNotFoundError,
-    _version_candidates,
     _persona_key_candidates,
 )
 
@@ -80,24 +80,24 @@ def resolve_persona_cli_argument(
             # Return the resolved key which is a concrete version
             return key
 
-    # Try with name suffix search for simple names
+    # Try with name suffix search for simple names (exact declared version;
+    # no version-candidate aliasing per ADR-0151)
     if "/" not in name:
         local_name = name
         local_pascal = StandardLibrary._snake_to_pascal(local_name)
-        for candidate_version in _version_candidates(version):
-            suffixes = (
-                f".{local_pascal}@{candidate_version}",
-                f".{local_name}@{candidate_version}",
-            )
-            direct = (
-                f"{local_pascal}@{candidate_version}",
-                f"{local_name}@{candidate_version}",
-            )
-            for key in sorted(stdlib_registry.personas):
-                if key.endswith(suffixes) or key in direct:
-                    resolved = stdlib_registry.get_persona(key)
-                    if resolved is not None:
-                        return key
+        suffixes = (
+            f".{local_pascal}@{version}",
+            f".{local_name}@{version}",
+        )
+        direct = (
+            f"{local_pascal}@{version}",
+            f"{local_name}@{version}",
+        )
+        for key in sorted(stdlib_registry.personas):
+            if key.endswith(suffixes) or key in direct:
+                resolved = stdlib_registry.get_persona(key)
+                if resolved is not None:
+                    return key
 
     # If not found, raise helpful error
     available = [k for k in stdlib_registry.personas if k.split("@")[0] in {name, local_pascal}]

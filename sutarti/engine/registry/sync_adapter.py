@@ -173,7 +173,7 @@ class RegistrySyncAdapter:
             normalized = canonicalize_entry(family, entry, local_instance_id=self.local_instance_id)
             bucket = target.setdefault(normalized["registry_id"], [])
             bucket.append(normalized)
-            bucket.sort(key=lambda item: (str(item.get("registry_version", "0.0.0")), str(item.get("claim_hash", ""))))
+            bucket.sort(key=lambda item: (str(item.get("registry_version") or ""), str(item.get("claim_hash", ""))))
         return {"status": "applied", "mode": payload.get("mode"), "message_type": "registry_delta", "changes": len(entries)}
 
     def _apply_revocation(

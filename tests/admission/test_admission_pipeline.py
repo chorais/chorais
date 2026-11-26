@@ -8,8 +8,8 @@ from typing import Any
 
 import pytest
 
-from chorais.discovery_security_gate import run_loader_discovery_security_gate_authoritative
-from chorais.execution.discovery import RegistryExtensionLoader
+from chorais.admission_security_gate import run_loader_admission_security_gate_authoritative
+from chorais.execution.admission import RegistryExtensionLoader
 from chorais.execution.admission_contract import run_admission_gate
 from chorais.runtime.context import ExecutionContext, ProviderContext
 from chorais.runtime.errors import ProviderInvocationRuntimeError
@@ -122,7 +122,7 @@ def test_x92_golden_pipeline_all_hooks(monkeypatch: pytest.MonkeyPatch, tmp_path
     assert "golden_provider" in loader.providers
     assert not any(item.get("code", "").startswith("X9") for item in loader.boundary_diagnostics)
 
-    loader_result = run_loader_discovery_security_gate_authoritative(
+    loader_result = run_loader_admission_security_gate_authoritative(
         "golden-provider",
         "providers",
         payload={
@@ -175,7 +175,7 @@ def test_x92_golden_pipeline_all_hooks(monkeypatch: pytest.MonkeyPatch, tmp_path
 
     log_text = tmp_log.read_text(encoding="utf-8")
     assert "call_site=envelope" in log_text
-    assert "call_site=discovery" in log_text
+    assert "call_site=admission" in log_text
     assert "call_site=loader" in log_text
     assert "call_site=provider" in log_text
     assert "call_site=persona" in log_text
@@ -199,7 +199,7 @@ def test_x92_dark_pipeline_rejects_on_first_hook(monkeypatch: pytest.MonkeyPatch
     assert "decision=rejected" in text
 
 
-def test_x92_discovery_dark_rejects_before_entry_construction(
+def test_x92_admission_dark_rejects_before_entry_construction(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Any,
 ) -> None:
@@ -226,7 +226,7 @@ def test_x92_loader_dark_rejects_incompatible_governance_schema(
     tmp_log = tmp_path / "admission-pipeline-log.md"
     monkeypatch.setattr("chorais.execution.admission_runtime._ADMISSION_LOG_PATH", tmp_log)
 
-    result = run_loader_discovery_security_gate_authoritative(
+    result = run_loader_admission_security_gate_authoritative(
         "dark-loader",
         "providers",
         payload={
@@ -314,8 +314,8 @@ def test_x92_determinism_across_hooks(monkeypatch: pytest.MonkeyPatch, tmp_path:
         "signature_status": "verified",
         "signature_authority": "chorus-runtime",
     }
-    first = run_loader_discovery_security_gate_authoritative("det-provider", "providers", payload=payload)
-    second = run_loader_discovery_security_gate_authoritative("det-provider", "providers", payload=payload)
+    first = run_loader_admission_security_gate_authoritative("det-provider", "providers", payload=payload)
+    second = run_loader_admission_security_gate_authoritative("det-provider", "providers", payload=payload)
     assert first.accepted == second.accepted
     assert first.enforcement_action == second.enforcement_action
     assert [d.code for d in first.diagnostics] == [d.code for d in second.diagnostics]

@@ -111,16 +111,16 @@ class _FakeSafetyAdapter(SafetyAdapter):
 
 def build_contract_hub() -> RuntimeRegistryHub:
     providers = ProviderRegistry()
-    providers.register_backend("openai", _FakeProviderBackend())
+    providers.register_backend("openai", _FakeProviderBackend(), identity_version="1.0")
 
     memory = MemoryRegistry()
-    memory.register("default", _FakeMemoryBackend())
+    memory.register("default", _FakeMemoryBackend(), identity_version="1.0")
 
     personas = PersonaRegistry()
     personas.register("Analyst@1.0", {"name": "Analyst", "version": "1.0"})
 
     safety = SafetyRegistry()
-    safety.register("default", _FakeSafetyAdapter())
+    safety.register("default", _FakeSafetyAdapter(), identity_version="1.0")
 
     return RuntimeRegistryHub(
         providers=providers,

@@ -139,7 +139,7 @@ class TestRuntimeRegistryProtocolAndHub(unittest.TestCase):
 
     def test_coerce_hub_wraps_legacy_persona_and_cluster_lookup(self) -> None:
         legacy = MockProviderRegistry()
-        legacy.register_backend("openai", MockProviderBackend(response={"text": "ok"}))
+        legacy.register_backend("openai", MockProviderBackend(response={"text": "ok"}), identity_version="1.0")
         legacy.register_persona_payload("Analyst", "1.0", {"provider": "openai", "model": "gpt-4"})
         legacy.register_cluster_payload("Review", "1.0", {"personas": ["Analyst@1.0"]})
 

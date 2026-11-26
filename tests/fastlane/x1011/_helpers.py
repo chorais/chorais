@@ -110,7 +110,7 @@ def build_registered_hub(run_id: str, *, blocked: bool = False) -> EnvelopeHubPr
     hub = build_integration_hub(default_governance_schema_version="chorais-governance:1.0.0")
     hub.get_registry("scenas").register(
         run_id,
-        ScenaConfig(run_id=run_id, assembly_id="asm.fastlane", parameters_hash="sha256:fastlane"),
+        ScenaConfig(run_id=run_id, assembly_id="asm.fastlane", parameters_hash="sha256:fastlane", version="1.0.0"),
         metadata_extensions={
             "governance_contract": {},
             "security_contract": {"trust_level": "trusted", "workspace_id": "ws-fastlane"},

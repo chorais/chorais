@@ -196,13 +196,18 @@ class TestStdlibDuplicateDetection(unittest.TestCase):
     def test_duplicate_persona_raises(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            artifact_dir = root / "personas" / "analyst" / "1.0.0"
+            # Workspace-prefixed layout: the A2 fail-closed namespace rider
+            # (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §4) resolves namespaces
+            # from declared carriers only, so fixture paths declare their
+            # namespace via the path-layout part instead of relying on the
+            # removed workspace fallback.
+            artifact_dir = root / "workspace" / "personas" / "analyst" / "1.0.0"
             # Two different files in the same dir, both declaring Analyst@1.0
             self._write_chord(artifact_dir, "analyst.chord", "persona", "Analyst", "1.0")
             self._write_chord(artifact_dir, "analyst_alt.chord", "persona", "Analyst", "1.0")
 
             registry = StdlibRegistry()
-            personas_root = root / "personas"
+            personas_root = root / "workspace" / "personas"
             paths = sorted(personas_root.rglob("*.chord"))
 
             with self.assertRaises(DuplicateStdlibError) as ctx:
@@ -215,12 +220,14 @@ class TestStdlibDuplicateDetection(unittest.TestCase):
     def test_duplicate_cluster_raises(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            artifact_dir = root / "clusters" / "arbiter" / "1.0.0"
+            # Workspace-prefixed layout: see the A2 fail-closed namespace
+            # rider note in test_duplicate_persona_raises.
+            artifact_dir = root / "workspace" / "clusters" / "arbiter" / "1.0.0"
             self._write_chord(artifact_dir, "arbiter.chord", "cluster", "Arbiter", "1.0")
             self._write_chord(artifact_dir, "arbiter_alt.chord", "cluster", "Arbiter", "1.0")
 
             registry = StdlibRegistry()
-            clusters_root = root / "clusters"
+            clusters_root = root / "workspace" / "clusters"
             paths = sorted(clusters_root.rglob("*.chord"))
 
             with self.assertRaises(DuplicateStdlibError) as ctx:
@@ -378,7 +385,10 @@ class TestStdlibDeclaredIdentityEnforcement(unittest.TestCase):
     def test_patch_directory_version_maps_to_minor_declaration(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            personas_root = root / "personas"
+            # Workspace-prefixed layout: the A2 fail-closed namespace rider
+            # (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §4) resolves namespaces
+            # from declared carriers only.
+            personas_root = root / "workspace" / "personas"
             chord_path = personas_root / "core" / "safety_officer" / "1.0.0" / "safety_officer.chord"
             self._write(
                 chord_path,

@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.execution.hub import RuntimeRegistryHub
 from chorais.memory.registry import MemoryRegistry
 from chorais.providers.registry import ProviderRegistry
@@ -120,7 +120,7 @@ def _base_metadata(*, workspace_id: str = "ws-1") -> dict[str, Any]:
 
 def _hub_with_provider(*, metadata: dict[str, Any] | None = None) -> RuntimeRegistryHub:
     providers = ProviderRegistry()
-    providers.register("openai", _StubProvider(), metadata_extensions=metadata or _base_metadata())
+    providers.register("openai", _StubProvider(), metadata_extensions=metadata or _base_metadata(), identity_version="1.0")
     return RuntimeRegistryHub(
         providers=providers,
         memory=MemoryRegistry(),
@@ -181,6 +181,7 @@ def test_scena_creation_calls_hub_evaluator_integration() -> None:
         {"temperature": 0.1},
         owner="owner",
         workspace_id="ws-1",
+        version="1.0",
         governance_context=context,
     )
 
@@ -230,9 +231,9 @@ def test_persistence_retrieval_calls_hub_evaluator_integration() -> None:
 def test_execution_envelope_calls_hub_evaluator_integration() -> None:
     hub = (
         RuntimeRegistryHubBuilder()
-        .with_provider("openai", _StubProvider())
+        .with_provider("openai", _StubProvider(), identity_version="1.0")
         .with_persona("analyst@1.0", {"name": "analyst"})
-        .with_pipe("sanitize", _StubPipe())
+        .with_pipe("sanitize", _StubPipe(), identity_version="1.0")
         .with_scena_entry(
             "run-x82i-env",
             ScenaConfig(

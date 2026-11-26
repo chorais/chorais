@@ -367,7 +367,7 @@ def build_default_registry_test_matrix() -> RegistryTestMatrix:
         contract_to_cases=contract_to_cases,
         minimum_coverage={
             "loader": 0.9,
-            "discovery": 0.9,
+            "admission": 0.9,
             "runtime_registry_hub": 0.9,
             "governance_metadata": 0.9,
             "effective_ir_lowering": 0.85,
@@ -442,7 +442,7 @@ def validate_registry_test_matrix_contract(matrix: RegistryTestMatrix) -> tuple[
 
     required_coverage_surfaces = {
         "loader",
-        "discovery",
+        "admission",
         "runtime_registry_hub",
         "governance_metadata",
         "effective_ir_lowering",

@@ -451,7 +451,7 @@ class TestIntegratedGateAndArbitration:
     ) -> None:
         backend = MockProviderBackend(response={"text": "stable"})
         registry = MockProviderRegistry()
-        registry.register_backend("openai", backend)
+        registry.register_backend("openai", backend, identity_version="1.0")
         executor = PersonaExecutor(registry)
 
         plain = PersonaEffectiveIR(

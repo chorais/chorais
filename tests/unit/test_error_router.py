@@ -253,7 +253,7 @@ class TestErrorRoutingIntegration(unittest.TestCase):
                 self.idx += 1
                 return b.execute(model, args, context)
 
-        self.registry.register("openai", SeqBackend())
+        self.registry.register("openai", SeqBackend(), identity_version="1.0")
         engine = SyncExecutionEngine(self.registry)
         result = engine.run(ir)
 
@@ -279,7 +279,7 @@ class TestErrorRoutingIntegration(unittest.TestCase):
                     raise r
                 return r
 
-        self.registry.register("openai", AltBackend())
+        self.registry.register("openai", AltBackend(), identity_version="1.0")
         engine = SyncExecutionEngine(self.registry, fail_fast=False)
         result = engine.run(ir)
 
@@ -292,7 +292,7 @@ class TestErrorRoutingIntegration(unittest.TestCase):
         ir = _make_ir(["n1", "n2"])  # no error routes
 
         backend = MockBackend(should_fail=True, fail_message="n1 failed")
-        self.registry.register("openai", backend)
+        self.registry.register("openai", backend, identity_version="1.0")
 
         engine = SyncExecutionEngine(self.registry, fail_fast=True)
         result = engine.run(ir)
@@ -319,7 +319,7 @@ class TestErrorRoutingIntegration(unittest.TestCase):
                 return {"result": "fallback ok"}
 
         b = RouteTestBackend()
-        self.registry.register("openai", b)
+        self.registry.register("openai", b, identity_version="1.0")
         engine = SyncExecutionEngine(self.registry, fail_fast=True)
         result = engine.run(ir)
 
@@ -342,7 +342,7 @@ class TestErrorRoutingIntegration(unittest.TestCase):
                     raise RuntimeError("fail")
                 return {"ok": True}
 
-        self.registry.register("openai", FailThenSucceed())
+        self.registry.register("openai", FailThenSucceed(), identity_version="1.0")
         engine = SyncExecutionEngine(self.registry)
         result = engine.run(ir)
 

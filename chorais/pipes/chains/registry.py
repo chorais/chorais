@@ -6,12 +6,20 @@ from typing import Any, ClassVar, Mapping
 from chorais.core_identity import normalize_protection_contract
 from chorais.pipes.chains.adapters import BranchingChainAdapter, ConditionalChainAdapter, LinearChainAdapter
 from chorais.registry.base_registry import BaseCategoryRegistry
+from chorais.registry_constants import DEFAULT_WORKSPACE_NAMESPACE
 from chorais.registry_entry_boundary_adapter import (
     BoundaryContext,
     RegistryEntry,
     attach_boundary_metadata,
     construct_registry_entry,
 )
+
+# Declared Built-In Behaviour (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §5 A3-B,
+# CODIFIED): the estate-supplied Chains Pack v1 carries a declared pack version
+# where no external per-member version carrier exists. The pack is the
+# declaration surface: member keys declare ``Name@1.0`` exactly, chain metadata
+# references the same declared version, and version gazumping is refused.
+CHAINS_PACK_V1_VERSION = "1.0"
 
 
 @dataclass(slots=True)
@@ -43,28 +51,42 @@ class PipeChainRegistry(BaseCategoryRegistry[object, PipeChainCapabilityContract
         capabilities: PipeChainCapabilityContract | None = None,
         boundary: str = "runtime_registry_registration",
         source: str = "runtime_registry",
-        namespace: str = "workspace",
+        namespace: str = DEFAULT_WORKSPACE_NAMESPACE,
         metadata_extensions: dict[str, Any] | None = None,
     ) -> None:
         canonical_name = str(name or "").strip()
         if not canonical_name:
             raise PipeChainMetadataError("chain name must be non-empty")
 
-        base_name, _, version = canonical_name.partition("@")
+        base_name, _, name_version = canonical_name.partition("@")
         base_name = base_name.strip()
-        version = version.strip() or "1.0"
-        if version != "1.0":
-            raise PipeChainMetadataError("pipe-chain version gazumping is not allowed; only @1.0 is supported")
+        merged_metadata = dict(metadata_extensions or {})
+        chain_contract = dict(merged_metadata.get("chain_contract") or {})
+        declared_version = (
+            str(merged_metadata.get("chain_version") or "").strip()
+            or str(chain_contract.get("version") or "").strip()
+        )
+        # Fail-closed identity versioning (ADR-0151): a versionless chain name
+        # is only usable when the registration declares a chain version.
+        version = name_version.strip() or declared_version
+        if not version:
+            raise PipeChainMetadataError(
+                f"chain registration '{canonical_name}' declares no identity version; "
+                "expected Name@Version or a declared chain_version "
+                "(fail-closed versioning, ADR-0151)"
+            )
+        if version != CHAINS_PACK_V1_VERSION:
+            raise PipeChainMetadataError(
+                f"pipe-chain version gazumping is not allowed; only @{CHAINS_PACK_V1_VERSION} is supported"
+            )
 
         for existing_name in self.list():
             existing_base, _, existing_version = existing_name.partition("@")
-            if existing_base.strip() == base_name and (existing_version.strip() or "1.0") != version:
+            if existing_base.strip() == base_name and existing_version.strip() != version:
                 raise PipeChainMetadataError("pipe-chain version gazumping is not allowed")
 
-        merged_metadata = dict(metadata_extensions or {})
-        chain_contract = dict(merged_metadata.get("chain_contract") or {})
         if chain_contract:
-            chain_contract.setdefault("version", "1.0")
+            chain_contract.setdefault("version", version)
             chain_contract.setdefault("name", base_name)
             chain_contract.setdefault("category", "pipe_chain")
             merged_metadata["chain_contract"] = chain_contract
@@ -78,6 +100,24 @@ class PipeChainRegistry(BaseCategoryRegistry[object, PipeChainCapabilityContract
             namespace=namespace,
             metadata_extensions=merged_metadata,
         )
+
+    def _declared_identity_version(
+        self,
+        *,
+        name: str,
+        adapter: object,
+        metadata_extensions: dict[str, Any],
+    ) -> str | None:
+        del name, adapter
+        text = str(metadata_extensions.get("chain_version") or "").strip()
+        if text:
+            return text
+        chain_contract = metadata_extensions.get("chain_contract")
+        if isinstance(chain_contract, Mapping):
+            text = str(chain_contract.get("version") or "").strip()
+            if text:
+                return text
+        return None
 
     def capabilities(self, name: str) -> PipeChainCapabilityContract | None:
         return self.get_capabilities(name)
@@ -98,10 +138,11 @@ class PipeChainRegistry(BaseCategoryRegistry[object, PipeChainCapabilityContract
         source: str,
         namespace: str,
         metadata_extensions: dict[str, Any],
+        identity_version: str,
     ) -> RegistryEntry:
         del capabilities
         entry = construct_registry_entry(
-            {"name": name, "version": "1.0.0", "adapter": adapter},
+            {"name": name, "version": identity_version, "adapter": adapter},
             BoundaryContext(
                 boundary=boundary,
                 category=self._entry_category,
@@ -149,8 +190,8 @@ class PipeChainRegistry(BaseCategoryRegistry[object, PipeChainCapabilityContract
         if str(chain_contract.get("category") or "").strip().lower() != "pipe_chain":
             raise PipeChainMetadataError("chain_contract.category must be 'pipe_chain'")
 
-        if str(chain_contract.get("version") or "").strip() != "1.0":
-            raise PipeChainMetadataError("chain_contract.version must be '1.0'")
+        if str(chain_contract.get("version") or "").strip() != CHAINS_PACK_V1_VERSION:
+            raise PipeChainMetadataError(f"chain_contract.version must be '{CHAINS_PACK_V1_VERSION}'")
 
         chain_type = str(chain_contract.get("chain_type") or "").strip().lower()
         if chain_type not in {"linear_chain", "conditional_chain", "branching", "branching_chain"}:
@@ -183,43 +224,43 @@ class PipeChainRegistry(BaseCategoryRegistry[object, PipeChainCapabilityContract
 
     def register_chains_pack_v1(self) -> None:
         self.register(
-            "linear_chain@1.0",
+            f"linear_chain@{CHAINS_PACK_V1_VERSION}",
             LinearChainAdapter(),
             capabilities=PipeChainCapabilityContract(tags=("x13.4", "linear_chain")),
             metadata_extensions=self._chain_metadata(
                 chain_name="linear_chain",
                 chain_type="linear_chain",
-                ordered_pipe_list=["sanitize@1.0", "transform@1.0"],
+                ordered_pipe_list=[f"sanitize@{CHAINS_PACK_V1_VERSION}", f"transform@{CHAINS_PACK_V1_VERSION}"],
             ),
         )
         self.register(
-            "conditional_chain@1.0",
+            f"conditional_chain@{CHAINS_PACK_V1_VERSION}",
             ConditionalChainAdapter(),
             capabilities=PipeChainCapabilityContract(tags=("x13.4", "conditional_chain")),
             metadata_extensions=self._chain_metadata(
                 chain_name="conditional_chain",
                 chain_type="conditional_chain",
-                ordered_pipe_list=["sanitize@1.0", "extract@1.0"],
+                ordered_pipe_list=[f"sanitize@{CHAINS_PACK_V1_VERSION}", f"extract@{CHAINS_PACK_V1_VERSION}"],
                 conditions=[
-                    {"pipe": "extract@1.0", "source": "metadata", "key": "run_extract", "equals": True}
+                    {"pipe": f"extract@{CHAINS_PACK_V1_VERSION}", "source": "metadata", "key": "run_extract", "equals": True}
                 ],
             ),
         )
         self.register(
-            "branching_chain@1.0",
+            f"branching_chain@{CHAINS_PACK_V1_VERSION}",
             BranchingChainAdapter(),
             capabilities=PipeChainCapabilityContract(tags=("x13.4", "branching_chain")),
             metadata_extensions=self._chain_metadata(
                 chain_name="branching_chain",
                 chain_type="branching",
-                ordered_pipe_list=["sanitize@1.0"],
+                ordered_pipe_list=[f"sanitize@{CHAINS_PACK_V1_VERSION}"],
                 branching_map={
                     "alpha": {
-                        "ordered_pipe_list": ["sanitize@1.0", "extract@1.0"],
+                        "ordered_pipe_list": [f"sanitize@{CHAINS_PACK_V1_VERSION}", f"extract@{CHAINS_PACK_V1_VERSION}"],
                         "predicate": {"source": "metadata", "key": "run_alpha", "equals": True},
                     },
                     "beta": {
-                        "ordered_pipe_list": ["sanitize@1.0", "transform@1.0"],
+                        "ordered_pipe_list": [f"sanitize@{CHAINS_PACK_V1_VERSION}", f"transform@{CHAINS_PACK_V1_VERSION}"],
                         "predicate": {"source": "metadata", "key": "run_beta", "equals": True},
                     },
                 },
@@ -241,7 +282,7 @@ class PipeChainRegistry(BaseCategoryRegistry[object, PipeChainCapabilityContract
     ) -> dict[str, Any]:
         return {
             "chain_name": chain_name,
-            "chain_version": "1.0",
+            "chain_version": CHAINS_PACK_V1_VERSION,
             "chain_type": chain_type,
             "ordered_pipe_list": list(ordered_pipe_list),
             "branching_map": dict(branching_map or {}),
@@ -250,7 +291,7 @@ class PipeChainRegistry(BaseCategoryRegistry[object, PipeChainCapabilityContract
             "chain_contract": {
                 "category": "pipe_chain",
                 "name": chain_name,
-                "version": "1.0",
+                "version": CHAINS_PACK_V1_VERSION,
                 "chain_type": chain_type,
                 "metadata_schema_ref": "docs/design/capabilities/pipes/contracts/pipe-chain-metadata-schema.md",
                 "execution_contract_ref": "docs/design/capabilities/pipes/contracts/pipe-chain-execution-contract.md",
@@ -264,7 +305,7 @@ class PipeChainRegistry(BaseCategoryRegistry[object, PipeChainCapabilityContract
                 "compatibility_evaluator_inputs": {
                     "category": "pipe_chain",
                     "chain_name": chain_name,
-                    "chain_version": "1.0",
+                    "chain_version": CHAINS_PACK_V1_VERSION,
                 },
             },
             "precedence_contract": {
@@ -291,8 +332,8 @@ class PipeChainRegistry(BaseCategoryRegistry[object, PipeChainCapabilityContract
             },
             "federation_contract": {
                 "source_type": "runtime",
-                "source_id": f"pipe_chain:{chain_name}@1.0",
-                "source_uri": f"runtime://pipe_chains/{chain_name}@1.0",
+                "source_id": f"pipe_chain:{chain_name}@{CHAINS_PACK_V1_VERSION}",
+                "source_uri": f"runtime://pipe_chains/{chain_name}@{CHAINS_PACK_V1_VERSION}",
                 "trust_level": "local",
                 "federation_boundary": "local",
                 "conflict_policy": "local-default",

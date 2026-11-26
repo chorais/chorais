@@ -48,10 +48,10 @@ def _context(registry: ProviderRegistry, hub: RuntimeRegistryHub) -> ExecutionCo
 class TestProviderLLMGoldenX1311(unittest.TestCase):
     def test_cloud_and_local_llm_backends_invoke_deterministically(self) -> None:
         registry = ProviderRegistry()
-        registry.register_llm_backend("openai.llm", OpenAILLMProviderBackend(transport=openai_llm_success_transport))
-        registry.register_llm_backend("ollama.llm", OllamaLLMProviderBackend(transport=ollama_llm_success_transport))
-        registry.register_llm_backend("vllm.llm", VLLMLLMProviderBackend(transport=vllm_llm_success_transport))
-        registry.register_llm_backend("lmstudio.llm", LMStudioLLMProviderBackend(transport=lmstudio_llm_success_transport))
+        registry.register_llm_backend("openai.llm", OpenAILLMProviderBackend(transport=openai_llm_success_transport), identity_version="1.0")
+        registry.register_llm_backend("ollama.llm", OllamaLLMProviderBackend(transport=ollama_llm_success_transport), identity_version="1.0")
+        registry.register_llm_backend("vllm.llm", VLLMLLMProviderBackend(transport=vllm_llm_success_transport), identity_version="1.0")
+        registry.register_llm_backend("lmstudio.llm", LMStudioLLMProviderBackend(transport=lmstudio_llm_success_transport), identity_version="1.0")
 
         hub = _build_hub(registry)
         ctx = _context(registry, hub)

@@ -8,9 +8,9 @@ from chorais.registry_entry_boundary_adapter import (
     construct_registry_entry,
     validate_registry_entry,
 )
-from chorais.discovery_security_gate import (
+from chorais.admission_security_gate import (
     build_shim_security_metadata,
-    run_loader_discovery_security_gate_authoritative,
+    run_loader_admission_security_gate_authoritative,
     record_security_diagnostics,
 )
 from chorais.execution.evaluators.contract import EvaluatorContext, EvaluatorMetadata
@@ -354,12 +354,12 @@ def coerce_runtime_registry_hub(value: Any) -> RuntimeRegistryHub:
         shim_source_type="compat_shim",
         loader_layer="coerce_runtime_registry_hub",
     )
-    _shim_gate_result = run_loader_discovery_security_gate_authoritative(
+    _shim_gate_result = run_loader_admission_security_gate_authoritative(
         "coerce_runtime_registry_hub",
         "governor",
         payload={
             "source_type": "shim",
-            "discovery_mechanism": "shim_coercion",
+            "admission_mechanism": "shim_coercion",
             "loader_layer": "coerce_runtime_registry_hub",
         },
     )

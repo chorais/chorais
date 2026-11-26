@@ -20,7 +20,7 @@ from chorais.execution import (
     validate_replay_provenance,
     validate_replay_to_golden_continuity,
 )
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.execution.evaluators.contract import (
     BaseEvaluator,
     EvaluatorContext,
@@ -143,9 +143,9 @@ _SCENA_METADATA_EXTENSIONS = {
 def _build_hub() -> object:
     return (
         RuntimeRegistryHubBuilder()
-        .with_provider("openai", _StubProvider())
+        .with_provider("openai", _StubProvider(), identity_version="1.0")
         .with_persona("analyst@1.0", {"name": "analyst"})
-        .with_pipe("sanitize", _StubPipe())
+        .with_pipe("sanitize", _StubPipe(), identity_version="1.0")
         .with_scena_entry(
             "run-x838-env",
             ScenaConfig(

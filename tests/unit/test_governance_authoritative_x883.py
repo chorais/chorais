@@ -43,7 +43,7 @@ class TestAuthoritativeGovernanceValidation:
                 category="provider",
                 entry_name="openai",
                 source_type="entry_point",
-                layer="loader_discovery",
+                layer="loader_admission",
             ),
         )
         
@@ -75,7 +75,7 @@ class TestAuthoritativeGovernanceValidation:
                 category="provider",
                 entry_name="openai",
                 source_type="entry_point",
-                layer="loader_discovery",
+                layer="loader_admission",
             ),
         )
         
@@ -124,7 +124,7 @@ class TestAuthoritativeGovernanceValidation:
                 category="provider",
                 entry_name="openai",
                 source_type="entry_point",
-                layer="loader_discovery",
+                layer="loader_admission",
             ),
         )
         
@@ -166,7 +166,7 @@ class TestAuthoritativeGovernanceValidation:
                 category="governor",
                 entry_name="coerce_runtime_registry_hub",
                 source_type="compat_shim",
-                layer="loader_discovery",
+                layer="loader_admission",
             ),
         )
         

@@ -760,7 +760,7 @@ class TestSecurityReplayIntegration:
         from dataclasses import replace
 
         from chorais.execution import replay_scena_execution, RuntimeReplayDivergenceError
-        from chorais.execution.discovery import RuntimeRegistryHubBuilder
+        from chorais.execution.admission import RuntimeRegistryHubBuilder
         from chorais.scena.execution_envelope import (
             RuntimeBindingContext,
             build_scena_execution_envelope,
@@ -841,9 +841,9 @@ class TestSecurityReplayIntegration:
 
         hub = (
             RuntimeRegistryHubBuilder()
-            .with_provider("openai", _StubProvider())
+            .with_provider("openai", _StubProvider(), identity_version="1.0")
             .with_persona("analyst@1.0", {"name": "analyst"})
-            .with_pipe("sanitize", _StubPipe())
+            .with_pipe("sanitize", _StubPipe(), identity_version="1.0")
             .with_scena_entry(
                 "run-x849",
                 ScenaConfig(
@@ -888,7 +888,7 @@ class TestSecurityReplayIntegration:
         """Phase 4 security envelope check: sealing hash mismatch is blocked."""
         from dataclasses import replace
         from chorais.execution import replay_scena_execution, RuntimeReplayDivergenceError
-        from chorais.execution.discovery import RuntimeRegistryHubBuilder
+        from chorais.execution.admission import RuntimeRegistryHubBuilder
         from chorais.scena.execution_envelope import (
             RuntimeBindingContext,
             build_scena_execution_envelope,
@@ -969,9 +969,9 @@ class TestSecurityReplayIntegration:
 
         hub2 = (
             RuntimeRegistryHubBuilder()
-            .with_provider("openai", _StubProv())
+            .with_provider("openai", _StubProv(), identity_version="1.0")
             .with_persona("analyst@1.0", {"name": "analyst"})
-            .with_pipe("sanitize", _StubP())
+            .with_pipe("sanitize", _StubP(), identity_version="1.0")
             .with_scena_entry(
                 "run-x849b",
                 ScenaConfig(

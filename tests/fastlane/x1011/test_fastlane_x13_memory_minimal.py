@@ -96,8 +96,8 @@ class _RuntimeBackedMemoryEngine:
 class TestFastlaneX13MemoryMinimal(unittest.TestCase):
     def test_minimal_memory_write_read_vector_search_under_2s_and_typed_failure(self) -> None:
         registry = MemoryRegistry()
-        registry.register_ephemeral_backend("memory.in_memory", InMemoryMemoryBackend())
-        registry.register_vector_backend("memory.vector", FaissVectorMemoryBackend(embedding_fn=deterministic_embedding_fixture))
+        registry.register_ephemeral_backend("memory.in_memory", InMemoryMemoryBackend(), identity_version="1.0")
+        registry.register_vector_backend("memory.vector", FaissVectorMemoryBackend(embedding_fn=deterministic_embedding_fixture), identity_version="1.0")
         hub = RuntimeRegistryHub(
             providers=ProviderRegistry(),
             memory=registry,

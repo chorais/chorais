@@ -39,6 +39,9 @@ class MinorChordExpander:
         
         # Ensure top-level structure
         if "metadata" not in expanded:
+            # SF-11 (AD-REAL-CHO-02-IDENTITY-EXCEPTIONS-01 §6, RECLASSIFIED):
+            # generated-expansion content metadata, not canonical registry
+            # identity.
             expanded["metadata"] = {"version": "1.0.0", "posture": "default"}
         
         # Expand scena if missing or incomplete

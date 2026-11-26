@@ -3,7 +3,7 @@ from __future__ import annotations
 import unittest
 
 from chorais.core_identity import compute_identity_hash
-from chorais.execution.discovery import RuntimeRegistryHubBuilder
+from chorais.execution.admission import RuntimeRegistryHubBuilder
 from chorais.execution.evaluators.contract import EvaluatorContext, EvaluatorMetadata
 from chorais.execution.evaluators.replay_sealing import ReplaySealingEvaluator
 from chorais.execution.hub import RuntimeRegistryHub

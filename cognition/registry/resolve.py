@@ -62,26 +62,17 @@ def parse_reference(raw: str) -> ParsedReference:
         elif "/" not in prefix and "@" not in prefix:
             raise InvalidReferenceError(f"Unknown reference scheme '{prefix}'")
 
+    if "@" not in target:
+        # Fail-closed identity versioning (ADR-0151): actor references must
+        # declare their version exactly; no version-candidate aliasing.
+        raise InvalidReferenceError(f"Invalid reference '{raw}': missing version")
     name, version = split_name_and_version(target)
     if not name:
         raise InvalidReferenceError(f"Invalid reference '{raw}': missing name")
-    if "@" not in target:
-        raise InvalidReferenceError(f"Invalid reference '{raw}': missing version")
     if not version:
         raise InvalidReferenceError(f"Invalid reference '{raw}': missing version")
 
     return ParsedReference(scheme=scheme, target=target, name=name, version=version)
-
-
-def _version_candidates(version: str) -> list[str]:
-    value = str(version or "").strip()
-    if not value:
-        return []
-    parts = value.split(".")
-    candidates = [value]
-    if len(parts) >= 3:
-        candidates.append(StandardLibrary._major_minor_version(value))
-    return list(dict.fromkeys(candidates))
 
 
 def _persona_key_candidates(name: str, version: str) -> list[str]:
@@ -92,23 +83,25 @@ def _persona_key_candidates(name: str, version: str) -> list[str]:
 
     local_pascal = StandardLibrary._snake_to_pascal(local_name)
     candidates: list[str] = []
-    for v in _version_candidates(version):
-        if namespace:
-            candidates.append(f"{namespace}.{local_pascal}@{v}")
-            candidates.append(f"{namespace}.{local_name}@{v}")
-        candidates.append(f"{local_pascal}@{v}")
-        candidates.append(f"{local_name}@{v}")
+    if namespace:
+        candidates.append(f"{namespace}.{local_pascal}@{version}")
+        candidates.append(f"{namespace}.{local_name}@{version}")
+    candidates.append(f"{local_pascal}@{version}")
+    candidates.append(f"{local_name}@{version}")
     return list(dict.fromkeys(candidates))
 
 
 def _cluster_key_candidates(name: str, version: str) -> list[str]:
     local_name = name.rsplit("/", 1)[-1]
     local_pascal = StandardLibrary._snake_to_pascal(local_name)
-    candidates: list[str] = []
-    for v in _version_candidates(version):
-        candidates.append(f"{local_pascal}@{v}")
-        candidates.append(f"{local_name}@{v}")
-    return list(dict.fromkeys(candidates))
+    return list(
+        dict.fromkeys(
+            [
+                f"{local_pascal}@{version}",
+                f"{local_name}@{version}",
+            ]
+        )
+    )
 
 
 def _resolve_from_stdlib(
@@ -131,25 +124,25 @@ def _resolve_from_stdlib(
     if kind == "persona" and "/" not in parsed.name:
         local_name = parsed.name
         local_pascal = StandardLibrary._snake_to_pascal(local_name)
-        for candidate_version in _version_candidates(parsed.version):
-            suffixes = (f".{local_pascal}@{candidate_version}", f".{local_name}@{candidate_version}")
-            direct = (f"{local_pascal}@{candidate_version}", f"{local_name}@{candidate_version}")
-            for key in sorted(registry.personas):
-                if key.endswith(suffixes) or key in direct:
-                    resolved = registry.get_persona(key)
-                    if resolved is not None:
-                        return _coerce_runtime_model(kind=kind, artifact=resolved)
+        candidate_version = parsed.version
+        suffixes = (f".{local_pascal}@{candidate_version}", f".{local_name}@{candidate_version}")
+        direct = (f"{local_pascal}@{candidate_version}", f"{local_name}@{candidate_version}")
+        for key in sorted(registry.personas):
+            if key.endswith(suffixes) or key in direct:
+                resolved = registry.get_persona(key)
+                if resolved is not None:
+                    return _coerce_runtime_model(kind=kind, artifact=resolved)
 
     if kind == "cluster" and "/" not in parsed.name:
         local_name = parsed.name
         local_pascal = StandardLibrary._snake_to_pascal(local_name)
-        for candidate_version in _version_candidates(parsed.version):
-            direct = (f"{local_pascal}@{candidate_version}", f"{local_name}@{candidate_version}")
-            for key in sorted(registry.clusters):
-                if key in direct or key.endswith(f".{local_pascal}@{candidate_version}"):
-                    resolved = registry.get_cluster(key)
-                    if resolved is not None:
-                        return _coerce_runtime_model(kind=kind, artifact=resolved)
+        candidate_version = parsed.version
+        direct = (f"{local_pascal}@{candidate_version}", f"{local_name}@{candidate_version}")
+        for key in sorted(registry.clusters):
+            if key in direct or key.endswith(f".{local_pascal}@{candidate_version}"):
+                resolved = registry.get_cluster(key)
+                if resolved is not None:
+                    return _coerce_runtime_model(kind=kind, artifact=resolved)
 
     raise ArtifactNotFoundError(
         f"{kind} reference not found in stdlib scope: {parsed.name}@{parsed.version}"

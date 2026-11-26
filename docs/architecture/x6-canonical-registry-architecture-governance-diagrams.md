@@ -10,7 +10,7 @@ Status: Canonical
 
 ```mermaid
 graph TD
-    L[Loader and Discovery] --> H[Runtime Registry Hub]
+    L[Loader and Admission] --> H[Runtime Registry Hub]
     H --> CatP[Provider Registry]
     H --> CatR[Persona Registry]
     H --> CatC[Cluster Registry]
@@ -80,7 +80,7 @@ graph LR
     P1[Runtime Registry Hub] --> P2[Workspace Overlays]
     P2 --> P3[Scena Overlays]
     P3 --> P4[Plugin Overrides]
-    P4 --> P5[Loader and Discovery]
+    P4 --> P5[Loader and Admission]
     P5 --> P6[Stdlib Defaults]
 ```
 

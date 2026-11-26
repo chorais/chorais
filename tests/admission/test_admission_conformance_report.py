@@ -42,10 +42,19 @@ class _FakeCategoryRegistry:
         self._namespace = namespace
         self._adapters: dict[str, Any] = {}
         self._metadata: dict[str, dict[str, Any]] = {}
+        self._versions: dict[str, str | None] = {}
 
-    def register(self, name: str, adapter: Any, *, metadata_extensions: dict[str, Any]) -> None:
+    def register(
+        self,
+        name: str,
+        adapter: Any,
+        *,
+        metadata_extensions: dict[str, Any],
+        identity_version: str | None = None,
+    ) -> None:
         self._adapters[name] = adapter
         self._metadata[name] = dict(metadata_extensions)
+        self._versions[name] = identity_version
 
     def get_entry(self, name: str) -> RegistryEntry:
         adapter = self._adapters[name]
@@ -56,7 +65,7 @@ class _FakeCategoryRegistry:
             "pipes": "ingress",
         }.get(self._category, "workspace")
         entry = construct_registry_entry(
-            {"name": name, "version": "1.0.0", "adapter": adapter},
+            {"name": name, "version": self._versions.get(name) or "1.0.0", "adapter": adapter},
             BoundaryContext(
                 boundary="admission_conformance_registry",
                 category=category_token,
@@ -148,9 +157,9 @@ def _build_hub() -> tuple[_FakeRuntimeHub, str]:
     personas = _FakeCategoryRegistry(category="personas")
     pipes = _FakeCategoryRegistry(category="pipes")
 
-    providers.register("openai", _StubProvider(), metadata_extensions=_asset_meta())
+    providers.register("openai", _StubProvider(), metadata_extensions=_asset_meta(), identity_version="1.0")
     personas.register("analyst@1.0", {"name": "analyst"}, metadata_extensions=_asset_meta())
-    pipes.register("sanitize", _StubPipe(), metadata_extensions=_asset_meta())
+    pipes.register("sanitize", _StubPipe(), metadata_extensions=_asset_meta(), identity_version="1.0")
 
     scenas = ScenaRegistry()
     run_id = "run-x95-001"
@@ -211,7 +220,7 @@ def _dark_case(code: str) -> tuple[str, str, dict[str, Any], dict[str, Any] | No
         )
     if code == "X9.E003":
         return (
-            "discovery",
+            "admission",
             "entry-e003",
             {
                 "governance_contract": {
@@ -378,7 +387,7 @@ def test_x95_pipeline_coverage_full() -> None:
             metadata=_valid_metadata(),
         )
         run_admission_gate_with_decision_log(
-            call_site="discovery",
+            call_site="admission",
             category="providers",
             entry_name="discovery-ok",
             metadata=_valid_metadata(),
@@ -418,7 +427,7 @@ def test_x95_pipeline_coverage_full() -> None:
     coverage = report["pipeline_coverage"]
     assert coverage["hub"] is True
     assert coverage["envelope"] is True
-    assert coverage["discovery"] is True
+    assert coverage["admission"] is True
     assert coverage["loader"] is True
     assert coverage["persona_provider"] is True
 

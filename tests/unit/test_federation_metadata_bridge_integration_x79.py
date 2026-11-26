@@ -28,7 +28,7 @@ def test_loader_shadow_boundary_attaches_federation_metadata() -> None:
     assert "persona:Analyst@1.0" in registry.federation_metadata
 
 
-def test_discovery_surface_entry_attaches_plugin_federation_metadata() -> None:
+def test_admission_surface_entry_attaches_plugin_federation_metadata() -> None:
     entry = {
         "category": "provider",
         "entry_name": "openai",
@@ -41,7 +41,7 @@ def test_discovery_surface_entry_attaches_plugin_federation_metadata() -> None:
         source_id="entry_point:openai",
         source_type="plugin",
         source_uri="pkg.provider:Adapter",
-        boundary="discovery_ingestion",
+        boundary="admission_ingestion",
     )
     attach_federation_metadata(entry, project_federation_metadata(context))
     diags = validate_federation_metadata(entry, context)

@@ -53,6 +53,7 @@ class _FakeCategoryRegistry:
         self._adapters: dict[str, Any] = {}
         self._metadata: dict[str, dict[str, Any]] = {}
         self._capabilities: dict[str, Any] = {}
+        self._versions: dict[str, str | None] = {}
 
     def register(
         self,
@@ -61,10 +62,12 @@ class _FakeCategoryRegistry:
         *,
         metadata_extensions: dict[str, Any] | None = None,
         capabilities: Any | None = None,
+        identity_version: str | None = None,
     ) -> None:
         self._adapters[name] = adapter
         self._metadata[name] = dict(metadata_extensions or {})
         self._capabilities[name] = capabilities
+        self._versions[name] = identity_version
 
     def get(self, name: str) -> Any:
         return self._adapters[name]
@@ -84,7 +87,7 @@ class _FakeCategoryRegistry:
             "pipes": "ingress",  # no pipe enum; ingress is harmless for tests
         }.get(self._category, "workspace")
         entry = construct_registry_entry(
-            {"name": name, "version": "1.0.0", "adapter": adapter},
+            {"name": name, "version": self._versions.get(name) or "1.0.0", "adapter": adapter},
             BoundaryContext(
                 boundary="test_registry",
                 category=category_token,
@@ -211,7 +214,7 @@ def _build_hub(
         "openai",
         _StubProvider(),
         metadata_extensions=provider_meta or _asset_meta(),
-    )
+     identity_version="1.0")
 
     personas.register(
         "analyst@1.0",
@@ -223,7 +226,7 @@ def _build_hub(
         "sanitize",
         _StubPipe(),
         metadata_extensions=pipe_meta or _asset_meta(),
-    )
+     identity_version="1.0")
 
     scenas = ScenaRegistry()
     run_id = "run-x81n-001"

@@ -92,7 +92,9 @@ from chorais.cli.provider_transport import (
 from chorais.cli.versioning_integration import CLIVersioningIntegration
 
 # Default actor reference (aligned with the Mode A harness default persona).
-DEFAULT_PERSONA_REFERENCE = "analyst@1.0.0"
+# PC-2 (ADR-0151): references resolve against the exact declared version; the
+# stdlib persona is declared as Analyst@1.0.
+DEFAULT_PERSONA_REFERENCE = "Analyst@1.0"
 
 # ECOS-D:5: CLI_STAGE_ID's home moved to chorais.cli.provider_transport (the
 # handler-layer transport boundary); it is re-exported here for seam parity
@@ -132,7 +134,7 @@ def build_runtime_hub() -> Any:
     the stdlib scope inside the single resolver path when the hub does not
     carry the requested actor.
     """
-    from chorais.execution.discovery import RuntimeRegistryHubBuilder
+    from chorais.execution.admission import RuntimeRegistryHubBuilder
 
     return (
         RuntimeRegistryHubBuilder()
