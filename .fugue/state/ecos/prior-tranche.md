@@ -1,104 +1,80 @@
-# Prior Tranche — ECOS-F:POST-7-RESTART (ECOS Programme Restart and Part-II Reconciliation Tranche)
+# Prior Tranche — ECOS-F:8 (Understanding Services on the Certified Registry Architecture)
 
 > Authoritative inter-tranche reference (Priority 1 evidence).
-> **Supersession note (2026-11-27):** the ECOS-F:7 inter-tranche reference
-> in force from the ECOS restart (restart-era abbreviated form,
-> 2026-11-27) has been superseded by the closure of ECOS-F:POST-7-RESTART
-> and preserved **losslessly, verbatim** at
+> **Supersession note (2026-11-27):** the ECOS-F:POST-7-RESTART
+> inter-tranche reference in force throughout ECOS-F:8's active window
+> has been superseded by the closure of ECOS-F:8 and preserved
+> **losslessly, verbatim** at
 > `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/state/prior-`
-> `tranche-ECOS-F-7-restart-era-superseded.md` (distinct from the earlier
-> `prior-tranche-ECOS-F-7-superseded.md` preservation). Precedent: the
+> `tranche-ECOS-F-POST-7-RESTART-superseded.md`. Precedent: the
 > ECOS-F:1 → ECOS-F:7 closure supersession chain
-> (`prior-tranche-ECOS-F-{1..7}-superseded.md`).
+> (`prior-tranche-ECOS-F-{1..7}-superseded.md`,
+> `prior-tranche-ECOS-F-7-restart-era-superseded.md`).
+> The ECOS-F:8 active-tranche marker has been retired from this state
+> domain and preserved verbatim at
+> `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/state/active-`
+> `tranche-ECOS-F-8-closed.md` (precedent:
+> `active-tranche-ECOS-F-POST-7-RESTART-closed.md`).
 
 ## Tranche Identifier
 
-ECOS-F:POST-7-RESTART — ECOS Programme Restart and Part-II Reconciliation
-Tranche. RECONCILIATION class (analysis/records only: classify, map,
-trace, route, recommend — never implement). Opened 2026-11-27 under
-Authority commission **RESTART-ECOS-01** (restart act
-PROGRAMME-RESTART-ECOS-01, FM-M5: OPEN · DORMANT → OPEN · INTER-TRANCHE);
-inserted between ECOS-F:7 (CLOSED 2026-11-22) and ECOS-F:8 (NOT OPENED);
-no tranche renumbered. Work units: phases P1..P8 of the commission plus
-the three formal reconciliation records (ECOS-CON-ADM-01, ECOS-CON-DIS-01,
-ECOS-CON-TRUST-01) and six Phase deliverables (RESTART-BASELINE-01,
-PART-II-LATTICE-RECONSTRUCTION-01, TRANCHE-REFORMULATION-01,
-PROGRAMME-COMPLETION-PATH-01, SUCCESSOR-BOUNDARY-REVIEW-01,
-AUTHORITY-RECOMMENDATION-PACKAGE-01).
+ECOS-F:8 — Understanding Services on the Certified Registry
+Architecture. IMPLEMENTATION class (integration-first: first
+Understanding Artefact class on the certified Registry Architecture).
+Opened 2026-11-27 under Authority determination
+**AUTHORITY-ECOS-F-8-OPEN-01** (charter approved under
+AUTHORITY-ECOS-F-8-CHARTER-APPROVAL-01); work units executed as
+ECOS-F:8:0 .. ECOS-F:8:10 plus ECOS-F:8:V-01. Records directory:
+`.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-8-`
+`Understanding-Services/`.
 
 ## Closure Posture
 
-**COMPLETE, ACCEPTED and CLOSED 2026-11-27** by
-**AUTHORITY-ECOS-F-POST-7-RESTART-CLOSURE-REVIEW-01** (single authority
-review determination — the Authority performed the review function
-directly; precedent AD-ECOS-CORE-CLOSE-01). Findings F-1..F-4 confirmed;
-success conditions 5/5 PASS; no implementation activity; no architecture
-redesign; no doctrine amendment; no pause lift; no successor activation.
+**CLOSED, COMPLETE and VALIDATED 2026-11-27** by
+**AUTHORITY-ECOS-F-8-TRANCHE-CLOSURE-REVIEW-01** (verbatim at the
+tranche records directory; EFFECTUAL UPON ISSUE). Closure findings:
+all twelve work units COMPLETE · ACCEPTED (:8:0..:8:10, :8:V-01); no
+open work unit remains (RF-1); specification estate COMPLETE (RF-2);
+realisation accepted under AUTHORITY-ECOS-F-8-9-REVIEW-01 (RF-3);
+certification estate complete, UUC-4 CLOSED, CERTIFICATION READY
+(RF-4); Independent Validation PASS WITH OBSERVATIONS, 0 blockers,
+0 certification-floor failures (RF-5); all revised closure criteria
+satisfied (RF-6).
 
-Rulings recorded at closure (binding):
+Milestone determinations: **M-6 ACHIEVED** (AD-1, confirming
+AUTHORITY-ECOS-F-8-9-REVIEW-01 AD-7); **M6-1..M6-10 SATISFIED**
+(AD-2); **CP4-C1..CP4-C8 remain satisfied** (AD-3); **no CP-5 — no
+additional certification family created** (AD-4). Final validation
+outcome adopted: **PASS WITH OBSERVATIONS** (AD-5).
 
-- **R-1** Register Revision 12 is the governing generation baseline for
-  all successor ECOS work (Revision 11 conformance-exercise only; no
-  successor charter may set Rev 11 as generation baseline).
-- **R-2** Discovery layer equivalence classification ruled MOOT for ECOS
-  successor scope (discharges the ECOS-CON-DIS-01 routed concern R-2; no
-  conformance exercise commissioned).
-- **R-3** Visibility-substrate equivalence ruled MOOT; the successor
-  sequence consumes ADR-0156 doctrine as certified.
-- **R-4** RE-EVALUATE execution machinery formally routed to ECOS-F:9 and
-  removed from consideration as an ECOS-F:8 objective (amends
-  TRANCHE-REFORMULATION-01 §3.1/§3.2 by ruling — the reformulation record
-  itself is historical and unamended; successors consume the scopes as
-  ruled).
-- **R-5** Successor boundaries confirmed: ECOS-G/H/I dormant and
-  unopened; FCQR successor initiatives and Families ADR Wave 3 external;
-  F3/A1/A4/Q1/RQ-D-3 remain authority-owned; no ownership transfer.
-- **R-6** tree-sitter-chord classified an independent tooling stream
-  (retrospective ratification note recorded); not adopted into ECOS-F
-  scope.
-- **R-7** `uv.lock` and working-tree ephemera remain administrative
-  artefacts; no further action.
+Observation forwarding: the eight validation MAJOR observations
+(VL-9..VL-12, VL-20..VL-23) were dispositioned and closed under
+AUTHORITY-ECOS-F-8-V-01-REVIEW-01 §4 and are forwarded as **FCQR-8-01
+.. FCQR-8-08** into `future/fcqr` (entering record:
+`FCQR-8-ECOS-F-8-FORWARDING.md`; destinations POST-1.0 Replay /
+Certification / Security Assurance, ECOS-F:9, DX, RC, GOV) — no
+tranche debt, no closure blockers, no reopening of ECOS-F:8 (closing
+act §5/§6).
 
-## Closure Authority and Record Location
+Routing position: RC-1 CLOSED; RC-8-6-1 CLOSED; RC-2..RC-6 UNCHANGED;
+no new CR-3 concern opened. **Thirteen standing pauses remain
+UNLIFTED** (closing act §7). The ECOS-F:8 specification corpus
+(SP/V/PR/CS/RP/FM/B/IP/IX/BV/INV), the realised `internal/understanding/`
+estate in lattice, and the Understanding Capability Extension
+certification package remain governing and accepted; Register stays
+**Revision 14**.
 
-Closure authority act: `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/`
-`POST-7-RESTART/AUTHORITY-ECOS-F-POST-7-RESTART-CLOSURE-REVIEW-01.md`
-(filed verbatim; the "[Authority Issue Date]" placeholder is preserved in
-the filed copy); closure record: `closure-record.md` (same directory,
-incl. single-determination closure-mode verification and working-state
-disposition); ratification note:
-`TREE-SITTER-CHORD-RATIFICATION-NOTE-01.md` (same directory); chronology:
-`session-log.md` §1–§6; close summary: `TRANCHE_CLOSE_SUMMARY.md`.
-Deliverable estate (all in the POST-7-RESTART directory): RESTART-BASELINE-01,
-PART-II-LATTICE-RECONSTRUCTION-01, ECOS-CON-ADM-01, ECOS-CON-DIS-01,
-ECOS-CON-TRUST-01, TRANCHE-REFORMULATION-01, PROGRAMME-COMPLETION-PATH-01,
-SUCCESSOR-BOUNDARY-REVIEW-01, AUTHORITY-RECOMMENDATION-PACKAGE-01.
+## Successor posture
 
-## Successor-Input Location
+Programme ECOS returns to **OPEN · INTER-TRANCHE**. Mandatory route to
+CP-F unchanged: ECOS-F:8 → F:9 → F:10 → F:11 → F:13 (F:12 conditional,
+pause-gated) per PROGRAMME-COMPLETION-PATH-01. The expected next
+tranche is **ECOS-F:9** (RE-EVALUATE and runtime/lifecycle machinery
+routed there by POST-7-RESTART ruling R-4 and ECOS-F:8 excluded scope
+EX-2..EX-4; FCQR-8-03 provider-variance question destinations ECOS-F:9)
+— **NOT OPENED**; no successor work package is opened by the closure
+act. Next available constitutional activity: Authority consideration
+of ECOS-F:9 commissioning/opening. ECOS-G/H/I remain dormant and
+unopened.
 
-The tranche commissioned no closure work unit and produces no separate
-SUCCESSOR_INPUTS.md; the deliverable estate is the successor material:
-
-- **ECOS-F:8 Charter Evaluation** consumes TRANCHE-REFORMULATION-01 §3.1
-  (revised scope) **as amended by ruling R-4** (RE-EVALUATE excluded from
-  F:8 — now an ECOS-F:9-only concern); rulings R-1/R-2/R-3 are charter
-  constraints. The closure determination directs ECOS-F:8 Charter
-  Evaluation as the next programme activity (review-only; ECOS-F:8 is
-  NOT opened until a subsequent Authority Opening Determination is
-  issued).
-- ECOS-F:9 consumes §3.2 plus the R-4 RE-EVALUATE routing.
-- The completion model of record is PROGRAMME-COMPLETION-PATH-01
-  (mandatory route ECOS-F:8 → F:9 → F:10 → F:11 → F:13 → CP-F; F:12
-  conditional and pause-gated).
-
-## Capability posture at closure
-
-No runtime capability was added or altered (reconciliation-only): the
-ECOS-F:1..:7 certified estate, preservation commits (Chorais c588f9b7;
-Lattice 68f3ae61), corpus ADR-0151..ADR-0159, D-CON-1/2/3, doctrines
-D-1..D-7, CP-1..CP-4 floors and all thirteen standing pauses carry
-forward unchanged. Governance capability added: the restart baseline, the
-Part-II reconciliation, the reformulated scopes, the completion model of
-record and the boundary map.
-
-*End of prior-tranche reference.*
+*End of prior-tranche reference — ECOS-F:8.*

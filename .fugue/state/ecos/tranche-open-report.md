@@ -1,161 +1,150 @@
-# Tranche Open Report — ECOS-F:8
+# Tranche Open Report — ECOS-F:9
 
-> fugue-tranche-open Phase 7 transition report. Programme: ECOS
-> (ECOS-ecosystem-expansion). Tranche: ECOS-F:8 — Understanding Services on
-> the Certified Registry Architecture. Transition: OPEN · INTER-TRANCHE →
-> OPEN · ACTIVE-TRANCHE. Date: 2026-11-27.
-> Executor: Current Fugue Executor, under determination
-> AUTHORITY-ECOS-F-8-OPEN-01 (EFFECTUAL UPON ISSUE).
+> Per-tranche staging artefact (working state). The authoritative record
+> of this opening is
+> `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-9-Re-Evaluation-`
+> `and-Lifecycle-Services/session-log.md`.
 
----
+Date of transition: 2026-11-27
+Transition: ECOS programme OPEN · INTER-TRANCHE → **OPEN · ACTIVE-TRANCHE**
+Tranche opened: **ECOS-F:9 — Re-Evaluation and Lifecycle Services**
+Authority: Programme Authority — AUTHORITY-ECOS-F-9-0-COMMISSION-01
+(EFFECTUAL UPON ISSUE; Tranche Opening Commission)
 
-## 1. Transition summary
+## Summary of the transition
 
-ECOS-F:8 opened and activated under the Authority determination
-AUTHORITY-ECOS-F-8-OPEN-01, received verbatim 2026-11-27 and filed
-unmodified at
-`.fugue/history/ECOS-ecosystem-expansion/ECOS-F/ECOS-F-8-opening-`
-`determination-authority-act.md` (no date placeholder in the
-determination — "Effect: EFFECTUAL UPON ISSUE" — no date added).
-Programme state transition recorded: OPEN · INTER-TRANCHE →
-OPEN · ACTIVE-TRANCHE. The determination opens no successor tranche.
+The ECOS programme was in an inter-tranche state following the closure of
+ECOS-F:8 (AUTHORITY-ECOS-F-8-TRANCHE-CLOSURE-REVIEW-01 — CLOSED · COMPLETE
+· VALIDATED 2026-11-27; M-6 ACHIEVED). The Authority issued
+AUTHORITY-ECOS-F-9-0-COMMISSION-01 activating ECOS-F:9 and commissioning
+the review-only opening work unit ECOS-F:9:0 (Tranche Opening and
+Reformulation Review). The commission was filed verbatim, preconditions
+verified MET, and the opening executed under fugue-tranche-open v1.9:
+active-tranche state created, five-section tranche DECOR created, opening
+records promoted into the Tranche-9 programme-record directory, working
+state and the tranche map updated.
 
-## 2. Evidence sources (with locators)
+## Evidence sources examined (priority-ordered, with locators)
 
-- Opening authority: `ECOS-F/ECOS-F-8-opening-determination-authority-act.md`
-  (filed verbatim this session; body preserved unmodified).
-- Charter baseline: `ECOS-F/ECOS-F-8-charter-approval-determination-`
-  `authority-act.md` (approved; DI-A/DI-B/DI-C settled; Understanding
-  Boundary Clause; BC-1..BC-8) + draft charter with SUBSEQUENT STATE note
-  at `ECOS-F/ECOS-F-8-charter-evaluation-package/ECOS-F-8-charter-DRAFT.md`.
-- Predecessor closure: `ECOS-F/POST-7-RESTART/AUTHORITY-ECOS-F-POST-7-`
-  `RESTART-CLOSURE-REVIEW-01.md` §5 (COMPLETE/ACCEPTED/CLOSED) +
-  `closure-record.md`; findings F-1..F-4 and rulings R-1..R-7 binding.
-- Planning baseline: `ECOS-F/POST-7-RESTART/TRANCHE-REFORMULATION-01.md`
-  §3.1 (accepted by closure-review F-3; R-4 amendment applied — RE-EVALUATE
-  routed OUT to ECOS-F:9); ECOS-CON-ADM-01 / ECOS-CON-DIS-01 /
-  ECOS-CON-TRUST-01 accepted by closure-review F-2 (now BC-1..BC-3).
-- Certified corpus: ADR-0151..ADR-0159 + D-CON-1/2/3 (frozen, normative);
-  preservation commits Chorais c588f9b7, Lattice 68f3ae61.
-- Programme registry: `.fugue/programmes/INDEX.md` refresh 53 (2026-11-27)
-  — ECOS OPEN · INTER-TRANCHE, ECOS-F:8 APPROVED · NOT YET OPEN (pre-transition
-  posture); refreshed to refresh 54 by this act.
-- Tranche map: `.fugue/state/ecos/tranche-map.md` (closure + charter-approval
-  addenda; additive opening update appended by this act).
-- Prior-tranche state: `.fugue/state/ecos/prior-tranche.md` (ECOS-F:POST-7-
-  RESTART CLOSED); superseded copy at
-  `ECOS-F/state/active-tranche-ECOS-F-POST-7-RESTART-closed.md`.
-- Inherited Understanding doctrine: ACA-09 determination (D-1..D-10) —
-  binding Understanding-behaviour doctrine; `ECOS-F/shared-understanding/`
-  (F:5/F:6 era, Discovery Draft) — interpretation aids only.
+1. AUTHORITY-ECOS-F-9-0-COMMISSION-01 (received verbatim; filed at
+   `ECOS-F/Tranche-9-Re-Evaluation-and-Lifecycle-Services/`) — §2 Purpose,
+   §3 Background, §4 Q1..Q7, §5 Deliverables, §6 Restrictions, §7
+   Acceptance Criteria, §8 Success Conditions, Determination.
+2. `ECOS-F/Tranche-8-Understanding-Services/AUTHORITY-ECOS-F-8-TRANCHE-`
+   `CLOSURE-REVIEW-01.md` §8 — predecessor closure (CLOSED · COMPLETE ·
+   VALIDATED; M-6 ACHIEVED; thirteen pauses UNLIFTED).
+3. `.fugue/state/ecos/prior-tranche.md` — inter-tranche reference
+   (ECOS-F:8 CLOSED posture; supersession chain intact).
+4. `.fugue/state/ecos/tranche-map.md` — `:8-closure addendum`
+   (Confidence section); ladder ECOS-F:8 → ECOS-F:9 mandatory.
+5. `.fugue/programmes/INDEX.md` — refresh-76: ECOS OPEN · INTER-TRANCHE
+   (registry consult; derived state, non-authoritative; agreed with
+   observed state).
+6. Documentary substitutes (planning evidence, consumed as TIER-2
+   substitutes): `ECOS-F/POST-7-RESTART/TRANCHE-REFORMULATION-01.md`
+   §3.2 (F:9 revised scope; SI-1); POST-7-RESTART closure review §3
+   (R-1..R-7; R-4 RE-EVALUATE → F:9); POST-7-RESTART
+   PART-II-LATTICE-RECONSTRUCTION-01 §3 F:9 (L65–76);
+   `ECOS-F/ECOS-F-authority-brief-remaining-programme-interpretation.md`
+   Track 2 (L195–224, watch item ~L218); Tranche-7 closure record
+   (:7:3 RE-EVALUATE deferral, L81; CR L115–116); `chorais/.fugue/future/`
+   `fcqr/FCQR-8-ECOS-F-8-FORWARDING.md` L46–52 (FCQR-8-03 → F:9);
+   `ECOS-F/ECOS-F-8-opening-determination-authority-act.md` L210–246
+   (EX-1..EX-4 routing).
+7. State-domain verification (2026-11-27): `.fugue/state/ecos/` contains
+   no `active-tranche.md` (pre-write) and no `programme-dormancy.md`;
+   `.fugue/state/startup-report.md` absent (documented-substitution
+   precedent — ECOS-CORE, ECOS-F:8 §3).
 
-## 3. Charter provenance
+## Charter provenance tier
 
-**TIER-1** — the charter of record is the approved ECOS-F:8 Charter as
-amended by AUTHORITY-ECOS-F-8-CHARTER-APPROVAL-01 (findings F-1..F-4;
-DI-A certification target shape; DI-B M6-1..M6-10; DI-C one Understanding
-Artefact class; Understanding Boundary Clause; BC-1..BC-8), reaffirmed and
-activated by AUTHORITY-ECOS-F-8-OPEN-01 (§3 charter baseline; §4 goal;
-§5 boundary; §6 GC-1..GC-14; §7 exclusions; §9 certification direction).
+**TIER-3.** No successor tranche charter exists (ECOS-F:8 closed without
+leaving SUCCESSOR_TRANCHE_CHARTER.md — verified by directory listing of
+the Tranche-8 records directory). The commission is the mandate; the
+promoted opening record (`session-log.md`) is the **charter-of-record**.
+Documentary substitutes consumed as planning evidence. Lifecycle gap
+recorded in the session log, active-tranche marker, and DECOR.
 
-## 4. Entry preconditions
+## Preconditions disposition (five-state)
 
-| # | Precondition | State | Evidence |
+| # | Precondition | State | Evidence / Resolution |
 |---|---|---|---|
-| EP-1 | Predecessor closed COMPLETE/ACCEPTED | MET | POST-7-RESTART closure review §5 |
-| EP-2 | Approved charter governing | MET | charter approval act §9 |
-| EP-3 | Opening act issued and filed | MET | opening act filed verbatim this session |
-| EP-4 | State domain clean | MET | no active-tranche/tranche-decor/tranche-open-report in `.fugue/state/ecos/` pre-act (verified) |
-| EP-5 | Planning baseline valid | MET | TRANCHE-REFORMULATION-01 §3.1 accepted; ECOS-CON-* accepted |
+| EP-1 | Predecessor tranche closed COMPLETE/ACCEPTED | MET | Tranche-8 closure review §8; prior-tranche.md |
+| EP-2 | Mandate, scope, non-goals available (TIER-3) | MET | Commission §2/§4/§6/§7; documentary substitutes |
+| EP-3 | Opening authority act issued and filed | MET | Commission EFFECTUAL UPON ISSUE; filed verbatim this session |
+| EP-4 | Programme state domain clean for activation | MET | No active-tranche.md, no dormancy marker; INDEX refresh-76 INTER-TRANCHE |
+| EP-5 | Single-active-tranche rule + planning baseline | MET | EP-4 evidence; reformulation §3.2 + R-4 + PART-II + BRIEF + :7:3 + FCQR-8 consumed |
 
-**Documented startup-state substitution:** `.fugue/state/startup-report.md`
-does not exist (verified). State reconstructed per the ECOS-CORE
-documented-substitution precedent from tranche-map, prior-tranche,
-INDEX (refresh 53) and POST-7-RESTART closure/charter records, all
-maintained 2026-11-27. The startup-agreement confidence signal is not
-claimed. Recorded in the session log §3 and here.
+A3 resolutions: none required (no non-MET precondition existed).
 
-## 5. Opening grants (verbatim posture)
+## Authority grants (verbatim)
 
-- **A1** — standing pause lifts required: **none** — GC-7 (determination
-  §6) and BC-8 keep all thirteen standing pauses UNLIFTED.
-- **A2** — mandate: determination §8, FM-M3 activation commission
-  (verbatim anchor: `Tranche-8-Understanding-Services/session-log.md` §5).
-- **A3** — decision resolutions: determination §1 (constitutional
-  disposition), §2 (OPEN · ACTIVE TRANCHE), §3 (charter baseline), §9
-  (certification extends CP4-C1..CP4-C8) (verbatim anchors: session-log §5).
+- **A1 pause lifts:** none required — no pause names ECOS-F:9 or
+  tranche-opening; ECOS-F:8 closure §7 keeps all thirteen pauses UNLIFTED;
+  commission §6 prohibits opening paused capabilities.
+- **A2 opening authorisation:** commission Determination — "The Authority
+  hereby opens: ECOS-F:9 Re-Evaluation and Lifecycle Services and
+  commissions: ECOS-F:9:0 Tranche Opening and Reformulation Review to
+  establish the authoritative scope, boundaries, obligations and milestone
+  pathway for the tranche. ECOS-F:9:0 OPEN FOR EXECUTION.
+  AUTHORITY-ECOS-F-9-0-COMMISSION-01 ISSUED." (Authority: Programme
+  Authority; Effect: EFFECTUAL UPON ISSUE.)
+- **A3 precondition decisions:** none required (all preconditions MET on
+  documentary evidence).
 
-## 6. FM-M3 activation outputs (Phases A–D)
+## Contradictions surfaced
 
-- Phase A Context Review: `Tranche-8-Understanding-Services/`
-  `ECOS-F-8-context-review.md` — informational, non-authoritative; no
-  unresolved framing gap identified.
-- Phase B DECOR: `Tranche-8-Understanding-Services/DECOR.md` —
-  DECOR-ECOS.F-8, five sections, no category omitted; staged at
-  `.fugue/state/ecos/tranche-decor.md`.
-- Phase C Work Package Definition:
-  `Tranche-8-Understanding-Services/ECOS-F-8-work-package-definition.md` —
-  ECOS-F:8:0..:8:8 + :8:V-01 **PROPOSED, NONE OPENED**.
-- Phase D Opening Package:
-  `Tranche-8-Understanding-Services/ECOS-F-8-opening-package.md` — DECOR +
-  work-unit chain + execution posture + M6 evidence model (M6-1..M6-10 →
-  evidence artefacts/work units; CP4-C1..C8 floor per DI-A).
+**None detected.** One naming divergence recorded (not a contradiction):
+corpus/routing records name F:9 "Runtime & Lifecycle Services" (F:8
+opening determination EX-2; BRIEF Track 2); the commission formal title
+"Re-Evaluation and Lifecycle Services" governs. Recorded in the
+active-tranche marker, session log, and DECOR; no historical record
+renamed. Registry consult agreed with observed state (INDEX refresh-76
+INTER-TRANCHE); no registry discrepancy.
 
-## 7. Contradictions
+## Confidence score with reasoning
 
-**None detected.** Cross-checked: charter approval ↔ opening determination
-(constraints identical; DI-A/DI-B/DI-C reaffirmed); TRANCHE-REFORMULATION-01
-§3.1 ↔ charter (scope, non-objectives, constraints consistent); R-4 routing
-of RE-EVALUATE honored (absent from all :8 work units); corpus freeze vs
-proposed work (all consumption, no amendment). Startup-report absence is a
-documented substitution, not a contradiction.
+**55 (MEDIUM).** +15 predecessor closure + ratification evidence; +10
+verbatim authority grants complete (A1 none required, A2 commission
+Determination, A3 none required); +15 all entry preconditions MET with
+cited evidence; +10 consistent lineage (commission ↔ closure act ↔
+tranche-map ↔ INDEX refresh-76); +5 Tier-2 documentary substitutes
+consumed; −10 TIER-3 charter provenance (lifecycle gap — charter-of-record
+path). Startup-agreement signal **not claimed** (startup-report.md absent;
+documented-substitution precedent). No decoupling gates fired: no
+unresolved precondition, no unlifted pause naming this tranche, no active
+tranche conflict.
 
-## 8. Transition confidence
+## Artefacts created
 
-**Confidence Score: 65 — MEDIUM** (evidence-derived; 50–79 band: proceed
-with assumptions listed).
+Working state:
 
-Signal ledger:
+- `.fugue/state/ecos/active-tranche.md` (created — authoritative
+  Priority-1 working-state marker)
+- `.fugue/state/ecos/tranche-decor.md` (overwritten — five-section DECOR,
+  staged; stale F:8 staging copy replaced per per-tranche convention)
+- `.fugue/state/ecos/tranche-open-report.md` (this report — stale F:8
+  staging copy replaced)
+- `.fugue/state/ecos/tranche-map.md` (updated — `:9-opening update` block
+  appended to the Confidence section after the `:8-closure addendum`)
 
-- +15 predecessor closure evidence (complete, authority-issued closure
-  chain with filed determination and closure record)
-- +10 explicit grants (determination supplies mandate, boundary,
-  constraints, certification direction verbatim)
-- +15 entry preconditions 5/5 MET with locators
-- +10 lineage consistency (tranche map, prior-tranche, INDEX refresh 53
-  agree with the determination chain)
-- +15 TIER-1 charter provenance (approved charter + binding approval
-  determination)
-- +0 startup agreement — **not claimed** (startup-report.md absent;
-  documented substitution applied instead)
+Programme records (promoted; authoritative):
 
-Assumptions (listed per band policy): the reconstructed current state
-matches what a startup report would have produced; ACA-09 and the corpus
-are compatible on surfaces not read in full this session (read: D-1/D-2
-region, determination headings) — any discovered contact routes under
-D-CON-1 CR-3.
+- `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-9-Re-Evaluation-`
+  `and-Lifecycle-Services/AUTHORITY-ECOS-F-9-0-COMMISSION-01.md`
+  (verbatim capture)
+- `…/Tranche-9-Re-Evaluation-and-Lifecycle-Services/session-log.md`
+  (charter-of-record)
+- `…/Tranche-9-Re-Evaluation-and-Lifecycle-Services/DECOR.md`
+  (promoted five-section DECOR, Status: ACTIVE)
+- `…/Tranche-9-Re-Evaluation-and-Lifecycle-Services/TRANCHE_OPEN_SUMMARY.md`
+  (FM-M1 executive summary — informational, non-authoritative)
 
-## 9. Artefacts created (all additive)
+Results:
 
-- `ECOS-F/ECOS-F-8-opening-determination-authority-act.md` (verbatim
-  filing; capture header)
-- `ECOS-F/Tranche-8-Understanding-Services/` — `session-log.md` ·
-  `DECOR.md` · `ECOS-F-8-context-review.md` ·
-  `ECOS-F-8-work-package-definition.md` · `ECOS-F-8-opening-package.md` ·
-  `TRANCHE_OPEN_SUMMARY.md`
-- `.fugue/state/ecos/active-tranche.md` · `tranche-decor.md` (staging) ·
-  `tranche-open-report.md`
-- `.fugue/state/ecos/tranche-map.md` — additive opening update (2026-11-27)
-- `tests/results/ECOS/ECOS-F/` — created (test-evidence namespace for the
-  tranche; no results yet)
-- `.fugue/programmes/INDEX.md` — refresh 54 (ECOS → OPEN · ACTIVE-TRANCHE;
-  refresh-53 row preserved verbatim in the refresh log)
+- `tests/results/ECOS/ECOS-F/Tranche-9-Re-Evaluation-and-Lifecycle-Services/`
+  (created; empty — fixtures belong to work units)
 
-## 10. Next step
-
-Authority work-unit commissioning within the active tranche (FM-M2
-discipline), beginning at ECOS-F:8:0 as proposed, under the approved
-charter, GC-1..GC-14, BC-1..BC-8 and the Understanding Boundary Clause.
-Closure is a subsequent Authority act.
-
-*End of Tranche Open Report.*
+Not modified: any other tranche's records; `archive/`; `docs/`; source
+code; `.fugue/state/ecos/prior-tranche.md` content (supersession-managed);
+`.fugue/state/startup-report.md` (absent).

@@ -51,7 +51,7 @@ assembly SkyAnswer@1.0 {
         prompt: "Why is the sky blue?"
       }
       providers {
-       
+
         primary: "ollama"
       }
       models {
@@ -61,7 +61,7 @@ assembly SkyAnswer@1.0 {
   }
 
   output: {
-    skibidi_answer: "{{ask_ollama.output.response}}"
+    sky_answer: "{{ask_ollama.output.response}}"
   }
 }
 

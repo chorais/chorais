@@ -248,6 +248,20 @@ FCQR-1 and the XM8 re-freeze cycle — DA-FC-17 closure formalised
 disposition changes. Current-state briefing:
 `FCQR-CURRENT-STATE.md`.
 
+**ECOS-F:8 Tranche-Closure Forwarding Record (2026-11-27):** eight
+records enter — **FCQR-8-01 .. FCQR-8-08** — forwarded from the
+ECOS-F:8:V-01 Independent Validation MAJOR challenges (VL-9..VL-12,
+VL-20..VL-23) by the closing authority act
+**AUTHORITY-ECOS-F-8-TRANCHE-CLOSURE-REVIEW-01 §5** (ECOS-F:8
+CLOSED · COMPLETE · VALIDATED the same day; forwarding does not
+reopen the tranche, create tranche debt, create closure blockers or
+alter the validation outcome). Destinations: FCQR-8-01/02/07 →
+POST-1.0 (Replay / Certification / Security Assurance Programmes);
+FCQR-8-03 → ECOS-F:9 (Future Provider Evolution); FCQR-8-04 → DX;
+FCQR-8-05/08 → RC; FCQR-8-06 → GOV. Underlying record (authoritative
+for all eight): `FCQR-8-ECOS-F-8-FORWARDING.md` (this directory).
+Disposition authority rests with the named successor authorities.
+
 **NEXT AUTHORITY EVENT:** REGISTRY-ARCHITECTURE-01 (or an explicit
 alternative authority opening act) — readiness READY, no blocker
 (ratified AD-FCQR-CYCLE-CLOSE-01) → queued P1 concerns:

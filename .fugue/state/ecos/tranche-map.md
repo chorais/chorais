@@ -5530,6 +5530,434 @@ Scopes, dependency rationale, and closure shapes: `programme-map.md` §3 (and th
   submission review. No state transition; :8:5..:8:8 + :8:V-01 remain
   PROPOSED — NONE OPENED; thirteen pauses UNLIFTED.
 
+**Submission-review acceptance update (2026-11-27):**
+AUTHORITY-ECOS-F-8-7-REVIEW-01 filed verbatim at the Tranche-8 directory;
+ECOS-F:8:7 recorded **COMPLETE · ACCEPTED** (RF-1..RF-9; AD-1..AD-9).
+AD-2..AD-5 adopt the seam-consumption, trust-consumption,
+trust–provenance-separation and integrated-failure baselines as governing
+for successor work; AD-6 accepts the integration evidence as authoritative
+preparatory evidence for M6-4/M6-5/M6-6/M6-8; AD-7/AD-8 adopt DP-5-1..DP-5-5
+and DP-6-1..DP-6-5 as the governing dependency chains for :8:5/:8:6 (no
+successor commission may redefine them without Authority approval); AD-9
+records RC-1 closed and RC-2..RC-6 unchanged, no new routed concern.
+Programme position: :8:0..:8:4 and :8:7 all COMPLETE · ACCEPTED. Next
+eligible authority actions: AUTHORITY-ECOS-F-8-5-COMMISSION-01 and
+AUTHORITY-ECOS-F-8-6-COMMISSION-01, consuming the adopted dependency
+mappings; success expected to feed :8:8 (Certification Evidence Assembly)
+and :8:V-01 (Independent Validation). Tranche remains OPEN · ACTIVE-TRANCHE;
+:8:5..:8:8 + :8:V-01 remain PROPOSED — NONE OPENED; thirteen pauses
+UNLIFTED.
+
+**Replay-commission execution update (2026-11-27):**
+AUTHORITY-ECOS-F-8-5-COMMISSION-01 filed verbatim at the Tranche-8
+directory; **ECOS-F:8:5 Deterministic Replay executed same day** —
+D-1..D-9 + execution record filed. RP-1..RP-6 realised: replay
+reproduces artefact/provenance/references, reuses Registry Seam
+resolution requirements (DP-5-1), re-executes Layer-B trust at every
+replay-time use point and never replays verdicts (DP-5-3; byte-identity
+excludes trust verdicts); CR-5 monotonicity preserved (DP-5-2); typed
+fail-closed failure model FM-1..FM-5 with mismatch barred from
+downgrade/retry/repair (DP-5-4); M6-10 replay-half evidence model
+E-1..E-5 with the Engram half reserved to :8:6 via DP-6, B-1..B-5
+untouched (DP-5-5). Self-assessment **PASS 10/10** + C-1..C-6 + S-1..S-10
+at specification grade; behavioural certification finality deferred to
+:8:8/:8:V-01. Pre-routed CR-3 item: replay-input carriage-shape
+ambiguity at demonstration time (per :8:0 D-7 §5); RC-1 CLOSED,
+RC-2..RC-6 unchanged. Zero code files; lattice clean at 68f3ae6.
+COMPLETE/ACCEPTED awaits authority submission review; :8:6 remains a
+separate eligible commission; :8:5..:8:8 + :8:V-01 remain PROPOSED —
+NONE OPENED; thirteen pauses UNLIFTED.
+
+**Replay-branch acceptance update (2026-11-27):**
+AUTHORITY-ECOS-F-8-5-REVIEW-01 filed verbatim at the Tranche-8 directory;
+ECOS-F:8:5 recorded **COMPLETE · ACCEPTED** (RF-1..RF-9; AB-1..AB-3 all
+NOT AN ACCEPTANCE BLOCKER; AD-1..AD-9). AD-2..AD-7 adopt the replay
+specification, identity/equivalence model, failure catalogue
+(FM-1..FM-5 typed fail-closed), replay–trust interaction model
+(evaluability on the replay surface, verdicts off it), replay–seam
+interaction model and the M6-10 replay-half evidence model (E-1..E-5)
+as governing baselines for successor F:8 work; AD-8 accepts the
+certification mapping as authoritative preparatory evidence; AD-9
+records the replay-input carriage-shape concern routed and unresolved
+by design, to be consumed at demonstration/validation. Programme
+position: :8:0..:8:5 and :8:7 all COMPLETE · ACCEPTED. **The replay
+branch of the closure-critical sequence is complete.** Next eligible
+authority action: AUTHORITY-ECOS-F-8-6-COMMISSION-01 (Engram
+Boundaries) consuming DP-6-1..DP-6-5 as adopted under
+AUTHORITY-ECOS-F-8-7-REVIEW-01; success expected to enable :8:8 and
+:8:V-01. Tranche remains OPEN · ACTIVE-TRANCHE; :8:5..:8:8 + :8:V-01
+remain PROPOSED — NONE OPENED; thirteen pauses UNLIFTED.
+
+**Boundary-commission execution update (2026-11-27):**
+AUTHORITY-ECOS-F-8-6-COMMISSION-01 filed verbatim at the Tranche-8
+directory; **ECOS-F:8:6 Engram Boundaries executed same day** — D-1..D-9
++ execution record filed (121,709 bytes). BP-1..BP-5 honoured as fixed
+doctrine; DP-6-1..DP-6-5 consumed exactly as adopted; boundary formally
+characterised with permitted/prohibited/neutral interaction classes
+(B-4 typed references only; B-2 consumable-without-authority; B-1 no
+artefact-performed Engram Construction; B-3 no governance authority);
+trust interaction boundary-preserving (evaluability on, verdicts off);
+provenance interaction CR-5-preserving via typed reference transitions;
+violation catalogue BV-1..BV-12 typed fail-closed with CR-3 escalation;
+**B-1..B-5 evidence model EB-1..EB-8 — with :8:5's E-1..E-5 completes
+both M6-10 evidence halves**; CP4-C1..C8 floor undisturbed, no CP-5.
+Self-assessment **PASS 10/10** + C-1..C-6 + S-1..S-10 at specification
+grade; behavioural certification finality deferred to :8:8/:8:V-01.
+**New CR-3 route RC-8-6-1**: boundary-claim labelling divergence
+(DP-6-5 boundary-integrity rows vs AD-4 B-1..B-5 behavioural text;
+both binding, union determinate for evidence; which labelling governs
+future B-rule citations routed to Authority — non-blocking, disposition
+recommended before/during :8:8). RC-1 CLOSED; RC-2..RC-6 unchanged.
+Zero code files; lattice clean at 68f3ae6. **Closure-critical sequence
+:8:5 + :8:6 fully executed** — :8:8 commissioning is the expected next
+authority action. COMPLETE/ACCEPTED awaits authority submission review;
+:8:5..:8:8 + :8:V-01 remain PROPOSED — NONE OPENED; thirteen pauses
+UNLIFTED.
+
+**Boundary-acceptance update (2026-11-27):**
+AUTHORITY-ECOS-F-8-6-REVIEW-01 filed verbatim — **ECOS-F:8:6 COMPLETE ·
+ACCEPTED**. RF-1..RF-10 all accepted: boundary characterisation
+(structural/semantic/governance distinction; Engram Construction
+hand-off is a consumption event, not a lifecycle transition);
+interaction model IP-1..IP-6 permitted / IX-1..IX-8 prohibited,
+fail-closed; trust and provenance boundary preservation; BV-1..BV-12
+closed prohibited-crossing catalogue; **EB-1..EB-8 adopted as the
+governing Engram-half evidence corpus for M6-10** (AD-6) interfacing
+with the :8:5 replay-half E-1..E-5; no new certification family, no
+CP-5. AB-1..AB-3 all NOT ACCEPTANCE BLOCKERS — RC-8-6-1 remains routed
+under CR-3, non-blocking for evidence production and assembly (AD-8),
+disposition recommended before/during :8:8. AD-9: **closure-critical
+sequence complete at specification grade — both M6-10 halves defined**.
+:8:0..:8:7 all COMPLETE · ACCEPTED; zero code files; lattice clean at
+68f3ae6. Next eligible authority action AUTHORITY-ECOS-F-8-8-
+COMMISSION-01 (Certification Evidence Assembly); :8:8 + :8:V-01 remain
+PROPOSED — NONE OPENED; thirteen pauses UNLIFTED.
+
+**Sufficiency-review execution update (2026-11-27):**
+AUTHORITY-ECOS-F-8-8-COMMISSION-01 filed verbatim and ECOS-F:8:8
+executed same day — the commission **re-scoped :8:8** from the
+anticipated Certification Evidence Assembly into a Specification
+Sufficiency & Realisation Readiness Review (review-only). Headline
+findings: **specification estate COMPLETE at specification grade**
+(D-1); realisation state **SPECIFIED, NOT REALISED** — the
+Understanding Artefact cannot currently be instantiated (no
+`ecos/understanding` namespace, no artefact machinery in lattice
+`68f3ae6`; only the post-ratification demo class
+FA-UNDERSTANDING-EVENT + ADR-0125 boundary exclusion) (D-2/D-3);
+**UUC-1..UUC-5** unrealised-capability catalogue (D-4) with ownership
+recommendation UUC-1..UUC-4 → ECOS-F:8 as :8:9+ realisation work under
+D-CON-1 (:9 consumes, never implements) and UUC-5 (F9-FC6) unowned;
+**:8:V-01 NOT READY** (D-5); **recommended pathway Path B staged as
+Path D hybrid** — routed-concern dispositions → :8:9+ realisation →
+evidence assembly → :8:V-01 (D-6, RECOMMENDATION — AUTHORITY
+DETERMINES); F:5/F:6/F:7 realised+validated+closed vs F:8
+specified-not-realised (D-7). AC-8-8-1..8 + C-1..C-6 + S-1..S-6
+self-assessed PASS at review grade; zero code files; lattice clean at
+68f3ae6. Routed concerns unchanged (RC-8-6-1, carriage-shape,
+serialisation; F9-FC6 flagged for disposition). Recommended :8
+disposition: remains OPEN · ACTIVE-TRANCHE, closure not yet ripe; next
+eligible authority action :8:9 realisation commissioning consideration,
+optionally preceded by RC-8-6-1 disposition. COMPLETE/ACCEPTED awaits
+authority submission review; :8:9+ + :8:V-01 remain PROPOSED — NONE
+OPENED; thirteen pauses UNLIFTED.
+
+**Sufficiency-acceptance and RC-8-6-1-disposition update (2026-11-27):**
+AUTHORITY-ECOS-F-8-8-REVIEW-01 filed verbatim at the Tranche-8 directory
+— **ECOS-F:8:8 COMPLETE · ACCEPTED**; programme position :8:0..:8:8 all
+COMPLETE · ACCEPTED. Headline determinations: specification estate
+COMPLETE at specification grade (AD-2); realisation state SPECIFIED NOT
+REALISED (AD-3) — **M-6 remains unachieved** (AD-4; the Understanding
+Artefact cannot presently be instantiated); **:8:V-01 shall not be
+commissioned** until behavioural capability exists, evidence exists and
+certification evidence has been assembled (AD-5); Path A (direct
+validation) unavailable (AD-6); Path C (transfer to ECOS-F:9)
+unsupported — the mandatory F:8→F:9 dependency unchanged (AD-7);
+**UUC-1..UUC-5** outstanding post-review concerns (AD-9).
+AUTHORITY-RC-8-6-1-DISPOSITION-01 filed verbatim same turn — **RC-8-6-1
+CLOSED** (AD-RC-6); divergence labelling-only (RF-RC-1); **B-1..B-5 are
+the governing canonical boundary-claim identifiers** (AD-RC-1) with
+DP-6-5 boundary rows mapped into B-1..B-5 as source mappings (AD-RC-2/
+AD-RC-4) for all future evidence, certification, validation and
+implementation activity; EB-1..EB-8 unchanged (AD-RC-5); concern removed
+from the active CR-3 inventory (CD-1); RC-1 CLOSED, RC-2..RC-6
+unchanged, no new routed concern. Next eligible authority action per
+SD-2: AUTHORITY-ECOS-F-8-9-COMMISSION-01 consideration (Understanding
+realisation); :8:9+ + :8:V-01 remain PROPOSED — NONE OPENED; thirteen
+pauses UNLIFTED.
+
+**Realisation update (2026-11-27):** AUTHORITY-ECOS-F-8-9-COMMISSION-01
+(filed verbatim at the Tranche-8 directory) consumed and **ECOS-F:8:9
+Understanding Realisation Activity EXECUTED same day** — the first
+code-writing work unit of ECOS-F:8 (supersedes the zero-code posture
+of :8:2–:8:7, which was correct for those specification/integration
+commissions and remains valid for them; no accepted determination
+reopened). Commission §3 clarification ruling honoured: record
+capability IN scope (REAL-1..REAL-5 mapped from UUC-1..UUC-5), runtime
+& lifecycle machinery NOT (EX-2/EX-3/EX-4). Realisation estate: new
+`internal/understanding/` package (identity; artefact
+construct/persist/admit/inspect/consume; admission V-1..V-9 + SHA-256
+digest; provenance PR-1..PR-6 + CR-5 AppendOnlyLineage + FF-9;
+stateless four-phase Layer-B trust EvaluateAtUse + FF-10 + FF9AsCause;
+seam Resolver RG-1 FF-4-only FF-3-structurally-unreachable; replay
+RP-1..RP-6 P-1..P-4 + FM-1..FM-5 typed fail-closed never-repaired;
+boundary InteractionGate B-1..B-5 canonical per the RC-8-6-1
+disposition + IP-1..IP-6 + IX-1..IX-8→BV + Escalate EC-1..EC-4 →
+D-CON-1 CR-3 routing; provider framework REAL-5 disposing F9-FC6;
+evidence corpus E-1..E-5 + EB-1..EB-8) + `cmd/understanding/`
+demonstration CLI with `-evidence-out` evidence-package generation.
+Substrate amendment **additive in-14 only**, classified in CR-9
+register **ΔR-1..ΔR-9** (ECOS- familyPrefix recognition; Authority as
+top-level Text, no Layer-A surface; YAML authoring fix; test-count
+constants 44 classes; digest mechanism; V-4/V-5 scan vocabularies;
+F-12 admission/posture split; 13 generated fixtures + index rows —
+commission-stage brief said 12, verified 13 recorded as governing; new
+package + CLI). **Register remains Revision 14** — no revision bump;
+no ADR/D-CON edit; settled corpus consumed unchanged; no trust state
+persists (package-wide verification). Evidence (2026-11-27): build+vet
+clean; understanding package **40/40 tests PASS**; full suite green
+warm-cache (clean-cache 26 ok + 1 pre-existing environmental
+PostgreSQL-dependent internal/query failure, ECOS-F:2:3 AC29,
+untouched); `registergen -verify` **REGENERATION GATE: PASS (empty
+diff)**; live demonstration ADMIT `01ARZ3NDEKTSV4RRFFQ69G5FA` → INSPECT
+digest `e38956dac9b81ce1…` → RESOLVE ECOS-UNDERSTANDING/FA-ASSERTION
+RG-1 rev 14 → TRUST permitted=true discarded → REPLAY match=true → USE
+zero authority; two-run evidence packages **byte-identical**
+(diff-verified); fixed-root re-run trips F-7 duplicate ET-1 by design.
+Deliverables filed: **D-1..D-10 + CR-9 delta register + execution
+record** at `Tranche-8-Understanding-Services/`; acceptance
+self-assessment **AC-8-9-1..12 PASS 12/12**; SC-1..SC-5 PASS —
+**tranche transitions Specified → Specified + Realised**, overturning
+the :8:8 D-2/D-3 realisation state. Four non-blocking execution
+observations recorded (execution record §6) for :8:V-01 confirmation.
+Routing posture: RC-1 CLOSED; RC-8-6-1 CLOSED; RC-2..RC-6 unchanged;
+F9-FC6 disposed within :8:9 (D-7); no new CR-3 routing. Programme
+position: :8:0..:8:8 COMPLETE · ACCEPTED; **ECOS-F:8:9 EXECUTED —
+COMPLETE/ACCEPTED awaits Authority submission review**; tranche OPEN ·
+ACTIVE-TRANCHE; thirteen pauses UNLIFTED. Next eligible authority
+action: :8:9 submission review, then Certification Evidence Assembly
+and **ECOS-F:8:V-01** once evidence assembly completes; :8:V-01
+remains PROPOSED — NOT OPENED.
+
+**:8:9-acceptance update (2026-11-27):** AUTHORITY-ECOS-F-8-9-REVIEW-01
+filed verbatim at the Tranche-8 directory — **ECOS-F:8:9 COMPLETE ·
+ACCEPTED** (AD-1) and **M-6 ACHIEVED** (AD-7). Findings RF-1..RF-10:
+AC-8-9-1..12 and SC-1..SC-5 PASS at submission grade; tranche
+transition Specified → Specified + Realised ratified (RF-2); PR-1..PR-6
++ Layer-B trust consumption accepted with CR-5 preserved and trust
+never persisted/propagated/converted (RF-3); RG-1 at Revision 14 with
+FF-4-only posture and FF-3 structurally unreachable reaffirmed (RF-4);
+RP-1..RP-6 + FM-1..FM-5 accepted, no replay-doctrine departure (RF-5);
+B-1..B-5 canonical throughout the implementation estate, no
+prohibited-crossing behaviour (RF-6); **F9-FC6 recorded as implemented
+and disposed within ECOS-F:8** (RF-7/AD-5); **E-1..E-5 + EB-1..EB-8
+behavioural evidence now exists where previously only evidence models
+existed** (RF-8); repository truth accepted — build/vet/test/register
+PASS, no ADR/D-CON/certification-floor amendments (RF-9); M-6
+submission accepted, the :8:8-review AD-4 condition addressed (RF-10).
+UUC closure map: **UUC-1 CLOSED (AD-2), UUC-2 CLOSED (AD-3), UUC-3
+CLOSED (AD-4), UUC-5 CLOSED (AD-5), UUC-4 (Certification Evidence
+Assembly) remains OPEN (AD-9)** — evidence production occurred but the
+tranche certification package has not yet been assembled, reviewed and
+accepted; **ECOS-F:8:V-01 remains unavailable until certification
+assembly completes (AD-10)**. Closure readiness: Specification
+Complete ✓ · Realisation Complete ✓ · Certification Assembly ✗ ·
+Independent Validation ✗ · Tranche Closure ✗ — **the tranche is not
+closure-ready**. Programme position: :8:0..:8:9 all COMPLETE ·
+ACCEPTED; tranche OPEN · ACTIVE-TRANCHE; thirteen pauses UNLIFTED.
+Successor direction: **SD-1 next Authority activity shall be
+AUTHORITY-ECOS-F-8-10-COMMISSION-01** (Certification Evidence
+Assembly) consuming E-1..E-5 + EB-1..EB-8 with CP4-C1..CP4-C8 and
+M6-1..M6-10 (SD-2); SD-3 :8:V-01 commissioning may be considered upon
+assembly completion; SD-4 no validation activity and no closure review
+opened. Routing posture unchanged: RC-1 CLOSED; RC-8-6-1 CLOSED;
+RC-2..RC-6 unchanged; no new CR-3 routing. **:8:10 commissioning and
+:8:V-01 remain PROPOSED — NONE OPENED.**
+
+**certification-assembly update (2026-11-27):**
+AUTHORITY-ECOS-F-8-10-COMMISSION-01 filed verbatim at the Tranche-8
+directory and **ECOS-F:8:10 (Certification Evidence Assembly)
+EXECUTED** as a documentation-only work unit addressing **UUC-4**
+(sole obligation open per :8:9 AD-9). Deliverables filed:
+**D-1..D-8 + execution record** at `Tranche-8-Understanding-Services/`
+— D-1 certification traceability matrix (M6-1..M6-10 → spec /
+implementation / evidence / test / repository locators, all
+read-verified); D-2 CP-4 extension review (no new certification
+family; **no CP-5**; CP4-C1..C8 floor contacts documented); D-3 replay
+certification package (E-1..E-5 assembled); D-4 boundary certification
+package (EB-1..EB-8 assembled, B-1..B-5 canonical per
+AUTHORITY-RC-8-6-1-DISPOSITION-01, DP-6-5 rows as source mappings);
+D-5 M-6 achievement evidence package; D-6 certification readiness
+assessment (G-1/G-2/G-3 honest grading; M6-10 certification
+reservation explicit); D-7 ECOS-F:8:V-01 validation package (scope,
+references, inventory, the four :8:9 review targets + ΔR-8 as
+validator targets, constraints, command table); D-8 certification
+assembly report. Verification (2026-11-27, lattice read-only, evidence
+regenerated to TEMP dirs only): build/vet clean;
+`go test ./internal/understanding/...` **40/40 PASS**; two-run
+evidence **byte-identical** (SHA-256 `c853e692…df8a26` matching the
+:8:9 accepted record); `registergen -verify` **REGENERATION GATE:
+PASS (empty diff)** — register stays **Revision 14**; zero repository
+deltas (no CR-9 delta register required). Self-assessment
+**AC-8-10-1..12 PASS 12/12**; SC-1..SC-5 PASS. UUC-4 **ADDRESSED**
+(closure reserved to Authority acceptance); RC-1/RC-8-6-1 CLOSED;
+RC-2..RC-6 unchanged; ΔR-8 + four :8:9 execution observations
+disclosed as validator targets; no new CR-3; no implementation; no
+doctrine amendment; no validation performed; no closure commissioned;
+thirteen pauses UNLIFTED. Closure readiness: Specification Complete ✓
+· Realisation Complete ✓ · **Certification Assembly ✓ (this work
+unit)** · Independent Validation ✗ · Tranche Closure ✗ — **the
+tranche is certification-ready**. Programme position: :8:0..:8:10 all
+EXECUTED (acceptance of :8:10 awaits Authority submission review);
+tranche OPEN · ACTIVE-TRANCHE. Next eligible authority action: :8:10
+submission review, then consideration of **ECOS-F:8:V-01**
+commissioning (D-7 is the prepared validation estate); :8:V-01
+remains PROPOSED — NOT OPENED.
+
+**:8:10-acceptance and :8:V-01-execution update (2026-11-27):**
+AUTHORITY-ECOS-F-8-10-REVIEW-01 filed verbatim: the :8:10 submission
+**COMPLETE · ACCEPTED**; **UUC-4 CLOSED**; M6-1..M6-10 possess
+assembled traceable evidence suitable for independent review;
+CP4-C1..CP4-C8 satisfied and unchanged; ECOS-F:8 determined
+**CERTIFICATION READY** and **:8:V-01 eligible for commissioning**.
+AUTHORITY-ECOS-F-8-V-01-COMMISSION-01 filed verbatim (Independent
+Validation OPEN FOR EXECUTION) and **EXECUTED** as a read-only
+independent assessment: three challenge-first validation reviews
+(**D-2** repository truth — 40 citations spot-checked, 0 broken; live
+six-stage demonstration; two-run byte-identity SHA-256
+`c853e692…df8a26` matching the accepted anchor; 40/40 tests
+fresh-cache; regen gate PASS; no CP-5; **D-3** replay — RP-1..RP-6 /
+FM-1..FM-5 at executed-behaviour grade; **D-4** boundary —
+B/IP/IX/BV surfaces verified, adversarial sweep found no executable
+prohibited crossing) consolidated into **D-5** (unified challenge log
+**VL-1..VL-29: 0 BLOCKER · 8 MAJOR · 8 MINOR · 13 OBSERVATION**) and
+**D-6** — **DETERMINATION: PASS WITH OBSERVATIONS**. The eight MAJOR
+challenges (**VL-9** nil-resolver replay fail-open; **VL-10** digests
+presence-checked only; **VL-11** E-5 provider variance absent;
+**VL-12** self-referential P-4; **VL-20** dormant IX refusal constants
+/ tautological EB observations; **VL-21** key-only scans value-evasion;
+**VL-22** shallow read-only aliasing; **VL-23** unconditional EB-3/
+EB-7/EB-8 builders) are **routed for Authority disposition** — none
+self-resolved. VQ-5 YES (M-6 supported); VQ-6 YES (CP4 floor intact);
+VQ-9 NO effect. Programme position: :8:0..:8:10 all COMPLETE ·
+ACCEPTED; tranche OPEN · ACTIVE-TRANCHE; register stays **Revision
+14**; thirteen pauses UNLIFTED. Next eligible authority action:
+:8:V-01 submission review, then MAJOR-challenge disposition, then
+**ECOS-F:8 Tranche Closure Review** consideration (PROPOSED — NOT
+OPENED).
+
+**:8:V-01-acceptance update (2026-11-27):**
+AUTHORITY-ECOS-F-8-V-01-REVIEW-01 filed verbatim: the :8:V-01
+Independent Validation submission **COMPLETE · ACCEPTED**; the
+validator determination **PASS WITH OBSERVATIONS** adopted as the
+official validation outcome; VQ-1..VQ-6 YES (repository-grounded;
+executable Understanding/replay/boundary capability); **M-6 remains
+ACHIEVED**; CP4-C1..CP4-C8 remain satisfied; M6-1..M6-10 remain
+supported; **0 BLOCKERS**. The eight MAJOR findings (VL-9..VL-12,
+VL-20..VL-23) were **individually dispositioned and closed** (VL-9
+observation; VL-10 narrative correction — claim narrowed to digest
+presence demonstrated / digest validation partially demonstrated;
+VL-11 forward work; VL-12 observation; VL-20 and VL-23 assurance
+observations; VL-21 guidance; VL-22 coverage limitation) — none a
+blocker, none overturning capability, architecture or the floor.
+Programme position: :8:0..:8:10 + :8:V-01 all COMPLETE · ACCEPTED;
+tranche OPEN · ACTIVE-TRANCHE; register stays **Revision 14**;
+thirteen pauses UNLIFTED. Next eligible Authority action: **ECOS-F:8
+Tranche Closure Review** for final tranche disposition (PROPOSED —
+NOT OPENED).
+
+**:8-closure addendum (2026-11-27):** ECOS-F:8 **CLOSED · COMPLETE ·
+VALIDATED** by **AUTHORITY-ECOS-F-8-TRANCHE-CLOSURE-REVIEW-01**
+(filed verbatim at the tranche records directory; EFFECTUAL UPON
+ISSUE). Closure findings: all twelve work units (:8:0..:8:10, :8:V-01)
+COMPLETE · ACCEPTED; no open work unit remains; specification estate
+COMPLETE; realisation accepted (:8:9 review); certification estate
+complete (UUC-4 CLOSED; CERTIFICATION READY); Independent Validation
+**PASS WITH OBSERVATIONS** with 0 blockers and 0 certification-floor
+failures; all revised closure criteria satisfied (Specification ✓
+Realisation ✓ M-6 ✓ Certification Package ✓ Independent Validation ✓
+CP4 Extension ✓ Traceability ✓). Milestone determinations: **M-6
+ACHIEVED**; **M6-1..M6-10 SATISFIED**; **CP4-C1..CP4-C8 remain
+satisfied**; **no CP-5**. The eight validation MAJOR observations
+(VL-9..VL-12, VL-20..VL-23) — previously dispositioned and closed
+under AUTHORITY-ECOS-F-8-V-01-REVIEW-01 §4 — are forwarded as
+**FCQR-8-01..FCQR-8-08** into `future/fcqr` (entering record:
+`FCQR-8-ECOS-F-8-FORWARDING.md`; destinations POST-1.0 Replay /
+Certification / Security Assurance, ECOS-F:9, DX, RC, GOV) — future
+programme learning, not tranche debt; forwarding does not reopen
+ECOS-F:8. Routing position: RC-1 CLOSED; RC-8-6-1 CLOSED;
+RC-2..RC-6 UNCHANGED; no new CR-3 opened. State disposition (refresh-52
+precedent): active-tranche marker retired and preserved verbatim at
+`ECOS-F/state/active-tranche-ECOS-F-8-closed.md`; prior-tranche
+reference superseded losslessly at
+`ECOS-F/state/prior-tranche-ECOS-F-POST-7-RESTART-superseded.md` and
+`prior-tranche.md` now records ECOS-F:8; **programme → OPEN ·
+INTER-TRANCHE**; tranche removed from the active-tranche inventory
+(INDEX refresh 76). Thirteen standing pauses remain **UNLIFTED**.
+Register stays **Revision 14**. Successor posture: mandatory route
+ECOS-F:8 → F:9 → F:10 → F:11 → F:13 (F:12 conditional, pause-gated);
+expected next tranche **ECOS-F:9** (RE-EVALUATE + runtime/lifecycle
+machinery per R-4 and EX-2..EX-4; FCQR-8-03) — **NOT OPENED**; ECOS-G/
+H/I remain dormant.
+
+**:9-opening update (2026-11-27):** **AUTHORITY-ECOS-F-9-0-COMMISSION-01**
+received verbatim and filed at
+`ECOS-F/Tranche-9-Re-Evaluation-and-Lifecycle-Services/`
+(AUTHORITY-ECOS-F-9-0-COMMISSION-01.md; EFFECTUAL UPON ISSUE). The
+commission **opens ECOS-F:9 — Re-Evaluation and Lifecycle Services**
+(commission formal title governs; corpus naming "Runtime & Lifecycle
+Services" recorded as a naming divergence, not a contradiction) and
+commissions **ECOS-F:9:0 — Tranche Opening and Reformulation Review**
+(review-only; D-1..D-7; AC-9-0-1..8; SC-1..5) — **:9:0 OPEN FOR
+EXECUTION**. Tranche opening executed under fugue-tranche-open v1.9:
+programme state **OPEN · INTER-TRANCHE → OPEN · ACTIVE-TRANCHE**; DECOR
+anchor **DECOR-ECOS.F-9**; charter provenance **TIER-3** (commission =
+mandate; opening record = charter-of-record; lifecycle-gap note — F:8
+closed without a successor charter); A1 pause lifts **none required** (all
+thirteen pauses remain UNLIFTED); A2 commission Determination (verbatim);
+A3 **none required**; entry preconditions **5/5 MET**; transition
+confidence **55 MEDIUM** (startup-report absent — documented-substitution
+precedent; startup signal not claimed). Opening records promoted:
+session-log.md (charter-of-record), DECOR.md, TRANCHE_OPEN_SUMMARY.md,
+AUTHORITY-ECOS-F-9-0-COMMISSION-01.md; working state active-tranche.md /
+tranche-decor.md / tranche-open-report.md created or refreshed; results
+directory tests/results/ECOS/ECOS-F/Tranche-9-Re-Evaluation-and-Lifecycle-
+Services/ created. Routed into F:9 and adopted: R-4 (RE-EVALUATE), :7:3
+closure-record deferral, F:8 EX-1/EX-2, BC-6 lineage, TRANCHE-
+REFORMULATION-01 §3.2 (+SI-1 no distributed runtime), FCQR-8-03 (forward
+question — Opportunity). Register stays **Revision 14**; thirteen pauses
+UNLIFTED; successor work units :9:1..N + :9:V-01 PROPOSED — NONE OPENED.
+Next: :9:0 execution (D-1..D-7), then AUTHORITY-ECOS-F-9-0-REVIEW-01
+consideration (PROPOSED — NOT OPENED).
+
+**:9:0-execution update (2026-11-27):** **ECOS-F:9:0 — Tranche Opening
+and Reformulation Review EXECUTED** (read-only; commission
+AUTHORITY-ECOS-F-9-0-COMMISSION-01). Deliverables **D-1..D-7 + execution
+record** filed at
+`ECOS-F/Tranche-9-Re-Evaluation-and-Lifecycle-Services/`
+(ECOS-F-9-0-d1..d7 + ECOS-F-9-0-execution-record.md). Headline findings:
+**F:9 owns RE-EVALUATE** (R-4; :7:3 deferral; commission Q1/Q2 —
+implement, not re-route) **and the deferred lifecycle machinery**
+(stimulus, scheduling, projections) consuming the demonstrated governed
+execution path; scope candidate **S-1..S-4** (RE-EVALUATE engine;
+lifecycle machinery on the certified seam; Understanding-in-re-evaluation
+integration; explicit acceptance boundaries); boundary candidate
+**EX-9-1..EX-9-9 + SR-1..SR-7** (BRIEF watch item mitigated);
+**M-7 "the platform runs"** prerequisites phased **P-1..P-6** — not
+achievable today, not claimed; recommended structure **:9:1 (boundary
+ratification) → :9:2/:9:3 (specification) → :9:4/:9:5 (realisation) →
+:9:6 (certification assembly) → :9:V-01 (validation) → closure** —
+all PROPOSED, NONE OPENED. Self-assessment **AC-9-0-1..8 PASS; SC-1..5
+MET**; commission §6 restrictions honoured. Open concern routed
+(non-blocking): **RC-9-0-1** (proposed ID) — M-7 corpus definition
+includes distributed discovery execution while SI-1 + standing pauses
+place distributed runtime outside F:9; recommended for Authority
+disposition at :9:1. Repository truth: lattice build/vet PASS;
+**REGENERATION GATE: PASS (empty diff)** — Register stays **Revision
+14**. Programme state: ECOS-F:9 **OPEN · ACTIVE-TRANCHE**; :9:0
+**EXECUTED — AWAITING AUTHORITY REVIEW**; thirteen pauses **UNLIFTED**.
+Next eligible Authority action: **AUTHORITY-ECOS-F-9-0-REVIEW-01**
+consideration (PROPOSED — NOT OPENED).
+
 ---
 
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*
