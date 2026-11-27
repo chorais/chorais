@@ -2,123 +2,102 @@
 
 > Authoritative Fugue working-state marker (Priority 1 evidence).
 > Staging artefact — authoritative record:
-> `.fugue/history/REGISTRY-ARCHITECTURE/programme-history/AUTHORITY-REAL-CHO-FINAL-REVIEW-01.md`
-> (Chorais Conformance Pathway Final Review — Track B FORMALLY
-> CLOSED; with Track A already formally closed, BOTH TRACKS ARE
-> FORMALLY CLOSED and the programme is eligible for Closure Review)
+> `.fugue/history/REGISTRY-ARCHITECTURE/programme-history/AUTHORITY-REGISTRY-ARCHITECTURE-CLOSURE-01.md`
+> (REGISTRY-ARCHITECTURE Closure Determination — programme
+> FORMALLY CLOSED; no active tranche remains)
 
 Provenance note (regeneration, 2026-11-26): the previous version of
-this marker recorded Track A formally closed with Track B complete
-pending its Final Pathway Review. The Authority has since issued
-AUTHORITY-REAL-CHO-FINAL-REVIEW-01 (filed verbatim at
-`programme-history/`): the Chorais Conformance Pathway Final
-Review. PC-0..PC-4 are all CLOSED and ACCEPTED; findings
-F-CHO-FINAL-1..6 confirm identity reconciliation (canonical triples,
-fail-closed versioning, silent fabrication removed), admission
-reconciliation (admission distinct from discovery, approved
-terminology on runtime surfaces), ADR-0152 identity/reference/
-locator tiering implemented without extending discovery capability,
-designation governed through explicit fail-closed classification and
-declaration structures, trust preservation maintained (allowlist
-reconciliation, designation implementation and addressability
-realisation did not modify trust semantics, admission outcomes or
-trust classification behaviour), and discovery separation maintained
-(discovery runtime intentionally unrealised and separate). NO
-outstanding acceptance debt; NO outstanding validation debt; no
-routed item represents pathway incompleteness (Q1 RECORDED OPTIONAL
-FUTURE DOCTRINE ACT; T1 ACCEPTED NO ACTION; RQ-D-1 ACCEPTED RECORDED
-BEHAVIOUR; RQ-D-2 RECORDED NO ACTION; RQ-D-3 RECORDED OPTIONAL
-FOLLOW-UP; A1/A4 forwarded). PC-2 established canonical identity and
-fail-closed versioning; PC-4 established addressability layering and
-designation governance; identity and addressability remain separate
-concerns and no designation surface is permitted to become identity.
-The track is conformant with ADR-0151, ADR-0152, ADR-0154, ADR-0156,
-ADR-0157 and D-CON-3. Track B is FORMALLY CLOSED. Residual
-governance: the working tree remains intentionally uncommitted —
-disposition of realised work is a programme-level concern, not a
-pathway-completion concern; F3, A1, A4 and optional follow-up items
-exist as independent governance streams, not pathway obligations.
-With both Final Pathway Reviews issued, BOTH TRACKS ARE FORMALLY
-CLOSED and the programme is eligible for REGISTRY-ARCHITECTURE
-Programme Closure Review and any related final programme
-determinations. Prior state is preserved in this note rather than
-silently overwritten (B9 additive discipline).
+this marker recorded the preservation directive executed (Chorais
+c588f9b7f21243fb3e15dc7464d3b52accf715db; Lattice
+68f3ae61f70977a72ae80aa5e1a515fb2a293db3) and the programme eligible
+for formal closure. The Authority has since issued
+AUTHORITY-REGISTRY-ARCHITECTURE-CLOSURE-01 (filed verbatim at
+`programme-history/`): the REGISTRY-ARCHITECTURE Closure
+Determination, EFFECTUAL UPON ISSUE. The Authority verified both
+tracks COMPLETE/CLOSED/FINAL REVIEWED, no acceptance debt, no
+validation debt, no commissioned work open, and verified the §8
+preservation commits by exact hash. The Authority determined that
+the committed preservation state constitutes the authoritative
+realised output of the programme, that post-preservation recording
+artefacts (session-log §43, this marker) are classified as Closure
+Administration Records requiring no further preservation action,
+and that residual streams F3, A1, A4, Q1 and RQ-D-3 are independent
+governance streams — not closure blockers. Programme findings
+confirm realisation of canonical identity, addressability, admission
+governance, Trust Layer A, use-posture evaluation, provenance chain,
+registry seam resolution, designation governance and discovery
+separation with their conformance pathways. Final disposition:
+REGISTRY-ARCHITECTURE COMPLETE and CLOSED. Final determination:
+REGISTRY-ARCHITECTURE FORMALLY CLOSED.
 
-Prior state (preserved): Track A PL-1..PL-5 CLOSED — Lattice
-Conformance Pathway COMPLETE and FORMALLY CLOSED by
-AUTHORITY-REAL-LAT-FINAL-REVIEW-01 (no acceptance or validation
-debt; conformant with ADR-0151/0152/0154/0157 and D-CON-2). Track B
-PC-0..PC-4 CLOSED — Chorais Conformance Pathway COMPLETE (structural
-reconciliation, identity fail-closed and de-aliasing,
-discovery-to-admission relabel, addressability layer + designation
-model; unit 9102/12, golden 307/19, inspect exit 0, pipeline pair
-10, XM8 3/403). Session-log §29–§41.
+Prior state (preserved): both tracks formally closed by their Final
+Pathway Reviews; §8 preservation directive executed — Chorais
+c588f9b7f21243fb3e15dc7464d3b52accf715db (PC-0..PC-4 outputs, corpus
+ADR-0151..ADR-0159, governance records), Lattice
+68f3ae61f70977a72ae80aa5e1a515fb2a293db3 (PL-1..PL-5 outputs,
+fixtures, validation suites); exclusions recorded in session-log
+§43.2. Session-log §29–§43.
 
-Status: BOTH TRACKS FORMALLY CLOSED (Track A and Track B Final
-  Pathway Reviews issued; no acceptance or validation debt on
-  either); programme ELIGIBLE FOR CLOSURE REVIEW
-Track A — Lattice: pathway COMPLETE and CLOSED; formally closed
-Track B — Chorais: pathway COMPLETE and CLOSED; formally closed
+Status: PROGRAMME FORMALLY CLOSED — REGISTRY-ARCHITECTURE
+  COMPLETE and CLOSED by AUTHORITY-REGISTRY-ARCHITECTURE-CLOSURE-01
+Track A — Lattice: pathway COMPLETE and CLOSED; preserved (68f3ae61)
+Track B — Chorais: pathway COMPLETE and CLOSED; preserved (c588f9b7)
 Programme: REGISTRY-ARCHITECTURE
-Phase: Final Pathway Review (corpus FROZEN per
-  AUTHORITY-PROGRAMME-DIRECTION-01)
-Constraint (honoured): no doctrine modified; both Final Pathway
-  Reviews are review-only acts — no commissioned work arises
+Phase: Programme Closure (determination issued — programme closed)
+Archive position: authority determinations, programme history,
+  accepted deliverables, preserved source state, validation record
+  and associated governance artefacts constitute the programme
+  record
 Location (programme records):
-  `docs/adr/` (adopted ADR corpus — FROZEN baseline) and
+  `docs/adr/` (adopted ADR corpus — FROZEN baseline, committed) and
   `.fugue/history/REGISTRY-ARCHITECTURE/` (authority records)
-Results location: `tests/results/REGISTRY-ARCHITECTURE/` (no new
-  results required this cycle — review-only determination)
 
 ## Entry Preconditions
 
-Satisfied — AUTHORITY-REAL-CHO-FINAL-REVIEW-01 filed verbatim
-(single text fence, tail `END OF DETERMINATION` verified via
-`cat -et`); session-log §42 appended additively (B9) on the exact
-tail anchor (`END OF SECTION 41` → §42 → `END OF SECTION 42`);
-active-tranche regenerated with prior state preserved. Not
-self-acted: the REGISTRY-ARCHITECTURE Programme Closure Review and
-any related final programme determinations remain Authority acts.
+Satisfied — AUTHORITY-REGISTRY-ARCHITECTURE-CLOSURE-01 filed
+verbatim (single text fence, tail `END OF DETERMINATION` verified
+via `cat -et`); session-log §44 appended additively (B9) on the
+exact tail anchor (`END OF SECTION 43` → §44 → `END OF SECTION
+44`); active-tranche regenerated with prior state preserved. The
+closure determination is an Authority act — the executor filed it
+and recorded the closure without self-authorising any further work.
 
 ## Standing Pauses Carried Forward
 
 B1–B9 carried in force unchanged (B9 additive baseline —
 historical records never edited; PWA-6 packages retained in work).
-Both tracks formally closed and paused pending the Authority's
-closure path.
+The programme is closed; no active tranche exists. This marker
+remains as the closure-state record of the Fugue working state.
 
 ## Awaiting
 
 ```text
-REGISTRY-ARCHITECTURE Programme Closure Review and any related
-  final programme determinations — both tracks formally closed
-  and eligible (Authority acts)
-Open recorded items (independent governance streams, not pathway
-  obligations): F3 entry-point version carrier concern; A1 and
-  A4 forwarded to later resolution/consultation work; Q1
-  optional future doctrine act; RQ-D-3 optional XM8 pinning
-  follow-up; T1/RQ-D-2/RQ-RLAT3-5/RQ-RLAT4-3 RECORDED NO
-  ACTION; A-D-6 — future designation extension requires
-  Authority acts; working-tree disposition (commit, archive,
-  preserve, or other) is a programme-level decision
-Constraints: corpus FROZEN — new architecture work requires a
-  separate authority commission; no doctrine may be amended,
-  created or overridden by any commission.
+NOTHING — REGISTRY-ARCHITECTURE is FORMALLY CLOSED; no further
+  programme activity is required (Authority determination)
+Residual governance streams (independent, not programme
+  obligations, not closure blockers): F3 entry-point version
+  carrier concern; A1 and A4 forwarded to later
+  resolution/consultation work; Q1 loader/discovery security
+  gate doctrine naming (optional future doctrine act); RQ-D-3
+  optional XM8 pinning follow-up — each requires a separate
+  future authority commission if ever picked up
+Closure Administration Records: session-log §43–§44 and this
+  marker are uncommitted by classification (§5 — no further
+  preservation action required for programme closure)
+Constraints: corpus FROZEN permanently for this programme — new
+  architecture work requires a separate authority commission.
 ```
 
 ## Transition Confidence
 
-Score: 97 (HIGH). The Final Pathway Review was consumed exactly as
-issued and filed with a verified tail. It is a review-only
-determination: all five stages confirmed CLOSED and ACCEPTED, all
-six pathway findings affirmative, both debt reviews explicitly
-negative, every routed item dispositioned without pathway
-incompleteness, and the conformance position stated against named
-ADRs. With Track A's Final Review already filed, the both-tracks-
-closed position is unambiguous and recorded by the Authority itself.
-Residual uncertainty: the form of the programme closure review and
-the disposition of the uncommitted working trees are Authority
-decisions. All lawfulness gates pass.
+Score: 99 (HIGH). The closure determination was consumed exactly as
+issued and filed with a verified tail. It verifies the precise
+preservation hashes this executor recorded in §43, explicitly
+resolves the disposition of the post-commit recording artefacts
+(Closure Administration Records — no further preservation action),
+and issues an unambiguous final determination: REGISTRY-ARCHITECTURE
+FORMALLY CLOSED. Nothing remains open within the programme
+boundary. All lawfulness gates pass.
 
 ```text
 END OF ACTIVE TRANCHE MARKER

@@ -5077,3 +5077,206 @@ No work  review-only determination; no commissioned work arises
 ---
 
 END OF SECTION 42
+
+---
+
+## 43. Programme Closure Review Filing And Preservation Directive Execution
+
+Filed verbatim:
+
+```text
+programme-history/AUTHORITY-REGISTRY-ARCHITECTURE-CLOSURE-REVIEW-01.md
+(single text fence; tail END OF DETERMINATION verified)
+```
+
+Consumes:
+
+```text
+AUTHORITY-REGISTRY-ARCHITECTURE-CLOSURE-REVIEW-01  (programme
+  closure review; §8 source-control preservation directive;
+  §10 closure provisional on preservation execution)
+```
+
+### §43.1 Preservation Directive Execution
+
+```text
+Directive    §8 of AUTHORITY-REGISTRY-ARCHITECTURE-CLOSURE-REVIEW-01
+             — preserve all accepted and validated
+             REGISTRY-ARCHITECTURE realisation work through formal
+             source-control commitment; first authorised commit
+             (working trees intentionally uncommitted until now)
+Chorais      /Users/calum.shaw-mackay/dev/chorais, branch main
+             commit c588f9b7f21243fb3e15dc7464d3b52accf715db
+             (467 files; PC-0..PC-4 accepted outputs, adopted
+             corpus ADR-0151..ADR-0159, ADR candidate packages,
+             .fugue governance records — history, state, work —
+             and the FUTURE-CONCERN-REGISTER PRR-01 retirement
+             alignment; see §43.3)
+Lattice      /Users/calum.shaw-mackay/dev/lattice, branch main
+             commit 68f3ae61f70977a72ae80aa5e1a515fb2a293db3
+             (PL-1..PL-5 accepted outputs: identity schema,
+             addressability layers, named admission pipeline,
+             Trust Layer A and provenance chain PR-1..PR-6,
+             registry seam activation; generated fixtures and
+             validation suites)
+Verification Chorais post-commit tree contains only the excluded
+             material below; Lattice post-commit tree fully clean
+             (git status empty)
+```
+
+### §43.2 Exclusion Decisions (Chorais)
+
+```text
+Excluded     AUDIT_SUMMARY.txt, FINAL_VERIFICATION.txt,
+             _diag_golden.py, activate.sh, artefacts.txt,
+             audit.jsonl, cognition-existing.txt, doc-files.txt,
+             documentation-files.txt, sky_blue.json, vis.json
+             — temporary tooling outputs and ephemeral execution
+             artefacts not accepted through the review cycle
+Excluded     uv.lock — not part of any reviewed commission;
+             recorded here so the Authority may direct otherwise
+Excluded     chorais/web/static/_app/immutable/** — generated
+             SvelteKit build chunks (both new untracked chunks and
+             tracked-file deletions remain uncommitted on disk)
+Staging note git add -A silently skipped the tracked modification
+             to .fugue/future/FUTURE-CONCERN-REGISTER.md (stale
+             stat-cache: mtime preserved from a prior index write,
+             so git treated the file as clean without rehashing);
+             staged via git update-index --add and the Chorais
+             commit amended accordingly. Final Chorais hash is the
+             amended commit c588f9b7f21243fb3e15dc7464d3b52accf715db
+Lattice      no exclusions required — all untracked files were
+             programme outputs; .gitignore already excludes
+             binaries/pycache/.DS_Store; no scratch files observed
+```
+
+### §43.3 Position
+
+```text
+Directive    PRESERVATION EXECUTED — hashes recorded above
+Program      eligible for AUTHORITY-REGISTRY-ARCHITECTURE-CLOSURE-01
+             (Authority act — not self-acted)
+No work      closure activity only; no new implementation work
+Next         awaiting AUTHORITY-REGISTRY-ARCHITECTURE-CLOSURE-01
+```
+
+END OF SECTION 43
+
+---
+
+## 44. Programme Closure Determination
+
+Filed verbatim:
+
+```text
+programme-history/AUTHORITY-REGISTRY-ARCHITECTURE-CLOSURE-01.md
+(single text fence; tail END OF DETERMINATION verified)
+```
+
+Consumes:
+
+```text
+AUTHORITY-REGISTRY-ARCHITECTURE-CLOSURE-01  (formal programme
+  closure determination)
+```
+
+### §44.1 Closure Outcome
+
+```text
+Preconditions  Track A COMPLETE/CLOSED/FINAL REVIEWED; Track B
+               COMPLETE/CLOSED/FINAL REVIEWED; no acceptance
+               debt; no validation debt; no commissioned work
+               open
+Preservation   §8 directive verified by the Authority — Chorais
+               c588f9b7f21243fb3e15dc7464d3b52accf715db and
+               Lattice 68f3ae61f70977a72ae80aa5e1a515fb2a293db3
+               (exact hashes as recorded in §43); authoritative
+               realised estate PRESERVED
+Residual       F3, A1, A4, Q1, RQ-D-3 recorded as independent
+streams        governance streams — NOT closure blockers
+Working-state  committed preservation state is the authoritative
+               realised output; post-preservation recording
+               artefacts classified as Closure Administration
+               Records; NO further preservation action required
+               (resolves the §43 disposition question — the
+               uncommitted §43/active-tranche records require
+               no commit under this determination)
+Findings       canonical identity, addressability, admission
+               governance, Trust Layer A, use-posture evaluation,
+               provenance chain, registry seam resolution,
+               designation governance, discovery separation —
+               all realised with their conformance pathways
+Disposition    REGISTRY-ARCHITECTURE COMPLETE and CLOSED; all
+               approved pathway and programme work COMPLETE
+Archive        programme record = authority determinations,
+               programme history, accepted deliverables,
+               preserved source state, validation record and
+               associated governance artefacts
+Final          REGISTRY-ARCHITECTURE FORMALLY CLOSED
+```
+
+### §44.2 Position
+
+```text
+Programme  REGISTRY-ARCHITECTURE FORMALLY CLOSED (Authority act
+           AUTHORITY-REGISTRY-ARCHITECTURE-CLOSURE-01)
+Executor  closure executed by filing only — no implementation,
+          no preservation commit, no doctrine modification
+Next      no further programme activity required; residual
+          governance streams await separate future authority
+          commissions if ever picked up
+```
+
+END OF SECTION 44
+
+---
+
+## 45. ECOS-F Restart Briefing Filed
+
+Filed:
+
+```text
+ECOS-F-RESTART-BRIEFING-01.md (programme-record root)
+— executor recording act; not authority-verbatim; creates no
+  governance, opens no work, supersedes nothing
+```
+
+### §45.1 Filing Record
+
+```text
+Purpose     onboarding briefing for a separate engineering/
+            governance chat resuming ECOS-lineage work — ECOS-F is
+            already in play but DORMANT (PROGRAMME-DORMANCY-ECOS-01,
+            ECOS-F CLOSED at ECOS-F:7 with CP-4/M-5 validated), so
+            the report acts as the briefing for programme restart
+Audience    engineers/architects absent from the REGISTRY-
+            ARCHITECTURE closure cycle
+Content     executive status (closure + preserved commits Chorais
+            c588f9b7f21243fb3e15dc7464d3b52accf715db / Lattice
+            68f3ae61f70977a72ae80aa5e1a515fb2a293db3); delivered
+            architecture inventory (PL-1..PL-5, PC-0..PC-4); 15
+            settled positions under DO NOT REOPEN WITHOUT NEW
+            AUTHORITY; open streams F3/A1/A4/Q1/RQ-D-3 with none
+            active; ECOS-F assumptions; restart checklist; red
+            flags; recommended starting point
+Sources     closure chain + final pathway reviews + adopted corpus
+            ADR-0151..ADR-0159 + ECOS dormancy marker (consume by
+            reference; listed in the report header)
+Posture     recording act only — no implementation, no preservation
+            action, no doctrine modification; ECOS restart remains
+            authority-gated (ECOS-G/H/I or reactivation requires a
+            recorded Authority act)
+```
+
+### §45.2 Position
+
+```text
+Programme  REGISTRY-ARCHITECTURE remains FORMALLY CLOSED; this
+           filing does not reopen it
+ECOS       remains DORMANT; the briefing is a restart input,
+           not an activation
+Next       nothing awaited from this filing; restart requires an
+           Authority act naming programme, tranche and boundaries
+```
+
+END OF SECTION 45
