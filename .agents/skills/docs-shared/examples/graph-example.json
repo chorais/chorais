@@ -1,0 +1,53 @@
+{
+  "project": "example",
+  "generatedAt": "2026-01-01T00:00:00Z",
+  "nodes": [
+    {
+      "id": "concept:assertion",
+      "title": "Assertion",
+      "type": "concept",
+      "status": "canonical",
+      "protection": "protected"
+    },
+    {
+      "id": "concept:evidence",
+      "title": "Evidence",
+      "type": "concept",
+      "status": "canonical",
+      "protection": "protected"
+    },
+    {
+      "id": "concept:confidence",
+      "title": "Confidence",
+      "type": "concept",
+      "status": "canonical",
+      "protection": "protected"
+    },
+    {
+      "id": "story:two-architects-disagree",
+      "title": "Two Architects Disagree",
+      "type": "story",
+      "status": "canonical"
+    }
+  ],
+  "relationships": [
+    {
+      "source": "concept:evidence",
+      "target": "concept:assertion",
+      "type": "supports",
+      "confidence": "high"
+    },
+    {
+      "source": "concept:confidence",
+      "target": "concept:assertion",
+      "type": "related_to",
+      "confidence": "high"
+    },
+    {
+      "source": "story:two-architects-disagree",
+      "target": "concept:assertion",
+      "type": "demonstrates",
+      "confidence": "high"
+    }
+  ]
+}

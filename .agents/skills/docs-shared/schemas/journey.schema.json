@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "journey.schema.json",
+  "title": "Journey",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "audience",
+    "goal",
+    "problem",
+    "outcome"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "goal": {
+      "type": "string"
+    },
+    "problem": {
+      "type": "string"
+    },
+    "discovery": {
+      "type": "string"
+    },
+    "adoption": {
+      "type": "string"
+    },
+    "expansion": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": "string"
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

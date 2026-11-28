@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "graph.schema.json",
+  "title": "Content Graph",
+  "type": "object",
+  "required": [
+    "project",
+    "generatedAt",
+    "nodes",
+    "relationships"
+  ],
+  "properties": {
+    "project": {
+      "type": "string"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "relationship.schema.json"
+      }
+    },
+    "metadata": {
+      "type": "object"
+    }
+  }
+}
