@@ -108,3 +108,4 @@ graphify-out/
 
 # txt dual extensions renames of chord files
 standard_library/personas/*.chord.txt
+tmp_refresh_*.py

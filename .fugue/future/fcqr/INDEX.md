@@ -262,6 +262,23 @@ FCQR-8-05/08 → RC; FCQR-8-06 → GOV. Underlying record (authoritative
 for all eight): `FCQR-8-ECOS-F-8-FORWARDING.md` (this directory).
 Disposition authority rests with the named successor authorities.
 
+**ECOS-F:9 Tranche-Closure Forwarding Record (2026-11-30):** four
+records enter — **FCQR-9-01 .. FCQR-9-04** — forwarded from the
+ECOS-F:9 accepted observation estate (the :9:V-01 validation
+observations O-1..O-4, none a blocker) by the closing authority act
+**AUTHORITY-ECOS-F-9-TRANCHE-CLOSURE-REVIEW-01 §4** (ECOS-F:9
+CLOSED · COMPLETE · VALIDATED · M-7 ACHIEVED the same day; forwarding
+does not reopen the tranche, create tranche debt, create closure
+blockers or alter the validation outcome). Destinations: FCQR-9-01 →
+POST-1.0 (Assurance Programme — Digest-Depth Assurance, VL-10 /
+FCQR-8-02 lineage); FCQR-9-02 → RC (Lifecycle Assurance — Degenerate
+Monotonic Reconstruction Hardening); FCQR-9-03 → GOV (Documentation
+Governance — Historical Documentation Observation); FCQR-9-04 →
+POST-1.0 (Replay Assurance — Additional Replay Digest Reference).
+Underlying record (authoritative for all four):
+`FCQR-9-ECOS-F-9-FORWARDING.md` (this directory). Disposition
+authority rests with the named successor authorities.
+
 **NEXT AUTHORITY EVENT:** REGISTRY-ARCHITECTURE-01 (or an explicit
 alternative authority opening act) — readiness READY, no blocker
 (ratified AD-FCQR-CYCLE-CLOSE-01) → queued P1 concerns:

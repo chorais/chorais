@@ -4,6 +4,25 @@
 > Tranche: ECOS-F:POST-7-RESTART · Commission: RESTART-ECOS-01 · Date: 2026-11-27
 > Status: FILED. Derives the revised route from ECOS-F:7 to CP-F using only
 > the certified architecture. No tranche is opened by this record.
+>
+> **Supersession note (by reference) — 2026-11-30:**
+> AUTHORITY-ECOS-F-12-MANDATE-REVISION-01 received verbatim and filed at
+> `ECOS-F/` root (programme-level Strategic Mandate Revision,
+> GOVERNING UPON ADOPTION). ECOS-F:12 is **reclassified as FOUNDATIONAL
+> COMPLETION REVIEW DOMAIN**. The pause-gating mechanics of §1/§3 below
+> remain in force, but the strategic interpretation of F:12 as "Deferred /
+> Pause-Lifted Capabilities" is superseded for planning purposes by the
+> foundational-completion frame: F12-A (Foundational Completion —
+> Identity, Snapshot Runtime, Sub-Lattice Realisation, B-13 as review
+> candidates), F12-B (Mesh and Federation Foundations — Sub-Lattice
+> Discovery / Trust Boundaries / Consumption / Lineage / Replay), F12-C
+> (Scale and Operational Extensions — valuable, not presently assumed
+> foundational); risks L2-R-1..L2-R-4 (Lattice 2.0 dependency,
+> abandonment, ineffective scaling, architectural lock-in); and the
+> governing distinction that Mesh Capability is not Distributed
+> Execution. Full text: `ECOS-F/AUTHORITY-ECOS-F-12-MANDATE-REVISION-01.md`.
+> F:12 remains NOT OPENED; no standing pause is lifted by this note or
+> by the act. No §1/§3 content below is modified.
 
 ---
 
