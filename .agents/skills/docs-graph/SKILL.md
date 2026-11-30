@@ -117,9 +117,29 @@ discovered-journeys.json
 discovered-stories.json
 
 discovered-reference-surfaces.json
+
+candidate-concepts/
+
+candidate-patterns/
+
+candidate-journeys/
+
+candidate-stories/
+
+candidate-audiences/
 ```
 
 ---
+
+## Candidate Material
+
+docs-graph may consume reviewed
+candidate artifacts created by:
+
+```text
+docs-interview
+```
+
 
 # Required Contract Reading
 

@@ -480,6 +480,103 @@ Produce:
 discovered-reference-surfaces.json
 ```
 
+
+---
+
+## Phase 8
+
+## Interview Candidate Discovery
+
+Identify:
+
+```text
+Missing Definitions
+
+Missing Examples
+
+Missing Stories
+
+Missing Journeys
+
+Missing Pattern Descriptions
+
+Missing Audience Goals
+
+Missing Relationships
+```
+
+that would benefit from structured subject matter expert interviews.
+
+---
+
+## Candidate Rules
+
+Interview candidates should be generated only when:
+
+```text
+Evidence Exists
+
+Meaning Appears Important
+
+Discovery Cannot Complete The Item
+```
+
+---
+
+## Priority Order
+
+Highest Priority:
+
+```text
+Protected Concepts
+```
+
+Examples:
+
+```text
+Topology
+
+Tension
+
+Belief
+
+Signal
+```
+
+---
+
+Next Priority:
+
+```text
+Canonical Concepts
+
+Stories
+
+Journeys
+```
+
+---
+
+Lowest Priority:
+
+```text
+Presentation
+
+Visual Design
+
+Diagram Requests
+```
+
+---
+
+## Deliverable
+
+Produce:
+
+```text
+interview-candidates.json
+```
+
 ---
 
 # Discovery Outputs
@@ -508,6 +605,8 @@ discovered-journeys.json
 discovered-stories.json
 
 discovered-reference-surfaces.json
+
+interview-candidates.json
 
 discovery-report.md
 
@@ -589,6 +688,8 @@ Pattern Readiness
 Journey Readiness
 
 Story Readiness
+
+Interview Readiness
 
 Reference Readiness
 
@@ -684,6 +785,29 @@ Questions:
 ```text
 Can journeys be generated
 without fabrication?
+```
+
+---
+
+## Interview Readiness
+
+Evaluate:
+
+```text
+Missing Definitions
+
+Missing Narrative Coverage
+
+Missing Journey Coverage
+
+Missing Audience Knowledge
+```
+
+Questions:
+
+```text
+Can readiness be materially improved
+through structured interviews?
 ```
 
 ---
@@ -832,7 +956,7 @@ Unresolved
 
 ---
 
-## Downstream Guidance
+### Downstream Guidance
 
 The report shall include:
 
@@ -842,9 +966,44 @@ Recommended Next Activities
 Blocked Activities
 
 Suitable Next Skill
+
+Interview Candidates
+
+Interview Priority
 ```
 
 based solely upon discovered evidence.
+
+---
+
+### Interview Recommendation Rule
+
+When discovery identifies:
+
+```text
+Missing Definitions
+
+Missing Stories
+
+Missing Journeys
+
+Missing Audience Knowledge
+```
+
+the preferred next skill should be:
+
+```text
+docs-interview
+```
+
+rather than:
+
+```text
+docs-graph
+```
+
+unless sufficient semantic coverage already exists.
+
 
 ---
 
@@ -858,6 +1017,34 @@ Discover
 Classify
 
 Summarise
+```
+
+The skill may:
+
+```text
+Detect Interview Candidates
+
+Prioritise Interview Candidates
+```
+
+---
+
+The skill must not:
+
+```text
+Ask Interview Questions
+
+Conduct Interviews
+
+Capture Subject Matter Responses
+
+Generate Candidate Documentation
+```
+
+These responsibilities belong to:
+
+```text
+docs-interview
 ```
 
 The skill must not:

@@ -20,14 +20,18 @@ Never from website structure.
 Always:
 
 ```text
+Discovery
+    ↓
+Interview
+    ↓
 Concept
-    →
+    ↓
 Pattern
-        →
+    ↓
 Journey
-            →
+    ↓
 Story
-                →
+    ↓
 Reference
 ```
 

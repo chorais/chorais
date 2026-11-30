@@ -550,6 +550,32 @@ truthfulness-audit.md
 
 ---
 
+## Domain 9
+# Interview Debt
+
+Identify:
+
+```text
+Missing Definitions
+
+Missing Stories
+
+Missing Journeys
+
+Missing Audience Understanding
+```
+
+which are suitable candidates for:
+
+```text
+docs-interview
+```
+
+Output:
+
+interview-debt-report.md
+---
+
 # Longitudinal Analysis
 
 When historical releases exist:

@@ -221,6 +221,21 @@ Publication Package
 
 Release Report
 ```
+---
+
+Publication must not include:
+
+```text
+Candidate Concepts
+
+Candidate Patterns
+
+Candidate Journeys
+
+Candidate Stories
+```
+
+unless promoted through authoritative project sources.
 
 ---
 

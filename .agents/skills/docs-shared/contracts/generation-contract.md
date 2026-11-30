@@ -107,14 +107,11 @@ Documentation generation should use:
 
 ```text
 1. Design Concerns
-
-2. Architecture Records
-
-3. Source Code
-
-4. Tests
-
-5. Existing Generated Content
+2. Interview Artifacts (reviewed only)
+3. Architecture Records
+4. Source Code
+5. Tests
+6. Generated Content
 ```
 
 ---

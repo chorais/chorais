@@ -1,4 +1,4 @@
-.PHONY: help install install-linux install-macos install-windows docker-build docker-build-presence docker-build-base docker-up docker-down docker-logs clean test lint format venv canon-status canon-check
+q		qw	q	q	qwwew	qqw	q		q		qw	qw	q		qqw	q		qwe	qwe.PHONY: help install install-linux install-macos install-windows docker-build docker-build-presence docker-build-base docker-up docker-down docker-logs clean test lint format venv canon-status canon-check
 
 # Colors for output
 BLUE := \033[0;34m
