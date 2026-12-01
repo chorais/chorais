@@ -1,0 +1,96 @@
+{
+  "project": "chorais",
+  "commission": "CHORAIS-CONCEPT-DEPENDENCY-MATRIX-01",
+  "status": "Draft",
+  "publication_status": "DRAFT - PENDING REVIEW",
+  "generator": "docs-graph / commission-specific learning analysis",
+  "generator_revision": "Unknown; no executable generator introduced",
+  "timestamp": "2026-11-30",
+  "source_revision": "Uncommitted snapshots; repository-relative input hashes below",
+  "graph_revision": "sha256:eef504d6fd96ad4f0c603973dd340072727b41491126b3e7d703c457da13a6cb",
+  "path_resolution": "Review inputs resolve under their existing commission subdirectory; Lexicon inputs resolve under website/chorais/generated/foundations-lexicon; no relocation or duplicate input created",
+  "primary_inputs": {
+    "website/chorais/generated/foundations-lexicon/LX-01-foundations-lexicon-draft.md": "9c93fc7c8dc581da821c26cff5d20f02167205fce4202584be7f061da28eb009",
+    "website/chorais/generated/foundations-lexicon/LX-02-anti-collapse-index-draft.md": "6f45ca28144639abde44405ca0e1f446d7dd2fdf74a3e6305d6c8681c62630df",
+    "website/chorais/generated/foundations-lexicon/LX-03-relationship-index-draft.md": "1883cfd05a1443bada9eb4329e715c35475ce840cebadec32956051960ebcf30",
+    "website/chorais/generated/foundations-lexicon/LX-04-audience-visibility-matrix-draft.md": "71624faadddea2e2c35877227b240242199091e2ed514a5b40e43d76548fddcc",
+    "website/chorais/generated/foundations-lexicon/LX-05-terminology-gap-report-draft.md": "b3efb8969b7cf16e33d142c5d6523c52acb7b89b0e69217b45d30b8a2f235196"
+  },
+  "inputs": {
+    "docs/foundations/foundations-narrative-draft.md": "2bc543373a1ed44f6e6f0f2a2c660560d106e3bf280947053d8102214ab82231",
+    "docs/foundations/foundation-concept-graph-draft.md": "eef504d6fd96ad4f0c603973dd340072727b41491126b3e7d703c457da13a6cb",
+    "docs/foundations/audience-translation-matrix-draft.md": "adb129b324ad47ff0bf673b40b353427a8ea4c900f5449b3e95741b29b756d5a",
+    "docs/foundations/boundary-register-draft.md": "96985c3251bb1b093d2627bd4f4ceef610b705714763a9636d4e6de7fab74f3d",
+    "docs/foundations/documentation-entry-framework-draft.md": "f56f058e76e61633d4da150b23f6f9f94450f523dd32d899a342636cd34d7d31",
+    "docs/foundations/reviews/AUTHORITY-CHORAIS-FOUNDATIONS-REVIEW-01/FR-01-findings-report.md": "fa81955992cf919aefa38c819cefcdc0bd0e69a7e5b60ce7aae9cdae752aa01e",
+    "docs/foundations/reviews/AUTHORITY-CHORAIS-FOUNDATIONS-REVIEW-01/FR-02-reservations-register.md": "c886851b8035798e0a11f2632a7f6297bdf5b3b02ba5f5b5006a367b7d00260e",
+    "docs/foundations/reviews/AUTHORITY-CHORAIS-FOUNDATIONS-REVIEW-01/FR-03-required-amendments.md": "dee92fc2eb44106648ad34305371623c46f5d97b7b2ee667008ffaf4e34d03f5",
+    "docs/foundations/reviews/AUTHORITY-CHORAIS-FOUNDATIONS-REVIEW-01/FR-04-website-integration-recommendation.md": "05bace12e8c6db2aaca6ec660b96eabb030be13744e9c2b049ede6d042f48c34",
+    "docs/foundations/reviews/AUTHORITY-CHORAIS-FOUNDATIONS-REVIEW-01/FR-05-publication-readiness-assessment.md": "95d0be96afb54673e2a7ec2768651631f924f1af81766456902ac02b946bc77f"
+  },
+  "outputs": [
+    "DM-01-concept-dependency-matrix-draft.md",
+    "DM-02-foundational-concepts-draft.md",
+    "DM-03-learning-dependencies-draft.md",
+    "DM-04-reading-journeys-draft.md",
+    "DM-05-concept-bottlenecks-draft.md",
+    "DM-06-anti-collapse-dependencies-draft.md",
+    "DM-07-documentation-navigation-recommendations-draft.md",
+    "DM-08-lexicon-integration-review-draft.md"
+  ],
+  "proposed_role_contexts": {
+    "C01": [], "C02": [], "C03": ["C01"], "C04": ["C01"], "C05": ["C01"],
+    "C06": ["C39", "C02"], "C07": ["C04"], "C08": ["C32"],
+    "C09": ["C04", "C02"], "C10": ["C13"], "C11": ["C02"],
+    "C12": ["C02"], "C13": ["C02"], "C14": ["C09"], "C15": ["C09"],
+    "C16": ["C09"], "C17": ["C06"], "C18": ["C06", "C02"],
+    "C19": ["C06"], "C20": ["C06"], "C21": ["C20", "C19"],
+    "C22": ["C06", "C02"], "C23": ["C06", "C02"], "C24": ["C21"],
+    "C25": ["C04"], "C26": ["C25", "C24"], "C27": ["C25", "C09"],
+    "C28": ["C04"], "C29": ["C07"], "C30": ["C07"], "C31": ["C29", "C30"],
+    "C32": ["C02"], "C33": ["C10"], "C34": ["C10"], "C35": ["C05"],
+    "C36": ["C03"], "C37": ["C04"], "C38": ["C09"], "C39": ["C01"], "C40": ["C39"]
+  },
+  "scoped_additions": {
+    "C06": {"contexts": ["C03", "C04"], "scope": "Detailed L3 role comparison, not language mechanics"},
+    "C22": {"contexts": ["C21"], "scope": "Stage comparison only"},
+    "C23": {"contexts": ["C22"], "scope": "Stage comparison only"},
+    "C25": {"contexts": ["C24"], "scope": "Selection replay comparison only"}
+  },
+  "context_model_note": "Recommended knowledge supplied before or within an explanation, not new semantic edges, mandatory completed pages, execution order or authority hierarchy",
+  "semantic_relationship_reference": "LX-03 only; the original catalogue is not regenerated or modified",
+  "audience_priority_reference": "LX-04 unchanged, including all U cells and starred mappings",
+  "validation": {
+    "status": "Passed",
+    "semantic_check": "Manual source-based reasoning and audience/review checks; no independent approval",
+    "required": ["40 concepts", "38 justified non-root rows", "47 proposed ordinary context links", "5 scoped context additions", "all 63 AC constraints retained", "all TG implications retained", "bottleneck arithmetic", "local links", "15 unchanged inputs", "all outputs Draft"],
+    "verified": {
+      "documents": 8,
+      "concepts": 40,
+      "justified_nonroot_rows": 38,
+      "ordinary_context_links": 47,
+      "scoped_context_additions": 5,
+      "exact_explains_projection": 20,
+      "anti_collapse_constraints": 63,
+      "terminology_gap_implications": 21,
+      "reading_paths": 5,
+      "audiences": 8,
+      "bottleneck_metric_rows": 12,
+      "local_link_targets": 49,
+      "unchanged_inputs": 15,
+      "learning_context_cycles": 0
+    },
+    "manual_checks": [
+      "All learning-context reasons use referenced LX roles, scope, visibility or distinctions; semantic evidence is LX-03",
+      "No definitions or full edge catalogue regenerated",
+      "Audience routes retain U/starred evidence limits and existing CHF-08 entrances",
+      "Type D needs limit documentation claims without repairing terminology gaps",
+      "FND-01/AM-01 remains open; FND-02 scope and FND-03 uncertainty retained",
+      "No implementation, runtime, deployment or authority ordering inferred"
+    ],
+    "limitations": "No empirical audience testing, implementation validation, independent ratification or website-publication check"
+  },
+  "authority_effect": "None",
+  "implementation_validation": "Not performed",
+  "publication_approval": "Not performed"
+}

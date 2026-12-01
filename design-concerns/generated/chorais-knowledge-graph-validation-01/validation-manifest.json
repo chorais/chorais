@@ -1,0 +1,173 @@
+{
+  "commission": "CHORAIS-KNOWLEDGE-GRAPH-VALIDATION-01",
+  "project": "Chorais",
+  "validator": "docs-validate / same-assistant adversarial source review",
+  "generator_sha256": "258b96a477eeb379c70afabcda113c2a44cbdc382ed961e56a0dff2f5107b0eb",
+  "authored_case_data_sha256": "521c9312d999b18f39b7cae65e7c78b5468ac2f6564a7462547a83d1af819f13",
+  "validated_at": "2026-11-30",
+  "status": "Draft",
+  "publication_status": "DRAFT - PENDING REVIEW",
+  "inputs": {
+    "docs/foundations/foundations-narrative-draft.md": "2bc543373a1ed44f6e6f0f2a2c660560d106e3bf280947053d8102214ab82231",
+    "docs/foundations/foundation-concept-graph-draft.md": "eef504d6fd96ad4f0c603973dd340072727b41491126b3e7d703c457da13a6cb",
+    "docs/foundations/audience-translation-matrix-draft.md": "adb129b324ad47ff0bf673b40b353427a8ea4c900f5449b3e95741b29b756d5a",
+    "docs/foundations/boundary-register-draft.md": "96985c3251bb1b093d2627bd4f4ceef610b705714763a9636d4e6de7fab74f3d",
+    "docs/foundations/documentation-entry-framework-draft.md": "f99223d334040d6694b2b8d4217286f411509b7c6953e18a48c732d1f4fe2353",
+    "docs/foundations/reviews/AUTHORITY-CHORAIS-FOUNDATIONS-REVIEW-01/FR-01-findings-report.md": "fa81955992cf919aefa38c819cefcdc0bd0e69a7e5b60ce7aae9cdae752aa01e",
+    "docs/foundations/reviews/AUTHORITY-CHORAIS-FOUNDATIONS-REVIEW-01/FR-02-reservations-register.md": "c886851b8035798e0a11f2632a7f6297bdf5b3b02ba5f5b5006a367b7d00260e",
+    "docs/foundations/reviews/AUTHORITY-CHORAIS-FOUNDATIONS-REVIEW-01/FR-03-required-amendments.md": "dee92fc2eb44106648ad34305371623c46f5d97b7b2ee667008ffaf4e34d03f5",
+    "docs/foundations/reviews/AUTHORITY-CHORAIS-FOUNDATIONS-REVIEW-01/FR-04-website-integration-recommendation.md": "05bace12e8c6db2aaca6ec660b96eabb030be13744e9c2b049ede6d042f48c34",
+    "docs/foundations/reviews/AUTHORITY-CHORAIS-FOUNDATIONS-REVIEW-01/FR-05-publication-readiness-assessment.md": "95d0be96afb54673e2a7ec2768651631f924f1af81766456902ac02b946bc77f",
+    "website/chorais/generated/foundations-lexicon/LX-01-foundations-lexicon-draft.md": "9c93fc7c8dc581da821c26cff5d20f02167205fce4202584be7f061da28eb009",
+    "website/chorais/generated/foundations-lexicon/LX-02-anti-collapse-index-draft.md": "6f45ca28144639abde44405ca0e1f446d7dd2fdf74a3e6305d6c8681c62630df",
+    "website/chorais/generated/foundations-lexicon/LX-03-relationship-index-draft.md": "1883cfd05a1443bada9eb4329e715c35475ce840cebadec32956051960ebcf30",
+    "website/chorais/generated/foundations-lexicon/LX-04-audience-visibility-matrix-draft.md": "71624faadddea2e2c35877227b240242199091e2ed514a5b40e43d76548fddcc",
+    "website/chorais/generated/foundations-lexicon/LX-05-terminology-gap-report-draft.md": "b3efb8969b7cf16e33d142c5d6523c52acb7b89b0e69217b45d30b8a2f235196",
+    "design-concerns/generated/chorais-concept-dependency-matrix-01/DM-01-concept-dependency-matrix-draft.md": "d00d927ff8d14d3116c20c27151b4d0baa168954150a0e365b00d4e371173316",
+    "design-concerns/generated/chorais-concept-dependency-matrix-01/DM-02-foundational-concepts-draft.md": "85d14f4f0f06b7eb0a441639c226ea99e69c368b51904746e8490341281f61e3",
+    "design-concerns/generated/chorais-concept-dependency-matrix-01/DM-03-learning-dependencies-draft.md": "49b4eb4925526cc6496f0cf5517b124b1fa7f42c95e0aadd68ad285cf62e468a",
+    "design-concerns/generated/chorais-concept-dependency-matrix-01/DM-04-reading-journeys-draft.md": "9d6726393d18374f35ac22fc03ca72722ba0555ad5b01284807413427f6220c7",
+    "design-concerns/generated/chorais-concept-dependency-matrix-01/DM-05-concept-bottlenecks-draft.md": "7e41905f29c8f00ca0bba40a8ce8f7991c064041507c42792f9d47ba317214c4",
+    "design-concerns/generated/chorais-concept-dependency-matrix-01/DM-06-anti-collapse-dependencies-draft.md": "c3f4fff3b7030c60c750e0367a75970ad9e0d5cf4219f4efb3ee6a733ddcd1bb",
+    "design-concerns/generated/chorais-concept-dependency-matrix-01/DM-07-documentation-navigation-recommendations-draft.md": "d7a953d016e1a230a5326ed0bdef2d77ee7a2f5cb68b73545fefc498372511c5",
+    "design-concerns/generated/chorais-concept-dependency-matrix-01/DM-08-lexicon-integration-review-draft.md": "07f3c9089ec38272692ea5cbb976b58c72d5a926d6e8d6a4574e0f6fe36f97fe",
+    "docs/foundations/amendments/AUTHORITY-CHORAIS-FOUNDATIONS-AMENDMENT-01/AM-01-application-review.md": "0b37a2039d6509b8e05946fb416489ced74173a58c3bee7b4d2410aec9311b5c",
+    "design-concerns/generated/chorais-website-information-architecture-01/IA-01-site-hierarchy-draft.md": "bb3d86f84ff04a5d62cfa10b115e7445a48f3abe8ac82f21397aedaab862da6b",
+    "design-concerns/generated/chorais-website-information-architecture-01/IA-02-navigation-model-draft.md": "dd33d4b0ff74f43e8b2f7736b1671e4d4d29a2df737f02500c4dd1714fba659f",
+    "design-concerns/generated/chorais-website-information-architecture-01/IA-03-concept-routing-matrix-draft.md": "8497c5e8df855c705f27c45959da2e34428b5f848b847998aed0839aefe02b5a",
+    "design-concerns/generated/chorais-website-information-architecture-01/IA-04-reader-journeys-draft.md": "c8f1f943a3f17b7f684f0a3de6c18e7fa7a00cdcb32ebe4bd1e4a87047f3f347",
+    "design-concerns/generated/chorais-website-information-architecture-01/IA-05-search-and-discovery-design-draft.md": "7c6405da1fcc4122d7a566fe08e308464081d409e507ed92ee2fa93aa7744c0e",
+    "design-concerns/generated/chorais-website-information-architecture-01/IA-06-cross-link-strategy-draft.md": "c39ceadd9f5f8ffdf65bb2dee166669ae19c12b23c30bd2d99ce5918b2b2a557",
+    "design-concerns/generated/chorais-website-information-architecture-01/IA-07-website-risk-register-draft.md": "47fbd0c29ce035d9aede36d14194a6d99515ec7c0345d403d8d4e5c0861e89b5",
+    "design-concerns/generated/chorais-website-information-architecture-01/IA-08-traceability-architecture-draft.md": "2effe0d7fd951772c069624b0d21b135e2522d6d42e46f2ead11df26b0dc39b7",
+    "design-concerns/generated/chorais-website-information-architecture-01/IA-09-publication-readiness-assessment-draft.md": "1103670801f538cde3e71863f550669cef2cbefc06a14140587d4aecac493ab8"
+  },
+  "question_counts": {
+    "Foundations": 40,
+    "Architecture": 30,
+    "Registry": 30,
+    "Replay": 20,
+    "Memory": 20,
+    "Federation": 20,
+    "Programme": 10,
+    "Audience": 10,
+    "Adversarial": 20
+  },
+  "scores": {
+    "Foundations": {
+      "questions": 165,
+      "Yes": 133,
+      "Partial": 9,
+      "No": 23,
+      "dimensions": [
+        4.04,
+        4.32,
+        4,
+        4.89
+      ],
+      "overall": 4.31
+    },
+    "Reviews": {
+      "questions": 35,
+      "Yes": 22,
+      "Partial": 3,
+      "No": 10,
+      "dimensions": [
+        3.03,
+        3.69,
+        4,
+        4.91
+      ],
+      "overall": 3.91
+    },
+    "Lexicon": {
+      "questions": 170,
+      "Yes": 135,
+      "Partial": 10,
+      "No": 25,
+      "dimensions": [
+        4,
+        4.29,
+        4,
+        4.88
+      ],
+      "overall": 4.29
+    },
+    "Dependency Matrix": {
+      "questions": 22,
+      "Yes": 21,
+      "Partial": 1,
+      "No": 0,
+      "dimensions": [
+        4.82,
+        3.95,
+        4,
+        4.95
+      ],
+      "overall": 4.43
+    },
+    "Website IA": {
+      "questions": 40,
+      "Yes": 30,
+      "Partial": 5,
+      "No": 5,
+      "dimensions": [
+        3.83,
+        3.58,
+        4,
+        4.85
+      ],
+      "overall": 4.06
+    },
+    "Combined Corpus": {
+      "questions": 200,
+      "Yes": 160,
+      "Partial": 12,
+      "No": 28,
+      "dimensions": [
+        4.01,
+        4.22,
+        4,
+        4.88
+      ],
+      "overall": 4.28
+    }
+  },
+  "corpus_probe": {
+    "documents": 33,
+    "local_targets": 761,
+    "broken_targets_or_anchors": 0,
+    "narrative_reachable": 5,
+    "lexicon_reachable": 10,
+    "ia01_reachable": 33,
+    "lexicon_start_review_chains": "Partial for all 40; endpoints present but forward review bridge absent"
+  },
+  "validation": {
+    "status": "Passed",
+    "scope": "Mechanical integrity of the ten KG reports only; not corpus acceptance or publication approval.",
+    "checks": {
+      "reports": 10,
+      "unique_sequential_questions": 200,
+      "question_categories": 9,
+      "concepts": 40,
+      "anti_collapse_constraints": 63,
+      "collapse_attempts": 10,
+      "unchanged_source_snapshots": 33,
+      "report_local_link_targets_and_anchors": 867,
+      "question_texts_match": true,
+      "scores_and_summary_arithmetic_match": true,
+      "all_partial_and_no_cases_have_finding_coverage": true,
+      "finding_records_have_required_fields": true
+    },
+    "findings": {
+      "Critical": 0,
+      "Major": 1,
+      "Moderate": 3,
+      "Minor": 2,
+      "Observation": 7
+    },
+    "corpus_disposition": "Review First",
+    "publication_readiness": "Not Ready",
+    "limitations": "No live website, real-reader study, implementation testing, external source re-audit or independent reviewer."
+  }
+}

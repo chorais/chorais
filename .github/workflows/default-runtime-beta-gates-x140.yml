@@ -1,0 +1,128 @@
+name: default-runtime-beta-gates-x140
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  beta-gates:
+    name: py${{ matrix.python-version }}-${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.12"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install ruff build twine
+
+      - name: Validate required docs and tests exist
+        run: |
+          test -f docs/tools/mcp-overview.md
+          test -f docs/tools/mcp-client.md
+          test -f docs/tools/mcp-provider.md
+          test -f docs/tools/mcp-error-mapping.md
+          test -f docs/tools/mcp-envelope-mapping.md
+          test -f tests/unit/test_runtime_api_surface_freeze_x140.py
+          test -f tests/unit/test_runtime_api_freeze_x141.py
+          test -f examples/chord/basic.chord
+          test -f examples/chord/provider.chord
+          test -f examples/chord/mcp.chord
+          test -f examples/chord/replay_inspection.chord
+          test -f examples/chord/replay_inspection_runner.py
+          test -f tests/examples/test_basic_scena_x142.py
+          test -f tests/examples/test_provider_scena_x142.py
+          test -f tests/examples/test_mcp_scena_x142.py
+          test -f tests/examples/test_replay_inspection_x142.py
+          test -f tests/unit/test_mcp_invoker_integration_x1360.py
+          test -f tests/unit/test_packaging_metadata_x14.py
+          test -f chorais/runtime/entrypoint.py
+          test -f chorais/runtime/api_freeze_manifest.json
+          test -f chorais/runtime/cli_lsp_schema_snapshot.json
+          test -f tests/fastlane/test_intrinsic_tools_fastlane_x13.py
+          test -f tests/fastlane/test_provider_backed_tools_fastlane_x13.py
+          test -f tests/fastlane/test_tool_invoker_fastlane_x13.py
+          test -f tests/fastlane/test_provider_binding_fastlane_x13.py
+          test -f tests/fastlane/test_replay_sealing_fastlane_x13.py
+          test -f tests/fastlane/test_mcp_fastlane_x13.py
+
+      - name: Lint runtime pre-freeze scope
+        run: |
+          ruff check \
+            chorais/runtime/__init__.py \
+            chorais/runtime/entrypoint.py \
+            chorais/runtime/provider_adapter.py \
+            chorais/runtime/provider_binding_v1.py \
+            chorais/runtime/tool_invoker.py \
+            chorais/runtime/mcp/__init__.py \
+            chorais/runtime/mcp/client.py \
+            chorais/runtime/mcp/envelopes.py \
+            chorais/runtime/mcp/errors.py \
+            chorais/runtime/mcp/provider.py \
+            chorais/runtime/mcp/tool_wrappers.py \
+            tests/unit/test_runtime_api_surface_freeze_x140.py \
+            tests/unit/test_runtime_api_freeze_x141.py \
+            tests/unit/test_mcp_invoker_integration_x1360.py \
+            tests/unit/test_packaging_metadata_x14.py \
+            examples/tools/run_mcp_client.py \
+            examples/tools/run_mcp_provider.py \
+            examples/tools/run_mcp_invoker_integration.py
+
+      - name: Validate runtime API freeze manifest and schema snapshots
+        run: |
+          python -m json.tool chorais/runtime/api_freeze_manifest.json > /dev/null
+          python -m json.tool chorais/runtime/cli_lsp_schema_snapshot.json > /dev/null
+
+      - name: Runtime API Frozen metadata note
+        run: |
+          echo "Runtime API Frozen — X.14.1"
+
+      - name: Validate packaging metadata and build artifacts
+        run: |
+          python -m pytest -q tests/unit/test_packaging_metadata_x14.py
+          python -m build
+          twine check dist/*
+
+      - name: Runtime, tools, MCP, and freeze test bundle
+        run: |
+          python -m pytest -q \
+            tests/unit/test_runtime_loop_x546a.py \
+            tests/unit/test_execution_engine.py \
+            tests/unit/test_persona_runtime_context_x541a.py \
+            tests/unit/test_provider_binding_v1_x1355.py \
+            tests/unit/test_tool_invoker_x1355.py \
+            tests/unit/test_intrinsic_tools_x1355.py \
+            tests/unit/test_provider_backed_tools_x1355.py \
+            tests/unit/test_mcp_client_x1360.py \
+            tests/unit/test_mcp_provider_x1360.py \
+            tests/unit/test_mcp_wrappers_x1360.py \
+            tests/unit/test_mcp_envelope_mapping_x1360.py \
+            tests/unit/test_mcp_invoker_integration_x1360.py \
+            tests/unit/test_runtime_api_surface_freeze_x140.py \
+            tests/unit/test_runtime_api_freeze_x141.py \
+            tests/examples/test_basic_scena_x142.py \
+            tests/examples/test_provider_scena_x142.py \
+            tests/examples/test_mcp_scena_x142.py \
+            tests/examples/test_replay_inspection_x142.py \
+            tests/fastlane/test_intrinsic_tools_fastlane_x13.py \
+            tests/fastlane/test_provider_backed_tools_fastlane_x13.py \
+            tests/fastlane/test_tool_invoker_fastlane_x13.py \
+            tests/fastlane/test_provider_binding_fastlane_x13.py \
+            tests/fastlane/test_replay_sealing_fastlane_x13.py \
+            tests/fastlane/test_mcp_fastlane_x13.py \
+            tests/mvp/execution/test_x11_execution_engine_scena_entrypoint.py

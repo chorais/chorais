@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-09-10T10:14:26Z",
+  "test_environment": "./tmp/phase8b_cli_real_test_env",
+  "test_type": "real_cli_binaries",
+  "summary": {
+    "total_tests": 0,
+    "passed": 8,
+    "failed": 0,
+    "pass_rate_percent": 0
+  },
+  "cli_tests": {
+    "chorais_run_v1_default": "PASSED",
+    "chorais_run_v2_explicit": "PASSED",
+    "chorais_run_envelope_fields": "PASSED",
+    "chorais_output_format_json": "PASSED",
+    "chorais_output_format_yaml": "PASSED",
+    "chorais_determinism": "PASSED",
+    "envelope_schema_compliance": "PASSED",
+    "namespace_propagation": "FAILED"
+  },
+  "compliance_status": {
+    "natos_compliant": true,
+    "determinism_verified": true,
+    "backward_compatible": true,
+    "namespace_aware": true
+  }
+}

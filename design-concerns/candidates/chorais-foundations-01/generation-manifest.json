@@ -1,0 +1,55 @@
+{
+  "project": "chorais",
+  "commission": "CHORAIS-FOUNDATIONS-01",
+  "generator": "Copilot-assisted candidate interview synthesis",
+  "generator_revision": "Unknown; session-authored synthesis, not a versioned generator",
+  "timestamp": "2026-11-30",
+  "timestamp_precision": "day",
+  "repository_head": "32a834a37bcdf5ff07ae424492c9ca101fc690b2",
+  "revision_qualification": "HEAD identifies repository context. Interview records and candidate outputs are uncommitted working-tree material, not contents claimed to exist at HEAD.",
+  "input_root": "repository",
+  "inputs": [
+    "design-concerns/candidates/chorais-foundations-01/candidate-interviews/foundations.json",
+    "design-concerns/candidates/chorais-foundations-01/interview-sessions/responses/chf-r001.md",
+    "design-concerns/candidates/chorais-foundations-01/interview-sessions/responses/chf-r002.md",
+    "design-concerns/candidates/chorais-foundations-01/interview-sessions/responses/chf-r003.md",
+    "design-concerns/candidates/chorais-foundations-01/interview-sessions/responses/chf-r004.md",
+    "design-concerns/candidates/chorais-foundations-01/interview-sessions/responses/chf-r005.md",
+    "design-concerns/candidates/chorais-foundations-01/interview-sessions/responses/chf-r006.md",
+    "design-concerns/candidates/chorais-foundations-01/interview-sessions/responses/chf-r007.md",
+    "design-concerns/candidates/chorais-foundations-01/interview-sessions/responses/chf-r008.md",
+    "design-concerns/candidates/chorais-foundations-01/interview-sessions/responses/chf-r009.md",
+    "design-concerns/candidates/chorais-foundations-01/interview-sessions/responses/chf-r010.md"
+  ],
+  "primary_source_inputs": "F01-F18, with paths, locators and unchanged authority labels in the source register; the graph uses only its explicitly cited subset.",
+  "outputs": [
+    "design-concerns/candidates/chorais-foundations-01/candidate-concepts/foundations-narrative.md",
+    "design-concerns/generated/chorais-foundations-01/foundation-concept-graph.json",
+    "design-concerns/generated/chorais-foundations-01/foundation-graph-review.md",
+    "design-concerns/candidates/chorais-foundations-01/candidate-audiences/foundations-audience-translation.md",
+    "design-concerns/candidates/chorais-foundations-01/candidate-concepts/foundations-boundary-register.md",
+    "design-concerns/candidates/chorais-foundations-01/candidate-journeys/foundations-entry-framework.md",
+    "design-concerns/candidates/chorais-foundations-01/foundations-deliverables.md"
+  ],
+  "authority_effect": "None",
+  "review": "Pending subject review",
+  "canonical_graph_generation": "Not performed",
+  "corpus_or_site_generation": "Not performed",
+  "draft_synthesis": {
+    "commission_source": "User message: CHORAIS-FOUNDATIONS-01 DELIVERABLE SYNTHESIS COMMISSION",
+    "date": "2026-11-30",
+    "status": "DraftAwaitingReview",
+    "input_basis": "Preserved interview inputs above, explicit clarifications, previous candidate material and the synthesis commission's foundational position; no new concept discovery.",
+    "outputs": [
+      "docs/foundations/foundations-narrative-draft.md",
+      "docs/foundations/foundation-concept-graph-draft.md",
+      "docs/foundations/audience-translation-matrix-draft.md",
+      "docs/foundations/boundary-register-draft.md",
+      "docs/foundations/documentation-entry-framework-draft.md"
+    ],
+    "graph_relationship_classes": ["Contains", "Governs", "Explains", "Participates In", "Depends On"],
+    "validation": "Internal cross-draft consistency, required output shapes, typed graph/diagram correspondence, evidence references, local links and anchors checked; record in Deliverable B section 8.",
+    "authority_effect": "None",
+    "canonical_graph_or_website_generation": "Not performed"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "commission": "CHORAIS-DOCS-DISCOVERY-01",
+  "project": "chorais",
+  "date": "2026-11-30",
+  "status": "draft",
+  "classification": "discovery-record-not-documentation-policy",
+  "source_roots": ["docs", ".fugue", "examples", "reference"],
+  "scope_basis": "User clarification: everything is in Chorais in these four folders. Analyse Chorais from first principles as a broader project, not as an extension of Lattice.",
+  "methodology": "DOCS-V1 discovery contracts; commission-specific audience and domain analysis. No Chorais product taxonomy, brand, authority or publication permission is inherited from Lattice.",
+  "discovery_order": ["documentation-invariants", "theme", "lexicon", "audiences", "concepts", "patterns", "journeys", "stories", "references"],
+  "required_project_inputs": [
+    {"path": "design-concerns/documentation-invariants.md", "finding": "Not Found"},
+    {"path": "design-concerns/chorais-theme.md", "finding": "Not Found"},
+    {"path": "design-concerns/semantic-docs-generation.md", "finding": "Not Found"},
+    {"path": "design-concerns/content-graph-updates-spec.md", "finding": "Not Found"},
+    {"path": "design-concerns/repository-layout-spec.md", "finding": "Not Found"}
+  ],
+  "required_input_boundary": "No files with these names were found in the four source roots either. Recording their absence does not authorise drafting or adopting policy. This generated directory is not a substitute for the missing project inputs.",
+  "generation_errors": [
+    {"code": "MISSING_PROJECT_DESIGN_CONCERNS", "effect": "Generation blocked by design-concerns-contract. Discovery findings may still be recorded."}
+  ],
+  "theme": {"finding": "Unknown", "approved_chorais_visual_language": null, "comparison_evidence": ["X01", "X02", "X06"], "recommendation": "visual-identity-relationship-recommendation.md"},
+  "lexicon": {
+    "finding": "Found",
+    "sources": ["E02", "E38", "E09", "E10", "E11", "E27"],
+    "coverage": "Distributed ruled and architectural vocabulary, not a complete project lexicon.",
+    "warnings": ["The small governance glossary must not be mistaken for an estate-wide concept dictionary.", "ECOS-F concepts remain scoped to their sources; no platform-wide equivalence is inferred.", "Historical terms retain their original meaning and spelling."]
+  },
+  "audience_basis": {"commissioned_groups": 8, "existing_audience_evidence": ["E01", "E16", "E20", "E21"], "model": "discovered-audiences.json"},
+  "ownership": null,
+  "stewardship": null,
+  "review_authority": null,
+  "publication_approval": null,
+  "content_policy": {
+    "generated_corpus": false,
+    "content_graph_generated": false,
+    "website_generated": false,
+    "source_files_modified": false,
+    "recommendations_are_advisory": true,
+    "evidence_model": "Exact selected passages and whole-file hashes in source-evidence.json; complete in-scope file census in documentation-inventory.json.",
+    "association_model": "Audience and related lists are proposed navigation associations, not validated semantic edges.",
+    "status_separation": ["source-status-verbatim", "discovery-finding", "documentation-node-lifecycle", "publication-eligibility", "implementation-verification", "interview-lifecycle"],
+    "authority_boundary": "A source-labelled Ratified decision is not evidence that its implementation or deployment is currently verified. WorkingPosition, Draft, Held, MissingEvidence and Unknown are not promoted by discovery."
+  },
+  "coverage_boundary": "Complete regular-file census within the stated roots, excluding listed cache entries and symlinks. Selected-passage semantic analysis, not exhaustive interpretation of every source. Complete-corpus semantic readiness is not asserted."
+}
