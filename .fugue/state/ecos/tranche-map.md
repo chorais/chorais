@@ -7519,4 +7519,625 @@ unopened.
 
 ---
 
+**:11-opening update (2026-12-01):**
+
+AUTHORITY-ECOS-F-11-COMMISSION-01 received verbatim and filed at
+`.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-11-Advanced-`
+`Repository-Capabilities/` (Tranche Opening and Definition Commission;
+EFFECTUAL UPON ISSUE). **ECOS-F:11 — Advanced Repository Capabilities
+is OPENED · ACTIVE-TRANCHE** (act AD-11-1: "The Authority opens:
+ECOS-F:11 for definition activity. Status becomes: OPEN · DEFINITION IN
+PROGRESS."; Final Determination: "ECOS-F:11 OPEN · DEFINITION IN
+PROGRESS. AUTHORITY-ECOS-F-11-COMMISSION-01 ISSUED."), as the successor
+to ECOS-F:10 (CLOSED · ARCHIVE READY · M-8 ACHIEVED) in the accepted
+sequence F:7 → F:8 → F:9 → F:10 → **F:11** → (F:12 conditional) →
+F:13 → CP-F. **Programme → OPEN · ACTIVE-TRANCHE** (state transition
+from OPEN · INTER-TRANCHE; consequent of AD-11-1).
+
+Opening record: charter provenance **TIER-3** (commission act =
+mandate; `session-log.md` is the charter-of-record; **lifecycle gap
+note** — ECOS-F:10 closed without leaving a successor tranche charter,
+no SUCCESSOR_TRANCHE_CHARTER.md in the Tranche-10 records directory,
+verified by directory listing 2026-12-01 — same precedent as the
+ECOS-F:9 and ECOS-F:10 openings); DECOR anchor **DECOR-ECOS.F-11**
+(ECOS-F:11 Tranche Activation); opening preconditions **5/5 MET**
+(EP-1..EP-5), A1/A3 none required (thirteen standing pauses UNLIFTED;
+act §7 "Do not: … Lift standing pauses", §6 BC-11-2), A2 opening
+authorisation captured verbatim (AD-11-1 + Final Determination);
+tranche-open confidence **55 MEDIUM** (`startup-report.md` absent —
+documented-substitution precedent, startup signal NOT claimed);
+Register **Revision 14**.
+
+Mandate (act §2/§3): establish the authoritative definition estate for
+the next programme capability area — the OP-1..OP-16
+repository-operations family on the certified Store seam
+(documentary mandate: PATH-01 §1 "Advanced Repository Capabilities
+(MINOR REVISION)"; operative post-restart scope:
+TRANCHE-REFORMULATION-01 §3.4). Definition-only authority (AD-11-2):
+definition, discovery, boundary identification, risk identification,
+dependency identification, success-criteria formation — only; no
+implementation, specification or validation authority. Mandatory
+assessment areas (act §5); boundary conditions BC-11-1 (ISR estate
+precedent-only — no F:10 determination modified), BC-11-2 (Register
+Revision 14, thirteen pauses, F:12 conditional posture unchanged),
+BC-11-3 (identity/federation/distributed-execution constraints
+carried); restrictions (act §7): no implementation, no executable
+surfaces, no F:10 amendment, no F:12 authority, no pause lifts, no
+constitution modification. D-CON-1 binds (TRANCHE-REFORMULATION-01
+§3.4: CR-5 provenance monotonicity — chains extend, never rewrite;
+CR-8 versioned contract change only; non-objectives: no in-place
+semantic swaps, no unversioned contract change, no provider-set
+expansion — ECOS-G scope). F:12 relationship: F:11 may identify
+interactions with F:12 review domains but may not realise them;
+pause-gated OP items (OP-7 IA-01, OP-8/OP-9 ADR-0137, OP-11 TA-01 D-7,
+OP-10 Fabric-era) route to F:12 review — routing ≠ lift.
+
+Work-unit posture (FM-M2): the commission itself is the commissioned
+work unit — the definition estate (D-1..D-5 + execution record) was
+**EXECUTED 2026-12-01** (definition-only; lattice verified clean at
+`447cfad`, untouched; no code, tests or tooling produced): D-1
+tranche definition; D-2 scope and boundaries (operative scope
+OP-1/OP-2/OP-3-via-general-enumeration/OP-4/OP-5 + registry mode +
+repository operations; **scope-tension reconciliation** across
+PATH-01 §1 "OP-1..OP-16 family" vs §3.4 narrow list vs D-6
+"OP-1..OP-5 certified" — recorded explicitly, disposition routed to
+Authority; OP-6..OP-16 classified as disposition candidates);
+D-3 risk/assumption register (F11-R-1..F11-R-8 + A-1..A-6,
+PROVISIONAL); D-4 authority and dependency map (F:11 → F:13 mandatory
+ordering per PATH-01 §2; restart-chain re-execution obligation);
+D-5 success criteria SC-11-1..SC-11-6 (met) and milestone candidate
+**M-11 "the repository is manageable"** (D-6 L74-76/L139 and P-03
+L480-486 lineage) — PROVISIONAL, NOT ratified; ordinal-continuation
+M-9 consumed by the recorded ECOS-F:13 completion milestone. Next
+elegant Authority activity: **AUTHORITY-ECOS-F-11-REVIEW-01** (act
+SD-11-1) for tranche-definition consideration.
+
+Records: session-log.md (charter-of-record, TIER-3), DECOR.md
+(DECOR-ECOS.F-11, five sections) and TRANCHE_OPEN_SUMMARY.md promoted
+to `Tranche-11-Advanced-Repository-Capabilities/`;
+`active-tranche.md` created in the state domain; `tranche-decor.md`
+staged; `tranche-open-report.md` written; results directory
+`tests/results/ECOS/ECOS-F/Tranche-11-Advanced-Repository-`
+`Capabilities/` created; `prior-tranche.md` successor posture updated
+(dated note; F:10 content preserved);
+`.fugue/programmes/INDEX.md` refresh 111 issued (ECOS vacated
+OPEN · INTER-TRANCHE, active-tranche row issued — refresh-110
+inter-tranche row preserved verbatim in the refresh-111 log entry).
+Routing: no new CR-3 concern opened; thirteen standing pauses remain
+**UNLIFTED**; Register **Revision 14**; programme count unchanged.
+
+---
+
+**:11-definition-review update (2026-12-01):**
+
+AUTHORITY-ECOS-F-11-REVIEW-01 (Tranche Definition Review; Programme
+Authority; Classification: Definition Review; EFFECTUAL UPON ISSUE)
+received verbatim and filed at `.fugue/history/ECOS-ecosystem-`
+`expansion/ECOS-F/Tranche-11-Advanced-Repository-Capabilities/`
+`AUTHORITY-ECOS-F-11-REVIEW-01.md`. Review basis: the definition estate
+(D-1..D-5) produced under AUTHORITY-ECOS-F-11-COMMISSION-01, the
+governing opening act, and the F:10 ISR standing-position estate
+(precedent only, BC-11-1).
+
+Findings: RF-11-1..RF-11-3 — the definition estate satisfies all ten
+commissioned assessment areas; commission restrictions observed (no
+implementation, no executable surface, no specification authority, no
+validation activity); SC-11-1..SC-11-6 satisfied. **Scope tension
+resolved** (RF-11-4, AD-11-1..AD-11-3 — the D-2-recorded
+reconciliation is dispositioned): operative F:11 scope baseline = OP-1,
+OP-2, OP-3 (via general enumeration), OP-4, OP-5 + Registry Mode +
+Repository Operations Authority posture, on the certified Store seam;
+PATH-01 §1 "OP-1..OP-16 family" interpreted as a repository-capability
+family reference, not automatic inclusion; OP-6..OP-16 outside the
+operative baseline unless explicitly commissioned. OP dispositions
+(AD-11-4..AD-11-7): OP-6/OP-12 Deferred Repository Candidates; OP-13/
+OP-14 Record-Envelope Coupled, excluded pending the dependency
+programme; OP-15/OP-16 Future Capability Candidates, default exclusion
+accepted; OP-7/OP-8/OP-9/OP-10/OP-11 reaffirmed routed to F:12 review
+domains — routing ≠ lift, no F:12 authority exercised. Registers
+accepted (RF-11-5/RF-11-6, AD-11-8): F11-R-1..F11-R-8 governing
+(severities as proposed, no re-grading); A-1..A-6 governing. **M-11
+established** (RF-11-7, AD-11-9..AD-11-11): M-11 adopted as the
+governing milestone identifier, title **"The Repository Is
+Manageable"** — identifier and title ratified; the detailed acceptance
+model remains to be specified by subsequent F:11 work units.
+Dependencies accepted (RF-11-8/RF-11-9): F:11 → F:13 mandatory
+ordering; restart-chain re-execution obligation on every
+Store-semantics change.
+
+Determinations (AD-11-12..AD-11-15): definition estate accepted;
+**ECOS-F:11 DEFINITION COMPLETE**; **M-11 "The Repository Is
+Manageable"** is the governing tranche milestone. Final Determination:
+"ECOS-F:11 DEFINITION COMPLETE · M-11 ESTABLISHED · READY FOR
+SPECIFICATION. AUTHORITY-ECOS-F-11-REVIEW-01 ISSUED."
+
+Successor direction (SD-11-1..SD-11-3): next eligible Authority
+activity **AUTHORITY-ECOS-F-11-2-COMMISSION-01** (Repository
+Capability Specification); specification limited to the AD-11-1
+operative baseline; no specification of OP-7/OP-8/OP-9/OP-10/OP-11
+without separate Authority disposition of the relevant F:12 review
+domains.
+
+Routing: no state transition — programme remains **OPEN ·
+ACTIVE-TRANCHE** (tranche posture DEFINITION IN PROGRESS → DEFINITION
+COMPLETE); no new CR-3 concern opened; thirteen standing pauses remain
+**UNLIFTED**; Register **Revision 14**; programme count unchanged;
+lattice untouched at `447cfad`.
+
+**:11-2-commission-and-execution update (2026-12-01):**
+
+AUTHORITY-ECOS-F-11-2-COMMISSION-01 (Repository Capability
+Specification; EFFECTUAL UPON ISSUE) filed verbatim at
+`Tranche-11-Advanced-Repository-Capabilities/`
+`AUTHORITY-ECOS-F-11-2-COMMISSION-01.md` (filing note preserved; body
+unmodified). Commission: AD-11-2-1 — **ECOS-F:11 SPECIFICATION IN
+PROGRESS**; AD-11-2-2 — specification-only authority (no
+implementation, verification, certification or validation authority).
+Scope: the AD-11-1 operative baseline only (OP-1, OP-2, OP-3 via
+general enumeration, OP-4, OP-5 + Registry Mode + Repository
+Operations Authority posture on the certified Store seam); act §6
+exclusions normative.
+
+Specification estate executed (all PROVISIONAL pending
+AUTHORITY-ECOS-F-11-2-REVIEW-01), filed in the Tranche-11 directory:
+
+- `ECOS-F-11-2-d1-repository-operations-specification.md` — operation
+  classes OC-0..OC-4; update model UPS-1..10 (supersession:
+  single-current, total-order, history retrievability, current-view
+  resolution); delete model DEL-1..10 (tombstone/retirement, no
+  physical purge); indexing IDX-1..10 (derived, rebuildable, never
+  authoritative, store-truth-first); pagination PAG-1..10
+  (canonical-order cursors); authority posture AUP-1..8; store-seam
+  interaction SSI-1..6 (additive extension, certified semantics
+  unchanged).
+- `ECOS-F-11-2-d2-registry-mode-specification.md` — RM-1..12:
+  revision/class conformance gating against CCR Revision 14 lineage;
+  fail-closed ET-1; no registry-authority expansion (RM-5); register
+  precedence record-resolves (RM-6/RM-12); strict equality default,
+  tolerance windows only via CR-8.
+- `ECOS-F-11-2-d3-general-enumeration-specification.md` — GE-1..14:
+  class-agnostic listing extending the certified F:6 enumeration
+  contract; canonical `LessRecordRef` order; read-only doctrine;
+  retirement disclosure; query separation (GE-12).
+- `ECOS-F-11-2-d4-boundary-and-invariant-specification.md` — CB-1..7
+  (seam consumed not redefined; CR-5/CR-8; SI-1; CP4 continuity;
+  cornerstones; register pathway); normative exclusion table (act §6:
+  OP-6/OP-12, OP-13/OP-14, OP-15/OP-16, OP-7..OP-11 F:12-routed —
+  routing ≠ lift); invariants INV-11-1..10; allowed/refused matrix
+  AR-1..14; failure posture FP-1..5; full F11-R-1..F11-R-8
+  mitigate/constrain/route table.
+- `ECOS-F-11-2-d5-verification-obligations.md` — evidence classes
+  EV-11-B/X/I/O (mirrors the F:10 pattern; **not** a new certification
+  family — CP4-C1..C8 extension); verification targets VT-11-1..12;
+  obligations VO-11-1..10; six-condition verification gate model.
+- `ECOS-F-11-2-d6-m11-milestone-definition.md` — candidate M-11
+  wording; acceptance conditions **M11-1..M11-12** candidate-grade
+  pending Authority ratification (AD-11-11/F11-R-7 posture — no
+  partial achievement recognised); restart-chain formalisation
+  **RC-11-1..3** bound as M11-11 (mandatory SD-1 re-execution on every
+  store-semantics change, never assumed); MO-11-2 evidence mapping to
+  EV-11 classes + CP4 components.
+- `ECOS-F-11-2-d7-specification-readiness-assessment.md` —
+  determination **READY WITH CONDITIONS** (RC-A..RC-F) for Repository
+  Capability Realisation; F11-R-1 scope-concentration reassessed
+  (controlled); F11-R-8 record-envelope disposition carried
+  (Constrain).
+- `ECOS-F-11-2-execution-record.md` — deliverable summaries;
+  self-assessment vs act §12 (all five criteria PASS); act §11
+  restrictions observed; lattice verification.
+
+Commission restrictions observed: no implementation; Store-seam
+contracts unmodified (consumed, not redefined); Register Revision 14
+untouched; thirteen standing pauses **UNLIFTED**; no F:12 authority;
+no F:10 determination or ISR finding amended (ISR precedent only,
+BC-11-1); no executable surfaces.
+
+Routing: no state transition — programme remains **OPEN ·
+ACTIVE-TRANCHE** (tranche posture SPECIFICATION IN PROGRESS with the
+estate executed and awaiting review); no new CR-3 concern opened;
+thirteen standing pauses remain **UNLIFTED**; Register **Revision
+14**; programme count unchanged; lattice untouched at `447cfad`.
+
+Next eligible Authority activity: **AUTHORITY-ECOS-F-11-2-REVIEW-01**
+(Repository Capability Specification Review; act SD-11-2-1).
+
+**:11-2-specification-review update (2026-12-01):**
+
+AUTHORITY-ECOS-F-11-2-REVIEW-01 (Repository Capability Specification
+Review; EFFECTUAL UPON ISSUE) received and filed verbatim at
+`Tranche-11-Advanced-Repository-Capabilities/`
+`AUTHORITY-ECOS-F-11-2-REVIEW-01.md` (filing note preserved; body
+unmodified).
+
+Findings: RF-11-2-1..RF-11-2-3 — specification within scope, estate
+constrained to the ratified baseline, all AD-11-3..AD-11-7 exclusions
+preserved. Repository operations accepted (RF-11-2-4..RF-11-2-8):
+OC-1 Mutation / OC-2 Read / OC-3 Derived / OC-4 Registry + OC-0
+exhaustive posture; OP-1 update = provenance-monotonic supersession;
+OP-2 delete = tombstone retirement (no physical erasure); OP-4
+indexing = derived, rebuildable, non-authoritative, subordinate to
+repository truth; OP-5 pagination = canonical-order cursors. Registry
+Mode accepted (RF-11-2-9/RF-11-2-10) as a constraining posture —
+RM-5/RM-6/RM-12 governing doctrine (registry never grants authority;
+record truth resolves register divergence; no repository operation
+mutates the register). General Enumeration accepted
+(RF-11-2-11/RF-11-2-12 — read-only, deterministic, provider-neutral,
+class-agnostic; GE-12 query separation reaffirmed). Boundary estate
+accepted (RF-11-2-13..RF-11-2-16): CB-1..CB-7, INV-11-1..INV-11-10,
+AR-1..AR-14, FP-1..FP-5 — authoritative for realisation. Verification
+estate accepted (RF-11-2-17..RF-11-2-19): EV-11-B/X/I/O (extends
+programme evidence practice, not a new certification family);
+VT-11-1..VT-11-12; VO-11-1..VO-11-10. Risk dispositions accepted
+(RF-11-2-20, AD-11-2-R1): all F11-R-1..F11-R-8 dispositioned; no
+further mitigation at specification stage. M-11 acceptance-model
+structure accepted (RF-11-2-21, AD-11-2-R2); **restart obligation
+RC-11-1..RC-11-3 ratified** (AD-11-2-R3) — mandatory restart-chain
+re-execution required, never assumed; achievement determination
+remains future work. Readiness accepted (RF-11-2-22/RF-11-2-23):
+READY WITH CONDITIONS; no further architectural discovery required.
+
+Determinations (AD-11-2-R4..AD-11-2-R8): specification estate
+accepted and adopted as governing (OC-0..OC-4; UPS-1..10; DEL-1..10;
+IDX-1..10; PAG-1..10; RM-1..12; GE-1..14; CB-1..7; INV-11-1..10;
+AR-1..14; FP-1..5; VT-11-1..12; VO-11-1..10); **ECOS-F:11
+SPECIFICATION COMPLETE**; M-11 "The Repository Is Manageable"
+acceptance-model structure ratified; **READY FOR REALISATION**.
+Final Determination: "ECOS-F:11 SPECIFICATION COMPLETE · M-11
+ACCEPTANCE MODEL ESTABLISHED · READY FOR REALISATION.
+AUTHORITY-ECOS-F-11-2-REVIEW-01 ISSUED."
+
+Successor direction (SD-11-2-R1..SD-11-2-R3): next eligible Authority
+activity **AUTHORITY-ECOS-F-11-3-COMMISSION-01**, limited to
+implementation of the accepted F:11 specification estate; realisation
+shall preserve CR-5, CR-8, SI-1, PB-2..PB-5, CB-1..CB-7 and
+INV-11-1..INV-11-10.
+
+Routing: no state transition — programme remains **OPEN ·
+ACTIVE-TRANCHE** (tranche posture SPECIFICATION IN PROGRESS →
+SPECIFICATION COMPLETE); no new CR-3 concern opened; thirteen
+standing pauses remain **UNLIFTED**; Register **Revision 14**;
+programme count unchanged; lattice untouched at `447cfad`.
+
+Next eligible Authority activity: **AUTHORITY-ECOS-F-11-3-COMMISSION-01**
+(Repository Capability Realisation; act SD-11-2-R1).
+
+**:11-3-commission-and-execution update (2026-12-01):**
+
+AUTHORITY-ECOS-F-11-3-COMMISSION-01 (Repository Capability
+Realisation; Realisation Commission; EFFECTUAL UPON ISSUE) received
+verbatim, filed at
+`Tranche-11-Advanced-Repository-Capabilities/AUTHORITY-ECOS-F-11-3-`
+`COMMISSION-01.md`, and executed. AD-11-3-1: **ECOS-F:11 REALISATION
+IN PROGRESS**; AD-11-3-2: implementation authority only (no
+verification, certification, validation or milestone determination
+authority; Implemented ≠ Validated binding).
+
+Entry gates RG-1..RG-6 satisfied and recorded before edits. Mandated
+realisation order observed: Store capability declaration (CR-8
+additive) → OP-1 Update → OP-2 Delete → OP-3 General Enumeration →
+OP-4 Indexing → OP-5 Pagination → Registry Mode → provider
+equivalence + fixture expansion → verification preparation.
+
+Realised estate (lattice commit `56e053637956bdec57cf385d76710d8fadd`
+`25383`, "ECOS-F-11 repository capability realisation"; 60 files,
+3,706 insertions, additive; tree clean): **Store capability
+declaration** (`SupportsGeneralEnumeration`/`SupportsRepositoryIndex`/
+`SupportsRegistryMode`; providers declare truth); **`internal/`
+`repository` layer** — admission surfaces `Persist`/`Update`/`Retire`
+with Registry Mode gating (RM-1/RM-2 → F11-RM-REVISION/F11-RM-CLASS;
+RM-5/RM-6/RM-12 doctrine; RM-4 honoured), update = provenance-
+monotonic supersession (F11-UPS-BINDING/CLASS/COMPETING/CONFLICT;
+ET-2 absent predecessor; F11-DEL-TERMINAL/CARRIER refusals), delete =
+tombstone retirement with mandatory marker (F11-DEL-BINDING; DEL-3
+terminal; DEL-4 per-identity; no physical purge), general enumeration
+(canonical Go-side ordering; GE-12 query separation; RM-11 posture
+disclosure), indexing (derived/rebuildable/non-authoritative;
+fail-closed F11-IDX-DIVERGENCE; IDX-5 build==rebuild), pagination
+(base64url canonical cursors; F11-PAG-CURSOR/SIZE; declared PAG-6
+posture (a)); read-path conflict detection (F11-UPS-CONFLICT/
+F11-DEL-CONFLICT) defends invariants against raw out-of-band writes;
+INV-11-5 atomicity and INV-11-7 cross-provider equivalence asserted
+across fs/sqlite/postgres (live postgres leg); **corpus estate**
+`tests/fixtures/repository/` (48 files: 18 documents, 12 positive +
+17 dark fail-closed scenarios, Register-14-pinned manifest) + runner
+`corpus_test.go` — new semantics cost fixtures, not providers
+(RCHECK-9).
+
+Gates at submission: go build/vet/test ./... PASS (all packages;
+lineage runners green — VO-11-5); REGENERATION GATE PASS (empty diff;
+Register Revision 14); BEHAVIOURAL CORPUS GATE PASS (0 orphans);
+CERTIFICATION PASS. **Restart-chain re-execution DISCHARGED by actual
+execution** (RC-11-1..3; RG-5): separate-OS-process persist+verify
+per fs/sqlite/postgres — all RESTART VALIDATION PASS; compare
+RESTART EQUIVALENCE PASS (report digests in ECOS-F-11-3-d5).
+
+Deliverables filed (all PROVISIONAL pending
+AUTHORITY-ECOS-F-11-3-REVIEW-01): D-1 realisation plan (RG-1..RG-6;
+RCHECK-1..10 all DISCHARGED); D-2 implementation delta map; D-3
+capability realisation record (per-capability traceability; design
+decisions flagged for Authority review: tombstone-carrier convention
+F11-DEL-CARRIER as path-layer marker (AQ-1/INV-8-8 lineage); declared
+PAG-6 posture (a); capability-declaration interpretation; F11-UPS-CLASS
+defence-in-depth fail-closed by construction; O(n) read-path scans
+consistent with SI-1); D-4 fixture expansion record; D-5 restart
+obligation discharge (actual evidence); D-6 realisation readiness
+summary; execution record (discloses a self-identified ordering
+defect corrected pre-review, preserving RT-lineage ordering intent).
+
+Restrictions observed: certified Store contract touched only
+additively within CR-8; no excluded capability (OP-6/OP-12, OP-13/
+OP-14, OP-15/OP-16, OP-7..OP-11) implemented or specified; routing ≠
+lift; no standing pause lifted; no F:12 authority exercised; provider
+count unchanged; no governance-equivalent records; no certified-
+surface bypass. No milestone determination: completion of ECOS-F:11:3
+does not satisfy M-11; Implemented ≠ Validated.
+
+Routing: no state transition — programme remains **OPEN ·
+ACTIVE-TRANCHE** (tranche posture REALISATION IN PROGRESS, realisation
+estate COMPLETE · AWAITING REVIEW); no new CR-3 concern opened;
+thirteen standing pauses remain **UNLIFTED**; Register **Revision
+14**; programme count unchanged; lattice at `56e0536`.
+
+Next eligible Authority activity: **AUTHORITY-ECOS-F-11-3-REVIEW-01**
+(Repository Capability Specification Review; act SD-11-3-1), then
+ECOS-F:11 Verification subject to acceptance.
+
+**:11-3-review-preparation update (2026-12-01):** Programme Authority
+issued and executor filed two artefacts: **AUTHORITY-ECOS-F-11-3-REVIEW-**
+**CHECKLIST-01** (Authority Review Checklist; Tranche-11 records;
+distinct -CHECKLIST-01 locator keeps REVIEW-01 free for the
+determination act; RC-A commission compliance, RC-B constitutional
+preservation, RC-C realisation acceptance UPS/DEL/GE/IDX/PAG/RM/AUP,
+RC-D entry gates RG-1..6, RC-E restart obligation, RC-F explicit
+Authority disposition of the five flagged design items — F11-DEL-CARRIER
+convention, PAG-6 posture (a), capability-declaration interpretation,
+F11-UPS-CLASS defence-in-depth, O(n) graph-scan posture — RC-G
+verification readiness; no new obligations/milestone conditions/scope)
+and **F12-RFC-REG-01** (Deferred Concern Record — Federated Registry
+Architecture; filed at the ECOS-F programme-record root beside
+AUTHORITY-ECOS-F-12-MANDATE-REVISION-01; status IDENTIFIED · DEFERRED ·
+NON-BLOCKING FOR F:11; routed to the **ECOS-F:12 Review Domain**,
+Classification Registry Architecture — the F:11 Registry Mode estate
+provides conformance/revision/class awareness/gated admission only;
+federation, registry families, taxonomy architecture, cross-registry
+discovery, cross-estate relationships, authority delegation and
+Lattice↔Chorais interoperability are future F:12 questions; no action
+for F:11, no pause lift, no F:12 authority exercised, preserve as
+future F:12 input). No state transition — programme remains **OPEN ·
+ACTIVE-TRANCHE** (tranche REALISATION IN PROGRESS, realisation estate
+COMPLETE · AWAITING REVIEW); thirteen standing pauses remain
+**UNLIFTED**; Register **Revision 14**; lattice at `56e0536`; no INDEX
+refresh (no row change, no R-2/R-4 trigger). Next eligible Authority
+activity: **AUTHORITY-ECOS-F-11-3-REVIEW-01**, consuming the checklist.
+
+**:11-3-review update (2026-12-01):** Programme Authority issued
+AUTHORITY-ECOS-F-11-3-REVIEW-01 (Repository Capability Realisation
+Review; EFFECTUAL UPON ISSUE; filed verbatim in the Tranche-11
+records) and executor filed the session-log §12 record. Review basis:
+full realisation estate (D-1..D-6 + execution record) plus
+AUTHORITY-ECOS-F-11-3-REVIEW-CHECKLIST-01, all items RC-A1..RC-G4
+consumed. Findings: commission compliance preserved (RF-11-3-1..4 —
+scope limited to OP-1..OP-5 + Registry Mode, all excluded classes
+remain excluded, no F:12 authority, thirteen pauses UNLIFTED);
+constitutional preservation confirmed (RF-11-3-5..9 — CR-5, CR-8,
+SI-1, PB-2..PB-5, CB-1..CB-7, INV-11-1..INV-11-10); realisation
+conformant (RF-11-3-10..15 — UPS/DEL/GE/IDX/PAG/RM families accepted);
+restart obligation DISCHARGED (RF-11-3-16/17, AD-11-3-R1 — Restart
+Validation PASS, Restart Equivalence PASS across all provider legs);
+all five flagged design items dispositioned (AD-11-3-R2 F11-DEL-CARRIER
+accepted WITH CLARIFICATION — implementation-level safeguard, not
+contract-schema, future schema-level standardisation requires CR-8;
+AD-11-3-R3 PAG-6 posture (a) accepted, no cursor durability across
+changing populations; AD-11-3-R4 capability-declaration interpretation
+accepted; AD-11-3-R5 F11-UPS-CLASS defence-in-depth accepted —
+"unreachable does not imply unnecessary"; AD-11-3-R6 O(n) read-path
+accepted, consistent with SI-1, no optimisation requirement);
+AD-11-3-R7 Registry Mode ≠ Federated Registry Architecture,
+F12-RFC-REG-01 remains IDENTIFIED · DEFERRED · NON-BLOCKING, F:12
+routing confirmed. Verification readiness: implementation outputs
+exist for VT-11-1..VT-11-12 and VO-11-1..VO-11-10 (RF-11-3-18..21);
+Implemented ≠ Validated reaffirmed. Determinations: realisation
+estate ACCEPTED (AD-11-3-R8); **ECOS-F:11:3 COMPLETE · ACCEPTED**
+(AD-11-3-R9); realised estate conformant (AD-11-3-R10); **ECOS-F:11
+READY FOR VERIFICATION** (AD-11-3-R11). No state transition —
+programme remains **OPEN · ACTIVE-TRANCHE**; thirteen standing pauses
+remain **UNLIFTED**; Register **Revision 14**; lattice at `56e0536`.
+Next eligible Authority activity: **AUTHORITY-ECOS-F-11-4-COMMISSION-01**
+(Verification against VT-11-1..12 and VO-11-1..10; act SD-11-3-R1/R2);
+no milestone determination before verification, certification and
+independent validation (SD-11-3-R3); M-11 remains UNACHIEVED.
+
+
+**:11-4-commission update (2026-12-01):** Programme Authority issued
+AUTHORITY-ECOS-F-11-4-COMMISSION-01 (Repository Capability
+Verification; EFFECTUAL UPON ISSUE) and
+AUTHORITY-ECOS-F-11-4-VERIFICATION-CHECKLIST-01 (VC-A..VC-F + remaining
+gates before M-11: Verification → Certification → Independent
+Validation → M-11 Achievement Review); both filed verbatim; executor
+filed session-log §13. AD-11-4-1: ECOS-F:11 VERIFICATION IN PROGRESS;
+authority limited to VT-11-1..12 + VO-11-1..10 (AD-11-4-2/3); no
+certification/validation/milestone authority (AD-11-4-4). ECOS-F:11:4
+executed at lattice `56e0536` (tree clean, Register Revision 14):
+gates build/vet/uncached go test ./... (30 packages, postgres live)/
+REGENERATION GATE (empty diff)/BEHAVIOURAL CORPUS GATE (0 orphans)/
+CERTIFICATION all PASS, realised estate unmodified. Deliverables
+D-1..D-6 + execution record filed. Results: VT-11-1..12 **12 PASS ·
+0 FAIL · 0 blocker findings**; VO-11-1..10 **10 DISCHARGED**;
+EV-11-B/X/I/O assembled — dark corpus 17/17 fail-closed ET-typed
+provider-uniform; three-provider equivalence verified (fs/sqlite/
+postgres live); restart-chain discharge by recorded reference
+(AD-11-3-R1, re-trigger unmet). Findings: VF-V-1 non-blocking
+(VT-11-8/VO-11-9 structural-absence basis — future observability
+surface must adopt the SP-4 pattern); VF-V-2/VF-V-3 informational.
+Checklist VC-A1..VC-F3 satisfied. No state transition — programme
+remains **OPEN · ACTIVE-TRANCHE** (tranche VERIFICATION COMPLETE,
+:11:4 COMPLETE · AWAITING REVIEW); thirteen standing pauses remain
+**UNLIFTED**; Register **Revision 14**; M-11 remains UNACHIEVED;
+Implemented ≠ Validated preserved; lattice at `56e0536`. Next eligible
+Authority activity: **AUTHORITY-ECOS-F-11-4-REVIEW-01** (Verification
+Review; SD-11-4-1), then certification eligibility subject to
+acceptance (SD-11-4-2).
+
+**:11-4-review update (2026-12-01):** AUTHORITY-ECOS-F-11-4-REVIEW-01
+filed and executed. **ECOS-F:11:4 COMPLETE · ACCEPTED** (AD-11-4-R5/R6);
+**ECOS-F:11 VERIFICATION COMPLETE** (AD-11-4-R7); **ECOS-F:11 READY FOR
+CERTIFICATION** (AD-11-4-R8). AD-11-4-R1 EV-11-B/X/I/O accepted complete
+and sufficient; AD-11-4-R2 VT-11-1..12 **12 PASS · 0 FAIL · 0 blocker**;
+AD-11-4-R3 VO-11-1..10 **10 DISCHARGED**; dark corpus 17/17 PASS; atomicity
+68/68 PASS (INV-11-5); cross-provider equivalence PASS (INV-11-7).
+AD-11-4-R4: VF-V-1 ACCEPTED non-blocking — non-assessment satisfied
+through structural absence; future observability capability must adopt
+the SP-4 pattern, subject to separate review. No state transition —
+programme remains **OPEN · ACTIVE-TRANCHE** (tranche READY FOR
+CERTIFICATION); Register Revision 14; thirteen pauses UNLIFTED; lattice
+`56e0536`. Next eligible Authority activity:
+**AUTHORITY-ECOS-F-11-5-COMMISSION-01** (Certification; SD-11-4-R1/R2).
+
+**:11-5-certification update (2026-12-01):** AUTHORITY-ECOS-F-11-5-COMMISSION-01
+filed and executed (ECOS-F:11:5 — Repository Capability Certification;
+AD-11-5-1 status → CERTIFICATION IN PROGRESS). Certification run as a
+review-and-assessment layer over the accepted estates, consumed without
+modification. Certification-grade re-verification run: all six gates
+PASS at lattice `56e0536`, Register Revision 14, tree clean (build/vet;
+uncached suite 30 packages ok — repository 11.943s, postgres live
+7.212s; REGENERATION empty diff; BEHAVIOURAL CORPUS empty diff
+0 orphans; CERTIFICATION PASS). Findings: CO-11-1..4 SATISFIED;
+certification completeness COMPLETE; evidence sufficiency SUFFICIENT;
+**CP-4 CONTINUITY PRESERVED** (CP4-C1..C8 revalidated on the repository
+plane; no new certification family, CB-5; CP-5 DOES NOT EXIST);
+CC-11-A..H all SATISFIED; review chain audited consistent; limitations
+FL-C-1/FL-C-2 carried, FL-11-1..FL-11-3 non-blocking; no blocker-grade
+finding. ECOS-F:11:5 REVIEW-READY pending
+AUTHORITY-ECOS-F-11-5-REVIEW-01; upon acceptance READY FOR VALIDATION
+(SD-11-5-3). M-11 remains UNACHIEVED — M11-10 NOT VALIDATED;
+Implemented ≠ Validated. No state transition — programme remains
+**OPEN · ACTIVE-TRANCHE**.
+
+**:11-5-review update (2026-12-01):** AUTHORITY-ECOS-F-11-5-REVIEW-01
+filed (Certification Review and Determination; EFFECTUAL UPON ISSUE).
+**ECOS-F:11:5 COMPLETE · ACCEPTED** (AD-11-5-R8/R9); the F:11
+repository-capability estate is a **CERTIFIED CAPABILITY** (AD-11-5-R10,
+not a validation determination); **ECOS-F:11 CERTIFICATION COMPLETE**
+(AD-11-5-R11); **ECOS-F:11 READY FOR VALIDATION** (AD-11-5-R12).
+AD-11-5-R1 completeness COMPLETE; AD-11-5-R2 sufficiency SUFFICIENT;
+AD-11-5-R3 governance SATISFIED; AD-11-5-R4 CP-4 continuity PRESERVED
+(no new certification family; CP-5 DOES NOT EXIST); AD-11-5-R5
+CC-11-A..H accepted in full; AD-11-5-R6 all limitations NON-BLOCKING;
+AD-11-5-R7 review-chain consistency accepted. M-11 posture: M11-1..9/
+M11-11/M11-12 supported at certification grade; M11-10 NOT VALIDATED;
+**M-11 UNACHIEVED** (AD-11-5-R13); Implemented ≠ Validated. No state
+transition — programme remains **OPEN · ACTIVE-TRANCHE**; Register
+Revision 14; thirteen pauses UNLIFTED; lattice `56e0536`. Next eligible
+Authority activity: **AUTHORITY-ECOS-F-11-6-COMMISSION-01** (Independent
+Validation; SD-11-5-R1/R2); validation assesses fitness-for-purpose and
+milestone eligibility without re-opening accepted certification
+determinations (SD-11-5-R3).
+
+:11-6-validation update (2026-12-01):** AUTHORITY-ECOS-F-11-6-COMMISSION-01
+issued and filed (Repository Capability Independent Validation;
+EFFECTUAL UPON ISSUE). **ECOS-F:11 VALIDATION IN PROGRESS** (AD-11-6-1);
+M11-10 PENDING VALIDATION; validation authority limited to
+fitness-for-purpose / milestone-model / independent challenge /
+determination-preparation (AD-11-6-3), no amendment or milestone-
+determination authority (AD-11-6-4). Independent adversarial validation
+EXECUTED via a transient probe harness (VPC-1..VPC-8; F:10:V-01
+precedent): **8/8 probes PASS, 27/27 provider-leg subtests PASS**
+(Filesystem, SQLite, PostgreSQL live), 0 FAIL, 0 BLOCKER — typed
+fail-closed refusals with estate atomicity across supersession,
+retirement, registry gating and index divergence; history retention;
+determinism; three-provider digest equivalence; reopen recoverability;
+declaration honesty + structural absence. Harness removed; lattice
+`56e0536` tree clean — realised estate byte-identical throughout.
+Validation estate D-1..D-6 + execution record filed: VQ-11-1..8
+dispositioned (all YES/NO as appropriate); VCV-11-A..H dispositioned;
+M11-1..M11-12 independently assessed — all hold. **M11-10 SATISFIED BY
+EXECUTION** (conversion reserved to review); **M-11 achievement
+RECOMMENDED, not determined** (D-4 §6) — pending
+AUTHORITY-ECOS-F-11-6-REVIEW-01 then AUTHORITY-ECOS-F-11-M11-REVIEW-01
+(SD-11-6-R3). Findings: 0 BLOCKER, 0 MATERIAL, 3 INFORMATIONAL;
+F12-RFC-REG-01 unchanged; limitations FL-C-1/FL-11-1/FL-11-2/FL-11-3
+NOT MATERIAL, FL-C-2 resolved-by-execution. ECOS-F:11:6 COMPLETE —
+REVIEW-READY. No state transition — programme remains **OPEN ·
+ACTIVE-TRANCHE**; Register Revision 14; thirteen pauses UNLIFTED.
+Next eligible Authority activity: **AUTHORITY-ECOS-F-11-6-REVIEW-01**
+(SD-11-6-1).
+
+
+**:11-6-validation review update (2026-12-01):** AUTHORITY-ECOS-F-11-6-REVIEW-01
+issued and filed (Validation Review; EFFECTUAL UPON ISSUE). D-1..D-6 +
+execution record consumed; review checklist
+AUTHORITY-ECOS-F-11-6-REVIEW-CHECKLIST-01 filed (RC-A1..RC-H3 — all verified).
+Probes: 8/8 PASS, 27/27 provider legs PASS, 0 FAIL, 0 BLOCKER. VOAL-11-1/11-2
+SATISFIED; manageability posture all YES; VQ-11-1..7 YES, VQ-11-8 NO;
+findings 0 BLOCKER, 0 MATERIAL, 3 INFORMATIONAL (no routing);
+F12-RFC-REG-01 unchanged. M11-1..M11-9/M11-11/M11-12 CONFIRMED; **M11-10
+SATISFIED (AD-11-6-R5)**; no carried limitation material to M-11
+(AD-11-6-R6). Determinations: ECOS-F:11:6 COMPLETE · ACCEPTED; **ECOS-F:11
+VALIDATION COMPLETE**; **READY FOR M-11 REVIEW**. M-11 UNACHIEVED —
+achievement reserved to AUTHORITY-ECOS-F-11-M11-REVIEW-01 (SD-11-6-R1..R3;
+M11-1..M11-12 as a complete set; recommendation recorded, not determined —
+D-4 §6). No state transition — programme remains **OPEN · ACTIVE-TRANCHE**;
+Register Revision 14; thirteen pauses UNLIFTED; lattice `56e0536` tree clean.
+Next eligible Authority activity: **AUTHORITY-ECOS-F-11-M11-REVIEW-01**.
+
+**:11-M11-milestone-review update (2026-12-01):** AUTHORITY-ECOS-F-11-M11-REVIEW-01
+issued and filed (M-11 Milestone Achievement Review; EFFECTUAL UPON ISSUE).
+Assurance chain reviewed complete (Definition/Specification/Realisation/
+Verification/Certification/Validation — all COMPLETE · ACCEPTED); review
+checklist AUTHORITY-ECOS-F-11-M11-REVIEW-CHECKLIST-01 filed (RC-A1..RC-G4, none
+failed). **AD-M11-1: M11-1..M11-12 all SATISFIED** (mapped condition-for-
+condition to D-4 §3 validation-grade assessments; M11-10 via AD-11-6-R5; M11-11
+via recorded discharge AD-11-3-R1). **AD-M11-2: The Repository Is Manageable.
+AD-M11-3: M-11 "The Repository Is Manageable" ACHIEVED** (effective as of
+issuance; estate recognised Defined / Specified / Implemented / Verified /
+Certified / Validated / Milestone-Achieved; Implemented ≠ Validated discharged
+by this act for the milestone as a whole). Limitations FL-C-1/FL-11-1/FL-11-2/
+FL-11-3 do not alter achievement (AD-M11-6); FL-C-2 resolved-by-execution.
+F12-RFC-REG-01 reaffirmed IDENTIFIED · DEFERRED · NON-BLOCKING, F:12-routed;
+Registry Mode ≠ Federated Registry Architecture (AD-M11-7). Register Revision
+14 preserved; thirteen pauses UNLIFTED; no F:12 authority; lattice `56e0536`
+clean; achievement without constitutional amendment, pause lifting or scope
+expansion. Determinations: M-11 ACHIEVED (AD-M11-8); **ECOS-F:11 MILESTONE
+ACHIEVEMENT COMPLETE** (AD-M11-9); completion recorded (AD-M11-10).
+SD-M11-1..3: milestone objective complete; future work via separately
+authorised programme activity; no further assurance activity for M-11. No
+state transition — programme remains **OPEN · ACTIVE-TRANCHE**. Next eligible
+Authority activity is Authority-directed — anticipated successor per F:10
+precedent: tranche closure consideration, pending a separate Authority act.
+
+**:11-closure update (2026-12-01):** AUTHORITY-ECOS-F-11-CLOSURE-REVIEW-01
+issued and filed (Tranche Closure Review; Closure Review and Determination;
+EFFECTUAL UPON ISSUE). Review basis: the complete F:11 record estate — all
+seven review acts (Definition/Specification/Realisation/Verification/
+Certification/Independent Validation/M-11 Milestone Achievement) plus tranche
+state, session log, tranche map, programme index, DECOR state, deferred
+concern records and programme decision records; no F:11 capability
+determination revisited. Closure readiness checklist CR-A1..CR-G4 accepted in
+full (AD-CLOSE-2): all six work units COMPLETE · ACCEPTED (RF-CLOSE-1/2);
+**M-11 "The Repository Is Manageable" ACHIEVED** via
+AUTHORITY-ECOS-F-11-M11-REVIEW-01, M11-1..M11-12 satisfied, no further
+assurance activity (RF-CLOSE-3/4); no unresolved blocker or material finding;
+F12-RFC-REG-01 reaffirmed IDENTIFIED · DEFERRED · NON-BLOCKING and F:12-routed,
+DP-1/DP-V-4 dispositions valid, no deferred item blocks closure (RF-CLOSE-5/6,
+AD-CLOSE-1); CR-5/CR-8/SI-1 and PB-2..PB-5 preserved — no constitutional
+amendment, pause lifting, scope expansion or F:12 authority exercise was
+required to achieve M-11 (RF-CLOSE-7/8). Estate findings: Register Revision 14
+preserved; thirteen standing pauses UNLIFTED; repository estate clean (lattice
+`56e0536`); record estate complete; archive posture ready (RF-CLOSE-9..11).
+Determinations: AD-CLOSE-3 CLOSURE READY; AD-CLOSE-4/5 all authorised objectives
+completed; **AD-CLOSE-6/7: ECOS-F:11 — Advanced Repository Capabilities —
+CLOSED** (administrative and archival; AD-CLOSE-8 — all accepted determinations
+and outcomes remain in force). SD-CLOSE-1..3: future work only via separately
+authorised programme activity; F12-RFC-REG-01 remains under the future F:12
+review domain; no further assurance activity within F:11. State retirement per
+the refresh-94/110 closure precedent: active-tranche.md retired to
+`ECOS-F/state/active-tranche-ECOS-F-11-closed.md`; tranche-decor.md and
+tranche-open-report.md archived losslessly at `tranche-decor-ECOS-F-11-closed.md`
+and `tranche-open-report-ECOS-F-11-closed.md` (promoted tranche-records
+`DECOR.md` authoritative); prior-tranche.md rewritten for ECOS-F:11 with the
+ECOS-F:10 version preserved at `prior-tranche-ECOS-F-10-superseded.md`; INDEX
+refresh 124 issued. **Programme → OPEN · INTER-TRANCHE.**
+
+---
+
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*
