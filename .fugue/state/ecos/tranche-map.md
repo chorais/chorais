@@ -8290,4 +8290,51 @@ pending Authority issue; not self-commissioned.
 
 ---
 
+## Addendum :13-2-execution — ECOS-F:13:2 Conformance Remediation and Hardening (2026-12-02)
+
+Executed under AUTHORITY-ECOS-F-13-2-COMMISSION-01 (Hardening and
+Certification-Preparation Commission; EFFECTUAL UPON ISSUE; filed
+verbatim at `Tranche-13-Integration-Hardening-and-Certification/`).
+Scope strictly limited per §4: GAP-1, GAP-3, GAP-4, GAP-5 + HR-1, HR-3,
+HR-4, HR-5. **F:12 Determines. F:13 Conforms.** All changes additive;
+lattice HEAD `56e0536` (new packages/CLIs/tests/doc only; zero
+modifications to tracked lattice files); Register Revision 14; standing
+pauses UNLIFTED; no architecture reopened; no D-3 activation (F13-R-3
+held).
+
+- WP-A (GAP-1/HR-1) structural-absence observability:
+  `lattice/internal/absence` + `lattice/cmd/absencecheck` + validation
+  tests AV-1..AV-8. Stems limited to `federat`/`collaborat`/
+  `crossestate`/`crossboundary` (stem-list discipline test); golden
+  corpus 46 classes/181 files, ABSENCE: PASS exit 0; dark trees in
+  `t.TempDir()` only.
+- WP-B (GAP-3/HR-3) discovery-chain verification: DCV-1..DCV-7 over the
+  real ADR-0146 DM-1 chain. Honest negatives recorded and routed —
+  deliberately NOT fixed (fixing would be new architecture, prohibited
+  by §13).
+- WP-C (GAP-4/HR-4) DM-9 access-control alignment: ACA-1..ACA-6;
+  honest negatives shared with WP-B.
+- WP-D (GAP-5/HR-5) C-12 fidelity contract:
+  `lattice/docs/fidelity/c12-fidelity-contract.md` (FID-1..FID-6),
+  `lattice/internal/fidelity` + `lattice/cmd/fidelitycheck` (`-store`
+  required; exit 0/1/2), validation tests FV-1..FV-5. FID-2 designation
+  refs counted informationally, never existence-checked; FID-3 derived
+  reflectively from `latticecontracts` types; admission-bypass surface
+  = check FID-WALK (retrieval revalidation); FID-5 carried (DCV-3).
+- T-13-2 testing discipline: golden (9 fixtures through real
+  admission), dark (fail-closed CLI exit 1), integration (FID-WALK),
+  regeneration evidence.
+- Discipline gates PASS (logs in Tranche-13 results dir): registergen
+  -verify PASS (empty diff); behaviourgen -verify PASS (empty diff,
+  0 orphans); `go test ./tests/ -count=1` ok; vet clean; build clean;
+  gofmt clean; absencecheck PASS.
+- RC-11 NOT TRIGGERED: all changes additive — zero Store/admission
+  semantics change (rationale recorded in d5 §5).
+- Deliverables filed: `ECOS-F-13-2-d1..d6` + execution record, all
+  REVIEW-READY — INEFFECTIVE UNTIL **AUTHORITY-ECOS-F-13-2-REVIEW-01**.
+- Next eligible Authority activity: **AUTHORITY-ECOS-F-13-2-REVIEW-01**;
+  subject to outcome, ECOS-F:13 Certification Assembly (SD-13-2-2).
+
+---
+
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*

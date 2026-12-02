@@ -303,3 +303,43 @@ Recognised but non-mandatory work (never closure obligations):
   (Conformance Remediation and Hardening; scope-limited per SD-13-1-R2;
   no architectural determination work authorised, SD-13-1-R3) — pending
   Authority issue; not self-commissioned.
+
+- **2026-12-02 — ECOS-F:13:2 commission receipt.** Programme Authority
+  issued AUTHORITY-ECOS-F-13-2-COMMISSION-01 (Hardening and
+  Certification-Preparation Commission; EFFECTUAL UPON ISSUE; filed
+  verbatim at
+  `Tranche-13-Integration-Hardening-and-Certification/AUTHORITY-ECOS-F-13-2-COMMISSION-01.md`),
+  commissioning Conformance Remediation and Hardening. Status: HARDENING
+  IN PROGRESS (AD-13-2-1). Scope strictly limited to GAP-1, GAP-3, GAP-4,
+  GAP-5 + HR-1, HR-3, HR-4, HR-5 (§4 Governing Scope). Governing
+  principle: F:12 Determines. F:13 Conforms. FM-M3: no additional
+  authority context captured; commission act is the operative authority
+  input.
+
+- **2026-12-02 — ECOS-F:13:2 executed (conformance remediation and
+  hardening).** Four work packages executed per commission §5–§8:
+  WP-A structural-absence observability (GAP-1/HR-1 —
+  `lattice/internal/absence`, `lattice/cmd/absencecheck`, validation
+  tests AV-1..AV-8; golden corpus 46 classes/181 files, ABSENCE: PASS);
+  WP-B discovery-chain verification (GAP-3/HR-3 — DCV-1..DCV-7 over the
+  ADR-0146 DM-1 chain, honest negatives recorded and routed, not fixed);
+  WP-C DM-9 access-control alignment (GAP-4/HR-4 — ACA-1..ACA-6);
+  WP-D C-12 fidelity contract (GAP-5/HR-5 —
+  `lattice/docs/fidelity/c12-fidelity-contract.md` FID-1..FID-6,
+  `lattice/internal/fidelity` + `lattice/cmd/fidelitycheck`, validation
+  tests FV-1..FV-5). All changes additive (new packages/CLIs/tests/doc;
+  zero modifications to tracked lattice files; lattice HEAD `56e0536`);
+  Register Revision 14; no register mutation (no new record classes or
+  typed-target edges); RC-11 NOT TRIGGERED (no Store/admission semantics
+  change — rationale recorded in d5 §5); standing pauses UNLIFTED; no
+  architecture reopened; no D-3 activation (F13-R-3 held).
+  Discipline gates PASS (logs in Tranche-13 results dir):
+  registergen -verify PASS (empty diff), behaviourgen -verify PASS
+  (empty diff, 0 orphans), `go test ./tests/ -count=1` ok, vet clean,
+  build clean, gofmt clean, absencecheck PASS. Golden T-13-2 evidence:
+  golden-path (9 fixtures through real admission), dark-path (fail-closed
+  CLI exit 1), integration (FID-WALK retrieval revalidation),
+  regeneration evidence. Deliverables d1..d6 + execution record filed,
+  REVIEW-READY — INEFFECTIVE UNTIL **AUTHORITY-ECOS-F-13-2-REVIEW-01**.
+  Next: Authority review; then ECOS-F:13 Certification Assembly
+  (subject to review outcome, SD-13-2-2).

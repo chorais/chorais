@@ -413,3 +413,80 @@ SD-13-1-R3 no architectural determination work authorised — all accepted
 doctrine remains authoritative.
 - The deliverables d1..d6 and execution record are now **EFFECTIVE** under
 this review act (review-ready discipline discharged).
+
+## 10. Commission Receipt — AUTHORITY-ECOS-F-13-2-COMMISSION-01 (2026-12-02)
+
+The Programme Authority issued **AUTHORITY-ECOS-F-13-2-COMMISSION-01**
+(Conformance Remediation and Hardening; EFFECTUAL UPON ISSUE). The act was
+filed verbatim at
+`Tranche-13-Integration-Hardening-and-Certification/AUTHORITY-ECOS-F-13-2-COMMISSION-01.md`.
+
+- Purpose posture: not to change architecture, doctrine or capability — to
+  prove conformance, prove absence, complete hardening, complete the C-12
+  fidelity obligation and prepare certification.
+- Governing scope strictly limited (§4): HR-1, HR-3, HR-4, HR-5 / GAP-1,
+  GAP-3, GAP-4, GAP-5.
+- Four work packages commissioned: A structural-absence observability
+  (ADR-0150 LD-3.1); B discovery-chain verification (ADR-0146, DM-1..DM-10,
+  VG-1..VG-5); C DM-9 verification; D C-12 fidelity contract (ADR-0150
+  LD-3.3).
+- Testing discipline (§9): golden / dark / integration tests for any
+  implementation change; Regeneration Gate PASS mandatory; RC-11 re-run
+  only where Store semantics are affected.
+- Deliverables: d1..d6 + execution record. Status: ECOS-F:13 HARDENING IN
+  PROGRESS (AD-13-2-1).
+
+## 11. Work-Unit Execution Record — ECOS-F:13:2 (2026-12-02)
+
+All four work packages executed against lattice HEAD `56e0536` (clean tree;
+all changes additive). Register Revision 14 unchanged; no pause lifted; no
+architecture reopened; no D-3 candidate activated.
+
+- **WP-A (GAP-1/HR-1)** — structural-absence observability realised:
+  `internal/absence` gate + `cmd/absencecheck` CLI + AV-1..AV-8 corpus.
+  Scans identifiers only (register class-ids, generated contract layer,
+  realised source, cmd surface) for the LD-3.1 excluded planes
+  (stems `federat, collaborat, crossestate, crossboundary` only —
+  `instrument`/`exchange`/`bridge` rejected as forbidden stems with recorded
+  false-positive analysis), plus negative-guard presence AB-5..AB-7 (PKG-9,
+  VIS-CLASS-MESH, FF-3/FF-9). Golden estate: 46 classes / 181 files,
+  ABSENCE: PASS exit 0; dark trees in t.TempDir() only;
+  `TestAbsenceStemListDiscipline` guards the stem list.
+- **WP-B (GAP-3/HR-3)** — discovery-chain verification: DCV-1..DCV-7 walk
+  the real DM-1 chain (ADR-0146) against the real estate: governance filter
+  (mesh seed denied, content-free), scope gate, monotonic narrowing +
+  append-only re-execution collision (DCV-3), Step-5 seam handoff, Step-6
+  typed FF-4-only failures (FR-CAN-1), Layer-A refusal ⇒ invisibility,
+  visibility-without-discovery. Honest negatives (a)-(d) recorded and
+  routed, not fixed (fixing would be new architecture).
+- **WP-C (GAP-4/HR-4)** — DM-9 access alignment: ACA-1..ACA-6. Proposes-
+  never-grants; content-free denials; governance-first grant-vocabulary
+  scan over five access surfaces (scoped; legitimate occurrences elsewhere
+  enumerated); designation ≠ grant (reflective outcome-field scan);
+  reference minimality ({Class, ID}); observational evaluation. Negatives
+  (c)/(d) shared with WP-B.
+- **WP-D (GAP-5/HR-5)** — C-12 implementation-grade fidelity contract:
+  contract document `docs/fidelity/c12-fidelity-contract.md` (FID-1..6),
+  `internal/fidelity` validator + `cmd/fidelitycheck` CLI + FV-1..FV-5
+  integration corpus + unit dark paths. Closed six-class walk scope
+  machine-verified against register and generated contracts (FID-6);
+  evidence-path resolution floor with typed orphan findings (FID-1);
+  designation references counted, never existence-checked (FID-2 — phantom
+  fixture targets legitimate); Provenance presence derived reflectively
+  from the generated layer (FID-3 — binds exactly ECOS-UNDERSTANDING and
+  ECOS-REEVAL; FF classes declare none); trust carriage scan mirroring the
+  closed V-4/INV-8-8 vocabulary (FID-4); append-only carried by admission
+  discipline, proven by DCV-3 (FID-5). Golden chain through real
+  admission: 6 classes / 6 records / 8 references / 10 checks PASS, CLI
+  exit 0; dark orphan + admission-bypass injections fail closed (FID-WALK);
+  dark stores destroyed, real estate untouched.
+- **Discipline gates** (logs in Tranche-13 results dir,
+  `ECOS-F-13-2-*.log`): registergen -verify PASS (empty diff);
+  behaviourgen -verify PASS (empty diff, 0 orphans); `go test ./tests/
+  -count=1` ok; `go vet ./...` clean; `go build ./...` clean; gofmt clean.
+  **RC-11 NOT TRIGGERED** — all changes additive, zero store/admission
+  semantics change; rationale recorded (d5 §5).
+- **Deliverables filed** in this directory: d1..d6 + execution record, all
+  REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-13-2-REVIEW-01.
+- **Next eligible Authority activity**: **AUTHORITY-ECOS-F-13-2-REVIEW-01**;
+  subject to outcome, ECOS-F:13 Certification Assembly. Not self-reviewed.
