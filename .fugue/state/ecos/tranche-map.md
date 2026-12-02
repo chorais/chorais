@@ -8709,6 +8709,44 @@ Realisation** OPENED under **AUTHORITY-ECOS-F-14-OPENING-COMMISSION-01**
 - Thirteen standing pauses UNLIFTED; Register Revision 14 unchanged;
   no D-3 activation; ADR-0145..0150 untouched.
 
+## 2026-12-02 — AUTHORITY-ECOS-F-14-4-REVIEW-DISPOSITION-01 + AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01
+
+- **AUTHORITY-ECOS-F-14-4-REVIEW-DISPOSITION-01 received** (filed
+  verbatim): disposition of the F:14:4 review — **PASS WITH
+  CONDITIONS**; WTW-10 adopted in full; **WTW-10 OPTION A SELECTED**
+  (F:14 may close without full Understanding Layer realisation subject
+  to closure review; Understanding Layer becomes F:15 scope).
+  Conditions: COND-A PSU-004 routed (non-blocking F:14 / blocking for
+  multi-actor platform); COND-B F:15 boundary adopted; COND-C tracking
+  continuity (WTW-1..5, WTW-9, WTW-10 — no silent closure); COND-D
+  release positioning adopted.
+- **Preservation grant executed** (disposition §6): six F:14:4 acts +
+  F14-D4-D11 + F14-D4-D12 + state propagation preserved in chorais
+  (`ECOS-F-14-4 review disposition and understanding boundary
+  determination`). WS-14-C act set/execution record, F:14:4 d1..d10 +
+  execution record + review report, DS act/deliverables/execution
+  record/review report, and the lattice F:14:4/DS evidence estate
+  remain UNCOMMITTED pending grants.
+- **AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01 received and executed**:
+  DS review report filed (RECOMMENDATION ONLY) — SRQ-1..7 YES (SRQ-7
+  with conditions); Sections A–E PASS (E with conditions); findings
+  DS-RV-1 (MAJOR routing: G-1 destination — recommended F:15), DS-RV-2
+  (MINOR routing: G-3/G-5/G-7 confirmations), DS-RV-3/DS-RV-4
+  Informational; recommended **PASS WITH CONDITIONS** (COND-DS-A..D).
+- **Tranche posture**: **ECOS-F:14 OPEN · IMPLEMENTATION (WS-14-A
+  COMPLETE · ACCEPTED — WS-14-B COMPLETE · ACCEPTED — WS-14-C EXECUTED ·
+  IMPLEMENTATION PRESERVED — F:14:4 VALIDATION COMPLETE · REVIEW
+  DISPOSITIONED PASS WITH CONDITIONS · WTW-10 OPTION A — DS CORPUS
+  EXECUTED · DS REVIEW RECOMMENDATION PENDING)** (supersedes the
+  WS-14-B-accepted posture). Next expected: DS review disposition; F:14
+  closure activities per Option A; F:15 opening commission (scope
+  evidence-complete).
+- INDEX refresh 161 issued (refresh 159/160 were claimed by prior
+  entries but never materialised as INDEX log entries — gap disclosed
+  losslessly in refresh 161).
+- Thirteen standing pauses UNLIFTED; Register Revision 14 unchanged;
+  no D-3 activation; ADR-0145..0150 untouched.
+
 ---
 
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*

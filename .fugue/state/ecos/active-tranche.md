@@ -230,3 +230,52 @@ signals beyond the recorded charter gap and the routed decision.
   unexecuted; next expected output is the WS-14-C execution report.
 - Thirteen standing pauses remain UNLIFTED; Register Revision 14
   unchanged; no D-3 activation; ADR-0145..0150 untouched.
+
+## Status Update — 2026-12-02 (F:14:4 review dispositioned; WTW-10 Option A selected; DS review executed — recommendation pending)
+
+- **AUTHORITY-ECOS-F-14-4-REVIEW-DISPOSITION-01 received and filed
+  verbatim**: disposition of AUTHORITY-ECOS-F-14-4-REVIEW-01 — **PASS
+  WITH CONDITIONS**; all review conclusions accepted; adopted answer:
+  YES on the substrate, NOT YET on the interpretive layer; WTW-10
+  adopted in full (A/B/C confirmed).
+- **WTW-10 OPTION A SELECTED** (disposition §4): F:14 may close without
+  full Understanding Layer realisation provided closure review confirms
+  all F:14 obligations are otherwise met; the Understanding Layer
+  becomes F:15 realisation scope, not an F:14 closure blocker.
+- **Conditions adopted**: COND-A — PSU-004 a real divergence,
+  NON-BLOCKING for F:14, BLOCKING for a future multi-actor
+  understanding platform, tracked until commissioned or dispositioned;
+  COND-B — F:15 candidate boundary adopted as provisional opening scope
+  (ten WTW-10-B domains, amendable by subsequent act); COND-C —
+  WTW-1..5, WTW-9, WTW-10 remain active, no silent closure; COND-D —
+  release positioning adopted: "Lattice 1.0 Infrastructure is
+  substantially realised. Lattice Understanding is defined but not yet
+  behaviourally realised."
+- **Preservation grant executed** (disposition §6): six F:14:4 acts +
+  F14-D4-D11 + F14-D4-D12 + state propagation preserved in chorais
+  (`ECOS-F-14-4 review disposition and understanding boundary
+  determination`). WS-14-C act set + execution record, F:14:4 d1..d10 +
+  execution record + review report, DS commission act + DS d1..d10 + DS
+  execution record + DS review report, and the lattice F:14:4/DS
+  evidence estate remain UNCOMMITTED pending grants.
+- **AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01 received and executed**:
+  DS review report filed (RECOMMENDATION ONLY — INEFFECTIVE UNTIL
+  AUTHORITY DISPOSITION). SRQ-1..7 YES (SRQ-7 with conditions);
+  Sections A–E PASS (E with conditions); findings DS-RV-1 (MAJOR
+  routing: G-1 destination — recommended F:15), DS-RV-2 (MINOR routing:
+  G-3/G-5/G-7 posture confirmations), DS-RV-3/DS-RV-4 Informational;
+  recommended disposition: **PASS WITH CONDITIONS** (COND-DS-A..D).
+- **Tranche posture**: **OPEN · IMPLEMENTATION (WS-14-A COMPLETE ·
+  ACCEPTED — WS-14-B COMPLETE · ACCEPTED — WS-14-C EXECUTED ·
+  IMPLEMENTATION PRESERVED — F:14:4 VALIDATION COMPLETE · REVIEW
+  DISPOSITIONED PASS WITH CONDITIONS · WTW-10 OPTION A — DS CORPUS
+  EXECUTED · DS REVIEW RECOMMENDATION PENDING)** (supersedes the
+  WS-14-B-accepted posture). Next expected outputs: DS review
+  disposition; F:14 closure activities per Option A (EC-14 assessment
+  through the WTW-10 boundary; COND-D release positioning); F:15
+  opening commission (scope evidence-complete).
+- INDEX reconciliation: refresh 159/160 were claimed by prior entries
+  but never materialised as INDEX log entries; this write point is
+  issued as refresh 161 with the gap disclosed losslessly.
+- Thirteen standing pauses remain UNLIFTED; Register Revision 14
+  unchanged; no D-3 activation; ADR-0145..0150 untouched.

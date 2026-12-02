@@ -493,3 +493,90 @@ Recognised but non-mandatory work (never closure obligations):
   execution record, 2B specification and state propagation only).
 - Thirteen standing pauses remain UNLIFTED; Register Revision 14
   unchanged; no D-3 activation; ADR-0145..0150 untouched.
+
+## Dated Record — 2026-12-02 — WS-14-C executed; F:14:4 commission, DECISION-01 and ADDENDA-01..03 executed (D11/D12, WTW-1..10); DS corpus executed; REVIEW-01 executed; DISPOSITION-01 received (PASS WITH CONDITIONS · WTW-10 OPTION A); DS-REVIEW-01 executed (recommendation pending)
+
+Consolidated DECOR record for the post-WS-14-B span (details per the
+session-log entries of 2026-12-02; artefacts filed in the tranche
+records directory; part of this span was uncommitted at the time of
+execution and is preserved under the DISPOSITION-01 §6 grant where
+listed):
+
+- **WS-14-C executed** (AUTHORITY-ECOS-F-14-3-COMMISSION-01 + Addenda
+  01..05 + F14-3B-COMMISSION-01): execution record
+  `ECOS-F-14-3-execution-record.md` filed; CLI estate, provider
+  configuration (Filesystem/SQLite/Postgres), object lifecycle
+  (assertion/perspective/lens/engram), import/export, operator
+  workflows and multi-provider verification delivered; E2E scenarios
+  A/B/C executed. Implementation estate preserved under the WS-14-C
+  implementation-preservation grant as lattice `4cc637f` (`ECOS-F-14-3
+  CLI and operability implementation`).
+- **ECOS-F:14:4 executed** (AUTHORITY-ECOS-F-14-4-COMMISSION-01,
+  tranche-level validation): deliverables F14-D4-D1..D10 filed (ADR
+  Claim Matrix — 152 claims; Shared Understanding Matrix — 47 concepts;
+  Platform Decision Matrix; Implementation Architecture Matrix;
+  Chorais Integration Assessment; Authentication & Authority
+  Assessment; demonstration suites; Knowledge Evolution Demonstration;
+  Capability Coverage Matrix; Walk-The-Walk Report). Findings WTW-1..8
+  recorded; WTW-9 NOT PRESENT IN RECORD (numbering gap, honestly
+  recorded).
+- **AUTHORITY-ECOS-F-14-4-DECISION-01 executed**: Understanding Layer
+  determined intended but not fully realised in F:14 (AD-14-UL-1..3;
+  F:15 provisional boundary established); Engram definition clarified
+  (AD-14-ENGRAM-1/2); Understanding defined in three forms (UD-1..3);
+  deliverable F14-D4-D11 Understanding Capability Matrix produced and
+  filed (ground-truth verified in-repo).
+- **AUTHORITY-ECOS-F-14-4-ADDENDUM-01/02 executed**: interpretive-layer
+  determinations (IL-1..5) recorded; F14-D4-D12 Interpretive Behaviour
+  Matrix produced and filed — central finding: **no understanding
+  concept currently changes any behaviour**; only authority/
+  classification, estate state and the discovery mechanism do.
+- **AUTHORITY-ECOS-F-14-4-ADDENDUM-03 received**: **WTW-10** recorded
+  (MAJOR, programme-shaping) — Infrastructure/Interpretation Boundary
+  Confirmed; WTW-10-A/B/C determinations; closure via Option A or
+  Option B reserved to the Authority; execution-record addendum filed
+  with recommendation-support answers to WTW-10-R1..R4.
+- **Canonical Scenario Corpus executed** (AUTHORITY-ECOS-F-14-D-
+  SCENARIOS-COMMISSION-01): F14-DS-D1..D10 + execution record filed;
+  LS-1..LS-7 executed in Modes A/B/C (Mode A 7/7 PASS; Mode B 97
+  commands, 3 intended honest failures NOTE-bannered); honest-gap
+  register G-1..G-10 recorded — headline **G-1: discovery is
+  perspective-invariant (SP-7 not met)**; aha moments classified
+  DEMONSTRATED / PARTIAL / NOT YET DEMONSTRABLE per the truth-first
+  standing instruction.
+- **AUTHORITY-ECOS-F-14-4-REVIEW-01 executed**: report filed
+  (RECOMMENDATION ONLY) — YES on infrastructure, NOT YET on
+  interpretation; class of system: Infrastructure Substrate with a
+  defined but behaviourally unrealised Understanding Layer; WTW-1..8
+  and 10 CONFIRMED; PSU-004 NON-BLOCKING — ROUTED; **recommended PASS
+  WITH CONDITIONS** (COND-A..D).
+- **AUTHORITY-ECOS-F-14-4-REVIEW-DISPOSITION-01 received (2026-12-02)**:
+  **PASS WITH CONDITIONS** accepted in full; WTW-10 adopted; **Option A
+  selected** (F:14 may close without full Understanding Layer
+  realisation, subject to closure review; Understanding Layer becomes
+  F:15 scope); COND-A PSU-004 routed (non-blocking F:14, blocking for
+  multi-actor platform); COND-B F:15 boundary adopted; COND-C tracking
+  continuity (WTW-1..5, WTW-9, WTW-10 active — no silent closure);
+  COND-D release positioning adopted. §6 preservation grant executed
+  (six acts + D11 + D12 + state propagation; chorais commit
+  `ECOS-F-14-4 review disposition and understanding boundary
+  determination`). INDEX reconciliation disclosure: refresh 159/160
+  were claimed by prior entries but never materialised as INDEX log
+  entries; this write point is refresh 161.
+- **AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01 received and executed**:
+  report filed (RECOMMENDATION ONLY) — SRQ-1..7 YES (SRQ-7 with
+  conditions); Sections A–E PASS (E with conditions); findings DS-RV-1
+  (MAJOR routing: G-1 destination — recommended F:15), DS-RV-2 (MINOR
+  routing: G-3/G-5/G-7 posture confirmations), DS-RV-3/DS-RV-4
+  (Informational); **recommended PASS WITH CONDITIONS** (COND-DS-A..D).
+  Disposition reserved to the Authority.
+- Tranche posture: **OPEN · IMPLEMENTATION (WS-14-A COMPLETE · ACCEPTED
+  — WS-14-B COMPLETE · ACCEPTED — WS-14-C EXECUTED · IMPLEMENTATION
+  PRESERVED — F:14:4 VALIDATION COMPLETE · REVIEW DISPOSITIONED PASS
+  WITH CONDITIONS · WTW-10 OPTION A — DS CORPUS EXECUTED · DS REVIEW
+  RECOMMENDATION PENDING)**. Next expected outputs: DS review
+  disposition; F:14 closure activities per Option A (EC-14 assessment
+  through the WTW-10 boundary; COND-D release positioning); F:15
+  opening commission (scope evidence-complete).
+- Thirteen standing pauses remain UNLIFTED; Register Revision 14
+  unchanged; no D-3 activation; ADR-0145..0150 untouched.

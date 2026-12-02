@@ -516,3 +516,544 @@ Authority grant is required (WS-14-A pattern).
 
 **Next expected output**: the WS-14-C (CLI & Human Testing) execution
 report. No further chartering activities.
+
+## Session entry — WS-14-C executed, execution record filed (2026-12-02)
+
+**Event**: WS-14-C (CLI & Human Testing Realisation) executed to
+completion against the preserved WS-14-B baseline (lattice HEAD
+`b9f5ee8`, Register Revision 14, clean tree). Execution record filed:
+`ECOS-F-14-3-execution-record.md` — **REVIEW-READY — INEFFECTIVE UNTIL
+AUTHORITY-ECOS-F-14-3-REVIEW-01**.
+
+**Delivered** (all uncommitted, review-ready): `cmd/lattice/lifecycle.go`
++ `lifecycle_test.go` (assertion/perspective/lens/engram family
+lifecycles: create/show/query/list/update/retire/verify),
+`cmd/lattice/provider.go` (provider list/use/show/verify),
+`cmd/lattice/operator.go` + `operator_test.go` (BL-X-6/7/8 operator
+families: discover/lookup/trace/verify/inspect/explain/validate/audit/
+diagnostics/doctor/status), `internal/operator/` (config/craft/
+exportimport/session), `tests/endtoend_test.go` (three-provider E2E
+incl. E2E-8b addressing chain and E2E-11 audit/validate/diagnostics
+delegates) and `tests/lifecycle_integration_test.go` (behavioural
+equivalence, registry integration, import discoverability).
+
+**Gates — ALL PASS** (`tests/results/.../ECOS-F-14-3-*.log`, all paired
+`.exit` = 0): build, vet, gofmt (F14-R-2 pre-existing posture only),
+test (36 packages ok, 0 FAIL), registergen `-verify` (empty diff),
+behaviourgen `-verify` (empty diff, 0 orphans), provider verification
+(3 E2E scenarios), object lifecycle (equivalence + registry-integration
++ import-discoverability), lifecycle CLI corpus (58 PASS), operator
+surface corpus (10 PASS). **RC-11 NOT TRIGGERED** (`git diff HEAD --
+internal/store` empty).
+
+**ADDENDUM-05 canonical demonstration**: operator workflow executed as
+three scenario transcripts (A filesystem, B sqlite, C postgres ephemeral
+database `ws14c_workflow_c`) — **66 commands, 66/66 exit 0**, identical
+behavioural sequence per provider (create → query → resolve → export →
+retire → import → verify + operator families on fresh estates).
+
+**Governance**: no ADR-0145..0150 touched; Register Revision 14
+preserved; no D-3 activation; no pause lifted; ADDENDUM-02 scope
+boundaries respected; BL-X-5 federation remains the accepted F14-R-1
+structural absence.
+
+**Routed for Authority disposition** (§11 of the execution record):
+import-semantics confirmation (PRE-EXISTING-IDENTICAL / ET-1 posture),
+B-7 export coverage posture (certified FA-ASSERTION/FA-COLLECTION
+coverage only), carried F14-B-R1 knowledge-family designation routing,
+independent human-operator-feedback posture.
+
+**State**: no state propagation performed (tranche-map/DECOR/INDEX are
+preservation-grant scope); no commits executed — both repositories
+await Authority grants. The chorais working tree now carries the
+WS-14-C act set, execution record and this session-log entry
+(uncommitted, review-ready); the pre-existing root scratch files
+(AUDIT_SUMMARY.txt, _diag_golden.py, activate.sh and similar) remain
+excluded from any future commit.
+
+**Next expected Authority act**: AUTHORITY-ECOS-F-14-3-REVIEW-01.
+
+---
+
+## WS-14-D — 2026-12-02 — ECOS-F:14:4 — Walk-The-Walk Validation
+
+**Commission executed**: AUTHORITY-ECOS-F-14-4-COMMISSION-01 (Lattice 1.0
+Integration, Understanding and Capability Validation). No implementation
+work; tranche-level validation against the full programme intent record
+(ADR-0145..0150, shared-understanding/, implementation-architecture/,
+platform-decisions/, feasibility report). Standing instruction "optimise for
+truth" honoured: negative findings recorded against the interest of smooth
+F:14 closure.
+
+**Corpus reconciliation** (four matrices, deliverables D1–D4): 152 ADR
+claims — 78 IMPLEMENTED / 22 PARTIAL / 2 MISSING (mesh machinery,
+authorised under F14-ARCH-1 Option B; reservation gate + machine-verified
+absence) / 0 DRIFTED / 47 N/A-DEF. 47 shared-understanding concepts — 12
+IMPLEMENTED / 15 PARTIAL / 8 MISSING / 3 DRIFTED (collections containment,
+corpus nomenclature, stale deferral notes). 8 platform decisions — 7 match,
+**PSU-004 DIVERGED** (anonymous record mutation: `store.Persist(document
+[]byte)` bytes-only, no identity on `CreateRequest`, placeholder
+Attribution/Provenance at `craft.go` L192-196/L296-300; admin AUTH-1..9
+covers 14 admin actions only). IA-01..IA-09 — IA-05 strongest EXEC flag
+confirmed (echo demonstrator `cmd/understanding/main.go` only); IA-01
+concurrency remainder (WP-04 envelope supersedes IA-01 §4); IA-06 not
+started/superseded; IA-09 incomplete. Feasibility report confirmed on
+substance; Python-first and DF-A superseded; "trust vestigial" drifted
+upward.
+
+**Scenario execution** (SM-14-D-1..7, fresh filesystem estate
+`/tmp/ws14d/estate`, lattice HEAD `4cc637f`, Register Revision 14; transcript
+`lattice/tests/results/ECOS/ECOS-F/Tranche-14-Lattice-1-0-Implementation-Realisation/ECOS-F-14-4-scenarios.log`,
+per-command `[exit N]`, negatives retained):
+
+- D-1 POSITIVE: operator signal → assertion → show → discover → verify;
+  disclosure that no Signal record class exists (IR-1).
+- D-2 NEGATIVE (influence): ordering digest **identical**
+  `81e3efba1bf7…307f` before/after perspective creation; perspective content
+  B-7 DENIED on the VG-2 fail-closed plane while record ACTIVE.
+- D-3 NEGATIVE (differential): no lens input surface on discover;
+  FA-PERSPECTIVE/FA-LENS scopes outside the ratified discovery scope set
+  (ECOS-F:6 content-free denial) plus B-7 denial; `lattice resolve` does not
+  exist (usage refusal captured).
+- D-4 PARTIAL: understanding echo demonstrator PASS (13 evidence items,
+  TRUST at-use, REPLAY digest match, "authority conferred: zero"); engram
+  created/addressed/verified but content VISIBILITY-DENIED; UE link
+  placeholder `fa-understanding-event-000` disclosed.
+- D-5 POSITIVE (assertion class): UPS-2 successor chain, registry tip
+  authority, lineage-carrying document; UPS-9 typed refusals bound evolution
+  to the assertion class.
+- D-6 PARTIAL: CLI operator surface is the only realised Chorais↔Lattice
+  boundary; no programmatic client/service surface (no net/http).
+- D-7 SURROGATE (disclosed): roles absent; classification-driven differential
+  executed instead — Mesh-classified assertion admitted via registry envelope,
+  then located-but-VISIBILITY-DENIED; denials counted content-free;
+  `plugins://` → NO-AUTHORITY.
+
+**Corroborating gates** (`ECOS-F-14-4-corroborating-gates.log`):
+absencecheck PASS (AB-1..AB-7); fidelitycheck PASS (0 claim-class records
+walked in the scenario estate — FF-*/ECOS-* classes absent by design;
+non-vacuity proven by the F:14-3 gate estate; disclosed); audit / validate /
+diagnostics / doctor ALL PASS over the live estate (DT-6 single authority
+domain, 45 declared classes covered, 21 active addressable records).
+
+**Deliverables filed** (tranche dir, all REVIEW-READY — INEFFECTIVE UNTIL
+AUTHORITY-ECOS-F-14-4-REVIEW-01): ECOS-F-14-4-d1-adr-claim-matrix.md,
+d2-shared-understanding-matrix.md, d3-platform-decision-matrix.md,
+d4-implementation-architecture-matrix.md, d5-chorais-integration-assessment.md,
+d6-authentication-authority-assessment.md, d7-shared-understanding-demonstration-suite.md,
+d8-knowledge-evolution-demonstration.md, d9-capability-coverage-matrix.md,
+d10-lattice-walk-the-walk-report.md, plus ECOS-F-14-4-execution-record.md.
+
+**Findings routed for Authority disposition** (execution record §5):
+WTW-1 Major (understanding layer non-operational — perspective influence,
+lens execution, engram production, maturity, re-evaluation); WTW-2 Major
+(PSU-004 divergence — anonymous mutation, no identity/roles/permissions);
+WTW-3 Moderate (VG-2 content-withholding posture confirmation); WTW-4
+Moderate (discovery scope set excludes FA-PERSPECTIVE/FA-LENS; no DM-6
+"Everything" scope); WTW-5 Moderate (programmatic integration surface
+absent); WTW-6 Minor (documentation/register refresh); WTW-7 Informational
+(mesh authorised-absence); WTW-8 Minor (IA-05 demonstrator, folded into
+WTW-1). No Critical findings; no conformance defects; no F:13 outcome
+contradicted.
+
+**AC-D-10 answer delivered**: Can Lattice walk the walk? — YES on the
+substrate (records/registries/addressing/topology/discovery/lifecycle/
+verification, executable and fail-closed); NOT YET on the understanding
+layer it was built to serve; gap bounded, evidenced by exit codes, traceable
+to one capability cluster plus one decision divergence.
+
+**Governance**: ADR-0145..0150 untouched; D-3 unactivated; no pause lifted;
+Register Revision 14 in force; no commits in either repo — no preservation
+grant outstanding; chorais working tree carries the act set, deliverables,
+execution record and this session-log entry (uncommitted); lattice working
+tree carries the two results logs (uncommitted). The pre-existing chorais
+root scratch files remain excluded from any future commit.
+
+**Next expected Authority act**: AUTHORITY-ECOS-F-14-4-REVIEW-01.
+
+## WS-14-DS — 2026-12-02 — ECOS-F:14 — Canonical Scenario Corpus Executed, Review-Ready
+
+**Commission executed**: AUTHORITY-ECOS-F-14-D-SCENARIOS-COMMISSION-01
+(Canonical Lattice Scenarios, Demonstrations and Validation Corpus). Ran
+alongside the pending F:14:4 review — its findings (WTW-1..WTW-8) were
+treated as established context, not re-derived. Standing instruction
+"optimise for truth, not completion" honoured throughout.
+
+**Scenario corpus authored and executed** (LS-1..LS-7, all three modes,
+fresh estates `/tmp/ws14ds/ls1..ls7`, lattice HEAD `4cc637f`, Register
+Revision 14):
+
+- Mode B: driver + transcript `ECOS-F-14-DS-scenarios.sh` / `.log`
+  (results dir `Tranche-14-Lattice-1-0-Implementation-Realisation/`) —
+  97 commands, 94 exit-0, 3 intended honest failures each NOTE-bannered
+  (LS-2 post-retirement discovery fail-closed "estate inconsistency";
+  LS-5 UPS-9 refusal; LS-6 IR-1 Signal refusal). SP-7 invariance digests:
+  LS-1 `9d8dd600…412e0`, LS-3 `e929d81a…bbd73b`, LS-7 `4c12e5f7…d1047b`
+  — each pair identical before/after perspectives.
+- Mode A: `lattice/tests/scenarios_test.go` TestLS1..TestLS7 — 7/7 PASS
+  (`ECOS-F-14-DS-modeA-tests.log`); each test asserts working behaviour
+  AND the honest gap (digest invariance, fail-closed chain error, UPS-9,
+  IR-1) so future changes cannot mask the recorded behaviours.
+- Mode C: runbooks R-1..R-7 in D3.
+- Corroborating gates: `go test ./...` 36 packages ok; vet/build clean;
+  gofmt shows only the two pre-existing drift files (untouched)
+  (`ECOS-F-14-DS-corroborating-gates.log`). Understanding demonstrator
+  evidence preserved at `ECOS-F-14-DS-understanding-evidence/`.
+
+**Deliverables filed** (chorais tranche dir, additive, uncommitted):
+ECOS-F-14-DS-d1-scenario-corpus.md (incl. honest-gap register G-1..G-10,
+per-scenario §6 validation matrices + §9 reconciliation tables, SP-1..SP-10
+coverage) through d10-aha-moment-user-walkthroughs.md (W-1..W-7 aha-moment
+walkthroughs with DEMONSTRATED / PARTIAL / NOT YET DEMONSTRABLE statuses
+mirroring D1 §5), plus ECOS-F-14-DS-execution-record.md. All carry status
+line "REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01".
+
+**Honest-gap register** (defined D1 §4, routed not fixed): G-1 discovery
+perspective-invariant (SP-7 NOT met — digest-proven; FA-PERSPECTIVE/FA-LENS
+outside ratified discovery scope set); G-2 understanding→engram production
+is operator craft (placeholder `fa-understanding-event-000`); G-3 retired
+content withheld + post-retirement discovery fail-closed; G-4 no Signal
+class (IR-1); G-5 confidence recorded but not retrieval-selective; G-6
+evolution realised for assertions only (UPS-9); G-7 perspective/lens/
+engram content withheld on all CLI surfaces (B-7); G-8 no roles/permissions
+(classification-driven only); G-9 anonymous mutation (PSU-004, carried
+forward from F:14:4 d6); G-10 successor-id derive-from-tip (`ls5-hypothesis-2-2`),
+disclosed uncorrected.
+
+**Aha-moment posture** (D10): substrate aha moments demonstrated
+(disagreement preserved, truth not overwritten, lineage remembers, coexisting
+definitions, explainable evolution); interpretive-layer aha moments NOT YET
+DEMONSTRABLE (perspective influence, evidence weighting, engram production,
+retired-content retrieval) and stated as such in operator-facing terms.
+
+**Routing recommendations to Authority**: G-1, G-5, G-7 require future
+Authority disposition (perspective-scoped discovery, confidence-selective
+retrieval, content-visibility posture) — align with WTW-1/WTW-3/WTW-4.
+Per commission §9, SP-7 cannot be satisfied as written by the current
+implementation and is recorded as a gap, not massaged into a pass.
+
+**Governance**: no implementation change; no new registry family; no
+architecture determination; no D-3 activation; no pause lifted;
+ADR-0145..0150 untouched; Register Revision 14 in force. No commits in
+either repo — no preservation grant outstanding. Chorais working tree
+carries D1..D10 + execution record + this entry (uncommitted); lattice
+working tree carries the evidence logs and `tests/scenarios_test.go`
+(uncommitted). Chorais scratch files remain excluded from any future
+commit.
+
+**Next expected Authority act**: AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01
+(alongside the still-pending AUTHORITY-ECOS-F-14-4-REVIEW-01).
+
+## WS-14-D — 2026-12-02 — ECOS-F:14:4 — AUTHORITY-ECOS-F-14-4-DECISION-01 received and executed
+
+**Authority determination received** (filed verbatim as
+`AUTHORITY-ECOS-F-14-4-DECISION-01.md`, working tree): Understanding Layer
+intended but not fully realised in F:14 (AD-14-UL-1); F:14 boundary fixed
+at infrastructure realisation (AD-14-UL-2); provisional F:15 thematic
+boundary "Understanding Layer Realisation" established (AD-14-UL-3);
+authoritative Engram definition established (AD-14-ENGRAM-1/2 — persisted
+memory artefact of an understanding process, not a generic record type;
+current implementation partial realisation); Understanding defined in
+three simultaneous forms — artefact, process, evolution (UD-1..UD-3);
+F:14 Closure ≠ Lattice Programme Completion (AD §7).
+
+**Requested deliverable produced**: F14-D4-D11 Understanding Capability
+Matrix (`F14-D4-D11-understanding-capability-matrix.md`, tranche dir,
+working tree). Structure per AD §5: Capability × Defined/Stored/Addressable/
+Discoverable/Executable/Evolvable; mandatory rows Assertion, Perspective,
+Lens, Understanding, Engram, Relationship, Derived Assertion, Confidence,
+Discovery Request, Re-Evaluation Session — plus one additional row
+(FA-UNDERSTANDING-EVENT). Status values IMPLEMENTED/PARTIAL/MISSING/
+DEFERRED; DEFERRED used only for capabilities explicitly named in the
+AD-14-UL-3 F:15 boundary; every cell cites executable evidence
+(contracts line anchors, CLI transcripts, digests, typed refusals,
+TestLS* assertions, demonstrator run lines).
+
+**Matrix ground-truth verification performed in-repo before writing**:
+all FA-*/FF-*/FD-*/ECOS-UNDERSTANDING classes confirmed `status:
+field-level-implemented, generation: active` under Register Revision 14;
+FA-ENGRAM field surface read against AD-14-ENGRAM-1 (covers Source
+Assertions/Relationships/Perspectives/Prior Engrams/Understanding Outputs/
+Provenance/Confidence; does NOT cover Derived Assertions, Lenses, Evidence
+References as engram fields); `cmd/understanding` confirmed to ADMIT and
+INSPECT a real ECOS-UNDERSTANDING artefact through the certified admission
+pipeline with trust-at-use and replay — production reasoning remains an
+echo producer (IA-05); placeholder `fa-understanding-event-000` confirmed
+at `internal/operator/craft.go:296`. One citation corrected post-write
+(fd-discovery-exchange.yaml:1195).
+
+**UCM answers** (matrix §3): storable = assertions (full lifecycle, three
+providers), perspectives/lenses/engrams as records, typed relationships,
+confidence values, discovery requests, ECOS-UNDERSTANDING via the
+demonstration path; executable = record lifecycle, DM-1 chain end-to-end
+(fail-closed), registry operations, understanding admit/retrieve/resolve/
+trust/replay (echo); evolvable = assertions only (UPS-2; confidence rides
+succession); infrastructure-only = the whole AD-14-UL-2 substrate —
+understanding concepts exist as infrastructure objects while interpretive
+behaviour is absent/deferred; F:15 boundary = exactly the DEFERRED cells,
+matching AD-14-UL-3 item-for-item.
+
+**Governance**: no implementation change; no new registry family; no
+architecture determination; no D-3 activation; no pause lifted;
+ADR-0145..0150 untouched; Register Revision 14 in force. No commits in
+either repo — no preservation grant outstanding. Chorais working tree
+carries the decision act + F14-D4-D11 + this entry (uncommitted). Both
+reviews (F:14:4 and F:14-DS) remain pending; F14-D4-D11 is now a
+prerequisite artefact for any F:14 closure recommendation or F:15 opening
+commission per AD §8.
+
+**Next expected Authority acts**: AUTHORITY-ECOS-F-14-4-REVIEW-01,
+AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01 — each now assessing its estate
+with F14-D4-D11 in the record.
+
+## WS-14-D — 2026-12-02 — ECOS-F:14:4 — ADDENDA-01/02 received; F14-D4-D12 produced
+
+**Authority addenda received** (filed verbatim, working tree):
+AUTHORITY-ECOS-F-14-4-ADDENDUM-01 (Interpretive Layer Determination,
+IL-1..IL-5 — perspectives/lenses/understanding/engrams currently exist as
+defined/stored/addressable artefacts rather than interpretive behaviour;
+confidence accepted as "infrastructure-complete but interpretively
+incomplete"; Stored Engram ≠ Realised Understanding Layer; F:14:4 review
+required to determine which concepts are infrastructure objects vs
+behavioural capabilities) and AUTHORITY-ECOS-F-14-4-ADDENDUM-02
+(requesting F14-D4-D12 Interpretive Behaviour Matrix as the companion to
+D11; D11+D12 together form the definitive F:14→F:15 bridge, prerequisite
+for any F:15 opening act).
+
+**Deliverable produced**: F14-D4-D12-interpretive-behaviour-matrix.md
+(tranche dir, working tree). All ten mandatory concepts plus two
+additional rows (Assertion, Classification/Visibility Gate). Columns:
+Retrieval/Discovery/Understanding/Evolution Effect; statuses
+IMPLEMENTED/PARTIAL/MISSING/DEFERRED with DEFERRED used only for
+AD-14-UL-3-routed capabilities; every entry cites executed evidence
+(digests, typed refusals, transcripts, demonstrator run lines, contract
+anchors). Per-row reconciliation (Programme Intent / Expected Behaviour /
+Realised Behaviour / Evidence / Disposition) sourced from the ADR,
+shared-understanding, platform-decisions and implementation-architecture
+corpora as reconciled in F:14:4 d1–d4, plus D11.
+
+**Central finding** (IBM answers): the concepts that change behaviour
+today are authority/classification (Standard delivers vs Mesh
+VISIBILITY-DENIED; content-free denial counting; NO-AUTHORITY), estate
+state (fail-closed post-retirement discovery), and the discovery-request
+mechanism itself — all infrastructure semantics. **No understanding
+concept yet changes any behaviour**: perspectives and lenses provably
+change nothing (identical ordering digests LS-1/3/7), confidence is
+invariant (G-5), engram content is withheld (B-7), the understanding path
+replays echo-pinned outputs, and re-evaluation sessions have never been
+materialised. IBM-5 names the storage-only constructs: perspectives,
+lenses, engram content plane, relationships (carried data), confidence
+(passive metadata per IL-3), derived assertions (structural fields only),
+FA-UNDERSTANDING-EVENT (placeholder), re-evaluation sessions.
+
+**Programme-intent sourcing**: ADR-0116 (assertions), ADR-0118 D-6
+(contradictions), ADR-0121 (perspectives and lenses), ADR-0122 D-5/D-6
+(engrams), ECOS-F:8:1 D-1 + AUTHORITY-ECOS-F-8-ARTEFACT-APPROVAL-01
+(understanding artefact), ADR-0140 D-6/ACA-09 (evolution/maturity/
+dissonance classes), ADR-0145/0146 (authority/visibility), RP-5/RP-6
+(trust at-use), PSU-004 divergence and the feasibility report's upward
+trust drift (F:14:4 d4) all cited in the reconciliation table.
+
+**Governance**: no implementation change; no new registry family; no
+architecture determination; no D-3 activation; no pause lifted;
+ADR-0145..0150 untouched; Register Revision 14 in force. No commits in
+either repo — no preservation grant outstanding. Chorais working tree
+carries ADDENDUM-01/02 + F14-D4-D12 + this entry (uncommitted). Both
+reviews (F:14:4 and F:14-DS) remain pending; F14-D4-D11 + F14-D4-D12 now
+jointly satisfy the AD-01/AD-02 bridge prerequisite for any future F:14
+closure recommendation or F:15 opening commission.
+
+**Next expected Authority acts**: AUTHORITY-ECOS-F-14-4-REVIEW-01 (now
+also carrying the AD-01 required determination — infrastructure objects
+vs behavioural capabilities — answerable from D11+D12) and
+AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01.
+
+## WS-14-D — 2026-12-02 — ECOS-F:14:4 — ADDENDUM-03 received; WTW-10 recorded
+
+**Authority addendum received** (filed verbatim, working tree):
+AUTHORITY-ECOS-F-14-4-ADDENDUM-03 — records **WTW-10 Infrastructure /
+Interpretation Boundary Confirmed** as an Authority-added tranche-level
+finding (MAJOR, programme-shaping), grounded in F14-D4-D11 (what exists)
+and F14-D4-D12 (what changes because it exists). Determinations:
+WTW-10-A infrastructure domains substantially realised (Registry,
+Addressing, Topology, Discovery, Resolution, Lifecycle, Verification,
+Provider Abstraction, CLI Operability, Object Addressability); WTW-10-B
+interpretive domains not yet substantially realised (Perspective
+Execution, Lens Execution, Interpretive Discovery, Understanding
+Generation, Understanding Services, Engram Production, Engram Maturity,
+Derived Assertions, Confidence-Aware Retrieval, Re-Evaluation);
+WTW-10-C adopts "Understanding Layer Defined but not Behaviourally
+Realised" and rejects "Understanding Layer Missing". WTW-10 is boundary
+discovery, not architectural/implementation failure; closure via Option A
+(F:14 Complete · F:15 Scope Boundary) or Option B (commission interpretive
+implementation) — reserved to the Authority. No additional implementation
+requested; "the existence of WTW-10 is a successful outcome of ECOS-F:14:4
+rather than a defect requiring remediation".
+
+**Execution-estate action**: additive dated addendum appended to
+ECOS-F-14-4-execution-record.md (original sections 1–10 unchanged;
+WTW-1..WTW-8 register preserved as filed) recording WTW-10 and providing
+recommendation-support answers to WTW-10-R1..R4 drawn verbatim from
+D11/D12 — clearly labelled as review-support, since R1..R4 are obligations
+of AUTHORITY-ECOS-F-14-4-REVIEW-01. R1/R2 match WTW-10-A/WTW-10-B
+item-for-item; R3 proposes all ten WTW-10-B items for F:15 (each a
+DEFERRED cell in D11/D12; Understanding Services folds under Understanding
+Generation); R4: Option A compatible with the realised baseline under
+AD-14-UL-2 and AD-01 §7, determination reserved to Authority.
+
+**Governance**: no implementation change; no new deliverable commissioned
+beyond the act's own record; no new registry family; no architecture
+determination; no D-3 activation; no pause lifted; ADR-0145..0150
+untouched; Register Revision 14 in force. No commits in either repo — no
+preservation grant outstanding. Chorais working tree carries ADDENDUM-03 +
+the execution-record addendum + this entry (uncommitted).
+
+**Next expected Authority acts**: AUTHORITY-ECOS-F-14-4-REVIEW-01 (now
+carrying the AD-01 required determination and the WTW-10-R1..R4 statements)
+and AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01.
+
+## WS-14-D — 2026-12-02 — ECOS-F:14:4 — REVIEW-01 executed; review report filed
+
+**Authority act received** (filed verbatim): AUTHORITY-ECOS-F-14-4-REVIEW-01
+— review execution authorised; outcome authority PASS / PASS WITH
+CONDITIONS / RETURN FOR AMENDMENT / REJECT; mandatory inputs D1–D12;
+checklist Sections A–E; required determination WTW-10-R1..R4 referencing
+AD-03 Option A/B; success criterion: determine what class of system
+Lattice currently is; reviewer to optimise for accuracy, evidence and
+honesty.
+
+**Review executed**; report filed as `ECOS-F-14-4-review-report.md`
+(REVIEW EXECUTED — RECOMMENDATION ONLY — INEFFECTIVE UNTIL AUTHORITY
+DISPOSITION). Key outcomes:
+
+- Answer to the Authority question: YES on infrastructure; NOT YET on
+  interpretation. Class of system (act §7): Infrastructure Substrate with
+  a defined but behaviourally unrealised Understanding Layer — not yet an
+  Understanding Platform; "Both" is design intent, not realised state.
+- Section A (infrastructure, 10 items incl. Resolution): PASS, item-for-item
+  evidence table.
+- Section B (understanding layer vs D11/D12): PASS as infrastructure
+  objects (Defined/Stored/Addressable); FAIL as behavioural capabilities
+  (Behavioural/Evolvable) — the two-sided result IS the WTW-10 boundary;
+  PARTIAL recorded where a binary would misrepresent (deviation from the
+  PASS/FAIL cell format disclosed per act §8).
+- Section C: WTW-1..8 CONFIRMED; WTW-10 CONFIRMED; **WTW-9 NOT PRESENT IN
+  RECORD** (zero occurrences across the tranche directory — numbering gap
+  recorded honestly as RV-1 Minor; no finding fabricated).
+- Section D: PSU-004 NON-BLOCKING — ROUTED (record-path identity not a
+  commissioned F:14 deliverable; zero ADR drift; divergence self-disclosed
+  in D3; explicit Authority disposition required, no silent closure).
+- Section E: WTW-10-A/B/C CONFIRMED.
+- R1: ten WTW-10-A domains; R2: ten WTW-10-B domains; R3: all ten for F:15
+  (matching AD-14-UL-3 item-for-item) plus routed additions (PSU-004
+  identity, roles/permissions posture, WTW-3/WTW-4 confirmations, IR-1
+  Signal class, G-3 retired-content plane, WTW-5 programmatic surface);
+  R4: Option A compatible subject to conditions.
+- Recommended disposition: **PASS WITH CONDITIONS** — COND-A (PSU-004
+  disposition), COND-B (Option A/B selection; F:15 boundary formalisation),
+  COND-C (tracking continuity incl. WTW-9 gap), COND-D (release-candidate
+  positioning must state infrastructure-realised / understanding-defined).
+- Review-level findings: RV-1 Minor (WTW-9 numbering gap), RV-2 Minor
+  (Understanding Services lacks a dedicated D11 row; folds under
+  Understanding Generation). No Critical findings.
+
+**Governance**: review is recommendation-only; no disposition created; no
+implementation change; no architecture determination; no D-3 activation;
+no pause lifted; ADR-0145..0150 untouched; Register Revision 14 in force.
+No commits in either repo — no preservation grant outstanding. Chorais
+working tree carries REVIEW-01 act + review report + this entry
+(uncommitted).
+
+**Next expected Authority act**: disposition of AUTHORITY-ECOS-F-14-4-REVIEW-01
+(alongside the still-pending AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01).
+
+## WS-14-D — 2026-12-02 — ECOS-F:14:4 — DISPOSITION-01 received; preservation executed; AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01 received and executed
+
+**Authority acts received** (filed verbatim, working tree):
+
+- **AUTHORITY-ECOS-F-14-4-REVIEW-DISPOSITION-01** — disposition of the
+  F:14:4 review: **PASS WITH CONDITIONS**; all review conclusions
+  accepted; answer adopted (YES on the substrate / NOT YET on the
+  interpretive layer); **WTW-10 adopted in full** (A/B/C confirmed);
+  **CONDA-A** PSU-004 accepted as a real divergence — NON-BLOCKING for
+  F:14, BLOCKING for a future multi-actor understanding platform,
+  tracked until commissioned or dispositioned; **COND-B** F:15
+  candidate boundary adopted as provisional opening scope (ten
+  WTW-10-B domains, amendable by subsequent act); **COND-C** tracking
+  continuity — WTW-1..5, WTW-9, WTW-10 remain active, no silent
+  closure; **COND-D** release positioning adopted ("Lattice 1.0
+  Infrastructure is substantially realised. Lattice Understanding is
+  defined but not yet behaviourally realised."); **§4 Option
+  Determination: WTW-10 OPTION A SELECTED** — F:14 may close without
+  full Understanding Layer realisation provided closure review confirms
+  all F:14 obligations otherwise met; the Understanding Layer becomes
+  F:15 realisation scope, not an F:14 closure blocker; programme
+  determination: the principal discovery of F:14 is the
+  infrastructure/interpretation boundary, a successful outcome.
+- **AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01** — the DS review
+  COMMISSIONED (SRQ-1..7; checklist Sections A–E; review report
+  required; dispositions PASS / PASS WITH CONDITIONS / RETURN FOR
+  AMENDMENT / REJECT).
+
+**Review executed** (AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01); report
+filed as `ECOS-F-14-DS-review-report.md` (REVIEW EXECUTED —
+RECOMMENDATION ONLY — INEFFECTIVE UNTIL AUTHORITY DISPOSITION). Key
+outcomes:
+
+- SRQ-1..SRQ-7 all answered YES (SRQ-7 subject to conditions); the
+  scenarios are corpus-grounded, the gap register G-1..G-10
+  executable-evidence-backed (digest pairs re-verified byte-identical
+  in the Mode B transcript; Mode A 7/7 PASS confirmed in the test log),
+  the aha-moment classifications honest (no walkthrough written as if
+  unrealised behaviour existed), and the corpus correctly exposes the
+  WTW-10 boundary at behavioural level.
+- Checklist Sections A–E: A PASS, B PASS, C PASS, D PASS, E PASS WITH
+  CONDITIONS.
+- Findings: DS-RV-1 MAJOR routing (SP-7/G-1 disposition destination —
+  recommended F:15 boundary); DS-RV-2 MINOR routing (G-3/G-5/G-7
+  posture confirmations requested); DS-RV-3 INFORMATIONAL endorsement
+  (Mode A suite recognised as gap-sentinel regression contract);
+  DS-RV-4 INFORMATIONAL accepted (LS-5 discovery-phase substitution,
+  disclosed).
+- Recommended disposition: **PASS WITH CONDITIONS** — COND-DS-A (G-1
+  routing destination confirmation), COND-DS-B (G-3/G-5/G-7 posture
+  confirmations), COND-DS-C (tests/scenarios_test.go recognised as
+  official regression corpus), COND-DS-D (derivatives must preserve
+  DEMONSTRATED / PARTIAL / NOT YET DEMONSTRABLE statuses, consistent
+  with COND-D release positioning).
+
+**Preservation grant executed** (DISPOSITION-01 §6, this commit): the six
+F:14:4 acts (REVIEW-01, REVIEW-DISPOSITION-01, DECISION-01,
+ADDENDUM-01/02/03) + F14-D4-D11 + F14-D4-D12 + state propagation
+(active-tranche Status Update, tranche-decor dated record, tranche-map
+dated entry, INDEX refresh 161, session-log) preserved in chorais as
+`ECOS-F-14-4 review disposition and understanding boundary determination`.
+NOT preserved under this grant (remains uncommitted, awaiting grants):
+the WS-14-C act set + execution record, the F:14:4 commission act +
+d1..d10 + execution record + review report, the DS commission act +
+DS d1..d10 + DS execution record + DS review report, and the lattice
+F:14:4/DS evidence estate (logs + tests/scenarios_test.go).
+
+**INDEX reconciliation disclosure**: prior session entries claimed
+INDEX refresh 159 (WS-14-A review) and refresh 160 (WS-14-B review),
+and the tranche map records "INDEX refresh 160 issued", but the
+INDEX's ECOS log entries were never materialised beyond refresh 158
+(the ECOS row content itself was amended). This write point is issued
+as **refresh 161** (avoiding collision with the claimed 159/160) and
+discloses the gap losslessly — no retroactive entries fabricated.
+
+**Governance**: dispositions are Authority-issued and recorded, not
+self-granted; the DS review is recommendation-only and ineffective
+until disposition. No implementation change; no new registry family;
+no architecture determination; no D-3 activation; no pause lifted;
+ADR-0145..0150 untouched; Register Revision 14 in force; thirteen
+standing pauses UNLIFTED. active-tranche.md/tranche-map.md updated
+under the explicit DISPOSITION-01 §6 propagation grant.
+
+**Next expected Authority acts**: disposition of
+AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01 (recommendation: PASS WITH
+CONDITIONS — COND-DS-A..D); F:14 closure activities per Option A
+(EC-14 assessment through the WTW-10 boundary; COND-D release
+positioning); potential preservation grants for the uncommitted
+act/deliverable estates; potential F:15 opening commission (scope
+evidence-complete: AD-14-UL-3 + D11/D12 DEFERRED cells + WTW-10-B).
