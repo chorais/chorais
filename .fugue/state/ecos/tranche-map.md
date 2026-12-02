@@ -8663,4 +8663,52 @@ Realisation** OPENED under **AUTHORITY-ECOS-F-14-OPENING-COMMISSION-01**
 
 ---
 
+
+### :14-2-review — WS-14-B Topology & Addressing Realisation reviewed and accepted (2026-12-02)
+
+- **AUTHORITY-ECOS-F-14-2-REVIEW-01 received and filed verbatim**
+  (tranche level): review Sections A (Commission Scope — BL-A-1..4,
+  6..8 + BL-T-1..5 all PASS), B (Addressability — six addressing
+  families + resolve/lookup/verify PASS), C (Topology — families,
+  instances, sub-lattice structures, boundary, separation, discovery,
+  verification PASS), D (Discovery Chain — governance, visibility,
+  discovery, resolution, end-to-end PASS) and E (Node-Test —
+  executable, single-authority-domain, evidence, repeatability PASS)
+  all **PASS**; Object Addressability **AC-21..AC-26 all PASS** (45
+  declared object classes mechanically verified against register
+  authority; deterministic lookup, resolution and registry
+  participation).
+- **HR-2 SATISFIED / GAP-2 CLOSED** by the review, subject to
+  preservation of the implementation estate — the CC-2
+  certification-continuation item (node-test realisation) is
+  discharged.
+- **Findings**: **F14-B-R1** (knowledge-family registry designation —
+  KNOWLEDGE family, Memory and governance-object placement remain
+  routed; Minor — **ROUTED** to future registry-classification
+  activity, no implementation correction required) and **F14-B-R2**
+  (sub-lattice locator-plane posture — Informational — **ACCEPTED AS
+  DISCLOSED**).
+- **Disposition**: **WS-14-B PASS — COMPLETE · ACCEPTED**, no blocking
+  findings. Deliverables **F14-2-D1..D6 and F14-2B-D1..D5 ACCEPTED**
+  (execution record and F14-2B specification now EFFECTIVE by review
+  acceptance). **SM-4 (Addressing Operational) and SM-5 (Topology
+  Operational) evidenced and accepted.**
+- **Tranche posture**: **ECOS-F:14 OPEN · IMPLEMENTATION (WS-14-A
+  COMPLETE · ACCEPTED — WS-14-B COMPLETE · ACCEPTED — WS-14-C
+  COMMISSIONED, EXECUTION PENDING)** (supersedes the WS-14-A-accepted
+  posture). Next expected output: the WS-14-C execution report.
+- **Preservation**: this grant (review act + WS-14-B execution record
+  + F14-2B specification + state propagation + INDEX + session-log +
+  DECOR + tranche-map) preserved in chorais as `ECOS-F-14-2 topology
+  and addressing review and acceptance`. The lattice WS-14-B
+  implementation estate (internal/topology, internal/addressing,
+  cmd/lattice/topology|address|node + tests, gate logs, main.go
+  wiring) remains UNCOMMITTED — a separate Authority grant is required
+  for the lattice preservation commit (WS-14-A pattern).
+- INDEX refresh 160 issued.
+- Thirteen standing pauses UNLIFTED; Register Revision 14 unchanged;
+  no D-3 activation; ADR-0145..0150 untouched.
+
+---
+
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*

@@ -411,3 +411,108 @@ preservation commit; a separate Authority grant is required.
 **Next expected outputs**: execution reports against WS-14-B
 (Topology & Addressing) and WS-14-C (CLI & Human Testing). No further
 chartering activities.
+
+## Session entry — WS-14-B execution complete, review-ready (2026-12-02)
+
+**Event**: WS-14-B (Topology & Addressing Realisation) execution
+completed against AUTHORITY-ECOS-F-14-2-COMMISSION-01, ADDENDUM-01
+(BL-A-9, AC-21..AC-26) and sub-commission AUTHORITY-ECOS-F-14-2B-
+COMMISSION-01. Execution record and object-addressability specification
+produced. No Authority act received or executed this session; the
+workstream is REVIEW-READY — INEFFECTIVE UNTIL REVIEW.
+
+**Delivered**: F14-2-D1 Topology Core (`internal/topology/topology.go`),
+F14-2-D2 Addressing Core (`internal/addressing/`), F14-2-D3 Discovery
+Realisation (executable DM-1 chain), F14-2-D4 Node-Test Demonstration
+(`internal/topology/nodetest.go`), F14-2-D5 Topology/Addressing/Node CLI
+(`cmd/lattice/topology.go`, `address.go`, `node.go`),
+F14-2-D6 Verification Estate; F14-2B-D1..D5 object addressability
+(`internal/addressing/objectmodel.go` — 45-class mechanically derived
+matrix, routed overlay) and `ECOS-F-14-2B-object-addressability-
+specification.md`. All authorised backlog items (BL-A-1..4, 6..8,
+BL-T-1..5, BL-A-9) delivered. HR-2/GAP-2 recommended discharged via the
+node-test demonstration (executable, single-authority-domain, closed
+N-2 taxonomies).
+
+**Verification**: build 0, vet 0, go test ./... 35 packages ok / 0
+FAIL (both certified providers exercised in integration shake),
+gofmt flags only the two pre-existing Informational files (F14-R-2
+posture, never fixed), registergen PASS (empty diff), behaviourgen
+PASS (0 orphans). RC-11 restart NOT triggered (no Store semantics
+change). Gate logs + .exit files at `tests/results/ECOS/ECOS-F/
+Tranche-14-Lattice-1-0-Implementation-Realisation/ECOS-F-14-2-*`.
+
+**Routed to Authority** (disclosed, not implemented): new KNOWLEDGE
+family designation (RM-12/CR-8), Memory mapping (no declared class),
+governance-object partial mapping, sub-lattice locator-plane-only
+posture (TD-7R/SL-1).
+
+**Tranche posture**: ECOS-F:14 OPEN · IMPLEMENTATION (WS-14-A
+COMPLETE · ACCEPTED — WS-14-B REVIEW-READY, WS-14-C PENDING).
+
+**Disclosed**: both trees UNCOMMITTED — chorais carries the execution
+record + 2B specification (untracked); lattice carries all WS-14-B
+implementation + tests + gate logs (untracked/additive). No
+preservation grant has been executed or requested for either repo
+this session; neither repo may be committed without an explicit
+Authority grant.
+
+**Next expected Authority act**: AUTHORITY-ECOS-F-14-2-REVIEW-01.
+
+## Session entry — WS-14-B review received and accepted (2026-12-02)
+
+**Event**: AUTHORITY-ECOS-F-14-2-REVIEW-01 received and filed verbatim
+(`AUTHORITY-ECOS-F-14-2-REVIEW-01.md`). Review executed against the
+preserved-or-staged execution estate (execution record + F14-2B
+specification, REVIEW-READY at time of review).
+
+**Review outcome**: Sections A (Commission Scope — BL-A-1..4, 6..8 +
+BL-T-1..5 all PASS), B (Addressability — six addressing families +
+resolve/lookup/verify PASS), C (Topology PASS), D (Discovery Chain —
+five layers + end-to-end PASS) and E (Node-Test — executable,
+single-authority-domain, evidence, repeatability PASS) **ALL PASS**.
+Object Addressability **AC-21..AC-26 ALL PASS** (45 declared object
+classes mechanically verified against register authority; deterministic
+lookup, resolution and registry participation).
+
+**HR-2 / GAP-2**: **HR-2 SATISFIED · GAP-2 CLOSED** by this review,
+subject to preservation of the implementation estate — the CC-2
+certification-continuation item (node-test realisation) is discharged.
+
+**Findings** (no blocking findings):
+- **F14-B-R1** — Knowledge-Family Registry Designation (Minor):
+  **ROUTED** — KNOWLEDGE family, Memory and governance-object placement
+  remain routed to future registry-classification activity; the
+  implementation correctly disclosed rather than silently determined
+  doctrine; no implementation correction required.
+- **F14-B-R2** — Sub-Lattice Locator Plane Posture (Informational):
+  **ACCEPTED AS DISCLOSED**.
+
+**Determination**: **WS-14-B PASS — COMPLETE · ACCEPTED**, satisfying
+both AUTHORITY-ECOS-F-14-2-COMMISSION-01 and AUTHORITY-ECOS-F-14-2-
+ADDENDUM-01. Deliverables **F14-2-D1..D6 and F14-2B-D1..D5 ACCEPTED**
+(execution record and F14-2B specification now EFFECTIVE). **SM-4
+(Addressing Operational) and SM-5 (Topology Operational) evidenced and
+accepted.** The review records the estate as materially stronger
+evidence than originally required by WS-14-B.
+
+**Preservation grant executed** (this commit): review act filed
+verbatim; **ADDENDUM-01 and F14-2B-COMMISSION-01 also filed verbatim**
+(cited by the review as governing acts; completes the audit chain);
+state propagation — `active-tranche.md` Status Update,
+`tranche-decor.md` dated record, `tranche-map.md` :14-2-review entry
+(INDEX refresh 160), `programmes/INDEX.md` ECOS row amended (status
+headline + commission chain + records column).
+
+**Tranche posture**: **ECOS-F:14 OPEN · IMPLEMENTATION (WS-14-A
+COMPLETE · ACCEPTED — WS-14-B COMPLETE · ACCEPTED — WS-14-C
+COMMISSIONED, EXECUTION PENDING)**.
+
+**Disclosed**: the lattice WS-14-B implementation estate
+(internal/topology, internal/addressing, cmd/lattice/topology|address|
+node + tests, gate logs, main.go wiring) remains UNCOMMITTED — this
+grant does not cover the lattice preservation commit; a separate
+Authority grant is required (WS-14-A pattern).
+
+**Next expected output**: the WS-14-C (CLI & Human Testing) execution
+report. No further chartering activities.

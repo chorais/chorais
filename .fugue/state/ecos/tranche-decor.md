@@ -433,3 +433,63 @@ Recognised but non-mandatory work (never closure obligations):
   propagation only).
 - Thirteen standing pauses remain UNLIFTED; Register Revision 14
   unchanged; no D-3 activation; ADR-0145..0150 untouched.
+
+### 2026-12-02 — WS-14-B Topology & Addressing Realisation Executed and Accepted (DECOR-ECOS.F-14)
+
+- **ECOS-F:14:2 WS-14-B executed** against lattice HEAD `62296fa`
+  (WS-14-A preserved baseline, Register Revision 14, additive-only):
+  BL-A-1..4/6..8 addressing realisation (lattice, node, sub-lattice,
+  route, authority-domain and boundary addressing; identity/location/
+  lookup/resolution/verification; addressability ≠ authority evidenced
+  by executable tests — AM-7, RG-1 authority-before-lookup), BL-T-1..5
+  topology realisation (derived topology, seven boundaries + locator-
+  plane scopes per TD-7R/SL-1, containments, pairwise-disjointness
+  REG-8, deterministic Graph), executable DM-1 discovery chain
+  (Governance→Visibility→Discovery→Addressing/Resolution; 6 traced
+  stages; monotonic narrowing; deterministic ordering digests
+  provider-invariant), executable node test (closed N-2 taxonomies,
+  single-authority-domain demonstration — HR-2/GAP-2 recommended
+  discharged), `lattice topology/address/node` CLI estate over real
+  implementation state (golden + dark corpora; refusal kinds exit 1,
+  honest VISIBILITY-DENIED exit 0, usage exit 2). Deliverables
+  F14-2-D1..D6.
+- **ADDENDUM-01 / sub-commission F14-2B executed** (BL-A-9, AC-21..26):
+  `internal/addressing/objectmodel.go` — 45-class registry mapping
+  matrix derived mechanically from `gen.ContractClassIDs()` +
+  `registry.FamilyOf` (AUTHORITY 8 · IDENTITY 7 · TOPOLOGY 9 ·
+  CAPABILITY 2 · ROUTING 6 · REG-18-UNSCOPED 13; nothing hand-listed;
+  register change = re-derivation event); canonical pattern
+  `<scheme>://<id>` with SchemeForClass mechanical scheme rendering;
+  uniform resolution mechanism (RG-1 seam → chain lookup → layer-1
+  revalidation → B-7 visibility gate) and uniform verification
+  mechanism; routed overlay — 9 conceptual objects disclosed and
+  routed to Authority, none synthesised (RM-12/CR-8 preserved);
+  `ECOS-F-14-2B-object-addressability-specification.md` filed.
+  Deliverables F14-2B-D1..D5.
+- **Gates ALL PASS**: build 0 · vet 0 · gofmt flags only the two
+  pre-existing Informational files (F14-R-2 posture) · `go test ./...`
+  35 packages 0 failures · registergen PASS (empty diff) · behaviourgen
+  PASS (0 orphans) · RC-11 NOT TRIGGERED (additive only, no Store
+  semantics change). Gate logs `ECOS-F-14-2-*.log` in the lattice
+  tranche results directory.
+- **AUTHORITY-ECOS-F-14-2-REVIEW-01** received and filed verbatim:
+  review Sections A (Commission Scope), B (Addressability), C
+  (Topology), D (Discovery Chain) and E (Node-Test) all PASS; object
+  addressability AC-21..AC-26 all PASS; **HR-2 SATISFIED · GAP-2
+  CLOSED** (subject to implementation-estate preservation — the CC-2
+  certification-continuation item is discharged); findings F14-B-R1
+  (knowledge-family registry designation — Minor, ROUTED to future
+  registry-classification activity) and F14-B-R2 (sub-lattice locator-
+  plane posture — Informational, ACCEPTED AS DISCLOSED); **disposition
+  WS-14-B PASS — COMPLETE · ACCEPTED**; deliverables F14-2-D1..D6 and
+  F14-2B-D1..D5 accepted; SM-4 and SM-5 evidenced. The review records
+  the estate as materially stronger evidence than originally required.
+- Tranche posture: **OPEN · IMPLEMENTATION (WS-14-A COMPLETE ·
+  ACCEPTED — WS-14-B COMPLETE · ACCEPTED — WS-14-C COMMISSIONED,
+  EXECUTION PENDING)**. Next expected output: the WS-14-C execution
+  report.
+- Lattice WS-14-B implementation estate remains UNCOMMITTED pending a
+  separate preservation grant (this grant covers the review act,
+  execution record, 2B specification and state propagation only).
+- Thirteen standing pauses remain UNLIFTED; Register Revision 14
+  unchanged; no D-3 activation; ADR-0145..0150 untouched.

@@ -173,3 +173,60 @@ signals beyond the recorded charter gap and the routed decision.
   reports against WS-14-B and WS-14-C.
 - Thirteen standing pauses remain UNLIFTED; Register Revision 14
   unchanged; no D-3 activation; ADR-0145..0150 untouched.
+
+## Status Update — 2026-12-02 (WS-14-B executed and reviewed — COMPLETE · ACCEPTED)
+
+- **AUTHORITY-ECOS-F-14-2-REVIEW-01 received and filed verbatim.**
+  Review disposition: **WS-14-B PASS — COMPLETE · ACCEPTED**, no
+  blocking findings. All review sections PASS: A (Commission Scope —
+  BL-A-1..4, 6..8 + BL-T-1..5), B (Addressability — lattice/node/
+  sub-lattice/route/authority-domain/boundary addressing + resolve/
+  lookup/verify), C (Topology — families/instances/sub-lattice
+  structures/boundaries/separation/discovery/verification), D
+  (Discovery Chain — governance/visibility/discovery/resolution/
+  end-to-end) and E (Node-Test — executable, single-authority-domain,
+  evidence, repeatability). The review records the estate as
+  "materially stronger evidence than originally required by WS-14-B".
+- **Object Addressability (ADDENDUM-01) accepted**: AC-21..AC-26 all
+  PASS — 45 declared object classes mapped mechanically to registry
+  authority; canonical schemes; resolution; registry-driven location;
+  executable verification; operator-visible inspection.
+- **HR-2 SATISFIED / GAP-2 CLOSED** by this review, subject to
+  preservation of the implementation estate — the CC-2
+  certification-continuation item (HR-2/GAP-2 node-test realisation)
+  is discharged.
+- **Findings**: F14-B-R1 (knowledge-family registry designation —
+  KNOWLEDGE family, Memory, governance-object placement — Minor,
+  **ROUTED** to future registry-classification activity; no
+  implementation correction required) and F14-B-R2 (sub-lattice
+  locator-plane posture — Informational, **ACCEPTED AS DISCLOSED**).
+- **Deliverables ACCEPTED**: F14-2-D1..D6 and F14-2B-D1..D5 (the
+  execution record and F14-2B object-addressability specification are
+  now EFFECTIVE by review acceptance).
+- **Tranche posture**: **OPEN · IMPLEMENTATION (WS-14-A COMPLETE ·
+  ACCEPTED — WS-14-B COMPLETE · ACCEPTED — WS-14-C COMMISSIONED,
+  EXECUTION PENDING)** (supersedes the WS-14-A-accepted posture).
+- **WS-14-B execution estate** (accepted): topology core (derived
+  topology, seven boundaries, deterministic Graph), addressing core
+  (identity discipline, AA-1 parse-time authority abstinence, typed
+  resolution failures), executable DM-1 discovery chain
+  (Governance→Visibility→Discovery→Addressing/Resolution, monotonic
+  narrowing, deterministic ordering digests), executable node test
+  (closed N-2 taxonomies, single-authority-domain demonstration),
+  `lattice topology/address/node` CLI estate over real state, 45-class
+  mechanically derived object model + routed overlay, and
+  golden/dark/unit/CLI/provider-shake integration evidence. Gates ALL
+  PASS (35 packages 0 failures; regeneration byte-stable; RC-11 NOT
+  TRIGGERED). Gate logs:
+  `lattice/tests/results/ECOS/ECOS-F/Tranche-14-Lattice-1-0-Implementation-Realisation/ECOS-F-14-2-*.log`.
+- **Lattice working tree**: WS-14-B implementation estate remains
+  UNCOMMITTED — this grant covers the review act, execution record,
+  2B specification and state propagation only; a separate Authority
+  grant is required for the lattice implementation preservation
+  commit (same pattern as WS-14-A).
+- Success measures SM-4 (Addressing Operational) and SM-5 (Topology
+  Operational): evidenced and accepted. WS-14-C (SM-8 CLI Operational,
+  SM-9 Human Usability Review Complete) remains commissioned and
+  unexecuted; next expected output is the WS-14-C execution report.
+- Thirteen standing pauses remain UNLIFTED; Register Revision 14
+  unchanged; no D-3 activation; ADR-0145..0150 untouched.
