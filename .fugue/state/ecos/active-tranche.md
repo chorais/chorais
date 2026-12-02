@@ -138,3 +138,38 @@ signals beyond the recorded charter gap and the routed decision.
   against WS-14-A/B/C rather than further chartering activities.
 - Thirteen standing pauses remain UNLIFTED; Register Revision 14
   unchanged; no D-3 activation; ADR-0145..0150 untouched.
+
+## Status Update — 2026-12-02 (WS-14-A executed and reviewed — COMPLETE · ACCEPTED)
+
+- **AUTHORITY-ECOS-F-14-1-REVIEW-01 received and filed verbatim.**
+  Review disposition: **WS-14-A PASS — COMPLETE · ACCEPTED**, no
+  blocking findings. All review sections A–E PASS. Findings F14-R-1
+  (federation/collaboration family absence — ACCEPTED AS STRUCTURAL
+  ABSENCE, consistent with F14-ARCH-1 Option B, ADR-0150 and the
+  certified F:13 posture) and F14-R-2 (pre-existing gofmt drift — no
+  action required), both Informational. Deliverables F14-1-D1..D6
+  ACCEPTED.
+- **Tranche posture**: **OPEN · IMPLEMENTATION (WS-14-A COMPLETE ·
+  ACCEPTED — WS-14-B/C COMMISSIONED, EXECUTION PENDING)** (supersedes
+  the WS-14-A/B/C-commissioned posture).
+- **WS-14-A execution estate** (accepted): ten-operation registry core
+  over repository Registry Mode (Register Revision 14); five declared
+  registry families as scoped views (AUTHORITY/FA-, IDENTITY/FB-,
+  TOPOLOGY/FC-, CAPABILITY/FABRIC-, ROUTING/FD-; REG-17 mechanical
+  scope sourcing); `lattice registry` CLI (ten operations +
+  `families`); golden/dark unit + CLI + cross-provider integration
+  evidence; all gates PASS (33 packages 0 failures; regeneration
+  byte-stable; RC-11 NOT TRIGGERED). Gate logs:
+  `lattice/tests/results/ECOS/ECOS-F/Tranche-14-Lattice-1-0-Implementation-Realisation/ECOS-F-14-1-*.log`.
+  Execution record: `ECOS-F-14-1-execution-record.md` (now EFFECTIVE
+  by review acceptance).
+- **Lattice working tree**: implementation estate remains UNCOMMITTED
+  — the preservation grant covers the review act and state propagation
+  only; a separate Authority grant is required for the lattice
+  implementation preservation commit.
+- Success measure SM-3 (Registry System Operational): evidenced and
+  accepted. WS-14-B (SM-4/SM-5) and WS-14-C (SM-8/SM-9) remain
+  commissioned and unexecuted; next expected outputs are execution
+  reports against WS-14-B and WS-14-C.
+- Thirteen standing pauses remain UNLIFTED; Register Revision 14
+  unchanged; no D-3 activation; ADR-0145..0150 untouched.

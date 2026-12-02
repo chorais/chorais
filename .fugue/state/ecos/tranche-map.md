@@ -8597,6 +8597,70 @@ Realisation** OPENED under **AUTHORITY-ECOS-F-14-OPENING-COMMISSION-01**
   D-3 activation; ADR-0145..0150 untouched; no implementation commenced
   before the authorisation preservation commit.
 
+### :14-1-review — WS-14-A Registry Realisation Executed and Accepted (2026-12-02)
+
+- **ECOS-F:14:1 WS-14-A executed** against lattice HEAD `605e6fe`
+  (F:13 certified baseline, Register Revision 14, additive-only):
+  BL-R-1 registry core (create/update/remove/enumerate/search/query/
+  validate/reconcile/export/audit over repository Registry Mode);
+  BL-R-2..BL-R-6 five declared families — AUTHORITY/FA-, IDENTITY/FB-,
+  TOPOLOGY/FC-, CAPABILITY/FABRIC-, ROUTING/FD- — as scoped views that
+  own nothing (REG-6/7/8), scope sourced mechanically from
+  `gen.ContractClassIDs()` (REG-17); BL-R-9 relationships (lineage via
+  successor/tombstone chains and retirement disclosure; ownership and
+  authority association per REG-1/REG-8/REG-10; hierarchy/inheritance
+  single-estate; federation membership/route participation recorded as
+  conformant absence); BL-R-10 REG-1..REG-18 conformance matrix +
+  F12-RFC-REG-01 + C-4/C-5/C-9 mappings + golden/dark/integration
+  evidence. `lattice registry` CLI surface (F14-1-D5): ten operations
+  plus `families`, flags `-provider -location -family -class -pattern
+  -state -id -payload -file`. Deliverables F14-1-D1..D6. Execution
+  record `ECOS-F-14-1-execution-record.md` filed REVIEW-READY, now
+  EFFECTIVE by review acceptance.
+- **Gates ALL PASS**: build/vet/scoped-gofmt clean; `go test ./...`
+  33 packages 0 failures; registergen/behaviourgen regeneration
+  byte-stable PASS; RC-11-1..3 NOT TRIGGERED (additive only; no
+  Store-semantics change). Gate logs
+  `ECOS-F-14-1-{build,vet,gofmt,registergen-verify,behaviourgen-verify,go-test}.log`
+  at `lattice/tests/results/ECOS/ECOS-F/Tranche-14-Lattice-1-0-Implementation-Realisation/`.
+- **Disclosed at execution for Authority disposition**: (i) BL-R-7/
+  BL-R-8 single-estate posture — machinery complete and
+  family-agnostic; no FEDERATION/COLLABORATION class scope declared
+  (Register Revision 14 declares no such classes; REG-17 discipline
+  observed; ADR-0148 FE-2 composed-behaviour posture honoured); (ii)
+  pre-existing out-of-scope gofmt drift in
+  `lattice/internal/contract/gen/latticecontracts_gen.go` and
+  `lattice/internal/harness/harness.go` (untouched by WS-14-A).
+- **AUTHORITY-ECOS-F-14-1-REVIEW-01 received and filed verbatim**
+  (tranche level): review Sections A (Commission Compliance), B
+  (Registry Capability — ten operations), C (Family Realisation), D
+  (Verification — unit/golden/dark/integration, filesystem/sqlite,
+  lifecycle) and E (Governance Compliance) all **PASS**; findings
+  **F14-R-1** (federation/collaboration family absence — **ACCEPTED
+  AS STRUCTURAL ABSENCE**, consistent with F14-ARCH-1 Option B,
+  ADR-0150 and the certified F:13 posture; no corrective
+  implementation authorised) and **F14-R-2** (pre-existing formatting
+  drift — no action required), both Informational; **disposition:
+  WS-14-A PASS — COMPLETE · ACCEPTED**, no blocking findings;
+  deliverables **F14-1-D1..D6 ACCEPTED**; BL-R-7/BL-R-8 posture
+  determined consistent with F14-ARCH-1 Option B and not requiring
+  amendment. **SM-3 (Registry System Operational) evidenced and
+  accepted.**
+- **Tranche posture**: **ECOS-F:14 OPEN · IMPLEMENTATION (WS-14-A
+  COMPLETE · ACCEPTED — WS-14-B/C COMMISSIONED, EXECUTION PENDING)**
+  (supersedes the :14-authorisation posture). Next expected outputs:
+  execution reports against WS-14-B and WS-14-C.
+- **Preservation**: this grant (review act + findings + state
+  propagation + INDEX + session-log + DECOR + tranche-map) preserved
+  in chorais as `ECOS-F-14-1 registry realisation review and
+  acceptance`. The lattice implementation estate (internal/registry,
+  cmd/lattice/registry, tests/registry_integration_test.go, gate logs,
+  main.go wiring) remains UNCOMMITTED — a separate Authority grant is
+  required for the lattice preservation commit.
+- INDEX refresh 159 issued.
+- Thirteen standing pauses UNLIFTED; Register Revision 14 unchanged;
+  no D-3 activation; ADR-0145..0150 untouched.
+
 ---
 
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*

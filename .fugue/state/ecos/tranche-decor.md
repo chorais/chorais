@@ -395,3 +395,41 @@ Recognised but non-mandatory work (never closure obligations):
   WS-14-A/B/C; no further chartering.
 - Thirteen standing pauses remain UNLIFTED; Register Revision 14
   unchanged; no D-3 activation; ADR-0145..0150 untouched.
+
+### 2026-12-02 — WS-14-A Registry Realisation Executed and Accepted (DECOR-ECOS.F-14)
+
+- **ECOS-F:14:1 WS-14-A executed** against lattice HEAD `605e6fe`
+  (F:13 certified baseline, Register Revision 14): BL-R-1 registry
+  core (ten operations), BL-R-2..BL-R-6 five declared families as
+  scoped views (REG-6/7/8 owns-nothing; REG-17 mechanical scope
+  sourcing from `gen.ContractClassIDs()`), BL-R-9 relationships within
+  single-estate posture (federation membership/route participation as
+  conformant absence), BL-R-10 conformance evidence (REG-1..REG-18
+  matrix; F12-RFC-REG-01; C-4/C-5/C-9 mappings). `lattice registry`
+  CLI (F14-1-D5). Deliverables F14-1-D1..D6. Execution record filed
+  REVIEW-READY, now EFFECTIVE by review acceptance.
+- **Gates ALL PASS**: build/vet/scoped-gofmt clean; `go test ./...`
+  33 packages 0 failures; registergen/behaviourgen byte-stable PASS;
+  golden/dark/unit/CLI/integration evidence per T-13-2; RC-11-1..3
+  NOT TRIGGERED (additive only, no Store-semantics change). Gate logs
+  `ECOS-F-14-1-*.log` in the lattice tranche results directory.
+- **AUTHORITY-ECOS-F-14-1-REVIEW-01** received and filed verbatim:
+  review Sections A–E all PASS; findings F14-R-1 (family absence —
+  ACCEPTED AS STRUCTURAL ABSENCE; consistent with F14-ARCH-1 Option
+  B, ADR-0150 and the F:13 posture) and F14-R-2 (pre-existing gofmt
+  drift — no action) both Informational; **disposition WS-14-A PASS —
+  COMPLETE · ACCEPTED**, deliverables F14-1-D1..D6 accepted; SM-3
+  evidenced.
+- **BL-R-7/BL-R-8 posture**: machinery complete, designation absent
+  (Register Revision 14 declares no FEDERATION/COLLABORATION class
+  scope); the Authority accepts this as structural absence consistent
+  with F14-ARCH-1 Option B — no corrective implementation authorised,
+  no designation act required by this review.
+- Tranche posture: **OPEN · IMPLEMENTATION (WS-14-A COMPLETE ·
+  ACCEPTED — WS-14-B/C COMMISSIONED, EXECUTION PENDING)**. Next
+  expected outputs: execution reports against WS-14-B and WS-14-C.
+- Lattice implementation estate remains UNCOMMITTED pending a separate
+  preservation grant (this grant covers the review act and state
+  propagation only).
+- Thirteen standing pauses remain UNLIFTED; Register Revision 14
+  unchanged; no D-3 activation; ADR-0145..0150 untouched.

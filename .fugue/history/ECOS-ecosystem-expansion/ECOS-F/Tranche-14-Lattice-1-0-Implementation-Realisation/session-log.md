@@ -314,3 +314,100 @@ performed.
 
 **Next expected outputs**: execution reports against WS-14-A,
 WS-14-B and WS-14-C. No further chartering activities.
+
+---
+
+## Session entry — WS-14-A execution report produced (2026-12-02)
+
+**Event**: WS-14-A Registry Realisation executed against lattice HEAD
+605e6fe (F:13 certified baseline, Register Revision 14). Execution
+record filed:
+`ECOS-F-14-1-execution-record.md` — status **REVIEW-READY**, INEFFECTIVE
+until AUTHORITY-ECOS-F-14-1-REVIEW-01.
+
+**Delivered**: BL-R-1 (ten-operation registry core over repository
+Registry Mode); BL-R-2..BL-R-6 (five declared registry families as
+scoped views — AUTHORITY/FA-, IDENTITY/FB-, TOPOLOGY/FC-,
+CAPABILITY/FABRIC-, ROUTING/FD-; scope sourced mechanically from the
+generated contract layer per REG-17); BL-R-9 (lineage, ownership,
+authority association, hierarchy/inheritance within single-estate
+posture; federation membership/route participation recorded as
+conformant absence); BL-R-10 (REG-1..REG-18 conformance matrix,
+F12-RFC-REG-01 and C-4/C-5/C-9 mappings, golden/dark/integration
+evidence). `lattice registry` CLI surface (F14-1-D5) operational with
+ten operations plus `families`.
+
+**Gates**: build/vet/gofmt clean; `go test ./...` 33 packages 0
+failures; regeneration gates byte-stable PASS; logs at
+`tests/results/ECOS/ECOS-F/Tranche-14-Lattice-1-0-Implementation-Realisation/ECOS-F-14-1-*.log`
+(lattice). RC-11-1..3 not triggered (additive only, no Store-semantics
+change).
+
+**Disclosed for Authority disposition at review**:
+1. BL-R-7/BL-R-8 single-estate posture — machinery complete and
+   family-agnostic; no federation/collaboration class scope declared
+   (Register Revision 14 declares no such classes; REG-17 declared-scope
+   discipline observed; ADR-0148 FE-2 composed-behaviour posture
+   honoured). Authority to confirm acceptance or direct a designation
+   act.
+2. Pre-existing, out-of-scope gofmt drift in
+   `internal/contract/gen/latticecontracts_gen.go` and
+   `internal/harness/harness.go` (untouched by WS-14-A; regeneration
+   gate passes byte-stable).
+
+**Lattice working tree**: review-ready, uncommitted (no preservation
+grant active). Tracked diff: `cmd/lattice/main.go` 3-line CLI wiring;
+new: `internal/registry/`, `cmd/lattice/registry.go`,
+`cmd/lattice/registry_test.go`, `tests/registry_integration_test.go`,
+gate logs.
+
+**Next expected Authority act**: AUTHORITY-ECOS-F-14-1-REVIEW-01.
+
+---
+
+## Session entry — WS-14-A review received and accepted (2026-12-02)
+
+**Event**: AUTHORITY-ECOS-F-14-1-REVIEW-01 received and filed verbatim
+(`AUTHORITY-ECOS-F-14-1-REVIEW-01.md`). Review executed against the
+preserved execution report and the ECOS-F-14-1 execution record.
+
+**Review outcome**: Sections A (Commission Compliance — BL-R-1..6, 9,
+10 all PASS), B (Registry Capability — ten operations all PASS), C
+(Family Realisation — five families + REG-17 scope discipline PASS),
+D (Verification — unit/golden/dark/integration, filesystem/sqlite,
+lifecycle PASS) and E (Governance Compliance — ADR-0145..0150
+untouched, D-3 unactivated, pauses preserved, Register Revision 14
+preserved) **ALL PASS**.
+
+**Findings** (both Informational, non-blocking):
+- **F14-R-1** — Federation and Collaboration Family Absence:
+  **ACCEPTED AS STRUCTURAL ABSENCE**. Machinery exists, designation
+  does not; Register Revision 14 declares no FEDERATION/COLLABORATION
+  family scope; manual designation would violate REG-17. Consistent
+  with F14-ARCH-1 Option B, ADR-0150 and the certified F:13 posture.
+  No corrective implementation authorised.
+- **F14-R-2** — Pre-existing Formatting Drift: no action required.
+
+**Determination**: **WS-14-A PASS — COMPLETE · ACCEPTED**, no blocking
+findings. Deliverables F14-1-D1..D6 accepted. BL-R-7/BL-R-8 posture
+determined consistent with F14-ARCH-1 Option B, no amendment required.
+**SM-3 (Registry System Operational) evidenced and accepted.**
+
+**Preservation grant executed** (this commit): review act filed
+verbatim; state propagation — `active-tranche.md` Status Update,
+`tranche-decor.md` dated record, `tranche-map.md` :14-1-review entry
+(INDEX refresh 159), `programmes/INDEX.md` ECOS row amended
+(status headline + commission chain + records column).
+
+**Tranche posture**: **ECOS-F:14 OPEN · IMPLEMENTATION (WS-14-A
+COMPLETE · ACCEPTED — WS-14-B/C COMMISSIONED, EXECUTION PENDING)**.
+
+**Disclosed**: the lattice implementation estate (internal/registry,
+cmd/lattice/registry.go + registry_test.go, tests/
+registry_integration_test.go, main.go wiring, ECOS-F-14-1 gate logs)
+remains UNCOMMITTED — this grant does not cover the lattice
+preservation commit; a separate Authority grant is required.
+
+**Next expected outputs**: execution reports against WS-14-B
+(Topology & Addressing) and WS-14-C (CLI & Human Testing). No further
+chartering activities.
