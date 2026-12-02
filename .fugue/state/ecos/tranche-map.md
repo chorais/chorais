@@ -8337,4 +8337,27 @@ held).
 
 ---
 
+## Addendum :13-2-review-report — AUTHORITY-ECOS-F-13-2-REVIEW-01 executed (2026-12-02)
+
+Review act received and filed verbatim at
+`Tranche-13-Integration-Hardening-and-Certification/AUTHORITY-ECOS-F-13-2-REVIEW-01.md`
+(review framework: RQ-1..RQ-6, checklist Sections A–F, CR-1..CR-5,
+disposition options). The act records no disposition; final disposition
+reserved to the Programme Authority. Review executed per the act's §8:
+review report `ECOS-F-13-2-review-report.md` filed REVIEW-READY —
+RECOMMENDATION ONLY. Evidence basis: fresh gate re-execution (review logs
+`ECOS-F-13-2-review-*.log`), repository forensics (ADR-0145..0150
+untouched; lattice `56e0536..605e6fe` additive-only) and deliverable
+inspection. Outcome: RQ-1..RQ-6 all YES; Sections A–F all PASS; findings
+RV-1..RV-4 Minor (routed honest posture notes (a)-(d), disposition
+pending), RV-5/RV-6 Informational; CR-1..CR-5 all YES; no blocking
+findings. **Recommended disposition: PASS WITH CONDITIONS** (COND-1:
+Authority disposition of RV-1..RV-4 recorded during Certification
+Assembly; COND-2: conditions and open exit gates EG-13-B/D/G tracked).
+ECOS-F:13:2 NOT recorded COMPLETE · ACCEPTED by this execution.
+Next: Authority confirmation of the disposition; upon PASS / PASS WITH
+CONDITIONS, SD-13-2-2 ECOS-F:13 Certification Assembly.
+
+---
+
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*

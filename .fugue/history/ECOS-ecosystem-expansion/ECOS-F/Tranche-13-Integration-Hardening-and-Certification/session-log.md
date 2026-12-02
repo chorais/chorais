@@ -490,3 +490,45 @@ architecture reopened; no D-3 candidate activated.
   REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-13-2-REVIEW-01.
 - **Next eligible Authority activity**: **AUTHORITY-ECOS-F-13-2-REVIEW-01**;
   subject to outcome, ECOS-F:13 Certification Assembly. Not self-reviewed.
+
+## 12. Review Receipt and Execution — AUTHORITY-ECOS-F-13-2-REVIEW-01 (2026-12-02)
+
+**Review act received and filed verbatim** at this directory
+(`AUTHORITY-ECOS-F-13-2-REVIEW-01.md`): review framework with RQ-1..RQ-6,
+checklist Sections A–F, certification-readiness assessment CR-1..CR-5,
+findings-severity model and the four disposition options (PASS /
+PASS WITH CONDITIONS / RETURN FOR AMENDMENT / REJECT). The act records no
+disposition itself; final disposition is reserved to the Programme
+Authority.
+
+**Review executed per the act's §8 required output.** Review report filed
+at this directory: `ECOS-F-13-2-review-report.md` — REVIEW-READY —
+RECOMMENDATION ONLY, ineffective until Authority confirmation of the
+disposition. Method: fresh re-execution of every discipline gate against
+the committed estate (review-grade logs `ECOS-F-13-2-review-*.log` in the
+Tranche-13 results directory: registergen empty diff, behaviourgen empty
+diff/0 orphans, whole corpus ok, 26/26 targeted subtests PASS / 0 FAIL,
+vet/build/gofmt clean, ABSENCE: PASS exit 0), repository forensics
+(ADR-0145..0150 untouched — last `docs/adr/` change at `8727ad05`, pre-
+:13:2; lattice diff `56e0536..605e6fe` additive-only, no contract/fixture
+paths), and inspection of the filed :13:2 deliverable estate.
+
+**Review outcome (as executed):** RQ-1..RQ-6 all YES; checklist Sections
+A–F all PASS (each item individually dispositioned with evidence);
+findings register: RV-1..RV-4 Minor (the four routed honest posture notes
+(a)-(d) — doctrine-consistent, zero divergence — awaiting Authority
+disposition during Certification Assembly; no code change authorised),
+RV-5 Informational (FID-2 informational-counting design), RV-6
+Informational (EG-13-B/D/G open exit gates owned by Certification
+Assembly); CR-1..CR-5 all YES (CR-4: no additional remediation required).
+No Critical or Major findings; no blocking findings.
+
+**Recommended disposition: PASS WITH CONDITIONS** — COND-1: Authority
+disposition of RV-1..RV-4 recorded in the EG-13-D certification artefact
+set during ECOS-F:13 Certification Assembly; COND-2: conditions and open
+exit gates tracked in the certification artefact set. The recommendation
+is advisory; the Authority alone confirms the disposition (or returns/
+amends). **ECOS-F:13:2 is NOT recorded COMPLETE · ACCEPTED by this
+execution.** Upon Authority confirmation of PASS / PASS WITH CONDITIONS,
+the next eligible activity is **SD-13-2-2 ECOS-F:13 Certification
+Assembly**.

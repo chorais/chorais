@@ -343,3 +343,34 @@ Recognised but non-mandatory work (never closure obligations):
   REVIEW-READY — INEFFECTIVE UNTIL **AUTHORITY-ECOS-F-13-2-REVIEW-01**.
   Next: Authority review; then ECOS-F:13 Certification Assembly
   (subject to review outcome, SD-13-2-2).
+
+- **2026-12-02 — ECOS-F:13:2 review receipt.** Programme Authority issued
+  AUTHORITY-ECOS-F-13-2-REVIEW-01 (Conformance Remediation and Hardening
+  Review; review framework: RQ-1..RQ-6, checklist Sections A–F,
+  CR-1..CR-5, findings-severity model, disposition options PASS /
+  PASS WITH CONDITIONS / RETURN FOR AMENDMENT / REJECT; filed verbatim at
+  `Tranche-13-Integration-Hardening-and-Certification/AUTHORITY-ECOS-F-13-2-REVIEW-01.md`).
+  The act records no disposition itself; final disposition reserved to
+  the Programme Authority.
+
+- **2026-12-02 — ECOS-F:13:2 review executed; recommendation recorded
+  (NOT self-ratified).** Review report filed per the act's §8 required
+  output (`ECOS-F-13-2-review-report.md`; REVIEW-READY — RECOMMENDATION
+  ONLY, ineffective until Authority confirmation of the disposition).
+  Evidence basis: fresh gate re-execution against the committed estate
+  (review logs `ECOS-F-13-2-review-*.log`: registergen empty diff,
+  behaviourgen empty diff/0 orphans, corpus ok, 26/26 targeted subtests
+  PASS/0 FAIL, vet/build/gofmt clean, ABSENCE: PASS exit 0) + repository
+  forensics (ADR-0145..0150 untouched — last `docs/adr/` change
+  `8727ad05` pre-:13:2; lattice diff `56e0536..605e6fe` additive-only) +
+  deliverable-estate inspection. Outcome: RQ-1..RQ-6 all YES; Sections
+  A–F all PASS; findings RV-1..RV-4 Minor (routed honest posture notes
+  (a)-(d) — doctrine-consistent, zero divergence — awaiting Authority
+  disposition during Certification Assembly; no code change authorised),
+  RV-5/RV-6 Informational; CR-1..CR-5 all YES. No Critical/Major/blocking
+  findings. **Recommended disposition: PASS WITH CONDITIONS** (COND-1
+  disposition of RV-1..RV-4 recorded in the certification artefact set
+  during Certification Assembly; COND-2 conditions + open exit gates
+  EG-13-B/D/G tracked). ECOS-F:13:2 NOT recorded COMPLETE · ACCEPTED by
+  this execution. Next: Authority confirmation of the disposition; upon
+  PASS/PASS WITH CONDITIONS, SD-13-2-2 ECOS-F:13 Certification Assembly.
