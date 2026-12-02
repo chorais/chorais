@@ -604,3 +604,129 @@ listed):
   evidence-complete).
 - Thirteen standing pauses remain UNLIFTED; Register Revision 14
   unchanged; no D-3 activation; ADR-0145..0150 untouched.
+
+## Dated Record — 2026-12-02 — AUTHORITY-ECOS-F-14-5-COMMISSION-01 received and executed; F14-RC-D1..D6 filed (review-ready)
+
+- **Commission received and filed verbatim**:
+  AUTHORITY-ECOS-F-14-5-COMMISSION-01 — Lattice 1.0 Release Candidate
+  Assessment (§§1–14). Assessment-only unit executed under the
+  governing determinations AD-14-UL-1..3 and the Option A posture;
+  **no implementation performed**, no ADR touched, D-3 not activated,
+  no WTW finding amended, no workstream reopened (act §12 honoured).
+- **Deliverables filed** (all REVIEW-READY — INEFFECTIVE UNTIL
+  AUTHORITY-ECOS-F-14-5-REVIEW-01): F14-RC-D1 commission coverage
+  (RC-1/RC-2; mesh/federation disclosed as never commissioned —
+  authorised-absent per F14-ARCH-1 Option B; WS-14-C review-act
+  omission re-disclosed), F14-RC-D2 capability coverage (RC-6
+  classification: IMPLEMENTED ×10 = WTW-10-A; PARTIAL ×6;
+  MISSING-with-routing ×2; DEFERRED ×2 — no promotion without
+  executable evidence), F14-RC-D3 deferred/routed (RC-3/RC-4),
+  F14-RC-D4 open findings (RC-5; no silent closure, COND-C),
+  F14-RC-D5 release-candidate assessment (RC-P-1..4; §9 release
+  statement **recommended ACCEPT**; EC-14-A..M assessed — SATISFIED
+  A/B/C/D/G/H/I/J/K, **PARTIAL E/F** mesh/federation
+  authorised-absent requiring Authority ratification at closure,
+  PARTIAL L/M pending Authority acts; closure supportable under
+  Option A subject to four stated conditions), F14-RC-D6 F:15
+  boundary (RC-8; 10 mandatory + 4 routed + 6 evidence-supported
+  additions), plus `ECOS-F-14-5-execution-record.md`.
+- **Evidence basis**: re-inspection of the preserved record only —
+  WS-14-A/B/C execution records, F:14:4 d1..d10 + D11 + D12, DS
+  corpus (LS-1..7, G-1..10, Mode A 7/7 PASS), review/disposition
+  chain, opening commission SM/EC definitions read at source,
+  lattice `62296fa` → `4cc637f`. No test re-execution (commission
+  authorises assessment only).
+- **Tranche posture**: **OPEN · IMPLEMENTATION (WS-14-A COMPLETE ·
+  ACCEPTED — WS-14-B COMPLETE · ACCEPTED — WS-14-C EXECUTED ·
+  IMPLEMENTATION PRESERVED — F:14:4 VALIDATION COMPLETE · REVIEW
+  DISPOSITIONED PASS WITH CONDITIONS · WTW-10 OPTION A — DS CORPUS
+  EXECUTED · ADOPTED · REVIEW DISPOSITIONED PASS WITH CONDITIONS —
+  F:14:5 RC ASSESSMENT EXECUTED · DELIVERABLES REVIEW-READY ·
+  RELEASE STATEMENT RECOMMENDED ACCEPT)**. Next expected activity:
+  AUTHORITY-ECOS-F-14-5-REVIEW-01; F:14 closure review per Option A;
+  F:15 opening commission drafted from F14-RC-D6.
+- Thirteen standing pauses remain UNLIFTED; Register Revision 14
+  unchanged; no D-3 activation; ADR-0145..0150 untouched.
+
+## Dated Record — 2026-12-02 — AUTHORITY-ECOS-F-14-5-REVIEW-01 executed; review report filed (recommendation-only)
+
+- **Received and filed verbatim**: AUTHORITY-ECOS-F-14-5-REVIEW-01 —
+  release-candidate assessment review authorisation over F14-RC-D1..D6
+  + execution record, with governing context the F:14:4 and DS
+  dispositions and D11/D12. Review act, not a closure act (§1).
+- **Review executed**: `ECOS-F-14-5-review-report.md` filed
+  REVIEW-READY — RECOMMENDATION ONLY — checklist Sections A–F all
+  PASS; RQ-1..8 all YES; Section D release statement determination
+  **ACCEPT (recommendation)** — two-directional overstatement/
+  understatement evidence test passed; Section E F:15 boundary
+  validated (evidence-complete, RV-2 honoured, no scope inflation);
+  Section F EC-14-A..M independently confirmed — EC-14-E/F PARTIAL
+  authorised-absent, **compatible with WTW-10 Option A subject to
+  Authority ratification** (F:14:4 review §9 "not silently satisfied"
+  instruction honoured); RC-R-1..4 answered; **recommended
+  disposition: PASS WITH CONDITIONS** (COND-RC-1 findings
+  carry-forward without silent closure; COND-RC-2 EC-14-E/F
+  ratification at closure; COND-RC-3 release-statement adoption;
+  COND-RC-4 F:15 boundary fidelity). Precision observations RC-RV-1
+  (WS-14-C review-act omission — retrospective filing or disclosed-
+  chain acceptance at closure) and RC-RV-2 (INDEX refresh numbering
+  hygiene) both Minor, non-blocking. RC-R-4: **no tranche-shaping
+  findings beyond WTW-1..10**.
+- **Evidence verification performed**: WTW register cross-checked
+  against the F:14:4 review report §5; COND-A/B/C/D and DS-RV-1..4 /
+  COND-DS-A..D verified against their disposition acts; digest
+  negatives (LS-1 `9d8dd600…`, LS-3 `e929d81a…`, LS-7 `4c12e5f7…`)
+  and UPS-9 refusals consistent with D11/D12; lattice chain
+  `62296fa` → `b9f5ee8` (WS-14-B) → `4cc637f` and
+  `tests/scenarios_test.go` / `tests/lifecycle_integration_test.go`
+  spot-checked. No inconsistency found; no capability upgraded,
+  downgraded or reclassified.
+- **Tranche posture**: **OPEN · IMPLEMENTATION (WS-14-A COMPLETE ·
+  ACCEPTED — WS-14-B COMPLETE · ACCEPTED — WS-14-C EXECUTED ·
+  IMPLEMENTATION PRESERVED — F:14:4 VALIDATION COMPLETE · REVIEW
+  DISPOSITIONED PASS WITH CONDITIONS · WTW-10 OPTION A — DS CORPUS
+  EXECUTED · ADOPTED · REVIEW DISPOSITIONED PASS WITH CONDITIONS —
+  F:14:5 RC ASSESSMENT EXECUTED · DELIVERABLES REVIEW-READY · REVIEW
+  REPORT FILED · RELEASE STATEMENT RECOMMENDED ACCEPT)**. Next
+  expected activity: disposition of AUTHORITY-ECOS-F-14-5-REVIEW-01;
+  then the F:14 closure review per Option A; then the F:15 opening
+  commission drafted from F14-RC-D6.
+- Thirteen standing pauses remain UNLIFTED; Register Revision 14
+  unchanged; no D-3 activation; ADR-0145..0150 untouched.
+
+## Dated Record — 2026-12-02 — AUTHORITY-ECOS-F-14-5-REVIEW-DISPOSITION-01 received (PASS WITH CONDITIONS); preservation executed; Closure Review authorised
+
+- **Received and filed verbatim**: AUTHORITY-ECOS-F-14-5-REVIEW-
+  DISPOSITION-01 — disposition of the review: **PASS WITH CONDITIONS**
+  accepted in full. F:14:5 COMPLETE.
+- **RC-R determinations**: RC-R-1 — release-position statement
+  **ADOPTED** as the authoritative release-position statement for
+  ECOS-F:14 (Lattice 1.0 Infrastructure substantially realised;
+  Understanding Layer defined, stored, addressable but not behaviourally
+  realised; interpretive behaviour F:15 scope) — COND-RC-3 preservation
+  binding (cited in Closure Review; basis for future programme
+  communication). RC-R-2 — F14-RC-D6 F:15 boundary **ACCEPTED** as
+  provisional planning baseline — COND-RC-4 binding. RC-R-3 — F:14
+  Closure Review supportable; **the disposition does not close F:14**;
+  it authorises movement into Closure Review. RC-R-4 — no additional
+  tranche-shaping findings beyond WTW-1..10 — accepted.
+- **Conditions**: COND-RC-1 — WTW-1..6, WTW-8, WTW-10 and G-2..G-9
+  remain active; no silent closure. COND-RC-2 — Closure Review must
+  explicitly ratify authorised-absent mesh/federation as satisfying
+  EC-14-E/F under F14-ARCH-1 Option B, not silently waived. AO-1..AO-3
+  recorded (substrate realised; interpretive layer routed F:15;
+  defensible transition point established).
+- **§5 preservation grant executed**: review act + disposition act +
+  review report + F14-RC-D1..D6 + execution record + state propagation
+  + INDEX + session-log + DECOR + tranche-map committed (`ECOS-F-14-5
+  release candidate review disposition`). Estates not named by the
+  grant remain uncommitted pending their own grants.
+- **Tranche posture**: **OPEN · IMPLEMENTATION — F:14:5 COMPLETE ·
+  DISPOSITIONED PASS WITH CONDITIONS · RELEASE-POSITION STATEMENT
+  ADOPTED · CLOSURE REVIEW AUTHORISED** (supersedes the refresh-164
+  posture). Next authorised activity (disposition §6):
+  **AUTHORITY-ECOS-F-14-CLOSURE-REVIEW-01** — determine F:14 closure
+  under WTW-10 Option A, EC-14-A..M satisfaction, release-candidate
+  position adoption, and F:15 succession.
+- Thirteen standing pauses remain UNLIFTED; Register Revision 14
+  unchanged; no D-3 activation; ADR-0145..0150 untouched.
