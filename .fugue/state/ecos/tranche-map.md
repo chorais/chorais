@@ -8360,4 +8360,114 @@ CONDITIONS, SD-13-2-2 ECOS-F:13 Certification Assembly.
 
 ---
 
+## Addendum :13-2-disposition — AUTHORITY-ECOS-F-13-2-REVIEW-DISPOSITION-01 (2026-12-02)
+
+Disposition act received and filed verbatim at
+`Tranche-13-Integration-Hardening-and-Certification/AUTHORITY-ECOS-F-13-2-REVIEW-DISPOSITION-01.md`
+(EFFECTUAL UPON ISSUE). The Authority, from the preserved review record
+at commit `491f182a`, determines **PASS WITH CONDITIONS** and accepts all
+review conclusions. **ECOS-F:13:2 COMPLETE · ACCEPTED, subject to COND-1
+and COND-2**; all :13:2 deliverables now EFFECTIVE.
+
+- **COND-1** — RV-1..RV-4 (honest posture notes (a)-(d)) formally
+  dispositioned during Certification Assembly and recorded in the
+  EG-13-D certification artefact set (accepted as doctrine-consistent
+  posture, or routed for future consideration; no implementation change
+  authorised or required).
+- **COND-2** — Open exit gates EG-13-B, EG-13-D, EG-13-G explicitly
+  tracked within the Certification Assembly artefacts until closure or
+  authorised routing.
+
+The disposition establishes the certified review baseline; it does not
+grant final ECOS-F:13 certification, lift any pause, reopen architecture,
+activate D-3, alter Register Revision 14 or authorise tranche transfer —
+tranche transition. Review phase CONCLUDED. Tranche posture: **F:13:2
+COMPLETE · ACCEPTED — AWAITING SD-13-2-2 CERTIFICATION ASSEMBLY**.
+Next authorised activity: **SD-13-2-2 ECOS-F:13 Certification Assembly**
+(assemble certification evidence; evaluate certification exit gates;
+record COND-1 and COND-2; produce the certification recommendation
+package for Authority disposition) — awaiting the Authority's commission
+act; not self-commissioned.
+
+
+## Addendum :13-2-certification-assembly
+
+**SD-13-2-2 ECOS-F:13 Certification Assembly — EXECUTED (2026-12-02; recommendation-only).**
+
+Commission received and filed verbatim (`SD-13-2-2-CERTIFICATION-ASSEMBLY-COMMISSION.md`).
+The Assembly is a certification exercise, not a development exercise: zero lattice or ADR
+change; Register stays Revision 14; thirteen standing pauses UNLIFTED; D-3 unactivated.
+
+Fresh certification-grade verification (2026-12-02; logs
+`tests/results/.../ECOS-F-13-certassembly-*.log`): regen PASS (empty diff);
+behaviourgen PASS (empty diff, 0 orphans); full corpus ok; targeted suites
+(TestAbsence/TestDiscoveryChain/TestDM9/TestFidelity) **26/26 PASS, 0 FAIL**;
+vet/build/gofmt clean; **ABSENCE: PASS**; **FIDELITY: PASS**. Forensics:
+ADR-0145..0150 untouched; lattice `56e0536..605e6fe` additive-only; preservation
+commits `605e6fe`/`a8969613`/`a3c3f14e`/`491f182a` verified; trees clean at baseline
+`491f182a` (chorais pending-commit propagation recorded honestly as F-4).
+
+Gate evaluation: **EG-13-A..EG-13-H ALL PASS.** Artefact set filed REVIEW-READY —
+RECOMMENDATION ONLY: `EG-13-A-CERTIFICATION-SCOPE.md`, `EG-13-B-CONCERN-TRACKING.md`
+(COND-2 tracking OC-1..OC-6 + addendum/commission gate mapping),
+`EG-13-C-EVIDENCE-INTEGRITY.md`, `EG-13-D-CONDITION-DISPOSITIONS.md` (COND-1:
+RV-1..RV-4 recorded ACCEPTED AS DOCTRINE-CONSISTENT POSTURE — recommendation requiring
+Authority ratification), `EG-13-E-CONFORMANCE-ASSESSMENT.md`, `EG-13-F-GOVERNANCE-ASSESSMENT.md`,
+`EG-13-G-RESIDUAL-RISK-REGISTER.md` (RR-A..RR-H, none Critical/Major),
+`EG-13-H-CERTIFICATION-READINESS.md`, master report
+`ECOS-F-13-CERTIFICATION-ASSEMBLY-REPORT.md` (Sections A–E PASS; findings F-1 Moderate,
+F-2/F-3 Minor, F-4/F-5 Informational; no Critical/Major/blocking).
+
+**Certification recommendation: CERTIFY WITH CONDITIONS** (highest open severity
+Moderate = F-1 certification-continuation obligations HR-2/HR-6/HR-7/HR-8). Proposed
+conditions: CC-1 Authority ratification of RV-1..RV-4 dispositions; CC-2
+certification-continuation obligations authorised for discharge before/during CP-F
+preparation; CC-3 COND-2 tracking continuity. Certification NOT granted by this
+execution. Tranche posture: **F:13:2 COMPLETE · ACCEPTED — CERTIFICATION ASSEMBLY
+EXECUTED — AWAITING AUTHORITY CERTIFICATION DISPOSITION**. Next authorised activity:
+Authority certification disposition on the assembled package — pending; not
+self-rendered.
+
+
+## Addendum :13-certification
+
+**AUTHORITY-ECOS-F-13-CERTIFICATION-DISPOSITION-01 — ECOS-F:13 CERTIFIED · COMPLETE (2026-12-02).**
+
+Programme Authority disposed of the Certification Assembly package (act filed verbatim:
+`AUTHORITY-ECOS-F-13-CERTIFICATION-DISPOSITION-01.md`). Disposition: **CERTIFIED WITH
+CONDITIONS** — recommendation accepted; all gates EG-13-A..EG-13-H passed; commissioned
+objectives achieved; GAP-1/3/4/5 closed; HR-1/3/4/5 satisfied; conformance demonstrated
+through repeated independent execution; governance discipline maintained; no
+Critical/Major findings; remaining Moderate item is a certification-continuation
+obligation, not a conformance defect.
+
+- **CC-1** — RV-1..RV-4 dispositions RATIFIED (accepted as doctrine-consistent
+  posture; no implementation activity, no architectural amendment); **OC-1 CLOSED**.
+- **CC-2** — certification continuation authorised: HR-2/GAP-2, HR-6/GAP-6,
+  HR-7/GAP-7, HR-8/GAP-8, GAP-9 evidentiary completeness — certification-estate
+  obligations, tracked until discharged or formally routed; do not invalidate
+  certification.
+- **CC-3** — EG-13-B concern tracking, EG-13-D certification-estate completeness
+  tracking, EG-13-G CP-F entry tracking remain adopted; no silent closure; closure
+  requires explicit disposition or authorised routing.
+
+Determination: **ECOS-F:13 CERTIFIED, subject to CC-1/CC-2/CC-3. ECOS-F:13 COMPLETE.
+F:13 CONCLUDED.** Certification Assembly artefacts (EG-13-A..H + master report) now
+EFFECTIVE.
+
+Programme determination (guidance only): F:14 should be treated as an **implementation
+tranche, not a certification tranche** — purpose: realise deferred and
+partially-realised capabilities identified during F:12 and tracked through F:13
+(registry, topology, addressing, mesh and federation implementation work). Does not
+by itself open F:14. Non-effects honoured: no pause lift; no D-3 activation; no F:12
+reopening; no ADR-0145..0150 modification; no architecture revision; F:14 not
+commissioned. Register stays Revision 14; thirteen standing pauses UNLIFTED.
+
+Tranche posture: **ECOS-F:13 CERTIFIED · COMPLETE (subject to CC-1..CC-3) — AWAITING
+ECOS-F:14 OPENING DECISION**. Next Authority decision point upon preservation: the
+**ECOS-F:14 Opening Act** (implementation-focused tranche charter consideration) —
+pending; not self-opened.
+
+---
+
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*
