@@ -8239,4 +8239,55 @@ act filed verbatim at `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/`
 
 ---
 
+## Addendum :13-1-execution — ECOS-F:13:1 Conformance and Hardening Assessment (2026-12-02)
+
+Executed under AUTHORITY-ECOS-F-13-1-COMMISSION-01 (Tranche Entry Work Unit;
+EFFECTUAL UPON ISSUE; filed verbatim at
+`Tranche-13-Integration-Hardening-and-Certification/`). Assessment-only:
+**F:12 Determines. F:13 Conforms.** Zero code change; lattice `56e0536`
+unchanged and clean; Register Revision 14; standing pauses UNLIFTED.
+
+- Evidence: three parallel read-only surveys (convergence ADR corpus; lattice
+  implementation estate; certification/records estate) + fresh gate runs
+  (2026-12-02): Regeneration Gate PASS, Behavioural Corpus Gate PASS, test
+  corpus ok — logs at
+  `tests/results/ECOS/ECOS-F/Tranche-13-Integration-Hardening-and-Certification/`.
+- Findings: **zero architectural divergences**; structural-posture conformity
+  estate-wide; every determined exclusion enforced by negative guard.
+  ADR-0145 implemented (structural posture); ADR-0146 partially implemented
+  (post-F:12 discovery-chain verification outstanding); ADR-0147 implemented
+  (single-domain registry; REG-17 demonstration outstanding); ADR-0148/
+  ADR-0149 conformant absence by determined exclusion (AD-12-6-R1);
+  ADR-0150 implemented structurally (LD-3.1 observability and LD-3.3 C-12
+  fidelity contract outstanding).
+- Registers: GAP-1..GAP-14 (four routed to ECOS-F:13:2: GAP-1, GAP-3, GAP-4,
+  GAP-5); HR-1..HR-8 hardening requirements; certification READY TO BEGIN
+  (CQ-13-10 YES).
+- Deferred concerns reconciled (EG-13-E at assessment grade): D-1 EMPTY
+  confirmed; DC-6 discharged; C-12 fidelity contract open as in-tranche work;
+  all D-3 candidates preserved and NOT activated (F13-R-3 held); D-4
+  confirmed; D-5 untouched.
+- Deliverables filed: `ECOS-F-13-1-d1..d6` + execution record, all
+  REVIEW-READY — INEFFECTIVE UNTIL **AUTHORITY-ECOS-F-13-1-REVIEW-01**.
+- Next eligible Authority activity: **AUTHORITY-ECOS-F-13-1-REVIEW-01**;
+  subject to outcome, ECOS-F:13:2 — Conformance Remediation and Hardening.
+
+---
+
+## Addendum :13-1-review — AUTHORITY-ECOS-F-13-1-REVIEW-01 (2026-12-02)
+
+Review act received and filed verbatim at
+`Tranche-13-Integration-Hardening-and-Certification/AUTHORITY-ECOS-F-13-1-REVIEW-01.md`
+(EFFECTUAL UPON ISSUE). **ECOS-F:13:1 COMPLETE · ACCEPTED** (AD-13-1-R7);
+Conformance Assessment COMPLETE (AD-13-1-R8); Certification **READY TO
+BEGIN** (AD-13-1-R9). Acceptance checklist RC-13-1..RC-13-5 all PASS;
+deliverables d1..d6 + execution record accepted and now EFFECTIVE.
+Review risks recorded (not blockers): RR-13-1..RR-13-4. Successor scope
+adopted (SD-13-1-R2): GAP-1, GAP-3, GAP-4, GAP-5 + HR-1, HR-3, HR-4,
+HR-5; no architectural determination work authorised (SD-13-1-R3).
+Next eligible Authority activity: **AUTHORITY-ECOS-F-13-2-COMMISSION-01** —
+pending Authority issue; not self-commissioned.
+
+---
+
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*

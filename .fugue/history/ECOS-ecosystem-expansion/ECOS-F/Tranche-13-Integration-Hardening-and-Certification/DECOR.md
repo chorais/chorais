@@ -1,9 +1,9 @@
 # Tranche DECOR — ECOS-F:13
 
-> Authoritative promoted copy (fugue-tranche-open Phase 6). Staging
-> mirror: `.fugue/state/ecos/tranche-decor.md`.
+> Working-state staging copy. Authoritative copy promoted to:
+> `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-13-Integration-Hardening-and-Certification/DECOR.md`
 
-Status: ACTIVE
+Status: ACTIVE (staged)
 DECOR anchor: DECOR-ECOS.F-13 (ECOS-F:13 Tranche Activation) — activated 2026-12-02 by Programme Authority (AUTHORITY-ECOS-F-13-OPENING-01; EFFECTUAL UPON ISSUE)
 Charter provenance: TIER-3 (opening act = mandate; session-log.md = charter-of-record; ECOS-F:12 left no successor charter — lifecycle gap, ECOS-F:9/:10/:11/:12 precedent)
 Structure: five sections per fugue-governance/decor-model.md §3
@@ -261,3 +261,45 @@ Recognised but non-mandatory work (never closure obligations):
   A1/A3 none required; A2 captured verbatim. Stale F:12 working state
   retired losslessly to `ECOS-F/state/` (EP-4 documented resolution).
   Confidence 50 MEDIUM. INDEX refresh 127 issued.
+
+- **2026-12-02 — ECOS-F:13:1 commission receipt.** Programme Authority
+  issued AUTHORITY-ECOS-F-13-1-COMMISSION-01 (Tranche Entry Work Unit;
+  EFFECTUAL UPON ISSUE), commissioning Conformance and Hardening
+  Assessment. Status: CONFORMANCE ASSESSMENT IN PROGRESS (AD-13-1-1).
+  Governing principle: F:12 Determines. F:13 Conforms. FM-M3: no
+  additional authority context captured; commission act is the operative
+  authority input.
+
+- **2026-12-02 — ECOS-F:13:1 executed (assessment-only).** Zero code
+  change; lattice `56e0536` clean throughout; Register Rev 14; no pause
+  lifted; no architecture reopened; no D-3 activation (F13-R-3 held).
+  Evidence: three read-only surveys + fresh gate runs (Regeneration Gate
+  PASS, Behavioural Corpus Gate PASS, test corpus ok; logs in
+  Tranche-13 results dir). Findings: zero architectural divergences;
+  structural-posture conformity estate-wide; ADR-0146 partially
+  implemented (discovery-chain verification outstanding, F:13-routed);
+  ADR-0148/0149 conformant absence by determined exclusion; ADR-0150
+  LD-3.1/LD-3.3 outstanding. GAP-1..14 (four routed to :13:2);
+  HR-1..8; certification READY TO BEGIN; deferred concerns reconciled
+  (EG-13-E assessment grade: D-1 EMPTY, DC-6 discharged, C-12 fidelity
+  contract open in-tranche, D-3 preserved). Deliverables d1..d6 +
+  execution record filed, REVIEW-READY — INEFFECTIVE UNTIL
+  AUTHORITY-ECOS-F-13-1-REVIEW-01. Next: Authority review; then
+  ECOS-F:13:2 Conformance Remediation and Hardening where required.
+
+- **2026-12-02 — ECOS-F:13:1 review receipt.** Programme Authority issued
+  AUTHORITY-ECOS-F-13-1-REVIEW-01 (Conformance Review; EFFECTUAL UPON
+  ISSUE; filed verbatim at `Tranche-13-.../AUTHORITY-ECOS-F-13-1-REVIEW-01.md`).
+  Acceptance checklist RC-13-1..RC-13-5 all **PASS** (incl. zero
+  architectural divergence, governance discipline, D-3 non-leak).
+  Review risks recorded (not blockers): RR-13-1 absence observability
+  (GAP-1/HR-1), RR-13-2 discovery-doctrine conformance (GAP-3/GAP-4/
+  HR-3/HR-4), RR-13-3 C-12 fidelity contract (GAP-5/HR-5), RR-13-4
+  certification assembly (GAP-7/GAP-8). Determinations AD-13-1-R1..R9:
+  d1..d6 + execution record accepted and now EFFECTIVE; **ECOS-F:13:1
+  COMPLETE · ACCEPTED**; Conformance Assessment COMPLETE; Certification
+  **READY TO BEGIN**. GAP-1/3/4/5 + HR-1/3/4/5 adopted as successor scope.
+  Next eligible Authority activity: **AUTHORITY-ECOS-F-13-2-COMMISSION-01**
+  (Conformance Remediation and Hardening; scope-limited per SD-13-1-R2;
+  no architectural determination work authorised, SD-13-1-R3) — pending
+  Authority issue; not self-commissioned.

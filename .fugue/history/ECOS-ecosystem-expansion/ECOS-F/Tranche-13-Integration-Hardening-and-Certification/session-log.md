@@ -300,3 +300,116 @@ ECOS-F:12 opening precedent:
 - **Next eligible Authority activity**: **AUTHORITY-ECOS-F-13-1-COMMISSION-01**
   — Conformance and Hardening Assessment (SD-13-OPEN-1/SD-13-OPEN-2) —
   to be issued by the Programme Authority.
+
+---
+
+## 7. Commission Receipt — AUTHORITY-ECOS-F-13-1-COMMISSION-01 (2026-12-02)
+
+The Programme Authority issued **AUTHORITY-ECOS-F-13-1-COMMISSION-01**
+(Tranche Entry Work Unit; EFFECTUAL UPON ISSUE), commissioning
+**ECOS-F:13:1 — Conformance and Hardening Assessment**. The act was filed
+verbatim at
+`Tranche-13-Integration-Hardening-and-Certification/AUTHORITY-ECOS-F-13-1-COMMISSION-01.md`.
+
+- Governing principle: **F:12 Determines. F:13 Conforms.** Assessment only —
+  no architecture determined, modified or reopened (commission §3, §12).
+- Status posture: ECOS-F:13 **CONFORMANCE ASSESSMENT IN PROGRESS**
+  (AD-13-1-1).
+- Mandatory inputs: ADR-0145..ADR-0150, the implemented/repository/registry/
+  test estates, F:13 entry estate (FE-1..FE-4), deferred-concern estate
+  (D-1..D-5), RC-11-1..3, SP-4, RM-5/RM-6/RM-12, CR-5/CR-8.
+- Required deliverables: d1 conformance matrix, d2 hardening assessment,
+  d3 certification readiness, d4 gap register, d5 deferred-concern
+  reconciliation, d6 entry-state determination, execution record.
+- FM-M3 Authority Context Review (opening): no additional authority context
+  was captured; the commission act itself is the operative authority input.
+
+## 8. Work-Unit Execution Record — ECOS-F:13:1 (2026-12-02)
+
+Executed assessment-only. Zero code change; lattice `56e0536` unchanged and
+clean before and after all evidence runs.
+
+- **Evidence base**: three parallel read-only surveys (convergence ADR
+corpus `docs/adr/`; lattice implementation estate; F:8..F:12
+records/certification estate) plus fresh machine-checkable gate runs
+(2026-12-02): Regeneration Gate PASS (empty diff), Behavioural Corpus Gate
+PASS (empty diff, 0 orphans), `go test ./tests/ -count=1` ok. Logs at
+`tests/results/ECOS/ECOS-F/Tranche-13-Integration-Hardening-and-Certification/`
+(with VERIFICATION-NOTE.md). Evidence is verification, not certification.
+- **Conformance findings** (d1): zero architectural divergences.
+ADR-0145 implemented by structural posture (single-authority-domain estate;
+DT-6 sub-lattice absence holds; node test vacuously satisfied, demonstration
+outstanding). ADR-0146 partially implemented (F:6/F:7-grade surfaces;
+post-F:12 six-step chain, visibility-first sequencing and DM-9 verification
+outstanding — explicitly F:13-routed by F:12). ADR-0147 implemented for the
+single-domain registry (Rev 14 generator-canonical register; admission
+pipeline; Registry Mode RM-1..RM-12; OP-1..OP-5 additive layer in
+`internal/repository`; REG-17 demonstration outstanding; REG-6..8 declared
+posture conformant). ADR-0148 and ADR-0149 conformant absence by determined
+exclusion (single estate ⇒ no intra-estate authority boundary ⇒ AD-12-6-R1;
+negative guards verified: PKG-9, Layer A, mesh bans, Engram bans).
+ADR-0150 implemented structurally; LD-3.1 absence observability and LD-3.3
+C-12 fidelity contract outstanding. B/X/I/O record-class taxonomy NOT
+realised (FA-/FB-/…/ECOS-* family classes in use; EV-9-B/X/C are
+evidence-corpus labels) — nomenclature note recorded.
+- **Hardening findings** (d2): operationally robust, boundary-preserving,
+durability machine-guarded (register/behaviour/dark-scenario gates);
+HR-1..HR-8 recorded.
+- **Certification readiness** (d3): READY TO BEGIN (CQ-13-10: YES) with
+dependencies HR-2/HR-6/HR-7/HR-8 and the EG-13-B/C/G artefact set.
+- **Gap register** (d4): GAP-1..GAP-14; four remediation/verification gaps
+routed to ECOS-F:13:2 (GAP-1, GAP-3, GAP-4, GAP-5); zero architectural
+divergences; zero D-3 activations; zero architectural re-openings.
+- **Deferred-concern reconciliation** (d5, EG-13-E at assessment grade):
+D-1 EMPTY confirmed; DC-6 discharged (condition persists on future
+Store-semantics change); F12-RFC-REG-01 residuals preserved conditional;
+C-12 fidelity contract open as in-tranche work; all D-3 candidates preserved
+as Future Programme; D-4 confirmed; D-5 untouched.
+- **Entry-state determination** (d6): assessment COMPLETE; AC-13-1-1..10
+self-assessed SATISFIED; commission §11 checklist fully dispositioned;
+authority-axis completeness stated per plane.
+- **Deliverables filed** in this directory: d1..d6 + execution record, all
+REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-13-1-REVIEW-01.
+- **Next eligible Authority activity**: **AUTHORITY-ECOS-F-13-1-REVIEW-01**;
+subject to outcome, ECOS-F:13:2 — Conformance Remediation and Hardening
+(advisory scope: GAP-1, GAP-3, GAP-4, GAP-5).
+
+---
+
+## 9. Review Receipt — AUTHORITY-ECOS-F-13-1-REVIEW-01 (2026-12-02)
+
+The Programme Authority issued **AUTHORITY-ECOS-F-13-1-REVIEW-01**
+(Conformance Review; EFFECTUAL UPON ISSUE). The act was filed verbatim at
+`Tranche-13-Integration-Hardening-and-Certification/AUTHORITY-ECOS-F-13-1-REVIEW-01.md`.
+
+- Review basis: the complete ECOS-F:13:1 deliverable estate d1..d6 +
+execution record, with confirmation that assessment was executed against
+lattice HEAD `56e0536`, Register Revision 14, clean working tree.
+- Review risks recorded (not blockers; principal pre-certification attention
+areas): **RR-13-1** structural-absence observability (→ GAP-1/HR-1),
+**RR-13-2** discovery-doctrine conformance (→ GAP-3/GAP-4/HR-3/HR-4),
+**RR-13-3** C-12 fidelity contract (→ GAP-5/HR-5), **RR-13-4**
+certification assembly (→ GAP-7/GAP-8 and associated certification work).
+- Acceptance checklist: RC-13-1 Conformance **PASS** (all seven planes
+assessed; zero architectural divergence); RC-13-2 Hardening **PASS**;
+RC-13-3 Certification Readiness **PASS** (outcome: READY TO BEGIN);
+RC-13-4 Deferred Concern Reconciliation **PASS**; RC-13-5 Governance
+Discipline **PASS**.
+- Findings: RF-13-1-1 zero architectural divergences against
+ADR-0145..ADR-0150; RF-13-1-2 all remaining work items are verification /
+hardening / certification / evidence-assembly activities, not architectural
+matters; RF-13-1-3 deferred-concern reconciliation accepted — no D-3
+candidate silently activated, no future-programme leakage; RF-13-1-4 the
+implementation estate is sufficient to begin certification work.
+- Determinations: AD-13-1-R1..R6 (d1..d6 + execution record accepted);
+AD-13-1-R7 **ECOS-F:13:1 COMPLETE · ACCEPTED**; AD-13-1-R8 Conformance
+Assessment COMPLETE; AD-13-1-R9 Certification **READY TO BEGIN**.
+- Gap disposition: GAP-1, GAP-3, GAP-4, GAP-5 adopted as the primary scope of
+the successor work unit; confirmed as non-divergence.
+- Successor direction: SD-13-1-R1 next eligible Authority activity
+**AUTHORITY-ECOS-F-13-2-COMMISSION-01**; SD-13-1-R2 scope of ECOS-F:13:2
+limited to GAP-1, GAP-3, GAP-4, GAP-5, HR-1, HR-3, HR-4, HR-5;
+SD-13-1-R3 no architectural determination work authorised — all accepted
+doctrine remains authoritative.
+- The deliverables d1..d6 and execution record are now **EFFECTIVE** under
+this review act (review-ready discipline discharged).
