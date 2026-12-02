@@ -8190,7 +8190,7 @@ and Certification** OPENED under **AUTHORITY-ECOS-F-13-OPENING-01**
 act filed verbatim at `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/`
 `AUTHORITY-ECOS-F-13-OPENING-01.md`). Tranche marks `[>]` below.
 
-**ECOS-F:13 — Integration, Hardening and Certification** `[>]`
+**ECOS-F:13 — Integration, Hardening and Certification**
 
 - Opened 2026-12-02. **AD-13-OPEN-1/2** — ECOS-F:13 OPEN; status
   **OPEN · CONFORMANCE IN PROGRESS**. Purpose (act §3): integrate,
@@ -8467,6 +8467,135 @@ Tranche posture: **ECOS-F:13 CERTIFIED · COMPLETE (subject to CC-1..CC-3) — A
 ECOS-F:14 OPENING DECISION**. Next Authority decision point upon preservation: the
 **ECOS-F:14 Opening Act** (implementation-focused tranche charter consideration) —
 pending; not self-opened.
+
+---
+
+:14-opening addendum (2026-12-02): **ECOS-F:14 — Lattice 1.0 Implementation
+Realisation** OPENED under **AUTHORITY-ECOS-F-14-OPENING-COMMISSION-01**
+(Status: COMMISSIONED; act filed verbatim at
+`.fugue/history/ECOS-ecosystem-expansion/ECOS-F/`
+`AUTHORITY-ECOS-F-14-OPENING-COMMISSION-01.md`). Tranche marks `[>]` below.
+
+**ECOS-F:14 — Lattice 1.0 Implementation Realisation** `[>]`
+
+- Opened 2026-12-02. Commission act §1 — ECOS-F:14 established as an
+  **implementation tranche**; governing principle (act header): **"F:12
+  Determined. F:13 Certified. F:14 Realises."** Purpose (act §1): realise
+  the accepted F:12-determined, F:13-certified capabilities and produce
+  the first complete implementation candidate for Lattice 1.0 —
+  implementation over analysis; operational capability over doctrine;
+  executable behaviour over advisory artefacts; usability over
+  architectural restatement (act §11 Authority Intent). TIER-3
+  charter-of-record; DECOR anchor **DECOR-ECOS.F-14** promoted at
+  `Tranche-14-Lattice-1-0-Implementation-Realisation/DECOR.md`
+  (diff-verified against staging).
+- Authority basis: AUTHORITY-ECOS-F-13-CERTIFICATION-DISPOSITION-01
+  (**ECOS-F:13 CERTIFIED WITH CONDITIONS · COMPLETE · F:13 CONCLUDED**;
+  gates EG-13-A..H passed; CC-1/CC-2/CC-3; programme guidance that F:14
+  be an implementation tranche) with the ratified convergence doctrine
+  layer ADR-0145..0150 (AD-CONV-4..9) as the conformance reference.
+- Preconditions: **5/5 MET** (EP-1 predecessor concluded; EP-2 mandate
+  §1..§11; EP-3 act filed verbatim; EP-4 stale ECOS-F:13 marker retired
+  losslessly to `ECOS-F/state/{active-tranche-ECOS-F-13-closed.md,
+  tranche-decor-ECOS-F-13-closed.md,
+  tranche-open-report-ECOS-F-13-closed.md}` with F:12 prior-tranche
+  preserved at `prior-tranche-ECOS-F-12-superseded.md`; EP-5 single
+  active tranche). Working state refreshed:
+  `state/ecos/{active-tranche.md, tranche-decor.md,
+  tranche-open-report.md, prior-tranche.md}` (F:14 posture).
+- **Commission entry gates EG-14-A..H**: EG-14-A MET (certification
+  disposition preserved, chorais `02fac87d`); EG-14-B MET (chorais clean
+  at `02fac87d`; lattice clean at `605e6fe`); EG-14-C MET (deferred-
+  concern estate catalogued); EG-14-D MET (implementation backlog —
+  `F14-ENTRY-ESTATE.md`); **EG-14-E/F/G PENDING-DECISION** (draft
+  charters `F14-CHARTER-REGISTRY.md` / `F14-CHARTER-TOPOLOGY.md` /
+  `F14-CHARTER-CLI.md` submitted — Authority approval required; gated
+  workstreams may not commence); EG-14-H MET (SM-1..SM-10 approved
+  verbatim).
+- **Routed decision F14-ARCH-1 (PENDING-DECISION)**: commissioned
+  mesh/federation implementation (O-5/O-6, S-4/S-5, §4 command families)
+  vs the ratified Lattice 1.0 exclusions (ADR-0150 LD-2), the conformant
+  absence posture (AD-12-6-R1; GAP-13/GAP-14) and the D-3 candidate
+  posture (GAP-10/GAP-11; OC-5). Not self-resolved; workstreams S-4/S-5
+  gated on the Authority disposition. Options presented without
+  recommendation: (a) commission constitutes D-3 activation for F:14
+  scope; (b) implement machinery within the single estate without
+  cross-estate operation; (c) Authority amendment/clarification act.
+- Tranche records: `Tranche-14-Lattice-1-0-Implementation-Realisation/`
+  created with `session-log.md` (charter-of-record §1–§5), `DECOR.md`
+  (five sections), `TRANCHE_OPEN_SUMMARY.md` (FM-M1),
+  `F14-ENTRY-ESTATE.md` (entry gates + deferred-concern catalogue +
+  backlog BL-R/BL-A/BL-T/BL-M/BL-F/BL-C/BL-X/BL-V) and the three DRAFT
+  charters; results dir
+  `tests/results/ECOS/ECOS-F/Tranche-14-Lattice-1-0-Implementation-Realisation/`
+  created.
+- Scope carried: objectives O-1..O-9 (act §2); scope S-1..S-7 (act §3);
+  mandatory CLI suite (act §4 — registry ×10, addressing ×5, topology
+  ×5, node ×6, federation ×5, discovery ×4, verification ×4, operator
+  review ×4); usability walkthroughs U-1..U-8 (act §5); success metrics
+  SM-1..SM-10 (act §8); exit criteria EC-14-A..EC-14-M (act §9);
+  deliverables F14-D1..D10 (act §10). Exclusions (act §6): no F:12
+  redefinition; no ADR-0145..0150 reopening; no Authority-doctrine
+  alteration; no certification-outcome modification; no unapproved
+  architectural models; no deferred-concern activation without Authority
+  decision; no documentation-for-implementation substitution.
+- Governance carried: thirteen standing pauses UNLIFTED; Register
+  Revision 14 unchanged; RC-11-1..RC-11-3 restart obligation on any
+  Store-semantics change; RM-5/RM-6/RM-12 register maintenance; SP-4
+  structural-absence obligation; CC-2 certification-continuation
+  obligations (HR-2/GAP-2, HR-6/GAP-6, HR-7/GAP-7, HR-8/GAP-8, GAP-9)
+  and CC-3 tracked gates (EG-13-B/D/G; OC-2..OC-6) carried with no
+  silent closure.
+- INDEX refresh 157 issued; confidence **50 MEDIUM** (conclusion+15,
+  grants+10, preconditions+15, lineage+10, richer substitutes+10,
+  TIER-3 −10; F14-ARCH-1 routed — no contradiction deduction).
+- Next authorised activities (Authority decisions pending): (i) approval
+  of the three draft charters (EG-14-E/F/G); (ii) the F14-ARCH-1
+  disposition; (iii) subsequent work-unit commissions for approved
+  workstreams. Not self-commissioned; no implementation commenced.
+
+### :14-authorisation — Charter Approvals, F14-ARCH-1 Disposition and Work-Unit Commissions (2026-12-02)
+
+- **AUTHORITY-ECOS-F-14-CHARTER-APPROVALS-01** received and filed
+  verbatim (tranche level): **EG-14-E APPROVED** → charter of record
+  `F14-CHARTER-REGISTRY.md`, WS-14-A AUTHORISED (BL-R-1..6, BL-R-9,
+  BL-R-10; single-estate portions of BL-R-7/BL-R-8 authorised
+  consistent with F14-ARCH-1); **EG-14-F APPROVED** →
+  `F14-CHARTER-TOPOLOGY.md`, WS-14-B AUTHORISED (BL-A-1..4, BL-A-6..8;
+  BL-T-1..5); **EG-14-G APPROVED** → `F14-CHARTER-CLI.md`, WS-14-C
+  AUTHORISED (BL-X-1..4, BL-X-6..9; BL-X-5 governed by F14-ARCH-1).
+  Entry gates EG-14-E/F/G DISCHARGED — **EG-14-A..EG-14-H all MET**.
+- **AUTHORITY-F14-ARCH-1-DISPOSITION-01** received and filed verbatim:
+  the routed PENDING-DECISION from :14-opening is DISPOSITIONED as
+  **OPTION (B)** — F:14 implements registry-family, collaboration,
+  federation, federation-registry, collaboration-registry, mesh,
+  addressing and routing machinery **within the certified single-estate
+  model**. NOT authorised: cross-estate federation, cross-estate
+  interoperability, cross-boundary collaboration, D-3 activation,
+  ADR-0150 amendment (future-programme concerns requiring separate
+  Authority action).
+- **Work-unit commissions received and filed verbatim**:
+  AUTHORITY-ECOS-F-14-1-COMMISSION-01 (WS-14-A Registry Realisation —
+  SM-3; deliverables F14-1-D1..D6);
+  AUTHORITY-ECOS-F-14-2-COMMISSION-01 (WS-14-B Topology & Addressing
+  Realisation — SM-4/SM-5; F14-2-D1..D6);
+  AUTHORITY-ECOS-F-14-3-COMMISSION-01 (WS-14-C CLI & Human Testing
+  Realisation — SM-8/SM-9; F14-3-D1..D5; U-1..U-8). CLI-surface
+  deliverables F14-1-D5/F14-2-D5 treated as slices of the WS-14-C
+  unified CLI estate (coordinated, not re-chartered).
+- **Tranche posture**: **ECOS-F:14 OPEN · IMPLEMENTATION (EXECUTION
+  AUTHORISED — WS-14-A/B/C COMMISSIONED)** (supersedes the :14-opening
+  5/8-MET posture). Authority Intent: planning concluded; next expected
+  reports are execution reports against WS-14-A/B/C, not further
+  chartering activities.
+- State propagation: session-log §6–§8 appended; DECOR governance
+  rulings/constraints updated + dated record update appended +
+  re-promoted diff-verified; `active-tranche.md` gate rows/disposition
+  block updated + Status Update appended; INDEX ECOS row amended +
+  refresh-158 issued.
+- Thirteen standing pauses UNLIFTED; Register Revision 14 unchanged; no
+  D-3 activation; ADR-0145..0150 untouched; no implementation commenced
+  before the authorisation preservation commit.
 
 ---
 

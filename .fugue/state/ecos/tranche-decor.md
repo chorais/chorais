@@ -1,11 +1,11 @@
-# Tranche DECOR — ECOS-F:13
+# Tranche DECOR — ECOS-F:14
 
 > Working-state staging copy. Authoritative copy promoted to:
-> `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-13-Integration-Hardening-and-Certification/DECOR.md`
+> `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-14-Lattice-1-0-Implementation-Realisation/DECOR.md`
 
 Status: ACTIVE (staged)
-DECOR anchor: DECOR-ECOS.F-13 (ECOS-F:13 Tranche Activation) — activated 2026-12-02 by Programme Authority (AUTHORITY-ECOS-F-13-OPENING-01; EFFECTUAL UPON ISSUE)
-Charter provenance: TIER-3 (opening act = mandate; session-log.md = charter-of-record; ECOS-F:12 left no successor charter — lifecycle gap, ECOS-F:9/:10/:11/:12 precedent)
+DECOR anchor: DECOR-ECOS.F-14 (ECOS-F:14 Tranche Activation) — activated 2026-12-02 by Programme Authority (AUTHORITY-ECOS-F-14-OPENING-COMMISSION-01; Status: COMMISSIONED)
+Charter provenance: TIER-3 (commission act = mandate; session-log.md = charter-of-record; ECOS-F:13 left no successor charter — lifecycle gap, ECOS-F:9/:10/:11/:12/:13 precedent)
 Structure: five sections per fugue-governance/decor-model.md §3
 
 ## Governance Rulings (recorded at activation, binding)
@@ -16,28 +16,46 @@ rulings, reservations and act constraints:
 - **R-1..R-7 (carried)**: prior ECOS-F programme rulings remain in force
   (POST-7-RESTART closure review §3 lineage). **Register Revision 14
   governs** (RC-1 CLOSED lineage; AUTHORITY-ECOS-REGISTER-BASELINE-ALIGNMENT-01).
-- **AD-13-OPEN-3 binds — the governing principle**: "F:12 Determines.
-  F:13 Conforms." The architecture entering F:13 is considered complete.
-  Where ambiguity exists, accepted F:12 review acts and
-  ADR-0145..ADR-0150 govern.
-- **Act §7 non-scope binds**: F:13 shall not determine topology,
-  addressing, registry architecture, collaboration, federation or mesh;
-  shall not re-open contradiction closures; shall not re-open F:12
-  determinations except through explicit Authority override.
-- **Convergence doctrine layer is the preferred retrieval target**:
-  ADR-0145 (Authority-Boundary Topology), ADR-0146 (Addressability and
-  Discovery), ADR-0147 (Registry Architecture and Canonical Meaning),
-  ADR-0148 (Collaboration and Federation), ADR-0149 (Mesh Architecture
-  and the Federation Seam), ADR-0150 (Lattice 1.0 Definition) are
-  Ratified (AD-CONV-4..9) and remain authoritative (act Addendum
-  EG-13-H; F13-R-4; AD-CONV-3/AD-CONV-11).
-- **Act §8 binds**: D-3 Future Programme Candidates remain future-
-  programme candidates; opening F:13 does not authorise their
-  implementation; F13-R-3 response: require separate authority act.
-- **Act §9 standing constraints bind**: Register Revision 14; Thirteen
-  Standing Pauses; Never-Transfer Set; Trust-Object Mapping Discipline;
-  Authority-Boundary Topology; Addressability Model; Registry
-  Architecture Model; Collaboration Model; Federation Model; Mesh Model.
+- **Governing principle binds** (act header): "F:12 Determined. F:13
+  Certified. F:14 Realises." F:14 is an **implementation tranche** (act
+  §1): it exists to close the gap between Determined Architecture and
+  Operational Capability; it prioritises implementation over analysis,
+  operational capability over doctrine production, executable behaviour
+  over advisory artefacts, usability and operator experience over
+  architectural restatement.
+- **Ratified architecture remains authoritative** (act §6 exclusions):
+  F:14 shall not redefine F:12 architecture, reopen ADR-0145..ADR-0150,
+  alter Authority doctrine, modify certification outcomes, or introduce
+  unapproved architectural models. The convergence doctrine layer
+  ADR-0145..ADR-0150 (AD-CONV-4..9) is the conformance reference for
+  every realised surface.
+- **Act §6 binds — deferred concerns**: F:14 shall not activate deferred
+  concerns without Authority decision. D-3 future-programme candidates
+  (Registry Federation Realisation, Registry Family Realisation,
+  Cross-Registry Discovery Realisation, Cross-Estate Registry
+  Interoperability, F12-C Realisation, DF-C successors, selected F10-OQ
+  items) require separate Authority activation (F13-R-3 lineage; OC-5).
+  Routed decision **F14-ARCH-1** was DISPOSITIONED by
+  **AUTHORITY-F14-ARCH-1-DISPOSITION-01 (OPTION (B), 2026-12-02)**:
+  mesh/federation/collaboration/registry-family machinery is authorised
+  **within the certified single-estate model**; cross-estate federation,
+  cross-estate interoperability, cross-boundary collaboration, D-3
+  activation and ADR-0150 amendment are NOT authorised (future-programme
+  concerns requiring separate Authority action). The S-4/S-5 gate lifts
+  for single-estate machinery only.
+- **Act §7 entry gates bind**: work may commence only when all gates
+  pass. **All eight entry gates EG-14-A..EG-14-H are now MET** —
+  **EG-14-E/F/G were DISCHARGED by AUTHORITY-ECOS-F-14-CHARTER-
+  APPROVALS-01 (2026-12-02)**, which approved the three charters of
+  record (`F14-CHARTER-REGISTRY.md`, `F14-CHARTER-TOPOLOGY.md`,
+  `F14-CHARTER-CLI.md`) and authorised workstreams WS-14-A/WS-14-B/
+  WS-14-C per the scopes in the approval act. WS-14-D/WS-14-E remain
+  governed by the F14-ARCH-1 single-estate constraint.
+- **Act §6 CLI requirement binds**: the complete CLI suite (act §4
+  minimum command families — registry, addressing, topology, node,
+  federation, discovery, verification, operator review) is mandatory
+  and forms part of tranche completion; the final surface may exceed
+  but not provide less functionality.
 - **PATH-01 pause-gating mechanics remain in force** (PATH-01 §1/§3 +
   supersession note): capability materialisation requires recorded pause
   lifts; the three CP-F terminal states remain the disposition frame.
@@ -49,135 +67,184 @@ rulings, reservations and act constraints:
   certification, Implemented ≠ Validated; AD-ISR-2 standing
   effectiveness. No F:10 determination is modified.
 - **CP4 floor carried**: CP4-C1..CP4-C8 remain satisfied and preserved;
-  no new certification family; CP-5 DOES NOT EXIST (F:9/:10/:11/:12
-  lineage). F:13's certification objectives operate within the CP4
-  floor — gates are defined, not a new certification family.
+  no new certification family; CP-5 DOES NOT EXIST (F:9..F:13 lineage).
+  F:13's certification outcome (CERTIFIED WITH CONDITIONS) is inherited;
+  F:14 does not modify certification outcomes (act §6).
+- **CC-2/CC-3 continuity inherited**: certification-continuation
+  obligations (HR-2/GAP-2, HR-6/GAP-6, HR-7/GAP-7, HR-8/GAP-8, GAP-9)
+  and tracked gates EG-13-B/D/G (OC-2..OC-6) remain tracked until
+  discharged or formally routed; no silent closure (AUTHORITY-ECOS-F-13-
+  CERTIFICATION-DISPOSITION-01 CC-2/CC-3).
 - **Restart obligation inherited (RC-11-1..RC-11-3)**: every
-  Store-semantics change introduced by any F:13 activity requires
-  mandatory restart-chain re-execution with a recorded discharge
-  (M11-11 binding). Never assumed; never inherited. (Act §6 mandatory
-  inputs.)
+  Store-semantics change introduced by any F:14 implementation activity
+  requires mandatory restart-chain re-execution with a recorded
+  discharge (M11-11 binding). Never assumed; never inherited.
 - **Register maintenance via CR-8 only** (RM-5/RM-6/RM-12): no
   repository operation mutates the register; register change remains the
   recorded register-maintenance pathway; CR-5 provenance monotonicity;
-  CR-8 versioned contract change only. (Act §6 mandatory inputs.)
+  CR-8 versioned contract change only.
 - **SP-4 carried**: the FL-11-1 structural-absence obligation binds any
-  F:13-realised observability surface. (Act §6 mandatory inputs.)
-- **Act constraints bind as act constraints, not new rulings**: act §7
-  non-scope, §8 deferred-concern position, §9 standing constraints, §10
-  risk-register required responses, §11 successor direction
-  (SD-13-OPEN-1/2).
+  F:14-realised observability surface; realised federation/collaboration/
+  mesh machinery (subject to F14-ARCH-1) must preserve the
+  structural-absence evidence chain (AV-series) or extend it honestly.
+- **Act constraints bind as act constraints, not new rulings**: act §6
+  exclusions, §7 entry gates, §8 success metrics, §9 exit criteria,
+  §10 deliverables, §11 Authority Intent.
 
 ## Design
 
-ECOS-F:13 — Integration, Hardening and Certification is the **conformance,
-hardening and certification tranche**. Mandate (opening act §2/§3):
-integrate; harden; verify conformance; certify conformance; prepare CP-F.
-Explicitly NOT to determine architecture, NOT to invent architecture, NOT
-to reopen architecture (act §3); the architecture inherited from F:12 is
-treated as authoritative; where ambiguity exists, accepted F:12 review
-acts and ADR-0145..ADR-0150 govern (act §4 AD-13-OPEN-3: "F:12
-Determines. F:13 Conforms.").
+ECOS-F:14 — Lattice 1.0 Implementation Realisation is the **implementation
+tranche**. Mandate (act §1): realise the accepted architectural,
+topological, registry, federation, addressing and operational
+capabilities previously determined during F:12 and certified during
+F:13; produce the **first complete implementation candidate for
+Lattice 1.0**. The tranche prioritises implementation over analysis and
+executable behaviour over advisory artefacts.
 
-**Tranche objectives (act §5)**: Verify Whole-Register Conformance ·
-Harden Determined Surfaces · Resolve Realisation Obligations · Define
-Certification Gates · Prepare Programme Completion Position · Prepare
-CP-F.
+**Tranche objectives (act §2)**: O-1 Complete implementation realisation
+of all approved F:12 capabilities · O-2 Operational registry
+implementation · O-3 Topology implementation · O-4 Addressing
+implementation · O-5 Federation implementation · O-6 Mesh
+implementation · O-7 Human-operable CLI estate · O-8 Usability and
+operator validation · O-9 Lattice 1.0 release candidate readiness.
 
-**Mandatory inputs (act §6)**: the complete F:12 determination estate;
-the complete convergence ADR estate; the F:13 entry estate; the
-deferred-concern classification estate; the carried governance
-obligations — specifically ADR-0145..ADR-0150; FE-1..FE-4; D-1..D-5;
-RC-11-1..RC-11-3; SP-4; RM-5/RM-6/RM-12; CR-5/CR-8.
+**Scope (act §3)**: S-1 Registry Realisation (registry families —
+authority/topology/capability/identity/routing/federation/collaboration;
+registry operations — create/update/remove/enumerate/search/query/
+validate/reconcile/export/audit; registry relationships — lineage/
+ownership/authority association/hierarchy/inheritance/federation
+membership/route participation) · S-2 Addressing Realisation (lattice/
+node/sub-lattice/route/federation/authority-domain/boundary addressing;
+identity, location, resolution, routing, lookup, verification) · S-3
+Topology Realisation (lattice instances/families; sub-lattice
+structures; topology boundaries, containment, separation, discovery,
+verification) · S-4 Mesh Realisation (mesh topology/discovery/routing/
+visibility/collaboration/federation/verification) · S-5 Federation
+Realisation (federation contracts/participation/boundaries/routing/
+authority controls/verification) · S-6 Collaboration Realisation
+(collaboration channels/governance/routing/visibility/verification) ·
+S-7 Human Testing Capability (a human can install, inspect, create,
+query, verify and operate a lattice without requiring internal
+implementation knowledge).
 
-**Exit expectations (act Addendum §13–§17)**: F:13 completion is measured
-against the objective exit gates **EG-13-A** (Architecture Conformance
-Complete — 100% implemented-capability coverage against the ratified
-convergence ADRs; no material divergence undispositioned) · **EG-13-B**
-(Whole-Register Conformance Complete — every active registry entry
-Conformant or Dispositioned; none Unknown/Undetermined/Unassessed) ·
-**EG-13-C** (Hardening Complete — 100% of accepted implementation
-surfaces covered by hardening review records) · **EG-13-D**
-(Certification Estate Complete — 100% of CP-F certification artefacts
-identified, produced, traceable) · **EG-13-E** (Deferred Concern Audit
-Complete — every deferred concern Future Programme / Governance Owned /
-Implemented / Retired / Out-of-Scope; none Unclassified) · **EG-13-F**
-(Architectural Closure Preservation — zero unauthorised re-openings;
-divergences explicitly routed) · **EG-13-G** (CP-F Readiness
-Determination — review-ready CP-F Entry Assessment accepted by Authority
-review) · **EG-13-H** (Convergence Doctrine Stability — zero unresolved
-doctrine conflicts). All eight gates must be satisfied — no partial
-completion state exists. F:13 Completion ≠ Programme Completion, but is
-a mandatory prerequisite for CP-F (Addendum §16).
+**CLI requirement (act §4)**: complete CLI suite — minimum command
+families: `lattice registry …` (10 commands), `lattice address …` (5),
+`lattice topology …` (5), `lattice node …` (6), `lattice federation …`
+(5), discovery (`lattice discover/query/lookup/trace` — 4), verification
+(`lattice verify/validate/audit/diagnostics` — 4), operator review
+(`lattice doctor/inspect/status/explain` — 4). Final surface may exceed
+but not provide less functionality.
 
-**Programme outcomes supported**: the PATH-01 F:13 → CP-F route
-(EG-13-G); Whole-Register Conformance per PATH-01 (EG-13-B); the
-F:12-determines / F:13-conforms separation (act §4); convergence-doctrine
-stability for documentation, discovery, implementation and F:13
-certification tooling (AD-CONV-3, EG-13-H).
+**Usability requirement (act §5)**: structured operator validation
+U-1..U-8 — installation walkthrough; first-use walkthrough; registry
+management walkthrough; discovery walkthrough; federation walkthrough;
+topology walkthrough; operator feedback review; usability findings
+report.
+
+**Exit expectations (act §8/§9)**: success metrics SM-1..SM-10 (all
+planned implementation work completed; no unresolved Critical defects;
+registry/addressing/topology/mesh/federation systems operational; CLI
+suite operational; human usability review completed; Lattice 1.0
+release-candidate package produced) and exit criteria EC-14-A..EC-14-M
+(all workstreams, registry, addressing, topology, mesh, federation, CLI,
+human testing, usability review, verification suite green, no
+unresolved Critical findings, release candidate assembled, Authority
+review completed). Deliverables F14-D1..D10 (act §10).
+
+**Conformance frame**: every realised surface maps to the ratified
+convergence estate — ADR-0145 (Authority-Boundary Topology), ADR-0146
+(Addressability and Discovery), ADR-0147 (Registry Architecture and
+Canonical Meaning), ADR-0148 (Collaboration and Federation), ADR-0149
+(Mesh Architecture and the Federation Seam), ADR-0150 (Lattice 1.0
+Definition) — with the F:13 conformance baseline (zero architectural
+divergence; gap register GAP-1..GAP-14; OC-1..OC-6) as the starting
+posture. F14-D9 (release-candidate package) must be ADR-0150-conformant
+or the divergence explicitly routed to Authority.
 
 ### Non-Goals
 
-- No determination of topology, addressing, registry architecture,
-  collaboration, federation or mesh; no re-opening of contradiction
-  closures; no re-opening of F:12 determinations except through explicit
-  Authority override (act §7).
-- No implementation of D-3 future-programme candidates (act §8; F13-R-3
-  — separate authority act required).
+- No redefinition of F:12 architecture; no reopening of ADR-0145..0150;
+  no alteration of Authority doctrine; no modification of certification
+  outcomes; no introduction of unapproved architectural models (act §6).
+- No activation of deferred concerns without Authority decision (act §6);
+  D-3 candidates require separate Authority activation (OC-5; F13-R-3
+  lineage). Workstreams S-4/S-5 additionally gated on the F14-ARCH-1
+  PENDING-DECISION disposition.
+- No substitution of documentation for implementation (act §6): success
+  is measured by a fully-operational, human-usable, testable and
+  reviewable Lattice 1.0 implementation (act §11), not by doctrine
+  artefact count.
 - No standing-pause lift (thirteen pauses remain UNLIFTED); routing ≠ lift.
 - No register mutation (RM-12; register change via CR-8 only; CR-5
   provenance monotonicity).
 - No Store-semantics change without the mandatory restart chain
   (RC-11-1..RC-11-3).
-- No modification of the ratified convergence estate (ADR-0145..ADR-0150
-  remain authoritative — EG-13-H); protected areas require their own
-  recorded authority events (standing pause 9).
+- No modification of the ratified convergence estate (ADR-0145..0150);
+  protected areas require their own recorded authority events (standing
+  pause 9).
 
 ## Extensions
 
 **Work streams authorised beyond inherited scope**, each with source:
 
-- **WS-13-A — Conformance and Hardening Assessment** (Authorised
-  successor — SD-13-OPEN-1/SD-13-OPEN-2, pending Authority commission
-  AUTHORITY-ECOS-F-13-1-COMMISSION-01): identify Determined Surfaces,
-  Implemented Surfaces, Unimplemented Surfaces, Conformance Gaps,
-  Hardening Requirements and Certification Requirements — before
-  implementation-oriented work begins. NOT yet commissioned at
-  activation.
-- **WS-13-B — Hardening / conformance / certification work units**
-  (Deferred): subsequent commissions only, after the WS-13-A assessment
-  and per the act §5 objectives; each requires its own Authority act.
+- **WS-14-A — Registry Realisation** (act §3 S-1; gated on EG-14-E
+  charter approval — `F14-CHARTER-REGISTRY.md` DRAFT, PENDING-DECISION):
+  operational registry implementation per ADR-0147 — families,
+  operations, relationships. Anchors: REG-1..REG-18; F12-RFC-REG-01
+  dispositions; :13:1 conformance classifications; GAP-10/GAP-11
+  conformant-absence posture supersedes only within authorised scope.
+- **WS-14-B — Addressing + Topology Realisation** (act §3 S-2/S-3;
+  gated on EG-14-F charter approval — `F14-CHARTER-TOPOLOGY.md` DRAFT,
+  PENDING-DECISION): lattice/node/sub-lattice/route/authority-domain/
+  boundary addressing per ADR-0146; lattice instances/families,
+  sub-lattice structures, topology verification per ADR-0145. Anchors:
+  DT-1/DT-2, N-1..N-5, AM-1..AM-8, DM-1..DM-10, VG-1..VG-5; GAP-2
+  demonstration obligations (HR-2).
+- **WS-14-C — CLI + Human Testing** (act §3 S-7, §4, §5; gated on
+  EG-14-G charter approval — `F14-CHARTER-CLI.md` DRAFT,
+  PENDING-DECISION): operator-facing CLI estate (§4 minimum families)
+  and usability walkthroughs U-1..U-8. Anchors: ADR-0150 §Lattice 1.0
+  definition; :13:2 absence/fidelity instruments (`absencecheck`,
+  `fidelitycheck`) as verification primitives.
+- **WS-14-D — Mesh + Federation Realisation** (act §3 S-4/S-5, §2
+  O-5/O-6; **gated on F14-ARCH-1 disposition** in addition to any
+  charter): mesh and federation machinery. Anchors: ADR-0149, ADR-0148;
+  tension against ADR-0150 LD-2 exclusions and the D-3 candidate
+  posture (GAP-10/GAP-11, OC-5) routed as F14-ARCH-1.
+- **WS-14-E — Collaboration Realisation** (act §3 S-6; inherits the
+  F14-ARCH-1 gate posture): collaboration channels/governance/routing/
+  visibility/verification per ADR-0148.
 
 ### Routed DECOR Items
 
 | Source (predecessor ref + locator) | Item | Destination | Disposition |
 |---|---|---|---|
-| ECOS-F:12 closure — AUTHORITY-ECOS-F-12-CLOSURE-REVIEW-01 §7 RF-CLOSE-12-9, AD-CLOSE-12-4; entry estate `Tranche-12-.../ECOS-F-12-8-d4-f13-entry-estate.md` | F:13 entry estate FE-1..FE-4 (complete; Entry Condition SATISFIED) | This tranche (consumed) | Adopted as mandatory input — act §6 |
-| ECOS-F:12 terminal determination — `ECOS-F-12-8-d3-deferred-concern-disposition.md`; closure RF-CLOSE-12-6/RF-CLOSE-12-7 | Deferred-concern estate D-1..D-5 (D-1 Required-Before-F:13 EMPTY) | This tranche (audit obligation) | Adopted — EG-13-E requires every deferred concern classified Future Programme / Governance Owned / Implemented / Retired / Out-of-Scope; D-3 candidates NOT authorised for implementation (act §8) |
-| ECOS-F:12 closure RF-CLOSE-12-8; AD-CLOSE-12-3 | F12-RFC-REG-01 — CLOSED · ARCHITECTURALLY FULLY DETERMINED; realisation residuals explicitly routed | Routed destinations (D-3 future-programme candidates; GOV where governance-owned) | Noted — no further F:12 activity required; realisation remains future-programme, not F:13 scope without separate authority |
-| Convergence ratification — AUTHORITY-ADR-CONVERGENCE-REVIEW-01 AD-CONV-4..9; crosswalk `ECOS-F/adr-convergence/ADR-CONVERGENCE-CROSSWALK-01.md` | ADR-0145..ADR-0150 Ratified doctrine layer | This tranche (governing doctrine) | Adopted as preferred doctrine (act §4; F13-R-4; EG-13-H); corpus ARCHITECTURALLY ALIGNED · DISCOVERY-STABLE · F:13 READY |
-| ECOS-F:11 milestone estate — M11-11; RC-11-1..RC-11-3 | Restart obligation: mandatory restart-chain re-execution on any Store-semantics change | This tranche (inherited obligation) | Adopted — every F:13 Store-semantics change requires recorded discharge |
-| ECOS-F:11 limitations — FL-11-1 | SP-4 structural-absence obligation on any future observability surface | This tranche (inherited obligation) | Adopted — binds any F:13-realised observability surface |
-| ECOS-F:11 registry doctrine — RM-5/RM-6/RM-12; CR-5/CR-8 | Register-maintenance obligations (no register mutation; CR-8-only register change; provenance monotonicity) | This tranche (inherited obligation) | Adopted — act §6 mandatory inputs; whole-register conformance (EG-13-B) assessed within these constraints |
+| ECOS-F:13 conclusion — AUTHORITY-ECOS-F-13-CERTIFICATION-DISPOSITION-01 §Programme Determination (guidance) | "F:14 should be treated as an implementation tranche, not a certification tranche" | This tranche (consumed) | Adopted — the commission act realises this guidance; F:14 is implementation-focused |
+| ECOS-F:13 CC-2 (AUTHORITY-ECOS-F-13-CERTIFICATION-DISPOSITION-01) | Certification-continuation obligations HR-2/GAP-2, HR-6/GAP-6, HR-7/GAP-7, HR-8/GAP-8, GAP-9 | This tranche (tracked) | Carried into F:14 planning — HR-7 (capability→ADR coverage) naturally served by the conformance frame; discharge or formal routing remains explicit |
+| ECOS-F:13 CC-3 / EG-13-B CONCERN-TRACKING OC-2..OC-6 | Open concerns: OC-2 certification continuation, OC-3 GAP-9 logs, OC-4 TR-10 governance residual, OC-5 D-3 candidates, OC-6 exit-gate tracking | This tranche (tracked; no silent closure) | Adopted — continuity per CC-3; OC-5 items require separate Authority activation; F14-ARCH-1 intersects OC-5 |
+| ECOS-F:13:1 gap register (`ECOS-F-13-1-d4-gap-register.md`) | GAP-1..GAP-14 posture — GAP-1/3/4/5 CLOSED; GAP-2/6/7/8/9 certification-continuation; GAP-10..14 conformant absences | This tranche (planning baseline) | Adopted — realisation supersedes conformant absences only within authorised, charter-approved scope; gaps closed by F:13 not reopened |
+| ECOS-F:12 estate via convergence ratification (AD-CONV-4..9) | ADR-0145..ADR-0150 ratified doctrine layer | This tranche (conformance reference) | Adopted — every realised surface maps to the convergence estate; F14-D9 must be ADR-0150-conformant or divergence routed |
+| ECOS-F:11 milestone estate — M11-11; RC-11-1..RC-11-3 | Restart obligation: mandatory restart-chain re-execution on any Store-semantics change | This tranche (inherited obligation) | Adopted — every F:14 Store-semantics change requires recorded discharge |
+| ECOS-F:11 limitations — FL-11-1 | SP-4 structural-absence obligation on any realised observability surface | This tranche (inherited obligation) | Adopted — binds mesh/federation/collaboration machinery subject to F14-ARCH-1 |
+| ECOS-F:11 registry doctrine — RM-5/RM-6/RM-12; CR-5/CR-8 | Register-maintenance obligations | This tranche (inherited obligation) | Adopted — registry realisation operates within these constraints |
 
 ### Inherited Programme Obligations
 
-- **Whole-Register Conformance** (PATH-01; act §5/§Addendum EG-13-B):
-  every active registry entry must be classified Conformant or
-  Dispositioned — no entry may remain Unknown, Undetermined or
-  Unassessed.
-- **CP-F prerequisite** (act Addendum §16): F:13 Completion is a
-  mandatory prerequisite for Programme Completion; the three PATH-01 §3
-  terminal states remain the disposition frame at CP-F.
-- **Architectural closure preservation** (EG-13-F): zero unauthorised
-  architectural re-openings; every divergence explicitly routed.
+- **Zero architectural divergence maintained**: the F:13 certified
+  baseline (zero divergence against ADR-0145..0150) must not degrade;
+  every realised surface conforms or the divergence is explicitly routed
+  (EG-13-F lineage; F13-R-1 response "Convergence ADRs govern").
+- **CC-2/CC-3 tracking continuity** (certification disposition): OC-2..
+  OC-6 and tracked gates EG-13-B/D/G carried; no silent closure.
+- **Architectural closure preservation**: zero unauthorised
+  architectural re-openings; every divergence explicitly routed (EG-13-F).
 - **Restart obligation RC-11-1..RC-11-3** (ECOS-F:11 milestone estate,
   M11-11): mandatory restart-chain re-execution on any Store-semantics
   change, with recorded discharge. Adopted by this tranche.
-- **M-11 and F:12 estates remain in force**: the certified repository
-  capability (AD-11-5-R10) and the complete F:12 determination estate
-  are not disturbed by F:13 activity (no re-opening of accepted
-  determinations without separate Authority action).
+- **M-11, F:12 and F:13 estates remain in force**: the certified
+  repository capability (AD-11-5-R10), the complete F:12 determination
+  estate and the F:13 certification baseline are not disturbed by F:14
+  activity.
 - **Inherited programme constraints** (programme-inputs.md §2 C1–C10,
   §3 P1–P4): consumed and carried (§Constraints).
 
@@ -189,267 +256,142 @@ certification tooling (AD-CONV-3, EG-13-H).
   sentinel; O-R10; certified-surface requirement AD-ECOS-D-5-CS-01;
   byte-identity; six-peer-root; protected areas `docs/adr/`·`docs/design/`·
   `docs/architecture/`; SD-1 PostgreSQL directive; TA-01 D-7 sharding;
-  ADR-0137 snapshot/preservation; IA-01 concurrency). None names F:13
-  explicitly; none lifted by this opening (A1: none required — act §9
-  restates the pauses as binding).
-- **Act §7 non-scope**: no determination of topology, addressing,
-  registry architecture, collaboration, federation or mesh; no
-  re-opening of contradiction closures or F:12 determinations except
-  through explicit Authority override.
-- **Act §9 standing constraints**: Register Revision 14; Thirteen
-  Standing Pauses; Never-Transfer Set; Trust-Object Mapping Discipline;
-  Authority-Boundary Topology; Addressability Model; Registry
-  Architecture Model; Collaboration Model; Federation Model; Mesh Model.
+  ADR-0137 snapshot/preservation; IA-01 concurrency). None names F:14
+  explicitly; none lifted by this opening (A1: none required).
+- **Act §6 exclusions**: no F:12 redefinition; no ADR-0145..0150
+  reopening; no Authority-doctrine alteration; no certification-outcome
+  modification; no unapproved architectural models; no deferred-concern
+  activation without Authority decision; no documentation-for-
+  implementation substitution.
+- **Entry-gate posture (act §7)**: EG-14-A..EG-14-H all MET — EG-14-E/F/G
+  DISCHARGED by AUTHORITY-ECOS-F-14-CHARTER-APPROVALS-01; WS-14-A/B/C
+  commissioned (AUTHORITY-ECOS-F-14-1/2/3-COMMISSION-01) and execution
+  authorised.
+- **F14-ARCH-1 (DISPOSITIONED — OPTION (B),
+  AUTHORITY-F14-ARCH-1-DISPOSITION-01, 2026-12-02)**: F:14 implements
+  registry-family, collaboration, federation, federation-registry,
+  collaboration-registry, mesh, addressing and routing machinery
+  **within the certified single-estate model**. NOT authorised:
+  cross-estate federation; cross-estate interoperability; cross-boundary
+  collaboration; D-3 activation; ADR-0150 amendment — future-programme
+  concerns requiring separate Authority action. The commissioned S-4/S-5
+  machinery must remain single-estate; cross-estate operation remains a
+  structural absence in the release candidate (ADR-0150-conformant).
 - **D-CON-1** (POST-7-RESTART/TRANCHE-REFORMULATION-01 §3.4): CR-5
   provenance monotonicity — chains extend, never rewrite; CR-8 versioned
   contract change only; no in-place semantic swaps; no unversioned
   contract change; no provider-set expansion (ECOS-G scope).
-- **SI-1 single-node posture** remains preserved; Lattice 1.0 is not
-  Distributed Execution, Multi-Estate Operation, Realised Federation,
-  Delegation Architecture, Agent Coordination or Workflow Orchestration
-  (LD-2 — ECOS-F-12-8-d6 terminal determination estate).
 - **Register Revision 14** unchanged; no register mutation (RM-12).
-- **Convergence doctrine stability** (EG-13-H): ADR-0145..ADR-0150 must
-  remain authoritative; zero unresolved doctrine conflicts; conflicts
-  resolved or dispositioned.
+- **Convergence doctrine stability** (EG-13-H lineage): ADR-0145..ADR-0150
+  must remain authoritative; realised surfaces conform to them; conflicts
+  routed, never silently absorbed.
 - **Protected areas** (`docs/adr/`, `docs/design/`, `docs/architecture/`)
   require their own recorded authority events (standing pause 9); this
   opening performs none.
+- **Golden/dark/integration test discipline** (T-13-2 lineage, carried
+  as engineering baseline): new implementation artefacts carry golden-
+  path and fail-closed verification; seam-crossing changes carry
+  integration verification; regeneration gate must PASS; no work unit
+  concludes on a dirty regeneration state.
 
 ## Opportunities
 
 Recognised but non-mandatory work (never closure obligations):
 
-- **None identified at activation.** The opening act authorises no
-  discretionary work streams beyond the mandated conformance/hardening/
-  certification objectives; D-3 future-programme candidates remain
-  future-programme candidates and are explicitly NOT activated by this
-  opening (act §8; F13-R-3). Future opportunities (e.g. discovery/
-  documentation tooling alignment with the convergence estate) may be
-  recognised only through the WS-13-A assessment and separately
-  authorised.
+- **CC-2 discharge within F:14**: certification-continuation obligations
+  HR-2/GAP-2 (node-test/single-authority-domain demonstration) and
+  HR-6/GAP-6 (REG-17 scheme-enumeration demonstration) are naturally
+  served by the topology and registry realisation work — discharge can
+  be recorded opportunistically as demonstration artefacts fall out of
+  authorised implementation (never closure obligations; routing remains
+  available).
+- **HR-7/GAP-7 coverage map**: the capability→convergence-ADR coverage
+  map required for CP-F can be assembled as a by-product of the F:14
+  conformance frame.
+- **Usability findings feeding documentation**: U-1..U-8 walkthrough
+  records can seed operator documentation for the release candidate —
+  documentation that follows implementation (act §6 forbids the reverse
+  substitution).
+- No discretionary work stream is authorised at activation beyond the
+  mandated objectives; anything else requires its own Authority act.
 
 ## Risks
 
-- **F13-R-1 — Architecture Drift** (source: act §10): certified
+- **F14-ARCH-1 — Architectural alignment (routed decision)** (source:
+  commission O-5/O-6/S-4/S-5 vs ADR-0150 LD-2 + AD-12-6-R1 + GAP-10/
+  GAP-11/OC-5): realising federation/mesh without an explicit
+  Authority disposition risks either D-3 leakage (F13-R-3 lineage) or
+  an ADR-0150-nonconformant release candidate. Required response:
+  gate WS-14-D/WS-14-E on the Authority disposition; route, never
+  silently absorb.
+- **F14-R-1 — Architecture Drift** (F13-R-1 lineage): realised
   implementation diverges from accepted architecture. Required response:
-  convergence ADRs govern.
-- **F13-R-2 — Hidden Re-Determination** (source: act §10): implementation
+  convergence ADRs govern; divergence explicitly routed (EG-13-F
+  discipline carried).
+- **F14-R-2 — Hidden Re-Determination** (F13-R-2 lineage): implementation
   activity quietly reopens architectural questions. Required response:
   route to Authority.
-- **F13-R-3 — Deferred Concern Leakage** (source: act §10): future-
-  programme concerns become implementation scope without authority.
-  Required response: require separate authority act.
-- **F13-R-4 — Conformance Fragmentation** (source: act §10): different
-  corpus locations provide different answers. Required response:
-  ADR-0145..ADR-0150 are preferred doctrine.
-- **F13-RISK-5 — Convergence-doctrine degradation** (source: EG-13-H;
-  F13-R-4 lineage): uncontrolled edits to the corpus could erode the
-  ratified doctrine layer mid-tranche. Mitigation: EG-13-H stability
-  gate; protected-area authority events (standing pause 9); no ADR
-  modification authorised by this opening.
+- **F14-R-3 — Deferred Concern Leakage** (F13-R-3 lineage): D-3
+  future-programme concerns become implementation scope without
+  authority. Required response: require separate authority act; F14-ARCH-1
+  is the live instance.
+- **F14-R-4 — Doctrine Fragmentation** (F13-R-4 lineage): different
+  corpus locations provide different answers about realised behaviour.
+  Required response: ADR-0145..ADR-0150 remain preferred doctrine;
+  realised surfaces document against them.
+- **F14-R-5 — Documentation-for-implementation substitution** (act §6):
+  doctrine artefacts produced in place of working capability. Required
+  response: success metrics SM-1..SM-10 measure operational systems and
+  a release candidate, not artefact counts (act §11 Authority Intent).
+- **F14-R-6 — Scope inflation via the CLI minimum** (act §4): the ~50
+  command minimum across eight families invites breadth without depth.
+  Required response: charter-scoped backlog sequencing; each workstream
+  delivers operational behaviour (SM-3..SM-8), not stubs.
 
 ---
 
 ## Dated Record Updates
 
-- **2026-12-02 — Tranche activation.** ECOS-F:13 opened and activated
-  under AUTHORITY-ECOS-F-13-OPENING-01 (Tranche Opening Act + Addendum;
-  EFFECTUAL UPON ISSUE; filed verbatim at
-  `ECOS-F/AUTHORITY-ECOS-F-13-OPENING-01.md`). Status: OPEN · CONFORMANCE
-  IN PROGRESS (AD-13-OPEN-2). Preconditions 5/5 MET (session-log §3);
-  A1/A3 none required; A2 captured verbatim. Stale F:12 working state
-  retired losslessly to `ECOS-F/state/` (EP-4 documented resolution).
-  Confidence 50 MEDIUM. INDEX refresh 127 issued.
+### 2026-12-02 — Activation (DECOR-ECOS.F-14)
 
-- **2026-12-02 — ECOS-F:13:1 commission receipt.** Programme Authority
-  issued AUTHORITY-ECOS-F-13-1-COMMISSION-01 (Tranche Entry Work Unit;
-  EFFECTUAL UPON ISSUE), commissioning Conformance and Hardening
-  Assessment. Status: CONFORMANCE ASSESSMENT IN PROGRESS (AD-13-1-1).
-  Governing principle: F:12 Determines. F:13 Conforms. FM-M3: no
-  additional authority context captured; commission act is the operative
-  authority input.
+- Tranche activated under AUTHORITY-ECOS-F-14-OPENING-COMMISSION-01
+  (Status: COMMISSIONED; filed verbatim at
+  `ECOS-F/AUTHORITY-ECOS-F-14-OPENING-COMMISSION-01.md`).
+- Five-section DECOR staged per decor-model §3; promoted to
+  `Tranche-14-Lattice-1-0-Implementation-Realisation/DECOR.md`
+  (diff-verified clean).
+- Entry gates: EG-14-A/B/C/D/H MET; EG-14-E/F/G PENDING-DECISION (draft
+  charters submitted); F14-ARCH-1 routed PENDING-DECISION gating
+  WS-14-D/WS-14-E.
+- Stale ECOS-F:13 working-state retired losslessly to `ECOS-F/state/`
+  (active-tranche-ECOS-F-13-closed.md · tranche-decor-ECOS-F-13-closed.md ·
+  tranche-open-report-ECOS-F-13-closed.md · prior-tranche-ECOS-F-12-superseded.md).
+- Thirteen standing pauses carried forward UNLIFTED; Register Revision 14
+  unchanged; no D-3 activation; ADR-0145..0150 untouched.
 
-- **2026-12-02 — ECOS-F:13:1 executed (assessment-only).** Zero code
-  change; lattice `56e0536` clean throughout; Register Rev 14; no pause
-  lifted; no architecture reopened; no D-3 activation (F13-R-3 held).
-  Evidence: three read-only surveys + fresh gate runs (Regeneration Gate
-  PASS, Behavioural Corpus Gate PASS, test corpus ok; logs in
-  Tranche-13 results dir). Findings: zero architectural divergences;
-  structural-posture conformity estate-wide; ADR-0146 partially
-  implemented (discovery-chain verification outstanding, F:13-routed);
-  ADR-0148/0149 conformant absence by determined exclusion; ADR-0150
-  LD-3.1/LD-3.3 outstanding. GAP-1..14 (four routed to :13:2);
-  HR-1..8; certification READY TO BEGIN; deferred concerns reconciled
-  (EG-13-E assessment grade: D-1 EMPTY, DC-6 discharged, C-12 fidelity
-  contract open in-tranche, D-3 preserved). Deliverables d1..d6 +
-  execution record filed, REVIEW-READY — INEFFECTIVE UNTIL
-  AUTHORITY-ECOS-F-13-1-REVIEW-01. Next: Authority review; then
-  ECOS-F:13:2 Conformance Remediation and Hardening where required.
+### 2026-12-02 — Charter Approvals, F14-ARCH-1 Disposition and Work-Unit Commissions (DECOR-ECOS.F-14)
 
-- **2026-12-02 — ECOS-F:13:1 review receipt.** Programme Authority issued
-  AUTHORITY-ECOS-F-13-1-REVIEW-01 (Conformance Review; EFFECTUAL UPON
-  ISSUE; filed verbatim at `Tranche-13-.../AUTHORITY-ECOS-F-13-1-REVIEW-01.md`).
-  Acceptance checklist RC-13-1..RC-13-5 all **PASS** (incl. zero
-  architectural divergence, governance discipline, D-3 non-leak).
-  Review risks recorded (not blockers): RR-13-1 absence observability
-  (GAP-1/HR-1), RR-13-2 discovery-doctrine conformance (GAP-3/GAP-4/
-  HR-3/HR-4), RR-13-3 C-12 fidelity contract (GAP-5/HR-5), RR-13-4
-  certification assembly (GAP-7/GAP-8). Determinations AD-13-1-R1..R9:
-  d1..d6 + execution record accepted and now EFFECTIVE; **ECOS-F:13:1
-  COMPLETE · ACCEPTED**; Conformance Assessment COMPLETE; Certification
-  **READY TO BEGIN**. GAP-1/3/4/5 + HR-1/3/4/5 adopted as successor scope.
-  Next eligible Authority activity: **AUTHORITY-ECOS-F-13-2-COMMISSION-01**
-  (Conformance Remediation and Hardening; scope-limited per SD-13-1-R2;
-  no architectural determination work authorised, SD-13-1-R3) — pending
-  Authority issue; not self-commissioned.
-
-- **2026-12-02 — ECOS-F:13:2 commission receipt.** Programme Authority
-  issued AUTHORITY-ECOS-F-13-2-COMMISSION-01 (Hardening and
-  Certification-Preparation Commission; EFFECTUAL UPON ISSUE; filed
-  verbatim at
-  `Tranche-13-Integration-Hardening-and-Certification/AUTHORITY-ECOS-F-13-2-COMMISSION-01.md`),
-  commissioning Conformance Remediation and Hardening. Status: HARDENING
-  IN PROGRESS (AD-13-2-1). Scope strictly limited to GAP-1, GAP-3, GAP-4,
-  GAP-5 + HR-1, HR-3, HR-4, HR-5 (§4 Governing Scope). Governing
-  principle: F:12 Determines. F:13 Conforms. FM-M3: no additional
-  authority context captured; commission act is the operative authority
-  input.
-
-- **2026-12-02 — ECOS-F:13:2 executed (conformance remediation and
-  hardening).** Four work packages executed per commission §5–§8:
-  WP-A structural-absence observability (GAP-1/HR-1 —
-  `lattice/internal/absence`, `lattice/cmd/absencecheck`, validation
-  tests AV-1..AV-8; golden corpus 46 classes/181 files, ABSENCE: PASS);
-  WP-B discovery-chain verification (GAP-3/HR-3 — DCV-1..DCV-7 over the
-  ADR-0146 DM-1 chain, honest negatives recorded and routed, not fixed);
-  WP-C DM-9 access-control alignment (GAP-4/HR-4 — ACA-1..ACA-6);
-  WP-D C-12 fidelity contract (GAP-5/HR-5 —
-  `lattice/docs/fidelity/c12-fidelity-contract.md` FID-1..FID-6,
-  `lattice/internal/fidelity` + `lattice/cmd/fidelitycheck`, validation
-  tests FV-1..FV-5). All changes additive (new packages/CLIs/tests/doc;
-  zero modifications to tracked lattice files; lattice HEAD `56e0536`);
-  Register Revision 14; no register mutation (no new record classes or
-  typed-target edges); RC-11 NOT TRIGGERED (no Store/admission semantics
-  change — rationale recorded in d5 §5); standing pauses UNLIFTED; no
-  architecture reopened; no D-3 activation (F13-R-3 held).
-  Discipline gates PASS (logs in Tranche-13 results dir):
-  registergen -verify PASS (empty diff), behaviourgen -verify PASS
-  (empty diff, 0 orphans), `go test ./tests/ -count=1` ok, vet clean,
-  build clean, gofmt clean, absencecheck PASS. Golden T-13-2 evidence:
-  golden-path (9 fixtures through real admission), dark-path (fail-closed
-  CLI exit 1), integration (FID-WALK retrieval revalidation),
-  regeneration evidence. Deliverables d1..d6 + execution record filed,
-  REVIEW-READY — INEFFECTIVE UNTIL **AUTHORITY-ECOS-F-13-2-REVIEW-01**.
-  Next: Authority review; then ECOS-F:13 Certification Assembly
-  (subject to review outcome, SD-13-2-2).
-
-- **2026-12-02 — ECOS-F:13:2 review receipt.** Programme Authority issued
-  AUTHORITY-ECOS-F-13-2-REVIEW-01 (Conformance Remediation and Hardening
-  Review; review framework: RQ-1..RQ-6, checklist Sections A–F,
-  CR-1..CR-5, findings-severity model, disposition options PASS /
-  PASS WITH CONDITIONS / RETURN FOR AMENDMENT / REJECT; filed verbatim at
-  `Tranche-13-Integration-Hardening-and-Certification/AUTHORITY-ECOS-F-13-2-REVIEW-01.md`).
-  The act records no disposition itself; final disposition reserved to
-  the Programme Authority.
-
-- **2026-12-02 — ECOS-F:13:2 review executed; recommendation recorded
-  (NOT self-ratified).** Review report filed per the act's §8 required
-  output (`ECOS-F-13-2-review-report.md`; REVIEW-READY — RECOMMENDATION
-  ONLY, ineffective until Authority confirmation of the disposition).
-  Evidence basis: fresh gate re-execution against the committed estate
-  (review logs `ECOS-F-13-2-review-*.log`: registergen empty diff,
-  behaviourgen empty diff/0 orphans, corpus ok, 26/26 targeted subtests
-  PASS/0 FAIL, vet/build/gofmt clean, ABSENCE: PASS exit 0) + repository
-  forensics (ADR-0145..0150 untouched — last `docs/adr/` change
-  `8727ad05` pre-:13:2; lattice diff `56e0536..605e6fe` additive-only) +
-  deliverable-estate inspection. Outcome: RQ-1..RQ-6 all YES; Sections
-  A–F all PASS; findings RV-1..RV-4 Minor (routed honest posture notes
-  (a)-(d) — doctrine-consistent, zero divergence — awaiting Authority
-  disposition during Certification Assembly; no code change authorised),
-  RV-5/RV-6 Informational; CR-1..CR-5 all YES. No Critical/Major/blocking
-  findings. **Recommended disposition: PASS WITH CONDITIONS** (COND-1
-  disposition of RV-1..RV-4 recorded in the certification artefact set
-  during Certification Assembly; COND-2 conditions + open exit gates
-  EG-13-B/D/G tracked). ECOS-F:13:2 NOT recorded COMPLETE · ACCEPTED by
-  this execution. Next: Authority confirmation of the disposition; upon
-  PASS/PASS WITH CONDITIONS, SD-13-2-2 ECOS-F:13 Certification Assembly.
-
-- **2026-12-02 — ECOS-F:13:2 disposition receipt (COMPLETE · ACCEPTED).**
-  Programme Authority issued AUTHORITY-ECOS-F-13-2-REVIEW-DISPOSITION-01
-  (Review Disposition; EFFECTUAL UPON ISSUE; filed verbatim at
-  `Tranche-13-Integration-Hardening-and-Certification/AUTHORITY-ECOS-F-13-2-REVIEW-DISPOSITION-01.md`),
-  disposing of AUTHORITY-ECOS-F-13-2-REVIEW-01 from the preserved review
-  record at commit `491f182a`: **PASS WITH CONDITIONS**; all review
-  conclusions accepted (GAP-1/3/4/5 remediated in scope; HR-1/3/4/5
-  satisfied; operational conformance; checklist A–F passed; no
-  Critical/Major/blocking findings; F:12 intact; negatives honest and
-  correctly routed; discipline maintained). Determination: **ECOS-F:13:2
-  COMPLETE · ACCEPTED, subject to COND-1 and COND-2**; all :13:2
-  deliverables now EFFECTIVE (review-ready discipline discharged).
-  COND-1: RV-1..RV-4 dispositioned during Certification Assembly and
-  recorded in the EG-13-D artefact set (accepted-as-posture or routed;
-  no implementation change). COND-2: EG-13-B/D/G tracked in the
-  Certification Assembly artefacts until closure or authorised routing.
-  Not granted: final ECOS-F:13 certification; pause lift; architecture
-  reopening; D-3 activation; Register Revision change; tranche
-  transition. Review phase CONCLUDED. Tranche posture: F:13:2 COMPLETE ·
-  ACCEPTED — AWAITING SD-13-2-2 CERTIFICATION ASSEMBLY. Next authorised
-  activity: SD-13-2-2 ECOS-F:13 Certification Assembly (certification
-  evidence assembly; exit-gate evaluation; COND-1/COND-2 recording;
-  certification recommendation package) — awaiting Authority commission;
-  not self-commissioned.
-
-- **2026-12-02 — SD-13-2-2 ECOS-F:13 Certification Assembly EXECUTED (recommendation-only).**
-  Commission received (filed verbatim: `SD-13-2-2-CERTIFICATION-ASSEMBLY-COMMISSION.md`);
-  outcome authority: recommendation only; certification reserved to subsequent Authority
-  disposition; certification exercise, not development (zero lattice/ADR change).
-  Fresh certification-grade verification (logs
-  `tests/results/.../ECOS-F-13-certassembly-*.log`): regen PASS empty diff;
-  behaviourgen PASS empty diff/0 orphans; corpus ok; targeted 26/26 PASS / 0 FAIL;
-  vet/build/gofmt clean; ABSENCE: PASS; FIDELITY: PASS. Forensics: ADR-0145..0150
-  untouched (`8727ad05`); lattice `56e0536..605e6fe` additive-only; preservation commits
-  `605e6fe`/`a8969613`/`a3c3f14e`/`491f182a` verified; trees clean at baseline
-  `491f182a` (chorais pending-commit propagation recorded honestly, F-4).
-  Gates: **EG-13-A..EG-13-H ALL PASS** (artefacts EG-13-A..H filed REVIEW-READY —
-  RECOMMENDATION ONLY + master report `ECOS-F-13-CERTIFICATION-ASSEMBLY-REPORT.md`).
-  COND-1 discharged at assembly grade: RV-1..RV-4 recorded ACCEPTED AS
-  DOCTRINE-CONSISTENT POSTURE (recommendation; Authority ratification required).
-  COND-2 tracking established: OC-1..OC-6 with addendum/commission gate mapping
-  (whole-register conformance, certification-estate completeness, CP-F Entry
-  Assessment remain open, CP-F-track).
-  Findings: F-1 Moderate (certification-continuation HR-2/HR-6/HR-7/HR-8), F-2/F-3
-  Minor, F-4/F-5 Informational; no Critical/Major/blocking.
-  **Recommendation: CERTIFY WITH CONDITIONS** (CC-1 ratify RV dispositions; CC-2
-  certification continuation before/during CP-F; CC-3 COND-2 tracking continuity).
-  Certification NOT granted by this execution. Next authorised activity: Authority
-  certification disposition on the assembled package — pending; not self-rendered.
-
-- **2026-12-02 — AUTHORITY-ECOS-F-13-CERTIFICATION-DISPOSITION-01 ISSUED and ACCEPTED: ECOS-F:13 CERTIFIED · COMPLETE.**
-  Programme Authority disposed of the Certification Assembly package (act filed
-  verbatim: `AUTHORITY-ECOS-F-13-CERTIFICATION-DISPOSITION-01.md`): disposition
-  **CERTIFIED WITH CONDITIONS**; recommendation accepted; all gates EG-13-A..H passed;
-  commissioned objectives achieved; GAP-1/3/4/5 closed; HR-1/3/4/5 satisfied;
-  conformance demonstrated through repeated independent execution; governance
-  discipline maintained; no Critical/Major findings; remaining Moderate item is a
-  certification-continuation obligation, not a conformance defect.
-  **CC-1**: RV-1..RV-4 dispositions RATIFIED (accepted as doctrine-consistent
-  posture; no implementation, no architectural amendment); **OC-1 CLOSED**.
-  **CC-2**: certification continuation authorised for HR-2/GAP-2, HR-6/GAP-6,
-  HR-7/GAP-7, HR-8/GAP-8, GAP-9 evidentiary completeness — certification-estate
-  obligations, tracked until discharged or formally routed; do not invalidate
-  certification. **CC-3**: EG-13-B concern tracking, EG-13-D certification-estate
-  completeness tracking, EG-13-G CP-F entry tracking remain adopted; no silent
-  closure; closure requires explicit disposition or authorised routing.
-  **ECOS-F:13 CERTIFIED, subject to CC-1/CC-2/CC-3. ECOS-F:13 COMPLETE. F:13
-  CONCLUDED.** All Certification Assembly artefacts (EG-13-A..H + master report)
-  now EFFECTIVE.
-  Programme determination (guidance only): F:14 should be treated as an
-  implementation tranche, not a certification tranche — realise deferred and
-  partially-realised capabilities from F:12 tracked through F:13 (registry,
-  topology, addressing, mesh, federation implementation). Does not open F:14.
-  Non-effects honoured: no pause lift; no D-3 activation; no F:12 reopening; no
-  ADR modification; no architecture revision; F:14 not commissioned. Register
-  stays Revision 14; thirteen standing pauses UNLIFTED.
-  Next Authority decision point upon preservation: **ECOS-F:14 Opening Act**
-  (implementation-focused tranche charter consideration) — pending; not self-opened.
+- **AUTHORITY-ECOS-F-14-CHARTER-APPROVALS-01** received and filed
+  verbatim: EG-14-E/F/G APPROVED and DISCHARGED; charters of record
+  `F14-CHARTER-REGISTRY.md` / `F14-CHARTER-TOPOLOGY.md` /
+  `F14-CHARTER-CLI.md` approved; WS-14-A/WS-14-B/WS-14-C AUTHORISED
+  with the scopes recorded in §Governance Rulings and §Constraints.
+- **AUTHORITY-F14-ARCH-1-DISPOSITION-01** received and filed verbatim:
+  routed decision F14-ARCH-1 DISPOSITIONED as **OPTION (B)** —
+  single-estate machinery authorised; cross-estate federation/
+  interoperability, cross-boundary collaboration, D-3 activation and
+  ADR-0150 amendment NOT authorised. The §4 routed-decision record is
+  closed by explicit Authority act.
+- **AUTHORITY-ECOS-F-14-1-COMMISSION-01** (WS-14-A Registry
+  Realisation), **AUTHORITY-ECOS-F-14-2-COMMISSION-01** (WS-14-B
+  Topology & Addressing Realisation) and
+  **AUTHORITY-ECOS-F-14-3-COMMISSION-01** (WS-14-C CLI & Human Testing
+  Realisation) received and filed verbatim; all three authorised
+  backlogs recorded in the acts; CLI-surface deliverables F14-1-D5 and
+  F14-2-D5 treated as slices of the WS-14-C unified CLI estate.
+- Entry-gate posture: EG-14-A..EG-14-H all MET. Tranche posture:
+  **OPEN · IMPLEMENTATION (EXECUTION AUTHORISED — WS-14-A/B/C
+  COMMISSIONED)**. Next expected outputs: execution reports against
+  WS-14-A/B/C; no further chartering.
+- Thirteen standing pauses remain UNLIFTED; Register Revision 14
+  unchanged; no D-3 activation; ADR-0145..0150 untouched.
