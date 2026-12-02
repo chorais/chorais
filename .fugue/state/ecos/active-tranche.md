@@ -450,3 +450,97 @@ signals beyond the recorded charter gap and the routed decision.
   position adoption, and F:15 succession.
 - Thirteen standing pauses remain UNLIFTED; Register Revision 14
   unchanged; no D-3 activation; ADR-0145..0150 untouched.
+
+### Status Update — 2026-12-02 — AUTHORITY-ECOS-F-14-CLOSURE-REVIEW-01 executed; closure review report filed (recommendation: CLOSE WITH CONDITIONS)
+
+- **AUTHORITY-ECOS-F-14-CLOSURE-REVIEW-01 received and executed**:
+  act filed verbatim; final tranche determination review executed
+  against the complete F:14 estate (WS-14-A/B/C, F:14:4 D1..D12 +
+  WTW-1..10, DS corpus D1..D10, F14-RC-D1..D6, all accepted
+  dispositions). Not an implementation review; no implementation work
+  performed.
+- **Verification re-run at closure (EC-14-J confirmation)**: all
+  lattice packages ok; `go test ./tests -count=1` fresh PASS (2.150s);
+  no new findings.
+- **Closure questions CQ-1..CQ-5 all YES.** EC-14-A..M dispositioned:
+  A/B/C/D/G/H/I/J/K SATISFIED; EC-14-L SATISFIED (release statement
+  ADOPTED at RC-R-1); EC-14-M satisfied upon the Authority's
+  disposition; **EC-14-E/F recommended RATIFIED** (authorised-absent
+  under F14-ARCH-1 Option B; AB-1..7 machine-verified; never
+  commissioned; not silently satisfied — COND-RC-2 honoured; final
+  effect reserved to the Authority's closure disposition).
+- **WTW register reconciled**: F:14:5 COND-RC-1 list adopted as
+  operative (supersedes F:14:4 COND-C); WTW-9 = numbering gap (RV-1).
+  WTW-1/2/4/5/8 Authority Routed (F:15); WTW-3/6 Carried Forward;
+  WTW-10 Authority Accepted (Option A); G-1..G-9 dispositioned; no
+  silent closure.
+- **CD-1..CD-4 all YES**; adopted release statement becomes the
+  formal F:14 closure position; F:15 ready for commissioning from
+  F14-RC-D6.
+- **Findings**: none new; no tranche-shaping findings beyond
+  WTW-1..10; RC-RV-1/RC-RV-2 Minor closure hygiene, carried forward.
+- **`ECOS-F-14-CLOSURE-REVIEW-report.md` filed REVIEW-READY —
+  RECOMMENDATION ONLY. Recommended disposition: CLOSE WITH
+  CONDITIONS** (COND-RC-1 continuity; COND-RC-3 release-statement
+  preservation; COND-RC-4 F:15 drafting from F14-RC-D6; closure
+  hygiene; F:14 Closure ≠ Programme Completion). Closure disposition
+  reserved to the Programme Authority.
+- **Tranche posture**: **OPEN · IMPLEMENTATION — CLOSURE REVIEW
+  EXECUTED · RECOMMENDATION: CLOSE WITH CONDITIONS — AWAITING
+  AUTHORITY CLOSURE DISPOSITION** (supersedes the refresh-165
+  posture). Next authorised activity: the Authority's disposition of
+  AUTHORITY-ECOS-F-14-CLOSURE-REVIEW-01, then the F:15 opening
+  commission drafted from F14-RC-D6.
+- Thirteen standing pauses remain UNLIFTED; Register Revision 14
+  unchanged; no D-3 activation; ADR-0145..0150 untouched.
+
+### Status Update — 2026-12-02 — AUTHORITY-ECOS-F-14-CLOSURE-DISPOSITION-01 received; ECOS-F:14 COMPLETE · CLOSED; preservation executed
+
+- **AUTHORITY-ECOS-F-14-CLOSURE-DISPOSITION-01 received and filed
+  verbatim**: disposition **CLOSE WITH CONDITIONS**, all closure
+  review conclusions accepted. **ECOS-F:14 COMPLETE · CLOSED** — the
+  tranche achieved its commissioned objective: Lattice 1.0
+  Infrastructure Realisation.
+- **Closure determination accepted**: CQ-1..CQ-5 YES as recommended;
+  infrastructure substantially achieved; F:15 boundary identified,
+  bounded and evidenced; remaining findings legitimate
+  successor-tranche concerns; closure compatible with WTW-10 Option
+  A; no tranche-shaping findings beyond WTW-1..10.
+- **EC-14 determinations**: EC-14-A..D and EC-14-G..K SATISFIED
+  accepted; **EC-14-E RATIFIED** (authorised-absent mesh —
+  F14-ARCH-1 Option B, ADR-0149/0150, D-3 standing pause, AB-1..7);
+  **EC-14-F RATIFIED** (identical basis); **EC-14-L SATISFIED**
+  (release-position statement adopted as the definitive closure
+  statement); **EC-14-M SATISFIED** (complete with issuance of the
+  act).
+- **§5 WTW dispositions**: WTW-1/2/4/5/8 AUTHORITY ROUTED to F:15;
+  WTW-3/6 CARRIED FORWARD (WTW-6 closure hygiene); WTW-10 AUTHORITY
+  ACCEPTED — standing programme determination.
+- **Conditions COND-CLOSE-1..4 recorded**: findings continuity (WTW-1..6,
+  WTW-8, WTW-10, G-2..G-9 remain traceable — no finding closed by
+  tranche closure alone); F:15 boundary integrity (commissioning
+  derived from F14-RC-D6; no silent drops or additions);
+  Infrastructure/Interpretation distinction preserved; RC-RV-1/
+  RC-RV-2/WTW-6 administrative, not closure blockers.
+- **§8 preservation grant EXECUTED**: closure-review act, closure-
+  disposition act, closure review report, closure state propagation,
+  INDEX updates, session-log updates, DECOR updates, tranche-map
+  updates — committed as `ECOS-F-14 closure disposition`. Estates not
+  named by the grant remain uncommitted pending their own grants;
+  root scratch files never committed; lattice untouched.
+- **Tranche posture: ECOS-F:14 COMPLETE · CLOSED** (WTW-10 Option A).
+  This active-tranche record remains in place pending the ECOS-F:15
+  opening transition (stale-marker retirement is a tranche-opening
+  act, per the F:13→F:14 precedent). §9 next authorised activity:
+  **AUTHORITY-ECOS-F-15-OPENING-COMMISSION-01 — ECOS-F:15
+  Understanding Realisation** — realise the Interpretive Layer
+  identified and bounded during F:14; initial planning baseline the
+  accepted F14-RC-D6 boundary (Perspective Execution, Lens Execution,
+  Interpretive Discovery, Understanding Generation, Understanding
+  Services, Engram Production, Engram Maturity, Derived Assertions,
+  Confidence-Aware Retrieval, Re-Evaluation, Identity, Roles,
+  Permissions, Attribution, Signal Class, Retired Content Plane,
+  Programmatic Integration Surface, Understanding Event
+  Materialisation).
+- Thirteen standing pauses remain UNLIFTED; Register Revision 14
+  unchanged; no D-3 activation; ADR-0145..0150 untouched.
