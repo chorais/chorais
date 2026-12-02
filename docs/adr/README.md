@@ -7,6 +7,19 @@ Purpose: Durable decision records and architectural rationale
 
 Use ADRs when you need to understand why a design or governance decision exists, not just what the current implementation or contract says.
 
+## Governing Doctrine (Convergence)
+
+The convergence ADRs consolidate the accepted ECOS-F:12 architectural determination estate (Topology, Authority, Addressability and Discovery, Registry Architecture, Collaboration and Federation, Mesh, Lattice 1.0 Completeness) into a promoted doctrine layer. Commissioned by AUTHORITY-ADR-CONVERGENCE-01; identifiers ADR-0145..ADR-0150 reserved by AUTHORITY-ADR-NUMBERING-RECONCILIATION-01 (AD-NR-2). For subject-area questions a convergence ADR is the preferred entry point; legacy records remain discoverable through the supersession and convergence pointers they carry. Note that this reserved band is an authority allocation that supersedes the "continue from the highest ratified number" guidance for identifiers ADR-0145..ADR-0150 (architectural dependency governs, not numerical order — AD-NR-3).
+
+- [ADR-0145 Authority-Boundary Topology of Lattice 1.0](ADR-0145-authority-boundary-topology.md) (CONV-01)
+- [ADR-0146 Addressability and Discovery Architecture](ADR-0146-addressability-and-discovery-architecture.md) (CONV-02)
+- [ADR-0147 Registry Architecture and Canonical Meaning](ADR-0147-registry-architecture-and-canonical-meaning.md) (CONV-03)
+- [ADR-0148 Collaboration and Federation Across Authority Boundaries](ADR-0148-collaboration-and-federation-across-authority-boundaries.md) (CONV-04)
+- [ADR-0149 Mesh Architecture and the Federation Seam](ADR-0149-mesh-architecture-and-the-federation-seam.md) (CONV-05)
+- [ADR-0150 Lattice 1.0 Definition](ADR-0150-lattice-1.0-definition.md) (CONV-06)
+
+Status: Ratified — AUTHORITY-ADR-CONVERGENCE-REVIEW-01 (AD-CONV-4..9, 2026-12-02). The ADR corpus is architecturally aligned, discovery-stable and F:13-ready; future discovery tooling shall prefer convergence ADRs when retrieving governing doctrine for Topology, Addressability, Registry, Collaboration, Federation, Mesh and Lattice 1.0 (AD-CONV-3, AD-CONV-11).
+
 ## Important Documents
 
 - [ADR-0057 Architecture Drift Governance](0057-architecture-drift-governance.md)

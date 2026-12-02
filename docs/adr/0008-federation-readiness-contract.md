@@ -1,3 +1,14 @@
+# Superseded ADR
+
+Category: [ADRs](README.md)
+Related: [Specifications](../spec/README.md) | [Governance](../governance/README.md)
+
+This ADR's federation-readiness doctrine has been reconciled into [ADR-0148 — Collaboration and Federation Across Authority Boundaries](ADR-0148-collaboration-and-federation-across-authority-boundaries.md) (CONV-04), which supersedes the federation-readiness posture of this record with the accepted ECOS-F:12 collaboration-boundary and federation determination estate. Registry-doctrine convergence pointers route to [ADR-0147 — Registry Architecture and Canonical Meaning](ADR-0147-registry-architecture-and-canonical-meaning.md) (CONV-03).
+
+Supersession marker recorded under AUTHORITY-ADR-CONVERGENCE-01 (hygiene item H-2); supersession accepted by AUTHORITY-ADR-CONVERGENCE-REVIEW-01 (RF-CONV-5, 2026-12-02). The body of this record is preserved unchanged below.
+
+---
+
 # ADR-0008: Federation Readiness Contract — Multi-Source Registry Support
 
 Category: [ADRs](README.md)

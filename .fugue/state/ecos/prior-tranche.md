@@ -129,3 +129,12 @@ pending a separate Authority act. ECOS-G/H/I remain dormant and
 unopened.
 
 *End of prior-tranche reference — ECOS-F:11.*
+
+---
+
+**Update note (2026-12-01):** ECOS-F:12 opened under
+AUTHORITY-ECOS-F-12-OPENING-01 (OPEN · REVIEW IN PROGRESS; DECOR-ECOS-F-12;
+TIER-3); first substantive work ECOS-F:12:A under
+AUTHORITY-ECOS-F-12-ANALYSIS-COMMISSION-01; the live active-tranche marker is
+`.fugue/state/ecos/active-tranche.md` (ECOS-F:12); ECOS-F:11 closure content
+above remains the inter-tranche record of record for the F:11→F:12 transition.

@@ -3,6 +3,8 @@
 Category: [ADRs](README.md)
 Related: [Specifications](../spec/README.md) | [Governance](../governance/README.md)
 
+> **Convergence pointer (AUTHORITY-ADR-CONVERGENCE-01, hygiene item H-3):** Registry architecture doctrine has been consolidated into [ADR-0147 — Registry Architecture and Canonical Meaning](ADR-0147-registry-architecture-and-canonical-meaning.md) (CONV-03). This record is preserved unchanged as a legacy source; where readings differ, ADR-0147 governs (ratified by AUTHORITY-ADR-CONVERGENCE-REVIEW-01, AD-CONV-6, 2026-12-02).
+
 **Date:** 2026-03-31
 **Status:** Accepted
 **Deciders:** Branch 0 / Task X.4 working session

@@ -8138,6 +8138,50 @@ and `tranche-open-report-ECOS-F-11-closed.md` (promoted tranche-records
 ECOS-F:10 version preserved at `prior-tranche-ECOS-F-10-superseded.md`; INDEX
 refresh 124 issued. **Programme → OPEN · INTER-TRANCHE.**
 
+
+:12-opening update (2026-12-01): AUTHORITY-ECOS-F-12-OPENING-01 issued and
+filed (Tranche Opening Act; Tranche Opening; EFFECTUAL UPON ISSUE) together
+with AUTHORITY-ECOS-F-12-ANALYSIS-COMMISSION-01 (Discovery Commission;
+Deferred Concern and Future-Scope Analysis; EFFECTUAL UPON ISSUE), both
+filed verbatim at `ECOS-F/Tranche-12-Topology-and-Knowledge-System-`
+`Architecture/`. Authority basis: ECOS-F:11 CLOSED · M-11 ACHIEVED
+(AUTHORITY-ECOS-F-11-CLOSURE-REVIEW-01); F12-RFC-REG-01 remains IDENTIFIED ·
+DEFERRED · NON-BLOCKING and routed to the F:12 review domain; increasing
+Lattice ↔ Chorais architectural alignment requirements noted (act §1).
+Establishment: **AD-12-OPEN-1/AD-12-OPEN-2 — ECOS-F:12 "Topology and
+Knowledge-System Architecture" OPENED; status OPEN · REVIEW IN PROGRESS.**
+Purpose (act §3): determine what architectural capabilities must exist
+before Lattice may reasonably be considered a complete 1.0 knowledge
+platform; F:12 is not initially an implementation tranche — it begins as an
+architectural review tranche. Review themes (act §4): Topology ·
+Knowledge-System Separation · Sub-Lattices · Addressing · Discovery ·
+Registry Architecture · Registry Families · Taxonomy Governance ·
+Federation · Mesh Participation · Cross-Estate Relationships · Authority
+Boundaries · Knowledge-System Collaboration · Lattice ↔ Chorais Alignment.
+AD-12-OPEN-3 records the working architectural hypothesis ("Mesh semantics
+should first be explainable within a single Lattice before they are
+projected across a mesh") — review hypothesis only, NOT adopted doctrine.
+AD-12-OPEN-4 restrictions bind: opening does not approve federation,
+topology, sub-lattices, mesh execution, registry families or registry
+federation. PATH-01 §1/§3 pause-gating mechanics remain in force for
+capability materialisation — no standing pause lifted; thirteen pauses
+UNLIFTED; routing ≠ lift. Opening execution (fugue-tranche-open): charter
+provenance TIER-3 (opening act = mandate; session-log = charter-of-record;
+lifecycle gap — ECOS-F:11 left no successor charter, ECOS-F:9/:10/:11
+precedent); preconditions 5/5 MET; A1/A3 none required, A2 captured
+verbatim; confidence **45 MEDIUM** (startup-report.md absent —
+documented-substitution precedent, signal NOT claimed); DECOR-ECOS.F-12
+promoted (five sections, diff-verified); TRANCHE_OPEN_SUMMARY.md filed
+(FM-M1); results directory created; prior-tranche dated update note
+recorded; INDEX refresh 125 issued. First substantive work unit **ECOS-F:12:A**
+authorised by AUTHORITY-ECOS-F-12-ANALYSIS-COMMISSION-01 (AD-12-A-1; executor
+Zed): complete review of all deferred, routed, paused, candidate and
+future-facing concerns relevant to Lattice 1.0 completeness, producing
+D-1..D-6 and answering the §5 mandatory questions — analysis only:
+no doctrine, no architecture approval, no implementation, **no tranche
+charter drafted before Authority review of the analysis** (SD-12-A-1/SD-12-A-2).
+Next eligible Authority activity: review of the analysis estate (SD-12-A-1);
+charter formation only after that review (SD-12-A-2).
 ---
 
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*
