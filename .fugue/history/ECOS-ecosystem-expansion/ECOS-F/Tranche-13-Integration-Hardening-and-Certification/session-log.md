@@ -1,0 +1,302 @@
+# ECOS-F:13 — Session Log
+
+> Tranche: ECOS-F:13 — Integration, Hardening and Certification.
+> Programme: ECOS (ECOS-ecosystem-expansion). Authority: Programme
+> Authority — opening act **AUTHORITY-ECOS-F-13-OPENING-01** (Tranche
+> Opening Act; EFFECTUAL UPON ISSUE), received 2026-12-02. Opened
+> 2026-12-02. This log is append-only during the tranche.
+> **Charter-of-record note:** charter provenance is TIER-3 (no successor
+> charter was left by ECOS-F:12 — lifecycle gap); this opening record
+> serves as the charter-of-record for ECOS-F:13.
+
+---
+
+## 1. Tranche Identity & DECOR Anchor
+
+| Field | Value |
+|---|---|
+| Tranche | ECOS-F:13 |
+| Formal name | Integration, Hardening and Certification (act header + AD-13-OPEN-1) |
+| Naming note | None required — the opening act names ECOS-F:13 "Integration, Hardening and Certification" (AD-13-OPEN-1); the records directory `Tranche-13-Integration-Hardening-and-Certification/` follows the Tranche-N-<Name> precedent. Standing relationship frame: AUTHORITY-ECOS-F-13-OPENING-01 §3 records the tranche purpose as integrate / harden / verify conformance / certify conformance / prepare CP-F — explicitly NOT to determine, invent or reopen architecture; the governing principle AD-13-OPEN-3 binds ("F:12 Determines. F:13 Conforms."). PATH-01 §2 mandatory F:11 → F:13 ordering is satisfied (F:12 CLOSED between them). |
+| Parent branch / sequence | ECOS-F — accepted sequence F:7 → F:8 → F:9 → F:10 → F:11 → F:12 → **F:13** → CP-F (PATH-01 §1; F:13 previously defined as Integration, Hardening and Certification; now OPENED by AUTHORITY-ECOS-F-13-OPENING-01) |
+| Programme | ECOS (ECOS-ecosystem-expansion) — programme state OPEN · INTER-TRANCHE → **OPEN · ACTIVE-TRANCHE** |
+| Tranche status posture | OPEN · CONFORMANCE IN PROGRESS (act AD-13-OPEN-2) |
+| Tech lead | figurativelycthulhu |
+| Executor | Fugue agent (Zed) |
+| Mode | ECOS FM-M2/FM-M3 execution |
+| Location (programme records) | `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-13-Integration-Hardening-and-Certification/` |
+| Results location | `tests/results/ECOS/ECOS-F/Tranche-13-Integration-Hardening-and-Certification/` |
+| Purpose | Integrate; harden; verify conformance; certify conformance; prepare CP-F (act §3). The architecture inherited from F:12 is treated as authoritative; where ambiguity exists, accepted F:12 review acts and ADR-0145..ADR-0150 govern (act §4). F:13 completion is measured against the exit gates EG-13-A..EG-13-H (act Addendum §14) and is a mandatory prerequisite for CP-F (act Addendum §16) — F:13 Completion ≠ Programme Completion. |
+| DECOR anchor | **DECOR-ECOS.F-13** (ECOS-F:13 Tranche Activation), following the DECOR-ECOS.* convention; DECOR at `DECOR.md` (this directory); staged copy at `.fugue/state/ecos/tranche-decor.md` |
+| Charter provenance | **TIER-3** — AUTHORITY-ECOS-F-13-OPENING-01 is the mandate; this opening record is the charter-of-record. **Lifecycle gap note:** ECOS-F:12 closed without leaving a successor tranche charter (no SUCCESSOR_TRANCHE_CHARTER.md in the Tranche-12 records directory — verified by directory listing 2026-12-02); the TIER-3 path applies (same precedent as the ECOS-F:9, ECOS-F:10, ECOS-F:11 and ECOS-F:12 openings). Documentary substitutes consumed as planning evidence: the opening act + Addendum (purpose, objectives, mandatory inputs, non-scope, deferred-concern position, standing constraints, risk register F13-R-1..R-4, successor direction SD-13-OPEN-1/2, exit gates EG-13-A..H); the ratified convergence doctrine layer ADR-0145..ADR-0150 (AUTHORITY-ADR-CONVERGENCE-REVIEW-01 AD-CONV-4..9); the F:13 entry estate (`ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/ECOS-F-12-8-d4-f13-entry-estate.md`; FE-1..FE-4); the deferred-concern disposition (`ECOS-F-12-8-d3-deferred-concern-disposition.md`; D-1..D-5, D-1 EMPTY); AUTHORITY-ECOS-F-12-CLOSURE-REVIEW-01. |
+| Lineage | Predecessor ECOS-F:12 — CLOSED 2026-12-01 (COMPLETE · CLOSED · ARCHIVE READY; nine work units ECOS-F:12:0..:12:8 all COMPLETE · ACCEPTED; **Lattice 1.0 ARCHITECTURALLY COMPLETE** AD-CLOSE-12-6; contradiction register C-1..C-11 CLOSED, C-12 RECLASSIFIED — AD-CLOSE-12-1; deferred-concern estate D-1..D-5 complete with **D-1 EMPTY** AD-CLOSE-12-2/RF-CLOSE-12-7; F12-RFC-REG-01 **CLOSED · ARCHITECTURALLY FULLY DETERMINED** AD-CLOSE-12-3; **F:13 ENTRY CONDITION SATISFIED** AD-CLOSE-12-4 with FE-1..FE-4 accepted RF-CLOSE-12-9); closure evidence: `ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/AUTHORITY-ECOS-F-12-CLOSURE-REVIEW-01.md` §Final Determination. Convergence doctrine layer ratified: **ADR-0145..ADR-0150 RATIFIED** (AUTHORITY-ADR-CONVERGENCE-REVIEW-01 AD-CONV-4..9; ADR corpus ARCHITECTURALLY ALIGNED · DISCOVERY-STABLE · F:13 READY — AD-CONV-2/3, AD-CONV-10/11); crosswalk `ECOS-F/adr-convergence/ADR-CONVERGENCE-CROSSWALK-01.md`. Inter-tranche reference `.fugue/state/ecos/prior-tranche.md` |
+| Successor batches | CP-F — Programme Completion Review (act Addendum §16: F:13 Completion ≠ Programme Completion, but F:13 Completion is a mandatory prerequisite for Programme Completion; EG-13-A..EG-13-H define the prerequisite state). D-3 future-programme candidates (ECOS-F-12-8-d3) remain future-programme candidates — opening F:13 does not authorise their implementation (act §8; F13-R-3) |
+
+## 2. Governance Rulings (recorded at activation, binding)
+
+No new ruling ID is minted by activation. Binding at activation — carried
+rulings, reservations and act constraints:
+
+- **R-1..R-7 (carried)**: prior ECOS-F programme rulings remain in force
+  (POST-7-RESTART closure review §3 lineage). **Register Revision 14
+  governs** (RC-1 CLOSED lineage).
+- **AD-13-OPEN-3 binds — the governing principle of the tranche**:
+  "F:12 Determines. F:13 Conforms." The architecture entering F:13 is
+  considered complete. Where ambiguity exists, accepted F:12 review acts
+  and ADR-0145..ADR-0150 govern.
+- **Act §7 non-scope binds**: F:13 shall not determine topology,
+  addressing, registry architecture, collaboration, federation or mesh;
+  shall not re-open contradiction closures; shall not re-open F:12
+  determinations — except through explicit Authority override. All such
+  questions are considered settled.
+- **Convergence doctrine layer is the preferred retrieval target**:
+  ADR-0145..ADR-0150 are Ratified doctrine records (AD-CONV-4..9) and
+  remain authoritative (act Addendum EG-13-H; F13-R-4 response
+  "Convergence ADRs govern" / "ADR-0145..ADR-0150 are preferred
+  doctrine"; AD-CONV-3 and AD-CONV-11 — F:13 consumes the convergence
+  estate as the preferred doctrine layer).
+- **Act §8 binds**: D-3 Future Programme Candidates remain future-
+  programme candidates; opening F:13 does not authorise their
+  implementation (examples: Registry Federation Realisation, Registry
+  Family Realisation, Cross-Registry Discovery Realisation, Cross-Estate
+  Registry Interoperability, F12-C Realisation, DF-C Successors, selected
+  F10-OQ items). F13-R-3 response: require separate authority act.
+- **Act §9 standing constraints bind**: Register Revision 14; Thirteen
+  Standing Pauses; Never-Transfer Set; Trust-Object Mapping Discipline;
+  Authority-Boundary Topology; Addressability Model; Registry
+  Architecture Model; Collaboration Model; Federation Model; Mesh Model.
+- **PATH-01 pause-gating mechanics remain in force** (PATH-01 §1/§3 +
+  supersession note): capability materialisation requires recorded pause
+  lifts; the three CP-F terminal states remain the disposition frame.
+  This opening lifts no pause (A1: none required — act §9 restates the
+  thirteen pauses as binding); all thirteen carried forward UNLIFTED;
+  routing ≠ lift.
+- **ISR estate precedent-only** (carried lineage): AUTHORITY-ECOS-F-10-ISR-01
+  + ISR-REVIEW-01 consumed as the standing programme-guidance baseline
+  (repository truth first; fail closed by default; verification before
+  certification; Implemented ≠ Validated; AD-ISR-2 standing
+  effectiveness). No F:10 determination modified.
+- **CP4 floor carried**: CP4-C1..CP4-C8 preserved; no new certification
+  family; CP-5 DOES NOT EXIST (F:9/:10/:11/:12 lineage). F:13's
+  certification objectives (act §5) operate within the CP4 floor —
+  certification gates are defined, not a new certification family.
+- **Restart obligation inherited (RC-11-1..RC-11-3)**: every
+  Store-semantics change introduced by F:13 activity requires mandatory
+  restart-chain re-execution with recorded discharge (M11-11 binding).
+  Never assumed. (Act §6 mandatory inputs.)
+- **SP-4 carried**: the FL-11-1 structural-absence obligation binds any
+  F:13-realised observability surface. (Act §6 mandatory inputs.)
+- **Register maintenance via CR-8 only** (RM-5/RM-6/RM-12): no repository
+  operation mutates the register; register change remains the recorded
+  register-maintenance pathway; CR-5 provenance monotonicity; CR-8
+  versioned contract change only. (Act §6 mandatory inputs.)
+- **Act constraints bind as act constraints, not new rulings**: act §7
+  non-scope, §8 deferred-concern position, §9 standing constraints,
+  §10 risk-register required responses, §11 successor direction
+  (SD-13-OPEN-1/2).
+
+## 3. Entry Preconditions Disposition
+
+Five-state taxonomy; observed 2026-12-02. No non-MET items existed; A3
+decisions: none required.
+
+| # | Precondition | State | Evidence (locator) |
+|---|---|---|---|
+| EP-1 | Predecessor tranche closed COMPLETE/ACCEPTED | **MET** | `ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/AUTHORITY-ECOS-F-12-CLOSURE-REVIEW-01.md` §Final Determination (ECOS-F:12 COMPLETE · CLOSED · ARCHIVE READY; Lattice 1.0 ARCHITECTURALLY COMPLETE — AD-CLOSE-12-5..8); **F:13 ENTRY CONDITION SATISFIED** (AD-CLOSE-12-4; FE-1..FE-4 accepted RF-CLOSE-12-9); `.fugue/state/ecos/prior-tranche.md` §Closure Posture |
+| EP-2 | Mandate, scope and non-goals available (TIER-3 substitute for charter) | **MET** | AUTHORITY-ECOS-F-13-OPENING-01 §2 (AD-13-OPEN-1/AD-13-OPEN-2), §3 (Tranche Purpose), §4 (AD-13-OPEN-3), §5 (Tranche Objectives), §6 (Mandatory Inputs), §7 (Explicit Non-Scope), §8 (Deferred Concern Position), §9 (Standing Constraints), §10 (F13-R-1..R-4), §11 (SD-13-OPEN-1/2), §12 (Success Criteria); **Addendum §13..§17** (exit gates EG-13-A..EG-13-H; CP-F readiness gates). Documentary substitutes consumed as planning evidence: ADR-0145..ADR-0150 (Ratified convergence doctrine layer); F:13 entry estate `ECOS-F-12-8-d4-f13-entry-estate.md`; deferred-concern disposition `ECOS-F-12-8-d3-deferred-concern-disposition.md`; AUTHORITY-ADR-CONVERGENCE-REVIEW-01 |
+| EP-3 | Opening authority act issued and filed | **MET** | AUTHORITY-ECOS-F-13-OPENING-01 (with Addendum, one file) EFFECTUAL UPON ISSUE; filed verbatim this session at `ECOS-F/AUTHORITY-ECOS-F-13-OPENING-01.md`; session-log header records receipt, body unmodified |
+| EP-4 | Programme state domain clean for activation | **MET** (with documented resolution) | `.fugue/state/ecos/active-tranche.md` was found **stale** — it still recorded ECOS-F:12 ACTIVE although AUTHORITY-ECOS-F-12-CLOSURE-REVIEW-01 (EFFECTUAL UPON ISSUE, filed 2026-12-01) had closed F:12. Lifecycle gap: the closure act was issued in-session but the working-state retirement transition had not been executed before the F:13 opening. Not treated as a live contradiction — the closure act unambiguously closes F:12 and is the authority record of record. Resolution (lossless, verbatim preservation per the ECOS-F:11 closure precedent): `active-tranche.md` → `ECOS-F/state/active-tranche-ECOS-F-12-closed.md`; `tranche-decor.md` → `tranche-decor-ECOS-F-12-closed.md`; `tranche-open-report.md` → `tranche-open-report-ECOS-F-12-closed.md`; `prior-tranche.md` (F:11 inter-tranche content) → `prior-tranche-ECOS-F-11-superseded.md`. No `programme-dormancy.md` present. `.fugue/programmes/INDEX.md` refresh-126 (latest, 2026-12-01) still recorded ECOS-F:12 ACTIVE — superseded by this refresh-127 write point. Finding recorded here, in `tranche-open-report.md` and in the tranche-map addendum. |
+| EP-5 | Single-active-tranche rule satisfiable; planning baseline available | **MET** | Exactly one active tranche (ECOS-F:13) after the EP-4 retirement; planning baseline reconstructed from the opening act + Addendum, the ratified convergence estate, the F:13 entry estate, the closure act and the preserved F:12 working-state files |
+
+**Documented startup-state substitution.** `.fugue/state/startup-report.md`
+does **not** exist (verified 2026-12-02). Per the documented-substitution
+precedent (ECOS-CORE opening; ECOS-F:8 opening §3; ECOS-F:9 opening §3;
+ECOS-F:10 opening §3; ECOS-F:11 opening §3; ECOS-F:12 opening §3), current
+state was reconstructed from `.fugue/state/ecos/tranche-map.md` (:12-opening
+addendum), `.fugue/state/ecos/prior-tranche.md`, `.fugue/programmes/INDEX.md`
+(refresh 126, 2026-12-01), the ECOS-F:12 closure records and the ratified
+convergence estate. The startup-agreement confidence signal is **not
+claimed**. Substitution recorded here and in `tranche-open-report.md`.
+
+## 4. Initial Scope & Non-Goals
+
+**Scope at activation (mandated).** The opening act (AD-13-OPEN-1) opens
+ECOS-F:13 — Integration, Hardening and Certification (act §3: purpose is
+to integrate; harden; verify conformance; certify conformance; prepare
+CP-F — explicitly NOT to determine, invent or reopen architecture). Six
+tranche objectives (act §5): Verify Whole-Register Conformance; Harden
+Determined Surfaces; Resolve Realisation Obligations; Define Certification
+Gates; Prepare Programme Completion Position; Prepare CP-F. Mandatory
+inputs (act §6): the complete F:12 determination estate; the complete
+convergence ADR estate; the F:13 entry estate; the deferred-concern
+classification estate; the carried governance obligations — specifically
+ADR-0145..ADR-0150; FE-1..FE-4; D-1..D-5; RC-11-1..RC-11-3; SP-4;
+RM-5/RM-6/RM-12; CR-5/CR-8. Exit measurement (act Addendum §14):
+EG-13-A Architecture Conformance Complete · EG-13-B Whole-Register
+Conformance Complete · EG-13-C Hardening Complete · EG-13-D Certification
+Estate Complete · EG-13-E Deferred Concern Audit Complete · EG-13-F
+Architectural Closure Preservation · EG-13-G CP-F Readiness Determination ·
+EG-13-H Convergence Doctrine Stability. Initial risk register (act §10):
+F13-R-1 Architecture Drift (response: convergence ADRs govern); F13-R-2
+Hidden Re-Determination (response: route to Authority); F13-R-3 Deferred
+Concern Leakage (response: require separate authority act); F13-R-4
+Conformance Fragmentation (response: ADR-0145..ADR-0150 are preferred
+doctrine).
+
+**First successor activity (SD-13-OPEN-1/SD-13-OPEN-2).** The first
+eligible activity shall be **AUTHORITY-ECOS-F-13-1-COMMISSION-01 —
+Conformance and Hardening Assessment**. The assessment shall identify:
+Determined Surfaces; Implemented Surfaces; Unimplemented Surfaces;
+Conformance Gaps; Hardening Requirements; Certification Requirements —
+before implementation-oriented work begins. Not yet commissioned; the
+Programme Authority must issue it.
+
+**Non-goals** (act §7, §8, §9; binding): F:13 shall not determine
+topology, addressing, registry architecture, collaboration, federation
+or mesh; shall not re-open contradiction closures; shall not re-open F:12
+determinations except through explicit Authority override. D-3 future-
+programme candidates remain future-programme candidates — opening F:13
+does not authorise their implementation (F13-R-3: require separate
+authority act). No standing-pause lift (thirteen pauses UNLIFTED;
+routing ≠ lift). No register mutation (RM-12; register change via CR-8
+only; CR-5 provenance monotonicity). No Store-semantics change without
+the mandatory restart chain (RC-11-1..RC-11-3). Protected areas
+(`docs/adr/`, `docs/design/`, `docs/architecture/`) require their own
+recorded authority events (standing pause 9); this opening performs none
+— the convergence estate is already ratified and no further ADR
+modification is authorised by this opening.
+
+## 5. Opening Record
+
+**A1 — standing-pause lift(s): none required.** No standing pause names
+ECOS-F:13 or tranche-opening
+(`.fugue/state/ecos/programme-decor.md` §Constraints P-CON-01 canonical
+thirteen; F:12 closure RF-CLOSE-12-11 "Thirteen Standing Pauses
+UNLIFTED"). The opening act lifts no pause; act §9 restates the Thirteen
+Standing Pauses as binding. All thirteen pauses carried forward
+UNLIFTED.
+
+**A2 — opening authorisation (verbatim, act AD-13-OPEN-1 + AD-13-OPEN-2
++ Final Determination):**
+
+> "The Authority opens:
+>
+> ECOS-F:13
+>
+> Integration, Hardening and Certification."
+
+> "Status becomes:
+>
+> ECOS-F:13
+>
+> OPEN
+>
+> CONFORMANCE IN PROGRESS."
+
+> "Accordingly:
+>
+> ECOS-F:13
+>
+> OPEN
+>
+> CONFORMANCE IN PROGRESS.
+>
+> The programme transitions from:
+>
+> Architecture Determination
+>
+> to:
+>
+> Architecture Conformance and Certification.
+>
+> AUTHORITY-ECOS-F-13-OPENING-01 ISSUED."
+
+Header fields (verbatim): Authority: Programme Authority;
+Classification: Tranche Opening Determination; Effect: EFFECTUAL UPON
+ISSUE.
+
+The opening act's final determination also records (verbatim):
+
+> "The Authority determines that:
+>
+> ECOS-F:12
+>
+> has completed architecture.
+>
+> The Authority further determines that:
+>
+> ECOS-F:13
+>
+> shall own conformance,
+> hardening and certification."
+
+**A3 — precondition decisions: none required.** All entry preconditions
+observed MET with documentary evidence (§3); the F:13 Entry Condition
+was already SATISFIED by the predecessor closure act (AD-CLOSE-12-4;
+FE-1..FE-4, RF-CLOSE-12-9); the Phase-2.5 queue was empty. The EP-4
+staleness finding was resolved by documented lossless preservation —
+no A3 decision required.
+
+---
+
+## 6. Opening Execution — fugue-tranche-open (2026-12-02)
+
+Executed per the fugue-tranche-open skill (v1.9) following the
+ECOS-F:12 opening precedent:
+
+- **Phase 1–2 (discovery/preconditions)**: evidence assembled and
+  locators verified — closure act
+  (`Tranche-12-.../AUTHORITY-ECOS-F-12-CLOSURE-REVIEW-01.md`),
+  convergence ratification
+  (`ECOS-F/AUTHORITY-ADR-CONVERGENCE-REVIEW-01.md`), F:13 entry estate
+  (`ECOS-F-12-8-d4-f13-entry-estate.md`), deferred-concern disposition
+  (`ECOS-F-12-8-d3-deferred-concern-disposition.md`), INDEX refresh-126,
+  stale-working-state finding. Preconditions 5/5 MET (§3).
+- **Phase 4 (act filing)**: AUTHORITY-ECOS-F-13-OPENING-01 (act +
+  Addendum, one file) filed verbatim at
+  `ECOS-F/AUTHORITY-ECOS-F-13-OPENING-01.md`; bodies unmodified.
+- **Phase 4.5 (stale-state retirement)**: lossless verbatim
+  preservation of the F:12 working state to `ECOS-F/state/`
+  (`active-tranche-ECOS-F-12-closed.md`,
+  `tranche-decor-ECOS-F-12-closed.md`,
+  `tranche-open-report-ECOS-F-12-closed.md`) and of the F:11
+  inter-tranche prior-tranche content
+  (`prior-tranche-ECOS-F-11-superseded.md`) — ECOS-F:11 closure
+  precedent. The staleness finding and its resolution are recorded in
+  §3 EP-4, `tranche-open-report.md` §Contradictions Surfaced, and the
+  tranche-map addendum.
+- **Phase 5–6 (DECOR)**: DECOR-ECOS.F-13 staged at
+  `.fugue/state/ecos/tranche-decor.md` (five sections per
+  fugue-governance/decor-model.md §3) and promoted to
+  `Tranche-13-Integration-Hardening-and-Certification/DECOR.md`
+  (authoritative; diff-verified identical).
+- **Phase 7 (state + map + INDEX)**: `active-tranche.md` rewritten for
+  F:13; `tranche-open-report.md` written; `prior-tranche.md` rewritten
+  for the ECOS-F:12 closure posture with supersession note;
+  `tranche-map.md` :13-opening addendum appended; results directory
+  `tests/results/ECOS/ECOS-F/Tranche-13-Integration-Hardening-and-Certification/`
+  created; `.fugue/programmes/INDEX.md` **refresh 127** issued (ECOS row
+  amended in place — active tranche ECOS-F:12 → ECOS-F:13; programme
+  remains OPEN · ACTIVE-TRANCHE; refresh-126 row preserved in the log
+  entry).
+- **Transition confidence: 50 (MEDIUM)** — explicit predecessor closure
+  (COMPLETE · CLOSED · ARCHIVE READY; F:13 Entry Condition SATISFIED)
+  +15; verbatim authority grants complete +10; all entry preconditions
+  MET with evidence (EP-4 staleness resolved losslessly, not silently)
+  +15; consistent lineage (act ↔ closure act ↔ convergence ratification
+  ↔ entry estate ↔ tranche map/INDEX chain) +10; documentary substitutes
+  richer than the F:12 case (ratified convergence doctrine layer
+  ADR-0145..ADR-0150; EG-13-A..H exit gates; explicit F:13 entry estate
+  with FE-1..FE-4) +10; TIER-3 no-charter −10. Startup-state agreement
+  signal NOT claimed (`.fugue/state/startup-report.md` absent —
+  documented-substitution precedent, ECOS-F:8..F:12 lineage). No
+  negative signals beyond the recorded charter gap.
+- **State disposition**: programme OPEN · INTER-TRANCHE →
+  OPEN · ACTIVE-TRANCHE (2026-12-02). Tranche status posture:
+  **OPEN · CONFORMANCE IN PROGRESS** (AD-13-OPEN-2). Register Revision
+  14; thirteen standing pauses UNLIFTED; no F:13 implementation
+  authorised by the opening (conformance orientation only, per act §3);
+  D-3 candidates NOT activated (act §8; F13-R-3).
+- **Next eligible Authority activity**: **AUTHORITY-ECOS-F-13-1-COMMISSION-01**
+  — Conformance and Hardening Assessment (SD-13-OPEN-1/SD-13-OPEN-2) —
+  to be issued by the Programme Authority.

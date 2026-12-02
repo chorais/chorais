@@ -8184,4 +8184,59 @@ Next eligible Authority activity: review of the analysis estate (SD-12-A-1);
 charter formation only after that review (SD-12-A-2).
 ---
 
+:13-opening addendum (2026-12-02): **ECOS-F:13 — Integration, Hardening
+and Certification** OPENED under **AUTHORITY-ECOS-F-13-OPENING-01**
+(Tranche Opening Act with Exit-Criteria Addendum; EFFECTUAL UPON ISSUE;
+act filed verbatim at `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/`
+`AUTHORITY-ECOS-F-13-OPENING-01.md`). Tranche marks `[>]` below.
+
+**ECOS-F:13 — Integration, Hardening and Certification** `[>]`
+
+- Opened 2026-12-02. **AD-13-OPEN-1/2** — ECOS-F:13 OPEN; status
+  **OPEN · CONFORMANCE IN PROGRESS**. Purpose (act §3): integrate,
+  harden, verify conformance, certify conformance, prepare CP-F —
+  **NOT** to determine, invent or reopen architecture (act §3, §7).
+  Governing principle **AD-13-OPEN-3**: **"F:12 Determines. F:13
+  Conforms."** TIER-3 charter-of-record; DECOR anchor **DECOR-ECOS.F-13**
+  promoted at `Tranche-13-Integration-Hardening-and-Certification/DECOR.md`
+  (diff-verified against staging).
+- Authority basis: AUTHORITY-ECOS-F-12-CLOSURE-REVIEW-01 (F:12 CLOSED,
+  ARCHIVE READY); **Lattice 1.0 ARCHITECTURALLY COMPLETE** (AD-CLOSE-12-6);
+  convergence doctrine layer ADR-0145..0150 ratified (AD-CONV-4..9);
+  **F:13 Entry Condition SATISFIED** (AD-CLOSE-12-4, FE-1..FE-4).
+- Preconditions: **5/5 MET** — A1 (closure/authority chain: closure
+  review + convergence review, no gap), A2 (opening grants present,
+  quoted verbatim from AD-13-OPEN-1..3), A3 (scope/authority conflicts:
+  none required — thirteen standing pauses UNLIFTED; no pause lift
+  needed; D-3 future-programme candidates explicitly NOT activated,
+  act §8, risk F13-R-3), A4/A5 (DECOR five sections, stage promotion).
+- Stale-state finding and lossless resolution: the ECOS-F:12
+  active-tranche marker remained in the state domain after F:12 closure
+  because the numbering-reconciliation and convergence activities
+  completed outside the tranche lifecycle; retired losslessly to
+  `ECOS-F/state/{active-tranche-ECOS-F-12-closed.md,
+  tranche-decor-ECOS-F-12-closed.md,
+  tranche-open-report-ECOS-F-12-closed.md}`; F:11 prior-tranche record
+  preserved at `prior-tranche-ECOS-F-11-superseded.md` (precedent:
+  ECOS-F:11 closure supersession chain). Working state refreshed:
+  `state/ecos/{active-tranche.md, tranche-decor.md,
+  tranche-open-report.md, prior-tranche.md}` (F:12 closure posture).
+- Tranche records: `Tranche-13-Integration-Hardening-and-Certification/`
+  created with `session-log.md` (charter-of-record §1–§6 incl. opening
+  execution record), `DECOR.md` (five sections), `TRANCHE_OPEN_SUMMARY.md`
+  (FM-M1); results dir
+  `tests/results/ECOS/ECOS-F/Tranche-13-Integration-Hardening-and-Certification/`
+  created.
+- Exit gates **EG-13-A..EG-13-H** (Addendum §14) recorded as the
+  measurable tranche-exit criteria; F:13 completion is a mandatory
+  prerequisite for CP-F (Addendum §16).
+- INDEX refresh 127 issued; confidence **50 MEDIUM** (closure+15,
+  grants+10, preconditions+15, lineage+10, richer substitutes+10,
+  TIER-3 −10).
+- First successor activity: **AUTHORITY-ECOS-F-13-1-COMMISSION-01**
+  (Conformance and Hardening Assessment) — **pending Authority issue**;
+  not self-commissioned.
+
+---
+
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*
