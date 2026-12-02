@@ -570,13 +570,37 @@ listed):
   routing: G-3/G-5/G-7 posture confirmations), DS-RV-3/DS-RV-4
   (Informational); **recommended PASS WITH CONDITIONS** (COND-DS-A..D).
   Disposition reserved to the Authority.
+- **AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-DISPOSITION-01 received
+  (2026-12-02)**: **PASS WITH CONDITIONS** accepted in full; DS-RV-1 —
+  G-1 determined an Interpretive Layer capability, ROUTED TO F:15, no
+  F:14 remediation (COND-DS-A); DS-RV-2 — G-3/G-5/G-7 valid findings,
+  behavioural postures requiring future disposition, tracked
+  (COND-DS-B); DS-RV-3 — `tests/scenarios_test.go` recognised as
+  Authoritative Behavioural Regression Evidence; LS-1..LS-7 + automated
+  equivalents adopted as Canonical Behavioural Regression Assets
+  (COND-DS-C); DS-RV-4 — demonstration integrity confirmed, successful
+  outcome. **Corpus adopted** (subject to COND-DS-A..D) as Official
+  Demonstration / Onboarding / Acceptance Reference / Behavioural
+  Validation / Regression Corpus and part of the programme's
+  authoritative behavioural record; COND-DS-D derivative discipline
+  binding. Corpus independently confirms WTW-10-A/WTW-10-B through
+  behavioural evidence, corroborating AUTHORITY-ECOS-F-14-4-REVIEW-
+  DISPOSITION-01 and its Option A adoption. §8 preservation grant
+  executed (DS review act [filed this session, correcting an earlier
+  filing omission], disposition act, F14-DS-D1..D10, DS execution
+  record, DS review report + state propagation; chorais commit
+  `ECOS-F-14 scenarios review disposition and corpus adoption`). The
+  lattice DS evidence estate and `tests/scenarios_test.go` remain
+  UNCOMMITTED pending a lattice grant (COND-DS-C adoption noted).
 - Tranche posture: **OPEN · IMPLEMENTATION (WS-14-A COMPLETE · ACCEPTED
   — WS-14-B COMPLETE · ACCEPTED — WS-14-C EXECUTED · IMPLEMENTATION
   PRESERVED — F:14:4 VALIDATION COMPLETE · REVIEW DISPOSITIONED PASS
-  WITH CONDITIONS · WTW-10 OPTION A — DS CORPUS EXECUTED · DS REVIEW
-  RECOMMENDATION PENDING)**. Next expected outputs: DS review
-  disposition; F:14 closure activities per Option A (EC-14 assessment
-  through the WTW-10 boundary; COND-D release positioning); F:15
-  opening commission (scope evidence-complete).
+  WITH CONDITIONS · WTW-10 OPTION A — DS CORPUS EXECUTED · ADOPTED ·
+  REVIEW DISPOSITIONED PASS WITH CONDITIONS)**. Next expected
+  activity (disposition §9): AUTHORITY-ECOS-F-14-5-COMMISSION-01 —
+  Lattice 1.0 Release Candidate Assessment — against the now-complete
+  evidence estate; F:14 closure per Option A (EC-14 assessment;
+  COND-D release positioning); F:15 opening commission (scope
+  evidence-complete).
 - Thirteen standing pauses remain UNLIFTED; Register Revision 14
   unchanged; no D-3 activation; ADR-0145..0150 untouched.

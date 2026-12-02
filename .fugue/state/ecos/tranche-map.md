@@ -8747,6 +8747,44 @@ Realisation** OPENED under **AUTHORITY-ECOS-F-14-OPENING-COMMISSION-01**
 - Thirteen standing pauses UNLIFTED; Register Revision 14 unchanged;
   no D-3 activation; ADR-0145..0150 untouched.
 
+## 2026-12-02 — AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-DISPOSITION-01
+
+- **Received** (filed verbatim; the parent REVIEW-01 act also filed
+  this session, correcting an earlier filing omission — execution
+  content unchanged): disposition of the DS review — **PASS WITH
+  CONDITIONS**; all review conclusions accepted.
+- **Findings dispositions**: DS-RV-1 — G-1 an Interpretive Layer
+  capability, ROUTED TO F:15, no F:14 remediation (COND-DS-A);
+  DS-RV-2 — G-3/G-5/G-7 behavioural postures requiring future
+  disposition, tracked (COND-DS-B); DS-RV-3 — `tests/scenarios_test.go`
+  recognised as Authoritative Behavioural Regression Evidence;
+  LS-1..LS-7 + automated equivalents adopted as Canonical Behavioural
+  Regression Assets (COND-DS-C); DS-RV-4 — demonstration integrity
+  confirmed.
+- **Corpus adopted** (subject to COND-DS-A..D) as Official
+  Demonstration / Onboarding / Acceptance Reference / Behavioural
+  Validation / Regression Corpus and part of the programme's
+  authoritative behavioural record; COND-DS-D derivative discipline
+  binding. Corpus independently confirms WTW-10-A/WTW-10-B through
+  behavioural evidence (§5).
+- **Preservation grant executed** (§8): DS review act + disposition
+  act + F14-DS-D1..D10 + DS execution record + DS review report +
+  state propagation preserved in chorais (`ECOS-F-14 scenarios review
+  disposition and corpus adoption`). Lattice DS evidence estate and
+  `tests/scenarios_test.go` remain UNCOMMITTED pending a lattice grant.
+- **Tranche posture**: **ECOS-F:14 OPEN · IMPLEMENTATION (WS-14-A
+  COMPLETE · ACCEPTED — WS-14-B COMPLETE · ACCEPTED — WS-14-C EXECUTED ·
+  IMPLEMENTATION PRESERVED — F:14:4 VALIDATION COMPLETE · REVIEW
+  DISPOSITIONED PASS WITH CONDITIONS · WTW-10 OPTION A — DS CORPUS
+  EXECUTED · ADOPTED · REVIEW DISPOSITIONED PASS WITH CONDITIONS)**
+  (supersedes the refresh-161 posture). Next expected activity
+  (disposition §9): AUTHORITY-ECOS-F-14-5-COMMISSION-01 — Lattice 1.0
+  Release Candidate Assessment — against the now-complete evidence
+  estate.
+- INDEX refresh 162 issued.
+- Thirteen standing pauses UNLIFTED; Register Revision 14 unchanged;
+  no D-3 activation; ADR-0145..0150 untouched.
+
 ---
 
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*

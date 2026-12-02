@@ -1057,3 +1057,82 @@ CONDITIONS — COND-DS-A..D); F:14 closure activities per Option A
 positioning); potential preservation grants for the uncommitted
 act/deliverable estates; potential F:15 opening commission (scope
 evidence-complete: AD-14-UL-3 + D11/D12 DEFERRED cells + WTW-10-B).
+
+## WS-14-DS — 2026-12-02 — ECOS-F:14 — DS review dispositioned; corpus adopted; preservation executed
+
+**Authority act received** (filed verbatim, working tree):
+AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-DISPOSITION-01 — disposition of
+AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01: **PASS WITH CONDITIONS**;
+all review conclusions accepted; corpus determined programme-grounded,
+behaviourally truthful, corroborative of ECOS-F:14:4 and independently
+confirmatory of the WTW-10 boundary through behavioural evidence.
+
+**Findings dispositions**:
+
+- DS-RV-1 ACCEPTED — G-1 (perspective-scoped discovery) determined an
+  Interpretive Layer capability, not Infrastructure; **G-1 ROUTED TO
+  F:15 SCOPE**; no F:14 remediation required. COND-DS-A confirms
+  Perspective Execution, Lens Execution and Interpretive Discovery at
+  the provisional F:15 boundary; the corpus continues to demonstrate
+  these as NOT YET DEMONSTRABLE until realised.
+- DS-RV-2 ACCEPTED — G-3 (retired-content), G-5 (confidence-aware
+  retrieval) and G-7 (understanding-content visibility) determined
+  valid findings, none implementation defects; presently behavioural
+  postures requiring future Authority disposition (COND-DS-B: remain
+  tracked, explicitly dispositioned in future programme activity).
+- DS-RV-3 ACCEPTED — `tests/scenarios_test.go` recognised as
+  **Authoritative Behavioural Regression Evidence**; future
+  implementation tranches shall preserve compatibility or explicitly
+  amend the corpus through Authority action (COND-DS-C: LS-1..LS-7 and
+  their automated equivalents adopted as Canonical Behavioural
+  Regression Assets — no silent invalidation).
+- DS-RV-4 ACCEPTED — disclosed substitutions and limitations accepted;
+  no positive claim fabricated; no unsupported capability represented
+  as implemented; recorded as a successful outcome.
+
+**Corpus adoption** (disposition §4/§7): the Canonical Scenario Corpus
+is adopted, subject to COND-DS-A..D, as Official Demonstration /
+Onboarding / Acceptance Reference / Behavioural Validation / Regression
+Corpus and becomes part of the programme's authoritative behavioural
+record for documentation, examples, training, acceptance validation,
+demonstration and regression validation, unless amended by future
+Authority act. COND-DS-D binds all derivatives: preserve demonstrated
+behaviour, preserve identified gaps, never represent deferred behaviour
+as implemented behaviour.
+
+**Programme-level records**: the corpus independently confirms
+WTW-10-A and WTW-10-B through behavioural evidence, corroborating
+AUTHORITY-ECOS-F-14-4-REVIEW-DISPOSITION-01 and its Option A adoption;
+Authority observation: the corpus demonstrates why Lattice differs from
+a conventional database (competing/historical/contextual/evolving
+understanding preserved; understanding artefacts addressable) and that
+interpretation remains the primary unrealised capability — a successful
+finding.
+
+**Preservation grant executed** (disposition §8, this commit):
+AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01 (filed this session —
+correcting an earlier omission: the act had been executed on receipt
+but not filed verbatim; now filed losslessly, execution content
+unchanged), AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-DISPOSITION-01,
+F14-DS-D1..D10, the DS execution record, the DS review report, and
+state propagation (session-log, DECOR, active-tranche, tranche-map,
+INDEX refresh 162) preserved in chorais as `ECOS-F-14 scenarios review
+disposition and corpus adoption`. NOT preserved under this grant
+(remains uncommitted, awaiting grants): the WS-14-C act set + execution
+record, the F:14:4 commission act + d1..d10 + execution record + review
+report, and the lattice DS evidence estate (`tests/results/.../ECOS-F-
+14-DS-*.log`, `.sh`, understanding evidence) + `tests/scenarios_test.go`
+— note COND-DS-C adopts the suite as a canonical regression asset while
+its preservation commit still awaits a lattice grant.
+
+**Next expected Authority activity** (disposition §9):
+AUTHORITY-ECOS-F-14-5-COMMISSION-01 — Lattice 1.0 Release Candidate
+Assessment — against the now-complete WS-14-A / WS-14-B / WS-14-C /
+F:14:4 / DS Corpus / WTW-1..10 / D11 / D12 evidence estate.
+
+**Governance**: disposition is Authority-issued and recorded, not
+self-granted. No implementation change; no new registry family; no
+architecture determination; no D-3 activation; no pause lifted;
+ADR-0145..0150 untouched; Register Revision 14 in force; thirteen
+standing pauses UNLIFTED. active-tranche.md/tranche-map.md updated
+under the explicit disposition §8 propagation grant.

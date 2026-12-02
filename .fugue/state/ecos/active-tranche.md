@@ -279,3 +279,50 @@ signals beyond the recorded charter gap and the routed decision.
   issued as refresh 161 with the gap disclosed losslessly.
 - Thirteen standing pauses remain UNLIFTED; Register Revision 14
   unchanged; no D-3 activation; ADR-0145..0150 untouched.
+
+## Status Update — 2026-12-02 (DS review dispositioned; scenario corpus adopted; preservation executed)
+
+- **AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-DISPOSITION-01 received and
+  filed verbatim** (the parent REVIEW-01 act also filed this session,
+  correcting an earlier filing omission — execution content unchanged):
+  disposition of the DS review — **PASS WITH CONDITIONS**; all review
+  conclusions accepted.
+- **Findings dispositions**: DS-RV-1 — G-1 determined an Interpretive
+  Layer capability, ROUTED TO F:15, no F:14 remediation (COND-DS-A);
+  DS-RV-2 — G-3/G-5/G-7 valid findings, behavioural postures requiring
+  future Authority disposition, tracked (COND-DS-B); DS-RV-3 —
+  `tests/scenarios_test.go` recognised as Authoritative Behavioural
+  Regression Evidence; LS-1..LS-7 + automated equivalents adopted as
+  Canonical Behavioural Regression Assets — no silent invalidation
+  (COND-DS-C); DS-RV-4 — demonstration integrity confirmed, successful
+  outcome.
+- **Corpus adoption** (§4/§7): subject to COND-DS-A..D, the Canonical
+  Scenario Corpus is adopted as Official Demonstration / Onboarding /
+  Acceptance Reference / Behavioural Validation / Regression Corpus
+  and part of the programme's authoritative behavioural record;
+  COND-DS-D binds derivatives (preserve demonstrated behaviour,
+  preserve identified gaps, never represent deferred behaviour as
+  implemented).
+- **WTW-10 corroboration recorded** (§5): the corpus independently
+  confirms WTW-10-A and WTW-10-B through behavioural evidence,
+  supporting AUTHORITY-ECOS-F-14-4-REVIEW-DISPOSITION-01 and its
+  Option A adoption.
+- **Preservation grant executed** (§8): DS review act + disposition
+  act + F14-DS-D1..D10 + DS execution record + DS review report +
+  state propagation preserved in chorais (`ECOS-F-14 scenarios review
+  disposition and corpus adoption`). The lattice DS evidence estate
+  and `tests/scenarios_test.go` remain UNCOMMITTED pending a lattice
+  grant (COND-DS-C adoption noted; suite compatibility binding on
+  future tranches).
+- **Tranche posture**: **OPEN · IMPLEMENTATION (WS-14-A COMPLETE ·
+  ACCEPTED — WS-14-B COMPLETE · ACCEPTED — WS-14-C EXECUTED ·
+  IMPLEMENTATION PRESERVED — F:14:4 VALIDATION COMPLETE · REVIEW
+  DISPOSITIONED PASS WITH CONDITIONS · WTW-10 OPTION A — DS CORPUS
+  EXECUTED · ADOPTED · REVIEW DISPOSITIONED PASS WITH CONDITIONS)**
+  (supersedes the refresh-161 posture). Next expected activity
+  (disposition §9): AUTHORITY-ECOS-F-14-5-COMMISSION-01 — Lattice 1.0
+  Release Candidate Assessment — against the now-complete WS-14-A /
+  WS-14-B / WS-14-C / F:14:4 / DS Corpus / WTW-1..10 / D11 / D12
+  evidence estate.
+- Thirteen standing pauses remain UNLIFTED; Register Revision 14
+  unchanged; no D-3 activation; ADR-0145..0150 untouched.
