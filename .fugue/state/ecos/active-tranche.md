@@ -267,3 +267,68 @@ authorised activity: **DG-09 Visibility Determination** followed by
 **DG-10 Understanding Runtime Determination**, completing the semantic-
 gating layer before large-scale Understanding Layer implementation
 acceleration.
+
+### 2026-12-03 — DG-09 Visibility Determination Pack produced · disposition pending
+
+**AUTHORITY-ECOS-F-15-DG-09-COMMISSION-01** received and filed verbatim
+at `ECOS-F/AUTHORITY-ECOS-F-15-DG-09-COMMISSION-01.md` (UNCOMMITTED —
+rides the next preservation grant). **DG-09 Visibility Determination
+Pack produced** and filed ACTIVE-CANDIDATE — DISPOSITION PENDING at
+`.fugue/work/tranche-candidates/ECOS-F-15/WS-C/DG-09-visibility-determination-pack.md`.
+DG09-Q1..Q10 answered; D1..D7 produced; DP-V1..V10 all RECOMMENDED
+Option A; twelve visibility subjects classified (D2); WTW-3 · WTW-4 ·
+G-3 · G-7 dispositioned at the semantic level — behavioural and
+corpus/scope-set changes remain routed through COND-DS-C / WS-A-D7
+posture acts (G-4 OPEN; no corpus change executed). IA-05-AC2
+lens-visibility tension disclosed with RECOMMENDED working-set
+reconciliation — Authority decides. DG-10 consumption inputs C-1..C-6
+provided (AC-DG09-5). Commission §7 honoured — all closed gates
+consumed as fixed inputs.
+
+**Gate board unchanged:** DG-01..08 CLOSED; DG-09 · DG-10 OPEN —
+DG-09 OPEN pending Authority disposition of the pack; no state
+transition; ECOS-F:15 remains OPEN · ACTIVE · UNDERSTANDING
+REALISATION. **No DECOR edit** — commission-only write point (§11/§15
+precedent). **No commit** — no preservation grant outstanding; the
+commission filing, pack candidate and all propagation ride the next
+preservation grant. Next authorised activity: Authority disposition of
+the DG-09 pack (RECOMMENDED act: AUTHORITY-ECOS-F-15-DG-09-DISPOSITION-01),
+then **DG-10 Understanding Runtime Determination Pack** — the last
+open semantic gate.
+
+### 2026-12-03 — DG-09 Visibility CLOSED · promotion executed (UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-DG-09-DISPOSITION-01** received and filed
+verbatim at `ECOS-F/AUTHORITY-ECOS-F-15-DG-09-DISPOSITION-01.md` —
+**DG-09 Visibility Gate CLOSED** (DP-V1..V10 all Option A adopted in
+full; §12 IA-05-AC2 working-set reconciliation adopted — "Lens adjusts
+Visibility" = Working-Set Visibility Emphasis inside the
+already-admitted set, never Admission/Expansion/Authority, reconciling
+IA-05-AC2 · DG-07 DP-L9 · ADR-0133 monotonic narrowing;
+§13 WTW-3/WTW-4/G-3/G-7 SEMANTICS DISPOSITIONED · TRACKING RETAINED;
+§14 governing visibility chain Governance → Visibility → Discovery →
+Addressing → Retrieval → Interpretation; §15 D6 C-1..C-6 mandatory
+DG-10 inputs — runtime consumes visibility, never determines it;
+DP-V5 **Engram Visibility = Inherited Visibility** adopted as a
+foundational Understanding Layer invariant).
+
+**Promotion executed** per ADDENDUM-02 §6: pack promoted to
+`Tranche-15-Understanding-Realisation/DG-09-visibility-determination-pack.md`
+(Authoritative Visibility Baseline, ADDENDUM-02 §4 metadata); candidate
+original at `.fugue/work/tranche-candidates/ECOS-F-15/WS-C/`
+transitioned ACTIVE-CANDIDATE → HISTORICAL-CANDIDATE per ADDENDUM-03 §5
+(additive metadata, body unchanged). DECOR gate-board note updated
+(authoritative + staging copies); session-log §18; tranche-map
+`:15-dg-09-disposition` addendum; INDEX refresh-177 entry.
+
+**Gate board:** DG-01..09 CLOSED; **DG-10 (Understanding Runtime) OPEN**
+— the sole remaining major semantic gate (Intent = Defined ·
+Interpretation = Defined · Visibility = Defined; semantic foundation of
+F:15 substantially complete, disposition §18). **No commit made — no
+preservation grant outstanding** (refresh-164/166 precedent):
+disposition filing, promotion, retirement metadata and all propagation
+ride the next grant. **No tranche transition occurred** — ECOS-F:15
+remains OPEN · ACTIVE · UNDERSTANDING REALISATION. Next authorised
+activity: **DG-10 Understanding Runtime Determination Pack** — the
+immediate next determination activity — before broad WS-C / WS-D
+acceleration.

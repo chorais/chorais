@@ -1083,3 +1083,164 @@ and refresh-172-scope exclusions remain disclosed as outstanding.
 Determination** followed by **DG-10 Understanding Runtime Determination**
 — completing the remaining semantic-gating layer before large-scale
 Understanding Layer implementation acceleration.
+
+## 17. DG-09 Visibility Determination Pack — Produced (DISPOSITION PENDING)
+
+Date: 2026-12-03. **AUTHORITY-ECOS-F-15-DG-09-COMMISSION-01** received
+and filed verbatim at
+`ECOS-F/AUTHORITY-ECOS-F-15-DG-09-COMMISSION-01.md`
+(UNCOMMITTED — rides the next preservation grant; refresh-172
+WS-B-commission filing precedent). The DG-09 Visibility Determination
+Pack has been produced and filed **ACTIVE-CANDIDATE — DISPOSITION
+PENDING** at
+`.fugue/work/tranche-candidates/ECOS-F-15/WS-C/DG-09-visibility-determination-pack.md`.
+Posture unchanged: **DG-09 OPEN** — the pack seeks closure; no state
+transition.
+
+**Commission execution:** DG09-Q1..Q10 all answered (map in pack §1);
+D1..D7 produced; commission §7 honoured — all seven closed-gate
+determinations (DG-03 · DG-04 · DG-06 · DG-07 · DG-08 · D13 · D1/DG-02
+· D3/DG-05) consumed as fixed inputs, none reopened. The twelve
+mandatory visibility subjects each classified (D2 matrix). The four
+standing findings — **WTW-3 · WTW-4 · G-3 · G-7** — explicitly
+dispositioned at the semantic level (D7 findings table): withholding
+and retirement postures confirmed as doctrine; behavioural and
+corpus/scope-set changes remain routed through COND-DS-C / WS-A-D7
+posture acts (G-4 remains OPEN; no corpus change executed).
+Namespace caution recorded: `ECOS-F-5-G7-*` is a different finding and
+is never cited.
+
+**Headline RECOMMENDED dispositions DP-V1..V10 all Option A:**
+visibility governance-owned, fail-closed, requester-relative,
+pre-discovery — bounds understanding from outside, never inside it;
+Perspective and Lens records generic governed artefacts
+(registry-enumerable, B-7 content-withheld, scope-set excluded);
+Understanding Events first-class discoverable per DG-03 DP-UE-B with
+content inheriting the input envelope; Engram content never wider than
+its sources (ADR-0133 D-5 outbound rule); Derived Assertions wholly by
+containment until promotion (fills the verified DG-04 visibility
+silence — disclosed); discoverable-but-unreadable and
+addressable-but-invisible ratified as legal static postures (B-7
+content-free denial · Unavailable ≠ Denied · fail-closed at
+visibility); retirement changes currentness not visibility mechanics;
+DG-10 runtime consumption inputs C-1..C-6 provided (AC-DG09-5).
+
+**Disclosed tension (not silently resolved):** IA-05-AC2 "a Lens shall
+be capable of adjusting … Visibility" vs ADR-0133 monotonic narrowing.
+RECOMMENDED reconciliation: working-set reading — lens visibility
+adjustment is emphasis within the already-admitted set, never
+admission, never widening (simultaneously true of DP-L9, AC2 and
+monotonic narrowing); Authority disposition decides.
+
+**Evidence discipline:** five critical locators re-verified before
+citation (DM-6 `ECOS-F-12-3-d2-...` L157–177; ADR-0146 VG-2 L382–408;
+ImplementationGaps-02 §1 L100–122; IA-05-AC2 L1005–1017; F14-D4-D11
+L35–47) plus DG-04 no-visibility-clause negative finding (grep), DG-06
+§15 routing block (L403–421) and ADR-0133 D-5 inventory silence
+(L724–775). SILENT areas stated as SILENT (pack §SILENT: five items).
+
+**State propagation (all UNCOMMITTED):** session-log §17 (this entry);
+active-tranche dated status update; tranche-map `:15-dg-09` addendum;
+INDEX refresh-176 entry. **No DECOR edit** — commission-only write
+point (§11/§15 precedent). **No commit made — no preservation grant
+outstanding** (refresh-164/166 precedent): the DG-09 commission
+filing, the pack candidate, this session-log entry and all state
+propagation ride the next preservation grant.
+
+**Next authorised activity:** Authority disposition of the DG-09 pack
+(RECOMMENDED act: AUTHORITY-ECOS-F-15-DG-09-DISPOSITION-01), then
+**DG-10 Understanding Runtime Determination Pack** — the last open
+semantic gate (DG-09 · DG-10 OPEN; DG-01..08 CLOSED).
+
+## 18. DG-09 CLOSED — Visibility Determined · Promotion Executed (UNCOMMITTED)
+
+Date: 2026-12-03. **AUTHORITY-ECOS-F-15-DG-09-DISPOSITION-01** received
+and filed verbatim at
+`ECOS-F/AUTHORITY-ECOS-F-15-DG-09-DISPOSITION-01.md`
+(UNCOMMITTED — rides the next preservation grant). **DG-09 Visibility
+Gate: CLOSED.**
+
+**DG-09 binding posture:** the Authority accepted the determination
+pack and adopted **DP-V1..V10 all Option A** — visibility is
+governance-owned and remains Fail Closed · Requester Relative ·
+Pre-Discovery · Pre-Interpretation, never a ranking input, goal type,
+confidence-driven or interpretation-driven (DP-V1); Perspective and
+Lens records are Governed Artefacts — Registry Enumerated · Content
+Withheld · Discovery Scope Excluded unless a future corpus-change act
+changes them, consumers never wideners (DP-V2/V3, consistent with
+DP-P7 and X-6); Understanding Events remain addressable · discoverable
+· replayable · auditable with reasoning content constrained by
+Inherited Visibility — an Event may never expose information beyond
+the visibility envelope of its inputs (DP-V4); **Engram Visibility =
+Inherited Visibility** — content may never exceed the envelope of
+input Assertions · Relationships · Engrams · Understanding Events —
+adopted as a foundational Understanding Layer invariant (DP-V5);
+Derived Assertions carry no independent visibility surface prior to
+promotion — Proposal = none · Candidate = by containment · Promoted
+Assertion = standard (DP-V6); Discoverable ≠ Readable and Addressable
+≠ Visible are valid, intended, first-class platform postures disclosed
+by content-free denial, with no addressing form or scope value
+bypassing visibility (DP-V7/V8); retirement changes currentness, not
+existence — retired artefacts remain addressable · traceable ·
+auditable · historically correct and are never served as current
+state without explicit historical intent, confirming the semantic
+portion of G-3 (DP-V9); the runtime consumes visibility and never
+determines it (DP-V10).
+
+**IA-05-AC2 reconciliation adopted (disposition §12):** "Lens adjusts
+Visibility" is authoritatively interpreted as **Working-Set Visibility
+Emphasis** operating only inside the already-admitted set — never
+Visibility Admission, Expansion or Authority. This reconciles
+IA-05-AC2 · DG-07 DP-L9 · ADR-0133 Monotonic Narrowing simultaneously
+and authoritatively. The disclosed tension is closed by disposition.
+
+**Standing findings (disposition §13):** WTW-3 · WTW-4 · G-3 · G-7 all
+**SEMANTICS DISPOSITIONED · TRACKING RETAINED** — withholding,
+scope-set exclusion, retirement and content-withholding postures are
+now doctrinally defined; behavioural evolution and any future
+scope-set admission remain tracked (COND-DS-B/C; G-4 remains OPEN —
+corpus change act still required).
+
+**Visibility chain adopted (disposition §14):** **Governance →
+Visibility → Discovery → Addressing → Retrieval → Interpretation** is
+the governing visibility chain for the Understanding Layer, which
+introduces no new visibility mechanism, no additional admission plane
+and no bypass capability. **DG-10 runtime inputs (disposition §15):**
+D6 C-1..C-6 adopted as mandatory DG-10 inputs — the Understanding
+Runtime must consume visibility and must never determine it, a
+binding runtime constraint.
+
+**Updated gate board (disposition §17):** DG-01 · DG-02 · DG-03 ·
+DG-04 · DG-05 · DG-06 · DG-07 · DG-08 · **DG-09** all **CLOSED**;
+**DG-10 (Understanding Runtime) OPEN** — the sole remaining major
+semantic gate (disposition §18: Intent = Defined · Interpretation =
+Defined · Visibility = Defined; semantic foundation of F:15
+substantially complete).
+
+**Promotion executed (ADDENDUM-02 §6 Future Candidate Promotion Rule):**
+the determination pack promoted to
+`Tranche-15-Understanding-Realisation/DG-09-visibility-determination-`
+`pack.md` with ADDENDUM-02 §4 promotion metadata (Ratified By /
+Authority Act / Ratification Date 2026-12-03 / Role: Authoritative
+Visibility Baseline) and disposition metadata (DP-V1..V10=A; §12 AC2
+reconciliation; §13 findings semantics; §14 chain; §15 DG-10 inputs);
+the candidate original at
+`.fugue/work/tranche-candidates/ECOS-F-15/WS-C/` transitioned
+ACTIVE-CANDIDATE → HISTORICAL-CANDIDATE per ADDENDUM-03 §5 (additive
+retirement metadata; body unchanged; PROVENANCE ONLY). State
+propagation: DECOR gate-board note (authoritative + staging copies),
+active-tranche dated status update, tranche-map `:15-dg-09-disposition`
+addendum, INDEX refresh-177 entry. Lattice untouched (governance-only
+session).
+
+**No commit made — no preservation grant outstanding** (refresh-164/166
+precedent): the disposition filing, the promoted pack, the candidate
+retirement metadata, this session-log entry, the DECOR note and all
+state propagation ride the next preservation grant. The also-still-
+uncommitted DG-09 commission filing and the earlier WS-B/DG-07-era
+filings remain disclosed as outstanding.
+
+**Next authorised activity (disposition §18):** **DG-10 Understanding
+Runtime Determination Pack** — the immediate next determination
+activity and the sole remaining major semantic gate — before broad
+WS-C / WS-D acceleration.
