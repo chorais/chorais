@@ -1,0 +1,246 @@
+# Tranche DECOR — ECOS-F:15
+
+> Authoritative promoted copy (working-state staging copy at
+> `.fugue/state/ecos/tranche-decor.md`).
+
+Status: ACTIVE
+DECOR anchor: DECOR-ECOS.F-15 (ECOS-F:15 Understanding Realisation Tranche
+Activation) — activated 2026-12-03 by the ECOS Authority
+(AUTHORITY-ECOS-F-15-OPENING-DISPOSITION-01, FULL ACTIVATION APPROVED)
+Charter provenance: TIER-3 — charter-of-record is session-log.md
+(authoritative sources: AUTHORITY-ECOS-F-15-OPENING-COMMISSION-01 Rev B ·
+AUTHORITY-ECOS-F-15-OPENING-COMMISSION-ADDENDUM-01 ·
+AUTHORITY-ECOS-F-15-PLANNING-RECONCILIATION-01)
+Structure: five sections per fugue-governance/decor-model.md §3
+
+## Governance Rulings (recorded at activation, binding)
+
+No new R-IDs were created at activation (Authority confirmation, opening
+interview). The following carried programme rulings and act constraints bind
+this tranche:
+
+| # | Ruling / constraint | Content |
+|---|---|---|
+| GR-1 | Register Revision 14 preserved | The governing register baseline remains Revision 14; register change binds RM-5/RM-6/RM-12 discipline and requires a recorded Authority register revision |
+| GR-2 | Thirteen standing pauses UNLIFTED | Carried forward from F:13/F:14; routing ≠ lift; none names ECOS-F:15 |
+| GR-3 | COND-CLOSE-1..4 (F:14 closure) | Findings continuity (WTW-1..6, WTW-8, WTW-10, G-2..G-9 traceable; no silent closure); F:15 boundary integrity from F14-RC-D6 (no silent drops/additions); Infrastructure/Interpretation distinction preserved; register maintenance binding |
+| GR-4 | COND-DS-A..D (Scenario Corpus) | Canonical Scenario Corpus adopted; corpus changes require a conscious reviewable act (COND-DS-C binds WS-E entry); G-1 routed to F:15; G-3/G-5/G-7 postures require future Authority disposition |
+| GR-5 | Commission non-goals (§6) bind | No F:14 closure reopening; no WTW-10 reopening; no ADR convergence reopening; no D-3 activation; no Mesh/Federation/Collaboration Fabric; no Identity Issuance; no Concurrency Runtime unless separately commissioned |
+| GR-6 | Dependency gates DG-01..DG-10 (ADDENDUM-01) | Every work unit commission begins with a Dependency Gates section (required gates, status, disposition reference, blocking/non-blocking); no workstream may claim completion while consuming assumptions from an unresolved gate |
+| GR-7 | Protected-area posture (Authority, opening interview item 10) | READ: shared-understanding/, implementation-architecture/, platform-decisions/. READ/ANALYSE: docs/adr/. WRITE PERMITTED ONLY THROUGH AUTHORITY-AUTHORISED ACTS — for F:15, docs/adr/, docs/design/, docs/architecture/ may be modified when required by commissioned work, but every write must reference its governing act, every ADR creation or amendment requires explicit review and acceptance, and no architectural doctrine may be silently altered through implementation |
+| GR-8 | Amendment A-5 corpus change control | Any modification to Scenario Corpus behaviour requires an explicit reviewable corpus-change act under COND-DS-C; Interpretive Discovery may not silently alter LS-1..LS-7 / G-1..G-10 without recorded review |
+| GR-9 | Amendment A-4 F:13 sequencing | WS-A-D8 shall ratify or correct the Governing Principle's F:13 posture before any F:15 exit criterion may be considered satisfied — blocks closure, not opening |
+| GR-10 | Critical Foundational Determinations (opening disposition §4) | No implementation workstream shall commence before execution of WS-A and specifically WS-A-D13 (Confidence Behaviour), WS-A-D1 (Mutability Law), WS-A-D3 (Signal Class); no implementation may assume confidence semantics before WS-A-D13 completes |
+
+## Design
+
+**Mandate.** ECOS-F:15 exists to realise the Interpretive Layer identified,
+bounded and accepted during ECOS-F:14. The Authority has adopted the
+determination that Lattice 1.0 Infrastructure is substantially realised and
+that the Understanding Layer is defined, stored and addressable but not yet
+behaviourally realised. F:15 converts interpretive concepts into interpretive
+behaviour: executable Perspective behaviour, executable Lens behaviour,
+executable Understanding generation, executable Engram production, executable
+Knowledge evolution, executable Re-Evaluation and executable Confidence-aware
+behaviour. No rediscovery is authorised; the conceptual architecture is
+accepted as sufficiently mature; the objective is implementation, promotion
+and execution (commission §1, §3; opening disposition §3).
+
+**Governing principle.** "F:12 Determined. F:13 Certified. F:14 Realised.
+F:15 Interprets." — subject to WS-A-D8 ratification/correction of the F:13
+posture (A-4; blocks closure, not opening).
+
+**Workstream structure** (commission §4): WS-A Authority Posture Gate
+(WS-A-D1..D13); WS-B Foundations (Identity, Roles, Permissions, Attribution,
+Understanding Event Materialisation, Engram Contract Completion, Confidence
+Formalisation — Roles/Permissions restored per A-1); WS-C Interpretive Core
+(Perspective Execution, Lens Execution, Interpretive Eligibility Set,
+Conflict Behaviour, Flow Types); WS-D Understanding Generation (Understanding
+Runtime, Provider Integration, Understanding Generation, Engram Production,
+Signal/Stimulus Fidelity Contract); WS-E Behaviour Realisation (Engram
+Maturity, Derived Assertions, Re-Evaluation, Confidence-Aware Retrieval,
+Interpretive Discovery); WS-F Services and Surfaces (Understanding Services,
+Programmatic Integration Surface, Retired Content Plane, Operator Surfaces).
+
+**Mandatory runtime model** (commission §5, as amended by A-3): Invocation →
+Understanding Event → Perspective Application → Lens Chain Execution →
+Interpretive Eligibility Set → Reasoning Goal → Strategy → Provider →
+Understanding Result → Engram Construction → Engram Candidate →
+Owning-System Governance → Engram (grounded in IA-05, ADR-0116 ACA-09 D-1,
+ADR-0118). Understanding remains Process, not artefact; Engram remains the
+persistent Understanding artefact; the Understanding Event remains an
+execution artefact.
+
+**Exit expectations.** Success criteria SC-15-A..M (commission §7, as
+amended): SC-15-A Perspective Execution; SC-15-B Lens Execution; SC-15-C
+Understanding Generation; SC-15-D Engram Production; SC-15-E Derived
+Assertion Lifecycle; SC-15-F Engram Maturity; SC-15-G Re-Evaluation;
+SC-15-H Confidence-Aware Retrieval; SC-15-I Interpretive Discovery;
+SC-15-J Identity, Roles, Permissions, Attribution implemented on interpretive
+surfaces (A-1); SC-15-K Understanding Event Materialisation; SC-15-L
+Programmatic Integration Surface; SC-15-M Understanding Services Operational
+(A-2). Every major capability shall be demonstrable through executable
+tests, CLI demonstrations, scenario-corpus execution, replay evidence and
+governance evidence. WS-A-D8 (F:13 posture ratification) must complete
+before any exit criterion is considered satisfied (A-4).
+
+**Programme outcomes supported.** ECOS programme objective progression:
+F:14 realised infrastructure; F:15 interprets. Contributes to programme
+completion position by realising the Understanding Layer — the principal
+residual capability between the certified F:13 conformance baseline / F:14
+implementation baseline and CP-F (Programme Completion Review).
+
+### Non-Goals
+
+- Re-open F:14 closure; re-open WTW-10; re-open ADR convergence.
+- Activate D-3 (deferred future-programme candidates remain preserved, not activated).
+- Realise Mesh; realise Federation; realise Collaboration Fabric.
+- Implement Identity Issuance.
+- Implement Concurrency Runtime.
+- Re-discovery or re-litigation of F:14 findings (planning reconciliation
+  §Authority Intent); no capability silently removed from or added to the
+  F14-RC-D6 boundary (COND-CLOSE-2).
+- Documentation-volume substitutes for executable behaviour (success is
+  measured by executable behaviour, commission §3).
+
+## Extensions
+
+**Work streams authorised for this tranche** (source: Authorised —
+commission Rev B §4, adoption of the planning reconciliation
+F15-PR-D1..D6 and the F14-RC-D6 boundary; source: Inherited —
+WTW-1/2/4/5/8 routed from F:14 closure disposition §5; G-1 routed from
+the DS disposition DS-RV-1; CC-2/CC-3 tracking continuity from F:13):
+
+- WS-A Authority Posture Gate: WS-A-D1 Mutability Law (G-6 / UPS-9);
+  WS-A-D2 Understanding Execution Mechanisms (Human / LLM / Hybrid /
+  Pluggable Runtime); WS-A-D3 Signal Class Disposition (IR-1); WS-A-D4
+  Derived Assertion Register Position; WS-A-D5 Engram Contract Amendment
+  (AD-14-ENGRAM-1); WS-A-D6 Content Visibility Posture (G-7); WS-A-D7
+  Retired Content Posture (G-3); WS-A-D8 F:13/F:15 Sequencing Note;
+  WS-A-D9 Successor-ID Naming Posture (G-10); WS-A-D10 IA-09 Re-Evaluation
+  Deployment Model (F10-OQ3 ownership); WS-A-D11 Trust Broadening
+  Determination; WS-A-D12 Understanding Event Materialisation Posture;
+  WS-A-D13 Confidence Behaviour Determination (Critical).
+- WS-B Foundations: Identity; Roles; Permissions (restored per A-1);
+  Attribution; Understanding Event Materialisation; Engram Contract
+  Completion; Confidence Formalisation.
+- WS-C Interpretive Core: Perspective Execution; Lens Execution;
+  Interpretive Eligibility Set (IES); Conflict Behaviour; Flow Types.
+- WS-D Understanding Generation: Understanding Runtime; Provider
+  Integration; Understanding Generation; Engram Production;
+  Signal/Stimulus Fidelity Contract (ADR-0150 C-12 precondition).
+- WS-E Behaviour Realisation: Engram Maturity; Derived Assertions;
+  Re-Evaluation; Confidence-Aware Retrieval; Interpretive Discovery.
+- WS-F Services and Surfaces: Understanding Services; Programmatic
+  Integration Surface; Retired Content Plane; Operator Surfaces.
+
+### Routed DECOR Items
+
+| Source (predecessor ref + locator) | Item | Destination | Disposition |
+|---|---|---|---|
+| AUTHORITY-ECOS-F-14-CLOSURE-DISPOSITION-01 §5 (WTW-1, WTW-2, WTW-4, WTW-5, WTW-8) | Authority-routed open findings from the F:14:4/RC review estate | WS-A / respective workstreams; disposition within F:15 under their own authority acts | Adopted (carried active; no silent closure — COND-CLOSE-1) |
+| AUTHORITY-ECOS-F-14-CLOSURE-DISPOSITION-01 §5 (WTW-3, WTW-6) | Carried-forward findings (WTW-6 as closure-hygiene activity) | Tracked in the F:15 finding estate | Adopted (carried forward) |
+| AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-DISPOSITION-01 DS-RV-1 (COND-DS-A) | G-1 — Interpretive Layer capability (Perspective Execution / Lens Execution / Interpretive Discovery provisional boundary) | WS-C | Adopted |
+| AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-DISPOSITION-01 DS-RV-2 (COND-DS-B) | G-3/G-5/G-7 behavioural postures requiring Authority disposition | WS-A (WS-A-D6, WS-A-D7) | Adopted (disposition pending) |
+| F14-RC-D6 (F:15 boundary matrix, 20 rows + row 21 Engram Contract Completion AD-14-ENGRAM-1) | Complete F:15 candidate scope | WS-A..WS-F | Adopted (planning baseline; COND-CLOSE-2 integrity) |
+| AUTHORITY-ECOS-F-13-CERTIFICATION-DISPOSITION-01 CC-2/CC-3 | Certification-continuation obligations (HR-6/GAP-6, HR-7/GAP-7, HR-8/GAP-8, GAP-9 remain tracked; HR-2/GAP-2 discharged in F:14) and tracked-gate continuity | Carried governance obligations | Adopted (tracking continuity; no silent closure) |
+| AUTHORITY-ECOS-F-15-OPENING-COMMISSION-REVIEW-DISPOSITION-01 F-1..F-3 | Blocking defects against the commission text | A-1 (Roles/Permissions restoration), A-2 (SC-15-M), A-3 (runtime-flow grounding) | Adopted (amended into commission Rev B) |
+
+### Inherited Programme Obligations
+
+- Register Revision 14 preservation with RM-5/RM-6/RM-12 register-maintenance
+  discipline (F:13/F:14 carried; COND-CLOSE-4).
+- Thirteen standing pauses UNLIFTED; PATH-01 pause-gating in force.
+- Never-Transfer Set, Trust-Object Mapping Discipline, Authority-Boundary
+  Topology, Addressability Model, Registry Architecture Model, Collaboration
+  Model, Federation Model, Mesh Model constraints (F:13 §9 standing
+  constraints, carried).
+- RC-11-1..RC-11-3 restart chain on Store-semantics change (F:11/F:13/F:14
+  carried).
+- T-13-2 golden/dark/integration + regeneration-gate verification discipline
+  (F:13/F:14 carried).
+- COND-DS-C Authoritative Behavioural Regression Evidence discipline
+  (`tests/scenarios_test.go`; LS-1..7) — binds WS-E entry (A-5).
+- Evidence hierarchy and candidate-grade testimony discipline (interview
+  corpus under `lattice/design-concerns/` is candidate-grade testimony,
+  AUTH-HOLD-01; ratified ADRs > ACAs > IA contracts > PSU >
+  shared-understanding > concerns).
+
+## Constraints
+
+- Commission §6 non-goals bind in full (see Design → Non-Goals) unless
+  separately commissioned (GR-5).
+- DG-01..DG-10 dependency gates bind every work unit commission (ADDENDUM-01;
+  GR-6); implementation may not hard-code behaviour before the corresponding
+  gate question is dispositioned.
+- WS-A Critical Foundational Determinations (WS-A-D13 Confidence Behaviour,
+  WS-A-D1 Mutability Law, WS-A-D3 Signal Class) precede all implementation
+  workstreams (opening disposition §4; GR-10). No implementation of
+  confidence-influenced behaviours shall assume confidence semantics before
+  WS-A-D13 completes.
+- A-4: WS-A-D8 F:13-posture ratification blocks F:15 closure, not opening.
+- A-5 / COND-DS-C: scenario-corpus behaviour modifications require an
+  explicit reviewable corpus-change act; Interpretive Discovery may not
+  silently alter LS-1..7 / G-1..10 (GR-8).
+- Understanding shall remain Process, not artefact; Engram the persistent
+  Understanding artefact; Understanding Event the execution artefact
+  (commission §5).
+- Protected areas: `archive/` always protected; docs/adr/, docs/design/,
+  docs/architecture/ approval-gated under the Authority posture (GR-7);
+  never touch other tranches' records; the programme registry refreshes only
+  at state-changing acts (never self-healed).
+- Register Revision 14; no D-3 activation; ADR-0145..0150 untouched except
+  through explicit authority review and acceptance (GR-1, GR-5, GR-7).
+- F:14 infrastructure guarantees (IA contracts, ADR-0145..0150, discovery
+  chain DM-1, addressability AC-21..26, absence/fidelity observability) are
+  preserved while interpretive behaviour is layered on top (commission §3:
+  "while preserving all F:14 Infrastructure Layer constraints and
+  guarantees").
+
+## Opportunities
+
+- Optional capabilities identified in the planning reconciliation that are
+  candidate-level but not yet ratified or promoted to ADR/design-confirmed
+  status (e.g. pluggable/multiple understanding engines beyond the mandated
+  single runtime; richer lens-conflict strategies beyond the adopted
+  baseline) — pursued only through their own authority acts, never assumed
+  (source: AUTHORITY-ECOS-F-15-PLANNING-RECONCILIATION-01).
+- WS-A-D11 Trust Broadening Determination — trust may remain governance-only
+  or participate in interpretive behaviour; treated as a determination
+  question, not a default extension (source: commission §4 WS-A-D11).
+- Deferred Concerns: D-3 future-programme candidates remain preserved and
+  available as future-programme opportunities only (source: F:13/F:14 D-3
+  posture; GR-5 — activation requires separate Authority action).
+- WTW-6 closure-hygiene discharge and RC-RV-1/RC-RV-2 administrative items
+  (source: F:14 closure estate) — non-mandatory while carried forward.
+
+## Risks
+
+- Semantic-ambiguity risk: implementing confidence, mutability or signal
+  semantics before WS-A-D13/D1/D3 dispositions codifies unverifiable
+  assumptions (source: ADDENDUM-01 Authority Intent; mitigation: GR-10 gate
+  order, DG gate sections in every work-unit commission).
+- Scope-integrity risk: silent drops from or additions to the F14-RC-D6
+  boundary (source: COND-CLOSE-2, review finding F-1; mitigation: boundary
+  matrix citation in every commission; A-1 restoration of Roles/Permissions).
+- Corpus-integrity risk: Interpretive Discovery silently altering the
+  adopted Canonical Scenario Corpus (source: COND-DS-C / A-5; mitigation:
+  corpus-change acts under reviewable discipline).
+- Lineage risk: F:13 sequencing posture within the Governing Principle is
+  subject to WS-A-D8 ratification/correction (source: A-4; mitigation:
+  closure-block, not opening-block; citation discipline).
+- Provider-dependence risk: Understanding generation depends on provider
+  behaviour (LLM or otherwise); provider variance may destabilise
+  reproducibility of understanding results (source: IA-05 contract open
+  items IA-05-O1..O4; mitigation: provider-invariant ordering and
+  deterministic-replay discipline carried from F:14).
+- Confidence-semantics risk: confidence behaviour directly influences nine
+  downstream behaviours (Perspective Execution, Lens Execution, Understanding
+  Generation, Derived Assertions, Engram Production, Engram Maturity,
+  Re-Evaluation, Confidence-Aware Retrieval, Interpretive Discovery) and is
+  designated Critical Foundational (source: commission review determination
+  WS-A-D13 confirmation; mitigation: D13 determination pack before any of
+  those behaviours implement).
+- Governance risk: registry/state propagation drift between act filing and
+  state write points (source: refresh-161 INDEX reconciliation disclosure;
+  mitigation: refresh-at-act discipline, preservation records).

@@ -8983,4 +8983,125 @@ Realisation** OPENED under **AUTHORITY-ECOS-F-14-OPENING-COMMISSION-01**
 
 ---
 
+:15-opening addendum (2026-12-03): **ECOS-F:15 — Understanding Realisation**
+OPENED under **AUTHORITY-ECOS-F-15-OPENING-DISPOSITION-01** (Status:
+DISPOSITION ISSUED — FULL ACTIVATION APPROVED; recorded verbatim with the
+opening records, `Tranche-15-Understanding-Realisation/session-log.md` §5).
+Opening chain: **AUTHORITY-ECOS-F-15-PLANNING-RECONCILIATION-01** (planning
+baseline, F15-PR-D1..D6; filed at
+`.fugue/work/tranche-candidates/ECOS-F-15/`) →
+**AUTHORITY-ECOS-F-15-OPENING-COMMISSION-01** (Status: COMMISSIONED;
+reviewed RETURN FOR AMENDMENT → amendments A-1..A-5 applied → Rev B
+structurally sound) → **AUTHORITY-ECOS-F-15-OPENING-COMMISSION-ADDENDUM-01**
+(dependency gates DG-01..DG-10) → **OPENING-DISPOSITION-01**. Acts filed
+verbatim at `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/`
+(`AUTHORITY-ECOS-F-15-OPENING-COMMISSION-01.md`,
+`AUTHORITY-ECOS-F-15-OPENING-COMMISSION-REVIEW-DISPOSITION-01.md`,
+`AUTHORITY-ECOS-F-15-OPENING-COMMISSION-ADDENDUM-01.md`). Tranche marks
+`[>]` below.
+
+**ECOS-F:15 — Understanding Realisation** `[>]`
+
+- Opened 2026-12-03. Commission act §1 — ECOS-F:15 exists to realise the
+  Interpretive Layer identified, bounded and accepted during ECOS-F:14;
+  governing principle (act §1): **"F:12 Determined. F:13 Certified. F:14
+  Realised. F:15 Interprets."** (subject to WS-A-D8 ratification of the
+  recorded F:13 posture — blocks closure, not opening; A-4). Purpose (act
+  §1): convert defined/stored/addressable Interpretive Concepts into
+  executable Interpretive Behaviour — Perspective, Lens, Understanding
+  generation, Engram production, Knowledge evolution, Re-Evaluation and
+  Confidence-aware behaviour — preserving all F:14 Infrastructure Layer
+  constraints and guarantees; success measured by executable behaviour,
+  not documentation volume (act §3). Runtime model (act §5, A-3-amended):
+  Invocation → Understanding Event → Perspective Application → Lens Chain
+  Execution → Interpretive Eligibility Set → Reasoning Goal → Strategy →
+  Provider → Understanding Result → Engram Construction → Candidate
+  Outputs → Owning-System Governance; Understanding = **process, not
+  artefact**; Engram = persistent Understanding artefact; Understanding
+  Event = execution artefact.
+- Workstream structure (act §4): **WS-A** Authority Posture Gate (D1..D13
+  — no implementation work may begin on gated capabilities until the
+  relevant decision is recorded) · **WS-B** Foundations (Identity, Roles,
+  Permissions — restored by A-1, Attribution, Understanding Event
+  Materialisation, Engram Contract Completion, Confidence Formalisation) ·
+  **WS-C** Interpretive Core (Perspective Execution, Lens Execution,
+  Interpretive Eligibility Set, Conflict Behaviour, Flow Types) · **WS-D**
+  Understanding Generation (Runtime, Provider Integration, Generation,
+  Engram Production, Signal/Stimulus Fidelity Contract) · **WS-E**
+  Behaviour Realisation (Engram Maturity, Derived Assertions,
+  Re-Evaluation, Confidence-Aware Retrieval, Interpretive Discovery) ·
+  **WS-F** Services and Surfaces (Understanding Services, Programmatic
+  Integration Surface, Retired Content Plane, Operator Surfaces).
+  Success criteria **SC-15-A..M** (A-1 restored Roles/Permissions into
+  SC-15-J; A-2 added SC-15-M Understanding Services Operational).
+- Authority basis: AUTHORITY-ECOS-F-14-CLOSURE-DISPOSITION-01
+  (**ECOS-F:14 COMPLETE · CLOSED 2026-12-02**, WTW-10 Option A; closure
+  §9 named the F:15 opening commission as next authorised activity) with
+  the accepted planning reconciliation (F15-PR-D1..D6) and the commission
+  review amendments A-1..A-5 (A-1 boundary integrity — Roles/Permissions
+  restored; A-2 SC-15-M; A-3 runtime-flow correction — Candidate Outputs →
+  Owning-System Governance grounded in IA-05/ADR-0116/ADR-0118; A-4 F:13
+  sequencing clarification; A-5 scenario corpus change control — COND-DS-C,
+  LS-1..LS-7 and G-1..G-10 protected from silent alteration).
+- Dependency gates **DG-01..DG-10** (ADDENDUM-01) binding: Confidence
+  Behaviour · Mutability Law · Understanding Event · Derived Assertions ·
+  Signal Class · Perspective Semantics · Lens Semantics · Identity &
+  Attribution · Visibility · Runtime — no workstream may claim completion
+  while consuming assumptions from an unresolved gate. **WS-A-D13
+  (Confidence Behaviour), WS-A-D1 (Mutability Law) and WS-A-D3 (Signal
+  Class) designated Critical Foundational Determinations** (Opening
+  Disposition §4): no implementation workstream shall commence before WS-A
+  executes; preparation sequencing D13 → D1 → D3 per the Opening
+  Direction.
+- Preconditions: **5/5 MET** (EP-1 predecessor concluded — closure
+  disposition + review report; EP-2 mandate/scope complete — planning
+  reconciliation + commission Rev B + ADDENDUM-01 via the review
+  disposition; EP-3 opening authority acts filed verbatim + the Opening
+  Disposition; EP-4 stale ECOS-F:14 markers retired losslessly via the
+  **A3 grant** to `ECOS-F/state/{active-tranche-ECOS-F-14-closed.md,
+  tranche-decor-ECOS-F-14-closed.md,
+  tranche-open-report-ECOS-F-14-closed.md}` with the F:13 prior-tranche
+  preserved at `prior-tranche-ECOS-F-13-superseded.md` — no state history
+  destroyed; EP-5 single active tranche). Working state refreshed:
+  `state/ecos/{active-tranche.md, tranche-decor.md, prior-tranche.md}` at
+  F:15 posture; `tranche-open-report.md` created (Phase 7).
+- Grants: **A1 none required** (thirteen standing pauses UNLIFTED, none
+  names ECOS-F:15 — routing ≠ lift; carried forward unlifted); **A2**
+  opening authorisation captured verbatim (Authority Opening Direction
+  2026-12-03: "Proceed with ECOS-F:15 FULL ACTIVATION. … Activate WS-A
+  Authority Posture Gate. Begin preparation of: WS-A-D13 Confidence
+  Behaviour Determination · WS-A-D1 Mutability Law Determination · WS-A-D3
+  Signal Class Determination. … ECOS-F:15 OPEN ACTIVE UNDERSTANDING
+  REALISATION is hereby authorised."; corroborated by Opening Disposition
+  §1); **A3** grant verbatim (Authority item 4 — lossless marker
+  retirement). Interview confirmations: item 5 TIER-3 charter-of-record
+  (authoritative sources: commission Rev B · ADDENDUM-01 · planning
+  reconciliation); item 7 DECOR anchor **DECOR-ECOS.F-15**; item 9
+  personnel (Tech Lead figurativelycthulhu · Executor Fugue Agent (Zed) ·
+  Mode ECOS FM-M2/FM-M3 Execution); item 10 protected-area posture (READ
+  shared-understanding/, implementation-architecture/,
+  platform-decisions/ · READ/ANALYSE docs/adr/ · WRITE PERMITTED ONLY
+  THROUGH AUTHORITY-AUTHORISED ACTS — every write references its governing
+  act, every ADR creation/amendment requires explicit review and
+  acceptance, no silent architectural-doctrine alteration).
+- Authority Context (FM-M3, informational, non-authoritative): F:15 is
+  not intended to discover what Understanding is — it is intended to make
+  Understanding executable; the conceptual architecture is accepted as
+  sufficiently mature; where ambiguity remains, Authority determination
+  first, implementation second.
+- Tranche records: `Tranche-15-Understanding-Realisation/` created with
+  `session-log.md` (charter-of-record §1–§5, TIER-3), `DECOR.md`
+  (five sections, Status: ACTIVE) and `TRANCHE_OPEN_SUMMARY.md` (FM-M1);
+  results dir
+  `tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/`
+  created (Phase 7). Opening confidence **50 MEDIUM** (closure +15,
+  grants +10, preconditions +15, lineage +10, richer substitutes +10,
+  TIER-3 −10; no contradictions detected; decoupling holds — no unlifted
+  pause names this opening, no queued precondition unresolved). Lattice
+  untouched by the opening.
+- Thirteen standing pauses UNLIFTED; Register Revision 14 unchanged; no
+  D-3 activation; ADR-0145..0150 untouched.
+
+---
+
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*

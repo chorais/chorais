@@ -1,129 +1,95 @@
-# Prior Tranche — ECOS-F:13 (Integration, Hardening and Certification)
+# Prior Tranche — ECOS-F:14 (Lattice 1.0 Implementation Realisation)
 
 > Authoritative inter-tranche reference (Priority 1 evidence).
-> **Supersession note (2026-12-02):** the ECOS-F:12 prior-tranche
-> reference in force throughout ECOS-F:13's active window has been
-> superseded by the conclusion of ECOS-F:13 and preserved **losslessly,
-> verbatim** at
-> `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/state/prior-`
-> `tranche-ECOS-F-12-superseded.md`. Precedent: the ECOS-F:1 → ECOS-F:12
-> closure supersession chain (`prior-tranche-ECOS-F-{1..12}-superseded.md`,
-> `prior-tranche-ECOS-F-7-restart-era-superseded.md`,
-> `prior-tranche-ECOS-F-POST-7-RESTART-superseded.md`,
-> `prior-tranche-ECOS-F-12-superseded.md`).
-> The stale ECOS-F:13 active-tranche marker (retained in the state
-> domain after conclusion because the certification-assembly and
-> disposition activities SD-13-2-2 and
-> AUTHORITY-ECOS-F-13-CERTIFICATION-DISPOSITION-01 completed inside the
-> session but working-state retirement had not been executed before the
-> F:14 opening) has been retired from this state domain and preserved
-> verbatim at
-> `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/state/active-`
-> `tranche-ECOS-F-13-closed.md` (precedent:
-> `active-tranche-ECOS-F-12-closed.md`). The ECOS-F:13 tranche DECOR
-> staging copy and tranche-open report were archived losslessly at
-> `tranche-decor-ECOS-F-13-closed.md` and
-> `tranche-open-report-ECOS-F-13-closed.md`; the promoted
-> `Tranche-13-Integration-Hardening-and-Certification/DECOR.md` holds
-> the authoritative tranche decor.
+> **Supersession note (2026-12-03):** the ECOS-F:13 prior-tranche reference
+> in force throughout ECOS-F:14's active window has been superseded by the
+> closure of ECOS-F:14 and preserved **losslessly, verbatim** at
+> `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/state/`
+> `prior-tranche-ECOS-F-13-superseded.md` (precedent:
+> `prior-tranche-ECOS-F-{1..12}-superseded.md`). The ECOS-F:14 active-tranche
+> marker, tranche DECOR staging copy and tranche-open report were retired
+> losslessly at `active-tranche-ECOS-F-14-closed.md`,
+> `tranche-decor-ECOS-F-14-closed.md` and
+> `tranche-open-report-ECOS-F-14-closed.md` under the confirmed A3 grant
+> (F:13→F:14 precedent). The promoted
+> `Tranche-14-Lattice-1-0-Implementation-Realisation/DECOR.md` holds the
+> authoritative F:14 tranche decor.
 
 ## Tranche Identifier
 
-ECOS-F:13 — Integration, Hardening and Certification.
-Opened 2026-12-02 under Authority opening act
-**AUTHORITY-ECOS-F-13-OPENING-01** (EFFECTUAL UPON ISSUE; DECOR anchor
-**DECOR-ECOS.F-13**; charter-of-record **TIER-3**); work units
-ECOS-F:13:1 (Conformance and Hardening Assessment) and ECOS-F:13:2
-(Conformance Remediation and Hardening) under commissions
-AUTHORITY-ECOS-F-13-{1,2}-COMMISSION-01; Certification Assembly
-SD-13-2-2; concluded through
-**AUTHORITY-ECOS-F-13-CERTIFICATION-DISPOSITION-01**.
+ECOS-F:14 — Lattice 1.0 Implementation Realisation. Opened 2026-12-02 under
+**AUTHORITY-ECOS-F-14-OPENING-COMMISSION-01** (implementation tranche;
+governing principle "F:12 Determined. F:13 Certified. F:14 Realises.";
+charter-of-record TIER-3; DECOR anchor **DECOR-ECOS.F-14**); work units
+WS-14-A (Registry Realisation), WS-14-B (Topology & Addressing Realisation,
+incl. ECOS-F-14-2B Object Addressability), WS-14-C (CLI & Human Testing
+Realisation), F:14:4 (Validation, D1..D12 + WTW-1..10), DS scenario-corpus
+review, F:14:5 (Release Candidate Assessment); concluded through
+**AUTHORITY-ECOS-F-14-CLOSURE-REVIEW-01** (recommendation CLOSE WITH
+CONDITIONS) dispositioned by **AUTHORITY-ECOS-F-14-CLOSURE-DISPOSITION-01**.
 Records directory: `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/`
-`Tranche-13-Integration-Hardening-and-Certification/`.
+`Tranche-14-Lattice-1-0-Implementation-Realisation/`.
 
-## Certification Posture
+## Closure Posture
 
-**CERTIFIED WITH CONDITIONS · COMPLETE · CONCLUDED 2026-12-02** by
-**AUTHORITY-ECOS-F-13-CERTIFICATION-DISPOSITION-01** (verbatim at the
-tranche records directory; EFFECTUAL UPON ISSUE). Disposition accepted
-the Certification Assembly recommendation: all certification gates
-**EG-13-A..EG-13-H PASSED**; commissioned objectives achieved; **GAP-1,
-GAP-3, GAP-4, GAP-5 closed** (structural-absence observability,
-discovery-chain verification, DM-9 access alignment, C-12 fidelity
-contract); **HR-1, HR-3, HR-4, HR-5 satisfied**; conformance
-demonstrated through repeated independent execution with consistent
-outcomes; governance discipline maintained throughout; no Critical or
-Major findings; the remaining Moderate item is a certification-
-continuation obligation, not a conformance defect. Zero architectural
-divergences were recorded against **ADR-0145..ADR-0150** across the
-tranche (AUTHORITY-ECOS-F-13-1-REVIEW-01 RF-13-1-1; certification
-gates EG-13-E/EG-13-F).
+**ECOS-F:14 COMPLETE · CLOSED 2026-12-02 (WTW-10 Option A)** by
+AUTHORITY-ECOS-F-14-CLOSURE-DISPOSITION-01 (filed verbatim in the tranche
+records directory). CQ-1..CQ-5 accepted YES; EC-14-A..D and EC-14-G..K
+SATISFIED accepted; **EC-14-E and EC-14-F RATIFIED** as authorised-absent
+(mesh/federation never commissioned — F14-ARCH-1 Option B, ADR-0149/0150,
+D-3 standing pause, AB-1..7 machine-verified absence); **EC-14-L SATISFIED**
+— release-position statement adopted as the definitive closure statement:
+"Lattice 1.0 Infrastructure is substantially realised. The Understanding
+Layer is defined, stored and addressable but not yet behaviourally realised.
+Interpretive behaviour remains F:15 scope."; EC-14-M SATISFIED.
 
 Conditions binding the conclusion:
 
-- **CC-1** — review findings RV-1..RV-4 dispositions RATIFIED (accepted
-  as doctrine-consistent posture; no implementation activity required);
-  **OC-1 CLOSED**.
-- **CC-2** — certification continuation authorised for **HR-2/GAP-2**
-  (node-test/single-authority-domain demonstration artefacts),
-  **HR-6/GAP-6** (REG-17 scheme-enumeration demonstration),
-  **HR-7/GAP-7** (capability→convergence-ADR coverage map),
-  **HR-8/GAP-8** (M8 acceptance-model reconciliation incl. FL-1..FL-5
-  disposition), **GAP-9** (pre-F:13 machine-checkable gate-log
-  completeness) — certification-estate obligations, tracked until
-  discharged or formally routed; they do not invalidate certification.
-- **CC-3** — tracking continuity adopted for EG-13-B concern tracking,
-  EG-13-D certification-estate completeness tracking and EG-13-G CP-F
-  entry tracking (OC-2..OC-6); **no tracked concern may be silently
-  closed** — closure requires explicit disposition or authorised
-  routing.
+- **COND-CLOSE-1** — findings continuity: the active finding set (WTW-1..6,
+  WTW-8, WTW-10, G-2..G-9) remains traceable; no finding closed by tranche
+  closure alone.
+- **COND-CLOSE-2** — F:15 boundary integrity: commissioning derived from
+  F14-RC-D6; no silent drops or additions.
+- **COND-CLOSE-3** — Infrastructure/Interpretation distinction preserved in
+  future communications.
+- **COND-CLOSE-4** — register maintenance binding (INDEX next entry 166 at
+  closure; RM-5/RM-6/RM-12 discipline).
 
-Deferred-concern position: **D-3 future-programme candidates remain
-preserved, NOT activated** (Registry Federation Realisation, Registry
-Family Realisation, Cross-Registry Discovery Realisation, Cross-Estate
-Registry Interoperability, F12-C Realisation, DF-C successors, selected
-F10-OQ items — GAP-10/GAP-11 lineage; OC-5).
+WTW dispositions: WTW-1/2/4/5/8 **AUTHORITY ROUTED to F:15**; WTW-3/6
+CARRIED FORWARD; WTW-10 AUTHORITY ACCEPTED as a standing programme
+determination (Infrastructure/Interpretation boundary).
 
-Programme contribution: ECOS-F:13 converted the ratified F:12
-architecture into a **certified conformance baseline** — zero
-architectural divergence demonstrated operationally; structural-absence
-observability instrumented (`lattice/internal/absence`,
-`lattice/cmd/absencecheck`, AV-1..AV-8); the discovery chain verified
-against post-F:12 doctrine (DCV-1..DCV-7); DM-9 access alignment
-verified (ACA-1..ACA-6); the C-12 evidence-chain fidelity contract
-specified and executable (`lattice/docs/fidelity/c12-fidelity-contract.md`,
-`lattice/internal/fidelity`, `lattice/cmd/fidelitycheck`, FV-1..FV-5).
-
-Boundary position: Register Revision 14 preserved; thirteen standing
-pauses UNLIFTED; lattice HEAD `605e6fe` (additive-only realisation);
-chorais HEAD `02fac87d` at tranche conclusion.
+Programme contribution: ECOS-F:14 delivered Registry Realisation (five
+declared families; REG-1..18 conformance), Topology Realisation, Addressing
+Realisation (deterministic DM-1 discovery chain), Object Addressability
+(45-class registry mapping; AC-21..26), Discovery, Provider Independence,
+CLI Operability, Lifecycle Management, the Canonical Scenario Corpus
+(LS-1..7, G-1..10; `tests/scenarios_test.go` adopted as Authoritative
+Behavioural Regression Evidence under COND-DS-C), Infrastructure Validation
+and the Release Candidate Assessment (F14-RC-D1..D6).
 
 ## Successor posture
 
-Programme ECOS proceeded from **F:13 CERTIFIED · COMPLETE** directly to
-**ECOS-F:14 OPENED** under
-**AUTHORITY-ECOS-F-14-OPENING-COMMISSION-01** (issued 2026-12-02;
-Status: COMMISSIONED): **ECOS-F:14 — Lattice 1.0 Implementation
-Realisation**, an **implementation tranche** governed by the principle
-**"F:12 Determined. F:13 Certified. F:14 Realises."** (act header).
-F:14 shall realise the accepted architectural, topological, registry,
-federation, addressing and operational capabilities determined during
-F:12 and certified during F:13 (act §1) — objectives O-1..O-9 (act §2),
-scope S-1..S-7 (act §3), mandatory CLI suite (act §4), usability
-walkthroughs U-1..U-8 (act §5), success metrics SM-1..SM-10 (act §8),
-exit criteria EC-14-A..M (act §9), deliverables F14-D1..D10 (act §10).
-F:14 shall **not** redefine F:12 architecture, reopen ADR-0145..0150,
-alter Authority doctrine, modify certification outcomes, introduce
-unapproved architectural models, activate deferred concerns without
-Authority decision, or substitute documentation for implementation
-(act §6). Routed decision **F14-ARCH-1** (mesh/federation
-implementation vs the ADR-0150 Lattice 1.0 exclusions and D-3
-candidate posture) is PENDING-DECISION and gates workstreams S-4/S-5.
-Entry gates EG-14-E/F/G (registry/topology/CLI implementation
-charters) are PENDING-DECISION on draft charters submitted at opening.
-CC-2 certification-continuation obligations and CC-3 tracked gates
-(EG-13-B/D/G; OC-2..OC-6) carry into F:13→F:14 continuity and CP-F
-preparation. ECOS-G/H/I remain dormant and unopened. CP-F (Programme
-Completion Review) remains the terminal prerequisite state.
+Programme ECOS proceeds from **F:14 COMPLETE · CLOSED** directly to
+**ECOS-F:15 — Understanding Realisation** under
+**AUTHORITY-ECOS-F-15-OPENING-COMMISSION-01** (Rev B; reviewed and amended
+per AUTHORITY-ECOS-F-15-OPENING-COMMISSION-REVIEW-DISPOSITION-01; gates
+DG-01..DG-10 per ADDENDUM-01) and **AUTHORITY-ECOS-F-15-OPENING-DISPOSITION-01**
+(FULL ACTIVATION APPROVED). Governing principle: **"F:12 Determined. F:13
+Certified. F:14 Realised. F:15 Interprets."** Objective: convert the
+defined/stored/addressable Understanding Layer into executable interpretive
+behaviour (Perspective, Lens, Understanding generation, Engram production,
+Knowledge evolution, Re-Evaluation, Confidence-aware behaviour) while
+preserving all F:14 infrastructure guarantees. Workstreams WS-A (Authority
+Posture Gate — WS-A-D1..D13, with D13/D1/D3 designated Critical Foundational
+Determinations), WS-B (Foundations), WS-C (Interpretive Core), WS-D
+(Understanding Generation), WS-E (Behaviour Realisation), WS-F (Services and
+Surfaces). Planning baseline: AUTHORITY-ECOS-F-15-PLANNING-RECONCILIATION-01
+(F15-PR-D1..D6; F14-RC-D6 boundary 20 rows + row 21). Non-goals (commission
+§6) bind: no F:14 closure reopening, no WTW-10 reopening, no ADR convergence
+reopening, no D-3 activation, no Mesh/Federation/Collaboration Fabric, no
+Identity Issuance, no Concurrency Runtime unless separately commissioned.
+CC-2/CC-3 certification-continuation and tracking obligations carry into
+F:13→F:14→F:15 continuity. CP-F remains the terminal prerequisite state.
 
-*End of prior-tranche reference — ECOS-F:13.*
+*End of prior-tranche reference — ECOS-F:14.*
