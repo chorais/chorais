@@ -903,3 +903,183 @@ Runtime, completing the remaining semantic-gating layer before
 accelerated WS-C and WS-D implementation. Gate board: DG-01 · DG-02 ·
 DG-03 · DG-04 · DG-05 · DG-07 · DG-08 CLOSED; DG-06 · DG-09 · DG-10
 OPEN.
+
+## 15. DG-06 Perspective Semantics Determination Pack — Produced (DISPOSITION PENDING)
+
+Date: 2026-12-03. **AUTHORITY-ECOS-F-15-DG-06-COMMISSION-01** received
+and executed; the commission act was filed verbatim at
+`ECOS-F/AUTHORITY-ECOS-F-15-DG-06-COMMISSION-01.md` (UNCOMMITTED — no
+preservation grant outstanding; rides the next grant). The Perspective
+Semantics Determination Pack was produced at
+`.fugue/work/tranche-candidates/ECOS-F-15/WS-C/DG-06-perspective-`
+`semantics-determination-pack.md` (WS-C candidate directory, alongside
+the DG-07 pack) — Status ACTIVE-CANDIDATE · RECOMMENDATION · DISPOSITION
+PENDING. Commission §8 honoured: all seven closed-gate determinations
+(D13 · D1 · D3 · DG-03 · DG-04 · DG-08 · DG-07) consumed as fixed
+inputs, none reopened.
+
+**Pack coverage:** DG06-D1..D7 produced; DG06-Q1..Q10 answered (map in
+§1 of the pack). Headline recommended dispositions: **DP-P1..P10 all
+Option A** — Perspective = Why (intent fields Purpose · Viewpoint ·
+Interpretive Intent · Domain of Interest · Meaning Context, F:4.17);
+Perspective Definition = executable registry form assembling the
+ordered Lens Chain; `perspective://<id>` addressability; not a
+Knowledge/Understanding Artefact. Influence surface **P-1..P-7 (MAY)**
+and prohibition list **X-1..X-9 (MAY NEVER)** — no stored-knowledge
+mutation · no content rewrite · no Canonical Confidence mutation · no
+lens-weight authority · no Fact Status/epistemic acquisition · no
+visibility widening · no discovery admission authority · no knowledge
+creation · no authority decisions.
+
+**Six-surface participation matrix (D3):** Discovery — participates
+only as registry-enumerable FA-PERSPECTIVE record, never as discovery
+target-admission input (scope-set question WTW-4/DM-6 routed to DG-09
+under COND-DS-C corpus-change discipline); Ranking — intra-
+understanding only via action-scoped perspective-weighted confidence,
+no discovery/retrieval ranking until row 9 (WS-E); Confidence —
+**PWC formalisation (D5.2, RECOMMENDED)**: Perspective-Weighted
+Confidence is a per-action, per-Assertion derived evaluation (Canonical
+Confidence read-only + the driving Perspective's Confidence Profile +
+the action's confidence constraints), action-scoped, recorded on the
+Understanding Event, never persisted as stored Canonical Confidence —
+the reconciliation's "amends" verb is disclosed as action-scoped
+(reading it as stored-canonical mutation would contradict D13 row 4,
+IA-05 §12.1 and ADR-0121 L226; disclosed as RECOMMENDED authoritative
+reading, not corpus text); Visibility — consumer, never widener
+(perspective-record visibility classification SILENT → routed DG-09);
+Interpretive — establishes intent and subjectivity, never interprets
+or rewrites content (Personas remain above the Lattice layer); Engram —
+Singular Attribution (ADR-0123 D4: exactly one driving Perspective or
+None), contributors provenance-never-ownership, version recorded for
+replay; Governance — informs expectations, never decides (F7-OQ7
+degree remains open).
+
+**Execution model (D4):** pipeline position Perspective → Initial
+Working Set → Lens Chain → Provider → Understanding Event → Engram,
+with runtime responsibilities **RT-P1..RT-P9** (consume the driving
+Perspective · resolve singular attribution · apply the primary
+discriminator · establish intent for the chain · enforce guardrails ·
+record provenance · consume governance scope · respect lifecycle
+posture · complete and hand off). Dependency note: UE materialisation
+(WS-B-4, DG-03) blocks Perspective Execution; machinery follows WS-B-4.
+
+**Disclosures:** F:4.17 data-model 4-state vs F:4.20 six-state
+lifecycle discrepancy disclosed for register-maintenance reconciliation
+(six-state governs); F12-OQ1 confidence representation remains OPEN →
+WS-B Confidence Formalisation; FA-PERSPECTIVE Supersedes register
+revision act (DG-02 DP-A) still pending; perspectives do not conflict —
+divergence is preserved; inheritance out of F:15 scope (F4-OQ1/OQ6/FC2
+unchanged). No register amendment produced; no implementation produced.
+
+**SILENT areas stated as SILENT:** perspective-record visibility
+classification (DG-09); F12-OQ1 representation (WS-B); Perspective
+Confidence Profile record-level carrying structure (WS-B — no silent
+schema invention); inheritance (F4-OQ1/OQ6/FC2); perspective-conflict
+governance degree (F4-OQ3/FC3 — execution-level stance recorded,
+doctrine not reopened); Paradigm (F4-OQ4/FC1); Chord representation
+(F4-FC4); perspective-informed governance degree (F7-OQ7);
+federated-scope perspective operation (mesh/federation outside F:15,
+F14-RC-D6 §4 — Scope consumed as declared configuration).
+
+**Gate board (unchanged):** DG-01 · DG-02 · DG-03 · DG-04 · DG-05 ·
+DG-07 · DG-08 CLOSED; DG-06 OPEN (this pack seeks closure); DG-09
+OPEN; DG-10 OPEN. Pack D7.3 records the consumption inputs DG-09 and
+DG-10 must take from this pack (visibility consumer-never-widener ·
+perspective-record classification SILENT · discovery scope-set routing;
+pipeline position · RT-P list · PWC production point · determinism
+lineage).
+
+**Next authorised activity:** Authority disposition of the DG-06 pack
+(recommended act: AUTHORITY-ECOS-F-15-DG-06-DISPOSITION-01). No commit
+made — no preservation grant outstanding (refresh-164/166 precedent);
+the commission filing, pack, this session-log entry and the
+tranche-map `:15-dg-06` addendum ride the next preservation grant.
+DECOR unchanged (§11 precedent — gate posture unchanged).
+
+## 16. DG-06 CLOSED — Perspective Semantics Determined · Promotion Executed (UNCOMMITTED)
+
+Date: 2026-12-03. **AUTHORITY-ECOS-F-15-DG-06-DISPOSITION-01** received
+and filed verbatim at `ECOS-F/AUTHORITY-ECOS-F-15-DG-06-DISPOSITION-01.md`
+(UNCOMMITTED — rides the next preservation grant). **DG-06 Perspective
+Semantics Gate: CLOSED.**
+
+**DG-06 binding posture:** the Authority accepted the determination pack
+and adopted **DP-P1..P10 all Option A** — Perspective = Why (Purpose ·
+Viewpoint · Interpretive Intent · Domain of Interest · Meaning Context,
+F:4.17); a Perspective is not Knowledge, Understanding or Execution;
+Perspective Definition = executable registry representation of that
+intent; influence surface P-1..P-7 complete (Initial Working Set ·
+Action-Scoped Confidence Weighting · Understanding Intent · Vocabulary
+Posture · Lens Chain Assembly · Governance Expectations · Event/Engram
+Provenance — no additional surface without Authority review);
+prohibitions X-1..X-9 binding (never Mutate Knowledge · Rewrite
+Assertion Content · Mutate Canonical Confidence · Override Lens
+Behaviour · Change Fact Status · Widen Visibility · Self-Authorise
+Discovery · Create Knowledge · Make Governance Decisions); discovery
+participation registry-enumerable only, never scope expansion (FA-
+PERSPECTIVE/FA-LENS scope-set question explicitly routed to DG-09 under
+existing corpus-change controls); ranking intra-understanding only;
+confidence participation — Perspective Confidence Profiles coexist with
+Canonical Confidence, and the **authoritative interpretation of the
+reconciliation language is Action-Scoped Perspective-Weighted
+Confidence, never Stored Canonical Confidence Mutation** (disposition
+§7 + §13 — the pack's RECOMMENDED clarification is now authoritative
+and resolves the recorded ambiguity); visibility consumption only,
+never widening (Perspective-record visibility classification remains
+OPEN, routed DG-09); perspectives establish intent — lenses perform
+interpretation (Interpretive Context/Aim/Stance provided, never direct
+execution); **Singular Attribution Rule adopted for all Understanding
+Events** (one driving Perspective or explicit None; contributors
+provenance-only, never co-owners); governance informs, never decides
+(F7-OQ7 outside DG-06 scope).
+
+**Canonical determination (disposition §12):** **Perspective = Intent**
+adopted as the governing interpretation of the term throughout F:15;
+the canonical trilogy — Perspective = Why · Lens = How · Understanding =
+What Does This Mean? — is the authoritative interpretive model for the
+tranche.
+
+**Runtime determination (disposition §14):** the **RT-P model adopted**
+— RT-P1..RT-P9 exactly as described by the pack, becoming the normative
+Perspective Execution contract for future implementation work.
+
+**Routing determinations (disposition §15):** to **DG-09** — Perspective
+Visibility Classification · Discovery Scope Participation · Visibility
+Relationships; to **DG-10** — Perspective Runtime Integration ·
+Perspective-Weighted Confidence Runtime · Initial Working Set
+Materialisation · Understanding Runtime Consumption.
+
+**Updated gate board (disposition §17):** DG-01 · DG-02 · DG-03 · DG-04
+· DG-05 · **DG-06** · DG-07 · DG-08 all **CLOSED**; DG-09 (Visibility)
+· DG-10 (Understanding Runtime) **OPEN** — the remaining semantic
+foundation concerns Visibility and Runtime rather than Intent and
+Interpretation (disposition §18 Authority Observation).
+
+**Promotion executed (ADDENDUM-02 §6 Future Candidate Promotion Rule
+— Candidate Artefact + Authority Disposition = Mandatory Promotion
+Review):** the determination pack promoted to
+`Tranche-15-Understanding-Realisation/DG-06-perspective-semantics-`
+`determination-pack.md` with ADDENDUM-02 §4 promotion metadata (Ratified
+By / Authority Act / Ratification Date 2026-12-03 / Role: Authoritative
+Perspective Semantics Baseline) and disposition metadata (DP-P1..P10=A;
+§12 Perspective = Intent; §13 PWC clarification; §14 RT-P model; §15
+routings); the candidate original at
+`.fugue/work/tranche-candidates/ECOS-F-15/WS-C/` transitioned
+ACTIVE-CANDIDATE → HISTORICAL-CANDIDATE per ADDENDUM-03 §5 (additive
+retirement metadata; body unchanged; PROVENANCE ONLY). State
+propagation: DECOR gate-board note (authoritative + staging copies),
+active-tranche dated status update, tranche-map `:15-dg-06-disposition`
+addendum, INDEX refresh-174 entry. Lattice untouched (governance-only
+session).
+
+**No commit made — no preservation grant outstanding** (refresh-164/166
+precedent): the disposition filing, the promoted pack, the candidate
+retirement metadata, this session-log entry, the DECOR note and all
+state propagation ride the next preservation grant. The also-still-
+uncommitted DG-06 commission filing, DG-07-era WS-B commission filing
+and refresh-172-scope exclusions remain disclosed as outstanding.
+
+**Next authorised activity (disposition §18):** **DG-09 Visibility
+Determination** followed by **DG-10 Understanding Runtime Determination**
+— completing the remaining semantic-gating layer before large-scale
+Understanding Layer implementation acceleration.

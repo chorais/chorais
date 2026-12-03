@@ -192,3 +192,78 @@ closed-gate workstreams subject to the DG-04 limitations recorded in the
 WS-B commission. Next authorised activity: **DG-06 Perspective Semantics
 Determination Pack** (highest-priority open gate), then DG-09 Visibility
 · DG-10 Understanding Runtime.
+
+### 2026-12-03 — DG-06 Perspective Semantics Determination Pack produced · disposition pending
+
+**AUTHORITY-ECOS-F-15-DG-06-COMMISSION-01** received and executed —
+commission act filed verbatim at `ECOS-F/` (UNCOMMITTED — rides the
+next preservation grant; refresh-164/166 precedent). Determination pack
+produced at
+`.fugue/work/tranche-candidates/ECOS-F-15/WS-C/DG-06-perspective-semantics-determination-pack.md`
+(ACTIVE-CANDIDATE — RECOMMENDATION · DISPOSITION PENDING). Headline
+recommended dispositions **DP-P1..P10 all Option A**; influence surface
+P-1..P-7 (MAY) / prohibitions X-1..X-9 (MAY NEVER); six-surface
+participation matrix (Discovery registry-enumerable only — scope-set
+WTW-4/DM-6 routed DG-09 under COND-DS-C · Ranking intra-understanding
+only · Confidence via action-scoped PWC derivation, never
+persisted-canonical mutation · Visibility consumer-never-widener ·
+Interpretive intent-and-subjectivity-only · Engram singular attribution
+per ADR-0123 D4 · Governance informs-never-decides); execution model
+RT-P1..RT-P9 with UE materialisation (WS-B-4) blocking Perspective
+Execution. All seven closed gates consumed as fixed inputs; DG-09/DG-10
+consumption inputs recorded (pack D7.3); open items routed (perspective-
+record visibility classification + discovery scope-set → DG-09; F12-OQ1
+representation → WS-B). Disclosures: F:4.17 4-state vs F:4.20 6-state
+lifecycle discrepancy (six-state governs, register-maintenance
+reconciliation); FA-PERSPECTIVE Supersedes register revision act (DG-02
+DP-A) still pending. **No commit** — no preservation grant outstanding;
+commission filing, pack, session-log §15 and tranche-map `:15-dg-06`
+addendum ride the next grant. DECOR unchanged (§11 precedent — gate
+posture unchanged).
+
+**Gate board:** DG-01 · DG-02 · DG-03 · DG-04 · DG-05 · DG-07 · DG-08
+CLOSED; DG-06 (Perspective Semantics — pack seeks closure) · DG-09
+(Visibility) · DG-10 (Understanding Runtime) OPEN. **No tranche
+transition occurred** — ECOS-F:15 remains OPEN · ACTIVE · UNDERSTANDING
+REALISATION; next authorised activity: Authority disposition of the
+DG-06 pack (recommended act AUTHORITY-ECOS-F-15-DG-06-DISPOSITION-01),
+then DG-09 Visibility · DG-10 Understanding Runtime.
+
+### 2026-12-03 — DG-06 Perspective Semantics CLOSED · promotion executed (refresh 174, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-DG-06-DISPOSITION-01** received and filed verbatim
+at `ECOS-F/` — **DG-06 Perspective Semantics Gate CLOSED** (DP-P1..P10
+all Option A adopted in full; **Perspective = Intent** adopted as the
+governing interpretation; canonical trilogy Perspective = Why · Lens =
+How · Understanding = What Does This Mean? authoritative for the
+tranche; influence surface P-1..P-7 complete; prohibitions X-1..X-9
+binding; **Action-Scoped Perspective-Weighted Confidence** is the
+authoritative interpretation of the reconciliation "amends" language —
+never Stored Canonical Confidence Mutation; Singular Attribution Rule
+adopted for all Understanding Events; **RT-P1..RT-P9 adopted as the
+normative Perspective Execution contract**; routings — Perspective
+Visibility Classification · Discovery Scope Participation · Visibility
+Relationships → DG-09; Perspective Runtime Integration · PWC Runtime ·
+Initial Working Set Materialisation · Understanding Runtime Consumption
+→ DG-10).
+
+**Promotion executed** per ADDENDUM-02 §6 (Candidate Artefact +
+Authority Disposition = Mandatory Promotion Review): pack promoted to
+`Tranche-15-Understanding-Realisation/DG-06-perspective-semantics-`
+`determination-pack.md` (Authoritative Perspective Semantics Baseline,
+ADDENDUM-02 §4 metadata); candidate original transitioned
+ACTIVE-CANDIDATE → HISTORICAL-CANDIDATE per ADDENDUM-03 §5 (additive
+metadata, body unchanged, PROVENANCE ONLY). DECOR gate-board note
+updated (authoritative + staging copies); session-log §16;
+tranche-map `:15-dg-06-disposition` addendum; INDEX refresh-174 entry.
+
+**Gate board:** DG-01 · DG-02 · DG-03 · DG-04 · DG-05 · DG-06 · DG-07 ·
+DG-08 CLOSED; DG-09 (Visibility) · DG-10 (Understanding Runtime) OPEN.
+**No commit made — no preservation grant outstanding** (refresh-164/166
+precedent): disposition filing, promotion, retirement metadata and all
+propagation ride the next grant. **No tranche transition occurred** —
+ECOS-F:15 remains OPEN · ACTIVE · UNDERSTANDING REALISATION; next
+authorised activity: **DG-09 Visibility Determination** followed by
+**DG-10 Understanding Runtime Determination**, completing the semantic-
+gating layer before large-scale Understanding Layer implementation
+acceleration.
