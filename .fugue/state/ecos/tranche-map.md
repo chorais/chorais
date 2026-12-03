@@ -9140,6 +9140,35 @@ disposition (reserved to the Authority), WS-B Foundation Package
 Preservation, DG-06 Perspective Semantics Determination Pack. Lattice
 untouched (governance-only session).
 
+:15-foundation addendum (2026-12-03): **F:15 Foundation Package
+Preservation executed** under
+**AUTHORITY-ECOS-F-15-FOUNDATION-PACKAGE-PRESERVATION-01** — refresh
+**172**, commit `ECOS-F-15 foundation package`. WS-B-1 Confidence
+Formalisation **COMPLETE · ACCEPTED** per
+**AUTHORITY-ECOS-F-15-WS-B-1-REVIEW-DISPOSITION-01** (PASS WITH
+CONDITIONS; COND-B1-A..D binding; IA-07-O2 discharged). Six Authority
+acts filed verbatim at `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/`
+(DG-03 · DG-04 · DG-04-ADDENDUM-01 · DG-08 · WS-B-1-REVIEW-01 ·
+WS-B-1-REVIEW-DISPOSITION-01); DG-03/DG-04/DG-08 determination packs,
+WS-B-1 review report and WS-B-1 deliverables D1–D5 promoted into
+`Tranche-15-Understanding-Realisation/` (ADDENDUM-02 §4 metadata —
+conditions COND-B1-A..D recorded); candidate originals at
+`.fugue/work/tranche-candidates/ECOS-F-15/WS-B/` transitioned
+ACTIVE-CANDIDATE → HISTORICAL-CANDIDATE (ADDENDUM-03 §5, additive
+metadata only). **F:15 Foundation Baseline v1** adopted: DG-01 · DG-02 ·
+DG-03 · DG-04 · DG-05 · DG-07 · DG-08 CLOSED. Refresh-gap disclosures
+(169 gap, 170-vs-171) Authority-accepted as recorded — no retroactive
+renumbering. DG-04 disposition §4 reconstruction disclosed losslessly in
+session-log §14 (body reconstructed from the fragment following Authority
+commentary; verbatim content, ADDENDUM-01 DA-1..DA-5 supersede the
+compressed DP-DA-A wording). Exclusions remain UNCOMMITTED — WS-B
+commission file, `WS-B-1-all-deliverables.md`,
+`WS-B-foundations-commission-draft.md`: not named by this grant. WS-B
+implementation authorised on all closed-gate workstreams subject to DG-04
+limitations per the WS-B commission. Next authorised activity: **DG-06
+Perspective Semantics Determination Pack** → DG-09 Visibility → DG-10
+Understanding Runtime. Lattice untouched (governance-only session).
+
 ---
 
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*

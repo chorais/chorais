@@ -162,3 +162,33 @@ reserved to the Authority). **No tranche transition occurred** — ECOS-F:15
 remains OPEN · ACTIVE · UNDERSTANDING REALISATION; next authorised
 activity: WS-B-1 review disposition, WS-B Foundation Package
 Preservation, DG-06 Perspective Semantics Determination Pack.
+
+### 2026-12-03 — Foundation Package Preservation executed · F:15 Foundation Baseline v1 (refresh 172)
+
+**AUTHORITY-ECOS-F-15-WS-B-1-REVIEW-DISPOSITION-01** received — WS-B-1
+Confidence Formalisation **COMPLETE · ACCEPTED** (PASS WITH CONDITIONS;
+COND-B1-A..D binding; IA-07-O2 discharged; confidence semantics no
+longer a blocking dependency for WS-C · WS-D · WS-E).
+**AUTHORITY-ECOS-F-15-FOUNDATION-PACKAGE-PRESERVATION-01** received
+(APPROVED) and executed in full — refresh **172**, commit message
+`ECOS-F-15 foundation package`. Scope: six Authority acts filed verbatim
+(DG-03 · DG-04 · DG-04-ADDENDUM-01 · DG-08 · WS-B-1-REVIEW-01 ·
+WS-B-1-REVIEW-DISPOSITION-01); DG-03/DG-04/DG-08 packs + WS-B-1 review
+report + WS-B-1 deliverables D1–D5 promoted into
+`Tranche-15-Understanding-Realisation/`; candidate originals
+transitioned ACTIVE-CANDIDATE → HISTORICAL-CANDIDATE per ADDENDUM-03 §5;
+session-log §13/§14, DECOR, tranche-map `:15-foundation` addendum and
+INDEX refresh-172 entry recorded. **F:15 Foundation Baseline v1**
+adopted by the Authority: DG-01 · DG-02 · DG-03 · DG-04 · DG-05 ·
+DG-07 · DG-08 CLOSED. Refresh-gap disclosures (169 gap; 170-vs-171) are
+Authority-accepted as recorded — no retroactive reconciliation.
+Disclosure: WS-B commission file, `WS-B-1-all-deliverables.md` and
+`WS-B-foundations-commission-draft.md` remain UNCOMMITTED — not named by
+this grant.
+
+**No tranche transition occurred** — ECOS-F:15 remains OPEN · ACTIVE ·
+UNDERSTANDING REALISATION. WS-B implementation authorised on all
+closed-gate workstreams subject to the DG-04 limitations recorded in the
+WS-B commission. Next authorised activity: **DG-06 Perspective Semantics
+Determination Pack** (highest-priority open gate), then DG-09 Visibility
+· DG-10 Understanding Runtime.

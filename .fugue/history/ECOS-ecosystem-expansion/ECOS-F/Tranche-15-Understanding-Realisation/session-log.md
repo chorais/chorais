@@ -767,3 +767,139 @@ WS-B-1 review recommendation is reserved to the Authority); WS-B
 Foundation Package Preservation; **DG-06 Perspective Semantics
 Determination Pack**. Lens Semantics are now considered sufficiently
 determined to support future WS-C implementation planning.
+
+## 13. WS-B-1 COMPLETE · ACCEPTED — Review Disposition Received
+
+Date: 2026-12-03. **AUTHORITY-ECOS-F-15-WS-B-1-REVIEW-DISPOSITION-01**
+received (Status: DISPOSITION ISSUED). **Disposition: PASS WITH
+CONDITIONS** — WS-B-1 Confidence Formalisation **COMPLETE · ACCEPTED**
+subject to COND-B1-A..D. Confidence Foundation Infrastructure adopted as
+complete for F:15; confidence semantics no longer a blocking dependency
+for WS-C, WS-D or WS-E.
+
+**Review determinations (all accepted):** B1-D-1 — IA-07-O2 DISCHARGED
+(the implementation-defined space now operates within D13 · WS-B-1-D1 ·
+WS-B-1-D2 · WS-B-1-D3 constraints, not unconstrained interpretation);
+B1-D-2 — no remaining confidence semantic ambiguity blocks WS-C/WS-D/
+WS-E (remaining items are implementation and contract-construction
+concerns); B1-D-3 — RA-C1..C5 remain Authority-controlled
+implementation items, no silent resolution; B1-D-4 — WS-B-1 ACCEPTED.
+
+**Findings dispositions:** B1-RV-1 (representation contract gap,
+MODERATE) CARRIED FORWARD via RA-C1; B1-RV-2 (silent confidence
+consumption, MINOR) CARRIED FORWARD via RA-C2; B1-RV-3 (Understanding
+Confidence carriage, MODERATE) ROUTED — DG-03 · DP-UE-D · WS-B-4, no
+additional determination required.
+
+**Conditions (binding):** COND-B1-A — RA-C1..C5 remain active
+implementation obligations, not discharged by review acceptance;
+COND-B1-B — confidence remains class-owned (Canonical · Perspective ·
+Relationship · Understanding · Engram · Governance — no collapse into a
+single model); COND-B1-C — DP-UE-D remains the authoritative
+Understanding Confidence solution path, not to be implemented
+elsewhere; COND-B1-D — findings F-1..F-11 remain traceable until
+explicitly dispositioned, no silent resolution through implementation.
+
+**Authority-recorded foundation estate (disposition §8):** Confidence
+Behaviour · Mutability Law · Signal Taxonomy · Understanding Events ·
+Derived Assertions · Identity & Attribution · Lens Semantics ·
+Confidence Formalisation ratified; remaining semantic questions
+concentrated in Intent (DG-06), Visibility (DG-09), Runtime (DG-10).
+
+**Filing and preservation state:** the act is materialised verbatim at
+`ECOS-F/AUTHORITY-ECOS-F-15-WS-B-1-REVIEW-DISPOSITION-01.md` — filed
+but UNCOMMITTED; no preservation grant is outstanding, so the act, this
+entry, the DECOR supersession note and the INDEX write-point entry ride
+the **F:15 Foundation Package Preservation** (refresh-164/166
+precedent: act materialised, commit deferred to its grant). The
+Foundation Package will sweep: this act, the WS-B-1 review report, the
+promoted DG-03/04/08 packs + their HISTORICAL-CANDIDATE originals, the
+WS-B-1 deliverables D1–D5, the WS-B commission file, and the DG-03/DG-04
+(disposition + ADDENDUM-01)/DG-08 act filings recorded as outstanding in
+§12.
+
+**REFRESH NUMBERING DISCLOSURE (lossless, no silent reconciliation):**
+disposition §7 labels the Foundation Package Preservation "(refresh
+170)" — stale: refresh 170 was consumed by the DG-07 preservation
+(commit `30d67fb1`, this session-log §12). The INDEX entry for this
+disposition receipt is issued as **refresh 171** (next available write
+point). Unless a Foundation Package preservation grant designates
+otherwise, that preservation should expect **refresh 172**. No
+retroactive renumbering is performed.
+
+**Next authorised activity (disposition §7):** 1. Foundation Package
+Preservation · 2. DG-06 Perspective Semantics Determination · 3. DG-09
+Visibility Determination · 4. DG-10 Understanding Runtime Determination
+— followed by accelerated WS-B, WS-C and WS-D implementation. Gate
+board unchanged: DG-01..05 · DG-07 · DG-08 CLOSED; DG-06 · DG-09 ·
+DG-10 OPEN.
+
+## 14. Foundation Package Preservation Executed — F:15 Foundation Baseline v1 (refresh 172)
+
+Date: 2026-12-03. **AUTHORITY-ECOS-F-15-FOUNDATION-PACKAGE-PRESERVATION-01**
+received (Status: APPROVED) and executed in full. Refresh identifier
+**172** as designated by the grant. Commit message: `ECOS-F-15
+foundation package`.
+
+**Authority determination recorded:** DG-01 · DG-02 · DG-03 · DG-04 ·
+DG-05 · DG-07 · DG-08 all CLOSED — these collectively constitute
+**F:15 Foundation Baseline v1** for the Understanding Realisation
+tranche. The Authority confirms the pack-first discipline application
+as successful and materially risk-reducing for later implementation.
+
+**Preservation scope executed:** the six Authority acts filed verbatim
+at `ECOS-F/` (DG-03 · DG-04 · DG-04-ADDENDUM-01 · DG-08 ·
+WS-B-1-REVIEW-01 · WS-B-1-REVIEW-DISPOSITION-01; D13/D1/D3 dispositions
+already committed at refresh 169); promoted authoritative copies of the
+DG-03 · DG-04 · DG-08 determination packs and the WS-B-1 review report
+into `Tranche-15-Understanding-Realisation/`; **WS-B-1 deliverables
+D1–D5 promoted** (flat, promotion metadata per ADDENDUM-02 §4 —
+Authority Act AUTHORITY-ECOS-F-15-WS-B-1-REVIEW-DISPOSITION-01,
+ratification date 2026-12-03, conditions COND-B1-A..D recorded, content
+unaltered); the five WS-B-1 candidate originals transitioned
+ACTIVE-CANDIDATE → **HISTORICAL-CANDIDATE** with ADDENDUM-03 §5
+retirement metadata (additive header blocks only, provenance preserved);
+session-log, DECOR, `state/ecos/` records (active-tranche ·
+tranche-decor · tranche-map) and `programmes/INDEX.md` (refresh-172
+entry) updated; commit restricted to grant-scoped paths.
+
+**DG-04 disposition reconstruction disclosure (lossless):** the
+Authority message interleaved commentary and ADDENDUM-01 between the §4
+heading ("DP-DA-C Promotion Model") and its §4 body. The §4 body
+("Disposition: Governed Promotion…") was reconstructed from the
+fragment following the Authority commentary and filed under §4;
+section numbering 1–14 is continuous in the filed act. The body content
+itself is verbatim; no editorial wording was introduced. The ADDENDUM-01
+(DA-1..DA-5) supersedes the compressed DP-DA-A wording; both acts stand
+as issued.
+
+**Refresh-gap disclosures carried intact (Authority-accepted, no
+retroactive modification):** the refresh-169 gap (commit `1efa58de`) and
+the refresh-170-vs-171 sequencing issue disclosed in §13. The grant
+accepts these as recorded and designates this point **172**; no
+retroactive renumbering or reconstruction of historical INDEX entries
+was performed.
+
+**Scope exclusions (not named by grant — remain UNCOMMITTED):**
+`ECOS-F/AUTHORITY-ECOS-F-15-WS-B-COMMISSION-01.md` (WS-B commission
+file — commissioned but not named by this grant;
+`WS-B-1-all-deliverables.md` aggregate and
+`WS-B-foundations-commission-draft.md` likewise uncommitted). These
+require a future preservation grant naming them explicitly. Also
+excluded per refresh-165 precedent: untracked scratch artefacts and the
+out-of-scope Tranche-14 / aggregate files present in the working tree.
+
+**Post-preservation state:** ECOS-F:15 OPEN · ACTIVE; WS-B-1 COMPLETE ·
+ACCEPTED subject to COND-B1-A..D; WS-B implementation authorised on all
+closed-gate workstreams (WS-B-2 · WS-B-3 · WS-B-4 · WS-B-5 contract
+work), DG-04 limitations recorded per the WS-B commission. Foundation
+package preservation complete per the review disposition §6
+recommendation.
+
+**Next authorised activity (grant §Next Authorised Activity):**
+**DG-06 Perspective Semantics Determination Pack** — highest-priority
+open semantic gate; thereafter DG-09 Visibility · DG-10 Understanding
+Runtime, completing the remaining semantic-gating layer before
+accelerated WS-C and WS-D implementation. Gate board: DG-01 · DG-02 ·
+DG-03 · DG-04 · DG-05 · DG-07 · DG-08 CLOSED; DG-06 · DG-09 · DG-10
+OPEN.
