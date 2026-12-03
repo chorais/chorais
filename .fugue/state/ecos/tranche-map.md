@@ -9360,4 +9360,135 @@ broad WS-C / WS-D acceleration.
 
 ---
 
+### :15-dg-10 — DG-10 Understanding Runtime Determination Pack produced (2026-12-03, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-DG-10-COMMISSION-01 and all five addenda**
+(ADDENDUM-01 Runtime Stage Ownership Matrix · ADDENDUM-02 Canonical
+Runtime Sequence Diagrams · ADDENDUM-03 Failure, Retry and Recovery
+Rules · ADDENDUM-04 Replay Outcome Criteria · ADDENDUM-05 Runtime
+Stage Acceptance Tests) received and filed verbatim at `ECOS-F/`
+(UNCOMMITTED — ride the next preservation grant). **DG-10
+Understanding Runtime Determination Pack produced** and filed
+ACTIVE-CANDIDATE — DISPOSITION PENDING at
+`.fugue/work/tranche-candidates/ECOS-F-15/WS-C/DG-10-understanding-runtime-determination-pack.md`.
+DG10-Q1..Q10 answered; D1..D15 produced (D9 delivered as D12 per
+ADDENDUM-02); the commission §5 16-stage pipeline reconciled with the
+A-3 amended runtime model — RECOMMENDED readings disclosed, none
+silently adopted: **RS-14 Engram Construction produces the Engram
+Candidate** (A-3 + ADR-0116 ACA-09 D-1 + DP-UE-D); **RS-15 Governance
+Handoff is the runtime's terminal boundary**; **RS-16 Promotion
+Decision is governance-owned and outside the runtime** (A-3 terminal
+Engram materialises only through governance); RS-7/RS-8 as
+provider-input preparation; RS-3/RS-4 as one Perspective
+responsibility surface split for ownership clarity. **DP-R1..R10 all
+RECOMMENDED Option A** — runtime structure · execution identity = the
+Understanding Event (DG-08 §10) · replay semantics (Event-anchored,
+never mutates history) · determinism boundaries (chain deterministic,
+provider bounded by Determinism Profile, divergence classified not
+denied) · provider involvement (RS-9/RS-10 only, provenance identity,
+DP-6=HYBRID posture) · DA generation point (DA-1..DA-3 lifecycle) ·
+Engram generation point (post-completion; no Event = no Engram,
+DP-UE-F) · governance handoff boundary · re-evaluation participation
+(ordinary pipeline re-entry, DP-3=B) · **G-R1..G-R12 runtime
+invariants**. D11 ownership matrix: only RS-2 mutates state (until
+RS-12); only RS-2 and RS-14 create persisted records; RS-13 persists
+by containment; the Understanding Result deliberately transient
+(DP-UE-D rationale). D12: seven mermaid sequence diagrams (SD-1..SD-7),
+each with Actors / Artefacts / Persisted Records / Transient State /
+Governance Boundaries / Promotion Boundaries — none depicting
+understanding promoting knowledge, confidence authorising change,
+lens execution bypassing visibility, or runtime bypassing governance.
+D13: per-stage failure/retry/recovery matrix covering all ten
+ADDENDUM-03 failure classes, FRR-1..5 answered; binding constraints
+restated (failures never mutate records; recovery via New Events /
+Replay / Governance only). D14: closed replay outcome space
+RO-1..RO-5 with RP-1..5 answered — equivalence metrics and divergence
+bounds stated SILENT, routed to governance-owned thresholds
+(T-3/T-4 nomination posture), never runtime-decided. D15: RAT-1..10
+acceptance matrix + RAT-E2E-1 nominal flow + RAT-E2E-2 replay flow.
+DG-09 consumption inputs C-1..C-6 bound (RS-4 admission boundary,
+C-3 output envelope, C-4 withholding disclosures, C-6 attribution);
+DG-06 routed items consumed (Perspective Runtime Integration · PWC
+Runtime · Initial Working Set Materialisation · Understanding Runtime
+Consumption). Commission §9 honoured — all nine closed gates consumed
+as fixed inputs, none reopened; AC-DG10-1..8 self-check passed.
+Evidence discipline: doctrine locators re-verified before citation;
+SILENT areas stated as SILENT. **Gate board unchanged: DG-01..09
+CLOSED · DG-10 OPEN** — posture unchanged pending disposition; no
+state transition, no DECOR edit (commission-only write point,
+§11/§15/§17 precedent). NO COMMIT — commission and addenda filings,
+pack candidate, session-log §19, this addendum and the INDEX entry
+ride the next preservation grant. Next authorised activity: Authority
+disposition of the DG-10 pack (RECOMMENDED act:
+AUTHORITY-ECOS-F-15-DG-10-DISPOSITION-01) — the final semantic gate;
+on adoption the F:15 semantic foundation is complete and WS-C / WS-D
+implementation acceleration opens.
+
+### :15-dg-10-disposition — DG-10 Understanding Runtime CLOSED · promotion executed (2026-12-03, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-DG-10-DISPOSITION-01 received and filed
+verbatim** at `ECOS-F/` — the Authority accepts the determination
+pack; all recommended dispositions adopted, none modified. **DP-R1..R10
+all Option A adopted in full** (sixteen-stage runtime RS-1..RS-16 ·
+execution identity = the Understanding Event · replay semantics ·
+determinism boundaries · provider involvement RS-9/RS-10 only · DA
+generation point — Proposal ≠ Candidate ≠ Assertion preserved ·
+Engram generation point at RS-14, no Event = no Engram · governance
+handoff boundary at RS-15, mandatory and not bypassable ·
+re-evaluation re-enters through RS-1 · G-R1..G-R12 binding).
+**Reconciliations adopted (§3):** RC-DG10-1 RS-14 creates the Engram
+Candidate · RC-DG10-2 RS-15 is the runtime terminal boundary ·
+RC-DG10-3 RS-16 governance-owned outside the runtime (definitive
+interpretation of the A-3 chain). **RO-1..RO-5 adopted (§13)** as the
+closed replay outcome space; **DG10-D11 (§14)** and **DG10-D12 (§15)**
+adopted as authoritative runtime ownership doctrine and canonical
+execution model respectively, normative for WS-C/WS-D/WS-E/WS-F.
+**§16 runtime invariant adopted verbatim:** The IES is accumulated.
+The Lens Chain interprets. Understanding generates. Governance
+decides. Lattice persists. **§19 programme determination: Intent =
+Defined · Interpretation = Defined · Visibility = Defined · Execution
+= Defined — the semantic foundation of ECOS-F:15 is complete** (§20:
+the programme has transitioned from “What does Understanding mean?”
+to “How shall Understanding be implemented?”).
+
+Also received and filed: **AUTHORITY-ECOS-F-15-IMPLEMENTATION-CHECKLIST-01**
+(ACTIVE IMPLEMENTATION BASELINE, WS-B → WS-F — WS-B-1 complete, RA-C1..C5
+remaining; full required/acceptance checklists WS-B-2..WS-F) and the
+**DG-10 Runtime Mapping — Workstream Ownership Matrix** (filed at
+`AUTHORITY-ECOS-F-15-DG-10-RUNTIME-MAPPING.md`; the Authority issued
+no Act ID for this instrument, so the file carries a provenance note
+recording exactly that; RS-1→WS-F · RS-2, RS-12→WS-B-4 · RS-3,
+RS-4→WS-C-1 · RS-5, RS-6→WS-C-2 · RS-7, RS-8→WS-D-1 · RS-9,
+RS-10→WS-D-2 · RS-11, RS-13..RS-15→WS-D-3 · RS-16→Governance Boundary
+outside the runtime).
+
+**Receipt executed:** pack promoted to
+`Tranche-15-Understanding-Realisation/DG-10-understanding-runtime-determination-pack.md`
+(promotion + disposition metadata; Gate→CLOSED, Status→DISPOSITIONED);
+candidate original retired ACTIVE-CANDIDATE → HISTORICAL-CANDIDATE
+per ADDENDUM-03 §5 (content unchanged, provenance preserved); DECOR
+gate-board note (refresh 180) applied to authoritative and staging
+copies (verified aligned); session-log §20; active-tranche dated
+section; INDEX refresh-180 entry.
+
+**Gate board complete: DG-01..DG-10 ALL CLOSED** — no state
+transition (ECOS-F:15 remains OPEN · ACTIVE · UNDERSTANDING
+REALISATION). **Preservation-grant disclosure (lossless):** the
+receipt message carried a preservation grant bearing the DG-09 grant
+ID, scope and commit message (AUTHORITY-ECOS-F-15-DG-09-PRESERVATION-GRANT-01
+— already executed at refresh 178, commit `9baf059e`); treated as a
+duplicate/template carry-over conferring no new commit authorisation
+for the DG-10 estate. **NO COMMIT** — the disposition act, checklist
+act, mapping file, pack promotion, candidate retirement, session-log
+§19–§20, DECOR note (both copies), active-tranche, this addendum and
+INDEX refresh 179 + 180 remain uncommitted pending an unambiguous
+DG-10 preservation grant (recommended commit message:
+`ECOS-F-15 DG-10 understanding runtime determination`). Next
+authorised activity: **DG-10 preservation** (on explicit grant), then
+accelerated **WS-C / WS-D implementation** against the now-complete
+Understanding Runtime contract (WS-B-4 Understanding Event
+Materialisation blocks Perspective Execution).
+
+---
+
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*

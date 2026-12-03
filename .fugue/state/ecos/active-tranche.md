@@ -332,3 +332,85 @@ remains OPEN · ACTIVE · UNDERSTANDING REALISATION. Next authorised
 activity: **DG-10 Understanding Runtime Determination Pack** — the
 immediate next determination activity — before broad WS-C / WS-D
 acceleration.
+
+### 2026-12-03 — DG-10 Understanding Runtime commission received (5 acts filed) · determination pack produced · disposition pending
+
+**AUTHORITY-ECOS-F-15-DG-10-COMMISSION-01** and all five addenda
+(ADDENDUM-01 Ownership Matrix · ADDENDUM-02 Sequence Diagrams ·
+ADDENDUM-03 Failure/Retry/Recovery · ADDENDUM-04 Replay Outcome
+Criteria · ADDENDUM-05 Acceptance Tests) received and filed verbatim
+at `ECOS-F/` (UNCOMMITTED — ride the next preservation grant).
+**DG-10 Understanding Runtime Determination Pack produced** —
+ACTIVE-CANDIDATE · DISPOSITION PENDING at
+`.fugue/work/tranche-candidates/ECOS-F-15/WS-C/DG-10-understanding-runtime-determination-pack.md`:
+DG10-Q1..Q10 answered; D1..D15 produced; the §5 16-stage pipeline
+reconciled with the A-3 amended model (RECOMMENDED readings disclosed:
+RS-14 produces the Engram Candidate; RS-15 = runtime terminal
+boundary; RS-16 governance-owned outside the runtime);
+**DP-R1..R10 all RECOMMENDED Option A**; G-R1..G-R12 runtime
+invariants; D11 ownership matrix; D12 seven canonical sequence
+diagrams; D13 failure/retry/recovery matrix (all ten failure classes,
+FRR-1..5); D14 closed replay outcome space (RO-1..RO-5, RP-1..5);
+D15 acceptance test matrix (RAT-1..10 + E2E). DG-09 C-1..C-6 and
+DG-06 routed items consumed as binding inputs. Commission §9 honoured
+— all nine closed gates fixed, none reopened; AC-DG10-1..8 self-check
+passed. Session-log §19; tranche-map `:15-dg-10` addendum; INDEX
+refresh-179 entry. **No DECOR edit** (commission-only write point).
+**Gate board unchanged: DG-01..09 CLOSED · DG-10 OPEN** — disposition
+pending. **No commit made — no preservation grant outstanding**:
+all filings, the pack candidate and propagation ride the next grant.
+**No tranche transition occurred** — ECOS-F:15 remains OPEN · ACTIVE ·
+UNDERSTANDING REALISATION. Next authorised activity: **Authority
+disposition of the DG-10 pack** (RECOMMENDED act:
+AUTHORITY-ECOS-F-15-DG-10-DISPOSITION-01) — the final semantic gate;
+on adoption the F:15 semantic foundation is complete (Intent ·
+Interpretation · Visibility · Execution = Defined) and WS-C / WS-D
+implementation acceleration opens.
+
+### 2026-12-03 — DG-10 CLOSED · final semantic gate · receipt executed (UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-DG-10-DISPOSITION-01 received and filed
+verbatim** at `ECOS-F/` — DG-10 Understanding Runtime **CLOSED**.
+DP-R1..R10 all Option A adopted in full; all three reconciliations
+adopted (RC-DG10-1 RS-14 creates the Engram Candidate · RC-DG10-2
+RS-15 = runtime terminal boundary · RC-DG10-3 RS-16 governance-owned
+outside the runtime); RO-1..RO-5 closed replay outcome space;
+DG10-D11 ownership matrix and DG10-D12 sequence diagrams adopted as
+authoritative; §16 runtime invariant adopted verbatim (The IES is
+accumulated. The Lens Chain interprets. Understanding generates.
+Governance decides. Lattice persists.); G-R1..G-R12 binding.
+**Gate board complete: DG-01..DG-10 ALL CLOSED** — the F:15 semantic
+foundation is complete: Intent = Defined · Interpretation = Defined ·
+Visibility = Defined · Execution = Defined.
+
+Also received and filed: **AUTHORITY-ECOS-F-15-IMPLEMENTATION-CHECKLIST-01**
+(ACTIVE IMPLEMENTATION BASELINE, WS-B → WS-F — WS-B-1 complete with
+RA-C1..C5 remaining; full checklists WS-B-2..WS-F) and the **DG-10
+Runtime Mapping — Workstream Ownership Matrix** (filed at
+`AUTHORITY-ECOS-F-15-DG-10-RUNTIME-MAPPING.md` with a provenance note —
+the Authority issued no Act ID for this instrument; WS-B execution
+records · WS-C interpretation state · WS-D understanding outputs ·
+WS-E evolution behaviour · WS-F understanding services).
+
+**Receipt executed:** pack promoted to
+`Tranche-15-Understanding-Realisation/DG-10-understanding-runtime-determination-pack.md`
+(authoritative Understanding Runtime baseline); candidate original
+retired ACTIVE-CANDIDATE → HISTORICAL-CANDIDATE per ADDENDUM-03 §5;
+DECOR gate-board note (refresh 180) applied to both authoritative and
+staging copies; session-log §20; tranche-map `:15-dg-10-disposition`
+addendum; INDEX refresh-180 entry.
+
+**Preservation-grant disclosure (lossless):** the receipt message
+carried a preservation grant bearing the DG-09 grant ID, scope and
+commit message (AUTHORITY-ECOS-F-15-DG-09-PRESERVATION-GRANT-01 —
+already executed at refresh 178, commit `9baf059e`); treated as a
+duplicate/template carry-over conferring no new commit authorisation
+for the DG-10 estate. **No commit made** — the full DG-10 estate
+remains uncommitted pending an unambiguous DG-10 preservation grant
+(recommended commit message: `ECOS-F-15 DG-10 understanding runtime
+determination`). **No tranche transition occurred** — ECOS-F:15
+remains OPEN · ACTIVE · UNDERSTANDING REALISATION. Next authorised
+activity: **DG-10 preservation** (on explicit grant), then accelerated
+**WS-C / WS-D implementation** against the now-complete Understanding
+Runtime contract (WS-B-4 Understanding Event Materialisation blocks
+Perspective Execution).
