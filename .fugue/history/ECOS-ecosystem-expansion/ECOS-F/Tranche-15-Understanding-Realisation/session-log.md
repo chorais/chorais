@@ -262,3 +262,158 @@ F:13 proved architecture · F:14 realised infrastructure · F:15 will
 determine behaviour — the programme has transitioned from "What is
 Lattice?" to "How does Lattice think?"; WS-A-D13 is the first step toward
 answering that question in executable terms.
+
+---
+
+## 7. WS-A Critical Foundational Determinations (D13 · D1 · D3 — DISPOSITIONED)
+
+Date: 2026-12-03. All three WS-A Critical Foundational Determinations
+named at tranche opening (GR-10) were commissioned, executed as
+determination packs, and dispositioned by the ECOS Authority this
+session. Dependency-gate status after this section:
+
+| Gate | Status | Disposition act |
+|---|---|---|
+| DG-01 Confidence Behaviour | **CLOSED** | AUTHORITY-ECOS-F-15-D13-DISPOSITION-01 |
+| DG-02 Mutability Law | **CLOSED** | AUTHORITY-ECOS-F-15-D1-DISPOSITION-01 |
+| DG-05 Signal Class | **CLOSED** | AUTHORITY-ECOS-F-15-D3-DISPOSITION-01 |
+| DG-03..DG-04, DG-06..DG-10 | OPEN (non-blocking for WS-B entry; block named workstreams per ADDENDUM-01) | — |
+
+**D13 — Confidence Behaviour (DG-01 CLOSED).** CONF-1..CONF-10 in
+force: confidence participates, influences, proposes — never decides;
+canonical representation decimal 0.0–1.0 (CONF-7..CONF-10); DP-1=B
+(canonical confidence + Perspective Confidence Profiles simultaneously),
+DP-2=A (ranking/selection/ordering — never a discovery filter stage),
+DP-3=B (confidence change creates Re-Evaluation Candidates at governed
+thresholds, never auto-trigger), DP-4=B (one maturity factor, never
+maturity), DP-5=B (Understanding Confidence first-class confidence
+class), DP-6=HYBRID (producer supplies · admission validates · policy
+constrains · understanding recommends), DP-7=B (WS-B defines a bounded
+confidence behaviour model — Conservative / Balanced / Exploratory /
+Evidence Weighted / Governance Weighted).
+
+**D1 — Mutability Law (DG-02 CLOSED).** DP-A=A, DP-B=A (FA-PERSPECTIVE
+and FA-LENS gain Supersedes succession bindings — **Register Revision
+Act required** as an Authority act before WS-C succession
+implementation); DP-C=B (**engrams evolve only through Understanding
+Events** — FA-ENGRAM permanently retains the UPS-9 refusal; no
+succession binding); DP-D=A (Understanding Events persisted immutable
+records), DP-E=A (Understanding Results remain transient; Understanding
+Confidence copies into Engram Candidate and/or Event at construction),
+DP-F=A (**no structural merge tranche-wide** — synthesis mechanism is
+the Understanding Event), DP-G=A (Candidates-Only mutation model for
+Re-Evaluation, Maturity, Confidence Review), DP-H=A (no-removal
+invariant extended to all interpretive artefacts incl. Derived Assertion
+lineage). **MUT-8 Interpretive Artefact Preservation Principle issued:**
+"Knowledge evolves by addition. Understanding evolves by
+reinterpretation. History evolves by extension. Nothing evolves by
+deletion" — governing interpretation of UPS-1/UPS-6/ADR-0121..0124 for
+F:15 implementation. Authority commentary recorded: "Perspective and
+Lens become versioned artefacts. Engrams do not" — configuration
+evolution ≠ understanding evolution.
+
+**D3 — Signal Class (DG-05 CLOSED).** Central finding adopted:
+**"Signals are not one thing."** Stratified model ratified, no unified
+first-class SIGNAL record class (DP-S1=B; ADR-0140 D2-5 inventory gate
+remains unexercised; IR-1 unchanged as identity discipline);
+Stimulus Events remain transient with consumer-side persistence
+(DP-S2=B; IA-06.14, not revisited in F:15); IA-06 Observation Plane ≠
+ST-9 Operational Trigger Plane formally recognised as intentional
+stratification (DP-S3=A); Understanding Signal working catalogue for
+F:15 = the nine IA-05 §11.3 exemplars, recorded-not-enumerated
+(DP-S4=B); Reinforcement remains recorded-not-enumerated (DP-S5=B);
+telemetry formality remains F12-FC2-deferred (DP-S6=B). **SIG-10**
+Signal Stratification Model adopted (each plane's permitted/forbidden
+verbs); **SIG-11** — the shared-understanding vs IA-05/ACA-09
+discrepancy on Understanding Signals is governed by the authority line
+(IA-05 + ACA-09 D-2) until an explicit reconciliation act; **SIG-12** —
+the FA-UNDERSTANDING-EVENT signal-carriage gap is routed to WS-B
+Contract Completion + WS-D Understanding Runtime, not an open semantic
+question. **G-4 (signal class)**: semantics resolved, corpus finding
+remains OPEN pending the COND-DS-C corpus change act (SIG-8; amendment
+A-5) — disposition resolves semantics, does not close the corpus
+finding. WS-D directed to implement the Signal/Stimulus Fidelity
+Contract (C-12/LD-3.3 realisation-grade obligation) on the stratified
+model.
+
+**Artefacts filed this session:**
+`AUTHORITY-ECOS-F-15-D13-DISPOSITION-01.md`,
+`AUTHORITY-ECOS-F-15-D1-DISPOSITION-01.md`,
+`AUTHORITY-ECOS-F-15-D3-DISPOSITION-01.md`,
+`AUTHORITY-ECOS-F-15-OPENING-COMMISSION-ADDENDUM-02.md` (all verbatim
+at `ECOS-F/`); determination packs at
+`.fugue/work/tranche-candidates/ECOS-F-15/WS-A-D{13,1,3}/` (D13/D1
+packs executed earlier this session; D3 pack executed this session with
+all verbatim citations re-verified against source).
+
+**ADDENDUM-02 — Tranche-Candidate Ratification and Promotion
+(ACTIVE):** ratified candidate set RC-15-1..4 (Planning Reconciliation =
+F:15 Planning Baseline; D13/D1/D3 packs = DG-01/DG-02/DG-05 Decision
+Records) promoted into this tranche record directory as authoritative
+copies with additive ratification metadata (Ratified By · Authority
+Act · Ratification Date; no content rewriting; candidate originals
+preserved in the candidate estate). Post-promotion tranche record
+status: Planning Reconciliation = **Authoritative Planning Record**;
+D13 pack = **Authoritative Confidence Baseline**; D1 pack =
+**Authoritative Mutability Baseline**; D3 pack = **Authoritative Signal
+Baseline**. Standing rule for the remainder of F:15: candidate
+artefact + authority disposition = mandatory promotion review; no
+candidate may silently become normative; no normative artefact may
+remain only inside `.fugue/work/tranche-candidates/` after adoption.
+
+**ADDENDUM-03 — Candidate Artefact Retirement, Promotion and Authority
+Source Control (ACTIVE):** establishes the F:15 candidate-artefact
+lifecycle — State A ACTIVE-CANDIDATE (`.fugue/work/tranche-candidates/`,
+non-authoritative), State B RATIFIED-AND-PROMOTED (tranche records,
+authoritative), State C HISTORICAL-CANDIDATE (candidate location,
+provenance only). Candidate Retirement Rule: once dispositioned and
+promoted, the promoted copy is the authoritative source; the original
+remains retained/readable/auditable but ceases to be the authoritative
+reference. **CA-15-1..4 executed:** the four RC-15 artefacts (Planning
+Reconciliation + D13/D1/D3 packs) transitioned ACTIVE-CANDIDATE →
+HISTORICAL-CANDIDATE, each carrying §5 retirement metadata (Status ·
+Superseded By · Authority Act · Ratification Date) at its candidate
+location. Standing rules for the remainder of F:15: candidate +
+disposition + promotion = mandatory retirement review; no candidate
+remains ACTIVE-CANDIDATE once part of an adopted Authority position.
+**§7 exclusion:** `DEMO-AL-MINI-1-chord-visualise-mermaid.md`
+(`.fugue/work/tranche-candidates/`) remains ACTIVE-CANDIDATE until
+separately commissioned, adopted, deferred or archived. Authority
+intent recorded: from this point forward the tranche-candidate copies
+exist as provenance and the tranche-record copies exist as authority —
+in force for the remainder of ECOS-F:15.
+
+**Next authorised activity:** preservation of the WS-A estate (per
+ADDENDUM-02 §7 and ADDENDUM-03 §8 as a single coherent unit), then WS-B
+Foundations per the accepted planning reconciliation sequence.
+
+**Preservation grant (proposed, pending Authority confirmation):**
+scope — `AUTHORITY-ECOS-F-15-D13-DISPOSITION-01.md`,
+`AUTHORITY-ECOS-F-15-D1-DISPOSITION-01.md`,
+`AUTHORITY-ECOS-F-15-D3-DISPOSITION-01.md`,
+`AUTHORITY-ECOS-F-15-OPENING-COMMISSION-ADDENDUM-02.md`,
+`AUTHORITY-ECOS-F-15-OPENING-COMMISSION-ADDENDUM-03.md` (ECOS-F/);
+the promoted RC-15-1..4 copies, `DECOR.md` and this session-log entry
+(Tranche-15-Understanding-Realisation/); the working-state staging copy
+(`.fugue/state/ecos/tranche-decor.md`); the candidate estate
+`.fugue/work/tranche-candidates/ECOS-F-15/` (retired HISTORICAL-CANDIDATE
+originals + candidate planning reconciliation, preserving provenance).
+Suggested commit: `ECOS-F-15 WS-A determinations D13/D1/D3`. Refresh
+number: 169 (state-changing act).
+
+**Preservation grant — APPROVED and EXECUTED.** The Authority confirmed
+the proposed scope without amendment (Disposition APPROVED; Refresh 169).
+Authority determination recorded: DG-01/DG-02/DG-05 form part of the
+permanent F:15 foundation baseline; the promoted planning reconciliation
+and determination packs are no longer planning artefacts — they are
+**Authoritative Tranche Foundations** for F:15 execution. Next
+authorised activity after preservation: **WS-B Foundations**, whose
+work-unit commission shall open with an explicit Dependency Gates
+section — DG-01 CLOSED (AUTHORITY-ECOS-F-15-D13-DISPOSITION-01), DG-02
+CLOSED (AUTHORITY-ECOS-F-15-D1-DISPOSITION-01), DG-05 CLOSED
+(AUTHORITY-ECOS-F-15-D3-DISPOSITION-01); DG-03 (Understanding Event),
+DG-04 (Derived Assertion) and DG-08 (Identity and Attribution) OPEN as
+active dependencies affecting execution scope.
+
+**Execution:** committed in chorais as
+`ECOS-F-15 WS-A determinations D13/D1/D3` (refresh 169).

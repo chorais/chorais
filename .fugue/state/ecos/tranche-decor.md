@@ -32,6 +32,8 @@ this tranche:
 | GR-9 | Amendment A-4 F:13 sequencing | WS-A-D8 shall ratify or correct the Governing Principle's F:13 posture before any F:15 exit criterion may be considered satisfied — blocks closure, not opening |
 | GR-10 | Critical Foundational Determinations (opening disposition §4) | No implementation workstream shall commence before execution of WS-A and specifically WS-A-D13 (Confidence Behaviour), WS-A-D1 (Mutability Law), WS-A-D3 (Signal Class); no implementation may assume confidence semantics before WS-A-D13 completes |
 
+> **GR-10 status (2026-12-03):** SATISFIED for its named conditions — WS-A-D13 dispositioned (AUTHORITY-ECOS-F-15-D13-DISPOSITION-01, DG-01 CLOSED), WS-A-D1 dispositioned (AUTHORITY-ECOS-F-15-D1-DISPOSITION-01, DG-02 CLOSED), WS-A-D3 dispositioned (AUTHORITY-ECOS-F-15-D3-DISPOSITION-01, DG-05 CLOSED). All three packs ratified as RC-15-2/3/4 and promoted as authoritative baselines per ADDENDUM-02. WS-A remainder (D2, D4..D12) continues per commission §4; DG-03..DG-04 and DG-06..DG-10 remain OPEN and bind their named workstreams (ADDENDUM-01).
+
 ## Design
 
 **Mandate.** ECOS-F:15 exists to realise the Interpretive Layer identified,
