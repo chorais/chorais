@@ -132,3 +132,33 @@ tranche map) +10; richer documentary substitutes (planning reconciliation +
 commission + addendum gates DG-01..DG-10) +10; TIER-3 charter provenance −10.
 No contradictions detected. Decoupling: no unlifted pause names this opening
 and no queued precondition remains unresolved.
+
+## Status Updates (chronological append)
+
+### 2026-12-03 — DG-07 Lens Semantics CLOSED · refresh 170 preservation executed
+
+**AUTHORITY-ECOS-F-15-DG-07-DISPOSITION-01** received — **DG-07 Lens
+Semantics Gate CLOSED** (DP-L1..L10 Option A; LC-1/LC-2/LC-5 RATIFIED,
+LC-3/LC-4 RATIFIED AS MODIFIED). Canonical model: Perspective = Why ·
+Lens = How · Understanding = What Does This Mean? Runtime invariant:
+*The IES is accumulated. The Lens Chain interprets. Understanding
+generates. Governance decides. Lattice persists.* Preservation executed
+under **AUTHORITY-ECOS-F-15-DG-07-PRESERVATION-GRANT-01** — DG-07
+commission + disposition + preservation grant filed verbatim at
+`ECOS-F/`; determination pack promoted to
+`Tranche-15-Understanding-Realisation/DG-07-lens-semantics-determination-pack.md`
+(Authoritative Lens Semantics Baseline); candidate original transitioned
+ACTIVE-CANDIDATE → HISTORICAL-CANDIDATE per ADDENDUM-03 §5. Refresh
+numbering: INDEX entry issued as **refresh 170** per the grant label;
+refresh-169 gap (WS-A determinations preservation, commit `1efa58de`,
+committed without an INDEX write point) disclosed losslessly — no
+retroactive entry fabricated.
+
+**Gate board:** DG-01 · DG-02 · DG-03 · DG-04 · DG-05 · DG-07 · DG-08
+CLOSED; DG-06 (Perspective Semantics) · DG-09 (Visibility) · DG-10
+(Understanding Runtime) OPEN. WS-B Foundations COMMISSIONED; WS-B-1
+executed and reviewed (recommendation PASS WITH CONDITIONS — disposition
+reserved to the Authority). **No tranche transition occurred** — ECOS-F:15
+remains OPEN · ACTIVE · UNDERSTANDING REALISATION; next authorised
+activity: WS-B-1 review disposition, WS-B Foundation Package
+Preservation, DG-06 Perspective Semantics Determination Pack.

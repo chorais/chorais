@@ -417,3 +417,353 @@ active dependencies affecting execution scope.
 
 **Execution:** committed in chorais as
 `ECOS-F-15 WS-A determinations D13/D1/D3` (refresh 169).
+
+---
+
+## 8. WS-B Foundations Realisation — Commissioned
+
+Date: 2026-12-03. **AUTHORITY-ECOS-F-15-WS-B-COMMISSION-01** received
+and filed verbatim at `ECOS-F/`. WS-B Foundations Realisation is now
+COMMISSIONED. The executor's commission-preparation draft
+(`.fugue/work/tranche-candidates/ECOS-F-15/WS-B/WS-B-foundations-
+commission-draft.md`) transitioned ACTIVE-CANDIDATE →
+HISTORICAL-CANDIDATE (superseded by the issued commission, which
+carries Authority amendments); retirement metadata applied per
+ADDENDUM-03 §5.
+
+**Commission posture:** WS-B-1 Confidence Formalisation — AUTHORISED
+IMMEDIATELY (implement CONF-1..CONF-10; discharge IA-07-O2; outputs
+WS-B-1-D1..D5). WS-B-2 Identity & Attribution and WS-B-3 Roles &
+Permissions — PACK FIRST, gated by DG-08. WS-B-4 Understanding Event
+Materialisation — PACK FIRST, gated by DG-03 (no implementation until
+AUTHORITY-ECOS-F-15-DG-03-DISPOSITION-01). WS-B-5 Engram Contract
+Completion — PARTIAL AUTHORISATION (Lens References, Evidence
+References, Contract Alignment authorised now; Derived Assertion
+materialisation deferred pending DG-04; exit includes AD-14-ENGRAM-1
+discharge). Parallel authorisation: WS-B-1 implementation + DG-08 pack
++ DG-03 pack may run simultaneously. Non-negotiable: no assumption of
+identity, attribution, roles, permissions, event-persistence or
+derived-assertion semantics before gate disposition.
+
+**Pre-execution anchor verification (executor, anti-hallucination
+discipline — all cited anchors verified in-corpus before WS-B work
+begins):**
+
+- **IA-07-O2** — VERIFIED, `IA-07-knowledge-evolution-contract.md` Open
+  Questions L963–965: "Confidence adjustment algorithms remain
+  implementation-defined." WS-B-1's discharge obligation is well-formed.
+- **AUTH-HOLD-01** — VERIFIED, exists at
+  `lattice/design-concerns/candidates/auth-01/interview-sessions/AUTH-HOLD-01.md`
+  (auth-01 candidate estate interview session).
+- **PSU-005** — VERIFIED,
+  `platform-decisions/PSU-005-governance-and-core-boundary.md`.
+- **AD-14-ENGRAM-1** — VERIFIED, `AUTHORITY-ECOS-F-14-4-DECISION-01.md`
+  §3; field-coverage gaps recorded in F14-D4-D11 §4 (Derived Assertions,
+  Lenses, Evidence References absent from FA-ENGRAM fields) and carried
+  through F14-RC-D4/D6 into F:15 Engram realisation.
+- **NUMBERING DISCREPANCY FLAGGED (not silently reconciled):** the
+  commission cites DG-02 binding outputs as "MUT-1 through MUT-8", but
+  the D1 record issued **DP-A..DP-H plus MUT-8 only** — no MUT-1..MUT-7
+  numbering exists in the corpus. Likewise, SIG-1..SIG-9 are the D3
+  pack's RECOMMENDED clauses whose substance was adopted via the
+  DP-S1..S6 dispositions plus SIG-10/11/12 (issued determinations); the
+  commission cites "SIG-1 through SIG-12" as binding outputs. Executor
+  will treat the *substance* of DP-A..DP-H/MUT-8 and DP-S1..S6/
+  SIG-10..12 as binding (never inventing MUT-1..7 or SIG-1..9 text),
+  pending any Authority numbering-ratification act.
+
+**Next authorised activity:** WS-B-1 Confidence Formalisation estate
+survey (CONF-10 representation audit baseline) begins immediately;
+DG-08 and DG-03 determination packs prepared in parallel per the
+commission's parallel-execution authorisation.
+
+---
+
+## 9. WS-B Determination Packs Dispositioned — DG-03 and DG-08 CLOSED
+
+Date: 2026-12-03. **AUTHORITY-ECOS-F-15-DG-03-DISPOSITION-01** and
+**AUTHORITY-ECOS-F-15-DG-08-DISPOSITION-01** received and filed verbatim
+at `ECOS-F/`. Both determination packs accepted; all RECOMMENDED
+postures adopted (DG-03: DP-UE-A=A, B=A, C=A, **D=C**, E=A, F=A, G=A —
+DP-UE-D adopted at Option C exactly as recommended; DG-08:
+DP-ID-A..H=A in full).
+
+**Key determinations now binding:**
+
+- **Understanding Event** = the authoritative execution record of an
+  understanding process: persisted, addressable, replayable, auditable,
+  immutable once completed; corrections only through new Events.
+- **Understanding Confidence** carried on Understanding Event and Engram
+  Candidate simultaneously; **Event copy authoritative** (operationalises
+  D13 DP-5=B; register amendment under WS-B-4).
+- **Understanding Signals** explicitly carried by the Event contract
+  (SIG-12 implemented; never hidden inside Metadata/Provenance).
+- **Placeholder `fa-understanding-event-000`** retired from active
+  execution paths; historical records unchanged (no history rewriting);
+  post-WS-B-4: No Understanding Event = No Engram Creation.
+- **Register `generation: active` vs deferred tension** (DP-UE-G):
+  reconciliation directed through the register-maintenance pathway;
+  recorded, auditable, non-destructive; no silent correction.
+- **Identity model**: identity by declaration (no issuance in F:15);
+  System Invocation = attribution content (no new record class);
+  Provider execution = provenance, not Registry identity; Derived
+  Assertions = identity-by-containment until promotion (DG-04 governs
+  promotion); no anonymous interpretation-capable surface (mandatory
+  attribution: Requested/Executed/Reviewed/Approved By + Provider
+  Identity + Determinism Profile).
+- **Roles**: four principal classes (Operator, System Actor,
+  Governance/Authority, Provider) as foundational categories; permissions
+  bind to surfaces/operations, never to meaning. AUTH-HOLD-01 remains in
+  effect. Role/permission *binding* remains governance-controlled — F:15
+  establishes machinery and surface contracts, not authority doctrine.
+
+**Gate board:** DG-01 CLOSED · DG-02 CLOSED · DG-03 CLOSED · DG-05
+CLOSED · DG-08 CLOSED. Next open foundational gate: **DG-04 Derived
+Assertions**. WS-B implementation may proceed on all closed-gate
+workstreams subject to DG-04 limitations already recorded in the WS-B
+commission.
+
+**Pack status updates:** DG-03 and DG-08 packs marked DISPOSITIONED
+(additive metadata only, content unaltered); promotion review pending
+under ADDENDUM-02 §6 / ADDENDUM-03 lifecycle — to ride the next
+preservation grant (refresh 170) together with the WS-B-1 deliverables.
+
+**Executor activity this session:** WS-B-1 deliverables D1–D5 produced
+(`.fugue/work/tranche-candidates/ECOS-F-15/WS-B/WS-B-1/`); DG-03 and
+DG-08 packs produced and now dispositioned; placeholder ground truth
+corrected against the handoff (no "never materialised" declaration
+exists in `fa-knowledge.yaml` — the placeholder lives in
+`craft.go` L290–300 + fixtures + F:14 scenario disclosures; register
+`generation: active` tension flagged, now DP-UE-G dispositioned);
+DG-04 derived-assertion determination pack prepared next (F14-D4-D11
+Derived Assertion row, UD-2, AD-14-ENGRAM-1, synaptic-model §8 and
+operational-model Tier 3 anchors verified before drafting).
+
+**Next authorised activity:** prepare DG-04 pack; WS-B-2/3/4
+implementation authorised on closed gates (WS-B-4 contract amendments
+under DP-UE-C/D require the register pathway — no generated-file edits).
+WS-B-1 deliverables remain ACTIVE-CANDIDATE pending Authority review.
+
+## 10. DG-04 CLOSED — Final Foundational Gate · WS-B-1 Review Executed
+
+Date: 2026-12-03. **AUTHORITY-ECOS-F-15-DG-04-DISPOSITION-01** (as
+amended by **AUTHORITY-ECOS-F-15-DG-04-ADDENDUM-01**) received and
+recorded. **DG-04 Derived Assertions: CLOSED** — the final foundational
+semantic gate. All six gates DG-01/02/03/04/05/08 are now dispositioned.
+
+**DG-04 binding posture (as amended):** Proposal ≠ Candidate ≠ Assertion.
+Proposals may be generated *during* Understanding execution (no identity,
+lifecycle, addressability or governance standing); a formal Derived
+Assertion Candidate exists only at Understanding Event completion +
+Result materialisation into Engram construction inputs; promotion is
+Governed Promotion (explicit, governed, reviewable, auditable — never
+automatic, never confidence-driven, never threshold-driven). Target form
+is standard FA-ASSERTION (no FA-DERIVED-ASSERTION class; the "no register
+amendment" ruling governs the record-class question only — the
+AD-14-ENGRAM-1 encapsulation-field obligation remains WS-B-5 work).
+Identity-by-containment until promotion; mandatory lineage; promotion
+never mutates the Engram; no-removal invariant confirmed. Governing
+interpretation: *Understanding creates candidates. Governance decides.
+Lattice persists. Knowledge emerges.*
+
+**WS-B-1 REVIEW EXECUTED** — the Authority-issued review report
+(`ECOS-F-15-WS-B-1-review-report.md`, AUTHORITY-ECOS-F-15-WS-B-1-REVIEW-01,
+classification Recommendation Only) filed verbatim at
+`Tranche-15-Understanding-Realisation/`. Findings: Sections A–D PASS;
+Section E PASS WITH CONDITIONS; B1-RQ-1..5 all YES; B1-RV-1 (representation
+contract gap — MODERATE, remediation RA-C1, carried forward); B1-RV-2
+(silent confidence consumption — MINOR, Authority disposition required,
+carried forward); B1-RV-3 (Understanding Confidence carrier gap —
+MODERATE, ROUTED via DG-03 DP-UE-D). **Recommended disposition: PASS WITH
+CONDITIONS** (COND-B1-A..D); WS-B-1 COMPLETE · ACCEPTED recommended
+subject to conditions; B1-D-1 IA-07-O2 discharged (YES); B1-D-2 no
+semantic blockers for WS-C/WS-D/WS-E (remaining items are implementation
+tasks); B1-D-3 RA-C1..C5 all require explicit Authority handling.
+**Disposition is reserved to the Authority** — the recommended act is
+AUTHORITY-ECOS-F-15-WS-B-1-REVIEW-DISPOSITION-01.
+
+**Foundation-package promotion prepared (uncommitted).** Per the review
+report §11 recommendation, promoted copies of the three dispositioned
+packs were prepared at `Tranche-15-Understanding-Realisation/` with
+ADDENDUM-02 §4 promotion metadata (DG-03, DG-04, DG-08); the candidate
+originals were marked HISTORICAL-CANDIDATE per ADDENDUM-03 §5 (superseded
+by the promoted copies). Repair note: the DG-04 candidate carried a
+pre-existing duplicated header fragment appended at end-of-file with a
+stale top header — consolidated into a single correct header (body
+untouched); recorded here for audit transparency.
+
+**Gate board (current):** DG-01 CLOSED · DG-02 CLOSED · DG-03 CLOSED ·
+DG-04 CLOSED · DG-05 CLOSED · DG-08 CLOSED · DG-06 OPEN · DG-07 OPEN ·
+DG-09 OPEN · DG-10 OPEN. (The DECOR GR-10 note and §7 table predate the
+DG-03/04/08 closures and are superseded by this entry; state refresh rides
+the next preservation grant.)
+
+**Next authorised activity:** Authority disposition of the WS-B-1 review
+recommendation; refresh-170 preservation grant covering the DG-03/04/08
+pack promotions + WS-B-1 D1–D5 estate + review act/report + this session
+log; then WS-B implementation (WS-B-4 first: Event materialisation,
+DP-UE-C signal-carriage and DP-UE-D confidence-carriage register
+amendments drafted for review, placeholder retirement per DP-UE-E/F,
+DP-UE-G register-hygiene reconciliation).
+
+## 11. DG-07 Lens Semantics Determination Pack — Produced (DISPOSITION PENDING)
+
+Date: 2026-12-03. **AUTHORITY-ECOS-F-15-DG-07-COMMISSION-01** received and
+executed. The Lens Semantics Determination Pack was produced at
+`.fugue/work/tranche-candidates/ECOS-F-15/WS-C/DG-07-lens-semantics-`
+`determination-pack.md` (new WS-C candidate directory) — Status
+RECOMMENDATION · DISPOSITION PENDING. Commission §8 honoured: D13/D1/D3/
+DG-03/DG-04/DG-08 dispositions consumed as fixed inputs, none reopened.
+
+**Pack coverage:** DG07-D1..D7 produced; DG07-Q1..Q10 answered (map in
+§1 of the pack). Headline recommended dispositions: DP-L1..L10 all
+Option A — IES = Reattributed Understanding Working Set with a proposed
+responsibility-grade field schema (D2.3); accumulation-not-transformation;
+recorded chain order part of the deterministic definition, unordered chain
+fails closed; **ADR-0123 D5 six-mode conflict execution ratified** with
+the field → composition → chain-order precedence chain (escalation per
+ADR-0124 D4 classes); **six flow types** (Direct, Serial, Parallel,
+Federated, Engram Rehydration, Hybrid — ADR-0123 D3/F:4.14) with identical
+semantic consequences and Federated/Rehydration runtime binding routed to
+WS-D; five lens input classes (F:4.7); Opaque/Partial/Full unpacking;
+confidence interaction consumed from D13 row 4 (not reopened); lens
+influence bounded to the six IA-05 §4.4 dimensions + intermediate
+execution state; runtime responsibilities RT-1..RT-9 defined.
+
+**LC concurrences (recommended):** LC-1 RATIFY; LC-2 RATIFY **with
+precision** — the ratified model is the six-mode precedence chain, not a
+"later-goal-wins" slogan (Override mode alone is later-lens-wins);
+LC-3 RATIFY AS MODIFIED (add **Information** — F:4.7 has five input
+classes); LC-4 RATIFY AS MODIFIED (six flow types, not four);
+LC-5 RATIFY.
+
+**Verification record:** all corpus locators verified against primary
+text this session before writing (F:4.2/.4/.6/.7/.8/.10/.11/.14/.15/.20,
+F:6 §6–§13/§16, IA-05 §2–§6/§12, ADR-0121 D1/D3/D4/D6/D7, ADR-0122 D2/
+D4/D5/D9/D10, ADR-0123 D3/D4/D5, ADR-0124 D4, ADR-0126 D4/D8/D10,
+F14-D4-D11, planning reconciliation, PSU-008.4–.7, ImplementationGaps-
+01/02). One session-record locator correction disclosed in the pack
+(D4.1): **ADR-0122 D5 is Engram Structure**, not Conflict State; the
+Engram-Conflict content sits in ADR-0122 D2/D9/D10.
+
+**SILENT areas stated as SILENT:** IES serialisation format; Federated/
+Rehydration runtime provider contracts (routed WS-D); perspective-record
+visibility doctrine (DG-09); Topology↔Lens (TOP-06 unresolved); lens
+Chord representation (F4-FC4); lens identity grammar (ED-30); Paradigm
+(F4-OQ4/F4-FC1).
+
+**Gate board (unchanged):** DG-01..05 + DG-08 CLOSED; DG-06 OPEN;
+DG-07 OPEN (this pack seeks closure); DG-09 OPEN; DG-10 OPEN.
+
+**Next authorised activity:** Authority disposition of the DG-07 pack
+(recommended act: AUTHORITY-ECOS-F-15-DG-07-DISPOSITION-01); the
+outstanding WS-B-1 disposition act and refresh-170 preservation grant
+remain awaited and unblocked.
+
+## 12. DG-07 CLOSED — Lens Semantics Determined · Preservation Executed (refresh 170)
+
+Date: 2026-12-03. **AUTHORITY-ECOS-F-15-DG-07-COMMISSION-01** and
+**AUTHORITY-ECOS-F-15-DG-07-DISPOSITION-01** received and filed verbatim
+at `ECOS-F/`. **AUTHORITY-ECOS-F-15-DG-07-PRESERVATION-GRANT-01**
+received (Status: APPROVED) and executed. **DG-07 Lens Semantics Gate:
+CLOSED.**
+
+**DG-07 binding posture:** the Authority accepted the determination pack
+and adopted DP-L1..L10 at Option A in full — **IES = Reattributed
+Understanding Working Set** (per Understanding Event; not Knowledge,
+Registry State or Governance State); accumulation-not-transformation
+(per-lens state added, prior contributions remain visible, nothing
+silently discarded); **Lens Chain Order is part of the deterministic
+definition of an Understanding Event** (unordered chains invalid, fail
+closed); **ADR-0123 D5 six-mode conflict model ratified** with the
+field → composition → chain-order precedence chain and Later-Lens-Wins
+confined to Override mode (both "Earlier Goal Wins" and "Later Goal
+Wins" global interpretations explicitly rejected); **six flow types**
+(Direct · Serial · Parallel · Federated · Engram Rehydration · Hybrid —
+four-flow model superseded; all six semantically equivalent regarding
+Engram Production, Attribution, Conflict Recording); five input classes
+(Information · Assertions · Relationship Assertions · Relationships ·
+Engrams — LC-3 ratified as modified); Opaque/Partial/Full unpacking,
+explicitly declared, no implicit unpacking; **Lenses consume confidence
+and never mutate confidence** (may Select/Filter/Weight/Interpret; may
+not Adjust/Increase/Decrease); influence bounded to Relevance,
+Visibility, Priority, Interpretive Weight, Narrative Importance,
+Relationship Interest — never Fact Status, Canonical Confidence,
+Knowledge Existence, Authority, Governance Decisions or Vocabulary
+Ownership; output contract = Updated IES State · Confidence
+Interpretation · Conflict Record · Execution Provenance · Lens Chain
+Provenance — Lens execution never directly emits Authoritative
+Knowledge. LC-1/LC-2/LC-5 RATIFIED (LC-2 with the precedence-chain
+clarification); LC-3/LC-4 RATIFIED AS MODIFIED.
+
+**Canonical determination (disposition §13):** Perspective = Why · Lens
+= How · Understanding = What Does This Mean? **Foundational runtime
+invariant (disposition §14):** *The IES is accumulated. The Lens Chain
+interprets. Understanding generates. Governance decides. Lattice
+persists.*
+
+**Preservation executed per grant scope:** the three acts filed verbatim
+at `ECOS-F/`; the determination pack promoted to
+`Tranche-15-Understanding-Realisation/DG-07-lens-semantics-determination-pack.md`
+with ADDENDUM-02 §4 promotion metadata (Ratified By / Authority Act /
+Ratification Date 2026-12-03 / Role: Authoritative Lens Semantics
+Baseline) and disposition metadata (DP-L1..L10=A; LC-1/2/5 RATIFIED,
+LC-3/4 RATIFIED AS MODIFIED); the candidate original at
+`.fugue/work/tranche-candidates/ECOS-F-15/WS-C/` transitioned
+ACTIVE-CANDIDATE → HISTORICAL-CANDIDATE per ADDENDUM-03 §5 (additive
+retirement metadata; content unchanged). State propagation: DECOR gate
+board updated (authoritative + staging copies), active-tranche status
+update, tranche-map :15-dg-07 addendum, INDEX ECOS row posture amended
+in place. Lattice untouched (governance-only session).
+
+**Refresh-numbering disclosure (lossless, per refresh-161 precedent):**
+the grant designates this preservation point **Refresh 170** and the
+INDEX entry is issued as **refresh 170**. Disclosed: **no refresh-169
+INDEX log entry exists** — the WS-A determinations preservation
+(commit `1efa58de`, "ECOS-F-15 WS-A determinations D13/D1/D3",
+2026-12-03; recorded at session-log §7 as refresh 169) was committed
+without its INDEX write point; the grant's refresh-170 label was
+honoured rather than renumbering to avoid colliding with the
+session-log's refresh-169 claim. The WS-A estate's INDEX coverage is
+hereby recorded by this disclosure; **no retroactive refresh-169 entry
+is fabricated**.
+
+**Correction disclosure (§9/§10 filing claims):** §9 and §10 record the
+DG-03, DG-04, DG-08 dispositions, DG-04 ADDENDUM-01 and the WS-B-1
+review act as "filed verbatim at `ECOS-F/`". Correction: those act
+texts were received and recorded in-session but were **never
+materialised as act files on disk** (verified by full-estate search
+2026-12-03 — no `AUTHORITY-ECOS-F-15-DG-03-DISPOSITION-01.md`,
+`AUTHORITY-ECOS-F-15-DG-04-DISPOSITION-01.md`,
+`AUTHORITY-ECOS-F-15-DG-04-ADDENDUM-01.md`,
+`AUTHORITY-ECOS-F-15-DG-08-DISPOSITION-01.md` or
+`AUTHORITY-ECOS-F-15-WS-B-1-REVIEW-01.md` exists). The §9/§10 entries
+stand as written (no rewriting); this correction supersedes their
+filing claims. Filing of the WS-B foundation-package act estate rides
+the **WS-B Foundation Package preservation grant**, per the review
+report §11 recommendation and the grant's own "Next Authorised
+Activity" sequencing. The promoted DG-03/04/08 packs, the WS-B-1
+review report and WS-B-1 deliverables D1–D5 remain **uncommitted by
+design**, pending that grant.
+
+**Gate board (current):** DG-01 CLOSED · DG-02 CLOSED · DG-03 CLOSED ·
+DG-04 CLOSED · DG-05 CLOSED · DG-07 CLOSED · DG-08 CLOSED · DG-06 OPEN ·
+DG-09 OPEN · DG-10 OPEN. (Supersedes the gate postures in session-log
+§7, §10 and §11 and the DECOR GR-10 note for gate posture only; DECOR
+updated this session.)
+
+**Commit:** grant-scoped paths only — the three DG-07 acts, the promoted
+pack, the retired candidate, session-log, DECOR (authoritative +
+staging), active-tranche, tranche-map, INDEX — message
+`ECOS-F-15 DG-07 lens semantics determination`. Explicitly excluded
+(awaiting the WS-B foundation-package grant): WS-B commission file,
+WS-B-1 review report, promoted DG-03/04/08 packs and their
+HISTORICAL-CANDIDATE originals, WS-B-1 deliverables, all unrelated
+untracked scratch files. Root scratch files never committed.
+
+**Next authorised activity (grant §Next Authorised Activity):**
+AUTHORITY-ECOS-F-15-WS-B-1-REVIEW-DISPOSITION-01 (disposition of the
+WS-B-1 review recommendation is reserved to the Authority); WS-B
+Foundation Package Preservation; **DG-06 Perspective Semantics
+Determination Pack**. Lens Semantics are now considered sufficiently
+determined to support future WS-C implementation planning.

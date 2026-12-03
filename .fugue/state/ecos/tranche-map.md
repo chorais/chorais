@@ -9102,6 +9102,44 @@ verbatim at `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/`
 - Thirteen standing pauses UNLIFTED; Register Revision 14 unchanged; no
   D-3 activation; ADR-0145..0150 untouched.
 
+:15-dg-07 addendum (2026-12-03): **DG-07 Lens Semantics Gate CLOSED** —
+**AUTHORITY-ECOS-F-15-DG-07-COMMISSION-01** and
+**AUTHORITY-ECOS-F-15-DG-07-DISPOSITION-01** filed verbatim at
+`.fugue/history/ECOS-ecosystem-expansion/ECOS-F/`; preservation executed
+under **AUTHORITY-ECOS-F-15-DG-07-PRESERVATION-GRANT-01** (refresh 170,
+commit `ECOS-F-15 DG-07 lens semantics determination`). The
+determination pack promoted to
+`Tranche-15-Understanding-Realisation/DG-07-lens-semantics-determination-pack.md`
+as the Authoritative Lens Semantics Baseline (ADDENDUM-02 §4 metadata);
+candidate original at
+`.fugue/work/tranche-candidates/ECOS-F-15/WS-C/` transitioned
+ACTIVE-CANDIDATE → HISTORICAL-CANDIDATE (ADDENDUM-03 §5). Adopted
+posture: DP-L1..L10 Option A — IES = Reattributed Understanding Working
+Set; accumulation-not-transformation; Lens Chain Order part of the
+deterministic definition of an Understanding Event (unordered chains
+fail closed); ADR-0123 D5 six-mode conflict model with field →
+composition → chain-order precedence; six flow types (Direct · Serial ·
+Parallel · Federated · Engram Rehydration · Hybrid — four-flow model
+superseded); five input classes (Information added per LC-3 as
+modified); Opaque/Partial/Full unpacking; Lenses consume confidence and
+never mutate confidence; Lens output never directly emits Authoritative
+Knowledge. Canonical model: **Perspective = Why · Lens = How ·
+Understanding = What Does This Mean?** Runtime invariant: *The IES is
+accumulated. The Lens Chain interprets. Understanding generates.
+Governance decides. Lattice persists.* Gate board: DG-01..05 · DG-07 ·
+DG-08 CLOSED; DG-06 · DG-09 · DG-10 OPEN. Refresh numbering disclosure:
+INDEX entry issued as refresh 170 per the grant label; the refresh-169
+WS-A-determinations preservation (commit `1efa58de`) has no INDEX log
+entry — gap disclosed losslessly, no retroactive entry fabricated.
+Correction disclosure: session-log §9/§10 "filed verbatim" claims for
+the DG-03/DG-04/DG-08 dispositions, DG-04 ADDENDUM-01 and WS-B-1 review
+act superseded — those act texts were received in-session but never
+materialised as files; filing rides the WS-B Foundation Package
+preservation grant. Next authorised activity: WS-B-1 review
+disposition (reserved to the Authority), WS-B Foundation Package
+Preservation, DG-06 Perspective Semantics Determination Pack. Lattice
+untouched (governance-only session).
+
 ---
 
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*
