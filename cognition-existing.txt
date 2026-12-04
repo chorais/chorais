@@ -1,0 +1,347 @@
+docs/design/cognition
+├── cognition-engine-determinism-charter.md
+├── cognitive-execution-contract.md
+├── cognitive-input-contract.md
+├── cognitive-memory-contract.md
+├── cognitive-persona-contract.md
+├── cognitive-replay-contract.md
+├── cognitive-response-contract.md
+├── cognitive-safety-contract.md
+├── cognitive-semantic-contract.md
+├── cognitive-tooluse-contract.md
+├── contract-hardening-plan.md
+├── delegation-boundary-design.md
+├── delegation-implementation-readiness.md
+├── execution-envelope-contract.md
+├── execution-layer-enforcement-contract.md
+├── gap-to-prompt-mapping-governance-impact.md
+├── intake.md
+├── m3-arbitration-capability-analysis.md
+├── m3-arbitration-lineage.md
+├── m3-capability-gap-register.md
+├── m3-cognition-cli-alignment.md
+├── m3-cognition-cli-reassessment.md
+├── m3-cognitive-topology-report.md
+├── m3-execution-boundary-map.md
+├── m3-experimental-substrate-classification.md
+├── m3-hybrid-lineage-feasibility.md
+├── m3-lineage-resolution.md
+├── m3-materialisation-analysis.md
+├── m3-mutation-proposals.md
+├── m3-ownership-map.md
+├── m3-provider-authority-analysis.md
+├── m3-runtime-attachment-map.md
+├── m3-state-of-the-union.md
+├── m3-superseding-decision-draft.md
+├── persona-behavioural-invariants.md
+├── runtime-enforcement-flow-failure-modes.md
+├── safety-lattice-contract.md
+├── state-of-the-union.md
+├── tool-invocation-behavioural-contract.md
+└── verify.md
+cognition
+├── __init__.py
+├── __pycache__
+├── adapter
+│   ├── __pycache__
+│   └── provider_adapter.py
+├── analysis
+│   ├── __pycache__
+│   ├── contract_consistency_checker.py
+│   └── placeholder_gap_detector.py
+├── behaviour
+│   ├── __pycache__
+│   └── engine.py
+├── cli
+│   ├── __init__.py
+│   ├── __main__.py
+│   ├── __pycache__
+│   ├── main.py
+│   └── resolve.py
+├── cluster
+│   ├── __init__.py
+│   ├── __pycache__
+│   └── model.py
+├── consensus
+│   ├── __init__.py
+│   ├── __pycache__
+│   └── engine.py
+├── contracts
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── contract_compatibility.py
+│   ├── contract_diff.py
+│   ├── contract_evolution_guard.py
+│   ├── contract_runtime_integration.py
+│   └── contract_version.py
+├── crc
+│   ├── __pycache__
+│   ├── crc_assembler.py
+│   ├── execution_wrapper.py
+│   └── replay_envelope.py
+├── debugger
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── adapter.py
+│   ├── bridge.py
+│   └── cli.py
+├── e2e_envelope
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── ece_builder.py
+│   ├── ece_runtime_integration.py
+│   ├── ece_schema.py
+│   ├── ece_serializer.py
+│   └── ece_validator.py
+├── engine
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── contracts.py
+│   ├── exceptions.py
+│   ├── orchestrator.py
+│   └── runtime.py
+├── epistemic_ops
+│   ├── __init__.py
+│   ├── __pycache__
+│   └── engine.py
+├── execution_integration.py
+├── fault_injection
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── fim_failure_classifier.py
+│   ├── fim_fault_engine.py
+│   ├── fim_fault_matrix.py
+│   ├── fim_fault_vectors.py
+│   └── fim_runtime_integration.py
+├── final_verification
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── fvc_certification_bundle.py
+│   ├── fvc_failure_classifier.py
+│   ├── fvc_matrix.py
+│   ├── fvc_runtime_integration.py
+│   └── fvc_verification_engine.py
+├── governance
+│   ├── __init__.py
+│   ├── __pycache__
+│   └── arbiter.py
+├── hooks
+│   ├── __init__.py
+│   ├── __pycache__
+│   └── runtime.py
+├── invariants
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── invariant_base.py
+│   ├── invariant_runtime_integration.py
+│   ├── memory_invariants.py
+│   ├── persona_invariants.py
+│   ├── provider_invariants.py
+│   ├── query_invariants.py
+│   ├── replay_invariants.py
+│   ├── safety_invariants.py
+│   └── tool_invariants.py
+├── invocation
+│   ├── __pycache__
+│   └── provider_invoker.py
+├── io
+│   ├── __pycache__
+│   └── validator.py
+├── memory
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── manager.py
+│   ├── memory_compliance_tags.py
+│   ├── memory_extraction_scoping.py
+│   ├── memory_item_schema.py
+│   ├── memory_runtime_integration.py
+│   └── memory_visibility_enforcer.py
+├── metadata
+│   ├── __init__.py
+│   ├── __pycache__
+│   └── engine.py
+├── normalisation
+│   ├── __pycache__
+│   └── provider_normaliser.py
+├── persona
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── model.py
+│   ├── persona_state_audit.py
+│   ├── persona_state_conflict.py
+│   ├── persona_state_manager.py
+│   ├── persona_state_mutation.py
+│   └── persona_state_snapshot.py
+├── pipeline_invariants
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── pipeline_invariant_engine.py
+│   ├── pipeline_invariant_graph.py
+│   ├── pipeline_invariant_runtime_integration.py
+│   └── pipeline_violation_envelope.py
+├── prompt_builder
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── cluster.py
+│   └── persona.py
+├── provider
+│   ├── __pycache__
+│   ├── azure.py
+│   ├── base.py
+│   ├── claude.py
+│   ├── dispatcher.py
+│   ├── error_classifier.py
+│   ├── error_drift.py
+│   ├── error_envelope.py
+│   ├── error_mapping.py
+│   ├── error_retry.py
+│   ├── gemini.py
+│   ├── local.py
+│   ├── ollama.py
+│   ├── openai.py
+│   ├── render.py
+│   ├── truncation.py
+│   └── vllm.py
+├── provider_certification
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── mpdc_certification_engine.py
+│   ├── mpdc_failure_classifier.py
+│   ├── mpdc_provider_matrix.py
+│   ├── mpdc_provider_profiles.py
+│   └── mpdc_runtime_integration.py
+├── query
+│   ├── __pycache__
+│   ├── query_hash.py
+│   ├── query_normalizer.py
+│   ├── query_parameters.py
+│   ├── query_runtime_integration.py
+│   └── query_validator.py
+├── registry
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── chord_adapter.py
+│   └── resolve.py
+├── renderer
+│   ├── __pycache__
+│   ├── json_renderer.py
+│   └── text_renderer.py
+├── replay
+│   ├── __pycache__
+│   ├── replay_classifier.py
+│   ├── replay_drift.py
+│   ├── replay_envelope.py
+│   ├── replay_runtime_integration.py
+│   └── replay_validator.py
+├── router
+│   ├── __pycache__
+│   └── provider_router.py
+├── runtime_orchestration
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── dre_failure_handler.py
+│   ├── dre_router.py
+│   ├── dre_routing_context.py
+│   ├── dre_routing_graph.py
+│   ├── dre_routing_rules.py
+│   ├── dre_runtime_integration.py
+│   ├── ele_drift_detector.py
+│   ├── ele_failure_handler.py
+│   ├── ele_loop_engine.py
+│   ├── ele_loop_model.py
+│   ├── ele_loop_state.py
+│   ├── ele_runtime_integration.py
+│   ├── emm_failure_handler.py
+│   ├── emm_mode_enforcer.py
+│   ├── emm_mode_model.py
+│   ├── emm_mode_selector.py
+│   ├── emm_runtime_integration.py
+│   ├── mes_failure_handler.py
+│   ├── mes_runtime_integration.py
+│   ├── mes_schedule_graph.py
+│   ├── mes_scheduler.py
+│   ├── mes_stage_model.py
+│   ├── ode_determinism_engine.py
+│   ├── ode_determinism_model.py
+│   ├── ode_drift_quantifier.py
+│   ├── ode_failure_handler.py
+│   ├── ode_invariant_engine.py
+│   ├── ode_runtime_integration.py
+│   ├── ovc2_certification_bundle.py
+│   ├── ovc2_failure_classifier.py
+│   ├── ovc2_matrix.py
+│   ├── ovc2_regression_detector.py
+│   ├── ovc2_runtime_integration.py
+│   ├── ovc2_verification_engine.py
+│   ├── ovc_certification_bundle.py
+│   ├── ovc_failure_classifier.py
+│   ├── ovc_matrix.py
+│   ├── ovc_runtime_integration.py
+│   ├── ovc_verification_engine.py
+│   ├── rol_execution_context.py
+│   ├── rol_execution_graph.py
+│   ├── rol_failure_handler.py
+│   ├── rol_orchestrator.py
+│   ├── rol_runtime_integration.py
+│   └── rol_scheduler.py
+├── signals
+│   ├── __init__.py
+│   └── __pycache__
+├── simulation
+│   ├── __init__.py
+│   ├── __main__.py
+│   ├── __pycache__
+│   ├── cli.py
+│   ├── cluster_simulator.py
+│   ├── evaluator.py
+│   ├── metrics.py
+│   └── persona_scoring.py
+├── stress_tests
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── dst_cycle_runner.py
+│   ├── dst_drift_analyzer.py
+│   ├── dst_failure_classifier.py
+│   ├── dst_runtime_integration.py
+│   └── dst_scenario_matrix.py
+├── tooling
+│   ├── __pycache__
+│   ├── tool_result_classifier.py
+│   ├── tool_result_envelope.py
+│   ├── tool_result_memory.py
+│   ├── tool_result_replay.py
+│   └── tool_result_safety.py
+├── tools
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── benchmark.py
+│   ├── debug_personas.py
+│   └── trace_viewer.py
+├── trace
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── engine.py
+│   └── model.py
+├── ui
+│   ├── __init__.py
+│   ├── __main__.py
+│   ├── __pycache__
+│   ├── cli.py
+│   ├── cluster_viewer.py
+│   ├── persona_viewer.py
+│   ├── trace_timeline.py
+│   └── tui.py
+├── validator
+│   ├── __init__.py
+│   ├── __pycache__
+│   └── crc_validator.py
+├── verification
+│   ├── __init__.py
+│   ├── __pycache__
+│   ├── runner.py
+│   └── session_log.py
+└── weights
+    ├── __pycache__
+    └── engine.py
+
+89 directories, 256 files

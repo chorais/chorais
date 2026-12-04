@@ -1,0 +1,457 @@
+{
+  "artifacts": {
+    "effective_ir": {
+      "allow": {
+        "patterns": {}
+      },
+      "artifact_graph": {
+        "assemblies": [
+          "SkyAnswer@1.0"
+        ],
+        "choruses": [
+          "SkyExplanation@1.0"
+        ],
+        "clusters": [],
+        "personas": [
+          "Researcher@1.0"
+        ]
+      },
+      "deny": {
+        "patterns": {}
+      },
+      "entry_stage": null,
+      "governance_envelope": {
+        "behavioral": {},
+        "compatibility": {
+          "postures": {
+            "items": [
+              {
+                "value": "chorais@1.0.0"
+              }
+            ]
+          }
+        },
+        "ethics": {},
+        "forensics": {},
+        "governance": {},
+        "identity": {},
+        "lifecycle": {},
+        "metadata": {},
+        "posture_ref": null,
+        "profiles": [
+          "chorais@1.0"
+        ]
+      },
+      "ingress": {
+        "entries": {}
+      },
+      "memory": {
+        "values": {
+          "sky_answer": {
+            "entries": {
+              "scope": {
+                "value": "session"
+              },
+              "writable": {
+                "value": true
+              }
+            }
+          }
+        }
+      },
+      "metadata": {},
+      "name": "SkyRun",
+      "providers": {
+        "values": {
+          "ollama": {
+            "entries": {
+              "backend": {
+                "value": "ollama"
+              },
+              "model": {
+                "value": "llama3"
+              }
+            }
+          }
+        }
+      },
+      "registry": {
+        "entries": {}
+      },
+      "resources": {
+        "categories": {}
+      },
+      "run": {
+        "name": "SkyExplanation",
+        "version": "1.0"
+      },
+      "safety": {
+        "values": {}
+      },
+      "stages": {},
+      "uses": [],
+      "version": "1.0.0"
+    },
+    "ir": {
+      "assemblies": {
+        "SkyAnswer@1.0": {
+          "compatibility": {},
+          "description": "Ask one Ollama-backed persona why the sky is blue",
+          "governance": {},
+          "graph": {
+            "directives": [],
+            "edges": [],
+            "error_routes": [],
+            "event_routes": [],
+            "nodes": {
+              "ask_ollama": {
+                "args": {
+                  "prompt": {
+                    "value": "Why is the sky blue?"
+                  }
+                },
+                "execution": {},
+                "generic_blocks": {},
+                "hooks": {},
+                "id": "ask_ollama",
+                "memory": {},
+                "models": {
+                  "primary": {
+                    "value": "llama3"
+                  }
+                },
+                "providers": {
+                  "primary": {
+                    "value": "ollama"
+                  }
+                },
+                "routing": {},
+                "signals": {},
+                "using": "explainer"
+              }
+            }
+          },
+          "hooks": {},
+          "identity": {},
+          "inputs": {},
+          "memory": {},
+          "metadata": {},
+          "name": "SkyAnswer",
+          "nodes": {
+            "ask_ollama": {
+              "args": {
+                "prompt": {
+                  "value": "Why is the sky blue?"
+                }
+              },
+              "execution": {},
+              "generic_blocks": {},
+              "hooks": {},
+              "id": "ask_ollama",
+              "memory": {},
+              "models": {
+                "primary": {
+                  "value": "llama3"
+                }
+              },
+              "providers": {
+                "primary": {
+                  "value": "ollama"
+                }
+              },
+              "routing": {},
+              "signals": {},
+              "using": "explainer"
+            }
+          },
+          "outputs": {
+            "sky_answer": {
+              "parts": [
+                {
+                  "filters": [],
+                  "format": null,
+                  "reference": {
+                    "path": [
+                      "ask_ollama",
+                      "output",
+                      "response"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "overrides": [],
+          "profile": null,
+          "profile_refs": [],
+          "signals": {},
+          "uses": [
+            {
+              "alias": "explainer",
+              "kind": "persona",
+              "name": "Researcher",
+              "version": "1.0"
+            }
+          ],
+          "version": "1.0"
+        }
+      },
+      "choruses": {
+        "SkyExplanation@1.0": {
+          "assemblies": {
+            "main": {
+              "alias": "main",
+              "name": "SkyAnswer",
+              "version": "1.0"
+            }
+          },
+          "compatibility": {},
+          "execution": null,
+          "governance": {},
+          "identity": {},
+          "memory": null,
+          "metadata": null,
+          "name": "SkyExplanation",
+          "profile_refs": [],
+          "providers": {
+            "values": {
+              "ollama": {
+                "entries": {
+                  "backend": {
+                    "value": "ollama"
+                  },
+                  "model": {
+                    "value": "llama3.1:8b"
+                  }
+                }
+              }
+            }
+          },
+          "routing": null,
+          "safety": null,
+          "uses": [],
+          "version": "1.0"
+        }
+      },
+      "clusters": {},
+      "expansions": {},
+      "personas": {
+        "Researcher@1.0": {
+          "cognition": {
+            "description": {
+              "value": "Clear, concise scientific explainer with a friendly tone"
+            },
+            "reasoning_modality": {
+              "value": "deductive"
+            },
+            "temperament": {
+              "entries": {
+                "clarity": {
+                  "value": "high"
+                },
+                "conciseness": {
+                  "value": "high"
+                },
+                "tone": {
+                  "value": "friendly"
+                }
+              }
+            }
+          },
+          "compatibility": {},
+          "config": {},
+          "governance": {},
+          "identity": {},
+          "name": "Researcher",
+          "profile": null,
+          "profile_refs": [],
+          "version": "1.0"
+        }
+      },
+      "postures": {},
+      "profiles": {
+        "chorais@1.0": {
+          "compatibility": {
+            "postures": {
+              "items": [
+                {
+                  "value": "chorais@1.0.0"
+                }
+              ]
+            }
+          },
+          "governance": {},
+          "identity": {},
+          "metadata": {
+            "posture": {
+              "value": "chorais@1.0.0"
+            }
+          },
+          "name": "chorais",
+          "posture": null,
+          "version": "1.0"
+        }
+      },
+      "scenas": {
+        "SkyRun@1.0.0": {
+          "allow": {
+            "patterns": {}
+          },
+          "block_presence": {
+            "allow": "implicit",
+            "compatibility": "implicit",
+            "deny": "implicit",
+            "governance": "implicit",
+            "identity": "implicit",
+            "ingress": "implicit",
+            "memory": "explicit",
+            "metadata": "implicit",
+            "providers": "explicit",
+            "registry": "implicit",
+            "resources": "implicit",
+            "run": "explicit",
+            "safety": "implicit",
+            "uses": "implicit"
+          },
+          "compatibility": {},
+          "deny": {
+            "patterns": {}
+          },
+          "entry_stage": null,
+          "governance": {},
+          "identity": {},
+          "implicit_entry": false,
+          "ingress": {
+            "entries": {}
+          },
+          "memory": {
+            "values": {
+              "sky_answer": {
+                "entries": {
+                  "scope": {
+                    "value": "session"
+                  },
+                  "writable": {
+                    "value": true
+                  }
+                }
+              }
+            }
+          },
+          "metadata": {
+            "values": {}
+          },
+          "name": "SkyRun",
+          "profile_refs": [],
+          "providers": {
+            "values": {
+              "ollama": {
+                "entries": {
+                  "backend": {
+                    "value": "ollama"
+                  },
+                  "model": {
+                    "value": "llama3"
+                  }
+                }
+              }
+            }
+          },
+          "registry": {
+            "entries": {}
+          },
+          "resources": {
+            "categories": {}
+          },
+          "run": {
+            "name": "SkyExplanation",
+            "version": "1.0"
+          },
+          "safety": {
+            "values": {}
+          },
+          "stages": {},
+          "uses": [],
+          "version": "1.0.0"
+        }
+      }
+    },
+    "scena": {
+      "errors": [
+        {
+          "code": "SCENA_METADATA_SCHEMA_NOT_FOUND",
+          "details": {
+            "category": "metadata",
+            "group": "metadata",
+            "semantic_path": "scena.metadata"
+          },
+          "message": "Scena metadata schema was not found",
+          "severity": "error"
+        }
+      ],
+      "hash": "8193c2d1e4fda447c390e276793a66b603206966c46c23652b39609c19a3d78e",
+      "metadata": {
+        "errors": [],
+        "schema": null,
+        "values": {}
+      },
+      "name": "SkyRun",
+      "scena_id": "",
+      "schema_version": "1.0.0",
+      "stages": [],
+      "trace": [
+        {
+          "details": {
+            "ast_path": null,
+            "expansion_name": null,
+            "final_keys": [],
+            "from_path": null,
+            "group": "metadata",
+            "origin": null,
+            "overlay_name": null,
+            "semantic_context": {
+              "entity": "scena",
+              "metadata_keys": [],
+              "name": "SkyRun"
+            },
+            "sources": [],
+            "target_path": "scena.metadata",
+            "target_stage": null,
+            "to_path": null
+          },
+          "event": "metadata_resolution",
+          "stage_id": "stage_unknown",
+          "timestamp": "1970-01-01T00:00:00.000Z"
+        }
+      ],
+      "transitions": [],
+      "version": {
+        "major": 1,
+        "minor": 0,
+        "patch": 0
+      }
+    }
+  },
+  "command": "explain",
+  "file": "$HOME/dev/chorais/tests/fixtures/breakthrough/sky_blue.chord",
+  "stages": {
+    "effective_ir_adapter": {
+      "scena_key": "SkyRun@1.0.0",
+      "status": "ok"
+    },
+    "ir_adapter": {
+      "chorus_count": 1,
+      "scena_count": 1,
+      "status": "ok"
+    },
+    "load": {
+      "status": "ok",
+      "stdlib_records": 21
+    },
+    "scena_adapter": {
+      "scena_name": "SkyRun",
+      "stage_count": 0,
+      "status": "ok"
+    }
+  }
+}
