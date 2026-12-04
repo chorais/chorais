@@ -1443,3 +1443,911 @@ explicit grant.
 then accelerated **WS-C / WS-D implementation** against the now-
 complete Understanding Runtime contract (WS-B-4 Understanding Event
 Materialisation blocks Perspective Execution).
+
+## 21. WS-B-4 Understanding Event Materialisation Commission Received (2 acts filed) · First Implementation Workstream Commissioned
+
+**AUTHORITY-ECOS-F-15-WS-B-4-COMMISSION-01** received and filed
+verbatim at `ECOS-F/`, together with ADDENDUM-01 (Implementation
+Deliverables, Milestones and Sign-Off Criteria), also filed verbatim.
+The Authority commissions **WS-B-4 — Understanding Event
+Materialisation**, the **first implementation workstream that
+directly materialises the Understanding Layer**: transform the
+ratified Understanding Event doctrine (DG-03 DP-UE-A..G · DG-08
+DP-ID-A..H · DG-10 RS-2/RS-12) into a persisted, replayable, auditable
+execution artefact — **No Understanding Event = No Understanding
+Runtime · No Understanding Event = No Engram (DP-UE-F)**. Dependency
+gates all CLOSED and binding: DG-03 (DP-UE-A..G) · DG-08 (DP-ID-A..H)
+· DG-01 (Understanding Confidence carriage, confidence authority
+rules) · DG-04 (identity-by-containment candidate construction) ·
+DG-10 (runtime execution contract). Scope: Event persistence ·
+identity · attribution · replay support · signal carriage (DP-UE-C ·
+SIG-12 — no signal taxonomy changes) · confidence carriage (DP-UE-D:
+Event copy authoritative · Engram Candidate copy consumptive) ·
+completion boundary (RS-12, immutable-completion rule) · placeholder
+retirement (DP-UE-E/F — retire `fa-understanding-event-000` from
+active execution paths). Deliverables D1..D7 (Contract · Persistence ·
+Signal Carriage · Confidence Carriage · Completion Boundary · Replay
+Foundation · Placeholder Retirement); risks R-B4-1..R-B4-5
+(contract drift · hidden mutation · confidence duplication drift ·
+replay incompleteness · placeholder persistence) each with mandated
+mitigation; acceptance tests RAT-B4-1..7.
+
+**ADDENDUM-01 milestone discipline adopted:** Contract First ·
+Implementation Second · Verification Third · Acceptance Fourth.
+Implementation deliverables IMP-D1..D7; milestone plan **M-B4-1
+Contract Complete → M-B4-2 Persistence Complete → M-B4-3 Signal and
+Confidence Complete → M-B4-4 Completion Boundary Complete → M-B4-5
+Replay Complete → M-B4-6 Runtime Cutover Complete**, each with a
+named Authority Output (Milestone Receipt · Persistence Verification
+· Signal/Confidence Verification · Boundary Verification · Replay
+Readiness Verification · Cutover Verification); workstream E2E tests
+B4-E2E-1..7; Technical / Runtime / Governance sign-off criteria; the
+**Authority Acceptance Gate** — WS-B-4 may only be marked COMPLETE ·
+ACCEPTED when M-B4-1..6, B4-E2E-1..7 and all sign-off criteria are
+satisfied. Implementation proceeds **milestone-by-milestone with
+explicit verification and acceptance evidence**, not as a single
+monolithic delivery.
+
+**Authority intent recorded:** No redesign · No rediscovery · No
+semantic reinterpretation — WS-B-4 faithfully implements DG-03 ·
+DG-08 · DG-10 and produces the first operational Understanding Event
+capability upon which all later F:15 implementation depends.
+
+Filing UNCOMMITTED — rides the next preservation grant
+(commission-filing precedent). Next authorised activity: **WS-B-4
+implementation begins at M-B4-1 (IMP-D1 — Understanding Event
+Contract Realisation: FA-UNDERSTANDING-EVENT contract fields,
+validation and construction helpers, contract-first per R-B4-1)**,
+grounded in the existing codebase; each milestone closes with its
+Authority Output for review before the next opens.
+
+## 22. WS-B-4 M-B4-1 EXECUTED — Contract Amendment Applied · Register Regenerated · IMP-D1 Contract Realisation Complete (UNCOMMITTED)
+
+**Authority contract direction received and filed** verbatim at
+`ECOS-F/AUTHORITY-ECOS-F-15-WS-B-4-CONTRACT-DIRECTION.md` (no Act ID
+issued by the Authority — provenance header records exactly that, none
+invented). Two determinations executed as directed:
+
+- **Q1 — Signal Carriage & Understanding Confidence carriage: PROCEED
+  NOW.** The FA-UNDERSTANDING-EVENT contract amendment was completed at
+  M-B4-1, before any implementation helpers, builders or persistence
+  code — preserving the F:14/F:15 discipline Authority → Contract →
+  Generated Types → Implementation → Tests.
+- **Q2 — generation status: `generation: active` WINS.** Reconciled by
+  register maintenance (family-header reconciliation comment +
+  `deferral_note` reconciliation appended); the deferred posture
+  remains historically true and is no longer current (DP-UE-G=A,
+  non-destructive, no history rewriting).
+
+**Contract amendment (five additive edits to
+`contracts/families/fa-knowledge.yaml`, FA-UNDERSTANDING-EVENT):**
+
+1. **Signal Carriage** field (DP-UE-C=A; SIG-12 structural-gap routing,
+   not a taxonomy change, DG-05 SIG-1..12; SIG-11 content governance —
+   IA-05 + ACA-09 D-2; never Metadata, ADR-0140 D-2) —
+   `Sequence/StructuredRecord, zero-or-more, required: true`, positioned
+   between External Context and Input State Reference.
+2. **Understanding Confidence** field (DP-UE-D=C — Event copy
+   authoritative, Engram Candidate copy consumptive, construction-time
+   copy per D1 DP-E; RS-10 → RS-12 write; INV-5) —
+   `ConfidenceValue, zero-or-one, required: true`, positioned between
+   Candidate Outputs and Determinism Profile; exactly one where the
+   Event completed with a materialised Understanding Result, absent
+   where execution aborted/failed before a result (RS-9 Confidence
+   Failure posture — absence is doctrinally possible, hence zero-or-one,
+   mirroring Output Engram's absent-under-Abort precedent).
+3. **Lens Chain value_rule additive clarification** — provenance carries
+   execution ordering, versions, composition modes **and the declared
+   flow type** (DG-07 DP-L5 six-type set, declared never inferred —
+   D5.2; DG-10 D4). **No new top-level Flow Type field** — DP-UE-A=A
+   permits amendments only for the two routed gaps; flow type rides in
+   Lens Chain provenance. Flagged for Authority ratification (finding
+   F-MB41-C below).
+4. Family-header generation reconciliation comment (Q2).
+5. `deferral_note` reconciliation appended (Q2).
+
+**Regeneration executed:** `go run ./cmd/registergen` — generated
+contract layer, 14 `fa-understanding-event` fixtures and the generated
+contract documentation all updated mechanically; verify gate **PASS**
+(byte-stable); FA-ASSERTION fixtures untouched (WP-04 byte-stability
+holds). Generated struct gains `SignalCarriage []map[string]any` and
+`UnderstandingConfidence string` in contract field order.
+
+**WS-B-4-IMP-D1 — Understanding Event Contract Realisation —
+implemented** at `internal/understandingevent/` (lattice repo):
+
+- `event.go` — package doctrine doc (DP-UE-A..G · DP-ID-A..H · DP-L5/
+  D5.2 · RS-2/RS-12; milestone-scope exclusions M-B4-2..6 disclosed);
+  `FA-UNDERSTANDING-EVENT` class constant; closed 7-state lifecycle set
+  (ADR-0123 D-8); closed six-type flow-type set (DG-07 DP-L5);
+  `PlaceholderIdentity` retirement constant (DP-UE-E/F); mechanical
+  envelope render/decode (ET-1 typed refusals, closed envelope keys);
+  thin `ValidateDocument` over the generated layer-1 validator (ADR-0140
+  D-5: Schema != Governance — nothing added, nothing removed).
+- `construct.go` — construction surface: `Attribution` (DP-ID-E four
+  roles, no anonymous execution), `LensEntry` (declared per-stage
+  flow-type carriage per D5.2, composition mode carried only where
+  declared), `NewEvent` (identity by declaration DP-ID-A, placeholder
+  refused, full 21-field admission shape, Created lifecycle), builder
+  functions for every contract field (signals pass through uninterpreted
+  — no invented signal shape, M-B4-3 owns carriage behaviour), and
+  `ValidateConstruction` (construction-level contract floor; never a
+  substitute for the generated layer-1 validator).
+- `event_test.go` — stdlib-only tests mirroring the understanding-path
+  posture: amended contract definitions (field count 21, amendment
+  positions, flow-type clarification text, closed vocabularies,
+  generation reconciliation, canonical identity derivation);
+  regenerated-fixture carriage (positive fixtures accepted, negative
+  fixtures rejected by contracted rule — 12 `fa-understanding-event`
+  negative fixtures); construction round-trip through the envelope;
+  19-subtest construction-floor table (every defect ET-1 typed,
+  fail-closed); vocabulary membership; typed decode refusals; and the
+  pinned fidelity-gap test (below).
+
+**Verification:** `go build ./...` clean; `go test ./...` **all green**
+across the full Lattice suite — including the F:13:2 structural-absence
+gate (AB-1..AB-4) after one execution-time correction recorded below.
+
+**Disclosed findings for Authority disposition (M-B4-1 receipt):**
+
+- **F-MB41-A — singular-RecordReference derivation gap.** The generated
+  Go carriage for the two singular zero-or-one RecordReference fields
+  (Driving Perspective, Output Engram) is the scalar-string derivation
+  (`internal/registergen` GoType maps singular RecordReference to
+  string): no struct-rendered event envelope passes layer-1 validation
+  (E-REF-TYPING) while the gap stands. The gap is **pinned by test**
+  (`TestDisclosedFidelityGapPinned`), clearly commented as evidencing a
+  known gap, not intended behaviour. The minimal derivation repair
+  (structured/pointer reference carriage) was evaluated and **breaks
+  the certified reeval TriggerOrigin string carriage** (internal/reeval
+  REQ-9-08 replay pinning; 7 compile errors), so the repair is an
+  **Authority-dispositioned item**, recommended as an M-B4-2
+  prerequisite decision. Until dispositioned, document-level validation
+  consumes the generated fixtures and the register; construction
+  validation is construction-level only.
+- **F-MB41-B — zero-or-one scalar null absence.** The generated layer-1
+  validator is cardinality-blind for required scalars (present +
+  non-empty), so the `UnderstandingConfidence string` carriage cannot
+  express explicit null absence: an Event that failed before a result
+  (RS-9 Confidence Failure — UC doctrinally absent) cannot be rendered
+  as a layer-1-valid document either. Same derivation-family concern as
+  F-MB41-A; grouped for the same Authority disposition.
+- **F-MB41-C — Flow Type placement.** Declared flow type rides in Lens
+  Chain provenance (no new top-level field) under the DP-UE-A=A
+  amendment constraint; recorded here for ratification.
+- **F-MB41-D — flow-type vocabulary value-only carriage.** Execution
+  finding: the DG-07 DP-L5 flow-type vocabulary **cannot be carried as
+  Go identifiers** — the F:13:2 structural-absence gate (ADR-0150
+  LD-3.1, check AB-3) excludes the `federat` stem from realised
+  identifiers, and the Federated flow type (a DG-07 lens-composition
+  flow, not the excluded F:12 federation plane) trips it. The vocabulary
+  is therefore carried as **declared string values only** (`FlowTypes()`
+  / `IsFlowType()`), uniformly — no per-type constants (a partial
+  constant set would be an inconsistent half-posture). Initial attempt
+  with a `FlowFederated` constant was tripped by the gate and corrected
+  at execution; posture disclosed here for ratification.
+
+**Milestone posture:** M-B4-1 closes with this receipt as its Authority
+Output. Persistence (M-B4-2), signal/confidence carriage behaviour
+(M-B4-3), completion boundary (M-B4-4), replay foundation (M-B4-5) and
+runtime cutover (M-B4-6) remain deliberately unstarted; the
+`craft.go` placeholder (`fa-understanding-event-000`) is untouched
+(M-B4-6 cutover target).
+
+Filing UNCOMMITTED — rides the next preservation grant. Next
+authorised activity: **Authority disposition of F-MB41-A/B
+(derivation repair as M-B4-2 prerequisite) · ratification of
+F-MB41-C/D**, then **M-B4-2 Persistence Complete (IMP-D2)** per the
+ADDENDUM-01 milestone plan.
+
+## 23. WS-B-4 M-B4-1 DISPOSITIONED — PASS WITH CONDITIONS · M-B4-2 Entry AUTHORISED · ADDENDUM-02 Received (2 acts filed) (UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-4-M-B4-1-DISPOSITION-01** received and
+filed verbatim at `ECOS-F/`. Disposition: **M-B4-1 PASS WITH
+CONDITIONS — COMPLETE**, progression to **M-B4-2 Persistence
+Complete AUTHORISED**. Finding dispositions: **F-MB41-A**
+(RecordReference typing gap, MODERATE) — CARRIED FORWARD, fidelity
+loss accepted, **no workaround authorised**; resolution path fixed as
+**M-B4-2 prerequisite review → Register/contract correction →
+Regeneration → Retest**; the pinned test shall remain active.
+**F-MB41-B** (Understanding Confidence nullability, MODERATE) —
+CARRIED FORWARD; the Authority determines Understanding Confidence
+must represent **Present · Absent · Unknown** — a mandatory value
+would contradict RS-9 Provider Failure · RO-4 Failed Replay · Partial
+Runtime Outcomes; the contract shall support explicit absence;
+**implementation proposal shall return during M-B4-2**.
+**F-MB41-C** (flow-type placement, MINOR) — **RATIFIED**: flow type
+as provenance carried through Lens Chain execution metadata,
+consistent with DG-07 · DG-10 · replay provenance. **F-MB41-D**
+(federated vocabulary alignment, INFORMATIONAL) — **ACCEPTED**,
+consistent with ADR-0150 · AB-3 · Authorised-Absent Federation
+posture; no further action. Authority determination: contract
+baseline exists · signal carriage exists · Understanding Confidence
+carriage exists · placeholder retirement path exists · generation
+status reconciled — **WS-B-4 is Implementation Ready**. Carried
+findings F-MB41-A/F-MB41-B **must be reviewed before acceptance of
+M-B4-2**. Authority observation: the first F:15 implementation
+milestone moving the Understanding Layer from **Doctrine** to
+**Executable Contract** — the next major concern is maintaining
+**contract fidelity** as persistence, replay and event lineage become
+real implementation.
+
+**AUTHORITY-ECOS-F-15-WS-B-4-COMMISSION-01 ADDENDUM-02** (M-B4-2
+Persistence Complete) received and filed verbatim at `ECOS-F/`. The
+milestone transforms the completed contract into a fully persisted
+runtime artefact — **Contract → Persistence → Resolution → Replay
+Readiness** — introducing no new semantics, fields or lifecycle rules
+(all fixed by DG-03 · DG-08 · DG-10). Checklist: Persist · Resolve ·
+Query · Enumerate · Reload FA-UNDERSTANDING-EVENT with **Filesystem ·
+SQLite · PostgreSQL provider coverage** producing **Equivalent Event
+Behaviour**; signal carriage persisted/reloaded/replayable with
+lineage intact; confidence persisted/reloadable with the Event copy
+remaining authoritative; full attribution and replay-input
+persistence; **Replay Readiness — Event load sufficient for replay,
+no external reconstruction required, the Event acts as replay
+anchor**; placeholder prohibited with runtime assertions and
+regression tests enforcing prohibition. **§3 Explicit Absence Model
+(ACM-1..ACM-6, Authority clarification expanding DP-UE-D):**
+Understanding Confidence is represented as **Present · Absent**
+before any future maturity models; the canonical persistence model
+supports Present and Absent **without coercion**; prohibited: null
+replacement by 0.0 / 1.0 / defaults, silent confidence fabrication;
+**0.0 = confidence exists and is extremely low · Absent = no
+confidence judgement exists — distinct states**; replay preserves
+Present/Absent exactly and must never infer confidence; events
+created through Provider Failure · Partial Understanding · Confidence
+Failure may legitimately carry UC Absent provided all DG-10
+provenance remains complete. Acceptance tests **RAT-B4-2-1..10**
+(persist · reload · signal persistence · confidence persistence ·
+confidence-absence persistence · provider equivalence · replay input
+completeness · placeholder refusal · attribution completeness ·
+round-trip fidelity with no contract information lost); sign-off
+criteria Technical/Runtime/Governance; the Authority Acceptance Gate
+requires all checklist items, all RAT-B4-2-* tests, all sign-off
+criteria **and no unresolved persistence fidelity gaps left
+unreviewed**.
+
+Filing UNCOMMITTED — rides the next preservation grant. Next
+authorised activity: **WS-B-4 M-B4-2 begins with the F-MB41-A/B
+prerequisite review** (register/contract correction → regeneration →
+retest per the disposition resolution path), then the persistence
+layer (IMP-D2) across the three certified providers with the
+Explicit Absence Model honoured.
+
+## 24. WS-B-4 PREREQUISITE DISPOSITIONED (OPTION B APPROVED) · Prerequisite Repair Executed · M-B4-2 Persistence Complete IMPLEMENTED (UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-4-PREREQUISITE-DISPOSITION-01** received
+and filed verbatim at `ECOS-F/`. Disposition: **OPTION B —
+Cardinality-Scoped Repair APPROVED**; the broader Option A alignment
+is **explicitly rejected for WS-B-4** and recorded as
+**F15-FC-REF-01** (Full Reference-Carriage Alignment) — no work
+toward it authorised during WS-B-4. Determinations: **F-MB41-A
+RESOLVED** — singular RecordReference → `*RecordReference` ONLY for
+non-ExactlyOne cardinalities; ExactlyOne retains the canonical
+string carriage for all operational replay, lifecycle and
+re-evaluation paths; **F-MB41-B RESOLVED** — Explicit Absence Model
+approved exactly as proposed (Present and Absent valid states;
+`0.0` = confidence exists and is extremely low · Absent = no
+confidence judgement exists; validator rule Non-ExactlyOne scalar +
+explicit null = Valid, Non-ExactlyOne StructuredRecord + explicit
+null = Valid, ExactlyOne + null = Invalid; replay rule Absent
+replays as Absent with no invention, coercion or defaulting).
+Approved implementation sequence: registergen model repair →
+validator explicit-absence → registergen → verify gate →
+constructor updates → positive round-trip tests → M-B4-2
+persistence implementation — **no deviation authorised**. Constraint
+**PR-1 Reference-Carriage Preservation** added: canonical digest
+input, replay identity, REQ-9-08 obligations and idempotency
+semantics preserved for all ExactlyOne reference fields; no
+optimisation may weaken replay guarantees.
+
+**Prerequisite repair executed per the approved sequence** at
+lattice `internal/registergen/`: `model.go` — singular
+RecordReference non-exactly-one derives `*RecordReference`;
+`ConfidenceValue` zero-or-one derives `*string` (UC is the
+register's only zero-or-one ConfidenceValue; nullable carriage is
+required because a zero-value string renders `""`, an invalid empty
+scalar — the ACM-2 null carriage). Exactly-one derivation untouched
+(PR-1). `generate.go` validator template — explicit-null node valid
+for non-ExactlyOne scalars and StructuredRecord/Metadata carriage;
+ExactlyOne keeps null rejection. **Regeneration executed**
+(`go run ./cmd/registergen`): verify gate **PASS** (byte-stable, no
+fixture churn). Constructor updates in
+`internal/understandingevent/construct.go`:
+`WithDrivingPerspective`/`WithOutputEngram` now typed-target
+(`*gen.RecordReference`, ET-1 refusals FA-PERSPECTIVE/FA-ENGRAM);
+`WithUnderstandingConfidence` sets `*string`, refuses empty (ACM-3);
+`ValidateConstruction` — nil UC = Absent, typed-target floor checks;
+**`WithReplayMetadataNonEmpty` added** (ET-1 on empty while finding
+F-MB42-A stands). Positive round-trip tests: the pinned fidelity-gap
+test replaced by **`TestStructRenderedEnvelopeValidates`** (carried
+references validate and round-trip; explicit-None/absent-UC renders
+`!!null` and validates; `"0.0"` Present ≠ Absent, ACM-4; wrong
+typed targets refused). **Full suite ALL GREEN** (`go test ./...`)
+including reeval · lifecycle · postgres · registergen verify gate —
+**PR-1 verified: reeval and lifecycle compile and pass untouched**.
+
+**M-B4-2 persistence layer implemented** (WS-B4-IMP-D2) at
+`internal/understandingevent/persistence.go`: provider-agnostic
+surface over `store.Store` (IA-01 §14) — `Persist` (fail-closed
+chain: nil provider · ValidateConstruction floor · RenderEnvelope ·
+provider admission pipeline), `Resolve` (ET-2 absence surfaced
+unchanged), `Query`, `Enumerate`, shared `eventRef` guard
+(**placeholder `fa-understanding-event-000` refused on every
+operation — DP-UE-E/DP-UE-F typed ET-1, nothing persisted**),
+`ReplayPrepare` → `ReplayInputs` (replay-anchor projection,
+Addendum-02 §2: every replay input recoverable from the Event record
+alone; absent UC legitimate per ACM-6 and never fails preparation),
+`CandidateConfidenceCopy` (DP-UE-D=C consumptive by-value copy,
+absent derives as absent). Package doc records the RS-12 record-surface
+interpretation (completion-boundary enforcement is M-B4-4).
+
+**RAT-B4-2-1..10 implemented** as `persistence_test.go`
+(`TestRATB422ProviderEquivalence`, suite parameterised over
+Filesystem · SQLite · PostgreSQL — RAT-B4-2-6 evidenced structurally
+by the identical suite passing per provider; PostgreSQL skip posture
+ECOS-F:2:3 AC29): persist/resolve identity stability; reload across
+a freshly opened provider (fs/sqlite — true persistence proof;
+postgres re-Resolve over the same provisioned database, **reload
+posture disclosed**: fresh reopen would require pgx DSN rewriting
+outside the provider surface); signal lineage preserved (nil-safe
+absent-carriage comparison); confidence persistence with
+authoritative-copy enforcement (candidate copy is by value — alias
+and mutation checks); **absence persistence — absent stays absent,
+`0.0` stays Present (ACM-2/ACM-4/ACM-5, no fabrication)**;
+provider-independent behaviour contract (query semantics · ET-2
+unknown · enumerate set); replay-input completeness incl. lens-chain
+per-stage carriage and absent-confidence replayability (ACM-6);
+**placeholder refusal on Persist (construction floor) · Resolve ·
+Query with enumerate-proven non-persistence**; attribution
+completeness (DP-ID-E); **round-trip fidelity** — ReplayPrepare
+projections equal across persist/reload with every field compared.
+
+**Verification:** `go build` clean; `go test ./...` **ALL GREEN**
+(37 packages, zero failures, postgres provisioned); `go run
+./cmd/registergen -verify` **PASS** (empty diff).
+
+**DISCLOSED FINDING (pending Authority disposition, NOT fixed):**
+**F-MB42-A** — FA-UNDERSTANDING-EVENT `Replay Metadata` register
+`value_rule` declares "mapping; may be empty" while the generated
+layer-1 validator requires all exactly-one StructuredRecord carriage
+non-empty: contract-permitted empty replay-metadata carriage is
+rejected at layer 1. No validator or register change is authorised
+within M-B4-2; surfaced only because the persistence tests now assert
+full layer-1 validity. Disclosed in the M-B4-2 milestone receipt for
+Authority disposition.
+
+Filing UNCOMMITTED — rides the next preservation grant. Next
+authorised activity: **M-B4-2 milestone receipt** (persistence,
+replay-input integrity and absence-model verification evidence, with
+the F-MB42-A disclosure and the RS-12/postgres-posture
+interpretations), then **M-B4-3 Signal and Confidence Complete**
+(IMP-D3/IMP-D4).
+
+## 25. F-MB42-A RESOLUTION AUTHORISED — Contract Fidelity Correction Plan Received · CP-1..CP-6 Verified · FCA-1..FCA-8 PASS (1 act filed) (UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-4-CORRECTION-PLAN-01** received and filed
+verbatim at `ECOS-F/`. The Authority classifies F-MB42-A as a
+**Contract Fidelity Correction** — not Semantic Discovery, not an
+Authority Determination, not an Architecture Change — existing solely
+to align generated implementation behaviour with previously ratified
+contract semantics. Scope: registergen model + generated type
+derivation + Understanding Event construction/validation/test/replay
+layers; excluded as fixed inputs: REQ-9-08 semantics · lifecycle ·
+governance · digest algorithms · identity model · signal model ·
+confidence model. Authority determination: **F-MB42-A RESOLUTION
+AUTHORISED**.
+
+**Correction sequence verification** — the plan ratifies the repair
+already executed under the prerequisite disposition; each step
+verified against its success condition:
+
+**CP-1 Cardinality-Aware RecordReference Support — VERIFIED.**
+Singular RecordReference + cardinality ≠ ExactlyOne →
+`*RecordReference`; ExactlyOne canonical carriage unchanged.
+Success condition met: Driving Perspective (`*RecordReference`),
+Output Engram (`*RecordReference`), and **Perspective Identity**
+(FA-ENGRAM zero-or-one RecordReference → `*RecordReference` in the
+generated `Engram` struct) all support explicit null representations.
+
+**CP-2 Explicit Absence Validation — VERIFIED.** Null valid for
+non-ExactlyOne scalars and zero-or-one StructuredRecord; ExactlyOne
+null rejection preserved (and thereby the exactly-one non-empty
+StructuredRecord posture, incl. Replay Metadata carriage, is the
+ratified behaviour — the `WithReplayMetadataNonEmpty` refusal now
+cites CP-2 as its ratified basis rather than a standing finding).
+Validator matches ACM-1..6: Present/Absent without coercion (ACM-1/2,
+test-verified), no fabrication (ACM-3), `0.0` ≠ Absent (ACM-4,
+test-verified), replay preserves carriage exactly (ACM-5,
+persistence-test-verified), absent UC replayable under complete
+provenance (ACM-6, persistence-test-verified).
+
+**CP-3 Regeneration — VERIFIED.** `go run ./cmd/registergen` succeeds;
+**verify gate PASS (empty diff)** — fixture integrity preserved.
+
+**CP-4 Understanding Event Alignment — VERIFIED.** `*RecordReference`
+construction paths for Driving Perspective / Output Engram with
+typed-target ET-1 refusals (FA-PERSPECTIVE/FA-ENGRAM); Explicit None
+is a valid, layer-1-validating contract state
+(`TestStructRenderedEnvelopeValidates`).
+
+**CP-5 Positive Fidelity Tests — VERIFIED.**
+`TestDisclosedFidelityGapPinned` previously replaced by
+`TestStructRenderedEnvelopeValidates`; all five required cases
+present and passing: Reference Present (carried refs validate +
+round-trip) · Reference Absent (explicit-None `!!null` renders +
+validates) · Confidence Present (`"0.0"` carried, ACM-4) ·
+Confidence Absent (absent-UC `!!null`, ACM-1/2) · Typed Refusal
+(wrong typed targets ET-1).
+
+**CP-6 Replay Integrity Verification — VERIFIED.** RAT-B4-2-2/3/4/5/10
+plus the replay-input completeness suite: Replay Inputs · Identity ·
+Attribution · Confidence · Signals survive Persist → Reload →
+ReplayPrepare without coercion (round-trip projection equality field
+by field).
+
+**Acceptance criteria:** **FCA-1** no contract drift (verify gate
+byte-stable; no register edits) · **FCA-2** no digest drift (reeval +
+lifecycle suites pass untouched) · **FCA-3** no REQ-9-08 behaviour
+change (same suites) · **FCA-4** Absent ≠ `0.0` (test-asserted) ·
+**FCA-5** Explicit None round-trips (test-asserted) · **FCA-6** all
+generated fixtures valid (fixture suites pass) · **FCA-7**
+`registergen -verify` PASS · **FCA-8** `go test ./...` ALL GREEN
+(37 packages, zero failures). **F-MB42-A: RESOLVED.**
+
+**F-MB42-A Resolution Note (verbatim, to be appended to the next
+milestone evidence package — the M-B4-3 receipt):**
+
+> F-MB42-A was identified during M-B4-2 prerequisite review as a
+> contract fidelity issue affecting: Singular RecordReference
+> derivation; Explicit absence handling for non-ExactlyOne fields.
+> The Authority classified the issue as a **Contract Fidelity
+> Correction** rather than a semantic or architectural concern.
+> Resolution adopted: **Option B** — cardinal-aware derivation
+> (Non-ExactlyOne RecordReference → `*RecordReference`; ExactlyOne
+> RecordReference → existing canonical carriage) and validator
+> support for Present/Absent states on non-ExactlyOne scalar and
+> structured values. The correction introduced no doctrinal, identity,
+> replay-model or governance change and exists solely to align
+> generated implementation behaviour with previously ratified contract
+> semantics. The finding is therefore considered **RESOLVED** upon
+> successful completion of CP-1 through CP-6 and FCA-1 through FCA-8.
+
+Filing UNCOMMITTED — rides the next preservation grant. Next
+authorised activity: **WS-B-4 M-B4-3 Signal and Confidence Complete**
+(IMP-D3/IMP-D4), with the Resolution Note appended to its evidence
+package.
+
+## 26. WS-B-4 ADDENDA-03..06 RECEIVED AND FILED (4 acts) · M-B4-3 SIGNAL AND CONFIDENCE COMPLETE EXECUTED — Stimulus Surface Package Split · Signal Carriage + Understanding Confidence Runtime Operational · RAT-B4-3-1..21 PASS · D6/D8/D9/D10 Conformance Docs Written (UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-4-COMMISSION-ADDENDUM-03/-04/-05/-06**
+received and filed verbatim at `ECOS-F/` (4 acts): **ADDENDUM-03**
+M-B4-3 Signal and Confidence Complete (incl. §8 receipt template);
+**ADDENDUM-04** Signal Runtime, Concurrency and Handler Model
+(SRP-1..4 · CONC-1..4 · CXL-1..3 · RET-1..4 · HM-1..4 · RAT-B4-3-11..16);
+**ADDENDUM-05** Stimulus Surface Conformance (IA-06 binding posture,
+ownership boundary, RAT-B4-3-17..21); **ADDENDUM-06** IA-06 Stimulus
+Surface Traceability, Conformance and Reconciliation (WS-B-4-D8
+Conformance Matrix · D9 Unsupported Claim Report · D10 Reconciliation
+Register · AC-STIM-1..6).
+
+**M-B4-3 executed** per ADDENDUM-03, honouring ADDENDUM-04/-05/-06:
+
+**Stimulus Surface package split** (Authority direction): signals are
+not an Understanding-owned subsystem — `internal/stimulus/`
+established as a source-agnostic, emitter-agnostic surface
+(IA-06 casts a wider net; Understanding is one first-class emitter
+among many). `stimulus/envelope.go`: package doctrine, source kinds
+(Historical/Replay), categories Usage/Interpretation/Lifecycle/Review/
+Runtime (no Evolution — IA-07-owned), Runtime-family types,
+`SignalEnvelope` (IA-06 §4 fields + DG-08 attribution) with clone
+isolation, `SignalHandler`/`HandlerFunc`, bounded handler-level
+`RetryHandler` (RET-1..4). `stimulus/dispatch.go`: source-agnostic
+`Dispatcher` interface + default concurrent dispatcher — bounded
+parallelism (CONC-1), per-envelope deterministic outcome order
+(CONC-4), no silent drops (CONC-2 typed ET-1 refusals), per-handler
+clone isolation (CONC-3), cancellation honoured (CXL-1..3), Serial
+mode as explicit configuration (SR-4, zero-goroutine registration
+order). `understandingevent/signals.go`: lossless carriage →
+envelope projection (DP-UE-C — carriage verbatim, uninterpreted,
+no taxonomy expansion, never infers routing). 
+`understandingevent/confidence.go`: `ConfidenceOf` view — Present/
+Absent without coercion (ACM-1..6), `RequireValue` typed refusal
+on Absent; Event copy authoritative, `CandidateConfidenceCopy`
+consumptive (DP-UE-D).
+
+**Acceptance tests RAT-B4-3-1..21 implemented and passing**:
+signal persist/reload/replay-prepare and lineage (ER-S1/S2),
+multi-handler execution and failure isolation incl. panic
+(RAT-4/5/14), ordering within an Event (RAT-11, RAT-15 replay
+reproduces delivery order), cancellation honoured and persisted
+records unchanged (RAT-12 + CXL-2/3), bounded concurrency atomically
+observed (RAT-13), retry exactly-bounded with no duplicate artefacts
+(RAT-16), per-handler mutation isolation (RAT-17), zero/one/many
+consumers with a non-Understanding source routing through the same
+surface (RAT-19), loss tolerance under duplicate delivery (RAT-18),
+observation-only posture proven (RAT-20 — dispatcher touches no
+knowledge), multi-subject envelope (RAT-21), stimulus immutability
+(RAT-17/20). Confidence: persist/reload, Absent persists, `0.0` ≠
+Absent across Persist/Reload/ReplayPrepare, authority copy verified
+(RAT-6/7/8/9/10, ER-C1..C4). Provider parity: filesystem · sqlite ·
+postgres (umbrella equivalence suite; postgres skip posture
+ECOS-F:2:3 AC29).
+
+**Verification:** `go test -race ./internal/understandingevent/
+./internal/stimulus/` PASS; `go test ./...` 37 packages ALL GREEN;
+`registergen -verify` PASS (empty diff — no register edits in
+M-B4-3).
+
+**Conformance documents written** at lattice
+`tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/`:
+**WS-B-4-M3-D6** Signal/Confidence Audit Report (deliverables
+M3-D1..D6 PASS, evidence register ER-S1..S3/ER-C1..C4, §5
+interpretation disclosures — incl. the Concurrent/Asynchronous/
+Deterministic reconciliation: synchronous-per-envelope + bounded
+intra-envelope concurrency; Serial = explicit configuration;
+F-MB42-A Resolution Note appended verbatim); **WS-B-4-D8** IA-06
+Stimulus Conformance Matrix (IA-06.1..14 + AC1..AC23 — PARTIAL:
+AC5 label-based composition, AC7/AC16 interpretation-family
+emissions deferred to WS-D/WS-E; everything else IMPLEMENTED);
+**WS-B-4-D9** Unsupported Claim Report (C-1..C-8 — Signal Replay
+UNSUPPORTED by IA-06 = F:15 extension; stimulus persistence
+IMPLICIT/PARTIAL; no CONTRADICTED claims); **WS-B-4-D10** Stimulus
+Reconciliation Register (R-1..R-8, register-only).
+
+**Findings:** resolved — F-MB42-A (with verbatim Resolution Note
+appended to the evidence package); new — **F-MB43-A** (MINOR):
+initial serial-mode dispatcher spawned goroutines breaking
+registration order and actual seriality; caught by RAT-4 and
+RAT-B4-3-12, closed in-milestone. Carried: none.
+
+**Recommendation: PASS WITH CONDITIONS** — conditions: Authority
+ratification of the D6 §5 interpretation disclosures (esp. the
+Concurrent/Asynchronous/Deterministic reconciliation) and optional
+D10 R-6 determinism-scope clarification.
+
+Filing UNCOMMITTED — rides the next preservation grant. Next
+authorised activity: **WS-B-4 M-B4-3 milestone receipt disposition**
+by the Authority, then **M-B4-4 Completion Boundary Complete**
+(IMP-D5). No tranche transition — ECOS-F:15 remains OPEN ·
+ACTIVE · UNDERSTANDING REALISATION.
+
+## 27. DG-09/DG-10 PRESERVATION GRANT RECEIVED — Scope Verified Already Preserved · NO NEW COMMIT REQUIRED · M-B4-3 RATIFICATION REQUEST FILED · FAR-1..3 Registered (UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-DG-09-DG-10-PRESERVATION-01** received — a
+combined preservation grant covering the DG-09 Visibility and DG-10
+Understanding Runtime determination estates under commit message
+`ECOS-F-15 DG-09 and DG-10 semantic foundations`.
+
+**Preservation verification executed — scope already fully
+preserved.** Every named artefact verified on disk and in git
+history:
+
+- **Acts committed**: DG-09 COMMISSION-01 · DG-09-DISPOSITION-01 ·
+  DG-10 COMMISSION-01 · COMMISSION-ADDENDA-01..05 ·
+  DG-10-DISPOSITION-01 · IMPLEMENTATION-CHECKLIST-01 ·
+  DG-10-RUNTIME-MAPPING.md — all tracked at `ECOS-F/`, unmodified
+  since commit `b04b324b`.
+- **Determination packs**: promoted authoritative copies at
+  `Tranche-15-Understanding-Realisation/DG-09-visibility-determination-pack.md`
+  and `DG-10-understanding-runtime-determination-pack.md` —
+  tracked, unmodified.
+- **Candidate retirement**: both WS-C candidates carry
+  `<!-- Status: HISTORICAL-CANDIDATE (ACTIVE-CANDIDATE →
+  HISTORICAL-CANDIDATE) -->` markers per ADDENDUM-03 — content
+  unchanged, provenance preserved, committed.
+- **Commits**: `9baf059e ECOS-F-15 DG-09 visibility determination`
+  (refresh 178 execution) and `b04b324b ECOS-F-15 DG-10
+  understanding runtime determination` (refresh 181 execution).
+- **Session-log/state/INDEX propagation**: refreshes 176–181 entries
+  present in committed INDEX history; §18/§20 receipt sections
+  committed; gate-board and tranche-map addenda committed.
+
+The grant's commit message therefore applies to **no new content**:
+issuing a further commit would duplicate already-preserved history
+and breach the no-retroactive-renumbering discipline (refresh-180
+disclosure precedent). The grant is recorded as a **verification
+receipt — preservation confirmed, no new commit issued**. The
+previously separate item (c) — Tranche-14 estate + WS-B candidates —
+was independently executed at refresh 182 (commit `f73cf757 ECOS-F
+Tranche-14 estate and WS-B candidate preservation`).
+
+**AUTHORITY-ECOS-F-15-WS-B-4-M-B4-3-RATIFICATION-REQUEST-01**
+received and filed verbatim at `ECOS-F/`: ratification package for
+the M-B4-3 implementation interpretations — **RAT-A**
+Concurrent/Asynchronous/Deterministic dispatch reconciliation,
+**RAT-B** Stimulus Replay extension (Historical/Replay observation
+sources), **RAT-C** label-based family model — determinations
+(Approve/Modify/Reject) **awaiting the Authority**. FAR-1..3
+(Stimulus Replay Doctrine · Family Hierarchy Shape · Deterministic
+Ordering Scope, sourced from D10 R-2/R-5/R-6) registered in the
+lattice D10 Reconciliation Register's new **Future Authority Review
+Register (FAR)** section — non-blocking for F:15 execution.
+
+Filing UNCOMMITTED (rides the next preservation grant). Next
+authorised activity: **Authority RAT-A/B/C determinations** →
+M-B4-3 receipt disposition, then **M-B4-4 Completion Boundary
+Complete** (IMP-D5). No tranche transition — ECOS-F:15 remains
+OPEN · ACTIVE · UNDERSTANDING REALISATION.
+
+## 28. M-B4-3 RATIFICATION DISPOSITIONED — RAT-A/B/C ALL APPROVED · M-B4-3 COMPLETE · ACCEPTED · FAR-1..3 Adopted as Standing Review Items · M-B4-4 Entry AUTHORISED (1 act filed) (UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-4-M-B4-3-RATIFICATION-DISPOSITION-01**
+received and filed verbatim at `ECOS-F/`. Disposition:
+**PASS WITH CONDITIONS**, all conditions now discharged by
+ratification:
+
+- **RAT-A APPROVED** — synchronous-per-envelope · bounded
+  concurrent handlers · deterministic event ordering adopted as the
+  governing F:15 stimulus execution posture; per-event ordering
+  **Guaranteed**, cross-event ordering **Not Guaranteed** — a
+  runtime implementation constraint, no IA-06 modification.
+- **RAT-B APPROVED** — replayable stimulus behaviour accepted as a
+  legitimate **F:15 Extension** to IA-06; Historical vs Replay
+  Observation mandatory distinctions; replay never rewrites
+  historical observation; replay remains Auditable · Classifiable ·
+  Traceable through the DG-10 replay model.
+- **RAT-C APPROVED** — composition + typed labels satisfy IA-06
+  family hierarchy requirements; no inheritance hierarchy required;
+  R-5 Family Hierarchy Shape preserved for future review.
+
+**FAR-1..3 adopted as standing OPEN future review items** with
+ownership assigned (FAR-1 → Future IA-06 Reconciliation · FAR-2 →
+Future Stimulus Architecture Review · FAR-3 → Future Runtime
+Review); adoption note recorded in the lattice D10 register.
+
+**M-B4-3 determined COMPLETE · ACCEPTED.** Authority observation
+records the estate's implementation of signal carriage ·
+persistence · replay · confidence · confidence absence · bounded
+concurrency · failure isolation · stimulus conformance while
+preserving Observation ≠ Interpretation ≠ Evolution ≠ Governance.
+
+**Next authorised activity: M-B4-4 Completion Boundary Complete**
+(IMP-D5 — mutable before completion, immutable after completion,
+negative tests, replay verification), then M-B4-5 Replay Complete
+and M-B4-6 Runtime Cutover Complete; the WS-B-4 stream continues
+without additional semantic review.
+
+Filing UNCOMMITTED (rides the next preservation grant). No tranche
+transition — ECOS-F:15 remains OPEN · ACTIVE · UNDERSTANDING
+REALISATION.
+
+## 29. OPENING-COMMISSION-ADDENDUM-07 RECEIVED — Future Concern Review Criteria Extension · FC-R1..R8 Appended to D10 Register Entries (1 act filed) (UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-OPENING-COMMISSION-ADDENDUM-07** received and
+filed verbatim at `ECOS-F/`: future concerns shall record not only
+what remains unresolved but **when review occurs, what evidence is
+required and what would constitute closure** — preventing future
+concerns becoming permanent placeholders.
+
+**Applied per the Authority directive** (criteria appended to the
+existing register entries, not a separate register): the lattice
+**WS-B-4-D10 Stimulus Reconciliation Register** now carries a
+**Review Criteria** section extending each R-1..R-8 row in place
+with Concern · Owner · Review Trigger · Review Questions · Closure
+Evidence (FC-R1 → R-1 … FC-R8 → R-8), plus a FAR cross-reference
+note (FAR-1 ↔ FC-R2 · FAR-2 ↔ FC-R5 · FAR-3 ↔ FC-R6). Register-only
+change; no implementation code touched by this addendum.
+
+Filing UNCOMMITTED (rides the next preservation grant). No tranche
+transition — ECOS-F:15 remains OPEN · ACTIVE · UNDERSTANDING
+REALISATION.
+
+## 30. M-B4-4 COMPLETION BOUNDARY COMPLETE EXECUTED — RS-12 boundary operational · mutability prohibited · negative tests pass · replay verification provider-parity (UNCOMMITTED)
+
+**WS-B-4 milestone M-B4-4 executed** in lattice per ADDENDUM-01
+(IMP-D5): the completion boundary is now enforced at the construction
+surface.
+
+**`internal/understandingevent/completion.go` (new):** `Complete` is
+the RS-12 boundary operation — only a Created or Executing event may
+complete (any other source state is a typed ET-1 refusal); completion
+is total and fixes the carriage exactly as constructed (no confidence
+insertion, coercion or default — ACM-3/ACM-5; signal carriage never
+rewritten); `IsCompleted` reports boundary passage; `guardMutable` is
+the shared post-completion refusal (typed ET-1 naming the field).
+**`construct.go`:** every mutating `With*` constructor now begins with
+`guardMutable` (the nine formerly no-error constructors converted to
+error-returning signatures; seven incomplete `return e` conversions
+completed); `WithLifecycle` refuses both a Completed carriage target
+(Completed is reachable **only through Complete** — never bypassed)
+and any move out of Completed (ADR-0123 D-8 INV-5: rebuild through a
+new Event referencing the original, never through mutation).
+**Doctrine anchors:** DG-10 D3/D4 ("Persisted — mutable until RS-12,
+immutable after"; RS-12 "immutable after this stage"); INV-5 /
+ADR-0123 D-8.
+
+**`completion_test.go` (new):** RAT-B4-5 boundary suite — complete
+from Created ✓ and Executing ✓; refused from Failed, Superseded,
+Archived, Retired and on re-completion; completion alters nothing
+beyond the lifecycle (DeepEqual proof); **post-completion mutation
+sweep** over all 21 constructors (typed ET-1); lifecycle reachability
+(no Completed carriage in, no moves out); pre-completion mutation
+allowed; **replay verification** with filesystem · SQLite ·
+PostgreSQL parity — completed events (Present and Absent confidence)
+persist → reload → `ReplayPrepare` with `Lifecycle == Completed`,
+round-trip fidelity preserved, Absent replays as Absent (ACM-5),
+the reloaded record still refuses mutation (immutability is carried
+in the record, not only in memory), and a duplicate Persist of the
+completed identity is refused by the insert-only provider admission
+(single-write backstop: the one Persist of the completed record is
+terminal by construction).
+
+**Disclosed postures (milestone receipt):** (a) the **Failed
+lifecycle is outside the completion boundary** commissioned by this
+milestone — a distinct terminal posture (DG-10 RS-9 Provider
+Failure; RO-4); no symmetric failure boundary was commissioned; (b)
+**Output Engram write timing** — the field is zero-or-one, "absent
+under Abort" (DG-03 §49) and is written when the Engram Candidate
+exists (RS-14 posture, DP-UE-F); no post-completion write path
+exists, so linkage can live on the Candidate pointing at the Event;
+(c) **single-write persistence posture** — the store is insert-only
+per (class, id); revision is envelope metadata, so a persisted event
+identity can never be re-written. Standing interpretation note (from
+M-B4-2): RS-12 "operational" = record-surface operational.
+
+**Verification:** `go test -race` on `internal/understandingevent`
+and `internal/stimulus` PASS · `go test ./...` **38 packages ALL
+GREEN** (zero failures) · `registergen -verify` **PASS (empty
+diff — no register edits in M-B4-4)**. Docs updated: milestone-scope
+notes in `event.go`, `persistence.go`, `construct.go` now reflect
+M-B4-4 live; ReplayPrepare doc clarifies boundary enforcement lives
+at the construction surface. Findings: **none new**; carried: none.
+
+Filing UNCOMMITTED (rides the next preservation grant). Next
+authorised activity: **Authority M-B4-4 milestone disposition**, then
+M-B4-5 Replay Complete and M-B4-6 Runtime Cutover Complete. No
+tranche transition — ECOS-F:15 remains OPEN · ACTIVE · UNDERSTANDING
+REALISATION.
+
+## 31. M-B4-4 DISPOSITIONED · PASS · M-B4-4 COMPLETE · ACCEPTED · RS-2 and RS-12 OPERATIONAL · F-MB42-A/B CLOSED · F-MB44-A/B accepted · M-B4-5 entry AUTHORISED (1 act filed) (UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-4-M-B4-4-DISPOSITION-01 received and
+filed verbatim** at `ECOS-F/` — **PASS; M-B4-4 COMPLETE · ACCEPTED.**
+All acceptance-test assessments PASS (RAT-B4-5 completion boundary ·
+post-completion mutation sweep · pre-completion mutation · replay
+verification fs/SQLite/Postgres with no observed drift · duplicate
+persist protection confirming the insert-only posture). **F-MB42-A
+CLOSED** and **F-MB42-B CLOSED** (confidence absence handling
+verified compliant with ACM-1..6). **F-MB44-A (Failed Lifecycle
+Posture) INFORMATIONAL — interpretation accepted;** **F-MB44-B
+(Output Engram Write Timing) INFORMATIONAL — accepted: the Event
+remains Execution Record, the Engram Candidate remains Derived
+Construction Output, no reverse mutation path authorised.**
+
+**Authority determination: RS-2 Understanding Event Creation and
+RS-12 Understanding Event Completion are OPERATIONAL for the first
+time within the F:15 implementation estate.** The Understanding Event
+now possesses identity · persistence · attribution · signal carriage
+· confidence carriage · replay inputs · completion boundary ·
+immutability as realised capabilities. Technical · Runtime ·
+Governance sign-off all SIGNED OFF. Preservation alignment: the
+disposition rides the next **WS-B Foundation Preservation Package**
+(with M-B4-3, M-B4-4, DG-09, DG-10 and associated execution
+records).
+
+Filing UNCOMMITTED (rides that preservation package). Next
+authorised activity: **M-B4-5 Replay Complete** (IMP-D6), then
+M-B4-6 Runtime Cutover Complete — no further semantic review
+required. No tranche transition — ECOS-F:15 remains OPEN · ACTIVE ·
+UNDERSTANDING REALISATION.
+
+## 32. M-B4-5 REPLAY COMPLETE EXECUTED — replay loading · reconstruction · provenance operational · RO-1..RO-5 vocabulary established · provider parity fs/SQLite/Postgres (UNCOMMITTED)
+
+**WS-B-4 milestone M-B4-5 executed** in lattice per ADDENDUM-01
+(IMP-D6) — the replay foundation, **without full replay execution**
+(WS-D owns stage re-execution and outcome assignment):
+
+**`internal/understandingevent/replay.go` (new):** **Replay loading**
+— `ReplayLoad(provider, id)` resolves the replay record and enforces
+the **DP-R3 gate**: the replay record is the completed Understanding
+Event; every non-Completed lifecycle (Created, Executing, Failed,
+Superseded, Archived, Retired) is typed-refused. **Replay
+reconstruction** — `Reconstruct(inputs)` → `ReplayContext` with the
+**DP-R4 determinism boundary explicit**: deterministic surfaces
+(ordering-verified lens chain — contiguous declared positions 0..n-1
+— and stage ordering, flow types) separated from the
+non-deterministic provider surface (DP-R5: provider identity remains
+provenance, never authority); reconstruction is a pure projection —
+no writes, no Event creation (DP-R9), history never mutated (proved
+by enumeration before/after loads). **Replay provenance** —
+`ReplayProvenanceOf` → identity · attribution · lens chain ·
+per-stage flow types · provider · determinism profile · signal
+lineage source (**Historical Observation**, RAT-B/ADDENDUM-05 §10;
+replay execution stamps Replay Observation via the existing
+`SignalEnvelopes(e, stimulus.SourceReplay)` surface and never
+rewrites history) · confidence carriage Present/Absent exactly
+(ACM-5) · **unassigned ReplayOutcome**. **RO-1..RO-5 closed replay
+outcome vocabulary** established (DG-10 §13): Reproduced · Equivalent
+· Diverged · Failed · Escalated — assignment only at replay execution
+(WS-D), never fabricated at the record surface.
+
+**Acceptance evidence (`replay_test.go`):** RAT-B4-6 / B4-E2E-6 —
+replay contract complete per provider (fs · SQLite · Postgres):
+perspective, lens chain, flow types, confidence, signals and
+attribution recoverable from the record alone; absent confidence
+replays as Absent; DP-R3 gate proven negatively against persisted
+Created/Executing/Failed records; unknown identity typed ET-2;
+ReplayLoad never mutates the record estate; construction-time vs
+reloaded provenance identical. `TestMB45ReconstructRefusals` —
+non-completed inputs, empty identity and non-contiguous stage
+orderings typed-refused. Fixtures: completed Present/Absent-confidence
+records (105/106) + pre-boundary records (107/108/109).
+**Replay Readiness Verification** written at `tests/results/ECOS/
+ECOS-F/Tranche-15-Understanding-Realisation/WS-B-4-M-B4-5-replay-
+readiness-verification.md` with five interpretation disclosures.
+
+**Disclosed postures:** (a) Completed-only replay sources — Failed
+records are not commissioned replay sources (F-MB44-A); post-mortem
+replay would require an Authority determination (candidate future
+concern); (b) outcome assignment deferred to WS-D; (c) Replay
+Observation stamping pre-wired but not exercised in WS-B-4; (d)
+stage-ordering strictness — contiguous 0..n-1 enforced; sparse
+positions would be a doctrine clarification; (e) no register or
+contract changes.
+
+**Verification:** `go test -race` on understandingevent + stimulus
+PASS · `go test ./...` **38 packages ALL GREEN** · `registergen
+-verify` **PASS (empty diff — no register edits in M-B4-5)**.
+Findings: **none new**; carried: none.
+
+Filing UNCOMMITTED (rides the next preservation grant). Next
+authorised activity: **Authority M-B4-5 milestone disposition**, then
+**M-B4-6 Runtime Cutover Complete** (IMP-D7 — placeholder retired,
+real Event references only, no legacy path executed). No tranche
+transition — ECOS-F:15 remains OPEN · ACTIVE · UNDERSTANDING
+REALISATION.
+
+## 33. M-B4-5 DISPOSITIONED · PASS · M-B4-5 COMPLETE · ACCEPTED · RAT-A/B/C FORMALLY RATIFIED · replay loading/reconstruction/provenance OPERATIONAL · F-MB45-C carried to FAR-3 · M-B4-6 commanded (1 act filed) (UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-4-M-B4-5-DISPOSITION-01 filed verbatim**
+— **PASS; M-B4-5 COMPLETE · ACCEPTED.** All acceptance-test
+assessments PASS: RAT-B4-6 / B4-E2E-6 replay contract completeness
+(perspective · lens chain · flow type · signals · confidence ·
+attribution recovered from the persisted record alone — the
+Understanding Event confirmed as the DG-10 replay anchor); replay
+lifecycle validation (Created · Executing · Failed · Superseded ·
+Archived · Retired all invalid replay sources — replay authority
+restricted to Completed Events); confidence replay validation
+(Present remains Present · Absent remains Absent — no coercion,
+fabrication or inference); stage ordering (contiguous 0..n-1
+accepted as implementation behaviour, not yet doctrine);
+provenance reconstruction (provider identity provenance-only,
+DG-08/DG-10); replay outcome vocabulary (closed set RO-1..RO-5
+correctly established and carried).
+
+**Findings:** F-MB45-A (Completed-only replay source) INFORMATIONAL
+ACCEPTED — Failed events are not replay sources under the ratified
+model; any post-mortem replay capability would require a separate
+Authority act. F-MB45-B (Replay Observation extension)
+INFORMATIONAL ACCEPTED — remains a valid F:15 extension under RAT-B,
+recorded under FAR-1 Stimulus Replay Doctrine. F-MB45-C
+(Deterministic Ordering Scope) MINOR — **CARRIED FORWARD**, referred
+to **FAR-3** for future review.
+
+**Ratifications:** the Authority formally ratified the M-B4-3
+implementation interpretations — **RAT-A RATIFIED** (concurrent,
+async, deterministic per-event delivery remains the approved
+execution model) · **RAT-B RATIFIED** (Replay Observation remains an
+accepted F:15 extension) · **RAT-C RATIFIED** (label-based family
+model remains accepted).
+
+**Runtime assessment:** Replay Loading = Operational · Replay
+Reconstruction = Operational · Replay Provenance Retrieval =
+Operational. The Understanding Runtime now possesses Identity ·
+Persistence · Completion · Immutability · Replay as realised
+capabilities. Authority observation: Understanding Events are now
+sufficient to reconstruct execution history — the first F:15
+milestone where replay is a real capability rather than a
+contractual obligation.
+
+Sign-off: Technical · Runtime · Governance — all SIGNED OFF.
+Preservation alignment: rides the WS-B Foundation Preservation
+Package (with M-B4-3 · M-B4-4 · DG-09 · DG-10 and supporting
+artefacts). Next authorised activity: **M-B4-6 Runtime Cutover
+Complete** (placeholder elimination · exclusive real-event
+operation · legacy-path retirement · full runtime cutover —
+concluding WS-B-4). Filing UNCOMMITTED (rides the WS-B Foundation
+Preservation Package). No tranche transition — ECOS-F:15 remains
+OPEN · ACTIVE · UNDERSTANDING REALISATION. Source: filed act
+AUTHORITY-ECOS-F-15-WS-B-4-M-B4-5-DISPOSITION-01.
