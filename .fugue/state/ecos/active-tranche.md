@@ -911,3 +911,89 @@ UNDERSTANDING REALISATION. Next authorised activity: **M-B4-6
 Runtime Cutover Complete** (placeholder elimination · exclusive
 real-event operation · legacy-path retirement · full runtime
 cutover — concluding WS-B-4). Source: session-log §33.
+
+### 2026-12-04 — M-B4-6 RUNTIME CUTOVER COMPLETE EXECUTED · placeholder retired · craft-path legacy emission removed · real Event references only · receipt awaiting Authority disposition (UNCOMMITTED)
+
+**WS-B-4 milestone M-B4-6 executed** in lattice per ADDENDUM-01
+(IMP-D7). **Legacy craft-path retirement** — the operator engram
+surface was the last runtime emission point of
+`fa-understanding-event-000`; post-cutover `CreateRequest.UnderstandingEvent`
+is mandatory for engram craft (empty → DP-UE-F refusal; placeholder →
+DP-UE-E refusal; real reference emitted verbatim). **Tombstone
+provenance** — `Retire` extracts the target record's own recorded
+event reference and the tombstone carries it (never fabricated, never
+the placeholder); non-engram retirement unchanged. **CLI** —
+`lattice engram create|update --event` required. **Runtime check** —
+`SignalEnvelopes` refuses placeholder carriers before stimulus
+projection. **Regression suites** — understandingevent refusal sweep
+(all nine surfaces typed ET-1) + exclusive real-event operation
+end-to-end + operator craft refusals/real-ref carriage/tombstone
+provenance; callers updated (session · lifecycle-integration ·
+E2E-1 ×3 providers · scenarios LS-1/5/6/7 · CLI golden/equivalence).
+**Verification:** `go test -race` (understandingevent + stimulus +
+operator) PASS · `go test ./...` **38 packages ALL GREEN** ·
+`registergen -verify` **PASS (empty diff)**. **Cutover Verification**
+written with five disclosed postures (generator-fixture corpus ids ·
+tombstone provenance preservation · no data migration commissioned ·
+CLI breaking change · no register/contract/digest change). Receipt-
+only write point — **no DECOR edit** (precedent). Propagation:
+session-log §34, this dated entry, tranche-map `:15-ws-b-4-mb4-6`
+addendum, INDEX refresh-196. **UNCOMMITTED DISCLOSURE:** the M-B4-6
+estate and this propagation ride the next preservation grant. No
+tranche transition — ECOS-F:15 remains OPEN · ACTIVE · UNDERSTANDING
+REALISATION. Next authorised activity: **Authority M-B4-6 milestone
+receipt disposition** — M-B4-6 concludes WS-B-4. Source: session-log
+§34.
+
+### 2026-12-04 — M-B4-5 REVIEW DISPOSITION FILED · PASS · M-B4-5 COMPLETE · ACCEPTED re-affirmed · RS-12 → RS-14 → Replay first fully realised replay chain (UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-4-M-B4-5-REVIEW-DISPOSITION-01 filed
+verbatim** at `ECOS-F/` — a **distinct act** from the already-filed
+M-B4-5-DISPOSITION-01, issued after the WS-B Foundation Preservation
+Package (refresh-195), so it rides the next preservation grant
+alongside the M-B4-6 estate. Disposition **PASS — M-B4-5 COMPLETE ·
+ACCEPTED** re-affirmed: Replay Loading PASS · Replay Reconstruction
+PASS (RS-3 through RS-15 from recorded runtime state) · Replay
+Provenance PASS · Outcome Model PASS (RO-1..RO-5). Findings:
+F-MB45-A ACCEPTED · F-MB45-B ACCEPTED · F-MB45-C CARRIED FORWARD
+transferred unchanged into FAR-3. RAT-A/B/C re-ratified. Runtime
+position: Replay Loading · Replay Reconstruction · Replay Provenance
+**OPERATIONAL**; **RS-12 (Understanding Event Completion) → RS-14
+(Engram Candidate Construction) → Replay accepted as the first fully
+realised replay chain** within the Understanding Layer. Workstream
+position M-B4-1..M-B4-5 COMPLETE · ACCEPTED; final milestone
+remaining M-B4-6 (already executed, receipt awaiting disposition).
+Future Review Register Adoption: FAR-1/FAR-2/FAR-3 accepted as
+NON-BLOCKING · NON-TRANCHE-SHAPING future review items recorded
+within the existing future-concerns estate. Preservation alignment:
+act directs inclusion in the next WS-B Foundation Preservation
+Package. Receipt-only write point — no DECOR edit (precedent).
+Propagation: session-log §35, this dated entry, tranche-map
+`:15-ws-b-4-mb4-5-review-disposition`, INDEX refresh-197.
+**UNCOMMITTED DISCLOSURE:** rides the next preservation grant. No
+tranche transition — ECOS-F:15 remains OPEN · ACTIVE · UNDERSTANDING
+REALISATION. Next authorised activity: **Authority M-B4-6 milestone
+receipt disposition** — M-B4-6 concludes WS-B-4. Source: session-log
+§35.
+
+### 2026-12-04 — M-B4-6 DISPOSITION FILED · PASS · M-B4-6 COMPLETE · ACCEPTED · WS-B-4 COMPLETE · ACCEPTED · chain completed before preservation (UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-4-M-B4-6-DISPOSITION-01 issued and filed
+verbatim** per explicit Authority direction (act materialised from
+the delivered Milestone Receipt evidence and the Authority
+Assessment) so the authority chain Commission → Execution → Review →
+Disposition → Preservation remains unbroken before preservation
+execution. Disposition **PASS — M-B4-6 COMPLETE · ACCEPTED**;
+**WS-B-4 COMPLETE · ACCEPTED** (M-B4-1..M-B4-6 all accepted; full
+deliverable set realised). RAT-B4-7 PASS · B4-E2E-7 PASS · IMP-D7
+PASS; findings none new, none carried; five disclosed postures
+accepted. RS-2/RS-12 OPERATIONAL (record-surface standing note);
+DP-UE-E/DP-UE-F enforced. Preservation alignment: inclusion in the
+WS-B Foundation Preservation Package at refresh 198 under
+`ECOS-F-15 WS-B foundations realised`. Next authorised activity:
+WS-B-2 · WS-B-3 · WS-B-5 (parallel where dependencies permit) + WS-C
+Perspective Execution preparation. Receipt-only write point — no
+DECOR edit (precedent). Propagation: session-log §36, this dated
+entry, tranche-map `:15-ws-b-4-mb4-6-disposition`, INDEX refresh-198.
+No tranche transition — ECOS-F:15 remains OPEN · ACTIVE ·
+UNDERSTANDING REALISATION. Source: session-log §36.

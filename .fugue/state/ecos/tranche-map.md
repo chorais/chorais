@@ -9810,6 +9810,58 @@ authorised: **M-B4-6 Runtime Cutover Complete** — concludes WS-B-4.
 Filing UNCOMMITTED. No state transition — ECOS-F:15 OPEN · ACTIVE ·
 UNDERSTANDING REALISATION.
 
+### :15-ws-b-4-mb4-6 — M-B4-6 Runtime Cutover Complete Executed · WS-B-4 concluded pending disposition (2026-12-04, UNCOMMITTED)
+
+**WS-B-4 M-B4-6 executed** (IMP-D7): placeholder retired from every
+active execution path — operator craft path no longer emits
+`fa-understanding-event-000` (engram craft requires a real
+Understanding Event reference: empty → DP-UE-F refusal, placeholder →
+DP-UE-E refusal); tombstones carry the retired record's own recorded
+event reference; CLI `--event` flag required for engram
+create/update; `SignalEnvelopes` refuses placeholder carriers.
+Regression suites: understandingevent refusal sweep (9 surfaces,
+typed ET-1) + exclusive real-event operation end-to-end + operator
+craft/tombstone suites. 38 packages ALL GREEN · `registergen -verify`
+empty-diff PASS. Cutover Verification doc written (5 disclosures).
+Findings: none new. Filing UNCOMMITTED (rides the next preservation
+grant). No state transition — ECOS-F:15 OPEN · ACTIVE · UNDERSTANDING
+REALISATION. Next authorised: **Authority M-B4-6 milestone receipt
+disposition** — concludes WS-B-4.
+
+### :15-ws-b-4-mb4-5-review-disposition — M-B4-5 Review Disposition filed · PASS · replay chain RS-12 → RS-14 → Replay realised (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-4-M-B4-5-REVIEW-DISPOSITION-01 filed
+verbatim** (distinct act from the already-filed M-B4-5-DISPOSITION-01;
+rides the next preservation grant with the M-B4-6 estate).
+**PASS — M-B4-5 COMPLETE · ACCEPTED** re-affirmed at review grade:
+Replay Loading · Replay Reconstruction (RS-3..RS-15) · Replay
+Provenance · Outcome Model (RO-1..RO-5) all PASS. Findings:
+F-MB45-A/B ACCEPTED; F-MB45-C transferred unchanged into FAR-3.
+RAT-A/B/C re-ratified. **RS-12 → RS-14 (Engram Candidate
+Construction) → Replay accepted as the first fully realised replay
+chain.** FAR-1/2/3 adopted NON-BLOCKING · NON-TRANCHE-SHAPING future
+review items within the existing future-concerns estate (D10 carries
+FC-R2/R5/R6 criteria). M-B4-6 already executed, receipt awaiting
+disposition. Filing UNCOMMITTED. No state transition — ECOS-F:15
+OPEN · ACTIVE · UNDERSTANDING REALISATION.
+
+### :15-ws-b-4-mb4-6-disposition — M-B4-6 Disposition filed · WS-B-4 COMPLETE · ACCEPTED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-4-M-B4-6-DISPOSITION-01 issued and filed
+verbatim** per explicit Authority direction, completing the authority
+chain before preservation execution. **PASS — M-B4-6 COMPLETE ·
+ACCEPTED; WS-B-4 Understanding Event Materialisation COMPLETE ·
+ACCEPTED** (M-B4-1..M-B4-6 all accepted; full deliverable set
+realised incl. IA-06 conformance estate and placeholder retirement).
+RAT-B4-7 · B4-E2E-7 · IMP-D7 all PASS; findings none; five disclosed
+postures accepted. RS-2/RS-12 OPERATIONAL (record-surface standing
+note). Preservation alignment: rides the WS-B Foundation Preservation
+Package at refresh 198 (`ECOS-F-15 WS-B foundations realised`).
+Next authorised: **WS-B-2 · WS-B-3 · WS-B-5** (parallel where
+dependencies permit) + **WS-C preparation**. Filing UNCOMMITTED. No
+state transition — ECOS-F:15 OPEN · ACTIVE · UNDERSTANDING
+REALISATION.
+
 ---
 
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*
