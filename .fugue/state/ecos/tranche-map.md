@@ -10724,6 +10724,24 @@ Review executed — report filed (lattice `WS-B-3-architecture-review.md`). Cent
 
 ---
 
+### :15-ws-b-closure-disposition — WS-B CLOSURE DISPOSITION FILED · PASS · CLOSE WS-B ADOPTED · FOUNDATION ESTABLISHMENT CLOSED · UNDERSTANDING BEHAVIOUR REALISATION ADOPTED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-CLOSURE-DISPOSITION-01 filed verbatim** at `ECOS-F/` (parent review AUTHORITY-ECOS-F-15-WS-B-CLOSURE-REVIEW-01; chain Commission → Review → Disposition unbroken) — **PASS; CLOSE WS-B adopted.** Closure predicates all **REALISED** (Identity · Attribution · Roles · Permissions · Understanding Events · Replay · Engram Contract). Workstreams: WS-B-1 PRESERVED · WS-B-2 COMPLETE · ACCEPTED · WS-B-3 COMPLETE · ACCEPTED (preservation executed) · WS-B-4 PRESERVED · WS-B-5 PRESERVED → **WS-B FOUNDATION PROGRAMME COMPLETE · ACCEPTED.** **OC-1..OC-11 accepted NON-BLOCKING**; routed exactly as recorded. **Preservation direction:** WS-B Preservation Completion (WS-B-2 Preservation · WS-B-3 Preservation — already executed under AUTHORITY-ECOS-F-15-WS-B-3-PRESERVATION-01 · remaining propagation estate) under the appropriate preservation grants — records activities only. WS-B-2 preservation awaits an Authority-issued preservation grant; §§99 + closure-disposition act ride it. **Programme transition: WS-B — Foundation Establishment — CLOSED; Understanding Behaviour Realisation adopted as the dominant phase of ECOS-F:15.** **Authorisation: WS-C Perspective Execution Realisation** as primary implementation workstream; WS-D · WS-E · WS-S confirmed valid future activities (WS-S per WS-S-SCOPING-DECLARATION-01, companion-stream posture — not a WS-C blocker). **WS-B — FOUNDATION LAYER — COMPLETE · ACCEPTED · CLOSED.** No tranche transition — ECOS-F:15 remains OPEN · ACTIVE; dominant phase Understanding Behaviour Realisation. Source: session-log §99.
+
+---
+
+### :15-wsb2-preservation — WS-B-2 PRESERVATION GRANT FILED + EXECUTED · WS-B-2 COMPLETE · ACCEPTED · PRESERVED · OC-7 CLEARED · COMMIT EXECUTED (2026-12-04, COMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-2-PRESERVATION-01 filed verbatim** at `ECOS-F/` (APPROVED) and **executed** — receipt **AUTHORITY-ECOS-F-15-WS-B-2-PRESERVATION-RECEIPT-01** (EXECUTED · PASS). Scope executed: authority acts (WS-B-2-COMMISSION-01 · ADDENDA-02..05 · M-B2-1..6 dispositions) · verification estates (identity · attribution · runtime enforcement · provider integration · replay attribution · acceptance + replay artefacts) · runtime evidence (implementation estates + reports) · state records. **Candidate transition already satisfied** (both WS-B-2-related candidates already HISTORICAL-CANDIDATE; M-B2 estates never candidates — disclosed). **Fresh gates (2026-12-04):** go vet PASS · go test ./... PASS (38 pkgs, zero failures) · registergen -verify PASS empty-diff · behaviourgen -verify PASS empty-diff; revision 18. **Commit `ECOS-F-15 WS-B-2 identity and attribution realised` (granted message verbatim) on chorais** (incl. pending §99 closure-disposition estate); lattice no new commit — WS-B-2 estates already committed tree-wide at **d165421** (disclosed). **OC-7 CLEARED.** **WS-B-2 — COMPLETE · ACCEPTED · PRESERVED.** Disclosure: WS-B-3 preservation already executed (refresh 259) — grant recommendation step 2 complete. Source: session-log §100.
+
+---
+
+### :15-ws-b-closure-preservation-receipt — FINAL WS-B CLOSURE PRESERVATION RECEIPT ISSUED · WS-B FOUNDATION LAYER COMPLETE · ACCEPTED · CLOSED · PRESERVED (2026-12-04, COMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-CLOSURE-PRESERVATION-RECEIPT-01** (EXECUTED · PASS) issued per recommendation step 3 (WS-B-2-PRESERVATION-01) and closure-disposition §5 Preservation Direction. **WS-B-1..WS-B-5 all COMPLETE · ACCEPTED · PRESERVED → WS-B FOUNDATION LAYER COMPLETE · ACCEPTED · CLOSED · PRESERVED.** No preservation debt remains; OC-1..OC-6/OC-8..OC-11 open · non-blocking · routed as recorded. Commit chain: lattice d165421 · chorais 54cb32d1 · chorais granted WS-B-2 commit (§99 estate + receipts). Foundation capabilities all REALISED; DG-01..DG-10 all CLOSED. **Programme position: Foundation Establishment CLOSED — Understanding Behaviour Realisation dominant.** Next: **WS-C Perspective Execution Realisation** — awaiting the Authority's WS-C commission; WS-D/E/S future (WS-S per WS-S-SCOPING-DECLARATION-01, companion stream). Receipt is a records artefact; creates no authority. Source: session-log §101.
+
+---
+
 ---
 
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*
