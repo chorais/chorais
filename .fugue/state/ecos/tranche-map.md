@@ -9862,6 +9862,754 @@ dependencies permit) + **WS-C preparation**. Filing UNCOMMITTED. No
 state transition — ECOS-F:15 OPEN · ACTIVE · UNDERSTANDING
 REALISATION.
 
+### :15-ws-b-2-addendum-01 — WS-B-2 Commission ADDENDUM-01 filed · milestones M-B2-1..M-B2-6 · parent act UNFILED disclosed (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-2-COMMISSION-ADDENDUM-01 filed verbatim**
+with disclosed dangling-parent exception (parent
+`WS-B-2-COMMISSION-01` verified UNFILED; no parent content assumed;
+gap visible in a Filing Note on the act). Milestone structure
+adopted: M-B2-1 Identity Infrastructure → M-B2-2 Attribution Capture
+→ M-B2-3 Runtime Enforcement → M-B2-4 Provider Integration → M-B2-5
+Replay Attribution → M-B2-6 Estate Acceptance. Scope grounded in
+binding **DG-08 DP-ID-A..H** (identity by declaration ·
+provider=provenance · derived assertions=identity-by-containment ·
+six mandatory attribution fields · four principal classes ·
+AUTH-HOLD-01 minimum model). Filing UNCOMMITTED. No state transition
+— ECOS-F:15 OPEN · ACTIVE · UNDERSTANDING REALISATION. Next
+authorised: **WS-B-2 M-B2-1 Identity Infrastructure Complete**.
+
+---
+
+### :15-ws-b-2-commission-01 — WS-B-2 COMMISSION-01 FILED · exception RESOLVED · M-B2-1 Identity Infrastructure Complete EXECUTED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-2-COMMISSION-01 filed verbatim** with ADDENDUM-01 as transmitted together; the refresh-199 dangling-parent exception is **RESOLVED** (parent filed after the addendum but before WS-B-2 implementation execution; Filing Note retained as historical disclosure). Commission scope: realise DG-08 (DP-ID-A..H) across DG-03/DG-06/DG-07/DG-10 consumption; no anonymous interpretation/execution/governance interaction; out of scope: identity issuance, external identity providers, federated identity, authority evaluation, governance policy. **M-B2-1 Identity Infrastructure Complete EXECUTED** (WS-B-2-D1 · RAT-B2-1/1A/1B): `internal/identity/declared.go` (DP-ID-A identity-by-declaration, typed ET-1 refusals, retired placeholder `fa-understanding-event-000`), `PlaceholderIdentity` single-sourced to the canonical constant, operator craft-path declared-identity validation (CraftCreate/CraftSuccessor/CraftTombstone), verification estate across fs/sqlite/postgres. Gates: `go test ./...` 38 packages ALL GREEN · `registergen -verify` PASS empty-diff. Execution UNCOMMITTED. No state transition — ECOS-F:15 OPEN · ACTIVE · UNDERSTANDING REALISATION. Next authorised: **M-B2-1 milestone receipt** → disposition → M-B2-2 Attribution Capture Complete.
+
+---
+
+### :15-ws-b-2-mb2-1-disposition — M-B2-1 DISPOSITION-01 filed · PASS · M-B2-1 COMPLETE · ACCEPTED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-2-M-B2-1-DISPOSITION-01 filed verbatim** —
+parent WS-B-2-COMMISSION-01 exists (refresh-200); clean chain.
+Disposition **PASS**; **M-B2-1 Identity Infrastructure Complete
+COMPLETE · ACCEPTED**; RAT-B2-1/1A/1B PASS; findings F1 (opaque
+identifier posture) · F2 (typed placeholder refusal) · F3 (deriveID
+compatibility, no migration) all ACCEPTED. Identity Infrastructure =
+Operational. Preservation: rides the next WS-B Identity & Attribution
+Preservation Package.
+
+### :15-ws-b-2-addendum-02 — WS-B-2 ADDENDUM-02 filed · M-B2-2 Attribution Capture Complete EXECUTED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-2-COMMISSION-ADDENDUM-02 filed verbatim**:
+M-B2-2 realises DP-ID-E (Requested By · Executed By · Reviewed By ·
+Approved By · Provider Identity · Determinism Profile) as Persisted ·
+Validated · Replayable · Auditable; RAT-B2-2-1..13; ER-A1..A5; out of
+scope role/permission/authority/governance evaluation.
+**M-B2-2 EXECUTED**: Understanding Event attribution (WS-B-4
+foundation) confirmed end-to-end; operator engram-candidate path
+(RS-14 Event → Candidate → Engram) now captures, persists and replays
+all six fields with continuity verification + anonymous-execution
+refusal (ER-A4); provider identity provenance-only (DP-ID-C).
+Gates: `go test ./...` 38 packages ALL GREEN · `registergen -verify`
+PASS empty-diff. Execution UNCOMMITTED. No state transition —
+ECOS-F:15 OPEN · ACTIVE · UNDERSTANDING REALISATION. Next authorised:
+**M-B2-2 milestone receipt** → disposition → M-B2-3 Runtime
+Enforcement Complete.
+
+---
+
+### :15-ws-b-2-mb2-2-disposition — M-B2-2 DISPOSITION-01 filed · PASS · M-B2-2 COMPLETE · ACCEPTED · M-B2-3 OPENED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-2-M-B2-2-DISPOSITION-01 filed verbatim**
+(parent WS-B-2-COMMISSION-01; chain clean). Disposition **PASS**;
+**M-B2-2 Attribution Capture Complete COMPLETE · ACCEPTED**;
+deliverables M2-D1..M2-D5 all PASS (provider provenance
+provenance-never-authority confirmed, DP-ID-C); RAT-B2-2-1..13 all
+PASS; findings F1 (tombstone craft exemption) · F2 (refusal
+precedence Identity → Event → Attribution) · F3 (event-side estate
+reuse) · F4 (lineage-bound continuity) all ACCEPTED. Runtime
+position: Identity Infrastructure · Attribution Capture · Provider
+Provenance · Determinism Provenance · Replay Attribution — all
+OPERATIONAL. Preservation: rides the next WS-B Identity & Attribution
+Preservation Package (M-B2-1 + M-B2-2 evidence). Next authorised:
+**M-B2-3 Runtime Enforcement Complete** (Anonymous Refusal ·
+Ambiguous Identity Refusal · Missing Attribution Refusal).
+**M-B2-3 EXECUTED** (same session): anonymous/missing refusals pinned
+as milestone evidence; new enforcement = ambiguous identity refusal
+(`operator.Session.requireUnownedIdentity` — typed ET-1
+`identity-ambiguity`, competing ownership refused before craft, owner
+byte-for-byte unchanged; blank principals refused with role named);
+refusals verified across operator AND event runtime surfaces (RS-2
+floor); enforcement ordering preserved (identity ownership → DP-ID-A
+declaration → DP-UE → DP-ID-E). Verification estate
+`operator/enforcement_test.go` +
+`understandingevent/enforcement_test.go`; receipt filed at
+`lattice/tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/WS-B-2-M-B2-3-enforcement-verification.md`.
+Gates: `go test ./...` 38 packages ALL GREEN · `registergen -verify`
+PASS empty-diff. Execution UNCOMMITTED. Next authorised: **M-B2-3
+milestone receipt** → disposition → M-B2-4 Provider Integration
+Complete.
+
+---
+
+### :15-ws-b-2-mb2-3-disposition — M-B2-3 DISPOSITION-01 filed · PASS · M-B2-3 COMPLETE · ACCEPTED · M-B2-4 OPENED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-2-M-B2-3-DISPOSITION-01 filed verbatim**
+(chain clean). Disposition **PASS**; **M-B2-3 Runtime Enforcement
+Complete COMPLETE · ACCEPTED**. Deliverables all PASS: D4 anonymous
+refusal (operator · event · CLI) · D4 ambiguous identity refusal
+(**"One Identity, One Owner" adopted operationally**; cross-class
+reuse ≠ ambiguity) · D4 missing attribution refusal (six DP-ID-E
+fields). RAT-B2-3/3A/3B PASS. Findings F1 (enforcement ordering
+Identity Ownership → Identity Declaration → Event Validation →
+Attribution Validation) · F2 (ownership scope bounded) · F3
+(whitespace principals = missing) all ACCEPTED. Runtime: Anonymous
+Execution Refusal · Identity Ambiguity Refusal · Missing Attribution
+Refusal — all OPERATIONAL; **DG-08 enforcement layer realised**.
+Preservation: rides the next WS-B Identity & Attribution Preservation
+Package (M-B2-1..M-B2-3 evidence). Next authorised: **M-B2-4 Provider
+Integration Complete** (Provider Identity · Provider Provenance ·
+Determinism Provenance).
+### :15-ws-b-2-mb2-4-receipt — M-B2-4 Provider Integration Complete EXECUTED · RAT-B2-4/4A PASS · receipt REVIEW-READY (2026-12-04, UNCOMMITTED)
+
+**M-B2-4 Provider Integration Complete EXECUTED** (WS-B2-D5).
+Verify-not-duplicate: provider surfaces pinned by explicit
+verification over the already-governed WS-B-4 / M-B2-2 estates. Event
+half: per-provider (filesystem · sqlite · postgres) envelope single-
+occurrence scan (provider · determinism values only in their own
+blocks) + struct leak-sweep clean (DP-ID-C provenance-only);
+ReplayLoad equivalence + Executed By in replay attribution
+(RAT-B2-4A). Operator half: Provenance capture with whole-object
+single-occurrence scan + Authority/Attribution/Metadata/Lineage leak
+check (RAT-B2-4); craft provenance intact alongside event↔replay
+equivalence, value sets distinct by design (RAT-B2-4A). No provider
+authority surface (commission §3). Gates: `go vet` clean ·
+`go test -race` PASS · `go test ./...` 38 ALL GREEN ·
+`registergen -verify` empty-diff. Receipt:
+`WS-B-2-M-B2-4-provider-verification.md` (COMPLETE · REVIEW-READY;
+recommendation PASS). Preservation: rides the next WS-B Identity &
+Attribution Preservation Package (M-B2-1..M-B2-4 evidence). Next
+authorised: **M-B2-4 Authority disposition** → M-B2-5 Replay
+Attribution Complete.
+
+### :15-ws-b-2-mb2-4-disposition — M-B2-4 DISPOSITION-01 filed · PASS · M-B2-4 COMPLETE · ACCEPTED · M-B2-5 OPENED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-2-M-B2-4-DISPOSITION-01 filed verbatim**
+(chain clean). Disposition **PASS**; **M-B2-4 Provider Integration
+Complete COMPLETE · ACCEPTED**. Deliverables all PASS: D5 Provider
+Identity (Filesystem · SQLite · PostgreSQL parity) · D5 Provider
+Provenance (single-occurrence provenance surface; no leakage) · D5
+Provider Determinism (distinct from provider identity). RAT-B2-4/4A
+PASS. Findings F1 (Provider ≠ Authority; absence-proof accepted,
+DP-ID-C aligned) · F2 (Craft/Execution Provenance distinct; no
+unification) · F3 (determinism as provenance) all ACCEPTED. Runtime:
+Provider Identity · Provider Provenance · Determinism Provenance ·
+Replay Provenance — all OPERATIONAL; **provider attribution portion
+of DG-08 complete**. Preservation: rides the next WS-B Identity &
+Attribution Preservation Package (M-B2-1..M-B2-4 evidence). Next
+authorised: **M-B2-5 Replay Attribution Complete** (WS-B2-D3;
+RAT-B2-5 · RAT-B2-5A/5B/5C).
+
+### :15-ws-b-2-addenda-03-04 — WS-B-2 ADDENDA-03/04 filed · M-B2-5 Replay Attribution Complete COMMISSIONED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-2-COMMISSION-ADDENDUM-03 and -04 filed
+verbatim** (transmitted together). ADDENDUM-03 commissions **M-B2-5
+Replay Attribution Complete** (WS-B2-D3): attribution survives
+Event → Replay → Candidate → Engram Candidate → Promotion Boundary
+without loss/corruption/reassignment/fabrication; verify-trace-prove,
+do-not-duplicate; no new identity · attribution · governance classes.
+Deliverables M5-D1 Provenance Trace Matrix (PT-1..PT-6) · M5-D2..D6
+audits/verifications · M5-D7 Verification Checklist (ADDENDUM-04).
+Tests: Golden RAT-B2-5/5A/5B/5C/5D · Dark RAT-B2-5D-1..4 · Failure
+RAT-B2-5F-1..8 (5..8 via ADDENDUM-04: fabrication · mutation ·
+provider authority leakage · determinism authority leakage).
+Invariants PI-1..PI-8; non-goals NG-1..NG-10 (replay remains
+provenance recovery only). Acceptance gate: Golden + Dark + Failure +
+checklist + invariants simultaneously. Next authorised: **M-B2-5
+EXECUTION** (verify-not-duplicate posture).
+
+### :15-ws-b-2-mb2-5-execution-disposition — M-B2-5 EXECUTED · receipt REVIEW-READY · M-B2-5 DISPOSITION-01 filed · PASS · M-B2-5 COMPLETE · ACCEPTED · M-B2-6 OPENED (2026-12-04, UNCOMMITTED)
+
+**M-B2-5 Replay Attribution Complete EXECUTED** (ADDENDUM-03/04;
+verify-trace-prove; no production code change): event half —
+provenance DeepEqual across Persist → Reload → ReplayLoad →
+ReplayProvenanceOf per certified provider, post-completion rewrite
+refusals (PI-4), dark paths (explicit-None no-fabrication · DP-L3/
+DP-L10 refusals · ordering abort 5F-2 · floor refusals 5D-3/4 ·
+5F-1/4/5), PI-5/PI-6 integrity absence-proof; operator half —
+RAT-B2-5D golden candidate provenance (FA-UNDERSTANDING-EVENT anchor,
+four DP-ID-E roles, provider/determinism provenance-only, confidence
+lineage) + fabrication refusals (DP-UE-F anchor · placeholder ·
+provider · determinism) + F-MB25-A disclosure evidence; behaviour
+half — RAT-B2-5C promotion provenance reconstructable from persisted
+records alone (PI-7; NG-7 proposes-never-decides) + 5F-3 unreasoned
+promotion blocked. Deliverables: WS-B-2-M5-D1 Provenance Trace
+Matrix (PT-1..PT-6) · M-B2-5 verification receipt (REVIEW-READY).
+Gates: vet · -race · 38 packages ALL GREEN · registergen empty-diff.
+**AUTHORITY-ECOS-F-15-WS-B-2-M-B2-5-DISPOSITION-01 filed verbatim**:
+disposition **PASS**; **M-B2-5 COMPLETE · ACCEPTED**; deliverables
+and all tests PASS; PI-1..PI-8 confirmed; F-MB25-A (MINOR) **CARRIED
+FORWARD** to WS-B-5 Engram Contract Completion; runtime: Event ·
+Replay · Perspective · Lens · Promotion Provenance all OPERATIONAL;
+**first complete attribution chain within the Understanding Layer**.
+Next authorised: **M-B2-6 Identity & Attribution Acceptance**.
+
+### :15-ws-b-2-addendum-05 — WS-B-2 ADDENDUM-05 filed · M-B2-6 Identity & Attribution Acceptance COMMISSIONED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-2-COMMISSION-ADDENDUM-05 filed verbatim**.
+**M-B2-6** = WS-B-2 acceptance milestone; no new implementation
+capability — proves M-B2-1..M-B2-5 operate together as one coherent
+runtime capability. Deliverables M6-D1..D6 (Identity Traceability ·
+Attribution Coverage · Replay Attribution Validation · Provider
+Provenance Validation · Identity & Attribution Audit · Workstream
+Closure Assessment). Tests: Golden RAT-B2-E2E-1..4 (Nominal
+Understanding · Candidate · Engram · Promotion traces) · Dark
+RAT-B2-D-1..4 · Failure RAT-B2-F-1..4. Acceptance criteria
+AC-B2-1..AC-B2-8 gate WS-B-2 COMPLETE · ACCEPTED (Authority review
+confirms Identity = Realised · Attribution = Realised · Replay
+Provenance = Realised). Preservation-package checklist: no accepted
+milestone outside the committed audit chain. Next authorised:
+**M-B2-6 EXECUTION** (acceptance estate; add no capability).
+
+
+### :15-ws-b-2-mb2-6-receipt — WS-B-2 M-B2-6 Identity & Attribution Acceptance EXECUTED · receipt COMPLETE · REVIEW-READY (2026-12-04, UNCOMMITTED)
+
+**M-B2-6 EXECUTED** as the WS-B-2 acceptance milestone (ADDENDUM-05)
+— no new capability; integration verification only; no production
+code change; registergen empty-diff. Three acceptance estates: event
+half (E2E-1 Nominal Understanding Trace · dark D-1/D-2/D-3 · failure
+F-1/F-3), operator half (E2E-2 Candidate + E2E-3 Engram traces:
+fa-understanding-event-540 → engram-acc-540 · dark D-1/D-3 · failure
+F-2/F-4), behaviour half (E2E-4 Promotion Trace: governance-reviewer
+lawful · system-process refused FS-PROMOTION-AUTHORITY). Deliverables
+M6-D1..D6 COMPLETE · Golden/Dark/Failure tests all PASS · ADDENDUM-05
+§4 checklist all [x] · AC-B2-1..AC-B2-8 all SATISFIED. Carried
+finding F-MB25-A (MINOR → WS-B-5) pinned; no new findings. Gates:
+vet · -race · 38 packages ALL GREEN · registergen empty-diff.
+Receipt at lattice/tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/WS-B-2-M-B2-6-identity-attribution-acceptance.md
+— COMPLETE · REVIEW-READY, recommendation PASS. Next authorised:
+**M-B2-6 Authority disposition** → WS-B-2 COMPLETE · ACCEPTED.
+
+---
+
+### :15-ws-b-2-mb2-6-disposition — WS-B-2 M-B2-6 DISPOSITION FILED · PASS · WS-B-2 COMPLETE · ACCEPTED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-2-M-B2-6-DISPOSITION-01 filed verbatim**.
+Disposition **PASS**; **M-B2-6 COMPLETE · ACCEPTED**. Acceptance
+gate AC-B2-1..AC-B2-8 all SATISFIED (no anonymous execution · no
+ambiguous ownership · provider/determinism provenance replayable ·
+promotion provenance reconstructable · identity+attribution
+replay-stable · Provider ≠ Authority · DG-08 complete). Golden
+E2E-1..4 · Dark · Failure suites all PASS. **WS-B-2 Identity &
+Attribution Realisation COMPLETE · ACCEPTED** (M-B2-1..M-B2-6).
+Identity = Realised · Attribution = Realised · Replay Provenance =
+Realised. Carried finding F-MB25-A → WS-B-5 (no corrective action
+required). Authorised progression: WS-B-3 · WS-B-5 · WS-C
+preparation. Preservation: next WS-B Identity & Attribution
+Preservation Package (M-B2-1..M-B2-6 evidence). Next authorised:
+await Authority commission for **WS-B-3 / WS-B-5**.
+
+---
+
+### :15-ws-b-5-commission — WS-B-5 COMMISSION-01 filed · Engram Contract Completion COMMISSIONED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-01 filed verbatim**. WS-B-5 =
+Foundation Contract Completion Workstream: complete the Engram
+contract (Persisted · Addressable · Attributed · Replayable ·
+Governed) so it fully supports Understanding Events · Derived
+Assertion Candidates · Lens Chains · Evidence References ·
+Understanding Confidence · Replay · Promotion Provenance.
+Deliverables D1 lens references (chain · versions · ordering ·
+composition modes · flow types) · D2 evidence references · D3 DG-04
+derived-assertion representation (no new record classes) · D4
+confidence (Event Copy authoritative / Engram Copy consumptive) ·
+D5 provenance (event · perspective · lens · provider · governance
+lineage) · D6 contract fidelity review. **F-MB25-A review owned
+here**: defaults vs Refuse-And-Require, output WS-B-5-FMB25A-Review,
+no silent behavioural change. Tests RAT-B5-1..10 / D1..4 / F1..4;
+milestones M-B5-1..M-B5-7. Next authorised: **M-B5-1 Lens & Evidence
+References Complete**.
+
+### :15-ws-b-5-mb5-1-receipt — WS-B-5 M-B5-1 Lens & Evidence References Complete EXECUTED · receipt COMPLETE · REVIEW-READY (2026-12-04, UNCOMMITTED)
+
+**M-B5-1 EXECUTED** (WS-B-5-D1 lens references · WS-B-5-D2 evidence
+references). FA-ENGRAM register +5 fields (Lens Chain · Evidence
+References · Supporting Artefacts · Input Provenance · Source Lineage);
+INV-1 extended; generated layer and fixtures regenerated mechanically
+(registergen -verify PASS empty-diff). Disclosed postures: Engram Lens
+Chain runtime-consumed from the producing event (session-resolved
+DeepEqual-verbatim; Event authoritative, Engram consumptive; PI-1);
+dangling event admitted per FF-4 with present-but-empty chain (never
+fabricated, fails typed at use; no event-existence refusal added);
+evidence fields operator-supplied, empty-defaulted, verbatim (INV-1);
+CLI surface unchanged; tombstone posture preserved. Tests
+TestMB51LensLineageConsumed (RAT-B5-1 + RAT-B5-3) ·
+TestMB51EvidenceCarriage (WS-B5-D2, RAT-B5-9 portion) ·
+TestMB51DarkDanglingEventEmptyChain (RAT-B5-D3 groundwork). Gates all
+green. Receipt filed at
+`lattice/tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/WS-B-5-M-B5-1-lens-evidence-verification.md`
+— COMPLETE · REVIEW-READY, recommendation PASS. Next authorised:
+**M-B5-1 disposition** (AUTHORITY-ECOS-F-15-WS-B-5-M-B5-1-DISPOSITION-01),
+then M-B5-2.
+
+---
+
+### :15-ws-b-5-mb5-1-disposition — WS-B-5 M-B5-1 DISPOSITION FILED · PASS · M-B5-1 COMPLETE · ACCEPTED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-5-M-B5-1-DISPOSITION-01 filed verbatim**.
+PASS; M-B5-1 COMPLETE · ACCEPTED. D1 PASS (Event authoritative / Engram
+consumptive lens posture accepted) · D2 PASS (INV-1 preserved).
+RAT-B5-1 · RAT-B5-3 · RAT-B5-9 · RAT-B5-D3 Groundwork PASS. Findings:
+F1 consumption model ACCEPTED · F2 dangling posture ACCEPTED (FF-4
+stands; revisit at M-B5-6) · F3 CLI deferral ACCEPTED. F-MB25-A CARRIED
+FORWARD to M-B5-5. The Engram is now an Understanding Record.
+Authorised: M-B5-2 and M-B5-3 in commissioned order.
+
+---
+
+### :15-ws-b-5-mb52-addendum — WS-B-5 COMMISSION ADDENDUM-01 filed · M-B5-2 Derived Assertion Representation Complete COMMISSIONED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-ADDENDUM-01 filed verbatim**.
+M-B5-2 commissioned: DG-04 realisation within the Engram contract and
+runtime representation layer — Proposal · Candidate · Promotion Lineage
+representable, replayable, attributable without new record classes;
+preserve Proposal ≠ Candidate ≠ Assertion and No-New-Record-Class.
+Deliverables M2-D1..D6 (candidate model · persistence · lineage ·
+promotion linkage · replay verification · audit report). Provenance:
+every candidate answers What produced me? What evidence supported me?
+Which Event generated me? Which Engram contains me? What confidence
+accompanied me? — without external reconstruction. Tests RAT-B5-2-1..8
+· dark RAT-B5-2D-1..3 · failure RAT-B5-2F-1..3. Next authorised:
+**M-B5-2 EXECUTION**.
+
+---
+
+---
+
+
+### :15-ws-b-5-mb52-receipt — WS-B-5 M-B5-2 Derived Assertion Representation Complete EXECUTED · receipt COMPLETE · REVIEW-READY (2026-12-04, UNCOMMITTED)
+
+**M-B5-2 EXECUTED** (WS-B-5-D3; ADDENDUM-01; DG-04 realisation). FA-ENGRAM
+gains `Derived Assertions` (Sequence/StructuredRecord, zero-or-more, required)
+with DP-DA-E=A candidate shape (Content · Status · Producer Confidence
+Recommendation optional/disclosed-absence · Lineage{Understanding Event
+required · Produced By required · Evidence References optional}); invariants
+**INV-7** (no ungoverned candidate→Assertion transition; standard FA-ASSERTION
+on promotion; no new record class) and **INV-8** (promotion never mutates the
+engram or contained copies) added; generated layer + 15 fa-engram fixtures
+regenerated mechanically. Operator-supplied candidates validated at craft with
+typed ET-1 refusals shared across Create and Successor paths. Acceptance:
+RAT-B5-2-1..8 · dark RAT-B5-2D-1/-2 · failure RAT-B5-2F-1..3 — all exercised
+and PASS. Gates green (go test ./... 38 packages · registergen -verify
+empty-diff). Receipt filed at
+`lattice/tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/WS-B-5-M-B5-2-derived-assertion-verification.md`
+— COMPLETE · REVIEW-READY. **Promotion boundary pinned, executor is WS-E
+scope.** Register drift: invariants 319 → 321, DOCTRINE-BOUND 269 → 271
+(pinned expectations updated; only test-side drift). Filing + execution
+UNCOMMITTED. Next authorised: **M-B5-2 Authority disposition**.
+
+---
+
+---
+
+
+### :15-ws-b-5-mb52-disposition — WS-B-5 M-B5-2 DISPOSITION FILED · PASS · M-B5-2 COMPLETE · ACCEPTED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-5-M-B5-2-DISPOSITION-01 filed verbatim**.
+Disposition **PASS**; **M-B5-2 COMPLETE · ACCEPTED**. WS-B-5-D3 PASS
+(Proposal ≠ Candidate ≠ Assertion preserved · DG-04 aligned) · Candidate
+Persistence · Candidate Lineage · Promotion Linkage Models all PASS.
+Acceptance RAT-B5-2-1/-2/-3/-4/-6/-7/-8 PASS; dark RAT-B5-2D-1/-2 PASS;
+failure RAT-B5-2F-1..3 PASS. Findings ACCEPTED: F1 Layer-1 vs Runtime
+validation split (visible and documented) · F2 Structural Incompleteness =
+Fabrication Attempt · F3 Promotion Executor remains WS-E scope. Runtime
+determination: Derived Assertion Candidate Representation = OPERATIONAL;
+Candidate Identity = Containment. Authority observation: answers "What does
+Understanding produce?" — candidates traceable · replayable · attributable ·
+governable without becoming authoritative knowledge; separates Understanding
+and Knowledge. F-MB25-A CARRIED FORWARD unchanged (M-B5-5). Workstream
+position: M-B5-1 · M-B5-2 COMPLETE · ACCEPTED. Authorisation: progression to
+**M-B5-3 Understanding Confidence Completion** then **M-B5-4 Engram
+Provenance Completion**. Preservation: rides the future WS-B-5 Preservation
+Package. Next authorised: **M-B5-3 commissioning**.
+
+---
+
+---
+
+
+### :15-ws-b-5-preservation-checklist — WS-B-5 PRESERVATION CHECKLIST-01 filed · Preservation Checklist ACTIVE (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-5-PRESERVATION-CHECKLIST-01 filed verbatim**.
+ACTIVE CHECKLIST governing the future WS-B-5 preservation: nine domains —
+Governance · Contract · Derived Assertion · Confidence · Lens & Evidence ·
+Provenance · Replay · Acceptance. All items must hold before **WS-B-5
+COMPLETE · ACCEPTED** may be preserved. Next authorised: M-B5-3.
+
+---
+
+### :15-ws-b-5-mb53-addendum — WS-B-5 COMMISSION ADDENDUM-02 filed · M-B5-3 Understanding Confidence Completion COMMISSIONED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-ADDENDUM-02 filed verbatim**.
+M-B5-3 commissioned: complete the Understanding Confidence implementation
+inside the Engram contract — realise DP-UE-D · D13 · M-B5 Confidence
+Carriage; verify Authoritative Event Copy · Consumptive Engram Copy · Replay
+Fidelity · Lineage. Deliverables M3-D1..D5 (contract completion · Engram
+Confidence Representation · Confidence Replay Verification · Confidence
+Lineage Matrix — chain Event → Understanding Confidence → Engram Candidate →
+Promotion Boundary → Replay · Confidence Audit Report). Scope excludes
+evaluating · modifying · promoting · governing confidence. Tests
+RAT-B5-3-1..7 · dark RAT-B5-3D-1..3 · failure RAT-B5-3F-1..4. Governance:
+confidence never decides · never promotes · never authorises · never
+governs. Replay must answer What confidence existed? Where did it come from?
+How did it reach this Engram? — without inventing information or violating
+the authoritative/consumptive copy model (DG-03 · D13). Next authorised:
+**M-B5-3 EXECUTION**.
+
+---
+
+---
+### :15-ws-b-5-mb53-receipt — WS-B-5 M-B5-3 Understanding Confidence Completion EXECUTED · receipt COMPLETE · REVIEW-READY (2026-12-04, UNCOMMITTED)
+
+**M-B5-3 EXECUTED** (WS-B-5-M3; ADDENDUM-02; DP-UE-D Option C · D13 DP-5=B).
+FA-ENGRAM gains `Understanding Confidence` (ConfidenceValue, zero-or-one,
+required) after Derived Assertions, before Provenance — the verbatim
+consumptive copy of the producing Event's authoritative value; nil = Absent
+(ACM-1..6); a carried "0.0" is a judgement, never absence (ACM-4);
+runtime-consumed at craft, never operator-supplied, never fabricated or
+repaired (PI-1); immutable after admission; distinct from Engram Confidence
+(ADR-0122 D-5 Trust Metadata) and Producer Confidence Recommendation
+(DP-DA-G); no additional confidence class (DP-UE-D). No new invariant —
+corpus count remains 321 · DOCTRINE-BOUND 271. Tests RAT-B5-3-1..7 PASS ·
+dark groundwork 3D-1/-2/-3 PASS (full refusal surfaces remain WS-D replay
+interpretation, disclosed) · failure 3F-1..4 PASS (behaviour absence-proof:
+identical PROMOTE outcomes for "0.10" vs "0.98" — confidence never decides ·
+never promotes · never authorises · never governs). Gates all PASS (incl.
+registergen -verify empty diff). Receipt:
+`tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/WS-B-5-M-B5-3-confidence-verification.md`
+— **M-B5-3 COMPLETE · REVIEW-READY**. Next authorised: **M-B5-3 DISPOSITION**.
+
+---
+### :15-ws-b-5-mb53-disposition — WS-B-5 M-B5-3 DISPOSITION FILED · PASS · M-B5-3 COMPLETE · ACCEPTED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-5-M-B5-3-DISPOSITION-01 filed verbatim**.
+Disposition **PASS**; **M-B5-3 COMPLETE · ACCEPTED**. Deliverables M3-D1..D5
+all PASS (contract completion per DG-03 · DP-UE-D · D13 · ACM-1..6, no new
+confidence class · three-way confidence distinction · Present/Absent/0.0
+replay states · lineage matrix traceable · audit clean). Tests RAT-B5-3-1..7
+PASS · dark 3D-1..3 PASS · failure 3F-1..4 PASS. Findings F1/F2/F3 ACCEPTED
+(consumptive copy model · confidence distinction · WS-D groundwork routing).
+Runtime: Understanding Confidence · Confidence Replay · Confidence Lineage =
+OPERATIONAL; determination Realised. Workstream position: **M-B5-1 · M-B5-2
+· M-B5-3 COMPLETE · ACCEPTED** within WS-B-5 Engram Contract Completion.
+Authorised progression: **M-B5-4 Engram Provenance Completion**, then
+M-B5-5 F-MB25-A Determination · M-B5-6 Contract Fidelity Review in the
+commissioned order.
+
+---
+
+### :15-ws-b-5-mb54-addendum — WS-B-5 COMMISSION ADDENDUM-03 FILED · M-B5-4 Engram Provenance Completion COMMISSIONED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-ADDENDUM-03** filed verbatim at
+`ECOS-F/` (single-act transmission; parent AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-01;
+chain clean). Addendum issued **before implementation begins**. M-B5-4 shall
+ensure an Engram explains Why it exists · How it was produced · What evidence
+contributed · Which interpretation path existed · What governance occurred —
+without consulting external state. Deliverables M4-D1 Engram Provenance
+Contract · M4-D2 Perspective Lineage Verification · M4-D3 Lens Lineage
+Verification · M4-D4 Provider Lineage Verification · M4-D5 Promotion Provenance
+Verification · M4-D6 Engram Provenance Matrix · M4-D7 Engram Provenance Audit
+Report. Provenance Trace Matrix mandatory chain (every hop reconstructable):
+Understanding Event → Perspective → Lens Chain → Signals → Derived Assertion
+Candidates → Understanding Confidence → Engram Candidate → Promotion Boundary
+→ Replay. Core invariants: PI-E1 No Provenance Fabrication · PI-E2 No
+Provenance Loss · PI-E3 No Provenance Rewrite · PI-E4 No Promotion Without
+Provenance · PI-E5 Replay Uses Provenance Not Reconstruction · PI-E6
+Governance Provenance Preserved. Acceptance tests: golden RAT-B5-4-1..5 ·
+dark RAT-B5-4D-1..5 · failure RAT-B5-4F-1..5. Acceptance question verbatim
+recorded; answer Yes ⇒ M-B5-4 passes. Posture verify · trace · prove · do not
+duplicate; exclusions: WS-E promotion execution · WS-D replay interpretation/
+conflict surfacing · no new record/attribution/governance classes. Filing
+UNCOMMITTED. Next authorised activity: **M-B5-4 EXECUTION** against
+ADDENDUM-03.
+
+---
+
+### :15-ws-b-5-mb54-receipt — WS-B-5 M-B5-4 Engram Provenance Completion EXECUTED · receipt COMPLETE · REVIEW-READY (2026-12-04, UNCOMMITTED)
+
+**M-B5-4 EXECUTED** against
+**AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-ADDENDUM-03** (filed this session).
+Verify · trace · prove · do not duplicate — verification milestone: no
+register change (`registergen -verify` PASS empty-diff); corpus invariants
+remain 321 / DOCTRINE-BOUND 271. Deliverables: M4-D1 Engram Provenance
+Contract satisfied by verification of the existing contract surface (event
+lineage WS-B-4 M-B4-6 · lens chain/evidence M-B5-1 · candidates/promotion
+linkage M-B5-2 · confidence M-B5-3 · attribution/provider WS-B-2) · M4-D2
+Perspective Lineage Verification · M4-D3 Lens Lineage Verification · M4-D4
+Provider Lineage Verification · M4-D5 Promotion Provenance Verification ·
+M4-D6 Engram Provenance Matrix (mandatory chain Event → Perspective → Lens
+Chain → Signals → Derived Assertion Candidates → Understanding Confidence →
+Engram Candidate → Promotion Boundary → Replay — every hop reconstructable
+from persisted records alone; hop-by-hop evidence mapping embedded) · M4-D7
+Engram Provenance Audit Report (embedded; PI-E1..PI-E6 invariant audit +
+dark/failure audit). Verification estate:
+`lattice/internal/operator/engramlineage_test.go` (TestMB54GoldenFullChain
+RAT-B5-4-1..-4 · dark RAT-B5-4D-1/-2/-3/-5 · failure RAT-B5-4F-1..5) and
+`lattice/internal/behaviour/engramlineage_test.go` (RAT-B5-4D-4). Key
+results: fabricated consumptive provenance neutralised at the session
+boundary (PI-E1) · second craft never rewrites the historical record
+(PI-E3) · fresh craft re-consumes from the event, never from the prior
+engram (PI-E5) · provider identity exactly once, Provenance mapping only,
+never authority (DP-ID-C) · governance attribution + provider/determinism
+provenance DeepEqual-stable across retrievals (PI-E6) · PROMOTE against the
+candidate container fails closed with no LADDER-PROMOTION proposal (PI-E4).
+Disclosed postures: signals event-side carriage (DP-UE-C=A) · promotion
+Boundary hop linkage not execution (WS-E; M-B2-5 estate verified not
+duplicated) · cross-chain conflict surfacing WS-D · F-MB25-A placeholder
+posture unchanged and routed to M-B5-5 · determinism distinct,
+provenance-only. **Acceptance question answered YES** — the Engram explains
+Why it exists · How it was produced · What evidence contributed · Which
+interpretation path existed · What governance occurred, from persisted
+records alone. Receipt filed at
+`lattice/tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/WS-B-5-M-B5-4-engram-provenance-verification.md`
+(**COMPLETE · REVIEW-READY**; recommendation PASS). Gates: `gofmt` edited
+files clean · `go vet` clean · `go test -race` PASS · `go test ./...` 38
+packages ALL GREEN · `registergen -verify` PASS empty-diff. Execution
+UNCOMMITTED (rides the next WS-B-5 preservation grant). Next authorised
+activity: **M-B5-4 Authority disposition** → **M-B5-5 F-MB25-A
+Determination**.
+
+---
+
+### :15-foundation-validation-commission — FOUNDATION VALIDATION COMMISSION FILED · Understanding Foundation Verification Sweep COMMISSIONED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-FOUNDATION-VALIDATION-COMMISSION-01** filed verbatim at
+`ECOS-F/` (single-act transmission; chain clean). A **Foundation Alignment
+Verification** — not a tranche review, not a closure review — answering:
+Did we implement what we determined? Foundation layer in scope: DG-01..DG-10
+· WS-B-1 · WS-B-2 · WS-B-4 · completed WS-B-5 milestones, verified against
+Authority Determinations · Contracts · Generated Artefacts · Runtime
+Behaviour · Acceptance Tests. Non-goals: no re-opening of closed DG
+determinations, D13 confidence doctrine or DG-10 runtime doctrine; no new
+semantics; no changed acceptance criteria — verification, not redesign.
+Verification questions FV-1..FV-8. Categories: A Contract Verification (FA-
+UNDERSTANDING-EVENT · FA-ENGRAM · modified family contracts — contract →
+generated types → validation → runtime aligned; no undocumented divergence)
+· B Identity & Attribution Verification (M-B2-1..5 — identity stable ·
+attribution complete · provider leakage absent · replay attribution correct;
+no anonymous execution paths, no attribution loss, no attribution
+fabrication) · C Understanding Event Verification (M-B4-1..6 — identity ·
+persistence · replay valid, placeholder retired, signal and confidence
+carriage valid) · D Replay Verification (RO-1..RO-5 — reproducible ·
+auditable · deterministic where required; no replay fabrication, no replay
+mutation) · E Confidence Verification (DG-01 · WS-B-1 · M-B5-3 — 0.0 ≠
+Absent, authoritative copy honoured, consumptive copy honoured, confidence
+never decides). Each category verified through Golden · Dark · Failure ·
+Integration suites. Deliverables: FV-D1 Contract Alignment Matrix · FV-D2
+Identity & Attribution Verification Report · FV-D3 Understanding Event
+Verification Report · FV-D4 Replay Verification Report · FV-D5 Confidence
+Verification Report · FV-D6 Golden Test Matrix · FV-D7 Dark Test Matrix ·
+FV-D8 Failure Test Matrix · FV-D9 Integration Test Matrix · FV-D10
+Foundation Validation Summary. Findings register: every finding classified
+exactly one of IMPLEMENTATION DEFECT · CONTRACT DEFECT · GENERATION DEFECT ·
+SEMANTIC DRIFT · DOCUMENTATION DRIFT · DISCLOSED ACCEPTABLE DIFFERENCE — no
+ambiguous classification. Acceptance criteria AC-FV-1..AC-FV-10: all DG
+dispositions trace to executable evidence · all critical replay paths pass ·
+no anonymous execution paths exist · no provenance fabrication exists · no
+confidence fabrication exists · no placeholder execution path remains · no
+unreviewed contract divergence exists · Understanding Event remains
+replayable and attributable · identity, attribution, replay and confidence
+remain mutually consistent · foundation suitable for accelerated WS-C and
+WS-D work. Authority intent: determine whether the foundations are Correct ·
+Aligned · Traceable · Auditable · Replayable before substantial Perspective
+Execution and Understanding Generation work proceeds — discover defects now
+while they remain foundation issues rather than downstream behavioural
+defects. Filing UNCOMMITTED. Next authorised activity: **FOUNDATION
+VALIDATION EXECUTION** (deliverables FV-D1..D10, findings register, receipt)
+→ Authority disposition.
+
+---
+
+---
+
+### :15-foundation-validation-receipt — FOUNDATION VALIDATION EXECUTED ·
+Understanding Foundation Verification Sweep COMPLETE · REVIEW-READY ·
+recommendation PASS (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-FOUNDATION-VALIDATION-COMMISSION-01 executed** in the
+lattice implementation estate (verification, not redesign; no new tests, no
+contract change, no semantics). Fresh gates green: gofmt (pre-existing flags
+only) · vet clean · go test ./... ALL GREEN · go test -race ok · registergen
+-verify PASS empty-diff · invariants 321 / DOCTRINE-BOUND 271 stable ·
+FA-UNDERSTANDING-EVENT 21 fields pinned. Deliverables **FV-D1..FV-D10 +
+receipt WS-FV-foundation-validation-verification.md** filed at
+`tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/` — Categories
+A Contract · B Identity & Attribution · C Understanding Event · D Replay ·
+E Confidence each mapped to governed estates through Golden (34 rows) · Dark
+(22 rows) · Failure (30 rows) · Integration (24 rows) suites, all PASS.
+Findings register: zero defects of any class; eight DISCLOSED ACCEPTABLE
+DIFFERENCE items routed (F-MB25-A → M-B5-5 · FF-4 → M-B5-6 · promotion
+executor → WS-E · replay interpretation → WS-D). FV-1..8 all YES; AC-FV-1..10
+all SATISFIED; recommendation **PASS** — foundation suitable for accelerated
+WS-C and WS-D work under AC-FV-10. Pending WS-B-5 determinations not
+pre-empted. UNCOMMITTED (rides the next WS-B-5 preservation grant). Next
+authorised activity: **FOUNDATION VALIDATION DISPOSITION** → M-B5-5 F-MB25-A
+Determination. Source: session-log §61.
+
+---
+
+---
+
+### :15-foundation-validation-disposition — FOUNDATION VALIDATION DISPOSITIONED ·
+Foundation Layer VALIDATED · M-B5-3 disposition re-issued (amended,
+disposition unchanged) (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-FOUNDATION-VALIDATION-DISPOSITION-01 filed verbatim** —
+PASS; execution accepted in full; FV-1..8 resolved; AC-FV-1..10 SATISFIED;
+findings register accepted (zero defects; eight DISCLOSED ACCEPTABLE
+DIFFERENCE items explicitly retained — FD-1 F-MB25-A → M-B5-5 · FD-2 FF-4 →
+M-B5-6 · FD-3 tombstone → future governance review · FD-4 Layer-1/runtime
+split documented · FD-5 signals event-side → WS-D · FD-6 confidence-blind
+ladder doctrine-aligned · FD-7 promotion executor → WS-E · FD-8 replay
+interpretation → WS-D). Formal determination: Identity · Attribution · Replay
+· Confidence · Understanding Event · Provenance = VALIDATED; **F:15
+Foundation Layer = VALIDATED**. Programme authorised to move from Foundation
+Establishment to Understanding Behaviour Realisation; accelerated WS-C and
+WS-D work may proceed without another foundation review. Also re-issued:
+**AUTHORITY-ECOS-F-15-WS-B-5-M-B5-3-DISPOSITION-01** (same Act ID, amended
+transmission filed verbatim): DG-10 added to D1 alignment · D2 adopts the
+three-way confidence distinction as a permanent Engram contract requirement ·
+F2 separation now foundational · F3 reworded as WS-D Groundwork Items;
+disposition unchanged — M-B5-3 COMPLETE · ACCEPTED; no runtime or register
+impact. Position note: M-B5-4 EXECUTED · REVIEW-READY (session-log §59),
+awaiting its disposition; M-B5-5/-6/-7 follow in commissioned order.
+UNCOMMITTED (rides the next WS-B-5 preservation grant). Next authorised
+activity: **M-B5-4 Authority disposition** → M-B5-5 F-MB25-A Determination.
+Source: session-log §62.
+
+---
+
+---
+
+### :15-mb54-disposition-mb55-commission — M-B5-4 DISPOSITIONED · Engram
+Provenance REALISED · M-B5-5 F-MB25-A Determination COMMISSIONED
+(2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-5-M-B5-4-DISPOSITION-01 filed verbatim — PASS;
+M-B5-4 COMPLETE · ACCEPTED.** Full provenance chain reconstructable from
+persisted records alone; lineage integrity proven (no loss · rewrite ·
+fabrication · silent reconciliation); RAT-B5-4-1..8, dark paths and failure
+paths all PASS; Engram Provenance = Realised (Replayable · Attributable ·
+Explainable · Auditable Understanding Record); replay no longer depends on
+external provenance reconstruction (M-B5-4-F2). WS-B-5: M-B5-1..4 all COMPLETE
+· ACCEPTED. **WS-B-5 ADDENDUM (filed as ADDENDUM-04; transmitted header read
+ADDENDUM-03 — collision with the M-B5-4 commission disclosed and flagged for
+Authority confirmation)** commissions **M-B5-5 F-MB25-A Determination**:
+disposition of craft default provenance (fa-perspective-000 · fa-assertion-000
+· default lineage/provenance values · craft-generated provenance) via DA-25-1..5,
+deliverables M5-D1..D5, AC-25-1..6; no silent behavioural change authorised.
+UNCOMMITTED (rides the next WS-B-5 preservation grant). Next authorised
+activity: **M-B5-5 EXECUTION** → Authority determination. Source:
+session-log §63.
+
+---
+
+---
+
+### :15-mb55-fmb25a-determination — WS-B-5 M-B5-5 EXECUTED · F-MB25-A
+Determination package COMPLETE · REVIEW-READY (2026-12-04, UNCOMMITTED)
+
+**M-B5-5 executed** against ADDENDUM-04 (determination milestone: evidence
+package only — no behavioural change, no register amendment, no test re-pin).
+Production defaults located exhaustively: craft.go:462/466 at the single
+Session.Create Engram choke point (UPS-9 closes update; CLI optional flags
+feed the same path); DP-ID-E provenance refusal-gated, not defaultable;
+adjacent surface + sample occurrences classified; test pins enumerated
+(TestMB25CraftDefaultProvenanceDisclosure · engramlineage_test.go:305-310
+dangling-by-design). Deliverables **M5-D1..M5-D5 + receipt
+WS-B-5-M-B5-5-fmb25a-determination-review.md** filed at
+`tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/`.
+Mandatory questions answered: DA-25-1 justification superseded by the DG-08
+refusal posture and M-B4-6 precedent · DA-25-2 no PI-1 violation as disclosed
+(residual per-act/per-artefact tension + audit ambiguity identified) ·
+DA-25-3 placeholders, not provenance · DA-25-4 **recommendation REMOVE
+(refuse-and-require, typed ET-1)** · DA-25-5 minimal migration, no persisted
+estate, cost at lifetime minimum. AC-25-1..6 SATISFIED. Until the Authority
+determines: F-MB25-A remains MINOR · DISCLOSED · TEST-PINNED, carried.
+UNCOMMITTED (rides the next WS-B-5 preservation grant). Next authorised
+activity: **M-B5-5 Authority determination** → M-B5-6 Contract Fidelity
+Review → M-B5-7 Engram Contract Acceptance. Source: session-log §64.
+
+---
+
+---
+
+### :15-mb55-disposition-option-b — M-B5-5 DISPOSITIONED · F-MB25-A
+RESOLVED · Option B REFUSE-AND-REQUIRE ADOPTED (2026-12-04, UNCOMMITTED)
+
+**AUTHORITY-ECOS-F-15-WS-B-5-M-B5-5-DISPOSITION-01 filed verbatim — PASS;
+F-MB25-A RESOLVED.** Option B (REFUSE-AND-REQUIRE) adopted: the runtime no
+longer substitutes fa-perspective-000 / fa-assertion-000 — PerspectiveRef /
+KnowledgeRef must be supplied explicitly, absence refused typed ET-1, no
+third path authorised (CA-25-1..6 mandatory). DA-25-1 justification expired ·
+DA-25-3 placeholders, not provenance · DA-25-5 no migration required.
+F-MB25-A = CLOSED. Implementation authorised under WS-B-5, to complete
+before M-B5-6. UNCOMMITTED (rides the next WS-B-5 preservation grant). Next
+authorised activity: **Option B IMPLEMENTATION** → verification → M-B5-6.
+Source: session-log §65.
+
+---
+
+---
+
+### :15-mb55-option-b-implementation — M-B5-5 Option B IMPLEMENTED ·
+Refuse-And-Require VERIFIED · F-MB25-A CLOSED (2026-12-04, UNCOMMITTED)
+
+**Option B implemented and verified** under the M-B5-5 disposition: engram
+craft without explicit PerspectiveRef / KnowledgeRef refused typed ET-1 (CA-
+25-2/3); production substitution sites removed; tombstones carry the retired
+record's own recorded references (CA-25-1/4), no substitution; CLI flags
+required, refusal propagates; test estates supply provenance intentionally.
+TestMB55CraftRefusesDefaultProvenance pins the refusals; RAT-B5-4D-1
+re-pinned; FV-D7/FV-D8 amended. Gates ALL GREEN — registergen -verify PASS
+empty-diff (CA-25-6). CA-25-1..6 SATISFIED; **F-MB25-A CLOSED**. Receipt:
+WS-B-5-M-B5-5-refuse-and-require-verification.md. UNCOMMITTED (rides the
+next WS-B-5 preservation grant). Next authorised activity: **M-B5-6
+Contract Fidelity Review** (FF-4 revisit). Source: session-log §66.
+
+### :15-mb56-commission — M-B5-6 Contract Fidelity Review COMMISSIONED (2026-12-04, UNCOMMITTED)
+
+**ADDENDUM-05 filed verbatim** at `ECOS-F/` (slot verified free — no collision). Review-only fidelity milestone, the final integrity check before M-B5-7 Engram Contract Acceptance: review M-B5-1..M-B5-4 estates against DG-03/04/08/10, D13, MUT-8; primary questions CF-1..5; mandatory fidelity reviews **CFR-1..5** (Lens · Evidence · Derived Assertion · Confidence · Provenance); carried-finding review — **F-MB25-A closure verification** (Option B correctness) and **FF-4 dangling-event posture** (required output FF-4 Determination Recommendation; the review may recommend, may NOT alter behaviour). Golden/Dark/Failure verification; deliverables **M-B5-6-D1..D6**; acceptance **AC-CF-1..8**; gate **COMPLETE · REVIEW-READY** (Authority gates ACCEPTED). UNCOMMITTED (rides the next WS-B-5 preservation grant). Next: M-B5-6 EXECUTION → Authority disposition → M-B5-7 Engram Contract Acceptance → WS-B-5 Preservation Package. Source: session-log §67.
+
+### :15-mb56-execution — M-B5-6 Contract Fidelity Review EXECUTED · COMPLETE · REVIEW-READY (2026-12-04, UNCOMMITTED)
+
+Review-only execution against ADDENDUM-05: **no behaviour altered**. CFR-1..5 all PASS; CF-1..5 all YES; no lineage gaps; no undocumented replay divergence; fail-closed posture verified. **F-MB25-A closure verified** (D5) — Option B correct, no substitution/hidden defaults/migration instability, RESOLVED · CLOSED (FD-1 discharged). **FF-4 recommendation issued** (D4, recommend-only): typed refusal at craft of unresolvable Understanding Event references; present-but-empty retained as defensive replay-side disclosure only; awaiting Authority determination. Deliverables **M6-D1..D6 + receipt** filed. Gates fresh ALL GREEN — registergen -verify PASS empty-diff; invariants 321 / DOCTRINE-BOUND 271. **AC-CF-1..8 SATISFIED.** UNCOMMITTED (rides the next WS-B-5 preservation grant). Next: M-B5-6 Authority disposition → M-B5-7 Engram Contract Acceptance → WS-B-5 Preservation Package. Source: session-log §68.
+
+### :15-mb56-disposition — M-B5-6 DISPOSITIONED · PASS · FF-4 TYPED REFUSAL DETERMINED (2026-12-04, UNCOMMITTED)
+
+**Disposition filed verbatim — PASS; M-B5-6 COMPLETE · ACCEPTED.** CF-1..5 all YES; CFR-1..5 all PASS; **F-MB25-A CLOSED** (Option B verified); **FF-4 determined: TYPED REFUSAL** at new engram craft against unresolvable Understanding Event references — present-but-empty acceptable **only** as historical replay disclosure for already-admitted records, no longer the preferred creation-time behaviour. AC-CF-1..8 SATISFIED; M-B5-1..M-B5-6 all COMPLETE · ACCEPTED. UNCOMMITTED (rides the next WS-B-5 preservation grant). Next: **FF-4 typed-refusal implementation** under WS-B-5 → **M-B5-7 Engram Contract Acceptance**. Source: session-log §69.
+
+### :15-mb56-ff4-implementation — WS-B-5 M-B5-6 FF-4 TYPED-REFUSAL IMPLEMENTED (2026-12-04, UNCOMMITTED)
+
+FF-4 implemented per the M-B5-6 disposition: engram craft against an unresolvable Understanding Event reference refused typed ET-1 on both session resolution surfaces (`Session.engramLensChain` / `Session.engramUnderstandingConfidence`, lattice internal/operator/session.go); blank eventID defers to DP-UE-F; the retired placeholder skips the check to keep the DP-UE-E retired-anchor pin; tombstones exempt (FD-3 unchanged); present-but-empty retained only as historical replay disclosure. **New disclosed refusal precedence**: identity ownership → event resolution (NEW) → event content → identity declaration → attribution → lineage refs. Test estates re-pinned onto persisted real events (TestMB51DarkDanglingEventEmptyChain → TestMB56DarkDanglingEventRefused · TestMB53DarkDanglingEvent → TestMB56DarkDanglingEventConfidenceRefused · TestMB54DarkMissingLensLineage re-pinned onto a resolvable no-lens event); CLI estates persist events programmatically (no `event` subcommand — M-B5-1-F3 deferral honoured). FV-D7/FV-D8 dated UNCOMMITTED amendments appended; receipt `WS-B-5-M-B5-6-ff4-implementation.md` filed. Gates ALL GREEN incl. `registergen -verify` PASS (empty diff) — no contract/register/replay change. Next: **M-B5-7 Engram Contract Acceptance** → WS-B-5 Preservation Package. Source: session-log §70.
+
+### :15-mb57-commission — M-B5-7 Engram Contract Acceptance COMMISSIONED (2026-12-04, UNCOMMITTED)
+
+AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-ADDENDUM-06 filed verbatim at `ECOS-F/` (slot free — no WS-B-5 ADDENDUM-06 collision). M-B5-7 commissioned — final acceptance milestone for WS-B-5, no new implementation. Integrates M-B5-1..M-B5-6; acceptance questions EA-1..7 (Engram explains how/why understanding occurred · what evidence participated · what confidence existed · what governance occurred · replays its own lineage · auditable without external reconstruction); deliverables M7-D1..D5 (Acceptance Review · Auditability · Replayability · Explainability · Contract Closure Report); acceptance tests RAT-B5-7-1..8 (complete replay/audit/lineage/confidence/governance reconstruction · explainability · cross-provider equivalence · contract completeness); exit gate COMPLETE · REVIEW-READY, Authority gate AC-EA-1..8 → COMPLETE · ACCEPTED. Intent: Engram becomes the canonical Understanding Record; acceptance closes WS-B-5 into Understanding Behaviour Realisation. WS-B-5 Preservation Checklist remains ACTIVE (§54) — package executes only after WS-B-5 recorded COMPLETE · ACCEPTED. Next: **M-B5-7 EXECUTION** (review-only) → Authority disposition → WS-B-5 Preservation Package. Source: session-log §71.
+
+### :15-mb57-execution — M-B5-7 Engram Contract Acceptance EXECUTED · COMPLETE · REVIEW-READY (2026-12-04, UNCOMMITTED)
+
+M-B5-7 EXECUTED against ADDENDUM-06 — review-only final acceptance milestone, no new implementation. Deliverables M7-D1..D5 + receipt filed (Acceptance Review · Auditability · Replayability · Explainability · Contract Closure Report) at `tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/`. EA-1..7 all YES; **RAT-B5-7-1..8 all PASS** (complete replay/audit/lineage/confidence/governance reconstruction · explainability · cross-provider equivalence filesystem/SQLite/Postgres · contract completeness); ADDENDUM-06 verification matrix fully SATISFIED. Integration covers M-B5-1..M-B5-6 estates plus the M-B5-5 Option B cutover (F-MB25-A CLOSED) and the FF-4 typed-refusal implementation (verified). No unresolved WS-B-5 blocker remains (PRESERVATION-CHECKLIST-01 §4/§7 met). Gates fresh ALL GREEN incl. `registergen -verify` PASS empty-diff; invariants 321 / DOCTRINE-BOUND 271 stable. Exit criteria (ADDENDUM-06 §7) **MET** → WS-B-5 **COMPLETE · REVIEW-READY**; Authority gate AC-EA-1..8 → COMPLETE · ACCEPTED rests with the Authority; Preservation Package (checklist filed §54) executes only after that act. Next: **M-B5-7 AUTHORITY DISPOSITION** → WS-B-5 Preservation Package. Source: session-log §72.
+
+### :15-mb57-disposition — M-B5-7 DISPOSITIONED · PASS · WS-B-5 COMPLETE · ACCEPTED (2026-12-04, UNCOMMITTED)
+
+AUTHORITY-ECOS-F-15-WS-B-5-M-B5-7-DISPOSITION-01 filed verbatim — PASS. EA-1..7 all YES (Engram explains how/why understanding occurred · what evidence participated · what confidence existed · what governance occurred; replays its own lineage; auditable without external reconstruction). AC-EA-1..8 all SATISFIED; M-B5-1..M-B5-7 all COMPLETE · ACCEPTED → **WS-B-5 Engram Contract Completion COMPLETE · ACCEPTED**. WS-B position: WS-B-1 · WS-B-2 · WS-B-4 · WS-B-5 all COMPLETE · ACCEPTED — foundation programme substantially realised. Engram is the authoritative **Understanding Record** for ECOS-F:15. Authorised: WS-B-5 Preservation Package; accelerated WS-C / WS-D on the completed Foundation Layer. Next: **WS-B-5 Preservation Package EXECUTION** (refresh 236). Source: session-log §73.
+
+### :15-wsb5-preservation — WS-B-5 PRESERVATION PACKAGE ADDENDA FILED · PACKAGE EXECUTION AUTHORISED (2026-12-04, UNCOMMITTED)
+
+PRESERVATION-PACKAGE-01 ADDENDUM-01 (Preservation Commit Manifest) and ADDENDUM-02 (Execution Receipt Template) filed verbatim at `ECOS-F/`. Parent act PRESERVATION-PACKAGE-01 not transmitted — disclosed. Manifest: preservation scope (authority acts · review/determination estate · runtime evidence incl. all WS-B-5 acceptance reports); candidate transition M-B5-1..7 ACTIVE-CANDIDATE → HISTORICAL-CANDIDATE (satisfied vacuously — no candidate-class M-B5 artefacts exist; M-B5 milestones executed directly as verification records; §27 precedent); commit message prescribed (typo "enggram" preserved verbatim); **refresh 236 approved for package execution**. Manifest deltas disclosed: session-log scope §§49–72 necessarily extended to §§49–74. Executed under the ACTIVE checklist (§54). Next: **package execution + commit** → receipt. Source: session-log §73.
+
+---
+
 ---
 
 *End of tranche map. Working state only; programme records in `.fugue/history/ECOS-ecosystem-expansion/` take precedence over this map where they diverge.*
