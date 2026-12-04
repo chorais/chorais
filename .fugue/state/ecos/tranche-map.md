@@ -10608,6 +10608,24 @@ AUTHORITY-ECOS-F-15-WS-B-5-M-B5-7-DISPOSITION-01 filed verbatim — PASS. EA-1..
 
 PRESERVATION-PACKAGE-01 ADDENDUM-01 (Preservation Commit Manifest) and ADDENDUM-02 (Execution Receipt Template) filed verbatim at `ECOS-F/`. Parent act PRESERVATION-PACKAGE-01 not transmitted — disclosed. Manifest: preservation scope (authority acts · review/determination estate · runtime evidence incl. all WS-B-5 acceptance reports); candidate transition M-B5-1..7 ACTIVE-CANDIDATE → HISTORICAL-CANDIDATE (satisfied vacuously — no candidate-class M-B5 artefacts exist; M-B5 milestones executed directly as verification records; §27 precedent); commit message prescribed (typo "enggram" preserved verbatim); **refresh 236 approved for package execution**. Manifest deltas disclosed: session-log scope §§49–72 necessarily extended to §§49–74. Executed under the ACTIVE checklist (§54). Next: **package execution + commit** → receipt. Source: session-log §73.
 
+### :15-wsb5-preserved — WS-B-5 PRESERVATION PACKAGE EXECUTED · COMPLETE · ACCEPTED · PRESERVED (2026-12-04)
+
+Package executed under ADDENDUM-01 (Commit Manifest, refresh 236 approved) per ADDENDUM-02 (Receipt Template), governed by the ACTIVE checklist (§54). **Commits**: chorais `ce52f5c4` (36 files — authority acts, dispositions, checklist, addenda, receipt, propagation §§49–73, active-tranche catch-up, tranche-map, INDEX through refresh 236) and lattice `beaf4c5` (99 files — implementation estate + regen outputs + test corpora + ALL acceptance reports); manifest commit message preserved verbatim ("enggram" — disclosed). **Filled receipt filed** (`AUTHORITY-ECOS-F-15-WS-B-5-PRESERVATION-PACKAGE-RECEIPT-01.md`) — all categories PASS; candidate retirement vacuously satisfied (no candidate-class M-B5 artefacts exist; §27 precedent); gates fresh ALL GREEN incl. `registergen -verify` PASS empty-diff; invariants 321 / DOCTRINE-BOUND 271 stable. **WS-B-5 → COMPLETE · ACCEPTED · PRESERVED**; M-B5-1..7 all COMPLETE · ACCEPTED; Engram = canonical Understanding Record for ECOS-F:15. Post-commit records (session-log §74 + this entry) ride the NEXT preservation grant. Next authorised: **WS-B-3** and/or accelerated **WS-C / WS-D** on the completed Foundation Layer. Source: session-log §74.
+
+### :15-wsb5-review-acts — WS-B-5 REVIEW-01 + PRESERVATION-PACKAGE-01 PARENT COMMISSION FILED (2026-12-04, UNCOMMITTED)
+
+AUTHORITY-ECOS-F-15-WS-B-5-REVIEW-01 and AUTHORITY-ECOS-F-15-WS-B-5-PRESERVATION-PACKAGE-01 filed verbatim at `ECOS-F/`. Review execution authorised (B5-RQ-1..5; Sections A–G; outcome authority with the Authority). Parent preservation commission received after addenda filing + package execution (commits ce52f5c4 / beaf4c5) — sequencing inversion disclosed; prescribed commit message "engram contract realised" diverges from executed "enggram contract completed" (ADDENDUM-01 manifest, verbatim) — disclosed, no rewrite. Source: session-log §75.
+
+### :15-wsb5-review — WS-B-5 REVIEW EXECUTED · REPORT ISSUED · RECOMMENDATION PASS (2026-12-04, UNCOMMITTED)
+
+WS-B-5 Review executed against REVIEW-01 — review-only across M-B5-1..M-B5-7. Report filed at lattice `tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/WS-B-5-review-report.md`. B5-RQ-1..5 all YES; Sections A–G all PASS with live code evidence (Option B + FF-4 typed refusal verified; provenance chain persisted-record reconstructable). Findings: F-MB25-A CLOSED · VERIFIED; FF-4 IMPLEMENTED · VERIFIED; routed items not contract gaps; process observation G-1 disclosed. Gates ALL GREEN (invariants 321 / DOCTRINE-BOUND 271). **Recommendation: PASS** — awaiting the Authority's WS-B-5 Review Disposition. Source: session-log §76.
+
+
+### :15-wsb5-review-closed — WS-B-5 REVIEW DISPOSITION · PASS · REVIEW-CLOSED (2026-12-04, UNCOMMITTED)
+
+AUTHORITY-ECOS-F-15-WS-B-5-REVIEW-DISPOSITION-01 filed verbatim — PASS; B5-RQ-1..5 accepted (no unresolved contract concern); F-MB25-A CLOSED; FF-4 CLOSED; FD-3/-5/-7/-8 routed; G-1 ACCEPTED (informational only, no rewrite). WS-B-5 COMPLETE · ACCEPTED; Engram Contract COMPLETE · ACCEPTED · REVIEW-CLOSED — authoritative Understanding Record for ECOS-F:15. WS-B remaining: WS-B-3 Roles & Permissions. Preservation completion and execution authorised — outstanding records to commit under the parent commission's unspent prescribed message. Source: session-log §77.
+
+
 ---
 
 ---
