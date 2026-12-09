@@ -206,7 +206,7 @@ criteria ECOS-F:3:1-AC1..AC30).
 
 ### Execution (same day, read-only audit)
 
-Executed against `/Users/calum.shaw-mackay/dev/lattice` (register
+Executed against `~/dev/lattice` (register
 revision 1, revised 2026-11-18). No lattice file was modified; the
 audit consumed register, family files, generated crosswalk/manifest
 and the generated contract surface.

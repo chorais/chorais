@@ -8,7 +8,7 @@
 > **IMPLEMENTATION RECORD — FIRST CODE-WRITING WORK UNIT OF ECOS-F:8.**
 > This execution record documents the realisation of the accepted
 > Understanding capability upon the certified Registry Architecture
-> estate in `/Users/calum.shaw-mackay/dev/lattice`. It supersedes the
+> estate in `~/dev/lattice`. It supersedes the
 > zero-code posture recorded for :8:2–:8:7, which was correct for those
 > specification/integration commissions and remains valid for them: no
 > accepted determination is reopened and no accepted baseline is
@@ -56,7 +56,7 @@ the governing baseline — consumed, not redefined).
 |---|---|---|
 | Accepted :8:0..:8:8 baselines (artefact definition, record-class + typed reference + provenance + admission + seam + invariant + certification corpora, discovery CS-1..CS-10, admission V-1..V-9/CR-9/F-1..F-12, provenance PR-1..PR-6/CR-5/FF-9, seam FF-4-only/RG-1, trust four-phase lifecycle, replay RP-1..RP-6/FM-1..FM-5/E-1..E-5, boundary B-1..B-5/IP-1..IP-6/IX-1..IX-8/BV-1..BV-12/EB-1..EB-8, DP-5/DP-6 dependency chains, INV-8-1..INV-8-29) | Consumed unchanged (governing) | this directory, `ECOS-F-8-{0..8}-*` |
 | UUC-1..UUC-5 unrealised-capability catalogue | Consumed; mapped to REAL-1..REAL-5 (commission §4) | `ECOS-F-8-8-d2-capability-realisation-matrix.md`, `ECOS-F-8-8-d4-implementation-ownership-review.md` |
-| Certified Registry Architecture estate (lattice) | Consumed as the implementation substrate; amended additively (§4 below) | `/Users/calum.shaw-mackay/dev/lattice` |
+| Certified Registry Architecture estate (lattice) | Consumed as the implementation substrate; amended additively (§4 below) | `~/dev/lattice` |
 | ADR-0152 / ADR-0154 / ADR-0156 / ADR-0157 / D-CON-1 | Consumed, normative, **unaltered** | lattice `docs/adr/` |
 | Revision 14 register baseline | Consumed; register revision unchanged | lattice `registryseam` pinning (seam.go L190–193) |
 

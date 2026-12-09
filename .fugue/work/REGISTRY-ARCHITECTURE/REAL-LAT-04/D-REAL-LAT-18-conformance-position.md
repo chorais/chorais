@@ -4,7 +4,7 @@
 **Commission:** REAL-LAT-04 (PL-5 "Registry Seam Activation")
 **Programme:** REGISTRY-ARCHITECTURE
 **Realisation:** REAL-LAT-04 (PL-5 Registry Seam Activation)
-**Repository:** `/Users/calum.shaw-mackay/dev/lattice` (uncommitted working-tree diff; nothing committed)
+**Repository:** `~/dev/lattice` (uncommitted working-tree diff; nothing committed)
 **Register revision:** 14
 **Date:** 2026-11-26
 

@@ -47,7 +47,7 @@ without reinterpretation); AUTHORITY-ECOS-F-8-CONSUMPTION-WAVE-REVIEW-01
 | :8:1 D-6 invariant catalogue (INV-8-1..INV-8-29; I-E replay group) | Consumed unchanged (accepted) | this directory, `ECOS-F-8-1-d6-…` |
 | :8:1 D-7 certification mapping matrix (M6-1..M6-10; CP4 floor; E-1..E-5) | Consumed unchanged (accepted) | this directory, `ECOS-F-8-1-d7-…` |
 | :8:7 D-1 seam consumption specification; D-2 trust consumption specification; D-4 integrated failure model; D-5 integration evidence package; execution record | Consumed unchanged (accepted integration estate; style/rigour precedent) | this directory, `ECOS-F-8-7-*` |
-| Lattice estate: `register.yaml` (Register Revision 14, L29; registry_seam L386–478), `seam.go` | Consumed read-only; citations verified line-by-line this session at certified commit 68f3ae6 | `/Users/calum.shaw-mackay/dev/lattice/contracts/register.yaml`; `/Users/calum.shaw-mackay/dev/lattice/internal/registryseam/seam.go` |
+| Lattice estate: `register.yaml` (Register Revision 14, L29; registry_seam L386–478), `seam.go` | Consumed read-only; citations verified line-by-line this session at certified commit 68f3ae6 | `~/dev/lattice/contracts/register.yaml`; `~/dev/lattice/internal/registryseam/seam.go` |
 | CP4-C1..CP4-C8 floor definitions | Consumed as ratified (charter approval; definitions read from `ECOS-F-7-charter-evaluation-d2-cp4-evaluation.md` L26–41) | `../ECOS-F-7-charter-evaluation-d2-cp4-evaluation.md` |
 | session-log.md | Read-only; not modified | this directory |
 
@@ -185,7 +185,7 @@ certification. All behavioural evidence is recorded as obligations
   :8:7 deliverables rather than re-read from the ADR files; all such
   positions are doctrine-stable and cited by section.
 
-**Lattice state:** `/Users/calum.shaw-mackay/dev/lattice` clean at
+**Lattice state:** `~/dev/lattice` clean at
 certified commit **68f3ae6** ("Preserve accepted REGISTRY-ARCHITECTURE
 realisation state (Lattice, PL-1..PL-5)") at execution time — zero code
 files touched; certified input estate untouched.

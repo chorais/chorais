@@ -1,7 +1,7 @@
 # VR-1 — REAL-PATH-VERIFICATION (ECOS-CORE)
 
 Programme: ECOS-CORE. Posture: ASSUME BROKEN — FAIL until execution is demonstrated.
-Validator run date: 2026-11-05. Repo root: `/Users/calum.shaw-mackay/dev/chorais`.
+Validator run date: 2026-11-05. Repo root: `~/dev/chorais`.
 All paths below are repo-root-relative; production package lives under `chorais/execution/`.
 
 ## Observed execution (mandatory evidence)

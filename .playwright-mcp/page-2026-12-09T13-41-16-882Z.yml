@@ -1,0 +1,86 @@
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - link "Lattice A living cognitive fabric" [ref=e4] [cursor=pointer]:
+      - /url: ../../index.html
+      - text: Lattice
+      - generic [ref=e5]: A living cognitive fabric
+    - navigation "Main" [ref=e6]:
+      - list [ref=e7]:
+        - listitem [ref=e8]:
+          - link "Home" [ref=e9] [cursor=pointer]:
+            - /url: ../../index.html
+        - listitem [ref=e10]:
+          - link "Examples" [ref=e11] [cursor=pointer]:
+            - /url: ../example-scenarios.html
+        - listitem [ref=e12]:
+          - link "Walkthroughs" [ref=e13] [cursor=pointer]:
+            - /url: ../lrv-walkthroughs.html
+        - listitem [ref=e14]:
+          - link "Capability map" [ref=e15] [cursor=pointer]:
+            - /url: ../capability-map.html
+        - listitem [ref=e16]:
+          - link "Full documentation" [ref=e17] [cursor=pointer]:
+            - /url: ../../generated/index.html
+  - main [ref=e18]:
+    - generic [ref=e20]:
+      - paragraph [ref=e21]: Developer guide · 1 of 4
+      - heading "Building and running Lattice" [level=1] [ref=e22]
+      - paragraph [ref=e23]: "From a fresh clone to a recorded run: what to build, what to run, and which parts of the command estate matter for which kind of contributor."
+    - generic [ref=e25]:
+      - paragraph [ref=e26]: This section is for people who want to run Lattice themselves. The rest of this site tells the system's story; these pages tell you how to make it run. Everything here is grounded in the repository's own build guide, which was written so that a developer with no prior knowledge of the project can clone, build, test, run and verify the whole estate.
+      - heading "Two audiences, two amounts of estate" [level=2] [ref=e27]
+      - paragraph [ref=e28]: "The command estate is one codebase, but not all of it matters to everyone. The honest split is this:"
+      - list [ref=e29]:
+        - listitem [ref=e30]:
+          - strong [ref=e31]: If you want to use Lattice or run its examples
+          - text: ", you need very little: a Go toolchain,"
+          - code [ref=e32]: make build
+          - text: (or just
+          - code [ref=e33]: make lrv
+          - text: ), and the
+          - code [ref=e34]: lrv
+          - text: harness or the
+          - code [ref=e35]: lattice
+          - text: command. The example corpus runs deterministically with no network, no keys and no model server at all, because the default provider is a built-in deterministic one.
+        - listitem [ref=e36]:
+          - strong [ref=e37]: If you are a committer
+          - text: developing Lattice itself, more of the estate applies. Generator commands keep the contract register and behavioural corpus honest against their sources. The certification and conformance commands exist for anyone validating a persistence provider, which is a committer-shaped task. Several demonstration commands exist to produce reproducible evidence packages from the certified estate.
+      - paragraph [ref=e38]:
+        - text: The
+        - link "command reference" [ref=e39] [cursor=pointer]:
+          - /url: command-reference.html
+        - text: marks every command with which audience needs it, so you can safely ignore the rest until it becomes relevant.
+      - heading "The sixty-second version" [level=2] [ref=e40]
+      - paragraph [ref=e41]: "With Go installed:"
+      - code [ref=e43]: "git clone https://github.com/chorais/lattice cd lattice make build # every command compiled into bin/ make lrv # the validation harness, as ./lrv at the repository root make test # the full test suite make verify # vet the module, then a deterministic smoke run ./lrv -descriptor tests/descriptors/EX-SUN.yaml -journal-out journal.yaml"
+      - paragraph [ref=e44]:
+        - text: "That last line is a real recorded run: it executes the Sun example through the deterministic provider and writes a complete evidence journal you can open and read. No model server, no endpoint, no credentials. The"
+        - link "build and run page" [ref=e45] [cursor=pointer]:
+          - /url: build-and-run.html
+        - text: takes this path slowly.
+      - heading "Running the examples against your own model" [level=2] [ref=e46]
+      - paragraph [ref=e47]:
+        - text: "The deterministic default needs nothing but Go. But the same harness can execute the same examples through a live generation model, and the live transport speaks the Ollama HTTP protocol, so a locally running Ollama endpoint is enough. You point it at your own machine with a flag, and every operational parameter is declared rather than hidden. One governance constraint is worth knowing up front: the live model set is closed to three authorised models of record, so today \"your own model\" means one of those three running on your own endpoint. The"
+        - link "corpus page" [ref=e48] [cursor=pointer]:
+          - /url: running-the-example-corpus.html
+        - text: explains the whole picture, including that constraint and why it is there.
+      - heading "What this section will not do" [level=2] [ref=e49]
+      - paragraph [ref=e50]: Nothing in these pages touches an accepted evidence estate. Every smoke run writes to a fresh temporary directory, and the accepted estates in the repository's verification history are write-once records that are verified, never regenerated. That discipline is not ceremony; it is the same governance boundary the rest of this site describes, applied to the build.
+      - paragraph [ref=e52]:
+        - strong [ref=e53]: "One habit worth remembering:"
+        - text: build with
+        - code [ref=e54]: make
+        - text: ", run with"
+        - code [ref=e55]: lrv
+        - text: ", and read the journal it writes. Everything else in the estate serves those three habits or guards them."
+      - navigation "Developer order" [ref=e56]:
+        - 'link "Next: build, test and first run" [ref=e57] [cursor=pointer]':
+          - /url: build-and-run.html
+  - contentinfo [ref=e58]:
+    - paragraph [ref=e60]:
+      - text: Lattice · human-written guides for end users. For the full reference, see the
+      - link "generated documentation" [ref=e61] [cursor=pointer]:
+        - /url: ../../generated/index.html
+      - text: .

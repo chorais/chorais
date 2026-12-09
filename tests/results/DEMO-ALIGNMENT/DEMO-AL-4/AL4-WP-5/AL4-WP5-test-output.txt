@@ -1,7 +1,7 @@
 ============================= test session starts ==============================
-platform darwin -- Python 3.12.16, pytest-9.1.1, pluggy-1.6.0 -- /Users/calum.shaw-mackay/dev/chorais/.venv/bin/python
+platform darwin -- Python 3.12.16, pytest-9.1.1, pluggy-1.6.0 -- ~/dev/chorais/.venv/bin/python
 cachedir: .pytest_cache
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: ~/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
@@ -37,63 +37,63 @@ tests/unit/test_sutarti_performance_surface_al4wp5.py::TestClaimsDoNotExceedEvid
 
 =============================== warnings summary ===============================
 .venv/lib/python3.12/site-packages/fastapi/testclient.py:1
-  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  ~/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
 .venv/lib/python3.12/site-packages/starlette/testclient.py:53
-  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  ~/dev/chorais/.venv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
     _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
 
 tests/unit/test_sutarti_performance_surface_al4wp5.py: 32 warnings
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/web/performance.py:25: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ~/dev/chorais/sutarti/web/performance.py:25: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     return datetime.utcnow()
 
 tests/unit/test_sutarti_performance_surface_al4wp5.py: 17 warnings
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/registry/distributed.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ~/dev/chorais/sutarti/registry/distributed.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     snapshot_timestamp=datetime.utcnow().isoformat(),
 
 tests/unit/test_sutarti_performance_surface_al4wp5.py::TestMetricsDeriveFromEvidence::test_execution_counts_recomputed_from_state
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_sutarti_performance_surface_al4wp5.py:158: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ~/dev/chorais/tests/unit/test_sutarti_performance_surface_al4wp5.py:158: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "started_at": datetime.utcnow().isoformat(),
 
 tests/unit/test_sutarti_performance_surface_al4wp5.py: 21 warnings
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:452: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ~/dev/chorais/sutarti/runtime/core.py:452: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp=datetime.utcnow().isoformat(),
 
 tests/unit/test_sutarti_performance_surface_al4wp5.py::TestMetricsDeriveFromEvidence::test_real_execute_path_records_evidence
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:282: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ~/dev/chorais/sutarti/runtime/core.py:282: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "started_at": datetime.utcnow().isoformat(),
 
 tests/unit/test_sutarti_performance_surface_al4wp5.py::TestMetricsDeriveFromEvidence::test_real_execute_path_records_evidence
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:307: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ~/dev/chorais/sutarti/runtime/core.py:307: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     execution_context["completed_at"] = datetime.utcnow().isoformat()
 
 tests/unit/test_sutarti_performance_surface_al4wp5.py::TestNoSimulatorOrMockedData::test_no_caller_submitted_metrics_accepted
 tests/unit/test_sutarti_performance_surface_al4wp5.py::TestReadGoverned::test_unauthenticated_request_rejected
 tests/unit/test_sutarti_performance_surface_al4wp5.py::TestReadGoverned::test_authenticated_read_succeeds
 tests/unit/test_sutarti_performance_surface_al4wp5.py::TestReadGoverned::test_published_policy_declares_read
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/web/api.py:362: DeprecationWarning: 
+  ~/dev/chorais/sutarti/web/api.py:362: DeprecationWarning:
           on_event is deprecated, use lifespan event handlers instead.
-  
+
           Read more about it in the
           [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
-          
+
     @app.on_event("startup")
 
 tests/unit/test_sutarti_performance_surface_al4wp5.py::TestNoSimulatorOrMockedData::test_no_caller_submitted_metrics_accepted
 tests/unit/test_sutarti_performance_surface_al4wp5.py::TestReadGoverned::test_unauthenticated_request_rejected
 tests/unit/test_sutarti_performance_surface_al4wp5.py::TestReadGoverned::test_authenticated_read_succeeds
 tests/unit/test_sutarti_performance_surface_al4wp5.py::TestReadGoverned::test_published_policy_declares_read
-  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/applications.py:4681: DeprecationWarning: 
+  ~/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/applications.py:4681: DeprecationWarning:
           on_event is deprecated, use lifespan event handlers instead.
-  
+
           Read more about it in the
           [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
-          
+
     return self.router.on_event(event_type)  # ty: ignore[deprecated]
 
 tests/unit/test_sutarti_performance_surface_al4wp5.py::TestUnknownFallbacks::test_running_executions_contribute_no_durations
-  /Users/calum.shaw-mackay/dev/chorais/tests/unit/test_sutarti_performance_surface_al4wp5.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ~/dev/chorais/tests/unit/test_sutarti_performance_surface_al4wp5.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "started_at": datetime.utcnow().isoformat(),
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

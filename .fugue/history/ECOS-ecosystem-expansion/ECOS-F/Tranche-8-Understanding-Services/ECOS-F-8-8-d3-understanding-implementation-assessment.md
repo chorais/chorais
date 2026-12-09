@@ -34,7 +34,7 @@ only. Evidence follows.
 ## 2. Repository-truth basis
 
 Verified read-only 2026-11-27 against the Lattice repository at
-`/Users/calum.shaw-mackay/dev/lattice`:
+`~/dev/lattice`:
 
 - HEAD = `68f3ae6` — "Preserve accepted REGISTRY-ARCHITECTURE
   realisation state (Lattice, PL-1..PL-5)" — the preservation commit

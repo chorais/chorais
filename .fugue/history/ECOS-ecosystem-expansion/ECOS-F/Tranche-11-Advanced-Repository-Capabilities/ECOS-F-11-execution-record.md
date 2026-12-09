@@ -58,7 +58,7 @@
 
 ## 4. Repository and Lattice Verification
 
-- **lattice** (`/Users/calum.shaw-mackay/dev/lattice`): HEAD
+- **lattice** (`~/dev/lattice`): HEAD
   `447cfad` ("ECOS-F-10 surface realisation"); `git status --porcelain`
   empty (0 modified/untracked entries) — repository clean and
   untouched by this execution. Definition activity produced no code,

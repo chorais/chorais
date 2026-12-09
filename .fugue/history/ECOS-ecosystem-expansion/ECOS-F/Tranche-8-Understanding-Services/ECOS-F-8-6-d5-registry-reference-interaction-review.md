@@ -39,8 +39,8 @@ semantics), C-5 (no new Engram capability).
 | R-C6 (:8:1 D-2) | Registry references are **outbound declarative linkage with zero authority**: they name, they do not empower; zero-or-one, deterministic-in-intent | `ECOS-F-8-1-d2-typed-reference-model.md` §2 L104–113 |
 | :8:1 D-6 I-D | INV-8-18 (typed L2 linkage, no embedded copy), INV-8-19 (no persisted discovery expression), INV-8-20 (no persisted locator or cached resolution state) | `ECOS-F-8-1-d6-invariant-catalogue.md` L57–66 |
 | :8:1 D-5 | Registry Seam resolution specification: RG-1 exactness, pinned revision, refusal semantics | `ECOS-F-8-1-d5-registry-seam-resolution-specification.md` |
-| Lattice (`register.yaml`) | Designation rule ("references authority and never confers it"); `failure_classes: [FF-4]`; seam bounds (no remote consultation; authority scope never widens; no silent fallback) | `/Users/calum.shaw-mackay/dev/lattice/contracts/register.yaml` L420–425, L441–451, L452–468 (Revision 14) |
-| Lattice (`seam.go`) | `RegisterRevision = 14`; closed three-mode partition; closed typed-failure set with no ambiguity kind; FF-4 only reachable class; outcomes are "conditions, never records"; construction refuses non-14 revision | `/Users/calum.shaw-mackay/dev/lattice/internal/registryseam/seam.go` L54–57, L73–84, L89–106, L108–113, L139–143, L186–193 |
+| Lattice (`register.yaml`) | Designation rule ("references authority and never confers it"); `failure_classes: [FF-4]`; seam bounds (no remote consultation; authority scope never widens; no silent fallback) | `~/dev/lattice/contracts/register.yaml` L420–425, L441–451, L452–468 (Revision 14) |
+| Lattice (`seam.go`) | `RegisterRevision = 14`; closed three-mode partition; closed typed-failure set with no ambiguity kind; FF-4 only reachable class; outcomes are "conditions, never records"; construction refuses non-14 revision | `~/dev/lattice/internal/registryseam/seam.go` L54–57, L73–84, L89–106, L108–113, L139–143, L186–193 |
 | ADR-0152 | Locator classification; designation ≠ grant | consumed via lattice register; cited by file, doctrine untouched |
 
 ## 3. Authorised reference forms (determined)

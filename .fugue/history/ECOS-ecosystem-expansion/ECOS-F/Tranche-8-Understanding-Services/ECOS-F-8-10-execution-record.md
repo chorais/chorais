@@ -52,7 +52,7 @@ canonical; DP-6-5 rows as source mappings).
 | Realised evidence corpus (builders + 13-item `evidence-package.yaml`) | Consumed closed; regenerated to TEMP dirs for verification only | `ECOS-F-8-9-d8-evidence-production-package.md`; lattice `internal/understanding/evidence.go`, `cmd/understanding/main.go` |
 | Certification floor CP4-C1..CP4-C8 + AD-10 extension model | Consumed; floor contacts re-documented | :8:0 artefact-approval act; D-2 |
 | Canonical boundary identifiers B-1..B-5 | Consumed per AUTHORITY-RC-8-6-1-DISPOSITION-01 | D-4 |
-| Certified Registry Architecture estate (lattice) | Consumed read-only as repository truth; **no file modified** | `/Users/calum.shaw-mackay/dev/lattice` |
+| Certified Registry Architecture estate (lattice) | Consumed read-only as repository truth; **no file modified** | `~/dev/lattice` |
 | ADR-0151..ADR-0159 / D-CON-1..D-CON-3 | Consumed, normative, **unaltered** | lattice `docs/adr/` |
 
 ## 3. Deliverables produced

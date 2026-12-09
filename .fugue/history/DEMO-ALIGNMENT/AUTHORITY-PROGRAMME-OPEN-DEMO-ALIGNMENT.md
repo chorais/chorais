@@ -1,7 +1,7 @@
 # Authority Act — Programme Open: DEMO-ALIGNMENT
 
 **Recorded:** 2026-11-23
-**Authority:** Calum Shaw-Mackay (recorded verbatim below)
+**Authority:** Tech Lead (recorded verbatim below)
 **Disposition:** PROGRAMME OPEN APPROVED · ARTEFACT GENERATION AUTHORISED
 **Consumed by:** programme-charter.md, programme-completion-model.md, programme-map.md, tranche-map.md
 

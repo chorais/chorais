@@ -4,7 +4,7 @@ Commission: AUTHORITY-REAL-CHO-01-COMMISSION-01 · Programme: REGISTRY-ARCHITECT
 
 ## 1. Commands run and exact counts
 
-All commands executed from the repository root `/Users/calum.shaw-mackay/dev/chorais` with the project virtualenv.
+All commands executed from the repository root `~/dev/chorais` with the project virtualenv.
 
 ### Final validation (Step 5)
 

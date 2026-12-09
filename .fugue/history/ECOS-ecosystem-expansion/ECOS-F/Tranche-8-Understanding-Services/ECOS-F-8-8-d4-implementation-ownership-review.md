@@ -60,7 +60,7 @@ record and is restated here only as consumed posture, not re-derived:
   that estate; they contain no implementation.
 
 **Independent Lattice check (read-only, this review).** A grep of
-`/Users/calum.shaw-mackay/dev/lattice` for "understanding"/"engram"
+`~/dev/lattice` for "understanding"/"engram"
 confirms the certified estate contains:
 
 - `FA-UNDERSTANDING-EVENT` and `FA-ENGRAM` as **field-level implemented

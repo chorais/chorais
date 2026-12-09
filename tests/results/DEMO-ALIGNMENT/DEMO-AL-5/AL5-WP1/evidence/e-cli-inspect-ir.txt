@@ -440,6 +440,6 @@
     }
   },
   "command": "inspect",
-  "file": "/Users/calum.shaw-mackay/dev/chorais/examples/chord/basic.chord",
+  "file": "~/dev/chorais/examples/chord/basic.chord",
   "target": "ir"
 }

@@ -310,7 +310,7 @@
     "version": "1.0.0"
   },
   "command": "inspect",
-  "file": "/Users/calum.shaw-mackay/dev/chorais/examples/chord/basic.chord",
+  "file": "~/dev/chorais/examples/chord/basic.chord",
   "scena_key": "BasicIntrinsicScena@1.0.0",
   "target": "effective-ir"
 }

@@ -14,7 +14,7 @@ Record the regeneration, verification, build, test and certification
 outcomes for the ECOS-F:3:6 register amendments.
 
 All commands executed from the lattice repository root
-(`/Users/calum.shaw-mackay/dev/lattice`) on 2026-11-19.
+(`~/dev/lattice`) on 2026-11-19.
 
 ---
 

@@ -14,7 +14,7 @@ F-C Lifecycle & Preservation Cohort Derivation
 
 ## Command Sequence
 
-Executed from `/Users/calum.shaw-mackay/dev/lattice`:
+Executed from `~/dev/lattice`:
 
 ```text
 go run ./cmd/registergen          → GENERATION: OK

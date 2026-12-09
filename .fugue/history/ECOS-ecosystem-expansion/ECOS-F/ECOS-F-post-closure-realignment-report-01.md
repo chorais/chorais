@@ -33,7 +33,7 @@ reference, never reinterpreted.
 - `.fugue/history/ALPHA-DEMO/ALPHA-DEMO-PROGRAMME-REVIEW.md` (**AD-REV**), `programme-history/AUTHORITY-PROGRAMME-REVIEW-ALPHA-DEMO-01.md` (**AD-DET**), `programme-history/AUTHORITY-PROGRAMME-CLOSURE-ALPHA-DEMO.md` (**AD-CLOSE**), `programme-charter.md` (**AD-CH**), `ALPHA-DEMO-4-REVIEW.md` (**AL4-REV**)
 - `.fugue/history/DEMO-ALIGNMENT/programme-history/AUTHORITY-AD-DEMO-ALIGNMENT-PROGRAMME-REVIEW-01.md` (**DA-DET**)
 - `.fugue/future/fcqr/FCQR-CURRENT-STATE.md` (**FCQR-CS**), `AUTHORITY-AD-FCQR-OPEN-01.md` (**FCQR-OPEN**), `FCQR-1-PRIORITISATION-REVIEW.md` (**FCQR-PR**)
-- Direct repository evidence: git state of `/Users/calum.shaw-mackay/dev/chorais`, `/Users/calum.shaw-mackay/dev/lattice`, `/Users/calum.shaw-mackay/dev/fugue`, `/Users/calum.shaw-mackay/dev/tree-sitter-chord` (2026-11-27)
+- Direct repository evidence: git state of `~/dev/chorais`, `~/dev/lattice`, `~/dev/fugue`, `~/dev/tree-sitter-chord` (2026-11-27)
 
 ---
 

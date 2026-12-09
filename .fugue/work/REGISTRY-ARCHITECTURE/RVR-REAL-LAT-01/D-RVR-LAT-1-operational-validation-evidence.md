@@ -2,8 +2,8 @@
 
 - **Programme:** REGISTRY-ARCHITECTURE
 - **Authority act:** AD-REAL-LAT-01-SUBMISSION-01 §7
-- **Subject repo:** `/Users/calum.shaw-mackay/dev/lattice`
-- **Deliverable location:** `/Users/calum.shaw-mackay/dev/chorais/.fugue/work/REGISTRY-ARCHITECTURE/RVR-REAL-LAT-01/`
+- **Subject repo:** `~/dev/lattice`
+- **Deliverable location:** `~/dev/chorais/.fugue/work/REGISTRY-ARCHITECTURE/RVR-REAL-LAT-01/`
 - **Executor:** Track A operational realisation validation agent
 - **Date:** 2026-11-26
 - **Register revision in force:** 12 (read from the Register at runtime via `registergen.LoadContractSource()`; never hardcoded)

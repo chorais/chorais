@@ -85,7 +85,7 @@ accepted certification estate is supported:
 ## 4. Verification Record
 
 All runs dated **2026-11-27**; lattice cwd
-`/Users/calum.shaw-mackay/dev/lattice`; all commands read-only except
+`~/dev/lattice`; all commands read-only except
 evidence output, which was directed to `/tmp` only.
 
 | # | Command | Result |

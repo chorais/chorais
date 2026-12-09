@@ -1,5 +1,5 @@
 {
-  "actor_reference": "/Users/calum.shaw-mackay/dev/chorais/tests/results/DEMO-ALIGNMENT/DEMO-AL-5/AL5-WP2/evidence/al5wp2-evidence-journey.chord",
+  "actor_reference": "~/dev/chorais/tests/results/DEMO-ALIGNMENT/DEMO-AL-5/AL5-WP2/evidence/al5wp2-evidence-journey.chord",
   "actor_type": "chord_program",
   "artefact_kind": "chord_run_trace",
   "artefact_version": 1,

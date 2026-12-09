@@ -58,7 +58,7 @@ coverage in D-5..D-7.
 
 ## 5. Lattice Verification
 
-At execution completion, the lattice repository (`/Users/calum.shaw-mackay/dev/lattice`) is:
+At execution completion, the lattice repository (`~/dev/lattice`) is:
 
 - Clean (`git status --porcelain` empty).
 - At commit `447cfad` ("ECOS-F-10 surface realisation").

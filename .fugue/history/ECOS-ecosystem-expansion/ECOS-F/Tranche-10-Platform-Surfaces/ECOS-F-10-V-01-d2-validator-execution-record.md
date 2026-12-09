@@ -6,7 +6,7 @@ Executor: Fugue · Status: COMPLETE · EXECUTION RECORD
 
 > Commission (AUTHORITY-ECOS-F-10-V-01-COMMISSION-01). This record is the
 > raw provenance of the validation execution (SP-3 posture). All commands
-> were executed from `/Users/calum.shaw-mackay/dev/lattice` at commit
+> were executed from `~/dev/lattice` at commit
 > `56a7f2f` under unchanged-repository conditions; logs filed to
 > `chorais/tests/results/ECOS/ECOS-F/Tranche-10-Platform-Surfaces/`.
 

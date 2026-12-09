@@ -42,7 +42,7 @@
 ## 3. Verification Record
 
 All runs dated **2026-11-27**, executed from the lattice root
-`/Users/calum.shaw-mackay/dev/lattice`. Read-only discipline: commands
+`~/dev/lattice`. Read-only discipline: commands
 were read-only or wrote to `/tmp` only; **no lattice file was created,
 modified or deleted**.
 

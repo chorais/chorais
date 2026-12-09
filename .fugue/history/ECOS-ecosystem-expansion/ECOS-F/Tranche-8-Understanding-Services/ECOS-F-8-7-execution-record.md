@@ -45,7 +45,7 @@ documentation-only).
 | ADR-0152 (Registry Seam doctrine; D-H locator failure model L510–555) | Consumed, normative, unaltered | `docs/adr/ADR-0152-registry-addressability-model.md` |
 | ADR-0157 (D-1..D-11; Layer-A/Layer-B; trust at use) | Consumed, normative, unaltered | `docs/adr/ADR-0157-registry-trust-and-provenance-model.md` |
 | D-REAL-LAT-13 (seam design; SD-1..SD-7; §5 RLQ-13) | Consumed, certified | `../REGISTRY-ARCHITECTURE/programme-history/AUTHORITY-AD-REAL-LAT-04-SUBMISSION-01.md` (PL-5 ACCEPTED) |
-| Lattice estate: `seam.go`, `register.yaml` | Consumed read-only (Revision 14; registry_seam block L386–478) | `/Users/calum.shaw-mackay/dev/lattice/...` |
+| Lattice estate: `seam.go`, `register.yaml` | Consumed read-only (Revision 14; registry_seam block L386–478) | `~/dev/lattice/...` |
 | session-log.md (§1–§19) | Read-only; not modified | this directory |
 
 ## 3. Deliverables produced

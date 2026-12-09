@@ -9,7 +9,7 @@ Determination & ECOS-F:7:5 CP-4 Certification Commissioning Authority
 Act (fourth Fugue-Fast AF-2 activity). This report certifies CP-4
 component **CP4-C4 Governance-Boundary Verification** against evidence
 executed fresh this session (2026-11-22, session of record) in
-`/Users/calum.shaw-mackay/dev/lattice` (read-only in this work unit),
+`~/dev/lattice` (read-only in this work unit),
 against the final code state. This is a per-component certification
 verdict recorded as execution evidence; **the CP-4 certification
 determination itself remains the Authority's** — it is requested at the

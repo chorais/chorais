@@ -48,7 +48,7 @@ work-package definition, session log); the POST-7-RESTART ratified
 successor-tranche records (TRANCHE-REFORMULATION-01 §3.2, 
 PART-II-LATTICE-RECONSTRUCTION-01, PROGRAMME-COMPLETION-PATH-01); the
 prior-tranche closure records for F:5/F:6/F:7; and the certified
-Lattice estate at `/Users/calum.shaw-mackay/dev/lattice` (READ-ONLY;
+Lattice estate at `~/dev/lattice` (READ-ONLY;
 working tree verified clean at HEAD `68f3ae6`).
 
 ## 3. Deliverables filed

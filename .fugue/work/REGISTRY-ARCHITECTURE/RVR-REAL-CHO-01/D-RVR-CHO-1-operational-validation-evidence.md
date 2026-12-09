@@ -2,7 +2,7 @@
 
 **Authority:** AD-REAL-CHO-01-SUBMISSION-01 §7 (programme REGISTRY-ARCHITECTURE)
 **Executor:** operational realisation validation session, 2026-11-26
-**Repo:** `/Users/calum.shaw-mackay/dev/chorais` (Python 3.12.16; package root `chorais/` at repo root; import-canonical app `sutarti/`)
+**Repo:** `~/dev/chorais` (Python 3.12.16; package root `chorais/` at repo root; import-canonical app `sutarti/`)
 **Scope:** executable instantiation of the 8 directed evidence items for PC-1 structural reconciliation (zero semantic migration: dormant `IngressRegistry` / `GovernorRegistry` subclasses of `BaseCategoryRegistry`; `RuntimeRegistryHub` pure-delegation facade; `DiscoveryIngestionBoundary` seam; deletion of orphan `chorais/execution/registry_entry_boundary_adapter.py`).
 **Constraint compliance:** no file under `chorais/`, `sutarti/`, `tests/`, `contracts/`, or repo config was modified. All evidence gathered via CLI invocations and ephemeral scripts stored under this deliverable directory. Nothing committed.
 
@@ -198,7 +198,7 @@ Supporting facts (script C):
 - `chorais/execution/registry_entry_boundary_adapter.py` does not exist on disk; no stale `__pycache__` artefact for it under `chorais/execution/__pycache__/` (the `.pyc` at `chorais/__pycache__/registry_entry_boundary_adapter.cpython-312.pyc` belongs to the **retained root adapter** and is expected).
 - Live reference scan (`grep -rn --include=*.py|*.toml|*.cfg|*.ini "execution.registry_entry_boundary_adapter"` over `chorais/`, `sutarti/`, `tests/`, `contracts/`, `pyproject.toml`, excluding `__pycache__`): **zero matches**.
 - Bare-name scan: all 34 references to `registry_entry_boundary_adapter` under the live trees import `chorais.registry_entry_boundary_adapter` (the retained root module — 17+ importers incl. `chorais/registry/base_registry.py:17`, `chorais/execution/hub.py:65`, `chorais/execution/discovery.py:70`, cluster/memory/persona/providers/safety/pipes/scena/workspace registries, and test files). Zero references to the retired `execution.` dotted path.
-- Retained root adapter still importable: `importlib.import_module("chorais.registry_entry_boundary_adapter")` → module at `/Users/calum.shaw-mackay/dev/chorais/chorais/registry_entry_boundary_adapter.py`, public surface intact (`RegistryEntry`, `BoundaryDiagnostic`, `BoundaryContext`, `construct_registry_entry`, `attach_boundary_metadata`, `run_discovery_security_gate_authoritative`, `record_boundary_diagnostics`, ...).
+- Retained root adapter still importable: `importlib.import_module("chorais.registry_entry_boundary_adapter")` → module at `~/dev/chorais/chorais/registry_entry_boundary_adapter.py`, public surface intact (`RegistryEntry`, `BoundaryDiagnostic`, `BoundaryContext`, `construct_registry_entry`, `attach_boundary_metadata`, `run_discovery_security_gate_authoritative`, `record_boundary_diagnostics`, ...).
 - `archive/` (retired RET-1 estate copies) contains 0 files referencing the retired dotted path (out of scope regardless; recorded for completeness).
 - `sys.modules` hygiene: nothing registered under the retired name after import attempts.
 

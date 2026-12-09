@@ -13,7 +13,7 @@ Establish the authoritative derivation baseline for the staged register surface 
 
 ## 2. Method
 
-Read-only audit of the lattice repository (`/Users/calum.shaw-mackay/dev/lattice`):
+Read-only audit of the lattice repository (`~/dev/lattice`):
 
 1. Full read of `contracts/register.yaml` (revision 1) and all 7 family files.
 2. Corroboration against generated artefacts (`docs/contracts/generated/crosswalk.md`, `manifest.md`) and the generated contract surface (`internal/contract/gen`, `tests/fixtures/generated`).

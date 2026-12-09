@@ -148,7 +148,7 @@ proposed or implied; no floor claim is disturbed.**
 ## 5. Verification Record
 
 Repository truth verified 2026-11-27 (lattice root
-`/Users/calum.shaw-mackay/dev/lattice`; read-only with respect to the
+`~/dev/lattice`; read-only with respect to the
 repository — regenerating evidence to TEMP is verification, not new
 evidence):
 

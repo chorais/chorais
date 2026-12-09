@@ -4,7 +4,7 @@
 **Commission:** AUTHORITY-REAL-LAT-03-COMMISSION-01 (REAL-LAT-03)
 **Programme:** REGISTRY-ARCHITECTURE
 **Realisation:** REAL-LAT-03 (PL-4 Trust Layer A And Provenance Chain)
-**Repository:** `/Users/calum.shaw-mackay/dev/lattice` (uncommitted working-tree diff; nothing committed)
+**Repository:** `~/dev/lattice` (uncommitted working-tree diff; nothing committed)
 **Register revision:** 13
 **Date:** 2026-11-26
 

@@ -55,7 +55,7 @@ The realised answering surfaces are consistent with the register-declared
 provenance machinery of the certified Registry Architecture: the
 Canonical Contract Register at **Revision 14** declares
 `provenance_chain` with per-element `must-answer` carriage and declared
-answering surfaces (`/Users/calum.shaw-mackay/dev/lattice/contracts/register.yaml`
+answering surfaces (`~/dev/lattice/contracts/register.yaml`
 `provenance_chain` L222–307; machinery introduced at Revision 13,
 changelog comment L70–91, and carried unchanged at Revision 14). This
 work unit adopts no new surface; it realises the class's answering

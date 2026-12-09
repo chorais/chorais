@@ -6,7 +6,7 @@
 **Realisation:** REAL-LAT-01
 **Diff scope at time of writing:** 509 files changed, +2660/−574 (`git --no-pager diff --stat`, lattice working tree, uncommitted)
 
-All paths below are real, verified paths in `/Users/calum.shaw-mackay/dev/lattice`. Line references are to the working tree at inspection time.
+All paths below are real, verified paths in `~/dev/lattice`. Line references are to the working tree at inspection time.
 
 ---
 

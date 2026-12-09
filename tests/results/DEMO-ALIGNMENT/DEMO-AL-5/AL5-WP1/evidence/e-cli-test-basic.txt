@@ -1,5 +1,5 @@
 [1m[36m[stage] load[0m
-[34m[info] loaded source: /Users/calum.shaw-mackay/dev/chorais/examples/chord/basic.chord[0m
+[34m[info] loaded source: ~/dev/chorais/examples/chord/basic.chord[0m
 [34m[info] stdlib records discovered: 21[0m
 [1m[36m[stage] scena_adapter[0m
 [32m[ok] canonical scena built[0m
@@ -12,5 +12,5 @@
 [1m[36m[stage] replay[0m
 [32m[ok] replay hash: c7143191ce3420c65333ea564c84ac060a02fea219fdfc37b8789d2078b1b5a6[0m
 [1m[36m[stage] golden[0m
-[33m[warn] golden file not found; comparison skipped (use --generate-golden to auto-create): /Users/calum.shaw-mackay/dev/chorais/examples/chord/basic.chord.golden.json[0m
+[33m[warn] golden file not found; comparison skipped (use --generate-golden to auto-create): ~/dev/chorais/examples/chord/basic.chord.golden.json[0m
 [32m[ok] pipeline completed[0m

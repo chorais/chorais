@@ -49,7 +49,7 @@ The commission was consumed in full, verbatim:
 | `ECOS-F-8-7-d1/d2/d4/d5` seam, trust, failure-model and evidence deliverables | Accepted integration estate (FF-4-only resolution; stateless Layer-B; CA-1..CA-6; five-layer failure model under ADR-0157 D-8 + ADR-0152 D-H precedence) | Consumed unchanged |
 | `ECOS-F-8-5-d1/d5/d6` replay deliverables; `ECOS-F-8-5-d7` M6-10 evidence model | Accepted replay baselines (FM-1..FM-5; E-1..E-5 replay half) | Consumed, never governed (commission §10) |
 | `ECOS-F-8-5-d9-authority-recommendation-package.md`; `ECOS-F-8-7-execution-record.md` | Structure/rigour precedent | Consumed as style precedent |
-| `/Users/calum.shaw-mackay/dev/lattice/contracts/register.yaml`; `/Users/calum.shaw-mackay/dev/lattice/internal/registryseam/seam.go` | Certified read-only evidence (Revision 14) | Read-only citation; estate untouched |
+| `~/dev/lattice/contracts/register.yaml`; `~/dev/lattice/internal/registryseam/seam.go` | Certified read-only evidence (Revision 14) | Read-only citation; estate untouched |
 
 ## 3. Deliverables produced
 

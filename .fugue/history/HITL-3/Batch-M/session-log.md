@@ -6873,7 +6873,7 @@ review. Review-gate answer: **personas ARE materially different after materialis
 
 ### 23.1 Authorisation executed
 
-M.5.4.A Extension directive (HITL-3 / Batch M, authority Calum) — the accepted Q1–Q5
+M.5.4.A Extension directive (HITL-3 / Batch M, authority Tech Lead) — the accepted Q1–Q5
 prompt-materialisation audit extended with the fixed Q6–Q10 corpus (ethics / ambiguity /
 epistemology / adversarial manipulation / value conflict). Prompt capture only: no provider
 execution, no OLLAMA usage, no `output.txt` artefacts, no behavioural scoring, no M.5.4.B/C.

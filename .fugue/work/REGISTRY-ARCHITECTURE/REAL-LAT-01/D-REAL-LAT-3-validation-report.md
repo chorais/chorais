@@ -4,7 +4,7 @@
 **Commission:** AUTHORITY-REAL-LAT-01-COMMISSION-01
 **Programme:** REGISTRY-ARCHITECTURE
 **Realisation:** REAL-LAT-01
-**Repository:** `/Users/calum.shaw-mackay/dev/lattice`, uncommitted working-tree diff
+**Repository:** `~/dev/lattice`, uncommitted working-tree diff
 **Date of validation:** 2026-11-26
 
 All commands were run from the lattice repository root. Output is reproduced verbatim (key lines).

@@ -35,8 +35,8 @@ consume by reference:
 - **Track A (Lattice)** — COMPLETE, CLOSED, FINAL REVIEWED, PRESERVED.
 - **Track B (Chorais)** — COMPLETE, CLOSED, FINAL REVIEWED, PRESERVED.
 - **Authoritative preserved commits:**
-  - Chorais: `c588f9b7f21243fb3e15dc7464d3b52accf715db` (main, `/Users/calum.shaw-mackay/dev/chorais`)
-  - Lattice: `68f3ae61f70977a72ae80aa5e1a515fb2a293db3` (main, `/Users/calum.shaw-mackay/dev/lattice`)
+  - Chorais: `c588f9b7f21243fb3e15dc7464d3b52accf715db` (main, `~/dev/chorais`)
+  - Lattice: `68f3ae61f70977a72ae80aa5e1a515fb2a293db3` (main, `~/dev/lattice`)
 
 These commits are not checkpoints — they are the **accepted realised architecture**.
 The Authority reviewed every deliverable through commission → submission review →

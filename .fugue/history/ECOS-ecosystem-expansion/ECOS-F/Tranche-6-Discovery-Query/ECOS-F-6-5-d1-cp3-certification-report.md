@@ -23,7 +23,7 @@ never as CP-3 evidence.
 # 2. Fresh Verification Battery (VB-1..VB-12)
 
 All twelve mandated battery items executed fresh this session, in
-`/Users/calum.shaw-mackay/dev/lattice` (module
+`~/dev/lattice` (module
 `github.com/chorais/lattice`), against the uncommitted work estate:
 
 | VB | Verification | Command (fresh) | Result |

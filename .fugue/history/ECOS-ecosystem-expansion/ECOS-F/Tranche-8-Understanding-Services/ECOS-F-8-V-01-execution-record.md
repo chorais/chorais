@@ -41,7 +41,7 @@ activity opened).
 | Accepted :8:0..:8:9 baselines (SP/V/PR/CS/RP/FM/B/IP/IX/BV/INV corpora; CP4 floor; DP-5/DP-6 chains) | Consumed closed and governing | this directory, `ECOS-F-8-{0..9}-*` |
 | Evidence corpus (builders + 13-item `evidence-package.yaml`) | Regenerated to TEMP dirs for verification only | lattice `internal/understanding/evidence.go`, `cmd/understanding/main.go` |
 | Validator review targets: four :8:9 execution observations + ΔR-8 | Consumed and dispositioned (D-3 §5; D-2 §6) | `ECOS-F-8-10-d7-v01-validation-package.md`; `ECOS-F-8-9-cr9-delta-register.md` |
-| Certified Registry Architecture estate (lattice) | Consumed read-only as repository truth; **no file modified** (regeneration gate: empty diff) | `/Users/calum.shaw-mackay/dev/lattice` |
+| Certified Registry Architecture estate (lattice) | Consumed read-only as repository truth; **no file modified** (regeneration gate: empty diff) | `~/dev/lattice` |
 | ADR-0151..ADR-0159 / D-CON-1..D-CON-3 | Consumed, normative, **unaltered** | lattice `docs/adr/` |
 
 ## 3. Deliverables produced

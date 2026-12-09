@@ -6,7 +6,7 @@
 artefact: ECOS-F-3-5-derivation-manifest
 work_unit: ECOS-F:3:5
 generated: "2026-11-19"
-repository: /Users/calum.shaw-mackay/dev/lattice
+repository: ~/dev/lattice
 
 register:
   files:

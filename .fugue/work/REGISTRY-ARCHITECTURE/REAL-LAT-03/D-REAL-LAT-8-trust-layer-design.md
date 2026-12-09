@@ -4,7 +4,7 @@
 **Commission:** AUTHORITY-REAL-LAT-03-COMMISSION-01 (REAL-LAT-03)
 **Programme:** REGISTRY-ARCHITECTURE
 **Realisation:** REAL-LAT-03 (PL-4 Trust Layer A And Provenance Chain)
-**Repository:** `/Users/calum.shaw-mackay/dev/lattice` (uncommitted working-tree diff at time of writing: 515 tracked files changed vs HEAD, +3614/−703, cumulative with prior PL-1..PL-3 realisations; this commission's own changes are inventoried in D-REAL-LAT-10)
+**Repository:** `~/dev/lattice` (uncommitted working-tree diff at time of writing: 515 tracked files changed vs HEAD, +3614/−703, cumulative with prior PL-1..PL-3 realisations; this commission's own changes are inventoried in D-REAL-LAT-10)
 **Register revision:** 13 (`contracts/register.yaml`, `register.revision`)
 **Date:** 2026-11-26
 

@@ -3,7 +3,7 @@
 **Work unit:** ECOS-F:3:1 — Register Audit & Derivation Baseline
 **Commission:** recorded verbatim 2026-11-19 at `ECOS-F-3-1-register-audit-derivation-baseline-commission.md`
 **Execution date:** 2026-11-19
-**Mode:** read-only audit against `/Users/calum.shaw-mackay/dev/lattice`; all records written under `chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-3-Register-Completion-Knowledge-Model-Derivation/`
+**Mode:** read-only audit against `~/dev/lattice`; all records written under `chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-3-Register-Completion-Knowledge-Model-Derivation/`
 
 ---
 

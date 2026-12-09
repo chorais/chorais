@@ -1254,7 +1254,7 @@
     }
   },
   "command": "explain",
-  "file": "/Users/calum.shaw-mackay/dev/chorais/examples/chord/basic.chord",
+  "file": "~/dev/chorais/examples/chord/basic.chord",
   "stages": {
     "effective_ir_adapter": {
       "scena_key": "BasicIntrinsicScena@1.0.0",

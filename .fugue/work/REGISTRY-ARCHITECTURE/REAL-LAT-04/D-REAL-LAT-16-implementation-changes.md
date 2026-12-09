@@ -3,11 +3,11 @@
 **Deliverable:** D-REAL-LAT-16
 **Commission:** REAL-LAT-04 (PL-5 "Registry Seam Activation")
 **Programme:** REGISTRY-ARCHITECTURE
-**Repository:** `/Users/calum.shaw-mackay/dev/lattice` (uncommitted working-tree diff; nothing committed)
+**Repository:** `~/dev/lattice` (uncommitted working-tree diff; nothing committed)
 **Register revision:** 14
 **Date:** 2026-11-26
 
-This document inventories every file changed by REAL-LAT-04 and why. Paths are relative to `/Users/calum.shaw-mackay/dev/lattice`. Generated artefacts were produced exclusively by `cmd/registergen` and `cmd/behaviourgen` and are never hand-edited. Nothing was committed; unrelated pre-existing dirty files were left alone; `docs/adr/` and doctrine records were not touched.
+This document inventories every file changed by REAL-LAT-04 and why. Paths are relative to `~/dev/lattice`. Generated artefacts were produced exclusively by `cmd/registergen` and `cmd/behaviourgen` and are never hand-edited. Nothing was committed; unrelated pre-existing dirty files were left alone; `docs/adr/` and doctrine records were not touched.
 
 ---
 

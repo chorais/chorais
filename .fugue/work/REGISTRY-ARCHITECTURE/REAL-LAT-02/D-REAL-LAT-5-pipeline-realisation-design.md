@@ -4,7 +4,7 @@
 **Commission:** AUTHORITY-REAL-LAT-02-COMMISSION-01
 **Programme:** REGISTRY-ARCHITECTURE (Track A — Lattice)
 **Realisation:** REAL-LAT-02, phase Implementation Realisation, PL-3 Named Admission Pipeline
-**Repository:** `/Users/calum.shaw-mackay/dev/lattice` (uncommitted working tree carrying the accepted PL-1/PL-2 realisation; untouched by this work)
+**Repository:** `~/dev/lattice` (uncommitted working tree carrying the accepted PL-1/PL-2 realisation; untouched by this work)
 **Register revision:** 12 (`contracts/register.yaml`, `register.revision`)
 **Doctrine:** ADR-0154 (Resolution Overlay Reconciliation — Declaration Admission Governance, §D-2); behaviour doctrine ADR-0117 (handler-table discipline); L-17 ("invalid degrades, never coerced"); IA-01 §9.3 (duplicate-identity conflict discipline); ADR-0140 D-5 (Schema is not Governance); ADR-0116 D-3 (present-at-admission, may be empty)
 

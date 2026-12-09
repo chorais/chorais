@@ -13,7 +13,7 @@
 
 **Provenance:**
 - Origin: REGISTRY-ARCHITECTURE / Architecture Realisation / AUTHORITY-IMP-01-COMMISSION-01, issued under AUTHORITY-PROGRAMME-DIRECTION-01 (Architecture Corpus FROZEN for implementation analysis)
-- Consumes: AUTHORITY-PROGRAMME-DIRECTION-01; REGISTRY-ARCHITECTURE-CORPUS-SUMMARY; ADR-0151..0159 (docs/adr/); read-only inventories of /Users/calum.shaw-mackay/dev/lattice and /Users/calum.shaw-mackay/dev/chorais/chorais/ (static evidence pass; no code executed; no files modified)
+- Consumes: AUTHORITY-PROGRAMME-DIRECTION-01; REGISTRY-ARCHITECTURE-CORPUS-SUMMARY; ADR-0151..0159 (docs/adr/); read-only inventories of ~/dev/lattice and ~/dev/chorais/chorais/ (static evidence pass; no code executed; no files modified)
 - Disposition Authority: external
 
 **Voice note.** This package discovers and records. It determines
@@ -122,7 +122,7 @@ P-10  Architecture determines semantics, not mechanisms
 ## 3.1 Lattice
 
 ```text
-Repository:  /Users/calum.shaw-mackay/dev/lattice
+Repository:  ~/dev/lattice
 Language:    Go 1.26 (module github.com/chorais/lattice)
              deps: pgx/v5, yaml.v3, modernc.org/sqlite
 Scale:       ~727 Go/YAML files, ~44.6k lines of Go
@@ -155,7 +155,7 @@ Key note:    Lattice is assessed as a MIGRATION TARGET against the
 ## 3.2 Chorais
 
 ```text
-Repository:  /Users/calum.shaw-mackay/dev/chorais (application code
+Repository:  ~/dev/chorais (application code
              under chorais/chorais/; .fugue/ governance records
              excluded from assessment scope)
 Language:    Python ≥3.10 (package chorus-runtime v0.1.0)

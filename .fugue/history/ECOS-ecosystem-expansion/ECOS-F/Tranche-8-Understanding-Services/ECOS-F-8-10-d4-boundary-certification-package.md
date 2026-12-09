@@ -165,7 +165,7 @@ a record" (L87–88).
 ## 6. Verification Record
 
 Repository truth verified 2026-11-27 (lattice root
-`/Users/calum.shaw-mackay/dev/lattice`; no lattice file modified):
+`~/dev/lattice`; no lattice file modified):
 
 | Command / check | Result |
 |---|---|

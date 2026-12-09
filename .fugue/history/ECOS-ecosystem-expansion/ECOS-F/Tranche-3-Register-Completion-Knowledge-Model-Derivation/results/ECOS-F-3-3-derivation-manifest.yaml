@@ -5,7 +5,7 @@
 artefact: ECOS-F-3-3-derivation-manifest
 work_unit: ECOS-F:3:3
 generated: "2026-11-19"
-repository: /Users/calum.shaw-mackay/dev/lattice
+repository: ~/dev/lattice
 
 register:
   file: contracts/families/fc-lifecycle-preservation.yaml

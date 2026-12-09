@@ -2,7 +2,7 @@
 
 **Deliverable:** D-REAL-LAT-7
 **Commission:** AUTHORITY-REAL-LAT-02-COMMISSION-01
-**Repository:** `/Users/calum.shaw-mackay/dev/lattice` (working tree also carrying the accepted PL-1/PL-2 realisation)
+**Repository:** `~/dev/lattice` (working tree also carrying the accepted PL-1/PL-2 realisation)
 **Date:** 2026-11-26
 
 ---

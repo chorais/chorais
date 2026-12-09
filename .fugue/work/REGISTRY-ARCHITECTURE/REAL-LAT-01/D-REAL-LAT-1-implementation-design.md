@@ -4,7 +4,7 @@
 **Commission:** AUTHORITY-REAL-LAT-01-COMMISSION-01
 **Programme:** REGISTRY-ARCHITECTURE
 **Realisation:** REAL-LAT-01 (Identity And Addressability Realisation)
-**Repository:** `/Users/calum.shaw-mackay/dev/lattice` (uncommitted working-tree diff at time of writing: 509 files changed, +2660/−574)
+**Repository:** `~/dev/lattice` (uncommitted working-tree diff at time of writing: 509 files changed, +2660/−574)
 **Register revision:** 12 (`contracts/register.yaml`, `register.revision`)
 
 This document describes the design of PL-1 and PL-2 as implemented. Every claim below was verified against the working tree and the generation gates (`cmd/registergen -verify`, `cmd/behaviourgen -verify` — both PASS at time of writing).

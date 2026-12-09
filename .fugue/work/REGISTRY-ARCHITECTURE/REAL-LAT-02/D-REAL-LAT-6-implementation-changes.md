@@ -2,7 +2,7 @@
 
 **Deliverable:** D-REAL-LAT-6
 **Commission:** AUTHORITY-REAL-LAT-02-COMMISSION-01
-**Repository:** `/Users/calum.shaw-mackay/dev/lattice`
+**Repository:** `~/dev/lattice`
 
 Change footprint: **1 new package (2 files), 4 edited files.** No generator contract surface change (`contracts/register.yaml` and families untouched by this work; the `contracts/register.yaml` modification visible in `git status` is the pre-existing PL-1/PL-2 revision-12 realisation). No existing test file edited.
 

@@ -49,7 +49,7 @@ not restated here.
 ## Fresh Revalidation Transcript (MR-2/MR-3)
 
 Executed fresh 2026-11-22 this session, on the final code state of
-`/Users/calum.shaw-mackay/dev/lattice`, all batteries rerun from that
+`~/dev/lattice`, all batteries rerun from that
 state with no caching:
 
 ```text

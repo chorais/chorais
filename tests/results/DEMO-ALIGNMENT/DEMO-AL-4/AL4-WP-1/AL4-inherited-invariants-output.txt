@@ -1,38 +1,38 @@
 .............................................................            [100%]
 =============================== warnings summary ===============================
 .venv/lib/python3.12/site-packages/fastapi/testclient.py:1
-  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  ~/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
 .venv/lib/python3.12/site-packages/starlette/testclient.py:53
-  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+  ~/dev/chorais/.venv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
     _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
 
 tests/unit/test_sutarti_operator_authorisation_x146.py: 23 warnings
 tests/unit/test_sutarti_dpi_provenance_surface_dpiwp1.py: 27 warnings
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/web/api.py:358: DeprecationWarning: 
+  ~/dev/chorais/sutarti/web/api.py:358: DeprecationWarning:
           on_event is deprecated, use lifespan event handlers instead.
-  
+
           Read more about it in the
           [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
-          
+
     @app.on_event("startup")
 
 tests/unit/test_sutarti_operator_authorisation_x146.py: 23 warnings
 tests/unit/test_sutarti_dpi_provenance_surface_dpiwp1.py: 27 warnings
-  /Users/calum.shaw-mackay/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/applications.py:4681: DeprecationWarning: 
+  ~/dev/chorais/.venv/lib/python3.12/site-packages/fastapi/applications.py:4681: DeprecationWarning:
           on_event is deprecated, use lifespan event handlers instead.
-  
+
           Read more about it in the
           [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
-          
+
     return self.router.on_event(event_type)  # ty: ignore[deprecated]
 
 tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
 tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
 tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
 tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:452: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ~/dev/chorais/sutarti/runtime/core.py:452: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     timestamp=datetime.utcnow().isoformat(),
 
 tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
@@ -41,36 +41,36 @@ tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassifica
 tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_reads_available_to_viewer
 tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_reads_available_to_viewer
 tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_reads_available_to_viewer
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/web/live.py:57: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ~/dev/chorais/sutarti/web/live.py:57: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     return datetime.utcnow().isoformat() + "Z"
 
 tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:282: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ~/dev/chorais/sutarti/runtime/core.py:282: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "started_at": datetime.utcnow().isoformat(),
 
 tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:307: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ~/dev/chorais/sutarti/runtime/core.py:307: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     execution_context["completed_at"] = datetime.utcnow().isoformat()
 
 tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:228: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ~/dev/chorais/sutarti/runtime/core.py:228: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     self.shutdown_time = datetime.utcnow().isoformat()
 
 tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_admin_governed_paths_still_pass_the_gate
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/web/api.py:873: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ~/dev/chorais/sutarti/web/api.py:873: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp": datetime.utcnow().isoformat(),
 
 tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_reads_available_to_viewer
 tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_reads_available_to_viewer
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/registry/distributed.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ~/dev/chorais/sutarti/registry/distributed.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     snapshot_timestamp=datetime.utcnow().isoformat(),
 
 tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_reads_available_to_viewer
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/runtime/core.py:328: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ~/dev/chorais/sutarti/runtime/core.py:328: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp": datetime.utcnow().isoformat(),
 
 tests/unit/test_sutarti_operator_authorisation_x146.py::TestPermissionClassification::test_reads_available_to_viewer
-  /Users/calum.shaw-mackay/dev/chorais/sutarti/web/api.py:815: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ~/dev/chorais/sutarti/web/api.py:815: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
     "timestamp": datetime.utcnow().isoformat(),
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

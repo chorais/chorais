@@ -66,7 +66,7 @@ FF-10 seam/trust/provenance classes) with **no new failure class**.
 ## 4. Repository proofs
 
 Repository truth verified 2026-11-27 against the lattice root
-`/Users/calum.shaw-mackay/dev/lattice`:
+`~/dev/lattice`:
 
 | Proof | Command / check | Result |
 |---|---|---|

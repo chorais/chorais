@@ -2948,7 +2948,7 @@ sequence Discover → Analyse → Assess.
 **Evidence Gathering.** Two parallel read-only inventory passes
 (static evidence only — no build, no test execution, no runtime
 instrumentation, no files modified in either target): (i) Lattice
-(/Users/calum.shaw-mackay/dev/lattice — Go 1.26, ~44.6k lines,
+(~/dev/lattice — Go 1.26, ~44.6k lines,
 migration target under its own corpus ADR-0115..0144, Tranche A
 standing pauses excluding Federation/Mesh runtimes); (ii) Chorais
 (application code under chorais/chorais/ only — .fugue/ governance
@@ -3318,7 +3318,7 @@ REAL-LAT-01 and REAL-CHO-01 Submission Reviews.
 
 **Track A Commencement — REAL-LAT-01, stage PL-0 (no code).**
 Executed via delegated read-only investigation of the Lattice estate
-(`/Users/calum.shaw-mackay/dev/lattice`). ADR-0151/0152 consumed as
+(`~/dev/lattice`). ADR-0151/0152 consumed as
 doctrine reference. V-L1 (verify U-6) verdict:
 
 ```text
@@ -3503,7 +3503,7 @@ PL-2  Addressability Layers  COMPLETE
 ```
 
 Summary. Track A executed additive realisation in
-`/Users/calum.shaw-mackay/dev/lattice` (uncommitted
+`~/dev/lattice` (uncommitted
 working-tree diff: 509 files changed, +2660/−574).
 
 PL-1. The canonical identity triple
@@ -3619,7 +3619,7 @@ PC-1  Structural Reconciliation   COMPLETE (M-C0)
 ```
 
 Summary. Track B executed corrective structural
-reconciliation in `/Users/calum.shaw-mackay/dev/chorais`
+reconciliation in `~/dev/chorais`
 with zero semantic migration. Changes:
 
 ```text
@@ -5105,14 +5105,14 @@ Directive    §8 of AUTHORITY-REGISTRY-ARCHITECTURE-CLOSURE-REVIEW-01
              REGISTRY-ARCHITECTURE realisation work through formal
              source-control commitment; first authorised commit
              (working trees intentionally uncommitted until now)
-Chorais      /Users/calum.shaw-mackay/dev/chorais, branch main
+Chorais      ~/dev/chorais, branch main
              commit c588f9b7f21243fb3e15dc7464d3b52accf715db
              (467 files; PC-0..PC-4 accepted outputs, adopted
              corpus ADR-0151..ADR-0159, ADR candidate packages,
              .fugue governance records — history, state, work —
              and the FUTURE-CONCERN-REGISTER PRR-01 retirement
              alignment; see §43.3)
-Lattice      /Users/calum.shaw-mackay/dev/lattice, branch main
+Lattice      ~/dev/lattice, branch main
              commit 68f3ae61f70977a72ae80aa5e1a515fb2a293db3
              (PL-1..PL-5 accepted outputs: identity schema,
              addressability layers, named admission pipeline,

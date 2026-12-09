@@ -4,7 +4,7 @@
 **Programme:** ECOS-CORE
 **Test artefact:** `tests/integration/test_ecoscore_d6_golden_path.py`
 **Execution command:** `.venv/bin/python -m pytest tests/integration/test_ecoscore_d6_golden_path.py -v`
-**Result:** **8 passed in 0.07s** (Python 3.12.13, pytest 9.1.1, rootdir `/Users/calum.shaw-mackay/dev/chorais`)
+**Result:** **8 passed in 0.07s** (Python 3.12.13, pytest 9.1.1, rootdir `~/dev/chorais`)
 **Ruff:** `uvx ruff check tests/integration/test_ecoscore_d6_golden_path.py` → **All checks passed!**
 **Date:** 2026-11-05
 
@@ -212,9 +212,9 @@ Notation: consumer file = `tests/integration/test_ecoscore_d6_golden_path.py` (f
 
 ```
 ======================================= test session starts ========================================
-platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- /Users/calum.shaw-mackay/dev/chorais/.venv/bin/python
+platform darwin -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- ~/dev/chorais/.venv/bin/python
 cachedir: .pytest_cache
-rootdir: /Users/calum.shaw-mackay/dev/chorais
+rootdir: ~/dev/chorais
 configfile: pyproject.toml
 plugins: asyncio-1.4.0, anyio-4.15.1
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function

@@ -4,7 +4,7 @@
 **Commission:** AUTHORITY-REAL-LAT-01-COMMISSION-01
 **Programme:** REGISTRY-ARCHITECTURE
 **Realisation:** REAL-LAT-01 (Identity And Addressability Realisation)
-**Repository:** `/Users/calum.shaw-mackay/dev/lattice`, uncommitted working-tree diff (509 files, +2660/−574)
+**Repository:** `~/dev/lattice`, uncommitted working-tree diff (509 files, +2660/−574)
 **Register revision:** 12
 
 This document states the conformance position of PL-1 and PL-2 against the commission's acceptance criteria (AC-RLAT-1..6), the remaining exclusions, and the open item. Evidence cites are real paths and symbols verified in the working tree; validation commands and their results are recorded in D-REAL-LAT-3.
