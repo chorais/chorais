@@ -141,6 +141,23 @@ docs-interview
 ```
 
 
+## Optional Inputs
+
+```text
+<project>/docs/contracts/implementation-register.md
+```
+
+The implementation register is authority-dispositioned
+and external to the pipeline.
+
+Where the register exists, its states are the
+recorded states.
+
+Discovery's `discovered-implementation-surfaces.json`
+supplies candidate states only and must never
+override the register.
+
+
 # Required Contract Reading
 
 Before execution the skill must read:
@@ -240,6 +257,10 @@ Reference
 
 No additional node types are allowed without contract update.
 
+Code surfaces (packages, commands, generated contract
+types) are carried as Reference nodes. No additional
+node types are required for implementation data.
+
 ---
 
 # Required Metadata
@@ -254,6 +275,30 @@ status:
 audience:
 source:
 ```
+
+Concept nodes may additionally carry:
+
+```yaml
+implementation:
+  state:
+  evidence:
+```
+
+Values for state:
+
+```text
+Implemented
+
+Partial
+
+NotStarted
+```
+
+This field is additive to the content-graph
+contract's required minimum metadata.
+
+It must be sourced from the implementation
+register, never inferred.
 
 ---
 
@@ -281,6 +326,26 @@ related_to
 ```
 
 Only these relationships may be emitted.
+
+---
+
+# Implements Semantics
+
+`implements` connects a Concept node to the
+Reference nodes that realise it in code.
+
+```text
+High
+    Cited path exists in the scanned revision
+
+Medium
+    Realisation implied by naming or tests
+
+Low
+    Candidate realisation, not yet dispositioned
+```
+
+Low-confidence implements edges must be flagged.
 
 ---
 

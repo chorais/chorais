@@ -141,6 +141,9 @@ Stories
 
 9.
 References
+
+10.
+Implementation Surfaces
 ```
 
 Never reverse this sequence.
@@ -483,7 +486,72 @@ discovered-reference-surfaces.json
 
 ---
 
-## Phase 8
+# Phase 8
+# Implementation Surface Discovery
+
+For projects with a realisable code surface, inventory:
+
+```text
+Source Packages
+
+Command Entry Points
+
+Test Surfaces
+
+Generated Contract Types
+```
+
+Then, for each discovered concept, record candidate
+implementation evidence:
+
+```text
+State (Implemented / Partial / NotStarted)
+
+Cited Paths
+```
+
+---
+
+# Evidence Rules
+
+A candidate state must:
+
+```text
+Cite Paths That Exist In The Scanned Revision
+
+Use Declaration-Level Evidence (Types, Functions,
+Constants) For Concepts Whose Names Are Common Words
+
+Never Substitute Prose Hits Or Test Names
+For Realisation
+```
+
+---
+
+# Candidate Rule
+
+Discovery emits candidate states only.
+
+States become recorded only through the project's
+implementation register, dispositioned by authority.
+
+Discovery must never present a candidate state
+as recorded.
+
+---
+
+# Deliverable
+
+Produce:
+
+```text
+discovered-implementation-surfaces.json
+```
+
+
+---
+
+## Phase 9
 
 ## Interview Candidate Discovery
 
@@ -520,6 +588,10 @@ Meaning Appears Important
 
 Discovery Cannot Complete The Item
 ```
+
+Concepts whose candidate implementation state is
+NotStarted or Partial, and whose definitions are
+missing or thin, are natural interview candidates.
 
 ---
 
@@ -606,6 +678,8 @@ discovered-stories.json
 
 discovered-reference-surfaces.json
 
+discovered-implementation-surfaces.json
+
 interview-candidates.json
 
 discovery-report.md
@@ -633,6 +707,8 @@ Journey Count
 Story Count
 
 Reference Surfaces
+
+Implementation Surfaces
 ```
 
 and identify:
@@ -692,6 +768,8 @@ Story Readiness
 Interview Readiness
 
 Reference Readiness
+
+Implementation Readiness
 
 Graph Readiness
 
@@ -856,6 +934,29 @@ Questions:
 ```text
 Can reference documentation
 be generated accurately?
+```
+
+---
+
+## Implementation Readiness
+
+Evaluate:
+
+```text
+Implementation Register Existence
+
+Surface Inventory Coverage
+
+Concept Realisation Coverage
+
+Candidate State Discipline
+```
+
+Questions:
+
+```text
+Can implementation state be carried
+into the graph without invention?
 ```
 
 ---
