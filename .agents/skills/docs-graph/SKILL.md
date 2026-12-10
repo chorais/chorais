@@ -195,7 +195,8 @@ All graph artifacts are written beneath:
 # Primary Outputs
 
 ```text
-content-graph.json
+content-graph.json  (stored gzipped as content-graph.json.gz —
+                     see Large Artefact Handling)
 
 navigation-model.json
 
@@ -209,6 +210,43 @@ journey-map.json
 
 relationship-report.md
 ```
+
+---
+
+# Large Artefact Handling
+
+content-graph.json routinely exceeds GitHub's 100 MB file limit.
+It is stored in version control gzipped as content-graph.json.gz.
+
+Before a generation or graph-update run, restore the inflated file:
+
+```text
+gunzip -k design-concerns/generated/docs-v1/content-graph.json.gz
+```
+
+(-k keeps the .gz on disk while the run reads the inflated copy.)
+
+After the run completes, re-compress and delete the inflated file:
+
+```text
+gzip -9 -f design-concerns/generated/docs-v1/content-graph.json
+rm design-concerns/generated/docs-v1/content-graph.json
+```
+
+Rules:
+
+```text
+Never commit the inflated content-graph.json.
+
+If a run fails part-way, still re-gzip and delete the
+inflated file before ending the session.
+
+The .gz in version control must always reflect the
+latest generated content.
+```
+
+The same treatment applies to any generated artefact that
+approaches the 100 MB limit.
 
 ---
 

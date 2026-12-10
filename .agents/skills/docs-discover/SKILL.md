@@ -659,6 +659,11 @@ All outputs should be written beneath:
 <project>/design-concerns/generated/
 ```
 
+Large generated artefacts that exceed GitHub's 100 MB file limit
+are stored gzipped under their .gz name and must never be committed
+inflated. Before regenerating or committing generated output, read
+the Large Artefact Handling rules in the docs-graph skill.
+
 ---
 
 # Required Artifacts
