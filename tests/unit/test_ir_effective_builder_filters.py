@@ -25,6 +25,33 @@ class TestIREffectiveBuilderFilters(unittest.TestCase):
         self.assertIsInstance(resolved, StringIR)
         self.assertEqual(resolved.value, "a-b")
 
+    def test_exists_filter_short_circuits_static_resolution(self):
+        value = self.ir_builder.convert_string('${"hello" | exists}')
+        self.assertIsInstance(value, InterpolatedStringIR)
+
+        resolved = self.builder.resolve_value(value, self.context)
+
+        self.assertIsInstance(resolved, StringIR)
+        self.assertEqual(resolved.value, "true")
+
+    def test_default_filter_is_noop_on_static_value(self):
+        value = self.ir_builder.convert_string('${"hello" | default("x")}')
+        self.assertIsInstance(value, InterpolatedStringIR)
+
+        resolved = self.builder.resolve_value(value, self.context)
+
+        self.assertIsInstance(resolved, StringIR)
+        self.assertEqual(resolved.value, "hello")
+
+    def test_default_filter_removed_from_chain_but_rest_applies(self):
+        value = self.ir_builder.convert_string('${"hello" | default("x") | upper}')
+        self.assertIsInstance(value, InterpolatedStringIR)
+
+        resolved = self.builder.resolve_value(value, self.context)
+
+        self.assertIsInstance(resolved, StringIR)
+        self.assertEqual(resolved.value, "HELLO")
+
     def test_unknown_filter_raises_structured_error(self):
         value = self.ir_builder.convert_string('${"hello" | missing_filter}')
         self.assertIsInstance(value, InterpolatedStringIR)

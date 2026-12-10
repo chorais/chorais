@@ -1708,7 +1708,16 @@ class EffectiveIRBuilder:
                 filters=copy.deepcopy(interpolation.filters),
             )
 
-        filtered = self._apply_filter_chain(base_value, filter_calls)
+        # Statically resolvable values never reach runtime, so resolution-scoped
+        # filters must be handled here. default is a no-op on present values;
+        # exists always answers "true" for a present value.
+        if any(filter_name == "exists" for filter_name, _ in filter_calls):
+            return self._primitive_to_text("true")
+
+        filtered = self._apply_filter_chain(
+            base_value,
+            [fc for fc in filter_calls if fc[0] != "default"],
+        )
         return self._primitive_to_text(filtered)
 
     def _extract_interpolation_expression(

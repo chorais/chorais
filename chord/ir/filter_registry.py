@@ -160,6 +160,7 @@ def _default_builtin_filters() -> dict[str, FilterFunction]:
         "regex_replace": _filter_regex_replace,
         "regex_extract": _filter_regex_extract,
         "regex_findall": _filter_regex_findall,
+        "length": _filter_length,
     }
 
 
@@ -191,6 +192,12 @@ def _filter_replace(
     if isinstance(count, bool) or not isinstance(count, (int, float)):
         raise TypeError("replace count must be a number")
     return source.replace(old_text, new_text, int(count))
+
+
+def _filter_length(value: Primitive) -> int:
+    if isinstance(value, (str, list, tuple, dict)):
+        return len(value)
+    raise TypeError("length pipe expects string, list, tuple, or dict input")
 
 
 def _filter_json(value: Primitive) -> str:

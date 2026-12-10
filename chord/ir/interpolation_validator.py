@@ -32,7 +32,7 @@ VALID_FILTERS = {
     "default": {
         "description": "Provide default value if interpolation target is missing",
         "args_required": 1,
-        "example": '${memory.key | default:"N/A"}',
+        "example": '${memory.key | default("N/A")}',
     },
     "upper": {
         "description": "Convert to uppercase",

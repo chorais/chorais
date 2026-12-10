@@ -57,6 +57,16 @@ class TestBuiltInFilters(unittest.TestCase):
         split = self.registry.execute("split", "a,b,c", ",")
         self.assertEqual(self.registry.execute("join", split, "-"), "a-b-c")
 
+    def test_length_filter_counts_containers(self):
+        self.assertEqual(self.registry.execute("length", "hello"), 5)
+        self.assertEqual(self.registry.execute("length", [1, 2, 3]), 3)
+        self.assertEqual(self.registry.execute("length", ("a", "b")), 2)
+        self.assertEqual(self.registry.execute("length", {"a": 1, "b": 2}), 2)
+
+    def test_length_filter_rejects_scalars(self):
+        with self.assertRaises(TypeError):
+            self.registry.execute("length", 42)
+
     def test_regex_errors_are_structured(self):
         with self.assertRaises(FilterRegexError):
             self.registry.execute("regex_match", "abc", "(")

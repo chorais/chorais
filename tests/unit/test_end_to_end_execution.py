@@ -285,6 +285,245 @@ class TestEndToEndExecution(unittest.TestCase):
         self.assertEqual(backend.calls[0]["args"]["arg_input"], "hello")
         self.assertEqual(backend.calls[1]["args"]["arg_input"], "HELLO")
 
+    def _interpolation_target(self, pipes, *, source="source", tail=("echo",)):
+        return InterpolatedStringIR(
+            parts=[
+                InterpolationIR(
+                    reference=ReferenceIR(path=[source, *tail]),
+                    pipes=pipes,
+                )
+            ]
+        )
+
+    @staticmethod
+    def _failed_node_ids(result) -> set[str]:
+        return {
+            log.metadata["node_id"]
+            for log in result.logs
+            if log.category == "error" and log.action == "node_failed"
+        }
+
+    def test_missing_value_fails_loudly_without_default(self):
+        registry = MockProviderRegistry()
+        backend = MockProviderBackend(
+            side_effect=lambda model, args, context: {"echo": args.get("arg_input")}
+        )
+        registry.register_backend("openai", backend, identity_version="1.0")
+        engine = SyncExecutionEngine(registry)
+
+        nodes = {
+            "source": _node("source"),
+            "target": _node("target"),
+        }
+        nodes["target"].args = {
+            "input": self._interpolation_target([], tail=("missing",))
+        }
+
+        result = engine.run(_ir(nodes, ["source", "target"]))
+
+        self.assertEqual(result.status, "failure")
+        self.assertIn("target", self._failed_node_ids(result))
+
+    def test_default_filter_substitutes_on_missing_value(self):
+        registry = MockProviderRegistry()
+        backend = MockProviderBackend(
+            side_effect=lambda model, args, context: {"echo": args.get("arg_input")}
+        )
+        registry.register_backend("openai", backend, identity_version="1.0")
+        engine = SyncExecutionEngine(registry)
+
+        nodes = {
+            "source": _node("source"),
+            "target": _node("target"),
+        }
+        nodes["target"].args = {
+            "input": self._interpolation_target(
+                [FilterCallIR(name="default", args=[StringIR(value="fallback")])],
+                tail=("missing",),
+            )
+        }
+
+        result = engine.run(_ir(nodes, ["source", "target"]))
+
+        self.assertEqual(result.status, "success")
+        self.assertEqual(backend.calls[1]["args"]["arg_input"], "fallback")
+
+    def test_default_filter_ignores_present_value(self):
+        registry = MockProviderRegistry()
+        backend = MockProviderBackend(
+            side_effect=lambda model, args, context: {"echo": args.get("arg_input")}
+        )
+        registry.register_backend("openai", backend, identity_version="1.0")
+        engine = SyncExecutionEngine(registry)
+
+        nodes = {
+            "source": _node("source"),
+            "target": _node("target"),
+        }
+        nodes["source"].args = {"input": StringIR(value="hello")}
+        nodes["target"].args = {
+            "input": self._interpolation_target(
+                [FilterCallIR(name="default", args=[StringIR(value="fallback")])]
+            )
+        }
+
+        result = engine.run(_ir(nodes, ["source", "target"]))
+
+        self.assertEqual(result.status, "success")
+        self.assertEqual(backend.calls[1]["args"]["arg_input"], "hello")
+
+    def test_default_filter_value_flows_through_remaining_filters(self):
+        registry = MockProviderRegistry()
+        backend = MockProviderBackend(
+            side_effect=lambda model, args, context: {"echo": args.get("arg_input")}
+        )
+        registry.register_backend("openai", backend, identity_version="1.0")
+        engine = SyncExecutionEngine(registry)
+
+        nodes = {
+            "source": _node("source"),
+            "target": _node("target"),
+        }
+        nodes["target"].args = {
+            "input": self._interpolation_target(
+                [
+                    FilterCallIR(name="default", args=[StringIR(value="n/a")]),
+                    FilterCallIR(name="upper", args=[]),
+                ],
+                tail=("missing",),
+            )
+        }
+
+        result = engine.run(_ir(nodes, ["source", "target"]))
+
+        self.assertEqual(result.status, "success")
+        self.assertEqual(backend.calls[1]["args"]["arg_input"], "N/A")
+
+    def test_exists_filter_answers_present_value(self):
+        registry = MockProviderRegistry()
+        backend = MockProviderBackend(
+            side_effect=lambda model, args, context: {"echo": args.get("arg_input")}
+        )
+        registry.register_backend("openai", backend, identity_version="1.0")
+        engine = SyncExecutionEngine(registry)
+
+        nodes = {
+            "source": _node("source"),
+            "target": _node("target"),
+        }
+        nodes["target"].args = {
+            "input": self._interpolation_target([FilterCallIR(name="exists", args=[])])
+        }
+
+        result = engine.run(_ir(nodes, ["source", "target"]))
+
+        self.assertEqual(result.status, "success")
+        self.assertEqual(backend.calls[1]["args"]["arg_input"], "true")
+
+    def test_exists_filter_answers_missing_value(self):
+        registry = MockProviderRegistry()
+        backend = MockProviderBackend(
+            side_effect=lambda model, args, context: {"echo": args.get("arg_input")}
+        )
+        registry.register_backend("openai", backend, identity_version="1.0")
+        engine = SyncExecutionEngine(registry)
+
+        nodes = {
+            "source": _node("source"),
+            "target": _node("target"),
+        }
+        nodes["target"].args = {
+            "input": self._interpolation_target(
+                [FilterCallIR(name="exists", args=[])], tail=("missing",)
+            )
+        }
+
+        result = engine.run(_ir(nodes, ["source", "target"]))
+
+        self.assertEqual(result.status, "success")
+        self.assertEqual(backend.calls[1]["args"]["arg_input"], "false")
+
+    def test_exists_filter_wins_over_default(self):
+        registry = MockProviderRegistry()
+        backend = MockProviderBackend(
+            side_effect=lambda model, args, context: {"echo": args.get("arg_input")}
+        )
+        registry.register_backend("openai", backend, identity_version="1.0")
+        engine = SyncExecutionEngine(registry)
+
+        nodes = {
+            "source": _node("source"),
+            "target": _node("target"),
+        }
+        nodes["target"].args = {
+            "input": self._interpolation_target(
+                [
+                    FilterCallIR(name="default", args=[StringIR(value="fallback")]),
+                    FilterCallIR(name="exists", args=[]),
+                ],
+                tail=("missing",),
+            )
+        }
+
+        result = engine.run(_ir(nodes, ["source", "target"]))
+
+        self.assertEqual(result.status, "success")
+        self.assertEqual(backend.calls[1]["args"]["arg_input"], "false")
+
+    def test_unknown_reference_root_fails_even_with_default(self):
+        registry = MockProviderRegistry()
+        backend = MockProviderBackend(
+            side_effect=lambda model, args, context: {"echo": args.get("arg_input")}
+        )
+        registry.register_backend("openai", backend, identity_version="1.0")
+        engine = SyncExecutionEngine(registry)
+
+        nodes = {
+            "source": _node("source"),
+            "target": _node("target"),
+        }
+        nodes["target"].args = {
+            "input": self._interpolation_target(
+                [FilterCallIR(name="default", args=[StringIR(value="fallback")])],
+                source="nowhere_node",
+            )
+        }
+
+        result = engine.run(_ir(nodes, ["source", "target"]))
+
+        # Unknown reference root is a structural error: default must not mask it.
+        self.assertEqual(result.status, "failure")
+        self.assertIn("target", self._failed_node_ids(result))
+
+    def test_filter_with_args_through_runtime(self):
+        registry = MockProviderRegistry()
+        backend = MockProviderBackend(
+            side_effect=lambda model, args, context: {"echo": args.get("arg_input")}
+        )
+        registry.register_backend("openai", backend, identity_version="1.0")
+        engine = SyncExecutionEngine(registry)
+
+        nodes = {
+            "source": _node("source"),
+            "target": _node("target"),
+        }
+        nodes["source"].args = {"input": StringIR(value="hello")}
+        nodes["target"].args = {
+            "input": self._interpolation_target(
+                [
+                    FilterCallIR(
+                        name="replace",
+                        args=[StringIR(value="hello"), StringIR(value="goodbye")],
+                    )
+                ]
+            )
+        }
+
+        result = engine.run(_ir(nodes, ["source", "target"]))
+
+        self.assertEqual(result.status, "success")
+        self.assertEqual(backend.calls[1]["args"]["arg_input"], "goodbye")
+
     def test_format_shorthand_value_reaches_backend_payload(self):
         registry = MockProviderRegistry()
         backend = MockProviderBackend(

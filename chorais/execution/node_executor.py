@@ -304,33 +304,117 @@ class NodeExecutor:
                 chunks.append(part)
                 continue
 
-            base_value = self._resolve_reference(part.reference.path, context)
-            transformed = self._apply_interpolation_transforms(base_value, part)
+            base_value, missing_error = self._resolve_interpolation_base(
+                part.reference.path, context
+            )
+
+            if missing_error is not None:
+                # exists is a probe: it short-circuits the whole chain and
+                # answers presence rather than failing on absence.
+                if self._interpolation_has_filter(part, "exists"):
+                    chunks.append("false")
+                    continue
+
+                # default is the sanctioned escape valve: substitute only on
+                # value-absence. Structural errors (unknown reference root,
+                # unknown filter) still propagate and fail loudly.
+                default_value = self._interpolation_default_value(part)
+                if default_value is not _UNSET:
+                    transformed = self._apply_filter_calls(
+                        default_value,
+                        self._interpolation_remaining_filters(part),
+                    )
+                    transformed = self._apply_format_if_present(transformed, part)
+                    chunks.append("" if transformed is None else str(transformed))
+                    continue
+
+                raise missing_error
+
+            if self._interpolation_has_filter(part, "exists"):
+                chunks.append("true")
+                continue
+
+            transformed = self._apply_filter_calls(
+                base_value,
+                self._interpolation_remaining_filters(part),
+            )
+            transformed = self._apply_format_if_present(transformed, part)
             chunks.append("" if transformed is None else str(transformed))
 
         return "".join(chunks)
 
-    def _apply_interpolation_transforms(
+    def _apply_format_if_present(self, value: Any, part: InterpolationIR) -> Any:
+        # One-shot shorthand transform when no explicit pipe chain is present.
+        if part.filters or not part.format or not part.format.strip():
+            return value
+        return self._pipe_registry.execute(part.format.strip(), value)
+
+    def _resolve_interpolation_base(
         self,
-        value: Any,
+        path: list[str],
+        context: ExecutionContext,
+    ) -> tuple[Any, Exception | None]:
+        """Resolve an interpolation base value, returning absence errors for
+        default()/exists() to handle. Only KeyError/IndexError count as
+        value-absence; structural errors (e.g. unknown reference root) are
+        raised here and never suppressed."""
+        try:
+            return self._resolve_reference(path, context), None
+        except (KeyError, IndexError) as exc:
+            return None, exc
+
+    def _interpolation_has_filter(
+        self,
+        interpolation: InterpolationIR,
+        name: str,
+    ) -> bool:
+        return any(pipe.name == name for pipe in interpolation.pipes)
+
+    def _interpolation_default_value(
+        self,
         interpolation: InterpolationIR,
     ) -> Any:
+        for pipe in interpolation.pipes:
+            if pipe.name != "default":
+                continue
+            if not pipe.args:
+                return ""
+            return self._filter_arg_to_primitive(pipe.args[0])
+        return _UNSET
+
+    def _interpolation_remaining_filters(
+        self,
+        interpolation: InterpolationIR,
+    ) -> list[FilterCallIR]:
+        return [pipe for pipe in interpolation.pipes if pipe.name != "default"]
+
+    def _apply_filter_calls(self, value: Any, filters: list[FilterCallIR]) -> Any:
         current = value
-
-        if interpolation.pipes:
-            for pipe in interpolation.pipes:
-                current = self._apply_pipe_call(current, pipe)
-            return current
-
-        if interpolation.format and interpolation.format.strip():
-            # One-shot shorthand transform when no explicit pipe chain is present.
-            return self._pipe_registry.execute(interpolation.format.strip(), current)
-
+        for pipe_call in filters:
+            current = self._apply_pipe_call(current, pipe_call)
         return current
 
     def _apply_pipe_call(self, value: Any, pipe_call: FilterCallIR) -> Any:
-        args = [self._parse_argument(arg) for arg in pipe_call.args]
+        args = [self._filter_arg_to_primitive(arg) for arg in pipe_call.args]
         return self._pipe_registry.execute(pipe_call.name, value, *args)
+
+    def _filter_arg_to_primitive(self, arg: Any) -> Any:
+        """Unwrap a filter argument (ValueIR or primitive) to its primitive
+        form. Raw strings are still routed through _parse_argument so legacy
+        string-encoded literals keep their existing semantics."""
+        if isinstance(arg, str):
+            return self._parse_argument(arg)
+        if isinstance(arg, StringIR):
+            return arg.value
+        if isinstance(arg, NumberIR):
+            return arg.value
+        if isinstance(arg, BooleanIR):
+            return arg.value
+        if isinstance(arg, NullIR):
+            return None
+        if isinstance(arg, ReferenceIR):
+            return ".".join(arg.path)
+        return arg
 
     def _parse_argument(self, text: str) -> Any:
         stripped = text.strip()
