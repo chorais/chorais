@@ -652,6 +652,419 @@ modified during the OUV-1..6 execution sequence (HEAD `c071e98`; exchange
 fabric realised pre-OUV-1; zero `.go` files modified after OUV-1 start
 2026-12-09 16:50).**
 
+**Acts of record (lens validation + coverage enrichment commissions).**
+AUTHORITY-ECOS-F-16-LRV2-LENS-VALIDATION-01 (Lens Behaviour Validation &
+Execution-Plane Coverage Review, Status COMMISSIONED) and
+AUTHORITY-ECOS-F-16-LRV2-COVERAGE-ENRICHMENT-01 (Understanding Plane Coverage
+Sweep & Documentation Expansion, Status COMMISSIONED) received and filed
+verbatim in `ECOS-F/` (session-log §36). Lens capability scoping of record:
+lens execution proven (`lens-iv-elevate` sole lens of record across
+Tranche-15/16; `internal/lens/` machinery supports composition, ordering,
+conflict and six attribution dimensions structurally) but **lens influence
+unproven** — `craftLens` binds every declared lens id to the identical
+elevate posture, and the lens-conditioning bridge into
+`generation.Conditioning` (PC-02/PI-1..PI-5 analogue) was never built,
+leaving understanding generation lens-blind per the §206 Tranche-15 lineage.
+Expected honest LV-D6 outcome: Lens Behaviour Requires Further Realisation.
+Code realisation is required before LV-1..LV-5 execute and is subject to
+Realisation Boundary separation discipline (OUV-6 ADDENDUM-02 §6 RB-1/RB-2
+sections in evidence packages).**
+
+**Acts of record (lens sequencing + realisation + corpus commissions).**
+AUTHORITY-ECOS-F-16-LRV2-SEQUENCING-DETERMINATION-01 (DISPOSITION ISSUED):
+LRV2 assessment sequence temporarily paused on Execution-Plane Coverage
+Risk — Perspective Behaviour Operationally Proven (PC-02, S5-R1, EX-P5,
+S6A, S7, S9, S10, S11) vs Lens Behaviour Structurally Present /
+Operationally Weakly Exercised; sequencing of record Lens Realisation →
+Lens Validation → Coverage Enrichment → LRV2 Assessment Disposition;
+**AUTHORITY-ECOS-F-16-LRV2-ASSESSMENT-01 HELD PENDING COVERAGE COMPLETION**
+(act active; no assessment work invalidated; no evidence withdrawn; OA-D1..D7
+remain CANDIDATE, now HELD). AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-01
+(COMMISSIONED): RL-1 Lens Vocabulary Realisation · RL-2 Lens Conditioning
+Bridge (Perspective-Conditioning equivalent — Understanding / Proposal /
+Candidate / Governance Intake formation) · RL-3 Lens Stack Carriage
+(single/multiple/ordered/composed first-class); non-goals — Replay,
+Recovery, Governance Doctrine and Evidence Lineage unaltered; trace to RTM,
+CEM and LRV2-D9; AC-RL-1..7; RL complete only operationally, not
+structurally. AUTHORITY-ECOS-F-16-LRV2-LENS-VALIDATION-02 (COMMISSIONED):
+canonical corpus — 7 stewardship-aligned lenses (governance, lattice,
+synaptic, pathfinder, synthesis, iceberg, registry) + real-world corpus
+(LEN-R1 City, LEN-R2 Forest, LEN-R3 River, LEN-R4 Hospital, LEN-R5 Climate
+Change) + composition/ordering/conflict corpora; AC-LENS-8..15; CE-D1..D5
+from accepted evidence; Final Lens Determination = exactly one of Lens
+Behaviour Fully Exercised / Requires Further Realisation. Executor
+sequencing flag (session-log §36) resolved: lens realisation under its own
+commission, D3..D6 sequence subordinate to the paused assessment posture.
+Lens realisation is the authorised next execution item; Realisation
+Boundary discipline binds (RB-1/RB-2; AC-LRV2-21/22).**
+
+**Acts of record (RL-1 execution commission).**
+AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-01-RL1 (COMMISSIONED) and
+AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-01-ADDENDUM-01 (ACTIVE ADDENDUM)
+received and filed verbatim in `ECOS-F/` (session-log §38). RL-1 = Lens
+Vocabulary Realisation: investigation-first (cmd/lrv/main.go, craftLens,
+perspective conditioning construction, generation.Conditioning,
+internal/lens — behaviour/data-path/blind-spots/influence-boundaries
+documented before modification); Realisation Boundary prohibition — lens
+semantics shall not be implemented only inside cmd/lrv; runtime placement
+review (cmd/lrv vs internal/lens vs generation.Conditioning vs core
+runtime) mandatory; vocabulary floor Governance/Operational/Recovery/
+Forensic/Preservation/Discovery/Relationship/Registry; differential
+validation No Lens vs Governance vs Operational vs Preservation on same
+evidence/perspective/questions; deliverables RL1-D1..D6 + RL1-P1
+Perspective Trace + RL1-L1 Lens Trace + RL1-O1 Operational Surface
+Validation ("If cmd/lrv disappeared, would lens behaviour survive?");
+AC-RL-1..14; non-LRV validation mandatory (≥1 path outside the clean-room
+harness); failure if lens OR perspective influence exists only inside
+cmd/lrv; architecture protection — Replay/Recovery/Governance/Evidence
+Lineage Doctrine unaltered; RL-2/RL-3 proceed only after the RL-1
+determination.**
+
+**RL-1 executed to candidate completion (2026-12-10 — session-log §39).**
+RL1-D1/D2/P1/L1 filed earlier; this cycle: D-L3 amendment provenance
+confirmed lawful at the Realisation Boundary (RB-2 — echo.go notice-basis
+amendment made BEFORE all evidence runs; `go vet ./...` clean, `go test
+./...` 48 packages ok, HEAD `c071e980301bc976b4f409ac5c6687bd75deff5f`
+unchanged). **RL1-D4 four-arm descriptor differential executed**
+(`…/LRV2-RL1/run-01/lv1-d4-differential/`): EX-LV1-{NOLENS,GOV,OP,PRES}
+arms differing only in the operative `lenses:` chain; all ten post-Lens
+stage digests differ across arms; replay loss-free (11 entries,
+Original==Replay; 7 proposals · 7 candidates · 0 raised citations per
+arm); perspective-naming artefact in WorkingSet/WeightedEval deltas
+disclosed (workingset.go:463–474). **RL1-O1 operational-surface validation
+executed** (`…/run-01/rl1-o1/`): estate crafted once via plain harness run
+(1 FA-PERSPECTIVE + 3 FA-LENS records with FA-LENS-VOCABULARY entries),
+then `go run ./cmd/lattice understand` ×4 against the SAME estate — **pure
+differential: Goal/Strategy/WorkingSet digests identical across all four
+arms; Result+Document digests differ per arm**; matched notices
+`lens-<X>:<term>|<term>` on vocabulary-matching items in findings AND
+proposals; nolens arm shows empty-chain Serial posture with no carriage/no
+notices. **Answer: lens behaviour survives cmd/lrv's absence** — lens.Load
+→ lens.ResolveVocabulary (internal/lens/vocabulary.go:57–68) →
+internal/generation (provider.go:111–122; echo.go:202–235, 270–290); only
+record declaration lived in the harness. **RTM-LRV2-7 materialised**
+(`…/run-01/rtm-lrv2-7-lens-vocabulary-realisation.yaml`; append-only
+write-once, RTM-LRV2-5 precedent); **LRV2-D9 Row 5 appended** (Lens
+Vocabulary Realisation RL-1; stale tail corrected factually; CEM untouched
+— proposed B20 extension row inside RL1-D5). **Filed CANDIDATE** (2026-12-
+10, HEAD cited): RL1-D4 · RL1-O1 · RL1-D5 · RL1-D6 (joining D1/D2/P1/L1).
+**RL1-D6 recommendation of record:** disposition RL-1 COMPLETE (candidate
+ACCEPT), scope-limited to vocabulary dimension; AC-RL-1..14 all OBSERVED
+(AC-RL-11 with disclosed P-4 exception — live-transport prompt rendering is
+harness code; echo path runtime-clean); RL-2 (conditioning bridge) and RL-3
+(stack carriage) remain commissioned and gated on the RL-1 Authority
+determination; LENS-VALIDATION-02 corpus + LV-D2..D6 outstanding before
+LRV2 assessment resumption; **ASSESSMENT-01 remains HELD PENDING COVERAGE
+COMPLETION.** Awaiting Authority disposition — never self-ACCEPTED.**
+
+**RL-1 disposition received — COMPLETE · ACCEPTED (2026-12-10 — session-log
+§40).** AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-01-DISPOSITION-01
+(DISPOSITION ISSUED): §1 PASS — RL1-D1..D6 accepted, **RL-1 COMPLETE ·
+ACCEPTED**; AC-RL-1..14 SATISFIED with the noted exception that Perspective
+Runtime Placement contains a documented P-4 harness coupling, disclosed and
+traceable — does not affect acceptance (matches the RL1-D6 disclosure);
+lens determination of record: Lens Vocabulary → Understanding demonstrated;
+Lens Behaviour real, observable, replayable, traceable — programme
+progressed beyond Lens Structure into Lens Influence; runtime placement
+determination accepted (lens semantics must not remain trapped within
+cmd/lrv); Authority observation: RL-1 is the functional analogue of PC-02
+for lenses — changing the lens changes understanding. RL1-D1..D6 packs
+byte-exact as filed; ratification recorded in state only.
+
+**Acts of record (RL-2 commission + live validation addendum).**
+AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-02 (COMMISSIONED) and
+AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-02-ADDENDUM-01 (ACTIVE ADDENDUM)
+received and filed verbatim in `ECOS-F/` (session-log §40). RL-2 = Lens
+Conditioning Bridge — the lens equivalent of PC-02 Perspective
+Conditioning; core question: for Evidence → Perspective → Lens →
+Understanding, can the runtime explain what the lens changed and why;
+expected path Descriptor → Lens Resolution → generation.Conditioning →
+Understanding → Proposal → Candidate → Governance Intake; mandatory
+investigation LC-1..LC-5 (current conditioning pathway · lens influence
+boundaries · influence opportunities · perspective/lens interaction points
+· governance visibility points); design constraint — lens behaviour
+implemented solely inside cmd/lrv prohibited (usable by LRV · LRV2 · WS-G ·
+future runtime surfaces without harness dependency); conditioning
+requirements Vocabulary Influence · Concept Weighting · Reasoning Emphasis
+· Domain Salience · Explanation Emphasis where appropriate; traceability
+Lens → Conditioning → Understanding → Proposal → Candidate → Governance
+into RTM/CEM/LRV2-D9. **Fixed execution order (no phase skipped): RL2-P1
+Conditioning Boundary Review → RL2-P2 Conditioning Realisation → RL2-P3
+Deterministic Differential Validation (DV-1..DV-5: No Lens · Governance ·
+Operational · Preservation · Discovery — same corpus subject, only the
+lens changes) → RL2-P4 Live LLM Validation (LLV-1..LLV-5: London City ·
+Forest · River · Hospital · Climate Change — purpose: prevent Structural
+Behaviour being mistaken for Operational Behaviour) → RL2-P5 Acceptance
+Assessment.** Deliverable set operative of record (ADDENDUM-01 §10
+superseding base act §8 per acts-supersede in issuance order): RL2-D1 Lens
+Conditioning Analysis · RL2-D2 Runtime Placement Analysis · RL2-D3
+Conditioning Realisation · RL2-D4 Deterministic Differential Evidence ·
+RL2-D5 Live Lens Validation Evidence · RL2-D6 Acceptance Recommendation;
+traceability carried inside RL2-D5/D6 cycle (RTM-LRV2-8 + LRV2-D9 Row 6 +
+CEM proposed-row extension; reconciliation disclosed session-log §40).
+Acceptance criteria **AC-RL2-1..11** (addendum set superseding base
+AC-RL2-1..9; additions: AC-RL2-10 live examples demonstrate lens-driven
+meaning shifts; AC-RL2-11 City/Forest/River/Hospital/Climate become
+canonical reference examples); thresholds TD-RL2-1..4 (100%/0/0/0) +
+**TD-RL2-5 ≥ 4 of 5** real-world examples demonstrate materially different
+understanding across lenses. Architecture protection — Replay/Recovery/
+Governance/Evidence Lineage Doctrine unaltered; no accepted Tranche-15/
+WS-F/LRV2 evidence invalidated. **Endpoint/model reconciliation of record:
+Authority instruction "ollama at 192.168.68.86 and the gemma:12b model"
+reconciled to `gemma4:12b` @ `http://192.168.68.86:11434` — no literal
+gemma:12b tag exists at the endpoint of record (verified live via
+/api/tags); gemma4:12b is the model of record from OUV-1 Phase A and a
+member of the closed authorised set; no unauthorised model consumed
+(Provider D refusal posture stands).** Stop conditions — lens influence
+indistinguishable from perspective influence, untraceable, or visible only
+inside cmd/lrv → stop; outcomes become evidence, not hidden.
+
+**RL2-P1 Conditioning Boundary Review complete** (read-only; lattice HEAD
+`c071e980`; no Go modification). RL2-D1 + RL2-D2 filed CANDIDATE at
+`.fugue/work/tranche-candidates/ECOS-F-16/LRV2/`. Findings of record
+(line-cited in RL2-D1): LC-1 conditioning pathway — construction
+`cmd/lrv/main.go:873–916` + operational `cmd/lattice/understand.go:137–171`,
+carriage `internal/generation/provider.go:77–122`; `conditioned()` requires
+a declared perspective → lens-only execution structurally impossible today.
+LC-2 terminus — lens vocabulary influence terminates at the provider result
+statement surface (echo.go :202–208 carriage, :227–241/:270–313 notices);
+Class/StatusRecommendation, ConfidenceFamily, working set/weighted eval,
+evidence selection, proposal/candidate formation, engram/handoff and
+governance gates are lens-free — influence is real but typographic, not
+structural. LC-3 opportunities — conditioning-bundle extension, echo
+consumption into formation, proposal/candidate lineage carriage keys, event
+lens-chain wiring (`WithLensChain` construct.go:189 ratified, never
+invoked — AC-RS15-12 Lens leg vacuous), live transport carriage. LC-4 —
+lens.Execute consumes perspective outputs read-only; goal-lineage pin
+intact; perspective-naming artefact remains disclosed; RL1-O1 pure
+differential = method of record for AC-RL2-8. LC-5 — governance sees lens
+only via candidate statement text. **LV-LLM-1 finding of record:** the live
+transport (`cmd/lrv/provider_llm.go` :419–520) never renders
+`cond.LensVocabularies` — live prompts carry zero lens vocabulary (superset
+of the disclosed P-4 exception); closure is a P2 realisation item before
+LLV-1..LLV-5. RL2-D2 placement determinations D-LC1..D-LC6: lens
+conditioning semantics → internal/lens; bundle carriage + consumption into
+formation → internal/generation; binding remains harness (cmd/lrv +
+cmd/lattice/understand.go); live-transport rendering remains
+cmd/lrv/provider_llm.go per D-L3/P-4 precedent but must render vocabulary;
+event/handoff carriage via ratified constructors, no new contract classes
+(register revision 18 standing rule); RL2-X4 runtime-neutrality screen
+recorded; usability matrix — LRV/LRV2/WS-G reach the same seam; RB-2
+protocol of record for P2. Stop conditions — none triggered. Registry
+refresh 433 executed (refresh-432 preservation file created — it was
+missing) then 434 in this cycle with the 433 row preserved verbatim.
+Posture: RL-2 P1 COMPLETE, D1/D2 awaiting Authority disposition (never
+self-ACCEPTED); next P2 conditioning realisation per D-LC1..D-LC6, then P3
+DV-1..DV-5, P4 LLV-1..LLV-5 (gemma4:12b @ endpoint of record), P5
+acceptance.
+
+**RL2-P2..P5 executed end-to-end** (lattice HEAD `c071e980` unchanged; working tree
+carries the RL-2 realisation on top of the accepted RL-1 realisation, both disclosed;
+RB-2 leg 1 — all modifications before evidence, `go vet` clean, `go test` 48 packages
+ok). RL2-P2 conditioning realisation complete per RL2-D2 D-LC1..D-LC6 (RL2-D3 filed):
+lens conditioning semantics `internal/lens/conditioning.go` NEW (LensConditioning
+canonical projection — LensID/Version · ReasoningEmphasis from declared Purpose ·
+DomainSalience from declared Scope keys · ExplanationEmphasis from declared
+GovernanceRules keys · Concepts from declared Vocabulary; ResolveConditioning
+vocabulary-gated fail-closed; ConditioningDigest pure deterministic); carriage
+`internal/generation/provider.go` (Conditioning.LensConditionings +
+ProviderExecution.LensConditioningDigest + conditional digest line); consumption into
+formation `echo.go` (LV-2 trace, ranked salience notes with absence disclosure,
+explanation disclosure, statement format extension with empty-note byte-identity) +
+`proposal.go`/`candidate.go` structured carriage with conditional digest lines and
+Carriage() keys; binding `cmd/lrv/main.go` + `cmd/lattice/understand.go` (harness/
+operational surface only); live transport `cmd/lrv/provider_llm.go` LV-LLM-1 closed
+(LV-1+LV-2 rendered verbatim, :165–166, :517–544); event wiring via ratified
+WithLensChain invocation (LC-5 closed by invocation, no new contract classes, register
+revision 18). RL2-P3 deterministic differential complete (RL2-D4): five arms DV-1..DV-5,
+single operative delta = lens chain (nolens/gov/op/pres + EX-RL2-DISC disc arm declared
+absence-disclosed posture); V1 — DV-1 byte-identical to the accepted RL-1 NOLENS record
+at runtime; V2 — conditioned arms reproduce RL-1 through Understanding Strategy and
+diverge from Result onward (the realisation itself); V3 — all ten post-Lens stages
+differ across arms; V4 — 55/55 replay Original==Replay; V5 — RS-15 boundary of record,
+0 intakes, 0 bypasses; RL2-O1 operational-surface five-arm run — Goal/Strategy/Working-Set
+identical, Result+Document unique per arm, matched + double-absence disclosures verbatim;
+TD-RL2-1..4 = 100%/0/0/0. RL2-P4 live validation complete (RL2-D5): 23/23 LLV arms
+attempt-1 under gemma4:12b @ endpoint of record (LLV-1 City 4 · LLV-2 Forest 5 · LLV-3
+River 5 · LLV-4 Hospital 4 · LLV-5 Climate 5), capture-and-pin + salt
+EXECUTION-SALT-RL2-P4-2026-12-10, ledger sha256 05e35f86…; LV-1+LV-2 carriage 23/23 in
+prompt captures (J-4 carries LV-1 only — P3=P4 posture, disclosed); 23 unique Result
+digests; all 14 stage digests unique across arms within every example; **TD-RL2-5 = 5/5**
+(≥ 4/5 required); replay 253/253 Original==Replay; RS-15 boundary 23/23; disclosures
+enumerated (climate/inf disclosed empty interpretation RAT-D-D3 journal Valid; HOSP
+safety stem overlap; purpose-text cosmetic artefact; live variability PV-G2 Variant;
+J-4/prompt carriage split; shared lens ids with per-example conditioning digests);
+digest-prefix integrity re-verified programmatically (11 typos corrected pre-filing).
+RL2-P5 filed CANDIDATE: RL2-D6 acceptance recommendation (AC-RL2-1..11 OBSERVED,
+AC-RL2-11 canonical registration of LLV-1..LLV-5 PROPOSED — disposition external;
+stop conditions none triggered; recommendation RL-2 COMPLETE candidate ACCEPT +
+authorise RL-3 + LENS-VALIDATION-02); RTM-LRV2-8 materialised (append-only write-once
+per RTM-LRV2-5/7 precedent; frozen RTM-LRV2-1..7 + master lineage untouched); LRV2-D9
+Row 6 appended (materialisation-status note updated); CEM proposed row B21 (CEM-D1
+untouched — proposed, pending Authority ratification). Registry refresh 435 with the
+refresh-434 row preserved verbatim (preservation file created this cycle — was missing).
+Stop conditions — none triggered. Posture: RL-2 COMPLETE CANDIDATE, awaiting Authority
+disposition (never self-ACCEPTED); next on acceptance RL-3 Lens Stack Carriage +
+LENS-VALIDATION-02 canonical corpus; ASSESSMENT-01 remains HELD PENDING COVERAGE
+COMPLETION.
+
+**RL-2 dispositioned** (AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-02-DISPOSITION-01,
+filed verbatim in ECOS-F/): §1 PASS — RL2-D1..D6 accepted, **RL-2 COMPLETE ·
+ACCEPTED**; §2 AC-RL2-1..11 SATISFIED including AC-RL2-10 (live lens-driven meaning
+shifts), AC-RL2-11 provisionally accepted subject to canonical registration in the
+lens corpus work; §3 TD-RL2-1..5 = 100%/0/0/0/5-of-5 satisfied; §4 Lens Conditioning
+→ Understanding Formation → Proposal Formation → Candidate Formation → Governance
+Intake Visibility demonstrated through deterministic and live evidence; §5 runtime
+placement accepted — Lens Semantics = Runtime, Lens Binding = Surface, Lens
+Conditioning = Runtime, Lens Rendering = Surface; lens influence not trapped inside
+cmd/lrv (cmd/lattice understand operational-surface evidence satisfies RL-2 intent);
+§6 City · Forest · River · Hospital · Climate recorded as the first accepted
+operational lens corpus — Same Subject · Same Evidence · Same Perspective ·
+Different Lens → Different Understanding in all five examples; §7 realisation
+boundary accepted (Design → Implementation → Scenario → Evidence without
+mid-scenario implementation changes; AC-LRV2-21/22 satisfied for lens conditioning);
+§8 LLV-1..LLV-5 provisionally designated Canonical Lens Reference Examples subject
+to incorporation within LENS-VALIDATION-02; §9 RTM-LRV2-8 accepted as materialised;
+§10 Authority observation — the most important outcome is not that lenses changed
+wording but that lenses changed meaning, placing Lens Behaviour into the same
+category as Perspective Behaviour; §11 direction — proceed RL-3 Lens Stack Carriage
+→ LENS-VALIDATION-02 → Coverage Enrichment → LV-D2..D6 → CE-D1..D5 in the already
+authorised sequence; ASSESSMENT-01 remains HELD PENDING COVERAGE COMPLETION; §12
+Lens Conditioning = Realised, Lens Influence = Operationally Demonstrated.
+Candidate packs byte-exact as filed — ratification recorded in state only (no pack
+mutation; RL-1 §40 precedent). Registry refresh 436 with the refresh-435 row
+preserved verbatim.
+
+**RL-3 commissioned and investigated** (AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-03 + LENS-VALIDATION-02 Coverage Matrix extension + ADDENDUM-01, filed verbatim in ECOS-F/): RL-3 establishes Lens Composition, Ordering, Conflict and Stacking as first-class runtime concepts via RL3-X1..X6, AC-RL3-1..7, four-doctrine protection + stack traceability/replayability, stop conditions; evidence levels E0–E5 adopted (Coverage ≠ Confidence), TD-LENS-1..7, Final Lens Verdict classes; Unsupported Claims Review of record — composition/ordering/conflict-resolution/stacking NOT YET PROVEN until RL-3 + LENS-VALIDATION-02 complete; clarification adopted: RL-2 proves Lens Influence, RL-3 proves Lens Structure Interaction, LENS-VALIDATION-02 proves Lens Coverage. Investigation-first complete read-only (RL3-D1 filed CANDIDATE, executor-proposed RL3-D1..D6 set): post-RL-2 runtime already carries stacks end-to-end — ResolveConditioning multi-record declared order (conditioning.go:96–136), order-sensitive depth-visible ConditioningDigest (:155–164), full formation carriage incl. live full-stack rendering (provider_llm.go:512–544), both binding surfaces resolve the whole chain, Serial chain execution below conditioning (execute.go:288, 394–435), conflict visibility structural (no merge/reconcile), salience match-rank ordering with stable chain-order tie-break disclosed. Realisation assessment: no modification required — validation-dominant; stop conditions none triggered. Registry refresh 437 with the refresh-436 row preserved verbatim.
+
+
+**RL3-D2 realisation assessment executed** (AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-03 §2): Composition, Ordering, Conflict and
+Stack Depth all determined **Already Realised** — none partial, none requiring additional realisation; RL-3 validation-dominant
+confirmed, no Go modification (HEAD `c071e980` unchanged; working tree carries accepted RL-1 + RL-2, disclosed). Conflict
+resolution model of record: CR-5 Hybrid = CR-2 Weighted (matched-concept count salience ranking) + CR-3 Ordered (order-sensitive
+depth-visible ConditioningDigest, A→B ≠ B→A at the digest plane) + CR-4 Visibility (per-lens `LensID:terms` attribution, no silent
+collapse); CR-1 Priority Resolution absent (negative finding, code-cited); the §4.3 swap experiment demonstrates outcomes change
+exactly where and only where the strategy semantics predict — deliberate, traceable, governed, replayable. Evidence run-01:
+16-arm deterministic matrix over the 7 canonical lenses, 176/176 replay entries reproduced, all 16 arms distinct conditioning
+digests, cross-RL comparability digest `efc34670…` byte-exact against RL2-D4; machine verification 89 checks · 0 FAIL · exit 0
+plus sha256 inventory 101 lines; disclosed first-estate failures (rl3-o1 understand-lat/reg/syn) retained verbatim as evidence,
+not normalised. Filed CANDIDATE at `.fugue/work/tranche-candidates/ECOS-F-16/LRV2/`: RL3-D2A Composition, RL3-D2B Ordering,
+RL3-D2C Conflict, RL3-D2D Runtime Placement (closure gate SATISFIED — nothing stack-specific solely in cmd/lrv; P-4 coupling
+carried forward), RL3-D2E Determination (RL3-M1 7-lens matrix; AC-RL3-1..11 SATISFIED; TD-RL3-1..6 met 100/100/100/0/0/0;
+undeclared pairs + Preservation-vs-Evolution + Safety-vs-Performance destinationed to LENS-VALIDATION-02). Claims boundary of
+record (binding): RL-2 proves Lens Influence · RL-3 proves Lens Structure Interaction · LENS-VALIDATION-02 proves Lens Coverage —
+no live-LLM claim; live E4 over the real-world and stewardship corpora belongs to LENS-VALIDATION-02; RL3-D3/D4 slots carried
+into that posture. No AC-RL3 criterion self-ACCEPTED — the RL-3 disposition remains the Authority's act alone. Registry refresh
+438 with the refresh-437 row preserved verbatim (refresh-437 preservation created during this cycle).
+
+**RL-3 disposition received — PASS · COMPLETE · ACCEPTED** (AUTHORITY-ECOS-F-16-LRV2-LENS-REALISATION-03-DISPOSITION-01 + ADDENDUM-01, filed verbatim in ECOS-F/): RL3-D1 accepted, RL3-D2 complete; Lens Composition Already Realised, Lens Ordering Already Realised, Lens Stack Depth Already
+Realised, Lens Conflict Visibility Structurally Realised / Operationally Awaiting Validation (live remains LENS-VALIDATION-02);
+runtime placement accepted — Lens Semantics ↓ internal/lens ↓ internal/generation, harness retains declaration · binding · transport
+rendering; AC-RL3-1..3·6·7 Observed, AC-RL3-4/5 Partially Observed; stop conditions ×4 not triggered; no additional runtime
+realisation required — remaining work is evidence collection and validation; direction — proceed immediately to LENS-VALIDATION-02
+under E0–E5, TD-LENS-1..7, AC-LENS-8..15. ADDENDUM-01 active: G-11/G-12 preserved unchanged; UC-1..UC-5 NOT YET PROVEN
+(composition semantics · ordering meaning-level · conflict operational influence · stack-depth human-visible impact · canonical
+coverage); SC-1..SC-4 supported; no Composition/Ordering/Conflict/Coverage Proven claim until RL3-D3 + RL3-D4 + LENS-VALIDATION-02
+complete and assessed; assessment boundary chain RL-1 → RL-2 → RL-3 → LENS-VALIDATION-02 → LRV2 Assessment Resumption, no level
+skipping; Assumed-Realised category prohibited. Candidate packs byte-exact as filed — ratification recorded in state only.
+Registry refresh 439 with the refresh-438 row preserved verbatim.
+**LENS-VALIDATION-02 executed end-to-end — 46 live arms VALID, 684/684 verification checks PASS**
+(AUTHORITY-ECOS-F-16-LRV2-LENS-VALIDATION-02 + COVERAGE-MATRIX-01 + ADDENDUM-01, executed per the RL-3
+disposition §7 direction; no Go modification this cycle, lattice HEAD `c071e980` unchanged, G-11/G-12
+preserved): three corpora at LRV2-LV02/run-01 — 21 stewardship arms (13 family singles + no-lens baseline
++ 6 composition/ordering + depth-4 stack), 8 contested (4 singles + 4 ordering/conflict), 2 conflict-govop
+(both declared orders), 15 real-world (5 subjects × ordering pair + conflict arm) — all live E4 over
+`gemma4:12b` @ endpoint of record, attempt 1, 11 replay entries each, J-13 governance boundary present;
+canary-first discipline (s-gov carriage verified before batching); s-none baseline carries the
+disclosed-absence LV posture. The first (single-mode) leg was quarantined verbatim with DISCLOSURE.md —
+lens conditioning binds only under `-multi-perspective`, so the invalid leg produced byte-identical
+prompts across lens arms while runs "succeeded" (the PC-02 Structure ≠ Influence lesson recurring at the
+invocation surface); the re-run required NO code change — invocation correction only; the operational
+surface capture was unaffected and stands. Verification of record `lv02-verification.py`: L1 replay
+integrity, L3 carriage (multi-lens single-line LV-1 parsing fix disclosed), L4 stage-digest divergence,
+L5 ordering pairs 11/11, L6 composition ≠ both parents, L7 depth-4 distinct + surface conditioning digest
+`3514ce3d…` == RL3-O1 depth4, **L8 conflict visibility 11/11** — both competing families' vocabulary
+present in every live conflict document with verbatim no-reconciliation divergence statements (hospital,
+climate, river) — L9 all 46 understanding digests distinct, L10 descriptor binding; digest table of
+record `verify/lv02-digest-table.tsv`, sha256 inventory 883 files. Filed CANDIDATE at
+`.fugue/work/tranche-candidates/ECOS-F-16/LRV2/`: LV-D2 behaviour matrix (every row E4 with assumption +
+pass/fail columns per ADDENDUM-01), LV-D3 influence analysis (perspective-distinguishability by
+construction, carriage shape and prior disposition), LV-D4 conflict analysis (CR-5 posture
+live-corroborated; the E3→E4 upgrade RL3-D2C left awaiting), LV-D5 coverage assessment (verdict: all 13
+families + baseline OPERATIONALLY EXERCISED at E4, none UNEXERCISED or STRUCTURALLY EXERCISED, canonical
+E5 pending Authority; **TD-LENS-1..7 satisfied** 100/100/100/100/100/0/0; asymmetries disclosed and
+destinationed — synaptic/discovery no conflict arms, registry/lattice/iceberg/synthesis/pathfinder
+singles-only, canonical designation pending), LV-D6 determination report (exactly-one executor
+recommendation: **LENS BEHAVIOUR FULLY EXERCISED** — confidence parity with the PC-02 perspective
+precedent; UC-1..UC-5 carried NOT YET PROVEN until disposition; HELD ASSESSMENT-01 resumption recommended
+post-disposition), plus the CE-D1..D5 coverage-enrichment pack (11 concerns: 9 Fully Exercised,
+Confidence Family + Exchange Partially Exercised at the example layer, lens row upgraded from
+structural-partial to Fully Exercised on the RL-1..3 + LV-02 chain; GAP-1..8 all classified and
+destinationed; EX-CONF, EX-EXCH and zero-execution EX-LENS-101 planned; five-question lineage map; WS-G
+documentation readiness READY with two named closures and the standing `-multi-perspective` warning).
+Claims boundary of record unchanged: RL-2 proves Lens Influence · RL-3 proves Lens Structure Interaction ·
+LV-02 proves Lens Coverage — the final lens determination remains the Authority's act alone. Registry
+refresh 440 with the refresh-439 row preserved verbatim (refresh-439 preservation created first this
+cycle, verbatim single line, no trailing newline).
+
+AUTHORITY-ECOS-F-16-LRV2-LENS-VALIDATION-02-DISPOSITION-01 RECEIVED VERBATIM AND
+FILED — DISPOSITION PASS · LENS-VALIDATION-02 COMPLETE · ACCEPTED — LENS BEHAVIOUR
+FULLY EXERCISED (§2: vocabulary · conditioning · composition · ordering · stack
+carriage · conflict visibility, through deterministic and live operational evidence;
+§3 AC-LENS-8..15 SATISFIED; §4 TD-LENS-1..7 satisfied 100/100/100/100/100/0/0;
+§5 UC-1..UC-5 RESOLVED PROVEN — composition, ordering, conflict, stack-depth and
+canonical-coverage semantics; §6 CAN-L1..L5 designated Canonical Lens Reference
+Examples — City · Forest · River · Hospital · Climate Change; §7 CE conclusions
+accepted — no execution-plane feature remains Weakly or Unexercised; §9 sequencing
+condition of SEQUENCING-DETERMINATION-01 SATISFIED — AUTHORITY-ECOS-F-16-LRV2-ASSESSMENT-01
+HOLD LIFTED → ACTIVE; §10 direction: proceed immediately with the LRV2 Operational
+Assessment using OUV-1..6 · RTM-LRV2-1..8 · LV-D1..D6 · CE-D1..D5 as accepted evidence
+inputs). Assessment resumption executed: OA-R1 lens-corpus-integration crosswalk filed
+CANDIDATE — OA-D1 ledger addendum (six lens capability rows — vocabulary influence,
+conditioning bridge, composition, ordering, stack carriage, conflict visibility — all
+Operationally Proven on accepted dispositions), OA-D2 chain extended OUV-6 → RL-1 →
+RL-2 → RL-3 → LV-02 → CE → resumption, OA-D3 delta (Interpretation Vocabulary further
+EXTENDED by lens vocabulary families; Perspective Conditioning PRESERVED unchanged —
+lens conditioning a DISTINCT mechanism, multi-perspective boundary #3 intact), OA-D4
+register 13→18 items (OA-V7 lens column asymmetries → Future LRV2; OA-V8/OA-V9 →
+EX-CONF/EX-EXCH expansion plans; OA-H4 canonical registration + OA-H5 invocation
+guidance → WS-G inputs; former LV-D5 G-3 RESOLVED by disposition §6, not carried; 0
+uncategorised), OA-D5 REAFFIRMED (WS-G READY per CE-D5, lens substrate added) /
+OA-D6 UNCHANGED, OA-D7 determination YES reaffirmed — boundaries 1..7 unchanged —
+TD-OA-1..5 rechecked 100/100/100/0/0 and AC-OA-1..10 held. Registry refresh 441 with
+the refresh-440 row preserved verbatim (refresh-440 preservation created first this
+cycle, verbatim single line, no trailing newline). Executor does not self-ACCEPT —
+the assessment disposition remains the Authority's act.
+
+AUTHORITY-ECOS-F-16-LRV2-COVERAGE-ENRICHMENT-02 RECEIVED VERBATIM AND
+FILED — CAPABILITY SUBSTANCE AUDIT EXECUTED (read-only; G-11/G-12 preserved;
+audit of record lattice HEAD 559619a) — SA-D1..D6 FILED CANDIDATE
+(capability-substance matrix · dormant register · structurally-only register ·
+influence verification matrix · expansion recommendations R1..R10 · final
+report, plus combined SA-all-deliverables). Class counts: SR-1 = 21 capability
+rows (+9 corpus rows, all three Structure→Influence→Evidence links INTACT) ·
+SR-2 = 2 (Discovery/Pathfinder runtime and Relationship Behaviour — execute
+operationally, influence-on-formation differential undemonstrated; the only
+live lens-pattern instances found) · SR-3 = 10 (absence preservation sharpest —
+dark-validated Tranche-15, 0 fa-absence operational records vs substantive
+fa-collection; plus certify, lifecycle command surface, topology, stimulus
+nominations, operator, behaviourgen, platform/record/contract) · SR-4 = 0 (no
+capability claimed Inert; no evidence-of-absence claim made) · SR-5 = 2
+(ontology — no runtime surface exists; trust fabric — WS-S scope boundary).
+AuthorityTrust split per evidence: Authority SR-1, Trust fabric SR-5. Key
+verified asymmetry: fa-collection estate records substantive in OUV-1 Phase B
+vs 0 fa-absence records anywhere. Executor does not self-ACCEPT — the
+capability-substance determination and the final LRV2 determination remain the
+Authority's acts. Registry refresh 442 with the refresh-441 row preserved
+verbatim (ECOS-F/state/registry-ecos-row-refresh-441-preservation.md).
+AUTHORITY-ECOS-F-16-LRV2-COVERAGE-ENRICHMENT-02-DISPOSITION-01 RECEIVED VERBATIM AND FILED — DISPOSITION PASS · COVERAGE-ENRICHMENT-02 COMPLETE · ACCEPTED — SA-D1..D6 ACCEPTED OF RECORD (class counts accepted §3: 21 SR-1 · 2 SR-2 · 10 SR-3 · 0 SR-4 · 2 SR-5; SR-4=0 recorded a significant positive finding §6; Lens Pattern confirmed only twice — Discovery/Pathfinder Runtime + Relationship Behaviour — accepted SR-2, not to be silently promoted §4; absence preservation recorded strongest dormancy finding §5; every accepted capability now evidence-backed §9). ADDENDUM-01 FILED VERBATIM — FUTURE WORKSTREAM ROUTING REGISTERS OF RECORD: CF-LRV2-1..3 (discovery + relationship influence differentials, lens coverage expansion) · CF-WSG-1..5 (EX-CONF, EX-EXCH, EX-LENS-101, stewardship naming guidance, multi-perspective invocation guidance) · CF-WSS-1..2 (trust fabric, identity/key/secret management) · DP-1..6 documentation preservation register · §7 future review requirement: every future WS-G/WS-S/LRV2 charter or assessment begins by reviewing CF-* registers and explicitly dispositioning each item — no item may silently disappear. CONSEQUENCE §11: ASSESSMENT-01 ACTIVE — the held assessment fully resumed. §12 direction: proceed to LRV2 Operational Assessment + Coverage & Determination Review using OA-D1..D7 · OA-R1 · SA-D1..D6 · LV-D1..D6 · OUV-1..6 as accepted evidence inputs. The OA assessment package REMAINS CANDIDATE — the executor does not self-ACCEPT; the assessment disposition and the final LRV2 determination remain the Authority's acts. Registry refresh 443 with the refresh-442 row preserved verbatim (ECOS-F/state/registry-ecos-row-refresh-442-preservation.md).
+AUTHORITY-ECOS-F-16-MPV-01 RECEIVED VERBATIM AND FILED — MULTI-PERSPECTIVE VALIDATION COMMISSIONED (Operational Conditioning Coverage Programme) — purpose: determine whether MULTIPLE PERSPECTIVES can simultaneously condition a SINGLE understanding formation (traceable · replayable · governed · explainable); ASSESSMENT-01 ACTIVE but WAITING FINAL COVERAGE CLOSURE; act boundary §4 excludes multiple records / multiple runs / perspective comparison (already well exercised) — the test is Multiple Perspectives → One Understanding Formation; corpus MPV-1..5; validation areas composition · ordering · conflict · weighting · visibility · attribution · replayability; AC-MPV-1..10; TD-MPV-1..5 = 100/100/0/0/0; deliverables MPV-D1..D6; PC-02 proved Perspective Influence — MPV-01 determines Perspective Interaction (RL-1/RL-3 analogue). GROUNDING EXECUTED READ-ONLY (lattice HEAD 559619a unchanged — G-11/G-12 intact): generation.Conditioning carries EXACTLY ONE DeclaredPerspective + one PerspectiveExplanation (singular fields; providers refuse conditioning without a declared perspective) — no plural-perspective carriage exists; cmd/lrv -multi-perspective (runMultiPerspective) = ONE INDEPENDENT SINGLE-PERSPECTIVE RUN per declared perspective × question + PE-D5 comparative difference report with explicit execution-body-untouched non-goal = PERSPECTIVE COMPARISON, the act’s excluded category; internal/perspective competition surfaces are test-only divergence goldens; no composition/ordering/conflict/weighting/simultaneous-attribution mechanics exist anywhere in the runtime. MPV-G1 GROUNDING REPORT FILED CANDIDATE: executor recommendation — MULTI-PERSPECTIVE SIMULTANEOUS CONDITIONING REQUIRES ADDITIONAL REALISATION (LENS-VALIDATION-01 precedent: realisation commission before corpus execution; MPV-D1..D4 deferred honestly, not silently substituted by the multiplex). The MPV-01 outcome determination and any realisation commission remain the Authority’s acts — the executor does not self-ACCEPT. Registry refresh 444 with the refresh-443 row preserved verbatim (ECOS-F/state/registry-ecos-row-refresh-443-preservation.md).
+AUTHORITY-ECOS-F-16-MPV-01-DISPOSITION-01 RECEIVED VERBATIM AND FILED — DISPOSITION PASS · MPV-01 GROUNDING COMPLETE · FURTHER REALISATION REQUIRED — ASSESSMENT-01 RETURNS TO HELD (§1 PASS — MPV-G1 ACCEPTED, MPV-01 GROUNDING COMPLETE; §2 determination — multi-perspective conditioning is NOT CURRENTLY REALISED, not failure · not regression · not architecture defect — a capability not yet implemented; §3 operational finding — Perspective Comparison is operationally implemented and exercised (many perspectives → many independent formations → comparative report) while Multi-Perspective Conditioning (many perspectives → ONE formation) is not; §4 AC-MPV-1..10 NOT ASSESSABLE — the required runtime capability does not yet exist; §5 MPV-D5 accepted complete · MPV-D1..D4 deferred pending capability realisation · MPV-D6 replaced by this disposition; §6 progression of record Structure → Comparison → Influence → Composition — the perspective plane sits at the stage lenses occupied before RL-1; §7 boundary identified before unsupported claims — no silent substitution · no hidden workaround · no synthetic evidence; §8 MPV-RL-1 commissioned — Perspective-Set Conditioning · Perspective Composition · Perspective Ordering · Perspective Conflict Visibility · Perspective Weighting · Simultaneous Attribution, runtime placement per the RL-1 doctrine; §9 ASSESSMENT-01 RETURNS TO HELD — multi-perspective conditioning is the final identified execution-plane coverage gap and the assessment may not conclude while the gap remains open; §10 final determination — Single-Perspective Conditioning = Realised · Multi-Perspective Conditioning = Requires Further Realisation · MPV-01 COMPLETE · FURTHER REALISATION REQUIRED). AUTHORITY-ECOS-F-16-MPV-RL-1 RECEIVED VERBATIM AND FILED — MULTI-PERSPECTIVE CONDITIONING REALISATION COMMISSIONED: core question §2 — what happens when multiple perspectives simultaneously condition ONE understanding, and can that behaviour remain traceable · governed · replayable · explainable; realisation scope §3 MPV-RL-1A Perspective-Set Carriage (identity · attribution · order · visibility preserved) · MPV-RL-1B Multi-Perspective Conditioning (extend generation.Conditioning for simultaneous perspective influence within one formation) · MPV-RL-1C Attribution Layer (which perspective contributed this idea) · MPV-RL-1D Replay Layer (exact perspective set · ordering · weighting replayable); conflict strategies §4 MPV-CR1 Priority · MPV-CR2 Weighted · MPV-CR3 Ordered · MPV-CR4 Visibility · MPV-CR5 Hybrid with mandatory determination §5 — which exist · active · selectable · default, NO implicit conflict behaviour; corpora §6 MPV-R1..R5 (Disease · Climate Change · Nuclear Energy · Hospital · City) and §7 MPV-I1..I3 (Recovery · Knowledge Evolution · Knowledge Exchange); AC-MPV-RL-1..11 · TD-MPV-RL-1..6 = 100/100/0/0/0/100 · deliverables MPV-RL-D1..D5; §11 architecture protection — Replay · Recovery · Governance · Evidence-Lineage doctrines unaltered; §12 PC-02 proved Perspective Influence — this programme proves Perspective Interaction (RL-1 Lens Influence / RL-3 Lens Interaction analogue). [§52 RECEIPT PARAGRAPH RESTORED AT THE §53 RECEIPT CYCLE — both DECOR copies were found to end at the §51/refresh-444 paragraph during §53 reconnaissance despite the §52 receipt of record; restored from the filed acts and session-log §52 — disclosed, not silent.] Registry refresh 445 with the refresh-444 row preserved verbatim (ECOS-F/state/registry-ecos-row-refresh-444-preservation.md).
+MPV-RL-1 MULTI-PERSPECTIVE CONDITIONING REALISATION EXECUTED — MPV-RL-1A..1D REALISED · MPV-RL-D1..D5 FILED CANDIDATE (executor session-log §53; G-11 sequence Complete → Verified → Recorded → Only Then Exercised; no commits G-11/G-12): realisation per commission §3 — Perspective-Set Carriage · Multi-Perspective Conditioning (generation.Conditioning simultaneous-perspective extension; cmd/lattice/understand.go -perspective-explanations increment of record sha256 9a3886d2…) · Attribution Layer · Replay Layer — all classified REALISED (MPV-RL-D1) with runtime placement per the RL-1 doctrine; conflict-strategy surface MPV-CR1..CR5 explicitly realised with VISIBILITY declared default-of-record and 13 refusal postures (MPV-RL-D2 — no implicit conflict behaviour); deterministic differential d4 13 arms + o1 8 estates (craft 8 · understand-set 13 · attribution 13) + 13 refusals with byte-identity cross-checks green; LIVE LLM VALIDATION 8/8 arms (MPV-R1..R5 + MPV-I1..I3) under gemma4:12b @ endpoint of record (directed gemma:12b does not exist there — model-of-record reconciliation disclosed), salt EXECUTION-SALT-MPV-RL1-2026-12-10, canary MPV-1 verified in all 8 prompt captures, -conflict-strategy visibility on all 8 arms, capture-and-pin 6 sha256-pinned files per arm; evidence ledger FIXED and REGENERATED pre-filing (5-char suffix off-by-one fixed; families d4_differential 13 · o1_craft 8 · o1_understand_set 13 · o1_attribution 13 · live_llm 8 · refusals 13); replay of record 319 entries / 0 diverged (MPV-RL-D4); ATTRIBUTION FINDING CARRIED TO AUTHORITY (MPV-RL-D3 §5) — two-path matrix: Path A no-explanations name-substring clean on R2/R5/I3, Path B full-explanations contested-everywhere 8/8 on ALL corpora; root cause internal/generation/echo.go perspectiveAttribution ≥4-rune explanation-token substring with the default-selection explanation containing the token PERSPECTIVE — no descriptor or matching edits made; MPV-RL-D5 advisory — AC-MPV-RL-1..11 Observed (AC-2/4 bounded by the D3 §5 caveat) · TD-MPV-RL-1..6 satisfied · stop conditions not triggered · architecture protection intact. The executor does not self-ACCEPT — the MPV-RL-1 determination, the prose-token attribution semantics disposition and the ASSESSMENT-01 un-holding remain the Authority's acts. Registry refresh 446 with the refresh-445 row preserved verbatim (ECOS-F/state/registry-ecos-row-refresh-445-preservation.md).
+AUTHORITY-ECOS-F-16-MPV-RL-1-DISPOSITION-01 RECEIVED VERBATIM AND FILED — DISPOSITION PASS · MPV-RL-1 COMPLETE · ACCEPTED — MULTI-PERSPECTIVE CONDITIONING = REALISED (§1 MPV-RL-D1..D5 ACCEPTED; §2 realisation of record: Perspective-Set Carriage · Perspective Composition · Perspective Ordering · Perspective Attribution · Perspective Replay · Conflict Strategy Selection inside a single understanding formation; §3 AC-MPV-RL-1..11 SATISFIED — many perspectives → one formation evidenced operationally; §4 thresholds satisfied · TD-MPV-RL-6 = 319/319 replayable; §5 conflict strategies Priority · Weighted · Ordered · Visibility · Hybrid realised with VISIBILITY accepted default-of-record — Conflict Visibility → Preserve → Explain → Replay preferred posture unless an alternative strategy is explicitly selected; § PROSE-TOKEN ATTRIBUTION PERMISSIVENESS = DISCLOSED OPERATIONAL BEHAVIOUR — deterministic · replayable · traceable · auditable · no remediation required · future refinement may occur; §7 Journal Evidence Reuse rule of record — reuse accepted evidence before generating new; §8 LRV Journal Evidence Map of record; §9 ASSESSMENT-01 HELD → ACTIVE — the final identified execution-plane coverage gap is closed; §10 progression Perspective Influence → Lens Influence → Lens Interaction → Multi-Perspective Interaction complete within the understanding engine; §12 resume the LRV2 assessment using OUV-1..6 · RL-1..RL-3 · LV-02 · MPV-RL-1 · CE-D1..D5 as authoritative operational inputs). LRV2 ASSESSMENT RESUMED — OA-R2 FILED CANDIDATE (multi-perspective capability substance integration crosswalk — extends-by-crosswalk, modifies no base file): newly accepted inputs (COVERAGE-ENRICHMENT-02-DISPOSITION-01 + ADDENDUM-01 · MPV-01 chain · MPV-RL-1); hold/reactivation cycle of record ACTIVE → HELD → ACTIVE → HELD → ACTIVE (current); OA-D1 ledger addendum — six multi-perspective capability rows Operationally Proven on the accepted disposition (evidence MPV-RL-D1..D5 + LRV2-MPV-RL1/run-01: 29 single-formation arms · d4 13 + o1 craft 8 / understand-set 13 / attribution 13 + 13 refusals · live 8/8 · replay 319/0); OA-D2 chain extension; OA-D3 delta — Perspective Conditioning PRESERVED → EXTENDED · boundary #3 CLOSED · PC-02 + MPV-RL-1 make the conditioning plane symmetric · the lens mechanism remains distinct; OA-D4 register 18 → 19 (OA-V10 prose-token attribution permissiveness — Validation Gap · Disclosed Operational Behaviour · acceptable · no remediation required per DISPOSITION §6 · destination Future LRV2 optional refinement) · TD-OA-3 19/19; CF-* register dispositioned per ADDENDUM-01 §7 duty — CF-LRV2-1..3 · CF-WSG-1..5 · CF-WSS-1..2 · DP-1..6 all STILL RELEVANT · none resolved · none silently retired · CF-WSG-5 scope extended (the -multi-perspective execution-path requirement covers BOTH lens conditioning AND the realised multi-perspective surface); OA-D5/D6 reaffirmed (WS-G substrate extended again · WS-S unchanged); OA-D7 determination YES reaffirmed — boundary #3 RESOLVED · remaining six reasserted; TD-OA-1 6/6 · TD-OA-2 8/8 · TD-OA-4/5 = 0 · AC-OA-4 at 19/19; OA-all-deliverables.md assembled (held-status-note + OA-D1..D7 + OA-R1 + OA-R2). The executor does not self-ACCEPT — the assessment disposition and the final LRV2 determination remain the Authority's acts. Registry refresh 447 with the refresh-446 row preserved verbatim (ECOS-F/state/registry-ecos-row-refresh-446-preservation.md).
+AUTHORITY-ECOS-F-16-LRV2-ASSESSMENT-01-DISPOSITION-02 RECEIVED VERBATIM AND FILED — DISPOSITION PASS · LRV2 COMPLETE · ACCEPTED · CLOSED — OPERATIONAL UNDERSTANDING REALISED (§1 OA-D1..D7 + OA-R1 + OA-R2 ACCEPTED OF RECORD — the assessment package accepted via the Authority's act; LRV2 COMPLETE · ACCEPTED; §2 the SEQUENCING-DETERMINATION-01 hold maintained through LV-02 and MPV-01 is SATISFIED — coverage gates closed: Lens Behaviour = Fully Exercised · Multi-Perspective Conditioning = Realised; §3 operational determination — Understanding Persists · Evolves · Survives Provider Diversity · Moves · Recovers · Remains Governed, and supports Single-Perspective Conditioning · Multi-Perspective Conditioning · Lens Conditioning · Lens Composition · Lens Ordering · Lens Conflict Visibility through accepted evidence; §4 capability determination — Persistent · Evolving · Transferred · Recovered · Governed Understanding + Perspective Interaction + Lens Interaction all REALISED; §5 coverage-enrichment findings accepted — 21 SR-1 · 2 SR-2 · 10 SR-3 · 0 SR-4 · 2 SR-5, every item destinationed, no uncategorised capability remaining; §6 Discovery/Pathfinder Runtime and Relationship Behaviour remain SR-2 — NOT blockers, preserved by CF-LRV2-1/2 and routed accordingly; § operational utility determination — LATTICE REALISED proven by Tranche-15 (Proof Of Existence), UNDERSTANDING OPERATIONALISED proven by LRV2 (Proof Of Operational Utility) — the distinction is intentional; § journal-evidence-reuse doctrine accepted (MPV-RL-1) — prefer Evidence Reuse before Evidence Regeneration where accepted journal/replay/capture estates prove the capability; §9 WS-G READY (Proof Of Usability) · WS-S READY (Proof Of Trust) for commencement; §10 canonical operational chain of record — Understanding Exists → Distributed → Persists → Evolves → Survives Provider Diversity → Moves → Recovers → Remains Governed → Supports Multi-Perspective Conditioning and Lens Conditioning; §11 the final significant LRV2 discovery was the Capability Presence vs Capability Influence distinction — both the Lens Influence Gap and the Multi-Perspective Conditioning Gap identified and closed before final assessment; §13 progression authorised to WS-G (Applications & Runtime Surfaces) and WS-S (Security & Trust) under their accepted charters, future work beginning with CF-LRV2-* / CF-WSG-* / CF-WSS-* review per the accepted carry-forward determination; FINAL DETERMINATION — PROOF OF EXISTENCE = COMPLETE · PROOF OF OPERATIONAL UTILITY = COMPLETE · WS-G READY · WS-S READY · LRV2 COMPLETE · ACCEPTED · CLOSED). The executor does not self-ACT on workstream commencement — the next execution items remain Authority-directed. Registry refresh 448 with the refresh-447 row preserved verbatim (ECOS-F/state/registry-ecos-row-refresh-447-preservation.md).
+AUTHORITY-ECOS-F-16-PRESERVATION-01 RECEIVED VERBATIM AND FILED — TRANCHE-16 OPERATIONAL BASELINE PRESERVED — PRESERVATION BOUNDARY ESTABLISHED BETWEEN OPERATIONAL VALIDATION AND PRODUCTISATION / TRUST / FUTURE EXPANSION (§2 the current programme state designated the Tranche-16 Operational Baseline, preserving the accepted answer that understanding survives operational reality: Yes; §3 preservation scope without modification — WS-F · LRV2 · RTM · CEM · Operational Evidence · Canonical Corpus · Lens Corpus · Multi-Perspective Corpus · Build Realisation · Governance Realignment; §4 ten accepted operational foundations of record — Persistent Understanding · Knowledge Evolution · Cross-Service Understanding · Operational Recovery · Governed Runtime Behaviour · Lens Conditioning · Lens Composition · Lens Ordering · Lens Conflict Visibility · Multi-Perspective Conditioning — re-litigation only by explicit Authority act; §5 Tranche-15 = Proof Of Existence · Tranche-16 = Proof Of Operational Utility — future work inherits rather than recreates; §6 transition authorised toward WS-G (Proof Of Usability) and WS-S (Proof Of Trust) using the preserved baseline; §7 carry-forward registers preserved — CF-LRV2 (Discovery Influence Differential · Relationship Influence Differential · Future Lens Expansion) · CF-WSG (EX-CONF · EX-EXCH · EX-LENS-101 · Stewardship Naming Guidance · Invocation Guidance) · CF-WSS (Trust Fabric · Identity · Authentication · Authorisation · RBAC · Secrets · Keys · Encryption · Federated Trust); §8 the act is Evidential · Historical · Operational and NOT architectural — it records findings and does not alter them; §9 traceability — the snapshot maintains Acceptance Act · Evidence · Replay Path · Traceability Path · Canonical Example · Documentation Lineage for every preserved capability; §10 the preserved state becomes Foundational Reference Material for WS-G · WS-S · Future Runtime Programmes · Future Operational Reviews · Future Documentation Generation unless explicitly reopened by Authority act; §11 doctrine of record — Operational Change → Operational Evidence → Operational Understanding remained explainable, now foundational programme doctrine; §12 commit guidance is a recommendation only — future preservation boundaries and commit messages reference the Tranche-15 → Tranche-16 lineage, no commit forms part of evidence, G-11/G-12 intact; FINAL DETERMINATION — TRANCHE-16 OPERATIONAL UNDERSTANDING BASELINE PRESERVED). The executor does not self-ACT on WS-G / WS-S commencement — receipt-only cycle, the next execution items remain Authority-directed. Registry refresh 449 with the refresh-448 row preserved verbatim (ECOS-F/state/registry-ecos-row-refresh-448-preservation.md).
+AUTHORITY-ECOS-F-16-PRESERVATION-02 RECEIVED VERBATIM AND FILED — COMMIT · TAG · PUSH AUTHORISED FOR THE TRANCHE-16 OPERATIONAL BASELINE — G-12 OVERRIDE OF RECORD FOR THIS AUTHORISED ACTION ONLY (§2 the current programme state suitable for preservation — WS-F · OUV-1..6 · RL-1..3 · LENS-VALIDATION-02 · COVERAGE-ENRICHMENT-02 · LRV2-ASSESSMENT-01 accepted and complete, preserved as an operational milestone; §3 the action is Evidential · Historical · Preservational and does not alter programme findings; §4 preservation scope without modification — WS-F Deliverables · LRV2 Deliverables · RTM-LRV2 Extensions · CEM Extensions · Operational Evidence · Lens Validation Evidence · Multi-Perspective Evidence · Assessment Evidence; §5 historical interpretation of record — Tranche-15 = Proof Of Existence / LATTICE REALISED · Tranche-16 = Proof Of Operational Utility / UNDERSTANDING OPERATIONALISED; §6 the preserved state becomes the baseline for WS-G (Applications & Runtime Surfaces) and WS-S (Security & Trust) unless explicitly reopened by future Authority act; commit message of record used verbatim — subject ECOS-F:16 Preserve Operational Understanding baseline; §7 tag of record ecos-f16-operational-understanding-baseline selected, alternative t16-operational-understanding-realised offered but not used; §8 Commit · Tag · Push executed immediately after filing in this same cycle — chorais governance estate .fugue/** + lattice runtime realisation and tests/descriptors + tests/results evidence estate, annotated tag created and branch + tag pushed to origin for both repositories; disclosed exclusions — .playwright-mcp, stray workspace PNGs, design-concerns/candidates + design PNGs outside the preservation scope; no secrets in either commit tree, lattice docs/ verified clean pre-commit; FINAL DETERMINATION — TRANCHE-16 OPERATIONAL UNDERSTANDING BASELINE APPROVED FOR PRESERVATION · COMMIT AUTHORISED · PUSH AUTHORISED). The executor does not self-ACT on WS-G / WS-S commencement — the next execution items remain Authority-directed. Registry refresh 450 with the refresh-449 row preserved verbatim (ECOS-F/state/registry-ecos-row-refresh-449-preservation.md).
 **Exit expectations.** Closure/ratification will require: the acceptance
 criteria of record satisfied with evidence (AC-WSF-1..7, AC-WSF-F1..F10,
 AC-LRV2-1..10, AC-WSS-1..10 per commissioned workstream scope); no loss of
