@@ -120,6 +120,8 @@ content-graph-contract.md
 
 website-contract.md
 
+website-areas-contract.md
+
 generation-contract.md
 ```
 

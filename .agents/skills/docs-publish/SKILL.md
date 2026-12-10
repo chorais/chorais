@@ -153,6 +153,8 @@ Read:
 ```text
 website-contract.md
 
+website-areas-contract.md
+
 generation-contract.md
 ```
 

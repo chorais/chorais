@@ -27,10 +27,18 @@ website/<project>/generated/
 
 # Human Content
 
-Reserved location:
+Reserved locations:
 
 ```text
 website/<project>/custom/
+
+website/<project>/assets/
+```
+
+Area ownership, archive access and asset sourcing are defined in full by:
+
+```text
+WEBSITE-AREAS-CONTRACT-01
 ```
 
 ---

@@ -136,6 +136,8 @@ docs-shared/contracts/
 
     website-contract.md
 
+    website-areas-contract.md
+
     generation-contract.md
 ```
 
@@ -185,9 +187,16 @@ The generator must never modify:
 
 ```text
 website/<project>/custom/
+
+website/<project>/assets/
 ```
 
 or any human-owned content.
+
+The website archive is a frozen record: it may be read for before/after
+comparison checks, never modified. Asset material reaches the deployed
+site only by one-way copy from design-concerns asset directories into
+`website/<project>/assets/`. See WEBSITE-AREAS-CONTRACT-01.
 
 ---
 
@@ -606,6 +615,50 @@ audience:
 
 ---
 
+# Reader-Facing Identifier Rule
+
+The graph identifies concepts with stable identifiers.
+
+Identifiers are machine-facing surfaces.
+
+Reader-facing surfaces must render:
+
+```text
+Canonical Names
+```
+
+never identifiers.
+
+Identifiers must not appear in:
+
+```text
+Page Titles
+
+Headings
+
+Link Labels
+
+Narrative Prose
+```
+
+Identifiers remain permitted in:
+
+```text
+Frontmatter
+
+Provenance
+
+Anchors
+
+Register Citations
+
+Verbatim Evidence Quotations
+```
+
+A reader who needs the identifier finds it in the provenance block, not the narrative.
+
+---
+
 # Unknown State Handling
 
 When the graph contains:
@@ -660,6 +713,8 @@ Missing Concepts
 Invalid Relationships
 
 Missing Theme
+
+Reader-Facing Identifiers
 ```
 
 exist.
