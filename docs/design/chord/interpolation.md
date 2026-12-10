@@ -8,7 +8,10 @@ Chord interpolation is resolved during Chord IR build/effective-build phases.
 - Filter execution is left-to-right and deterministic.
 
 ## Backward-Compatible Syntax
-- Legacy format shorthand remains supported: `${ref:json}`.
+- Legacy format shorthand remains supported: `${ref:json}`. It is
+  **deprecated**: each use emits a `DEP-INTERP-001` IR-level deprecation
+  diagnostic and a runtime warning at compile time. New syntax should use
+  filter pipe chains instead (`${ref | json}`) or plain `{{ref}}`.
 - Filter syntax remains supported: `${ref | lower}`.
 - Chained filters remain supported: `${"a,b" | split(",") | join("-")}`.
 

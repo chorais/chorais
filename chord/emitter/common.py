@@ -508,23 +508,24 @@ class _Emitter:
                     f"Unsupported interpolation part type: {type(part).__name__}"
                 )
             path = ".".join(part.reference.path)
-            if part.filters:
-                rendered.append("${" + path + ":" + self._render_filter_chain(part.filters) + "}")
-            elif part.format:
-                rendered.append("${" + path + ":" + part.format + "}")
+            # Render chains in canonical pipe syntax. The previous colon-style
+            # rendering (${path:filter(args)|filter}) is deprecated and did
+            # not round-trip: on re-parse the pipe branch consumed the colon
+            # text into the reference path, destroying filters that carry args.
+            segments = [self._render_filter_call(call) for call in part.filters]
+            if part.format:
+                segments.append(part.format)
+            if segments:
+                rendered.append("${" + path + " | " + " | ".join(segments) + "}")
             else:
                 rendered.append("{{" + path + "}}")
         return "".join(rendered)
 
-    def _render_filter_chain(self, filters: list[FilterCallIR]) -> str:
-        rendered: list[str] = []
-        for filter_call in filters:
-            if filter_call.args:
-                rendered_args = [self._render_inline_value(arg) for arg in filter_call.args]
-                rendered.append(f"{filter_call.name}({', '.join(rendered_args)})")
-            else:
-                rendered.append(filter_call.name)
-        return "|".join(rendered)
+    def _render_filter_call(self, filter_call: FilterCallIR) -> str:
+        if filter_call.args:
+            rendered_args = [self._render_inline_value(arg) for arg in filter_call.args]
+            return f"{filter_call.name}({', '.join(rendered_args)})"
+        return filter_call.name
 
     def _emit_named_map_block(self, name: str, mapping: dict[str, ValueIR], indent: str) -> list[str]:
         lines = [f"{indent}{name} {{"]

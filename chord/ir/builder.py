@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 import ast
+import warnings
 from dataclasses import dataclass, field
 from typing import Any, Literal, cast
 
@@ -2920,7 +2921,12 @@ class IRBuilder:
             interp_content = interp_content.strip()
             
             ref_str, format_spec, filters = self._parse_interpolation_content(interp_content)
-            
+
+            # Colon format shorthand (${ref:format}) is legacy; emit a
+            # deterministic deprecation diagnostic each time it is used.
+            if format_spec is not None:
+                self._emit_interpolation_deprecation(ref_str, format_spec)
+
             # Create ReferenceIR from reference string
             ref_ir = self._parse_reference(ref_str)
             interp_ir = InterpolationIR(reference=ref_ir, format=format_spec, filters=filters)
@@ -2944,6 +2950,34 @@ class IRBuilder:
             return InterpolatedStringIR(parts=parts)
         
         return StringIR(value=''.join(str(p) for p in parts))
+
+    def _emit_interpolation_deprecation(self, ref_str: str, format_spec: str) -> None:
+        """
+        Emit a deterministic deprecation warning for legacy colon format
+        shorthand (``${ref:format}``), following the Addendum 7 §6
+        IR-level deprecation diagnostics pattern.
+
+        Canonical interpolation syntax is plain ``{{ref}}`` for reference
+        resolution, or pipe filter chains (``${ref | filter(args)}``); see
+        docs/design/chord/interpolation.md.
+        """
+        legacy = "${" + ref_str + ":" + format_spec + "}"
+        message = (
+            legacy
+            + " uses deprecated colon format shorthand; "
+            + "use pipe filter syntax ${"
+            + ref_str
+            + " | filter(args)} or plain {{ref}} instead"
+        )
+        self.diagnostics.append({
+            "code": "DEP-INTERP-001",
+            "severity": "warning",
+            "category": "interpolation",
+            "message": message,
+        })
+        # UserWarning (not DeprecationWarning) so the warning is visible
+        # under Python's default filters during normal compilation runs.
+        warnings.warn(message, UserWarning, stacklevel=3)
 
     def _parse_interpolation_content(
         self,

@@ -36,6 +36,23 @@ class TestIRBuilderFilters(unittest.TestCase):
         self.assertEqual(interp.format, "json")
         self.assertEqual(interp.filters, [])
 
+    def test_legacy_format_syntax_emits_deprecation_warning(self):
+        with self.assertWarns(UserWarning):
+            value = self.builder.convert_string("Data: ${node.output:json}")
+
+        self.assertIsInstance(value, InterpolatedStringIR)
+        self.assertEqual(len(self.builder.diagnostics), 1)
+        diagnostic = self.builder.diagnostics[0]
+        self.assertEqual(diagnostic["code"], "DEP-INTERP-001")
+        self.assertEqual(diagnostic["severity"], "warning")
+        self.assertEqual(diagnostic["category"], "interpolation")
+        self.assertIn("${node.output:json} uses deprecated colon format shorthand", diagnostic["message"])
+
+    def test_plain_and_pipe_syntax_emit_no_deprecation(self):
+        self.builder.convert_string("Data: {{node.output}}")
+        self.builder.convert_string('Data: ${node.output | upper}')
+        self.assertEqual(self.builder.diagnostics, [])
+
 
 if __name__ == "__main__":
     unittest.main()

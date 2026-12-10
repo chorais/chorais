@@ -20,6 +20,9 @@ from chord.ir.types import (
     DependencyIR,
     EdgeIR,
     AssemblyEffectiveIR,
+    FilterCallIR,
+    InterpolatedStringIR,
+    InterpolationIR,
     ExpansionDependencyIR,
     ExpansionIR,
     GraphIR,
@@ -293,6 +296,111 @@ class TestChordEmitter(unittest.TestCase):
         rebuilt = IRBuilder().build_file_ir(parsed)
 
         self.assertIn("Analyst@1.0", rebuilt.personas)
+
+    def test_canonical_interpolation_plain_renders_brace_form(self):
+        ir = PersonaIR(
+            name="Analyst",
+            version="1.0",
+            cognition={
+                "description": InterpolatedStringIR(
+                    parts=[
+                        InterpolationIR(reference=ReferenceIR(path=["node", "output"])),
+                    ]
+                )
+            },
+            config={},
+            profile="major",
+        )
+
+        rendered = emit_canonical(ir)
+
+        self.assertIn("{{node.output}}", rendered)
+
+    def test_canonical_interpolation_filters_render_pipe_syntax(self):
+        ir = PersonaIR(
+            name="Analyst",
+            version="1.0",
+            cognition={
+                "description": InterpolatedStringIR(
+                    parts=[
+                        "prefix ",
+                        InterpolationIR(
+                            reference=ReferenceIR(path=["node", "output"]),
+                            filters=[
+                                FilterCallIR(name="replace", args=[StringIR("a"), StringIR("b")]),
+                                FilterCallIR(name="upper"),
+                            ],
+                        ),
+                    ]
+                )
+            },
+            config={},
+            profile="major",
+        )
+
+        rendered = emit_canonical(ir)
+
+        # The interpolation is emitted inside a JSON-quoted string, so
+        # argument quotes appear escaped; assert the unescaped fragments.
+        self.assertIn("${node.output | replace(", rendered)
+        self.assertIn(' | upper}', rendered)
+
+    def test_canonical_interpolation_filters_round_trip_through_parser(self):
+        ir = PersonaIR(
+            name="Analyst",
+            version="1.0",
+            cognition={
+                "description": InterpolatedStringIR(
+                    parts=[
+                        InterpolationIR(
+                            reference=ReferenceIR(path=["node", "output"]),
+                            filters=[
+                                FilterCallIR(name="replace", args=[StringIR("a"), StringIR("b")]),
+                                FilterCallIR(name="upper"),
+                            ],
+                        ),
+                    ]
+                )
+            },
+            config={},
+            profile="major",
+        )
+
+        rendered = emit_canonical(ir)
+        parsed = parse_chord_text(rendered)
+        rebuilt = IRBuilder().build_file_ir(parsed)
+
+        description = rebuilt.personas["Analyst@1.0"].cognition["description"]
+        interp = next(p for p in description.parts if isinstance(p, InterpolationIR))
+        self.assertEqual(interp.reference.path, ["node", "output"])
+        self.assertIsNone(interp.format)
+        self.assertEqual([f.name for f in interp.filters], ["replace", "upper"])
+        self.assertEqual(
+            [arg.value for arg in interp.filters[0].args if isinstance(arg, StringIR)],
+            ["a", "b"],
+        )
+
+    def test_canonical_interpolation_format_renders_pipe_syntax(self):
+        ir = PersonaIR(
+            name="Analyst",
+            version="1.0",
+            cognition={
+                "description": InterpolatedStringIR(
+                    parts=[
+                        InterpolationIR(
+                            reference=ReferenceIR(path=["node", "output"]),
+                            format="json",
+                        ),
+                    ]
+                )
+            },
+            config={},
+            profile="major",
+        )
+
+        rendered = emit_canonical(ir)
+
+        self.assertIn("${node.output | json}", rendered)
 
     def test_canonical_expansion_output_round_trips_through_parser(self):
         ir = ExpansionIR(
