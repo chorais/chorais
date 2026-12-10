@@ -1,95 +1,109 @@
-# Prior Tranche — ECOS-F:14 (Lattice 1.0 Implementation Realisation)
+# Prior Tranche — ECOS-F:15
 
-> Authoritative inter-tranche reference (Priority 1 evidence).
-> **Supersession note (2026-12-03):** the ECOS-F:13 prior-tranche reference
-> in force throughout ECOS-F:14's active window has been superseded by the
-> closure of ECOS-F:14 and preserved **losslessly, verbatim** at
-> `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/state/`
-> `prior-tranche-ECOS-F-13-superseded.md` (precedent:
-> `prior-tranche-ECOS-F-{1..12}-superseded.md`). The ECOS-F:14 active-tranche
-> marker, tranche DECOR staging copy and tranche-open report were retired
-> losslessly at `active-tranche-ECOS-F-14-closed.md`,
-> `tranche-decor-ECOS-F-14-closed.md` and
-> `tranche-open-report-ECOS-F-14-closed.md` under the confirmed A3 grant
-> (F:13→F:14 precedent). The promoted
-> `Tranche-14-Lattice-1-0-Implementation-Realisation/DECOR.md` holds the
-> authoritative F:14 tranche decor.
+**Status:** CLOSED — authoritative inter-tranche reference
+**Established:** 2026-12-09 by `fugue-tranche-closure` v1.1 Phase 13 under
+AUTHORITY-ECOS-F-15-TRANCHE-CLOSURE-02
+**Supersedes:** `prior-tranche-ECOS-F-14-superseded.md` (archived losslessly
+at `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/state/`)
 
 ## Tranche Identifier
 
-ECOS-F:14 — Lattice 1.0 Implementation Realisation. Opened 2026-12-02 under
-**AUTHORITY-ECOS-F-14-OPENING-COMMISSION-01** (implementation tranche;
-governing principle "F:12 Determined. F:13 Certified. F:14 Realises.";
-charter-of-record TIER-3; DECOR anchor **DECOR-ECOS.F-14**); work units
-WS-14-A (Registry Realisation), WS-14-B (Topology & Addressing Realisation,
-incl. ECOS-F-14-2B Object Addressability), WS-14-C (CLI & Human Testing
-Realisation), F:14:4 (Validation, D1..D12 + WTW-1..10), DS scenario-corpus
-review, F:14:5 (Release Candidate Assessment); concluded through
-**AUTHORITY-ECOS-F-14-CLOSURE-REVIEW-01** (recommendation CLOSE WITH
-CONDITIONS) dispositioned by **AUTHORITY-ECOS-F-14-CLOSURE-DISPOSITION-01**.
-Records directory: `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/`
-`Tranche-14-Lattice-1-0-Implementation-Realisation/`.
+ECOS-F:15
 
-## Closure Posture
+## Tranche Name
 
-**ECOS-F:14 COMPLETE · CLOSED 2026-12-02 (WTW-10 Option A)** by
-AUTHORITY-ECOS-F-14-CLOSURE-DISPOSITION-01 (filed verbatim in the tranche
-records directory). CQ-1..CQ-5 accepted YES; EC-14-A..D and EC-14-G..K
-SATISFIED accepted; **EC-14-E and EC-14-F RATIFIED** as authorised-absent
-(mesh/federation never commissioned — F14-ARCH-1 Option B, ADR-0149/0150,
-D-3 standing pause, AB-1..7 machine-verified absence); **EC-14-L SATISFIED**
-— release-position statement adopted as the definitive closure statement:
-"Lattice 1.0 Infrastructure is substantially realised. The Understanding
-Layer is defined, stored and addressable but not yet behaviourally realised.
-Interpretive behaviour remains F:15 scope."; EC-14-M SATISFIED.
+Lattice Realisation Validation (LRV). Opened as "Understanding
+Realisation" (directory of record:
+`Tranche-15-Understanding-Realisation/` — preserved as historical
+evidence, not renamed) and re-designated Lattice Realisation Validation
+during execution. Historical designation of record (closure act):
+**Realisation Tranche**.
 
-Conditions binding the conclusion:
+## Closure Date
 
-- **COND-CLOSE-1** — findings continuity: the active finding set (WTW-1..6,
-  WTW-8, WTW-10, G-2..G-9) remains traceable; no finding closed by tranche
-  closure alone.
-- **COND-CLOSE-2** — F:15 boundary integrity: commissioning derived from
-  F14-RC-D6; no silent drops or additions.
-- **COND-CLOSE-3** — Infrastructure/Interpretation distinction preserved in
-  future communications.
-- **COND-CLOSE-4** — register maintenance binding (INDEX next entry 166 at
-  closure; RM-5/RM-6/RM-12 discipline).
+2026-12-09
 
-WTW dispositions: WTW-1/2/4/5/8 **AUTHORITY ROUTED to F:15**; WTW-3/6
-CARRIED FORWARD; WTW-10 AUTHORITY ACCEPTED as a standing programme
-determination (Infrastructure/Interpretation boundary).
+## Closure Authority
 
-Programme contribution: ECOS-F:14 delivered Registry Realisation (five
-declared families; REG-1..18 conformance), Topology Realisation, Addressing
-Realisation (deterministic DM-1 discovery chain), Object Addressability
-(45-class registry mapping; AC-21..26), Discovery, Provider Independence,
-CLI Operability, Lifecycle Management, the Canonical Scenario Corpus
-(LS-1..7, G-1..10; `tests/scenarios_test.go` adopted as Authoritative
-Behavioural Regression Evidence under COND-DS-C), Infrastructure Validation
-and the Release Candidate Assessment (F14-RC-D1..D6).
+ECOS Authority — closure decision recorded verbatim in
+AUTHORITY-ECOS-F-15-TRANCHE-CLOSURE-01; closure executed under
+AUTHORITY-ECOS-F-15-TRANCHE-CLOSURE-02 (fugue-tranche-closure v1.1;
+closure-authority-record.md in the tranche directory).
 
-## Successor posture
+## Closure Record Location
 
-Programme ECOS proceeds from **F:14 COMPLETE · CLOSED** directly to
-**ECOS-F:15 — Understanding Realisation** under
-**AUTHORITY-ECOS-F-15-OPENING-COMMISSION-01** (Rev B; reviewed and amended
-per AUTHORITY-ECOS-F-15-OPENING-COMMISSION-REVIEW-DISPOSITION-01; gates
-DG-01..DG-10 per ADDENDUM-01) and **AUTHORITY-ECOS-F-15-OPENING-DISPOSITION-01**
-(FULL ACTIVATION APPROVED). Governing principle: **"F:12 Determined. F:13
-Certified. F:14 Realised. F:15 Interprets."** Objective: convert the
-defined/stored/addressable Understanding Layer into executable interpretive
-behaviour (Perspective, Lens, Understanding generation, Engram production,
-Knowledge evolution, Re-Evaluation, Confidence-aware behaviour) while
-preserving all F:14 infrastructure guarantees. Workstreams WS-A (Authority
-Posture Gate — WS-A-D1..D13, with D13/D1/D3 designated Critical Foundational
-Determinations), WS-B (Foundations), WS-C (Interpretive Core), WS-D
-(Understanding Generation), WS-E (Behaviour Realisation), WS-F (Services and
-Surfaces). Planning baseline: AUTHORITY-ECOS-F-15-PLANNING-RECONCILIATION-01
-(F15-PR-D1..D6; F14-RC-D6 boundary 20 rows + row 21). Non-goals (commission
-§6) bind: no F:14 closure reopening, no WTW-10 reopening, no ADR convergence
-reopening, no D-3 activation, no Mesh/Federation/Collaboration Fabric, no
-Identity Issuance, no Concurrency Runtime unless separately commissioned.
-CC-2/CC-3 certification-continuation and tracking obligations carry into
-F:13→F:14→F:15 continuity. CP-F remains the terminal prerequisite state.
+`.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-15-Understanding-Realisation/closure-record.md`
 
-*End of prior-tranche reference — ECOS-F:14.*
+Full package: closure-record.md · reconciliation-record.md ·
+ratification-record.md · BATCH_ECOS-F-15_CAPABILITY_ASSESSMENT.md ·
+SUCCESSOR_INPUTS.md · SUCCESSOR_TRANCHE_CHARTER.md (DRAFT · NOT
+APPROVED) · state/ (PRESERVATION_MANIFEST.md) · closure-authority-record.md ·
+TRANCHE_CLOSE_SUMMARY.md · TRANCHE_CLOSURE_REPORT.md · DECOR.md ·
+session-log.md · TRANCHE_OPEN_SUMMARY.md
+
+## Successor-Input Location
+
+`.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-15-Understanding-Realisation/SUCCESSOR_INPUTS.md`
+(draft charter: `SUCCESSOR_TRANCHE_CHARTER.md`, Status DRAFT · Authority
+NOT APPROVED; superseded where it differs by the authority acts of
+record).
+
+## Standing Pauses
+
+Thirteen standing pauses carried forward from F:13/F:14 — **UNLIFTED**
+throughout F:15 and remaining UNLIFTED at closure. Routing ≠ lift; none
+names ECOS-F:15. PATH-01 pause-gating discipline continues to bind
+successor work. Disposition remains reserved to the ECOS Authority.
+
+## Deferred Items
+
+All destinationed of record (SUCCESSOR_INPUTS.md; FRA-D3 TD-FRA-5 = 0):
+
+- **LRV2 (T16-W2):** X-1..X-4 (persisted knowledge lifecycle; RS-1/RS-16
+  validation; discovery over persisted knowledge; governance execution
+  over persisted artefacts), G17, G11, G9, MC-1..MC-6, SB-8 residual
+  (only if Authority-directed).
+- **WS-F (T16-W1):** X-5 (citation reconciliation CT-1/CT-2), X-6
+  (preservation-estate custody), X-7 (Belief→Knowledge doctrine
+  elevation + DI-4 ADR promotion), G1 (RS-1 invocation runtime
+  ownership; validation venue LRV2).
+- **WS-S (T16-W3):** X-8 (re-execution/assurance-cycle policy for
+  preserved estates), G16 (mesh/federation realisation).
+- **Administrative (not successor work):** G8 (WS-B open OC items,
+  non-blocking), G-11 (standing live-leg authorisation policy), G-12
+  (commit decisions — programme-governance controlled; preservation
+  commits already recorded), G3/G4/G5 filing actions, G6/G7/G14,
+  RTM-4 count, L-2, L-5 housekeeping.
+
+## Capability Summary
+
+Of record, accepted (S13-DISPOSITION-01 §4–§5; compiled in
+BATCH_ECOS-F-15_CAPABILITY_ASSESSMENT.md): **37/37 realised capabilities
+classified — 27 FULLY COVERED · 10 PARTIALLY COVERED · 0 INSUFFICIENTLY
+COVERED · 0 UNCLASSIFIED**; every capability satisfies all eight §9
+criteria (Implemented · Demonstrated · Verified · Replayed · Governed ·
+Traceable · Buildable · Documented); 0 blockers (closure · architecture
+· coverage · governance). Realised domains: Truth Models · Knowledge
+Evolution · Perspective Conditioning · Confidence Families ·
+Interpretation Vocabulary · Contradiction Preservation · Cognitive
+Dissonance · Fallacy Analysis · Decision Support · Replay · Recovery ·
+Governance · Traceability · Evidence Lineage · Buildability — within
+WS-A/WS-B/WS-C/WS-D/WS-E/LRV scope. Never inferred, promoted or demoted.
+
+## Final Disposition
+
+**ECOS-F:15 — Realisation Tranche — COMPLETE · ACCEPTED · RECONCILED ·
+CLOSED — LATTICE REALISED WITH CARRIED ITEMS.**
+
+The clean-room validation environment remains the authoritative
+baseline and foundational reference material for the successor. The
+successor tranche ECOS-F:16 is authorised (Operationalisation,
+Applications & Successor Validation; workstreams T16-W1 WS-F, T16-W2
+LRV2, T16-W3 WS-S) and inherits the thirteen accepted foundations
+(Perspective Conditioning · Confidence Families · Knowledge Evolution ·
+Interpretation Vocabulary · Contradiction Preservation · Fallacy
+Analysis · Decision Support · Replay · Recovery · Governance ·
+Traceability · Evidence Lineage · Buildability) as starting assumptions
+not re-litigable unless explicitly reopened by Authority Act. F:15 =
+Proof of Existence; F:16 = Proof of Utility. Opening of F:16 belongs to
+`fugue-tranche-open` under AUTHORITY-ECOS-F-16-OPENING-02.

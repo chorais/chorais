@@ -1,182 +1,171 @@
-# ECOS-F:15 Tranche Open Report
+# Tranche Open Report — ECOS-F:16
 
-> Working-state report (fugue-tranche-open Phase 7). The authoritative
-> opening record is `session-log.md` in the Tranche-15 records directory.
+> Working-state report of the `fugue-tranche-open` v1.9 execution for
+> ECOS-F:16 (AUTHORITY-ECOS-F-16-OPENING-02). The authoritative programme
+> record of the opening is
+> `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-16-Operationalisation-Validation/session-log.md`.
+
+Date: 2026-12-09
+Tranche: ECOS-F:16 — Operationalisation, Applications & Successor Validation
+Megatranche/Branch: ECOS-F (ECOS-ecosystem-expansion)
+DECOR anchor: DECOR-ECOS.F-16 (ECOS-F:16 Tranche Activation)
+Charter provenance: TIER-1 (SUCCESSOR_TRANCHE_CHARTER.md — DRAFT · Authority NOT APPROVED)
+Transition confidence: 75 (MEDIUM)
 
 ## Summary of the Transition
 
-ECOS-F:14 closed **COMPLETE · CLOSED 2026-12-02** (WTW-10 Option A;
-AUTHORITY-ECOS-F-14-CLOSURE-DISPOSITION-01 — CQ-1..CQ-5 YES; EC-14-A..M
-dispositioned with EC-14-E/F ratified authorised-absent; EC-14-L release
-statement adopted; COND-CLOSE-1..4 recorded; WTW-1/2/4/5/8 routed to F:15;
-WTW-3/6 carried forward; WTW-10 Authority accepted; closure §9 named
-AUTHORITY-ECOS-F-15-OPENING-COMMISSION-01 as the next authorised activity).
-The Authority then issued the planning reconciliation
-(**AUTHORITY-ECOS-F-15-PLANNING-RECONCILIATION-01**, F15-PR-D1..D6, planning
-baseline), the opening commission
-(**AUTHORITY-ECOS-F-15-OPENING-COMMISSION-01**, reviewed RETURN FOR AMENDMENT
-with amendments A-1..A-5 applied → Rev B structurally sound), the dependency
-gate addendum (**AUTHORITY-ECOS-F-15-OPENING-COMMISSION-ADDENDUM-01**,
-DG-01..DG-10), and the opening disposition
-(**AUTHORITY-ECOS-F-15-OPENING-DISPOSITION-01** — FULL ACTIVATION APPROVED).
-The opening transition was executed under fugue-tranche-open v1.9
-(refresh-157 F:14-opening precedent).
+ECOS-F:15 (Understanding Realisation) closed 2026-12-09 — COMPLETE ·
+ACCEPTED · RECONCILED · CLOSED, determination "LATTICE REALISED WITH
+CARRIED ITEMS" — with a preservation boundary recorded
+(AUTHORITY-ECOS-F-15-PRESERVATION-01; commits `chorais 16011025` ·
+`lattice c071e980`). Under AUTHORITY-ECOS-F-16-OPENING-02, `fugue-tranche-open`
+v1.9 executed the inter-tranche → active-tranche transition for the
+successor ECOS-F:16, consuming the TIER-1 successor charter and the four
+authority acts of record (OPENING-01 · OPENING-02 · LRV2-CHARTER-01 ·
+WS-F-ADDENDUM-01, all filed verbatim at `ECOS-F/`). Authority grants A1
+(none required) / A2 (OPENING-01 §1 + interview) / A3 (serial sequencing
+WS-F → LRV2 → WS-S) were captured verbatim; all ten entry preconditions
+(EP-1..EP-10) were verified MET (EP-5 sequencing A3-resolved); the
+programme registry ECOS row was refreshed in place (refresh 410) with the
+prior row preserved verbatim. ECOS-F:16 is now OPEN · ACTIVE.
 
-Programme state: **OPEN · INTER-TRANCHE → OPEN · ACTIVE-TRANCHE**.
-Tranche status: **OPEN · ACTIVE · UNDERSTANDING REALISATION** — WS-A
-Authority Posture Gate activated; WS-A-D13 (Confidence Behaviour), WS-A-D1
-(Mutability Law) and WS-A-D3 (Signal Class) designated Critical Foundational
-Determinations; no implementation workstream shall commence before WS-A
-executes (Opening Disposition §4).
+## Evidence Sources Examined (priority-ordered, with locators)
 
-This opening is a **governance operation only**: no source code, tests or
-implementation artefacts were produced; lattice untouched.
-
-## Evidence Sources Examined (priority-ordered)
-
-1. `AUTHORITY-ECOS-F-15-OPENING-DISPOSITION-01` (FULL ACTIVATION APPROVED;
-   §1 disposition, §2 programme determination, §4 immediate execution
-   priority — D13/D1/D3 Critical Foundational Determinations; recorded
-   verbatim with the opening records, session-log §5).
-2. `AUTHORITY-ECOS-F-15-OPENING-COMMISSION-01.md` (verbatim act, Rev B —
-   §1 Purpose, §2 Governing Sources, §3 Tranche Objective, §4 Workstream
-   Structure WS-A..WS-F, §5 Mandatory Runtime Model, §6 Explicit Non-Goals,
-   §7 Success Criteria SC-15-A..M, §8 Authority Intent) at
-   `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/`.
-3. `AUTHORITY-ECOS-F-15-OPENING-COMMISSION-REVIEW-DISPOSITION-01.md`
-   (verbatim act — RETURN FOR AMENDMENT; A-1 boundary integrity
-   Roles/Permissions restored; A-2 SC-15-M added; A-3 runtime-flow
-   correction; A-4 F:13 sequencing clarification; A-5 scenario corpus
-   change control).
-4. `AUTHORITY-ECOS-F-15-OPENING-COMMISSION-ADDENDUM-01.md` (verbatim act —
-   dependency gates DG-01..DG-10; gate model; authority instruction).
-5. `AUTHORITY-ECOS-F-15-PLANNING-RECONCILIATION-01.md` (planning baseline —
-   F15-PR-D1 capability reconciliation matrix, F15-PR-D2 dependency graph,
-   F15-PR-D3 runtime architecture recommendation, F15-PR-D4 identity and
-   governance recommendation, F15-PR-D5 signal/stimulus recommendation,
-   F15-PR-D6 prioritised workstream proposal) at
-   `.fugue/work/tranche-candidates/ECOS-F-15/`.
-6. `AUTHORITY-ECOS-F-14-CLOSURE-DISPOSITION-01.md` and
-   `ECOS-F-14-CLOSURE-REVIEW-report.md` (predecessor closure evidence;
-   Tranche-14 records directory; closure §9 successor pointer).
-7. Preserved working-state files: `active-tranche-ECOS-F-14-closed.md`,
-   `tranche-decor-ECOS-F-14-closed.md`,
-   `tranche-open-report-ECOS-F-14-closed.md`,
-   `prior-tranche-ECOS-F-13-superseded.md` (ECOS-F/state/).
-8. `.fugue/state/ecos/tranche-map.md` (:14-closure entries) and
-   `.fugue/programmes/INDEX.md` (refresh-167 posture — superseded by this
-   refresh-168 write point).
-9. Repository baselines: chorais HEAD `074b1877`; lattice HEAD `4cc637f`;
-   Register Revision 14; Mode A 7/7 scenario tests.
+1. **Priority-1 authority/state of record**
+   - `AUTHORITY-ECOS-F-16-OPENING-01.md` §1–§6 (opening; tranche question;
+     starting assumptions; workstreams; charter; authority intent) —
+     `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/`
+   - `AUTHORITY-ECOS-F-16-OPENING-02.md` §1–§9 (commission; preconditions;
+     required outputs T16-D1..D5; workstream registration; inheritance)
+   - `AUTHORITY-ECOS-F-16-LRV2-CHARTER-01.md` §1–§9 (sister programme;
+     operating assumptions; continuities; success criteria)
+   - `AUTHORITY-ECOS-F-16-WS-F-ADDENDUM-01.md` §1–§13 (service fabric;
+     stewardship; knowledge exchange; AC-WSF-F1..F10; WSF-D1..D7)
+   - ECOS Authority opening interview (2026-12-09) §1–§8 — formal name,
+     directory, sequencing, mode, session log, protected areas, rulings,
+     DECOR anchor, FM-M3 context
+2. **Priority-2 working state / predecessor closure**
+   - `.fugue/state/ecos/prior-tranche.md` §Final Disposition ·
+     §Standing Pauses · §Deferred Items (F:15 closed posture; 13 pauses
+     UNLIFTED; routing)
+   - `ECOS-F/Tranche-15-Understanding-Realisation/` closure package —
+     SUCCESSOR_INPUTS.md §2–§6 (routed items; administrative items;
+     exclusions), SUCCESSOR_TRANCHE_CHARTER.md §9 (preconditions), §13
+     (risks), closure-record.md · ratification-record.md ·
+     TRANCHE_CLOSURE_REPORT.md
+3. **Priority-3 programme artefacts**
+   - `.fugue/state/ecos/programme-decor.md` P-CON-01..07 (binding
+     constraints)
+   - `.fugue/state/ecos/programme-inputs.md` §2 C1..C11 · §4 E1..E10
+   - Tranche-15 DECOR GR-1..9 conventions (ruling ID style)
+4. **Priority-4 derived/discovery state**
+   - `.fugue/state/ecos/tranche-map.md` tail (`:15-tranche-closure-02`,
+     `:15-preservation-01`, …)
+   - `.fugue/programmes/INDEX.md` — ECOS row L56 (refresh-170 version;
+     **stale** — still showed ECOS-F:15 ACTIVE) and Refresh log (latest
+     entry refresh 409 → next 410)
+5. **Skill/method inputs** — fugue-tranche-open v1.9; fugue-governance
+   core; decor-model §3/§8/§9; FM-M1/FM-M3
 
 ## Charter Provenance Tier
 
-**TIER-3.** No successor charter exists from ECOS-F:14 (lifecycle gap;
-ECOS-F:9..:14 precedent). Authoritative sources per Authority confirmation
-(Phase 3 item 5): AUTHORITY-ECOS-F-15-OPENING-COMMISSION-01.md (Rev B) ·
-AUTHORITY-ECOS-F-15-OPENING-COMMISSION-ADDENDUM-01.md ·
-AUTHORITY-ECOS-F-15-PLANNING-RECONCILIATION-01.md (planning baseline).
-The promoted opening records (`session-log.md`, Tranche-15 records
-directory) are the **charter-of-record**, consistent with the F:9 → F:14
-precedent. The documentary substitutes here are materially richer than
-prior TIER-3 openings: a complete planning reconciliation (F15-PR-D1..D6),
-a reviewed and amended commission (Rev B), and ten binding dependency gates
-(DG-01..DG-10).
+TIER-1 — SUCCESSOR_TRANCHE_CHARTER.md, generated by the predecessor
+(ECOS-F:15 closure package), consumed as planning evidence. Status
+verified DRAFT · Authority NOT APPROVED (§1/§Approval Model); the
+authority acts of record supersede where differences exist. Decisions of
+record consumed from the acts, not the charter, where they differ (e.g.
+sequencing A3; ADDENDUM-01 WS-F extension).
 
 ## Preconditions Disposition (five-state)
 
-5/5 MET (session-log §3). EP-1 predecessor concluded (closure disposition
-+ closure review report). EP-2 mandate/scope complete and reviewable
-(planning reconciliation + commission Rev B + ADDENDUM-01, via the review
-disposition). EP-3 opening authority acts filed verbatim plus the Opening
-Disposition. EP-4 **A3-resolved**: stale ECOS-F:14 active-state markers
-retired losslessly per the Authority's item-4 A3 grant —
-`active-tranche.md` → `active-tranche-ECOS-F-14-closed.md`;
-`tranche-decor.md` → `tranche-decor-ECOS-F-14-closed.md`;
-`tranche-open-report.md` → `tranche-open-report-ECOS-F-14-closed.md`;
-`prior-tranche.md` (F:13 content) →
-`prior-tranche-ECOS-F-13-superseded.md`. No state history destroyed.
-EP-5 single active tranche after retirement; no state contradiction.
+| # | Precondition | State | Evidence / Resolution |
+|---|---|---|---|
+| EP-1 | Inter-tranche state confirmed; no active tranche | MET | prior-tranche.md §Final Disposition; tranche-map tail `:15-tranche-closure-02`; no live `active-tranche.md` at Phase 2 |
+| EP-2 | Predecessor closure evidence | MET | AUTHORITY-ECOS-F-15-TRANCHE-CLOSURE-01/02 · PRESERVATION-01; closure-record.md · ratification-record.md |
+| EP-3 | T16-X1 Baseline preservation | MET | PRESERVATION-01; hashes refresh-409 (`16011025`/`c071e980`); CAN-1..12 carried |
+| EP-4 | T16-X2 Foundational reference set | MET | RTM-1..RTM-6, CEM-D1..D3, BR-D1..D6 (`.fugue/work/tranche-candidates/ECOS-F-15/LRV/`); S13-DISPOSITION-01 |
+| EP-5 | T16-X3 Workstream registration + initial sequencing | MET (A3-resolved) | Registration executed by this opening; sequencing resolved by A3 verbatim (Phase 1 WS-F → Phase 2 LRV2 → Phase 3 WS-S) |
+| EP-6 | T16-X4 Successor boundaries | MET | LRV2-CHARTER-01 §2–§4; prior-tranche.md §Final Disposition (thirteen foundations inherited) |
+| EP-7 | T16-X5 Documentation baseline | MET | RTM/CEM/BR packs; BUILD-REALISATION-01; `docs/developer-build-guide.md` |
+| EP-8 | Charter §9 preconditions | MET | Charter §9 (buildable+replayable; predecessor closed; preservation recorded; foundations inherited; pauses carried as constraints) |
+| EP-9 | Charter §9 opening-itself item ("UNKNOWN at charter time") | MET | Resolved by execution under OPENING-02 |
+| EP-10 | Standing pauses check (§2.6) | MET | Thirteen pauses UNLIFTED; none names ECOS-F:16 → A1 none required; carried forward |
+
+Queue resolved: the single PENDING-DECISION item (sequencing, EP-5/T16-X3)
+was resolved by the A3 grant captured verbatim. No precondition remains
+PENDING-DECISION, PAUSED, UNMET, or UNKNOWN.
 
 ## Authority Grants (verbatim)
 
-- **A1 pause lifts: none required** — thirteen standing pauses carry
-  forward UNLIFTED; none names ECOS-F:15 or tranche-opening
-  (routing ≠ lift). Restated as carried forward.
-- **A2 opening authorisation (verbatim, Authority Opening Direction,
-  2026-12-03)**: "Proceed with ECOS-F:15 FULL ACTIVATION. Retire F:14
-  active-state markers. Create F:15 active-state records. Promote
-  DECOR-ECOS.F-15. Activate WS-A Authority Posture Gate. Begin preparation
-  of: WS-A-D13 Confidence Behaviour Determination · WS-A-D1 Mutability Law
-  Determination · WS-A-D3 Signal Class Determination. These remain the
-  highest-priority activities of the tranche and shall be treated as
-  foundational gates for the remainder of F:15 execution. ECOS-F:15 OPEN
-  ACTIVE UNDERSTANDING REALISATION is hereby authorised." Corroborated by
-  AUTHORITY-ECOS-F-15-OPENING-DISPOSITION-01 §1: "FULL ACTIVATION APPROVED
-  … The Authority therefore authorises: ECOS-F:15 UNDERSTANDING REALISATION
-  OPEN ACTIVE."
-- **A3 precondition decisions (verbatim, Authority item 4, 2026-12-03)**:
-  "A3 APPROVED. Retire the ECOS-F:14 active-marker estate losslessly using
-  the proven F:13→F:14 precedent. Authorised actions: active-tranche.md →
-  active-tranche-ECOS-F-14-closed.md; tranche-decor.md →
-  tranche-decor-ECOS-F-14-closed.md; tranche-open-report.md →
-  tranche-open-report-ECOS-F-14-closed.md; prior-tranche.md (F:13 content)
-  → prior-tranche-ECOS-F-13-superseded.md. Create fresh F:15 working-state
-  records thereafter. No state history may be destroyed."
-
-Interview confirmations (Phase 3, items 5/7/9/10): TIER-3 charter
-provenance (three authoritative sources); DECOR anchor **DECOR-ECOS.F-15**
-("ECOS-F:15 Understanding Realisation Tranche Activation"); personnel —
-Tech Lead figurativelycthulhu, Executor Fugue Agent (Zed), Mode ECOS
-FM-M2/FM-M3 Execution; protected-area posture — READ
-shared-understanding/, implementation-architecture/, platform-decisions/ ·
-READ/ANALYSE docs/adr/ · WRITE PERMITTED ONLY THROUGH AUTHORITY-AUTHORISED
-ACTS (every write references its governing act; every ADR creation or
-amendment requires explicit review and acceptance; no architectural
-doctrine silently altered through implementation).
+- **A1 — standing-pause lift(s):** none required. Thirteen standing pauses
+  carried forward from F:13/F:14 remain UNLIFTED; none names ECOS-F:16 or
+  tranche-opening (routing ≠ lift). Sources: prior-tranche.md §Standing
+  Pauses; Tranche-15 session-log.md §5 Opening Record.
+- **A2 — opening authorisation:** AUTHORITY-ECOS-F-16-OPENING-01 §1
+  (verbatim): "The Authority therefore opens: ECOS-F:16 as the successor
+  tranche." Corroborated by the ECOS Authority opening interview
+  (2026-12-09) §1 (formal name + directory approved) and §8 ("Proceed to:
+  Phase 4 … Phase 5–7 Normal ECOS-F:16 opening flow"). Commission
+  executed under AUTHORITY-ECOS-F-16-OPENING-02.
+- **A3 — per-precondition decisions** (sequencing, T16-X3 — verbatim):
+  "Do not start all workstreams simultaneously. Approved ordering: Phase 1
+  WS-F, Phase 2 LRV2, Phase 3 WS-S. Rationale: WS-F hardens the runtime →
+  LRV2 validates the runtime under operational conditions → WS-S builds
+  broader services on validated operational foundations. WS-S should
+  inherit outcomes from both WS-F and LRV2."
 
 ## Contradictions Surfaced
 
-None detected. The state domain, tranche map, INDEX and repository
-baselines agree. Known posture notes recorded, not contradictions: the
-governing principle's F:13 posture is subject to WS-A-D8 ratification
-(A-4 — blocks closure, not opening); the thirteen standing pauses remain
-UNLIFTED (routing ≠ lift); dependency gates DG-01..DG-10 remain unresolved
-by design and gate downstream workstreams (ADDENDUM-01).
+- **Registry staleness (disclosed, resolved at write point):**
+  `.fugue/programmes/INDEX.md` ECOS active-tranche row (L56, refresh-170
+  version) still recorded ECOS-F:15 ACTIVE while observed state showed
+  F:15 closed and F:16 opening. Per FM-M5-APPLICATION-02, observed state
+  wins; the registry was refreshed in place at this opening's write point
+  (**refresh 410**) with the refresh-170 row preserved verbatim at
+  `ECOS-F/state/registry-ecos-row-refresh-170-preservation.md`. Already
+  disclosed as a confidence factor in `active-tranche.md`.
+- **No other contradictions detected.** Tranche identity, mandate, work
+  streams, routed items, pauses, and programme constraints agree across
+  the authority acts, charter, predecessor records, tranche map and
+  programme artefacts. Charter-vs-act differences (e.g. serial sequencing,
+  WS-F scope extension) were resolved in favour of the acts of record and
+  noted in DECOR.
 
-## Confidence Score
+## Confidence Score and Reasoning
 
-**50 (MEDIUM)**. Predecessor closure evidence +15; verbatim authority
-grants complete (A2 + A3; A1 none required) +10; entry preconditions
-resolved with evidence, EP-4 by explicit A3 +15; consistent lineage
-(commission Rev B ↔ closure disposition §9 ↔ planning reconciliation ↔
-tranche map) +10; richer documentary substitutes (planning reconciliation
-F15-PR-D1..D6 + commission + addendum gates DG-01..DG-10) +10; TIER-3
-charter provenance −10. No contradictions detected. Decoupling: no
-unlifted pause names this opening; no queued precondition remains
-unresolved.
+**75 (MEDIUM).** Composition: +15 Tier-1 successor charter consumed
+(SUCCESSOR_TRANCHE_CHARTER.md, DRAFT · NOT APPROVED, verified §1); +15
+explicit predecessor closure + ratification evidence (TRANCHE-CLOSURE-01/02,
+ratification-record.md, prior-tranche.md §Final Disposition); +10 verbatim
+authority grants complete (A1 none-required disposition, A2 OPENING-01 §1
+verbatim + interview, A3 sequencing verbatim); +15 all entry preconditions
+MET with cited evidence (EP-1..EP-10; single PENDING-DECISION resolved
+verbatim); +10 consistent lineage (charter ↔ predecessor rulings ↔
+tranche-map ↔ prior-tranche); +10 startup state agrees with repository
+signals. Disclosure carried into the score: registry staleness (refreshed
+at this write point).
 
 ## Artefacts Created
 
-State domain (`.fugue/state/ecos/`): `active-tranche.md` (F:15),
-`prior-tranche.md` (F:14 closure posture), `tranche-decor.md` (staged,
-five sections, DECOR-ECOS.F-15), `tranche-open-report.md` (this file).
+**Working state (`.fugue/state/ecos/`):**
 
-Promoted records
-(`ECOS-F/Tranche-15-Understanding-Realisation/`): `session-log.md`
-(§1..§5; charter-of-record TIER-3), `DECOR.md` (five sections,
-Status: ACTIVE, DECOR-ECOS.F-15), `TRANCHE_OPEN_SUMMARY.md` (FM-M1).
+- `active-tranche.md` — authoritative active-tranche marker (Priority 1)
+- `tranche-decor.md` — staged five-section DECOR (DECOR-ECOS.F-16)
+- `tranche-open-report.md` — this report
+- `tranche-map.md` — `:16-opening-01` addendum appended (append-only)
 
-Preserved (lossless, per the A3 grant):
-`ECOS-F/state/active-tranche-ECOS-F-14-closed.md`,
-`ECOS-F/state/tranche-decor-ECOS-F-14-closed.md`,
-`ECOS-F/state/tranche-open-report-ECOS-F-14-closed.md`,
-`ECOS-F/state/prior-tranche-ECOS-F-13-superseded.md`.
+**Programme records
+(`.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-16-Operationalisation-Validation/`):**
 
-Map/INDEX: `.fugue/state/ecos/tranche-map.md` (F:15 `[>]` row +
-:15-opening addendum), `.fugue/programmes/INDEX.md` (ECOS row amended in
-place; refresh-168 log entry).
+- `session-log.md` — opening session log (§1–§5)
+- `DECOR.md` — promoted tranche DECOR, Status: ACTIVE (DECOR-ECOS.F-16)
+- `TRANCHE_OPEN_SUMMARY.md` — executive summary (FM-M1; informational,
+  non-authoritative)
 
-Results directory:
-`tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/` (created;
-no fixtures — fixtures belong to work units).
+**Registry (`.fugue/programmes/INDEX.md`):** ECOS active-tranche row
+replaced in place (F:15 → F:16 posture); refresh-410 bullet inserted at
+the head of the Refresh log; prior row preserved verbatim at
+`ECOS-F/state/registry-ecos-row-refresh-170-preservation.md`.
+
+**Results:** `tests/results/ECOS/ECOS-F/Tranche-16-Operationalisation-Validation/`
+created (empty; fixtures belong to work units).
