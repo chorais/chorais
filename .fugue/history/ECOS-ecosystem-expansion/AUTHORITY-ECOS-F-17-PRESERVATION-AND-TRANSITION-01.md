@@ -296,3 +296,29 @@ The Authority determines that:
 shall be preserved as a formal programme baseline before further tranche transition activity proceeds.
 
 **Status:** RATIFIED (AUTHORITY-ECOS-PROGRAMME-RATIFICATION-01, 2026-12-11) — was PROPOSED FOR AUTHORITY RATIFICATION
+
+---
+
+## Preservation Execution Record
+
+Executed 2026-12-11 under the preservation execution authority of **AUTHORITY-ECOS-PROGRAMME-RATIFICATION-01** (Preservation Commit Execution · Annotated Tag Execution · Commit SHA Recording · Baseline Recording), discharging the **G-11 / G-12** governance requirements.
+
+**Chorais estate** (`/Users/calum.shaw-mackay/dev/chorais`, branch `main`):
+
+- Commit SHA: `d20827f4e42b4f507e2d7f45bbea1a9fd5d37b72`
+- Commit subject: `ECOS-F:17 Preserve Foundation Transition Baseline`
+- Annotated tag: `ecos-f17-foundation-preservation-baseline`
+- Scope: 243 files — accepted ECOS-F F:17 records and evidence, F:16 closure package, ratified transition instruments, tranche map amendment, INDEX refresh-453 (incl. INDEX 411–450 gap reconciliation), session-log §46, future-concern register updates (ED-34), programme state, ADR-0160.
+
+**Lattice estate** (`/Users/calum.shaw-mackay/dev/lattice`, branch `main`):
+
+- Commit SHA: `9528d1256ef372271f46091f52200a2b6b733a52`
+- Commit subject: `ECOS-F:17 Preserve Foundation Transition Baseline`
+- Annotated tag: `ecos-f17-foundation-preservation-baseline`
+- Scope: 809 files — Tension Primitive, Synthesis, Synaptic, Pathfinder, Dereference, Registry Resolve, generation surfaces, operator command surfaces, SDK facade, Makefile, accepted Tranche-17 test results.
+
+**Exclusions of record** (both estates): scratch scripts (`scripts-*`, `scripts/regen-*.py`), workspace PNGs, `.playwright-mcp/`, `website/.nojekyll`, `.fugue/work/tranche-candidates/`, `design-concerns/**` (F:16 precedent), `audit/` state-of-play report (uncommitted, outside preservation scope).
+
+**Validation**: `go build ./...` passed on the Lattice estate prior to commit. No push was performed; push authority is not granted by this act or RATIFICATION-01.
+
+**Baseline status: RECORDED**
