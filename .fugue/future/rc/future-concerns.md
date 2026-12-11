@@ -38,3 +38,16 @@ only for their named claim triggers. Bounded designation support does not
 universally require another language; independently neutral/conformant/
 heterogeneous claims need corresponding actual independent evidence.
 `RC-T*` is a possible consumption theme, not a created tranche or certificate.
+
+## Recorded future update (2026-12-11)
+
+[ED-34](../future-concern-register.md#ed-34) — Confidence Recommendation
+Carriage Hardening (Synthesis Understanding Formation) — booked into this view
+by authority direction following the Implementation-04 field-completeness
+audit. Consumption focus: provider-contract/schema hardening of the formation
+surface — request-envelope confidence-posture explicitness (ECH-01), a
+declared-confidence fixture corpus extension (ECH-02), and recommendation
+vocabulary conformance (ECH-03, contingent on ECH-02). The recorded negative
+determination (confidence recommendations stay optional;
+recommendation-never-decision posture) is binding context for any consumption.
+Not scheduled work; no tranche, charter or programme is created.

@@ -110,6 +110,7 @@ Status: Ratified — AUTHORITY-ADR-CONVERGENCE-REVIEW-01 (AD-CONV-4..9, 2026-12-
 - [ADR-0157 Registry Trust And Provenance Model](ADR-0157-registry-trust-and-provenance-model.md)
 - [ADR-0158 Registry Family Governance Model](ADR-0158-registry-family-governance-model.md)
 - [ADR-0159 Registry Family Federation Model](ADR-0159-registry-family-federation-model.md)
+- [ADR-0160 Tension Primitive](ADR-0160-tension-primitive.md)
 
 ## Numbering Notes
 

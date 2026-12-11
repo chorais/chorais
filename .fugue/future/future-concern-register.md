@@ -908,3 +908,30 @@ amendment. Potential tests are starting points, not passing/complete proofs.
 | Blocking Status | Informational Constraint with explicit migration gate — migration realignment must not proceed silently ahead of the authority reconciliation |
 | Disposition Rationale | Commissioned by AD-PRR-01-01 §8 as an explicit reconciliation activity; performed by ADR-0154 (CAND-0154) under the commissioned Discover → Analyse → Draft sequence and DISCHARGED by AD-ADR-RES-02-SUBMISSION-01 §17 upon adoption of O-RES2-A Reconciliation By Reclassification; the register entry records the commission and its discharge, does not itself perform the reconciliation |
 | Future Tranche Candidates | None allocated |
+
+## ED-34
+
+| Field | Record |
+|---|---|
+| Concern ID | ED-34 |
+| Title | Confidence Recommendation Carriage Hardening (Synthesis Understanding Formation) |
+| Source Finding | Authority direction (2026-12-11) during the `AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-04` follow-up field-completeness audit over the `WSG-D04-Evidence-Dereference/` corpus ([concern document](ED-34-confidence-recommendation-carriage-hardening.md)) — outside the CF/EP/UP/SU/SF lineage; see the concern document's Placement Note |
+| Finding Type | Provider-contract/schema hardening family — three enhancements (ECH-01..03) identified by evidence audit; one negative determination recorded |
+| Current Status | FUTURE CONCERN — Unresolved, Not Scheduled. Negative determination of record: `confidence_recommendations` deliberately NOT made a required provider field (recommendation-never-decision posture ACM-3/ACM-5; no-fabrication discipline RAT-SUN-F4; 99/100 accepted live captures omit the field) |
+| Primary Category | ECOS |
+| Destination Programme | RC suggested consumer (Reference Conformance consumption lens — provider-contract/schema hardening); POST-1.0 evidence-horizon view (declared-confidence corpus expansion) |
+| Destination Release | pre-1.0 optional hardening under the RC lens if independently authorised; ECH-02 corpus expansion is a post-1.0-scale evidence horizon |
+| Consumption Stage | Before any change to the formation request envelope or provider schema, and before any declared-confidence corpus work |
+| Constitutional Domain | Confidence recommendation carriage; provider-request explicitness; two-tier replay visibility (Tier R1 deterministic, Tier R2 witnessed-request); recommendation-never-decision posture |
+| Description | Three hardening enhancements: ECH-01 declare the confidence posture (Absent/Declared) in the materialised provider-request instruction envelope (currently journal-side disclosure only) so posture is explicit and request-identity-visible under both replay tiers; ECH-02 a declared-confidence fixture exercising the optional `producer_confidence_recommendation` per-proposal locus (used 0 times in 100 live captures — corpus exercises only the Absent posture); ECH-03 enum-constrain the confidence `recommendation` value vocabulary, contingent on ECH-02 |
+| Why It Matters | The ratified ownership model makes confidence a recommendation, never a decision; strengthening the recommendation's carriage and visibility must not harden into mandatory fabrication — the recorded negative determination preserves the honest-absence posture while the enhancements improve explicitness and conformance |
+| Potential Repository Areas | [Concern document](ED-34-confidence-recommendation-carriage-hardening.md); lattice formation surfaces (`cmd/lattice/synthesis.go`, `cmd/lrv/provider_llm.go`, `internal/generation/`) as potential consumers of later authorised work |
+| Potential ADR Areas | Future ADR work only if separately commissioned; no subject reserved |
+| Potential Runtime Areas | Provider-request envelope and schema construction only as consumers of later authorised work |
+| Potential Governance Areas | No new governance; confidence recommendations remain advisory inputs to Governance admissibility evaluation and confer no authority |
+| Potential Tests | Declared-confidence fixture corpus (ECH-02) as a future validation-corpus extension; evidence-ordinal range refusal (DG-09) already verified in place |
+| Potential Evidence Requirements | The Implementation-04 field-completeness audit observations (100/100 required-field completeness; uniform record shapes; Absent-posture-only corpus); Design-04 ratified Minimum Useful Context and Two-Tier Replay doctrine |
+| Dependencies | ACM-3/ACM-5; RAT-SUN-F4; DP-1/DP-2/DP-3 (Design-04); D04-A4 provider determinism declaration; supplements them, does not replace or supersede them |
+| Blocking Status | Informational Constraint; no execution block; non-blocking for the pending Implementation-04 disposition |
+| Disposition Rationale | Registered for future pickup at the Authority's direction (2026-12-11); records the hardening family and the negative determination without executing either |
+| Future Tranche Candidates | None allocated |

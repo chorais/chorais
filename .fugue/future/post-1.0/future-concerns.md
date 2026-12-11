@@ -26,6 +26,19 @@ in the [canonical register](../future-concern-register.md). The four
 [UNESTABLISHED concerns](../unestablished/future-concerns.md) do not gain valid
 release destinations by being moved into a later calendar window.
 
+## Recorded future update (2026-12-11)
+
+[ED-34](../future-concern-register.md#ed-34) — Confidence Recommendation
+Carriage Hardening (Synthesis Understanding Formation) — added to this horizon
+by authority direction following the Implementation-04 field-completeness
+audit. The declared-confidence corpus expansion (ECH-02 — exercising the
+optional `producer_confidence_recommendation` locus under a declared posture,
+0 uses in the accepted 100-capture corpus) is substantial new independent
+operational evidence of the kind this horizon describes. ECH-01/ECH-03 are
+small enough to travel with any earlier authorised formation-surface change
+that independently opens the request envelope. Not scheduled work; this entry
+is an evidence horizon, not a programme or release promise.
+
 Targets: [A05](../EVIDENCE-DISPOSITION-CATALOGUE.md#a05---interchange-ingress-and-continuation),
 [A06](../EVIDENCE-DISPOSITION-CATALOGUE.md#a06---determinism-and-equality),
 [A07](../EVIDENCE-DISPOSITION-CATALOGUE.md#a07---layered-identity),
