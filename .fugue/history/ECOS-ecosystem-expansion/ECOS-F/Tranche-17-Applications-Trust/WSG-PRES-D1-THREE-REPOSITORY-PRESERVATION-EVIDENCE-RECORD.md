@@ -14,16 +14,16 @@
 | Branch | `main` | `main` | `main` |
 | Remote (verified) | `git@github.com-fig:chorais/lattice.git` | `git@github.com-fig:chorais/chorais.git` | `git@github.com-fig:chorais/website.git` |
 | Baseline reference | tag `ecos-f17-foundation-preservation-baseline` → 9528d12 | tag `ecos-f17-foundation-preservation-baseline` → d20827f4 | HEAD 14ff9d7 (in sync; no prior tag) |
-| Preservation commit | `d50c2f8dbe7d3ee4223169419e139dd0e8be8c75` | PENDING (recorded in evidence addendum, session-log §67) | `583d458796e8708f45d0a17cbaa330e56c572741` |
+| Preservation commit | `d50c2f8dbe7d3ee4223169419e139dd0e8be8c75` | `48e16ba016502d0870dd4fbcb97e70fe5d7dfd66` | `583d458796e8708f45d0a17cbaa330e56c572741` |
 | Commit subject | `preserve(ecos-f17): accepted WS-G runtime baseline` | `preserve(ecos-f17): accepted WS-G programme record` | `docs(ecos-f17): publish accepted Lattice documentation` |
 | Annotated tag | `ecos-f17-wsg-accepted-preservation-baseline` | same | same |
-| Tag object ID | `902c1dff1305fe92f43ea10642c8994d14f010f0` → d50c2f8 | PENDING (addendum) | `3cdc877ac1ecbbbd91af029a9a3ad6e437f1c372` → 583d458 |
-| Push result | SUCCESS `1374f10..d50c2f8 main` + `[new tag]`; remote refs verified via `git ls-remote` (head = d50c2f8; tag = 902c1dff; peeled = d50c2f8) | PENDING (addendum) | SUCCESS `14ff9d7..583d458 main` + `[new tag]`; remote refs verified (head = 583d458; tag = 3cdc877; peeled = 583d458) |
-| Staged files | 31 | PENDING (addendum) | 3,021 (12 custom + 3,009 generated) |
+| Tag object ID | `902c1dff1305fe92f43ea10642c8994d14f010f0` → d50c2f8 | `a6c79c129b7df54bd382c66441dbbab9b883a15f` → 48e16ba0 | `3cdc877ac1ecbbbd91af029a9a3ad6e437f1c372` → 583d458 |
+| Push result | SUCCESS `1374f10..d50c2f8 main` + `[new tag]`; remote refs verified via `git ls-remote` (head = d50c2f8; tag = 902c1dff; peeled = d50c2f8) | SUCCESS `8548864b..48e16ba0 main` + `[new tag]`; remote refs verified via `git ls-remote` (head = 48e16ba0; tag = a6c79c12; peeled = 48e16ba0) | SUCCESS `14ff9d7..583d458 main` + `[new tag]`; remote refs verified (head = 583d458; tag = 3cdc877; peeled = 583d458) |
+| Staged files | 31 | 116 | 3,021 (12 custom + 3,009 generated) |
 | Verification | PASS (below) | PASS (below) | PASS (below) |
 | Publication status | N/A | N/A | **DEPLOYED AND VERIFIED** (below) |
 
-The Chorais row is completed in the §67 evidence addendum commit (second evidence-record commit, per the §46(b) "Record preservation baseline SHAs" precedent) because the record itself is contained in the commit whose SHA it records. Lattice and website SHAs above are final.
+The Chorais row was completed in the §67 evidence addendum (second evidence-record commit, per the §46(b) "Record preservation baseline SHAs" precedent) because the record itself is contained in the commit whose SHA it records; the addendum records commit `48e16ba016502d0870dd4fbcb97e70fe5d7dfd66` and tag object `a6c79c129b7df54bd382c66441dbbab9b883a15f`. The Chorais push carried the previously unpushed baseline commit d20827f4 (tagged accepted work) — expected and disclosed. All SHAs above are final.
 
 ## P-1 Inventory and P-2 Verification (per repository)
 
@@ -61,16 +61,16 @@ The Chorais row is completed in the §67 evidence addendum commit (second eviden
 
 | Gate | Requirement | Determination | Evidence |
 |---|---|---|---|
-| PRES-G1 Scope Integrity | Every committed file belongs to accepted scope | PASS (Lattice, Website) · PENDING adjudication for Chorais in addendum | Per-repo staging allowlists above; every file attributed to an accepted commission/disposition/§ |
+| PRES-G1 Scope Integrity | Every committed file belongs to accepted scope | PASS (all three) | Per-repo staging allowlists above; every file attributed to an accepted commission/disposition/§ |
 | PRES-G2 Repository Verification | Required verification succeeds in all three repositories | PASS | Lattice build/vet/test 40 pkgs + registergen PASS; Chorais aggregates byte-verified; Website docs.sh test 5/0 + deterministic regen |
-| PRES-G3 Commit Integrity | Three preservation commits exist with recorded SHAs | Lattice + Website recorded · Chorais PENDING (addendum) | Table above |
-| PRES-G4 Tag Integrity | Three annotated tags exist and resolve to intended commits | Lattice + Website recorded · Chorais PENDING (addendum) | Tag object IDs and peeled refs above |
-| PRES-G5 Push Integrity | Commits and tags present on verified canonical remotes | Lattice + Website verified via ls-remote · Chorais PENDING (addendum) | Push outputs + ls-remote above |
+| PRES-G3 Commit Integrity | Three preservation commits exist with recorded SHAs | PASS | Table above |
+| PRES-G4 Tag Integrity | Three annotated tags exist and resolve to intended commits | PASS | Tag object IDs and peeled refs above |
+| PRES-G5 Push Integrity | Commits and tags present on verified canonical remotes | PASS | Push outputs + ls-remote above |
 | PRES-G6 Website Documentation Integrity | Accepted corrections present in pushed Website commit | PASS | §8 greps + live chorais.dev verification |
-| PRES-G7 Exclusion Integrity | No excluded or unrelated file committed | PASS (Lattice, Website) · PENDING for Chorais in addendum | Exclusion manifests above; staged sets enumerated exactly |
+| PRES-G7 Exclusion Integrity | No excluded or unrelated file committed | PASS (all three) | Exclusion manifests above; staged sets enumerated exactly |
 | PRES-G8 Programme Traceability | Evidence record identifies accepted instruments per commit | PASS | Provenance below |
 | PRES-G9 G-11/G-12 Compliance | No action exceeds the specific authority granted | PASS | Only PS-1/PS-2/PS-3 scoped commits, tags, pushes; no force push, no history rewrite, no unrelated branch push, no tag moves |
-| PRES-G10 Closure Readiness | Evidence sufficient to discharge WSG-CLOSE-P1 | Adjudicated in the §67 addendum once the Chorais SHA is recorded | This record + addendum |
+| PRES-G10 Closure Readiness | Evidence sufficient to discharge WSG-CLOSE-P1 | **PASS — WSG-CLOSE-P1 DISCHARGED** | All ten gates PASS; three-repository preservation complete, pushed and verified; submission for final WS-G closure adjudication follows |
 
 ## Provenance (PRES-G8)
 
@@ -81,7 +81,7 @@ The Chorais row is completed in the §67 evidence addendum commit (second eviden
 
 ## Residual items and exceptions
 
-- Chorais commit SHA, tag object and push result recorded in the §67 evidence addendum (second evidence-record commit) — structural, not a scope deviation.
+- ~~Chorais commit SHA, tag object and push result recorded in the §67 evidence addendum~~ **Resolved:** commit `48e16ba016502d0870dd4fbcb97e70fe5d7dfd66`, tag object `a6c79c129b7df54bd382c66441dbbab9b883a15f`, push SUCCESS and remote-verified; addendum recorded in session-log §67.
 - `lattice/site.css` and `lattice/generated/assets/site.css` whitespace delta excluded and disclosed (unattributable; no rendering effect). May be resolved by any future FUTURE-DOC-DP-4 regeneration pass.
 - The 13 newly generated evidence pages are attributable to the accepted Closure Assessment and were intentionally included; they widen the generated corpus as the pipeline requires (recorded under FUTURE-DOC-DP-4 regen evidence).
 - Publication fully verified (workflow success + live content) — no PENDING VERIFICATION residue.

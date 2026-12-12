@@ -3026,3 +3026,14 @@ Commits, tags and pushes executed strictly within the PS-1/PS-2/PS-3 scopes and 
 ### Posture
 
 **PRESERVATION EXECUTED.** Lattice and Website: committed, tagged, pushed, remote-verified; Website publication deployed and live-verified. Chorais: preservation commit/tag/push executed immediately after this entry; its SHA and tag recorded in the §67 addendum (second evidence-record commit). WSG-CLOSE-P1 discharge evidence: complete pending the addendum. **WS-G remains OPEN pending the Authority's final closure act**; this act does not close WS-G, ECOS-F:17, or commence WS-S or WS-I.
+
+### §67 Evidence addendum — Chorais preservation SHAs (second evidence-record commit)
+
+Per the §46(b) precedent ("Record preservation baseline SHAs"), the Chorais preservation commit necessarily precedes the recording of its own SHA. This addendum records the completed PS-2 evidence:
+
+- **Preservation commit:** `48e16ba016502d0870dd4fbcb97e70fe5d7dfd66` — `preserve(ecos-f17): accepted WS-G programme record` (116 files staged: Tranche-17 directory — Closure Assessment deliverables WSG-C1..C12 + WSG-CL01 aggregate, DP deliverables + WSG-DP01 aggregate, session-log through §67, WSG-PRES-D1 initial record — plus 2 FUTURE-DOC registers, 11 regeneration scripts).
+- **Annotated tag:** `ecos-f17-wsg-accepted-preservation-baseline` — tag object `a6c79c129b7df54bd382c66441dbbab9b883a15f` → `48e16ba0`. Tag created new; no existing tag moved or overwritten.
+- **Push result:** SUCCESS — `8548864b..48e16ba0 main` + `[new tag]` to `git@github.com-fig:chorais/chorais.git`. Remote verified via `git ls-remote`: head = `48e16ba0`, tag = `a6c79c12`, peeled = `48e16ba0`. The push carried the previously unpushed foundation baseline commit `d20827f4` (tagged accepted work) — expected and disclosed.
+- **Staged:** 116 paths, all attributed to accepted scope (Disposition-01 receipt, Preservation Act execution, §63/§66 aggregates, §67 record). **Excluded and disclosed (none staged):** `.fugue/work/tranche-candidates/**`, `.playwright-mcp/`, `audit/`, root screenshot PNGs, stray `website/.nojekyll`.
+- **WSG-PRES-D1:** completed in this addendum commit with Chorais rows finalised; **PRES-G1..G10 all PASS**; PRES-G10 records **WSG-CLOSE-P1 DISCHARGED**.
+- **Posture:** three-repository preservation **COMPLETE** (Lattice `d50c2f8`, Chorais `48e16ba0`, Website `583d458`; all tagged, pushed, remote-verified; Website publication deployed and live-verified). **WS-G remains OPEN** pending the Authority's separate final closure act; this act does not close WS-G, ECOS-F:17, or commence WS-S or WS-I.
