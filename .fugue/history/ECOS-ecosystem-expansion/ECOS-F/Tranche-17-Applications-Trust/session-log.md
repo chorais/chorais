@@ -2292,6 +2292,40 @@ CFPFR2-AC1..AC5 PASS (behaviour isolated; understanding measured; alternative ca
 
 **UNCOMMITTED (G-11/G-12).** AUTHORITY-ECOS-F-17-WS-G-REGISTRY-RESOLVE-IMPLEMENTATION-01 is **ACCEPTED · CLOSED**. Programme state of record: RegistryHub Phase-1 **COMPLETE** (RegistryHub DEFINED · ACCEPTED · REALISED · ACCEPTED); Registry Resolve REALISED · DETERMINISTIC · REPLAYABLE; Resolution ≠ Discovery; Discovery Influence NOT ESTABLISHED (preserved without qualification). Remaining WS-G backlog of record: P3 Operator Surface Completion, P4 Iceberg Preservation Package, Understanding Tension Derivation Surface, DP-1..DP-6. WS-S scope (Trust Fabric, Identity, Authentication, Authorisation, RBAC, Secrets, Keys, Encryption, Federated Trust, Governance Stewardship, Governance Tension) is routed to the future tranche structure per the Realignment Confirmation Marker — preserved, not cancelled. The executor awaits the next Authority instrument.
 
+## §46 — AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 execution (2026-12-11)
+
+**Commission:** Operator Surfaces, Service Boundaries and Runtime Exposure Assessment (with Addendum A1: Runtime Exposure Decision Matrix and P3/P5 Classification Framework — binding). Analysis-only: implementation authority withheld; Explicit Non-Goals honoured (no services, APIs, listeners, REST endpoints, RPC contracts or federation created; zero runtime changes made). Status of record: EXECUTED — AWAITING AUTHORITY DISPOSITION.
+
+### Evidence grounding (read-only codebase investigation)
+
+- Runtime of record: single-process Go runtime (NR-1); **zero network listeners** verified across `internal/`, `cmd/`, `sdk/` (no `net.Listen`/`http`/`rpc`).
+- CLI inventory: registry (create/update/remove/enumerate/search/query/resolve/validate/reconcile/export/audit/families), pathfinder (discover/traverse/explore/collections/relationships/explain/differential), synthesis (run/compare/explain/refresh/synthesise/condition, incl. `-tension` TI-5A advisory disclosure), synaptic (relate/contradictions/relationship-explain/relationship-trace/supports/corroborates/relationship-impact), operator (trace/verify/inspect/explain) plus topology/address/node/persist/provider/understand/lookup/validate/audit/diagnostics/doctor/status/export/import/fabric/capabilities.
+- SDK inventory (Go only; no Python SDK exists): `Session` (Open/Close/Revision/Capabilities/Persist/Dispatch/Query/Discover/ObjectQuery/Status/VerifyRecord/Enumerate/Lookup/Resolve/Trace/VerifyAddress/Inspect/Explain/ExchangeExport/ExchangeImport), `Registry` view (Enumerate/Search/Query/Resolve/ResolveRevision/ResolveLineage/Validate/Reconcile/Export/Audit), package-level `Understand`; CLI↔SDK parity discipline proven (`TestSDKRegistryResolveCLIParity`).
+- Exchange plane realised (`registry export`/`import`, SDK ExchangeExport/ExchangeImport) — entered as RM-E, a realised alternative deployment posture.
+- `internal/tension` is a pure library consumed by Synaptic derivation and surfaced read-only via `synthesis run -tension` (TI-5A advisory disclosure).
+
+### Deliverables (OSSD-D1..D11, addendum framework applied)
+
+- **D1** Runtime Exposure Analysis — RM-A..RM-E assessed; RM-E (exchange-mediated) discovered and entered; current posture = RM-D minus services.
+- **D2** Service Boundary Assessment — all five capabilities Library Only today (correct posture); RegistryHub/Synthesis/Synaptic local services conditional post-WS-S; Pathfinder service rejected for T17 (trust + CF-PFR-2 grounds); Tension permanently never a standalone service.
+- **D3** Client Inventory — required consumers today = CLI, Go SDK, automation (all fully served); Chorais served by SDK embedding, not services; no external-application consumer of record.
+- **D4** P3/P5 Classification Matrix (primary objective) — all six commission-named surfaces are **P3 realised**; P5 counterparts all Future Work post-WS-S; full realised P3 inventory recorded.
+- **D5** Trust Dependency Matrix — no networked surface is better than TR-3; the pre-WS-S realisable set (TR-1/TR-2) is already fully realised; Tension networked exposure doctrine-rejected beyond TR-3; write contracts TR-3 even locally; TR-3 set coincides exactly with the AG-4 gate.
+- **D6** Service Contract Catalogue — S-1 Resolve + S-2 Query/Enumerate Justified (post-WS-S, S-1 design-ready via accepted RR-D2); S-3 Discover / S-4 Explain-Trace / S-5 Formulate / S-8 Exchange Premature; S-6 AssessTension **Rejected absolutely** (ADR-0160); S-7 write Justified post-WS-S; S-9 administrative Rejected for T17.
+- **D7** Network Runtime Assessment — NR-1 required and sufficient (the certified posture); NR-2 conditional post-WS-S with determinism re-certification; NR-3 not justified by any requirement of record; NR-4 = Exchange plane (realised).
+- **D8** Governance/Trust Interaction — P3 creates zero trust dependencies; P5 creates all six (Federation conditional); service realisation would additionally couple to WS-S-routed Governance Stewardship — the in-band governance needs no principal, the service boundary does.
+- **D9** Operational Readiness — technically sufficient (replay/determinism/traceability certified per capability) but no justification to realise now; boundary maturity is both the strongest asset and the sharpest premature-exposure risk.
+- **D10** Recommended Strategy — RM-D Hybrid phased: Phase 1 P3 completion (tension surfacing consolidation, operator gap closure, SDK parity, P4, DP-1..6) in Tranche 17; Phase 2 post-WS-S service realisation per D6 sequencing. OS-G1..G6 assessable now; OS-G7 is the single trust-bound gate. A service realisation programme **is justified in principle** (AC-OSSD-10 affirmative) with sequencing fixed by trust posture.
+- **D11** Decision Matrix (addendum) — DM-1..18 scored consistently across RM-A..E: **RM-D +29 (recommended) · RM-B +28 · RM-A +27 · RM-E +20 · RM-C −16 (rejected)**; service-candidate matrix, trust readiness matrix, and determinations OSSD-D11-A..F (recommended: RM-D phased; rejected: RM-C as primary; P3/P5 membership; never-services: Tension, store/repository layer, administrative contracts; WS-S-blocked: the entire TR-3 set).
+
+### Aggregate
+
+`WSG-OSSD01-ALL_DELIVERABLES.md` regenerated via new `chorais/scripts/regen-ossd01-aggregate.py`, python byte-verified in order (11/11). **sha256 `0e7e1dc22d36e30bda80ba50b897c2b55d4c5cbcc9c4576ec9537a105141075e`, 54,262 bytes.**
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** OSSD-01 is EXECUTED — awaiting Authority disposition. Accepted doctrine preserved throughout: no RegistryHub/Pathfinder/Synaptic/Relationship Stewardship/Tension/Registry Resolve/Discovery Influence determination amended; CF-PFR-2 reopening conditions cited as a binding constraint on any Pathfinder service contract; AG-4/WS-S boundary confirmed as the P5 gate. The commission determines: P3 = CLI + SDK operator surfaces (realised, gap-closure remains); P5 = post-WS-S service contracts; Tension permanently excluded from P5; ECOS-F requires NR-1 only for the Tranche 17 remainder. The executor awaits the Authority disposition on AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01.
+
 ## §46 — AUTHORITY-ECOS-PROGRAMME-RATIFICATION-01 receipt, ratification of the three transition instruments, F:17 preservation execution and INDEX 411–450 gap reconciliation (2026-12-11)
 
 ### Ratification received
@@ -2325,3 +2359,670 @@ Under the ratified PRESERVATION-AND-TRANSITION-01 §Authorised Outputs (Preserva
 ### Posture
 
 **ECOS-F:17 PRESERVED BASELINE ESTABLISHED** (both repositories, tag `ecos-f17-foundation-preservation-baseline`). F:17 remains OPEN · ACTIVE with backlog P3 Operator Surface Completion · P4 Iceberg Preservation Package · Understanding Tension Derivation Surface · DP-1..DP-6. WS-S PRESERVED · ROUTED TO ECOS-F:18 · ECOS-F OWNERSHIP RETAINED. Successor structure ECOS-G/H/I/J RATIFIED · NOT OPENED; ECOS-G opening blocked only on the P-2 BC-5 disposition ruling and the formal opening act. The executor does not self-ACT on ECOS-G opening — **STOP — next execution items remain Authority-directed.** Source: AUTHORITY-ECOS-PROGRAMME-RATIFICATION-01; tranche-map `:17-realignment-ratification-01`; INDEX refresh-453.
+
+## §47 — AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 REANALYSIS execution (2026-12-11)
+
+**Commission:** Authority Position — OSSD-01 Reanalysis Request (Cross-Runtime Integration, Trust Entry Points and Service Boundary Reconsideration) with binding Addendum (Dual-Layer Runtime Exposure, Cross-Runtime Integration and Deferred Trust Hardened — CRI-1..6, Q-1..Q-6, RM-F, Doorway Principle, Risk A/B, OSSD-RA-1..5, Outcome A..D space). Analysis-only; Explicit Non-Request honoured (no trust/governance/authn/authz bypass, no AG-4 removal); zero runtime changes; zero OSSD-01 deliverable bodies modified. Status of record: EXECUTED — AWAITING AUTHORITY DISPOSITION.
+
+### Evidence grounding (read-only verification)
+
+- **OSSD-D3-B verified unsound:** the claim "Chorais integration is served by Go SDK embedding" cannot hold — `sdk/` is pure Go; repository-wide verification shows **zero cgo** (no `import "C"`, no `//export`) and no Python SDK/binding exists. A Python runtime cannot embed a Go library. The Authority's "Current Runtime Consumers lens" hypothesis is thereby converted into a verified finding.
+- **Realised cross-runtime channels confirmed:** exchange plane (YAML manifests + records, `registry export`/`import`, SDK `ExchangeExport`/`ExchangeImport`, manifest-verified) is Python-consumable today — elevated from "deployment posture" to the sanctioned cross-runtime channel of record; CLI subprocess viable but convention-grade; FFI permanently rejected (would dissolve the ratified independent-runtime structure).
+- **Dual-runtime doctrine is ratified record:** RATIFICATION-01 tranche map (ECOS-F Knowledge Runtime/Lattice · ECOS-G/H/I/J Chorais-oriented) grounds cross-runtime integration as scheduled programme structure, not speculation.
+- **Disclosed defect (OSSD-D11 §2):** published totals RM-A +27 / RM-C −16 / RM-D +29 / RM-E +20 do not reproduce from the published cells under the published scale (SF=+2/F=+1/N=0/U=−1/SU=−2); recomputed RM-A +23 · RM-B +28 (✓) · RM-C −10 · RM-D +24 · RM-E +15. RM-B now numerically leads; **no qualitative determination changes** (RM-B insufficient alone — DM-9 + corrected DM-17 basis; RM-C still only negative model). Disclosed per evidence discipline; correction Authority-directed, not self-executed.
+
+### Deliverables (OSSD-RA-D1..D6)
+
+- **D1** Reanalysis Scope/Method/Review — two material findings (D3-B unsound; D11 §2 arithmetic defect) with corrected totals table; surviving-conclusions inventory (D4/D5/D7/D8/D10, AG-4 all stand).
+- **D2** Cross-Runtime Integration Analysis (primary concern) — verified zero coupling both directions; channel matrix C-1 exchange (REALISED, sanctioned) · C-2 CLI subprocess (realised, convention) · C-3 FFI (REJECTED permanently) · C-4 Layer-2 service (FUTURE, AG-4-gated); **WBR-1..3** wire-boundary requirements for cross-language contracts (wire-stable serialisation, cross-language replay identity, failure transparency) — doctrine-strengthening (SP-4/SP-5/replay extend naturally).
+- **D3** RM-F Assessment — scored DM-1..18 at **+24** (= corrected RM-D): RM-F is not a competing posture but **RM-D's structuring discipline** (Layer 1 = realised legs + exchange channel; Layer 2 = designed-not-listening). Adoption of record: "RM-D phased, structured as RM-F dual-layer." No P3/P5 reclassification.
+- **D4** Doorway Analysis — **Refined Option B adopted**: design doors now (P5-D, versioned design artefacts), hang doors at WS-S entry, install locks during WS-S, **doors default-locked** throughout. Raw Option B (permissive stubs) rejected; Option C-as-sole rejected. Q-1..Q-6 and CRI-1..CRI-6 all answered YES in designed (non-realised) form; AG-4 preserved (gates realisation, not design — RR-D2 precedent).
+- **D5** Trust Interface Assessment — stub taxonomy adjudicated: **Permissive REJECTED · Pass-Through REJECTED · No-Op admissible only as no-op-DENY · Stub admissible only as fail-closed reference default.** Governing rule: every seam shipped before WS-S must fail closed, or must not exist. Seam set TS-1..TS-4 (Principal · Authentication · Authorization · Audit); **federation and identity-provider interfaces deliberately excluded from WS-G** (WS-S-owned). SP-5 strengthened; C-3/C-4/ADR-0160/CF-PFR-2/C-4 LRV all preserved.
+- **D6** Retrofit Risk and Determinations — Risk B evidenced by three record instances (RBE-1 D3-B assumption itself; RBE-2 ratified ECOS-G/H/I schedule; RBE-3 existing design anchors); Risk A mitigated to versioned contract-freeze residual. **OSSD-RA-1 NO (realisation deferral stands) · RA-2 YES (P5-D layer) · RA-3 NO-as-posed (fail-closed variant admissible) · RA-4 YES-conditional · RA-5 YES-verified.** Outcome of record: **A partially adopted · B adopted (design) · C adopted (restricted, fail-closed only) · D not adopted.** Composite answer: the viable architecture EXISTS — WS-G designs contracts/transport-definitions/fail-closed seams; WS-S implements enforcement behind them; nothing listens in between. Suggested next commission recorded (SERVICE-CONTRACT-DESIGN-01 shape) — not self-executed.
+
+### Aggregate
+
+`WSG-OSSDRA01-ALL_DELIVERABLES.md` regenerated via new `chorais/scripts/regen-ossdra01-aggregate.py`, python byte-verified in order (6/6). **sha256 `7d7f8466c63cba5b0221e8ebc878f2d27ba082cbaca6ee0881cc77b422cc40a6`, 49,437 bytes.**
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** The OSSD-01 reanalysis is EXECUTED — awaiting Authority disposition. All OSSD-01 trust and boundary findings stand; OSSD-D3-B is corrected on the record of this reanalysis (bodies untouched); the OSSD-D11 §2 arithmetic defect is disclosed for Authority-directed correction at disposition. The executor awaits the disposition on the reanalysis (and any direction regarding the D11 totals correction), with the P5-D service-contract-design commission identified as the candidate next instrument if Outcome B/C are accepted.
+
+## §48 — AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01-DISPOSITION-01 receipt (2026-12-11)
+
+**Disposition received:** OSSD-01 + documented reanalysis **ACCEPTED · CLOSED**. Determinations accepted of record: Outcome A partially · **Outcome B ACCEPTED** (contracts may be designed before WS-S) · **Outcome C ACCEPTED, fail-closed form only** · Outcome D NOT adopted (no P3/P5 reclassification). RM-D accepted as programme runtime posture with **RM-F as its structuring discipline** (Layer 1 = CLI/SDK/Exchange Plane; Layer 2 = Service Contracts/Transport Definitions/Trust Seams). Cross-runtime: Chorais↔Lattice first-order; **Go SDK embedding rejected as invalid** for Chorais; **Exchange Plane = current sanctioned channel of record**; wire-grade contract design = future strategy. **P5-D / P5-R distinction established.** Trust seams TS-1..TS-4 accepted as the complete inventory; fail-closed reference implementations admissible (RejectAllAuthenticator, DenyAllAuthorizer); permissive and pass-through stubs rejected without exception; **programme guidance entered: "A trust seam that cannot fail closed shall not exist."** AG-4 fully preserved — no listeners/sockets/network services/transport instantiation/trust enforcement authorised pre-WS-S. OSSD-PD-1..PD-7 entered into programme record. AC-OSSD-1..11 all PASS.
+
+### Record updates executed
+
+- OSSD-D1..D11 and OSSD-RA-D1..D6 header status lines updated to `EXECUTED — COMPLETE · ACCEPTED (…-DESIGNANALYSIS-01-DISPOSITION-01)` (17/17); bodies byte-identical to the execution record.
+- **OSSD-D11 §2 arithmetic disclosure:** the disposition passed AC-OSSD-11 without issuing a correction direction for the published totals. Bodies remain byte-identical per precedent (no self-executed corrections); the corrected totals (RM-A +23 · RM-B +28 · RM-C −10 · RM-D +24 · RM-E +15) stand as recorded in OSSD-RA-D1 §5, which the disposition accepted in full. No further action required; disclosure remains on the record.
+- `WSG-OSSD01-ALL_DELIVERABLES.md` regenerated via `regen-ossd01-aggregate.py` (11/11 byte-verified). **sha256 `40e68e45d34bd66ebe22a75ee1302036ebfbcba5454479926bad9e1c37ca68fe`, 55,109 bytes** (prior `0e7e1dc2…075e`, 54,262 bytes; delta = 11 header status lines only).
+- `WSG-OSSDRA01-ALL_DELIVERABLES.md` regenerated via `regen-ossdra01-aggregate.py` (6/6 byte-verified). **sha256 `ee62a3ec07d8cea6a95e6494ca777146351b19aa6cfcf16a5bb1c0bf64ed79e3`, 49,899 bytes** (prior `7d7f8466…40a6`, 49,437 bytes; delta = 6 header status lines only).
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** OSSD-01 (+ reanalysis) COMPLETE · ACCEPTED · CLOSED. The programme runtime architecture of record is RM-D structured as RM-F dual-layer; the exchange plane is the sanctioned cross-runtime channel; doors may be designed, locks remain WS-S property. Next authorised activity per the disposition: **AUTHORITY-ECOS-F-17-WS-G-SERVICE-CONTRACT-DESIGN-01** (P5-D — wire contracts, transport definitions, trust seams; Resolve/Query/Enumerate + Explain/Trace families) — commissioned APPROVED FOR EXECUTION with binding Addendum A1 in the same transmission. Executor proceeding to execution.
+
+---
+
+## §49 — AUTHORITY-ECOS-F-17-WS-G-SERVICE-CONTRACT-DESIGN-01 — Execution Record
+
+**Commission:** AUTHORITY-ECOS-F-17-WS-G-SERVICE-CONTRACT-DESIGN-01 (with binding Addendum A1) — P5-D Wire Contract, Transport Boundary and Trust Seam Design.
+**Posture at record:** EXECUTED — AWAITING AUTHORITY DISPOSITION.
+
+### Evidence grounding
+
+Design grounded in accepted, realised material only — no new semantics invented:
+
+- **RR-D2 Resolution Contract** (accepted, AUTHORITY-ECOS-F-17-WS-G-REGISTRY-RESOLVE-IMPLEMENTATION-01-DISPOSITION-01): ResolveResult field set; FOUND/NOT_FOUND/AMBIGUOUS verdicts with INVALID as typed ET-1 refusal (`F14-1-RESOLVE-IDENTIFIER`); register_revision disclosed on every verdict (SP-4); Query divergence (absent ref = explicit ET-2 refusal, never success-shaped; invalid query = contract failure); `F14-1-CLASS` / `F14-1-SCOPE` / `F14-1-FAMILY` error namespace.
+- **Realised SDK read plane** (`lattice/sdk/registry.go`): RecordRef; RegistryListing{RegisterRevision, RegistryMode, Entries{Ref, Retired, RetiredBy, TombstoneFor}}; RegistryQueryResult{Ref, State, Tip, RetiredBy, TombstoneFor, Document} with current-truth rule; undeclared-class refusal; empty listing as legitimate success.
+- **Realised Synaptic diagnostics**: Explain(st,id) → gen.Relationship (full provenance+lineage disclosure); TraceResult{Subject, Steps[]{Kind, Ref, Detail}, Missing[]} with step kinds relationship/decision/assertion/candidate/evidence/source; Missing disclosed explicitly, never fabricated.
+- **Accepted dispositions binding on design**: OSSD-PD-1..PD-7 (CLI+SDK surfaces of record; Exchange Plane sanctioned channel; wire-boundary contract design; seams definable pre-implementation and fail-closed by default; P5-D precedes P5-R; P5-R AG-4/WS-S gated); RR-PD-4/PD-5 (Resolution ≠ Discovery; Discovery Influence NOT ESTABLISHED preserved); CF-PFR-2 closure conditions FR-1..FR-4; ADR-0160 (Tension advisory-only; AssessTension rejected absolutely).
+
+### Deliverables written (10/10)
+
+- **SCD-D1 Service Contract Strategy** — P5-D frame; authority boundaries honoured (NG-1..6); CF-1 Registry Read + CF-2 Diagnostic designed now; Discover/Formulate/write-family/Exchange-over-network deferred with named gates; AssessTension/administrative/store-layer rejected; SCP-1..4 + TSP-1..5 applied; 8-category evaluation methodology.
+- **SCD-D2 Registry Read Contract Family** — Resolve/Query/Enumerate wire payloads projected verbatim from RR-D2 + SDK read plane; INVALID carried as typed `F14-1-*` refusal, not resolution outcome; Query divergence documented at wire; family matrix 8/8 Satisfied, Trust Independent (TR-1).
+- **SCD-D3 Diagnostic Contract Family** — Explain/Trace wire payloads from realised Synaptic surfaces; `missing` array structurally mandatory (never omissible); step-kind enumeration closed at v1; matrix 8/8 Satisfied, Trust Independent.
+- **SCD-D4 Wire Serialisation Specification** — **Typed Envelope** (fixed order: `scd-version`=1 · `contract` · `payload` · `digest`=sha256-hex over canonical payload bytes) + **canonical JSON profile** (UTF-8, lexicographic keys, no insignificant whitespace, minimal escaping, JCS-derived) + **hard rule: no floating-point in any wire payload** (eliminates the JCS number pitfall; Go struct-order + sorted keys and Python `sort_keys=True, separators=(",",":"), ensure_ascii=False` are byte-identical by construction). YAML rejected for wire (retained for Exchange Plane file carriage); Binary rejected for v1. Typed-refusal error model (`F14-1-*` closed namespace); golden-fixture concept defined.
+- **SCD-D5 Cross-Language Replay Model** — three-level identity (logical → payload → digest); digest pivot lets Python verify Go artefacts without reimplementing semantics; verification over **files/pipes only (no sockets — AG-4)**; acceptable variance NONE; **SCT-1..10 battery** formalised as replay/validation model and future regression assets (WS-S converts expectations from deny-all to deny-per-policy inside a fixed harness); NR-2 determinism re-certification flagged for realisation.
+- **SCD-D6 Trust Seam Specification** — TS-1 PrincipalContext/PrincipalResolver (no principal synthesis; empty PrincipalID = fail state); TS-2 Authenticator + **RejectAllAuthenticator**; TS-3 Authorizer + **DenyAllAuthorizer** (unknown ops/resources deny); TS-4 AuditSink (empty sink; nothing emits in WS-G). Go interface listings are **spec text only — no code committed**; placement deferred (OSSD-RA-D5-C); federation/identity-provider/RBAC interfaces deliberately excluded (WS-S-owned); permissive/pass-through postures structurally excluded.
+- **SCD-D7 Versioning and Compatibility Rules** — envelope strict (unknown fields reject — fail-closed framing); two version axes (envelope vs contract); additive-only within major; removal/renaming/retyping/new enum value = major bump; error namespace closed at v1 with fail-closed treatment of unknown codes; SP-4 revision disclosure non-removable within major; captured artefacts replay byte-exactly forever; no silent deprecation.
+- **SCD-D8 Chorais Integration Assessment** — Python as first-class consumer: stdlib-only digest verification, language-neutral payload types, explicit failure space, machine-checkable `missing`; zero Go-SDK bias (D8 §4 neutrality table); no Python bindings/transport/trust surface in WS-G (P5-R work, same gates as all consumers); Exchange Plane↔wire transition is a carriage change, not a verification-model change.
+- **SCD-D9 Implementation Readiness Assessment** — **zero-implementation verified: the Lattice repository was not touched** (no listener/endpoint/service could exist — absence of code is the strongest evidence of absence of runtime exposure; AG-4 compliance by construction); component readiness table (all P5-D components complete; every gap is a deliberate gate); AC-SCD-1..12 preliminary self-check 12/12; forward gate inventory for P5-R (trust fabric discharging AG-4; providers replacing RejectAll; enforcement replacing DenyAll; audit replacing empty sink; transport instantiation; NR-2 re-certification; SCT battery green).
+- **SCD-D10 Service Realisation Recommendation** — **sequencing: First = Registry Read (S-1/S-2), Second = Diagnostic (TR-1); Deferred = Discover (CF-PFR-2 FR-1..4), Formulate (S-5), write family (governance/WS-S), Exchange-over-network (WS-S); Rejected = AssessTension (ADR-0160 absolute), administrative, store-layer.** **Recommendation (AC-SCD-12): P5-R READY (contract-side complete)** — explicitly conditional: realisation must not commence until WS-S discharges AG-4 and the seven forward gates in §3. Doctrine preservation statement included.
+
+### Aggregate
+
+`WSG-SCD01-ALL_DELIVERABLES.md` regenerated via new `scripts/regen-scd01-aggregate.py` (10/10 byte-verified in order). **sha256 `f433cbdf5769d1d528c65b96abdcaaceb31cb4cbf78c2d4c21e2b93a42a95267`, 58,264 bytes.**
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** No Lattice code written, moved or deleted; no listener, endpoint, service, transport or trust implementation exists (AC-SCD-9 trivially and permanently preserved). AG-4, WS-S ownership, governance routing, CF-PFR-2 and ADR-0160 preserved without exception. Awaiting Authority disposition of SCD-D1..D10; on receipt, header status lines only, then aggregate regen and receipt record. Candidate next activity after disposition: remaining Tranche-17 WS-G backlog (P3 Operator Surface Completion, P4 Iceberg Preservation, Understanding Tension Derivation Surface, DP-1..DP-6); **SERVICE-CONTRACT-REALISATION-01 remains blocked until WS-S trust fabric exists**.
+
+---
+
+## §50 — AUTHORITY-ECOS-F-17-WS-G-SERVICE-CONTRACT-DESIGN-01-DISPOSITION-01 — Receipt Record
+
+**Disposition received:** AUTHORITY-ECOS-F-17-WS-G-SERVICE-CONTRACT-DESIGN-01-DISPOSITION-01 — Status: ACCEPTED · CLOSED.
+
+### Disposition determinations received
+
+- **Primary:** P5-D Service Contract Design COMPLETE. Service Realisation Readiness now constrained by Trust, Governance and Transport Realisation — no longer by Contract Design. No further contract-analysis commissions.
+- **CF-1 Registry Read Family** (Resolve/Query/Enumerate): APPROVED · DESIGN COMPLETE — inherits Determinism, Replayability, Revision Disclosure, Fail-Closed Behaviour from RegistryHub doctrine and Registry Resolve realisation.
+- **CF-2 Diagnostic Disclosure Family** (Explain/Trace): APPROVED · DESIGN COMPLETE — particular approval of Mandatory Missing Disclosure, Closed Step Enumeration, Provenance Completeness.
+- **Formulate:** REMAINS DEFERRED (FD-1..FD-4) — Deferred · Owned by Future Contract Design · Not Rejected; Authority expectation Post-WS-S · Post-Trust Fabric · Pre-Service Realisation; future commissions to record where Formulate enters the roadmap.
+- **Cross-runtime:** Chorais↔Lattice integration FIRST-CLASS PROGRAMME CONCERN; WBR-1..WBR-3 binding design doctrine.
+- **Trust seams:** TS-1..TS-4 complete inventory of record; RejectAllAuthenticator/DenyAllAuthorizer the only acceptable pre-WS-S defaults; permissive/pass-through forms rejected under all circumstances; "a trust seam that cannot fail closed shall not exist" entered as permanent programme guidance.
+- **Mesh/Federation:** Mesh Semantics, Federation Semantics, Node Topology recorded as Post-WS-G Concerns; family-aware addressability (`lattice://node/identifier`, `chorais://node/identifier`) PRESERVED · UNDEFINED · NOT AUTHORISED FOR IMPLEMENTATION; transitional principle Contracts → Trust → Services → Mesh; ECOS-I to define mesh/federation/distributed registry after trust completion, Lattice as reference model, Chorais refining/extending; **SCD-PD-9 addendum received** (mesh and distributed-registry deferral; reserved commission AUTHORITY-ECOS-I-MESH-ARCHITECTURE-DESIGN-01).
+- **Acceptance:** AC-SCD-1..12 all PASS. Programme determinations SCD-PD-1..PD-8 (+ PD-9 addendum) entered into record. SCD-PD-6: P5-R READY · AG-4 GATED.
+- **Next authorised activity:** AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-REALISATION-01, scoped to **P3 Operator Surface Completion only**; P5-R remains blocked until WS-S discharges AG-4.
+
+### Receipt actions executed
+
+- SCD-D1..D10 header status lines updated 10/10 to `EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-SERVICE-CONTRACT-DESIGN-01-DISPOSITION-01)`; bodies byte-identical to the execution record.
+- `WSG-SCD01-ALL_DELIVERABLES.md` regenerated via `regen-scd01-aggregate.py` (10/10 byte-verified in order). **sha256 `04fdbce2fb491b79e20050a337225a82b904632c8a1b1332903b749626e074c3`, 58,854 bytes** (prior `f433cbdf…95267`, 58,264 bytes; delta = 590 bytes, header status lines only).
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** SCD-01 (+ A1) COMPLETE · ACCEPTED · CLOSED. Programme record now holds: P5-D complete; CF-1/CF-2 design-approved; WBR-1..3 binding; TS-1..4 defined fail-closed; Formulate deferred-not-rejected; mesh/federation/addressability preserved for ECOS-I; transitional sequence Contracts → Trust → Services → Mesh. Next authorised activity: **AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-REALISATION-01 — P3 Operator Surface Completion only**, per the disposition. Executor standing by for commission or further Authority instruction.
+
+---
+
+## §51 — ECOS-F Workstream Charter Addendum: WS-I Proof of Integration — Receipt Record
+
+**Instrument received:** ECOS-F Workstream Charter Addendum — WS-I Proof of Integration. Status as presented: **Proposed Charter of Record** (Programme: ECOS-F; Tranche: ECOS-F:18, Post WS-S Commencement). Recorded as received; ratification remains an Authority act.
+
+### Charter content of record
+
+- **Positioning:** WS-G Proof Of Usability → WS-S Proof Of Trust → WS-I Proof Of Integration. WS-I defines cooperation between trusted runtimes; consumes WS-G capabilities (RegistryHub, Pathfinder, Synthesis, Synaptic, Tension, Registry Resolve, Service Contracts) and WS-S capabilities (Trust Fabric, Identity, Authentication, Authorisation, RBAC, Governance Stewardship, Federated Trust); creates neither.
+- **Scope owned:** Distributed Registry, Registry Federation, Cross-Node Resolution, Mesh Addressing, Node Discovery, Cross-System Calls/Replay/Verification/Provenance, Mesh Routing, Mesh Governance Consumption. Explicit non-scope: knowledge, relationships, understanding, tension, trust fabric, authentication, authorisation, governance realisation (consumed, not created).
+- **Foundational principle:** Single Runtime → Trusted Runtime → Integrated Runtime (not directly to Distributed Runtime).
+- **Registry Philosophy:** Lattice establishes the first authoritative model of Distributed Registry, Cross-Node Resolution, Registry Federation. **Reference Model Principle:** Lattice = reference implementation. **Chorais Validation Principle:** Chorais = first validation runtime. **Uplift Principle:** Lattice → Chorais Validation → Lattice Refinement cycle; "Design in Lattice. Validate in Chorais. Refine in both. Preserve one coherent ECOS integration model."
+- **Contract/Trust consumption:** WS-I consumes P5-D service contracts and WS-S trust doctrine without redefining Resolve/Query/Enumerate/Explain/Trace semantics or trust doctrine.
+- **Addressability:** requirements stated (Runtime Family, Node Identity, Resolution, Replay, Verification, Federation); `lattice://…` / `chorais://…` examples illustrative only; no syntax approved.
+- **Expected commission series (ECOS-F:18):** DISTRIBUTED-REGISTRY-DESIGN-01 · MESH-ARCHITECTURE-DESIGN-01 · ADDRESSABILITY-DESIGN-01 · CROSS-SYSTEM-CALLS-DESIGN-01.
+
+### Consistency with existing programme records (confirmed)
+
+- Consumes WS-G P5-D outputs (SCD-PD-1..PD-6: CF-1/CF-2 design-approved; WBR-1..3 binding) without redefinition — consistent.
+- Addressability posture matches SCD-PD-9 (PRESERVED · UNDEFINED · NOT AUTHORISED) — consistent; charter likewise approves no syntax.
+- Lattice reference-model / Chorais validation cycle consistent with OSSD cross-runtime determinations and SCD-D8.
+- Foundational sequence (single → trusted → integrated) consistent with SCD disposition transitional principle's first three stages (Contracts → Trust → Services).
+
+### Divergence surfaced to Authority (recorded, not resolved by executor)
+
+**Mesh architecture ownership naming.** SCD-01-DISPOSITION-01 (+ SCD-PD-9 addendum) reserved `AUTHORITY-ECOS-I-MESH-ARCHITECTURE-DESIGN-01` under the **ECOS-I** programme, with the transitional principle stating ECOS-F completes Contracts/Trust/Services for a single-node model and "only then shall ECOS-I define Mesh". The WS-I charter establishes mesh architecture design under **ECOS-F:18 WS-I** via `AUTHORITY-ECOS-F-18-WS-I-MESH-ARCHITECTURE-DESIGN-01`. Sequencing is compatible (post WS-S commencement), but the owning programme and commission identifier differ between the two instruments. Reconciliation (supersession of the ECOS-I reservation, renaming, or continuity mapping) requires an explicit Authority act. Executor holds both records as written until directed.
+
+**Charter status.** Instrument is presented as "Proposed Charter of Record"; executor records it as received-pending-ratification and takes no WS-I action (no WS-I commissions are yet APPROVED FOR EXECUTION, and WS-I work is post-WS-S-commencement by the charter's own positioning).
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** No repository changes; no WS-I work initiated. Active authorised activity remains **AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-REALISATION-01 (P3 Operator Surface Completion only)**. WS-I charter recorded; standing by for ratification, divergence direction, or the next Tranche-17 commission.
+
+---
+
+## §52 — AUTHORITY-ECOS-F-18-WS-I-CHARTER-CLARIFICATION-01 — Receipt Record
+
+**Instrument received:** AUTHORITY-ECOS-F-18-WS-I-CHARTER-CLARIFICATION-01 — WS-I Ownership, Mesh Scope and Future Programme Boundary Clarification. Status as presented: **PROPOSED FOR AUTHORITY RATIFICATION**. Recorded as received.
+
+### Clarification content of record
+
+- **ECOS-I remains Identity & Trust Expansion** (Cross-System Trust Consumption, Provider Identity Alignment, Federated Trust Consumption) for Chorais and future runtime families. Nothing in the WS-I charter supersedes or amends ECOS-I scope.
+- **WS-I is an ECOS-F workstream** whose purpose is a **stable proof-of-concept** Distributed Registry / Mesh / Cross-System Call / Addressability / Integration model sufficient for **Lattice↔Chorais interoperation** — not the final ECOS-wide mesh.
+- **Lattice-First Principle:** first implementation and validation target is the Lattice Runtime, not a runtime-neutral specification; deliverables are Reference Mesh / Distributed Registry / Cross-System Call / Addressability Semantics, Lattice first.
+- **Chorais = Primary Validation Runtime** (Consume · Stress · Validate · Challenge). **Uplift cycle:** Lattice initial design → Chorais validation → Lattice refinement → One Proven Integration Model.
+- **WS-I does not own:** final ECOS mesh specification, ECOS-wide federation model, cross-vendor routing, provider identity model, global interoperability standard. **Mesh standardisation / federated governance / ECOS-wide taxonomy / distributed-registry generalisation** expected in a future **RC Programme** following foundational runtime work.
+- **P5-D ↔ WS-I layering:** P5-D provides Contracts/Transport Definitions/Trust Seams; WS-I provides Routing/Registry Federation/Addressability/Cross-System Cooperation. Complementary; neither supersedes the other.
+- **Addressability:** `lattice://node/identifier` / `chorais://node/identifier` concepts recognised; **No Syntax · No Scheme · No Registry URI Standard** approved; preserved only.
+- **Programme rule entered into record:** "WS-I establishes the first operational proof-of-concept mesh and distributed-registry model inside Lattice and validates it through Chorais. Future mesh standardisation, federation and broader multi-runtime generalisation remain outside WS-I scope and are expected to be addressed in later programme phases."
+- **WS-I ↔ ECOS-I relationship:** WS-I produces the Reference Integration Model → ECOS-I consumes, extends and generalises.
+
+### Divergence resolution status (vs §51 surfaced item)
+
+The §51 divergence (mesh ownership: SCD-PD-9 reserved `AUTHORITY-ECOS-I-MESH-ARCHITECTURE-DESIGN-01` under ECOS-I vs `AUTHORITY-ECOS-F-18-WS-I-MESH-ARCHITECTURE-DESIGN-01` under ECOS-F:18) is **resolved in intent** by this clarification:
+
+- ECOS-I is re-affirmed as Identity & Trust Expansion — **not** a mesh-defining programme.
+- WS-I (ECOS-F:18) owns the first operational mesh/distributed-registry **reference model**.
+- Mesh **standardisation** moves to a future **RC Programme**, beyond both.
+
+**Residual item held for Authority direction:** the SCD-01-DISPOSITION-01 (+ SCD-PD-9) reservation of the commission name `AUTHORITY-ECOS-I-MESH-ARCHITECTURE-DESIGN-01` is not explicitly retired or renamed by this clarification. Executor holds both records as written; a supersession/renaming act (or confirmation that the reservation is absorbed by the WS-I charter series + future RC Programme) remains open. No executor reconciliation performed.
+
+### Consistency confirmed
+
+- Lattice-first / Chorais-validation / uplift cycle: consistent with the WS-I charter, OSSD cross-runtime determinations and SCD-D8.
+- P5-D ↔ WS-I complementary layering: consistent with SCD-PD-1..PD-6 (P5-D complete, contracts binding, semantics not redefined by consumers).
+- Addressability posture: consistent with SCD-PD-9 and the WS-I charter (preserved, undefined, not authorised).
+- Foundational sequence (single → trusted → integrated) and post-WS-S-commencement positioning: unchanged.
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** No repository changes; no WS-I work initiated (charter + clarification both pending Authority ratification; WS-I is post-WS-S-commencement by its own positioning). Active authorised activity remains **AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-REALISATION-01 (P3 Operator Surface Completion only)**. Standing by for ratification, the residual reservation direction, or the next Tranche-17 commission.
+
+---
+
+## §53 — Mesh Commission Reservation Resolution — Authority Direction Record
+
+**Direction received:** Resolve the SCD-01 mesh reservation to the WS-I charter series, with mesh standardisation reserved to the RC Programme.
+
+### Resolution entered into record
+
+- The commission reservation `AUTHORITY-ECOS-I-MESH-ARCHITECTURE-DESIGN-01` (created by AUTHORITY-ECOS-F-17-WS-G-SERVICE-CONTRACT-DESIGN-01-DISPOSITION-01 + SCD-PD-9 addendum) is **superseded**: mesh architecture design is owned by the WS-I charter series commission **`AUTHORITY-ECOS-F-18-WS-I-MESH-ARCHITECTURE-DESIGN-01`** (ECOS-F:18, WS-I Proof of Integration) — the identifier as named in the WS-I charter; the Authority's shorthand "ECOS-F-WS-I-MESH-ARCHITECTURE-DESIGN-01" is recorded as referring to this charter-series commission.
+- **Mesh standardisation, federated mesh governance, ECOS-wide mesh taxonomy and distributed-registry generalisation** are reserved to the future **RC Programme**, per AUTHORITY-ECOS-F-18-WS-I-CHARTER-CLARIFICATION-01.
+- ECOS-I remains **Identity & Trust Expansion** for Chorais and future runtime families; it holds no mesh-defining commission and consumes/extends/generalises the WS-I reference integration model.
+
+### Effect
+
+- The §51 divergence and §52 residual item are **closed**. Programme record is now unambiguous: mesh model ownership = WS-I (ECOS-F:18); mesh standardisation = RC Programme; ECOS-I = identity/trust expansion.
+- No SCD deliverable bodies are affected (the reservation was carried in Authority dispositions and session-log records, not in SCD-D1..D10); no file or repository changes required.
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** Active authorised activity remains **AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-REALISATION-01 (P3 Operator Surface Completion only)**. WS-I charter and clarification remain recorded pending Authority ratification. Standing by.
+
+---
+
+## §54 — WS-I Charter Ratification + P3 Commission Authorisation — Receipt Record
+
+**Instrument 1 — AUTHORITY-ECOS-F-18-WS-I-CHARTER-RATIFICATION-01** (Status: RATIFIED · IN FORCE):
+- WS-I Charter + AUTHORITY-ECOS-F-18-WS-I-CHARTER-CLARIFICATION-01 both RATIFIED. Programme rule in permanent record: "WS-I establishes the first proven integration model. Chorais validates that model. RC standardises that model."
+- Ownership triangle of record: WS-G = capability/runtime/contracts; WS-S = trust/identity/authn/authz/governance stewardship; WS-I = integration/distributed registry/federation/mesh routing/cross-system calls/replay/verification. ECOS-I remains Identity & Trust Expansion — unchanged.
+- Mesh ownership: `AUTHORITY-ECOS-I-MESH-ARCHITECTURE-DESIGN-01` supersession **confirmed by ratification** (§53 direction now ratified lineage): `AUTHORITY-ECOS-F-18-WS-I-MESH-ARCHITECTURE-DESIGN-01` is the authoritative commission lineage.
+- Uplift cycle (Lattice design → Chorais validation → Lattice refinement) ratified as governing integration cycle. RC Programme reserved: mesh standardisation, ECOS-wide federation, cross-runtime taxonomy, distributed-registry generalisation, cross-system mesh governance — after WS-I completion.
+- Addressability: `lattice://node/identifier` / `chorais://node/identifier` PRESERVED · UNDEFINED · NOT AUTHORISED FOR IMPLEMENTATION until WS-I design commissions.
+
+**Instrument 2 — AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-REALISATION-01** (Status: APPROVED FOR EXECUTION):
+- P3 Operator Surface Completion Programme — strictly P3-scoped; no service, transport or trust-realisation authority. Explicit exclusions: listeners/endpoints/REST/RPC/gRPC/network services/transport instantiation/trust-seam implementation/authn/authz (P5-R/WS-S/WS-I concerns).
+- Work items P3-1..P3-8: RegistryHub surface review/completion; Pathfinder (preserve Discovery Influence NOT ESTABLISHED); Synthesis (replay visibility, input disclosure, formation transparency); Synaptic (provenance/lineage visibility); Tension (advisory-only preserved, no new decision pathways); CLI/SDK parity; surface consistency under CF-WSG-4/CF-WSG-5; Chorais consumption readiness (usability review only).
+- Required deliverables P3-D1..D10; acceptance tests P3T-1..10; release gates P3-G1..5. Architectural constraints: no modification of P5-D contracts, trust seams, WS-S ownership, discovery doctrine, tension doctrine, RegistryHub semantics without explicit Authority act.
+- Closure objective: P3 COMPLETE; active WS-G backlog reduces to P4 Iceberg Preservation, Understanding Tension Derivation Surface, DP-1..DP-6 prior to WS-S commencement in ECOS-F:18.
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** Executor proceeding to P3 execution: grounding pass over Lattice CLI/SDK surfaces, then P3-D1..D10. Any gap closure that requires code changes in lattice will be assessed against the architectural constraints before implementation; design-only improvements recorded first, code changes only where explicitly within P3 authority.
+
+---
+
+## §55 — AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-REALISATION-01 — Execution Record
+
+**Commission executed:** P3 Operator Surface Completion (P3-1..P3-8). Deliverables P3-D1..D10 written to the Tranche-17 record directory; aggregate regenerated and byte-verified.
+
+### Grounding (implementation repository, lattice)
+
+- Inventoried every SDK-exported operation (`sdk/*.go`) and every command surface of record (`cmd/lattice` domain surfaces: `registry`, `pathfinder`, `synaptic`, `synthesis`; base-plane verbs; `cmd/lattice-exchange`).
+- Confirmed RegistryHub read family complete on both surfaces (Resolve/Query/Enumerate/Search/Validate/Audit/Reconcile/Export/Families + ResolveRevision/ResolveLineage).
+- Confirmed justified CLI-only postures: governed write planes (registry mutate, synaptic relate, lifecycle stewardship verbs — SDK-C2/AC-SDK-R7); pathfinder discovery execution (materialisation act producing FD-DISCOVERY-RESULT-RECORDS; SDK consumes via Explain); differential harness (operator-operated comparator instrument).
+
+### Gap closures realised (P3-2/P3-4/P3-6 — the only code changes; lattice only)
+
+- **`sdk/synaptic.go`** (new): read-plane SDK closure — mirror types (`Locator`, `Designation`, `Reference`, `Relationship` with all sixteen FA-RELATIONSHIP contract fields, `RelationshipTraceStep`, `RelationshipTraceResult`) and three Session operations: `RelationshipContradictions(withImpact)`, `RelationshipExplain(id)`, `RelationshipTrace(id)`. Governed write plane (relate) remains CLI stewardship surface only.
+- **`sdk/pathfinder.go`** (new): read-plane SDK closure — `Pathfinder` facade (`Session.Pathfinder()` hosting the visibility session of record) with `Collections()`, `Traverse()`, `Explore()`, `SurveyRelationships()`, `Explain()`; full disclosure carriers (hops, discards, denials, uncharted, depth defaulting, shown/total deltas, ExplainSession). Discovery doctrine preserved: Discovery Influence NOT ESTABLISHED.
+- **`sdk/synaptic_test.go`**, **`sdk/pathfinder_test.go`** (new): eight CLI-parity acceptance tests executed against the real built binaries over shared estates, including dark cases on both surfaces for every closed family.
+
+### Validation of record
+
+- `go build ./...` clean; `go vet ./sdk/` clean.
+- `go test ./sdk/` — 52/52 test cases passing (`ok github.com/chorais/lattice/sdk`), including the eight new parity tests and the full pre-existing SDK corpus (no regressions).
+- Evidence excerpts recorded in P3-D9 §3–§5.
+
+### Deliverables of record
+
+P3-D1 RegistryHub Surface Assessment · P3-D2 Pathfinder Surface Assessment · P3-D3 Synthesis Surface Assessment · P3-D4 Synaptic Surface Assessment · P3-D5 Tension Surface Assessment · P3-D6 CLI/SDK Parity Review (full parity matrix, eight closures) · P3-D7 Surface Consistency Matrix · P3-D8 Gap Closure Realisation Report (incl. two recommendations routed to the Authority: synthesis formation-act SDK mirror; standalone tension SDK surface — both disclosed justified deferrals) · P3-D9 Evidence Corpus · P3-D10 Acceptance Report (P3T-1..10 PASS, P3-G1..5 DISCHARGED, architectural constraints held).
+
+### Aggregate
+
+- Regenerated via `scripts/regen-p3real01-aggregate.py` (new, byte-verify pattern of record) from **chorais root**.
+- `WSG-P3REAL01-ALL_DELIVERABLES.md`: **OK: 10 deliverables byte-verified in order · aggregate bytes: 42296 · sha256: aed75ca11a1b03f636ac015e0ae62339a09beab8a935376302017d9718613404**
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** All P3T acceptance tests self-assessed PASS; all release gates discharged; no architectural constraint violated (zero listeners/endpoints/transport/trust-seam/authn/authz/P5-R work). Awaiting Authority disposition of AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-REALISATION-01. On receipt: header status lines only, regen, receipt record.
+## §56 — AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-REALISATION-01-DISPOSITION-01 receipt (2026-12-11)
+
+**Instrument:** AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-REALISATION-01-DISPOSITION-01 — **Status: ACCEPTED · CLOSED.** The Authority reviewed P3-D1..P3-D10 and WSG-P3REAL01-ALL_DELIVERABLES.md and finds the commission complete and within scope. No separate disposition file was created — the instrument arrived inline (§45/§48 precedent); this section is the record of receipt.
+
+### Determinations received
+
+- **Primary:** P3 Operator Surface Completion **COMPLETE** — all commissioned objectives discharged **without amendment** to Trust, Governance, Transport, Service Realisation, or P5-R scope.
+- **P3-D1 ACCEPTED:** RegistryHub Operator Surfaces COMPLETE with no additional parity work required — Resolve, Query, Enumerate, Validate, Audit, Reconcile, Export remain fully surfaced and accepted.
+- **P3-D2 ACCEPTED:** the five Pathfinder SDK parity gaps closed (Collections, Traverse, Explore, SurveyRelationships, Explain); Discovery doctrine preserved — **Discovery Influence NOT ESTABLISHED reaffirmed without amendment or qualification**.
+- **P3-D3 ACCEPTED:** Understand possesses parity; Run / Compare / Explain / Refresh SDK mirrors justifiably deferred as formation-act surfaces (not a parity failure); **Formulate Family remains deferred under SCD-PD-7**.
+- **P3-D4 ACCEPTED:** Synaptic read-plane parity gaps closed (RelationshipContradictions, RelationshipExplain, RelationshipTrace); Relationship Stewardship, Provenance, Lineage, Contradiction Visibility preserved in full; **relate remains CLI-only** as a governed write-plane operation.
+- **P3-D5 ACCEPTED:** Tension Surfaces COMPLETE under current doctrine; **Tension Advisory Only** reaffirmed; standalone SDK assessment surface deferred pending future Understanding Tension work.
+- **P3-D6 ACCEPTED:** **Zero Silent Gaps** entered as the parity finding of record — every remaining asymmetry is Disclosed · Justified · Doctrinally Grounded, not accidental.
+- **P3-D7 ACCEPTED:** Naming, Diagnostics, Replay Vocabulary, Traceability all CONSISTENT, with only the disclosed accepted variations noted in the report.
+- **P3T-1..10:** all PASS. **P3-G1..G5:** all DISCHARGED.
+- **Architectural boundary review:** no evidence of P5-R realisation, listener, endpoint, transport, trust implementation, or governance modification within commission scope. All boundaries preserved.
+- **Programme determinations P3-PD-1..PD-5:** Operator Surface Completion REALISED; CLI/SDK Surface Parity COMPLETE; Discovery Doctrine PRESERVED; Relationship Stewardship Visibility COMPLETE; Tension Advisory Doctrine PRESERVED.
+- **Routed recommendations (Deferred · Not Rejected · Future Authority Consideration Required):** Synthesis Formation-Act SDK Surface; Standalone Tension SDK Surface. Receipt of these recommendations does not affect acceptance and no implementation is authorised without a new commission.
+- **Resulting WS-G state:** RegistryHub Phase-1 COMPLETE · Pathfinder COMPLETE · Synthesis COMPLETE · Synaptic COMPLETE · Tension Primitive COMPLETE · Relationship Tension COMPLETE · P3 Operator Surfaces COMPLETE.
+- **Remaining WS-G backlog of record:** P4 Iceberg Preservation Package; Understanding Tension Derivation Surface; DP-1..DP-6 Documentation Obligations — prior to WS-S commencement in ECOS-F:18.
+- **Next logical ECOS-F commission named by the disposition:** AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-DESIGN-01 (Preservation Stewardship, Retention, Historical Reconstruction, Archive Semantics, Replay Preservation — P4 foundation, design before realisation).
+
+### Record updates executed
+
+- P3-D1..D10 header status lines updated to `Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-REALISATION-01-DISPOSITION-01)`; bodies byte-identical to the execution record (10/10, python-verified single-occurrence replacement per file).
+- `WSG-P3REAL01-ALL_DELIVERABLES.md` regenerated via `scripts/regen-p3real01-aggregate.py` from **chorais root**, byte-verified in order (10/10). **sha256 `b7a495a216ce45950f4bc8c3734ec189fa3316639a19c0cc337f928aee157956`, 43,036 bytes** (previous sha `aed75ca1…18613404`, 42,296 bytes; delta = the ten header status lines only).
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-REALISATION-01 is **ACCEPTED · CLOSED**. Programme state of record: P3 Operator Surface Completion REALISED with zero silent gaps; all accepted runtime capabilities now possess complete, traceable, fail-closed operator surfaces with SDK parity demonstrated or explicitly justified. The two routed recommendations are Deferred · Not Rejected · Future Authority Consideration Required — no self-execution. The executor awaits the next Authority instrument (the disposition names AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-DESIGN-01 as the next logical commission).
+## §57 — AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-DESIGN-01 — Execution Record
+
+**Commission:** AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-DESIGN-01 (+ Addendum A1) — P4 Iceberg Preservation Package: Preservation Stewardship design, retention, rehydration and historical reconstruction assessment. **Status: EXECUTED — AWAITING AUTHORITY DISPOSITION.**
+
+### Execution performed
+
+- **Grounding (read-only):** accepted stewardship chain of record (DESIGN-03-DISPOSITION-01 §5 / DESIGN-05-DISPOSITION-01 §7: Lattice = Persistence → Iceberg = Preservation); Iceberg owned vocabulary of record (service-nomenclature: Snapshots, Archives, Backups, Recovery, Rehydration, Retention, Dark Tier, Preservation Catalogues); Registry Resolve determinations RR-PD-1..PD-10; realised runtime machinery inventoried (`internal/registry` spine + `ResolveRevision`/`ResolveLineage`; DEL-3 terminal retirement / DEL-4 tombstone chain-identity binding in `cmd/lattice/lifecycle.go`; `internal/understandingevent` replay machinery — ReplayLoad/Reconstruct, non-empty replay-metadata carriage, RAT-B2-F-1 explicit corruption failure; store layers fs/sqlite/postgres; envelope serialisation). No lattice code was modified by this commission.
+- **Deliverables produced (11/11):** IPD-D1 Preservation Taxonomy (classes A–F, statuses Preserve Forever/Conditioned/Temporarily/Not Preserved, readiness matrix) · IPD-D2 Archival Trigger Assessment (authoritative trigger set T1..T6 mapped to ATP-1..6, precedence T1>T2>T3>T4>T5>T6, deterministic conflict resolution with fail-closed on ill-formed resolution, escalation rules) · IPD-D3 Archival Policy Model (PL-0..PL-3 incl. Dark Tier, per-class entry/transition postures, Preservation Catalogue preserve-forever, chain-disclosure over duplication) · IPD-D4 Rehydration Model (Rehydrate() contract, five explicit fail-closed outcomes, four states with Reference→Replay→Reconstruct→Restore discipline, RH-1..RH-5) · IPD-D5 Historical Reconstruction Model (chain-disclosure-based reconstruction for Registry/Relationship/Understanding/Governance; RP obligations per domain) · IPD-D6 Current vs Historical Truth (determinations PD-IPD-6a..6e; "retirement deletes nothing; it closes") · IPD-D7 Replay Preservation Assessment (RP-1..RP-4 ladder; Registry/Synthesis RP-1 perpetual, Tension RP-2, mesh floor DR-3) · IPD-D8 Preservation Scope Matrix ("preservation follows consequence"; stateless read plane, Discovery and Tension doctrines preserved) · IPD-D9 Distributed Registry Preservation Requirements (DR-1..DR-10 as the WS-I preservation floor; no mesh behaviour defined) · IPD-D10 Iceberg Security and WS-S Requirements (ISR-1..ISR-5 assessed and reserved for WS-S; nothing realised) · IPD-D11 Implementation Readiness Assessment (IPT-1..10 PASS, AC-IPD-1..15 PASS, future realisation gates IP-G1..G7 with evidence requirements, recommendation: implementation-ready).
+- **Doctrine integrity:** no amendment to Registry Resolve, Relationship Stewardship, Tension, Discovery, Trust Ownership or WS-I Ownership. Discovery Influence remains NOT ESTABLISHED; Tension remains advisory-only; SP-2 stateless read plane preserved (read-plane traffic not a preservation artefact); explicit non-goals honoured (no archival/encryption/retention-engine/storage implementation).
+- **Aggregate:** regenerated via `scripts/regen-ipd01-aggregate.py` (new, byte-verify pattern of record) from **chorais root**: `WSG-IPD01-ALL_DELIVERABLES.md` — **OK: 11 deliverables byte-verified in order · aggregate bytes: 59818 · sha256: 9185c7e4848b228afd0085bd0f3d944f5e83f9206709ebbd6fc8f4587024da2d**.
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** Design-only execution; zero implementation authority exercised; no listeners, endpoints, storage layers, retention engines or trust realisation created. Implementation-ready determination is the executor's self-assessment; acceptance authority remains with the Authority. Awaiting disposition of AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-DESIGN-01. On receipt: header status lines only, regen, receipt record.
+## §58 — AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-DESIGN-01-DISPOSITION-01 receipt (2026-12-11)
+
+**Instrument:** AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-DESIGN-01-DISPOSITION-01 — **Status: ACCEPTED · CLOSED.** The Authority reviewed IPD-D1..IPD-D11 and finds the commission complete. The instrument arrived inline (§45/§56 precedent); no separate disposition file was created — this section is the record of receipt.
+
+### Determinations received
+
+- **Primary:** Iceberg Preservation Stewardship **DEFINED**; Iceberg Preservation Model **IMPLEMENTATION READY**, subject to the implementation gates established in the design package (IP-G1..G7).
+- **Iceberg formally recognised** as the preservation stewardship service of the ECOS runtime — DEFINED · ACCEPTED. Responsibilities of record: Retention, Archival, Rehydration, Historical Reconstruction, Replay Preservation, Preservation Classification.
+- **Preservation Taxonomy ACCEPTED** (IPD-PD-2): the classification system is authoritative for Authority Acts, ADRs, Determinations, Runtime Records, Evidence Artefacts and Derived Artefacts; future preservation work inherits those classifications.
+- **Archival Trigger Hierarchy ACCEPTED** (IPD-PD-3): ATP-1..ATP-6 with precedence ATP-1 > ATP-2 > ATP-3 > ATP-4 > ATP-5 > ATP-6; archival precedence shall be **deterministic and replayable**.
+- **Rehydration Model ACCEPTED** (IPD-PD-4): RH-1..RH-5 as the official Iceberg rehydration model.
+- **Historical Truth Determination:** Current/Historical/Superseded/Retired truth RECONCILED (IPD-PD-6). Enduring programme statements entered: **"Retirement deletes nothing. Retirement closes."** and **historical truth shall be disclosed but shall not be served as current truth.**
+- **Replay Preservation Framework ACCEPTED:** RP-1..RP-4 with the enduring determination — Registry Replay **Perpetual**; Understanding Replay **Perpetual**; Tension Replay **Preserved** — as specified by the accepted replay ladder.
+- **Distributed Registry Determination:** DR-1..DR-10 accepted as preservation requirements for future integration work (IPD-PD-7); **WS-I shall consume these requirements** when defining Distributed Registry, Registry Federation, Cross-Node Resolution and Mesh Semantics. No mesh behaviour authorised by this disposition.
+- **WS-S Handoff Determination:** ISR-1..ISR-5 accepted as the preservation-security requirements handoff (IPD-PD-8 — ROUTED TO WS-S); Encryption, Key Management, Protected Retention, Historical Access Control and Auditability remain WS-S responsibilities — PRESERVED · ROUTED · NOT REALISED.
+- **AC-IPD-1..15:** all PASS. **IPT-1..IPT-10:** all PASS.
+- **Implementation Readiness:** IP-G1..G7 accepted as the future implementation gate framework; **AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-REALISATION-01 is now an admissible future commission** (admissibility recorded; not self-authorised).
+- **Programme determinations IPD-PD-1..PD-8 entered into programme record.**
+- **Programme state of record:** RegistryHub, Pathfinder, Synthesis, Synaptic, Relationship Stewardship, Tension Primitive, Relationship Tension, Registry Resolve, P3 Operator Surfaces — COMPLETE; Iceberg Preservation Model — DEFINED.
+- **Remaining WS-G backlog:** Understanding Tension Derivation Surface and DP-1..DP-6 Documentation Preservation Obligations **only**.
+- **Strategic determination:** Capability, Contracts, Operator Surfaces and Preservation Model are now established — materially completing the foundational runtime shape required before WS-S and WS-I progress further. Enduring determination: future runtime, trust and integration work **shall consume the Iceberg model** rather than define preservation semantics independently.
+
+### Record updates executed
+
+- IPD-D1..D11 header status lines updated to `Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-DESIGN-01-DISPOSITION-01)`; bodies byte-identical to the execution record (11/11, python-verified single-occurrence replacement per file).
+- `WSG-IPD01-ALL_DELIVERABLES.md` regenerated via `scripts/regen-ipd01-aggregate.py` from **chorais root**, byte-verified in order (11/11). **sha256 `07a62156d77e51fb86c953c5e358174abae4f512ab911afafea4e34f55e9cbd0`, 60,511 bytes** (previous sha `9185c7e4…024da2d`, 59,818 bytes; delta = the eleven header status lines only).
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-DESIGN-01 is **ACCEPTED · CLOSED**. Programme state of record: Iceberg Preservation Stewardship DEFINED · ACCEPTED · IMPLEMENTATION READY; the foundational runtime shape (capability, contracts, operator surfaces, preservation model) is complete prior to WS-S/WS-I progression. Realisation commission AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-REALISATION-01 is admissible but not self-authorised. Remaining WS-G backlog of record: Understanding Tension Derivation Surface; DP-1..DP-6. The executor awaits the next Authority instrument.
+
+## §59 — AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-REALISATION-01 — Execution Record
+
+**Commission:** AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-REALISATION-01 (+ Addendum A1) — Iceberg Preservation Stewardship Realisation: retention, archival, rehydration, replay preservation and historical reconstruction realised as operational Go code, with the WS-S security integration points as fail-closed placeholders. **Status: EXECUTED — AWAITING AUTHORITY DISPOSITION.**
+
+### Execution performed
+
+- **Binding inputs honoured without amendment:** IPD-PD-1..PD-8; DR-1..DR-10; ISR-1..ISR-5; RP-1..RP-4; RH-1..RH-5; PL-0..PL-3; ATP-1..ATP-6; IRT-1..IRT-32; IP-G1..G9 (+A1 IP-G8/G9); AC-IPR-16..20. Explicit non-goals honoured: no encryption, no keys, no secrets, no authentication/authorisation, no federation, no mesh routing, no distributed-registry runtime, no listeners/sockets/transport (single runtime, single node).
+- **Realised code (new package `internal/iceberg/`, ten source files, ~2,530 lines):** `doc.go` (AG-4 posture) · `taxonomy.go` (Classes A–F, nine artefact kinds, fail-closed ProfileOf, PL-0..PL-3, RH-1..5, RP-1..4, four StateKinds) · `trigger.go` (T1..T6 with lawful direction vocabularies, mandatory precedence metadata, pure deterministic `ResolveTriggers` with eight-stage fail-closed validation order; composition semantics — T2 hold suppresses T5/T6 without level change, T1 overrides all, T3/T4 force the PL-2 retired floor, T6 expiry lawful only per class: F→PL-0, E→PL-2, A–D refused) · `policy.go` (pure `Apply` decision engine: de-escalation lawful only via T1/T2 plus the disclosed doctrine-grounded Class F taxonomy-floor carve-out; retired floor "retirement deletes nothing") · `catalogue.go` (Preservation Catalogue: full transition lineage with inputs/winner/outcome/reason, fail-closed ET1 admission, duplicate-identity refusal, `RebuildCustody` fail-closed divergence check, wire-grade canonical JSON export) · `rehydrate.go` (`Rehydrate` RH-1..RH-5 with five-outcome model REHYDRATED/PARTIAL/DENIED/UNRECOVERABLE/INVALID, four states, entitlement + fail-closed access gates, SHA-256 integrity precheck → UNRECOVERABLE on corruption, retired-chain denial "retirement closes"; governed `Restore` denied on terminality at both catalogue and registry surfaces) · `replay.go` (`VerifyRegistryReplay` fingerprint equivalence incl. dark identifiers; `VerifyUnderstandingReplay` double-Reconstruct DeepEqual) · `hooks.go` (AccessHook/DenyAllHistoricalAccess, EncryptionHook/NoEncryptionHook, RetentionHook/NoRetentionDowngrade, AuditSink/MemoryAuditSink — all fail-closed, ISR-cited refusals) · `service.go` (composition root; seams mandatory in every Service) · `readiness.go` (read-only live `ReadinessReport` across DR-1..DR-10 with computed evidence).
+- **Test battery (new, 32 test functions, ~1,100 lines):** `iceberg_test.go` IRT-1..20, `trigger_test.go` IRT-21..32; IRT-19 exercised jointly with IRT-8/11/12 (in-test annotations). Fixtures consumed byte-stable read-only; registry Create/Update/Remove and the full exported understandingevent construction floor exercised so tests run on the same doctrine surfaces as production.
+- **Verification runs:** `go build ./...` clean; `go vet ./internal/iceberg/...` clean; `go test ./internal/iceberg/...` ok (32/32); `go test ./internal/... ./sdk/...` ok across all packages (sdk 52/52 pre-existing tests undisturbed). **IRT-1..IRT-32 all PASS · IP-G1..G9 discharged (executor self-assessment; acceptance authority remains with the Authority).**
+- **Execution-time conformance corrections (disclosed in IR-D3 §2.2, IR-D7 §2.3, IR-D10 §4, IR-D11 §6):** (1) IRT-14 exposed the `Apply` de-escalation guard denying the doctrine-lawful Class F PL-1→PL-0 T6 window-expiry descent; fixed at the model root with a scoped carve-out (T6 ∧ Class F ∧ PL-1 → PL-0), grounded verbatim in IPD-D3 §3 — doctrine right, implementation narrower than doctrine. (2) IRT-15 exposed that `Restore` and the DR-6/DR-7 readiness probes consulted only catalogue-lifecycle terminality; both now also honour registry-posture terminality (DEL-4 tombstone binding) via a `terminalChain` gate. Neither correction amends doctrine, semantics or accepted determinations; no production file outside `internal/iceberg/` was modified.
+- **Deliverables produced (11/11):** IR-D1 Preservation Catalogue Realisation · IR-D2 Trigger Engine Realisation · IR-D3 Archival Policy Realisation · IR-D4 Rehydration Realisation · IR-D5 Historical Reconstruction Realisation · IR-D6 Replay Preservation Realisation · IR-D7 Current vs Historical Truth Verification · IR-D8 Distributed Registry Readiness Evidence · IR-D9 Security Integration Readiness · IR-D10 Acceptance Report · IR-D11 Evidence Corpus. Header line-3 status of each: `Status: EXECUTED — AWAITING AUTHORITY DISPOSITION`.
+- **Doctrine integrity:** Registry Resolve, Current Truth, Relationship Stewardship, Discovery (Influence NOT ESTABLISHED), Tension (advisory-only), Trust Ownership and WS-I Ownership all consumed unamended. `lattice://node/identifier`-style addressing remains PRESERVED · UNDEFINED · NOT AUTHORISED FOR IMPLEMENTATION. SHA-256 appears solely as integrity digests (defensible under IPD-D10); IRT-17/IRT-18 structurally prove zero cryptography/network surface.
+- **Aggregate:** regenerated via `scripts/regen-ir01-aggregate.py` (new, byte-verify pattern of record) from **chorais root**: `WSG-IR01-ALL_DELIVERABLES.md` — **OK: 11 deliverables byte-verified in order · aggregate bytes: 65399 · sha256: d0ab816cdc3c29e491a09b41e32f845096ac3a5cf1001760ec5dbb8aceaa1f74**.
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** Realisation executed strictly within commission scope; the working tree also retains the uncommitted P3-era SDK additions (`sdk/synaptic.go`, `sdk/pathfinder.go` + tests) — untouched. Iceberg Preservation Stewardship now stands DEFINED · ACCEPTED · REALISED (executor posture) pending the Authority's acceptance of IRT-1..IRT-32 and IP-G1..G9. Awaiting disposition of AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-REALISATION-01. On receipt: header status lines only, regen, receipt record.
+
+## §60 — AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-REALISATION-01-DISPOSITION-01 receipt (2026-12-11)
+
+**Instrument:** AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-REALISATION-01-DISPOSITION-01 — **Status: ACCEPTED · CLOSED.** The Authority reviewed IR-D1..IR-D11 and WSG-IR01-ALL_DELIVERABLES.md and finds the commission complete and within scope. The instrument arrived inline (§45/§56/§58 precedent); no separate disposition file was created — this section is the record of receipt.
+
+### Determinations received
+
+- **Primary:** Iceberg Preservation Stewardship **REALISED** — status of record **DEFINED · ACCEPTED · REALISED · ACCEPTED**. Iceberg is now recognised as the preservation stewardship layer of the ECOS runtime.
+- **Catalogue Determination:** Preservation Catalogue realisation ACCEPTED, tracking class, policy level, trigger, transition history, rehydration entitlements and replay obligations per artefact; catalogue reconstruction and custody validation accepted as realised capabilities.
+- **Trigger Engine Determination:** T1..T6 resolution accepted as implemented; the hierarchy T1 > T2 > T3 > T4 > T5 > T6 is now **operationally enforced rather than solely documented**; the engine accepted as Deterministic · Replayable · Fail Closed.
+- **Rehydration Determination:** RH-1..RH-5 accepted as realised capabilities; **REHYDRATED / PARTIAL / DENIED / UNRECOVERABLE / INVALID** accepted as the outcome model of record.
+- **Historical Truth Determination:** PD-IPD-6a..6e implementation accepted. Enduring programme statement entered: **"Historical truth is preserved forever and disclosed explicitly. Current truth alone is served as current truth."** Reaffirmed: **"Retirement deletes nothing. Retirement closes."**
+- **Replay Determination:** RP-1..RP-4 implementation accepted with the variance requirement **NONE** for replay-capable artefacts. Enduring runtime obligations recorded: **Registry Replay PERPETUAL · Understanding Replay PERPETUAL.**
+- **Security Boundary Determination:** ISR-1..ISR-5 remain **PRESERVED · ROUTED · NOT REALISED**; the fail-closed placeholders (DenyAllHistoricalAccess, NoEncryptionHook, NoRetentionDowngrade, MemoryAuditSink) accepted as acceptable pre-WS-S seam implementations.
+- **Acceptance Tests:** IRT-1..IRT-32 all **PASS** (incl. IRT-19 via the jointly-annotated IRT-8/11/12 assertions).
+- **Release Gates:** IP-G1..G9 (incl. Addendum A1 IP-G8/G9) all **DISCHARGED**.
+- **Additional programme determinations:** **IPD-PD-9** "Preservation follows consequence" (preservation burden proportional to consequences imposed upon truth, governance, replay, lineage or authority) and **IPD-PD-10** "Historical truth is preserved forever. Current truth is served." (preservation obligations and runtime resolution obligations distinct but consistent) — entered into programme record.
+- **Residual risks (accepted, non-blocking):** FC-IPD-1 Dark Tier Semantics (future concern, WS-S-dependent), FC-IPD-2 Long-Term Key Stewardship (WS-S scope), FC-IPD-3 Distributed Preservation (owned by WS-I), FC-IPD-4 Addressability Preservation.
+- **Future Concern Registry Allocation:** FUTURE-IPD-001..006 directed to be recorded under `.fugue/future` — 001 Dark Tier Semantics (WS-S), 002 Long-Term Key Stewardship (WS-S), 003 Distributed Preservation (WS-I), 004 Cross-Node Rehydration (WS-I), 005 Addressability Preservation Model (WS-I), 006 Federated Preservation Governance (RC Programme).
+- **Programme state of record:** RegistryHub, Pathfinder, Synthesis, Synaptic, Relationship Stewardship, Tension Primitive, Relationship Tension, Operator Surfaces, Iceberg Preservation Stewardship — all **COMPLETE**.
+- **Remaining WS-G backlog:** Understanding Tension Derivation Surface and DP-1..DP-6 Documentation Preservation Obligations **only**.
+- **Final programme determination:** Iceberg Preservation Stewardship is now realised; preservation, archival, replay, rehydration and historical reconstruction are operational runtime capabilities, and future trust, integration and federation work **shall consume this preservation model rather than redefine it**.
+
+### Record updates executed
+
+- IR-D1..IR-D11 header status lines updated to `Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-REALISATION-01-DISPOSITION-01)`; bodies byte-identical to the execution record (11/11, python-verified single-occurrence replacement per file).
+- `WSG-IR01-ALL_DELIVERABLES.md` regenerated via `scripts/regen-ir01-aggregate.py` from **chorais root**, byte-verified in order (11/11). **sha256 `126924a902398b48d5adb5273ff4e92c6a3f2dcbe3f178177f77772a13344433`, 66,147 bytes** (previous sha `d0ab816c…aa1f74`, 65,399 bytes; delta = the eleven header status lines only).
+- Future Concern Registry recorded at `.fugue/future/ecos/FUTURE-IPD-iceberg-concerns.md` — executor transcription of the Authority's allocation (FUTURE-IPD-001..006 with consumers of record, FC-IPD-1..4 provenance, IPD-PD-9/PD-10 and enduring statements carried). Recorded as the Authority's accepted risks for later programme consumption; no consumption, commission or tranche created by the record.
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-REALISATION-01 is **COMPLETE · ACCEPTED · CLOSED**. Iceberg Preservation Stewardship stands **REALISED · ACCEPTED** as the final foundational runtime stewardship service: the complete WS-G stewardship estate (RegistryHub, Pathfinder, Synthesis, Synaptic, Relationship Stewardship, Tension Primitive, Relationship Tension, Operator Surfaces, Iceberg) is COMPLETE. Remaining WS-G backlog of record: Understanding Tension Derivation Surface; DP-1..DP-6 — ahead of WS-S commencement in ECOS-F:18. WS-S and WS-I shall consume the realised preservation model (IPD-PD-1..PD-10; DR-1..DR-10; ISR-1..ISR-5; RP-1..RP-4) rather than redefine preservation semantics. The executor awaits the next Authority instrument.
+
+## §61 — AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01 — Execution Record
+
+**Commission:** AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01 (+ Addendum A1) — Understanding Tension Derivation Surface Realisation: the final unrealised derivation surface of the accepted Tension doctrine realised as operational Go code, deriving advisory, replayable, reconstructable, non-authoritative tension from divergence of record between understandings. **Status: EXECUTED — AWAITING AUTHORITY DISPOSITION.**
+
+### Execution performed
+
+- **Binding inputs honoured without amendment:** ADR-0160; TDI-D6 Derivation Matrix (Input 6 Valid; TR-D6-6 engram candidates excluded); OSSD findings; SCD determinations; TI-5A; IPD-PD-1..PD-10; UT-1..UT-6; UTT-1..UTT-12 and UTT-N1..N5 (+A1); UT-G1..G6 (+A1 gate-evidence and acceptance-matrix requirements); AC-UT-1..15 (+A1 AC-UT-10..15). Explicit non-goals honoured: no governance tension, no trust fabric, no authorisation, no identity, no mesh, no distributed registry, no service contracts, no service realisation, no relationship-tension change. May-not-modify list untouched: Registry Resolve, Discovery Doctrine, Relationship Tension, Trust Seams, Service Contracts, ADR-0160, Tension/Understanding/Replay doctrine.
+- **Realised code (additive):** `internal/tension/contracts.go` extended with `AxisUnderstanding`, `DriverUnderstandingDivergence` (`understanding-divergence`, driver-of-record set still closed) and the `understanding:` side prefix; `internal/tension/derive.go` extended with `SidePrefixUnderstanding` and the ValidateSide namespace extension; **new provider `internal/synthesis/tension.go` (449 lines)** — `DeriveUnderstandingTensionSignals` (two passes: formation-scope over declared `reasoning-goal` pins → `ECOS-UNDERSTANDING-SCOPE:<goal>`; recorded-opposition over `conceptual-opposition` markers → class-qualified pair scopes `ECOS-UNDERSTANDING:<idA>->ECOS-UNDERSTANDING:<idB>`, unordered-pair dedupe for mutual declarations), `DivergenceDigest` (SHA-256 over canonical YAML of results/signals/canonical-input-digests, record identity deliberately excluded so equivalent formed outcomes never compete), `formationScopeOf` (missing/non-string/empty pin → typed refusal), `loadUnderstandingEstate` (ComputeDigest-vs-carried verification; superseded set from Supersedes refs → exclusion per UTT-N5/IPD-PD-10), `AssessUnderstandingTension` — all versioned under `UnderstandingDerivationRevision = tension-derivation-r1`, uniform `UnderstandingDivergenceWeight = 0.6` (canonical two-way → 0.6/HIGH; volume 1.2/0.6 → 0.6/HIGH), pure over estate bytes (no wall clock, no randomness, sorted contributor sets). **CLI disclosure `cmd/lattice/synthesis.go` `runSynthesisTension`** (`lattice synthesis tension -location L [-witness]`, usage block updated in `cmd/lattice/main.go`): read-only per-assessment scope/band/score/identity/drivers/contributors + verbatim declared lineage ("declared reference of record; resolution not asserted"; "none disclosed"; retrieval failure disclosed, never repaired) + R1 replay line (variance NONE / FAILED CLOSED / DIVERGENCE disclosed) + optional `tension.Witness` block + disclosed-absence posture on an empty estate + "advisory status: informational only" / "estate writes: none" footers; exit discipline 0/1/2 per the established CLI posture. The existing `synthesis run -tension` TI-5A disclosure is byte-preserved.
+- **Test battery (new, ~1,000 lines):** `internal/synthesis/tension_test.go` — 18 tests: revision pinning; matrix refusals (unknown driver/side/discriminator); missing reasoning-goal refusal; UTT-1 equivalence; UTT-2 competing; UT-G1 scenario battery ((a) results, (b) signals, (c) opposition, (d) volume, (e) equivalence arm); UTT-4 replay consistency with 3× `tension.Replay` variance NONE; UTT-7 advisory integrity (estate walk+hash write-freedom, invocation purity, visibility); UTT-11 lineage preservation (declared-dangling disclosed, never fabricated); UTT-12 Iceberg compatibility (cross-estate copy re-derivation); UTT-N1 corrupt digest (typed refusal); UTT-N3 unknown driver; UTT-N4 mutual-opposition dedupe; UTT-N5 superseded-chain exclusion; opposition-marker fail-closed; dangling-target refusal; equal-divergence opposition → no contributors. `cmd/lattice/synthesis_test.go` — `TestSynthesisTensionDisclosure` (UT-G5): full disclosure grammar assertions, `-witness` line-for-line extension, byte-identical repeat invocation, disclosed absence, typed `-location` refusal. Fixtures mirror the certified reeval posture verbatim; `tests/fixtures/` untouched.
+- **Verification runs:** `go build ./...` clean; `go vet ./internal/synthesis/ ./cmd/lattice/` clean; `gofmt -l` clean on touched packages; `go test ./internal/synthesis/` ok (18/18 new + full pre-existing suite incl. TestTIT16CorpusInvariance, TestTIT21SelectionNeutrality, TestTIT22ConditioningNeutrality); `go test ./internal/... ./sdk/... ./cmd/lattice/` ok across all packages (synaptic green — AC-UT-13; iceberg green — AC-UT-14; sdk 52/52 P3-era tests undisturbed; cmd/lattice green — AC-UT-15). **UTT-1..12, UTT-N1..N5 all PASS · UT-G1..G6 discharged (executor self-assessment; acceptance authority remains with the Authority).**
+- **Execution-time correction (disclosed):** the initial test battery computed pair scopes with the class prefix on the first side only (`ECOS-UNDERSTANDING:<a>-><b>`); the provider of record class-qualifies both sides (`ECOS-UNDERSTANDING:<a>->ECOS-UNDERSTANDING:<b>`). The tests were corrected to the provider construction via a shared `pairScopeOf` helper — test-side fix only; no production code changed.
+- **Deliverables produced (9/9):** UT-D1 Understanding Tension Design · UT-D2 Understanding Divergence Model · UT-D3 Derivation Driver Assessment · UT-D4 Replay Integration Assessment · UT-D5 Lineage Interaction Assessment · UT-D6 Disclosure Model · UT-D7 Advisory Integrity Assessment · UT-D8 Evidence Corpus · UT-D9 Acceptance Report. Header line-3 status of each: `Status: EXECUTED — AWAITING AUTHORITY DISPOSITION`. Every determination carries Finding/Evidence/Determination/Implication traceability per A1. UT-D9 records: DP-1..DP-6 NOT discharged; Synthesis formation-act SDK and standalone Tension SDK surfaces remain deferred-not-rejected under the accepted P3 disposition; Formulate Family remains deferred under SCD-PD-7; SDK tension surface skipped by design under the standing deferral posture (UT-G5 evidence is CLI + replay disclosure).
+- **Doctrine integrity:** ADR-0160 (§5 Synthesis→Understanding derivation; §7 no persistence; §8 replay) honoured; TDI-D6 matrix consumed unamended; tension plane extension purely additive to the accepted namespace; `tests/fixtures/` untouched; synaptic/iceberg/reeval/understanding production code untouched.
+- **Aggregate:** regenerated via `scripts/regen-ut01-aggregate.py` (new, byte-verify pattern of record) from **chorais root**: `WSG-UT01-ALL_DELIVERABLES.md` — **OK: 9 deliverables byte-verified in order · aggregate bytes: 53102 · sha256: 4e3153fe7244b9df1d162e603af474e27ce93ce2b9850a070d5335501be96d75**.
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** Realisation executed strictly within commission scope; the working tree retains the uncommitted P3-era SDK additions (`sdk/synaptic.go`, `sdk/pathfinder.go` + tests) — untouched. Understanding Tension stands REALISED (executor posture): advisory, replayable (variance NONE), reconstructable, non-authoritative — the final capability-realisation commission of WS-G, leaving DP-1..DP-6 as the sole remaining active WS-G backlog, ahead of WS-S commencement in ECOS-F:18. Awaiting disposition of AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01. On receipt: header status lines only, regen, receipt record.
+
+## §62 — AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01-DISPOSITION-01 receipt (2026-12-11)
+
+**Instrument:** AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01-DISPOSITION-01 — **Status: ACCEPTED · CLOSED.** The Authority reviewed UT-D1..UT-D9 and WSG-UT01-ALL_DELIVERABLES.md and finds the commission complete within authorised implementation scope. The instrument arrived inline (§45/§56/§58/§60 precedent); no separate disposition file was created — this section is the record of receipt.
+
+### Determinations received
+
+- **Primary:** Understanding Tension **DEFINED · REALISED · ACCEPTED** — an operational derivation surface of the ratified Tension Primitive. Implementation preserves ADR-0160, Synthesis ownership of understanding formation, Tension's derived and non-authoritative status, advisory-only behaviour, deterministic replay, Iceberg preservation doctrine and existing Relationship Tension behaviour. No amendment to Tension Primitive doctrine authorised or required.
+- **Understanding Divergence Determination:** the implemented model accepted — formation-scope divergence (equivalent formed outcomes → no tension; distinct formed outcomes within declared scope → tension; record identity excluded from the divergence digest) and recorded conceptual opposition (mutual declarations → one deduplicated pair assessment; malformed/dangling/unsupported → fail closed); historical exclusion accepted (superseded understandings do not participate as current competing understandings; historical material remains disclosable under Iceberg doctrine).
+- **Derivation Model Determination:** `AxisUnderstanding` and `DriverUnderstandingDivergence` accepted as Tension Plane additions. Initial derivation revision parameters accepted as **implementation behaviour of record, not immutable conceptual doctrine**: revision `tension-derivation-r1`; provider Synthesis; driver `understanding-divergence`; canonical weight 0.6; canonical two-way band HIGH; replay variance NONE. Future changes affecting derivation identity, scoring, contributor selection or classification require explicit revision governance. Relationship Tension derivation remains unchanged.
+- **Advisory Integrity Determination (particular Authority weight):** **Visibility Influence YES · Decision Influence NO** — ADVISORY INTEGRITY PRESERVED. Permitted: surface opposing influence, disclose contributors, explain divergence, disclose lineage, provide replay and witness evidence. Prohibited: selecting understandings, modifying the evidence corpus, altering relationship weighting, changing perspective conditioning, influencing governance decisions, triggering automatic escalation, modifying accepted understanding formation behaviour. Write-freedom, repeatability and regression evidence supports the posture.
+- **Replay and Preservation Determination:** reuse of `tension.Replay`, `tension.Witness`, Understanding Replay Metadata and Iceberg Replay Obligations accepted. Binding requirement: **Equivalent Inputs + Equivalent Derivation Revision = Equivalent Tension Assessment**, variance **NONE**. Revision-pinned derivation, deterministic assessment identity, stable contributor ordering, cross-estate reproducibility, explicit corruption refusal and replay-before-presentation accepted. Understanding Tension remains derived and recreatable; **no authoritative Tension record class is introduced.**
+- **Lineage Determination:** Derived From → Explanation; Supersedes → Historical Exclusion; Lineage ≠ Tension Derivation Driver. Declared lineage disclosed faithfully; missing/unresolved lineage never fabricated. ACCEPTED.
+- **Disclosure Surface Determination:** `lattice synthesis tension` accepted as the operational Understanding Tension disclosure surface (scope identity, assessment identity, score/band, contributor evidence, declared lineage, R1 replay verification, optional R2 witness, advisory-status disclosure, explicit absence reporting). `synthesis run -tension` behaviour remains protected. **No standalone Tension SDK surface is authorised by this disposition.**
+- **Acceptance Test Adjudication:** positive battery **12/12 PASS** (UTT-1..12); negative battery **5/5 PASS** (UTT-N1 corrupt replay metadata, UTT-N2 missing lineage, UTT-N3 unknown driver, UTT-N4 circular references, UTT-N5 historical exclusion). The disclosed test-fixture correction (class-qualified pair-scope construction) classified **TEST FIXTURE CORRECTION — NOT DOCTRINE AMENDMENT**; no production semantics changed.
+- **Release Gates:** UT-G1..G6 all **DISCHARGED**. **Acceptance Criteria:** AC-UT-1..15 all **PASS**.
+- **Additional programme determinations entered into programme record:** **UT-PD-1** Understanding Tension Realised (operational derivation surface of the shared Tension Primitive; not an independently owned service or authoritative record class) · **UT-PD-2** Understanding Divergence Is a First-Class Tension Source (divergence established through recorded formed outcomes and accepted derivation inputs; different record identities alone do not establish divergence) · **UT-PD-3** Historical Understandings Do Not Compete (disclosable, reconstructable, replayable — never competing as current; preserves IPD-PD-10: Historical Truth PRESERVED, Current Truth SERVED) · **UT-PD-4** Lineage Explains, But Does Not Derive Tension (any future lineage-as-driver proposal requires explicit Authority review and derivation-revision governance).
+- **Residual concerns (non-blocking, recorded):** UT-FC-1 Divergence Weighting (uniform 0.6 accepted for the current revision; differentiated weighting requires separate evidence and authorisation) · UT-FC-2 Conceptual Opposition Governance (marker admission/validation/maintenance governance is future work; none authorised here) · UT-FC-3 Standalone SDK Surface (DEFERRED · NOT REJECTED; shall not be introduced without explicit Authority instruction) · UT-FC-4 Formulate Contract Family (remains deferred under SCD-PD-7; future contract design shall preserve Understanding Tension's advisory-only posture).
+- **Documentation Preservation Obligations:** the disposition explicitly confirms DP-1..DP-6 remain **OPEN** and binding WS-G obligations — to be addressed through a separate documentation-preservation commission before WS-G closure; no obligation may be silently marked complete on the basis of Understanding Tension acceptance.
+- **WS-G Programme Determination:** all capability-realisation items accepted as realised (RegistryHub Phase-1, Pathfinder, Synthesis, Synaptic, Relationship Stewardship, Tension Primitive, Relationship Tension, Understanding Tension, Operator Surfaces, Iceberg Preservation Stewardship). **WS-G CAPABILITY REALISATION: COMPLETE. WS-G WORKSTREAM CLOSURE: NOT YET AUTHORISED** — documentation obligations and closure reconciliation remain outstanding.
+- **G-11/G-12 Preservation:** execution remains uncommitted; the disposition accepts the delivered implementation, authorises deliverable-status reconciliation and receipt recording, and preserves the evidence corpus — it does not independently authorise repository commits or preservation tags. G-11/G-12 remain binding.
+- **Closure Determination:** AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01 **COMPLETE · ACCEPTED · CLOSED**. Final determinations: Understanding Tension REALISED · Understanding Divergence FIRST-CLASS TENSION SOURCE · Advisory Integrity PRESERVED · Replay DETERMINISTIC · Historical Exclusion ENFORCED · Lineage EXPLANATORY ONLY. Final Authority statement: Relationship Tension and Understanding Tension now operate as distinct derivation surfaces of one shared, derived and non-authoritative semantic primitive.
+
+### Record updates executed
+
+- UT-D1..UT-D9 header status lines updated to `Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01-DISPOSITION-01)`; bodies byte-identical to the execution record (9/9, python-verified single-occurrence replacement per file).
+- `WSG-UT01-ALL_DELIVERABLES.md` regenerated via `scripts/regen-ut01-aggregate.py` from **chorais root**, byte-verified in order (9/9). **sha256 `987906845bda093df2526b9991d1877d7cacb798a06caa28e276bc62c7e07515`, 53,723 bytes** (previous sha `4e3153fe…5be96d75`, 53,102 bytes; delta = the nine header status lines only).
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01 is **COMPLETE · ACCEPTED · CLOSED**. Understanding Tension stands **REALISED · ACCEPTED** as the final capability-realisation commission of WS-G: the WS-G capability estate (RegistryHub, Pathfinder, Synthesis, Synaptic, Relationship Stewardship, Tension Primitive, Relationship Tension, Understanding Tension, Operator Surfaces, Iceberg) is COMPLETE, with **DP-1..DP-6 as the sole remaining active WS-G scope** before workstream closure may be considered. The executor awaits the next Authority instrument — expectedly a documentation-preservation commission addressing DP-1..DP-6 ahead of WS-G closure reconciliation and WS-S commencement in ECOS-F:18.
+
+## §63 — AUTHORITY-ECOS-F-17-WS-G-DOCUMENTATION-PRESERVATION-01 execution (2026-12-12)
+
+**Instrument:** AUTHORITY-ECOS-F-17-WS-G-DOCUMENTATION-PRESERVATION-01 (DP-1..DP-6 Documentation Preservation, Doctrine Alignment and Evidence Reconciliation). **Status as executed: APPROVED FOR EXECUTION → EXECUTED — AWAITING AUTHORITY DISPOSITION.** No disposition has been received; WS-G closure is not claimed. The separate WS-G Closure Assessment instrument remains NOT authorised and was not commenced.
+
+### Scope determination — the Lattice documentation corpus
+
+Per the Authority's direction that user-facing Lattice documentation is generated into the website repo, the corpus was determined before any edit, with source precedence verified against the repository rather than assumed from document age:
+
+- **`website/lattice/custom/` — the edit target.** Hand-authored canonical user documentation (Markdown → HTML). All twelve documentation changes (C-01..C-12) were made here.
+- **`website/lattice/generated/` — regeneration route, not edit route.** Generated pages are doctrine-derived artefacts; conflicts found there were routed as regeneration-side STOP items rather than hand-edited (§12 exclusion).
+- **`lattice/docs/contracts/` — anchors, not edit targets.** Includes `implementation-register.md`, governed by the regen gate `go run ./cmd/registergen -verify`. The missing exchange-plane row was routed to the Authority + registergen rather than edited.
+- **ADRs, `tests/fixtures/`, accepted deliverable bodies — untouched.** Historical documents were not silently rewritten; classifications CURRENT/OUTDATED/CONFLICTING/HISTORICAL were applied per commission §5 with status retention.
+
+DP source locations (accepted determinations, runtime evidence, dispositions) were verified against the repository before the traceability matrix was completed — e.g. RL2 ledger replay entries (23, not 253), LV02 replay digests (1,013), MPV-RL1 (319), `LRV2-MPV-RL1/run-01/RESULTS-NOTE.md` L28 (9/9 PASS), `internal/lens/conditioning.go` (Purpose/Scope/GovernanceRules/Vocabulary carriage; CONDITIONING FAILURE fail-closed), `execute.go` L252–262 replay-drift refusal, `internal/iceberg/{rehydrate,catalogue,trigger,hooks}.go`, `cmd/lattice-exchange/main.go` flag surface, `sdk/exchange.go` report model, and the 14-command `lattice/cmd/` inventory.
+
+### Context recorded
+
+WS-G has recently realised these surfaces into the CLI and begun promoting them under their actual service names (WS-F / WS-G designs and implementations). The underlying foundations — understanding engine, signals, conditioning, exchange, preservation — have existed in the runtime for some time, but no earlier point at which users could exercise them. The documentation therefore carried structure without realised behaviour: conditioning was largely invisible, the preservation/rehydration layer was invisible, and the Governed Exchange Plane was invisible. DP-1..DP-6 were executed to close that gap within accepted doctrine only.
+
+### Documentation changes executed (C-01..C-12, all in `website/lattice/custom/`; full register in DP-D8)
+
+1. **C-01 `lens-scenarios`** — scenario-253 journal claim replaced with the ledger-verified record (23 arms journaled; 23 replay entries, none diverged).
+2. **C-02 `emerging-understanding`** — weighted-blend description replaced with the closed effect set (Include / Exclude / Prioritise); aspirational persona material annotated as aspiration, not realised behaviour.
+3. **C-03 `capability-map`** — "condition a perspective" corrected to conditioning inside the understanding event; multi-perspective, governed-exchange and preservation/rehydration rows added; P5-D (design) vs P5-R (realisation) boundary paragraph added.
+4. **C-04 `perspectives-and-lenses`** — new "Conditioning: how a lens is put to work" section (DP-2: definition ≠ behaviour distinction preserved).
+5. **C-05 `understanding-engine`** — maturity register boundary stated (governance-configured automatic grading not implemented); declared-lenses fail-closed note; conditioning-digest carriage documented.
+6. **C-06 `determinism-and-replay`** — new "When replay disagrees, it refuses" section (replay-drift refusal, `execute.go` L252–262); Reference-vs-Operational runtime distinction made explicit.
+7. **C-07 `evolving-knowledge`** — governed rehydration outcome model of record (REHYDRATED / PARTIAL / DENIED / UNRECOVERABLE / INVALID); retired chains never restored (Retirement closes, deletes nothing).
+8. **C-08 `cognitive-tension`** — governed reconstruction and disclosure≠service distinction added (DP-6 boundary).
+9. **C-09 `conflict-and-dissonance`** — same reconciliation as C-08 for the dissonance surface.
+10. **C-10 `recovery`** — MAJOR: new "The operational half: preservation and rehydration" section — 4R contracts (Reference / Replay / Reconstruct / Restore), Iceberg preservation stewardship, Preservation Catalogue, rehydration outcome model, corruption → UNRECOVERABLE (no reconstruction permitted), WS-S fail-closed seam disclosure (DenyAllHistoricalAccess, NoEncryptionHook, NoRetentionDowngrade, MemoryAuditSink).
+11. **C-11 `recovery`** — Iceberg vs Lattice responsibility separation and historical-access restriction disclosure completed.
+12. **C-12 `developers/command-reference`** — `lattice-exchange` command entry added; command count corrected Thirteen→Fourteen and exchange surface count two→three.
+
+All edited pages verified well-formed post-edit. No generated page, contract, ADR, fixture or accepted deliverable body was modified. Runtime behaviour was not touched (§12 exclusions honoured).
+
+### Unsupported claims (DP-D9) and STOP items
+
+Twelve claims corrected or qualified with evidence (DP-UC-01, 02, 07..12); three routed as regeneration-side items with named mechanisms (DP-UC-13..15). **Four STOP items escalated to the Authority, not acted upon (DP-UC-03..06):**
+
+1. **DP-UC-03** `custom/what-lattice-cannot-do.html` L72 — recovery-scope sentence narrows recovery to the LRV refusal/retry story; correction would restate an accepted limits boundary. **Authority ruling required.**
+2. **DP-UC-04** `generated/trust.html` — "Implemented" badge on a federation-trust concept over `internal/authoritytrust` (a Layer-A admission gate, not federation trust). **Authority ruling + graph regeneration required.**
+3. **DP-UC-05** `generated/structural-absence.html` — exchange-exclusion wording now conflicts with the realised Exchange Plane, and cites LD-3.1 incorrectly (the exclusion is LD-2.3/MD-1). **Authority ruling + graph regeneration required.**
+4. **DP-UC-06** `lattice/docs/contracts/implementation-register.md` — no exchange-plane row among the 58 registered concepts. **Authority act + registergen required.**
+
+### Future concerns
+
+Ten future concerns (FUTURE-DOC-DP-1..10) are recorded in DP-D10 with originating DP obligation, finding, evidence, deferral reason, proposed consumer and consumption condition. Per DP-D10 §2, the persistence file `chorais/.fugue/future/ecos/FUTURE-DOC-wsg-documentation-concerns.md` will be written **only upon Authority acceptance** — it has not been created yet.
+
+### Acceptance and gate results (executor self-assessment; acceptance authority remains with the Authority)
+
+- **DPT-1..DPT-12: 12/12 PASS** (coverage, authority traceability, runtime accuracy, historical preservation, unsupported claims, runtime distinction, governance boundary, LRV protection, replay/lineage, change traceability, future concerns, completeness).
+- **DP-G1..DP-G9: 9/9 discharged** (source inventory, per-obligation assessment, STOP routing, change verification, runtime distinctions, historical preservation, future-concern allocation, acceptance battery, final determination).
+- **Deliverables: DP-D1..DP-D12 (12/12)** in the tranche directory, each carrying the Finding/Evidence/Determination/Implication discipline and the mandatory distinctions per obligation (DP-1 definition≠behaviour; DP-2 conditioning≠formation/governance; DP-3 current≠historical truth; DP-4 transfer≠federation; DP-5 4R contracts and restoration-governed; DP-6 governance≠trust enforcement).
+
+### Aggregate
+
+Regenerated via the new byte-verify script `scripts/regen-dp01-aggregate.py` (pattern of record per `regen-ut01-aggregate.py`), run from **chorais root**: `WSG-DP01-ALL_DELIVERABLES.md` — **OK: 12 deliverables byte-verified in order · aggregate bytes: 93264 · sha256: a74c4b04d75b300b47ca21168f556d8b61ee260518f704864a71e385cf06a538**.
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** DP-1..DP-6 executed and evidenced; DP-D1..DP-D12 delivered with header status `Status: EXECUTED — AWAITING AUTHORITY DISPOSITION`. Four STOP items and ten future concerns stand before the Authority; the FUTURE-DOC persistence file awaits acceptance. WS-G capability realisation remains COMPLETE; workstream closure remains unauthorised and unclaimed. The executor awaits the Authority disposition of AUTHORITY-ECOS-F-17-WS-G-DOCUMENTATION-PRESERVATION-01. On receipt: header status lines only, regen, §64 receipt record. The WS-G Closure Assessment instrument follows only after the DP disposition, per the governing sequence.
+
+## §64 — AUTHORITY-ECOS-F-17-WS-G-DOCUMENTATION-PRESERVATION-01-DISPOSITION-01 receipt (2026-12-12)
+
+**Instrument:** AUTHORITY-ECOS-F-17-WS-G-DOCUMENTATION-PRESERVATION-01-DISPOSITION-01 — **Status: ACCEPTED · CLOSED.** Execution record: session-log §63. The instrument arrived inline (§45/§56/§58/§60/§62 precedent); this section is the record of receipt.
+
+### Determinations received
+
+- **Primary:** DOCUMENTATION-PRESERVATION-01 **EXECUTION COMPLETE · ACCEPTED · CLOSED.** DP-1..DP-6 all **ACCEPTED · COMPLETE** within the authorised documentation corpus. Acceptance qualification recorded: the determination applies to the commissioned preservation work only — it does not establish that all generated documentation is current, every registered concept is correctly classified, every implementation-register entry is complete, or that documentation enrichment is finished.
+- **Acceptance evidence:** C-01..C-12 (12 DOCUMENTATION CHANGES) accepted as confined to the authorised hand-authored corpus; DPT-1..12 **12/12 PASS**; DP-G1..G9 **9/9 DISCHARGED** — accepted subject to the residual-publication distinction (commission completion ≠ publication-wide consistency).
+- **STOP adjudication (Section 4) — four narrowly scoped corrective directions issued:**
+  - **AD-DP-1 (DP-UC-03) CORRECTION AUTHORISED:** recovery-scope statement in `website/lattice/custom/what-lattice-cannot-do.html` may be amended to distinguish LRV refusal/retry recovery from Iceberg operational recovery (preservation, rehydration, reconstruction, governed restoration). Constraints: no unrestricted restoration implied; retired chains still cannot be restored; no accepted LRV limitation removed. Checks AD-DP-1-AC1..3.
+  - **AD-DP-2 (DP-UC-04) CORRECTION REQUIRED:** Layer-A Admission Gate ≠ Federated Trust Realisation. The generated `trust.html` "Implemented" badge shall be corrected **at the canonical graph/registry source**, then regenerated through the sanctioned pipeline. Direct hand-editing of generated output is not authorised. Checks AD-DP-2-AC1..3.
+  - **AD-DP-3 (DP-UC-05) CORRECTION REQUIRED:** Governed Exchange REALISED; Federation NOT IMPLIED; Mesh NOT IMPLIED. Canonical structural-absence doctrine shall be inspected, LD/MD citations verified (LD-3.1 → LD-2.3/MD-1), source corrected and page regenerated. No amendment to underlying LD/MD doctrine authorised; if reconciliation would require one, execution stops and returns to the Authority. Checks AD-DP-3-AC1..3.
+  - **AD-DP-4 (DP-UC-06) NARROW REGISTER RECONCILIATION AUTHORISED:** the Exchange Plane shall be accurately represented in the implementation register via source reconciliation + regeneration + `go run ./cmd/registergen -verify`. Constraints: no invented concept class, no reclassification of unrelated concepts, no unsupported state changes, no register-governance bypass, no direct edit of generated output. Checks AD-DP-4-AC1..4.
+- **Corrective execution boundary (Section 5):** the rulings do not reopen DP-1..6, LRV2, Lens Validation, MPV, Exchange Plane Realisation, Iceberg Realisation, WS-S or WS-I ownership. Accepted DP deliverable bodies are preserved; corrections are recorded as subsequent Authority-directed activity.
+- **Future concerns (Section 6):** FUTURE-DOC-DP-1..10 accepted for formal registration under the Fugue mechanism, routed per AUTHORITY-ECOS-F-17-WS-G-DOCUMENTATION-FUTURE-CONCERNS-ROUTING-01. Recording preserves the obligation; it neither discharges nor authorises implementation.
+- **Publication integrity (Section 7):** commission completion ACCEPTED; publication-wide documentation consistency CORRECTIVE VERIFICATION REQUIRED. The generated corpus shall not be described as fully reconciled until the generated-source conflicts are corrected and verified; the four corrections shall be examined during the WS-G Closure Assessment.
+- **G-11/G-12 (Section 8):** uncommitted state recognised; receipt recording, status alignment, aggregate regen, future-concern registration and narrow corrective execution authorised — no commits or tags.
+- **Closure Assessment release (Section 9):** the condition for commencing AUTHORITY-ECOS-F-17-WS-G-CLOSURE-ASSESSMENT-01 is satisfied; the assessment may proceed and must examine AD-DP-1..AD-DP-4 as explicit closure-reconciliation items. No automatic WS-G closure follows.
+- **Final:** DOCUMENTATION-PRESERVATION-01 COMPLETE · ACCEPTED · CLOSED; DP-1..DP-6 DISCHARGED within the commissioned scope; FOUR CORRECTIVE DIRECTIONS AUTHORISED, NOT YET VERIFIED COMPLETE.
+
+### Record updates executed
+
+- DP-D1..DP-D12 header status lines updated to `Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-DOCUMENTATION-PRESERVATION-01-DISPOSITION-01)`; bodies byte-identical to the execution record (12/12, python-verified single-occurrence replacement per file).
+- `WSG-DP01-ALL_DELIVERABLES.md` regenerated via `scripts/regen-dp01-aggregate.py` from **chorais root**, byte-verified in order (12/12). **sha256 `430ea7d97eac5bbef60fb4aee1177a6b2cf91be7136dfd3d688ff83c16a761fa`, 94,008 bytes** (previous sha `a74c4b04…06a538`, 93,264 bytes; delta = the twelve header status lines only).
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** AUTHORITY-ECOS-F-17-WS-G-DOCUMENTATION-PRESERVATION-01 is **COMPLETE · ACCEPTED · CLOSED**; DP-1..DP-6 stand DISCHARGED within the commissioned preservation scope. Four corrective directions (AD-DP-1..4) are authorised but **NOT YET VERIFIED COMPLETE**. The companion routing act and the WS-G Closure Assessment commission arrived in the same package; execution proceeds per the directed sequence — Phase 1 receipt (this record), Phase 2 future-concern registration, Phase 3 corrective execution, Phase 4 Closure Assessment, Phase 5 final recommendation.
+
+## §65 — Phase 2 future-concern registration and Phase 3 corrective-direction execution (2026-12-12)
+
+Executed under the directed sequence of AUTHORITY-ECOS-F-17-WS-G-CLOSURE-ASSESSMENT-01 (Execution Sequence §13), following the §64 receipt. Both phases were executed in the same session; no commit or tag was made (G-11/G-12 preserved throughout).
+
+### Phase 2 — FUTURE-DOC-DP-1..DP-10 registration
+
+`chorais/.fugue/future/ecos/FUTURE-DOC-wsg-documentation-concerns.md` created per AUTHORITY-ECOS-F-17-WS-G-DOCUMENTATION-FUTURE-CONCERNS-ROUTING-01. All ten concerns recorded with stable identifier, originating commission, finding, evidence, assigned consumer, programme routing, consumption condition, required future decision, status and closure-evidence requirement. Statuses per the Routing Act allocation matrix: DP-1, DP-2, DP-3, DP-5, DP-10 PRESERVED; DP-4 PRIORITY CONCERN; DP-6 DEFERRED (WS-S, ECOS-F:18); DP-7, DP-8, DP-9 AUTHORISED FOR CORRECTIVE EXECUTION — PENDING EVIDENCE. Historical identifiers unchanged. sha256 `89b1c024d0b4839c2b0f73708e27efcc951f68a0fdb761831d648cd47fe1db47`, 15,882 bytes. No concern was marked closed; recording preserves the obligation without discharging it.
+
+### Phase 3 — AD-DP-1..AD-DP-4 corrective execution
+
+All four Authority-directed corrections executed with evidence recorded per direction. The accepted DP deliverable bodies were not modified; corrections stand as subsequent Authority-directed activity per disposition Section 5.
+
+**AD-DP-1 (DP-UC-03) — Recovery scope clarification. CORRECTION EXECUTED.**
+`website/lattice/custom/what-lattice-cannot-do.html`: the L72 recovery-scope paragraph retained (LRV refusal/retry recovery bounded and declared; "Recovery never means relaxing a rule") and a second paragraph added distinguishing the two recovery domains: execution recovery (LRV reference-runtime refusal and retry) versus Iceberg operational recovery (preservation, cataloguing, rehydration, replay, reconstruction for historical inspection; restoration as a governed act only). Explicit preservation of the accepted limitations: retired chains cannot be restored to operational use; corrupted material reported unrecoverable, not silently reconstructed.
+- AD-DP-1-AC1 PASS (both recovery domains accurately described); AD-DP-1-AC2 PASS (no unrestricted restoration implied); AD-DP-1-AC3 PASS (no accepted LRV limitation removed).
+- File sha256 `898154a25267be65132d8d6001d33463b29e76fb29cca9d0cd52c0738a47b077` (11,012 bytes). Custom pages are published separately from the generation pipeline; no regeneration applies.
+
+**AD-DP-2 (DP-UC-04) — Trust classification correction. CORRECTION EXECUTED.**
+Canonical source `lattice/docs/contracts/implementation-register.md` corrected at source (no generated output hand-edited): `trust` reclassified Implemented → Partial, moved to the Partial table (register line 116). Present: Layer-A authority-claim admission gate in `internal/authoritytrust` (+ tests). Missing: federated trust realisation (WS-S Trust Fabric); ISR-1..ISR-5 PRESERVED · ROUTED · NOT REALISED (WS-S, ECOS-F:18); the Layer-A gate is an admission check, not federation trust. Table headings and totals updated: `### Implemented (44)`, `### Partial (7)`, totals line 130 `58 concepts — 44 Implemented · 7 Partial · 7 NotStarted`. Dated amendment section (line 218) records AD-DP-2 authority. The docs-discover-07 projection was reconciled (trust → Partial, evidence `internal/authoritytrust` unchanged, every `register_line` recomputed from the edited register, register sha256 and totals metadata refreshed, `reconciled` provenance block added).
+- AD-DP-2-AC1 PASS (source classification reflects accepted implementation evidence); AD-DP-2-AC2 PASS (regenerated `generated/concepts/trust.html` now renders `Implementation: Partial` with the not-federation-trust wording); AD-DP-2-AC3 PASS (Layer-A admission gate remains accurately documented).
+
+**AD-DP-3 (DP-UC-05) — Exchange Plane / structural-absence reconciliation. CORRECTION EXECUTED.**
+Citations verified against `chorais/docs/adr/ADR-0150-lattice-1.0-definition.md`: LD-2.2 (L161, not multi-estate), LD-2.3 (L166, not a realised federation), LD-2.5 (L174, not cross-boundary), MD-1 (L78, L130, mesh exercising no authority), LD-3.1 (L195 — the observability obligation, NOT the exclusion source). No ADR/LD/MD doctrine amendment was required (no stop-and-return trigger fired). Corrections at canonical source, both copies kept byte-identical:
+- `design-concerns/generated/discovered-concepts.json` and `design-concerns/generated/docs-discover-07/discovered-concepts.json` (both sha256 `afa63885e0c94f3f2669f1c5d021f54fd73f4bacea41a1ff43e7738e4b4c82b0`, 127,666 bytes): concept `structural-absence` definition rewritten to cite LD-2.2/LD-2.3/LD-2.5 (+MD-1) as the exclusions and LD-3.1 as the demonstration obligation, with the carve-out that the realised governed Exchange Plane (OUV-4) — manifest-based, agreement-scoped, governance-evaluated transfer — is not federation, autonomous cross-system invocation or mesh and sits within the exclusions' bounds; boundary amended to record that the gate deliberately does not scan the Exchange* register vocabulary; sources now cite the LD-2 block (ADR-0150#L155) in addition to the implementation evidence and LD-3.1 (ADR-0150#L195).
+- `design-concerns/generated/discovered-reference-surfaces.json` and the docs-discover-07 copy (both sha256 `ad3563c13d6d281ae25a2afb6c764cde9486e2176297e28ea15198553db12f50`, 80,271 bytes): the absencecheck reference-surface summary corrected from the LD-3.1 misattribution to the LD-2.2/LD-2.3/LD-2.5/MD-1 exclusions plus the LD-3.1 obligation (same finding class; renders on `generated/reference/reference-fidelity-absence.html`).
+- HISTORICAL disposition: the identical stale phrase in `design-concerns/generated/docs-discover-03..06/discovered-reference-surfaces.json` is retained unchanged — those are historical discovery-pass outputs of earlier commissions (HISTORICAL class: retain with status, no silent rewriting). They surface only as archived evidence-source excerpts, not as live classification. Routed as a residual note under FUTURE-DOC-DP-4 (generated-corpus reconciliation).
+- AD-DP-3-AC1 PASS (governed Exchange no longer represented as absent); AD-DP-3-AC2 PASS (federation and mesh exclusions preserved verbatim — "no capability beyond the determined exclusions"); AD-DP-3-AC3 PASS (every corrected citation resolves to the intended canonical source).
+
+**AD-DP-4 (DP-UC-06) — Exchange Plane register reconciliation. CORRECTION EXECUTED.**
+`lattice/docs/contracts/implementation-register.md` amended with a dated `## Amendment 2026-12-12: Exchange Plane realisation recorded under AD-DP-4` section appended at end of file (line 238; end-of-file addition shifts no table lines). Records: capability (governed cross-service exchange, OUV-4, ECOS-F:16 LRV2); evidence (`internal/exchange`, `cmd/lattice-exchange`, `sdk/exchange.go` — all verified to exist; Tranche-16 OUV-4 evidence root); doctrine posture (Governed Exchange REALISED; Federation NOT IMPLIED; Mesh NOT IMPLIED, per AD-DP-3). Classification rationale recorded: the keyed register covers exactly the 58 concept-registry concepts and no exchange concept exists, so the Exchange Plane is recorded as a capability-realisation amendment, not a concept row — adding a row would break the exact-coverage contract with the generation pipeline. Totals unchanged by this amendment.
+- AD-DP-4-AC1 PASS (Exchange Plane accurately represented); AD-DP-4-AC2 PASS (existing canonical taxonomy used; no invented concept class); AD-DP-4-AC3 PASS (`go run ./cmd/registergen -verify` from lattice root: **REGENERATION GATE: PASS (empty diff)**); AD-DP-4-AC4 PASS (no unrelated registration changes; concept-row coverage still exactly 58).
+
+### Regeneration and acceptance battery
+
+- `./docs.sh regenerate` (website/lattice, docs-v1.1 pipeline): **2984 pages, 58 concepts, 36525 source uncertainty units; AT-01–AT-17 Pass; 124 unavailable referenced paths retained, no content invented.** The regen was expected to widen: newly scanned chorais ECOS-F history sources (§61–§65, DP deliverables) now enter the graph — recorded as regen evidence under FUTURE-DOC-DP-4, not hand-tuned.
+- `./docs.sh test`: **5 pass / 0 fail / 0 skipped.**
+- Key artefact shas: implementation-register.md `ca0de42ae36265b87fd696964aabcadffed9790593a94b1592fbfd4a33b1a92b` (17,233 bytes); discovered-implementation-surfaces.json `929d32e15856864d6cb4b4eea0eba1d0eecf30af8cd044b9eb19720be5673a5d` (22,064 bytes).
+
+### Boundary compliance
+
+No runtime implementation change; no ADR amendment; no LRV behaviour change; no generated output hand-edited; no doctrine amendment; no accepted DP deliverable body modified; no commits or tags. The correction set was confined to: one custom page, the implementation register (one reclassification + two dated amendments), two canonical concept-graph source pairs, and the discovery projection.
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** AD-DP-1..AD-DP-4 are executed with acceptance checks PASS; they now stand as explicit closure-reconciliation items for AUTHORITY-ECOS-F-17-WS-G-CLOSURE-ASSESSMENT-01 (disposition Section 9). FUTURE-DOC-DP-1..10 are registered. Phase 4 (Closure Assessment) commences against this state.
+
+## §66 — AUTHORITY-ECOS-F-17-WS-G-CLOSURE-ASSESSMENT-01 EXECUTED (PHASE 4)
+
+### Execution record
+
+All twelve mandatory deliverables of the Closure Assessment commission produced and recorded against the post-Phase-3 state (§65):
+
+- `WSG-C1-CAPABILITY-ACCEPTANCE-REGISTER.md` — 13 capability rows verified (not reproduced) against session-log receipts; all verified; no commission awaiting disposition.
+- `WSG-C2-WORKSTREAM-EXIT-CRITERIA-MATRIX.md` — WSG-X1..X12 assessed against the charter acceptance theme (Import/Query/Replay/Recover/Inspect/Govern); 11 PASS, X12 CONDITIONAL (preservation pending).
+- `WSG-C3-OPERATOR-AND-SDK-ACCEPTANCE-REVIEW.md` — operator surfaces usable/traceable/fail-closed (Zero Silent Gaps, §56); SDK Foundational Usability Layer realised (§12/§15); P5-D complete, P5-R AG-4 gated; deferred SDK surfaces classified, not gaps. Framed against the recent CLI realisation/promotion under WS-F/WS-G.
+- `WSG-C4-REPLAY-AND-LINEAGE-PRESERVATION-REVIEW.md` — Registry, Understanding (R1/R2), Tension (both axes, variance NONE), Iceberg (RP-1..4, RH-1..5, IRT-1..32) replay guarantees intact; lineage guarantees intact (F3-FC1, UT-PD-3/4, DP-3/DP-5 corpora); no guarantee lost.
+- `WSG-C5-GOVERNANCE-AND-BOUNDARY-COMPLIANCE-REVIEW.md` — no WS-S/WS-I absorption; §43 rescoping honoured; AD-DP-2 correction removed a trust overclaim (boundary-strengthening evidence); P5-R remains gated.
+- `WSG-C6-DP-ACCEPTANCE-RECONCILIATION.md` — DP-1..6 accepted under §64 receipt with the scope qualification faithfully carried; four corrective directions reconciled with §65 evidence.
+- `WSG-C7-CARRY-FORWARD-AND-FUTURE-CONCERNS-REGISTER.md` — every WS-G carry-forward classified (CF-WSG-1..3 CLOSED; CF-WSG-4/5 STANDING CONSTRAINT; CF-PFR-2 CLOSED; CF-SYN-1 CLOSED; Formulate and the two SDK surfaces DEFERRED · NOT REJECTED / FUTURE AUTHORITY CONSIDERATION; Governance Tension, ISR-1..5 → WS-S; DR-1..10, mesh → WS-I; CF-LRV2-1..3 → future LRV2; X-7/WSF-D1-OD1/SB-8 RESERVED; X-5/X-6/G1 executor-proposed pending confirmation). FUTURE-IPD-001..006 reconciled to consumers. FUTURE-DOC-DP-1..10 reconciled; DP-7/8/9 marked EVIDENCED citing §65 (NOT closed — final closure reserved to the Authority disposition).
+- `WSG-C8-DECOR-RECONCILIATION-REPORT.md` — R-17-1..6 and every routed DECOR item given an explicit disposition; constraints (Presence ≠ Influence, thirteen standing pauses, runtime distinction) PRESERVED; no category silently omitted; X-5/X-6/G1 explicitly flagged PRESERVED pending Authority confirmation rather than assumed discharged.
+- `WSG-C9-PRESERVATION-AND-COMMIT-POSTURE-ASSESSMENT.md` — full uncommitted inventory of both estates post-`ecos-f17-foundation-preservation-baseline` (§46 Ratification); the post-baseline accepted state has NO preservation anchor; pending-preservation recommendation via a future preservation act following the §46(b) precedent; G-11/G-12 observed (no commit or tag executed).
+- `WSG-C10-RESIDUAL-RISK-AND-NEGATIVE-CHECKS.md` — WSG-N1..N10 each with Finding/Evidence/Result/Required action: **10/10 PASS**. WSG-N3's single finding (stale phrase in HISTORICAL `docs-discover-03..06`) is resolved by routing under FUTURE-DOC-DP-4, not silence. WSG-N8 verified: uncommitted work is explicitly NOT claimed as preserved. Seven residual risks recorded, all owned and non-blocking.
+- `WSG-C11-FINAL-CLOSURE-RECOMMENDATION.md` — full WSG-G1..G12 gate matrix; exactly one outcome issued: **Outcome B — CONDITIONALLY READY FOR CLOSURE**.
+- `WSG-C12-CORRECTIVE-DIRECTION-VERIFICATION.md` — independent per-direction verification of AD-DP-1..4 against their own acceptance checks with §65 execution evidence (shas, regen 2984 pages AT-01..17 PASS, `docs.sh test` 5/0, `registergen -verify` empty diff); all four CORRECTED; final adjudication reserved to the Authority disposition.
+
+### Gate matrix (WSG-G1..G12)
+
+G1 Capability Acceptance PASS · G2 Operator Usability PASS · G3 SDK and Contract Integrity PASS · G4 Replay and Lineage PASS · G5 Governance Boundaries PASS · G6 Documentation Preservation PASS · G7 Corrective Direction Reconciliation PASS (on executed §65 evidence; Authority adjudication outstanding — future-concern registration alone would not have satisfied this gate) · G8 Future Concern Integrity PASS · G9 DECOR Reconciliation PASS · G10 Preservation Governance **CONDITIONAL** (post-baseline work uncommitted; future preservation act recommended) · G11 Tranche Boundary Integrity PASS · G12 Final Closure Recommendation ISSUED.
+
+### Recommendation
+
+**Outcome B: WS-G CONDITIONALLY READY FOR CLOSURE.** Conditions recorded: (1) preservation anchor for the post-baseline accepted state via an authorised preservation act; (2) Authority adjudication of AD-DP-1..4 evidence (WSG-C12); (3) the Authority's disposition of this assessment (including confirmation of executor-proposed DECOR items X-5/X-6/G1 and final closure of FUTURE-DOC-DP-7/8/9). Outcome A becomes available immediately upon execution of the recommended preservation act. No mandatory acceptance condition failed; Outcome C was not warranted.
+
+### Aggregate
+
+`WSG-CL01-ALL_DELIVERABLES.md` regenerated as a byte-faithful concatenation of WSG-C1..C12 via `scripts/regen-wsgcl01-aggregate.py` (run from chorais root). Byte verification: 12 deliverables in order, OK. sha256 `d037fe87ecd8afbd16f410ccdee9f7a51abaf1597a378efd4cbeed0d8c21bc23`, 64,642 bytes.
+
+### Boundary compliance
+
+No runtime implementation change; no ADR amendment; no LRV change; no doctrine amendment; no generated output hand-edited; no accepted deliverable body modified; no commits or tags (G-11/G-12 binding). This assessment produced evidence and a recommendation only; it does not close WS-G.
+
+### Posture
+
+**UNCOMMITTED (G-11/G-12).** Phase 4 complete. Phase 5 pending: the closure recommendation is submitted to the Authority for determination. WS-G remains OPEN pending the Authority disposition.
+
+## §67 — DISPOSITION-01 RECEIPT AND AUTHORITY-ECOS-F-17-WS-G-POST-BASELINE-PRESERVATION-01 EXECUTED (PHASE 5)
+
+### Receipt of the combined Authority package
+
+The executor records receipt of:
+
+- **AUTHORITY-ECOS-F-17-WS-G-CLOSURE-ASSESSMENT-01-DISPOSITION-01** — WS-G Closure Assessment Disposition: assessment ACCEPTED · CLOSED; **Outcome B CONDITIONALLY READY FOR CLOSURE** accepted; gate adjudication WSG-G1..G9 and G11 PASS, **G10 CONDITIONAL** (to be discharged by the preservation act), G12 ACCEPTED; WSG-N1..N10 **10/10 PASS**; AD-DP-1..4 adjudicated **ACCEPTED · COMPLETE** (§4); FUTURE-DOC-DP-7/8/9 **CLOSED** (§5); FUTURE-DOC-DP-4 remains **PRESERVED · PRIORITY CONCERN**; X-5/X-6/G1 adjudicated **PRESERVED · RESERVED FOR FUTURE AUTHORITY CONFIRMATION** (§6.1 — continued registration confirmed; underlying substance not approved or authorised); WS-I ownership reconciliation confirmed (§7); preservation condition **WSG-CLOSE-P1** established (§8); final status **ACCEPTED · CONDITIONAL CLOSURE READINESS**.
+- **AUTHORITY-ECOS-F-17-WS-G-POST-BASELINE-PRESERVATION-01** — Three-Repository Preservation Act: APPROVED FOR EXECUTION with explicit G-11/G-12 override for the authorised preservation operations only (stage approved changes; create preservation commits; create annotated preservation tags; push authorised commits and tags; record SHAs and tag references) across Lattice, Chorais and the Lattice Website, subject to mandatory pre-commit inventory (§5), explicit exclusions (§6), the controlled execution sequence P-1..P-5 (§7), and website publication verification (§8).
+
+This receipt constitutes Closure Assessment Phase 5 submission-adjacent recording; the assessment itself remains ACCEPTED · CLOSED and WS-G closure remains a separate future Authority act.
+
+### WS-I ownership traceability annotation (Disposition §7)
+
+Per CLOSURE-ASSESSMENT-01-DISPOSITION-01 §7, the following annotation is recorded (in the session-log only; no historical SCD record body is rewritten):
+
+> Any historical reference in the WS-G corpus (including SCD deliverables and their aggregates) assigning distributed-registry, mesh or cross-system realisation to ECOS-I shall be interpreted through the subsequently ratified WS-I charter and clarification. The authoritative ownership is: **ECOS-F WS-I — Initial Distributed Registry, Proof-of-Concept Mesh, Cross-System Call Semantics**, while **ECOS-I — Chorais Identity & Trust** remains unchanged. Future ECOS-wide mesh standardisation remains reserved to the RC Programme. Historical SCD records are preserved unchanged; this annotation is the traceability bridge of record.
+
+### FUTURE-DOC register closure update (Disposition §5)
+
+`.fugue/future/ecos/FUTURE-DOC-wsg-documentation-concerns.md` updated: **FUTURE-DOC-DP-7, DP-8 and DP-9 → CLOSED**, each with closure evidence citing the corrective execution (§65), WSG-C12 verification, and the AD-DP-1..4 ACCEPTED · COMPLETE adjudication (CLOSURE-ASSESSMENT-01-DISPOSITION-01 §4/§5). Allocation summary rows and detail sections updated; consumption-classes section annotated. All other concerns retain their recorded consumers and consumption conditions; **FUTURE-DOC-DP-4 remains PRESERVED · PRIORITY CONCERN** and does not reopen the accepted corrective work. Register sha256 after update: `c9e49d5c55e63c86b1cf52db33e77684ef85c652a80ca3f409016399a69b16a4` (prior `89b1c024…b47`).
+
+### Phase P-1 — Inventory (per repository)
+
+Working-tree status, branch, HEAD, prior anchor and staging allowlists produced for all three repositories before any staging (instrument §5). Every proposed file attributed to an accepted commission, disposition or session-log §; unattributable files excluded and disclosed (below). No broad staging command used; all staging by explicit path.
+
+### Phase P-2 — Verification
+
+- **Lattice:** `go build ./...` OK; `go vet ./...` OK; `go test ./internal/... ./sdk/... ./cmd/lattice/...` — 40 packages ok; `go run ./cmd/registergen -verify` — PASS (empty diff).
+- **Chorais:** `scripts/regen-wsgcl01-aggregate.py` — 12/12 byte-verified, WSG-CL01 sha `d037fe87…bc23` unchanged; `scripts/regen-dp01-aggregate.py` — 12/12, WSG-DP01 sha `430ea7d9…61fa` unchanged; session-log continuity §63→§66 intact.
+- **Website:** `./docs.sh test` — 5/0; `./docs.sh regenerate` — 2,997 pages, 58 concepts, 36,630 uncertainty units, AT-01–AT-17 Pass; **regeneration verified deterministic** (two consecutive runs produce identical status, md5 `63257378cc0b94d1220282cb7f29642e`).
+- **Website regeneration delta diagnosed and resolved:** the working-tree status count change 3010 → 3023 between the §65-era regen and this preservation's rerun is fully explained by **13 new generated evidence pages for the 13 Chorais sources created after the §65 regen — WSG-C1..C12 and WSG-CL01-ALL_DELIVERABLES.md** (uncertainty units 36,525 → 36,630, +105; pages 2,984 → 2,997). All 13 are sanctioned pipeline output attributable to the accepted Closure Assessment; folded into the allowlist and disclosed.
+- **§8 content greps (pre-commit):** trust.html no-overclaim classification present; structural-absence.html governed-Exchange reconciliation with preserved exclusions present; what-lattice-cannot-do.html corrected recovery distinction present; command-reference.html governed exchange command present. All PASS.
+
+### Phase P-3/P-4/P-5 — Commits, annotated tags, pushes
+
+**Lattice (PS-1) — COMPLETE.** Staged exactly 31 paths (13 modified runtime/register/graph sources; 12 `internal/iceberg/*`; `internal/synthesis/tension.go`+test; `sdk/pathfinder.go`+test; `sdk/synaptic.go`+test). Commit `d50c2f8dbe7d3ee4223169419e139dd0e8be8c75` `preserve(ecos-f17): accepted WS-G runtime baseline` (31 files, +6,281/−60). Annotated tag `ecos-f17-wsg-accepted-preservation-baseline` → d50c2f8 (tag object `902c1dff1305fe92f43ea10642c8994d14f010f0`). Push to `git@github.com-fig:chorais/lattice.git`: `1374f10..d50c2f8 main` + new tag; `git ls-remote` verified (head, tag, peeled all resolve). Push carried the previously unpushed baseline commit 9528d12 (accepted work, already tagged) — expected and disclosed.
+
+**Lattice Website (PS-3) — COMPLETE.** Staged exactly 3,021 paths (12 modified custom pages; 3,009 generated — 2,675 modified tracked + 334 new evidence pages). Commit `583d458796e8708f45d0a17cbaa330e56c572741` `docs(ecos-f17): publish accepted Lattice documentation` (+337,474/−65,349). Annotated tag → 583d458 (tag object `3cdc877ac1ecbbbd91af029a9a3ad6e437f1c372`). Push to `git@github.com-fig:chorais/website.git`: `14ff9d7..583d458 main` + new tag; ls-remote verified.
+
+**Chorais (PS-2) — COMMIT/TAG/PUSH executed after this entry; SHAs recorded in the evidence addendum below** (the record is contained in the commit whose SHA it records; §46(b) precedent). Verification, inventory and staging were completed before commit; aggregates byte-verified; session-log continuity maintained.
+
+**Website publication verification (instrument §8):** established workflow `.github/workflows/pages.yml` (Deploy to GitHub Pages, on push to main) ran for 583d458 — run `48914943997` **completed / success**; companion `pages build and deployment` run `48914942326` **completed / success**. Live verification against `https://chorais.dev` (CNAME): corrected trust classification and corrected recovery distinction both served. Publication status: **DEPLOYED AND VERIFIED**.
+
+**Exclusions (disclosed, none staged):** Lattice — `design-concerns/additional-assets/`, interview-session scratch (14 files), tension-preparation scratch, 3 design PNGs, root `scripts-{d04,pfr,pfr2,rr,syn,synaptic}/` scratch dirs. Chorais — `.fugue/work/tranche-candidates/**`, `.playwright-mcp/`, `audit/`, root screenshot PNGs, `website/.nojekyll` stray. Website — `lattice/site.css` and `lattice/generated/assets/site.css` (2-line whitespace delta unattributable to accepted scope; the generated copy's only delta mirrors the excluded source edit; no rendering effect).
+
+### Deliverable
+
+`WSG-PRES-D1-THREE-REPOSITORY-PRESERVATION-EVIDENCE-RECORD.md` recorded in this directory: full per-repository commit SHA / tag / push result / verification table, staged and excluded manifests, publication evidence, PRES-G1..G10 gate table (Chorais rows adjudicated in the addendum), provenance per commit, and residual items.
+
+### Boundary compliance
+
+Commits, tags and pushes executed strictly within the PS-1/PS-2/PS-3 scopes and the P-1..P-5 sequence of the Preservation Act. No force push; no history rewrite; no unrelated branch push; no tag moved or overwritten; no unauthorised repository touched. No runtime change, ADR amendment, LRV change, doctrine amendment, accepted deliverable body modification, or generated-output hand-edit occurred under this act. Historical records preserved unchanged; the WS-I annotation recorded here only.
+
+### Posture
+
+**PRESERVATION EXECUTED.** Lattice and Website: committed, tagged, pushed, remote-verified; Website publication deployed and live-verified. Chorais: preservation commit/tag/push executed immediately after this entry; its SHA and tag recorded in the §67 addendum (second evidence-record commit). WSG-CLOSE-P1 discharge evidence: complete pending the addendum. **WS-G remains OPEN pending the Authority's final closure act**; this act does not close WS-G, ECOS-F:17, or commence WS-S or WS-I.
