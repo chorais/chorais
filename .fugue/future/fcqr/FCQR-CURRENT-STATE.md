@@ -348,3 +348,68 @@ successor initiatives and all other registers.
 Register items: 38 numbered + §B family (35 OPEN · 3 CLOSED · Stream G 7 OPEN).
 
 END OF BRIEFING
+
+---
+
+## Addendum — 2026-12-14: C-7a Authority closure; WS-3→WS-5 sequencing; XM8 six-entry act stopped
+
+Appended additively after the C-7a corrective-commission addendum above. No
+prior addendum, row or register body is altered.
+
+- **C-7a CLOSED by Authority determination**
+  (AUTHORITY-CHORAIS-MVP-ER-01-C7A-CLOSURE-DISPOSITION-01, recorded verbatim in
+  programme history): the Authority ACCEPTED D1–D11, determined the
+  semantic-integrity defect corrected, and closed the concern. The REJECTED-LOUD
+  refusal of `> aggregate strategy named` without an authoritative non-empty
+  required-participant set is now the binding semantic determination; the
+  `runtime.join.aggregate_named_strategy_unsupported` diagnostic, its
+  pre-participant-execution timing, governance/refusal/replay evidence
+  (C7A-01..14, D1–D11) and the preservation of ALL/FIRST/ANY/quorum_n and wait
+  NAMED (D3 §4) are accepted. The Executor did not self-certify; closure is the
+  Authority's act. The prior "RESOLVED (closure Authority-reserved)"
+  disposition row remains in INDEX.md as the historical record; this addendum
+  records the superseding closure.
+- **XM8 population effect:** the Authority recognises the C-7a
+  `chorais/runtime/runtime_loop.py` edit as an additional attributable change
+  within the pending re-freeze population; the C-7a D9 final digest
+  (`0b4dacd9…`) supersedes the earlier aggregate-strategy digest for A1. The
+  pending consolidated act is now a SIX-entry re-freeze (A1–A4 + the two
+  D-REQ-1 golden fixtures B1–B2), separately attributed to Population A
+  (aggregate-strategy + C-7a) and Population B (fixture-limitations
+  commission).
+- **XM8 six-entry re-freeze: ISSUED, EXECUTION STOPPED AT §4.3.**
+  (AUTHORITY-CHORAIS-MVP-ER-01-AGGREGATE-XM8-SIX-ENTRY-PRESERVATION-01,
+  recorded verbatim in programme history). Pre-execution checklist §4.1/§4.2
+  fully passed (all six on-disk digests verified against authoritative ledgers;
+  membership 397; pre-edit manifest digest `c29c6aeb…`). §4.3 blocked by two
+  pre-existing findings, each requiring a corrective surface outside the
+  six-entry scope: (1) legacy dark-pipeline test subfail on
+  `tests/golden/errors/validation_error.chord` — `run_chord_source` raises
+  `ChordIRError` where the legacy dark test expects `ChordScenaValidationError`;
+  introduced exactly at the authorised fixture re-authoring `12ae3728`; an L-2
+  layer-classification seam between the sanity validation-layer classification
+  and the dark-ingestion IR-layer surfacing; (2) long-standing golden artifact
+  fingerprint-pin drift in `tests/fixtures/mvp/golden_artifact_fingerprints.json`
+  (fails since `c725cceb`, the RC-WS4-6 lockdown-green preservation point).
+  Both are separately attributed, not caused by C-7a or aggregate-strategy
+  work, and returned with proposed smallest dispositions. **No manifest
+  modification was performed**; D-REQ-1 remains OPEN. Full record:
+  `../../work/AUTHORITY-CHORAIS-MVP-ER-01-AGGREGATE-XM8-SIX-ENTRY-PRESERVATION-01/D1-STOP-AND-RETURN-RECORD.md`.
+- **WS-3→WS-5 sequencing determined**
+  (AUTHORITY-CHORAIS-MVP-ER-01-WORKSTREAM-SEQUENCING-REALIGNMENT-01, recorded
+  verbatim in programme history): WS-3 Data Flow, Interpolation and Memory is
+  repositioned as the next implementation priority, followed by WS-5 Persona
+  and Cognitive Execution. C-8a and C-8b are mandatory WS-3 design and
+  acceptance obligations (WS3-C8A-01..06, WS3-C8B-01..10 incorporated into the
+  WS-3 commissioning baseline). WS-5 must consume the accepted WS-3
+  result-binding contract and must not introduce an independent binding or
+  interpolation mechanism. Catalogue positions only — neither workstream is
+  opened and no implementation authority is granted.
+- **Stream G effect of closure:** C-7a leaves the register.
+
+**Untouched:** all other Stream G rows, Streams A–F, the priority queue,
+successor initiatives and all other registers.
+
+Register items: 38 numbered + §B family (34 OPEN · 4 CLOSED · Stream G 6 OPEN).
+
+END OF BRIEFING
