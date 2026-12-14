@@ -91,7 +91,7 @@ def test_parse_strategy_rejects_malformed(raw):
     assert excinfo.value.code == CODE_MALFORMED_STRATEGY
 
 
-@pytest.mark.parametrize("raw", ["winner"])
+@pytest.mark.parametrize("raw", ["winner", "fanout", "race"])
 def test_parse_strategy_rejects_unknown(raw):
     with pytest.raises(StrategyError) as excinfo:
         parse_strategy(raw)

@@ -22,6 +22,7 @@ dependencies = [
 [project.scripts]
 chord = "chord.cli:main"
 chord-sanity = "chord.tools.chord_sanity:main"
+chord-sanity-all = "chord.tools.chord_sanity:main_all"
 chord-test-all = "chord.tools.chord_test_runner:main"
 chorais = "chorais.cli.main:main"
 chorais-web = "chorais.web.standalone_cli:main"

@@ -9,16 +9,23 @@ Supports two validation modes:
   - Scena files: full scena round-trip with EffectiveIR comparison
   - Expansion files: file-level IR round-trip (AST → FileIR → Chord → AST)
 
+Also enforces first-line expected-failure markers:
+  - // @expect_parse_error      - parse must fail
+  - // @expect_ir_error         - parse must succeed, lowering must fail
+  - // @expect_validation_error - parse and lowering must succeed, IRValidator must raise
+
 Usage:
     chord-sanity <directory>
     chord-sanity <directory> --json
     chord-sanity <directory> --strict --max-depth 5
+    chord-sanity-all           (scans the canonical tests/ corpus)
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from dataclasses import dataclass, asdict
 from pathlib import Path
@@ -28,6 +35,31 @@ import traceback
 # Add project root to path
 project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
+
+# First-line expected-failure markers enforced by the sanity mechanism.
+# Any other '// @expect_*' first line is an explicit failure, never a silent skip.
+_EXPECT_MARKER_RE = re.compile(r'^// @expect_(parse|ir|validation)_error$')
+
+# Options of the sanity CLI that consume a following value token; used to
+# detect whether a positional directory was supplied (chord-sanity-all default).
+_VALUE_OPTIONS = {"--max-depth", "--ignore", "--output"}
+
+
+def _has_positional_directory(argv: list[str]) -> bool:
+    """True if argv contains a positional directory argument."""
+    expecting_value = False
+    for token in argv:
+        if expecting_value:
+            expecting_value = False
+            continue
+        if token in _VALUE_OPTIONS:
+            expecting_value = True
+            continue
+        if token.startswith("--") and "=" in token:
+            continue
+        if not token.startswith("-"):
+            return True
+    return False
 
 
 @dataclass
@@ -84,20 +116,33 @@ class ChordSanityChecker:
         self.files_scanned += 1
         
 
-        # Check if file expects a parse error
-        expect_parse_error = False
+        # Classify the first-line expected-failure marker (if any).
+        # Supported markers:
+        #   // @expect_parse_error      - parse must fail
+        #   // @expect_ir_error         - parse OK, lowering to IR must fail
+        #   // @expect_validation_error - parse OK, lower OK, IRValidator must raise IRValidationError
+        expect_layer: Optional[str] = None
         try:
             with open(filepath, 'r') as f:
                 first_line = f.readline().strip()
-                if first_line == '// @expect_parse_error':
-                    expect_parse_error = True
-        except:
+            match = _EXPECT_MARKER_RE.match(first_line)
+            if match:
+                expect_layer = match.group(1)
+            elif first_line.startswith('// @expect_'):
+                self._add_error(
+                    filepath, "UnsupportedExpectationMarker",
+                    f"Unrecognised expected-failure marker: {first_line}",
+                    "Use // @expect_parse_error, // @expect_ir_error or // @expect_validation_error"
+                )
+                self.files_failed += 1
+                return False
+        except (OSError, UnicodeDecodeError):
             pass
         try:
             # Step 1: Parse initial file
             try:
                 ast1 = parse_chord_file(str(filepath))
-                if expect_parse_error:
+                if expect_layer == "parse":
                     self._add_error(
                         filepath, "UnexpectedSuccess",
                         "File parsed successfully but was expected to fail parsing",
@@ -106,10 +151,19 @@ class ChordSanityChecker:
                     self.files_failed += 1
                     return False
             except Exception as e:
-                if expect_parse_error:
+                if expect_layer == "parse":
                     # Expected failure, count as success
                     self.files_passed += 1
                     return True
+                if expect_layer in ("ir", "validation"):
+                    # Failure occurred at the wrong layer
+                    self._add_error(
+                        filepath, "WrongLayer",
+                        f"File failed at the parse layer but expected a {expect_layer}-layer failure: {str(e)[:100]}",
+                        "Fix the parse error first; the fixture must fail at the declared layer"
+                    )
+                    self.files_failed += 1
+                    return False
                 # Extract underlying cause if available (e.g., AttributeError in visitor)
                 underlying_cause = None
                 if e.__cause__:
@@ -131,36 +185,20 @@ class ChordSanityChecker:
             try:
                 builder = IRBuilder()
                 file_ir = builder.build_file_ir(ast1)
-                
-                # Classify: scena file (with choruses/scenas) or expansion-only
-                is_scena_file = bool(file_ir.scenas or file_ir.choruses)
-                scena_ir = None
-                
-                if is_scena_file:
-                    # Extract or generate scena
-                    if file_ir.scenas:
-                        scena_ir = next(iter(file_ir.scenas.values()))
-                    else:
-                        try:
-                            scena_ir = _generate_default_scena(file_ir)
-                        except ValueError as e:
-                            self._add_error(
-                                filepath, "LoweringError",
-                                f"Cannot generate default scena: {str(e)}",
-                                "Ensure file contains at least one chorus declaration"
-                            )
-                            self.files_failed += 1
-                            return False
-                    
-                    # Scena path: full round-trip with EffectiveIR
-                    return self._check_scena_file(filepath, scena_ir, ast1, ast2_placeholder=None)
-                else:
-                    # Expansion-only files: skip validation
-                    # (raise_chord_file not implemented for expansions; validated by chord_test_all instead)
+            except Exception as e:
+                if expect_layer == "ir":
+                    # Expected IR/lowering-layer failure occurred: PASS
                     self.files_passed += 1
                     return True
-                    
-            except Exception as e:
+                if expect_layer == "validation":
+                    # Failure occurred at the wrong layer
+                    self._add_error(
+                        filepath, "WrongLayer",
+                        f"File failed at the IR/lowering layer but expected a validation-layer failure: {str(e)[:100]}",
+                        "Fix the lowering error first; the fixture must fail at the declared layer"
+                    )
+                    self.files_failed += 1
+                    return False
                 self._add_error(
                     filepath, "LoweringError",
                     f"Failed to lower to IR: {str(e)[:100]}",
@@ -168,6 +206,70 @@ class ChordSanityChecker:
                 )
                 self.files_failed += 1
                 return False
+
+            if expect_layer == "ir":
+                # Expected IR failure but lowering succeeded: FAIL
+                self._add_error(
+                    filepath, "UnexpectedSuccess",
+                    "File lowered to IR successfully but was expected to fail at the IR layer",
+                    "Remove the // @expect_ir_error comment if the file should lower correctly"
+                )
+                self.files_failed += 1
+                return False
+
+            if expect_layer == "validation":
+                # Domain-validation layer: IRValidator must raise IRValidationError.
+                # An unrelated exception type does NOT satisfy the expectation.
+                try:
+                    from chord.ir.validator import IRValidator, IRValidationError
+                    IRValidator().validate_file(file_ir)
+                except IRValidationError:
+                    # Expected domain-validation failure occurred: PASS
+                    self.files_passed += 1
+                    return True
+                except Exception as e:
+                    self._add_error(
+                        filepath, "ValidationError",
+                        f"Validation raised an unexpected exception type (expected IRValidationError): {type(e).__name__}: {str(e)[:100]}",
+                        "The fixture must fail at the domain-validation layer, not with an unrelated exception"
+                    )
+                    self.files_failed += 1
+                    return False
+                self._add_error(
+                    filepath, "UnexpectedSuccess",
+                    "File passed IR validation but was expected to fail validation",
+                    "Remove the // @expect_validation_error comment if the file should validate correctly"
+                )
+                self.files_failed += 1
+                return False
+
+            # Classify: scena file (with choruses/scenas) or expansion-only
+            is_scena_file = bool(file_ir.scenas or file_ir.choruses)
+            scena_ir = None
+            
+            if is_scena_file:
+                # Extract or generate scena
+                if file_ir.scenas:
+                    scena_ir = next(iter(file_ir.scenas.values()))
+                else:
+                    try:
+                        scena_ir = _generate_default_scena(file_ir)
+                    except ValueError as e:
+                        self._add_error(
+                            filepath, "LoweringError",
+                            f"Cannot generate default scena: {str(e)}",
+                            "Ensure file contains at least one chorus declaration"
+                        )
+                        self.files_failed += 1
+                        return False
+                
+                # Scena path: full round-trip with EffectiveIR
+                return self._check_scena_file(filepath, scena_ir, ast1, ast2_placeholder=None)
+            else:
+                # Expansion-only files: skip validation
+                # (raise_chord_file not implemented for expansions; validated by chord_test_all instead)
+                self.files_passed += 1
+                return True
         
         except Exception as e:
             self._add_error(
@@ -466,6 +568,19 @@ def main() -> int:
     # Return exit code
     summary = checker.get_summary()
     return 0 if summary.files_failed == 0 else 1
+
+
+def main_all() -> int:
+    """CLI entry point for chord-sanity-all.
+
+    Delegates to main() with the canonical corpus directory (tests/) as the
+    default scan target when no positional directory is supplied. No parser,
+    discovery, lowering or validation machinery is duplicated; all options,
+    exit codes and expected-failure semantics remain those of main().
+    """
+    if not _has_positional_directory(sys.argv[1:]):
+        sys.argv.insert(1, str(project_root / "tests"))
+    return main()
 
 
 if __name__ == "__main__":

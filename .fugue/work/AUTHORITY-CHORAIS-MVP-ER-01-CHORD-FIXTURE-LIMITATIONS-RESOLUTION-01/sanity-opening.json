@@ -1,0 +1,10 @@
+{
+  "summary": {
+    "files_scanned": 95,
+    "files_passed": 95,
+    "files_failed": 0,
+    "total_errors": 0
+  },
+  "failures": [],
+  "status": "pass"
+}

@@ -295,6 +295,28 @@ class TestStageExecutorParallelBlock(unittest.TestCase):
         self.assertEqual(result.errors[0]["code"], "scena.materialisation.unknown_parallel_strategy")
         self.assertEqual(invoker.requests, [])
 
+    def test_legacy_fanout_strategy_fails_loud(self) -> None:
+        # 'fanout' appears in the historical fixtures/concurrency/parallel_strategy.chord
+        # but is not an accepted runtime strategy; it must be refused explicitly,
+        # never silently mapped to ALL.
+        stage = self._parallel_stage(parallel_strategy="fanout")
+        invoker = RecordingToolInvoker()
+        result, _ = self._execute(stage, invoker)
+        self.assertEqual(result.status, "error")
+        self.assertEqual(result.errors[0]["code"], "scena.materialisation.unknown_parallel_strategy")
+        self.assertEqual(invoker.requests, [])
+
+    def test_legacy_race_strategy_fails_loud(self) -> None:
+        # 'race' appears in the historical fixtures/concurrency/parallel_strategy.chord
+        # but is not an accepted runtime strategy; it must be refused explicitly,
+        # never silently mapped to ALL or ANY.
+        stage = self._parallel_stage(parallel_strategy="race")
+        invoker = RecordingToolInvoker()
+        result, _ = self._execute(stage, invoker)
+        self.assertEqual(result.status, "error")
+        self.assertEqual(result.errors[0]["code"], "scena.materialisation.unknown_parallel_strategy")
+        self.assertEqual(invoker.requests, [])
+
     def test_non_tool_rows_fail_before_dispatch(self) -> None:
         stage = self._parallel_stage(
             rows=[

@@ -1,0 +1,27 @@
+REGRESSION EVIDENCE (2026-12-14, post-implementation of L-1/L-3/L-5)
+
+== Full unit suite: .venv/bin/python -m pytest tests/unit -q
+   10196 passed, 12 skipped, 299 subtests passed in 292.30s — 0 failures
+   Baseline 10169 + 27 fully attributed new tests:
+     +23  tests/unit/test_chord_sanity_negative_conformance.py (L3-01..L3-12 family)
+     +2   test_ws4_parallel_coordinator.py test_parse_strategy_rejects_unknown parametrize instances (fanout, race)
+     +2   test_ws4_stage_executor_parallel.py legacy fanout/race executor-refusal tests
+
+== Lockdown: .venv/bin/python -m pytest tests/mvp/test_xm8_lockdown.py -q
+2 failed, 3 passed, 401 subtests passed in 3.60s
+   Exactly two manifest entries drift: tests/golden/errors/ir_error.chord and
+   tests/golden/errors/validation_error.chord (the re-authored fixtures).
+   All other 395 entries MATCH. Baseline was 3 passed / 403 subtests; now
+   2 failed + 3 passed / 401 subtests passed = same 403 subtest population.
+   => ST-09 (pinned surface affected). Manifest NOT modified. Narrow two-entry
+   re-pin returned for Authority disposition (D11).
+
+== Targeted families (pre-full-suite runs, all green):
+   tests/unit/test_chord_sanity_negative_conformance.py  23 passed
+   tests/unit/test_ws4_parallel_coordinator.py + test_ws4_stage_executor_parallel.py
+     + test_ws1_semantic_fidelity_x1a.py                 88 passed, 3 subtests
+   tests/unit/test_scena_end_to_end_validator.py         37 passed, 10 subtests (L-2 ownership verification)
+   tests/unit/test_chorus_validator.py                    5 passed
+   tests/unit/test_ir_validator.py                      130 passed, 12 subtests
+   tests/unit/test_scena_validator.py                     6 passed, 18 subtests
+   tests/unit -k expansion                             172 passed (L-2 ownership verification)

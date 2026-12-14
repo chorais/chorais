@@ -1,2 +1,16 @@
 // @expect_ir_error
 assembly Main@1.0 {}
+
+chorus > Suite@1.0 {
+  assemblies { main Main@1.0 }
+}
+
+scena > Invalid@1.0.0 {
+  stage transition {
+    tool noop()
+  }
+  stage transition {
+    tool noop()
+  }
+  run { chorus: Suite@1.0 }
+}

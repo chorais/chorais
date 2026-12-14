@@ -231,3 +231,28 @@ AUTHORITY-CHORAIS-MVP-ER-01-RC-WS4-6-LEVEL-S-TIMEOUT-LANGUAGE-REALISATION-01.
   registers. RC-I11-1 and RC-P4-1 routing unchanged.
 
 END OF BRIEFING
+
+---
+
+# ADDENDUM — Stream G entry RC-FCP-1, fixture-corpus limitation L-4 routed (2026-12-14)
+
+**Trigger:** AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-LIMITATIONS-RESOLUTION-01 (recorded verbatim at
+`../../history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-LIMITATIONS-RESOLUTION-01.md`),
+§7 Work Unit D: fixture-corpus limitation L-4 (Level-S strategy authorability) SHALL be formally deferred
+through the authoritative Fugue future-concern mechanism.
+
+- **RC-FCP-1 enters Stream G** (one row added to `INDEX.md`): Level-S strategy authorability — FIRST/ANY/QUORUM
+  are runtime-realised (WS-4, R4 RUNTIME-REALISED) and authorable at Level-I, but Chord cannot author a strategy
+  qualifier on `> wait` / `> aggregate`. Underlying record (authoritative, content per Commission §7.4):
+  `../../work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-LIMITATIONS-RESOLUTION-01/RC-FCP-1-LEVEL-S-STRATEGY-AUTHORABILITY-RECORD-01.md`.
+- **No duplicate concern:** checked against existing Stream G rows and Streams A–F. RC-WS4-1 concerns
+  deterministic/parallel qualifier composition; RC-WS4-6 concerns timeout authoring (implementation accepted).
+  RC-FCP-1 is a distinct authoring gap on the same Level-S qualifier surface. ECOS-J ownership was explicitly
+  NOT assumed (Commission §7.3); destination is Chorais language evolution.
+- **Commissioning/disposition is NOT implementation authority:** RC-FCP-1 is a catalogue position only; its
+  reconsideration trigger and required acceptance tests are recorded in the underlying record.
+- **Untouched:** all other Stream G rows, Streams A–F, the priority queue, and all other registers.
+
+Register items: 36 numbered + §B family (33 OPEN · 3 CLOSED · Stream G 5 OPEN).
+
+END OF BRIEFING
