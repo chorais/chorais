@@ -1,7 +1,7 @@
 {
   "code": "chord.ir_error",
   "filename": "tests/golden/errors/ir_error.chord",
-  "format": "[chord.ir_error] Cannot generate default scena: no choruses declared in source in \"tests/golden/errors/ir_error.chord\"",
-  "message": "Cannot generate default scena: no choruses declared in source",
+  "format": "[chord.ir_error] Duplicate scena stage name: transition in \"tests/golden/errors/ir_error.chord\"",
+  "message": "Duplicate scena stage name: transition",
   "type": "ChordIRError"
 }

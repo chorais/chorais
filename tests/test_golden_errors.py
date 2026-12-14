@@ -65,7 +65,7 @@ class TestGoldenErrors(unittest.TestCase):
 
     def test_validation_error_matches_golden(self) -> None:
         path = _GOLDEN_ERRORS / "validation_error.chord"
-        with self.assertRaises(ChordScenaValidationError) as ctx:
+        with self.assertRaises(ChordIRError) as ctx:
             run_chord_source(path.read_text(encoding="utf-8"), filename=_rel(path))
 
         expected = _load_json("validation_error.json")

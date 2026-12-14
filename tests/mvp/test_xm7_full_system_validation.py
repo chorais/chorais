@@ -261,7 +261,8 @@ class TestXM7DarkPipelines(unittest.TestCase):
         dark_cases = (
             ("parse_error.chord", ChordParseError),
             ("ir_error.chord", ChordIRError),
-            ("validation_error.chord", ChordScenaValidationError),
+            ("scena_validation_error.chord", ChordScenaValidationError),
+            ("validation_error.chord", ChordIRError),
         )
         for filename, error_type in dark_cases:
             with self.subTest(filename=filename):

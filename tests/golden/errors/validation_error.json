@@ -1,7 +1,7 @@
 {
-  "code": "chord.scena_validation_error",
+  "code": "chord.ir_error",
   "filename": "tests/golden/errors/validation_error.chord",
-  "format": "[chord.scena_validation_error] [SCENA_STAGE_RESERVED_NAME] Stage name 'transition' is reserved in \"tests/golden/errors/validation_error.chord\"",
-  "message": "[SCENA_STAGE_RESERVED_NAME] Stage name 'transition' is reserved",
-  "type": "ChordScenaValidationError"
+  "format": "[chord.ir_error] Chorus 'Suite@1.0' references assembly 'Missing@1.0' (alias 'main') which is not present in the file's assembly declarations. in \"tests/golden/errors/validation_error.chord\"",
+  "message": "Chorus 'Suite@1.0' references assembly 'Missing@1.0' (alias 'main') which is not present in the file's assembly declarations.",
+  "type": "ChordIRError"
 }
