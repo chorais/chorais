@@ -1,0 +1,100 @@
+Scanning 85 Chord files...
+  [1/85] testdata/divergent-explorer.chord ✓
+  [2/85] testdata/analyst.chord ✓
+  [3/85] testdata/assembly_demo.chord ✓
+  [4/85] testdata/assembly_full_test.chord ✓
+  [5/85] golden/invocations/input.chord ✓
+  [6/85] golden/simple/input.chord ✓
+  [7/85] golden/tool_anchor/input.chord ✓
+  [8/85] golden/host_style/input.chord ✓
+  [9/85] golden/governance/input.chord ✓
+  [10/85] golden/multi_stage/input.chord ✓
+  [11/85] golden/errors/parse_error.chord ✓
+  [12/85] golden/errors/ir_error.chord ✓
+  [13/85] golden/errors/validation_error.chord ✓
+  [14/85] golden/transitions/input.chord ✓
+  [15/85] golden/expansions/input.chord ✓
+  [16/85] results/DEMO-ALIGNMENT/DEMO-AL-5/AL5-WP2/evidence/al5wp2-evidence-journey.chord ✓
+  [17/85] fixtures/breakthrough/sky_blue_unknown_model.chord ✓
+  [18/85] fixtures/breakthrough/sky_blue.chord ✓
+  [19/85] fixtures/mvp/dark/governance_metadata_error.chord ✓
+  [20/85] fixtures/scena/registry.chord ✓
+  [21/85] fixtures/scena/ingress.chord ✓
+  [22/85] fixtures/scena/safety.chord ✓
+  [23/85] fixtures/scena/full.chord ✓
+  [24/85] fixtures/scena/invalid/ingress_missing_exposure.chord ✓
+  [25/85] fixtures/scena/invalid/resources_memory_limit_invalid.chord ✓
+  [26/85] fixtures/scena/invalid/allow_deny_invalid_pattern.chord ✓
+  [27/85] fixtures/scena/invalid/run_unknown_chorus.chord ✓
+  [28/85] fixtures/scena/invalid/allow_deny_conflict.chord ✓
+  [29/85] fixtures/scena/invalid/registry_invalid_overlay_path.chord ✓
+  [30/85] fixtures/scena/invalid/allow_duplicate_pattern.chord ✓
+  [31/85] fixtures/scena/invalid/ingress_invalid_exposure.chord ✓
+  [32/85] fixtures/scena/invalid/run_invalid_version.chord ✓
+  [33/85] fixtures/scena/invalid/ingress_non_scalar_field.chord ✓
+  [34/85] fixtures/scena/invalid/resources_compute_cores_zero.chord ✓
+  [35/85] fixtures/scena/run.chord ✓
+  [36/85] fixtures/scena/minimal.chord ✓
+  [37/85] fixtures/scena/resources.chord ✓
+  [38/85] fixtures/scena/allow_deny.chord ✓
+  [39/85] fixtures/scena/providers.chord ✓
+  [40/85] fixtures/scena/memory.chord ✓
+  [41/85] fixtures/hitl_3/reference_corpus/batch_o/cluster_materialisation_consensus.chord ✓
+  [42/85] fixtures/hitl_3/reference_corpus/batch_n/production_governed_cognition.chord ✓
+  [43/85] fixtures/hitl_3/reference_corpus/batch_p/governed_cluster_capability_completion.chord ✓
+  [44/85] fixtures/hitl_3/reference_corpus/batch_l/domain_remediation_contract_stabilisation.chord ✓
+  [45/85] fixtures/hitl_3/reference_corpus/batch_m/grammar_unification_ir_pipeline.chord ✓
+  [46/85] fixtures/major/reference_persona_major.chord ✓
+  [47/85] fixtures/concurrency/parallel_timeout.chord ✓
+  [48/85] fixtures/concurrency/parallel_strategy.chord ✓
+  [49/85] fixtures/concurrency/parallel_fanout.chord ✓
+  [50/85] fixtures/concurrency/barrier.chord ✓
+  [51/85] fixtures/concurrency/aggregate.chord ✓
+  [52/85] fixtures/concurrency/full.chord ✓
+  [53/85] fixtures/concurrency/wait_join.chord ✓
+  [54/85] fixtures/concurrency/deterministic.chord ✓
+  [55/85] fixtures/concurrency/parallel_actions.chord ✓
+  [56/85] fixtures/chorus/full_2part.chord ✓
+  [57/85] fixtures/chorus/full.chord ✓
+  [58/85] fixtures/chorus/invalid/routing_cycle.chord ✓
+  [59/85] fixtures/chorus/invalid/assembly_reference.chord ✓
+  [60/85] fixtures/chorus/invalid/routing_unknown_alias.chord ✓
+  [61/85] fixtures/chorus/minimal.chord ✓
+  [62/85] fixtures/chorus/literals.chord ✓
+  [63/85] fixtures/persona/persona_uses_conflicts.chord ✓
+  [64/85] fixtures/persona/persona_profile_refs.chord ✓
+  [65/85] fixtures/persona/persona_uses_transitive.chord ✓
+  [66/85] fixtures/persona/persona_visibility_imports.chord ✓
+  [67/85] fixtures/persona/unified_persona_full.chord ✓
+  [68/85] fixtures/persona/persona_hydration_scena.chord ✓
+  [69/85] fixtures/persona/test_inheritance.chord ✓
+  [70/85] fixtures/expansions/valid/providers_defaults.chord ✓
+  [71/85] fixtures/expansions/valid/cluster_defaults.chord ✓
+  [72/85] fixtures/expansions/valid/persona_defaults.chord ✓
+  [73/85] fixtures/expansions/valid/composition_defaults.chord ✓
+  [74/85] fixtures/expansions/valid/cognition_defaults.chord ✓
+  [75/85] fixtures/expansions/valid/safety_defaults.chord ✓
+  [76/85] fixtures/expansions/valid/assembly_defaults.chord ✓
+  [77/85] fixtures/expansions/valid/memory_defaults.chord ✓
+  [78/85] fixtures/expansions/valid/general_defaults.chord ✓
+  [79/85] fixtures/expansions/invalid/invalid_name.chord ✓
+  [80/85] fixtures/expansions/invalid/invalid_block.chord ✓
+  [81/85] fixtures/expansions/invalid/invalid_category.chord ✓
+  [82/85] fixtures/expansions/invalid/invalid_version.chord ✓
+  [83/85] fixtures/minor/minimal_cluster.chord ✓
+  [84/85] fixtures/minor/minimal_persona.chord ✓
+  [85/85] fixtures/minor/minimal_assembly.chord ✓
+
+Scanning complete.
+
+Results written to: .fugue/work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-CORPUS-PRESERVATION-01/sanity-pre-change.json
+{
+  "summary": {
+    "files_scanned": 85,
+    "files_passed": 85,
+    "files_failed": 0,
+    "total_errors": 0
+  },
+  "failures": [],
+  "status": "pass"
+}

@@ -1,0 +1,16 @@
+Scanning 1 Chord files...
+  [1/1] parse_error.chord ✓
+
+Scanning complete.
+======================================================================
+CHORD SYNTAX SANITY CHECK REPORT
+======================================================================
+
+Files scanned:  1
+Files passed:   1
+Files failed:   0
+Total errors:   0
+
+✓ All files passed sanity checks!
+
+======================================================================

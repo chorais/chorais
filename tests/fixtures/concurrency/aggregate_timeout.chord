@@ -1,0 +1,34 @@
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > MainSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > AggregateTimeout@1.0 {
+  run {
+    chorus: MainSuite@1.0
+  }
+  stage WorkerA > parallel {
+    tool EmitResult
+  }
+  stage WorkerB > parallel {
+    tool EmitResult
+  }
+  stage AggregateContinue > aggregate timeout 500ms continue {
+    tool Normalize
+  }
+  stage AggregatePartial > aggregate timeout 1s partial {
+    tool Normalize
+  }
+  stage AggregateFreeze > aggregate timeout 1s freeze {
+    tool Normalize
+  }
+  entry_stage: WorkerA
+}
