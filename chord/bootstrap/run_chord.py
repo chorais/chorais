@@ -1,8 +1,8 @@
 """Public bootstrap execution entrypoints (X.5.4.10.C).
 
 This module exposes the official source-to-runtime APIs:
-- ``run_chord_file(path, *, encoding='utf-8')``
-- ``run_chord_source(source, *, filename=None)``
+- ``run_chord_file(path, *, encoding='utf-8', query=None, memory_backend=None, memory_db_path=None)``
+- ``run_chord_source(source, *, filename=None, query=None, memory_backend=None, memory_db_path=None)``
 
 Deterministic pipeline:
     source -> canonical scena -> runtime context -> executable plan -> runtime loop
@@ -40,6 +40,7 @@ from chorais.scena.canonical import (
 from chorais.runtime.stage_executor import StageExecutor, DefaultStageExecutor
 from chorais.runtime.tool_invoker import DefaultToolInvoker
 from chorais.runtime.memory_adapter import DefaultMemoryAdapter, InMemoryBackend
+from chorais.runtime.sqlite_scope_backend import SQLiteScopeBackend
 from chorais.runtime.predicate_evaluator import DefaultPredicateEvaluator
 from chorais.runtime.ollama_workspace_bridge import OllamaWorkspaceBridge
 from chorais.runtime.provider_adapter import DefaultProviderAdapter
@@ -627,6 +628,8 @@ def run_chord_source(
     *,
     filename: str | None = None,
     query: str | None = None,
+    memory_backend: str | None = None,
+    memory_db_path: str | None = None,
 ) -> RuntimeResult:
     """Run Chord source end-to-end through the X.5 bootstrap pipeline with governance enforcement.
     
@@ -634,6 +637,13 @@ def run_chord_source(
         source: Chord source code
         filename: Filename for error reporting
         query: Optional query string to inject into execution context
+        memory_backend: Optional explicit backend name (``in_memory`` or
+            ``sqlite``). Defaults to ``CHORAIS_MEMORY_BACKEND``, then the
+            default in-memory backend. SQLite persistence is strictly opt-in.
+        memory_db_path: Database path for the ``sqlite`` backend. Defaults to
+            ``CHORAIS_MEMORY_DB_PATH``. Required (loud failure) when the
+            sqlite backend is selected; a path without an explicit backend is
+            also a loud failure (no implicit backend inference).
     """
     canonical_scena = chord_to_scena(source, filename=filename)
 
@@ -751,10 +761,50 @@ def run_chord_source(
     governor_runtime = GovernorRuntime()
     precedence_engine = PrecedenceArbitrationEngine()
     
+    # ── WS3-D (D3): explicit, fail-closed memory backend selection ──────────
+    # Selection order is explicit kwargs > environment > default InMemory,
+    # mirroring the WP4 Ollama fail-closed precedent. SQLite persistence is
+    # strictly opt-in so the default execution path remains byte-identical.
+    # A database path without an explicit backend is a loud failure: no
+    # implicit backend inference is permitted.
+    resolved_backend_name = (
+        str(memory_backend).strip().lower()
+        if memory_backend is not None
+        else str(os.environ.get("CHORAIS_MEMORY_BACKEND", "")).strip().lower()
+    )
+    resolved_db_path = (
+        str(memory_db_path).strip()
+        if memory_db_path is not None
+        else str(os.environ.get("CHORAIS_MEMORY_DB_PATH", "")).strip()
+    )
+    if resolved_db_path and resolved_backend_name != "sqlite":
+        raise ChordRuntimeError(
+            "memory_db_path was provided but the memory backend is not "
+            "'sqlite'; no implicit backend inference is permitted (pass "
+            "memory_backend='sqlite' or set CHORAIS_MEMORY_BACKEND=sqlite)",
+            filename=filename,
+        )
+    if resolved_backend_name in ("", "in_memory", "memory"):
+        resolved_memory_backend: InMemoryBackend | SQLiteScopeBackend = InMemoryBackend()
+    elif resolved_backend_name == "sqlite":
+        if not resolved_db_path:
+            raise ChordRuntimeError(
+                "Memory backend 'sqlite' requires an explicit database path "
+                "(memory_db_path or CHORAIS_MEMORY_DB_PATH); fail-closed "
+                "persistence activation prohibits an implicit location",
+                filename=filename,
+            )
+        resolved_memory_backend = SQLiteScopeBackend(db_path=resolved_db_path)
+    else:
+        raise ChordRuntimeError(
+            f"Unknown memory backend '{resolved_backend_name}'; supported "
+            "backends are 'in_memory' and 'sqlite'",
+            filename=filename,
+        )
+
     # Create default stage executor with real tool invocation and memory adapters
     # (all governance gates are enforced by _GovernedBootstrapStageExecutor wrapper)
-    memory_backend = InMemoryBackend()
-    memory_adapter = DefaultMemoryAdapter(backend=memory_backend)
+    memory_adapter = DefaultMemoryAdapter(backend=resolved_memory_backend)
     default_stage_executor = DefaultStageExecutor(
         tool_invoker=DefaultToolInvoker(
             provider_adapter=DefaultProviderAdapter(workspace_adapter=workspace_adapter),
@@ -845,6 +895,8 @@ def run_chord_file(
     *,
     encoding: str = "utf-8",
     query: str | None = None,
+    memory_backend: str | None = None,
+    memory_db_path: str | None = None,
 ) -> RuntimeResult:
     """Run a Chord file end-to-end through the public bootstrap pipeline.
     
@@ -852,10 +904,18 @@ def run_chord_file(
         path: Path to Chord file
         encoding: Text encoding for reading file
         query: Optional query string to inject into execution context
+        memory_backend: Optional explicit backend name (see run_chord_source)
+        memory_db_path: Database path for the sqlite backend (see run_chord_source)
     """
     source_path = Path(path)
     source = source_path.read_text(encoding=encoding)
-    return run_chord_source(source, filename=str(source_path), query=query)
+    return run_chord_source(
+        source,
+        filename=str(source_path),
+        query=query,
+        memory_backend=memory_backend,
+        memory_db_path=memory_db_path,
+    )
 
 
 __all__ = ["run_chord_file", "run_chord_source"]

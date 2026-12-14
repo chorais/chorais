@@ -526,6 +526,57 @@ reconciled by exact path and digest; unexplained drift = STOP).
   WS3-C attribution. Manifest digest unchanged; no manifest modification performed.
 - Unexplained drift: NONE. Consolidated re-freeze remains deferred.
 
+### Gate record WS3-D-G2 — D3 persistence + run-level retrieval evidence (2026-12-14)
+
+- `chord/bootstrap/run_chord.py` — New row modification COMPLETE (D3 scope of the authorised
+  change set only; the D5 staged-scena output-lowering scope remains OPEN and unmodified).
+  - Pre-edit digest (WS3-D baseline): `a13d3e7e95f3079e7491388418b84277da3055ea4fc58330aa9a96ef29b22e4f`
+  - Resulting digest: `6ebbb09fa7ebf7c7d7dfeb377cd89449bc637d29cdb184f2dd06b0e46321a916`
+  - Scope: D3 opt-in SQLite persistence wiring only — (a) module docstring signature updates;
+    (b) additive import of `chorais.runtime.sqlite_scope_backend.SQLiteScopeBackend`;
+    (c) additive `memory_backend`/`memory_db_path` kwargs on `run_chord_source`/`run_chord_file`,
+    forwarded unchanged; (d) fail-closed backend resolution replacing the unconditional
+    InMemory default — explicit kwargs > env (`CHORAIS_MEMORY_BACKEND`/`CHORAIS_MEMORY_DB_PATH`)
+    > default InMemory; `sqlite` without db path fails loud; db path without sqlite backend fails
+    loud (no implicit backend inference); unknown backend name fails loud. Local variable renamed
+    `resolved_memory_backend` to avoid shadowing the `memory_backend` kwarg selector. Default
+    (no-kwarg, no-env) path verified byte-identical (golden 178 passed).
+- `chorais/runtime/sqlite_scope_backend.py` — NEW (additive, unpinned, ledger-tracked):
+  `dfe069e9526b01050a4b7443311d2cf45f7bb4eff2ecdb1692116325b1bae62a`. Scope-aware
+  protocol-conformant wrapper composing the existing `SQLiteMemoryBackend` (new file; the
+  existing backend and the InMemory default are untouched). Full InMemoryBackend behavioural
+  parity verified including scopes, scalar/mapping roundtrip types, envelope row values,
+  `key_contains` search ordering, scope isolation (MEM-14), no-mutation retrieval (MEM-13);
+  stored-null round-trips as Null (row `{"value": null}`) and absent rows resolve to Missing
+  (`KeyError` → `not_found`) — the earlier documented stored-null divergence was verified WRONG
+  and the module docstring records the corrected position.
+- `tests/unit/test_sqlite_scope_backend_d3.py` — NEW (additive): `fb67090e335fe12be577985719d8b320bed910a3b0849306fffc972cd58454cc`.
+  23 passed. Coverage: backend protocol conformance; cross-execution persistence (MEM-03/MEM-12
+  reopen, three-generation continuity, db-file durability); fail-closed backend selection
+  (all four loud rules + default path); run-level retrieval subprocess tests using the existing
+  System Probe wheel — a Chord-authored `memory.session.<key>` reference with `upper`
+  transformation resolves in a second execution and reaches the `greet` subprocess
+  (governance `allowed`, resolved metadata `root="memory"`), and a missing-memory reference
+  fails explicitly (`binding.interpolation.absent_value`, empty subprocess starts, no synthetic
+  success).
+- Residual recorded (D3 evidence plan, per WS3-D §7.1): Chord-authored memory-WRITE for
+  tool-stage scenas is rejected-loud today; the retrieval side is fully Chord-authored while the
+  write side is seeded via the authorised `DefaultMemoryAdapter` transport. This residual closes
+  naturally at D5 when staged-scena output synthesis injects `memory_write` bindings for scena
+  outputs matching memory-block slots (mirroring `_lower_outputs`), as recorded in the Row-12
+  planned-change note.
+- Regression evidence at gate: D3 suite 23 passed; G1 absence/memory suite 25 passed, 2 subtests;
+  golden 178 passed (default-path byte-identity); x5410c suite green; `scripts/chord-sanity-all`
+  124/124 (0 errors).
+- XM8 lockdown at gate (`pytest tests/mvp/test_xm8_lockdown.py -q`): 14 failed / 3 passed /
+  389 subtests — failing-path set IDENTICAL to the accepted WS3-C §6.3 reconciliation set
+  (14 paths: context_builder, runtime_classes, runtime_loop, stage_executor, scena/ast,
+  bootstrap/run_chord, ir/builder, parser/ast, generated/ChordParser, golden_artifact_fingerprints,
+  4 golden-error files). `run_chord.py` drift is already a member of the accepted set (Row 12,
+  WS3-C era) and this gate's change is covered by that membership; no new pinned path drifts.
+  Manifest digest unchanged; no manifest modification performed.
+- Unexplained drift: NONE. Consolidated re-freeze remains deferred.
+
 ## Destination
 
 Consolidated post-WS-3 re-freeze (disposition §9): one preservation package including aggregate-strategy
