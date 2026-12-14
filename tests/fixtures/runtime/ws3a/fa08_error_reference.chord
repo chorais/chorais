@@ -1,0 +1,27 @@
+// FA-08 (WS3-A fixture completion §4.2): error reference — a valid error.
+// reference in its authorised context. The error. root exposes the execution's
+// last attributable canonical error; absent error information is an explicit
+// absence, never an empty or silent value.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FA08Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FA08ErrorReference@1.0 {
+  stage Diagnose : tool {
+    tool greet(value: "${error.message}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: FA08Suite@1.0
+  }
+}

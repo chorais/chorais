@@ -1,0 +1,27 @@
+// FA-01 (WS3-A fixture completion, AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-ACCEPTANCE-DISPOSITION-01 §4.2):
+// composition input reference — an inputs. reference supplied to a tool.
+// Runtime behaviour: ${inputs.query} resolves from the execution's bound inputs
+// before the dependent tool invocation executes; unresolved inputs fail loudly.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FA01Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FA01InputsReference@1.0 {
+  stage Greet : tool {
+    tool greet(value: "${inputs.query}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: FA01Suite@1.0
+  }
+}

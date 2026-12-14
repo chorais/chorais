@@ -1,0 +1,30 @@
+// FA-04 (WS3-A fixture completion §4.2): chained execution — the system_name
+// output is passed to a later greet invocation through the stages. root.
+// SP-A2 proves the independent subprocess receives the actual first result.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FA04Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FA04ChainedExecution@1.0 {
+  stage Name : tool {
+    tool system_name(provider_id: "probe@0.1.0")
+    goto Greet
+  }
+  stage Greet : tool {
+    tool greet(value: "${stages.stage_Name.system_name.output_text}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: FA04Suite@1.0
+  }
+}

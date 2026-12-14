@@ -1,0 +1,26 @@
+// FA-06 (WS3-A fixture completion §4.2): literal preservation — an ordinary
+// literal containing marker-shaped text remains unchanged. Only authored
+// reference expressions (${...} binding forms) require resolution.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FA06Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FA06LiteralPreservation@1.0 {
+  stage Greet : tool {
+    tool greet(value: "Hello $5 and {x} stays", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: FA06Suite@1.0
+  }
+}

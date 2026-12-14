@@ -1,0 +1,27 @@
+// FA-05 (WS3-A fixture completion §4.2): typed reference — structured or typed
+// argument carriage. References resolve to the bound value without string
+// coercion; the executing tool receives the value at its bound type.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FA05Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FA05TypedReference@1.0 {
+  stage TypedGreet : tool {
+    tool greet(value: "${inputs.count}", provider_id: "probe@0.1.0")
+    tool greet(value: "${inputs.user}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: FA05Suite@1.0
+  }
+}

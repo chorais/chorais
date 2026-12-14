@@ -203,7 +203,8 @@ WS3-A planned unpinned modifications (rows to be populated with resulting digest
 | `chord/bootstrap/assembly_lowering.py` | `b5861378cf04c017ab7b588c5763aaee12a4938180edf06f9dbaf68fe9d903ed` | WS3-A commission §4.1 | Binding-producer population within v1 lowering limits; literal-prompt refusal intact |
 | `tests/unit/test_ws3a_binding_realisation.py` | (new) | WS3-A commission §6, §8 | C8A-01..10 + GOV1-01..10 acceptance tests |
 | `tests/unit/test_ws3a_system_probe_sp_a.py` | (new) | WS3-A commission §7 | SP-A1..A4 end-to-end System Probe evidence |
-| `tests/golden/...` + new `.chord` fixtures | (new/additive) | WS3-A commission §9 | Authoring examples; sanity count grows by recorded amount |
+| `tests/golden/...` + new `.chord` fixtures | (new/additive) | WS3-A commission §9; extended by WS3-A acceptance disposition §4 (RC-WS3A-5) | Authoring examples; sanity count grows by recorded amount. EDITED/ADDED 2026-12-14: 8 fixtures added under `tests/fixtures/runtime/ws3a/` (fa01_inputs_reference, fa02_stage_output_reference, fa03_probe_authored_input, fa04_chained_execution, fa05_typed_reference, fa06_literal_preservation, fa07_governance_metadata, fa08_error_reference — each `.chord`); all additive/unpinned; chord-sanity 106 → **114/114** |
+| `tests/unit/test_ws3a_fixture_corpus_fa.py` | (new) | WS3-A acceptance disposition §4.4 | FA-AC-01..08 + fixture-linked runtime resolution tests (FA-01..FA-08); 14 tests, all passing; additive/unpinned |
 | `chorais/runtime/runtime_trace_schema.json` | `1d396f177ff532a782f9da3dd963deb170dacac67e78ecfab02f41ce96319244` | WS3-A commission §4.5 (companion of authorised Row 11) | Additive: `binding_resolved` + `binding_refused` inserted before `policy_violation` in `event_kind` enum, matching `RUNTIME_TRACE_EVENT_KINDS` order. EDITED 2026-12-14; resulting digest `c5ffab48c246b89d5e68b45ca4c0d2146d7093b786f0b2c5ff77bde0d5c6a701`; corrected `runtime.determinism.schema_drift` (42 vs 40) in 3 full-suite tests |
 | `docs/spec/runtime/runtime_trace_schema.json` | `1d396f177ff532a782f9da3dd963deb170dacac67e78ecfab02f41ce96319244` | Mirror of the above (validator-preferred location) | Identical additive edit kept byte-identical to the package schema; `determinism_contract.py` prefers this path when present. EDITED 2026-12-14; resulting digest `c5ffab48c246b89d5e68b45ca4c0d2146d7093b786f0b2c5ff77bde0d5c6a701` |
 
@@ -265,6 +266,35 @@ Executed per the §6.3 checklist after the complete WS3-A implementation
 5. Current drift population: 12 authorised pinned surfaces (Rows 1–12) + unpinned
    WS3-A surfaces (hydration.py, both schema mirrors) + new test files.
 6. Manifest digest verified unchanged: `c29c6aebd0158d61f069e45f0f0faae811dee7a0e6a959158dad7ab7587894ad`.
+
+## §6.3 gate record — WS3-A fixture-completion gate 3 (2026-12-14)
+
+Executed per the §6.3 checklist after the RC-WS3A-5 fixture-completion corrective
+activity (8 additive `.chord` fixtures under `tests/fixtures/runtime/ws3a/` plus the
+additive `tests/unit/test_ws3a_fixture_corpus_fa.py` conformance file). No pinned
+surface touched; no production runtime change:
+
+1. XM8 lockdown: `pytest tests/mvp/test_xm8_lockdown.py -q` → **12 failed, 3 passed,
+   391 subtests passed** — identical population to gates 1 and 2.
+2. Exact path-and-digest reconciliation: all 12 failing subtests map one-to-one to
+   Rows 1–12. The 8 new fixtures and the fixture-corpus test file are unpinned and
+   correctly produce NO lockdown failure.
+3. Chord sanity: `scripts/chord-sanity-all` → **114/114** (106 + 8 new fixtures).
+   §4.5 equivalence verified: `scripts/chord-sanity tests` also returns **114/114**.
+   (Note: the canonical underlying invocation is `scripts/chord-sanity tests` with a
+   hyphen; the disposition's literal `scripts/chord_sanity tests` path does not exist
+   in the repository. Both invocations delegate to `chord.tools.chord_sanity` and
+   produce identical results, confirming the whole fixture corpus — including the 8
+   new ws3a fixtures — is discovered by the canonical sweep; FA-AC-04/FA-AC-09.)
+4. Fixture-corpus conformance: `pytest tests/unit/test_ws3a_fixture_corpus_fa.py -q`
+   → **14 passed, 8 subtests passed, 0 failed** (FA-AC-01..08 + FA-01..FA-08
+   fixture-linked runtime resolution).
+5. Zero unexplained failures. Zero manifest changes.
+6. Current drift population: 12 authorised pinned surfaces (Rows 1–12) + unpinned
+   WS3-A surfaces (hydration.py, both schema mirrors, assembly_lowering.py) + new
+   test files + 8 new ws3a fixtures.
+7. Manifest digest verified unchanged:
+   `c29c6aebd0158d61f069e45f0f0faae811dee7a0e6a959158dad7ab7587894ad`.
 
 ## §6.3 gate checklist (to be executed at each WS-3 implementation gate)
 

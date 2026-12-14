@@ -1,0 +1,31 @@
+// FA-07 (WS3-A fixture completion §4.2): governance metadata — existing
+// binding-root governance declaration. The stage carries the accepted Chord
+// policy-annotation governance surface; the binding-root permission
+// (binding_root_permissions) is declared through the existing canonical
+// governance metadata channel — authored Chord syntax for that declaration is
+// not yet defined (RC-WS3A-2, routed to MVP-GOV1-01). The conformance test
+// demonstrates both the default-open and prohibited outcomes at the canonical
+// resolution locus.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FA07Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FA07GovernanceMetadata@1.0 {
+  stage Greet @policy(strict) {
+    tool greet(value: "${inputs.query}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: FA07Suite@1.0
+  }
+}

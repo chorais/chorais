@@ -1,0 +1,30 @@
+// FA-02 (WS3-A fixture completion §4.2): stage output reference — a stages.
+// reference consumed by a later stage. The producing stage completes first;
+// the consumer resolves the recorded output before its own tool executes.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FA02Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FA02StageOutputReference@1.0 {
+  stage Echo : tool {
+    tool delayed_echo(identifier: "fa02-producer", delay: 0.1, provider_id: "probe@0.1.0")
+    goto Greet
+  }
+  stage Greet : tool {
+    tool greet(value: "${stages.stage_Echo.delayed_echo.output_text}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: FA02Suite@1.0
+  }
+}
