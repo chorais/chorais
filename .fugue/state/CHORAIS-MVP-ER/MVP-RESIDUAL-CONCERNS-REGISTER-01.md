@@ -428,3 +428,84 @@ End of addendum.
 **Commission §11 cross-programme deferred-concern reconciliation performed** (D8): 17 deferred MVP concerns reconciled against `.fugue/future/` — 9 mismatches flagged to the Authority for disposition (including RC-I11-1/RC-P4-1 routed to ECOS-J but recorded nowhere in `.fugue/future/`; R-16 successor locus; R-18 owner; RC-FCP-1B FCQR row). **No concern is closed, reopened, reassigned or re-prioritised by this addendum**; Fugue's authoritative future-concern process retains exclusive authority over those acts, and RC-I11-1/RC-P4-1 retain their plugin-formalisation routing (complementary to this documentation concern, not merged).
 
 End of addendum.
+
+---
+
+## Register addendum — WS3-C acceptance and residual disposition (additive, 2026-12-14)
+
+**Authority instrument:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-ACCEPTANCE-AND-RESIDUAL-DISPOSITION-01 (recorded verbatim at `.fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-ACCEPTANCE-AND-RESIDUAL-DISPOSITION-01.md`). Status changes recorded below occur **only through these Authority decisions** (register RC-AC-10; WS3-C register commission §6). The R-01..R-20 rows above and all prior addenda are preserved unchanged; this addendum is the authoritative status surface for the entries it names.
+
+### New entries R-21..R-23 (WS3-C residual concerns, first recorded here)
+
+## R-21 · RC-WS3C-1
+
+| Field | Record |
+|---|---|
+| Identifier | RC-WS3C-1 |
+| Title | Deferred interpolator vocabulary — `default` and `exists` filters are declared but not runtime-consumed through the WS3-C transformation pathway; unsupported use fails explicitly (no silent fallback) |
+| Origin | WS3-C0 opening record §3.4; disclosed in `WS3-C-D11-RESIDUAL-CONCERNS-01.md` |
+| Current status | OPEN, REQUIRED WS3-D DEPENDENCY (disposition §3) |
+| Realisation level | Not realised (explicit failure only); R-level to be established by WS3-D |
+| Owner | WS3-C (carried); destination owner WS3-D |
+| Destination | WS3-D — AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-AND-PERSISTENCE-REALISATION-01 (directed, NOT OPENED) |
+| Priority | Mandatory WS3-D requirement; blocks WS3-D acceptance (routing matrix §6) |
+| Dependency | WS3-D SHALL determine and implement accepted semantics for: missing vs null values, empty vs absent values, `default` fallback eligibility, `exists` boolean results, type preservation, filter chaining, memory-root consumption, governance refusal, provenance and replay (disposition §3). **Binding safety rule: a governance refusal SHALL NOT be converted into a successful default value** |
+| Acceptance criteria | Both filters execute through the canonical WS3-C chain; absence semantics accepted; invalid inputs fail explicitly; governance refusal remains distinct from absence; Chord fixtures and System Probe end-to-end tests pass; provenance and replay evidence retained (disposition §3 closure criteria) |
+| Closure authority | Authority act at WS3-D acceptance |
+| Fugue reference | NONE FOUND (WS3-C-internal concern; WS3-D unopened) |
+| Last determination | `WS3-C-ACCEPTANCE-AND-RESIDUAL-DISPOSITION-01` §3/§6/§12 (2026-12-14) |
+
+## R-22 · RC-WS3C-2
+
+| Field | Record |
+|---|---|
+| Identifier | RC-WS3C-2 |
+| Title | Quoted filter arguments not authorable in Chord string literals — an embedded `"` terminates the string literal, so argument-carrying filter chains cannot be round-tripped from Chord source |
+| Origin | WS3-C implementation disclosure (`WS3-C-D3-INTERPOLATOR-IMPLEMENTATION-REPORT-01.md`, fc06 fixture header) |
+| Current status | OPEN, DEFERRED TO CHORD LANGUAGE EVOLUTION (disposition §4) |
+| Realisation level | Runtime chains provenance-correct for authorable chains (R4); authoring carriage for quoted arguments not round-trippable |
+| Owner | WS3-C (carried); destination owner Chord language evolution |
+| Destination | Chord language evolution — same destination family as R-03 RC-WS4-1 ("Chorais language/contract evolution, with ECOS-J consultation where plugin/execution-contract formalisation is affected"); by-reference, no duplication |
+| Priority | Not separately recorded; does NOT block WS3-D (routing matrix §6) |
+| Dependency | A separate **read-only language assessment** is directed (disposition §4): existing escaping support, alternative literal forms, parser/AST representation, IR/EffectiveIR carriage, round-trip fidelity, user-facing readability, grammar blast radius, fixture compatibility. Preferred outcome: reuse existing syntax if unambiguous; any language change SHALL be separately commissioned using `scripts/rebuild_chord_parser.sh` with G4-first amendment, EBNF equivalence, AST preservation and parser-regression controls. **No grammar change is authorised here** |
+| Acceptance criteria | Either an accepted and implemented authoring contract with end-to-end evidence, OR an explicit Authority determination retaining the limitation with documented diagnostics and future ownership (disposition §4 closure criteria) |
+| Closure authority | Authority determination |
+| Fugue reference | NONE FOUND in `.fugue/future/` as a standalone record; aligned with RC-WS4-1's FCQR Stream G lineage (R-03) — no duplicate record created (disposition §7) |
+| Last determination | `WS3-C-ACCEPTANCE-AND-RESIDUAL-DISPOSITION-01` §4/§6/§12 (2026-12-14) |
+
+## R-23 · RC-WS3C-3
+
+| Field | Record |
+|---|---|
+| Identifier | RC-WS3C-3 |
+| Title | Legacy non-unit test population — 39 failures + 1 error outside WS3-C's unit-regression scope, accepted as drift pending a narrowly scoped post-WS-3 triage |
+| Origin | Executor drift decision recorded 2026-12-14 (evidence `chord-test-all-failures.json`); accepted and directed to triage by disposition §5 |
+| Current status | OPEN, SEPARATE TRIAGE REQUIRED (disposition §5) |
+| Realisation level | Not applicable (test-estate maintenance obligation) |
+| Owner | CHORAIS-MVP-ER-01 (carried); post-WS-3 maintenance; **ownership determined per failure** via the triage matrix |
+| Destination | Post-WS-3 maintenance triage. Recorded as a **triage obligation, not automatically an ECOS-J implementation concern** (disposition §7). Triage-matrix routing: plugin identity/admission failures → existing ECOS-J concerns (confirm overlap with R-01/R-02, route without duplication); tool execution failures → WS-2 (genuine defects); HITL-3 historical tests → Authority-reserved (RETAIN / RE-TARGET / RETIRE); environment-dependent failures → test/developer maintenance; current WS-3 regressions if identified → WS-3 corrective work (return for immediate disposition); legacy interpolation registry code (`chord/ir/filter_evaluator.py`, `chord/ir/interpolation_validator.py`) → HITL-3 retirement review, **assessment only, no removal/retirement authorised** |
+| Priority | Not separately recorded; does NOT block WS3-D (routing matrix §6); universal remediation is not a prerequisite for WS3-C acceptance |
+| Dependency | Triage SHALL reproduce or explicitly classify all 40 outcomes, deduplicate root causes, compare against the accepted baseline, identify production consumers, distinguish genuine defects from obsolete tests, assign an authoritative owner, recommend FIX / RE-TARGET / RETAIN / RETIRE, identify required Authority decisions, preserve the green unit-regression population, and avoid weakening tests solely to obtain passing results (disposition §5) |
+| Acceptance criteria | An accepted itemised triage and routing disposition (disposition §5 closure criteria) |
+| Closure authority | Authority act accepting the triage disposition |
+| Fugue reference | NONE FOUND (maintenance obligation; rides existing authoritative identifiers RC-I11-1/RC-P4-1 where the routing matrix points to ECOS-J concerns — no new identifier invented where an authoritative one exists) |
+| Last determination | `WS3-C-ACCEPTANCE-AND-RESIDUAL-DISPOSITION-01` §5/§6/§12 (2026-12-14) |
+
+### Acceptance determinations recorded by this addendum
+
+| Entry | Change | Determination |
+|---|---|---|
+| WS3-C (stage) | ACCEPTED AND COMPLETE | **WS3-C: ACCEPTED AND COMPLETE WITH CARRIED CONCERNS** (disposition §9, §12); all mandatory WS3-C implementation acceptance gates satisfied; **no further implementation activity remains authorised under WS3-C**; its accepted binding and transformation contracts become mandatory inputs to WS3-D |
+| WS3-C realisation | R4 RUNTIME-REALISED | Implementation accepted as **R4: RUNTIME-REALISED** (disposition §2, §12); **no R5 end-user parity determination is made** |
+| Evidence accepted | §2 table | Gates C0–C8 SATISFIED; full unit regression 10,398 passed / 12 skipped / zero failures; Chord sanity 124/124; supported vocabulary 13 FilterRegistry built-ins; System Probe conformance demonstrated within WS3-C scope; grammar/parser/AST changes none; XM8 14 individually attributed discrepancies, zero unexplained drift |
+| Fixture corpus | 124-fixture baseline ACCEPTED | **124/124 Chord sanity fixtures ACCEPTED** (disposition §2); the fixture corpus continues to be maintained by every subsequent workstream changing Chord semantics |
+| R-12 · RC-WS3A-1 | Status unchanged | **DEFERRED** to the declared-binding authoring phase (routing matrix §6); closure requirement: readable, stable authoring contract; does not block WS3-D |
+| R-13 · RC-WS3A-2 | Status unchanged | **OPEN** under MVP-GOV1-01 (routing matrix §6); closure requirement: binding-root permission authoring and enforcement contract; **review dependency** for WS3-D |
+| R-01 · RC-I11-1 / R-02 · RC-P4-1 | Status unchanged | **OPEN** (routing matrix §6): RC-I11-1 → ECOS-J (plugin identity collision determination); RC-P4-1 → ECOS-J / bridge diagnostics (admission-refusal attribution); neither blocks WS3-D |
+| XM8 | Interim preservation accepted | Existing interim XM8 posture **accepted** (disposition §8): fourteen discrepancies individually attributed, no unexplained drift, lockdown manifest unchanged, **consolidated re-freeze remains deferred until WS-3 completion**; exact path-and-digest reconciliation SHALL continue during WS3-D; no re-freeze authorised by this disposition |
+| WS3-D | NEXT COMMISSION, NOT OPENED | The Authority directs preparation of **AUTHORITY-CHORAIS-MVP-ER-01-WS3-D-MEMORY-AND-PERSISTENCE-REALISATION-01** (disposition §10): it SHALL consume WS3-A reference resolution, WS3-B result binding and WS3-C transformation chains, implement governed `memory.` root consumption with persistent retrieval across executions, address RC-WS3C-1 (R-21), preserve the existing memory architecture and governance, use System Probe for end-to-end evidence, maintain Chord fixture and documentation-matrix coverage, and preserve interim XM8 discipline. **WS3-D remains unopened pending separate Authority issue** |
+| WS-5 | NOT OPENED | WS-5 remains **UNOPENED** (disposition §12) |
+
+**Unchanged by this addendum:** R-04..R-10, R-14..R-20 keep their recorded statuses. This addendum records routing decisions, **not implementation authorisations** (disposition §6); no closed programme is reopened and no Fugue future-concern identifier, owner or destination is superseded (disposition §7). Historical dispositions are preserved unchanged.
+
+End of addendum.
