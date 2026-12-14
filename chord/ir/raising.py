@@ -376,12 +376,24 @@ def _raise_stage_to_chord(stage_ir: StageIR) -> list[str]:
             # > parallel [timeout Ns MODE] [strategy NAME] (no block)
             lines.append(f"{stage_header} {qualifier_str} {{")
     elif stage_ir.wait_for:
-        # > wait A, B, C
+        # > wait A, B, C [timeout <dur> <mode>]
+        # RC-WS4-6: preserve Level-S timeout authoring on round-trip.
         wait_list = ", ".join(stage_ir.wait_for)
-        lines.append(f"{stage_header} > wait {wait_list} {{")
+        qualifier_str = f"> wait {wait_list}"
+        if stage_ir.timeout_ms is not None and stage_ir.timeout_mode is not None:
+            qualifier_str += (
+                f" timeout {_format_duration_ms(stage_ir.timeout_ms)} {stage_ir.timeout_mode}"
+            )
+        lines.append(f"{stage_header} {qualifier_str} {{")
     elif stage_ir.aggregate_mode:
-        # > aggregate
-        lines.append(f"{stage_header} > aggregate {{")
+        # > aggregate [timeout <dur> <mode>]
+        # RC-WS4-6: preserve Level-S timeout authoring on round-trip.
+        qualifier_str = "> aggregate"
+        if stage_ir.timeout_ms is not None and stage_ir.timeout_mode is not None:
+            qualifier_str += (
+                f" timeout {_format_duration_ms(stage_ir.timeout_ms)} {stage_ir.timeout_mode}"
+            )
+        lines.append(f"{stage_header} {qualifier_str} {{")
     elif stage_ir.barrier_stages:
         # J.3: > barrier <stage>
         barrier_list = ", ".join(stage_ir.barrier_stages)

@@ -628,18 +628,35 @@ class DeterministicQualifierAST(ASTNode):
 @dataclass(slots=True)
 class WaitQualifierAST(ASTNode):
     stages: List[str] = field(default_factory=list)
+    # RC-WS4-6: optional Level-S timeout authoring (> wait ... timeout <dur> <mode>)
+    timeout_ms: int | None = None
+    timeout_mode: str | None = None
 
     def to_dict(self) -> Dict[str, Any]:
-        return {
+        result = {
             'type': 'wait',
             'stages': self.stages,
         }
+        if self.timeout_ms is not None:
+            result['timeout_ms'] = self.timeout_ms
+        if self.timeout_mode is not None:
+            result['timeout_mode'] = self.timeout_mode
+        return result
 
 
 @dataclass(slots=True)
 class AggregateQualifierAST(ASTNode):
+    # RC-WS4-6: optional Level-S timeout authoring (> aggregate timeout <dur> <mode>)
+    timeout_ms: int | None = None
+    timeout_mode: str | None = None
+
     def to_dict(self) -> Dict[str, Any]:
-        return {'type': 'aggregate'}
+        result = {'type': 'aggregate'}
+        if self.timeout_ms is not None:
+            result['timeout_ms'] = self.timeout_ms
+        if self.timeout_mode is not None:
+            result['timeout_mode'] = self.timeout_mode
+        return result
 
 
 @dataclass(slots=True)
@@ -863,6 +880,32 @@ class ScenaDecl(ASTNode):
 
 _DURATION_MULTIPLIERS_MS = {"ms": 1, "s": 1000, "m": 60000, "h": 3600000}
 _DURATION_RE = re.compile(r"^([0-9]+)(ms|s|m|h)$")
+
+
+def _timeout_fields_from_clause(timeout_ctx: Any) -> tuple[int | None, str | None]:
+    """Extract (timeout_ms, timeout_mode) from a grammar timeoutClause context.
+
+    RC-WS4-6: shared by the wait and aggregate Level-S qualifier visitors,
+    mirroring the parallel-qualifier extraction contract. Returns (None, None)
+    when no timeout clause is present.
+    """
+    if timeout_ctx is None:
+        return (None, None)
+
+    # Duration is a fused integer+unit token ("500ms", "30s", "2m", "5h");
+    # normalized to milliseconds for the IR.
+    timeout_ms = _duration_literal_to_ms(timeout_ctx.DURATION_LITERAL().getText())
+
+    timeout_mode: str | None = None
+    mode_ctx = timeout_ctx.timeoutMode()
+    if mode_ctx is not None:
+        if mode_ctx.CONTINUE():
+            timeout_mode = "continue"
+        elif mode_ctx.PARTIAL():
+            timeout_mode = "partial"
+        elif mode_ctx.FREEZE():
+            timeout_mode = "freeze"
+    return (timeout_ms, timeout_mode)
 
 
 def _duration_literal_to_ms(text: str) -> int:
@@ -1475,10 +1518,19 @@ class ASTBuilder(ChordVisitor):
         stages: List[str] = []
         for id_ctx in ctx.IDENTIFIER():
             stages.append(id_ctx.getText())
-        return WaitQualifierAST(stages=stages)
+        timeout_ms, timeout_mode = _timeout_fields_from_clause(ctx.timeoutClause())
+        return WaitQualifierAST(
+            stages=stages,
+            timeout_ms=timeout_ms,
+            timeout_mode=timeout_mode,
+        )
 
     def visitScenaAggregateQualifier(self, ctx: ChordParser.ScenaAggregateQualifierContext):
-        return AggregateQualifierAST()
+        timeout_ms, timeout_mode = _timeout_fields_from_clause(ctx.timeoutClause())
+        return AggregateQualifierAST(
+            timeout_ms=timeout_ms,
+            timeout_mode=timeout_mode,
+        )
 
     def visitScenaStageBody(self, ctx: ChordParser.ScenaStageBodyContext):
         items: List[Union[InvocationAST, TransitionAST]] = []

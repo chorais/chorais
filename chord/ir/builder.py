@@ -1141,6 +1141,14 @@ class IRBuilder:
                 invocations = []
             wait_for = self._extract_wait_qualifier(data)
             aggregate_mode = self._extract_aggregate_qualifier(data)
+            # RC-WS4-6: Level-S timeout authoring on > wait / > aggregate.
+            # Falls back to the qualifier-carried timeout only when the parallel
+            # extraction produced none; reuses the existing StageIR fields.
+            if timeout_ms is None:
+                level_s_timeout_ms, level_s_timeout_mode = self._extract_level_s_timeout(data)
+                if level_s_timeout_ms is not None:
+                    timeout_ms = level_s_timeout_ms
+                    timeout_mode = level_s_timeout_mode
             # J.3: Extract barrier and deterministic qualifiers
             barrier_stages = self._extract_barrier_qualifier(data)
             deterministic = self._extract_deterministic_qualifier(data)
@@ -1623,6 +1631,32 @@ class IRBuilder:
             return False
         
         return qualifier.get("type") == "aggregate"
+
+    def _extract_level_s_timeout(self, stage_data: dict[str, Any]) -> tuple[int | None, str | None]:
+        """
+        RC-WS4-6: Extract Level-S timeout from > wait / > aggregate qualifiers.
+
+        Returns: (timeout_ms, timeout_mode)
+        - timeout_ms: Timeout in milliseconds, or None when not authored
+        - timeout_mode: "continue", "partial", "freeze", or None
+
+        Consumes the existing qualifier-carried timeout fields; introduces no
+        new EffectiveIR schema.
+        """
+        qualifier = stage_data.get("qualifier") or {}
+        if not isinstance(qualifier, dict):
+            return None, None
+        if qualifier.get("type") not in ("wait", "aggregate"):
+            return None, None
+
+        timeout_ms = qualifier.get("timeout_ms")
+        if not isinstance(timeout_ms, int) or timeout_ms <= 0:
+            return None, None
+
+        timeout_mode = qualifier.get("timeout_mode")
+        if not isinstance(timeout_mode, str) or timeout_mode not in ("continue", "partial", "freeze"):
+            timeout_mode = None
+        return timeout_ms, timeout_mode
 
     def _extract_with_blocks(self, stage_data: dict[str, Any], *, stage_name: str) -> list:
         """
