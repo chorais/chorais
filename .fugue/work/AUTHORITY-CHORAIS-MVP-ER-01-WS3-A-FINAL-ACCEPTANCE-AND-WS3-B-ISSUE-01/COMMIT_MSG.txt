@@ -1,0 +1,9 @@
+evidence(WS3A-FINAL): disposition recorded verbatim - WS3-A ACCEPTED AND COMPLETE, C-8a and RC-WS3A-5 CLOSED, register ACCEPTED, C-7b FCQR currency correction executed, WS3-B FORMALLY ISSUED, WS3-B0 PASS WITH CONDITIONS; no behavioural implementation; no push
+
+- Verbatim record of AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-FINAL-ACCEPTANCE-AND-WS3-B-ISSUE-01 (D-1..D-12) in programme history.
+- C-7b FCQR currency correction per D-8: one Stream G row added to fcqr/INDEX.md; dated addendum bullets and count clarification in FCQR-CURRENT-STATE.md; correction record in work dir.
+- MVP-RESIDUAL-CONCERNS-REGISTER-01 addendum appended additively (state copy and D2 work copy): C-8a CLOSED within WS3-A scope, RC-WS3A-5 CLOSED, WS3-A ACCEPTED AND COMPLETE WITH CARRIED CONCERNS, register ACCEPTED, WS3-B FORMALLY ISSUED.
+- WS3-B-OPENING-AND-SCOPE-RECORD-01 recorded: determination PASS WITH CONDITIONS (C-1 stage identity, C-2 join_evidence-derived eligibility, C-3 provenance correlation); B0-1..B0-10 verified at HEAD 573c32f6 (sanity 114/114, WS3-A 45 passing, WS-4 families 204, XM8 lockdown 12 known reconciled rows only, probe ops unchanged, pauses in force).
+- active-tranche.md updated additively.
+- Untracked stray file under .fugue/work/AUTHORITY-CHORAIS-MVP-ER-01-RC-FCP-1-AGGREGATE-STRATEGY-REALISATION-01/ deliberately NOT committed.
+- No grammar, parser, AST, EffectiveIR, runtime or probe changes; XM8 manifest untouched; no push.

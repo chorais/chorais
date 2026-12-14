@@ -406,10 +406,34 @@ prior addendum, row or register body is altered.
   interpolation mechanism. Catalogue positions only — neither workstream is
   opened and no implementation authority is granted.
 - **Stream G effect of closure:** C-7a leaves the register.
+- **C-7b Stream G row added by narrow currency correction** (2026-12-14;
+  AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-FINAL-ACCEPTANCE-AND-WS3-B-ISSUE-01 §7.3,
+  prepared per AUTHORITY-CHORAIS-MVP-ER-01-MVP-RESIDUAL-CONCERNS-REGISTER-01
+  D5 §2.1): the C7A closure instruments routed C-7b to "FCQR Stream G" but no
+  dedicated row existed. A `C-7b` row was added to the Stream G table in
+  `INDEX.md`, by-reference to the C7A consolidated future-concern ledger and
+  the C7A closure disposition; original routing (FCQR Stream G →
+  coordination-contract evolution) preserved; duplicate check performed
+  (no equivalent row or `.fugue/future/` record existed); no closed concern
+  reopened; no implementation authority conferred. Stream G rows now number
+  eight (RC-WS4-1, RC-WS4-4, RC-WS4-5, RC-WS4-6, RC-FCP-1, C-8a, C-8b,
+  C-7b — all OPEN; the earlier "Stream G 6 OPEN" count line above is
+  superseded by the actual row population). Correction record:
+  `../../work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-FINAL-ACCEPTANCE-AND-WS3-B-ISSUE-01/C7B-FCQR-CURRENCY-CORRECTION-RECORD-01.md`.
+- **C-8a and RC-WS3A-5 CLOSED (2026-12-14):** C-8a resolved and closed within
+  the accepted WS3-A scope (WS3-A ACCEPTED AND COMPLETE WITH CARRIED
+  CONCERNS; qualification: closure does not establish join-selected result
+  accessibility, interpolator-chain runtime consumption, persistent memory
+  binding, declared-binding syntax or persona-specific value scopes). The
+  C-8a Stream G row remains as a closed catalogue position — underlying
+  records govern. RC-WS3A-5 (fixture corpus) also CLOSED. RC-WS3A-1 remains
+  OPEN (→ WS3-B); RC-WS3A-2 remains OPEN (→ MVP-GOV1-01). WS3-B formally
+  issued subject to opening gate WS3-B0.
 
 **Untouched:** all other Stream G rows, Streams A–F, the priority queue,
 successor initiatives and all other registers.
 
-Register items: 38 numbered + §B family (34 OPEN · 4 CLOSED · Stream G 6 OPEN).
+Register items: 38 numbered + §B family (34 OPEN · 4 CLOSED · Stream G 6 OPEN;
+actual Stream G row population after the 2026-12-14 corrections: 8 rows, all OPEN).
 
 END OF BRIEFING

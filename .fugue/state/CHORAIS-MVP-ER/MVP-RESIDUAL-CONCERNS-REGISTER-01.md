@@ -368,3 +368,22 @@
 Closed concerns inventoried for traceability only: RC-WS4-2, RC-WS4-3 (CLOSED 2026-12-13; no FCQR rows, deliberately).
 
 End of D2.
+
+---
+
+## Register addendum — Authority decisions of 2026-12-14 (additive)
+
+**Authority instrument:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-FINAL-ACCEPTANCE-AND-WS3-B-ISSUE-01 (recorded verbatim in programme history). Status changes recorded below occur **only through these Authority decisions** (register RC-AC-10; commission §6). The R-01..R-19 rows above are preserved unchanged; this addendum is the authoritative status surface for the entries it names.
+
+| Entry | Change | Determination |
+|---|---|---|
+| R-10 · C-8a | CLOSED | **C-8a: RESOLVED AND CLOSED WITHIN WS3-A SCOPE** (disposition §3.3). Qualification preserved: closure does not establish join-selected result accessibility, interpolator-chain runtime consumption, persistent memory binding, declared-binding syntax or persona-specific value scopes. FCQR Stream G row remains as a closed catalogue position |
+| R-14 · RC-WS3A-5 | CLOSED | **RC-WS3A-5: RESOLVED AND CLOSED** (disposition §4.3). The eight FA fixtures under `tests/fixtures/runtime/ws3a/` become part of the continuing Chord language-conformance baseline; subsequent workstreams SHALL preserve their validity |
+| WS3-A (stage) | ACCEPTED AND COMPLETE | **WS3-A: ACCEPTED AND COMPLETE WITH CARRIED CONCERNS** (disposition §5); all gates WS3-A0..A10 SATISFIED; no further implementation authority remains active under WS3-A |
+| Register | ACCEPTED | **MVP RESIDUAL-CONCERNS REGISTER: ACCEPTED** as a reporting and reconciliation instrument (disposition §7); SHALL NOT supersede Fugue's Future Concerns process, FCQR, existing ownership, closure acts or concern identifiers |
+| WS3-B | FORMALLY ISSUED | WS3-B commission **FORMALLY ISSUED**, effective upon formal recording of the disposition, subject to opening gate WS3-B0 (disposition §8) |
+| R-09 · C-7b | Currency correction directed | Narrow FCQR currency correction executed per disposition §7.3 — Stream G row added; original routing preserved; record `C7B-FCQR-CURRENCY-CORRECTION-RECORD-01.md`. Status unchanged (OPEN, DEFERRED) |
+
+**Unchanged by this addendum:** R-01..R-09, R-11..R-13, R-15..R-19 keep their recorded statuses (RC-WS3A-1 remains OPEN → WS3-B, disposition D-5; RC-WS3A-2 remains OPEN → MVP-GOV1-01, D-6; XM8 re-freeze remains DEFERRED UNTIL WS-3 COMPLETION, D-10; WS3-C, WS3-D and WS-5 remain UNOPENED, D-12). WS3-B0 determination: **PASS WITH CONDITIONS** (opening record `WS3-B-OPENING-AND-SCOPE-RECORD-01.md`, 2026-12-14).
+
+End of addendum.
