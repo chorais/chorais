@@ -201,3 +201,33 @@ and the subsequent consuming commission AUTHORITY-CHORAIS-MVP-ER-01-RC-WS4-6-LEV
 - **Untouched:** all other Stream G rows, Streams A–F, the priority queue, and all other registers.
 
 END OF BRIEFING
+
+---
+
+# ADDENDUM — RC-WS4-6 implementation accepted and five-surface re-freeze executed (2026-12-14)
+
+**Trigger:** AUTHORITY-CHORAIS-MVP-ER-01-RC-WS4-6-IMPLEMENTATION-ACCEPTANCE-01 (recorded verbatim at
+`../../history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-RC-WS4-6-IMPLEMENTATION-ACCEPTANCE-01.md`),
+consuming the completed evidence package D1–D13 of
+AUTHORITY-CHORAIS-MVP-ER-01-RC-WS4-6-LEVEL-S-TIMEOUT-LANGUAGE-REALISATION-01.
+
+- **RC-WS4-6 status UNCHANGED: OPEN · PRIORITISED · FCQR Stream G.** The Authority's disposition D-7 records the
+  concern as **IMPLEMENTATION ACCEPTED, PRESERVATION PENDING**; final closure remains reserved to the Authority
+  and no register status field is edited to CLOSED. No duplicate concern is created.
+- **Implementation acceptance recorded:** Level-S timeout authoring (`> wait … timeout <dur> continue|partial|freeze`
+  and `> aggregate timeout …` in the same three modes) is ACCEPTED as **R4 RUNTIME-REALISED**, subject to
+  preservation completion; no R5 end-user determination is made. G4-first rebuild interpretation accepted with the
+  recorded interpretation; AST preservation requirements satisfied; tree-sitter-chord alignment accepted
+  (chorais `c2d8aa14`, tree-sitter-chord `0f5cd6a` — local commits, not pushed).
+- **Preservation evidence recorded:** the authorised narrow five-surface XM8 re-freeze was executed under the
+  acceptance disposition (§7) and is fully green — manifest digest `924b3c3f5c65…` →
+  `c29c6aebd0158d61f069e45f0f0faae811dee7a0e6a959158dad7ab7587894ad`, membership unchanged at 397, lockdown
+  3 passed / 403 subtests, regression 360 passed + 21 subtests / 0 failures. Execution record:
+  `../../work/AUTHORITY-CHORAIS-MVP-ER-01-RC-WS4-6-LEVEL-S-TIMEOUT-LANGUAGE-REALISATION-01/RC-WS4-6-XM8-REFREEZE-EXECUTION-RECORD-01.md`.
+- **Closure condition remains:** RC-WS4-6 becomes eligible for closure only when the FCQR Stream G record is
+  updated by reference to a separate Authority closure determination; commissioning and preservation are not
+  concern closure.
+- **Untouched:** all other Stream G rows, Streams A–F, the priority queue, successor initiatives and all other
+  registers. RC-I11-1 and RC-P4-1 routing unchanged.
+
+END OF BRIEFING
