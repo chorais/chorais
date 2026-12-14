@@ -1,7 +1,7 @@
 /**
  * Chord ANTLR Grammar
  * Generated from spec/chord.ebnf
- * spec_sha256: c764579865e5eef259ae85ad18d83e2d3c33a85794fe4fbc56efb5f73d67029a
+ * spec_sha256: ef4d6566e27d5654043922c20cf7034af85a720f21a81e6a384c0ba11b6c92cf
  */
 
 grammar Chord;
@@ -496,12 +496,15 @@ scenaDeterministicQualifier
     : GT DETERMINISTIC
     ;
 
+// RC-WS4-6: Level-S timeout authoring — the existing Level-I timeoutClause is
+// now optional on wait and aggregate qualifiers, exposing the already-realised
+// Level-S coordinator timeout configuration through Chord. No new tokens.
 scenaWaitQualifier
-    : GT WAIT IDENTIFIER (COMMA IDENTIFIER)*
+    : GT WAIT IDENTIFIER (COMMA IDENTIFIER)* (timeoutClause)?
     ;
 
 scenaAggregateQualifier
-    : GT AGGREGATE
+    : GT AGGREGATE (timeoutClause)?
     ;
 
 scenaStageBody

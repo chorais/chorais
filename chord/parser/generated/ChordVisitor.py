@@ -1,4 +1,4 @@
-# Generated from $PROJECT_ROOT/chord/grammar/Chord.g4 by ANTLR 4.13.2
+# Generated from /Users/calum.shaw-mackay/dev/chorais/chord/grammar/Chord.g4 by ANTLR 4.13.2
 from antlr4 import *
 if "." in __name__:
     from .ChordParser import ChordParser

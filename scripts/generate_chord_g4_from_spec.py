@@ -525,12 +525,15 @@ scenaDeterministicQualifier
     : GT DETERMINISTIC
     ;
 
+// RC-WS4-6: Level-S timeout authoring — the existing Level-I timeoutClause is
+// now optional on wait and aggregate qualifiers, exposing the already-realised
+// Level-S coordinator timeout configuration through Chord. No new tokens.
 scenaWaitQualifier
-    : GT WAIT IDENTIFIER (COMMA IDENTIFIER)*
+    : GT WAIT IDENTIFIER (COMMA IDENTIFIER)* (timeoutClause)?
     ;
 
 scenaAggregateQualifier
-    : GT AGGREGATE
+    : GT AGGREGATE (timeoutClause)?
     ;
 
 scenaStageBody

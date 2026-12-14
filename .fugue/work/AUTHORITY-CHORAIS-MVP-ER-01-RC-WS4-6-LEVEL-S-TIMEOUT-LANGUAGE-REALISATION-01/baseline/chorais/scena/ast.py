@@ -1,0 +1,788 @@
+"""Scena semantic AST contracts (X.5.0.1)."""
+
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, field
+import json
+from types import MappingProxyType
+from typing import Any, Mapping
+
+from chord.ir.types import HeredocIR, InterpolatedStringIR, ScenaEffectiveIR
+
+# NOTE (WS-1): ENTRY_STAGE_METADATA_KEY is imported lazily inside
+# from_effective_ir. A module-level import creates a genuine import cycle
+# (ast -> canonical -> expansion -> validated -> ast) that only stays latent
+# when consumers happen to import canonical first. Do not hoist it.
+
+# EBC-1A (WS-1, D6 Area 1a/1c): L1 effective-IR fields wired into runtime
+# consumption (providers/memory/entry_stage) versus carried into the recorded
+# materialisation block. Recorded fields are dispositioned DEFERRED-AUTHORISED
+# in the machine-checkable conformance artefact; none is silently discarded.
+_RECORDED_MATERIALISATION_FIELDS = (
+    "safety",
+    "ingress",
+    "allow",
+    "deny",
+    "resources",
+    "artifact_graph",
+    "governance_envelope",
+    "stage_order",
+    "concurrency_determinism",
+    "replay_metadata",
+)
+
+
+def _freeze_mapping(value: Mapping[str, Any] | dict[str, Any]) -> Mapping[str, Any]:
+    return MappingProxyType(dict(value))
+
+
+def _render_interpolation_part(part: Any) -> str:
+    """Render one InterpolatedStringIR part to its authored surface form.
+
+    Literal string parts pass through; interpolation parts render the
+    dotted reference path inside the authored ``${...}`` marker (a
+    ``:format`` suffix is appended when authored). Deterministic and
+    JSON-safe.
+    """
+    if isinstance(part, str):
+        return part
+    reference = getattr(part, "reference", None)
+    path = getattr(reference, "path", None) or []
+    rendered = "${" + ".".join(str(segment) for segment in path)
+    part_format = getattr(part, "format", None)
+    if part_format:
+        rendered += f":{part_format}"
+    return rendered + "}"
+
+
+def _to_python_value(value: Any) -> Any:
+    # EBC-1A (WS-1, D6 Area 2a): unresolved interpolation/heredoc IR must not
+    # leak raw dataclass objects into stage config (the audit's raw-IR-object
+    # leak, ast.py:14-33). Fully resolved interpolations arrive as StringIR
+    # (handled by the .value branch below); a surviving InterpolatedStringIR
+    # is SERIALISED to its authored ``${...}`` string form rather than raised:
+    # the accepted query-parameter pathway (HITL-2.0 Batch A,
+    # tests/unit/test_query_propagation_x10.py over
+    # tests/fixtures/chorus/full.chord) legitimately carries unresolved
+    # interpolations through materialisation for downstream resolution, and a
+    # raise would break that accepted suite. A raw heredoc (no interpolations)
+    # is a faithful literal and materialises its content; a heredoc carrying
+    # interpolations has no observed legitimate carriage pathway and fails
+    # loudly instead.
+    if isinstance(value, InterpolatedStringIR):
+        return "".join(_render_interpolation_part(part) for part in value.parts)
+    if isinstance(value, HeredocIR):
+        if value.interpolations is not None:
+            raise ValueError(
+                "Heredoc IR with unresolved interpolations cannot be "
+                "materialised into scena stage config (EBC-1A: no silent "
+                "raw-IR leakage)"
+            )
+        return value.content
+    if hasattr(value, "value"):
+        return _to_python_value(getattr(value, "value"))
+    if hasattr(value, "entries") and isinstance(getattr(value, "entries"), dict):
+        return {
+            key: _to_python_value(item)
+            for key, item in getattr(value, "entries").items()
+        }
+    if hasattr(value, "items") and isinstance(getattr(value, "items"), list):
+        return [_to_python_value(item) for item in getattr(value, "items")]
+    if isinstance(value, dict):
+        return {key: _to_python_value(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_to_python_value(item) for item in value]
+    if isinstance(value, tuple):
+        return tuple(_to_python_value(item) for item in value)
+    return value
+
+
+@dataclass(frozen=True)
+class StageAST:
+    name: str
+    type: str
+    order: int | None = None
+    rank: int | None = None
+    config: Mapping[str, Any] = field(default_factory=dict)
+    metadata: MetadataAST | None = None
+
+    def __post_init__(self) -> None:
+        if not self.name:
+            raise ValueError("StageAST.name must be non-empty")
+        if not self.type:
+            raise ValueError("StageAST.type must be non-empty")
+        if self.order is not None and not isinstance(self.order, int):
+            raise ValueError("StageAST.order must be an integer when provided")
+        if self.rank is not None and not isinstance(self.rank, int):
+            raise ValueError("StageAST.rank must be an integer when provided")
+        if isinstance(self.config, dict):
+            object.__setattr__(self, "config", _freeze_mapping(self.config))
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert StageAST to dictionary for debugging and serialisation."""
+        return {
+            "name": self.name,
+            "type": self.type,
+            "order": self.order,
+            "rank": self.rank,
+            "config": dict(self.config),
+            "metadata": self.metadata.to_dict() if self.metadata else None,
+        }
+
+
+@dataclass(frozen=True)
+class TransitionAST:
+    from_: str
+    to: str
+    condition: str | None = None
+    kind: str = "default"  # authored transition kind (TransitionIR.kind): "goto"|"when"|"on_error"|"default"
+    metadata: MetadataAST | None = None
+
+    def __post_init__(self) -> None:
+        if not self.from_ or not self.to:
+            raise ValueError("TransitionAST from_ and to must be non-empty")
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert TransitionAST to dictionary for debugging and serialisation."""
+        return {
+            "from_": self.from_,
+            "to": self.to,
+            "condition": self.condition,
+            "kind": self.kind,
+            "metadata": self.metadata.to_dict() if self.metadata else None,
+        }
+
+
+# Closed authored transition-kind vocabulary (WU-2 §4.1; frozen posture per
+# G4). "never" is reserved-but-unused: legal but error-precedence unreachable
+# and never scheduled. Edge-kind legality (A3/R5) validates against this set —
+# NOT against stage categories.
+AUTHORED_TRANSITION_KINDS = frozenset({"goto", "when", "on_error", "default", "never"})
+
+
+@dataclass(frozen=True)
+class OverlayAST:
+    target: str
+    values: Mapping[str, Any] = field(default_factory=dict)
+    metadata: MetadataAST | None = None
+
+    def __post_init__(self) -> None:
+        if not self.target:
+            raise ValueError("OverlayAST.target must be non-empty")
+        if isinstance(self.values, dict):
+            object.__setattr__(self, "values", _freeze_mapping(self.values))
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert OverlayAST to dictionary for debugging and serialisation."""
+        return {
+            "target": self.target,
+            "values": dict(self.values),
+            "metadata": self.metadata.to_dict() if self.metadata else None,
+        }
+
+
+@dataclass(frozen=True)
+class ExpansionAST:
+    name: str
+    source: str | None = None
+    stages: tuple[StageAST, ...] = ()
+    metadata: MetadataAST | None = None
+
+    def __post_init__(self) -> None:
+        if not self.name:
+            raise ValueError("ExpansionAST.name must be non-empty")
+        if isinstance(self.stages, list):
+            object.__setattr__(self, "stages", tuple(self.stages))
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert ExpansionAST to dictionary for debugging and serialisation."""
+        return {
+            "name": self.name,
+            "source": self.source,
+            "stages": [stage.to_dict() for stage in self.stages],
+            "metadata": self.metadata.to_dict() if self.metadata else None,
+        }
+
+
+
+@dataclass(frozen=True)
+class MetadataAST:
+    values: Mapping[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        if isinstance(self.values, dict):
+            object.__setattr__(self, "values", _freeze_mapping(self.values))
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert MetadataAST to dictionary for debugging and serialisation."""
+        return {"values": dict(self.values)}
+
+
+
+@dataclass(frozen=True)
+class VersionAST:
+    raw: str
+    major: int = 0
+    minor: int = 0
+    patch: int = 0
+
+    @classmethod
+    def from_string(cls, raw: str) -> "VersionAST":
+        parts = [p for p in raw.split(".") if p]
+        numbers = [int(part) if part.isdigit() else 0 for part in parts]
+        while len(numbers) < 3:
+            numbers.append(0)
+        return cls(raw=raw, major=numbers[0], minor=numbers[1], patch=numbers[2])
+
+
+@dataclass(frozen=True)
+class ScenaAST:
+    name: str
+    version: VersionAST
+    extends: str | None = None
+    stages: tuple[StageAST, ...] = ()
+    transitions: tuple[TransitionAST, ...] = ()
+    overlays: tuple[OverlayAST, ...] = ()
+    expansions: tuple[ExpansionAST, ...] = ()
+    metadata: MetadataAST = field(default_factory=MetadataAST)
+    source_order: tuple[str, ...] = ()
+    origins: Mapping[str, str] = field(default_factory=dict)
+    # EBC-1A (WS-1, D6 Area 1d): authored top-level entry stage, carried from
+    # the effective IR. Canonicalisation consumes it through the metadata hint
+    # chain seeded in from_effective_ir.
+    entry_stage: str | None = None
+    # EBC-1A (WS-1, D6 Area 1a/1c): L1 effective-IR fields that are authored
+    # but not yet runtime-consumed, carried here (never silently discarded);
+    # fates are dispositioned in the machine-checkable conformance artefact.
+    recorded_materialisation: Mapping[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        if not self.name:
+            raise ValueError("ScenaAST.name must be non-empty")
+        if isinstance(self.stages, list):
+            object.__setattr__(self, "stages", tuple(self.stages))
+        if isinstance(self.transitions, list):
+            object.__setattr__(self, "transitions", tuple(self.transitions))
+        if isinstance(self.overlays, list):
+            object.__setattr__(self, "overlays", tuple(self.overlays))
+        if isinstance(self.expansions, list):
+            object.__setattr__(self, "expansions", tuple(self.expansions))
+        if isinstance(self.source_order, list):
+            object.__setattr__(self, "source_order", tuple(self.source_order))
+        if isinstance(self.origins, dict):
+            object.__setattr__(self, "origins", _freeze_mapping(self.origins))
+        if isinstance(self.recorded_materialisation, dict):
+            object.__setattr__(
+                self, "recorded_materialisation", _freeze_mapping(self.recorded_materialisation)
+            )
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert ScenaAST to dictionary for debugging and serialisation."""
+        payload: dict[str, Any] = {
+            "name": self.name,
+            "version": self.version.raw,
+            "stages": [stage.to_dict() for stage in self.stages],
+            "transitions": [trans.to_dict() for trans in self.transitions],
+            "overlays": [overlay.to_dict() for overlay in self.overlays],
+            "expansions": [exp.to_dict() for exp in self.expansions],
+            "metadata": self.metadata.to_dict(),
+            "source_order": list(self.source_order),
+            "origins": dict(self.origins),
+        }
+        # EBC-1A (WS-1): carried fields surface in the canonical payload only
+        # when authored, keeping existing digests unchanged for compositions
+        # that author none of them.
+        if self.entry_stage is not None:
+            payload["entry_stage"] = self.entry_stage
+        if self.recorded_materialisation:
+            payload["recorded_materialisation"] = dict(self.recorded_materialisation)
+        return payload
+
+    @classmethod
+    def from_effective_ir(cls, effective_ir: ScenaEffectiveIR) -> "ScenaAST":
+        stage_rows = sorted(
+            effective_ir.stages.values(),
+            key=lambda stage: (stage.source_order, stage.name, stage.id),
+        )
+
+        stage_names_seen: set[str] = set()
+        stage_name_by_id: dict[str, str] = {}
+        for stage in stage_rows:
+            if stage.name in stage_names_seen:
+                raise ValueError(f"Duplicate stage name in effective IR: {stage.name}")
+            stage_names_seen.add(stage.name)
+            stage_name_by_id[stage.id] = stage.name
+
+        stages: list[StageAST] = []
+        transitions: list[TransitionAST] = []
+
+        for stage in stage_rows:
+            invocations = [
+                {
+                    "kind": invocation.kind,
+                    "target": invocation.target,
+                    "arguments": {
+                        key: _to_python_value(invocation.arguments[key])
+                        for key in sorted(invocation.arguments)
+                    },
+                    "source_order": invocation.source_order,
+                }
+                for invocation in sorted(
+                    stage.invocations,
+                    key=lambda inv: (inv.source_order, inv.kind, inv.target),
+                )
+            ]
+
+            stage_transitions = sorted(
+                stage.transitions,
+                key=lambda transition: (transition.source_order, transition.target_stage),
+            )
+            transition_payloads = []
+            for transition in stage_transitions:
+                target_stage_name = stage_name_by_id.get(transition.target_stage, transition.target_stage)
+                if target_stage_name not in stage_names_seen:
+                    raise ValueError(
+                        f"Stage '{stage.name}' transition references unknown stage: {transition.target_stage}"
+                    )
+
+                predicate = _to_python_value(transition.predicate)
+                if predicate is not None and not isinstance(predicate, str):
+                    predicate = json.dumps(predicate, sort_keys=True, separators=(",", ":"))
+
+                transition_payloads.append(
+                    {
+                        "kind": transition.kind,
+                        "target_stage": target_stage_name,
+                        "predicate": predicate,
+                        "source_order": transition.source_order,
+                    }
+                )
+
+                transitions.append(
+                    TransitionAST(
+                        from_=stage.name,
+                        to=target_stage_name,
+                        condition=predicate if transition.kind == "when" else None,
+                        kind=transition.kind,
+                        metadata=MetadataAST(
+                            values={
+                                "kind": transition.kind,
+                                "source_order": transition.source_order,
+                            }
+                        ),
+                    )
+                )
+
+            # J.3 (4B.4): stage kind comes from the explicit StageIR.stage_type
+            # (populated from explicit typing anchors at lowering), never inferred
+            # from invocation kinds or names.
+            stage_kind = getattr(stage, "stage_type", None) or "custom"
+
+            # WS-4 L-ADMIT (AUTHORITY-CHORAIS-MVP-ER-01-WS4-...-01, closed-
+            # vocabulary admission): scheduling qualifiers are carried into the
+            # stage config under their admitted runtime-consumption keys. The
+            # runtime remains the single loud validator for strategy and
+            # timeout values (parse_strategy / resolve_join_deadlines), so
+            # authored values pass through unvalidated here — duplicating
+            # validation at materialisation would create a second diagnostic
+            # pathway.
+            #
+            # barrier_stages remain REJECTED-LOUD: no runtime consumer for
+            # barrier semantics exists in the admitted WS-4 scope, and a
+            # barrier silently ignored would violate EBC-1 (no silent
+            # executable-construct disappearance).
+            barrier_stages = getattr(stage, "barrier_stages", None) or []
+            if barrier_stages:
+                raise ValueError(
+                    "scena.materialisation.unsupported_barrier_qualifier: "
+                    f"stage '{stage.name}' declares barrier stage(s) "
+                    f"{', '.join(sorted({str(b) for b in barrier_stages}))} "
+                    "whose synchronisation semantics have no runtime "
+                    "consumer in the admitted WS-4 realisation scope; "
+                    "executing the stage without the barrier would silently "
+                    "discard the authored semantics, so materialisation "
+                    "fails explicitly (EBC-1: no silent executable-construct "
+                    "disappearance)."
+                )
+
+            stage_scheduling_keys: dict[str, Any] = {}
+            parallel_mode = bool(getattr(stage, "parallel_mode", False))
+            parallel_actions = getattr(stage, "parallel_actions", None) or []
+            if parallel_mode:
+                # Emitted whenever parallel_mode is authored. When
+                # parallel_actions are also present, the runtime's Level-B
+                # block takes precedence over the Level-S marker; when only
+                # the marker is authored, parallel_actions is empty and the
+                # runtime consumes the marker posture.
+                stage_scheduling_keys["execution_parallel"] = True
+                if parallel_actions:
+                    stage_scheduling_keys["parallel_invocations"] = [
+                        {
+                            "kind": invocation.kind,
+                            "target": invocation.target,
+                            "arguments": {
+                                key: _to_python_value(invocation.arguments[key])
+                                for key in sorted(invocation.arguments)
+                            },
+                            "source_order": invocation.source_order,
+                        }
+                        for invocation in sorted(
+                            parallel_actions,
+                            key=lambda inv: (inv.source_order, inv.kind, inv.target),
+                        )
+                    ]
+            parallel_strategy = getattr(stage, "parallel_strategy", None)
+            if parallel_strategy:
+                stage_scheduling_keys["parallel_strategy"] = str(parallel_strategy)
+            timeout_ms = getattr(stage, "timeout_ms", None)
+            if timeout_ms is not None:
+                stage_scheduling_keys["timeout_ms"] = int(timeout_ms)
+            timeout_mode = getattr(stage, "timeout_mode", None)
+            if timeout_mode:
+                stage_scheduling_keys["timeout_mode"] = str(timeout_mode)
+            wait_for = getattr(stage, "wait_for", None) or []
+            if wait_for:
+                stage_scheduling_keys["wait_for"] = [str(name) for name in wait_for]
+            if getattr(stage, "aggregate_mode", False):
+                stage_scheduling_keys["aggregate_mode"] = True
+            if getattr(stage, "deterministic", False):
+                stage_scheduling_keys["deterministic"] = True
+
+            # EBC-1A/1F (WS-1, D6 Area 6b companion): aggregate with-blocks
+            # (`with Persona { ... }`) scope their invocations to specific
+            # personas. The materialisation hop reads only ``stage.invocations``,
+            # so with-block invocations would silently vanish; the hop reads no
+            # qualifier that the scheduling check above would catch (with-blocks
+            # are legal in any stage body). Persona-scoped invocation execution
+            # is excluded from WS-1, so the stage fails loudly here, naming the
+            # scoped targets. ``as``-blocks need no check: the IR builder
+            # flattens them into the stage invocation list (builder.py:1085–1102)
+            # and they are consumed by the normal invocation carriage.
+            with_blocks = getattr(stage, "with_blocks", None) or []
+            if with_blocks:
+                scoped_targets = sorted(
+                    {
+                        str(getattr(block, "target", ""))
+                        for block in with_blocks
+                        if getattr(block, "target", None)
+                    }
+                )
+                raise ValueError(
+                    "scena.materialisation.unsupported_with_blocks: "
+                    f"stage '{stage.name}' declares "
+                    f"{len(with_blocks)} with-block(s) scoping invocations to "
+                    f"{', '.join(scoped_targets)}; persona-scoped invocation "
+                    "execution is not realised in WS-1 and the block invocations "
+                    "would silently vanish at materialisation, so materialisation "
+                    "fails explicitly (EBC-1: no silent executable-construct "
+                    "disappearance)."
+                )
+
+            stage_metadata_values: dict[str, Any] = {}
+            if stage.governance is not None:
+                stage_metadata_values["governance"] = {
+                    key: _to_python_value(stage.governance.metadata[key])
+                    for key in sorted(stage.governance.metadata)
+                }
+
+            stage_config = {
+                "kind": stage_kind,
+                "stage_id": stage.id,
+                "source_order": stage.source_order,
+                "invocations": invocations,
+                "transitions": transition_payloads,
+            }
+            # WS-4 L-ADMIT: closed-vocabulary scheduling carriage. Keys are
+            # added only when authored, so qualifier-free stages keep their
+            # exact prior config shape (existing digests unchanged).
+            stage_config.update(stage_scheduling_keys)
+            
+            # EBC-1B (WS-1, D6 Area 4a): extract authored provider selection
+            # from tool-invocation arguments into the invocation payload and
+            # the stage-level provider_id. Precedence (recorded): the first
+            # authored selection in source order wins at stage level; per-
+            # invocation selections are preserved on each payload. "default"
+            # applies only when nothing is authored.
+            extracted_provider: str | None = None
+            for invocation_payload in invocations:
+                if invocation_payload.get("kind") != "tool":
+                    continue
+                arguments_payload = invocation_payload.get("arguments")
+                if isinstance(arguments_payload, dict) and "provider_id" in arguments_payload:
+                    authored_provider = arguments_payload.pop("provider_id")
+                    if isinstance(authored_provider, str) and authored_provider:
+                        invocation_payload["provider_id"] = authored_provider
+                        if extracted_provider is None:
+                            extracted_provider = authored_provider
+
+            # WS-4 L-ADMIT addendum: Level-I parallel block rows receive the
+            # identical EBC-1B provider-selection extraction. The builder
+            # empties ``invocations`` for parallel stages, so without this
+            # pass the authored per-row provider selection stays buried in
+            # the row arguments and the block dispatch binds the default
+            # provider (observed: runtime.tool.unsupported_capability with
+            # provider_id "tool-provider"). Pop order is the row sort order
+            # (source_order, kind, target), preserving the EBC-1B precedence
+            # rule that the first authored selection in source order wins.
+            parallel_invocation_payloads = stage_config.get("parallel_invocations")
+            if isinstance(parallel_invocation_payloads, (list, tuple)):
+                for invocation_payload in parallel_invocation_payloads:
+                    if not isinstance(invocation_payload, dict) or invocation_payload.get("kind") != "tool":
+                        continue
+                    arguments_payload = invocation_payload.get("arguments")
+                    if isinstance(arguments_payload, dict) and "provider_id" in arguments_payload:
+                        authored_provider = arguments_payload.pop("provider_id")
+                        if isinstance(authored_provider, str) and authored_provider:
+                            invocation_payload["provider_id"] = authored_provider
+                            if extracted_provider is None:
+                                extracted_provider = authored_provider
+
+            # For tool stages, add tool_ids from invocations (and Level-I
+            # parallel rows: those rows are the stage's only invocations when
+            # a parallel block is authored)
+            if stage_kind == "tool":
+                parallel_tool_targets = [
+                    inv["target"]
+                    for inv in (parallel_invocation_payloads or ())
+                    if isinstance(inv, dict) and inv.get("kind") == "tool"
+                ]
+                tool_ids = [inv["target"] for inv in invocations if inv.get("kind") == "tool"] or parallel_tool_targets
+                if tool_ids:
+                    stage_config["tool_ids"] = tool_ids
+                    # Set defaults for tool stage configuration
+                    if extracted_provider is not None:
+                        stage_config["provider_id"] = extracted_provider
+                    elif "provider_id" not in stage_config:
+                        stage_config["provider_id"] = "default"
+                    if "sequential_only" not in stage_config:
+                        stage_config["sequential_only"] = True
+            
+            stages.append(
+                StageAST(
+                    name=stage.name,
+                    type=stage_kind,
+                    order=stage.source_order,
+                    config=stage_config,
+                    metadata=MetadataAST(values=stage_metadata_values) if stage_metadata_values else None,
+                )
+            )
+
+        overlays = tuple(
+            OverlayAST(
+                target=name,
+                values={"value": _to_python_value(value)},
+            )
+            for name, value in effective_ir.registry.entries.items()
+        )
+
+        expansions = tuple(
+            ExpansionAST(
+                name=dependency.name,
+                source=dependency.dependency_type,
+                stages=(),
+            )
+            for dependency in effective_ir.uses
+        )
+
+        source_order: list[str] = []
+        source_order.extend(stage.name for stage in stages)
+        source_order.extend(overlay.target for overlay in overlays)
+        source_order.extend(expansion.name for expansion in expansions)
+
+        metadata_values: dict[str, Any] = {
+            key: _to_python_value(value)
+            for key, value in effective_ir.metadata.items()
+        }
+
+        # EBC-1A (WS-1, D6 Area 1b): authored top-level providers{}/memory{}
+        # blocks wire into the canonical metadata keys the runtime context
+        # builder consumes ("providers" / "memory_scopes"). Precedence
+        # (recorded): the authored top-level block wins per key over
+        # metadata{}-embedded values; metadata-embedded values fill the rest.
+        #
+        # Seeding is gated on inline stage materialisation: when the scena has
+        # no inline stages, the canonical "providers"/"memory_scopes" metadata
+        # keys are owned by assembly lowering (ALPHA-DEMO:4 WP1), which writes
+        # them from the same authored scena blocks and refuses to clobber
+        # pre-existing values (assembly_lowering.py metadata guard). Seeding
+        # ahead of lowering would trip that guard and break accepted
+        # assembly-shaped compositions; lowering already fulfils the 1b wiring
+        # obligation for those scenas.
+        if stage_rows and effective_ir.providers.values:
+            merged_providers = dict(metadata_values.get("providers") or {})
+            merged_providers.update(
+                {
+                    key: _to_python_value(value)
+                    for key, value in effective_ir.providers.values.items()
+                }
+            )
+            metadata_values["providers"] = merged_providers
+        if stage_rows and effective_ir.memory.values:
+            merged_memory = dict(metadata_values.get("memory_scopes") or {})
+            merged_memory.update(
+                {
+                    key: _to_python_value(value)
+                    for key, value in effective_ir.memory.values.items()
+                }
+            )
+            metadata_values["memory_scopes"] = merged_memory
+
+        # EBC-1A (WS-1, D6 Area 1d): the authored top-level entry stage is
+        # seeded into the canonical metadata hint chain, which honours it ahead
+        # of the derive heuristic and fails loudly (SCENA_CANON_ENTRY_STAGE_UNKNOWN)
+        # on an unknown reference. Precedence (recorded): a top-level
+        # entry_stage wins over a metadata{}-authored entry_stage_id.
+        #
+        # ScenaEffectiveIR carries entry_stage as a resolved Chord-side stage
+        # id but drops ScenaIR.implicit_entry, so authoredness must be
+        # reconstructed here: the IR builder infers the first stage (source
+        # order) when entry_stage is not authored. Seeding in the inferred
+        # case would override the canonical derivation rule for every
+        # composition, so the hint is seeded only when the resolved entry
+        # differs from that inferred default — i.e. only for explicit,
+        # non-default authoring. The hint chain accepts a canonical stage
+        # name (or stage_<name> id); Chord-side ids (slug__source_order) are
+        # a foreign namespace, so the seeded value is the resolved NAME.
+        # Recorded limitation: an explicit entry_stage naming the inferred
+        # default stage remains indistinguishable from inference and is not
+        # seeded (the canonical derivation decides; dispositioned in the
+        # WS-1 conformance artefact).
+        resolved_entry_stage = getattr(effective_ir, "entry_stage", None)
+        if resolved_entry_stage and stage_rows:
+            inferred_default_id = stage_rows[0].id
+            if resolved_entry_stage != inferred_default_id:
+                entry_stage_row = effective_ir.stages.get(resolved_entry_stage)
+                entry_stage_name = getattr(entry_stage_row, "name", None)
+                if entry_stage_name:
+                    from chorais.scena.canonical import ENTRY_STAGE_METADATA_KEY
+
+                    metadata_values[ENTRY_STAGE_METADATA_KEY] = str(entry_stage_name)
+
+        # EBC-1A (WS-1, D6 Area 1a/1c): L1 fields not yet runtime-consumed are
+        # carried into the recorded materialisation block when authored — never
+        # silently discarded. Fates are dispositioned in the conformance
+        # artefact (chord/conformance/dispositions.py).
+        recorded_materialisation: dict[str, Any] = {}
+        for recorded_field in _RECORDED_MATERIALISATION_FIELDS:
+            recorded_value = getattr(effective_ir, recorded_field, None)
+            if recorded_value is None:
+                continue
+            try:
+                recorded_payload = asdict(recorded_value)
+            except TypeError:
+                recorded_payload = recorded_value
+            if not recorded_payload:
+                continue
+            recorded_materialisation[recorded_field] = _to_python_value(recorded_payload)
+
+        metadata = MetadataAST(values=metadata_values)
+
+        return cls(
+            name=effective_ir.name,
+            version=VersionAST.from_string(effective_ir.version),
+            stages=tuple(stages),
+            transitions=tuple(transitions),
+            overlays=overlays,
+            expansions=expansions,
+            metadata=metadata,
+            source_order=tuple(source_order),
+            entry_stage=resolved_entry_stage or None,
+            recorded_materialisation=recorded_materialisation,
+        )
+
+
+def ast_path(*path_components: str) -> tuple[str, ...]:
+    """Construct an AST path tuple for identifying node locations in the tree.
+    
+    Usage: ast_path("scena", "stages", "0") → ("scena", "stages", "0")
+    """
+    return tuple(str(component) for component in path_components)
+
+
+def pretty_print(node: Any, indent: int = 0) -> str:
+    """Generate human-readable string representation of an AST node.
+    
+    Recursively formats the node with indentation for readability.
+    """
+    indent_str = "  " * indent
+    
+    if isinstance(node, ScenaAST):
+        lines = [f"{indent_str}ScenaAST:"]
+        lines.append(f"{indent_str}  name: {node.name}")
+        lines.append(f"{indent_str}  version: {node.version.raw}")
+        if node.stages:
+            lines.append(f"{indent_str}  stages:")
+            for stage in node.stages:
+                lines.append(pretty_print(stage, indent + 2))
+        if node.transitions:
+            lines.append(f"{indent_str}  transitions:")
+            for trans in node.transitions:
+                lines.append(pretty_print(trans, indent + 2))
+        if node.overlays:
+            lines.append(f"{indent_str}  overlays:")
+            for overlay in node.overlays:
+                lines.append(pretty_print(overlay, indent + 2))
+        if node.expansions:
+            lines.append(f"{indent_str}  expansions:")
+            for exp in node.expansions:
+                lines.append(pretty_print(exp, indent + 2))
+        return "\n".join(lines)
+    
+    elif isinstance(node, StageAST):
+        lines = [f"{indent_str}StageAST: {node.name} ({node.type})"]
+        if node.order is not None:
+            lines.append(f"{indent_str}  order: {node.order}")
+        if node.rank is not None:
+            lines.append(f"{indent_str}  rank: {node.rank}")
+        if node.config:
+            lines.append(f"{indent_str}  config: {dict(node.config)}")
+        if node.metadata:
+            lines.append(f"{indent_str}  metadata: {dict(node.metadata.values)}")
+        return "\n".join(lines)
+    
+    elif isinstance(node, TransitionAST):
+        lines = [f"{indent_str}TransitionAST: {node.from_} → {node.to}"]
+        if node.condition:
+            lines.append(f"{indent_str}  condition: {node.condition}")
+        if node.metadata:
+            lines.append(f"{indent_str}  metadata: {dict(node.metadata.values)}")
+        return "\n".join(lines)
+    
+    elif isinstance(node, OverlayAST):
+        lines = [f"{indent_str}OverlayAST: target={node.target}"]
+        if node.values:
+            lines.append(f"{indent_str}  values: {dict(node.values)}")
+        if node.metadata:
+            lines.append(f"{indent_str}  metadata: {dict(node.metadata.values)}")
+        return "\n".join(lines)
+    
+    elif isinstance(node, ExpansionAST):
+        lines = [f"{indent_str}ExpansionAST: {node.name}"]
+        if node.source:
+            lines.append(f"{indent_str}  source: {node.source}")
+        if node.stages:
+            lines.append(f"{indent_str}  stages:")
+            for stage in node.stages:
+                lines.append(pretty_print(stage, indent + 2))
+        if node.metadata:
+            lines.append(f"{indent_str}  metadata: {dict(node.metadata.values)}")
+        return "\n".join(lines)
+    
+    elif isinstance(node, MetadataAST):
+        return f"{indent_str}MetadataAST: {dict(node.values)}"
+    
+    else:
+        return f"{indent_str}{str(node)}"
+
+
+__all__ = [
+    "ScenaAST",
+    "StageAST",
+    "TransitionAST",
+    "OverlayAST",
+    "ExpansionAST",
+    "MetadataAST",
+    "VersionAST",
+    "ast_path",
+    "pretty_print",
+]

@@ -479,11 +479,13 @@ ScenaBarrierQualifier
 ScenaDeterministicQualifier
                  ::= ">" _ "deterministic" ;
 
+/* RC-WS4-6: Level-S timeout authoring — TimeoutClause is now optional on
+   wait and aggregate qualifiers (aligned to the amended G4; no new tokens). */
 ScenaWaitQualifier
-                 ::= ">" _ "wait" _ Identifier { _ "," _ Identifier } ;
+                 ::= ">" _ "wait" _ Identifier { _ "," _ Identifier } _ (TimeoutClause)? ;
 
 ScenaAggregateQualifier
-                 ::= ">" _ "aggregate" ;
+                 ::= ">" _ "aggregate" _ (TimeoutClause)? ;
 
 ScenaStageBody   ::= "{" _ { ScenaStageItem _ } "}" ;
 
