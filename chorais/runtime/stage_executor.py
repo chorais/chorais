@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from string import Formatter
 from typing import Any, Callable, Mapping, Protocol
@@ -43,6 +44,32 @@ from .runtime_classes import (
 # No new trace event kind is introduced — ``RuntimeTraceEventKind`` is a frozen
 # vocabulary and widening it would be a pinned-file vocabulary change.
 WS4_JOIN_EVIDENCE_KEY = "__ws4_join_evidence__"
+
+# WS3-A (commission AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-BINDING-REALISATION-01):
+# authored interpolation markers in invocation arguments and prompt templates
+# are references requiring resolution through the ratified five-root
+# vocabulary (AD-1). Unresolved references fail loudly before the dependent
+# operation executes (AD-2 / C-8a); they never serialise as literal marker
+# text. MVP-GOV1-01: binding-source eligibility is checked against the
+# existing governance metadata — no competing governance authority is
+# introduced.
+WS3A_MARKER_RE = re.compile(r"\$\{([^{}]*)\}|\{\{([^{}]*)\}\}")
+WS3A_BINDING_ROOTS = frozenset({"inputs", "stages", "joins", "memory", "error"})
+# Vocabulary-only roots: present in the AD-1 namespace but operationally
+# gated to WS3-B (joins) and WS3-D (memory). Resolution refuses them for now.
+WS3A_VOCABULARY_ONLY_ROOTS = frozenset({"joins", "memory"})
+# B-G-1: reserved runtime keys are never author-accessible through
+# author-facing bindings, regardless of governance posture.
+WS3A_RESERVED_KEYS = frozenset(
+    {
+        "_policy_state",
+        "__last_error__",
+        "__memory_ops__",
+        "__binding_error__",
+        "__tool_call_count__",
+        "__ws4_join_evidence__",
+    }
+)
 
 
 class StageExecutor(Protocol):
@@ -280,10 +307,33 @@ class DefaultStageExecutor:
             return StageResult(status="error", errors=[binding_error], events=binding_events)
         state.stage_locals["inputs"] = bindings
         template = str(config.get("prompt_template") or "")
-        rendered_prompt = self._render_prompt(template, bindings)
-        state.stage_locals["rendered_prompt"] = rendered_prompt
-
+        # WS3-A (C-8a): the model invocation is the dependent operation, so the
+        # tool counter is allocated before marker resolution and any binding
+        # refusal is attributed to the invocation index that would have run.
         self._increment_stage_tool_counter(state)
+        invocation_index = int(state.stage_locals.get("__tool_call_count__", 1)) - 1
+        if WS3A_MARKER_RE.search(template) is not None:
+            resolved_prompt, prompt_error = self._ws3a_resolve_authored_value(
+                template,
+                context=context,
+                state=state,
+                stage_id=stage.stage_id,
+                invocation_index=invocation_index,
+                events=binding_events,
+            )
+            if prompt_error is not None:
+                # Loud refusal: the provider is never invoked on an unresolved
+                # reference (AD-2 — no silent literal serialisation).
+                return StageResult(status="error", errors=[prompt_error], events=binding_events)
+            if isinstance(resolved_prompt, str):
+                rendered_prompt = self._render_prompt(resolved_prompt, bindings)
+            else:
+                # Whole-template marker resolving to a non-string value: typed
+                # carriage — the value is used directly (AD-1 R7).
+                rendered_prompt = resolved_prompt
+        else:
+            rendered_prompt = self._render_prompt(template, bindings)
+        state.stage_locals["rendered_prompt"] = rendered_prompt
 
         request = ToolInvocationRequest(
             tool_id=model_id or provider_id,
@@ -293,7 +343,7 @@ class DefaultStageExecutor:
                 "structured_output_schema": dict(config.get("structured_output_schema", {})),
             },
             stage_id=stage.stage_id,
-            invocation_index=int(state.stage_locals.get("__tool_call_count__", 1)) - 1,
+            invocation_index=invocation_index,
             call_kind="model",
             persona_id=context.persona_id,
             policies=self._request_policies(plan, stage.stage_id, model_id or provider_id),
@@ -415,6 +465,7 @@ class DefaultStageExecutor:
             if not tool_id:
                 continue
             self._increment_stage_tool_counter(state)
+            invocation_index = int(state.stage_locals.get("__tool_call_count__", 1)) - 1
 
             provider_id = str(
                 authored_provider
@@ -425,17 +476,31 @@ class DefaultStageExecutor:
             )
             raw_bindings = config.get("input_bindings", {})
             tool_bindings = raw_bindings.get(tool_id, raw_bindings) if isinstance(raw_bindings, Mapping) else {}
-            arguments = self._resolve_bindings(
-                bindings=tool_bindings if isinstance(tool_bindings, Mapping) else {},
+            # WS3-A (C-8a): authored invocation arguments resolve through the
+            # canonical marker contract before the binding merge; a refusal
+            # fails the row before the dependent tool executes.
+            authored_resolved, marker_error = self._ws3a_resolve_authored_container(
+                authored_arguments,
                 context=context,
                 state=state,
                 stage_id=stage.stage_id,
+                invocation_index=invocation_index,
                 events=events,
             )
-            # Precedence (recorded): the binding layer is the interpolation/
-            # override vehicle, so resolved bindings override authored arguments.
-            arguments = {**authored_arguments, **arguments}
-            binding_error = self._extract_binding_error(arguments)
+            if marker_error is None:
+                arguments = self._resolve_bindings(
+                    bindings=tool_bindings if isinstance(tool_bindings, Mapping) else {},
+                    context=context,
+                    state=state,
+                    stage_id=stage.stage_id,
+                    events=events,
+                )
+                # Precedence (recorded): the binding layer is the interpolation/
+                # override vehicle, so resolved bindings override authored arguments.
+                arguments = {**authored_resolved, **arguments}
+                binding_error = self._extract_binding_error(arguments)
+            else:
+                binding_error = marker_error
             if binding_error is not None:
                 errors.append(binding_error)
                 return self._finish_tool_stage_error(stage.stage_id, errors, tool_results, outputs, events, on_error, handling)
@@ -445,7 +510,7 @@ class DefaultStageExecutor:
                 provider_id=provider_id,
                 arguments=arguments,
                 stage_id=stage.stage_id,
-                invocation_index=int(state.stage_locals.get("__tool_call_count__", 1)) - 1,
+                invocation_index=invocation_index,
                 call_kind="tool",
                 persona_id=context.persona_id,
                 policies=self._request_policies(plan, stage.stage_id, tool_id),
@@ -810,20 +875,44 @@ class DefaultStageExecutor:
 
         def work() -> ParticipantOutcome:
             participant_events: list[RuntimeTraceEvent] = []
-            resolved = self._resolve_bindings(
-                bindings=tool_bindings,
+            # WS3-A (C-8a): authored participant arguments resolve against the
+            # participant's forked state; a refusal prevents dispatch of the
+            # dependent tool invocation entirely.
+            authored_resolved, marker_error = self._ws3a_resolve_authored_container(
+                authored_arguments,
                 context=context,
                 state=fork,
                 stage_id=stage_id,
+                invocation_index=invocation_index,
                 events=participant_events,
             )
-            # Binding precedence matches the sequential tool path (EBC-1B):
-            # resolved bindings override authored arguments.
-            arguments = {**authored_arguments, **resolved}
-            binding_error = self._extract_binding_error(arguments)
+            if marker_error is not None:
+                binding_error: CanonicalError | None = marker_error
+                arguments: dict[str, Any] = {}
+            else:
+                resolved = self._resolve_bindings(
+                    bindings=tool_bindings,
+                    context=context,
+                    state=fork,
+                    stage_id=stage_id,
+                    events=participant_events,
+                )
+                # Binding precedence matches the sequential tool path (EBC-1B):
+                # resolved bindings override authored arguments.
+                arguments = {**authored_resolved, **resolved}
+                binding_error = self._extract_binding_error(arguments)
             if binding_error is not None:
+                # Governance-class marker refusals (runtime.policy.*) are
+                # classified as refused, mirroring the _invoke_tool error
+                # branch below; loudness failures remain ordinary failures.
+                status = (
+                    "refused"
+                    if marker_error is not None
+                    and str(binding_error.get("code") or "").startswith("runtime.policy.")
+                    else "failed"
+                )
                 return ParticipantOutcome(
-                    status="failed",
+                    status=status,
                     errors=(dict(binding_error),),
                     events=tuple(dict(event) for event in participant_events),
                     metadata={"tool_id": target, "output_key": output_key},
@@ -1111,7 +1200,20 @@ class DefaultStageExecutor:
             return self._memory_write(binding, context=context, state=state, stage_id=stage_id, events=events)
         if source == "memory_delete":
             return self._memory_delete(binding, context=context, state=state, stage_id=stage_id, events=events)
-        return binding
+        # WS3-A loudness (C-8a / AD-2): an authored binding declaring an
+        # unknown source is a resolution failure, never silent verbatim
+        # carriage of the binding spec into tool arguments.
+        return {
+            "__binding_error__": canonical_error(
+                code="binding.source.unknown",
+                message=(
+                    f"Binding declares unknown source {source!r}; authored "
+                    "bindings must declare a documented binding source"
+                ),
+                origin="stage_executor",
+                metadata={"stage_id": stage_id, "source": source},
+            )
+        }
 
     def _memory_read(
         self,
@@ -1667,6 +1769,384 @@ class DefaultStageExecutor:
             if hasattr(transition, "predicate_ir"):
                 return getattr(transition, "predicate_ir")
         return None
+
+    # ── WS3-A: canonical authored-marker reference resolution ────────────
+
+    def _ws3a_resolve_authored_container(
+        self,
+        value: Any,
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        invocation_index: int,
+        events: list[RuntimeTraceEvent],
+    ) -> tuple[Any, CanonicalError | None]:
+        """Resolve authored markers inside a nested invocation-argument container.
+
+        Strings resolve through :meth:`_ws3a_resolve_authored_value`;
+        mappings, lists and tuples are walked recursively. Non-string leaves
+        pass through unchanged (typed carriage). Returns the resolved value
+        and the first refusal, if any.
+        """
+        if isinstance(value, str):
+            return self._ws3a_resolve_authored_value(
+                value,
+                context=context,
+                state=state,
+                stage_id=stage_id,
+                invocation_index=invocation_index,
+                events=events,
+            )
+        if isinstance(value, Mapping):
+            resolved_items: dict[str, Any] = {}
+            for key, item in value.items():
+                resolved_item, error = self._ws3a_resolve_authored_container(
+                    item,
+                    context=context,
+                    state=state,
+                    stage_id=stage_id,
+                    invocation_index=invocation_index,
+                    events=events,
+                )
+                if error is not None:
+                    return None, error
+                resolved_items[str(key)] = resolved_item
+            return resolved_items, None
+        if isinstance(value, list):
+            resolved_list: list[Any] = []
+            for item in value:
+                resolved_item, error = self._ws3a_resolve_authored_container(
+                    item,
+                    context=context,
+                    state=state,
+                    stage_id=stage_id,
+                    invocation_index=invocation_index,
+                    events=events,
+                )
+                if error is not None:
+                    return None, error
+                resolved_list.append(resolved_item)
+            return resolved_list, None
+        if isinstance(value, tuple):
+            resolved_tuple: list[Any] = []
+            for item in value:
+                resolved_item, error = self._ws3a_resolve_authored_container(
+                    item,
+                    context=context,
+                    state=state,
+                    stage_id=stage_id,
+                    invocation_index=invocation_index,
+                    events=events,
+                )
+                if error is not None:
+                    return None, error
+                resolved_tuple.append(resolved_item)
+            return tuple(resolved_tuple), None
+        return value, None
+
+    def _ws3a_resolve_authored_value(
+        self,
+        value: Any,
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        invocation_index: int,
+        events: list[RuntimeTraceEvent],
+    ) -> tuple[Any, CanonicalError | None]:
+        """Resolve authored reference markers within a single string value.
+
+        A string consisting of exactly one marker resolves to the referenced
+        value's own type (typed carriage, AD-1 R7). Embedded markers resolve
+        in authoring order and substitute as strings. Any refusal aborts the
+        whole value loudly — a partial resolution is never returned.
+        """
+        if not isinstance(value, str) or not value:
+            return value, None
+        whole = WS3A_MARKER_RE.fullmatch(value)
+        if whole is not None:
+            reference = self._ws3a_marker_reference(whole)
+            resolved, error = self._ws3a_resolve_reference(
+                reference,
+                context=context,
+                state=state,
+                stage_id=stage_id,
+                invocation_index=invocation_index,
+            )
+            if error is not None:
+                self._ws3a_emit_refusal(
+                    events, state, stage_id, error,
+                    reference=reference, invocation_index=invocation_index,
+                )
+                return None, error
+            self._ws3a_emit_resolved(
+                state, events, stage_id,
+                reference=reference, resolved=resolved,
+                invocation_index=invocation_index,
+            )
+            return resolved, None
+        matches = list(WS3A_MARKER_RE.finditer(value))
+        if not matches:
+            return value, None
+        substitutions: list[tuple[str, str]] = []
+        for match in matches:
+            reference = self._ws3a_marker_reference(match)
+            resolved, error = self._ws3a_resolve_reference(
+                reference,
+                context=context,
+                state=state,
+                stage_id=stage_id,
+                invocation_index=invocation_index,
+            )
+            if error is not None:
+                self._ws3a_emit_refusal(
+                    events, state, stage_id, error,
+                    reference=reference, invocation_index=invocation_index,
+                )
+                return None, error
+            self._ws3a_emit_resolved(
+                state, events, stage_id,
+                reference=reference, resolved=resolved,
+                invocation_index=invocation_index,
+            )
+            substitutions.append((match.group(0), str(resolved)))
+        rendered = value
+        for token, replacement in substitutions:
+            rendered = rendered.replace(token, replacement, 1)
+        return rendered, None
+
+    @staticmethod
+    def _ws3a_marker_reference(match: re.Match[str]) -> str:
+        first = match.group(1)
+        if first is not None:
+            return first.strip()
+        return (match.group(2) or "").strip()
+
+    def _ws3a_resolve_reference(
+        self,
+        reference: str,
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        invocation_index: int,
+    ) -> tuple[Any, CanonicalError | None]:
+        """Resolve one qualified reference through the AD-1 root vocabulary."""
+        base_metadata: dict[str, Any] = {
+            "reference": reference,
+            "stage_id": stage_id,
+            "invocation_index": invocation_index,
+        }
+        if not reference:
+            return None, canonical_error(
+                code="binding.reference.unresolved_path",
+                message="Authored reference marker carries an empty reference path",
+                origin="stage_executor",
+                metadata={**base_metadata, "root": "", "governance_outcome": "not_applicable"},
+            )
+        segments = reference.split(".")
+        root = segments[0]
+        base_metadata["root"] = root
+        if root not in WS3A_BINDING_ROOTS:
+            return None, canonical_error(
+                code="binding.reference.unknown_root",
+                message=(
+                    f"Unknown binding root {root!r} in reference {reference!r}; "
+                    "supported roots: " + ", ".join(sorted(WS3A_BINDING_ROOTS))
+                ),
+                origin="stage_executor",
+                metadata={**base_metadata, "governance_outcome": "not_applicable"},
+            )
+        # MVP-GOV1-01 / B-G-1: reserved runtime keys are never author-accessible
+        # through author-facing bindings, before any governance or lookup.
+        for segment in segments:
+            if segment in WS3A_RESERVED_KEYS:
+                return None, canonical_error(
+                    code="runtime.policy.binding_reserved_key",
+                    message=(
+                        f"Reference {reference!r} addresses reserved runtime key "
+                        f"{segment!r}; reserved runtime state is not author-accessible"
+                    ),
+                    origin="stage_executor",
+                    metadata={
+                        **base_metadata,
+                        "reserved_key": segment,
+                        "governance_outcome": "reserved_key_refused",
+                    },
+                )
+        governance_error = self._ws3a_check_root_governance(root, context)
+        if governance_error is not None:
+            return None, canonical_error(
+                code=str(governance_error["code"]),
+                message=str(governance_error["message"]),
+                origin=str(governance_error["origin"]),
+                metadata={**base_metadata, **dict(governance_error.get("metadata", {}))},
+            )
+        governance_outcome = "allowed"
+
+        # WS3-C boundary: interpolation filters (`${name:fmt}`) are declared
+        # transformations outside WS3-A scope. They fail loudly here rather
+        # than silently resolving a path segment containing `:`.
+        if ":" in reference:
+            return None, canonical_error(
+                code="binding.reference.filter_deferred",
+                message=(
+                    f"Reference {reference!r} carries a filter/format suffix; "
+                    "interpolation filters are not operational until WS3-C"
+                ),
+                origin="stage_executor",
+                metadata={**base_metadata, "governance_outcome": governance_outcome},
+            )
+
+        def unresolved(reason: str) -> CanonicalError:
+            return canonical_error(
+                code="binding.reference.unresolved_path",
+                message=f"Reference {reference!r} could not be resolved: {reason}",
+                origin="stage_executor",
+                metadata={**base_metadata, "governance_outcome": governance_outcome},
+            )
+
+        if root == "inputs":
+            value = self._lookup_path(context.initial_payload, ".".join(segments[1:]))
+            if value is None:
+                return None, unresolved("no such input value is available")
+            return value, None
+        if root == "stages":
+            if len(segments) < 2:
+                return None, unresolved("the stages root requires a stage identifier")
+            stage_ref = segments[1]
+            outputs = state.accumulated_outputs.get(stage_ref)
+            if outputs is None:
+                return None, unresolved(f"stage {stage_ref!r} has no recorded output")
+            value = self._lookup_path(outputs, ".".join(segments[2:]))
+            if value is None:
+                return None, unresolved(f"stage {stage_ref!r} output has no such field")
+            return value, None
+        if root == "error":
+            last_error = state.accumulated_outputs.get("__last_error__")
+            if last_error is None:
+                return None, unresolved("no attributable error is available in this execution")
+            value = self._lookup_path(last_error, ".".join(segments[1:]))
+            if value is None:
+                return None, unresolved("the attributable error has no such field")
+            return value, None
+        if root in WS3A_VOCABULARY_ONLY_ROOTS:
+            gate = "WS3-B" if root == "joins" else "WS3-D"
+            return None, unresolved(
+                f"the {root!r} root is reserved in the AD-1 vocabulary and "
+                f"becomes operational under {gate}"
+            )
+        return None, unresolved("unsupported binding root")
+
+    def _ws3a_check_root_governance(
+        self,
+        root: str,
+        context: PersonaRuntimeContext,
+    ) -> CanonicalError | None:
+        """MVP-GOV1-01: binding-source eligibility via the existing governance locus.
+
+        Consumes ``binding_root_permissions`` from the effective governance
+        metadata (GOV-1 determination): absent entry → allowed (explicit
+        prohibition only); explicit ``False`` → prohibited; malformed shape →
+        fail closed. No new governance authority is introduced here.
+        """
+        governance = self._effective_governance_metadata(context)
+        if "binding_root_permissions" not in governance:
+            return None
+        permissions = governance.get("binding_root_permissions")
+        if not isinstance(permissions, Mapping):
+            return canonical_error(
+                code="runtime.policy.binding_reference_prohibited",
+                message=(
+                    "binding_root_permissions governance value is malformed; "
+                    "binding resolution fails closed"
+                ),
+                origin="stage_executor",
+                metadata={"root": root, "governance_outcome": "malformed_fail_closed"},
+            )
+        entry = permissions.get(root)
+        if entry is None:
+            return None
+        if not isinstance(entry, bool):
+            return canonical_error(
+                code="runtime.policy.binding_reference_prohibited",
+                message=(
+                    f"binding_root_permissions entry for root {root!r} is "
+                    "malformed; binding resolution fails closed"
+                ),
+                origin="stage_executor",
+                metadata={"root": root, "governance_outcome": "malformed_fail_closed"},
+            )
+        if entry is False:
+            return canonical_error(
+                code="runtime.policy.binding_reference_prohibited",
+                message=(
+                    f"Binding root {root!r} is prohibited by governance; the "
+                    "dependent operation is not executed"
+                ),
+                origin="stage_executor",
+                metadata={"root": root, "governance_outcome": "prohibited"},
+            )
+        return None
+
+    def _ws3a_emit_resolved(
+        self,
+        state: RuntimeState,
+        events: list[RuntimeTraceEvent],
+        stage_id: str,
+        *,
+        reference: str,
+        resolved: Any,
+        invocation_index: int,
+    ) -> None:
+        root = reference.split(".", 1)[0]
+        self._emit_event(
+            state,
+            events,
+            event_kind="binding_resolved",
+            source="stage_executor",
+            stage_id=stage_id,
+            metadata={
+                "reference": reference,
+                "root": root,
+                "resolved_type": type(resolved).__name__,
+                "invocation_index": invocation_index,
+                "origin": "authored_marker",
+                "governance_outcome": "allowed",
+            },
+        )
+
+    def _ws3a_emit_refusal(
+        self,
+        events: list[RuntimeTraceEvent],
+        state: RuntimeState,
+        stage_id: str,
+        error: CanonicalError,
+        *,
+        reference: str,
+        invocation_index: int,
+    ) -> None:
+        root = reference.split(".", 1)[0] if reference else ""
+        self._emit_event(
+            state,
+            events,
+            event_kind="binding_refused",
+            source="stage_executor",
+            stage_id=stage_id,
+            metadata={
+                "reference": reference,
+                "root": root,
+                "code": error["code"],
+                "invocation_index": invocation_index,
+                "governance_outcome": dict(error.get("metadata", {})).get(
+                    "governance_outcome", "refused"
+                ),
+            },
+        )
+        # GOV1-07: the refusal is attributable — policy-coded refusals also
+        # emit the existing policy_violation evidence event.
+        self._emit_error(events, state, stage_id, error)
 
     def _render_prompt(self, template: str, bindings: Mapping[str, Any]) -> str:
         field_names = [field_name for _, field_name, _, _ in Formatter().parse(template) if field_name]

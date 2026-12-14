@@ -92,12 +92,35 @@ __all__ = [
 # ---------------------------------------------------------------------------
 # ValueIR → python conversion
 # ---------------------------------------------------------------------------
+def _render_interpolation_part(part: Any) -> str:
+    """Render one InterpolatedStringIR part to its authored surface form.
+
+    Byte-for-byte mirror of ``chorais/scena/ast.py``'s renderer (WS3-A
+    AD-2): both silent-serialisation surfaces must produce identical
+    authored marker text. Literal string parts pass through; interpolation
+    parts render the dotted reference path inside the authored ``${...}``
+    marker (a ``:format`` suffix is appended when authored). Deterministic
+    and JSON-safe.
+    """
+    if isinstance(part, str):
+        return part
+    reference = getattr(part, "reference", None)
+    path = getattr(reference, "path", None) or []
+    rendered = "${" + ".".join(str(segment) for segment in path)
+    part_format = getattr(part, "format", None)
+    if part_format:
+        rendered += f":{part_format}"
+    return rendered + "}"
+
+
 def value_to_python(value: ValueIR) -> Any:
     """Convert a chord ``ValueIR`` into a plain python value.
 
     Deterministic and side-effect free. ``ReferenceIR`` and interpolation
-    parts are rendered as their canonical string form (no runtime resolution
-    is attempted at hydration time).
+    parts render as their authored ``${...}`` marker form (WS3-A AD-2):
+    an authored reference is carried as a recognisable reference requiring
+    resolution, never as a bare dotted path that silently masquerades as a
+    literal value. No runtime resolution is attempted at hydration time.
     """
     if isinstance(value, StringIR):
         return value.value
@@ -112,15 +135,10 @@ def value_to_python(value: ValueIR) -> Any:
     if isinstance(value, MapIR):
         return {key: value_to_python(item) for key, item in value.entries.items()}
     if isinstance(value, ReferenceIR):
-        return ".".join(value.path)
+        path = getattr(value, "path", None) or []
+        return "${" + ".".join(str(segment) for segment in path) + "}"
     if isinstance(value, InterpolatedStringIR):
-        parts: list[str] = []
-        for part in value.parts:
-            if isinstance(part, str):
-                parts.append(part)
-            else:
-                parts.append(str(part))
-        return "".join(parts)
+        return "".join(_render_interpolation_part(part) for part in value.parts)
     if isinstance(value, HeredocIR):
         return value.content
     return str(value)

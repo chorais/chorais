@@ -16,10 +16,10 @@ Error surface:
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
-from types import SimpleNamespace
+from types import MappingProxyType, SimpleNamespace
 from typing import Any, Mapping
 
 from chord.bootstrap.chord_to_scena import chord_to_scena
@@ -505,6 +505,24 @@ def _to_persona_runtime_context(runtime_context: RuntimeContext) -> PersonaRunti
     if not isinstance(tool_denylist, (list, tuple)):
         tool_denylist = []
 
+    governance_metadata: dict[str, Any] = {
+        "max_stages_executed": max_stages,
+        "max_composite_recursion_depth": max_depth,
+        "tool_allowlist": tool_names,
+        "tool_denylist": sorted(str(t) for t in tool_denylist),
+        "provider_allowlist": provider_names,
+        "memory_scope_permissions": memory_scopes,
+    }
+    # WS3-A / MVP-GOV1-01: author-facing binding-root permissions declared in
+    # authored governance are carried into the governance metadata consumed
+    # by the canonical resolution locus. Strictly additive: absent for
+    # ungoverned contexts (default-open), never synthesised when undeclared.
+    binding_root_permissions = governance.get("binding_root_permissions")
+    if isinstance(binding_root_permissions, Mapping):
+        governance_metadata["binding_root_permissions"] = dict(
+            binding_root_permissions
+        )
+
     return PersonaRuntimeContext(
         persona_id=f"persona:{runtime_context.scena_id}",
         correlation_id=f"corr:{runtime_context.scena_id}",
@@ -523,14 +541,7 @@ def _to_persona_runtime_context(runtime_context: RuntimeContext) -> PersonaRunti
         execution_limits=execution_limits,
         provider_bindings=provider_bindings,
         memory_bindings=memory_bindings,
-        governance_metadata={
-            "max_stages_executed": max_stages,
-            "max_composite_recursion_depth": max_depth,
-            "tool_allowlist": tool_names,
-            "tool_denylist": sorted(str(t) for t in tool_denylist),
-            "provider_allowlist": provider_names,
-            "memory_scope_permissions": memory_scopes,
-        },
+        governance_metadata=governance_metadata,
         default_governance_schema_version=runtime_governance_defaults_from_mapping(
             runtime_context.scena_metadata
         ).default_governance_schema_version,
@@ -666,6 +677,19 @@ def run_chord_source(
         canonical_scena = _synthesize_default_stages(canonical_scena)
         # Rebuild runtime context with synthesized stages
         runtime_context = build_runtime_context(canonical_scena, filename=filename)
+
+    # WS3-A / AD-16 (hosted-input carriage): a caller-supplied ``query``
+    # enters the canonical binding environment as ``inputs.query``. Carriage
+    # is strictly additive — an authored scena_metadata ``query`` key is
+    # never silently overridden, and no other request parameter is
+    # reinterpreted as a composition input.
+    if query is not None and "query" not in runtime_context.scena_metadata:
+        runtime_context = replace(
+            runtime_context,
+            scena_metadata=MappingProxyType(
+                {**dict(runtime_context.scena_metadata), "query": query}
+            ),
+        )
 
     # ── WP4 (ALPHA-DEMO:4): explicit, fail-closed Ollama activation ─────────
     # A scena that declares provider "ollama" gains the ratified production

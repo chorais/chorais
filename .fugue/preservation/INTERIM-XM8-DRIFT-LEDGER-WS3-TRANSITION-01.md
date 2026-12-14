@@ -154,7 +154,58 @@ re-authored file drifts.
 | Evidence | Blocker-evidence commission D1–D3 (Option C); this session's targeted golden tests pass |
 | Destination | Consolidated post-WS-3 re-freeze |
 
+### Row 10 — `chorais/runtime/stage_executor.py`
+
+| Field | Value |
+|---|---|
+| File | `chorais/runtime/stage_executor.py` |
+| Frozen baseline | `ad3d9aeef5a9f83db484e280c57218d86ebd7c368ffad58351ffee6020b84174` |
+| Current digest | `cb76021829f8708dcc2d510331e36307232116360bdf4cd4a5e7d4cc1c2aa180` (recomputed 2026-12-14, WS3-A implementation gate 1) |
+| Origin | WS3-A implementation commission AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-BINDING-REALISATION-01 (formally issued, `20526feb`); interim ledger row appended BEFORE modification per issue disposition §4 |
+| Change | Canonical WS3-A reference resolution: loud unresolved-reference diagnostics (`binding.reference.*` policy codes via `__binding_error__`), five-root qualified resolution (`inputs.`/`stages.`/`error.`; `joins.`/`memory.` vocabulary-only), B-G-1 reserved-key protection, MVP-GOV1-01 binding-root governance admission, binding provenance events |
+| Status | AUTHORISED, PENDING CONSOLIDATED RE-FREEZE |
+| Evidence | WS3-A commission §4.2–4.5, §6–8; WS3-A issue disposition §2–4; D1 opening record (accepted); design ratification AD-1/AD-2/AD-12 |
+| Destination | Consolidated post-WS-3 re-freeze |
+
+### Row 11 — `chorais/runtime/runtime_classes.py`
+
+| Field | Value |
+|---|---|
+| File | `chorais/runtime/runtime_classes.py` |
+| Frozen baseline | `9891005acdb9c1215ee901cdefec62806e0fb52997c4e88227a1ca292c1643bc` |
+| Current digest | `050f1b1c64d2ca554fff16e9272fa0f45b94a5be18c47e89a6d8398d559042f6` (recomputed 2026-12-14, WS3-A implementation gate 1) |
+| Origin | WS3-A implementation commission (same origin as Row 10); ledger row appended BEFORE modification |
+| Change | Additive trace-event kinds `binding_resolved` and `binding_refused` appended to BOTH the `RuntimeTraceEventKind` Literal tuple and `RUNTIME_TRACE_EVENT_KINDS` (binding provenance, D6) |
+| Status | AUTHORISED, PENDING CONSOLIDATED RE-FREEZE |
+| Evidence | WS3-A commission §4.5; design ratification AD-1/AD-12; WS3-A issue disposition §4 |
+| Destination | Consolidated post-WS-3 re-freeze |
+
+### Row 12 — `chord/bootstrap/run_chord.py`
+
+| Field | Value |
+|---|---|
+| File | `chord/bootstrap/run_chord.py` |
+| Frozen baseline | `a0c856178f281ccc5848a18196b6bb5cd0856e1293d22cd8ffe2cda200728178` |
+| Current digest | `a13d3e7e95f3079e7491388418b84277da3055ea4fc58330aa9a96ef29b22e4f` (recomputed 2026-12-14, WS3-A implementation gate 1) |
+| Origin | WS3-A implementation commission (same origin as Row 10); ledger row appended BEFORE modification |
+| Change | Hosted-input carriage (AD-16): inject `query` into scena_metadata via `dataclasses.replace` when supplied and not authored (no silent override); additive propagation of author `binding_root_permissions` governance key into `governance_metadata` |
+| Status | AUTHORISED, PENDING CONSOLIDATED RE-FREEZE |
+| Evidence | WS3-A commission §4.1/§AD-16; design ratification AD-16; `test_query_propagation_x10.py` acceptance preserved (kwarg accepted-without-raise; carriage additive) |
+| Destination | Consolidated post-WS-3 re-freeze |
+
 ## Changed but unpinned surfaces (no lockdown impact, recorded for traceability)
+
+WS3-A planned unpinned modifications (rows to be populated with resulting digests at gate time):
+
+| File | Pre-edit digest | Origin | Planned change |
+|---|---|---|---|
+| `chorais/runtime/hydration.py` | `58afd86ba32b70dc3c920b677519d55694c49c0df33adfd51e4dc008c3154898` | WS3-A commission §4.3 | Serialisation rendering mirrored from `chorais/scena/ast.py::_render_interpolation_part` (canonical `${path[:format]}` marker form); NO resolution at hydration time. EDITED 2026-12-14; resulting digest `b0a5397f1e7df3e0ea439bd155e455325f48201bc5ddeb51fd97097310b6f661`; mirror equality with ast.py renderer verified by direct comparison |
+| `chord/bootstrap/assembly_lowering.py` | `b5861378cf04c017ab7b588c5763aaee12a4938180edf06f9dbaf68fe9d903ed` | WS3-A commission §4.1 | Binding-producer population within v1 lowering limits; literal-prompt refusal intact |
+| `tests/unit/test_ws3a_binding_realisation.py` | (new) | WS3-A commission §6, §8 | C8A-01..10 + GOV1-01..10 acceptance tests |
+| `tests/unit/test_ws3a_system_probe_sp_a.py` | (new) | WS3-A commission §7 | SP-A1..A4 end-to-end System Probe evidence |
+| `tests/golden/...` + new `.chord` fixtures | (new/additive) | WS3-A commission §9 | Authoring examples; sanity count grows by recorded amount |
+| `chorais/runtime/runtime_trace_schema.json` | `1d396f177ff532a782f9da3dd963deb170dacac67e78ecfab02f41ce96319244` | WS3-A commission §4.5 (companion of authorised Row 11) | Additive: `binding_resolved` + `binding_refused` inserted before `policy_violation` in `event_kind` enum, matching `RUNTIME_TRACE_EVENT_KINDS` order. EDITED 2026-12-14; resulting digest `c5ffab48c246b89d5e68b45ca4c0d2146d7093b786f0b2c5ff77bde0d5c6a701`; corrected `runtime.determinism.schema_drift` (42 vs 40) in 3 full-suite tests |
+| `docs/spec/runtime/runtime_trace_schema.json` | `1d396f177ff532a782f9da3dd963deb170dacac67e78ecfab02f41ce96319244` | Mirror of the above (validator-preferred location) | Identical additive edit kept byte-identical to the package schema; `determinism_contract.py` prefers this path when present. EDITED 2026-12-14; resulting digest `c5ffab48c246b89d5e68b45ca4c0d2146d7093b786f0b2c5ff77bde0d5c6a701` |
 
 | File | Current digest | Origin | Change |
 |---|---|---|---|
@@ -172,6 +223,48 @@ re-authored file drifts.
 - Full unit regression (`pytest tests/unit -q`): **10,262 passed, 12 skipped, 0 failed** (accepted baseline).
 - Targeted: golden + dark-pipeline + fingerprint tests **8 passed**; C-7a / aggregate-strategy / WS-4
   conformance family **123 passed**.
+
+## §6.3 gate record — WS3-A implementation gate 1 (2026-12-14)
+
+Executed per the §6.3 checklist after the first WS3-A implementation tranche
+(stage_executor WS3-A resolution block, runtime_classes trace kinds, run_chord
+hosted-input carriage + governance propagation, hydration serialisation mirror,
+additive C8A/GOV1 and SP-A test files):
+
+1. XM8 lockdown: `pytest tests/mvp/test_xm8_lockdown.py -q` → **12 failed, 3 passed,
+   391 subtests passed**.
+2. Digests recomputed via `shasum -a 256` and recorded in Rows 10–12 above
+   (and hydration unpinned entry).
+3. Exact path-and-digest reconciliation: all 12 failing subtests map one-to-one
+   to Rows 1–12 (runtime_loop, ir/builder, parser/ast, generated parser,
+   golden_artifact_fingerprints, ir_error.chord/.json, validation_error.chord/.json,
+   stage_executor, runtime_classes, run_chord). `hydration.py` and
+   `assembly_lowering.py` are unpinned and correctly produce NO lockdown failure.
+4. Zero unexplained failures. Zero manifest changes.
+5. Current drift population: 12 authorised pinned surfaces (Rows 1–12) + unpinned
+   WS3-A surfaces recorded above.
+6. Manifest digest verified unchanged: `c29c6aebd0158d61f069e45f0f0faae811dee7a0e6a959158dad7ab7587894ad`.
+
+## §6.3 gate record — WS3-A implementation gate 2 (final, 2026-12-14)
+
+Executed per the §6.3 checklist after the complete WS3-A implementation
+(all code edits plus the additive trace-schema companion of Row 11):
+
+1. XM8 lockdown: `pytest tests/mvp/test_xm8_lockdown.py -q` → **12 failed, 3 passed,
+   391 subtests passed** — identical population to gate 1.
+2. Exact path-and-digest reconciliation: all 12 failing subtests map one-to-one to
+   Rows 1–12. Neither `runtime_trace_schema.json` copy is pinned — both correctly
+   produce NO lockdown failure, confirming the schema edit is drift-free.
+3. Full unit regression: `pytest tests/unit -q` → **10,293 passed, 12 skipped,
+   301 subtests passed, 0 failed**. The 3 gate-1 failures
+   (`test_runtime_data_model_x5400.test_trace_schema_enum_matches_runtime_contract`,
+   `test_trace_compactor_x547c.test_compacted_trace_passes_governance_and_determinism`,
+   `test_determinism_contract_x549a.test_valid_contract_passes`)
+   are resolved by the additive schema enum entries.
+4. Zero unexplained failures. Zero manifest changes.
+5. Current drift population: 12 authorised pinned surfaces (Rows 1–12) + unpinned
+   WS3-A surfaces (hydration.py, both schema mirrors) + new test files.
+6. Manifest digest verified unchanged: `c29c6aebd0158d61f069e45f0f0faae811dee7a0e6a959158dad7ab7587894ad`.
 
 ## §6.3 gate checklist (to be executed at each WS-3 implementation gate)
 
