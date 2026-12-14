@@ -35,6 +35,8 @@ Two open Authority decision inputs are embedded in the draft (not self-resolved)
 1. **GOV-1 adjudication**: acceptance or redirection of the identified candidate enforcement host (§10.3).
 2. Issue of the commission itself.
 
+> **Addendum (additive, 2026-12-14): both decision inputs resolved.** The Authority adjudicated precondition (e): **GOV-1 (MVP-GOV1-01) APPROVE WITH CONDITIONS** — the canonical resolution locus approved as enforcement host, subject to GC1–GC8 and acceptance tests GOV1-01..10 (recorded verbatim at `.fugue/history/CHORAIS-MVP-ER/programme-history/MVP-GOV1-01-RESOLUTION-LOCUS-DETERMINATION-AND-DESIGNATION-01.md`). The commission was issued as `AUTHORITY-CHORAIS-MVP-ER-01-WS3A-REFERENCE-RESOLUTION-IMPLEMENTATION-01.md` (programme history). Precondition (e) now reads **SATISFIED AND ADJUDICATED**; the conditions are binding implementation constraints. All other preconditions stand as verified above.
+
 ## Post-verification state
 
 - HEAD `9932b613`; working tree contained only the known stray untracked file `ER-01-RC-FCP-01-AGGREGATE-STRATEGY-ALL.md` (left untracked, never committed).

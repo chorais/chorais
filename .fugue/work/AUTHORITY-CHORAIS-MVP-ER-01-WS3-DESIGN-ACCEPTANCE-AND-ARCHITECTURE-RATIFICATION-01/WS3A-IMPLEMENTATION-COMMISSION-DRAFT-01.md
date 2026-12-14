@@ -1,6 +1,14 @@
 # WS3A-IMPLEMENTATION-COMMISSION-DRAFT-01
 
-**DRAFT FOR AUTHORITY ISSUE — grants no authority until issued by the Authority.**
+> **SUPERSEDED (additive note, 2026-12-14).** This draft was **ISSUED** by the Authority's decision of 14 December 2026 as
+> `AUTHORITY-CHORAIS-MVP-ER-01-WS3A-REFERENCE-RESOLUTION-IMPLEMENTATION-01`, recorded at
+> `.fugue/history/CHORAIS-MVP-ER/programme-history/AUTHORITY-CHORAIS-MVP-ER-01-WS3A-REFERENCE-RESOLUTION-IMPLEMENTATION-01.md`,
+> incorporating the GOV-1 (MVP-GOV1-01) determination (APPROVE WITH CONDITIONS, GC1–GC8, GOV1-01..10) recorded at
+> `.fugue/history/CHORAIS-MVP-ER/programme-history/MVP-GOV1-01-RESOLUTION-LOCUS-DETERMINATION-AND-DESIGNATION-01.md`.
+> The issued instrument is authoritative; this draft is preserved as the reviewed pre-issue text. The draft's two
+> open Authority decision inputs (GOV-1 adjudication; issue of the commission) are both resolved.
+
+**DRAFT FOR AUTHORITY ISSUE — grants no authority until issued by the Authority.** *(Superseded — see note above; authority now flows from the issued instrument.)*
 
 Prepared under §18 of AUTHORITY-CHORAIS-MVP-ER-01-WS3-DESIGN-ACCEPTANCE-AND-ARCHITECTURE-RATIFICATION-01 ("Prepare the WS3-A implementation commission"). All §16 preconditions verified in `WS3A-COMMISSIONING-PRECONDITIONS-RECORD-01.md` (same dir).
 

@@ -6,6 +6,10 @@ Date: 2026-12-14. Executor: Zed. Programme: Chorais MVP Execution Realisation. T
 
 Purpose: single reference table recording each architectural determination exactly as determined, its instrument locus, its source design deliverable, and its standing interim behaviour until separately authorised. **No implementation authority arises from any entry.** WS3-A implementation requires a separate commission satisfying §16.
 
+> **Identifier clarification (additive, 2026-12-14):** all references to **GOV-1** in this ledger and in the preserved WS-3 design package SHALL be read as **MVP-GOV1-01** (Binding-Level Governance and Admission; owning programme CHORAIS-MVP-ER-01 — see `MVP-GOV1-01-IDENTIFIER-MAPPING-RECORD-01.md`). Determination rows quoting instrument wording verbatim are intentionally not rewritten.
+>
+> **Adjudication outcome (additive, 2026-12-14):** the §10.3 GOV-1 (MVP-GOV1-01) enforcement-point finding below was **ADJUDICATED: APPROVE WITH CONDITIONS** — the canonical resolution locus may host binding-source eligibility enforcement consuming `_effective_governance_metadata`, subject to binding conditions GC1–GC8 and acceptance tests GOV1-01..10 (recorded verbatim at `.fugue/history/CHORAIS-MVP-ER/programme-history/MVP-GOV1-01-RESOLUTION-LOCUS-DETERMINATION-AND-DESIGNATION-01.md`; incorporated into the issued WS3-A commission `AUTHORITY-CHORAIS-MVP-ER-01-WS3A-REFERENCE-RESOLUTION-IMPLEMENTATION-01.md`). The Executor did not self-authorise; the identification was accepted by the Authority with conditions. The original finding text below is preserved as recorded.
+
 ## Overall disposition
 
 | Item | Determination |
