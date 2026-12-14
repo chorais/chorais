@@ -1,0 +1,370 @@
+# D2 — MVP-RESIDUAL-CONCERNS-REGISTER-01
+
+**Commission:** AUTHORITY-CHORAIS-MVP-ER-01-MVP-RESIDUAL-CONCERNS-REGISTER-01
+**Programme:** Chorais MVP Execution Realisation · **Tranche:** CHORAIS-MVP-ER-01
+**Executor:** Zed · **Register point-in-time:** 2026-12-14
+**Classification:** MVP programme-level residual-concern view; NOT a new future-concern authority; FCQR remains authoritative
+
+**Recorded copy:** `.fugue/state/CHORAIS-MVP-ER/MVP-RESIDUAL-CONCERNS-REGISTER-01.md` (location validated against Fugue conventions: the state directory holds the programme's authoritative state records — `active-tranche.md`, `programme-open-record.md`, `tranche-map.md`). Updates to this register are **additive and attributable** (RC-AC-10). Status changes occur only through Authority decisions. No future concern is closed, reopened or reassigned by this register (commission §9).
+
+**Field legend:** each entry records the 13 mandatory fields of commission §3.
+
+---
+
+## R-01 · RC-I11-1
+
+| Field | Record |
+|---|---|
+| Identifier | RC-I11-1 |
+| Title | Admitted Plugin Identity Collision — the provider registration mechanism permits two admitted entry points with the same name to overwrite one another through last-wins behaviour |
+| Origin | WS-1 I-11 loader acceptance (`AUTHORITY-CHORAIS-MVP-ER-01-WS1-I11-ACCEPTANCE-DISPOSITION-01` §4, 2026-12-12), acknowledging finding DG-I11-1 |
+| Current status | OPEN, deferred (awaiting ECOS-J scheduling) |
+| Realisation level | None recorded for the concern; one of two System Probe R5 qualifications (WS-1 closure §4) |
+| Owner | CHORAIS-MVP-ER-01 (carried from closed WS-1) |
+| Destination | ECOS-J Plugin Formalisation, or a separately authorised corrective commission |
+| Priority | Not recorded |
+| Dependency | "ECOS-J scheduling" (C7A D7 reconsideration trigger); obligations: System Probe uses collision-free identities; registry precedence contracts preserved |
+| Acceptance criteria | Explicit collision refusal determined as preferred future behaviour (§4.2); measurable criteria to be fixed by the successor commission |
+| Closure authority | Authority act (collision handling not authorised under I-11 scope) |
+| Fugue reference | NONE FOUND (no FCQR row; no `.fugue/future/` record; FCQR-CURRENT-STATE addenda note only "routing unchanged") |
+| Last determination | WS-1 closure §5/§8 (2026-12-12/13) "CARRIED FORWARD"; reaffirmed 2026-12-14 (WORKSTREAM-SEQUENCING-REALIGNMENT-01 "RC-I11-1 → ECOS-J") |
+
+## R-02 · RC-P4-1
+
+| Field | Record |
+|---|---|
+| Identifier | RC-P4-1 |
+| Title | Admission-refusal reason not carried into the canonical Chord-visible error (carries RC-I11-2-Q1: admission-level refusal reasons, including version mismatch, not always surfaced) |
+| Origin | WS-1 Phase 4 acceptance (`WS1-PHASE4-ACCEPTANCE-DISPOSITION-01` §5.5/§7, 2026-12-12) |
+| Current status | OPEN, deferred (awaiting ECOS-J scheduling or a narrowly commissioned bridge-diagnostic correction) |
+| Realisation level | None for the concern; second System Probe R5 qualification |
+| Owner | CHORAIS-MVP-ER-01 (carried from closed WS-1) |
+| Destination | ECOS-J Plugin Formalisation or a separately authorised bridge-diagnostic activity |
+| Priority | Not recorded |
+| Dependency | Fail-closed admission behaviour remains valid and accepted; no change to the bridge's empty-provider behaviour authorised |
+| Acceptance criteria | Diagnostic attribution fidelity framing only; measurable criteria to be fixed by the successor commission |
+| Closure authority | Authority act via a separately authorised implementation activity |
+| Fugue reference | NONE FOUND (same absence as RC-I11-1) |
+| Last determination | WS-1 closure §5/§8 (2026-12-12/13); reaffirmed 2026-12-14 ("RC-P4-1 → ECOS-J") |
+
+## R-03 · RC-WS4-1
+
+| Field | Record |
+|---|---|
+| Identifier | RC-WS4-1 |
+| Title | Deterministic qualifier authoring — `> deterministic` cannot be combined with `> parallel` on one stage; deterministic join evidence is default-produced, not authored |
+| Origin | WS-4 acceptance (`WS4-ACCEPTANCE-AND-FUTURE-CONCERNS-DISPOSITION-01` §4 AI-7 / §5, 2026-12-13); underlying record `WS4-RESIDUAL-CONCERNS-REGISTER-01.md` |
+| Current status | OPEN, DEFERRED (FCQR Stream G row, by-reference) |
+| Realisation level | DESIGN-REALISED for default deterministic evidence; CONTRACT-REALISED for authored determinism (unreachable through existing grammar) |
+| Owner | CHORAIS-MVP-ER-01 (inherited; FCQR Stream G) |
+| Destination | Chorais language/contract evolution, with ECOS-J consultation where plugin/execution-contract formalisation is affected |
+| Priority | Low (FCQR Stream G) |
+| Dependency | Chord grammar/AST/EffectiveIR frozen; D3 Join Semantics Contract; grammar changes require separate Authority authorisation |
+| Acceptance criteria | Authored `deterministic` qualifier survives parse → AST → EffectiveIR → materialisation and materially alters or asserts runtime join behaviour, with STG-01..07-class evidence |
+| Closure authority | Authority determination |
+| Fugue reference | FCQR Stream G row RC-WS4-1 (`.fugue/future/fcqr/INDEX.md`, by-reference to the WS-4 register) |
+| Last determination | WS4 acceptance §5 (2026-12-13); RC-WS4-6 acceptance §10 (2026-12-14): "RC-WS4-1 remains deferred" |
+
+## R-04 · RC-WS4-4
+
+| Field | Record |
+|---|---|
+| Identifier | RC-WS4-4 |
+| Title | Concurrency entry-point parity — WS-4 concurrency is R4 RUNTIME-REALISED; equivalent execution through the five accepted CLI/HTTP entry points is undemonstrated; blocks any R5 concurrency claim |
+| Origin | WS-4 acceptance §2 (R4-only scope); `WS4-D7-ACCEPTANCE-TEST-RESULTS-01.md`; acceptance disposition §2/§5 (2026-12-13) |
+| Current status | OPEN, DEFERRED WITH ACCEPTANCE GATE (does not invalidate R4) |
+| Realisation level | R4 RUNTIME-REALISED with explicit parity limitation; no R5 concurrency claim made |
+| Owner | CHORAIS-MVP-ER-01 |
+| Destination | CHORAIS-MVP-ER-01, dedicated R5 validation commission following the WS-1 Phase-5 precedent |
+| Priority | Medium (FCQR Stream G) |
+| Dependency | WS-1 Phase-5 parity precedent; canonical runtime; Sutarti HTTP surface; freeze ledger |
+| Acceptance criteria | The five required entry points execute a representative parallel/join composition with equivalent observable coordination semantics, plus regression and freeze-attribution evidence |
+| Closure authority | Authority determination |
+| Fugue reference | FCQR Stream G row RC-WS4-4 (by-reference) |
+| Last determination | WS4-CLOSURE-CONFIRMATION-01 (2026-12-13): "SYSTEM PROBE CONCURRENCY R4 RUNTIME-REALISED"; RC-WS4-4 "gates any R5 concurrency claim" |
+
+## R-05 · RC-WS4-5
+
+| Field | Record |
+|---|---|
+| Identifier | RC-WS4-5 |
+| Title | Concurrent replay golden digests — join-level replay demonstrated via execution evidence; a dedicated concurrent-replay golden-digest preservation population is not established |
+| Origin | `WS4-D9-REPLAY-ASSESSMENT-01.md`; WS4 acceptance §2/§5 (2026-12-13) |
+| Current status | OPEN, DEFERRED |
+| Realisation level | RUNTIME-REALISED for join-level replay evidence; COMPONENT-REALISED for golden-digest preservation of concurrent replay |
+| Owner | CHORAIS-MVP-ER-01 (inherited; FCQR Stream G) |
+| Destination | Chorais runtime replay/conformance successor activity, consulting the existing RC future-concern lineage rather than reopening it automatically |
+| Priority | Low (FCQR Stream G) |
+| Dependency | Existing replay/provenance model; XM8 freeze machinery; RC lineage records |
+| Acceptance criteria | Stable golden digests over concurrent join replay evidence across repeated execution and entry-point equivalence where applicable |
+| Closure authority | Authority determination |
+| Fugue reference | FCQR Stream G row RC-WS4-5 (by-reference) |
+| Last determination | WS4 acceptance §5 (2026-12-13); unchanged through WS-4 closure instruments |
+
+## R-06 · RC-WS4-6
+
+| Field | Record |
+|---|---|
+| Identifier | RC-WS4-6 |
+| Title | Level-S timeout authoring — Chord could not author a coordination-scope timeout on `> wait`/`> aggregate` (runtime consumption existed; language-authorability gap) |
+| Origin | WS-4 corrective phase (Addendum 3; Grammar Blast-Radius Report); formalised by `WS4-AUTHORITY-CORRECTIVE-REVIEW-RECORD-01` §3–§4; narrow language commission `RC-WS4-6-LEVEL-S-TIMEOUT-LANGUAGE-REALISATION-01` executed |
+| Current status | OPEN — implementation ACCEPTED; authorised narrow five-surface XM8 re-freeze executed and fully green (manifest `c29c6aeb…`, membership 397); final closure Authority-reserved ("commissioning is NOT concern closure") |
+| Realisation level | R4 RUNTIME-REALISED, subject to preservation completion (now complete) and the evidence-supported scope; R5 not determined |
+| Owner | CHORAIS-MVP-ER-01 / RC-WS4-6 language commission; FCQR Stream G |
+| Destination | Chorais language evolution (PRIORITISED candidate; realised through the executed language commission) |
+| Priority | High (PRIORITISED) |
+| Dependency | Chord grammar/parser/AST/EffectiveIR (five-surface re-freeze executed); D3 §7 timeout contract; RC-WS4-3 runtime-consumption baseline |
+| Acceptance criteria | `TimeoutClause` carriage on wait/aggregate qualifiers with source-to-runtime evidence and no regression to Level-I timeout behaviour; closure eligibility = re-freeze green + language conformance green + tree-sitter alignment green + digests recorded + FCQR Stream G updated by reference |
+| Closure authority | Final closure reserved to the Authority (`RC-WS4-6-IMPLEMENTATION-ACCEPTANCE-01` D-7/D-10) |
+| Fugue reference | FCQR Stream G row RC-WS4-6 (by-reference) + dated FCQR addenda (implementation acceptance; re-freeze green, 2026-12-14) |
+| Last determination | `RC-WS4-6-IMPLEMENTATION-ACCEPTANCE-01` D-7 "remains OPEN PENDING PRESERVATION"; preservation since executed green (2026-12-14) |
+
+## R-07 · RC-FCP-1A
+
+| Field | Record |
+|---|---|
+| Identifier | RC-FCP-1A |
+| Title | Aggregate strategy authorability — `strategy ALL/first/any/quorum_n` authoring on `> aggregate` (Level-S strategy qualifier authoring) |
+| Origin | Limitation L-4 of the Chord Fixture Corpus Preservation Commission (`CHORD-FIXTURE-LIMITATIONS-RESOLUTION-01` §7, Work Unit D); consumed by `RC-FCP-1-AGGREGATE-STRATEGY-REALISATION-01` (D1–D16) |
+| Current status | TECHNICAL IMPLEMENTATION ACCEPTED, PRESERVATION CARRIED; final closure recording to be reconciled with the consolidated post-WS-3 preservation event |
+| Realisation level | R4 RUNTIME-REALISED WITH RECORDED LIMITATIONS |
+| Owner | CHORAIS-MVP-ER-01 aggregate-strategy commission |
+| Destination | Aggregate-strategy preservation/acceptance (consolidated post-WS-3 XM8 re-freeze) |
+| Priority | Low (inherited from RC-FCP-1) |
+| Dependency | XM8 consolidated re-freeze DEFERRED UNTIL WS-3 COMPLETION; interim drift ledger rows 1–4 |
+| Acceptance criteria | Authority acceptance of the D1–D16 package (granted); re-freeze executed as a separate Authority act with fully green lockdown |
+| Closure authority | Authority act — closure recording "SHALL be reconciled with the consolidated post-WS-3 preservation event" (`WS3-TRANSITION-AND-XM8-DEFERRAL-01` §8.1) |
+| Fugue reference | FCQR Stream G row `RC-FCP-1` (split disposition recorded in the row); underlying record `RC-FCP-1-LEVEL-S-STRATEGY-AUTHORABILITY-RECORD-01.md` |
+| Last determination | `WS3-TRANSITION-AND-XM8-DEFERRAL-01` §8.1/§12 (2026-12-14) |
+
+## R-08 · RC-FCP-1B
+
+| Field | Record |
+|---|---|
+| Identifier | RC-FCP-1B |
+| Title | Named-subset relaxed joins — validated named-subset relaxed join semantics for Level-S joins |
+| Origin | L-4 split (`RC-FCP-1-AGGREGATE-STRATEGY-REALISATION-01` D13/D7 scope evidence) |
+| Current status | OPEN, DEFERRED ("REMAINS OPEN, DEFERRED"; explicitly NOT implementation-eligible: composition equivalence ≠ named-subset validation) |
+| Realisation level | None recorded |
+| Owner | CHORAIS-MVP-ER-01; FCQR Stream G catalogue position |
+| Destination | FCQR Stream G / coordination-contract evolution |
+| Priority | Low (parent RC-FCP-1) |
+| Dependency | C-7b (expected-participant-set contract is precisely the gap 1B would need closed); any proposal must separately address participant-identity validation, required-set semantics, ambient-scope membership and the D3 §4 ambiguity rule |
+| Acceptance criteria | Accepted participant-scope contract and tests; no new named-scope syntax without authority |
+| Closure authority | Authority act (Executor prohibited from closing it) |
+| Fugue reference | FCQR Stream G row `RC-FCP-1` (by-reference) |
+| Last determination | `WS3-TRANSITION-AND-XM8-DEFERRAL-01` §8.2/§12 (2026-12-14) |
+
+## R-09 · C-7b
+
+| Field | Record |
+|---|---|
+| Identifier | C-7b |
+| Title | No expected-participant-set contract — an ambient deferred participant is attributed in evidence but cannot be validated against an authored expectation; no such contract exists in the language/runtime |
+| Origin | RC-FCP-1A commission D7 §5 / D16 ("observable but not enforced"); consolidated in `C7A D7-CONSOLIDATED-FUTURE-CONCERN-LEDGER.md` (2026-12-14) |
+| Current status | OPEN, DEFERRED |
+| Realisation level | Not applicable (deferred language capability, not implemented) |
+| Owner | FCQR Stream G (catalogue position); coordination-contract evolution |
+| Destination | FCQR Stream G → coordination-contract evolution |
+| Priority | Not recorded (no High tag, unlike C-8a/C-8b) |
+| Dependency | Bound to RC-FCP-1B; reconsideration trigger: any participant-scope or named-subset semantics proposal; WS-5 dependency review |
+| Acceptance criteria | Accepted participant-scope contract and tests; no new named-scope syntax without authority |
+| Closure authority | Authority act (participant-scope semantics decision); "closing 1A must not be read as resolving them" (D13) |
+| Fugue reference | NO dedicated FCQR Stream G row (see D5 duplicate/conflict note: routing says Stream G, row absent — Disposition-Log mentions only) |
+| Last determination | `C7A-CLOSURE-DISPOSITION-01` table (2026-12-14): "C-7b | OPEN, DEFERRED | FCQR Stream G" |
+
+## R-10 · C-8a
+
+| Field | Record |
+|---|---|
+| Identifier | C-8a |
+| Title | Unresolved interpolation — an authored `${name}`-class reference that resolves against nothing was carried into the runtime as literal text with no diagnostic (WS-1 finding 2a inherited; AB-09 pin) |
+| Origin | WS-1 finding 2a; recorded in RC-FCP-1A commission D8/D16; routed to WS-3 by `C7A-NAMED-AGGREGATE-CORRECTION-01` §6.1 (routing record `D5-C8A-WS3-ROUTING-RECORD.md`); FCQR Stream G row added |
+| Current status | IMPLEMENTATION ACCEPTED, FINAL CLOSURE CONDITIONAL — the §4 fixture condition (RC-WS3A-5) was executed and satisfied 2026-12-14; final closure remains Authority-reserved |
+| Realisation level | Actual runtime reference consumption established within the authorised WS3-A scope (acceptance disposition §2); not stated as an R-level |
+| Owner | CHORAIS-MVP-ER-01 / WS3-A |
+| Destination | WS3-A, conditional closure |
+| Priority | High (REQUIRED FOR WS-3) (FCQR Stream G row) |
+| Dependency | RC-WS3A-5 fixture gate — SATISFIED; "C-8a acceptance evidence remains green" is a WS3-A completion condition |
+| Acceptance criteria | Accepted superset C8A-01..10 + SP-A1..A4 + GOV1-01..10 (31 WS3-A conformance tests passing); intentional literal-string behaviour remains available |
+| Closure authority | Authority act (Executor SHALL NOT independently close C-8a) |
+| Fugue reference | FCQR Stream G row `C-8a` (by-reference to the C7A routing record) |
+| Last determination | `WS3-A-ACCEPTANCE-DISPOSITION-01` §3/§9 (2026-12-14); fixture condition satisfied same day |
+
+## R-11 · C-8b
+
+| Field | Record |
+|---|---|
+| Identifier | C-8b |
+| Title | Participant-result accessibility — deferred and merged participant results land in `RuntimeState.accumulated_outputs` under `stage:<id>` keys but no Chord authoring surface can reference them from an aggregate body (AB-02 pin) |
+| Origin | RC-FCP-1A commission D8/D10/D16; routed by `C7A-NAMED-AGGREGATE-CORRECTION-01` §6.2 (routing record `D6-C8B-WS3-ROUTING-RECORD.md`); FCQR Stream G row added |
+| Current status | OPEN; owned by WS3-B (mandatory); WS3-B commission recorded DRAFT FOR ISSUE — NOT EFFECTIVE, no implementation authority |
+| Realisation level | Runtime retention evidenced (AB-02); authoring surface unrealised |
+| Owner | CHORAIS-MVP-ER-01 / WS3-B |
+| Destination | WS3-B |
+| Priority | High (REQUIRED FOR WS-3) (FCQR Stream G row) |
+| Dependency | WS3-A accepted binding contract (no second resolver or value-identity model); RC-WS3A-1 folded into WS3-B scope; MVP register consumption (WS3-B0) |
+| Acceptance criteria | C8B-01..12 + SP-B1..B5 + NB-01..10; gates WS3-B0..B8; Executor SHALL NOT self-close C-8b or WS3-B |
+| Closure authority | Authority act after WS3-B evidence |
+| Fugue reference | FCQR Stream G row `C-8b` (by-reference to the C7A routing record) |
+| Last determination | WS3-B commission recorded DRAFT FOR ISSUE (2026-12-14); WS3-A acceptance §8 sequencing |
+
+## R-12 · RC-WS3A-1
+
+| Field | Record |
+|---|---|
+| Identifier | RC-WS3A-1 |
+| Title | Stage identity ergonomics — the author-facing `stages.` root exposes plan identifiers such as `stage_X`; a stable, understandable mapping between Chord-authored stage identity and runtime result identity is required |
+| Origin | WS3-A commission deliverable `WS3-A-D11-RESIDUAL-CONCERNS-AND-SUCCESSOR-DEPENDENCIES-01.md` (deferred per AD-1 R3/R5) |
+| Current status | OPEN, routed to WS3-B |
+| Realisation level | Not recorded |
+| Owner | WS3-A (carried); destination owner WS3-B |
+| Destination | WS3-B, with subsequent declared-binding ergonomics considered separately |
+| Priority | Not separately recorded |
+| Dependency | WS3-B §5.3 (identity mapping, no silent fallback to arbitrary plan IDs); gate WS3-B5 |
+| Acceptance criteria | A stable, understandable mapping between Chord-authored stage identity and runtime result identity |
+| Closure authority | Authority act at WS3-B acceptance |
+| Fugue reference | NONE FOUND (WS3-A-internal concern) |
+| Last determination | `WS3-A-ACCEPTANCE-DISPOSITION-01` §5/§9 (2026-12-14) |
+
+## R-13 · RC-WS3A-2
+
+| Field | Record |
+|---|---|
+| Identifier | RC-WS3A-2 |
+| Title | Binding-root permission authoring — the runtime governance mechanism for `binding_root_permissions` exists and is enforced, but no authored Chord syntax/authoring contract exists for it |
+| Origin | WS3-A D11; reaffirmed by the FA-07 governance disclosure in `WS3-A-FIXTURE-COMPLETION-REPORT-01.md` §6 |
+| Current status | OPEN, routed to MVP-GOV1-01 |
+| Realisation level | Runtime enforcement implemented and accepted (GOV1 matrix); authoring syntax is the gap; no R-level assigned |
+| Owner | WS3-A (carried); destination owner MVP-GOV1-01 (CHORAIS-MVP-ER-01 governance ownership) |
+| Destination | MVP-GOV1-01 |
+| Priority | Not separately recorded |
+| Dependency | MVP-GOV1-01 conditions GC1–GC8; FA-07 exercises permissions via the existing `metadata["governance"]` channel only |
+| Acceptance criteria | An accepted authoring and enforcement contract without creating a competing governance mechanism |
+| Closure authority | Authority act (language-surface decision per WS3-A D11) |
+| Fugue reference | NONE FOUND |
+| Last determination | `WS3-A-ACCEPTANCE-DISPOSITION-01` §5/§9 (2026-12-14) |
+
+## R-14 · RC-WS3A-5
+
+| Field | Record |
+|---|---|
+| Identifier | RC-WS3A-5 |
+| Title | Missing Chord fixtures — the canonical Chord fixture corpus required by the WS3-A acceptance disposition §4 was absent from WS3-A's deliverables |
+| Origin | WS3-A D9/D11 disclosure; converted to a mandatory corrective gate by `WS3-A-ACCEPTANCE-DISPOSITION-01` §4 |
+| Current status | EXECUTED AND SATISFIED; CLOSURE-ELIGIBLE; closure Authority-reserved (acceptance disposition §7) |
+| Realisation level | Not applicable (documentation/corpus gate) |
+| Owner | WS3-A (Executor Zed) |
+| Destination | WS3-A fixture completion |
+| Priority | Immediate corrective gate (disposition §9: "IMMEDIATE FIXTURE GATE") — now discharged |
+| Dependency | None remaining; was also a condition for C-8a final closure and WS3-B0 |
+| Acceptance criteria | FA-01..FA-08 fixtures; FA-AC-01..10; mandatory sanity commands + equivalence; fixture-completion report — ALL SATISFIED (8 fixtures under `tests/fixtures/runtime/ws3a/`; sanity 114/114 both invocations; regression 10,307/12/0; XM8 gate-3 record; manifest unchanged) |
+| Closure authority | Authority act reserved by acceptance disposition §7 |
+| Fugue reference | NONE FOUND (WS3-A-internal concern) |
+| Last determination | `WS3-A-FIXTURE-COMPLETION-REPORT-01.md` §7 + active-tranche (2026-12-14) |
+
+## R-15 · MVP-GOV1-01
+
+| Field | Record |
+|---|---|
+| Identifier | MVP-GOV1-01 (identifier clarification GOV-1 → MVP-GOV1-01, 2026-12-14; NOT the historical GOV programme lineage in `.fugue/future/gov/`) |
+| Title | Binding-Level Governance and Admission — governance of runtime value resolution; authorisation of binding access; prevention of restricted-value leakage; provenance and attribution; governance enforcement before values reach consumers |
+| Origin | AD-12 / §10.3 GOV-1 gate of `WS3-DESIGN-ACCEPTANCE-AND-ARCHITECTURE-RATIFICATION-01`; adjudicated by `MVP-GOV1-01-RESOLUTION-LOCUS-DETERMINATION-AND-DESIGNATION-01` (2026-12-14) |
+| Current status | OPEN — enforcement locus ADJUDICATED (APPROVE WITH CONDITIONS: GC1–GC8 + GOV1-01..10); GOV1 evidence recorded in the accepted WS3-A suite; concern closes only on accepted GOV1 evidence (Authority-reserved) |
+| Realisation level | Not applicable (governance concern) |
+| Owner | CHORAIS-MVP-ER-01 (not the historical GOV programme); initial workstream WS-3; approved enforcement host `stage_executor.py` `_resolve_binding`/`_effective_governance_metadata` |
+| Destination | MVP binding-level governance |
+| Priority | Mandatory gate (AD-12) |
+| Dependency | GC1–GC8 conditions; GOV1-01..10 acceptance tests (all passing in the accepted WS3-A suite); incoming concern RC-WS3A-2 (authoring contract) |
+| Acceptance criteria | GOV1-01..10 (authorised input resolves; prohibited source refused; reserved keys inaccessible; refusal prevents dependent execution; memory preflight preserved; tool governance preserved; refusal provenance attributable; missing authority fails closed; no competing mechanism; regressions green) |
+| Closure authority | Authority act — "concern closes only on accepted GOV1 evidence" (identifier-mapping record) |
+| Fugue reference | NONE FOUND in `.fugue/future/` (deliberately excluded from the historical `gov/` lineage by the designation instrument) |
+| Last determination | Locus determination (2026-12-14): "APPROVE THE CANONICAL RESOLUTION LOCUS WITH THE TEN ACCEPTANCE TESTS"; pre-issue safeguard VERIFIED PASSED; WS3-A acceptance routed RC-WS3A-2 in |
+
+## R-16 · Aggregate-body invocation (boundary assessment)
+
+| Field | Record |
+|---|---|
+| Identifier | No formal ID — recorded as "Aggregate-body invocation" in C7A D7, C7A-CLOSURE §6, WS3-TRANSITION §8.3, MVP register §4 |
+| Title | Tool invocation rows inside `> aggregate` bodies are unexecuted (`runtime.stage.invocations_unexecuted`); the boundary question of operationalising them (Alternative 1) versus the canonical aggregate → join result → subsequent tool stage pattern (Alternative 2) |
+| Origin | RC-FCP-1A D16 residual 7; carried through C7A D6 §6/D7 and WS3-TRANSITION §8.3 |
+| Current status | Concern OPEN; boundary design question DETERMINED — AD-6 ratified ALTERNATIVE 2; WS3-B B-4 adopts it ("existing explicit refusal of unsupported aggregate-body invocations remains binding") |
+| Realisation level | Refusal behaviour runtime-realised; invocation capability deliberately unimplemented (ratified exclusion) |
+| Owner | Chorais runtime execution; WS-3 dependency review → WS3-B boundary assessment |
+| Destination | WS3-B boundary assessment |
+| Priority | Not recorded |
+| Dependency | C-8b/WS3-B; NB-09 negative test preserves the refusal |
+| Acceptance criteria | Canonical post-join tool execution demonstrated (Alternative-2 pathway via join-result binding) |
+| Closure authority | Authority act; substantively resolved by AD-6 pending WS3-B realisation and acceptance |
+| Fugue reference | NONE FOUND |
+| Last determination | Design ratification AD-6 (2026-12-14); WS3-B commission B-4 (recorded same day) |
+
+## R-17 · Level-S participant work
+
+| Field | Record |
+|---|---|
+| Identifier | No formal ID — "Level-S participant work" (MVP register §4; C7A D7 ledger); "Level-S participant-work boundary" (D16 residual 6) |
+| Title | Tool rows inside a `> parallel` stage body become a Level-B `parallel_invocations` block — deferred Level-S participants cannot carry tool work under existing `_extract_parallel_qualifier` behaviour; real-subprocess timing proven at Level-I only |
+| Origin | RC-FCP-1A D16 residual 6; D9 evidence-scope disposition; C7A D7 ledger; C7A-CLOSURE §6 |
+| Current status | OPEN |
+| Realisation level | Not recorded as an R-level (capability boundary: Level-I form proven; Level-S tool work unrealised) |
+| Owner | CHORAIS-MVP-ER-01 |
+| Destination | WS-5 dependency review (MVP register §4); "Future runtime/language assessment" (C7A-CLOSURE §6) |
+| Priority | Not recorded |
+| Dependency | WS-5 commissioning decision (WS-5 NOT OPENED; WS3-SEQUENCING-REALIGNMENT orders WS-3 → WS-5 with WS-5 consuming the accepted WS-3 result-binding contract); WS-3 commissioning reconsideration trigger |
+| Acceptance criteria | Authorised execution contract and end-to-end evidence |
+| Closure authority | Authority determination |
+| Fugue reference | NONE FOUND |
+| Last determination | `C7A-CLOSURE-DISPOSITION-01` §6 (2026-12-14); MVP register §4 destination |
+
+## R-18 · Tree-sitter aggregate strategy
+
+| Field | Record |
+|---|---|
+| Identifier | No formal ID — "Tree-sitter alignment / Tree-sitter aggregate strategy / Tree-sitter-chord aggregate-strategy alignment" |
+| Title | Tree-sitter-chord grammar not mirrored — the aggregate-strategy amendment is implemented in the Chorais generator/EBNF/parser only; the tree-sitter-chord repository lacks the aggregate strategy clause (the RC-WS4-6 timeout alignment mirrored only `timeout_clause`; a `strategy` form still parses as ERROR) |
+| Origin | RC-FCP-1A D16 residual 1; carried through the C7A corrective commission D7 ledger and `C7A-CLOSURE-DISPOSITION-01` §6 |
+| Current status | OPEN |
+| Realisation level | Not recorded (editor-layer alignment concern; no R-level claim) |
+| Owner | CHORAIS-MVP-ER-01 (inherited residual) |
+| Destination | Chord editor tooling (tree-sitter-chord alignment commission) |
+| Priority | Not recorded |
+| Dependency | Editor-tooling commissioning (reconsideration trigger); parent commission granted "no tree-sitter authority" |
+| Acceptance criteria | Grammar and corpus parity demonstrated |
+| Closure authority | Authority determination; requires a separate alignment commission |
+| Fugue reference | NONE FOUND |
+| Last determination | `C7A-CLOSURE-DISPOSITION-01` §6 (2026-12-14); RC-WS4-6 D7 tree-sitter report confirms the gap persists |
+
+## R-19 · L-4 / RC-FCP-1 (parent, split)
+
+| Field | Record |
+|---|---|
+| Identifier | RC-FCP-1 (alias L-4, Fixture Corpus Limitation 4) |
+| Title | Level-S strategy authorability — FIRST/ANY/QUORUM join strategies are runtime-realised (WS-4, R4) and authorable at Level-I, but Chord cannot author a strategy qualifier on `> wait`/`> aggregate` |
+| Origin | Chord Fixture Corpus Preservation Commission limitation L-4, entered by `CHORD-FIXTURE-LIMITATIONS-RESOLUTION-01` §7 (Work Unit D) |
+| Current status | OPEN, split-dispositioned — RC-FCP-1A consumed (technical implementation accepted, preservation carried; R-07); RC-FCP-1B remains deferred (R-08); parent closure posture (retain RC-FCP-1 open with 1B-only scope, or create a 1B successor) is an explicit Authority decision |
+| Realisation level | Runtime strategies R4 RUNTIME-REALISED; language-authorability gap is the concern; "L-4 is NOT declared universally resolved" |
+| Owner | CHORAIS-MVP-ER-01 successors; language-evolution stream |
+| Destination | Chorais language evolution (FCQR Stream G; consider alongside RC-WS4-1) |
+| Priority | Low |
+| Dependency | RC-WS4-6 precedent demonstrated the realisation path; RC-WS4-1 shares the qualifier surface |
+| Acceptance criteria | Underlying record's required acceptance tests (positive strategy parsing on wait/aggregate; structural survival AST→IR→EffectiveIR→materialisation; runtime conformance; loud negatives; regression + XM8 discipline) |
+| Closure authority | Authority act ("Final closure is reserved to Authority") |
+| Fugue reference | FCQR Stream G row `RC-FCP-1` → underlying record `RC-FCP-1-LEVEL-S-STRATEGY-AUTHORABILITY-RECORD-01.md` (preserved untouched by the split addendum) |
+| Last determination | `WS3-TRANSITION-AND-XM8-DEFERRAL-01` §8 (2026-12-14); FCQR split addendum |
+
+---
+
+## Register summary
+
+| Status | Count | Concerns |
+|---|---|---|
+| OPEN (deferred / awaiting successor) | 9 | R-01, R-02, R-03, R-05, R-08, R-09, R-12, R-13, R-18 |
+| OPEN with implementation accepted / preservation phase | 4 | R-06 (RC-WS4-6), R-07 (RC-FCP-1A), R-10 (C-8a), R-15 (MVP-GOV1-01) |
+| OPEN, awaiting successor commission effectiveness | 3 | R-11 (C-8b), R-16 (aggregate-body), R-17 (Level-S) |
+| EXECUTED/SATISFIED, closure Authority-reserved | 2 | R-14 (RC-WS3A-5), (R-06 preservation portion) |
+| OPEN, split-dispositioned parent | 1 | R-19 (L-4/RC-FCP-1) |
+
+Closed concerns inventoried for traceability only: RC-WS4-2, RC-WS4-3 (CLOSED 2026-12-13; no FCQR rows, deliberately).
+
+End of D2.
