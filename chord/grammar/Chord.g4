@@ -1,7 +1,7 @@
 /**
  * Chord ANTLR Grammar
  * Generated from spec/chord.ebnf
- * spec_sha256: ef4d6566e27d5654043922c20cf7034af85a720f21a81e6a384c0ba11b6c92cf
+ * spec_sha256: fd30150ab5439374516c724cd5764e80ee6ca96b6c4274e8ada20b1ca00c5147
  */
 
 grammar Chord;
@@ -503,8 +503,12 @@ scenaWaitQualifier
     : GT WAIT IDENTIFIER (COMMA IDENTIFIER)* (timeoutClause)?
     ;
 
+// RC-FCP-1: Level-S aggregate strategy authoring — the existing
+// scenaStrategyQualifier is optional on the aggregate qualifier, exposing the
+// already-realised coordinator strategy vocabulary (all/first/any/quorum_<n>)
+// through Chord. No new tokens. > wait retains its NAMED semantics (D3 §4).
 scenaAggregateQualifier
-    : GT AGGREGATE (timeoutClause)?
+    : GT AGGREGATE (timeoutClause)? (scenaStrategyQualifier)?
     ;
 
 scenaStageBody

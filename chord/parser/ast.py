@@ -649,6 +649,8 @@ class AggregateQualifierAST(ASTNode):
     # RC-WS4-6: optional Level-S timeout authoring (> aggregate timeout <dur> <mode>)
     timeout_ms: int | None = None
     timeout_mode: str | None = None
+    # RC-FCP-1: optional Level-S strategy authoring (> aggregate strategy <name>)
+    strategy: str | None = None
 
     def to_dict(self) -> Dict[str, Any]:
         result = {'type': 'aggregate'}
@@ -656,6 +658,8 @@ class AggregateQualifierAST(ASTNode):
             result['timeout_ms'] = self.timeout_ms
         if self.timeout_mode is not None:
             result['timeout_mode'] = self.timeout_mode
+        if self.strategy is not None:
+            result['strategy'] = self.strategy
         return result
 
 
@@ -1527,9 +1531,14 @@ class ASTBuilder(ChordVisitor):
 
     def visitScenaAggregateQualifier(self, ctx: ChordParser.ScenaAggregateQualifierContext):
         timeout_ms, timeout_mode = _timeout_fields_from_clause(ctx.timeoutClause())
+        # RC-FCP-1: optional strategy qualifier, mirroring the parallel visitor
+        strategy: str | None = None
+        if ctx.scenaStrategyQualifier() is not None:
+            strategy = ctx.scenaStrategyQualifier().IDENTIFIER().getText()
         return AggregateQualifierAST(
             timeout_ms=timeout_ms,
             timeout_mode=timeout_mode,
+            strategy=strategy,
         )
 
     def visitScenaStageBody(self, ctx: ChordParser.ScenaStageBodyContext):

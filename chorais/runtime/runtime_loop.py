@@ -416,6 +416,18 @@ class DefaultRuntimeLoop:
                         trace=trace,
                         join_stage_id=current_stage_id,
                     )
+                elif bool(stage_config.get("aggregate_mode")):
+                    # RC-FCP-1 (§7.1): an aggregate join locus reached with an
+                    # empty deferral buffer is an authored coordination
+                    # operation with no coordination scope. The aggregate body
+                    # never executes on silent success — the refusal is
+                    # attributable (stage, authored strategy, scope, reason).
+                    flush_outputs, flush_errors, flush_evidence, join_failed = self._refuse_empty_scope_aggregate(
+                        plan=plan,
+                        state=state,
+                        trace=trace,
+                        join_stage_id=current_stage_id,
+                    )
                 if flush_errors and join_failed:
                     # D2 §3: a failed flush terminates the join stage's body —
                     # the buffered coordination semantics were not realised and
@@ -1208,6 +1220,74 @@ class DefaultRuntimeLoop:
 
         evidence["wait_scope_resolution"] = "completed_dependencies_evidenced"
         return ({}, [], evidence, False)
+
+    def _refuse_empty_scope_aggregate(
+        self,
+        *,
+        plan: ExecutablePlan,
+        state: RuntimeState,
+        trace: list[RuntimeTraceEvent],
+        join_stage_id: str,
+    ) -> tuple[dict[str, Any], list[CanonicalError], dict[str, Any], bool]:
+        """RC-FCP-1 (§7.1): refuse an aggregate join locus with an empty
+        deferral buffer.
+
+        An ``> aggregate`` stage authors a coordination operation over the
+        ambient deferred-participant set. Reaching the locus with nothing
+        deferred means the authored coordination never obtained a scope, so
+        executing the body would silently discard the join semantics — the
+        exact posture RC-WS4-2 eliminated for ``> wait``. The refusal happens
+        before any body execution (D2 §3) and is fully attributable.
+
+        Unlike the empty-scope wait (which may succeed against evidenced
+        completion of its *named* targets), an aggregate names no targets and
+        therefore has no completion-evidence path: an empty ambient scope is
+        always a loud failure.
+
+        Returns ``(outputs, errors, evidence, join_failed)``; non-empty
+        ``errors`` means the aggregate stage's body must not execute.
+        """
+        join_stage = plan.stages_by_id.get(join_stage_id)
+        join_cfg: dict[str, Any] = dict(join_stage.config) if join_stage is not None else {}
+        strategy_raw: Any = join_cfg.get("parallel_strategy")
+        timeout_raw: Any = join_cfg.get("timeout_mode")
+        evidence: dict[str, Any] = {
+            "stage_id": join_stage_id,
+            "coordination_scope": "empty_deferral_buffer",
+            "deferred_participants": [],
+            "authored_strategy": str(strategy_raw) if strategy_raw is not None else None,
+            "authored_timeout_mode": str(timeout_raw) if timeout_raw is not None else None,
+            "available_deferred_participant_count": 0,
+        }
+        reason = (
+            "empty coordination scope: the aggregate join locus was reached "
+            "with no Level-S parallel participants deferred"
+        )
+        return (
+            {},
+            [
+                canonical_error(
+                    origin="runtime",
+                    code="runtime.join.aggregate_without_participants",
+                    message=(
+                        f"stage {join_stage_id!r} declares > aggregate"
+                        + (f" strategy {strategy_raw!r}" if strategy_raw is not None else "")
+                        + " but the aggregate cannot execute: "
+                        + reason
+                        + "; authored coordination semantics are never "
+                        "silently discarded"
+                    ),
+                    metadata={
+                        "stage_id": join_stage_id,
+                        "authored_strategy": str(strategy_raw) if strategy_raw is not None else None,
+                        "available_deferred_participants": [],
+                        "reason": reason,
+                    },
+                )
+            ],
+            evidence,
+            True,
+        )
 
     def _require_canonical_runtime_steps(
         self,

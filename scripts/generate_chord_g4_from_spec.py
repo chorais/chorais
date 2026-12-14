@@ -532,8 +532,12 @@ scenaWaitQualifier
     : GT WAIT IDENTIFIER (COMMA IDENTIFIER)* (timeoutClause)?
     ;
 
+// RC-FCP-1: Level-S aggregate strategy authoring — the existing
+// scenaStrategyQualifier is optional on the aggregate qualifier, exposing the
+// already-realised coordinator strategy vocabulary (all/first/any/quorum_<n>)
+// through Chord. No new tokens. > wait retains its NAMED semantics (D3 §4).
 scenaAggregateQualifier
-    : GT AGGREGATE (timeoutClause)?
+    : GT AGGREGATE (timeoutClause)? (scenaStrategyQualifier)?
     ;
 
 scenaStageBody

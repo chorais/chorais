@@ -256,3 +256,49 @@ through the authoritative Fugue future-concern mechanism.
 Register items: 36 numbered + §B family (33 OPEN · 3 CLOSED · Stream G 5 OPEN).
 
 END OF BRIEFING
+
+---
+
+# ADDENDUM — Stream G entry RC-FCP-1, split disposition recorded (2026-12-14)
+
+**Trigger:** AUTHORITY-CHORAIS-MVP-ER-01-RC-FCP-1-AGGREGATE-STRATEGY-REALISATION-01
+(+ Addendum AG-A), executed by Zed with evidence package
+`../../work/AUTHORITY-CHORAIS-MVP-ER-01-RC-FCP-1-AGGREGATE-STRATEGY-REALISATION-01/`
+(D1–D16). Commission §3 directed the split disposition of RC-FCP-1.
+
+- **RC-FCP-1A — Aggregate Strategy Authorability: PRIORITISED, CONSUMED** by the
+  above commission. Aggregate strategy authoring (`strategy ALL/first/any/quorum_n`
+  on `> aggregate`) is implemented G4-first, carriage-recorded, runtime-consumed,
+  and System-Probe-proven end-to-end. Concern closure is **eligible upon Authority
+  acceptance** of the package; the Executor does not self-certify.
+- **RC-FCP-1B — Named-Subset Relaxed Joins: REMAINS DEFERRED.** The commission's
+  scope evidence (D7, concern C-7b) confirms no authored expected-participant-set
+  contract exists; a composition of defined parallel participants plus a
+  strategy-bearing aggregate does not establish equivalence with validated
+  named-subset relaxed joins. Any future proposal must separately address
+  participant-identity validation, required-set semantics, ambient-scope
+  membership, and the D3 §4 ambiguity rule. Recommended posture (D13): close 1A
+  on acceptance and either retain RC-FCP-1 open with 1B-only scope or create a
+  1B successor concern under Stream G — Authority decision.
+- **Original L-4 record preserved untouched:**
+  `../../work/AUTHORITY-CHORAIS-MVP-ER-01-CHORD-FIXTURE-LIMITATIONS-RESOLUTION-01/RC-FCP-1-LEVEL-S-STRATEGY-AUTHORABILITY-RECORD-01.md`.
+  This addendum records current state; it does not rewrite history.
+- **Wait NAMED semantics unchanged** (D3 §4 binding; `scenaWaitQualifier` untouched;
+  AG-18 green). Block-scoped strategy inheritance remains deferred/excluded.
+- **Residuals are NOT owned by RC-FCP-1:** C-7a (`strategy named` non-empty-buffer
+  silent success — coordinator pinned), C-7b, C-8a/C-8b (aggregate binding gaps),
+  the Level-S deferred-participant tool-work boundary, the tree-sitter-chord
+  alignment gap, and the pre-existing D-REQ-1 drift are separately recorded in
+  the consuming commission's D7/D8/D16.
+- **No XM8 re-freeze executed:** a consolidated four-surface re-freeze REQUEST
+  (runtime_loop.py, ir/builder.py, parser/ast.py, ChordParser.py) is prepared in
+  the package (D15); execution remains a separate Authority act. Manifest
+  `c29c6aebd0158d61f069e45f0f0faae811dee7a0e6a959158dad7ab7587894ad` unchanged.
+
+**Untouched:** all other Stream G rows, Streams A–F, the priority queue, successor
+initiatives and all other registers.
+
+Register items: 36 numbered + §B family (33 OPEN · 3 CLOSED · Stream G 5 OPEN) —
+unchanged; consumption of 1A is recorded but closure is Authority-reserved.
+
+END OF BRIEFING

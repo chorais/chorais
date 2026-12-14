@@ -484,8 +484,10 @@ ScenaDeterministicQualifier
 ScenaWaitQualifier
                  ::= ">" _ "wait" _ Identifier { _ "," _ Identifier } _ (TimeoutClause)? ;
 
+/* RC-FCP-1: Level-S aggregate strategy authoring — StrategyQualifier is
+   optional on the aggregate qualifier; no new tokens. */
 ScenaAggregateQualifier
-                 ::= ">" _ "aggregate" _ (TimeoutClause)? ;
+                 ::= ">" _ "aggregate" _ (TimeoutClause)? (ScenaStrategyQualifier)? ;
 
 ScenaStageBody   ::= "{" _ { ScenaStageItem _ } "}" ;
 

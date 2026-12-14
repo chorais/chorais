@@ -1,0 +1,27 @@
+// @expect_parse_error
+// RC-FCP-1: the canonical quorum authoring form is the quorum_<n> identifier.
+// A parenthesised quorum is not part of the accepted aggregate strategy
+// grammar (mirrors tests/golden/errors/parallel_parenthesised_quorum.chord).
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > MainSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > AggregateParenthesisedQuorum@1.0 {
+  run {
+    chorus: MainSuite@1.0
+  }
+  stage Fan > parallel { goto Alt }
+  stage Alt > parallel { goto Join }
+  stage Join > aggregate strategy quorum(2) { goto Report }
+  stage Report {}
+  entry_stage: Fan
+}

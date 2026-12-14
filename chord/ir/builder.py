@@ -1149,6 +1149,13 @@ class IRBuilder:
                 if level_s_timeout_ms is not None:
                     timeout_ms = level_s_timeout_ms
                     timeout_mode = level_s_timeout_mode
+            # RC-FCP-1: Level-S aggregate strategy authoring on > aggregate.
+            # Same fallback discipline: only when the parallel extraction
+            # produced no strategy; reuses the existing StageIR field.
+            if parallel_strategy is None:
+                level_s_strategy = self._extract_level_s_strategy(data)
+                if level_s_strategy is not None:
+                    parallel_strategy = level_s_strategy
             # J.3: Extract barrier and deterministic qualifiers
             barrier_stages = self._extract_barrier_qualifier(data)
             deterministic = self._extract_deterministic_qualifier(data)
@@ -1657,6 +1664,27 @@ class IRBuilder:
         if not isinstance(timeout_mode, str) or timeout_mode not in ("continue", "partial", "freeze"):
             timeout_mode = None
         return timeout_ms, timeout_mode
+
+    def _extract_level_s_strategy(self, stage_data: dict[str, Any]) -> str | None:
+        """
+        RC-FCP-1: Extract Level-S strategy from the > aggregate qualifier.
+
+        Returns the authored strategy name, or None when not authored. Consumes
+        the existing qualifier-carried strategy field; introduces no new
+        EffectiveIR schema. The runtime flush locus validates the vocabulary
+        (parse_strategy) — extraction stays vocabulary-neutral, exactly as the
+        Level-I parallel extraction does.
+        """
+        qualifier = stage_data.get("qualifier") or {}
+        if not isinstance(qualifier, dict):
+            return None
+        if qualifier.get("type") != "aggregate":
+            return None
+
+        strategy = qualifier.get("strategy")
+        if not isinstance(strategy, str) or not strategy.strip():
+            return None
+        return strategy.strip()
 
     def _extract_with_blocks(self, stage_data: dict[str, Any], *, stage_name: str) -> list:
         """

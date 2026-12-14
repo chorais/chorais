@@ -1,0 +1,29 @@
+// RC-FCP-1: Level-S aggregate strategy authoring (AUTHORITY-CHORAIS-MVP-ER-01-
+// RC-FCP-1-AGGREGATE-STRATEGY-REALISATION-01 §2.1). ``strategy quorum_2`` on
+// an aggregate locus completes once two deferred participants succeed. The
+// canonical authoring form is the quorum_<n> identifier (no parenthesised
+// form). Runtime conformance: unit test_aggregate_strategy.py (AG-05..AG-07,
+// AG-SP-05..AG-SP-07).
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > MainSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > AggregateStrategyQuorum@1.0 {
+  run {
+    chorus: MainSuite@1.0
+  }
+  stage Fan > parallel { goto Alt }
+  stage Alt > parallel { goto Join }
+  stage Join > aggregate strategy quorum_2 { goto Report }
+  stage Report {}
+  entry_stage: Fan
+}

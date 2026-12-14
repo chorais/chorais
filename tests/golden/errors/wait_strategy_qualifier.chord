@@ -1,0 +1,28 @@
+// @expect_parse_error
+// RC-FCP-1 §2.3: ``> wait`` retains its NAMED semantics (D3 §4). A strategy
+// qualifier on a wait locus is not part of the accepted grammar — the
+// scenaWaitQualifier production admits only wait targets and the RC-WS4-6
+// timeout clause. Named-subset relaxed joins remain deferred (RC-FCP-1B).
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > MainSuite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > WaitStrategyQualifier@1.0 {
+  run {
+    chorus: MainSuite@1.0
+  }
+  stage Fan > parallel { goto Alt }
+  stage Alt > parallel { goto Join }
+  stage Join > wait Alt strategy quorum_2 { goto Report }
+  stage Report {}
+  entry_stage: Fan
+}
