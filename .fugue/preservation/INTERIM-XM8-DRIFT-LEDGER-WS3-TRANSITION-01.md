@@ -386,6 +386,72 @@ ledger rows are recorded before any pinned-surface modification.
    and lockdown plus the unit baseline were re-run after the correction with identical
    results (13 reconciled, manifest unchanged, 10,351 passed).
 
+## WS3-C authorisation rows (recorded BEFORE modification, 2026-12-14)
+
+Per the issued commission AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-REALISATION-01
+(WS3-C0 opening record determination PASS, `.fugue/work/AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-REALISATION-01/WS3-C-OPENING-AND-SCOPE-RECORD-01.md`):
+ledger rows are recorded before any pinned-surface modification.
+
+### Row 10 extension — `chorais/runtime/stage_executor.py` (WS3-C)
+
+| Field | Value |
+|---|---|
+| File | `chorais/runtime/stage_executor.py` |
+| Pre-edit digest (WS3-C baseline, accepted WS3-B end-state) | `ba0e8b97d7ea7fa755cf6d668337b5057531295b53fd00fc3c7370956bc5b1ce` |
+| Origin | WS3-C implementation commission (above); ledger row appended BEFORE modification per commission §3, §14 |
+| Planned change | Runtime interpolator consumption (INT-01..16): parse-before-resolve marker parsing (path + ordered filter chain mirroring `chord/ir/builder.py::_parse_interpolation_content`), resolution via the unchanged WS3-A contract, ordered FilterRegistry builtin application (13 builtins, left-to-right), colon-format legacy consumption as a filter chain, canonical `binding.interpolation.*` error mapping, typed-absence handling, additive `authored_marker` + `transformation` provenance metadata on `binding_resolved` events (filters present only — no-filter events byte-identical). No second resolver; WS3-A resolution/governance/refusal ordering untouched. Deliberately supersedes the WS3-A `binding.reference.filter_deferred` guard (test supersession recorded in D3) |
+| Status | AUTHORISED, PENDING CONSOLIDATED RE-FREEZE |
+| Evidence | WS3-C commission §2, §5, §8–9, §13–14; WS3-C0 opening record §3 (contract decisions), §4 (surface classification); design constraints AD-1/AD-2 |
+| Destination | Consolidated post-WS-3 re-freeze |
+
+### Row 14 — `chorais/scena/ast.py` (WS3-C)
+
+| Field | Value |
+|---|---|
+| File | `chorais/scena/ast.py` |
+| Frozen baseline (= pre-edit digest, currently manifest-clean) | `e18a93a4a960f8bea1173df023d761632ade9df659db23c57aa60729ffa0b331` |
+| Origin | WS3-C implementation commission (above); ledger row appended BEFORE modification per commission §3, §14 |
+| Planned change | `_render_interpolation_part` extended to render authored `filters` in canonical pipe form (`${path | name(args) | ...}`; `:format` suffix kept when present; byte-mirrored with `chorais/runtime/hydration.py`). AST/parse-tree/schema-preserving render-only change — no grammar, parser, Chord AST or EffectiveIR schema change |
+| Status | AUTHORISED, PENDING CONSOLIDATED RE-FREEZE |
+| Evidence | WS3-C commission §2, §5; WS3-C0 opening record §3 (renderer decisions), §4; AD-2 mirror contract |
+| Destination | Consolidated post-WS-3 re-freeze |
+
+### Unpinned WS3-C surfaces (planned, additive)
+
+| File | Pre-edit digest | Origin | Planned change |
+|---|---|---|---|
+| `chorais/runtime/hydration.py` | `b0a5397f1e7df3e0ea439bd155e455325f48201bc5ddeb51fd97097310b6f661` | WS3-C commission §2 | `_render_interpolation_part` filter rendering, byte-mirrored with `chorais/scena/ast.py` (AD-2) |
+| `tests/unit/test_ws3c_interpolator_realisation.py` | (new) | WS3-C commission §8, §9 | INT-01..16 + SP-C1..C5 + superseded WS3-A guard replacement |
+| `tests/unit/test_ws3c_fixture_corpus_fc.py` | (new) | WS3-C commission §11 | FC-AC fixture-conformance suite |
+| `tests/fixtures/runtime/ws3c/*.chord` | (new/additive) | WS3-C commission §11 | Positive/negative interpolation fixtures; sanity count grows by the recorded amount |
+| `docs/{examples,walkthrough,tutorials}-matrix.md` | (additive) | WS3-C commission §12, DOC-MATRIX-01 | WS3-C designator rows; existing identifiers preserved |
+
+## §6.3 gate record — WS3-C implementation gate (2026-12-14)
+
+XM8 lockdown executed at the WS3-C implementation gate (`pytest tests/mvp/test_xm8_lockdown.py -q`):
+
+- **Result:** 14 failed / 3 passed / 389 subtests passed.
+- **Reconciliation:** all 14 discrepancies reconcile individually to ledger rows by exact path —
+  Row 1 `chorais/runtime/runtime_loop.py`, Row 2 `chord/ir/builder.py`, Row 3 `chord/parser/ast.py`,
+  Row 4 `chord/parser/generated/ChordParser.py`, Row 5 `tests/fixtures/mvp/golden_artifact_fingerprints.json`,
+  Rows 6–9 `tests/golden/errors/*`, Row 10(+extensions) `chorais/runtime/stage_executor.py`,
+  Row 11 `chorais/runtime/runtime_classes.py`, Row 12 `chord/bootstrap/run_chord.py`,
+  Row 13 `chorais/runtime/context_builder.py`, Row 14 `chorais/scena/ast.py`.
+- **Unexplained drift:** ZERO.
+- **Manifest digest:** unchanged at `c29c6aeb…` (no manifest modification performed).
+- **Resulting digests recorded:**
+
+| File | Pre-edit digest | Resulting digest | Ledger row |
+|---|---|---|---|
+| `chorais/runtime/stage_executor.py` | `ba0e8b97d7ea7fa755cf6d668337b5057531295b53fd00fc3c7370956bc5b1ce` (WS3-C baseline) | `06956485387c9391f1c60391266858476fcfb5d82d09f620d5ed61bfbb379313` | Row 10 extension (WS3-C) |
+| `chorais/scena/ast.py` | `e18a93a4a960f8bea1173df023d761632ade9df659db23c57aa60729ffa0b331` (frozen baseline, manifest-clean) | `b449366fd5d68d62d8673a15d20723997631309f9bc140216943a0044cf71b97` | Row 14 (WS3-C) |
+| `chorais/runtime/hydration.py` (unpinned) | `b0a5397f1e7df3e0ea439bd155e455325f48201bc5ddeb51fd97097310b6f661` | `fed8cc534e9445aa8232ba0408fd02071e418281c6d7e58eb939c3de1c6c434e` | Unpinned WS3-C surface |
+
+- **Sanity/regression posture at gate:** `chord-sanity-all` 124/124; equivalence invocation
+  `.venv/bin/python scripts/chord-sanity tests` 124/124; WS3-A/B compatibility suite 56 passed;
+  full unit regression 10,398 passed / 12 skipped / 0 failed.
+- **Re-freeze:** NOT executed — consolidated post-WS-3 re-freeze remains deferred (disposition §9).
+
 ## Destination
 
 Consolidated post-WS-3 re-freeze (disposition §9): one preservation package including aggregate-strategy

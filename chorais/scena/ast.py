@@ -7,7 +7,15 @@ import json
 from types import MappingProxyType
 from typing import Any, Mapping
 
-from chord.ir.types import HeredocIR, InterpolatedStringIR, ScenaEffectiveIR
+from chord.ir.types import (
+    BooleanIR,
+    HeredocIR,
+    InterpolatedStringIR,
+    NullIR,
+    NumberIR,
+    ScenaEffectiveIR,
+    StringIR,
+)
 
 # NOTE (WS-1): ENTRY_STAGE_METADATA_KEY is imported lazily inside
 # from_effective_ir. A module-level import creates a genuine import cycle
@@ -36,13 +44,44 @@ def _freeze_mapping(value: Mapping[str, Any] | dict[str, Any]) -> Mapping[str, A
     return MappingProxyType(dict(value))
 
 
+def _render_filter_argument(argument: Any) -> str:
+    """Render one authored filter argument in its canonical surface form.
+
+    WS3-C: strings render via ``repr`` (re-parseable by the accepted
+    filter-argument grammar), numbers via ``repr``, booleans as
+    ``true``/``false`` and absence as ``null`` — the same literal
+    vocabulary the builder's filter-argument parser accepts.
+    """
+    if isinstance(argument, NullIR):
+        return "null"
+    value = getattr(argument, "value", argument)
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, str):
+        return repr(value)
+    return repr(value)
+
+
+def _render_filter_call(filter_call: Any) -> str:
+    """Render one ``FilterCallIR`` in authored ``name(args)`` pipe form."""
+    name = getattr(filter_call, "name", "")
+    arguments = getattr(filter_call, "args", None) or []
+    if not arguments:
+        return str(name)
+    rendered_args = ",".join(
+        _render_filter_argument(argument) for argument in arguments
+    )
+    return f"{name}({rendered_args})"
+
+
 def _render_interpolation_part(part: Any) -> str:
     """Render one InterpolatedStringIR part to its authored surface form.
 
     Literal string parts pass through; interpolation parts render the
     dotted reference path inside the authored ``${...}`` marker (a
-    ``:format`` suffix is appended when authored). Deterministic and
-    JSON-safe.
+    ``:format`` suffix is appended when authored, and authored filter
+    calls render in pipe form — WS3-C, byte-mirrored with
+    ``chorais/runtime/hydration.py``). Deterministic and JSON-safe.
     """
     if isinstance(part, str):
         return part
@@ -52,6 +91,8 @@ def _render_interpolation_part(part: Any) -> str:
     part_format = getattr(part, "format", None)
     if part_format:
         rendered += f":{part_format}"
+    for filter_call in getattr(part, "filters", None) or []:
+        rendered += " | " + _render_filter_call(filter_call)
     return rendered + "}"
 
 

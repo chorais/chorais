@@ -256,10 +256,24 @@ class WS3ABindingRealisationTest(unittest.TestCase):
 
     # ── WS3-A resolution contract details ─────────────────────────────────
 
-    def test_filter_suffix_deferred_to_ws3_c(self) -> None:
-        result, _ = self._run(self._tool_stage({"name": "${inputs.user.name:upper}"}))
-        self.assertEqual(result.status, "error")
-        self.assertEqual(result.errors[0]["code"], "binding.reference.filter_deferred")
+    # Superseded by WS3-C (commission AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-
+    # INTERPOLATOR-REALISATION-01, opening record §3.3): the former
+    # ``binding.reference.filter_deferred`` guard is replaced by positive
+    # runtime consumption of the legacy colon form — the format segment now
+    # parses as an ordered filter chain (same semantics the effective
+    # builder applies at compile time). Supersession recorded in WS3-C D3.
+    def test_filter_suffix_consumed_by_ws3_c(self) -> None:
+        invoker = RecordingToolInvoker()
+        executor = DefaultStageExecutor(invoker, RecordingMemoryAdapter(), RecordingPredicateEvaluator())
+        stage = self._tool_stage({"name": "${inputs.user.name:upper}"})
+        result = executor.execute(
+            self._context(initial_payload={"user": {"name": "dave"}}),
+            self._plan(stage),
+            self._state(),
+            "tool-1",
+        )
+        self.assertEqual(result.status, "success")
+        self.assertEqual(invoker.requests[0].arguments["name"], "DAVE")
 
     def test_unknown_root_fails_with_supported_vocabulary(self) -> None:
         result, _ = self._run(self._tool_stage({"value": "${config.value}"}))

@@ -64,6 +64,12 @@
 | DOC-EX-032 | Authored stage identity mapping | R4 | READY-FOR-GENERATION |
 | DOC-EX-033 | Reserved key protection (`__ws3b_join_results__`) | R4 | READY-FOR-GENERATION |
 | DOC-EX-034 | MCP integration (FUTURE PLACEHOLDER) | NOT REALISED | EVIDENCE-PENDING |
+| DOC-EX-035 | Basic interpolation (reference → transformation → tool) | R4 | READY-FOR-GENERATION |
+| DOC-EX-036 | Chained transformations (authored order) | R4 | READY-FOR-GENERATION |
+| DOC-EX-037 | Typed transformations (type-changing filters) | R4 | READY-FOR-GENERATION |
+| DOC-EX-038 | Stage-output transformation | R4 | READY-FOR-GENERATION |
+| DOC-EX-039 | Join-result transformation | R4 | READY-FOR-GENERATION |
+| DOC-EX-040 | Transformation failure (negative) | R4 | READY-FOR-GENERATION |
 
 ---
 
@@ -767,6 +773,126 @@
 - **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
 - **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-ECOS-J-DOCUMENTATION-FUTURE-CONCERN-01 — ADDENDUM DOC-MATRIX-01 §9.
 
+### DOC-EX-035 — Basic interpolation (reference → transformation → tool)
+- **ID:** DOC-EX-035
+- **Title:** Basic interpolation (reference → transformation → tool)
+- **Type:** Example
+- **Scenario:** Author `${inputs.query | upper}` as a tool argument and observe the transformed value — not the raw input — reach the invocation.
+- **Audience:** Developers authoring first transformations.
+- **Learning objective:** Understand that references resolve through the WS3-A contract before the declared filter applies, and the transformed value is what the consuming tool receives.
+- **Capabilities:** Reference resolution (WS3-A contract); FilterRegistry builtins; transformation-before-consumption ordering.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-C.
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-008, DOC-EX-009.
+- **Fixture references:** `tests/fixtures/runtime/ws3c/fc01_input_reference_transform.chord`.
+- **Runtime evidence:** `test_ws3c_interpolator_realisation.py` INT-01, SP-C1; `test_ws3c_fixture_corpus_fc.py` FC-AC-01..08; `chord-sanity-all` 124/124.
+- **Expected outcome:** Transformed value delivered to the tool invocation; `authored_marker` + `transformation` provenance recorded on the resolved binding.
+- **Negative cases:** Missing reference fails before transformation (DOC-EX-016, INT-05).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-basic-interpolation.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-REALISATION-01.
+
+### DOC-EX-036 — Chained transformations (authored order)
+- **ID:** DOC-EX-036
+- **Title:** Chained transformations (authored order)
+- **Type:** Example
+- **Scenario:** Author `${inputs.query | trim | upper}` and observe both filters apply left-to-right in declared order.
+- **Audience:** Developers composing transformation chains.
+- **Learning objective:** Understand ordered application — no implicit reordering; provenance records the authored chain.
+- **Capabilities:** Ordered filter chains; transformation provenance (`authored_marker`, `transformation.filters`).
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-C.
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-035.
+- **Fixture references:** `tests/fixtures/runtime/ws3c/fc02_chained_transformations.chord`.
+- **Runtime evidence:** `test_ws3c_interpolator_realisation.py` INT-03, SP-C4; `test_ws3c_fixture_corpus_fc.py` fc02 runtime test; `chord-sanity-all`.
+- **Expected outcome:** Value passes through the authored chain in order; chain recorded in provenance.
+- **Negative cases:** Malformed chain expression refused loudly (INT-09).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-chained-transformations.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-REALISATION-01.
+
+### DOC-EX-037 — Typed transformations (type-changing filters)
+- **ID:** DOC-EX-037
+- **Title:** Typed transformations (type-changing filters)
+- **Type:** Example
+- **Scenario:** Author `${inputs.query | length}` and observe the int result carried to the tool argument with its type recorded.
+- **Audience:** Developers reasoning about typed value carriage.
+- **Learning objective:** Understand type preservation — a filter may change type only where its contract permits, and the resulting type is recorded in provenance.
+- **Capabilities:** Type-changing filters (`length`, `split`); typed carriage; `transformation.output_type` provenance.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-C.
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-035; DOC-EX-012 (typed references).
+- **Fixture references:** `tests/fixtures/runtime/ws3c/fc03_typed_transformation.chord`.
+- **Runtime evidence:** `test_ws3c_interpolator_realisation.py` INT-02, INT-15; `test_ws3c_fixture_corpus_fc.py` fc03 runtime test; `chord-sanity-all`.
+- **Expected outcome:** Typed value delivered with correct type; `output_type` recorded.
+- **Negative cases:** Invalid input type for the declared filter fails explicitly (INT-04).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-typed-transformation.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-REALISATION-01.
+
+### DOC-EX-038 — Stage-output transformation
+- **ID:** DOC-EX-038
+- **Title:** Stage-output transformation
+- **Type:** Example
+- **Scenario:** Author `${stages.Echo.delayed_echo.output_text | upper}` and observe the producing stage's recorded output transformed and consumed downstream.
+- **Audience:** Developers chaining stages with transformation.
+- **Learning objective:** Understand stage-output consumption combined with authored-identity mapping (RC-WS3A-1) — authored `Echo` maps to runtime `stage_Echo`.
+- **Capabilities:** `stages.` root; authored stage identity mapping (`identity_source: authored_stage_mapping`); transformation chains.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-C.
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-010, DOC-EX-032, DOC-EX-035.
+- **Fixture references:** `tests/fixtures/runtime/ws3c/fc04_stage_output_transform.chord`.
+- **Runtime evidence:** `test_ws3c_interpolator_realisation.py` INT-12, SP-C2; `test_ws3c_fixture_corpus_fc.py` fc04 runtime test; `chord-sanity-all`.
+- **Expected outcome:** Transformed stage output reaches the downstream invocation; identity mapping recorded in provenance.
+- **Negative cases:** Unknown stage identity fails explicitly (WS3-A/B established behaviour).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-stage-output-transformation.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-REALISATION-01.
+
+### DOC-EX-039 — Join-result transformation
+- **ID:** DOC-EX-039
+- **Title:** Join-result transformation
+- **Type:** Example
+- **Scenario:** Author a `joins.` reference with a filter chain and observe the eligible selected participant result transformed and consumed downstream.
+- **Audience:** Developers consuming parallel join results.
+- **Learning objective:** Understand that eligibility derives from authoritative join evidence before any filter executes — transformation never rescues an ineligible participant.
+- **Capabilities:** `joins.` root (WS3-B contract, unchanged); participant-qualified references; transformation on resolved join results.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-C.
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-027, DOC-EX-029, DOC-EX-035.
+- **Fixture references:** `tests/fixtures/runtime/ws3c/fc05_join_result_transform.chord`.
+- **Runtime evidence:** `test_ws3c_interpolator_realisation.py` INT-13, SP-C3; `test_ws3c_fixture_corpus_fc.py` fc05 runtime test; `chord-sanity-all`.
+- **Expected outcome:** Eligible selected result transformed and consumed; join provenance preserved.
+- **Negative cases:** Ineligible participant not rescued by transformation (INT-13 negative; SP-C/C8B exclusion family).
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-join-result-transformation.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-REALISATION-01.
+
+### DOC-EX-040 — Transformation failure (negative)
+- **ID:** DOC-EX-040
+- **Title:** Transformation failure (negative)
+- **Type:** Example (negative-path)
+- **Scenario:** Author a filter whose input contract is violated (e.g. `join` on a string) and observe explicit failure before the dependent tool executes.
+- **Audience:** Developers learning failure semantics.
+- **Learning objective:** Understand explicit failure — no silent fallback to the original value; canonical `binding.interpolation.*` diagnostics; refusal before dependent execution.
+- **Capabilities:** Failure behaviour (unknown filter, invalid input type, transformation failure); reserved-key protection through chains.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-C.
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-EX-035; contrasts DOC-EX-016 (missing reference).
+- **Fixture references:** `tests/fixtures/runtime/ws3c/fc06_runtime_negative_join_type.chord` (runtime negative — parses and lowers; NOT a parser negative).
+- **Runtime evidence:** `test_ws3c_interpolator_realisation.py` INT-04, INT-05, INT-06, INT-09, INT-10, INT-14, SP-C5; `test_ws3c_fixture_corpus_fc.py` fc06 runtime test; `chord-sanity-all`.
+- **Expected outcome:** Explicit `binding.interpolation.failed` (or canonical equivalent) before dependent execution; no synthetic success.
+- **Negative cases:** Entire designator is negative-path content.
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/chord-example-transformation-failure.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-REALISATION-01.
+
 ---
 
 ## Cross-references (addendum §11, DM-AC-10)
@@ -779,6 +905,7 @@
 | DOC-EX-008–DOC-EX-016 | build on DOC-EX-001; WS3-A family chain: 008 → 009 → 010 → 011; 014 contrasts DOC-EX-006; 016 is the negative of 008 |
 | DOC-EX-017–DOC-EX-026 | WS-4 family; 018–026 build on 017; 031 is the WS3-B negative of 018/024 |
 | DOC-EX-027–DOC-EX-033 | WS3-B family; 027 depends on DOC-EX-020; 028 on 021 + 027; 029 on 026 + 027; 030 on 027 + DOC-EX-002; 033 contrasts DOC-EX-014 |
+| DOC-EX-035–DOC-EX-040 | WS3-C family; 035 builds on 008 + 009; 036 on 035; 037 on 035 + 012; 038 on 010 + 032 + 035; 039 on 027 + 029 + 035; 040 contrasts 035 and pairs with 016 |
 | Walkthroughs consuming examples | WT-001 (001–007), WT-002 (002, 021), WT-003 (010, 011), WT-004 (020, 021, 027–029) — see `docs/walkthrough-matrix.md` |
 | Tutorials consuming examples | TUT-001 (002, 018, 021, WT-001, WT-002), TUT-002 (002–004), TUT-003 (018, 021, 027, 028), TUT-004 (008, 010, 023, 027–030), TUT-007 (006, 014, 030), TUT-008 (001, 003) — see `docs/tutorials-matrix.md` |
 
@@ -788,14 +915,14 @@
 
 | Generation status | Count |
 |---|---|
-| READY-FOR-GENERATION | 33 |
+| READY-FOR-GENERATION | 39 |
 | EVIDENCE-PENDING | 1 |
 | DESIGNATED | 0 |
 | GENERATED | 0 |
 | VALIDATED | 0 |
 | PUBLISHED | 0 |
-| **Total designators** | **34** |
+| **Total designators** | **40** |
 
-Corpus status at record date: `chord-sanity-all` 118/118 (2026-12-14); full unit suite 10,351 passed / 12 skipped / 0 failed.
+Corpus status at record date: `chord-sanity-all` 124/124 (2026-12-14, WS3-C gate); full unit suite 10,398 passed / 12 skipped / 0 failed (WS3-C gate).
 
 End of examples-matrix.

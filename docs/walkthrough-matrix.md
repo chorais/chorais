@@ -38,6 +38,7 @@
 | DOC-WT-004 | Collecting and selecting parallel results | R4 | READY-FOR-GENERATION |
 | DOC-WT-005 | Building a memory-backed workflow (FUTURE PLACEHOLDER) | NOT REALISED | EVIDENCE-PENDING |
 | DOC-WT-006 | Building a multi-persona assessment (FUTURE PLACEHOLDER) | NOT REALISED | EVIDENCE-PENDING |
+| DOC-WT-007 | Transforming resolved values across a composition | R4 | READY-FOR-GENERATION |
 
 ---
 
@@ -211,6 +212,36 @@
 
 ---
 
+### DOC-WT-007 — Transforming resolved values across a composition
+- **ID:** DOC-WT-007
+- **Title:** Transforming resolved values across a composition
+- **Type:** Walkthrough
+- **Scenario:** Build a composition where an input, a stage output and a join-selected result each pass through an authored transformation chain before reaching a consuming tool — then break each deliberately and observe the diagnostics.
+- **Audience:** Developers comfortable with stages and parallel execution who want to master data-flow transformation.
+- **Learning objective:** Understand the WS3-C transformation model end-to-end: resolution before transformation, authored ordering, typed carriage, provenance, and explicit failure before dependent execution.
+- **Capabilities:** Reference resolution (WS3-A contract); ordered filter chains; typed transformations; stage-output transformation; join-result transformation; failure semantics.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-C.
+- **Realisation:** R4 RUNTIME-REALISED (labelled content).
+- **Dependencies:** DOC-WT-003, DOC-WT-004, DOC-EX-035–040.
+- **Fixture references:** `tests/fixtures/runtime/ws3c/fc01_input_reference_transform.chord` through `fc06_runtime_negative_join_type.chord` (six-fixture corpus).
+- **Runtime evidence:** `test_ws3c_interpolator_realisation.py` INT-01..16, SP-C1..C5; `test_ws3c_fixture_corpus_fc.py` FC-AC-01..08; `chord-sanity-all` 124/124.
+- **Problem scenario:** A developer needs to normalise, count and format values flowing from inputs, stages and parallel joins before tool consumption.
+- **Initial state:** A working composition with stages and a parallel join (per DOC-WT-003/004).
+- **Desired final state:** The composition carries transformed, typed values through authored chains with attributable provenance.
+- **Ordered implementation stages:** 1) transform an input; 2) chain two filters; 3) transform a stage output; 4) transform a join-selected result; 5) verify provenance; 6) introduce a type violation and observe the failure.
+- **Intermediate verification points:** Each stage resolves one binding with the expected `authored_marker` and `transformation` provenance.
+- **Final execution evidence:** All six fc fixtures green in sanity and runtime tests.
+- **Troubleshooting scenarios:** `binding.interpolation.filter_not_found` (unknown filter); `binding.interpolation.invalid_input_type` (type violation); `binding.interpolation.failed` (contract failure).
+- **Suggested extensions:** Interpolator filters on memory values (WS3-D, not realised — EVIDENCE-PENDING).
+- **Expected outcome:** Transformed values reach tools with correct types and attributable provenance; failures are loud and pre-execution.
+- **Negative cases:** fc06 runtime negative; INT-04/05/06/09/10/14 executable coverage.
+- **Generation status:** READY-FOR-GENERATION.
+- **Destination:** `docs/examples/walkthroughs/chord-walkthrough-transforming-resolved-values.md`
+- **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-REALISATION-01.
+
+---
+
 ## Cross-references (addendum §11, DM-AC-10)
 
 | Walkthrough | Depends on / relates to |
@@ -219,6 +250,7 @@
 | DOC-WT-002 | requires DOC-WT-001, DOC-EX-002/017/021/024/026/028; extended by DOC-WT-004 |
 | DOC-WT-003 | requires DOC-WT-001, DOC-EX-002/008/010/011; extended by DOC-WT-004 |
 | DOC-WT-004 | requires DOC-WT-002, DOC-WT-003, DOC-EX-020/021/027–032 |
+| DOC-WT-007 | requires DOC-WT-003, DOC-WT-004, DOC-EX-035–040 |
 | DOC-WT-005, DOC-WT-006 | EVIDENCE-PENDING placeholders; no realised cross-references yet |
 | Tutorials consuming walkthroughs | TUT-001 (WT-001, WT-002), TUT-002 (WT-001), TUT-003 (WT-002, WT-004), TUT-004 (WT-004) — see `docs/tutorials-matrix.md` |
 
@@ -228,14 +260,14 @@
 
 | Generation status | Count |
 |---|---|
-| READY-FOR-GENERATION | 4 |
+| READY-FOR-GENERATION | 5 |
 | EVIDENCE-PENDING | 2 |
 | DESIGNATED | 0 |
 | GENERATED | 0 |
 | VALIDATED | 0 |
 | PUBLISHED | 0 |
-| **Total designators** | **6** |
+| **Total designators** | **7** |
 
-Corpus status at record date: `chord-sanity-all` 118/118 (2026-12-14); full unit suite 10,351 passed / 12 skipped / 0 failed.
+Corpus status at record date: `chord-sanity-all` 124/124 (2026-12-14, WS3-C gate); full unit suite 10,398 passed / 12 skipped / 0 failed (WS3-C gate).
 
 End of walkthrough-matrix.

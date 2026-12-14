@@ -26,7 +26,7 @@
 
 **Tutorial structure requirements (addendum §8.3).** Acceptance: a generated tutorial must demonstrate a coherent learning progression rather than merely concatenate examples.
 
-**Future placeholders (DM-D6).** WS3-C interpolators, WS3-D memory, WS-5 persona execution, WS-6 cluster cognition, and Lattice knowledge and understanding (plus MCP integration, held as DOC-EX-034 in `docs/examples-matrix.md`) appear here as clearly marked EVIDENCE-PENDING designators.
+**Future placeholders (DM-D6).** WS3-D memory, WS-5 persona execution, WS-6 cluster cognition, and Lattice knowledge and understanding (plus MCP integration, held as DOC-EX-034 in `docs/examples-matrix.md`) appear here as clearly marked EVIDENCE-PENDING designators. The former WS3-C placeholder (DOC-TUT-005) was updated additively at WS3-C acceptance — the placeholder identifier was preserved, not renumbered.
 
 ---
 
@@ -38,7 +38,7 @@
 | DOC-TUT-002 | Personalised greeting | R5 | READY-FOR-GENERATION |
 | DOC-TUT-003 | Parallel engineering checks | R4 (WS-4 UNRECORDED ≤R4) | READY-FOR-GENERATION |
 | DOC-TUT-004 | Release-readiness assessment | R4 (WS-4 UNRECORDED ≤R4) | READY-FOR-GENERATION |
-| DOC-TUT-005 | Data transformation (FUTURE PLACEHOLDER — WS3-C) | NOT REALISED | EVIDENCE-PENDING |
+| DOC-TUT-005 | Data transformation | R4 | READY-FOR-GENERATION |
 | DOC-TUT-006 | Memory-backed workflow (FUTURE PLACEHOLDER — WS3-D) | NOT REALISED | EVIDENCE-PENDING |
 | DOC-TUT-007 | Governed tool execution | R5 core (WS3-A/B R4) | READY-FOR-GENERATION |
 | DOC-TUT-008 | Custom plugin development | R5 | READY-FOR-GENERATION |
@@ -159,33 +159,34 @@
 - **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
 - **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-A-BINDING-REALISATION-01; AUTHORITY-CHORAIS-MVP-ER-01-WS4-* dispositions; AUTHORITY-CHORAIS-MVP-ER-01-WS3-B-JOIN-RESULT-BINDING-REALISATION-01.
 
-### DOC-TUT-005 — Data transformation (FUTURE PLACEHOLDER — WS3-C)
+### DOC-TUT-005 — Data transformation
 - **ID:** DOC-TUT-005
-- **Title:** Data transformation (placeholder)
+- **Title:** Data transformation
 - **Type:** Tutorial
-- **Scenario:** UNRECORDED — WS3-C interpolators (filter chains, typed transformation) are NOT OPENED; no capability has been designed or realised.
-- **Audience:** UNRECORDED.
-- **Learning objective:** UNRECORDED.
-- **Capabilities:** WS3-C interpolators (filter chains, typed transformation) — NOT OPENED.
-- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-C (not opened).
-- **Realisation:** NOT REALISED (deferred). May not be presented as a complete tutorial until R5.
-- **Prior knowledge:** UNRECORDED.
-- **Learning objectives:** UNRECORDED.
-- **Concept progression:** UNRECORDED.
-- **Required examples:** UNRECORDED (to be designated when WS3-C capabilities are accepted).
-- **Fixture references:** NONE (unrealised).
-- **Runtime evidence:** NONE (unrealised).
-- **Exercises:** UNRECORDED.
-- **Verification questions:** UNRECORDED.
-- **Common mistakes:** UNRECORDED.
-- **Completion criteria:** UNRECORDED.
-- **Suggested next tutorial:** UNRECORDED.
-- **Expected outcome:** UNRECORDED.
-- **Negative cases:** UNRECORDED.
-- **Generation status:** EVIDENCE-PENDING.
+- **Scenario:** Learn to design, implement and debug Chord-authored transformation chains over composition inputs, stage outputs and join-selected results — from first filter to typed multi-stage data flow with loud failure diagnostics.
+- **Audience:** Developers who have completed an introductory tutorial and want to master Chord data-flow transformation.
+- **Learning objective:** Design transformation chains that resolve, transform and deliver correctly-typed values; read transformation provenance; diagnose `binding.interpolation.*` failures.
+- **Capabilities:** WS3-C interpolator consumption and typed transformation (reference resolution before transformation; ordered chains; typed carriage; explicit failure) on the WS3-A/WS3-B reference vocabulary.
+- **Origin:** Chorais MVP Execution Realisation / CHORAIS-MVP-ER-01 / WS3-C (placeholder updated additively at WS3-C acceptance — original placeholder identifier preserved).
+- **Realisation:** R4 RUNTIME-REALISED (labelled content; not a complete end-user walkthrough until R5).
+- **Prior knowledge:** Chord basics (DOC-TUT-002); stages and parallel execution (DOC-TUT-003 or equivalent).
+- **Learning objectives:** Resolution-before-transformation ordering; authored chain order; type preservation and conversion contracts; provenance reading; failure semantics.
+- **Concept progression:** single filter → chained filters → typed filters → stage-output transformation → join-result transformation → failure paths.
+- **Required examples:** DOC-EX-035, DOC-EX-036, DOC-EX-037, DOC-EX-038, DOC-EX-039, DOC-EX-040.
+- **Required walkthroughs:** DOC-WT-007.
+- **Fixture references:** `tests/fixtures/runtime/ws3c/fc01_input_reference_transform.chord` – `fc06_runtime_negative_join_type.chord`.
+- **Runtime evidence:** `test_ws3c_interpolator_realisation.py` INT-01..16, SP-C1..C5; `test_ws3c_fixture_corpus_fc.py` FC-AC-01..08; `chord-sanity-all` 124/124; full unit suite 10,398 passed / 12 skipped / 0 failed (WS3-C gate).
+- **Exercises:** transform each reference root; build a three-filter chain; convert a type and verify provenance; deliberately violate a filter contract.
+- **Verification questions:** Why does a filter never rescue an ineligible join participant? What does `output_type` record? Why does failure precede dependent execution?
+- **Common mistakes:** assuming transformation happens before resolution; expecting silent fallback on failure; assuming quoted filter arguments are authorable in Chord source string literals (they are not — RC-WS3C-2).
+- **Completion criteria:** learner can author, verify and debug an ordered transformation chain across all realised reference roots.
+- **Suggested next tutorial:** DOC-TUT-007 (governed tool execution) or DOC-TUT-006 once WS3-D memory realises.
+- **Expected outcome:** correctly transformed, typed values reach consuming tools with attributable provenance.
+- **Negative cases:** INT-04/05/06/09/10/14 and fc06 runtime negative.
+- **Generation status:** READY-FOR-GENERATION.
 - **Destination:** `docs/examples/tutorials/chord-tutorial-data-transformation.md`
 - **Review owner:** ECOS-J-DEVELOPER-DOCUMENTATION-01.
-- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-ECOS-J-DOCUMENTATION-FUTURE-CONCERN-01 — ADDENDUM DOC-MATRIX-01 §9.
+- **Authority reference:** AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-REALISATION-01 (identifier DOC-TUT-005 originally assigned by AUTHORITY-CHORAIS-MVP-ER-01-ECOS-J-DOCUMENTATION-FUTURE-CONCERN-01 — ADDENDUM DOC-MATRIX-01 §9; additive update, not renumbered).
 
 ### DOC-TUT-006 — Memory-backed workflow (FUTURE PLACEHOLDER — WS3-D)
 - **ID:** DOC-TUT-006
@@ -339,7 +340,8 @@
 | DOC-TUT-004 | requires DOC-TUT-003 (or equivalent), DOC-WT-003, DOC-WT-004, DOC-EX-008/010/023/027–030; next: DOC-TUT-007 |
 | DOC-TUT-007 | requires DOC-WT-001, DOC-WT-004, DOC-EX-006/014/030/033; next: DOC-TUT-008 |
 | DOC-TUT-008 | requires DOC-TUT-002 (or equivalent), DOC-WT-001, DOC-EX-001–004 |
-| DOC-TUT-005, DOC-TUT-006, DOC-TUT-009, DOC-TUT-010 | EVIDENCE-PENDING placeholders; no realised prerequisites yet; DOC-TUT-006 pairs with DOC-WT-005, DOC-TUT-009 pairs with DOC-WT-006 |
+| DOC-TUT-006, DOC-TUT-009, DOC-TUT-010 | EVIDENCE-PENDING placeholders; no realised prerequisites yet; DOC-TUT-006 pairs with DOC-WT-005, DOC-TUT-009 pairs with DOC-WT-006 |
+| DOC-TUT-005 | requires DOC-TUT-002/003 (or equivalent), DOC-WT-007, DOC-EX-035–040; next: DOC-TUT-007 |
 | Placeholder coverage (DM-D6) | WS3-C → DOC-TUT-005 · WS3-D → DOC-WT-005 + DOC-TUT-006 · WS-5 → DOC-WT-006 + DOC-TUT-009 · WS-6/Lattice → DOC-TUT-010 · MCP → DOC-EX-034 (`docs/examples-matrix.md`) |
 
 ---
@@ -348,14 +350,14 @@
 
 | Generation status | Count |
 |---|---|
-| READY-FOR-GENERATION | 6 |
-| EVIDENCE-PENDING | 4 |
+| READY-FOR-GENERATION | 7 |
+| EVIDENCE-PENDING | 3 |
 | DESIGNATED | 0 |
 | GENERATED | 0 |
 | VALIDATED | 0 |
 | PUBLISHED | 0 |
 | **Total designators** | **10** |
 
-Corpus status at record date: `chord-sanity-all` 118/118 (2026-12-14); full unit suite 10,351 passed / 12 skipped / 0 failed.
+Corpus status at record date: `chord-sanity-all` 124/124 (2026-12-14, WS3-C gate); full unit suite 10,398 passed / 12 skipped / 0 failed (WS3-C gate).
 
 End of tutorials-matrix.

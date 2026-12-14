@@ -1,0 +1,33 @@
+// FC-05 (WS3-C commission §7 SP-C3): join-result transformation — the
+// eligible ANY-selected participant result (B wins at 0.2s) is transformed
+// and consumed by a downstream tool stage. Eligibility derives from join
+// evidence before any filter executes (WS3-B contract, unchanged).
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FC05Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FC05JoinResultTransform@1.0 {
+  stage Fan : tool > parallel strategy any {
+    tool delayed_echo(identifier: "A", delay: 0.6, provider_id: "probe@0.1.0")
+    tool delayed_echo(identifier: "B", delay: 0.2, provider_id: "probe@0.1.0")
+    tool delayed_echo(identifier: "C", delay: 0.4, provider_id: "probe@0.1.0")
+    goto Greet
+  }
+  stage Greet : tool {
+    tool greet(value: "${joins.Fan.participants.delayed_echo#1.delayed_echo#1.output_text | upper}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: FC05Suite@1.0
+  }
+}

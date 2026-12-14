@@ -1,9 +1,18 @@
 from __future__ import annotations
 
+import ast as _python_ast
 import re
 from dataclasses import dataclass, field
 from string import Formatter
 from typing import Any, Callable, Mapping, Protocol
+
+from chord.ir.filter_registry import (
+    FilterNotFoundError,
+    FilterRegistry,
+    FilterRegexError,
+    FilterRegexGroupError,
+    FilterTypeError,
+)
 
 from .error_registry import classify_recoverability
 from .executable_plan import ExecutableTransition, PredicateIR, StagePolicy, ToolPolicy
@@ -88,6 +97,164 @@ WS3B_JOIN_CATEGORIES = frozenset({"winner", "selected", "participants", "evidenc
 # Plan-stage identity prefix produced by Chord lowering (RC-WS3A-1): authored
 # node identity ``X`` lowers to plan stage id ``stage_X``.
 WS3B_PLAN_STAGE_PREFIX = "stage_"
+
+# ---------------------------------------------------------------------------
+# WS3-C (commission AUTHORITY-CHORAIS-MVP-ER-01-WS3-C-INTERPOLATOR-
+# REALISATION-01): runtime interpolation-filter consumption. Marker content
+# is parsed into (reference path, ordered filter chain) mirroring the
+# accepted builder contract (``chord/ir/builder.py::
+# _parse_interpolation_content``): top-level pipe split, ``name``/
+# ``name(args)`` filter segments, scalar literal arguments. The path
+# resolves through the unchanged WS3-A contract; the chain applies via
+# FilterRegistry builtins in authored left-to-right order AFTER successful
+# resolution. The legacy colon form consumes its format segment(s) as a
+# filter chain with the same semantics the effective builder already applies
+# at compile time (opening record §3.3). No second resolver and no new
+# transformation vocabulary is introduced.
+# ---------------------------------------------------------------------------
+
+# Deterministic registry instance seeded with the FilterRegistry builtins
+# (same names, same argument convention, same left-to-right order as the
+# compile-time contract). Stdlib-only module; import verified non-circular
+# at the WS3-C opening gate.
+_WS3C_FILTER_REGISTRY = FilterRegistry()
+
+# Accepted authored filter-call grammar: ``name`` or ``name(args)``
+# (mirrors ``chord/ir/builder.py::_parse_filter_call_ir``).
+WS3C_FILTER_CALL_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)\s*(?:\((.*)\))?$")
+
+
+class _WS3CInvalidFilterExpression(Exception):
+    """An authored filter segment matches neither accepted call grammar."""
+
+    def __init__(self, segment: str) -> None:
+        super().__init__(segment)
+        self.segment = segment
+
+
+def _ws3c_split_top_level(text: str, delimiter: str) -> list[str]:
+    """Split on ``delimiter`` outside quotes and parentheses.
+
+    Byte-mirrors ``chord/ir/builder.py::_split_top_level``: quoted regions
+    (with backslash escapes) and parenthesised depth are respected so filter
+    arguments containing the delimiter survive intact.
+    """
+    chunks: list[str] = []
+    current: list[str] = []
+    depth = 0
+    quote: str | None = None
+    escape_next = False
+    for char in text:
+        if escape_next:
+            current.append(char)
+            escape_next = False
+            continue
+        if quote is not None:
+            if char == "\\":
+                current.append(char)
+                escape_next = True
+                continue
+            if char == quote:
+                quote = None
+            current.append(char)
+            continue
+        if char in ('"', "'"):
+            quote = char
+            current.append(char)
+            continue
+        if char == "(":
+            depth += 1
+            current.append(char)
+            continue
+        if char == ")":
+            depth = max(0, depth - 1)
+            current.append(char)
+            continue
+        if depth == 0 and char == delimiter:
+            chunks.append("".join(current))
+            current = []
+            continue
+        current.append(char)
+    chunks.append("".join(current))
+    return chunks
+
+
+def _ws3c_parse_filter_argument(argument: str) -> object:
+    """Parse one authored filter argument to a primitive value.
+
+    Mirrors ``chord/ir/builder.py::_parse_filter_argument_ir``: quoted
+    literal (``ast.literal_eval`` with stripped-quote fallback),
+    ``true``/``false``/``null``, int/float (dot → float), bare-word string
+    fallback.
+    """
+    if len(argument) >= 2 and argument[0] == argument[-1] and argument[0] in ('"', "'"):
+        try:
+            value = _python_ast.literal_eval(argument)
+        except (ValueError, SyntaxError):
+            return argument[1:-1]
+        if isinstance(value, str):
+            return value
+        return argument[1:-1]
+    lowered = argument.lower()
+    if lowered == "true":
+        return True
+    if lowered == "false":
+        return False
+    if lowered == "null":
+        return None
+    try:
+        if "." in argument:
+            return float(argument)
+        return int(argument)
+    except ValueError:
+        return argument
+
+
+def _ws3c_parse_filter_call(segment: str) -> tuple[str, tuple[object, ...]]:
+    """Parse one authored filter segment to ``(name, args)``."""
+    match = WS3C_FILTER_CALL_RE.match(segment)
+    if match is None:
+        raise _WS3CInvalidFilterExpression(segment)
+    name = match.group(1)
+    raw_args = match.group(2)
+    if raw_args is None or not raw_args.strip():
+        return name, ()
+    args = tuple(
+        _ws3c_parse_filter_argument(arg.strip())
+        for arg in _ws3c_split_top_level(raw_args, ",")
+        if arg.strip()
+    )
+    return name, args
+
+
+def _ws3c_parse_marker_content(
+    content: str,
+) -> tuple[str, list[tuple[str, tuple[object, ...]]]]:
+    """Parse marker content into ``(reference path, ordered filter chain)``.
+
+    Mirrors the accepted builder contract: top-level ``|`` split with pipe
+    precedence, each later segment a ``name``/``name(args)`` filter call. A
+    colon suffix in the base segment consumes its format segment(s) as
+    additional filter calls in authored order (suffix chain first, then pipe
+    filters — the effective builder's legacy-format handling). Raises
+    ``_WS3CInvalidFilterExpression`` for a segment matching neither grammar.
+    """
+    segments = _ws3c_split_top_level(content, "|")
+    base = segments[0].strip() if segments else ""
+    chain: list[tuple[str, tuple[object, ...]]] = []
+    if ":" in base:
+        path, suffix = base.split(":", 1)
+        for spec in _ws3c_split_top_level(suffix, "|"):
+            spec = spec.strip()
+            if spec:
+                chain.append(_ws3c_parse_filter_call(spec))
+    else:
+        path = base
+    for segment in segments[1:]:
+        segment = segment.strip()
+        if segment:
+            chain.append(_ws3c_parse_filter_call(segment))
+    return path.strip(), chain
 
 
 class StageExecutor(Protocol):
@@ -1963,62 +2130,302 @@ class DefaultStageExecutor:
         value's own type (typed carriage, AD-1 R7). Embedded markers resolve
         in authoring order and substitute as strings. Any refusal aborts the
         whole value loudly — a partial resolution is never returned.
+
+        WS3-C: marker content is parsed into (reference path, ordered filter
+        chain) before resolution; the path resolves through the unchanged
+        WS3-A contract and the chain applies afterwards via FilterRegistry
+        builtins. An embedded marker that transforms to ``None`` fails
+        loudly (``binding.interpolation.absent_value``) rather than
+        substituting the text ``"None"``; a whole-marker ``None`` is typed
+        absence carriage (opening record §3.5).
         """
         if not isinstance(value, str) or not value:
             return value, None
         whole = WS3A_MARKER_RE.fullmatch(value)
         if whole is not None:
-            reference = self._ws3a_marker_reference(whole)
-            resolved, error, provenance = self._ws3a_resolve_reference(
-                reference,
+            resolved, error, reference = self._ws3c_resolve_marker(
+                self._ws3a_marker_reference(whole),
+                whole.group(0),
                 context=context,
                 state=state,
                 stage_id=stage_id,
                 invocation_index=invocation_index,
+                events=events,
             )
-            if error is not None:
-                self._ws3a_emit_refusal(
-                    events, state, stage_id, error,
-                    reference=reference, invocation_index=invocation_index,
-                )
-                return None, error
-            self._ws3a_emit_resolved(
-                state, events, stage_id,
-                reference=reference, resolved=resolved,
-                invocation_index=invocation_index,
-                extra=provenance,
-            )
-            return resolved, None
+            return resolved, error
         matches = list(WS3A_MARKER_RE.finditer(value))
         if not matches:
             return value, None
         substitutions: list[tuple[str, str]] = []
         for match in matches:
-            reference = self._ws3a_marker_reference(match)
-            resolved, error, provenance = self._ws3a_resolve_reference(
-                reference,
+            resolved, error, reference = self._ws3c_resolve_marker(
+                self._ws3a_marker_reference(match),
+                match.group(0),
                 context=context,
                 state=state,
                 stage_id=stage_id,
                 invocation_index=invocation_index,
+                events=events,
             )
             if error is not None:
+                return None, error
+            if resolved is None:
+                # §3.5: an absent value is never substituted into a larger
+                # string — that would leak the literal text "None".
+                absent_error = self._ws3c_interpolation_error(
+                    "binding.interpolation.absent_value",
+                    (
+                        f"Marker {match.group(0)!r} resolved to an absent value; "
+                        "an absent value is never substituted into a larger string"
+                    ),
+                    marker=match.group(0),
+                    reference=reference,
+                    stage_id=stage_id,
+                    invocation_index=invocation_index,
+                )
                 self._ws3a_emit_refusal(
-                    events, state, stage_id, error,
+                    events, state, stage_id, absent_error,
                     reference=reference, invocation_index=invocation_index,
                 )
-                return None, error
-            self._ws3a_emit_resolved(
-                state, events, stage_id,
-                reference=reference, resolved=resolved,
-                invocation_index=invocation_index,
-                extra=provenance,
-            )
+                return None, absent_error
             substitutions.append((match.group(0), str(resolved)))
         rendered = value
         for token, replacement in substitutions:
             rendered = rendered.replace(token, replacement, 1)
         return rendered, None
+
+    def _ws3c_resolve_marker(
+        self,
+        content: str,
+        marker_text: str,
+        *,
+        context: PersonaRuntimeContext,
+        state: RuntimeState,
+        stage_id: str,
+        invocation_index: int,
+        events: list[RuntimeTraceEvent],
+    ) -> tuple[Any, CanonicalError | None, str]:
+        """Resolve one marker: parse, resolve, transform (WS3-C).
+
+        Returns ``(value, error, reference)``. Parse-before-resolve: the
+        authored filter chain is parsed first (a malformed segment fails
+        with ``binding.interpolation.invalid_filter_expression`` before any
+        resolution or governance), the path resolves through the unchanged
+        WS3-A contract (governance and reserved-key ordering intact), and
+        only then does the chain apply. Evidence events match the WS3-A
+        pathway; the resolved event gains the additive ``authored_marker``
+        and ``transformation`` provenance block only when a chain is
+        present — no-filter events remain byte-identical.
+        """
+        try:
+            reference, chain = _ws3c_parse_marker_content(content)
+        except _WS3CInvalidFilterExpression as exc:
+            error = self._ws3c_interpolation_error(
+                "binding.interpolation.invalid_filter_expression",
+                (
+                    f"Marker {marker_text!r} carries an invalid filter expression "
+                    f"{exc.segment!r}; accepted form is 'name' or 'name(args)'"
+                ),
+                marker=marker_text,
+                reference="",
+                stage_id=stage_id,
+                invocation_index=invocation_index,
+                extra={"invalid_segment": exc.segment},
+            )
+            self._ws3a_emit_refusal(
+                events, state, stage_id, error,
+                reference="", invocation_index=invocation_index,
+            )
+            return None, error, ""
+        resolved, error, provenance = self._ws3a_resolve_reference(
+            reference,
+            context=context,
+            state=state,
+            stage_id=stage_id,
+            invocation_index=invocation_index,
+        )
+        if error is not None:
+            self._ws3a_emit_refusal(
+                events, state, stage_id, error,
+                reference=reference, invocation_index=invocation_index,
+            )
+            return None, error, reference
+        original = resolved
+        if chain:
+            filtered, filter_error = self._ws3c_apply_chain(
+                resolved,
+                chain,
+                marker=marker_text,
+                reference=reference,
+                stage_id=stage_id,
+                invocation_index=invocation_index,
+            )
+            if filter_error is not None:
+                self._ws3a_emit_refusal(
+                    events, state, stage_id, filter_error,
+                    reference=reference, invocation_index=invocation_index,
+                )
+                return None, filter_error, reference
+            resolved = filtered
+        extra = dict(provenance)
+        if chain:
+            extra.update(
+                {
+                    "authored_marker": marker_text,
+                    "transformation": {
+                        "filters": [
+                            {"name": name, "args": list(args)}
+                            for name, args in chain
+                        ],
+                        "input_type": type(original).__name__,
+                        "output_type": type(resolved).__name__,
+                    },
+                }
+            )
+        self._ws3a_emit_resolved(
+            state, events, stage_id,
+            reference=reference, resolved=resolved,
+            invocation_index=invocation_index,
+            extra=extra,
+        )
+        return resolved, None, reference
+
+    @staticmethod
+    def _ws3c_filter_registry() -> FilterRegistry:
+        """The deterministic runtime FilterRegistry (builtins only)."""
+        return _WS3C_FILTER_REGISTRY
+
+    def _ws3c_interpolation_error(
+        self,
+        code: str,
+        message: str,
+        *,
+        marker: str,
+        reference: str,
+        stage_id: str,
+        invocation_index: int,
+        filter_name: str | None = None,
+        extra: Mapping[str, Any] | None = None,
+    ) -> CanonicalError:
+        """Build a canonical ``binding.interpolation.*" error.
+
+        Failures are attributable: marker, reference path, filter name,
+        stage and invocation index all appear in metadata.
+        ``governance_outcome`` records that root governance allowed the
+        binding — the failure is transformational, post-resolution.
+        """
+        metadata: dict[str, Any] = {
+            "reference": reference,
+            "authored_marker": marker,
+            "stage_id": stage_id,
+            "invocation_index": invocation_index,
+            "governance_outcome": "allowed",
+        }
+        if filter_name is not None:
+            metadata["filter"] = filter_name
+        if extra:
+            metadata.update(dict(extra))
+        return canonical_error(
+            code=code,
+            message=message,
+            origin="stage_executor",
+            metadata=metadata,
+        )
+
+    def _ws3c_apply_chain(
+        self,
+        value: Any,
+        chain: list[tuple[str, tuple[object, ...]]],
+        *,
+        marker: str,
+        reference: str,
+        stage_id: str,
+        invocation_index: int,
+    ) -> tuple[Any, CanonicalError | None]:
+        """Apply an authored filter chain in order via FilterRegistry.
+
+        Resolution has already succeeded; governance preceded
+        transformation (§3.2). Registry failures map to the canonical
+        ``binding.interpolation.*" vocabulary (§3.6) and never silently
+        fall back to the input value (§5.4).
+        """
+        current = value
+        for filter_name, filter_args in chain:
+            try:
+                current = self._ws3c_filter_registry().execute(
+                    filter_name, current, *filter_args
+                )
+            except FilterRegexGroupError as exc:
+                return None, self._ws3c_interpolation_error(
+                    "binding.interpolation.invalid_regex_group",
+                    (
+                        f"Filter {filter_name!r} in marker {marker!r} addresses "
+                        f"an invalid regular-expression capture group: {exc}"
+                    ),
+                    marker=marker,
+                    reference=reference,
+                    stage_id=stage_id,
+                    invocation_index=invocation_index,
+                    filter_name=filter_name,
+                )
+            except FilterRegexError as exc:
+                return None, self._ws3c_interpolation_error(
+                    "binding.interpolation.invalid_regex",
+                    (
+                        f"Filter {filter_name!r} in marker {marker!r} carries an "
+                        f"invalid regular expression: {exc}"
+                    ),
+                    marker=marker,
+                    reference=reference,
+                    stage_id=stage_id,
+                    invocation_index=invocation_index,
+                    filter_name=filter_name,
+                )
+            except FilterTypeError as exc:
+                return None, self._ws3c_interpolation_error(
+                    "binding.interpolation.invalid_input_type",
+                    (
+                        f"Filter {filter_name!r} in marker {marker!r} received an "
+                        f"invalid input or argument type: {exc}"
+                    ),
+                    marker=marker,
+                    reference=reference,
+                    stage_id=stage_id,
+                    invocation_index=invocation_index,
+                    filter_name=filter_name,
+                    extra={
+                        "input_type": type(current).__name__,
+                        "registry_stage": str(getattr(exc, "stage", "")),
+                    },
+                )
+            except FilterNotFoundError as exc:
+                return None, self._ws3c_interpolation_error(
+                    "binding.interpolation.filter_not_found",
+                    (
+                        f"Marker {marker!r} names unknown filter {filter_name!r}; "
+                        "supported filters: "
+                        + ", ".join(sorted(getattr(exc, "available_pipes", ()) or ()))
+                    ),
+                    marker=marker,
+                    reference=reference,
+                    stage_id=stage_id,
+                    invocation_index=invocation_index,
+                    filter_name=filter_name,
+                )
+            except (TypeError, ValueError) as exc:
+                return None, self._ws3c_interpolation_error(
+                    "binding.interpolation.failed",
+                    (
+                        f"Filter {filter_name!r} in marker {marker!r} failed on "
+                        f"the resolved value: {exc}"
+                    ),
+                    marker=marker,
+                    reference=reference,
+                    stage_id=stage_id,
+                    invocation_index=invocation_index,
+                    filter_name=filter_name,
+                )
+        return current, None
 
     @staticmethod
     def _ws3a_marker_reference(match: re.Match[str]) -> str:
@@ -2096,19 +2503,11 @@ class DefaultStageExecutor:
             ), {}
         governance_outcome = "allowed"
 
-        # WS3-C boundary: interpolation filters (`${name:fmt}`) are declared
-        # transformations outside WS3-A scope. They fail loudly here rather
-        # than silently resolving a path segment containing `:`.
-        if ":" in reference:
-            return None, canonical_error(
-                code="binding.reference.filter_deferred",
-                message=(
-                    f"Reference {reference!r} carries a filter/format suffix; "
-                    "interpolation filters are not operational until WS3-C"
-                ),
-                origin="stage_executor",
-                metadata={**base_metadata, "governance_outcome": governance_outcome},
-            ), {}
+        # WS3-C: the colon-format suffix is consumed upstream by
+        # ``_ws3c_parse_marker_content`` as an ordered filter chain; this
+        # method receives only the bare reference path. The former
+        # ``binding.reference.filter_deferred`` guard is deliberately
+        # superseded (opening record §3.3; supersession recorded in D3).
 
         def unresolved(reason: str) -> CanonicalError:
             return canonical_error(

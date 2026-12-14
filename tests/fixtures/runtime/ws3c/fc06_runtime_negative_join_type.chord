@@ -1,0 +1,29 @@
+// FC-06 (WS3-C commission §5.4 / §9): runtime negative — an authored filter
+// (join) whose input contract (list) is violated by the resolved string
+// value. The fixture parses and lowers (this is NOT a parser negative); the
+// runtime must fail explicitly with binding.interpolation.failed before the
+// dependent tool executes. join is authored bare because quoted filter
+// arguments are not authorable inside Chord source string literals.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FC06Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FC06RuntimeNegativeJoinType@1.0 {
+  stage Greet : tool {
+    tool greet(value: "${inputs.query | join}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: FC06Suite@1.0
+  }
+}

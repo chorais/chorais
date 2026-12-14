@@ -1,0 +1,27 @@
+// FC-01 (WS3-C commission §7 SP-C1 / §11): input reference transformation —
+// a composition input is resolved through the WS3-A contract and transformed
+// by an authored filter before reaching the consuming tool. The transformed
+// value, not the raw input, is delivered to the invocation.
+profile chorais@1.0 {
+  posture: "chorais@1.0.0"
+  compatibility: { postures ["chorais@1.0.0"] }
+}
+
+assembly Main@1.0 {}
+
+chorus > FC01Suite@1.0 {
+  assemblies {
+    main Main@1.0
+  }
+}
+
+scena > FC01InputReferenceTransform@1.0 {
+  stage Greet : tool {
+    tool greet(value: "${inputs.query | upper}", provider_id: "probe@0.1.0")
+    goto End
+  }
+  stage End {}
+  run {
+    chorus: FC01Suite@1.0
+  }
+}
